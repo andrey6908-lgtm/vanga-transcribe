@@ -10,23 +10,22 @@ jobs:
         f: [kostornoy, fenomen, goreshto1, goreshto2]
     steps:
       - uses: actions/checkout@v4
-      - run: pip install faster-whisper av==10.1.0
+      - run: pip install openai-whisper
       - env:
           F: ${{ matrix.f }}
         run: |
           mkdir -p out
           python - <<'EOF'
-          import os, glob
-          from faster_whisper import WhisperModel
+          import os, glob, whisper
           f = os.environ["F"]
           path = glob.glob("audio/" + f + ".*")[0]
           lang = "ru" if f == "kostornoy" else "bg"
-          m = WhisperModel("small", device="cpu", compute_type="int8")
-          segs, _ = m.transcribe(path, language=lang, vad_filter=True)
+          m = whisper.load_model("small", device="cpu")
+          r = whisper.transcribe(m, path, language=lang)
           with open("out/" + f + ".txt", "w", encoding="utf-8") as o:
-              for s in segs:
-                  t = int(s.start)
-                  o.write("[%02d:%02d:%02d] %s\n" % (t//3600, t%3600//60, t%60, s.text.strip()))
+              for s in r["segments"]:
+                  t = int(s["start"])
+                  o.write("[%02d:%02d:%02d] %s\n" % (t//3600, t%3600//60, t%60, s["text"].strip()))
           EOF
       - uses: actions/upload-artifact@v4
         with:
