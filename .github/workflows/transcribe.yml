@@ -10,7 +10,7 @@ jobs:
         f: [kostornoy, fenomen, goreshto1, goreshto2]
     steps:
       - uses: actions/checkout@v4
-      - run: pip install faster-whisper
+      - run: pip install faster-whisper av==10.1.0
       - env:
           F: ${{ matrix.f }}
         run: |
