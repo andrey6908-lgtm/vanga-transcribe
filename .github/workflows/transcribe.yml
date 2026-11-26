@@ -10,6 +10,7 @@ jobs:
         f: [kostornoy, fenomen, goreshto1, goreshto2]
     steps:
       - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y ffmpeg
       - run: pip install openai-whisper
       - env:
           F: ${{ matrix.f }}
