@@ -1,0 +1,15 @@
+name: convert_tri_dnya
+on: workflow_dispatch
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: |
+          ffmpeg -i video/pio_messa_1968.wmv -c:v libx264 -crf 20 -preset slow -c:a aac -b:a 192k pio_messa_1968_h264.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pio_messa_1968_h264
+          path: pio_messa_1968_h264.mp4
