@@ -1,0 +1,41 @@
+name: ocr_nikiforovsky
+on: workflow_dispatch
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-rus tesseract-ocr-ukr
+      - run: mkdir -p pages out
+      - run: pdftoppm -r 300 -png "pdf/NIKIFOROVSKY_primety.pdf" pages/page
+      - run: ls pages | wc -l
+      - name: OCR each page (rus)
+        run: |
+          python3 - <<'EOF'
+          import glob, subprocess, os
+
+          files = sorted(glob.glob("pages/page-*.png"))
+          print("Всего страниц:", len(files))
+          combined = []
+          for i, f in enumerate(files, start=1):
+              out_base = f"out/page_{i:03d}"
+              subprocess.run(
+                  ["tesseract", f, out_base, "-l", "rus", "--psm", "6"],
+                  check=False,
+              )
+              txt_path = out_base + ".txt"
+              text = ""
+              if os.path.exists(txt_path):
+                  with open(txt_path, encoding="utf-8", errors="replace") as fh:
+                      text = fh.read()
+              combined.append(f"=== СТРАНИЦА PDF {i} ===\n{text}")
+          with open("out/combined.txt", "w", encoding="utf-8") as fh:
+              fh.write("\n\n".join(combined))
+          print("Готово, страниц обработано:", len(files))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nikiforovsky_ocr
+          path: out/
+          retention-days: 14
