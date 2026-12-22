@@ -1,0 +1,46 @@
+name: render_pages
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install puppeteer
+      - run: |
+          mkdir -p shots
+          node - <<'EOF'
+          const puppeteer = require('puppeteer');
+          const fs = require('fs');
+          (async () => {
+            const browser = await puppeteer.launch({args: ['--no-sandbox']});
+            const page = await browser.newPage();
+            await page.setViewport({width: 1280, height: 900});
+            const files = fs.readdirSync('htmlpages').filter(f => f.endsWith('.html'));
+            for (const f of files) {
+              const name = f.replace('.html', '.png');
+              try {
+                await page.goto('file://' + process.cwd() + '/htmlpages/' + f, {waitUntil: 'networkidle0', timeout: 20000});
+                await page.screenshot({path: 'shots/' + name, fullPage: true});
+                console.log('OK ' + f);
+              } catch (e) {
+                console.log('FAIL ' + f + ': ' + e.message);
+              }
+            }
+            await browser.close();
+          })();
+          EOF
+      - run: |
+          git config user.email "andrey6908-lgtm@users.noreply.github.com"
+          git config user.name "andrey6908-lgtm"
+          git add shots/
+          git commit -m "render pages to images" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((i*5))
+          done
