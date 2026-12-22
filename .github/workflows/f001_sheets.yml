@@ -1,0 +1,31 @@
+name: f001_sheets
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "секунд между кадрами листа"
+        required: false
+        default: "3"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: sheets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ inputs.step }}
+        run: |
+          mkdir -p src out && cd src
+          gh release download f001-src -R ${{ github.repository }} -p "*.webm"
+          for f in *.webm; do
+            n="${f%.webm}"
+            ffmpeg -y -loglevel error -i "$f" -vf "fps=1/${STEP},scale=320:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:hms}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6,tile=8x1000:nb_frames=0" -frames:v 1 -update 1 "../out/${n}_sheet.jpg" || \
+            ffmpeg -y -loglevel error -i "$f" -vf "fps=1/${STEP},scale=320:-2,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6,tile=8x1000:nb_frames=0" -frames:v 1 -update 1 "../out/${n}_sheet.jpg"
+            echo "$n: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"
+          done
+          cd ../out && ls -la
+          gh release upload f001-clips *_sheet.jpg -R ${{ github.repository }} --clobber

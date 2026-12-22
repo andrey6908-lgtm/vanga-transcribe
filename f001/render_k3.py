@@ -86,6 +86,74 @@ def chip(n, k, x=W - SAFE_X, y=SAFE_Y + 70):
     return C.done(im)
 
 
+DT_Y_CHIP = SAFE_Y + 250   # плашка даты в сценах, где справа сверху стоит чип: один угол — одна надпись (его замечание 22.12)
+
+
+# ── засвет на склейке (D4 из библиотеки): белая вспышка 0,09 с на стыке
+def flash(img, t, times, dur=0.09, amp=0.8):
+    for f in times:
+        if 0 <= t - f < dur:
+            a = amp * (1 - (t - f) / dur)
+            return Image.blend(img.convert("RGB"), Image.new("RGB", img.size, (255, 255, 255)), a)
+    return img
+
+
+# ── трещины расползаются (P36): красные ломаные из точки, растут с k
+def cracks_layer(k, cx, cy, seed=7, n=9, length=900, color=None):
+    if k <= 0:
+        return None
+    import random
+    rnd = random.Random(seed)
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    col = (color or C.RED) + (int(230 * min(1.0, k * 1.5)),)
+    for i in range(n):
+        ang = -math.pi / 2 + (i - n / 2) * 0.42 + rnd.uniform(-0.15, 0.15)
+        x, y = cx, cy
+        pts = [(x, y)]
+        total = 0.0
+        while total < length * C.out_cubic(k):
+            step = rnd.uniform(28, 70)
+            ang += rnd.uniform(-0.55, 0.55)
+            x += math.cos(ang) * step
+            y += math.sin(ang) * step
+            total += step
+            pts.append((x, y))
+        if len(pts) > 1:
+            d.line([(px * SS, py * SS) for px, py in pts], fill=col, width=max(1, int(3 * SS - i % 3)))
+            # ветки
+            for j in range(2, len(pts) - 1, 3):
+                bx, by = pts[j]
+                ba = ang + rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.2)
+                bl = rnd.uniform(60, 160)
+                d.line([(bx * SS, by * SS), ((bx + math.cos(ba) * bl) * SS, (by + math.sin(ba) * bl) * SS)], fill=col, width=max(1, int(2 * SS)))
+    return C.done(lay)
+
+
+# ── стрелки наступления на карте (P13): несколько параллельных стрелок выезжают с востока
+def arrows_layer(t, t0, okno, rows, color=None, length=0.28, dur=1.2, stagger=0.22, width=12):
+    """rows — список (lon_from, lat, lon_to); стрелка j стартует в t0 + j*stagger"""
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    col = color or C.RED
+    drawn = False
+    for j, (lon_a, lat, lon_b) in enumerate(rows):
+        k = C.seg(t, t0 + j * stagger, t0 + j * stagger + dur)
+        if k <= 0:
+            continue
+        drawn = True
+        e = C.out_cubic(k)
+        xa, ya = okno.xy(lon_a, lat)
+        xb, yb = okno.xy(lon_b, lat)
+        xe, ye = xa + (xb - xa) * e, ya + (yb - ya) * e
+        a = int(235 * min(1.0, k * 2))
+        d.line([(xa * SS, ya * SS), (xe * SS, ye * SS)], fill=col + (a,), width=width * SS)
+        hx = -1 if xb < xa else 1
+        hw = width * 1.9
+        d.polygon([(xe * SS, ye * SS), ((xe - hx * hw * 1.6) * SS, (ye - hw) * SS), ((xe - hx * hw * 1.6) * SS, (ye + hw) * SS)], fill=col + (a,))
+    return C.done(lay) if drawn else None
+
+
 # ── лист стенограммы с тремя вещами (2×, кэш)
 SW, SH = 900, 980
 _sheet = None
@@ -164,8 +232,29 @@ def sheet_scene(t, k_in, marks_k, focus_n=None, zoom=1.0, labels=None):
 
 
 # ── полоса речи с подсветкой половин фразы (для «первая половина точной»)
-def quote_scene(t, clip, src, t0, t_olga, t_end, en, ru, hl_en=None, hl_ru=None, n=None, push=0.06):
-    img = K1.hero(clip, src, t0, t_end, t, push=push)
+def quote_scene(t, clip, src, t0, t_olga, t_end, en, ru, hl_en=None, hl_ru=None, n=None, push=0.06, cuts=None):
+    """cuts — список (t_a, t_b, что): что = ("hall"|"wide", src_start) — врезка зала/общего плана, или ("ua_arrows", t_start)"""
+    img = None
+    for (ta, tb, what) in (cuts or []):
+        if ta <= t < tb:
+            kind, arg = what
+            if kind == "hall":
+                v = K1.vid("csis_hall.mp4", arg).at(t - ta)
+                img = C.vignette(C.kb(v, (t - ta) / max(1.0, tb - ta), zoom=0.07, cx=0.5, cy=0.45), 0.3)
+            elif kind == "wide":
+                v = K1.vid("csis_wide_podium.mp4", arg, zoom=1.3, cy=0.0, cx=0.85).at(t - ta)
+                img = C.vignette(C.kb(v, (t - ta) / max(1.0, tb - ta), zoom=0.05, cx=0.6, cy=0.4), 0.3)
+            elif kind == "ua_arrows":
+                base_ = base("ua", K.UA, "Ukraine")
+                border = K.line_layer(country_ring("Ukraine"), 1.0, okno=K.UA, color=C.WHITE, width=3, glow=False, head=False)
+                cities = K.city_layer(["Киев", "Харьков", "Донецк", "Одесса"], 1.0, okno=K.UA, px=24)
+                rows = [(40.2, 50.4, 33.0), (40.2, 49.3, 35.6), (40.2, 48.2, 36.2), (40.2, 47.1, 34.0), (36.0, 45.9, 32.0)]
+                arr = arrows_layer(t, arg, K.UA, rows)
+                img = C.over(base_, border, cities, arr).convert("RGB")
+                img = C.fade(img, C.seg(t, ta, ta + 0.4))
+            break
+    if img is None:
+        img = K1.hero(clip, src, t0, t_end, t, push=push)
     k_en = C.seg(t, t0 + 0.15, t0 + 0.6)
     k_ru = C.seg(t, t_olga, t_olga + 0.45)
     layers = [K1.band(en, ru if t >= t_olga - 0.01 else None, k_en, k_ru, hl_en, hl_ru)]
@@ -280,7 +369,8 @@ def s_b(t):
     if t < T["orig1"]:
         img = sheet_scene(t, 1.0, {1: 1.0, 2: 1.0, 3: 1.0}, focus_n=1, zoom=1.0 + 0.6 * C.out_cubic(C.seg(t, T["b_vesh1"], T["orig1"])))
         return C.over(img, chip(1, C.seg(t, T["b_vesh1"], T["b_vesh1"] + 0.5))).convert("RGB")
-    return quote_scene(t, "csis_anticipate.mp4", 1.22, T["orig1"], T["olga1"], T["c_nezhdu"], EN1, RU1, hl_en=("anticipate",), hl_ru=("жду",), n=1)
+    return quote_scene(t, "csis_anticipate.mp4", 1.22, T["orig1"], T["olga1"], T["c_nezhdu"], EN1, RU1, hl_en=("anticipate",), hl_ru=("жду",), n=1,
+                       cuts=[(T["orig1"] + 6.0, T["orig1"] + 8.6, ("hall", 22.0)), (T["olga1"] + 2.4, T["olga1"] + 4.9, ("wide", 3.0))])
 
 
 def s_c(t):
@@ -294,7 +384,7 @@ def s_c(t):
         return C.over(img, chip(1, 1.0), C.caption("Вашингтон", "14 ноября 2014", "CSIS", C.seg(t, T["c_objasn"] + 0.2, T["c_objasn"] + 0.8))).convert("RGB")
     img = K1.crimea_base().copy()
     img = C.fade(img, C.seg(t, T["c_maski"], T["c_maski"] + 0.5))
-    tag = K.date_tag("МАРТ 2014", C.seg(t, T["c_maski"] + 0.2, T["c_maski"] + 0.8), sub="люди в масках и без знаков берут власть")
+    tag = K.date_tag("МАРТ 2014", C.seg(t, T["c_maski"] + 0.2, T["c_maski"] + 0.8), y=DT_Y_CHIP, sub="люди в масках и без знаков берут власть")
     num = None
     kn = C.seg(t, T["c_12"], T["c_12"] + 1.0)
     if kn > 0:
@@ -335,7 +425,8 @@ def s_f(t):
 
 
 def s_g(t):
-    return quote_scene(t, "csis_nato.mp4", 1.22, T["orig3"], T["olga3"], T["h_fevral"], EN3, RU3, hl_en=("nato",), hl_ru=("нато",), n=2)
+    return quote_scene(t, "csis_nato.mp4", 1.22, T["orig3"], T["olga3"], T["h_fevral"], EN3, RU3, hl_en=("nato",), hl_ru=("нато",), n=2,
+                       cuts=[(T["orig3"] + 5.5, T["orig3"] + 8.0, ("wide", 9.0)), (T["olga3"] + 3.0, T["olga3"] + 5.6, ("hall", 30.0))])
 
 
 def s_h(t):
@@ -348,13 +439,13 @@ def s_h(t):
         if kf > 0:
             fin = K.zone_layer(country_ring("Finland"), kf, okno=EU, color=C.WHITE, fill_a=70, outline=True, hatch=True)
         ring = ring_layer(t, C.seg(t, T["h_munich"], T["h_munich"] + 0.5), EU, 11.58, 48.14, T["h_munich"])
-        tag = K.date_tag("ФЕВРАЛЬ 2014", C.seg(t, T["h_fevral"], T["h_fevral"] + 0.6), sub="Мюнхен · конференция по безопасности")
+        tag = K.date_tag("ФЕВРАЛЬ 2014", C.seg(t, T["h_fevral"], T["h_fevral"] + 0.6), y=DT_Y_CHIP, sub="Мюнхен · конференция по безопасности")
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         f = C.font("head", 36 * SS)
         if kf > 0:
             px, py = EU.xy(26.0, 64.5)
-            C.tracked(d, px * SS, py * SS, "ФИНСКИЙ ВАРИАНТ", f, C.WHITE + (int(255 * C.smoother(kf)),), 0.1, "ms")
+            C.tracked(d, (px - 30) * SS, (py + 80) * SS, "ФИНСКИЙ ВАРИАНТ", f, C.WHITE + (int(255 * C.smoother(kf)),), 0.1, "rs")
         ke = C.seg(t, T["h_econ"], T["h_econ"] + 0.5)
         kb_ = C.seg(t, T["h_blok"], T["h_blok"] + 0.5)
         fl = C.font("head_l", 34 * SS)
@@ -384,7 +475,7 @@ def s_h(t):
     tag = None
     if kz > 0:
         pulse = 1 + 0.03 * math.sin((t - T["h_zapomni"]) * 4.0)
-        tag = K.date_tag("ФЕВРАЛЬ 2014", kz, px=int(64 * pulse), sub="запомните — мы к нему вернёмся")
+        tag = K.date_tag("ФЕВРАЛЬ 2014", kz, y=DT_Y_CHIP, px=int(64 * pulse), sub="запомните — мы к нему вернёмся")
     return C.over(img, tag, chip(2, 1.0)).convert("RGB")
 
 
@@ -425,7 +516,9 @@ def s_i(t):
     ke = C.seg(t, T["i_esli"], T["i_esli"] + 0.4)
     if ke > 0:
         C.tracked(d, (W - SAFE_X) * SS, (H - SAFE_Y - 190) * SS, "ЕСЛИ РОССИЯ ВЕРНЁТСЯ В ЕВРОПУ", C.font("head_l", 30 * SS), C.GREY + (int(255 * C.smoother(ke)),), 0.3, "rs")
-    out = C.over(img, donbas, crimea, border, cities, C.done(lay), chip(3, 1.0)).convert("RGB")
+    out = C.over(img, donbas, crimea, border, cities, C.done(lay)).convert("RGB")
+    out = C.kb(out, (t - T["i_granicy"]) / (T["j_pause"] - T["i_granicy"]), zoom=0.06, cx=0.55, cy=0.5)
+    out = C.over(out, chip(3, 1.0)).convert("RGB")
     out = C.fade(out, C.seg(t, T["i_granicy"], T["i_granicy"] + 0.5))
     return C.fade(out, 1 - 0.5 * C.seg(t, T["j_pause"], T["j_pause"] + 0.8))
 
@@ -466,7 +559,12 @@ def s_j(t):
     if kp > 0:
         C.tracked(d, W / 2 * SS, (H - SAFE_Y - 15) * SS, "ПОКА НЕЗАВИСИМОСТЬ НЕ ПОКАЖЕТСЯ СЛИШКОМ ДОРОГОЙ", C.font("head_l", 30 * SS), C.GREY + (int(255 * C.smoother(kp)),), 0.3, "ms")
     tag = K.date_tag("ОСЕНЬ 2014", C.seg(t, T["j_osen"], T["j_osen"] + 0.5), sub="почти никогда не цитируют")
-    return C.over(img, C.done(lay), tag).convert("RGB")
+    kc = C.seg(t, T["j_izmat"], T["j_izmat"] + 2.2)
+    cr = cracks_layer(kc, W / 2, H - SAFE_Y - 150, seed=11, n=11, length=1100)
+    out = C.over(img, C.done(lay), cr, tag).convert("RGB")
+    # короткий наезд-удар на слове (C9 push), дальше медленный дрейф
+    kp = C.out_cubic(C.seg(t, T["j_izmat"], T["j_izmat"] + 0.6))
+    return C.kb(out, 1.0, zoom=0.035 * kp + 0.02 * C.seg(t, T["j_mesto"], T["k_dalshe"]), cx=0.5, cy=0.55)
 
 
 def s_k(t):
@@ -504,7 +602,8 @@ def s_k(t):
 
 
 def s_l(t):
-    return quote_scene(t, "csis_attack.mp4", 1.22, T["orig4"], T["olga4"], T["m_pervaya"], EN4, RU4, hl_en=("perhaps",), hl_ru=("возможно",), n=None, push=0.05)
+    return quote_scene(t, "csis_attack.mp4", 1.22, T["orig4"], T["olga4"], T["m_pervaya"], EN4, RU4, hl_en=("perhaps",), hl_ru=("возможно",), n=None, push=0.05,
+                       cuts=[(T["orig4"] + 5.0, T["orig4"] + 7.4, ("hall", 38.0)), (T["olga4"] + 0.3, T["olga4"] + 4.6, ("ua_arrows", T["olga4"] + 0.5))])
 
 
 def s_m(t):
@@ -601,7 +700,11 @@ def frame(t):
         img = s_m(t)
     else:
         img = s_n(t)
+    img = flash(img, t, FLASHES)
     return C.grain(img.convert("RGB"), t, 0.02)
+
+
+FLASHES = [T["orig1"], T["c_maski"], T["f_ton"], T["h_fevral"], T["h_vozr"], T["i_granicy"], T["j_mesto"], T["k_barroso"], T["orig4"], T["olga4"] + 0.3, T["n_itak"]]
 
 
 SFX = [
@@ -620,6 +723,8 @@ SFX = [
     ("thud.mp3", T["k_stolk"], 0.35), ("click.mp3", T["k_barroso"], 0.25), ("swoosh.mp3", T["k_sem"], 0.3), ("tick.mp3", T["k_sem"] + 2.2, 0.3),
     ("tick.mp3", T["m_pervaya"], 0.3), ("tick.mp3", T["m_vtoruyu"], 0.3), ("thud.mp3", T["m_oruzhie"], 0.35), ("swoosh.mp3", T["m_goroda"], 0.3),
     ("tick.mp3", T["m_pobedit"], 0.25), ("tick.mp3", T["m_zapomni"], 0.35),
+    ("click.mp3", T["orig1"] + 6.0, 0.2), ("click.mp3", T["olga1"] + 2.4, 0.2), ("click.mp3", T["orig3"] + 5.5, 0.2), ("click.mp3", T["olga3"] + 3.0, 0.2),
+    ("click.mp3", T["orig4"] + 5.0, 0.2), ("swoosh.mp3", T["olga4"] + 0.5, 0.3), ("swoosh.mp3", T["olga4"] + 0.95, 0.25), ("scribble.mp3", T["j_izmat"] + 0.3, 0.3),
     ("thud.mp3", T["n_itak"], 0.3), ("tick.mp3", T["n_krym"], 0.3), ("tick.mp3", T["n_nato"], 0.3), ("tick.mp3", T["n_donbass"], 0.3), ("swoosh.mp3", T["n_odnoy"], 0.3),
 ]
 
