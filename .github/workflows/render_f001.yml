@@ -36,7 +36,18 @@ jobs:
           cd f001 && mkdir -p probe
           P=$(echo $PIECE | tr a-z A-Z)
           i=0; for s in $(echo "$PROBE" | tr ',' ' '); do i=$((i+1)); python3 render_${PIECE}.py --frame "$s" --png "probe/$(printf %02d $i)_${s}.png"; done
-          ffmpeg -y -loglevel error -pattern_type glob -i 'probe/*.png' -vf "scale=640:-2,tile=3x1000:nb_frames=0" -frames:v 1 -update 1 "probe/F001_${P}_probe.jpg"
+          python3 - "$P" <<'PY'
+          import sys, glob, math
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob("probe/*.png")); n = len(fs); cols = 3; rows = math.ceil(n / cols)
+          W, H = 640, 360
+          sheet = Image.new("RGB", (cols * W, rows * H), (0, 0, 0))
+          for i, f in enumerate(fs):
+              im = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS)
+              ImageDraw.Draw(im).text((8, 6), f.split("_", 1)[1][:-4] + " s", fill=(255, 255, 0))
+              sheet.paste(im, ((i % cols) * W, (i // cols) * H))
+          sheet.save("probe/F001_%s_probe.jpg" % sys.argv[1], quality=88)
+          PY
           gh release upload f001-clips "probe/F001_${P}_probe.jpg" -R ${{ github.repository }} --clobber
           echo "probe done"; exit 0
       - name: render
