@@ -316,7 +316,8 @@ def s_e(t):
     vk = K1.vid("kiss_close_a.mp4", 0.0, zoom=1.12, cx=0.5, cy=0.4).at(tl)
     img = Image.new("RGB", (W, H), C.BG)
     kn = C.seg(t, T["d_net"], T["d_net"] + 0.8)
-    left = C.film_look(half(vb, "l", 0.72), t, k=0.25, scratches=False)
+    # плёночный вид — на полном кадре (зерно движка считается на W×H), потом вырезаем половину
+    left = half(C.film_look(vb, t, k=0.25, scratches=False), "l", 0.72)
     right = half(vk, "r", 0.5)
     if kn > 0:
         left = Image.blend(left, left.convert("L").convert("RGB"), kn)
