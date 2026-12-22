@@ -1,0 +1,602 @@
+[
+ {
+  "w": "You",
+  "start": 0.0,
+  "end": 0.14
+ },
+ {
+  "w": "once",
+  "start": 0.14,
+  "end": 0.32
+ },
+ {
+  "w": "said",
+  "start": 0.32,
+  "end": 0.54
+ },
+ {
+  "w": "to",
+  "start": 0.54,
+  "end": 0.62
+ },
+ {
+  "w": "me",
+  "start": 0.62,
+  "end": 0.76
+ },
+ {
+  "w": "that",
+  "start": 0.76,
+  "end": 1.02
+ },
+ {
+  "w": "Vladimir",
+  "start": 1.02,
+  "end": 1.98
+ },
+ {
+  "w": "Putin",
+  "start": 1.98,
+  "end": 2.48
+ },
+ {
+  "w": "was",
+  "start": 2.48,
+  "end": 2.84
+ },
+ {
+  "w": "more",
+  "start": 2.84,
+  "end": 3.16
+ },
+ {
+  "w": "Dostoevsky",
+  "start": 3.16,
+  "end": 4.06
+ },
+ {
+  "w": "than",
+  "start": 4.06,
+  "end": 4.26
+ },
+ {
+  "w": "Hitler.",
+  "start": 4.26,
+  "end": 4.5
+ },
+ {
+  "w": "Do",
+  "start": 4.84,
+  "end": 4.92
+ },
+ {
+  "w": "you",
+  "start": 4.92,
+  "end": 5.02
+ },
+ {
+  "w": "still",
+  "start": 5.02,
+  "end": 5.28
+ },
+ {
+  "w": "think",
+  "start": 5.28,
+  "end": 5.94
+ },
+ {
+  "w": "of",
+  "start": 5.94,
+  "end": 6.08
+ },
+ {
+  "w": "him",
+  "start": 6.08,
+  "end": 6.18
+ },
+ {
+  "w": "in",
+  "start": 6.18,
+  "end": 6.26
+ },
+ {
+  "w": "that",
+  "start": 6.26,
+  "end": 6.38
+ },
+ {
+  "w": "way?",
+  "start": 6.38,
+  "end": 6.48
+ },
+ {
+  "w": "I",
+  "start": 6.72,
+  "end": 6.84
+ },
+ {
+  "w": "think",
+  "start": 6.84,
+  "end": 7.1
+ },
+ {
+  "w": "he's",
+  "start": 7.1,
+  "end": 7.38
+ },
+ {
+  "w": "a",
+  "start": 7.38,
+  "end": 7.48
+ },
+ {
+  "w": "Dostoevsky",
+  "start": 7.48,
+  "end": 8.34
+ },
+ {
+  "w": "type",
+  "start": 8.34,
+  "end": 8.94
+ },
+ {
+  "w": "figure,",
+  "start": 8.94,
+  "end": 9.5
+ },
+ {
+  "w": "beset",
+  "start": 10.06,
+  "end": 10.76
+ },
+ {
+  "w": "by",
+  "start": 10.76,
+  "end": 11.14
+ },
+ {
+  "w": "ambivalences",
+  "start": 11.14,
+  "end": 12.24
+ },
+ {
+  "w": "and",
+  "start": 12.24,
+  "end": 13.52
+ },
+ {
+  "w": "unfulfillable",
+  "start": 13.52,
+  "end": 14.74
+ },
+ {
+  "w": "aspirations,",
+  "start": 14.74,
+  "end": 16.36
+ },
+ {
+  "w": "but",
+  "start": 17.3,
+  "end": 17.5
+ },
+ {
+  "w": "not",
+  "start": 17.5,
+  "end": 17.92
+ },
+ {
+  "w": "devoted",
+  "start": 17.92,
+  "end": 19.94
+ },
+ {
+  "w": "to",
+  "start": 19.94,
+  "end": 20.26
+ },
+ {
+  "w": "power",
+  "start": 20.26,
+  "end": 20.82
+ },
+ {
+  "w": "in",
+  "start": 20.82,
+  "end": 21.26
+ },
+ {
+  "w": "the",
+  "start": 21.26,
+  "end": 21.44
+ },
+ {
+  "w": "abstract,",
+  "start": 21.44,
+  "end": 22.34
+ },
+ {
+  "w": "but",
+  "start": 23.58,
+  "end": 24.74
+ },
+ {
+  "w": "very",
+  "start": 24.74,
+  "end": 25.7
+ },
+ {
+  "w": "capable",
+  "start": 25.7,
+  "end": 26.64
+ },
+ {
+  "w": "of",
+  "start": 26.64,
+  "end": 27.0
+ },
+ {
+  "w": "using",
+  "start": 27.0,
+  "end": 27.86
+ },
+ {
+  "w": "power",
+  "start": 27.86,
+  "end": 29.68
+ },
+ {
+  "w": "that",
+  "start": 29.68,
+  "end": 30.08
+ },
+ {
+  "w": "it",
+  "start": 30.08,
+  "end": 30.26
+ },
+ {
+  "w": "turned",
+  "start": 30.26,
+  "end": 30.46
+ },
+ {
+  "w": "out.",
+  "start": 30.46,
+  "end": 30.74
+ },
+ {
+  "w": "He",
+  "start": 30.84,
+  "end": 30.98
+ },
+ {
+  "w": "used",
+  "start": 30.98,
+  "end": 31.32
+ },
+ {
+  "w": "it",
+  "start": 31.32,
+  "end": 31.86
+ },
+ {
+  "w": "excessively",
+  "start": 31.86,
+  "end": 33.72
+ },
+ {
+  "w": "in",
+  "start": 33.72,
+  "end": 34.02
+ },
+ {
+  "w": "relationship",
+  "start": 34.02,
+  "end": 34.74
+ },
+ {
+  "w": "to",
+  "start": 34.74,
+  "end": 37.4
+ },
+ {
+  "w": "Ukraine.",
+  "start": 37.4,
+  "end": 39.0
+ },
+ {
+  "w": "I",
+  "start": 39.84,
+  "end": 40.1
+ },
+ {
+  "w": "would",
+  "start": 40.1,
+  "end": 41.78
+ },
+ {
+  "w": "like",
+  "start": 41.78,
+  "end": 42.3
+ },
+ {
+  "w": "a",
+  "start": 42.3,
+  "end": 42.68
+ },
+ {
+  "w": "Russia",
+  "start": 42.68,
+  "end": 43.24
+ },
+ {
+  "w": "that",
+  "start": 43.24,
+  "end": 45.98
+ },
+ {
+  "w": "recognizes",
+  "start": 45.98,
+  "end": 46.96
+ },
+ {
+  "w": "that",
+  "start": 46.96,
+  "end": 48.56
+ },
+ {
+  "w": "it's",
+  "start": 48.56,
+  "end": 48.88
+ },
+ {
+  "w": "relations",
+  "start": 48.88,
+  "end": 49.46
+ },
+ {
+  "w": "to...",
+  "start": 49.46,
+  "end": 51.64
+ },
+ {
+  "w": "But",
+  "start": 51.64,
+  "end": 52.08
+ },
+ {
+  "w": "do",
+  "start": 52.08,
+  "end": 52.94
+ },
+ {
+  "w": "Europe",
+  "start": 52.94,
+  "end": 53.56
+ },
+ {
+  "w": "have",
+  "start": 53.56,
+  "end": 55.18
+ },
+ {
+  "w": "to",
+  "start": 55.18,
+  "end": 55.34
+ },
+ {
+  "w": "be",
+  "start": 55.34,
+  "end": 55.56
+ },
+ {
+  "w": "based",
+  "start": 55.56,
+  "end": 56.1
+ },
+ {
+  "w": "on",
+  "start": 56.1,
+  "end": 56.74
+ },
+ {
+  "w": "agreement",
+  "start": 56.74,
+  "end": 59.3
+ },
+ {
+  "w": "and",
+  "start": 59.3,
+  "end": 61.3
+ },
+ {
+  "w": "the",
+  "start": 61.3,
+  "end": 61.48
+ },
+ {
+  "w": "kind",
+  "start": 61.48,
+  "end": 61.72
+ },
+ {
+  "w": "of",
+  "start": 61.72,
+  "end": 61.88
+ },
+ {
+  "w": "consensus?",
+  "start": 61.88,
+  "end": 62.5
+ },
+ {
+  "w": "And",
+  "start": 64.78,
+  "end": 65.3
+ },
+ {
+  "w": "I",
+  "start": 65.3,
+  "end": 65.54
+ },
+ {
+  "w": "believe",
+  "start": 65.54,
+  "end": 65.84
+ },
+ {
+  "w": "that",
+  "start": 65.84,
+  "end": 66.26
+ },
+ {
+  "w": "this",
+  "start": 66.26,
+  "end": 66.56
+ },
+ {
+  "w": "war",
+  "start": 66.56,
+  "end": 66.94
+ },
+ {
+  "w": "will,",
+  "start": 66.94,
+  "end": 67.22
+ },
+ {
+  "w": "if",
+  "start": 68.58,
+  "end": 69.3
+ },
+ {
+  "w": "it",
+  "start": 69.3,
+  "end": 69.52
+ },
+ {
+  "w": "ended",
+  "start": 69.52,
+  "end": 70.02
+ },
+ {
+  "w": "properly,",
+  "start": 70.02,
+  "end": 70.6
+ },
+ {
+  "w": "may",
+  "start": 71.62,
+  "end": 72.04
+ },
+ {
+  "w": "make",
+  "start": 72.04,
+  "end": 72.42
+ },
+ {
+  "w": "it",
+  "start": 72.42,
+  "end": 72.52
+ },
+ {
+  "w": "achievable.",
+  "start": 72.52,
+  "end": 73.28
+ },
+ {
+  "w": "If",
+  "start": 73.66,
+  "end": 73.9
+ },
+ {
+  "w": "it's",
+  "start": 73.9,
+  "end": 74.14
+ },
+ {
+  "w": "ended",
+  "start": 74.14,
+  "end": 74.48
+ },
+ {
+  "w": "on",
+  "start": 74.48,
+  "end": 74.7
+ },
+ {
+  "w": "the",
+  "start": 74.7,
+  "end": 74.82
+ },
+ {
+  "w": "terms",
+  "start": 74.82,
+  "end": 75.12
+ },
+ {
+  "w": "you're",
+  "start": 75.12,
+  "end": 75.5
+ },
+ {
+  "w": "describing,",
+  "start": 75.5,
+  "end": 76.0
+ },
+ {
+  "w": "do",
+  "start": 76.96,
+  "end": 76.96
+ },
+ {
+  "w": "you",
+  "start": 76.96,
+  "end": 77.1
+ },
+ {
+  "w": "think",
+  "start": 77.1,
+  "end": 77.24
+ },
+ {
+  "w": "Vladimir",
+  "start": 77.24,
+  "end": 77.52
+ },
+ {
+  "w": "Putin",
+  "start": 77.52,
+  "end": 78.02
+ },
+ {
+  "w": "can",
+  "start": 78.02,
+  "end": 78.32
+ },
+ {
+  "w": "survive",
+  "start": 78.32,
+  "end": 78.72
+ },
+ {
+  "w": "in",
+  "start": 78.72,
+  "end": 79.02
+ },
+ {
+  "w": "power?",
+  "start": 79.02,
+  "end": 79.3
+ },
+ {
+  "w": "It's",
+  "start": 79.3,
+  "end": 81.46
+ },
+ {
+  "w": "improbable.",
+  "start": 81.46,
+  "end": 83.86
+ }
+]
