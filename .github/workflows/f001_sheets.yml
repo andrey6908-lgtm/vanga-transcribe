@@ -6,6 +6,10 @@ on:
         description: "секунд между кадрами листа"
         required: false
         default: "3"
+      pattern:
+        description: "какие файлы релиза f001-src (glob)"
+        required: false
+        default: "*.webm"
 permissions:
   contents: write
 jobs:
@@ -18,11 +22,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STEP: ${{ inputs.step }}
+          PAT: ${{ inputs.pattern }}
         run: |
           mkdir -p src out && cd src
-          gh release download f001-src -R ${{ github.repository }} -p "*.webm"
-          for f in *.webm; do
-            n="${f%.webm}"
+          gh release download f001-src -R ${{ github.repository }} -p "$PAT"
+          for f in *.webm *.mp4; do
+            [ -f "$f" ] || continue
+            n="${f%.*}"
             dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
             rows=$(( (dur / STEP) / 8 + 1 ))
             ffmpeg -y -loglevel error -an -i "$f" -vf "fps=1/${STEP},scale=320:-2,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6,tile=8x${rows}" -frames:v 1 -update 1 "../out/${n}_sheet.jpg"
