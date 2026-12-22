@@ -1,0 +1,26 @@
+name: voice_fix_f001
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy
+      - name: voice_fix
+        run: |
+          cd f001
+          python3 voice_fix.py
+          ls -la out_voice
+          for f in out_voice/*.mp3; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f001/out_voice
+          tar cf voice_fixed.tar voice_fixed.mp3 voice_K*.mp3 report.txt report.json
+          gh release upload f001-clips voice_fixed.tar report.txt -R ${{ github.repository }} --clobber

@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Починка обрывов голоса в F001 (замечание 22.12.2026: «концовки слов режутся, переводчица обрывается,
+ведущий начинается не с первой буквы»).
+
+Причина: реплики резались из сплошных записей planeta.mp3 / olga.mp3 по «центру тихого участка» с порогом 8 %
+от громкости речи — нож попадал в тихие согласные и в паузы между словами (терялись целые слова).
+
+Что делает скрипт (в облаке):
+  1. Для каждой границы между соседними репликами одного голоса ищет НАСТОЯЩУЮ паузу (тишина ≥ 200 мс при
+     пороге 2 % от громкости речи) ближе всего к старой границе; конец реплики = начало паузы + 250 мс,
+     начало следующей = конец паузы − 100 мс. Так ни один хвост и ни одна первая буква не режутся.
+  2. Каждую старую реплику находит в готовой дорожке voice.mp3 кросс-корреляцией (точное место, а не по
+     таблице), глушит её старое место и кладёт новую, выровненную по тому же месту в источнике —
+     каждое слово остаётся на своей секунде, тайминги К1–К9 (словари T в render_k*.py) не плывут.
+  3. Режет дорожку на К1…К9 по тем же границам (new_bounds.json), пишет отчёт по каждой реплике.
+Выход: out_voice/voice_fixed.mp3, out_voice/voice_K1..K9.mp3, out_voice/report.txt, report.json
+"""
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "voice", "src")
+OUT = os.path.join(HERE, "out_voice")
+os.makedirs(OUT, exist_ok=True)
+SR = 44100
+HOP = 0.005                     # шаг огибающей, с
+MIN_RUN = 0.20                  # настоящая пауза между фразами
+MIN_RUN_FALLBACK = 0.10
+SEARCH = 1.5                    # окно поиска паузы вокруг старой границы, ±с
+TAIL = 0.25                     # сколько тишины оставить после последнего слова
+HEAD = 0.10                     # сколько тишины оставить перед первым словом
+OLD_PAD_PRE, OLD_PAD_POST = 0.02, 0.06   # как резал старый cut(): [start-0.02, end+0.06]
+
+
+def ffmpeg():
+    return os.environ.get("FFMPEG", "ffmpeg")
+
+
+def load(path, ch):
+    raw = subprocess.run([ffmpeg(), "-nostdin", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", str(ch),
+                          "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    return a if ch == 1 else a.reshape(-1, 2)
+
+
+def save_mp3(path, a):
+    pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()
+    ch = 2 if a.ndim == 2 else 1
+    subprocess.run([ffmpeg(), "-y", "-nostdin", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", str(ch), "-i", "-",
+                    "-acodec", "libmp3lame", "-q:a", "2", path], input=pcm, check=True)
+
+
+def envelope(a):
+    n = int(SR * HOP)
+    m = len(a) // n
+    return np.sqrt((a[:m * n].reshape(m, n) ** 2).mean(1))
+
+
+def quiet_runs(env, thr, min_len):
+    """список (start_s, end_s) тихих участков длиной ≥ min_len"""
+    q = env < thr
+    runs = []
+    cur = None
+    for k, v in enumerate(q):
+        if v and cur is None:
+            cur = k
+        if (not v or k == len(q) - 1) and cur is not None:
+            end = k if not v else k + 1
+            if (end - cur) * HOP >= min_len:
+                runs.append((cur * HOP, end * HOP))
+            cur = None
+    return runs
+
+
+def nearest_run(runs, c, lo, hi):
+    best, bd = None, 1e9
+    for s, e in runs:
+        if e < lo or s > hi:
+            continue
+        d = 0.0 if s <= c <= e else min(abs(c - s), abs(c - e))
+        if d < bd:
+            best, bd = (s, e), d
+    return best, bd
+
+
+def decimate(a, f=5):
+    m = len(a) // f
+    return a[:m * f].reshape(m, f).mean(1)
+
+
+def find_lag(piece, track, t_guess, win=0.8):
+    """на сколько секунд реальное место куска в дорожке отличается от t_guess (кросс-корреляция, 8,8 кГц)"""
+    f = 5
+    sr = SR / f
+    p = decimate(piece, f)
+    i0 = int(max(0, (t_guess - win) * SR))
+    i1 = int(min(len(track), (t_guess + win) * SR + len(piece)))
+    w = decimate(track[i0:i1], f)
+    if len(w) <= len(p) or len(p) < sr * 0.3:
+        return 0.0, 0.0
+    n = 1 << int(np.ceil(np.log2(len(w) + len(p))))
+    P = np.fft.rfft(p, n)
+    Wf = np.fft.rfft(w, n)
+    cc = np.fft.irfft(Wf * np.conj(P), n)[: len(w) - len(p) + 1]
+    # нормировка по энергии окна
+    e_w = np.sqrt(np.convolve(w ** 2, np.ones(len(p)), "valid")) + 1e-6
+    cc = cc / (e_w * (np.sqrt((p ** 2).sum()) + 1e-6))
+    k = int(np.argmax(cc))
+    t_found = (i0 / SR) + k / sr
+    return t_found - t_guess, float(cc[k])
+
+
+def main():
+    segs = json.load(open(os.path.join(SRC, "f001_segments.json"), encoding="utf-8"))
+    snapped = json.load(open(os.path.join(SRC, "seg_times_snapped.json"), encoding="utf-8"))
+    timing = json.load(open(os.path.join(SRC, "timing.json"), encoding="utf-8"))
+    bounds = json.load(open(os.path.join(SRC, "new_bounds.json"), encoding="utf-8"))
+    track = load(os.path.join(SRC, "voice.mp3"), 2)
+    track_m = track.mean(1)
+    out = track.copy()
+    total_len = len(out)
+    report = []
+    flags = 0
+
+    for voice in ("planeta", "olga"):
+        src = load(os.path.join(SRC, voice + ".mp3"), 1)
+        env = envelope(src)
+        loud = np.percentile(env[env > 0.01], 50) if (env > 0.01).any() else 0.05
+        thr = max(0.0015, loud * 0.02)
+        runs = quiet_runs(env, thr, MIN_RUN)
+        runs_fb = quiet_runs(env, thr, MIN_RUN_FALLBACK)
+        total_s = len(src) / SR
+        idxs = [i for i, s in enumerate(segs) if s["type"] == voice]
+        slots = [t for t in timing if t["kind"] == voice]
+        assert len(idxs) == len(slots), (voice, len(idxs), len(slots))
+        old = [snapped[str(i)] for i in idxs]
+        new = [[0.0, 0.0] for _ in idxs]
+        # внешние границы
+        new[0][0] = max(0.0, old[0][0] - 0.15)
+        new[-1][1] = min(total_s, old[-1][1] + 0.5)
+        # границы между соседними репликами
+        for k in range(len(idxs) - 1):
+            c = old[k][1]
+            run, d = nearest_run(runs, c, c - SEARCH, c + SEARCH)
+            how = "pause>=200ms"
+            if run is None:
+                run, d = nearest_run(runs_fb, c, c - SEARCH, c + SEARCH)
+                how = "pause>=100ms"
+            if run is None:
+                run, d, how = (c, c), 0.0, "NO PAUSE FOUND — kept old cut"
+            rs, re_ = run
+            new[k][1] = min(rs + TAIL, re_) if re_ > rs else c
+            new[k + 1][0] = max(re_ - HEAD, rs) if re_ > rs else c
+            report.append(dict(voice=voice, boundary=k, old_cut=round(c, 3), pause=[round(rs, 3), round(re_, 3)],
+                               pause_len_ms=int((re_ - rs) * 1000), dist_ms=int(d * 1000), how=how))
+        # наложение в дорожку
+        for k, i in enumerate(idxs):
+            s_old, e_old = old[k]
+            a_old = max(0.0, s_old - OLD_PAD_PRE)
+            b_old = min(total_s, e_old + OLD_PAD_POST)
+            piece_old = src[int(a_old * SR): int(b_old * SR)]
+            slot = slots[k]
+            lag, score = find_lag(piece_old, track_m, slot["start"])
+            t_slot = slot["start"] + lag
+            t_slot_end = slot["end"] + lag
+            s_new, e_new = new[k]
+            # глушим старое место (5 мс скаты)
+            i0, i1 = int(max(0, t_slot) * SR), int(min(total_len / SR, t_slot_end) * SR)
+            if i1 > i0:
+                ramp = min(int(0.005 * SR), (i1 - i0) // 2)
+                g = np.zeros(i1 - i0, np.float32)
+                if ramp > 0:
+                    g[:ramp] = np.linspace(1, 0, ramp)
+                    g[-ramp:] = np.linspace(0, 1, ramp)
+                out[i0:i1] *= g[:, None]
+            # кладём новую реплику, выровненную по источнику
+            pn = src[int(s_new * SR): int(e_new * SR)].copy()
+            fr = min(int(0.010 * SR), len(pn) // 2)
+            if fr > 0:
+                pn[:fr] *= np.linspace(0, 1, fr).astype(np.float32)
+                pn[-fr:] *= np.linspace(1, 0, fr).astype(np.float32)
+            t0 = t_slot + (s_new - a_old)
+            j0 = int(round(t0 * SR))
+            j1 = j0 + len(pn)
+            c0, c1 = max(0, j0), min(total_len, j1)
+            if c1 > c0:
+                out[c0:c1] += pn[c0 - j0: c1 - j0][:, None]
+            head_ext = round((a_old - s_new) * 1000)
+            tail_ext = round((e_new - b_old) * 1000)
+            fl = []
+            if abs(lag) > 0.35:
+                fl.append("LAG>350ms")
+            if score < 0.3:
+                fl.append("WEAK MATCH")
+            if head_ext > 900 or tail_ext > 900:
+                fl.append("EXT>900ms")
+            if head_ext < -300 or tail_ext < -300:
+                fl.append("SHORTER>300ms")
+            flags += bool(fl)
+            report.append(dict(voice=voice, seg=i, slot_start=round(t_slot, 3), lag_ms=int(lag * 1000), match=round(score, 2),
+                               old=[round(s_old, 3), round(e_old, 3)], new=[round(s_new, 3), round(e_new, 3)],
+                               head_ext_ms=head_ext, tail_ext_ms=tail_ext, flags=fl,
+                               text=segs[i]["text"][:50] + " … " + segs[i]["text"][-40:]))
+
+    peak = float(np.abs(out).max())
+    if peak > 0.98:
+        out *= 0.98 / peak
+    save_mp3(os.path.join(OUT, "voice_fixed.mp3"), out)
+    names = ["K%d" % n for n in range(1, len(bounds) + 1)]
+    prev = 0.0
+    for name, b in zip(names, bounds):
+        save_mp3(os.path.join(OUT, "voice_%s.mp3" % name), out[int(prev * SR): int(b * SR)])
+        prev = b
+    json.dump(report, open(os.path.join(OUT, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(os.path.join(OUT, "report.txt"), "w", encoding="utf-8") as f:
+        f.write("voice_fix: реплик с флагами: %d; пик после сведения %.2f\n" % (flags, peak))
+        for r in report:
+            if "seg" in r:
+                f.write("%-7s seg %3d  slot %8.3f lag %+5d ms match %.2f  head %+5d ms  tail %+5d ms  %s | %s\n" % (
+                    r["voice"], r["seg"], r["slot_start"], r["lag_ms"], r["match"], r["head_ext_ms"], r["tail_ext_ms"],
+                    ",".join(r["flags"]) or "ok", r["text"]))
+            else:
+                f.write("%-7s boundary %3d  old %8.3f  pause [%8.3f %8.3f] %4d ms  dist %4d ms  %s\n" % (
+                    r["voice"], r["boundary"], r["old_cut"], r["pause"][0], r["pause"][1], r["pause_len_ms"], r["dist_ms"], r["how"]))
+    print(open(os.path.join(OUT, "report.txt"), encoding="utf-8").read()[:3000])
+
+
+if __name__ == "__main__":
+    main()
