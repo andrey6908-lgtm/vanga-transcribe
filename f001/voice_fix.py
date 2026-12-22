@@ -222,7 +222,14 @@ def main():
                 run, d = nearest_run(runs_fb, c, c - SEARCH_FB, c + SEARCH_FB)
                 how = "nearest pause>=70ms in ±%.1fs" % SEARCH_FB
             if run is None:
-                run, how = (c_old, c_old), "NO PAUSE FOUND — kept old cut"
+                # паузы нет (переводчица склеивает фразы встык): нож — в самую тихую точку у оценки по таймкодам
+                i0, i1 = int(max(0, (c - 0.35) / HOP)), int(min(len(env) - 1, (c + 0.35) / HOP))
+                if i1 > i0:
+                    sm_env = np.convolve(env[i0:i1 + 1], np.ones(5) / 5, "same")
+                    dip = (i0 + int(np.argmin(sm_env))) * HOP
+                    run, how = (dip, dip), "energy dip near srt-estimate (no pause)"
+                else:
+                    run, how = (c_old, c_old), "NO PAUSE FOUND — kept old cut"
             d = abs(((run[0] + run[1]) / 2) - c_old)
             rs, re_ = run
             new[k][1] = min(rs + TAIL, re_) if re_ > rs else c
@@ -283,8 +290,8 @@ def main():
                                text=segs[i]["text"][:50] + " … " + segs[i]["text"][-40:]))
 
     peak = float(np.abs(out).max())
-    if peak > 0.98:
-        out *= 0.98 / peak
+    if peak > 0.99:
+        out = np.clip(out, -0.99, 0.99)   # пики только на редких наложениях с голосом героя — срезаем, общий уровень не трогаем
     save_mp3(os.path.join(OUT, "voice_fixed.mp3"), out)
     names = ["K%d" % n for n in range(1, len(bounds) + 1)]
     prev = 0.0
