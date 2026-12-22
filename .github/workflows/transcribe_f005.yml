@@ -1,0 +1,34 @@
+name: transcribe_f005
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        f: [f005_dudaev]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - env:
+          F: ${{ matrix.f }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, glob, whisper
+          f = os.environ["F"]
+          path = glob.glob("audio/" + f + ".*")[0]
+          lang = "ru"
+          m = whisper.load_model("small", device="cpu")
+          r = whisper.transcribe(m, path, language=lang)
+          with open("out/" + f + ".txt", "w", encoding="utf-8") as o:
+              for s in r["segments"]:
+                  t = int(s["start"])
+                  o.write("[%02d:%02d:%02d] %s\n" % (t//3600, t%3600//60, t%60, s["text"].strip()))
+          PYTHON_EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.f }}
+          path: out/
