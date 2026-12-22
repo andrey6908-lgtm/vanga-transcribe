@@ -1,0 +1,50 @@
+name: transcribe_f005_cmp
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        f: [f005_6may_start, f005_6may_middle, f005_6may_end]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - env:
+          F: ${{ matrix.f }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, glob, whisper
+          f = os.environ["F"]
+          path = glob.glob("audio/" + f + ".*")[0]
+          m = whisper.load_model("small", device="cpu")
+          r = whisper.transcribe(m, path, language="ru")
+          with open("out/" + f + ".txt", "w", encoding="utf-8") as o:
+              for s in r["segments"]:
+                  t = int(s["start"])
+                  o.write("[%02d:%02d] %s\n" % (t//60, t%60, s["text"].strip()))
+          PYTHON_EOF
+      - name: print and commit result
+        env:
+          F: ${{ matrix.f }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "=== BEGIN $F ==="
+          cat "out/$F.txt"
+          echo "=== END ==="
+          mkdir -p results
+          install -m 0644 "out/$F.txt" "results/$F.txt"
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add "results/$F.txt"
+          git commit -m "transcribe: $F" || echo "nothing to commit"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((RANDOM % 20 + 5))
+          done
