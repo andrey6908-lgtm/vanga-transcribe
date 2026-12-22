@@ -189,9 +189,11 @@ def main():
     total_len = len(out)
     report = []
     flags = 0
+    srcs = {}
 
     for voice in ("planeta", "olga"):
         src = load(os.path.join(SRC, voice + ".mp3"), 1)
+        srcs[voice] = src
         env = envelope(src)
         loud = np.percentile(env[env > 0.01], 50) if (env > 0.01).any() else 0.05
         thr = max(0.0015, loud * 0.02)
@@ -296,6 +298,27 @@ def main():
                                head_ext_ms=head_ext, tail_ext_ms=tail_ext, flags=fl,
                                text=segs[i]["text"][:50] + " … " + segs[i]["text"][-40:]))
 
+    # самопроверка хвостов и голов: громкость последних/первых 150 мс реплики в источнике и в готовой дорожке должна совпадать
+    bad_tails = 0
+    for r in report:
+        if "seg" not in r:
+            continue
+        s_new, e_new = r["new"]
+        voice = r["voice"]
+        src = srcs[voice]
+        a_old = max(0.0, r["old"][0] - OLD_PAD_PRE)
+        t0 = r["slot_start"] + (s_new - a_old)
+        def rms(x):
+            return float(np.sqrt((x ** 2).mean())) if len(x) else 0.0
+        ts = rms(src[int((e_new - 0.17) * SR): int((e_new - 0.02) * SR)])
+        tt = rms(out[int((t0 + (e_new - s_new) - 0.17) * SR): int((t0 + (e_new - s_new) - 0.02) * SR)].mean(1))
+        hs = rms(src[int((s_new + 0.02) * SR): int((s_new + 0.17) * SR)])
+        ht = rms(out[int((t0 + 0.02) * SR): int((t0 + 0.17) * SR)].mean(1))
+        r["tail_ratio"] = round(tt / ts, 2) if ts > 1e-4 else None
+        r["head_ratio"] = round(ht / hs, 2) if hs > 1e-4 else None
+        if (r["tail_ratio"] is not None and r["tail_ratio"] < 0.7) or (r["head_ratio"] is not None and r["head_ratio"] < 0.7):
+            r["flags"].append("TAIL/HEAD LOST")
+            bad_tails += 1
     peak = float(np.abs(out).max())
     if peak > 0.99:
         out = np.clip(out, -0.99, 0.99)   # пики только на редких наложениях с голосом героя — срезаем, общий уровень не трогаем
@@ -307,12 +330,12 @@ def main():
         prev = b
     json.dump(report, open(os.path.join(OUT, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "report.txt"), "w", encoding="utf-8") as f:
-        f.write("voice_fix: реплик с флагами: %d; пик после сведения %.2f\n" % (flags, peak))
+        f.write("voice_fix: реплик с флагами: %d; хвостов/голов потеряно: %d; пик после сведения %.2f\n" % (flags, bad_tails, peak))
         for r in report:
             if "seg" in r:
-                f.write("%-7s seg %3d  slot %8.3f lag %+5d ms match %.2f  head %+5d ms  tail %+5d ms  %s | %s\n" % (
+                f.write("%-7s seg %3d  slot %8.3f lag %+5d ms match %.2f  head %+5d ms  tail %+5d ms  hr %s tr %s  %s | %s\n" % (
                     r["voice"], r["seg"], r["slot_start"], r["lag_ms"], r["match"], r["head_ext_ms"], r["tail_ext_ms"],
-                    ",".join(r["flags"]) or "ok", r["text"]))
+                    r.get("head_ratio"), r.get("tail_ratio"), ",".join(r["flags"]) or "ok", r["text"]))
             else:
                 f.write("%-7s boundary %3d  old %8.3f est %8.3f  pause [%8.3f %8.3f] %4d ms  dist %4d ms  %s  cands=%s  %s\n" % (
                     r["voice"], r["boundary"], r["old_cut"], r["est"], r["pause"][0], r["pause"][1], r["pause_len_ms"], r["dist_ms"], r["how"], r["cands"], r["text"]))
