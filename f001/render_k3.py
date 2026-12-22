@@ -55,6 +55,13 @@ T = dict(
     n_itak=221.55, n_krym=222.9, n_nato=224.6, n_donbass=226.47, n_odnoy=229.53, n_vybir=231.21,
 )
 
+# планы хроники Крыма: (с, по, файл в archiv/ — режется в облаке archiv_prep.sh, подпись место·дата·источник)
+CRIMEA_CUTS = [
+    (T["c_maski"], T["c_maski"] + 2.7, "crimea_a.mp4", ("Чонгар, въезд в Крым", "9 марта 2014", "блокпост · Wikimedia Commons, CC BY")),
+    (T["c_maski"] + 2.7, T["c_maski"] + 5.3, "crimea_b.mp4", ("Джанкой", "16 марта 2014", "день референдума · Wikimedia Commons, CC BY")),
+    (T["c_maski"] + 5.3, T["orig2"], "crimea_c.mp4", ("Севастополь", "28 февраля 2014", "блокпост на въезде · Wikimedia Commons, CC BY")),
+]
+
 EN1 = "I don't anticipate an outcome, looking at it even optimistically, in which Russia gets on its knees and returns Crimea to Ukraine."
 RU1 = "Я не жду исхода, даже если смотреть оптимистично, при котором Россия встанет на колени и вернёт Крым Украине."
 EN2 = "Not a single one fired a shot."
@@ -382,15 +389,32 @@ def s_c(t):
         img = C.kb(v, (t - T["c_objasn"]) / 3.0, zoom=0.05, cx=0.5, cy=0.4)
         img = C.vignette(img, 0.3)
         return C.over(img, chip(1, 1.0), C.caption("Вашингтон", "14 ноября 2014", "CSIS", C.seg(t, T["c_objasn"] + 0.2, T["c_objasn"] + 0.8))).convert("RGB")
-    img = K1.crimea_base().copy()
-    img = C.fade(img, C.seg(t, T["c_maski"], T["c_maski"] + 0.5))
-    tag = K.date_tag("МАРТ 2014", C.seg(t, T["c_maski"] + 0.2, T["c_maski"] + 0.8), y=DT_Y_CHIP, sub="люди в масках и без знаков берут власть")
-    num = None
+    # хроника Крыма (его замечание 22.12: «люди в масках берут власть — есть же куча кадров, показать»):
+    # три плана ≤2,7 с — захват узла связи 28.02, «вежливые люди» на участке в Джанкое 16.03, блокпост на Чонгаре 9.03;
+    # карта Крыма — окном в углу (O21), число 12 000 — поверх затемнённого кадра
     kn = C.seg(t, T["c_12"], T["c_12"] + 1.0)
+    img = None
+    for (ta, tb, name, cap) in CRIMEA_CUTS:
+        if ta <= t < tb:
+            v = K1.vid(name, 0.0)
+            if v.ok:
+                fr = v.at(t - ta)
+                fr = C.kb(fr, (t - ta) / max(1.0, tb - ta), zoom=0.07, cx=0.5, cy=0.45)
+                img = C.vignette(C.film_look(fr, t, k=0.35, scratches=False), 0.3)
+                img = C.fade(img, 1 - 0.45 * kn)
+                capl = C.caption(cap[0], cap[1], cap[2], C.seg(t, ta + 0.15, ta + 0.6))
+                img = C.over(img, capl).convert("RGB")
+            break
+    if img is None:
+        img = K1.crimea_base().copy()
+        img = C.fade(img, C.seg(t, T["c_maski"], T["c_maski"] + 0.5))
+    tag = K.date_tag("МАРТ 2014", C.seg(t, T["c_maski"] + 0.2, T["c_maski"] + 0.8), y=DT_Y_CHIP, sub="люди в масках и без знаков берут власть")
+    panel = K1.map_panel(t, C.seg(t, T["c_krym"], T["c_krym"] + 0.6), W - SAFE_X - K1.PW, H - SAFE_Y - K1.PH - 10, label="КРЫМ", t0=T["c_krym"])
+    num = None
     if kn > 0:
         num = C.big_number("12 000", label_top="украинских солдат в Крыму", label_bottom="ни единого выстрела" if t >= T["orig2"] - 0.2 else None,
-                           k=kn, cx=W * 0.68, cy=H * 0.45, px=190)
-    return C.over(img, tag, num, chip(1, 1.0)).convert("RGB")
+                           k=kn, cx=W * 0.36, cy=H * 0.47, px=190)
+    return C.over(img, tag, panel, num, chip(1, 1.0)).convert("RGB")
 
 
 def s_d(t):
@@ -704,7 +728,7 @@ def frame(t):
     return C.grain(img.convert("RGB"), t, 0.02)
 
 
-FLASHES = [T["orig1"], T["c_maski"], T["f_ton"], T["h_fevral"], T["h_vozr"], T["i_granicy"], T["j_mesto"], T["k_barroso"], T["orig4"], T["olga4"] + 0.3, T["n_itak"]]
+FLASHES = [T["orig1"], T["c_maski"], T["c_maski"] + 2.7, T["c_maski"] + 5.3, T["f_ton"], T["h_fevral"], T["h_vozr"], T["i_granicy"], T["j_mesto"], T["k_barroso"], T["orig4"], T["olga4"] + 0.3, T["n_itak"]]
 
 
 SFX = [
@@ -712,7 +736,7 @@ SFX = [
     ("tick.mp3", T["a_tri"], 0.3), ("tick.mp3", T["a_tri"] + 0.5, 0.3), ("tick.mp3", T["a_tri"] + 1.0, 0.3),
     ("whoosh.mp3", T["b_vesh1"], 0.3), ("click.mp3", T["orig1"], 0.25),
     ("thud.mp3", T["c_nezhdu"], 0.3), ("scribble.mp3", T["c_nado"] + 0.5, 0.3), ("thud.mp3", T["c_budet"], 0.3),
-    ("swoosh.mp3", T["c_maski"], 0.3), ("thud.mp3", T["c_12"], 0.35),
+    ("swoosh.mp3", T["c_maski"], 0.3), ("click.mp3", T["c_maski"] + 2.7, 0.22), ("click.mp3", T["c_maski"] + 5.3, 0.22), ("swoosh.mp3", T["c_krym"], 0.25), ("thud.mp3", T["c_12"], 0.35),
     ("thud.mp3", T["e_ocenka"], 0.3), ("thud.mp3", T["e_chertezh"], 0.3),
     ("whoosh.mp3", T["f_vesh2"], 0.3), ("click.mp3", T["f_ton"], 0.25),
     ("swoosh.mp3", T["h_fevral"], 0.3), ("tick.mp3", T["h_munich"], 0.3), ("tick.mp3", T["h_formula"], 0.3),
