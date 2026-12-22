@@ -1,5 +1,7 @@
 name: transcribe_f001
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -33,7 +35,16 @@ jobs:
                       words.append({"w": w["word"].strip(), "start": round(w["start"], 2), "end": round(w["end"], 2)})
               json.dump(words, o, ensure_ascii=False, indent=1)
           EOF
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.f }}
-          path: out/
+      - env:
+          F: ${{ matrix.f }}
+        run: |
+          mkdir -p results
+          cp out/${F}.txt out/${F}_words.json results/
+          git config user.email "andrey6908-lgtm@users.noreply.github.com"
+          git config user.name "andrey6908-lgtm"
+          git add results/
+          git commit -m "transcribe result: ${F}" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((i*5))
+          done
