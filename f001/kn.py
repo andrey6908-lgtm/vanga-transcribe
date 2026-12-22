@@ -541,7 +541,12 @@ def frame(t):
 
 
 def render_chunk(args):
-    i0, i1, out = args
+    i0, i1, out, n = args
+    if not SCENES:   # Python 3.14: дочерний процесс может стартовать без состояния модуля — собираем сцены заново
+        import kn_scenes
+        load_full()
+        load_piece(n)
+        kn_scenes.build(n)
     cmd = [C.ffmpeg(), "-nostdin", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", out]
@@ -571,7 +576,12 @@ def run(n):
     os.makedirs(a.out, exist_ok=True)
     nfr = int(round(DUR * FPS))
     step = int(math.ceil(nfr / a.workers))
-    jobs = [(i, min(nfr, i + step), os.path.join(a.out, "chunk_%02d.mp4" % (i // step))) for i in range(0, nfr, step)]
+    jobs = [(i, min(nfr, i + step), os.path.join(a.out, "chunk_%02d.mp4" % (i // step)), n) for i in range(0, nfr, step)]
+    import multiprocessing
+    try:
+        multiprocessing.set_start_method("fork")
+    except RuntimeError:
+        pass
     from multiprocessing import Pool
     with Pool(a.workers) as pool:
         outs = pool.map(render_chunk, jobs)
