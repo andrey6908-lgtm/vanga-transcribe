@@ -5,11 +5,11 @@ permissions:
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        f: [f005_dudaev]
+        f: [f005_dudaev_c1, f005_dudaev_c2, f005_dudaev_c3, f005_dudaev_c4, f005_dudaev_c5, f005_dudaev_c6]
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -45,5 +45,7 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git add "results/$F.txt"
           git commit -m "transcribe: $F" || echo "nothing to commit"
-          git pull --rebase origin master
-          git push origin HEAD:master
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((RANDOM % 20 + 5))
+          done
