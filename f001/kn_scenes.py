@@ -93,7 +93,7 @@ def build_k4():
             hl, t_hl = 1, t_zapiska
         elif t >= t_lakmus:
             hl, t_hl = 0, t_lakmus
-        img = doc_scene(t, "wp92", t_wp - 0.3, hl=hl, t_hl=t_hl, cap=("Вашингтон", "1 марта 1992", "The Washington Post"), t_cap=t_wp, scale=0.82, cy=H / 2 + 40)
+        img = doc_scene(t, "wp92", t_wp - 0.3, hl=hl, t_hl=t_hl, cap=("Вашингтон", "1 марта 1992", "The Washington Post"), t_cap=t_wp, scale=0.95, cy=H / 2 + 40)
         if t < t_wp - 0.3:
             img = bg()
         lay = C.layer()
@@ -144,7 +144,7 @@ def build_k4():
         out = C.over(img, line, cities, tag).convert("RGB")
         out = C.fade(out, k_in)
         if t >= t_news - 0.2:
-            out2 = doc_scene(t, "nw92", t_news - 0.2, cap=("Newsweek", "10 февраля 1992", "перепечатка — The Ukrainian Weekly"), t_cap=t_news, scale=0.84)
+            out2 = doc_scene(t, "nw92", t_news - 0.2, cap=("Newsweek", "10 февраля 1992", "перепечатка — The Ukrainian Weekly"), t_cap=t_news, scale=0.95)
             return out2
         return out
     S(o5["start"], s_kiss)
@@ -260,7 +260,7 @@ def build_k5():
     def s_search(t):
         # поиск по документу (P29): три источника — три «нет», потом страница Проверено.Медиа
         if t >= t_prov:
-            return doc_scene(t, "prov", t_prov - 0.2, hl=0, t_hl=t_prov + 0.3, cap=("Проверено.Медиа", "17 января 2022", "разбор цитаты"), t_cap=t_prov, scale=0.86)
+            return doc_scene(t, "prov", t_prov - 0.2, hl=0, t_hl=t_prov + 0.3, cap=("Проверено.Медиа", "17 января 2022", "разбор цитаты"), t_cap=t_prov, scale=0.95)
         img = bg()
         lay = C.layer()
         d = ImageDraw.Draw(lay)
@@ -388,7 +388,7 @@ def build_k5():
         st = strike_layer(W / 2 - 600, W / 2 + 10, H / 2 + 50, ks)
         ke = C.seg(t, t_uberi + 0.7, t_uberi + 1.1)
         label(d, W / 2 + 320, H / 2 + 180, "= УЛИКА", 64, C.WHITE, C.smoother(ke), "ms", "head", 0.06)
-        stp = stamp("УЛИКА", ke, W / 2 + 560, H / 2 + 150, ang=-8, px=56)
+        stp = stamp("УЛИКА", ke, W / 2 + 720, H / 2 + 100, ang=-8, px=56)
         kv = C.seg(t, t_vstret, t_vstret + 0.5)
         label(d, W / 2, H - SAFE_Y - 40, "ОН НАМ ЕЩЁ ВСТРЕТИТСЯ", 30, C.GREY, C.smoother(kv), "ms", "head_l", 0.3)
         return C.over(img, C.done(lay), st, stp).convert("RGB")
@@ -458,7 +458,7 @@ def build_k6():
                          labels=[("АВТОНОМИЯ", 34.0, 45.3, C.seg(t, t_avt + 0.4, t_avt + 0.9), 34), ("ДОНБАСС", 38.5, 48.7, C.seg(t, t_donb + 0.3, t_donb + 0.8), 34)])
             tag = K.date_tag("2014", C.seg(t, t_avt, t_avt + 0.5), sub="Крым — украинский, с широкой автономией")
             return C.over(img, tag).convert("RGB")
-        return doc_scene(t, "atl16", t_atl - 0.2, cap=("The Atlantic", "10 ноября 2016", "интервью"), t_cap=t_atl, scale=0.86,
+        return doc_scene(t, "atl16", t_atl - 0.2, cap=("The Atlantic", "10 ноября 2016", "интервью"), t_cap=t_atl, scale=0.95,
                          extra=[K.date_tag("НОЯБРЬ 2016", C.seg(t, t_atl, t_atl + 0.5), sub="журнал «Атлантик»")])
     S(t_olga1, s_geroy)
     S(t_postr, lambda t: text_quote_scene(t, "atl16", t_olga1 - 0.5, 1, t_olga1,
@@ -502,7 +502,7 @@ def build_k6():
                          lines=[(K.LINE_NOW, C.seg(t, t_iyun + 0.4, t_iyun + 1.4), C.RED, 5)], cities=[(["Киев", "Харьков", "Херсон", "Мариуполь"], C.seg(t, t_iyun + 0.3, t_iyun + 0.9))])
             tag = K.date_tag("ИЮНЬ 2022", C.seg(t, t_iyun, t_iyun + 0.5), sub="четвёртый месяц большой войны")
             return C.over(img, tag).convert("RGB")
-        return doc_scene(t, "spect22", t_spect - 0.2, cap=("The Spectator", "30 июня 2022", "Генри Киссинджер"), t_cap=t_spect, scale=0.86,
+        return doc_scene(t, "spect22", t_spect - 0.2, cap=("The Spectator", "30 июня 2022", "Генри Киссинджер"), t_cap=t_spect, scale=0.95,
                          extra=[K.date_tag("ИЮНЬ 2022", 1.0, sub="«Спектейтор»")])
     S(t_olga2, s_iyun)
     S(t_first, lambda t: text_quote_scene(t, "spect22", t_olga2 - 0.5, 0, t_olga2, "У этой войны три возможных исхода.", cap=("The Spectator", "30 июня 2022", "")))
@@ -740,7 +740,7 @@ def build_k7():
     def s_zveno1(t):
         if t < t_zyat:
             return chain_bg(t)
-        return doc_scene(t, "time17", t_zyat - 0.2, cap=("Time", "апрель 2017", "слова Киссинджера"), t_cap=t_zyat, scale=0.84)
+        return doc_scene(t, "time17", t_zyat - 0.2, cap=("Time", "апрель 2017", "слова Киссинджера"), t_cap=t_zyat, scale=0.95)
     S(t_olga2, s_zveno1)
     S(t_zveno2, lambda t: text_quote_scene(t, "time17", t_olga2 - 0.5, 1, t_olga2, "С тех пор мы время от времени обменивались мнениями.", cap=("Time", "апрель 2017", "")))
 
@@ -750,7 +750,7 @@ def build_k7():
         if t < t_soobsh:
             return vid_scene(t, "trump_kiss.mp4", t_izbran, t_soobsh - t_izbran, src=0.0, zoom=0.06, film=0.15,
                              cap=("Вашингтон", "10 октября 2017", "Белый дом · Трамп и Киссинджер"), t_cap=t_izbran + 0.2)
-        return doc_scene(t, "pres16", t_soobsh - 0.2, hl=1, t_hl=t_soobsh + 1.2, cap=("Нью-Йорк", "17 ноября 2016", "сообщение переходной команды"), t_cap=t_soobsh, scale=0.84)
+        return doc_scene(t, "pres16", t_soobsh - 0.2, hl=1, t_hl=t_soobsh + 1.2, cap=("Нью-Йорк", "17 ноября 2016", "сообщение переходной команды"), t_cap=t_soobsh, scale=0.95)
     S(t_zveno3, s_zveno2)
 
     def s_zveno3(t):
@@ -758,7 +758,7 @@ def build_k7():
             return vid_scene(t, "kushner_senate.mp4", t_zveno3, t_pishet - t_zveno3, src=0.0, zoom=0.06, film=0.15,
                              cap=("Вашингтон", "24 июля 2017", "Джаред Кушнер после показаний в Сенате"), t_cap=t_zveno3 + 0.2,
                              plate=("Джаред Кушнер", "зять и советник Дональда Трампа"), t_plate=t_zveno3 + 0.6)
-        return doc_scene(t, "sen17", t_pishet - 0.2, cap=("Сенат США", "24 июля 2017", "письменное заявление"), t_cap=t_pishet, scale=0.86)
+        return doc_scene(t, "sen17", t_pishet - 0.2, cap=("Сенат США", "24 июля 2017", "письменное заявление"), t_cap=t_pishet, scale=0.95)
     S(t_olga3, s_zveno3)
     S(t_zveno4, lambda t: text_quote_scene(t, "sen17", t_olga3 - 0.5, 0, t_olga3, "Я обращался к людям с большим опытом, таким как доктор Генри Киссинджер, за советом по политике для кандидата.",
                                           cap=("Сенат США", "24 июля 2017", "заявление Кушнера")))
@@ -794,7 +794,7 @@ def build_k7():
 
     def s_bild(t):
         img = doc_scene(t, "bild16", t_bild, hl=0 if t < t_zhurn else 1, t_hl=t_strateg if t < t_zhurn else t_zhurn,
-                        cap=("Берлин", "декабрь 2016", "BILD · по пересказам"), t_cap=t_bild + 0.3, scale=0.84, cy=H / 2 - 30)
+                        cap=("Берлин", "декабрь 2016", "BILD · по пересказам"), t_cap=t_bild + 0.3, scale=0.95, cy=H / 2 - 30)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         ko = C.seg(t, t_orig_net, t_orig_net + 0.5)
@@ -926,7 +926,7 @@ def build_k8():
             pl = K1.plate("Бумага первая", "не подписан · опубликован The New York Times в 2024-м", C.seg(t, t_b1 + 0.6, t_b1 + 1.1))
             return C.fade(C.over(img, ring, C.done(lay), tag, pl).convert("RGB"), k)
         if t < t_defacto:
-            img = doc_scene(t, "ist22", t_st8 - 0.2, hl=0, t_hl=t_st8 + 0.3, cap=("Стамбул", "апрель 2022", "проект · The New York Times, 2024"), t_cap=t_st8, scale=0.8, cy=H / 2 - 40)
+            img = doc_scene(t, "ist22", t_st8 - 0.2, hl=0, t_hl=t_st8 + 0.3, cap=("Стамбул", "апрель 2022", "проект · The New York Times, 2024"), t_cap=t_st8, scale=0.95, cy=H / 2 - 40)
             items = [("КРЫМ — ЗА СКОБКИ", SAFE_X, H - SAFE_Y - 100, t_skobki, 36, C.WHITE),
                      ("НЕ ПРИЗНАЮТ", W / 2 - 420, H - SAFE_Y - 40, t_nepr, 34, C.GREY, "ms", "head"),
                      ("НЕ ВОЗВРАЩАЮТ", W / 2, H - SAFE_Y - 40, t_nevoz, 34, C.GREY, "ms", "head"),
@@ -945,7 +945,7 @@ def build_k8():
             ko = C.seg(t, t_obst, t_obst + 0.5)
             label(d, W / 2, H - SAFE_Y - 40, "У БЖЕЗИНСКОГО: «ПОКА НЕ ИЗМЕНЯТСЯ ОБСТОЯТЕЛЬСТВА»", 28, C.GREY, C.smoother(ko), "ms", "head_l", 0.3)
             return C.over(img, C.done(lay), num).convert("RGB")
-        img = doc_scene(t, "ist22", t_soyuz - 10, hl=2, t_hl=t_soyuz, scale=0.8, cy=H / 2 - 40)
+        img = doc_scene(t, "ist22", t_soyuz - 10, hl=2, t_hl=t_soyuz, scale=0.95, cy=H / 2 - 40)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kt = C.seg(t, t_tozhe, t_tozhe + 0.5)
@@ -955,7 +955,7 @@ def build_k8():
 
     def s_b2(t):
         if t < t_deyure:
-            img = doc_scene(t, "par25", t_b2, cap=("Париж", "апрель 2025", "предложение США · по публикациям"), t_cap=t_b2 + 0.3, scale=0.82, cy=H / 2 - 40,
+            img = doc_scene(t, "par25", t_b2, cap=("Париж", "апрель 2025", "предложение США · по публикациям"), t_cap=t_b2 + 0.3, scale=0.95, cy=H / 2 - 40,
                             extra=[K1.plate("Бумага вторая", "предложение посланника Уиткоффа", C.seg(t, t_vitk, t_vitk + 0.5))])
             return img
         img = bg()
@@ -1035,7 +1035,7 @@ def build_k8():
 
     def s_reut(t):
         if t < t_miami:
-            return doc_scene(t, "reut25", t_reut, hl=0, t_hl=t_oktyabr, cap=("Reuters", "26 ноября 2025", "три источника"), t_cap=t_reut + 0.3, scale=0.84, cy=H / 2 - 30,
+            return doc_scene(t, "reut25", t_reut, hl=0, t_hl=t_oktyabr, cap=("Reuters", "26 ноября 2025", "три источника"), t_cap=t_reut + 0.3, scale=0.95, cy=H / 2 - 30,
                              extra=[K.date_tag("НОЯБРЬ 2025", C.seg(t, t_reut, t_reut + 0.5), sub="находка, которая бьёт по идее «плана Киссинджера»")])
         if t < t_wsj:
             return vid_scene(t, "kremlin_2025_b.mp4", t_miami, t_wsj - t_miami, src=0.0, zoom=0.06, film=0.1,
@@ -1068,7 +1068,7 @@ def build_k8():
 
     def s_b4(t):
         if t < t_krymnet:
-            return doc_scene(t, "p20", t_b4, hl=0, t_hl=t_p14, cap=("Киев", "декабрь 2025", "план из 20 пунктов · представил Зеленский"), t_cap=t_b4 + 0.3, scale=0.84, cy=H / 2 - 30,
+            return doc_scene(t, "p20", t_b4, hl=0, t_hl=t_p14, cap=("Киев", "декабрь 2025", "план из 20 пунктов · представил Зеленский"), t_cap=t_b4 + 0.3, scale=0.95, cy=H / 2 - 30,
                              extra=[K1.plate("Бумага четвёртая", "20 пунктов · декабрь 2025", C.seg(t, t_b4 + 0.5, t_b4 + 1.0))])
         img = bg()
         lay = C.layer()
@@ -1215,7 +1215,7 @@ def build_k9():
         return vid_scene(t, "kiss_2023.mp4", t_may, t_olga1 - t_may, src=0.0, zoom=0.06, film=0.1, cx=0.5, cy=0.4,
                          cap=("Нью-Йорк", "июнь 2023", "Bloomberg · запись"), t_cap=t_may + 0.3,
                          plate=("Генри Киссинджер", "через несколько дней — 100 лет"), t_plate=t_100,
-                         dark=0.0) if t < t_econ else doc_scene(t, "econ23", t_econ - 0.2, cap=("The Economist", "май 2023", "интервью"), t_cap=t_econ, scale=0.86,
+                         dark=0.0) if t < t_econ else doc_scene(t, "econ23", t_econ - 0.2, cap=("The Economist", "май 2023", "интервью"), t_cap=t_econ, scale=0.95,
                                                                  extra=[K.date_tag("МАЙ 2023", 1.0, sub="«Экономист» спрашивает его о войне")])
     S(t_olga1, s_may)
 

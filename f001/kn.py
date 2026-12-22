@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "engine"))
 sys.path.insert(0, HERE)
+os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))   # ДО импорта движка — иначе архив ищется в engine/archiv
 import core as C
 from core import W, H, FPS, SS
 import karta as K
@@ -147,7 +148,7 @@ def stamp(text, k, cx, cy, ang=-12, col=None, px=64):
 _docs = {}
 
 
-def doc(key, title, sub, paras, hl=None, w=1000, h=640, seed=3, serif_px=26, quote_idx=None):
+def doc(key, title, sub, paras, hl=None, w=1100, h=700, seed=3, serif_px=31, quote_idx=None):
     """hl — индекс абзаца, который подсвечивается маркером (жёлтая полоса под строками); quote_idx — абзац курсивом"""
     if key in _docs:
         return _docs[key]
@@ -155,8 +156,8 @@ def doc(key, title, sub, paras, hl=None, w=1000, h=640, seed=3, serif_px=26, quo
     im = C.paper(w * s, h * s, seed=seed, tone=C.PAPER)
     d = ImageDraw.Draw(im)
     x0 = 56 * s
-    C.tracked(d, x0, 62 * s, title.upper(), C.font("head_l", 20 * s), C.INK + (255,), 0.18)
-    C.tracked(d, x0, 90 * s, sub.upper(), C.font("head", 13 * s), (110, 104, 96, 255), 0.22)
+    C.tracked(d, x0, 62 * s, title.upper(), C.font("head_l", 24 * s), C.INK + (255,), 0.16)
+    C.tracked(d, x0, 92 * s, sub.upper(), C.font("head", 15 * s), (110, 104, 96, 255), 0.2)
     d.line([x0, 110 * s, (w - 56) * s, 110 * s], fill=(150, 142, 128), width=s)
     y = 160 * s
     boxes = []
@@ -209,7 +210,7 @@ def place_doc(frame, dockey, cx, cy, scale, k_in=1.0, hl=None, hl_k=0.0, tilt=0.
     return frame
 
 
-def doc_scene(t, dockey, t0, hl=None, t_hl=None, cap=None, t_cap=None, scale=0.9, cy=None, zoom_to=None, extra=None):
+def doc_scene(t, dockey, t0, hl=None, t_hl=None, cap=None, t_cap=None, scale=0.98, cy=None, zoom_to=None, extra=None):
     """лист на графите: въезжает, абзац hl подсвечивается с t_hl, подпись cap=(место,дата,источник)"""
     img = bg().convert("RGBA")
     k_in = C.seg(t, t0, t0 + 0.6)
@@ -285,10 +286,10 @@ def text_quote_scene(t, dockey, t_doc, hl, t_olga, ru, cap=None):
     img = bg().convert("RGBA")
     k_in = C.seg(t, t_doc, t_doc + 0.6)
     hk = C.seg(t, t_olga - 0.3, t_olga + 0.5)
-    img = place_doc(img, dockey, W / 2, H / 2 - 60, 0.92, k_in, hl, hk)
+    img = place_doc(img, dockey, W / 2, H / 2 - 90, 0.9, k_in, hl, hk)
     layers = [K1.band(None, ru if t >= t_olga - 0.01 else None, 0.0, C.seg(t, t_olga, t_olga + 0.45))]
     if cap:
-        layers.append(C.caption(cap[0], cap[1], cap[2], C.seg(t, t_doc + 0.2, t_doc + 0.7)))
+        layers.append(C.caption(cap[0], cap[1], cap[2], C.seg(t, t_doc + 0.2, t_doc + 0.7), y=SAFE_Y + 60))
     return C.over(img, *layers).convert("RGB")
 
 
