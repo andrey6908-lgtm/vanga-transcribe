@@ -1,0 +1,39 @@
+name: transcribe_f001
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        f: [csis_brzezinski]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - env:
+          F: ${{ matrix.f }}
+        run: |
+          mkdir -p out
+          python - <<'EOF'
+          import os, glob, json, whisper
+          f = os.environ["F"]
+          path = glob.glob("audio/" + f + ".*")[0]
+          m = whisper.load_model("small", device="cpu")
+          r = whisper.transcribe(m, path, language="en", word_timestamps=True, verbose=False)
+          with open("out/" + f + ".txt", "w", encoding="utf-8") as o:
+              for s in r["segments"]:
+                  t = int(s["start"])
+                  o.write("[%02d:%02d:%02d] %s\n" % (t//3600, t%3600//60, t%60, s["text"].strip()))
+          with open("out/" + f + "_words.json", "w", encoding="utf-8") as o:
+              words = []
+              for s in r["segments"]:
+                  for w in s.get("words", []):
+                      words.append({"w": w["word"].strip(), "start": round(w["start"], 2), "end": round(w["end"], 2)})
+              json.dump(words, o, ensure_ascii=False, indent=1)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.f }}
+          path: out/
