@@ -144,6 +144,20 @@ def place_sheet(frame, key, cx, cy, scale, a=1.0, hl=0.0, fill_k=1.0, zoom_focus
     return pos
 
 
+def window(frame, cx, cy, z, size=(W, H)):
+    """окно в полном кадре: центр (cx,cy в долях), приближение z, результат size (своё кадрирование, без клампа движка)"""
+    ow, oh = size
+    bw = W / z
+    bh = bw * oh / ow
+    x0 = min(max(0, cx * W - bw / 2), W - bw)
+    y0 = min(max(0, cy * H - bh / 2), H - bh)
+    return frame.crop((int(x0), int(y0), int(x0 + bw), int(y0 + bh))).resize((ow, oh), Image.LANCZOS)
+
+
+# Бжезинский в записи Atlantic Council сидит у правого края кадра (центр ≈0,88 по ширине)
+BRZ_CX, BRZ_CY = 0.88, 0.40
+
+
 def bg(t):
     img = Image.new("RGB", (W, H), C.BG)
     return C.vignette(img, 0.4).convert("RGBA")
@@ -241,7 +255,7 @@ def s_c(t):
         return C.fade(img, 1 - 0.5 * C.seg(t, T["b_net"] - 0.4, T["b_net"]))
     # Бжезинский, Atlantic Council 2014 — 11 лет спустя его уже нет
     tl = t - T["b_net"]
-    v = K1.vid("brz_ac.mp4", 0.0, zoom=1.9, cx=0.74, cy=0.3).at(tl)
+    v = window(K1.vid("brz_ac.mp4", 0.0).at(tl), BRZ_CX, BRZ_CY, 1.8)
     img = C.film_look(v, t, k=0.25, scratches=False)
     img = C.vignette(img, 0.35)
     k = C.seg(t, T["b_net"], T["b_net"] + 0.5)
@@ -271,7 +285,7 @@ def s_d(t):
         kq = C.seg(t, T["c_quote"], T["c_quote"] + 0.5)
         kp = C.seg(t, T["c_plan"], T["c_plan"] + 0.5)
         ksub = C.seg(t, T["c_pod"] + 0.3, T["c_pod"] + 0.9) * (1 - 0.6 * kq)
-        C.tracked(d, W / 2 * SS, (H / 2 - 150) * SS, "ПОД ТАКИМИ ФИЛЬМАМИ ЗРИТЕЛИ ПИШУТ ОДНО И ТО ЖЕ", C.font("head_l", 30 * SS), C.GREY + (int(255 * C.smoother(ksub)),), 0.28, "ms")
+        C.tracked(d, W / 2 * SS, (H / 2 - 150) * SS, "ПОД ТАКИМИ ФИЛЬМАМИ ЗРИТЕЛИ ПИШУТ ОДНО И ТО ЖЕ", C.font("head_l", 40 * SS), C.WHITE + (int(255 * C.smoother(ksub)),), 0.28, "ms")
         f = C.font("head", 120 * SS)
         if kq > 0:
             dx = (1 - C.out_cubic(kq)) * 40
@@ -312,13 +326,13 @@ def half(frame, side, cx_src=0.5):
 
 def s_e(t):
     tl = t - T["d_dvoe"]
-    vb = K1.vid("brz_ac.mp4", 6.0, zoom=1.9, cx=0.74, cy=0.3).at(tl)
-    vk = K1.vid("kiss_close_a.mp4", 0.0, zoom=1.12, cx=0.5, cy=0.4).at(tl)
+    vb = K1.vid("brz_ac.mp4", 6.0).at(tl)
+    vk = K1.vid("kiss_close_a.mp4", 0.0).at(tl)
     img = Image.new("RGB", (W, H), C.BG)
     kn = C.seg(t, T["d_net"], T["d_net"] + 0.8)
     # плёночный вид — на полном кадре (зерно движка считается на W×H), потом вырезаем половину
-    left = half(C.film_look(vb, t, k=0.25, scratches=False), "l", 0.72)
-    right = half(vk, "r", 0.5)
+    left = window(C.film_look(vb, t, k=0.25, scratches=False), BRZ_CX, BRZ_CY, 2.0, size=(960, H))
+    right = window(vk, 0.5, 0.42, 1.15, size=(960, H))
     if kn > 0:
         left = Image.blend(left, left.convert("L").convert("RGB"), kn)
         right = Image.blend(right, right.convert("L").convert("RGB"), kn)
