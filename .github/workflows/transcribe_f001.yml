@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        f: [csis_brzezinski, wef_2023_davos, bloomberg_kissinger, atlanticcouncil_brzezinski]
+        f: [obama_nato_excerpt]
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
