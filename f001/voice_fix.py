@@ -190,6 +190,7 @@ def main():
     report = []
     flags = 0
     srcs = {}
+    plans_all = []
 
     for voice in ("planeta", "olga"):
         src = load(os.path.join(SRC, voice + ".mp3"), 1)
@@ -258,45 +259,50 @@ def main():
             slot = slots[k]
             lag, score = find_lag(piece_old, track_m, slot["start"])
             plan.append((k, i, s_old, e_old, a_old, b_old, slot["start"] + lag, slot["end"] + lag, lag, score))
-        for (k, i, s_old, e_old, a_old, b_old, t_slot, t_slot_end, lag, score) in plan:
-            i0, i1 = int(max(0, t_slot) * SR), int(min(total_len / SR, t_slot_end) * SR)
-            if i1 > i0:
-                ramp = min(int(0.005 * SR), (i1 - i0) // 2)
-                g = np.zeros(i1 - i0, np.float32)
-                if ramp > 0:
-                    g[:ramp] = np.linspace(1, 0, ramp)
-                    g[-ramp:] = np.linspace(0, 1, ramp)
-                out[i0:i1] *= g[:, None]
-        for (k, i, s_old, e_old, a_old, b_old, t_slot, t_slot_end, lag, score) in plan:
-            s_new, e_new = new[k]
-            pn = src[int(s_new * SR): int(e_new * SR)].copy()
-            fi, fo = min(int(0.010 * SR), len(pn) // 2), min(int(0.025 * SR), len(pn) // 2)
-            if fi > 0:
-                pn[:fi] *= np.linspace(0, 1, fi).astype(np.float32)
-            if fo > 0:
-                pn[-fo:] *= np.linspace(1, 0, fo).astype(np.float32)
-            t0 = t_slot + (s_new - a_old)
-            j0 = int(round(t0 * SR))
-            j1 = j0 + len(pn)
-            c0, c1 = max(0, j0), min(total_len, j1)
-            if c1 > c0:
-                out[c0:c1] += pn[c0 - j0: c1 - j0][:, None]
-            head_ext = round((a_old - s_new) * 1000)
-            tail_ext = round((e_new - b_old) * 1000)
-            fl = []
-            if abs(lag) > 0.35:
-                fl.append("LAG>350ms")
-            if score < 0.3:
-                fl.append("WEAK MATCH")
-            if head_ext > 900 or tail_ext > 900:
-                fl.append("EXT>900ms")
-            if head_ext < -300 or tail_ext < -300:
-                fl.append("SHORTER>300ms")
-            flags += bool(fl)
-            report.append(dict(voice=voice, seg=i, slot_start=round(t_slot, 3), lag_ms=int(lag * 1000), match=round(score, 2),
-                               old=[round(s_old, 3), round(e_old, 3)], new=[round(s_new, 3), round(e_new, 3)],
-                               head_ext_ms=head_ext, tail_ext_ms=tail_ext, flags=fl,
-                               text=segs[i]["text"][:50] + " … " + segs[i]["text"][-40:]))
+        for item in plan:
+            plans_all.append((voice, item, new[item[0]], src))
+
+    # ГЛУШЕНИЕ всех старых мест ОБОИХ голосов — до любого наложения (хвост диктора перед репликой переводчицы стирался её глушением)
+    for (voice, (k, i, s_old, e_old, a_old, b_old, t_slot, t_slot_end, lag, score), nw, src) in plans_all:
+        i0, i1 = int(max(0, t_slot) * SR), int(min(total_len / SR, t_slot_end) * SR)
+        if i1 > i0:
+            ramp = min(int(0.005 * SR), (i1 - i0) // 2)
+            g = np.zeros(i1 - i0, np.float32)
+            if ramp > 0:
+                g[:ramp] = np.linspace(1, 0, ramp)
+                g[-ramp:] = np.linspace(0, 1, ramp)
+            out[i0:i1] *= g[:, None]
+    # НАЛОЖЕНИЕ всех новых реплик
+    for (voice, (k, i, s_old, e_old, a_old, b_old, t_slot, t_slot_end, lag, score), nw, src) in plans_all:
+        s_new, e_new = nw
+        pn = src[int(s_new * SR): int(e_new * SR)].copy()
+        fi, fo = min(int(0.010 * SR), len(pn) // 2), min(int(0.025 * SR), len(pn) // 2)
+        if fi > 0:
+            pn[:fi] *= np.linspace(0, 1, fi).astype(np.float32)
+        if fo > 0:
+            pn[-fo:] *= np.linspace(1, 0, fo).astype(np.float32)
+        t0 = t_slot + (s_new - a_old)
+        j0 = int(round(t0 * SR))
+        j1 = j0 + len(pn)
+        c0, c1 = max(0, j0), min(total_len, j1)
+        if c1 > c0:
+            out[c0:c1] += pn[c0 - j0: c1 - j0][:, None]
+        head_ext = round((a_old - s_new) * 1000)
+        tail_ext = round((e_new - b_old) * 1000)
+        fl = []
+        if abs(lag) > 0.35:
+            fl.append("LAG>350ms")
+        if score < 0.3:
+            fl.append("WEAK MATCH")
+        if head_ext > 900 or tail_ext > 900:
+            fl.append("EXT>900ms")
+        if head_ext < -300 or tail_ext < -300:
+            fl.append("SHORTER>300ms")
+        flags += bool(fl)
+        report.append(dict(voice=voice, seg=i, slot_start=round(t_slot, 3), lag_ms=int(lag * 1000), match=round(score, 2),
+                           old=[round(s_old, 3), round(e_old, 3)], new=[round(s_new, 3), round(e_new, 3)],
+                           head_ext_ms=head_ext, tail_ext_ms=tail_ext, flags=fl,
+                           text=segs[i]["text"][:50] + " … " + segs[i]["text"][-40:]))
 
     # самопроверка хвостов и голов: громкость последних/первых 150 мс реплики в источнике и в готовой дорожке должна совпадать
     bad_tails = 0
