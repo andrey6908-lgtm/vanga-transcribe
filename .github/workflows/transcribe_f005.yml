@@ -28,7 +28,18 @@ jobs:
                   t = int(s["start"])
                   o.write("[%02d:%02d:%02d] %s\n" % (t//3600, t%3600//60, t%60, s["text"].strip()))
           PYTHON_EOF
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.f }}
-          path: out/
+      - name: print and commit result (no artifact storage used)
+        env:
+          F: ${{ matrix.f }}
+        run: |
+          echo "=== BEGIN $F.txt ==="
+          cat "out/$F.txt"
+          echo "=== END $F.txt ==="
+          mkdir -p results
+          install -m 0644 "out/$F.txt" "results/$F.txt"
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git add "results/$F.txt"
+          git commit -m "transcribe: $F" || echo "nothing to commit"
+          git pull --rebase origin master
+          git push origin HEAD:master
