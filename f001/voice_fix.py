@@ -209,14 +209,21 @@ def main():
         new[-1][1] = min(total_s, old[-1][1] + 0.5)
         # границы между соседними репликами
         for k in range(len(idxs) - 1):
-            c = old[k][1]
-            run, d = nearest_run(runs, c, c - SEARCH, c + SEARCH)
-            how = "pause>=200ms"
+            c_old = old[k][1]
+            # центр: между оценкой конца реплики k и оценкой начала реплики k+1 по таймкодам сервиса
+            if est[k] and est[k + 1]:
+                c = (est[k][1] + est[k + 1][0]) / 2
+            else:
+                c = c_old
+            cands = [(s_, e_) for s_, e_ in runs if e_ >= c - SEARCH and s_ <= c + SEARCH]
+            how = "longest pause in ±%.1fs of srt-estimate" % SEARCH
+            run = max(cands, key=lambda r: (r[1] - r[0])) if cands else None
             if run is None:
-                run, d = nearest_run(runs_fb, c, c - SEARCH, c + SEARCH)
-                how = "pause>=100ms"
+                run, d = nearest_run(runs_fb, c, c - SEARCH_FB, c + SEARCH_FB)
+                how = "nearest pause>=70ms in ±%.1fs" % SEARCH_FB
             if run is None:
-                run, d, how = (c, c), 0.0, "NO PAUSE FOUND — kept old cut"
+                run, how = (c_old, c_old), "NO PAUSE FOUND — kept old cut"
+            d = abs(((run[0] + run[1]) / 2) - c_old)
             rs, re_ = run
             new[k][1] = min(rs + TAIL, re_) if re_ > rs else c
             new[k + 1][0] = max(re_ - HEAD, rs) if re_ > rs else c
