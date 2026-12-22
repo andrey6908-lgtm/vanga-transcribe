@@ -1,0 +1,52 @@
+name: transcribe_f005_v2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        f: [f005_dudaev_c1, f005_dudaev_c6]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - env:
+          F: ${{ matrix.f }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, glob, whisper
+          f = os.environ["F"]
+          path = glob.glob("audio/" + f + ".*")[0]
+          lang = "ru"
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, path, language=lang)
+          with open("out/" + f + "_medium.txt", "w", encoding="utf-8") as o:
+              for s in r["segments"]:
+                  t = s["start"]
+                  mm = int(t)//60; ss = t - (int(t)//60)*60
+                  o.write("[%02d:%05.2f] %s\n" % (mm, ss, s["text"].strip()))
+          PYTHON_EOF
+      - name: print and commit result (no artifact storage used)
+        env:
+          F: ${{ matrix.f }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "=== BEGIN ${F}_medium.txt ==="
+          cat "out/${F}_medium.txt"
+          echo "=== END ==="
+          mkdir -p results
+          install -m 0644 "out/${F}_medium.txt" "results/${F}_medium.txt"
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add "results/${F}_medium.txt"
+          git commit -m "transcribe medium: $F" || echo "nothing to commit"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((RANDOM % 20 + 5))
+          done
