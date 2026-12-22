@@ -28,6 +28,7 @@ fi
 if [ "$PIECE_WANT" = all ] || [ "$PIECE_WANT" = k7 ] || [ "$PIECE_WANT" = k8 ] || [ "$PIECE_WANT" = k9 ]; then
 dl obama_vanrompuy_barroso_presser_2014_03_26.mp4 trump_kissinger_oval_2017_10_10.mp4 kushner_senate_statement_2017_07_24.mp4 kushner_witkoff_putin_2025.mp4 bloomberg_kissinger_2023_06.mp4
 cut16 obama_vanrompuy_barroso_presser_2014_03_26.mp4 2282.0 16 obama_nato.mp4
+cut16 obama_vanrompuy_barroso_presser_2014_03_26.mp4 2266.0 14 obama_wide.mp4
 cut16 trump_kissinger_oval_2017_10_10.mp4 70 16 trump_kiss.mp4 0.12
 cut16 kushner_senate_statement_2017_07_24.mp4 14 10 kushner_senate.mp4 0.12
 cut16 kushner_witkoff_putin_2025.mp4 2676 16 kremlin_2025.mp4 0.18

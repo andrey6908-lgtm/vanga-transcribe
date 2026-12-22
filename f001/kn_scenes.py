@@ -362,7 +362,7 @@ def build_k5():
 
     def s_zal(t):
         if t < t_zal:
-            return vid_scene(t, "csis_broll_a.mp4", t_realno, t_zal - t_realno, src=0.0, zoom=0.06, cap=("Вашингтон", "14 ноября 2014", "CSIS"), t_cap=t_realno + 0.2)
+            return vid_scene(t, "csis_wide_podium.mp4", t_realno, t_zal - t_realno, src=0.0, zoom=0.06, vz=1.3, vcy=0.0, vcx=0.85, cap=("Вашингтон", "14 ноября 2014", "CSIS"), t_cap=t_realno + 0.2)
         return vid_scene(t, "csis_hall.mp4", t_zal, t_orig - t_zal, src=10.0, zoom=0.07, cy=0.45)
     S(t_orig, s_zal)
 
@@ -691,7 +691,7 @@ def build_k7():
             label(d, W / 2, H / 2 + 140, "ПОМНИТЕ ФЕВРАЛЬ? «В НАТО УКРАИНУ НЕ ЖДУТ»", 36, C.WHITE, C.smoother(kf), "ms", "head", 0.08)
             tag = K.date_tag("ФЕВРАЛЬ 2014", kf, sub="Мюнхен · его предложение — сказать открыто")
             return C.over(img, C.done(lay), tag).convert("RGB")
-        return vid_scene(t, "presser_wide.mp4", t_26, t_obama - t_26, src=0.0, zoom=0.06, vz=1.3, vcy=0.0, film=0.2,
+        return vid_scene(t, "obama_wide.mp4", t_26, t_obama - t_26, src=0.0, zoom=0.06, vz=1.2, vcy=0.1, film=0.2,
                          cap=("Брюссель", "26 марта 2014", "пресс-конференция · саммит ЕС — США"), t_cap=t_26 + 0.2,
                          plate=("Барак Обама", "президент США"), t_plate=t_press)
     S(t_obama, s_fev)
@@ -983,7 +983,7 @@ def build_k8():
         img = bg().convert("RGBA")
         k_in = C.seg(t, t_b3, t_b3 + 0.6)
         hl = C.seg(t, t_p21, t_p21 + 0.8)
-        pos = K2.place_sheet(img, "right", W / 2, H / 2 + 60, 0.85, a=C.smoother(k_in), hl=hl)
+        pos = K2.place_sheet(img, "right", W * 0.68, H / 2 + 70, 1.12, a=C.smoother(k_in), hl=hl)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         label(d, SAFE_X, SAFE_Y + 110, "БУМАГА ТРЕТЬЯ · 28 ПУНКТОВ · НОЯБРЬ 2025", 28, C.GREY, C.smoother(k_in), "ls", "head_l", 0.3)
