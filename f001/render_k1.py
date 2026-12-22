@@ -177,7 +177,7 @@ def s_nar1(t):
         cap = C.caption("Вашингтон", "14 ноября 2014", "CSIS", C.seg(t, T["nar1"] + 0.2, T["nar1"] + 0.9))
         return C.over(C.vignette(img, 0.3), cap).convert("RGB")
     if t < 18.3:
-        v = vid("csis_wide_podium.mp4", 2.0, zoom=1.36, cy=0.0).at(t - 14.5)
+        v = vid("csis_wide_podium.mp4", 2.0, zoom=1.36, cy=0.0, cx=0.9).at(t - 14.5)
         img = C.vignette(v, 0.3)
         pl = plate("Збигнев Бжезинский", "86 лет · советник президента Картера в 1977–1981", C.seg(t, T["nar1_86"], T["nar1_86"] + 0.5))
         return C.over(img, pl).convert("RGB")
@@ -219,11 +219,11 @@ _crimea_base = None
 def crimea_base():
     global _crimea_base
     if _crimea_base is None:
-        okno = K.Okno(lon=(28.5, 39.5), lat=(43.4, 48.3))
+        okno = K.Okno(lon=(30.5, 38.5), lat=(43.6, 47.2))
         base = K.base(okno=okno, hot="Ukraine")
         zone = K.zone_layer(K.CRIMEA, 1.0, okno=okno, color=C.RED, fill_a=60, outline=True, hatch=True)
-        cities = K.city_layer(["Севастополь", "Киев", "Донецк"], 1.0, okno=okno, px=24,
-                              side={"Севастополь": "l", "Киев": "r", "Донецк": "r"})
+        cities = K.city_layer(["Севастополь", "Херсон", "Мариуполь"], 1.0, okno=okno, px=24,
+                              side={"Севастополь": "l", "Херсон": "r", "Мариуполь": "r"})
         _crimea_base = C.over(base, zone, cities).convert("RGB")
     return _crimea_base
 
@@ -303,7 +303,7 @@ def frame(t):
                      hl_en=("de", "facto"), hl_ru=("де-факто",))
     else:
         img = s_title(t)
-    return C.grain(img.convert("RGB"), t, 0.03)
+    return C.grain(img.convert("RGB"), t, 0.02)
 
 
 # ── рендер: кадры → ffmpeg кусками по процессам
@@ -311,7 +311,7 @@ def render_chunk(args):
     i0, i1, out = args
     cmd = [C.ffmpeg(), "-nostdin", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", out]
+           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(i0, i1):
         im = frame(i / FPS)
