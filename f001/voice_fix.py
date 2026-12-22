@@ -29,9 +29,10 @@ OUT = os.path.join(HERE, "out_voice")
 os.makedirs(OUT, exist_ok=True)
 SR = 44100
 HOP = 0.005                     # шаг огибающей, с
-MIN_RUN = 0.20                  # настоящая пауза между фразами
-MIN_RUN_FALLBACK = 0.10
-SEARCH = 1.5                    # окно поиска паузы вокруг старой границы, ±с
+MIN_RUN = 0.12                  # пауза между фразами (в окне берём САМУЮ ДЛИННУЮ)
+MIN_RUN_FALLBACK = 0.07
+SEARCH = 0.6                    # окно поиска паузы вокруг оценки по таймкодам сервиса, ±с
+SEARCH_FB = 1.0
 TAIL = 0.25                     # сколько тишины оставить после последнего слова
 HEAD = 0.10                     # сколько тишины оставить перед первым словом
 OLD_PAD_PRE, OLD_PAD_POST = 0.02, 0.06   # как резал старый cut(): [start-0.02, end+0.06]
@@ -88,6 +89,68 @@ def nearest_run(runs, c, lo, hi):
     return best, bd
 
 
+import re
+import difflib
+
+
+def parse_srt(path):
+    txt = open(path, encoding="utf-8-sig").read()
+    out = []
+    for b in re.split(r"\n\s*\n", txt.strip()):
+        ln = b.strip().splitlines()
+        if len(ln) < 3:
+            continue
+        m = re.search(r"(\d+):(\d+):(\d+),(\d+)\s*-->\s*(\d+):(\d+):(\d+),(\d+)", ln[1])
+        if not m:
+            continue
+        g = list(map(int, m.groups()))
+        out.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000.0, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000.0, " ".join(ln[2:])))
+    return out
+
+
+def norm(w):
+    return re.sub(r"[^\w]", "", w, flags=re.UNICODE).lower()
+
+
+def cue_words(cues):
+    """слова с временем: внутри реплики-кью время делится пропорционально длине слов в буквах"""
+    out = []
+    for a, b, text in cues:
+        ws = [w for w in text.split() if norm(w)]
+        if not ws:
+            continue
+        tot = sum(len(norm(w)) + 1 for w in ws)
+        t = a
+        for w in ws:
+            d = (b - a) * (len(norm(w)) + 1) / tot
+            out.append((norm(w), t, t + d))
+            t += d
+    return out
+
+
+def estimates(segs, idxs, srt_path):
+    """для каждой реплики: (оценка начала, оценка конца) по таймкодам сервиса; None если не сошлось"""
+    words = cue_words(parse_srt(srt_path))
+    toks = [w for w, a, b in words]
+    my, bounds = [], []
+    for i in idxs:
+        ws = [norm(w) for w in segs[i]["text"].split() if norm(w)]
+        bounds.append((len(my), len(my) + len(ws)))
+        my.extend(ws)
+    sm = difflib.SequenceMatcher(None, my, toks, autojunk=False)
+    mp = {}
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                mp[i1 + k] = j1 + k
+    res = []
+    for ts, te in bounds:
+        a = next((mp[p] for p in range(ts, te) if p in mp), None)
+        b = next((mp[p] for p in range(te - 1, ts - 1, -1) if p in mp), None)
+        res.append((words[a][1], words[b][2]) if a is not None and b is not None else None)
+    return res
+
+
 def decimate(a, f=5):
     m = len(a) // f
     return a[:m * f].reshape(m, f).mean(1)
@@ -136,6 +199,7 @@ def main():
         runs_fb = quiet_runs(env, thr, MIN_RUN_FALLBACK)
         total_s = len(src) / SR
         idxs = [i for i, s in enumerate(segs) if s["type"] == voice]
+        est = estimates(segs, idxs, os.path.join(SRC, voice + ".srt"))
         slots = [t for t in timing if t["kind"] == voice]
         assert len(idxs) == len(slots), (voice, len(idxs), len(slots))
         old = [snapped[str(i)] for i in idxs]
@@ -156,8 +220,12 @@ def main():
             rs, re_ = run
             new[k][1] = min(rs + TAIL, re_) if re_ > rs else c
             new[k + 1][0] = max(re_ - HEAD, rs) if re_ > rs else c
-            report.append(dict(voice=voice, boundary=k, old_cut=round(c, 3), pause=[round(rs, 3), round(re_, 3)],
-                               pause_len_ms=int((re_ - rs) * 1000), dist_ms=int(d * 1000), how=how))
+            ta = segs[idxs[k]]["text"].split()
+            tb = segs[idxs[k + 1]]["text"].split()
+            report.append(dict(voice=voice, boundary=k, old_cut=round(c_old, 3), est=round(c, 3), pause=[round(rs, 3), round(re_, 3)],
+                               pause_len_ms=int((re_ - rs) * 1000), dist_ms=int(d * 1000), how=how,
+                               cands=[[round(a_, 2), int((b_ - a_) * 1000)] for a_, b_ in cands] if cands else [],
+                               text="…" + " ".join(ta[-3:]) + " | " + " ".join(tb[:3]) + "…"))
         # наложение в дорожку
         for k, i in enumerate(idxs):
             s_old, e_old = old[k]
@@ -225,8 +293,8 @@ def main():
                     r["voice"], r["seg"], r["slot_start"], r["lag_ms"], r["match"], r["head_ext_ms"], r["tail_ext_ms"],
                     ",".join(r["flags"]) or "ok", r["text"]))
             else:
-                f.write("%-7s boundary %3d  old %8.3f  pause [%8.3f %8.3f] %4d ms  dist %4d ms  %s\n" % (
-                    r["voice"], r["boundary"], r["old_cut"], r["pause"][0], r["pause"][1], r["pause_len_ms"], r["dist_ms"], r["how"]))
+                f.write("%-7s boundary %3d  old %8.3f est %8.3f  pause [%8.3f %8.3f] %4d ms  dist %4d ms  %s  cands=%s  %s\n" % (
+                    r["voice"], r["boundary"], r["old_cut"], r["est"], r["pause"][0], r["pause"][1], r["pause_len_ms"], r["dist_ms"], r["how"], r["cands"], r["text"]))
     print(open(os.path.join(OUT, "report.txt"), encoding="utf-8").read()[:3000])
 
 
