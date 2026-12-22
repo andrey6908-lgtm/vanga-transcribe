@@ -1,5 +1,7 @@
 name: transcribe_f005
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -31,6 +33,7 @@ jobs:
       - name: print and commit result (no artifact storage used)
         env:
           F: ${{ matrix.f }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           echo "=== BEGIN $F.txt ==="
           cat "out/$F.txt"
@@ -39,6 +42,7 @@ jobs:
           install -m 0644 "out/$F.txt" "results/$F.txt"
           git config user.email "actions@users.noreply.github.com"
           git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git add "results/$F.txt"
           git commit -m "transcribe: $F" || echo "nothing to commit"
           git pull --rebase origin master
