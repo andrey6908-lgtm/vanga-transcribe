@@ -1,0 +1,39 @@
+name: render_f001
+on:
+  workflow_dispatch:
+    inputs:
+      piece:
+        description: "какой кусок (k1, k2, ...)"
+        required: true
+        default: "k1"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: render
+        run: |
+          cd f001
+          python3 render_${{ inputs.piece }}.py --workers 4 --out out
+          ls -la out
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECE: ${{ inputs.piece }}
+        run: |
+          P=$(echo $PIECE | tr a-z A-Z)
+          MP4=f001/out/F001_${P}.mp4
+          SHEET=f001/out/F001_${P}_sheet.jpg
+          gh release view f001-clips -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f001-clips -R ${{ github.repository }} -t "F001 clips" -n "куски F001, собранные в облаке"
+          gh release upload f001-clips "$MP4" "$SHEET" -R ${{ github.repository }} --clobber
+          mkdir -p results/f001
+          install -m 644 "$SHEET" results/f001/
+          SZ=$(stat -c %s "$MP4"); if [ "$SZ" -lt 90000000 ]; then install -m 644 "$MP4" results/f001/; fi
+          git config user.email "andrey6908-lgtm@users.noreply.github.com"; git config user.name "andrey6908-lgtm"
+          git add results/f001 && git commit -m "F001 ${P}: клип и контактный лист" || echo "nothing"
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
