@@ -232,8 +232,13 @@ def main():
                     run, how = (c_old, c_old), "NO PAUSE FOUND — kept old cut"
             d = abs(((run[0] + run[1]) / 2) - c_old)
             rs, re_ = run
-            new[k][1] = min(rs + TAIL, re_) if re_ > rs else c
-            new[k + 1][0] = max(re_ - HEAD, rs) if re_ > rs else c
+            if re_ > rs:
+                # конец реплики — НЕ ПОЗЖЕ чем за 50 мс до начала следующего слова (его замечание 23.12: «звучит первая буква следующего слова и обрывается»)
+                new[k][1] = max(rs + 0.02, min(rs + TAIL, re_ - 0.05))
+                new[k + 1][0] = min(re_ - 0.02, max(re_ - HEAD, rs + 0.03))
+            else:
+                new[k][1] = rs - 0.012
+                new[k + 1][0] = rs
             ta = segs[idxs[k]]["text"].split()
             tb = segs[idxs[k + 1]]["text"].split()
             report.append(dict(voice=voice, boundary=k, old_cut=round(c_old, 3), est=round(c, 3), pause=[round(rs, 3), round(re_, 3)],
@@ -262,10 +267,11 @@ def main():
                 out[i0:i1] *= g[:, None]
             # кладём новую реплику, выровненную по источнику
             pn = src[int(s_new * SR): int(e_new * SR)].copy()
-            fr = min(int(0.010 * SR), len(pn) // 2)
-            if fr > 0:
-                pn[:fr] *= np.linspace(0, 1, fr).astype(np.float32)
-                pn[-fr:] *= np.linspace(1, 0, fr).astype(np.float32)
+            fi, fo = min(int(0.010 * SR), len(pn) // 2), min(int(0.025 * SR), len(pn) // 2)
+            if fi > 0:
+                pn[:fi] *= np.linspace(0, 1, fi).astype(np.float32)
+            if fo > 0:
+                pn[-fo:] *= np.linspace(1, 0, fo).astype(np.float32)
             t0 = t_slot + (s_new - a_old)
             j0 = int(round(t0 * SR))
             j1 = j0 + len(pn)
