@@ -914,8 +914,17 @@ def build_k8():
 
     def s_b1(t):
         if t < t_st8:
-            return vid_scene(t, "istanbul.mp4", t_b1, t_st8 - t_b1, src=0.0, zoom=0.06, film=0.15, cap=("Стамбул", "29 марта 2022", "прибытие делегаций · запись"), t_cap=t_b1 + 0.2,
-                             plate=("Бумага первая", "проект договора России и Украины · апрель 2022"), t_plate=t_b1 + 0.6)
+            okno = K3.EU
+            img = K3.base("eu", okno, "Turkey")
+            k = C.seg(t, t_b1, t_b1 + 0.5)
+            ring = K3.ring_layer(t, k, okno, 28.98, 41.01, t_b1, color=C.RED, rmax=80)
+            lay = C.layer()
+            d = ImageDraw.Draw(lay)
+            ix, iy = okno.xy(28.98, 41.01)
+            label(d, ix, iy - 40, "СТАМБУЛ", 40, C.WHITE, C.smoother(k), "ms", "head", 0.12)
+            tag = K.date_tag("АПРЕЛЬ 2022", k, sub="проект договора России и Украины")
+            pl = K1.plate("Бумага первая", "не подписан · опубликован The New York Times в 2024-м", C.seg(t, t_b1 + 0.6, t_b1 + 1.1))
+            return C.fade(C.over(img, ring, C.done(lay), tag, pl).convert("RGB"), k)
         if t < t_defacto:
             img = doc_scene(t, "ist22", t_st8 - 0.2, hl=0, t_hl=t_st8 + 0.3, cap=("Стамбул", "апрель 2022", "проект · The New York Times, 2024"), t_cap=t_st8, scale=0.8, cy=H / 2 - 40)
             items = [("КРЫМ — ЗА СКОБКИ", SAFE_X, H - SAFE_Y - 100, t_skobki, 36, C.WHITE),
@@ -1303,7 +1312,7 @@ def build_k9():
     def s_dva(t):
         # два старика: сплит — Киссинджер (2023) | Бжезинский (2014); подписи прогнозов
         kd = C.seg(t, t_dva, t_dva + 0.5)
-        va = K1.vid("kiss_2023.mp4", 20.0, zoom=1.0).at(max(0.0, t - t_dva))
+        va = K1.vid("kiss_2023.mp4", 4.0, zoom=1.0).at(max(0.0, t - t_dva))
         vb = K1.vid("csis_wide_podium.mp4", 2.0, zoom=1.3, cy=0.0, cx=0.85).at(max(0.0, t - t_dva))
         a_ = K2.window(va, 0.5, 0.42, 1.9, size=(W // 2, H))
         b_ = K2.window(vb, 0.55, 0.4, 1.9, size=(W // 2, H))

@@ -25,7 +25,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd f001
-          if [ -f archiv_prep.sh ]; then bash archiv_prep.sh; fi
+          if [ -f archiv_prep.sh ]; then bash archiv_prep.sh ${{ inputs.piece }}; fi
       - name: probe
         if: ${{ inputs.probe != '' }}
         env:
