@@ -245,7 +245,9 @@ def main():
                                pause_len_ms=int((re_ - rs) * 1000), dist_ms=int(d * 1000), how=how,
                                cands=[[round(a_, 2), int((b_ - a_) * 1000)] for a_, b_ in cands] if cands else [],
                                text="…" + " ".join(ta[-3:]) + " | " + " ".join(tb[:3]) + "…"))
-        # наложение в дорожку
+        # наложение в дорожку: СНАЧАЛА заглушить все старые места, ПОТОМ положить все новые реплики
+        # (его замечание 23.12: глушение реплики k+1 стирало восстановленный хвост реплики k)
+        plan = []
         for k, i in enumerate(idxs):
             s_old, e_old = old[k]
             a_old = max(0.0, s_old - OLD_PAD_PRE)
@@ -253,10 +255,8 @@ def main():
             piece_old = src[int(a_old * SR): int(b_old * SR)]
             slot = slots[k]
             lag, score = find_lag(piece_old, track_m, slot["start"])
-            t_slot = slot["start"] + lag
-            t_slot_end = slot["end"] + lag
-            s_new, e_new = new[k]
-            # глушим старое место (5 мс скаты)
+            plan.append((k, i, s_old, e_old, a_old, b_old, slot["start"] + lag, slot["end"] + lag, lag, score))
+        for (k, i, s_old, e_old, a_old, b_old, t_slot, t_slot_end, lag, score) in plan:
             i0, i1 = int(max(0, t_slot) * SR), int(min(total_len / SR, t_slot_end) * SR)
             if i1 > i0:
                 ramp = min(int(0.005 * SR), (i1 - i0) // 2)
@@ -265,7 +265,8 @@ def main():
                     g[:ramp] = np.linspace(1, 0, ramp)
                     g[-ramp:] = np.linspace(0, 1, ramp)
                 out[i0:i1] *= g[:, None]
-            # кладём новую реплику, выровненную по источнику
+        for (k, i, s_old, e_old, a_old, b_old, t_slot, t_slot_end, lag, score) in plan:
+            s_new, e_new = new[k]
             pn = src[int(s_new * SR): int(e_new * SR)].copy()
             fi, fo = min(int(0.010 * SR), len(pn) // 2), min(int(0.025 * SR), len(pn) // 2)
             if fi > 0:
