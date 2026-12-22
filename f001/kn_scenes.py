@@ -1383,15 +1383,17 @@ def build_k9():
     def s_fin(t):
         # финал: лист стенограммы с подсвеченным «anticipate» — «в оригинале оно всегда есть»; затем зал гаснет
         if t < t_end + 0.4:
-            img = K3.sheet_scene(t, C.seg(t, t_fin, t_fin + 0.6), {1: C.seg(t, t_naydite, t_naydite + 0.5)}, focus_n=1, zoom=1.0 + 0.5 * C.out_cubic(C.seg(t, t_naydite, t_naydite + 1.5)))
+            img = K3.sheet_scene(t, C.seg(t, t_fin, t_fin + 0.6), {1: C.seg(t, t_naydite, t_naydite + 0.5)}, focus_n=1, zoom=0.9 + 0.4 * C.out_cubic(C.seg(t, t_naydite, t_naydite + 1.5)))
+            img = Image.fromarray(__import__("numpy").roll(__import__("numpy").asarray(img.convert("RGB")), -300, axis=1)).convert("RGBA")
             lay = C.layer()
             d = ImageDraw.Draw(lay)
             kf = C.seg(t, t_fin, t_fin + 0.5)
             label(d, W / 2, SAFE_Y + 70, "ПРЕДСКАЗАЛИ ИЛИ СПЛАНИРОВАЛИ?", 36, C.WHITE, C.smoother(kf), "ms", "head", 0.1)
             kn_ = C.seg(t, t_naydite, t_naydite + 0.5)
-            label(d, W / 2, H - SAFE_Y - 70, "НАЙДИТЕ ЭТО СЛОВО", 40, C.WHITE, C.smoother(kn_), "ms", "head", 0.1)
+            label(d, W - SAFE_X, H / 2 - 40, "НАЙДИТЕ", 56, C.WHITE, C.smoother(kn_), "rs", "head", 0.1)
+            label(d, W - SAFE_X, H / 2 + 20, "ЭТО СЛОВО", 56, C.WHITE, C.smoother(kn_), "rs", "head", 0.1)
             ko = C.seg(t, t_orig_vsegda, t_orig_vsegda + 0.5)
-            label(d, W / 2, H - SAFE_Y - 25, "В ОРИГИНАЛЕ ОНО ВСЕГДА ЕСТЬ", 30, C.GREY, C.smoother(ko), "ms", "head_l", 0.3)
+            label(d, W - SAFE_X, H / 2 + 80, "В ОРИГИНАЛЕ ОНО ВСЕГДА ЕСТЬ", 26, C.GREY, C.smoother(ko), "rs", "head_l", 0.3)
             return C.over(img, C.done(lay)).convert("RGB")
         img = vid_scene(t, "csis_end.mp4", t_end + 0.4, kn.DUR - t_end, src=0.0, zoom=0.04, film=0.25)
         return C.fade(img, 1 - C.seg(t, kn.DUR - 1.6, kn.DUR - 0.1))

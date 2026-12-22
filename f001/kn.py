@@ -277,7 +277,7 @@ def hero_scene(t, name, src, t0, t_olga, t_end, ru, en=None, hl_en=None, hl_ru=N
     k_w = C.seg(t, t0, t0 + 0.4) * (1 - C.seg(t, t_olga - 0.25, t_olga + 0.15))
     layers.append(K1.wave_layer(t, k_w, K1.band.last_y0 - 18))
     if cap:
-        layers.append(C.caption(cap[0], cap[1], cap[2], C.seg(t, t0 + 0.3, t0 + 0.8) * (1 - C.seg(t, t0 + 4.5, t0 + 5.0))))
+        layers.append(C.caption(cap[0], cap[1], cap[2], C.seg(t, t0 + 0.3, t0 + 0.8) * (1 - C.seg(t, t0 + 4.5, t0 + 5.0)), y=SAFE_Y + 60))
     return C.over(img, *layers).convert("RGB")
 
 
@@ -436,15 +436,15 @@ def two_columns(t, left_title, right_title, rows, t_title, strike_side=None):
     for (side, txt, t0, kind) in rows:
         k = C.seg(t, t0, t0 + 0.45)
         cx = W * 0.27 if side == "L" else W * 0.73
-        lines = C.wrap(txt, "head_l", 30, 700)
+        lines = C.wrap(txt, "head_l", 34, 780)
         if k > 0:
             e = C.out_cubic(k)
             mark = "ЗА" if kind == "za" else "ПРОТИВ"
             col = C.WHITE if kind == "za" else C.GREY
-            label(d, cx - 350 + (1 - e) * 30, ys[side], mark, 20, C.RED if kind == "za" else C.GREY, C.smoother(k), "ls", "head", 0.3)
+            label(d, cx - 390 + (1 - e) * 30, ys[side], mark, 22, C.RED if kind == "za" else C.GREY, C.smoother(k), "ls", "head", 0.3)
             for li, ln in enumerate(lines):
-                label(d, cx - 350 + (1 - e) * 30, ys[side] + 36 + li * 38, ln, 30, col, C.smoother(k), "ls", "head_l", 0.15)
-        ys[side] += 36 + len(lines) * 38 + 30
+                label(d, cx - 390 + (1 - e) * 30, ys[side] + 40 + li * 42, ln, 34, col, C.smoother(k), "ls", "head_l", 0.12)
+        ys[side] += 40 + len(lines) * 42 + 34
     img.alpha_composite(C.done(lay))
     return img
 
