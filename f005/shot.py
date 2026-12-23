@@ -116,7 +116,10 @@ def portret(name, w, h, lines, bw=False, cy_crop=0.22):
     """фотоотпечаток: белое поле, снимок, подпись курсивом (кто · год)"""
     key = ("pt", name, w, h, tuple(lines), bw)
     if key in f5._paper: return f5._paper[key]
-    s = 2; m = 12 * s; px = max(13, int(w / 13)); cap_h = (int(px * 1.25) * len(lines) + 10) * s; W2, H2 = w * s, h * s
+    s = 2; m = 12 * s; px = max(13, int(w / 13))
+    dd_ = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    while px > 14 and max(dd_.textlength(ln, font=C.font("serif_i", px * s)) for ln in lines) > (w - 2 * m / s - 10) * s: px -= 1
+    cap_h = (int(px * 1.25) * len(lines) + 10) * s; W2, H2 = w * s, h * s
     im = C.paper(W2, H2, seed=7 + len(name), tone=(236, 232, 222), dark=0.0).convert("RGBA"); d = ImageDraw.Draw(im)
     box = (m, m, W2 - m, H2 - m - cap_h); bw_, bh_ = box[2] - box[0], box[3] - box[1]
     ph = f5.foto(name).convert("RGB"); r = max(bw_ / ph.size[0], bh_ / ph.size[1])
@@ -144,7 +147,7 @@ def card_layer(card, cx, cy, scale=1.0, rot=0.0, a=1.0):
 # ───────────────────────── окна карты
 CAUC = K.Okno(lon=(33.0, 53.0), lat=(38.5, 49.0))     # Чёрное море, Кавказ, Крым
 BLACK = K.Okno(lon=(26.0, 46.0), lat=(40.5, 50.5))    # Крым и Чечня в одном окне
-RUW = K.Okno(lon=(18.0, 62.0), lat=(40.0, 64.0))      # запад России: Москва, Киев, Крым, Кавказ
+RUW = K.Okno(lon=(18.0, 62.0), lat=(38.5, 62.5))      # запад России: Москва, Киев, Крым, Кавказ
 BALT = K.Okno(lon=(18.0, 34.0), lat=(52.5, 61.0))     # Прибалтика, Белоруссия
 CASP = K.Okno(lon=(36.0, 58.0), lat=(35.5, 48.5))     # Каспий до иранской границы
 KAZ = K.Okno(lon=(44.0, 88.0), lat=(36.0, 58.0))      # Казахстан, Киргизия
@@ -160,7 +163,7 @@ def sh_title(tt, d, t, name, sub=None, num="", px=170):
     img = lamp_bg(tt, d, 31)
     lays = [word(name, C.seg(tt, 0.05, 0.7), H * 0.55, px, 0.12), red_line(C.seg(tt, 0.45, 0.95), W / 2 - 220, W / 2 + 220, H * 0.55 + 28)]
     if num: lays.insert(0, C.text_layer([num], "head_l", 60, C.GREY2, W / 2, H * 0.34, "ms", 0.4, a=C.seg(tt, 0.0, 0.5)))
-    if sub: lays.append(C.text_layer([sub.upper()], "head_l", 36, C.GREY, W / 2, H * 0.55 + 96, "ms", 0.3, a=C.seg(tt, 0.6, 1.1)))
+    if sub: lays.append(C.text_layer([sub.upper()], "head_l", 36, C.GREY, W / 2, H * 0.55 + 96, "ms", 0.3, a=C.seg(tt, 0.3, 0.7)))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
 
 def sh_words(tt, d, t, text, sub=None, bg=None, px=150, color=C.WHITE, y=H * 0.56, seed=43, line=True):
@@ -215,11 +218,14 @@ def sh_portrait(tt, d, t, key, who, what=None, bw=False, cx=0.5, cy=0.3, k_in=0.
     im = f5.foto(key); bg = C.kb(soft_bg(im, cx, cy, 0.35, 16), tt / max(d, 0.1), 0.08, 0.5, 0.5)
     bg = fx.lampa(bg, W / 2 + 160 * math.sin(tt * 0.9), H * 0.3, r=1400, dark=0.2)
     ph = int(H * 0.72); pw = int(ph * im.size[0] / im.size[1])
-    if pw > W * 0.55: pw = int(W * 0.55); ph = int(pw * im.size[1] / im.size[0])
+    if pw > W * 0.46: pw = int(W * 0.46); ph = int(pw * im.size[1] / im.size[0])
     tex = portret(key, pw, ph, [who + (" · " + year if year else "")], bw)
-    lay = portret_layer(tex, W / 2 - 80, H / 2 - 30, C.seg(tt, 0.0, k_in), ang + 1.5 * math.sin(tt * 0.5), 60)
-    cap = C.text_layer([who.upper()], "head", 54, C.WHITE, W / 2 + pw / 2 + 40, H / 2 - 10, "ls", 0.06, a=C.seg(tt, 0.3, 0.8))
-    cap2 = C.text_layer(C.wrap(what, "head_l", 28, W - SAFE_X - (W / 2 + pw / 2 + 40)), "head_l", 28, C.GREY, W / 2 + pw / 2 + 40, H / 2 + 36, "ls", 0.16, a=C.seg(tt, 0.5, 1.0)) if what else None
+    pcx = W / 2 - 80 - (120 if pw > ph else 0)
+    lay = portret_layer(tex, pcx, H / 2 - 30, C.seg(tt, 0.0, k_in), ang + 1.5 * math.sin(tt * 0.5), 60)
+    tx = pcx + pw / 2 + 48; tw_ = W - SAFE_X - tx
+    names = C.wrap(who.upper(), "head", 50, tw_)
+    cap = C.text_layer(names, "head", 50, C.WHITE, tx, H / 2 - 10 - (len(names) - 1) * 56, "ls", 0.06, lead=1.12, a=C.seg(tt, 0.3, 0.8))
+    cap2 = C.text_layer(C.wrap(what, "head_l", 28, tw_), "head_l", 28, C.GREY, tx, H / 2 + 36, "ls", 0.16, lead=1.3, a=C.seg(tt, 0.5, 1.0)) if what else None
     return flash(C.grain(C.over(bg, lay, cap, cap2).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, route=None, label=None, sub="карта условная", zoom_c=None, zoom=0.14,
@@ -258,8 +264,8 @@ def sh_paper(tt, d, t, lines, head=None, mark=None, caption_=None, seed=41, quot
     """лист под лампой/фонарём: заголовок, строки по одной, одна отчёркнута красным; quote — цитата курсивом внизу"""
     p = C.paper(W, H, seed=seed, tone=C.PAPER, dark=0.08) if ("pp", seed) not in f5._paper else f5._paper[("pp", seed)]; f5._paper[("pp", seed)] = p
     img = C.kb(p, tt / max(d, 0.1), 0.07, 0.5, 0.42)
-    lx = W / 2 + 90 * math.sin(tt * 1.3)
-    img = fx.fonar(img, lx, H * 0.42, rx=640, ry=420, dark=0.18, t=tt, flicker=0.04) if fonar else fx.lampa(img, lx, H * 0.40, r=1150, dark=0.16, cone=0.85)
+    lx = W * 0.42 + 90 * math.sin(tt * 1.3)
+    img = fx.fonar(img, lx, H * 0.40, rx=980, ry=620, dark=0.22, t=tt, flicker=0.04) if fonar else fx.lampa(img, lx, H * 0.40, r=1150, dark=0.16, cone=0.85)
     lays = []; y = H * 0.24; x = SAFE_X + 80
     if head: lays.append(C.text_layer([head], "head", 68, C.INK, x, y, "ls", 0.02, a=C.seg(tt, 0.05, 0.4))); y += 96
     for i, ln in enumerate(lines):
@@ -355,7 +361,7 @@ def sh_ladder(tt, d, t, lit=0, docs=(), new_doc=None, t_new=0.0, title=None, wor
     img = lamp_bg(tt, d, 73, zoom=0.03, r=1600, dark=0.08, sway=120)
     lays = [f5.ladder(tt, C.seg(tt, 0.0, 0.6), docs, lit, new_doc=new_doc, t_new=t_new)]
     if title: lays.append(C.text_layer([title.upper()], "head_l", 36, C.GREY, SAFE_X, SAFE_Y + 70, "ls", 0.26, a=C.seg(tt, 0.2, 0.7)))
-    if word_: lays.append(word(word_, C.seg(tt, t_word, t_word + 0.5), H * 0.3, 110, 0.1, C.WHITE, W - SAFE_X - 60, "rs"))
+    if word_: lays.append(word(word_, C.seg(tt, t_word, t_word + 0.5), H * 0.34, 110, 0.1, C.WHITE, SAFE_X + 20, "ls"))
     return C.over(img, *lays).convert("RGB")
 
 def sh_act(tt, d, t, num, word_, date):
@@ -431,7 +437,7 @@ def sh_zapis(tt, d, t, n, words="", tc="", label=None, pic_before=None, scale=1.
         sc = scale * (1.0 + 0.025 * C.smoother(tt / max(d, 0.1))); pos = (FX + FW / 2, FY + FH / 2 - 10)
     dimk = 0.0 if (playing or t < a0) else 0.3
     lays = [f5.frame_window(pic, kin, sc, pos, dimk)]
-    cap_y = pos[1] + FH * sc / 2 + 40
+    cap_y = pos[1] + FH * sc / 2 + 64
     lays.append(C.caption("„Взгляд“, начало мая 1995 года", "запись интервью · 1 ч 29 мин", None, k=C.seg(tt, 0.3, 0.8), y=min(cap_y, CAP_Y), x=pos[0] - FW * sc / 2))
     if tc and t >= a0 - 0.2: lays.append(f5.tc_tag(tc, C.seg(t, a0 - 0.2, a0 + 0.2), x=pos[0] + FW * sc / 2, y=pos[1] - FH * sc / 2 - 16))
     RX = (pos[0] + FW * sc / 2 + 60) if not small else SAFE_X + 60; RW = (W - SAFE_X - RX) if not small else (pos[0] - FW * sc / 2 - 60 - RX)
@@ -483,6 +489,7 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     def frame(t):
         i, t0, dd = pick(t); t0_, kind, args, tr = lst[i]; tt = max(0.0, t - t0)
         img = SHOT[kind](tt, dd, t, **args)
+        if kind != "zapis": img = zoom_at(img, 1.0 + 0.035 * C.clamp(tt / max(dd, 0.1)) + 0.004 * tt, W / 2, H * 0.5)
         if tr == "wipe" and i > 0 and tt < 0.45:
             p0, pk, pa, _ = lst[i - 1]; prev = SHOT[pk](t0 - p0, max(0.3, t0 - p0), t0 - 0.01, **pa); img = wipe(prev, img, tt / 0.45)
         lays = []
