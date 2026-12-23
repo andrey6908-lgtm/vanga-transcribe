@@ -1,0 +1,22 @@
+name: f005_voice
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install numpy
+      - name: сборка дорожки голоса (запас 0,3 с перед репликой)
+        run: |
+          cd f005 && python3 voice_build.py voice
+          ls -la voice | head -40
+      - name: коммит voice/
+        run: |
+          git config user.name "f005-voice" && git config user.email "f005@users.noreply.github.com"
+          git add f005/voice && git commit -m "F005: дорожка голоса пересобрана с запасом 0,3 с перед репликами (его слово 23.12, 7:05)" || echo "без изменений"
+          git pull --rebase -q origin master || true
+          git push origin HEAD:master
