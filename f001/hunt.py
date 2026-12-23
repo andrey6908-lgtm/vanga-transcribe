@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "f001-kino-dok/1.0 (archival research; contact: github andrey6908-lgtm)"}
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "hunt")
+MODE = os.environ.get("HUNT_MODE", "search")
+OUT = os.path.join(HERE, "hunt", MODE)
 os.makedirs(OUT, exist_ok=True)
 
 Q = {
@@ -28,6 +29,37 @@ Q = {
  "K9": ["Kissinger 2023 100th birthday", "Kissinger Beijing 2023", "Sevastopol bay warships", "Sevastopol Black Sea Fleet 2014", "Brzezinski 2016",
         "Brzezinski funeral 2017", "Kissinger funeral", "Crimea bridge", "Kerch bridge opening 2018", "balance scales engraving"],
 }
+
+CAT = {
+ "K4": ["Boris Yeltsin in 1992", "Leonid Kravchuk in 1992", "Boris Yeltsin in 1991", "Vladimir Lukin", "Black Sea Fleet", "Dissolution of the Soviet Union",
+        "Belovezha Accords", "Henry Kissinger in 1992", "Henry Kissinger in the 1990s", "Supreme Soviet of Russia", "Leonid Kravchuk", "Sevastopol in 1992"],
+ "K5": ["Zbigniew Brzezinski", "Zbigniew Brzezinski in 2014", "Zbigniew Brzezinski in 2010", "Zbigniew Brzezinski in 2009", "Cheget", "Moscow International Business Center at night",
+        "Echo of Moscow", "Yachts in Monaco", "Courchevel", "Belgravia", "Gold bars"],
+ "K6": ["Henry Kissinger in 2014", "Henry Kissinger in 2015", "Henry Kissinger in 2016", "Henry Kissinger in 2022", "Munich Security Conference 2014",
+        "War in Donbass in 2014", "Donetsk in 2014", "Sloviansk in 2014", "Donetsk People's Republic in 2014", "Destroyed buildings in Kharkiv", "Kyiv in 2022",
+        "Irpin in 2022", "Siege of Mariupol", "The Atlantic (magazine)", "The Spectator"],
+ "K7": ["United States Congress in 2015", "Petro Poroshenko in the United States", "Zbigniew Brzezinski in 2011", "Donald Trump in November 2016",
+        "Henry Kissinger in 2017", "Jared Kushner in 2017", "Steve Witkoff", "Kirill Dmitriev", "Barack Obama in Brussels", "Barack Obama in March 2014",
+        "United States Capitol at night", "FGM-148 Javelin in Ukrainian service"],
+ "K8": ["Russia–Ukraine peace negotiations (2022)", "Dolmabahçe Palace", "Russia–Ukraine peace negotiations (2025)", "Volodymyr Zelenskyy in April 2025",
+        "Volodymyr Zelenskyy in November 2025", "Volodymyr Zelenskyy in December 2025", "Marco Rubio in 2025", "Steve Witkoff in 2025", "Vladimir Putin in December 2025",
+        "Battle of Pokrovsk", "Zaporizhzhia Nuclear Power Plant", "Kramatorsk", "Sloviansk", "Donbas"],
+ "K9": ["Henry Kissinger in 2023", "Death of Henry Kissinger", "Henry Kissinger in 2018", "Zbigniew Brzezinski in 2016", "Death of Zbigniew Brzezinski",
+        "Sevastopol Bay", "Crimean Bridge", "Balance scales in art", "Zbigniew Brzezinski in 2015"],
+}
+
+
+def catfiles(cat, n=40, depth=1):
+    out = []
+    r = api(dict(action="query", list="categorymembers", cmtitle="Category:" + cat, cmtype="file", cmlimit=n))
+    out += [m["title"] for m in r.get("query", {}).get("categorymembers", [])]
+    if depth > 0 and len(out) < n:
+        r2 = api(dict(action="query", list="categorymembers", cmtitle="Category:" + cat, cmtype="subcat", cmlimit=8))
+        for sc in r2.get("query", {}).get("categorymembers", []):
+            out += catfiles(sc["title"].split(":", 1)[1], n=15, depth=depth - 1)
+            if len(out) >= n:
+                break
+    return out[:n]
 
 
 def api(params):
@@ -87,16 +119,16 @@ def main():
         return
     man = []
     seen = set()
-    for piece, qs in Q.items():
+    for piece, qs in (CAT if MODE == "cat" else Q).items():
         titles = []
         for q in qs:
-            for t in search(q):
+            for t in (catfiles(q) if MODE == "cat" else search(q)):
                 if t not in seen:
                     seen.add(t)
                     titles.append(t)
             time.sleep(0.5)
         items = info(titles)
-        items = [it for it in items if it["url"] and ((it["mime"] or "").startswith("video") or (it["w"] or 0) >= 1400)]
+        items = [it for it in items if it["url"] and ((it["mime"] or "").startswith("video") or (it["w"] or 0) >= 1400) and (it["mime"] or "") not in ("image/svg+xml", "application/pdf", "image/gif")]
         for it in items:
             it["piece"] = piece
         start = len(man)

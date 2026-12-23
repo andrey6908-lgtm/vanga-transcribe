@@ -6,6 +6,10 @@ on:
         description: "номера из manifest.json через пробел (пусто = поиск и листы)"
         required: false
         default: ""
+      mode:
+        description: "search (запросы) или cat (категории)"
+        required: false
+        default: "cat"
 permissions:
   contents: write
 jobs:
@@ -20,13 +24,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd f001
+          export HUNT_MODE=${{ inputs.mode }}
           if [ -z "${{ inputs.get }}" ]; then
             python3 hunt.py
-            tar cf hunt_sheets.tar hunt/*.jpg hunt/manifest.json
-            gh release upload f001-src hunt_sheets.tar -R ${{ github.repository }} --clobber
+            tar cf hunt_${HUNT_MODE}.tar hunt/${HUNT_MODE}/*.jpg hunt/${HUNT_MODE}/manifest.json
+            gh release upload f001-src hunt_${HUNT_MODE}.tar -R ${{ github.repository }} --clobber
           else
-            gh release download f001-src -R ${{ github.repository }} -p hunt_sheets.tar --clobber && tar xf hunt_sheets.tar
+            gh release download f001-src -R ${{ github.repository }} -p hunt_${HUNT_MODE}.tar --clobber && tar xf hunt_${HUNT_MODE}.tar
             python3 hunt.py --get ${{ inputs.get }}
-            tar cf hunt_get.tar hunt/get
-            gh release upload f001-src hunt_get.tar -R ${{ github.repository }} --clobber
+            tar cf hunt_get_${HUNT_MODE}.tar hunt/${HUNT_MODE}/get
+            gh release upload f001-src hunt_get_${HUNT_MODE}.tar -R ${{ github.repository }} --clobber
           fi
