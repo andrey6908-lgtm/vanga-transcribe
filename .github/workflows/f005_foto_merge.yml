@@ -26,20 +26,25 @@ jobs:
           echo "было: $(ls foto_sbor | wc -l)"
           cd new && gh release download f005-clips -R ${{ github.repository }} -p "sbor_${{ inputs.tag }}.tar" --clobber && tar xf sbor_${{ inputs.tag }}.tar && cd ..
           python3 - <<'PY'
-          import os, shutil
-          rej = set(os.environ.get("REJECT", "").split()); src = "new/sbor_out"; dst = "foto_sbor"; n = 0; skip = 0
+          import os, re, shutil
+          rej = set(os.environ.get("REJECT", "").split()); src = "new/sbor_out"; dst = "foto_sbor"; n = 0; skip = 0; mp = []
+          def idx(slug):
+              m = [int(re.match(r".*_(\d+)\.[a-z]+$", f).group(1)) for f in os.listdir(dst) if f.startswith(slug + "_") and re.match(r".*_(\d+)\.[a-z]+$", f) and re.sub(r"_\d+\.[a-z]+$", "", f) == slug]
+              return max(m) if m else 0
           for d in sorted(os.listdir(src)):
               p = os.path.join(src, d)
               if not os.path.isdir(p) or d.startswith("_"): continue
+              k = idx(d)
               for f in sorted(os.listdir(p)):
                   if not f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): continue
                   if f in rej: skip += 1; continue
-                  if os.path.exists(os.path.join(dst, f)): print("уже есть, пропуск:", f); continue
-                  shutil.copyfile(os.path.join(p, f), os.path.join(dst, f)); n += 1
+                  k += 1; nf = "%s_%02d%s" % (d, k, os.path.splitext(f)[1].lower())
+                  shutil.copyfile(os.path.join(p, f), os.path.join(dst, nf)); n += 1; mp.append("%s -> %s" % (f, nf))
+          open("map.txt", "w").write("\n".join(mp) + "\n"); print("\n".join(mp))
           print("добавлено %d, отбраковано %d, всего %d" % (n, skip, len(os.listdir(dst))))
           from collections import Counter
-          c = Counter(f.rsplit("_", 1)[0] for f in os.listdir(dst)); [print("  ", k, v) for k, v in sorted(c.items())]
+          c = Counter(re.sub(r"_\d+\.[a-z]+$", "", f) for f in os.listdir(dst)); [print("  ", k, v) for k, v in sorted(c.items())]
           PY
           cat new/sbor_out/sources.tsv >> foto_sbor/sources_sbor${{ inputs.tag }}.tsv 2>/dev/null || true
           cd foto_sbor && tar cf ../f005_foto.tar . && cd .. && ls -la f005_foto.tar
-          gh release upload f005-clips f005_foto.tar -R ${{ github.repository }} --clobber
+          cp map.txt sbor_${{ inputs.tag }}_map.txt; gh release upload f005-clips f005_foto.tar sbor_${{ inputs.tag }}_map.txt -R ${{ github.repository }} --clobber
