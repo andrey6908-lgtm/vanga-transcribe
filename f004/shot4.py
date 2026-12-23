@@ -79,3 +79,10 @@ def build(spec, **kw):
     S.TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper"}
     return S.build(spec, **kw)
 def sfx_auto(extra=()): return S.sfx_auto(extra)
+
+# ── документы из облачного пакета (archiv/dokumenty, имена pdftoppm: <база>-<страница>.png; снимки сайтов <имя>_top.png)
+import glob as _g
+def dk(prefix):
+    base = os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(f4.HERE, "archiv")), "dokumenty")
+    m = sorted(_g.glob(os.path.join(base, prefix + "*")))
+    return os.path.basename(m[0]) if m else prefix + ".png"
