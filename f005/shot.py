@@ -379,11 +379,17 @@ def sh_wall(tt, d, t, cards, seed=61, step=0.35, bg=None):
     for i, (text, sub) in enumerate(cards):
         k = C.seg(tt, 0.05 + i * step, 0.45 + i * step)
         if k <= 0: continue
-        card = Image.new("RGBA", (cw * SS, ch * SS), (0, 0, 0, 0)); dd = ImageDraw.Draw(card)
-        dd.rectangle([0, 0, cw * SS, ch * SS], fill=C.PAPER + (255,)); dd.rectangle([0, 0, 10 * SS, ch * SS], fill=C.RED + (255,))
-        for j, ln in enumerate(C.wrap(text, "head", 44, cw - 70)[:3]): C.tracked(dd, 36 * SS, (74 + j * 54) * SS, ln.upper(), C.font("head", 44 * SS), C.INK + (255,), 0.04)
-        if sub: C.tracked(dd, 36 * SS, (ch - 30) * SS, sub.upper(), C.font("head_l", 22 * SS), (110, 100, 90, 255), 0.2)
-        card = card.resize((cw, ch), Image.LANCZOS)
+        # текст целиком внутри карточки (его слово 23.12): кегль подбирается, пока строки не влезут по ширине и в 3 строки
+        px_ = 44; lines_ = C.wrap(text.upper(), "head", px_, cw - 70, 0.04)
+        while (len(lines_) > 3 or any(C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), ln, C.font("head", px_ * SS), 0.04) / SS > cw - 70 for ln in lines_)) and px_ > 24:
+            px_ -= 2; lines_ = C.wrap(text.upper(), "head", px_, cw - 70, 0.04)
+        sub_lines = C.wrap(sub.upper(), "head_l", 22, cw - 70, 0.2)[:2] if sub else []
+        ch_ = max(ch, 60 + len(lines_) * int(px_ * 1.22) + (len(sub_lines) * 28 + 24 if sub_lines else 30))
+        card = Image.new("RGBA", (cw * SS, ch_ * SS), (0, 0, 0, 0)); dd = ImageDraw.Draw(card)
+        dd.rectangle([0, 0, cw * SS, ch_ * SS], fill=C.PAPER + (255,)); dd.rectangle([0, 0, 10 * SS, ch_ * SS], fill=C.RED + (255,))
+        for j, ln in enumerate(lines_): C.tracked(dd, 36 * SS, (30 + px_ + j * int(px_ * 1.22)) * SS, ln, C.font("head", px_ * SS), C.INK + (255,), 0.04)
+        for j, ln in enumerate(sub_lines): C.tracked(dd, 36 * SS, (ch_ - 30 - (len(sub_lines) - 1 - j) * 28) * SS, ln, C.font("head_l", 22 * SS), (110, 100, 90, 255), 0.2)
+        card = card.resize((cw, ch_), Image.LANCZOS)
         cx = W / 2 + (i % cols - (cols - 1) / 2) * (cw + 50); cy = H * 0.5 + (i // cols - (rows - 1) / 2) * (ch + 50)
         kk = C.out_back(k); lays.append(card_layer(card, cx, cy + (1 - kk) * 120, 0.8 + 0.2 * kk, float(rng.uniform(-4, 4)), C.clamp(k * 2)))
     return C.over(img, *lays).convert("RGB")
