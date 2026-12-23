@@ -1,0 +1,51 @@
+name: transcribe_nechai
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        f:
+          - V001_Mudrist_karpatskogo_molfara_FULL_2007
+          - V002_Mudrist_karpatskogo_molfara_chast1_2007
+          - V003_Mudrist_karpatskogo_molfara_chast2_2007
+          - V004_Mudrist_karpatskogo_molfara_chast3_2007
+          - V006_Nechai_pro_Preobrazhennya_2009zayavl
+          - V008_Prorotstvo_molfara_Nechaya_2007zayavl
+          - V009_OKru_kopiya_neopublikovane_interviu_2011zayavl
+          - V010_Mudrist_karpatskogo_molfara_film1_seriya3
+          - V011_Mudrist_karpatskogo_molfara_film1_seriya5
+          - V012_OKru_41s_Ukrainy_na_karte_ne_budet_clip_2007zayavl
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -U openai-whisper
+      - env:
+          F: ${{ matrix.f }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "${F}.audio.mp3" -D src --repo ${{ github.repository }}
+          ls -la src
+      - env:
+          F: ${{ matrix.f }}
+        run: |
+          python3 - <<'EOF'
+          import os, whisper
+          f = os.environ["F"]
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, f"src/{f}.audio.mp3", language="uk", verbose=False)
+          def fmt(t):
+              h=int(t//3600); mi=int((t%3600)//60); s=t%60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+          with open(f"out/{f}.txt", "w", encoding="utf-8") as o:
+              o.write(f"# {f} — язык {r.get('language')}\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}\n")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai_${{ matrix.f }}
+          path: out/${{ matrix.f }}.txt
+          retention-days: 14
