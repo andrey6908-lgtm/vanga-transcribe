@@ -298,8 +298,8 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
     os.makedirs(a.out, exist_ok=True)
     n = int(round(DUR * FPS)); step = int(math.ceil(n / a.workers))
     jobs = [(i, min(n, i + step), os.path.join(a.out, "chunk_%02d.mp4" % (i // step))) for i in range(0, n, step)]
-    from multiprocessing import Pool
-    with Pool(a.workers) as pool: outs = pool.map(render_chunk, jobs)
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(a.workers) as pool: outs = pool.map(render_chunk, jobs)   # Python 3.14: по умолчанию forkserver — рабочие не видят кадр
     lst = os.path.join(a.out, "list.txt"); open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(o) for o in outs))
     silent = os.path.join(a.out, "video.mp4")
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
