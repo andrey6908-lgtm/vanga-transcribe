@@ -1,0 +1,63 @@
+name: voice_new_f001
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "какие куски пересвести (через пробел, пусто = все 9)"
+        required: false
+        default: "1 2 3 4 5 6 7 8 9"
+      skip_gen:
+        description: "1 = не озвучивать заново, взять voice/clips из репозитория"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: voice_gen (реплики по одной)
+        if: ${{ inputs.skip_gen == '' }}
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: cd f001 && python3 voice_gen.py
+      - name: voice_build (дорожка по слотам)
+        run: |
+          cd f001 && python3 voice_build.py
+          cp out_voice/voice_K*.mp3 voice/
+          cp out_voice/report.txt voice/report_voice_build.txt
+          for f in voice/voice_K*.mp3; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done
+      - name: publish voice
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f001
+          tar cf voice_new.tar out_voice/voice.mp3 out_voice/voice_K*.mp3 out_voice/report.txt voice/clips
+          gh release upload f001-clips voice_new.tar -R ${{ github.repository }} --clobber
+          cp out_voice/report.txt voice_build_report.txt
+          gh release upload f001-clips voice_build_report.txt -R ${{ github.repository }} --clobber
+          git config user.name voice-bot; git config user.email voice-bot@users.noreply.github.com
+          git add voice/clips voice/voice_K*.mp3 voice/report_voice_build.txt
+          git commit -qm "F001: голос по репликам (voice_gen+voice_build), новые voice_K1..K9" || true
+          git pull -q --rebase origin master && git push -q origin HEAD:master
+      - name: archive prep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd f001 && bash archiv_prep.sh all
+      - name: remux pieces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f001 && mkdir -p rx
+          for i in ${{ inputs.pieces }}; do
+            gh release download f001-clips -R ${{ github.repository }} -D rx -p "F001_K$i.mp4" --clobber
+            python3 remux.py $i rx/F001_K$i.mp4 rx/out
+            rm -f rx/F001_K$i.mp4
+            gh release upload f001-clips rx/out/F001_K$i.mp4 -R ${{ github.repository }} --clobber
+            rm -f rx/out/F001_K$i.mp4
+          done

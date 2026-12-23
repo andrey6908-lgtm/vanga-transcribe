@@ -23,4 +23,6 @@ jobs:
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c:v copy -c:a aac -b:a 192k -movflags +faststart F001_FULL.mp4
           ffprobe -v error -show_entries format=duration -show_entries stream=codec_name,width,height,r_frame_rate -of default=nw=1 F001_FULL.mp4
           ffmpeg -y -loglevel error -i F001_FULL.mp4 -vf "fps=1/26.9,scale=320:-1,tile=8x6" -frames:v 1 -update 1 F001_FULL_sheet.jpg
-          gh release upload f001-clips F001_FULL.mp4 F001_FULL_sheet.jpg -R ${{ github.repository }} --clobber
+          # ассет релиза ≤2 ГБ: фильм частями по 1900 МБ (локально: cat F001_FULL.part_* > F001_FULL.mp4)
+          split -b 1900M -d F001_FULL.mp4 F001_FULL.part_
+          gh release upload f001-clips F001_FULL.part_* F001_FULL_sheet.jpg -R ${{ github.repository }} --clobber

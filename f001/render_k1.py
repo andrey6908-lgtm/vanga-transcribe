@@ -583,6 +583,24 @@ def render_chunk(args):
     return out
 
 
+def mix(silent, final):
+    """Сведение звука куска: голос voice_K1.mp3 + музыка + sfx поверх немого видео (remux.py зовёт отдельно)."""
+    # музыка −22 дБ (≈8%), под оригинальным голосом героя −30 дБ; вход 1,5 с, конец без спада (кусок стыкуется с К2)
+    duck = "if(between(t,%.2f,%.2f)+between(t,%.2f,%.2f)+between(t,%.2f,%.2f),0.032,0.08)" % (
+        T["orig1"], T["olga1"], T["orig2"], T["olga2"], T["orig3"], T["olga3"])
+    inputs = ["-i", silent, "-i", os.path.join(HERE, "voice", "voice_K1.mp3"), "-i", os.path.join(HERE, "zvuk", "eyes.mp3")]
+    parts = ["[2:a]atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1.5,volume='%s':eval=frame[m]" % (DUR, duck)]
+    mix = ["[1:a]", "[m]"]
+    for j, (name, at, vol) in enumerate(SFX):
+        inputs += ["-i", os.path.join(HERE, "zvuk", name)]
+        ms = int(at * 1000)
+        parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.2f,adelay=%d|%d[s%d]" % (3 + j, vol, ms, ms, j))
+        mix.append("[s%d]" % j)
+    fc = ";".join(parts) + ";" + "".join(mix) + "amix=inputs=%d:duration=first:normalize=0[a]" % len(mix)
+    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
@@ -608,20 +626,7 @@ def main():
     silent = os.path.join(a.out, "video.mp4")
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
     final = os.path.join(a.out, "F001_K1.mp4")
-    # музыка −22 дБ (≈8%), под оригинальным голосом героя −30 дБ; вход 1,5 с, конец без спада (кусок стыкуется с К2)
-    duck = "if(between(t,%.2f,%.2f)+between(t,%.2f,%.2f)+between(t,%.2f,%.2f),0.032,0.08)" % (
-        T["orig1"], T["olga1"], T["orig2"], T["olga2"], T["orig3"], T["olga3"])
-    inputs = ["-i", silent, "-i", os.path.join(HERE, "voice", "voice_K1.mp3"), "-i", os.path.join(HERE, "zvuk", "eyes.mp3")]
-    parts = ["[2:a]atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1.5,volume='%s':eval=frame[m]" % (DUR, duck)]
-    mix = ["[1:a]", "[m]"]
-    for j, (name, at, vol) in enumerate(SFX):
-        inputs += ["-i", os.path.join(HERE, "zvuk", name)]
-        ms = int(at * 1000)
-        parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.2f,adelay=%d|%d[s%d]" % (3 + j, vol, ms, ms, j))
-        mix.append("[s%d]" % j)
-    fc = ";".join(parts) + ";" + "".join(mix) + "amix=inputs=%d:duration=first:normalize=0[a]" % len(mix)
-    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
+    mix(silent, final)
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/2.4,scale=384:-1,tile=8x5",
                     "-frames:v", "1", "-update", "1", os.path.join(a.out, "F001_K1_sheet.jpg")], check=True)
     print("done", final)

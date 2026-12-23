@@ -766,6 +766,33 @@ def render_chunk(args):
     return out
 
 
+def mix(silent, final):
+    """Сведение звука куска: голос voice_K3.mp3 + музыка + sfx поверх немого видео (remux.py зовёт отдельно)."""
+    # музыка по актам: mystery продолжается из К2 (там он шёл с 21,02 с, К2 длился 72,785) до «вещи второй»;
+    # дальше tense до цитаты про нападение; с неё — inception до конца (К4 продолжит с 55,25 с)
+    M_OFF = 72.785 - 21.02
+    duck = "if(between(t,%.2f,%.2f)+between(t,%.2f,%.2f)+between(t,%.2f,%.2f)+between(t,%.2f,%.2f),0.4,1.0)" % (
+        T["orig1"], T["olga1"], T["orig2"], T["olga2"], T["orig3"], T["olga3"], T["orig4"], T["olga4"])
+    inputs = ["-i", silent, "-i", os.path.join(HERE, "voice", "voice_K3.mp3"),
+              "-i", os.path.join(HERE, "zvuk", "mystery.mp3"), "-i", os.path.join(HERE, "zvuk", "tense.mp3"), "-i", os.path.join(HERE, "zvuk", "inception.mp3")]
+    t2, t3 = T["f_vesh2"], T["orig4"]
+    parts = [
+        "[2:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=out:st=%.2f:d=3,volume=0.07[m1]" % (M_OFF, M_OFF + t2 + 0.5, t2 - 2.5),
+        "[3:a]atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2.5,afade=t=out:st=%.2f:d=3,volume=0.07,adelay=%d|%d[m2]" % (t3 - t2 + 1.0, t3 - t2 - 2.0, int(t2 * 1000 - 1000), int(t2 * 1000 - 1000)),
+        "[4:a]atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2.5,volume=0.07,adelay=%d|%d[m3]" % (DUR - t3 + 1.0, int(t3 * 1000 - 500), int(t3 * 1000 - 500)),
+        "[m1][m2][m3]amix=inputs=3:duration=longest:normalize=0,volume='%s':eval=frame[m]" % duck,
+    ]
+    mix = ["[1:a]", "[m]"]
+    for j, (name, at, vol) in enumerate(SFX):
+        inputs += ["-i", os.path.join(HERE, "zvuk", name)]
+        ms = int(max(0, at) * 1000)
+        parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.2f,adelay=%d|%d[s%d]" % (5 + j, vol, ms, ms, j))
+        mix.append("[s%d]" % j)
+    fc = ";".join(parts) + ";" + "".join(mix) + "amix=inputs=%d:duration=first:normalize=0[a]" % len(mix)
+    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
@@ -791,29 +818,7 @@ def main():
     silent = os.path.join(a.out, "video.mp4")
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
     final = os.path.join(a.out, "F001_K3.mp4")
-    # музыка по актам: mystery продолжается из К2 (там он шёл с 21,02 с, К2 длился 72,785) до «вещи второй»;
-    # дальше tense до цитаты про нападение; с неё — inception до конца (К4 продолжит с 55,25 с)
-    M_OFF = 72.785 - 21.02
-    duck = "if(between(t,%.2f,%.2f)+between(t,%.2f,%.2f)+between(t,%.2f,%.2f)+between(t,%.2f,%.2f),0.4,1.0)" % (
-        T["orig1"], T["olga1"], T["orig2"], T["olga2"], T["orig3"], T["olga3"], T["orig4"], T["olga4"])
-    inputs = ["-i", silent, "-i", os.path.join(HERE, "voice", "voice_K3.mp3"),
-              "-i", os.path.join(HERE, "zvuk", "mystery.mp3"), "-i", os.path.join(HERE, "zvuk", "tense.mp3"), "-i", os.path.join(HERE, "zvuk", "inception.mp3")]
-    t2, t3 = T["f_vesh2"], T["orig4"]
-    parts = [
-        "[2:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=out:st=%.2f:d=3,volume=0.07[m1]" % (M_OFF, M_OFF + t2 + 0.5, t2 - 2.5),
-        "[3:a]atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2.5,afade=t=out:st=%.2f:d=3,volume=0.07,adelay=%d|%d[m2]" % (t3 - t2 + 1.0, t3 - t2 - 2.0, int(t2 * 1000 - 1000), int(t2 * 1000 - 1000)),
-        "[4:a]atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2.5,volume=0.07,adelay=%d|%d[m3]" % (DUR - t3 + 1.0, int(t3 * 1000 - 500), int(t3 * 1000 - 500)),
-        "[m1][m2][m3]amix=inputs=3:duration=longest:normalize=0,volume='%s':eval=frame[m]" % duck,
-    ]
-    mix = ["[1:a]", "[m]"]
-    for j, (name, at, vol) in enumerate(SFX):
-        inputs += ["-i", os.path.join(HERE, "zvuk", name)]
-        ms = int(max(0, at) * 1000)
-        parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.2f,adelay=%d|%d[s%d]" % (5 + j, vol, ms, ms, j))
-        mix.append("[s%d]" % j)
-    fc = ";".join(parts) + ";" + "".join(mix) + "amix=inputs=%d:duration=first:normalize=0[a]" % len(mix)
-    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
+    mix(silent, final)
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/4.8,scale=384:-1,tile=8x6",
                     "-frames:v", "1", "-update", "1", os.path.join(a.out, "F001_K3_sheet.jpg")], check=True)
     print("done", final)
