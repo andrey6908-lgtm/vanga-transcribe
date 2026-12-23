@@ -1,38 +1,59 @@
-name: Transcribe F004 P4
-
-on:
-  workflow_dispatch:
-
+name: transcribe_f004_p4
+on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
-  transcribe:
+  t:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     strategy:
+      fail-fast: false
       matrix:
-        file: [c, d, e, g, i, j]
+        f: [c, d, e, g, i, j]
     steps:
-      - uses: actions/checkout@v3
-      
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      
-      - name: Install dependencies
-        run: |
-          pip install openai-whisper
-      
-      - name: Download audio file
-        run: |
-          gh release download f004-p4-src --pattern "f004_p4_${{ matrix.file }}.opus" -R andrey6908-lgtm/vanga-transcribe
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - name: download source audio
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      
-      - name: Transcribe
+          GH_TOKEN: ${{ github.token }}
+          F: ${{ matrix.f }}
         run: |
-          whisper f004_p4_${{ matrix.file }}.opus --model medium --language ru --output_format vtt --output_dir ./transcripts
-      
-      - name: Upload transcripts
-        uses: actions/upload-artifact@v4
-        with:
-          name: transcripts_${{ matrix.file }}
-          path: transcripts/
+          gh release download f004-p4-src -R ${{ github.repository }} -p "f004_p4_${F}.opus" --clobber
+      - name: transcribe
+        env:
+          F: ${{ matrix.f }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, whisper
+          f = os.environ["F"]
+          path = f"f004_p4_{f}.opus"
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, path, language="ru", verbose=False)
+          def ts(sec):
+              h = int(sec // 3600); mnt = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mnt:02d}:{s:06.3f}"
+          with open(f"out/f004_p4_{f}_transcript.txt", "w", encoding="utf-8") as o:
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          PYTHON_EOF
+      - name: commit result to master
+        env:
+          F: ${{ matrix.f }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "=== BEGIN f004_p4_${F}_transcript.txt (первые 40 строк) ==="
+          head -40 "out/f004_p4_${F}_transcript.txt"
+          echo "=== END preview ==="
+          mkdir -p f004/results
+          install -m 0644 "out/f004_p4_${F}_transcript.txt" "f004/results/f004_p4_${F}_transcript.txt"
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add "f004/results/f004_p4_${F}_transcript.txt"
+          git commit -m "transcribe: f004_p4_${F}" || echo "nothing to commit"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((RANDOM % 20 + 5))
+          done
