@@ -5,7 +5,9 @@ set -e
 cd "$(dirname "$0")"
 REPO=${GITHUB_REPOSITORY:-andrey6908-lgtm/vanga-transcribe}
 mkdir -p hunt_raw archiv
-gh release download f001-src -R "$REPO" -D hunt_raw -p "hunt_get_*.tar" --clobber || true
+gh release download f001-src -R "$REPO" -D hunt_raw -p "hunt_get_*" --clobber || true
+# тарболы >2 ГБ лежат частями *.tar.part_NN — склеить
+for p0 in hunt_raw/*.tar.part_00; do [ -f "$p0" ] && cat "${p0%part_00}"part_* > "${p0%.part_00}" && rm -f "${p0%part_00}"part_*; done
 for t in hunt_raw/hunt_get_*.tar; do [ -f "$t" ] && tar xf "$t" -C hunt_raw; done
 n=0
 for f in hunt_raw/hunt/*/get/*; do
