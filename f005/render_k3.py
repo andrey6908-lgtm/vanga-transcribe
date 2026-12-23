@@ -13,7 +13,7 @@ SRC = "источник в реестре"
 t_srav = cue("Крымские депутаты") - cue("Дудаев в мае")
 ZAB = ["…actions against Dudayev can be considered a first step", "on the way of strengthening Russian statehood", "and reunion of all Russian territories.",
        "It is time for Russia to put in order the situation", "in Sevastopol — the main Black Sea naval base,", "and in Crimea in general."]
-S.AMBIENT = [ph("соб_parlament_kryma", 1), ph("meshkov", 2), ph("соб_kremlin", 1), ph("соб_flot_sevastopol", 1), ph("dudaev", 10), ph("zaborsky", 1)]
+S.AMBIENT = [ph("соб_parlament_kryma", 1), ph("meshkov", 2), ph("соб_kremlin", 1), ph("соб_flot_sevastopol", 1), ph("dudaev", 10), ph("соб_parlament_kryma", 3)]
 SPEC = [
     (0.0, "act", dict(num="I", word_="ПРОСЬБА", date="январь 1995 года")),
     ("Войска в Чечне всего", "foto", dict(key=ph("соб_grozny_1995", 2), place="Чечня, январь 1995 · первый месяц войны", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("tank", 300, 300, 0.2, 100), ("calendar", 1620, 300, 0.5, 90)])),
@@ -24,13 +24,13 @@ SPEC = [
     ("Но Москва его уже", "map", dict(okno="RUW", route=("Симферополь", "Москва"), points=[("Симферополь", "l"), "Москва"], date="ОСЕНЬ 1994", label="Москва его не поддержала", zoom=0.08, icons=[("kremlin", "Москва", 0.3, 90), ("fly", "envelope", "Симферополь", "Москва", 0.3, 1.6, 60)]), "wipe"),
     ("когда он схватился", "foto", dict(key=ph("соб_parlament_kryma", 2), place="парламент Крыма · осень 1994: Мешков против парламента", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("gavel", 1620, 300, 0.3, 100)], word_="КОНФЛИКТ")),
     (("Кремль", 20.0), "foto", dict(key=ph("соб_kremlin", 1), place="Москва · Кремль", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("kremlin", 1620, 300, 0.3, 110)], word_="НЕ ВМЕШАЛСЯ")),
-    ("как пишет Малыгин", "doc", dict(key=ph("док_malygin_kniga", 1), place="А. Малыгин, «Крымский узел»", date="осень 1994: Кремль вмешиваться не стал", cx=0.5, cy=0.3, zoom=0.12, icon="book")),
+    ("как пишет Малыгин", "paper", dict(head="«Крымский узел»", lines=["А. Малыгин", "осень 1994: Кремль вмешиваться не стал"], caption_=("по книге А. Малыгина «Крымский узел»", None), seed=29)),
     ("А в крымском парламенте", "foto", dict(key=ph("соб_parlament_kryma", 3), place="парламент Крыма · фракция «Россия»", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("flag", 1620, 300, 0.3, 100)], word_="ФРАКЦИЯ «РОССИЯ»")),
     (pstart(1), "counter", dict(value="1 ИСТОЧНИК", top="об этом эпизоде мы знаем из", px=220, seed=1)),
-    ("Это доклад Виктора", "portrait", dict(key=ph("zaborsky", 1), who="Виктор Заборский", what="автор доклада · научный центр при Гарвардском университете, сентябрь 1995", year="", cy=0.2)),
-    ("в середине января", "calendar", dict(year=1995, month=1, day=15, t_day=0.6, note="середина января 1995")),
-    ("подготовила обращение", "doc", dict(key=ph("док_zaborsky", 1), place="доклад В. Заборского · обращение фракции «Россия»", date="к президенту и парламенту России", cx=0.5, cy=0.2, zoom=0.14, icon="envelope")),
-    ("Русского текста мы не нашли", "strike", dict(items=[("РУССКИЙ ТЕКСТ", 0.1, 0.7), ("ОБРАТНЫЙ ПЕРЕВОД С АНГЛИЙСКОГО", 1.2, None)], title="текст обращения", y0=380, px=64, step=110, seed=2)),
+    ("Это доклад Виктора", "name", dict(name="Виктор Заборский", role="автор доклада · научный центр при Гарвардском университете, сентябрь 1995")),
+    ("в середине января", "foto", dict(key=ph("соб_parlament_kryma", 2), place="парламент Крыма · середина января 1995", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("calendar", 1620, 300, 0.3, 100)], word_="ЯНВАРЬ 1995")),
+    ("подготовила обращение", "wall", dict(cards=[("обращение", "к президенту России"), ("обращение", "к парламенту России")], step=0.8, seed=11)),
+    ("Русского текста мы не нашли", "map", dict(okno="RUW", route=("Симферополь", "Москва"), points=[("Симферополь", "l"), "Москва"], date="ЯНВАРЬ 1995", label="русского текста не нашли — читаем в обратном переводе с английского", word_="ОБРАТНЫЙ ПЕРЕВОД", zoom=0.08, icons=[("fly", "envelope", "Симферополь", "Москва", 0.3, 1.6, 60)])),
     (rel(52.22 + f5.T0) - 0.2, "paper", dict(head="Zaborsky, September 1995", lines=ZAB, px=36, mark=3, caption_=("доклад В. Заборского, Гарвард, сентябрь 1995 · обратный перевод", None), seed=35)),
     ("России пора навести порядок", "map", dict(okno="BLACK", ring="Севастополь", zone="Крым", points=[("Севастополь", "l")], date="ЯНВАРЬ 1995", label="«навести порядок в Севастополе… и в Крыму в целом»", zoom=0.16, icons=[("ship", "Севастополь", 0.3, 90)]), "wipe"),
     ("главной базе Черноморского", "foto", dict(key=ph("соб_flot_sevastopol", 1), place="Севастополь · главная база Черноморского флота", date=SRC, cx=0.5, cy=0.5, zoom=0.12, icons=[("ship", 1620, 300, 0.3, 110)])),
