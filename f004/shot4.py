@@ -67,16 +67,55 @@ def sh_zapis(tt, d, t, n, who, source, words="", tc="", pic_before=None, scale=1
     return C.over(img, *lays).convert("RGB")
 S.SHOT["zapis"] = sh_zapis
 
+# ── документ поверх ЖИВОЙ хроники (его слово 23.12: карточки/документы — вставки поверх затемнённой хроники, не на тёмном фоне):
+#    скан/полоса влетает карточкой на затемнённый движущийся кусок, лёгкий наезд к фрагменту (cx, cy), подпись — источник; слово справа — при word_
+def sh_dok(tt, d, t, key, place, date=None, bg=None, cx=0.5, cy=0.25, zoom=0.14, word_=None, icons=(), dim=0.42, tilt=-1.2, side=None):
+    if bg: base = C.fade(grade(f4.clip(bg[0], bg[1], (W, H), 1.05).at(tt), 0.55), dim)
+    else: base = ambient_bg(tt, d, 61)
+    im = f5.foto(key); iw, ih = im.size
+    ph_ = int(H * 0.84); pw = int(ph_ * iw / ih); wmax = W * (0.5 if word_ else 0.72)
+    if pw > wmax: pw = int(wmax); ph_ = int(pw * ih / iw)
+    k = C.out_cubic(C.seg(tt, 0.0, 0.45))
+    tile = C.kb(im, tt / max(d, 0.1), zoom, cx, cy, (pw, ph_))
+    cxp = side if side is not None else (W * 0.34 if word_ else W / 2 - 60)
+    lays = [card_layer(tile, cxp, H / 2 - 20 + (1 - k) * 80, 1.0, tilt + 0.8 * math.sin(tt * 0.5), C.clamp(k * 2))]
+    if place: lays.append(caption(place, date, C.seg(tt, 0.25, 0.7)))
+    if word_: lays.append(word(word_, C.seg(tt, 0.2, 0.6), H * 0.52, 130, 0.08, x=W * 0.77))
+    for ic in icons:
+        name, x, y, t0, sz = ic[:5]; lays.append(IK.ikon(name, C.seg(tt, t0, t0 + 0.5), x, y, sz, pulse=1.0, t=tt))
+    out = C.grain(C.over(base, *lays).convert("RGB"), t, 0.03)
+    return flash(out, tt, 0.08, 0.4)
+S.SHOT["dok"] = sh_dok
+
+# ── перещёлкиватель и календарь ПОВЕРХ живой хроники (bg=(ключ, секунда)) — в f005 они жили на тёмном фоне
+import fx as _fx
+def _bgclip(tt, d, t, bg, dim=0.45, seed=57):
+    return C.fade(grade(f4.clip(bg[0], bg[1], (W, H), 1.05).at(tt), 0.55), dim) if bg else lamp_bg(tt, d, seed)
+def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None, bg=None):
+    img = _bgclip(tt, d, t, bg, 0.45, seed)
+    lays = [_fx.flip_number(values, C.seg(tt, 0.0, max(0.5, min(d - 0.2, 1.6))), W / 2, H * 0.48, px, color)]
+    if label: lays.append(C.text_layer([label.upper()], "head_l", 44, C.WHITE, W / 2, H * 0.48 - 190, "ms", 0.4, a=C.seg(tt, 0.0, 0.5)))
+    if sub: lays.append(C.text_layer([sub.upper()], "head_l", 32, C.GREY, W / 2, H * 0.48 + 200, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
+    return C.over(img, *lays).convert("RGB")
+S.SHOT["flip"] = sh_flip
+def sh_calendar(tt, d, t, year, month, day, t_day=0.8, note=None, bg=None):
+    img = _bgclip(tt, d, t, bg, 0.45, 83)
+    lays = [f5.calendar(tt, C.seg(tt, 0.0, 0.5), year, month, day, t_day, x=W / 2 - 330, y=H * 0.2, cell=94)]
+    if note: lays.append(C.text_layer([note.upper()], "head_l", 32, C.WHITE, W / 2, H * 0.9, "ms", 0.3, a=C.seg(tt, t_day + 0.3, t_day + 0.8)))
+    return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
+S.SHOT["calendar"] = sh_calendar
+
 # ── учёт кусков хроники (для нарезки) — вызывать при сборке SPEC
 def spec_clips(spec):
     for s in spec:
         if s[1] == "clip": f4.need(s[2]["key"], s[2]["sec"], 4.5)
         if s[1] == "zapis" and s[2].get("bg_clip"): f4.need(s[2]["bg_clip"][0], s[2]["bg_clip"][1], 4.5)
         if s[1] in ("words", "stamps", "counter", "wall", "strike", "quote", "flip") and s[2].get("bg") and s[2]["bg"][0] == "clip": f4.need(s[2]["bg"][1]["key"], s[2]["bg"][1]["sec"], 4.5)
+        if s[1] in ("dok", "flip", "calendar") and s[2].get("bg"): f4.need(s[2]["bg"][0], s[2]["bg"][1], 4.5)
 
 def build(spec, **kw):
     spec_clips(spec)
-    S.TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper"}
+    S.TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper", "dok"}
     return S.build(spec, **kw)
 def sfx_auto(extra=()): return S.sfx_auto(extra)
 
