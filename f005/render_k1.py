@@ -107,7 +107,7 @@ def bottom_shade(img, h=300, k=0.78):
     global _shade
     if _shade is None:
         g = np.linspace(0, 1, h, dtype=np.float32) ** 1.6
-        _shade = np.ones((H, W, 1), np.float32); _shade[H - h:, :, 0] = 1 - k * g
+        _shade = np.ones((H, W, 1), np.float32); _shade[H - h:, :, 0] = (1 - k * g)[:, None]
     a = np.asarray(img.convert("RGB"), np.float32) * _shade
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 
