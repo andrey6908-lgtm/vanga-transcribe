@@ -1,0 +1,71 @@
+name: render_f004
+on:
+  workflow_dispatch:
+    inputs:
+      piece:
+        description: "кусок (k1 … k10)"
+        required: true
+        default: "k1"
+      probe:
+        description: "пробные кадры: секунды через запятую (пусто = полный рендер)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install numpy pillow
+      - name: материалы из релизов (фото f004_foto.tar, куски clips_*.tar, документы f004_docs.tar)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f004 && mkdir -p archiv/foto archiv/clips archiv/dokumenty
+          (gh release download f004-foto -R ${{ github.repository }} -p "f004_foto*.tar" --clobber && for t in f004_foto*.tar; do tar xf $t -C archiv/foto; done && echo "фото: $(ls archiv/foto | wc -l)") || echo "без фото"
+          (gh release download f004-clips -R ${{ github.repository }} -p "clips_*.tar" --clobber && for t in clips_*.tar; do tar xf $t -C archiv/clips; done && echo "кусков: $(ls archiv/clips | wc -l)") || echo "без кусков"
+          (gh release download f004-docs -R ${{ github.repository }} -p f004_docs.tar --clobber && tar xf f004_docs.tar -C archiv/dokumenty && echo "документы: $(ls archiv/dokumenty | wc -l)") || echo "без документов"
+          python3 - <<'PY'
+          import os, shutil
+          for d in ("archiv/foto", "archiv/dokumenty"):   # вложенные папки сбора → плоские имена
+              for root, _, fs in os.walk(d):
+                  for f in fs:
+                      p = os.path.join(root, f)
+                      if root != d and not os.path.exists(os.path.join(d, f)): shutil.move(p, os.path.join(d, f))
+          PY
+      - name: probe
+        if: ${{ inputs.probe != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECE: ${{ inputs.piece }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          cd f004 && mkdir -p probe && P=$(echo $PIECE | tr a-z A-Z)
+          python3 render_${PIECE}.py --frames "$PROBE" --out probe
+          python3 - "$P" <<'PY'
+          import sys, glob, math
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob("probe/*.png")); n = len(fs); cols = 4; rows = math.ceil(n / cols); W, H = 480, 270
+          for part in range(0, rows, 4):
+              sheet = Image.new("RGB", (cols * W, min(4, rows - part) * H), (0, 0, 0))
+              for i, f in enumerate(fs[part * cols:(part + 4) * cols]):
+                  im = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS); ImageDraw.Draw(im).text((8, 6), f.split("_", 1)[1][:-4] + " s", fill=(255, 255, 0))
+                  sheet.paste(im, ((i % cols) * W, (i // cols) * H))
+              sheet.save("probe/F004_%s_probe_%d.jpg" % (sys.argv[1], part // 4 + 1), quality=88)
+          PY
+          gh release view f004-clips -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f004-clips -R ${{ github.repository }} -t "F004 clips" -n "куски и сборки F004 «Собчак»"
+          gh release upload f004-clips probe/F004_${P}_probe_*.jpg -R ${{ github.repository }} --clobber
+      - name: render
+        if: ${{ inputs.probe == '' }}
+        run: cd f004 && python3 render_${{ inputs.piece }}.py --workers 4 --out out && ls -la out
+      - name: publish
+        if: ${{ inputs.probe == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECE: ${{ inputs.piece }}
+        run: |
+          P=$(echo $PIECE | tr a-z A-Z); MP4=f004/out/F004_${P}.mp4; SHEET=f004/out/F004_${P}_sheet.jpg
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$MP4"; sha256sum "$MP4"
+          gh release view f004-clips -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f004-clips -R ${{ github.repository }} -t "F004 clips" -n "куски и сборки F004 «Собчак»"
+          gh release upload f004-clips "$MP4" "$SHEET" -R ${{ github.repository }} --clobber
