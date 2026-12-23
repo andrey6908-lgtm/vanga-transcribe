@@ -42,6 +42,7 @@ jobs:
           PROBE: ${{ inputs.probe }}
         run: |
           cd f004 && mkdir -p probe && P=$(echo $PIECE | tr a-z A-Z)
+          python3 gate_foto.py   # его слово 23.12: один снимок не больше двух раз на фильм
           python3 render_${PIECE}.py --frames "$PROBE" --out probe
           python3 - "$P" <<'PY'
           import sys, glob, math
@@ -58,7 +59,7 @@ jobs:
           gh release upload f004-clips probe/F004_${P}_probe_*.jpg -R ${{ github.repository }} --clobber
       - name: render
         if: ${{ inputs.probe == '' }}
-        run: cd f004 && python3 render_${{ inputs.piece }}.py --workers 4 --out out && ls -la out
+        run: cd f004 && python3 gate_foto.py && python3 render_${{ inputs.piece }}.py --workers 4 --out out && ls -la out
       - name: publish
         if: ${{ inputs.probe == '' }}
         env:
