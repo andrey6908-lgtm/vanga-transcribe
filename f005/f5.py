@@ -224,7 +224,16 @@ def tape_bar(t, k, marks, y=520, x0=SAFE_X + 60, x1=W - SAFE_X - 60, title="ЗА
 
 # ── карта по координатам: точки с подписями, зоны, линии
 def okno(lon, lat): return K.Okno(lon, lat)
-def map_base(ok, hot=None): return K.base(ok, hot=hot or "")
+_mb = {}
+def map_base(ok, hot=None, lift=22):
+    """подложка карты; суша поднята по яркости (в движке она почти сливается с морем)"""
+    key = (ok.lon, ok.lat, hot, lift)
+    if key not in _mb:
+        im = K.base(ok, hot=hot or "")
+        a = np.asarray(im, np.float32); mask = (a[:, :, 0] > 20).astype(np.float32)
+        a += (lift * mask)[:, :, None]
+        _mb[key] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    return _mb[key].copy()
 def map_points(t, ok, items, px=30):
     """items = [(подпись, lon, lat, t_show, side)] side: r/l/t; точка белая с кольцом"""
     lay = C.layer(); d = ImageDraw.Draw(lay); f = C.font("head_r", px * SS)

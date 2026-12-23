@@ -38,7 +38,7 @@ OK_C = okno((43.5, 48.9), (41.7, 44.6))          # Чечня — Дагеста
 CASPIAN = [(47.0, 44.3), (47.6, 43.0), (48.1, 42.0), (48.9, 41.0), (49.3, 40.0), (49.1, 39.0), (48.8, 38.4), (48.0, 38.5), (48.1, 39.6), (48.3, 40.6), (47.5, 41.6), (46.9, 42.6), (46.4, 43.6), (46.5, 44.3)]
 CORRIDOR = [(28.0, 53.5), (26.0, 54.4), (24.2, 54.9), (22.3, 54.8), (20.6, 54.7)]
 LIST = [  # подпись, lon, lat, ключ времени, сторона
-    ("Аджария", 41.8, 41.65, "adj", "l"), ("Абхазия", 41.0, 43.1, "abh", "t"), ("Нагорный Карабах", 46.8, 39.8, "karab", "r"), ("Южная Осетия", 44.0, 42.3, "oset", "r"),
+    ("Аджария", 41.8, 41.65, "adj", "b"), ("Абхазия", 41.0, 43.1, "abh", "l"), ("Нагорный Карабах", 46.8, 39.8, "karab", "l"), ("Южная Осетия", 44.0, 42.3, "oset", "b"),
     ("Крым", 34.1, 45.0, "krym", "t"), ("Латвия · 2 морские + 7 наземных баз", 24.3, 56.9, "latvia", "t"), ("Нарва", 28.2, 59.4, "narva", "r"),
     ("Казахстан", 67.0, 48.5, "kazah", "t"), ("Киргизия", 74.5, 41.6, "kazah", "r"),
 ]
@@ -50,7 +50,7 @@ def map_b(t, k_items=1.0, dim_except=None, t_ref=None):
     tt = t if t_ref is None else t_ref
     kk = lambda key: C.seg(tt, T[key], T[key] + 0.5)
     # Чечня — фактор
-    layers.append(C.alpha(map_points(tt, OK_B, [("Чечня — «только фактор»", 45.7, 43.3, T["faktor"], "b")], px=26) or C.layer().resize((W, H)), 0.75))
+    layers.append(C.alpha(map_points(tt, OK_B, [("Чечня · «только фактор»", 45.7, 43.3, T["faktor"], "t")], px=22) or C.layer().resize((W, H)), 0.85))
     kz = kk("kaspiy")
     if kz > 0: layers.append(C.alpha(K.zone_layer(CASPIAN, kz, OK_B, fill_a=60, hatch=True), 1.0 if dim_except in (None, "kaspiy") else 0.15))
     kc = kk("krym")
@@ -59,11 +59,11 @@ def map_b(t, k_items=1.0, dim_except=None, t_ref=None):
     if kl > 0: layers.append(C.alpha(K.line_layer(CORRIDOR, C.out_cubic(C.seg(tt, T["koridor"], T["koridor"] + 1.2)), OK_B, width=5, dash=None), 1.0 if dim_except in (None, "koridor") else 0.15))
     for nm in ("Kazakhstan", "Kyrgyzstan"):
         kq = kk("kazah")
-        if kq > 0: layers.append(C.alpha(K.zone_layer(country_ring(nm), kq, OK_B, fill_a=45, outline=True), 1.0 if dim_except is None else 0.15))
+        if kq > 0: layers.append(C.alpha(K.zone_layer(country_ring(nm), kq, OK_B, fill_a=32, outline=True), 1.0 if dim_except is None else 0.15))
     items = [(lab, lon, lat, T[key], side) for lab, lon, lat, key, side in LIST]
-    pts = map_points(tt, OK_B, items, px=28)
+    pts = map_points(tt, OK_B, items, px=22)
     if dim_except is not None:
-        keep = map_points(tt, OK_B, [(lab, lon, lat, T[key], side) for lab, lon, lat, key, side in LIST if key == dim_except], px=28)
+        keep = map_points(tt, OK_B, [(lab, lon, lat, T[key], side) for lab, lon, lat, key, side in LIST if key == dim_except], px=22)
         layers.append(C.alpha(pts, 0.15)); layers.append(keep)
     else:
         layers.append(C.alpha(pts, k_items))
@@ -81,9 +81,9 @@ def s_kto(t):
     kp = C.seg(t, T["pyatyi"], T["pyatyi"] + 0.6)
     if kp > 0:
         layers.append(ring_pulse(t, OK_A, 45.7, 43.3, kp, T["pyatyi"]))
-        layers.append(label(["5-Й МЕСЯЦ ВОЙНЫ"], kp, OK_A.xy(45.7, 43.3)[0] - 40, OK_A.xy(45.7, 43.3)[1] + 110, px=44, kind="head", color=C.WHITE, anchor="rs", track=0.1))
-    # запись в малой рамке
-    sc = 0.3; pos = (W - SAFE_X - FW * sc / 2, H - SAFE_Y - FH * sc / 2 - 10)
+        layers.append(label(["5-Й МЕСЯЦ ВОЙНЫ"], kp, OK_A.xy(45.7, 43.3)[0] - 40, OK_A.xy(45.7, 43.3)[1] - 70, px=44, kind="head", color=C.WHITE, anchor="rs", track=0.1))
+    # запись в малой рамке — слева внизу (Чёрное море), чтобы не закрывать Грозный
+    sc = 0.3; pos = (SAFE_X + FW * sc / 2, H - SAFE_Y - FH * sc / 2 - 40)
     layers.append(frame_window(tape(still(3), t, 0.6), C.seg(t, T["kto"] + 0.4, T["kto"] + 1.0), sc, pos, 0.2))
     layers.append(label(["„ВЗГЛЯД“, НАЧАЛО МАЯ 1995"], C.seg(t, T["kto"] + 0.8, T["kto"] + 1.3), pos[0], pos[1] + FH * sc / 2 + 34, px=20, anchor="ms", track=0.24))
     return C.fade(C.over(img, *layers).convert("RGB"), k)
