@@ -1,0 +1,33 @@
+name: f004_voice
+on:
+  workflow_dispatch:
+    inputs:
+      words:
+        description: "1 = после сборки посчитать пословный тайминг (Whisper)"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install numpy
+      - name: реплики из релиза f004-voice (voice_src.tar)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f004 && gh release download f004-voice -R ${{ github.repository }} -p voice_src.tar --clobber && mkdir -p voice/src && tar xf voice_src.tar -C voice/src && ls voice/src | wc -l
+          cp -f voice/src/voice_reps.json voice/voice_reps.json 2>/dev/null || true; cp -f results/f004_quotes.json voice/quotes.json
+      - name: сборка дорожки
+        run: cd f004 && python3 voice_build.py voice
+      - name: пословный тайминг
+        if: ${{ inputs.words == '1' }}
+        run: pip install openai-whisper && cd f004 && python3 golos_words.py
+      - name: коммит voice/
+        run: |
+          cd f004 && rm -rf voice/src && cd ..
+          git config user.name "f004-voice" && git config user.email "f004@users.noreply.github.com"
+          git add f004/voice && git commit -m "F004: дорожка голоса по репликам (запас 0,3 с) + пословный тайминг" || echo "без изменений"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin master && git push origin HEAD:master && break; sleep $((i*5)); done
