@@ -1,0 +1,45 @@
+name: f005_foto_merge
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "метка набора сборщика (тарбол sbor_<tag>.tar)"
+        required: false
+        default: "4"
+      reject:
+        description: "файлы-отбраковка через пробел (имена без папки)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REJECT: ${{ inputs.reject }}
+        run: |
+          mkdir -p foto_sbor new && cd foto_sbor && gh release download f005-clips -R ${{ github.repository }} -p f005_foto.tar --clobber && tar xf f005_foto.tar && rm f005_foto.tar && cd ..
+          echo "было: $(ls foto_sbor | wc -l)"
+          cd new && gh release download f005-clips -R ${{ github.repository }} -p "sbor_${{ inputs.tag }}.tar" --clobber && tar xf sbor_${{ inputs.tag }}.tar && cd ..
+          python3 - <<'PY'
+          import os, shutil
+          rej = set(os.environ.get("REJECT", "").split()); src = "new/sbor_out"; dst = "foto_sbor"; n = 0; skip = 0
+          for d in sorted(os.listdir(src)):
+              p = os.path.join(src, d)
+              if not os.path.isdir(p) or d.startswith("_"): continue
+              for f in sorted(os.listdir(p)):
+                  if not f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): continue
+                  if f in rej: skip += 1; continue
+                  if os.path.exists(os.path.join(dst, f)): print("уже есть, пропуск:", f); continue
+                  shutil.copyfile(os.path.join(p, f), os.path.join(dst, f)); n += 1
+          print("добавлено %d, отбраковано %d, всего %d" % (n, skip, len(os.listdir(dst))))
+          from collections import Counter
+          c = Counter(f.rsplit("_", 1)[0] for f in os.listdir(dst)); [print("  ", k, v) for k, v in sorted(c.items())]
+          PY
+          cat new/sbor_out/sources.tsv >> foto_sbor/sources_sbor${{ inputs.tag }}.tsv 2>/dev/null || true
+          cd foto_sbor && tar cf ../f005_foto.tar . && cd .. && ls -la f005_foto.tar
+          gh release upload f005-clips f005_foto.tar -R ${{ github.repository }} --clobber
