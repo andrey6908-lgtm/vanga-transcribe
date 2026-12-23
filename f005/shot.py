@@ -152,11 +152,13 @@ BALT = K.Okno(lon=(18.0, 34.0), lat=(52.5, 61.0))     # Прибалтика, Б
 CASP = K.Okno(lon=(36.0, 58.0), lat=(35.5, 48.5))     # Каспий до иранской границы
 KAZ = K.Okno(lon=(44.0, 88.0), lat=(36.0, 58.0))      # Казахстан, Киргизия
 AFG = K.Okno(lon=(40.0, 76.0), lat=(27.0, 47.0))      # от Грозного до Кабула
-OKNA = {"CAUC": CAUC, "BLACK": BLACK, "RUW": RUW, "UA": K.UA, "BALT": BALT, "CASP": CASP, "KAZ": KAZ, "AFG": AFG}
+MOLD = K.Okno(lon=(22.0, 38.0), lat=(43.0, 52.0))     # Приднестровье, Молдавия, Одесса
+HASA = K.Okno(lon=(30.0, 50.0), lat=(40.5, 49.5))     # от Севастополя до Хасавюрта
+OKNA = {"CAUC": CAUC, "BLACK": BLACK, "RUW": RUW, "UA": K.UA, "BALT": BALT, "CASP": CASP, "KAZ": KAZ, "AFG": AFG, "MOLD": MOLD, "HASA": HASA}
 PT = {"Москва": (37.62, 55.75), "Грозный": (45.69, 43.32), "Симферополь": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Киев": (30.52, 50.45),
       "Хасавюрт": (46.59, 43.25), "Таллин": (24.75, 59.44), "Тарту": (26.72, 58.38), "Сухуми": (41.02, 43.00), "Батуми": (41.64, 41.64), "Степанакерт": (46.75, 39.82),
       "Цхинвали": (43.97, 42.23), "Баку": (49.87, 40.41), "Астрахань": (48.04, 46.35), "Вильнюс": (25.28, 54.69), "Минск": (27.56, 53.90), "Рига": (24.11, 56.95),
-      "Нарва": (28.19, 59.38), "Хунзах": (46.70, 42.54), "Чиркей": (46.87, 42.98), "Калининград": (20.51, 54.71), "Махачкала": (47.50, 42.98), "Астана": (71.43, 51.17), "Алма-Ата": (76.95, 43.24), "Бишкек": (74.59, 42.87), "Красноярск": (92.87, 56.01), "Тирасполь": (29.63, 46.84), "Донецк": (37.80, 48.00)}
+      "Нарва": (28.19, 59.38), "Хунзах": (46.70, 42.54), "Чиркей": (46.87, 42.98), "Калининград": (20.51, 54.71), "Махачкала": (47.50, 42.98), "Астана": (71.43, 51.17), "Алма-Ата": (76.95, 43.24), "Бишкек": (74.59, 42.87), "Красноярск": (92.87, 56.01), "Тирасполь": (29.63, 46.84), "Донецк": (37.80, 48.00), "Кишинёв": (28.86, 47.01), "Одесса": (30.73, 46.48)}
 
 # ───────────────────────── кадры (tt — секунда внутри кадра, d — его длина, t — секунда куска)
 def sh_title(tt, d, t, name, sub=None, num="", px=170):
@@ -425,10 +427,12 @@ def _pic(t, n, pic_before=None):
     elif t < a0: pic = pic_before if pic_before is not None else f5.still(n)
     else: pic = f5.still(n, last=True)
     return pic, playing, a0, dd
-def sh_zapis(tt, d, t, n, words="", tc="", label=None, pic_before=None, scale=1.0, small=False, glitch_at=None, brackets_at=None, note=None):
+def sh_zapis(tt, d, t, n, words="", tc="", label=None, pic_before=None, scale=1.0, small=False, glitch_at=None, brackets_at=None, note=None, video_until=None, after_photo=None, after_caption=None):
     """окно записи: плёнка, рамка, честная подпись; слова Дудаева печатаются справа; small — окно малое справа сверху, слева место под строки"""
     pic, playing, a0, dd = _pic(t, n, pic_before)
-    pic = f5.tape(pic, t, 0.6)
+    photo_on = video_until is not None and after_photo and t - a0 >= video_until
+    if photo_on: pic = C.kb(f5.foto(after_photo), t - a0 - video_until, 0.06, 0.5, 0.45, (FW, FH))
+    pic = f5.tape(pic, t, 0.6 if not photo_on else 0.3)
     img = lamp_bg(tt, d, 107, zoom=0.02, r=1700, dark=0.12, sway=40)
     kin = C.seg(tt, 0.0, 0.5)
     if small:
@@ -438,7 +442,8 @@ def sh_zapis(tt, d, t, n, words="", tc="", label=None, pic_before=None, scale=1.
     dimk = 0.0 if (playing or t < a0) else 0.3
     lays = [f5.frame_window(pic, kin, sc, pos, dimk)]
     cap_y = pos[1] + FH * sc / 2 + 64
-    lays.append(C.caption("„Взгляд“, начало мая 1995 года", "запись интервью · 1 ч 29 мин", None, k=C.seg(tt, 0.3, 0.8), y=min(cap_y, CAP_Y), x=pos[0] - FW * sc / 2))
+    if photo_on and after_caption: lays.append(C.caption(after_caption[0], after_caption[1], None, k=1.0, y=min(cap_y, CAP_Y), x=pos[0] - FW * sc / 2))
+    else: lays.append(C.caption("„Взгляд“, начало мая 1995 года", "запись интервью · 1 ч 29 мин", None, k=C.seg(tt, 0.3, 0.8), y=min(cap_y, CAP_Y), x=pos[0] - FW * sc / 2))
     if tc and t >= a0 - 0.2: lays.append(f5.tc_tag(tc, C.seg(t, a0 - 0.2, a0 + 0.2), x=pos[0] + FW * sc / 2, y=pos[1] - FH * sc / 2 - 16))
     RX = (pos[0] + FW * sc / 2 + 60) if not small else SAFE_X + 60; RW = (W - SAFE_X - RX) if not small else (pos[0] - FW * sc / 2 - 60 - RX)
     if label and t < a0: lays.append(C.text_layer(label if isinstance(label, list) else [label], "head_l", 40, C.GREY, RX, 420, "ls", 0.22, lead=1.3, a=C.seg(tt, 0.3, 0.8)))
