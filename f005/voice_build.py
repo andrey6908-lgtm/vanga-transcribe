@@ -178,7 +178,7 @@ def write_piece(track, timing, srt, a, b, name, V):
     open(f"{V}/voice_{name}.srt","w",encoding="utf-8").write("\n".join(out))
     return b-a
 if __name__=="__main__":
-    segs=json.load(open(f"{SRC}/f005_segments.json",encoding="utf-8"))
+    segs=json.load(open(f"{V}/f005_segments.json",encoding="utf-8"))
     audio=load(f"{SRC}/planeta.mp3"); cues=parse_srt(f"{SRC}/planeta.srt")
     wp=f"{SRC}/planeta_words.json"
     bounds=align(segs,cues,audio,"planeta")
@@ -203,12 +203,13 @@ if __name__=="__main__":
         d=write_piece(track,timing,srt,cut_times[k],cut_times[k+1],f"K{k+1}",V); bounds_out.append(round(cut_times[k+1],3))
         print("К%d: %.2f–%.2f (%d:%04.1f)"%(k+1,cut_times[k],cut_times[k+1],d//60,d%60))
     json.dump(bounds_out, open(f"{SRC}/bounds.json","w"))
-    # запасное начало
-    zs=json.load(open(f"{SRC}/f005_zapas_segments.json",encoding="utf-8"))
-    za=load(f"{SRC}/zapas.mp3"); zc=parse_srt(f"{SRC}/zapas.srt")
-    wz=f"{SRC}/zapas_words.json"
-    zb=align(zs,zc,za,"zapas")
-    if os.path.exists(wz): zb=align_words(zs,json.load(open(wz,encoding="utf-8")),"zapas",fallback=zb)
-    zt,ztim,zsrt=assemble([{"type":"pause","seconds":1.0}]+zs,za,zc,zb,"zapas")
-    save_mp3(zt,f"{V}/voice_K1_ЗАПАС.mp3"); json.dump(ztim,open(f"{V}/timing_K1_ЗАПАС.json","w",encoding="utf-8"),ensure_ascii=False,indent=1); open(f"{V}/voice_K1_ЗАПАС.srt","w",encoding="utf-8").write("\n".join(zsrt))
-    print("К1_ЗАПАС: %.1f с"%(len(zt)/SR))
+    # запасное начало (если есть все исходники)
+    if os.path.exists(f"{SRC}/zapas.srt") and os.path.exists(f"{V}/f005_zapas_segments.json"):
+        zs=json.load(open(f"{V}/f005_zapas_segments.json",encoding="utf-8"))
+        za=load(f"{SRC}/zapas.mp3"); zc=parse_srt(f"{SRC}/zapas.srt")
+        wz=f"{SRC}/zapas_words.json"
+        zb=align(zs,zc,za,"zapas")
+        if os.path.exists(wz): zb=align_words(zs,json.load(open(wz,encoding="utf-8")),"zapas",fallback=zb)
+        zt,ztim,zsrt=assemble([{"type":"pause","seconds":1.0}]+zs,za,zc,zb,"zapas")
+        save_mp3(zt,f"{V}/voice_K1_ЗАПАС.mp3"); json.dump(ztim,open(f"{V}/timing_K1_ЗАПАС.json","w",encoding="utf-8"),ensure_ascii=False,indent=1); open(f"{V}/voice_K1_ЗАПАС.srt","w",encoding="utf-8").write("\n".join(zsrt))
+        print("К1_ЗАПАС: %.1f с"%(len(zt)/SR))
