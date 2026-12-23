@@ -1,0 +1,32 @@
+name: f001_hunt
+on:
+  workflow_dispatch:
+    inputs:
+      get:
+        description: "номера из manifest.json через пробел (пусто = поиск и листы)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: hunt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f001
+          if [ -z "${{ inputs.get }}" ]; then
+            python3 hunt.py
+            tar cf hunt_sheets.tar hunt/*.jpg hunt/manifest.json
+            gh release upload f001-src hunt_sheets.tar -R ${{ github.repository }} --clobber
+          else
+            gh release download f001-src -R ${{ github.repository }} -p hunt_sheets.tar --clobber && tar xf hunt_sheets.tar
+            python3 hunt.py --get ${{ inputs.get }}
+            tar cf hunt_get.tar hunt/get
+            gh release upload f001-src hunt_get.tar -R ${{ github.repository }} --clobber
+          fi
