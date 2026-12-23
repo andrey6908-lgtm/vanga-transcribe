@@ -111,7 +111,7 @@ def main():
         for n in sys.argv[2:]:
             it = man[int(n)]
             ext = os.path.splitext(it["url"])[1].lower()
-            dst = os.path.join(OUT, "get", "%s_%03d%s" % (it["piece"], int(n), ext))
+            dst = os.path.join(OUT, "get", "%s%03d_%s%s" % (MODE[0], int(n), it["piece"], ext))
             req = urllib.request.Request(it["url"], headers=UA)
             with urllib.request.urlopen(req, timeout=600) as r, open(dst, "wb") as f:
                 f.write(r.read())
