@@ -13,8 +13,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -x
           mkdir -p k && cd k
-          gh release download f001-clips -R ${{ github.repository }} -p "F001_K?.mp4"
+          gh release view f001-clips -R ${{ github.repository }} --json assets --jq '.assets[].name'
+          for i in 1 2 3 4 5 6 7 8 9; do gh release download f001-clips -R ${{ github.repository }} -p "F001_K$i.mp4" --clobber; done
           ls -la
           for i in 1 2 3 4 5 6 7 8 9; do echo "file '$PWD/F001_K$i.mp4'" >> list.txt; echo "K$i $(ffprobe -v error -show_entries format=duration -of csv=p=0 F001_K$i.mp4)"; done
           # видео без пережатия; звук — пережать единым потоком, чтобы стыки были бесшовными
