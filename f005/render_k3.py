@@ -13,17 +13,17 @@ SRC = "источник в реестре"
 t_srav = cue("Крымские депутаты") - cue("Дудаев в мае")
 ZAB = ["…actions against Dudayev can be considered a first step", "on the way of strengthening Russian statehood", "and reunion of all Russian territories.",
        "It is time for Russia to put in order the situation", "in Sevastopol — the main Black Sea naval base,", "and in Crimea in general."]
-S.AMBIENT = [ph("соб_parlament_kryma", 5), ph("соб_kremlin", 4), ph("соб_flot_sevastopol", 6), ph("dudaev", 14), ph("соб_parlament_kryma", 3), ph("соб_kremlin", 6)]
+S.AMBIENT = [ph("соб_simferopol", 3), ph("соб_krym_1990e", 3), ph("соб_flot_sevastopol", 9), ph("соб_kiev_1995", 1), ph("соб_simferopol", 4), ph("соб_krym_1990e", 4), ph("соб_flot_sevastopol", 11)]  # realloc.py: планов на подложке 9, подложек 7 — без повторов внутри куска и с другими кусками
 SPEC = [
     (0.0, "act", dict(num="I", word_="ПРОСЬБА", date="январь 1995 года")),
-    ("Войска в Чечне всего", "foto", dict(key=ph("соб_grozny_1995", 2), place="Чечня, январь 1995 · первый месяц войны", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("tank", 300, 300, 0.2, 100), ("calendar", 1620, 300, 0.5, 90)])),
+    ("Войска в Чечне всего", "foto", dict(key=ph("соб_grozny_1995", 5), place="Чечня, январь 1995 · первый месяц войны", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("tank", 300, 300, 0.2, 100), ("calendar", 1620, 300, 0.5, 90)])),
     (("Симферополь", 4.0), "map", dict(okno="BLACK", ring="Симферополь", zone="Крым", points=[("Симферополь", "l")], date="ЯНВАРЬ 1995", label="Симферополь · Республика Крым", zoom=0.16, icons=[("parliament", "Симферополь", 0.3, 100)]), "wipe"),
     ("У Крыма тогда свой", "foto", dict(key=ph("соб_parlament_kryma", 1), place="Симферополь · парламент Крыма", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("flag", 1620, 300, 0.3, 100), ("book", 1620, 440, 0.7, 90)], word_="СВОЙ ПРЕЗИДЕНТ")),
     ("Юрий Мешков", "portrait", dict(key=ph("meshkov", 1), who="Юрий Мешков", what="президент Республики Крым · 1994–1995", year="1994", cy=0.2)),
     ("Мешков победил на выборах", "foto", dict(key=ph("meshkov", 2), place="Юрий Мешков · выборы президента Крыма, 1994", date=SRC, cx=0.5, cy=0.3, zoom=0.1, icons=[("ballot", 1620, 300, 0.3, 100)], word_="1994")),
     ("Но Москва его уже", "map", dict(okno="RUW", route=("Симферополь", "Москва"), points=[("Симферополь", "l"), "Москва"], date="ОСЕНЬ 1994", label="Москва его не поддержала", zoom=0.08, icons=[("kremlin", "Москва", 0.3, 90), ("fly", "envelope", "Симферополь", "Москва", 0.3, 1.6, 60)]), "wipe"),
     ("когда он схватился", "foto", dict(key=ph("соб_parlament_kryma", 2), place="парламент Крыма · осень 1994: Мешков против парламента", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("gavel", 1620, 300, 0.3, 100)], word_="КОНФЛИКТ")),
-    (("Кремль", 20.0), "foto", dict(key=ph("соб_kremlin", 1), place="Москва · Кремль", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("kremlin", 1620, 300, 0.3, 110)], word_="НЕ ВМЕШАЛСЯ")),
+    (("Кремль", 20.0), "foto", dict(key=ph("соб_kremlin", 3), place="Москва · Кремль", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("kremlin", 1620, 300, 0.3, 110)], word_="НЕ ВМЕШАЛСЯ")),
     ("как пишет Малыгин", "paper", dict(head="«Крымский узел»", lines=["А. Малыгин", "осень 1994: Кремль вмешиваться не стал"], caption_=("по книге А. Малыгина «Крымский узел»", None), seed=29)),
     ("А в крымском парламенте", "foto", dict(key=ph("соб_parlament_kryma", 3), place="парламент Крыма · фракция «Россия»", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("flag", 1620, 300, 0.3, 100)], word_="ФРАКЦИЯ «РОССИЯ»")),
     (pstart(1), "counter", dict(value="1 ИСТОЧНИК", top="об этом эпизоде мы знаем из", px=220, seed=1)),
@@ -37,10 +37,10 @@ SPEC = [
     ("и в Крыму в целом", "map", dict(okno="BLACK", zone="Крым", date="ЯНВАРЬ 1995", label="и в Крыму в целом", word_="И В КРЫМУ В ЦЕЛОМ", zoom=0.1)),
     (pstart(3), "wall", dict(cards=[("Дудаев · май 1995", "закончат в Чечне — пойдут в Крым"), ("депутаты · январь 1995", "Чечня — первый шаг, дальше Крым")], step=max(1.0, t_srav), seed=3)),
     ("Одна мысль с двух", "foto", dict(key=ph("dudaev", 10), place="одна мысль с двух противоположных сторон", date=SRC, cx=0.5, cy=0.3, zoom=0.1, bw=True, word_="ОДНА МЫСЛЬ")),
-    (pstart(4), "foto", dict(key=ph("соб_kremlin", 2), place="кто это пишет: не Генеральный штаб и не Кремль", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("kremlin", 300, 300, 0.2, 100), ("epaulet", 1620, 300, 0.5, 90)], word_="НЕ КРЕМЛЬ")),
+    (pstart(4), "foto", dict(key=ph("соб_kremlin", 4), place="кто это пишет: не Генеральный штаб и не Кремль", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("kremlin", 300, 300, 0.2, 100), ("epaulet", 1620, 300, 0.5, 90)], word_="НЕ КРЕМЛЬ")),
     ("из Симферополя в Москву", "map", dict(okno="RUW", route=("Симферополь", "Москва"), points=[("Симферополь", "l"), "Москва"], date="ЯНВАРЬ 1995", label="просьба снизу: из Симферополя в Москву", zoom=0.08, icons=[("fly", "envelope", "Симферополь", "Москва", 0.3, 1.8, 64)]), "wipe"),
     ("И даже она не прошла", "counter", dict(value="5 ГОЛОСОВ", top="не хватило", bottom="по Заборскому", px=210, seed=4)),
-    ("Запомните эти пять", "foto", dict(key=ph("соб_parlament_kryma", 1), place="парламент Крыма · не хватило пяти голосов", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("ballot", 1620, 300, 0.3, 100)], word_="ЗАПОМНИТЕ: 5")),
+    ("Запомните эти пять", "foto", dict(key=ph("соб_parlament_kryma", 5), place="парламент Крыма · не хватило пяти голосов", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("ballot", 1620, 300, 0.3, 100)], word_="ЗАПОМНИТЕ: 5")),
     ("Знал ли Дудаев", "foto", dict(key=ph("dudaev", 11), place="знал ли Дудаев об этом тексте — неизвестно", date=SRC, cx=0.5, cy=0.3, zoom=0.1, word_="НЕИЗВЕСТНО")),
     ("Совпадение мысли", "wall", dict(cards=[("совпадение мысли", ""), ("один источник — ?", "ещё не значит")], step=0.9, seed=5)),
     (pstart(5), "ladder", dict(lit=1, new_doc=(0, "ЯНВАРЬ 1995"), t_new=0.5, title="ступень первая · просьба — бумага есть")),
