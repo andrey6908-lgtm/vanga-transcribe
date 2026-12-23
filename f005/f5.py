@@ -131,6 +131,15 @@ def bottom_shade(img, h=300, k=0.78):
         _shade = np.ones((H, W, 1), np.float32); _shade[H - h:, :, 0] = (1 - k * g)[:, None]
     a = np.asarray(img.convert("RGB"), np.float32) * _shade
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+_tshade = None
+def top_shade(img, h=260, k=0.7):
+    """тёмный градиент сверху — чтобы надписи читались на светлом небе"""
+    global _tshade
+    if _tshade is None:
+        g = np.linspace(1, 0, h, dtype=np.float32) ** 1.6
+        _tshade = np.ones((H, W, 1), np.float32); _tshade[:h, :, 0] = (1 - k * g)[:, None]
+    a = np.asarray(img.convert("RGB"), np.float32) * _tshade
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 _foto_cache = {}
 def foto(name, maxw=2100):
     if name not in _foto_cache:

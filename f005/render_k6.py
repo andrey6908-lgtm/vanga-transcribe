@@ -86,13 +86,13 @@ def s_iyun(t):
     lay = C.layer(); d = ImageDraw.Draw(lay); k = C.seg(t, T["iyun"], T["iyun"] + 1.0); y = 300 * SS; xa, xb = (SAFE_X + 60) * SS, (W - SAFE_X - 60) * SS
     d.line([(xa, y), (xa + (xb - xa) * C.out_cubic(k), y)], fill=C.GREY2 + (255,), width=3 * SS)
     C.tracked(d, xa, y - 30 * SS, "1996", C.font("head", 40 * SS), C.WHITE + (int(255 * k),), 0.08)
-    for frac, d1, d2, t0 in ((0.45, "ИЮНЬ", "Лебедь — секретарь Совета безопасности", T["sovbez"] - 0.6), (0.66, "31 АВГУСТА", "Хасавюрт: соглашения с Масхадовым, война остановлена", T["avgust"]), (0.30, "АПРЕЛЬ", "гибель Дудаева", T["pogib"] - 0.3)):
+    for frac, d1, d2, t0 in ((0.44, "ИЮНЬ", "Лебедь — секретарь Совета безопасности", T["sovbez"] - 0.6), (0.74, "31 АВГУСТА", "Хасавюрт: соглашения с Масхадовым, война остановлена", T["avgust"]), (0.22, "АПРЕЛЬ", "гибель Дудаева", T["pogib"] - 0.3)):
         kk = C.seg(t, t0, t0 + 0.5)
         if kk <= 0: continue
         x = xa + (xb - xa) * frac; col = C.RED if d1 == "АПРЕЛЬ" else C.WHITE
         d.rectangle([x - 2 * SS, y - 20 * SS * kk, x + 2 * SS, y + 20 * SS * kk], fill=col + (255,))
         C.tracked(d, x, y - 40 * SS, d1, C.font("head_r", 30 * SS), col + (int(255 * kk),), 0.14, "ms")
-        for i, ln in enumerate(C.wrap(d2, "head_l", 24, 300)): C.tracked(d, x, y + (56 + i * 30) * SS, ln.upper(), C.font("head_l", 24 * SS), C.GREY + (int(255 * kk),), 0.12, "ms")
+        for i, ln in enumerate(C.wrap(d2, "head_l", 24, 260)): C.tracked(d, x, y + (56 + i * 30) * SS, ln.upper(), C.font("head_l", 24 * SS), C.GREY + (int(255 * kk),), 0.12, "ms")
     layers.append(C.done(lay))
     kn = C.seg(t, T["nedozhil"], T["nedozhil"] + 0.6)
     if kn > 0:
@@ -142,7 +142,7 @@ def s_torg(t):
     layers = []
     if t < T["neodin"] - 0.4:
         ph = foto("sevastopol_01.jpg"); k = C.seg(t, T["torg"], T["torg"] + 0.6)
-        img = bottom_shade(C.fade(C.kb(ph, t - T["torg"], 0.04, 0.5, 0.5), 0.3 + 0.7 * k))
+        img = top_shade(bottom_shade(C.fade(C.kb(ph, t - T["torg"], 0.04, 0.5, 0.5), 0.3 + 0.7 * k)), h=420, k=0.75)
         layers.append(C.caption("Севастополь · главная база Черноморского флота", "фото 2011 года, Petar Milošević, CC BY-SA 3.0 · Викисклад", None, k=C.seg(t, T["torg"] + 0.4, T["torg"] + 1.0)))
         layers.append(label(["НАПОМНИМ, О ЧЁМ ТОРГ"], k, SAFE_X, SAFE_Y + 70, px=34, kind="head_r", color=C.WHITE, track=0.2))
         kd = C.seg(t, T["delyat"], T["delyat"] + 1.0)
