@@ -187,7 +187,7 @@ def s_fakt(t):
     img = bg_dark()
     layers = [strike_lines([("ФАКТ: В 1995 МОСКВА В КРЫМ НЕ ПОШЛА", T["neposhla"] - 1.6, None), ("СПОР — О ЗАМЫСЛЕ", T["zamysel"], None), ("ЗАМЫСЕЛ ДОКАЗЫВАЕТ ТОЛЬКО ДОКУМЕНТ", T["dokument"] - 0.8, None), ("ДОКУМЕНТА ПОКА НЕТ", T["net"], None)], t, SAFE_X + 60, 300, px=44, step=100)]
     ki = C.seg(t, T["idem"], T["idem"] + 0.6)
-    layers.append(label(["→ 1996"], ki, W - SAFE_X, H - SAFE_Y - 60, px=120, kind="head", color=C.WHITE, anchor="rs", track=0.04))
+    layers.append(label(["ДАЛЬШЕ: 1996"], ki, W - SAFE_X, H - SAFE_Y - 60, px=120, kind="head", color=C.WHITE, anchor="rs", track=0.04))
     layers.append(mini_ladder(t, 1.0, 2, x=SAFE_X + 60, y=H - SAFE_Y - 40))
     return C.over(img, *layers).convert("RGB")
 

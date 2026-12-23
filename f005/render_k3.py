@@ -153,7 +153,7 @@ def s_kto(t):
     kp = C.seg(t, T["pyat"], T["pyat"] + 0.6)
     layers.append(label(["НЕ ХВАТИЛО 5 ГОЛОСОВ"], kp, SAFE_X + 60 + 14 * 40 + 80, 490, px=40, kind="head_r", color=C.RED, track=0.1))
     layers.append(label(["по докладу Заборского"], kp, SAFE_X + 60 + 14 * 40 + 80, 530, px=26, track=0.16))
-    layers.append(strike_lines([("ЗНАЛ ЛИ ДУДАЕВ ОБ ЭТОМ ТЕКСТЕ? — НЕИЗВЕСТНО", T["znal"], None), ("СОВПАДЕНИЕ МЫСЛИ ≠ ОДИН ИСТОЧНИК", T["sovpad"], None)], t, SAFE_X + 60, 760, px=36, step=70))
+    layers.append(strike_lines([("ЗНАЛ ЛИ ДУДАЕВ ОБ ЭТОМ ТЕКСТЕ? — НЕИЗВЕСТНО", T["znal"], None), ("СОВПАДЕНИЕ МЫСЛИ — ЕЩЁ НЕ ОДИН ИСТОЧНИК", T["sovpad"], None)], t, SAFE_X + 60, 760, px=36, step=70))
     layers.append(mini_ladder(t, 1.0, 1))
     return C.over(img, *layers).convert("RGB")
 
@@ -164,7 +164,7 @@ def s_stupen(t):
     layers.append(label(["НА ПЕРВОЙ СТУПЕНИ БУМАГА ЕСТЬ"], C.seg(t, T["bumaga"], T["bumaga"] + 0.5), SAFE_X, SAFE_Y + 70, px=36, kind="head_r", color=C.WHITE, track=0.2))
     layers.append(label(["ОСТАНОВЛЕНО В САМОМ СИМФЕРОПОЛЕ"], C.seg(t, T["ostanov"], T["ostanov"] + 0.5), SAFE_X, SAFE_Y + 120, px=30, track=0.24))
     kd = C.seg(t, T["dva"], T["dva"] + 0.5)
-    layers.append(label(["ЧЕРЕЗ 2 МЕСЯЦА →"], kd, W - SAFE_X, H - SAFE_Y - 30, px=44, kind="head", color=C.WHITE, anchor="rs", track=0.1))
+    layers.append(label(["ЧЕРЕЗ 2 МЕСЯЦА…"], kd, W - SAFE_X, H - SAFE_Y - 30, px=44, kind="head", color=C.WHITE, anchor="rs", track=0.1))
     return C.over(img, *layers).convert("RGB")
 
 def frame(t):

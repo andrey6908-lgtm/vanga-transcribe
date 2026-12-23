@@ -24,7 +24,7 @@ OK_RU = okno((24.0, 50.0), (43.0, 58.0))
 def s_title(t):
     img = bg_dark()
     k = C.seg(t, 0.0, 0.6) * (1 - C.seg(t, T["marta"] + 0.4, T["marta"] + 1.0))
-    return C.over(img, act_card(t, k, "✓", "Проверка делом", "март 1995 года")).convert("RGB")
+    return C.over(img, act_card(t, k, "17", "Проверка делом", "17 марта 1995 года")).convert("RGB")
 
 def s_marta(t):
     img = bg_dark(); layers = []
@@ -60,7 +60,7 @@ def s_povod(t):
     kc = C.seg(t, T["cekov"], T["cekov"] + 1.2)
     if kc > 0:
         layers.append(K.line_layer([(34.1, 44.95), (35.5, 47.5), (36.8, 51.0), (37.6, 55.75)], C.out_cubic(kc), OK_RU, width=5, dash=(18, 14)))
-        layers.append(label(["ЦЕКОВ → МОСКВА: ПРОСЬБА О ПОМОЩИ"], C.seg(t, T["cekov"] + 0.3, T["cekov"] + 0.8), OK_RU.xy(36.2, 50.0)[0] + 40, OK_RU.xy(36.2, 50.0)[1], px=30, kind="head_r", color=C.WHITE, track=0.2))
+        layers.append(label(["ЦЕКОВ — МОСКВЕ: ПРОСЬБА О ПОМОЩИ"], C.seg(t, T["cekov"] + 0.3, T["cekov"] + 0.8), OK_RU.xy(36.2, 50.0)[0] + 40, OK_RU.xy(36.2, 50.0)[1], px=30, kind="head_r", color=C.WHITE, track=0.2))
         layers.append(label(["Сергей Цеков — спикер парламента Крыма"], C.seg(t, T["cekov"] + 0.6, T["cekov"] + 1.1), OK_RU.xy(36.2, 50.0)[0] + 40, OK_RU.xy(36.2, 50.0)[1] + 36, px=24, track=0.16))
     layers.append(mini_ladder(t, 1.0, 1))
     return C.over(img, *layers).convert("RGB")
@@ -114,13 +114,13 @@ def s_aprel(t):
     lay = C.layer(); d = ImageDraw.Draw(lay); y = 420 * SS; xa, xb = (SAFE_X + 60) * SS, (W - SAFE_X - 60) * SS
     d.line([(xa, y), (xa + (xb - xa) * C.out_cubic(k), y)], fill=C.GREY2 + (255,), width=3 * SS)
     C.tracked(d, xa, y - 30 * SS, "1995", C.font("head", 40 * SS), C.WHITE + (int(255 * k),), 0.08)
-    for frac, d1, d2, t0 in ((0.21, "17 МАРТА", "конституция Крыма отменена", T["aprel"] + 0.3), (0.30, "20 АПРЕЛЯ", "спецназ разгоняет митинг · ~1000 человек", T["miting"]), (0.83, "1 НОЯБРЯ", "новая конституция Крыма · поста президента нет", T["noyabr"])):
+    for frac, d1, d2, t0 in ((0.12, "17 МАРТА", "конституция Крыма отменена", T["aprel"] + 0.3), (0.36, "20 АПРЕЛЯ", "спецназ разгоняет митинг · около 1000 человек", T["miting"]), (0.84, "1 НОЯБРЯ", "новая конституция Крыма · поста президента нет", T["noyabr"])):
         km = C.seg(t, t0, t0 + 0.5)
         if km <= 0: continue
         x = xa + (xb - xa) * frac
         d.rectangle([x - 2 * SS, y - 20 * SS * km, x + 2 * SS, y + 20 * SS * km], fill=C.WHITE + (255,))
         C.tracked(d, x, y - 40 * SS, d1, C.font("head_r", 30 * SS), C.WHITE + (int(255 * km),), 0.14, "ms")
-        for i, ln in enumerate(C.wrap(d2, "head_l", 24, 330)):
+        for i, ln in enumerate(C.wrap(d2, "head_l", 24, 300)):
             C.tracked(d, x, y + (56 + i * 30) * SS, ln.upper(), C.font("head_l", 24 * SS), C.GREY + (int(255 * km),), 0.12, "ms")
     layers = [C.done(lay)]
     layers.append(label(["У ЗДАНИЯ ПАРЛАМЕНТА КРЫМА"], C.seg(t, T["aprel"] + 0.5, T["aprel"] + 1.0), SAFE_X, SAFE_Y + 70, px=34, kind="head_r", color=C.WHITE, track=0.2))
@@ -140,14 +140,18 @@ def s_kartina(t):
         x = SAFE_X + 80 + side * 880; a = int(255 * C.smoother(k)); y = 380
         C.tracked(d, x * SS, y * SS, head, C.font("head_r", 36 * SS), C.GREY + (a,), 0.22)
         C.tracked(d, x * SS, (y + 90) * SS, "ЧЕЧНЯ", C.font("head", 72 * SS), C.WHITE + (a,), 0.08)
-        C.tracked(d, (x + 300) * SS, (y + 90) * SS, arrow, C.font("head", 72 * SS), C.RED + (a,), 0.0)
+        ax, ay = (x + 300) * SS, (y + 62) * SS
+        if arrow == "→":
+            d.line([(ax, ay), (ax + 90 * SS, ay)], fill=C.RED + (a,), width=6 * SS); d.line([(ax + 60 * SS, ay - 26 * SS), (ax + 90 * SS, ay), (ax + 60 * SS, ay + 26 * SS)], fill=C.RED + (a,), width=6 * SS)
+        else:
+            d.line([(ax + 10 * SS, ay - 30 * SS), (ax + 80 * SS, ay + 30 * SS)], fill=C.RED + (a,), width=6 * SS); d.line([(ax + 10 * SS, ay + 30 * SS), (ax + 80 * SS, ay - 30 * SS)], fill=C.RED + (a,), width=6 * SS)
         C.tracked(d, (x + 420) * SS, (y + 90) * SS, "КРЫМ", C.font("head", 72 * SS), C.WHITE + (a,), 0.08)
         C.tracked(d, x * SS, (y + 150) * SS, body, C.font("serif_i", 32 * SS), C.GREY + (a,), 0.0)
     layers.append(C.done(lay))
     layers.append(label(["ВОЙНА ОДНА — ОБЪЯСНЕНИЯ ПРОТИВОПОЛОЖНЫЕ"], C.seg(t, T["odna"], T["odna"] + 0.5), W / 2, 700, px=36, kind="head_r", color=C.WHITE, anchor="ms", track=0.16))
     layers.append(label(["мы к этому вернёмся"], C.seg(t, T["vernemsya"], T["vernemsya"] + 0.5), W / 2, 750, px=28, kind="serif_i", anchor="ms", track=0.0))
     ks = C.seg(t, T["sila"] - 1.0, T["sila"] - 0.5)
-    layers.append(label(["АПРЕЛЬ · В МОСКВЕ ЗАГОВОРИЛИ О СИЛЕ →"], ks, W - SAFE_X, H - SAFE_Y - 30, px=40, kind="head", color=C.WHITE, anchor="rs", track=0.1))
+    layers.append(label(["АПРЕЛЬ · В МОСКВЕ ЗАГОВОРИЛИ О СИЛЕ…"], ks, W - SAFE_X, H - SAFE_Y - 30, px=40, kind="head", color=C.WHITE, anchor="rs", track=0.1))
     layers.append(mini_ladder(t, 1.0, 1))
     return C.over(img, *layers).convert("RGB")
 
