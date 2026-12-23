@@ -6,12 +6,12 @@ import re, os, sys, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOTO = [os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv")), "foto_sbor"), os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv")), "foto")]
 def resolve(slug, n):
-    for base in FOTO:
-        for cand in ("%s_%02d" % (slug, n), "%s_%d" % (slug, n)):
-            m = glob.glob(os.path.join(base, cand + ".*"))
-            if m: return os.path.basename(m[0])
-        m = sorted(glob.glob(os.path.join(base, slug + "_*.*")))
-        if m: return os.path.basename(m[(n - 1) % len(m)])
+    """точно как shot.ph(): сперва точный номер в foto_sbor или foto, потом по модулю в foto_sbor, потом в foto"""
+    for cand in ("%s_%02d" % (slug, n), "%s_%d" % (slug, n)):
+        m = glob.glob(os.path.join(FOTO[0], cand + ".*")) + glob.glob(os.path.join(FOTO[1], cand + ".*"))
+        if m: return os.path.basename(m[0])
+    m = sorted(glob.glob(os.path.join(FOTO[0], slug + "_*.*"))) or sorted(glob.glob(os.path.join(FOTO[1], slug + "_*.*")))
+    if m: return os.path.basename(m[(n - 1) % len(m)])
     return "%s_%02d" % (slug, n)
 PH = re.compile(r'ph\(\s*"([^"]+)"\s*(?:,\s*(\d+))?\s*\)')
 amb = {}; exp = {}; amb_of = {}
