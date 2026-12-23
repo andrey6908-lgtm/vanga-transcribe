@@ -6,6 +6,14 @@ on:
         description: "номера из manifest.json через пробел (пусто = поиск и листы)"
         required: false
         default: ""
+      tag:
+        description: "метка набора (пусто = первый, _2 = второй заход)"
+        required: false
+        default: ""
+      minw:
+        description: "минимальная ширина фото"
+        required: false
+        default: "1400"
 permissions:
   contents: write
 jobs:
@@ -18,15 +26,17 @@ jobs:
       - name: hunt
         env:
           GH_TOKEN: ${{ github.token }}
+          HUNT_TAG: ${{ inputs.tag }}
+          HUNT_MINW: ${{ inputs.minw }}
         run: |
           cd f005
           if [ -z "${{ inputs.get }}" ]; then
             python3 hunt.py
-            tar cf hunt_sheets.tar hunt/*.jpg hunt/manifest.json
-            gh release upload f005-clips hunt_sheets.tar -R ${{ github.repository }} --clobber
+            tar cf "hunt_sheets${HUNT_TAG}.tar" hunt${HUNT_TAG}/*.jpg hunt${HUNT_TAG}/manifest.json
+            gh release upload f005-clips "hunt_sheets${HUNT_TAG}.tar" -R ${{ github.repository }} --clobber
           else
-            gh release download f005-clips -R ${{ github.repository }} -p hunt_sheets.tar --clobber && tar xf hunt_sheets.tar
+            gh release download f005-clips -R ${{ github.repository }} -p "hunt_sheets${HUNT_TAG}.tar" --clobber && tar xf "hunt_sheets${HUNT_TAG}.tar"
             python3 hunt.py --get ${{ inputs.get }}
-            tar cf hunt_get.tar hunt/get
-            gh release upload f005-clips hunt_get.tar -R ${{ github.repository }} --clobber
+            tar cf "hunt_get${HUNT_TAG}.tar" hunt${HUNT_TAG}/get
+            gh release upload f005-clips "hunt_get${HUNT_TAG}.tar" -R ${{ github.repository }} --clobber
           fi

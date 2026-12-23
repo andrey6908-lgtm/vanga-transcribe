@@ -8,26 +8,21 @@ from PIL import Image, ImageDraw
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "f005-kino-dok/1.0 (archival research; contact: github andrey6908-lgtm)"}
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "hunt")
+TAG = os.environ.get("HUNT_TAG", "")
+MINW = int(os.environ.get("HUNT_MINW", "1400"))
+OUT = os.path.join(HERE, "hunt" + TAG)
 os.makedirs(OUT, exist_ok=True)
 
-Q = {
- "DUD": ["Dzhokhar Dudayev", "Dudayev 1994", "Dudayev press conference", "Chechen President Dudayev", "Grozny 1995 Evstafiev", "Grozny January 1995",
-         "Chechnya war 1995 Evstafiev", "Russian soldiers Chechnya 1995", "Grozny presidential palace 1995", "Chechen fighters 1995 Evstafiev", "Grozny ruins 1995"],
- "LEB": ["Alexander Lebed", "Lebed general 1996", "Lebed Khasavyurt", "Lebed Maskhadov Khasavyurt 1996", "Lebed Security Council 1996", "Lebed Krasnoyarsk",
-         "Vladimir Putin with Alexander Lebed", "Lebed 1998", "Lebed Yeltsin 1996", "Lebed campaign 1996", "Aleksandr Lebed monument", "Lebed stamp"],
- "ELC": ["Boris Yeltsin 1995", "Yeltsin 1996 RIAN", "Yeltsin Kremlin 1996", "Yeltsin election 1996", "Yeltsin Kuchma 1997", "Yeltsin Kuchma treaty Kyiv",
-         "Yeltsin Chernomyrdin 1995", "Yeltsin Grachev 1995", "Kremlin Senate building", "Kremlin night Moscow 1990s"],
- "KOZ": ["Andrei Kozyrev", "Kozyrev 1995", "Kozyrev minister", "Kozyrev Christopher 1995", "Kozyrev Warren Christopher", "Russian Foreign Ministry building Smolenskaya",
-         "Yevgeny Primakov 1996", "Primakov Kozyrev"],
- "LUZ": ["Yuri Luzhkov 1996", "Luzhkov 1997", "Luzhkov Sevastopol", "Luzhkov Moscow mayor 1990s", "Luzhkov RIAN archive"],
- "KRM": ["Crimea 1994", "Simferopol 1990s", "Yuriy Meshkov", "Crimean parliament Simferopol", "Supreme Council of Crimea", "Sevastopol 1990s", "Sevastopol bay 1996",
-         "Black Sea Fleet 1995", "Black Sea Fleet ships 1990s", "Sevastopol Black Sea Fleet headquarters", "Russian Black Sea Fleet Moskva cruiser", "Sevastopol Grafskaya pier",
-         "Ukrainian Navy 1990s", "Ukrainian Verkhovna Rada 1990s", "Leonid Kuchma 1995", "Kuchma 1996", "Kravchuk 1994"],
- "SOV": ["Federation Council Russia 1996", "Russian State Duma 1996 session", "State Duma building Okhotny Ryad", "Russian Duma 1995 RIAN", "Supreme Soviet Russia 1993",
-         "Russian parliament 1996 vote", "Kremlin Georgievsky hall 1995"],
- "VID": ["Yeltsin video 1996", "Chechnya 1995 video", "Grozny 1995 footage", "Boris Yeltsin speech webm", "Russia 1996 election footage", "Sevastopol footage",
-         "Black Sea Fleet video", "Kremlin footage 1990s", "Yeltsin Clinton 1995 video", "Clinton Yeltsin Hyde Park 1995", "Moscow 1995 footage", "Chechnya footage NARA"],
+Q = json.load(open(os.environ["HUNT_Q"], encoding="utf-8")) if os.environ.get("HUNT_Q") else {
+ "DUD": ["Category:Dzhokhar Dudayev", "Dzhokhar Dudayev", "Dudayev 1994", "Dudayev 1995", "Джохар Дудаев"],
+ "GRZ": ["Category:Photographs by Mikhail Evstafiev", "Category:First Chechen War", "Category:Battle of Grozny (1994–1995)", "Grozny 1995", "Chechnya 1995 war"],
+ "LEB": ["Category:Alexander Lebed", "Alexander Lebed", "Лебедь Александр Иванович", "Lebed Khasavyurt", "Category:Khasavyurt Accord", "Lebed 1996"],
+ "ELC": ["Category:Boris Yeltsin in 1995", "Category:Boris Yeltsin in 1996", "Category:Boris Yeltsin in 1997", "Boris Yeltsin 1996", "Yeltsin Kuchma"],
+ "KOZ": ["Category:Andrei Kozyrev", "Andrei Kozyrev", "Category:Yevgeny Primakov", "Primakov 1996"],
+ "LUZ": ["Category:Yury Luzhkov", "Luzhkov 1996", "Luzhkov 1997"],
+ "KRM": ["Category:Yuriy Meshkov", "Yuriy Meshkov", "Category:Simferopol in the 1990s", "Category:Sevastopol in the 1990s", "Category:Black Sea Fleet", "Category:Verkhovna Rada of Crimea",
+         "Category:Leonid Kuchma in 1996", "Category:Leonid Kuchma in 1997", "Category:Leonid Kravchuk", "Category:Pavlo Lazarenko"],
+ "SOV": ["Category:Federation Council (Russia)", "Category:Yegor Stroev", "Category:State Duma building", "Category:Gennady Seleznyov", "Category:Pavel Grachev"],
 }
 
 
@@ -45,6 +40,9 @@ def api(params):
 
 
 def search(q, n=10):
+    if q.startswith("Category:"):
+        r = api(dict(action="query", list="categorymembers", cmtitle=q, cmtype="file", cmlimit=60))
+        return [h["title"] for h in r.get("query", {}).get("categorymembers", [])]
     r = api(dict(action="query", list="search", srsearch=q + " filetype:bitmap|video", srnamespace=6, srlimit=n))
     return [h["title"] for h in r.get("query", {}).get("search", [])]
 
@@ -97,7 +95,7 @@ def main():
                     titles.append(t)
             time.sleep(0.5)
         items = info(titles)
-        items = [it for it in items if it["url"] and ((it["mime"] or "").startswith("video") or (it["w"] or 0) >= 1400)]
+        items = [it for it in items if it["url"] and ((it["mime"] or "").startswith("video") or (it["w"] or 0) >= MINW)]
         for it in items:
             it["piece"] = piece
         start = len(man)
