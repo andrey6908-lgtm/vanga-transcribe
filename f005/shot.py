@@ -73,9 +73,9 @@ def ph(slug, i=1):
     """имя файла фото <slug>_<i>.* из archiv/foto; нет такого — первый доступный того же slug; нет вовсе — заглушка с именем (видна на пробах)"""
     base = os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv")), "foto")
     for cand in ("%s_%02d" % (slug, i), "%s_%d" % (slug, i)):
-        m = _glob.glob(os.path.join(base, cand + ".*")) + _glob.glob(os.path.join(base + "_sbor", cand + ".*"))
+        m = _glob.glob(os.path.join(base + "_sbor", cand + ".*")) + _glob.glob(os.path.join(base, cand + ".*"))
         if m: PH_USED.setdefault(os.path.basename(m[0]), 0); PH_USED[os.path.basename(m[0])] += 1; return os.path.basename(m[0])
-    m = sorted(_glob.glob(os.path.join(base, slug + "_*.*")) + _glob.glob(os.path.join(base + "_sbor", slug + "_*.*")))
+    m = sorted(_glob.glob(os.path.join(base + "_sbor", slug + "_*.*"))) or sorted(_glob.glob(os.path.join(base, slug + "_*.*")))
     if m: return os.path.basename(m[(i - 1) % len(m)])
     return "%s_%02d.jpg" % (slug, i)
 
