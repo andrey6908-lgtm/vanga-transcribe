@@ -31,6 +31,7 @@ def init(piece):
     f5._CUES = [(rel(e["start"]), rel(e["end"]), e["text"]) for e in P]
 def rel(x): return x - T0
 def norm(s): return re.sub(r"[^а-яёa-z0-9]", "", s.lower().replace("ё", "е"))
+_F5CUE = f5.cue   # исходная (по доле букв в реплике) — до подмены, иначе рекурсия
 def cue(phrase, default=None, after=0.0):
     """начало фразы (с от начала куска): по пословным меткам Whisper (первые 2–3 слова подряд), иначе по доле букв в реплике"""
     ws = [x for x in phrase.split() if norm(x)]; n = len(ws)
@@ -41,7 +42,7 @@ def cue(phrase, default=None, after=0.0):
             cand = "".join(norm(WORDS[j]["word"]) for j in range(i, min(i + 3, len(WORDS))))
             if cand[:len(target)] == target or (len(target) >= 6 and cand.startswith(target[:max(6, int(len(target) * 0.8))])):
                 return rel(WORDS[i]["start"])
-    return f5.cue(phrase, default, after)
+    return _F5CUE(phrase, default, after)
 f5.cue = cue
 def pstart(i): return rel(P[i]["start"])
 def pstart_n(n): return rel(next(e for e in TIM if e["n"] == n)["start"])

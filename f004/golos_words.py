@@ -15,12 +15,19 @@ for e in timing:
     # та же обрезка, что в voice_build: найти первый звук, чтобы совпали нули
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", "48000", "-"], capture_output=True).stdout
     a = np.frombuffer(raw, np.float32); idx = np.where(np.abs(a) > 0.004)[0]; s0 = max(0, idx[0] - int(0.02 * 48000)) / 48000 if len(idx) else 0.0
-    r = whisper.transcribe(model, p, language="ru", word_timestamps=True, condition_on_previous_text=False, initial_prompt=e["text"][:200])
-    heard = " ".join(s["text"].strip() for s in r["segments"])
+    # БЕЗ текста реплики в initial_prompt: Whisper считал его уже сказанным и выбрасывал начало реплики (24.12: реплики 17, 34, 81, 85, 112 — услышан только хвост)
+    NAMES = "Собчак, Путин, Макаров, Кравчук, Ельцин, Крым, Севастополь, Донецк, Харьков, Одесса."
+    best = None
+    for kw in (dict(initial_prompt=NAMES), dict(), dict(temperature=0.2)):
+        r = whisper.transcribe(model, p, language="ru", word_timestamps=True, condition_on_previous_text=False, **kw)
+        heard = " ".join(s["text"].strip() for s in r["segments"])
+        ratio = difflib.SequenceMatcher(None, norm(e["text"]), norm(heard)).ratio()
+        if best is None or ratio > best[0]: best = (ratio, r, heard)
+        if ratio >= 0.9: break
+    ratio, r, heard = best
     for s in r["segments"]:
         for w in s.get("words", []):
             words.append(dict(n=e["n"], word=w["word"].strip(), start=round(e["start"] + 0.30 + (w["start"] - s0), 3), end=round(e["start"] + 0.30 + (w["end"] - s0), 3), p=round(w.get("probability", 0), 2)))
-    ratio = difflib.SequenceMatcher(None, norm(e["text"]), norm(heard)).ratio()
     check.append("%d\t%.2f\t%.2f\t%s\t%s" % (e["n"], e["end"] - e["start"], ratio, e["text"][:90], heard[:90]))
 json.dump(words, open(os.path.join(V, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 open(os.path.join(V, "words_check.tsv"), "w", encoding="utf-8").write("\n".join(check))
