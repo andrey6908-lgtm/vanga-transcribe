@@ -90,8 +90,11 @@ def s_istochnik(t):
     img = bg_dark()
     layers = [label(["ОДИН ИСТОЧНИК"], C.seg(t, T["istochnik"], T["istochnik"] + 0.5), SAFE_X, SAFE_Y + 70, px=34, kind="head_r", color=C.WHITE, track=0.2)]
     layers.append(report_page(t, C.seg(t, T["zabor"] - 0.3, T["zabor"] + 0.4)))
-    layers.append(label(["СЕРЕДИНА ЯНВАРЯ 1995 · ОБРАЩЕНИЕ К ПРЕЗИДЕНТУ И ПАРЛАМЕНТУ РОССИИ"], C.seg(t, T["seredina"], T["seredina"] + 0.5), W / 2, H - SAFE_Y - 60, px=26, anchor="ms", track=0.22))
-    layers.append(strike_lines([("РУССКИЙ ТЕКСТ — НЕ НАЙДЕН", T["netteksta"], None), ("ЧИТАЕМ В ОБРАТНОМ ПЕРЕВОДЕ", T["obratnyi"], None)], t, SAFE_X + 40, H - SAFE_Y - 90, px=30, step=-44))
+    # левая колонка (страница по центру, 370 px слева свободны)
+    layers.append(label(["СЕРЕДИНА", "ЯНВАРЯ 1995"], C.seg(t, T["seredina"], T["seredina"] + 0.5), SAFE_X, 300, px=26, kind="head_r", color=C.WHITE, track=0.18, lead=1.25))
+    layers.append(label(["обращение", "к президенту", "и парламенту", "России"], C.seg(t, T["seredina"] + 0.3, T["seredina"] + 0.8), SAFE_X, 380, px=22, track=0.14, lead=1.3))
+    layers.append(label(["РУССКИЙ ТЕКСТ —", "НЕ НАЙДЕН"], C.seg(t, T["netteksta"], T["netteksta"] + 0.5), SAFE_X, 620, px=24, kind="head_r", color=C.WHITE, track=0.16, lead=1.3))
+    layers.append(label(["читаем", "в обратном", "переводе"], C.seg(t, T["obratnyi"], T["obratnyi"] + 0.5), SAFE_X, 720, px=22, track=0.14, lead=1.3))
     layers.append(mini_ladder(t, 1.0, 1))
     return C.over(img, *layers).convert("RGB")
 
@@ -99,7 +102,7 @@ def s_ekran(t):
     img = bg_dark()
     kq = C.seg(t, T["chitaem"], pstart(3) - 0.6)
     layers = [report_page(t, 1.0, EN, kq, head=True)]
-    layers.append(label(["В. ЗАБОРСКИЙ, СЕНТЯБРЬ 1995 · ОБРАТНЫЙ ПЕРЕВОД ЧИТАЕТ ДИКТОР"], C.seg(t, T["ekran"], T["ekran"] + 0.5), W / 2, H - SAFE_Y - 20, px=24, anchor="ms", track=0.22))
+    layers.append(label(["В. ЗАБОРСКИЙ,", "СЕНТЯБРЬ 1995", "", "обратный перевод", "читает диктор"], C.seg(t, T["ekran"], T["ekran"] + 0.5), SAFE_X, 300, px=22, track=0.16, lead=1.3))
     layers.append(mini_ladder(t, 1.0, 1))
     return C.over(img, *layers).convert("RGB")
 
