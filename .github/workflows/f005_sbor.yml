@@ -1,0 +1,32 @@
+name: f005_sbor
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "файл плана в f005/"
+        required: false
+        default: "sbor_plan4.json"
+      tag:
+        description: "метка набора (имя тарбола sbor_<tag>.tar)"
+        required: false
+        default: "4"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: sbor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f005
+          export SBOR_ROOT=$PWD/sbor_out; mkdir -p $SBOR_ROOT
+          python3 sbor.py ${{ inputs.plan }} 2>&1 | tee sbor_out/sbor.log || true
+          python3 sbor.py ${{ inputs.plan }} --sheets || true
+          tar cf sbor_${{ inputs.tag }}.tar sbor_out
+          tar cf sbor_${{ inputs.tag }}_sheets.tar sbor_out/_sheets sbor_out/sbor.log sbor_out/sources.tsv || tar cf sbor_${{ inputs.tag }}_sheets.tar sbor_out/sbor.log
+          gh release upload f005-clips sbor_${{ inputs.tag }}.tar sbor_${{ inputs.tag }}_sheets.tar -R ${{ github.repository }} --clobber
