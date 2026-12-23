@@ -14,7 +14,7 @@ o2 = rel(O[1]["clip_start"]) - 0.3
 t_strike = cue("Только говорит это")
 t_sign = cue("Подпись") - cue("Заголовок")
 t_vyrez = cue("обычно вырезают") - cue("Но сначала сама запись")
-S.AMBIENT = [ph("dudaev", 8), ph("соб_grozny_1995", 3), ph("соб_kremlin", 1), ph("dudaev", 9), ph("соб_flot_sevastopol", 2), ph("соб_parlament_kryma", 2)]
+S.AMBIENT = [ph("соб_grozny_1995", 10), ph("соб_tv_1990e", 1), ph("соб_simferopol", 1), ph("соб_kremlin", 15), ph("соб_armiya_1995", 1), ph("соб_grozny_1995", 11), ph("соб_tv_1990e", 2), ph("соб_simferopol", 2), ph("соб_kremlin", 16), ph("соб_armiya_1995", 2), ph("соб_grozny_1995", 12), ph("соб_tv_1990e", 3)]  # realloc.py: планов на подложке 20, подложек 12 — без повторов внутри куска и с другими кусками
 
 SPEC = [
     (0.0, "title", dict(name="ЧЕЧНЯ", sub="начало мая 1995 года · с декабря — война", px=210)),
