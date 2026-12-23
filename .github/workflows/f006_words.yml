@@ -1,0 +1,22 @@
+name: f006_words
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - run: cd f006 && python golos_words.py
+      - name: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email "actions@users.noreply.github.com"; git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/zapis_1992_words.json f006/zapis_1992_segments.json
+          git commit -m "F006: пословные метки записи 1992" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
