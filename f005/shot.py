@@ -66,6 +66,19 @@ def voice_wave(t, k=1.0, y=VOICE_Y, x0=SAFE_X, x1=W - SAFE_X, h=30, window=3.0, 
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.alpha_composite(glow, (x0, y - h - 18)); lay.alpha_composite(core, (x0, y - h - 18))
     return lay
 
+# ───────────────────────── фото из сбора (его слово: фамилия = фото, объект = фото)
+import glob as _glob
+PH_USED = {}
+def ph(slug, i=1):
+    """имя файла фото <slug>_<i>.* из archiv/foto; нет такого — первый доступный того же slug; нет вовсе — заглушка с именем (видна на пробах)"""
+    base = os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv")), "foto")
+    for cand in ("%s_%02d" % (slug, i), "%s_%d" % (slug, i)):
+        m = _glob.glob(os.path.join(base, cand + ".*")) + _glob.glob(os.path.join(base + "_sbor", cand + ".*"))
+        if m: PH_USED.setdefault(os.path.basename(m[0]), 0); PH_USED[os.path.basename(m[0])] += 1; return os.path.basename(m[0])
+    m = sorted(_glob.glob(os.path.join(base, slug + "_*.*")) + _glob.glob(os.path.join(base + "_sbor", slug + "_*.*")))
+    if m: return os.path.basename(m[(i - 1) % len(m)])
+    return "%s_%02d.jpg" % (slug, i)
+
 # ───────────────────────── общие кирпичи
 def dark_paper(seed=31):
     key = ("dp", seed)
@@ -236,7 +249,7 @@ def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 32, C.GREY, W / 2, H * 0.48 + 200, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
     return C.over(img, *lays).convert("RGB")
 
-def sh_foto(tt, d, t, key, place, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0):
+def sh_foto(tt, d, t, key, place, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0, icons=()):
     """ожившее фото: наезд, скольжение света, виньетка; подпись честная"""
     im = f5.foto(key)
     if bw: im = im.convert("L").convert("RGB")
@@ -247,6 +260,22 @@ def sh_foto(tt, d, t, key, place, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False
     lays = [caption(place, date, C.seg(tt, 0.25, 0.7))] if place else []
     if word_: lays.append(word(word_, C.seg(tt, 0.15, 0.6), H * 0.72, 140, 0.1))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
+
+def sh_doc(tt, d, t, key, place, date=None, cx=0.5, cy=0.25, zoom=0.14, word_=None, icon=None):
+    """реальный документ/полоса газеты: лист на тёмном столе под лампой, наезд к фрагменту (cx, cy); подпись — источник"""
+    im = f5.foto(key); iw, ih = im.size
+    ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
+    if pw > W * 0.78: pw = int(W * 0.78); ph_ = int(pw * ih / iw)
+    bg = C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
+    k = C.out_cubic(C.seg(tt, 0.0, 0.5)); sc = 1.0 + zoom * C.smoother(tt / max(d, 0.1))
+    tile = C.kb(im, tt / max(d, 0.1), zoom, cx, cy, (pw, ph_))
+    lay = card_layer(tile, W / 2 - 80, H / 2 - 20 + (1 - k) * 60, 1.0, -1.5 + 1.0 * math.sin(tt * 0.4), C.clamp(k * 2))
+    img = fx.lampa(C.over(bg, lay).convert("RGB"), W * 0.45 + 120 * math.sin(tt * 0.7), H * 0.25, r=1500, dark=0.2, cone=0.85)
+    lays = [caption(place, date, C.seg(tt, 0.3, 0.8))]
+    if word_: lays.append(word(word_, C.seg(tt, 0.2, 0.7), H * 0.5, 120, 0.1, C.WHITE, W - SAFE_X - 40, "rs"))
+    if icon:
+        import ikon as IK; lays.append(IK.ikon(icon, C.seg(tt, 0.3, 0.8), W - SAFE_X - 120, SAFE_Y + 150, 96, pulse=1.0, t=tt))
+    return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
 
 def sh_portrait(tt, d, t, key, who, what=None, bw=False, cx=0.5, cy=0.3, k_in=0.5, ang=-3.0, year=""):
     """портрет-отпечаток на размытом фоне того же снимка, подъезжает; под ним кто и что"""
@@ -526,7 +555,7 @@ def sh_name(tt, d, t, name, role, seed=109, stamp_=None):
     if stamp_: lays.append(stamp(stamp_, C.seg(tt, 0.7, 1.1), W * 0.68, H * 0.62, C.GREY, -6, 60))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
 
-SHOT = {"title": sh_title, "name": sh_name, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
+SHOT = {"title": sh_title, "name": sh_name, "doc": sh_doc, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
         "paper": sh_paper, "newspaper": sh_newspaper, "timeline": sh_timeline, "wall": sh_wall, "strip": sh_strip, "mosaic": sh_mosaic, "ladder": sh_ladder, "act": sh_act,
         "calendar": sh_calendar, "seats": sh_seats, "tape": sh_tape, "strike": sh_strike, "quote": sh_quote, "zapis": sh_zapis}
 
@@ -545,7 +574,7 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     """spec → frame(t); каждый кадр: (когда, вид, параметры[, переход]); переход 'wipe' — вайп от предыдущего (иначе засвет внутри кадра)"""
     lst = sorted([(resolve(s[0]), s[1], s[2], (s[3] if len(s) > 3 else None)) for s in spec], key=lambda x: x[0])
     SHOT_TIMES[:] = [(x[0], x[1]) for x in lst]
-    TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper", "ladder"}
+    TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper"}
     if not AMBIENT: raise SystemExit("ГЕЙТ: не задан набор фото-подложек S.AMBIENT — текстовые кадры стояли бы на пустом фоне (его слово 23.12)")
     run_ = 0
     for i, (t0, kind, args, tr) in enumerate(lst):

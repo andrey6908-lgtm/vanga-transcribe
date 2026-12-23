@@ -406,7 +406,7 @@ def placeholder(label, size=(W, H)):
 
 def apath(name):
     """файл архива: в корне папки архива или в подпапках foto/video/dokumenty"""
-    for sub in ("", "foto", "video", "dokumenty"):
+    for sub in ("", "foto", "foto_sbor", "video", "dokumenty"):
         p = os.path.join(ARCHIV, sub, name)
         if os.path.exists(p):
             return p
