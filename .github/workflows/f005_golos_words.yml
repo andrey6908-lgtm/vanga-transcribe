@@ -1,0 +1,22 @@
+name: f005_golos_words
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - run: cd f005 && python golos_words.py
+      - name: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email "actions@users.noreply.github.com"; git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f005/voice/src/planeta_words.json f005/voice/src/zapas_words.json
+          git commit -m "F005: пословные метки голоса ПЛАНЕТЫ" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
