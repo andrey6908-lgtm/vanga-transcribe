@@ -1,0 +1,38 @@
+name: Transcribe F004 P4
+
+on:
+  workflow_dispatch:
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        file: [c, d, e, g, i, j]
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install openai-whisper
+      
+      - name: Download audio file
+        run: |
+          gh release download f004-p4-src --pattern "f004_p4_${{ matrix.file }}.opus" -R andrey6908-lgtm/vanga-transcribe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Transcribe
+        run: |
+          whisper f004_p4_${{ matrix.file }}.opus --model medium --language ru --output_format vtt --output_dir ./transcripts
+      
+      - name: Upload transcripts
+        uses: actions/upload-artifact@v3
+        with:
+          name: transcripts_${{ matrix.file }}
+          path: transcripts/
