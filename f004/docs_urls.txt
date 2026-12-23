@@ -1,0 +1,6 @@
+# имя<TAB>адрес; снимок страницы целиком и верх
+kremlin_2021_statya	http://kremlin.ru/events/president/news/66181
+kremlin_2023_voenkory	http://kremlin.ru/events/president/news/71391
+kremlin_2014_pryamaya	http://kremlin.ru/events/president/news/20796
+kremlin_2014_valdai	http://kremlin.ru/events/president/news/46860
+kremlin_2022_obrashchenie	http://kremlin.ru/events/president/news/67828
