@@ -248,7 +248,7 @@ def country_ring(name):
         if K.name_of(ft) == name:
             for r in K.rings(ft):
                 if best is None or len(r) > len(best): best = r
-    return best or []
+    return [tuple(pt[:2]) for pt in (best or [])]
 def ring_pulse(t, ok, lon, lat, k, t0, color=C.RED):
     if k <= 0: return None
     lay = C.layer(); d = ImageDraw.Draw(lay); px, py = ok.xy(lon, lat); px, py = px * SS, py * SS
