@@ -14,6 +14,10 @@ on:
         description: "минимальная ширина фото"
         required: false
         default: "1400"
+      part:
+        description: "метка порции выгрузки (имя тарбола hunt_get<tag><part>.tar)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -28,6 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HUNT_TAG: ${{ inputs.tag }}
           HUNT_MINW: ${{ inputs.minw }}
+          HUNT_PART: ${{ inputs.part }}
         run: |
           cd f005
           if [ -z "${{ inputs.get }}" ]; then
@@ -37,6 +42,6 @@ jobs:
           else
             gh release download f005-clips -R ${{ github.repository }} -p "hunt_sheets${HUNT_TAG}.tar" --clobber && tar xf "hunt_sheets${HUNT_TAG}.tar"
             python3 hunt.py --get ${{ inputs.get }}
-            tar cf "hunt_get${HUNT_TAG}.tar" hunt${HUNT_TAG}/get
-            gh release upload f005-clips "hunt_get${HUNT_TAG}.tar" -R ${{ github.repository }} --clobber
+            tar cf "hunt_get${HUNT_TAG}${HUNT_PART}.tar" hunt${HUNT_TAG}/get
+            gh release upload f005-clips "hunt_get${HUNT_TAG}${HUNT_PART}.tar" -R ${{ github.repository }} --clobber
           fi
