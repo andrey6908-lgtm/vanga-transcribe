@@ -26,6 +26,7 @@ jobs:
         run: |
           cd f001
           if [ -f archiv_prep.sh ]; then bash archiv_prep.sh ${{ inputs.piece }}; fi
+          if [ -f hunt_prep.sh ]; then bash hunt_prep.sh; fi
       - name: probe
         if: ${{ inputs.probe != '' }}
         env:
