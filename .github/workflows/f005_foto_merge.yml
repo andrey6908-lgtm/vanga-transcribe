@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - run: pip install pillow
       - name: merge
         env:
           GH_TOKEN: ${{ github.token }}
@@ -27,7 +28,13 @@ jobs:
           cd new && gh release download f005-clips -R ${{ github.repository }} -p "sbor_${{ inputs.tag }}.tar" --clobber && tar xf sbor_${{ inputs.tag }}.tar && cd ..
           python3 - <<'PY'
           import os, re, shutil
-          rej = set(os.environ.get("REJECT", "").split()); src = "new/sbor_out"; dst = "foto_sbor"; n = 0; skip = 0; mp = []
+          from PIL import Image
+          def ah(p):
+              try: im = Image.open(p).convert("L").resize((16, 16), Image.LANCZOS); px = list(im.getdata()); m = sum(px) / 256.0; return sum(1 << i for i, v in enumerate(px) if v > m)
+              except Exception: return None
+          def ham(a, b): return bin(a ^ b).count("1")
+          rej = set(os.environ.get("REJECT", "").split()); src = "new/sbor_out"; dst = "foto_sbor"; n = 0; skip = 0; mp = []; dup = 0
+          have = {f: ah(os.path.join(dst, f)) for f in os.listdir(dst)}; have = {k: v for k, v in have.items() if v is not None}
           def idx(slug):
               m = [int(re.match(r".*_(\d+)\.[a-z]+$", f).group(1)) for f in os.listdir(dst) if f.startswith(slug + "_") and re.match(r".*_(\d+)\.[a-z]+$", f) and re.sub(r"_\d+\.[a-z]+$", "", f) == slug]
               return max(m) if m else 0
@@ -38,10 +45,12 @@ jobs:
               for f in sorted(os.listdir(p)):
                   if not f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): continue
                   if f in rej: skip += 1; continue
+                  h = ah(os.path.join(p, f)); near = [g for g, v in have.items() if h is not None and ham(h, v) <= 10]
+                  if near: dup += 1; mp.append("%s = двойник %s, пропуск" % (f, near[0])); continue
                   k += 1; nf = "%s_%02d%s" % (d, k, os.path.splitext(f)[1].lower())
-                  shutil.copyfile(os.path.join(p, f), os.path.join(dst, nf)); n += 1; mp.append("%s -> %s" % (f, nf))
+                  shutil.copyfile(os.path.join(p, f), os.path.join(dst, nf)); n += 1; mp.append("%s -> %s" % (f, nf)); have[nf] = h
           open("map.txt", "w").write("\n".join(mp) + "\n"); print("\n".join(mp))
-          print("добавлено %d, отбраковано %d, всего %d" % (n, skip, len(os.listdir(dst))))
+          print("добавлено %d, отбраковано %d, двойников %d, всего %d" % (n, skip, dup, len(os.listdir(dst))))
           from collections import Counter
           c = Counter(re.sub(r"_\d+\.[a-z]+$", "", f) for f in os.listdir(dst)); [print("  ", k, v) for k, v in sorted(c.items())]
           PY
