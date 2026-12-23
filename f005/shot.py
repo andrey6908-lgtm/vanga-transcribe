@@ -555,7 +555,31 @@ def sh_name(tt, d, t, name, role, seed=109, stamp_=None):
     if stamp_: lays.append(stamp(stamp_, C.seg(tt, 0.7, 1.1), W * 0.68, H * 0.62, C.GREY, -6, 60))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
 
-SHOT = {"title": sh_title, "name": sh_name, "doc": sh_doc, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
+def sh_credits(tt, d, t, lines, speed=64.0, bg_key=None):
+    """бегущие титры источников поверх живой картинки (его слово 23.12: в конце — титры источников)"""
+    img = ambient_bg(tt, d, 5, dark=0.62) if not bg_key else C.fade(grade(C.kb(f5.foto(bg_key), tt / max(d, 0.1), 0.08, 0.5, 0.4), 0.6), 0.38)
+    if img is None: img = lamp_bg(tt, d, 99)
+    lay = C.layer(); dd = ImageDraw.Draw(lay); f1 = C.font("head_r", 44 * SS); f2 = C.font("head_l", 30 * SS)
+    y0 = H + 40 - speed * tt
+    for i, ln in enumerate(lines):
+        y = y0 + i * 58
+        if -80 < y < H + 60:
+            a = int(255 * (1 - abs((y - H / 2) / (H / 2)) ** 2.2)); ln2, px2 = C.fit_lines([ln], "head_l" if i else "head_r", 30 if i else 44, W / 2, "ms", 0.1)
+            C.tracked(dd, W / 2 * SS, y * SS, ln2[0], C.font("head_r" if i == 0 else "head_l", px2 * SS), (C.WHITE if i == 0 else C.GREY) + (max(0, min(255, a)),), 0.1, "ms")
+    return C.over(img, C.done(lay)).convert("RGB")
+
+def sh_cta(tt, d, t, text1="ЧТО ВЫ ДУМАЕТЕ?", text2="напишите своё мнение в комментариях", text3="ПОДПИШИТЕСЬ НА КАНАЛ", bg_key=None):
+    """призыв в конце (его слово 23.12): крупно, с иконками комментария и колокольчика, пульс"""
+    import ikon as IK
+    img = ambient_bg(tt, d, 2, dark=0.6) if not bg_key else C.fade(grade(C.kb(f5.foto(bg_key), tt / max(d, 0.1), 0.08, 0.5, 0.4), 0.6), 0.4)
+    if img is None: img = lamp_bg(tt, d, 98)
+    lays = [word(text1, C.seg(tt, 0.1, 0.6), H * 0.34, 120, 0.1), C.text_layer([text2.upper()], "head_l", 40, C.GREY, W / 2, H * 0.34 + 70, "ms", 0.28, a=C.seg(tt, 0.5, 1.0)),
+            word(text3, C.seg(tt, 1.2, 1.7), H * 0.66, 110, 0.1, C.RED), red_line(C.seg(tt, 1.6, 2.2), W / 2 - 260, W / 2 + 260, H * 0.66 + 26),
+            IK.ikon("mic", C.seg(tt, 0.7, 1.2), W * 0.2, H * 0.36, 120, pulse=1.0, t=tt), IK.ikon("envelope", C.seg(tt, 0.8, 1.3), W * 0.8, H * 0.36, 120, pulse=1.0, t=tt),
+            IK.ikon("flag", C.seg(tt, 1.8, 2.3), W * 0.2, H * 0.68, 120, pulse=1.0, t=tt), IK.ikon("pin", C.seg(tt, 1.9, 2.4), W * 0.8, H * 0.68, 120, pulse=1.0, t=tt)]
+    return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
+
+SHOT = {"title": sh_title, "name": sh_name, "doc": sh_doc, "credits": sh_credits, "cta": sh_cta, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
         "paper": sh_paper, "newspaper": sh_newspaper, "timeline": sh_timeline, "wall": sh_wall, "strip": sh_strip, "mosaic": sh_mosaic, "ladder": sh_ladder, "act": sh_act,
         "calendar": sh_calendar, "seats": sh_seats, "tape": sh_tape, "strike": sh_strike, "quote": sh_quote, "zapis": sh_zapis}
 
@@ -570,6 +594,7 @@ def wipe(prev, cur, k):
     edge = (xx + yy * 0.35) / (W + H * 0.35); m = np.clip((kk * 1.15 - edge) / 0.06, 0, 1)[:, :, None]
     a = np.asarray(prev.convert("RGB"), np.float32) * (1 - m) + np.asarray(cur.convert("RGB"), np.float32) * m
     return Image.fromarray(a.astype(np.uint8), "RGB")
+EXTRA = 0.0   # хвост без голоса (титры, призыв) — задаёт render_kN.py
 def build(spec, tail_fade=0.5, wave=True, hud=None):
     """spec → frame(t); каждый кадр: (когда, вид, параметры[, переход]); переход 'wipe' — вайп от предыдущего (иначе засвет внутри кадра)"""
     lst = sorted([(resolve(s[0]), s[1], s[2], (s[3] if len(s) > 3 else None)) for s in spec], key=lambda x: x[0])
@@ -582,7 +607,7 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         if run_ >= 3: raise SystemExit("ГЕЙТ: три текстовых кадра подряд у %.1f с (%s) — текст сменяет текст, его слово 23.12" % (t0, kind))
     def pick(t):
         for i, (t0, kind, args, tr) in enumerate(lst):
-            t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR
+            t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR + EXTRA
             if t < t1 or i == len(lst) - 1: return i, t0, max(0.3, t1 - t0)
         return 0, lst[0][0], 1.0
     def frame(t):
@@ -596,7 +621,7 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         if hud: lays.append(hud(t))
         img = C.over(img, *lays).convert("RGB") if lays else img
         img = C.grain(img, t, 0.02)
-        return C.fade(img, 1 - C.seg(t, f5.DUR - tail_fade, f5.DUR))
+        return C.fade(img, 1 - C.seg(t, f5.DUR + EXTRA - tail_fade, f5.DUR + EXTRA))
     return frame
 SFX_VOL = 0.12   # его слово 23.12: «если сейчас 100 %, делай 40 %»
 SFX_SETS = {"map": ["whoosh.mp3", "sweep_lo.wav", "sweep_hi.wav"], "foto": ["click.mp3", "shutter.wav", "pop.wav"], "text": ["swoosh.mp3", "tick.mp3", "tap.wav", "pop.wav"],

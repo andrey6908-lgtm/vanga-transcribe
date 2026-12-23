@@ -299,7 +299,10 @@ def render_chunk(args):
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(i0, i1): p.stdin.write(_FRAME(i / FPS).tobytes())
     p.stdin.close(); p.wait(); return out
-def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
+def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03, extra=0.0):
+    """extra — хвост без голоса (титры, призыв): видео длиннее дорожки, голос дополняется тишиной"""
+    global DUR
+    TOTAL = DUR + extra
     global _FRAME; _FRAME = frame_fn
     ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--out", default="out")
     ap.add_argument("--frame", type=float, default=None); ap.add_argument("--png", default="probe.png")
@@ -311,7 +314,7 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
             png = os.path.join(a.out, "%02d_%s.png" % (i + 1, s_.strip())); frame_fn(float(s_)).save(png); print("saved", png, flush=True)
         return
     os.makedirs(a.out, exist_ok=True)
-    n = int(round(DUR * FPS)); step = int(math.ceil(n / a.workers))
+    n = int(round(TOTAL * FPS)); step = int(math.ceil(n / a.workers))
     jobs = [(i, min(n, i + step), os.path.join(a.out, "chunk_%02d.mp4" % (i // step))) for i in range(0, n, step)]
     import multiprocessing as mp
     with mp.get_context("fork").Pool(a.workers) as pool: outs = pool.map(render_chunk, jobs)   # Python 3.14: по умолчанию forkserver — рабочие не видят кадр
@@ -321,8 +324,9 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
     final = os.path.join(a.out, "F005_%s.mp4" % PIECE)
     duck = "+".join("between(t,%.2f,%.2f)" % (rel(o["start"]), rel(o["end"])) for o in O) or "0"
     inputs = ["-i", silent, "-i", os.path.join(HERE, "voice", "voice_%s.mp3" % PIECE), "-i", os.path.join(ZVUK, music)]
-    parts = ["[2:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1.5,afade=t=out:st=%.2f:d=0.6,volume='if(%s,%.3f,%.3f)':eval=frame[m]" % (music_start, music_start + DUR, DUR - 0.6, duck, duck_vol, music_vol)]
-    mix = ["[1:a]", "[m]"]; idx = 3
+    parts = ["[2:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1.5,afade=t=out:st=%.2f:d=1.2,volume='if(%s,%.3f,%.3f)':eval=frame[m]" % (music_start, music_start + TOTAL, TOTAL - 1.2, duck, duck_vol, music_vol),
+             "[1:a]apad=whole_dur=%.3f[v]" % TOTAL]
+    mix = ["[v]", "[m]"]; idx = 3
     for o in O:
         inputs += ["-i", os.path.join(HERE, "archiv", "F005_dudaev_%02d.mp4" % o["clip"])]; ms = int(rel(o["clip_start"]) * 1000)
         parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=in:st=0:d=0.05,afade=t=out:st=%.2f:d=0.08,volume=0.95,adelay=%d|%d[d%d]" % (idx, o["clip_dur"] - 0.08, ms, ms, o["clip"]))
@@ -332,7 +336,7 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
         parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.2f,adelay=%d|%d[s%d]" % (idx, vol, ms, ms, j)); mix.append("[s%d]" % j); idx += 1
     fc = ";".join(parts) + ";" + "".join(mix) + "amix=inputs=%d:duration=first:normalize=0[a]" % len(mix)
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
-    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/2.4,scale=384:-1,tile=8x%d" % max(1, math.ceil(DUR / 2.4 / 8)), "-frames:v", "1", "-update", "1", os.path.join(a.out, "F005_%s_sheet.jpg" % PIECE)], check=True)
+    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/2.4,scale=384:-1,tile=8x%d" % max(1, math.ceil(TOTAL / 2.4 / 8)), "-frames:v", "1", "-update", "1", os.path.join(a.out, "F005_%s_sheet.jpg" % PIECE)], check=True)
     print("done", final)
 
 # ── большая лестница (держит весь фильм): ступени, подписи, документы на пройденных ступенях
