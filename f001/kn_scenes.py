@@ -255,7 +255,7 @@ def build_k5():
 
     # ── потоки хроники (находки hunt.py, Викисклад CC/PD)
     cap_csis = ("Вашингтон", "14 ноября 2014", "CSIS")
-    fl_ulika = spread([dict(kind="vid", name="csis_broll_b.mp4", src=0.5, cap=cap_csis), dict(name="brzezinski_komorowski_2010.jpg", cap=("Варшава", "2010", "фото · Викисклад")),
+    fl_ulika = spread([dict(kind="vid", name="csis_broll_b.mp4", src=0.5, vz=1.35, vcy=0.0, cap=cap_csis), dict(name="brzezinski_komorowski_2010.jpg", cap=("Варшава", "2010", "фото · Викисклад")),
                        dict(kind="vid", name="csis_wide_podium.mp4", src=3.0)], t_ulika, t_quote, cut="flash")
     fl_elita = spread([dict(name="c111_K5.jpg", cap=("Москва-Сити", "", "фото · Викисклад")), dict(name="c101_K5.jpg", cap=("Монако", "яхты", "фото · Викисклад")),
                        dict(name="c158_K5.jpg", cap=("Лондон", "Белгравия", "фото · Викисклад")), dict(name="c118_K5.jpg", cap=("Куршевель", "", "фото · Викисклад")),
@@ -266,13 +266,13 @@ def build_k5():
                         dict(kind="vid", name="csis_wide_podium.mp4", src=6.0), dict(name="brzezinski_komorowski_2010.jpg")], t_priz, t_sled, cut="flash")
     fl_2009 = spread([dict(name="c115_K5.jpg", cap=("Москва", "", "фото · Викисклад")), dict(name="c111_K5.jpg"), dict(name="c104_K5.jpg", cap=("яхта", "", "фото · Викисклад")),
                       dict(name="c101_K5.jpg"), dict(name="c162_K5.jpg"), dict(name="c173_K5.jpg")], t_sled, t_primerno, cut="cut")
-    fl_bz = spread([dict(name="brzezinski_harold_brown_nara175981.jpg", cap=("Вашингтон", "1977", "фото · NARA")), dict(kind="vid", name="csis_broll_b.mp4", src=2.0, cap=cap_csis),
+    fl_bz = spread([dict(name="brzezinski_harold_brown_nara175981.jpg", cap=("Вашингтон", "1977", "фото · NARA")), dict(kind="vid", name="csis_broll_b.mp4", src=2.0, vz=1.35, vcy=0.0, cap=cap_csis),
                     dict(name="brzezinski_ovaloffice_1977.jpg"), dict(kind="vid", name="csis_hall.mp4", src=12.0), dict(name="brzezinski_1998_washington.jpg"),
                     dict(kind="vid", name="csis_wide_podium.mp4", src=12.0), dict(name="brzezinski_situationroom_2010.jpg"), dict(kind="vid", name="csis_broll_a.mp4", src=5.0)],
                    t_primerno, t_realno, cut="flash")
     fl_echo = spread([dict(name="c110_K5.jpg", cap=("Москва", "«Эхо Москвы»", "фото · Викисклад")), dict(name="c092_K5.jpg", cap=("студия «Эха Москвы»", "", "фото · Викисклад")),
                       dict(name="c098_K5.jpg"), dict(name="c093_K5.jpg")], t_2017, t_8let, cut="flash")
-    fl_mech = spread([dict(kind="vid", name="csis_broll_b.mp4", src=4.0, cap=cap_csis), dict(name="brzezinski_harold_brown_nara175981.jpg", cap=("Вашингтон", "1977", "фото · NARA")),
+    fl_mech = spread([dict(kind="vid", name="csis_broll_b.mp4", src=4.0, vz=1.35, vcy=0.0, cap=cap_csis), dict(name="brzezinski_harold_brown_nara175981.jpg", cap=("Вашингтон", "1977", "фото · NARA")),
                       dict(kind="vid", name="csis_hall.mp4", src=14.0), dict(name="brzezinski_ovaloffice_1977.jpg", cap=("Овальный кабинет", "1977", "фото · NARA"))], t_nast, kn.DUR + 1, cut="flash")
 
     def s_ulika(t):
@@ -1010,7 +1010,7 @@ def build_k8():
                   t_q, t_kladem - 0.3, cut="flash")
     fl_ist = spread([dict(name="c519_K8.jpg", cap=("Стамбул", "дворец Долмабахче", "фото · Викисклад")), dict(name="c528_K8.jpg"), dict(name="c508_K8.jpg"), dict(name="c511_K8.jpg")], t_b1, t_st8, cut="flash")
     fl_ist2 = spread([dict(name="c500_K8.jpg"), dict(name="c525_K8.jpg"), dict(name="c519_K8.jpg")], t_st8, t_defacto, cut="cut")
-    fl_defacto = spread([dict(kind="vid", name="csis_broll_a.mp4", src=2.0, cap=("Вашингтон", "14 ноября 2014", "CSIS")), dict(kind="vid", name="csis_broll_b.mp4", src=1.0)], t_defacto, t_soyuz, cut="cut")
+    fl_defacto = spread([dict(kind="vid", name="csis_broll_a.mp4", src=2.0, cap=("Вашингтон", "14 ноября 2014", "CSIS")), dict(kind="vid", name="csis_broll_b.mp4", src=1.0, vz=1.35, vcy=0.0)], t_defacto, t_soyuz, cut="cut")
     fl_par = spread([dict(name="s069_K8.jpg"), dict(name="s071_K8.jpg"), dict(name="s073_K8.jpg"), dict(name="s074_K8.jpg")], t_b2, t_deyure, cut="flash")
     fl_par2 = spread([dict(name="s076_K8.jpg", cap=cap_par), dict(name="s072_K8.jpg"), dict(name="s070_K8.jpg"), dict(name="s057_K8.jpg")], t_deyure, t_b3, cut="cut")
     fl_28 = spread([dict(name="s064_K8.jpg", cap=cap_kr), dict(name="c645_K8.jpg", cap=("Москва", "8 декабря 2025", "kremlin.ru")), dict(name="s065_K8.jpg"), dict(name="c604_K8.jpg", cap=("Мюнхен", "16 февраля 2025", "Рубио · фото Викисклад"))],

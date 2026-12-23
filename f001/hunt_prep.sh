@@ -17,8 +17,8 @@ for f in hunt_raw/hunt/*/get/*; do
     jpg|jpeg|png|tif|tiff)
       [ -f "archiv/$stem.jpg" ] || python3 - "$f" "archiv/$stem.jpg" <<'PY'
 import sys
-from PIL import Image
-im = Image.open(sys.argv[1]).convert("RGB")
+from PIL import Image, ImageOps
+im = ImageOps.exif_transpose(Image.open(sys.argv[1])).convert("RGB")
 w, h = im.size
 if w > 3200:
     im = im.resize((3200, int(h * 3200 / w)), Image.LANCZOS)
