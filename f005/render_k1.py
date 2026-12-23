@@ -73,9 +73,43 @@ def still(n, last=False):
         _still[key] = v.at((O[n-1]["clip_dur"] - 0.08) if last else 0.0).copy()
     return _still[key]
 
+_tape_noise = {}
 def tape(img, t, k=1.0):
-    """запись как старая плёнка: мягче, зерно, виньетка"""
-    return C.film_look(img, t, k=k, scratches=False)
+    """запись как старая плёнка (для окна любого размера): чуть сепии, мерцание, зерно, виньетка"""
+    a = np.asarray(img.convert("RGB"), np.float32)
+    lum = a.mean(axis=2, keepdims=True)
+    a = a * (1 - 0.3 * k) + lum * 0.3 * k
+    a[:, :, 0] += 8 * k; a[:, :, 2] -= 10 * k
+    a *= 1.0 + 0.03 * k * math.sin(t * 23.0) * math.sin(t * 7.3 + 1.0)
+    key = (img.size, int(t * FPS) % 61)
+    if key not in _tape_noise:
+        rng = np.random.default_rng(500 + key[1])
+        _tape_noise[key] = rng.normal(0, 1, (img.size[1], img.size[0])).astype(np.float32)
+    a += _tape_noise[key][:, :, None] * 0.06 * k * 255
+    out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    return C.vignette(out, 0.6 * k)
+
+def comp(lay, im, x, y):
+    """наложить im на lay в точке (x, y), допуская отрицательные и выходящие за край координаты"""
+    x, y = int(x), int(y)
+    sx = max(0, -x); sy = max(0, -y)
+    if sx or sy:
+        im = im.crop((sx, sy, im.size[0], im.size[1])); x += sx; y += sy
+    if x >= lay.size[0] or y >= lay.size[1]: return
+    w = min(im.size[0], lay.size[0] - x); h = min(im.size[1], lay.size[1] - y)
+    if w <= 0 or h <= 0: return
+    if (w, h) != im.size: im = im.crop((0, 0, w, h))
+    lay.alpha_composite(im, (x, y))
+
+_foto_cache = {}
+def foto(name, maxw=2100):
+    """фото из архива, один раз уменьшенное до разумной ширины (кэш на процесс)"""
+    if name not in _foto_cache:
+        im = C.foto(name)
+        if im.size[0] > maxw:
+            im = im.resize((maxw, int(im.size[1] * maxw / im.size[0])), Image.LANCZOS)
+        _foto_cache[name] = im
+    return _foto_cache[name]
 
 def frame_window(img_in, k, scale=1.0, pos=None, dimk=0.0):
     """рамка с записью: img_in — картинка FW×FH; k — появление; scale/pos — размер и положение (центр)"""
@@ -88,7 +122,7 @@ def frame_window(img_in, k, scale=1.0, pos=None, dimk=0.0):
     x0, y0 = int((cx - w / 2) * SS), int((cy - h / 2) * SS)
     # тень
     sh, pad = C.shadow_box((w * SS, h * SS), blur=24 * SS, a=int(170 * kk))
-    lay.alpha_composite(sh, (x0 - pad, y0 - pad + 10 * SS))
+    comp(lay, sh, x0 - pad, y0 - pad + 10 * SS)
     im = img_in.resize((w * SS, h * SS), Image.LANCZOS).convert("RGBA")
     if dimk > 0:
         im = Image.blend(im, Image.new("RGBA", im.size, (10, 10, 12, 255)), C.clamp(dimk))
@@ -254,7 +288,7 @@ def s_proverka(t):
     k = C.seg(t, T["proverka"], T["proverka"] + 0.6)
     # фото Симферополя — средняя часть
     if T["simf"] <= t < T["simf"] + 4.8:
-        ph = C.foto("crimea_parliament_01.jpg")
+        ph = foto("crimea_parliament_01.jpg")
         kph = C.seg(t, T["simf"], T["simf"] + 0.5)
         base = C.kb(ph, t - T["simf"], 0.05, 0.5, 0.45)
         img = C.fade(base, 0.35 + 0.65 * kph)
@@ -267,7 +301,7 @@ def s_proverka(t):
     lay = C.layer(); d = ImageDraw.Draw(lay)
     kk = C.smoother(k)
     sh, pad = C.shadow_box((pw * SS, ph_ * SS), blur=26 * SS, a=int(160 * kk))
-    lay.alpha_composite(sh, (px0 * SS - pad, py0 * SS - pad + 8 * SS))
+    comp(lay, sh, px0 * SS - pad, py0 * SS - pad + 8 * SS)
     pp = sheet(pw * SS, ph_ * SS, 21).convert("RGBA")
     lay.alpha_composite(C.alpha(pp, kk), (px0 * SS, py0 * SS))
     after = t >= T["simf"]
@@ -324,7 +358,7 @@ def newspaper(t, k, head_lines, date_line, body_seed, quote=None, kq=0.0, sign=N
     kk = C.smoother(k)
     x0, y0 = (W - w) // 2, (H - h) // 2 - 30
     sh, pad = C.shadow_box((w * SS, h * SS), blur=26 * SS, a=int(170 * kk))
-    lay.alpha_composite(sh, (x0 * SS - pad, y0 * SS - pad + 10 * SS))
+    comp(lay, sh, x0 * SS - pad, y0 * SS - pad + 10 * SS)
     pp = sheet(w * SS, h * SS, body_seed).convert("RGBA")
     lay.alpha_composite(C.alpha(pp, kk), (x0 * SS, y0 * SS))
     a = int(255 * kk)
@@ -381,12 +415,12 @@ def s_flag(t):
         return C.over(img, lay, cap).convert("RGB")
     # фото Лебедя (маленькое, честно) + шкала пяти недель
     k = C.seg(t, T["lebed"], T["lebed"] + 0.5)
-    ph = C.foto("lebed_01.png")
+    ph = foto("lebed_01.png")
     pw = 420; phh = int(pw * ph.size[1] / ph.size[0])
     lay = C.layer(); d = ImageDraw.Draw(lay)
     x0, y0 = SAFE_X + 60, (H - phh) // 2 - 40
     sh, pad = C.shadow_box((pw * SS, phh * SS), blur=24 * SS, a=int(160 * C.smoother(k)))
-    lay.alpha_composite(sh, (x0 * SS - pad, y0 * SS - pad + 8 * SS))
+    comp(lay, sh, x0 * SS - pad, y0 * SS - pad + 8 * SS)
     pim = ph.resize((pw * SS, phh * SS), Image.LANCZOS).convert("RGBA")
     lay.alpha_composite(C.alpha(pim, C.smoother(k)), (x0 * SS, y0 * SS))
     d.rectangle([x0 * SS, y0 * SS, (x0 + pw) * SS, (y0 + phh) * SS], outline=C.GREY2 + (int(255 * k),), width=2 * SS)
