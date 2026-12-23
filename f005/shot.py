@@ -86,10 +86,14 @@ def dark_paper(seed=31):
     return f5._paper[key]
 AMBIENT = []        # фото-подложки куска (ключи файлов) — задаёт render_kN.py; текстовые кадры стоят на них (его слово 23.12: пустой фон — брак)
 AMBIENT_USED = {}
+CUR = 0            # номер текущего плана (ставит build.frame) — по нему подложка выбирается по кругу, а не по seed (его слово 23.12: один снимок ≤ 2 раз на фильм)
+AMB_SLOT = {}      # номер плана → порядковый номер среди планов на подложке (считает build)
+AMB_PICK = {}      # номер плана → ключ подложки по смыслу фразы (задаёт render_kN через amb=...), приоритетнее круга (его слово 23.12: Севастополь под Севастополь)
+AMBIENT_KINDS = {"act", "calendar", "counter", "credits", "cta", "flip", "ladder", "name", "newspaper", "quote", "seats", "stamps", "strike", "strip", "tape", "timeline", "title", "wall", "words", "zapis"}
 def ambient_bg(tt, d, seed=31, dark=0.58, zoom=0.08):
-    """живая подложка: фото из набора куска, притемнено, наезд, ходящий свет; ключ seed выбирает снимок"""
+    """живая подложка: фото из набора куска, притемнено, наезд, ходящий свет; снимок — по смыслу (AMB_PICK) или по кругу по номеру плана"""
     if not AMBIENT: return None
-    key = AMBIENT[seed % len(AMBIENT)]
+    key = AMB_PICK.get(CUR) or AMBIENT[AMB_SLOT.get(CUR, seed) % len(AMBIENT)]
     im = f5.foto(key)
     img = C.kb(im, tt / max(d, 0.1), zoom, 0.5 + 0.03 * math.sin(seed), 0.4)
     img = grade(img, 0.6); img = fx.lampa(img, W * (0.35 + 0.3 * C.smoother(tt / max(d, 0.1))), H * 0.35, r=1500, dark=0.25, cone=0.8)
@@ -604,21 +608,33 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     SHOT_TIMES[:] = [(x[0], x[1]) for x in lst]
     TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper"}
     if not AMBIENT: raise SystemExit("ГЕЙТ: не задан набор фото-подложек S.AMBIENT — текстовые кадры стояли бы на пустом фоне (его слово 23.12)")
-    run_ = 0
+    run_ = 0; j = 0; AMB_SLOT.clear(); AMB_PICK.clear(); used = {}
     for i, (t0, kind, args, tr) in enumerate(lst):
         run_ = run_ + 1 if kind in TEXT_KINDS else 0
         if run_ >= 3: raise SystemExit("ГЕЙТ: три текстовых кадра подряд у %.1f с (%s) — текст сменяет текст, его слово 23.12" % (t0, kind))
+        amb = args.pop("amb", None)
+        if kind in AMBIENT_KINDS and not (args.get("bg") or args.get("bg_key")):
+            if amb: AMB_PICK[i] = amb; used[amb] = used.get(amb, 0) + 1
+            else: AMB_SLOT[i] = j; j += 1
+    if j > 2 * len(AMBIENT): raise SystemExit("ГЕЙТ: планов на подложке по кругу %d, подложек %d — один снимок пошёл бы чаще двух раз (его слово 23.12); нужно ≥ %d подложек" % (j, len(AMBIENT), (j + 1) // 2))
+    if len(set(AMBIENT)) < len(AMBIENT): raise SystemExit("ГЕЙТ: в S.AMBIENT повторяется файл: %s" % sorted(k for k in set(AMBIENT) if AMBIENT.count(k) > 1))
+    for k, v in AMB_SLOT.items(): kk = AMBIENT[v % len(AMBIENT)]; used[kk] = used.get(kk, 0) + 1
+    for k, n in PH_USED.items(): used[k] = used.get(k, 0) + n
+    for k in list(AMBIENT) + list(AMB_PICK.values()): used[k] = used.get(k, 0) - 1   # сам вызов ph() в списке/в amb= уже посчитан в PH_USED
+    over = sorted((k, n) for k, n in used.items() if n > 2)
+    if over: raise SystemExit("ГЕЙТ: фото чаще двух раз в куске (его слово 23.12): %s" % over)
     def pick(t):
         for i, (t0, kind, args, tr) in enumerate(lst):
             t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR + EXTRA
             if t < t1 or i == len(lst) - 1: return i, t0, max(0.3, t1 - t0)
         return 0, lst[0][0], 1.0
     def frame(t):
+        global CUR
         i, t0, dd = pick(t); t0_, kind, args, tr = lst[i]; tt = max(0.0, t - t0)
-        img = SHOT[kind](tt, dd, t, **args)
+        CUR = i; img = SHOT[kind](tt, dd, t, **args)
         if kind != "zapis": img = zoom_at(img, 1.0 + 0.035 * C.clamp(tt / max(dd, 0.1)) + 0.004 * tt, W / 2, H * 0.5)
         if tr == "wipe" and i > 0 and tt < 0.45:
-            p0, pk, pa, _ = lst[i - 1]; prev = SHOT[pk](t0 - p0, max(0.3, t0 - p0), t0 - 0.01, **pa); img = wipe(prev, img, tt / 0.45)
+            p0, pk, pa, _ = lst[i - 1]; CUR = i - 1; prev = SHOT[pk](t0 - p0, max(0.3, t0 - p0), t0 - 0.01, **pa); CUR = i; img = wipe(prev, img, tt / 0.45)
         lays = []
         if wave: lays.append(voice_wave(t, 1.0))
         if hud: lays.append(hud(t))
