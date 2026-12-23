@@ -768,7 +768,7 @@ def build_k7():
             return chain_bg(t)
         return vid_scene(t, "kremlin_2025.mp4", t_dvoe, t_zamk - t_dvoe, src=0.0, zoom=0.06, film=0.1,
                          cap=("Москва", "2025", "Кремль · Уиткофф и Кушнер на переговорах"), t_cap=t_dvoe + 0.2,
-                         plate=("Стив Уиткофф · Джаред Кушнер", "спецпосланник · зять президента"), t_plate=t_vitkoff)
+                         plate=("Кремль · 2025", "Уиткофф и Кушнер на переговорах"), t_plate=t_vitkoff)
     S(t_zamk, s_zveno4)
 
     def s_zamk(t):
@@ -1040,7 +1040,7 @@ def build_k8():
         if t < t_wsj:
             return vid_scene(t, "kremlin_2025_b.mp4", t_miami, t_wsj - t_miami, src=0.0, zoom=0.06, film=0.1,
                              cap=("Москва", "2025", "Кремль · Дмитриев, Уиткофф, Кушнер — переговоры"), t_cap=t_miami + 0.2,
-                             plate=("Кирилл Дмитриев", "посланник Кремля · три дня в Майами с Уиткоффом и Кушнером"), t_plate=t_miami + 0.5)
+                             plate=("Кремль · 2025", "переговоры с Уиткоффом и Кушнером · Дмитриев — три дня в Майами"), t_plate=t_miami + 0.5)
         img = bg()
         lay = C.layer()
         d = ImageDraw.Draw(lay)

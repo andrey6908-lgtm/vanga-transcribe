@@ -6,9 +6,9 @@ REPO=${GITHUB_REPOSITORY:-andrey6908-lgtm/vanga-transcribe}
 PIECE_WANT=${1:-all}
 mkdir -p src_raw
 dl() { for f in "$@"; do [ -f "src_raw/$f" ] || gh release download f001-src -R "$REPO" -D src_raw -p "$f" --clobber; done; }
-cut16() { # cut16 <src> <ss> <t> <out> [crop_bottom_frac]
-  local cb=${5:-0}
-  ffmpeg -y -loglevel error -ss "$2" -i "src_raw/$1" -t "$3" -vf "crop=iw:ih*(1-$cb):0:0,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" -an -c:v libx264 -crf 18 -pix_fmt yuv420p "archiv/$4"
+cut16() { # cut16 <src> <ss> <t> <out> [crop_bottom_frac] [crop_top_frac]
+  local cb=${5:-0}; local ct=${6:-0}
+  ffmpeg -y -loglevel error -ss "$2" -i "src_raw/$1" -t "$3" -vf "crop=iw:ih*(1-$cb-$ct):0:ih*$ct,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" -an -c:v libx264 -crf 18 -pix_fmt yuv420p "archiv/$4"
 }
 if [ "$PIECE_WANT" = all ] || [ "$PIECE_WANT" = k3 ]; then
 dl chongar_blokpost_2014_03_09.webm dzhankoy_referendum_polite_people_2014_03_16.webm sevastopol_oborona_granicy_2014_02_28.webm
@@ -31,8 +31,8 @@ cut16 obama_vanrompuy_barroso_presser_2014_03_26.mp4 2282.0 16 obama_nato.mp4
 cut16 obama_vanrompuy_barroso_presser_2014_03_26.mp4 2266.0 14 obama_wide.mp4
 cut16 trump_kissinger_oval_2017_10_10.mp4 70 16 trump_kiss.mp4 0.12
 cut16 kushner_senate_statement_2017_07_24.mp4 14 10 kushner_senate.mp4 0.12
-cut16 kushner_witkoff_putin_2025.mp4 2676 16 kremlin_2025.mp4 0.18
-cut16 kushner_witkoff_putin_2025.mp4 744 16 kremlin_2025_b.mp4 0.18
+cut16 kushner_witkoff_putin_2025.mp4 2676 16 kremlin_2025.mp4 0.18 0.14
+cut16 kushner_witkoff_putin_2025.mp4 744 16 kremlin_2025_b.mp4 0.18 0.14
 cut16 bloomberg_kissinger_2023_06.mp4 24 16 kiss_2023.mp4
 fi
 ls -la archiv/*.mp4 | tail -20
