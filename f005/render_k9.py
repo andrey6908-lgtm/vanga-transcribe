@@ -51,7 +51,7 @@ NETS = [("ЯНВАРЬ", "крымский парламент — не набр�
         ("ОКТЯБРЬ", "собственный МИД", "oktyabr"), ("НОЯБРЬ", "президент отклонил закон о флоте", "noyabr"), ("ДЕКАБРЬ", "Совет Федерации — слово «переговоры»", "dekabr")]
 def s_zato(t):
     img = bg_dark(); k = C.seg(t, T["zato"], T["zato"] + 0.6)
-    layers = [C.alpha(ladder(t, 1.0, docs=DOCS, lit=3, bx=980, base_y=940, sw=190, sh=100) or C.layer().resize((W, H)), 0.55 * k)]
+    layers = [C.alpha(ladder(t, 1.0, docs=(), lit=3, bx=980, base_y=940, sw=190, sh=100) or C.layer().resize((W, H)), 0.5 * k)]
     layers.append(label(["ЗАТО НАШЛИ ДРУГОЕ"], k, SAFE_X, SAFE_Y + 70, px=40, kind="head", color=C.WHITE, track=0.1))
     layers.append(label(["каждый раз, когда Крым поднимался на ступень, кто-то отвечал «нет»"], C.seg(t, T["kazhdyi"], T["kazhdyi"] + 0.5), SAFE_X, SAFE_Y + 120, px=28, kind="serif_i", track=0.0))
     lay = C.layer(); d = ImageDraw.Draw(lay)

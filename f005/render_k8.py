@@ -28,11 +28,11 @@ def s_title(t):
     img = bg_dark(); k = C.seg(t, 0.0, 0.6) * (1 - C.seg(t, T["snim"] + 0.4, T["snim"] + 1.0))
     return C.over(img, act_card(t, k, "17", "Отставка", "17 октября 1996 года")).convert("RGB")
 
-def timeline(t, k, year, marks, y=300, xa=SAFE_X + 60, xb=W - SAFE_X - 60, wrapw=300):
+def timeline(t, k, year, marks, y=300, xa=SAFE_X + 60, xb=W - SAFE_X - 60, wrapw=250):
     """marks = [(frac, дата, что, t_show, красный?)]"""
     lay = C.layer(); d = ImageDraw.Draw(lay); yy = y * SS; XA, XB = xa * SS, xb * SS
     d.line([(XA, yy), (XA + (XB - XA) * C.out_cubic(k), yy)], fill=C.GREY2 + (255,), width=3 * SS)
-    C.tracked(d, XA, yy - 30 * SS, year, C.font("head", 40 * SS), C.WHITE + (int(255 * k),), 0.08)
+    C.tracked(d, XA, yy - 90 * SS, year, C.font("head", 40 * SS), C.WHITE + (int(255 * k),), 0.08)
     for frac, d1, d2, t0, red in marks:
         kk = C.seg(t, t0, t0 + 0.5)
         if kk <= 0: continue
@@ -44,10 +44,10 @@ def timeline(t, k, year, marks, y=300, xa=SAFE_X + 60, xb=W - SAFE_X - 60, wrapw
 
 def s_snim(t):
     img = bg_dark(); k = C.seg(t, T["snim"] + 0.4, T["snim"] + 1.2)
-    layers = [timeline(t, k, "ОКТЯБРЬ 1996", [(0.12, "5 ОКТЯБРЯ", "письмо о Севастополе", T["snim"] + 0.5, False), (0.40, "11 ОКТЯБРЯ", "МИД отказался от претензий", T["snim"] + 0.9, False), (0.70, "17 ОКТЯБРЯ", "Ельцин объявляет об отставке Лебедя по телевидению", T["tv"], True)])]
+    layers = [timeline(t, k, "ОКТЯБРЬ 1996", [(0.12, "5 ОКТЯБРЯ", "письмо о Севастополе", T["snim"] + 0.5, False), (0.42, "11 ОКТЯБРЯ", "МИД отказался от претензий", T["snim"] + 0.9, False), (0.74, "17 ОКТЯБРЯ", "Ельцин объявляет об отставке Лебедя по телевидению", T["tv"], True)])]
     kd = C.seg(t, T["dvenadcat"], T["dvenadcat"] + 1.0)
     if kd > 0:
-        lay = C.layer(); d = ImageDraw.Draw(lay); xa = (SAFE_X + 60) * SS; xb = (W - SAFE_X - 60) * SS; x1 = xa + (xb - xa) * 0.12; x2 = xa + (xb - xa) * 0.70; y = 440 * SS
+        lay = C.layer(); d = ImageDraw.Draw(lay); xa = (SAFE_X + 60) * SS; xb = (W - SAFE_X - 60) * SS; x1 = xa + (xb - xa) * 0.12; x2 = xa + (xb - xa) * 0.74; y = 440 * SS
         d.line([(x1, y), (x1 + (x2 - x1) * C.out_cubic(kd), y)], fill=C.RED + (255,), width=3 * SS)
         C.tracked(d, (x1 + x2) / 2, y + 60 * SS, "%d ДНЕЙ ПОСЛЕ ПИСЬМА" % int(round(12 * C.out_expo(kd))), C.font("head", 48 * SS), C.RED + (255,), 0.06, "ms")
         layers.append(C.done(lay))
@@ -85,8 +85,8 @@ def s_ushel(t):
     layers = [label(["ГЕНЕРАЛ УШЁЛ.", "ТРЕБОВАНИЕ ОСТАЛОСЬ"], kt, W / 2, H / 2 - 20, px=72, kind="head", color=C.WHITE, anchor="ms", track=0.1, lead=1.25)]
     k = C.seg(t, T["neodin"], T["neodin"] + 1.0)
     if k > 0:
-        layers.append(timeline(t, k, "ОСЕНЬ 1996", [(0.10, "17 ОКТЯБРЯ", "Лебедя в Кремле нет", T["neodin"] + 0.3, False), (0.32, "21 ОКТЯБРЯ", "Лужков и другие: открытое письмо Ельцину, Черномырдину и парламенту", T["luzhkov"], False),
-                                                      (0.52, "24 ОКТЯБРЯ", "Дума: закон о прекращении раздела Черноморского флота", T["duma"], False), (0.80, "НОЯБРЬ", "президент закон отклоняет · по севастопольской прессе", T["otklon"] - 1.0, True)], y=420))
+        layers.append(timeline(t, k, "ОСЕНЬ 1996", [(0.08, "17 ОКТЯБРЯ", "Лебедя в Кремле нет", T["neodin"] + 0.3, False), (0.36, "21 ОКТЯБРЯ", "Лужков и другие: открытое письмо Ельцину, Черномырдину и парламенту", T["luzhkov"], False),
+                                                      (0.64, "24 ОКТЯБРЯ", "Дума: закон о прекращении раздела Черноморского флота", T["duma"], False), (0.92, "НОЯБРЬ", "президент закон отклоняет · по севастопольской прессе", T["otklon"] - 1.0, True)], y=420))
         layers.append(label(["ТРЕБОВАНИЕ РАСТЁТ"], C.seg(t, T["rastet"], T["rastet"] + 0.5), SAFE_X, SAFE_Y + 70, px=40, kind="head", color=C.WHITE, track=0.1))
     layers.append(mini_ladder(t, 1.0, 3))
     return C.over(img, *layers).convert("RGB")
@@ -95,7 +95,7 @@ def s_sf(t):
     ph = foto("sovfed_01.jpg"); k = C.seg(t, T["sf"], T["sf"] + 0.6)
     img = bottom_shade(C.fade(C.kb(ph, t - T["sf"], 0.04, 0.5, 0.4), 0.3 + 0.7 * k))
     layers = [C.caption("Москва · здание Совета Федерации", "фото 2017 года, Mr Savva, CC BY-SA 4.0 · Викисклад", None, k=C.seg(t, T["sf"] + 0.4, T["sf"] + 1.0)), K.date_tag("5 ДЕКАБРЯ 1996", k, sub="Совет Федерации · верхняя палата")]
-    layers.append(label(["ПО ПРЕДЛОЖЕНИЮ ЮРИЯ ЛУЖКОВА — ЗАЯВЛЕНИЕ О СТАТУСЕ СЕВАСТОПОЛЯ"], C.seg(t, T["prinyato"] - 1.5, T["prinyato"] - 1.0), SAFE_X, SAFE_Y + 70, px=28, kind="head_r", color=C.WHITE, track=0.18))
+    layers.append(label(["ПО ПРЕДЛОЖЕНИЮ ЮРИЯ ЛУЖКОВА —", "ЗАЯВЛЕНИЕ О СТАТУСЕ СЕВАСТОПОЛЯ"], C.seg(t, T["prinyato"] - 1.5, T["prinyato"] - 1.0), SAFE_X, SAFE_Y + 70, px=28, kind="head_r", color=C.WHITE, track=0.18, lead=1.3))
     ks = C.seg(t, T["sto"], T["sto"] + 1.2)
     if ks > 0:
         lay = C.layer(); d = ImageDraw.Draw(lay); a = int(255 * C.clamp(ks * 3)); x = SAFE_X * SS; y = 700 * SS
@@ -111,7 +111,7 @@ def s_sf(t):
 def statement_page(t, k, hl1, hl2):
     """страница заявления № 405-СФ: шапка — факт, тело — условные строки, две подсвеченные цитаты"""
     if k <= 0: return None
-    pw, ph = 1240, 920; x0, y0 = (W - pw) // 2, (H - ph) // 2
+    pw, ph = 1240, 880; x0, y0 = (W - pw) // 2, 70
     lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA"); kk = C.smoother(k)
     sh, pad = C.shadow_box((pw * SS, ph * SS), blur=26 * SS, a=int(160 * kk)); comp(lay, sh, x0 * SS - pad, y0 * SS - pad + 8 * SS)
     lay.alpha_composite(C.alpha(sheet(pw * SS, ph * SS, 81).convert("RGBA"), kk), (x0 * SS, y0 * SS)); a = int(255 * kk)
@@ -135,10 +135,10 @@ def statement_page(t, k, hl1, hl2):
 def s_q(t):
     img = bg_dark()
     layers = [statement_page(t, C.seg(t, T["q"] - 0.4, T["q"] + 0.2), C.seg(t, T["q"], T["q"] + 1.0), C.seg(t, T["zastolom"] - 1.5, T["zastolom"] - 0.5))]
-    layers.append(C.caption("Заявление Совета Федерации № 405-СФ", "5 декабря 1996 года · текст по копии", None, k=C.seg(t, T["q"], T["q"] + 0.5), y=H - 40))
+    layers.append(C.caption("Заявление Совета Федерации № 405-СФ", "5 декабря 1996 года · текст по копии", None, k=C.seg(t, T["q"], T["q"] + 0.5), y=1000))
     if t >= T["nepismo"]:
-        layers.append(label(["НЕ ПИСЬМО ОДНОГО ЧЕЛОВЕКА — ПАЛАТА ПАРЛАМЕНТА"], C.seg(t, T["nepismo"], T["nepismo"] + 0.5), SAFE_X, SAFE_Y + 60, px=26, kind="head_r", color=C.WHITE, track=0.18))
-        layers.append(label(["ЗА СТОЛ, А НЕ К ОРУЖИЮ"], C.seg(t, T["gromkiy"] + 1.8, T["gromkiy"] + 2.3), W - SAFE_X, SAFE_Y + 60, px=30, kind="head", color=C.WHITE, anchor="rs", track=0.12))
+        layers.append(label(["НЕ ПИСЬМО", "ОДНОГО ЧЕЛОВЕКА —", "ПАЛАТА", "ПАРЛАМЕНТА"], C.seg(t, T["nepismo"], T["nepismo"] + 0.5), SAFE_X, 300, px=24, kind="head_r", color=C.WHITE, track=0.16, lead=1.3))
+        layers.append(label(["ЗА СТОЛ,", "А НЕ", "К ОРУЖИЮ"], C.seg(t, T["gromkiy"] + 1.8, T["gromkiy"] + 2.3), W - SAFE_X, 300, px=30, kind="head", color=C.WHITE, anchor="rs", track=0.12, lead=1.25))
     layers.append(mini_ladder(t, 1.0, 3))
     return C.over(img, *layers).convert("RGB")
 
