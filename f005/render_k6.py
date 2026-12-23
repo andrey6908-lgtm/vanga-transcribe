@@ -129,8 +129,9 @@ def s_dva(t):
     layers.append(frame_window(tape(still(4, last=True), t, 0.6), kv, sc, posL, 0.25))
     layers.append(label(["ОДИН ВЁЛ ЭТУ ВОЙНУ"], kv, posL[0], 700, px=34, kind="head_r", color=C.WHITE, anchor="ms", track=0.18))
     if ko > 0:
-        ls, phh = lebed_photo(t, ko, x0=W - SAFE_X - 20 - 360, y0=440 - 240, pw=360); layers += ls
-        layers.append(label(["ДРУГОЙ ЕЁ ОСТАНОВИЛ"], ko, W - SAFE_X - 200, 700, px=34, kind="head_r", color=C.WHITE, anchor="ms", track=0.18))
+        # второй генерал — без повтора фото (снимок один раз на фильм): карточка имени и Хасавюрт
+        layers.append(name_card(t, ko, "Александр Лебедь", "секретарь Совета безопасности · Хасавюрт, 31 августа 1996", x=W / 2 + 140, y=400, px=54))
+        layers.append(label(["ДРУГОЙ ЕЁ ОСТАНОВИЛ"], ko, W / 2 + 140, 520, px=34, kind="head_r", color=C.WHITE, track=0.18))
     layers.append(label(["КАМПАНИЯ В ЧЕЧНЕ ЗАКОНЧИЛАСЬ"], C.seg(t, T["zakonch"], T["zakonch"] + 0.5), W / 2, 800, px=36, kind="head", color=C.WHITE, anchor="ms", track=0.12))
     layers.append(label(["если верить словам первого — теперь очередь Крыма"], C.seg(t, T["ochered"] - 1.2, T["ochered"] - 0.6), W / 2, 850, px=28, kind="serif_i", anchor="ms", track=0.0))
     layers.append(label(["СЕНТЯБРЬ 1996 · ВТОРОЙ БЕРЁТСЯ ЗА ПЕРЕГОВОРЫ О ЧЕРНОМОРСКОМ ФЛОТЕ"], C.seg(t, T["vtoroi"] + 0.5, T["vtoroi"] + 1.0), W / 2, 930, px=28, track=0.2, anchor="ms"))
