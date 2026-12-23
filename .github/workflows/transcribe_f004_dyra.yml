@@ -1,0 +1,69 @@
+name: transcribe_f004_dyra
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: [a, b]
+        variant: [v1, v2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - name: download source audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COPY: ${{ matrix.copy }}
+        run: |
+          gh release download f004-dyra-src -R ${{ github.repository }} -p "f004_dyra_${COPY}.wav" --clobber
+      - name: transcribe
+        env:
+          COPY: ${{ matrix.copy }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, whisper
+          copy = os.environ["COPY"]
+          variant = os.environ["VARIANT"]
+          path = f"f004_dyra_{copy}.wav"
+          m = whisper.load_model("large-v3", device="cpu")
+          kwargs = dict(language="ru", verbose=False, condition_on_previous_text=False)
+          if variant == "v1":
+              kwargs.update(beam_size=5, best_of=5, patience=1.0, temperature=0.0)
+          else:
+              kwargs.update(beam_size=1, temperature=0.0)
+          r = whisper.transcribe(m, path, **kwargs)
+          def ts(sec):
+              h = int(sec // 3600); mnt = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mnt:02d}:{s:06.3f}"
+          with open(f"out/f004_dyra_{copy}_{variant}.txt", "w", encoding="utf-8") as o:
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          PYTHON_EOF
+      - name: commit result to master
+        env:
+          COPY: ${{ matrix.copy }}
+          VARIANT: ${{ matrix.variant }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="f004_dyra_${COPY}_${VARIANT}"
+          echo "=== BEGIN $F.txt ==="
+          cat "out/$F.txt"
+          echo "=== END $F.txt ==="
+          mkdir -p f004/results
+          install -m 0644 "out/$F.txt" "f004/results/$F.txt"
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add "f004/results/$F.txt"
+          git commit -m "transcribe: $F" || echo "nothing to commit"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((RANDOM % 20 + 5))
+          done
