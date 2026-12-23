@@ -32,7 +32,7 @@ jobs:
           whisper f004_p4_${{ matrix.file }}.opus --model medium --language ru --output_format vtt --output_dir ./transcripts
       
       - name: Upload transcripts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: transcripts_${{ matrix.file }}
           path: transcripts/
