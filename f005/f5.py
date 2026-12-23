@@ -36,7 +36,12 @@ def cue(phrase, default=None, after=0.0):
         if e < after: continue
         nt = norm(txt); i = nt.find(n[:14])
         if i >= 0: return s + (e - s) * i / max(1, len(nt))
-    if default is None: raise KeyError("фраза не найдена в srt: " + phrase)
+    # нет в одной строке субтитров — ищем в тексте реплики и считаем время по доле букв внутри реплики
+    for e in P:
+        if rel(e["end"]) < after: continue
+        nt = norm(e["text"]); i = nt.find(n[:14])
+        if i >= 0: return rel(e["start"]) + (rel(e["end"]) - rel(e["start"])) * i / max(1, len(nt))
+    if default is None: raise KeyError("фраза не найдена ни в srt, ни в репликах: " + phrase)
     return default
 def pstart(i): return rel(P[i]["start"])
 def pend(i): return rel(P[i]["end"])
