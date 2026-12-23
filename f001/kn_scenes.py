@@ -1236,6 +1236,7 @@ def build_k8():
 
 # ═══════════════════════════════ К9 — итог и финал ═══════════════════════════════
 def build_k9():
+    from kn_flow import flow, spread, strobe, shake
     sp = [r for r in kn.R if r["kind"] in ("planeta", "olga")]
     r0, r1, r2, r3, r4, r5, r6, o7, r8, r9, r10, o11, r12, r13, o14, r15, r16, r17 = [rep(i) for i in range(18)]
     t_sved = r0["start"]
@@ -1300,7 +1301,28 @@ def build_k9():
     doc("econ23", "The Economist · май 2023", "Генри Киссинджер · за несколько дней до столетия · по опубликованной расшифровке",
         ["«Если война закончится так, как она, вероятно, закончится, — Россия теряет многое из завоёванного, но сохраняет Севастополь, — мы можем получить недовольную Россию, но и недовольную Украину. Иными словами, баланс недовольства»."], quote_idx=0)
 
-    S(t_za1, lambda t: card(["СВЕДЁМ ВСЁ ВМЕСТЕ", "БЕЗ ПОБЕДИТЕЛЯ"], t, [t_sved, t_sved + 0.4], px=90, cols=[C.WHITE, C.GREY]))
+    # ── потоки хроники: итог = перебивка всего фильма (находки hunt.py, все CC/PD)
+    cap_csis = ("Вашингтон", "14 ноября 2014", "CSIS")
+    fl_sved = spread([dict(kind="vid", name="csis_hall.mp4", src=0.0, cap=cap_csis), dict(kind="vid", name="kiss_close_b.mp4", src=0.0)], t_sved, t_za1, cut="flash")
+    recap = [dict(name="s002_K4.jpg", cap=("Вашингтон", "31 января 1992", "фото · Викисклад")), dict(name="c013_K4.jpg", cap=("Москва", "февраль 1992", "фото · Викисклад")),
+             dict(name="s011_K4.jpg", cap=("Севастополь", "Черноморский флот", "фото · ВМС США")), dict(kind="vid", name="csis_broll_a.mp4", src=3.0, cap=cap_csis),
+             dict(name="c437_K7.jpg", cap=("Овальный кабинет", "1 марта 2014", "фото · Белый дом")), dict(name="c188_K6.jpg", cap=("Мюнхен", "1 февраля 2014", "фото MSC")),
+             dict(name="c690_K8.jpg", cap=("Славянск", "1 июля 2014", "фото · Викисклад")), dict(name="c357_K7.jpg", cap=("Москва", "29 июня 2017", "kremlin.ru")),
+             dict(name="c306_K7.jpg", cap=("Овальный кабинет", "10 октября 2017", "фото · Белый дом")), dict(name="c233_K6.jpg", cap=("Харьков", "1 марта 2022", "фото · Викисклад")),
+             dict(name="c519_K8.jpg", cap=("Стамбул", "Долмабахче", "фото · Викисклад")), dict(name="s069_K8.jpg", cap=("Париж", "17 апреля 2025", "фото · Госдеп США")),
+             dict(name="c381_K7.jpg", cap=("Кремль", "2 декабря 2025", "kremlin.ru")), dict(name="c548_K8.jpg", cap=("Гаага", "16 декабря 2025", "president.gov.ua")),
+             dict(name="c650_K8.jpg", cap=("Москва", "19 декабря 2025", "kremlin.ru"))]
+    fl_recap = spread(recap, t_za1, t_tretiy, cut="flash")
+    fl_schit = spread([dict(name="c782_K9.jpg", cap=("Севастополь", "2013", "фото · Викисклад")), dict(name="c734_K9.jpg"), dict(kind="vid", name="c819_K9.mp4", src=2.0, cap=("Крымский мост", "5 декабря 2022", "kremlin.ru")),
+                       dict(name="c813_K9.jpg", cap=("Крымский мост", "2018", "фото · Викисклад"))], t_tretiy, t_vash, cut="flash")
+    fl_sev = spread([dict(name="c737_K9.jpg", cap=("Севастополь", "2023", "фото · Викисклад")), dict(name="c782_K9.jpg"), dict(name="c776_K9.jpg", cap=("Севастопольская бухта", "", "фото · Викисклад")),
+                     dict(name="c792_K9.jpg"), dict(name="sevastopol_blacksea_fleet_commons.jpg", cap=("Севастополь", "Черноморский флот", "фото · Викисклад"))], t_olga1, t_vero, cut="cut")
+    fl_vero = spread([dict(name="c741_K9.jpg", cap=("Фюрт", "20 июня 2023", "Киссинджеру 100 лет · фото Викисклад")), dict(name="c745_K9.jpg"), dict(name="c759_K9.jpg")], t_vero, t_wsj, cut="cut")
+    fl_bal = spread([dict(name="c823_K9.jpg", cap=("гравюра", "1622", "Викисклад")), dict(name="c824_K9.jpg")], t_bal, t_brz, cut="cut")
+    fl_mozh = spread([dict(name="c739_K9.jpg", cap=("Фюрт", "20 июня 2023", "фото · Викисклад")), dict(kind="vid", name="csis_wide_podium.mp4", src=8.0, cap=cap_csis),
+                      dict(name="c738_K9.jpg", cap=("Пекин", "декабрь 2023", "книга соболезнований · фото Госдеп")), dict(name="s086_K9.jpg"), dict(name="c746_K9.jpg")], t_mozhno, t_fin, cut="flash")
+
+    S(t_za1, lambda t: _card_over(flow(t, fl_sved, dark=0.45), card(["СВЕДЁМ ВСЁ ВМЕСТЕ", "БЕЗ ПОБЕДИТЕЛЯ"], t, [t_sved, t_sved + 0.4], px=90, cols=[C.WHITE, C.GREY])))
 
     ROWS = [("L", "О Крыме Бжезинский говорил «я не жду»", t_za1 + 0.3, "za"), ("L", "Вопрос о Крыме подняли в Москве в 1992-м — он только записал", t_moskva, "za"),
             ("L", "К текстам планов ни один руку не прикладывал: один умер за 8 лет до 28 пунктов, другой за 2", t_ruku, "za"),
@@ -1309,11 +1331,11 @@ def build_k9():
             ("R", "Киссинджер советовал команде Трампа; тот, кто просил совета, писал план", t_sovet, "za"),
             ("R", "Нет ни одной бумаги, где совет Киссинджера касается Украины; влияние на Обаму не подтверждено", t_pr2, "protiv"),
             ("R", "По данным Reuters, в основе плана — бумага из Москвы", t_reut, "protiv")]
-    S(t_tretiy, lambda t: two_columns(t, "ПРЕДСКАЗАЛИ", "СПЛАНИРОВАЛИ", ROWS, t_za1).convert("RGB"))
+    S(t_tretiy, lambda t: _card_over(flow(t, fl_recap, dark=0.6), two_columns(t, "ПРЕДСКАЗАЛИ", "СПЛАНИРОВАЛИ", ROWS, t_za1).convert("RGB")))
 
     def s_tretiy(t):
         if t < t_vash:
-            img = bg()
+            img = flow(t, fl_schit, dark=0.55)
             lay = C.layer()
             d = ImageDraw.Draw(lay)
             kt = C.seg(t, t_tretiy, t_tretiy + 0.5)
@@ -1356,8 +1378,7 @@ def build_k9():
 
     def s_econ(t):
         # Севастополь: панорама бухты + карта-окно с точкой; цитата полосой
-        img = foto_scene(t, "sevastopol_blacksea_fleet_commons.jpg", t_olga1, t_vero - t_olga1, zoom=0.05, cx=0.5 + 0.2 * C.clamp((t - t_olga1) / 14.0), cy=0.5, film=0.2,
-                         cap=("Севастополь", "бухта · Черноморский флот", "фото · Wikimedia Commons"), t_cap=t_olga1 + 0.2)
+        img = flow(t, fl_sev, dark=0.1)
         panel = K1.map_panel(t, C.seg(t, t_sevast, t_sevast + 0.6), W - SAFE_X - K1.PW, SAFE_Y + 70, label="СЕВАСТОПОЛЬ", point=(33.52, 44.6), t0=t_sevast)
         band = K1.band(None, "Если война закончится так, как она, вероятно, закончится, — Россия теряет многое из завоёванного, но сохраняет Севастополь, — мы можем получить недовольную Россию, но и недовольную Украину. Иными словами, баланс недовольства.",
                        0.0, C.seg(t, t_olga1, t_olga1 + 0.45), hl_ru=("вероятно", "Севастополь"))
@@ -1366,7 +1387,7 @@ def build_k9():
 
     def s_vero(t):
         if t < t_wsj:
-            img = bg()
+            img = flow(t, fl_vero, dark=0.6)
             lay = C.layer()
             d = ImageDraw.Draw(lay)
             kv = C.seg(t, t_vero, t_vero + 0.5)
@@ -1392,7 +1413,7 @@ def build_k9():
     S(t_bal, s_vero)
 
     def s_bal(t):
-        img = bg()
+        img = flow(t, fl_bal, dark=0.55)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kb_ = C.seg(t, t_bal, t_bal + 0.6)
@@ -1488,7 +1509,7 @@ def build_k9():
                                      hl_ru=("ожидать",), cap=("Вашингтон", "14 ноября 2014", "CSIS · стенограмма, с. 6")))
 
     def s_mozhno(t):
-        img = bg()
+        img = flow(t, fl_mozh, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         km = C.seg(t, t_mozhno, t_mozhno + 0.5)
@@ -1543,7 +1564,8 @@ def build_k9():
               ("thud.mp3", t_bal, 0.3), ("tick.mp3", t_posled, 0.3), ("swoosh.mp3", t_brz, 0.3), ("swoosh.mp3", t_kitay, 0.25), ("swoosh.mp3", t_evropa, 0.3),
               ("click.mp3", t_orig1, 0.25), ("thud.mp3", t_dva, 0.3), ("tick.mp3", t_sev2, 0.3), ("tick.mp3", t_doroga, 0.3), ("click.mp3", t_zal, 0.25), ("click.mp3", t_zal + 3.5, 0.2),
               ("click.mp3", t_orig2, 0.25), ("thud.mp3", t_mozhno, 0.3), ("tick.mp3", t_pair1, 0.3), ("tick.mp3", t_pair2, 0.3), ("tick.mp3", t_pair3, 0.3), ("whoosh.mp3", t_vypad, 0.25),
-              ("thud.mp3", t_zagov, 0.3), ("whoosh.mp3", t_fin, 0.3), ("tick.mp3", t_naydite, 0.35), ("thud.mp3", t_orig_vsegda, 0.3), ("click.mp3", t_end + 0.4, 0.2)]
+              ("thud.mp3", t_zagov, 0.3), ("whoosh.mp3", t_fin, 0.3), ("tick.mp3", t_naydite, 0.35), ("thud.mp3", t_orig_vsegda, 0.3), ("click.mp3", t_end + 0.4, 0.2)] + \
+             [("click.mp3", sh["t0"], 0.18) for fl in (fl_sved, fl_recap, fl_schit, fl_sev, fl_vero, fl_bal, fl_mozh) for sh in fl[1:]]
 
 
 def build(n):
