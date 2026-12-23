@@ -116,7 +116,7 @@ def main():
             # фото — через кэш миниатюр Викисклада шириной ≤2560 px (оригиналы отдаются медленно и с отказами 429)
             urls = [url]
             if not is_video and it.get("thumb") and "/480px-" in it["thumb"]:
-                wpx = min(2560, int(it.get("w") or 2560))
+                wpx = min(2048, int(it.get("w") or 2048))
                 urls = [it["thumb"].split("?")[0].replace("/480px-", "/%dpx-" % wpx), url]
                 if ext in (".png", ".tif", ".tiff"):
                     urls[0] += ".jpg" if not urls[0].endswith(".jpg") else ""
@@ -124,7 +124,7 @@ def main():
             dst = os.path.join(OUT, "get", "%s%03d_%s%s" % (MODE[0], int(n), it["piece"], ext))
             if os.path.exists(dst) and os.path.getsize(dst) > 1000:
                 continue
-            for a in range(6):
+            for a in range(4):
                 try:
                     req = urllib.request.Request(urls[min(a, len(urls) - 1)], headers=UA)
                     with urllib.request.urlopen(req, timeout=900) as r, open(dst, "wb") as f:
@@ -133,13 +133,16 @@ def main():
                     break
                 except urllib.error.HTTPError as e:
                     print("  retry", n, e.code, flush=True)
-                    time.sleep(6 * (a + 1))
+                    time.sleep(4 * (a + 1))
                 except Exception as e:  # noqa
                     print("  retry", n, str(e)[:60], flush=True)
                     time.sleep(10)
             else:
                 print("FAILED", n, it["title"], flush=True)
-            time.sleep(0.7)
+            time.sleep(0.5)
+            got = sum(1 for f in os.listdir(os.path.join(OUT, "get")))
+            if got % 25 == 0 and os.environ.get("HUNT_FLUSH"):
+                os.system(os.environ["HUNT_FLUSH"])
         return
     man = []
     seen = set()

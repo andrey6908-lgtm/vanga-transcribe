@@ -5,10 +5,8 @@ set -e
 cd "$(dirname "$0")"
 REPO=${GITHUB_REPOSITORY:-andrey6908-lgtm/vanga-transcribe}
 mkdir -p hunt_raw archiv
-for t in hunt_get_cat.tar hunt_get_search.tar; do
-  [ -f "hunt_raw/$t" ] || gh release download f001-src -R "$REPO" -D hunt_raw -p "$t" --clobber || true
-  [ -f "hunt_raw/$t" ] && tar xf "hunt_raw/$t" -C hunt_raw
-done
+gh release download f001-src -R "$REPO" -D hunt_raw -p "hunt_get_*.tar" --clobber || true
+for t in hunt_raw/hunt_get_*.tar; do [ -f "$t" ] && tar xf "$t" -C hunt_raw; done
 n=0
 for f in hunt_raw/hunt/*/get/*; do
   [ -f "$f" ] || continue
