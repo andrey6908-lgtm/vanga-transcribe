@@ -112,25 +112,34 @@ def main():
             it = man[int(n)]
             url = it["url"].split("?")[0]
             ext = os.path.splitext(it["title"])[1].lower() or os.path.splitext(url)[1].lower()
+            is_video = (it.get("mime") or "").startswith("video")
+            # фото — через кэш миниатюр Викисклада шириной ≤2560 px (оригиналы отдаются медленно и с отказами 429)
+            urls = [url]
+            if not is_video and it.get("thumb") and "/480px-" in it["thumb"]:
+                wpx = min(2560, int(it.get("w") or 2560))
+                urls = [it["thumb"].split("?")[0].replace("/480px-", "/%dpx-" % wpx), url]
+                if ext in (".png", ".tif", ".tiff"):
+                    urls[0] += ".jpg" if not urls[0].endswith(".jpg") else ""
+                    ext = ".jpg"
             dst = os.path.join(OUT, "get", "%s%03d_%s%s" % (MODE[0], int(n), it["piece"], ext))
             if os.path.exists(dst) and os.path.getsize(dst) > 1000:
                 continue
             for a in range(6):
                 try:
-                    req = urllib.request.Request(url, headers=UA)
+                    req = urllib.request.Request(urls[min(a, len(urls) - 1)], headers=UA)
                     with urllib.request.urlopen(req, timeout=900) as r, open(dst, "wb") as f:
                         f.write(r.read())
                     print("got", os.path.basename(dst), os.path.getsize(dst), flush=True)
                     break
                 except urllib.error.HTTPError as e:
                     print("  retry", n, e.code, flush=True)
-                    time.sleep(15 * (a + 1))
+                    time.sleep(6 * (a + 1))
                 except Exception as e:  # noqa
                     print("  retry", n, str(e)[:60], flush=True)
                     time.sleep(10)
             else:
                 print("FAILED", n, it["title"], flush=True)
-            time.sleep(1.2)
+            time.sleep(0.7)
         return
     man = []
     seen = set()
