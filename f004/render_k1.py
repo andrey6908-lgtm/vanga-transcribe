@@ -22,17 +22,16 @@ IZV = dk("izvestiya_1992-01-10_no8-1"); BOOK = dk("sobchak_zhila-byla_1995-00");
 
 SPEC = [
     # 1 · тишина 1 с: Кремль, стол, резкий наезд, удар
-    (0.0, "clip", dict(key="p23", sec=1.0, zoom=1.18, shake=6, label=False, grade_k=0.5)),
+    (0.0, "clip", dict(key="p23", sec=1.0, zoom=1.36, shake=6, label=False, grade_k=0.5)),
     # 2 · вариант Б: фраза печатается поверх кадров Кремля
-    ("Вы хотите уходить", "words", dict(text="«ВЫ ХОТИТЕ УХОДИТЬ? УХОДИТЕ…»", px=96, line=False, bg=("clip", dict(key="p23", sec=22.0, label=False)))),
-    ("Но уходите с тем", "words", dict(text="«…УХОДИТЕ С ТЕМ, С ЧЕМ ПРИШЛИ»", px=96, line=False, bg=("clip", dict(key="p23", sec=88.0, label=False, zoom=1.1)))),
+    ("Вы хотите уходить", "words", dict(text="«ВЫ ХОТИТЕ УХОДИТЬ? УХОДИТЕ…»", px=96, line=False, bg=("clip", dict(key="p23", sec=22.0, label=False, zoom=1.32)))),
+    ("Но уходите с тем", "words", dict(text="«…УХОДИТЕ С ТЕМ, С ЧЕМ ПРИШЛИ»", px=96, line=False, bg=("clip", dict(key="p23", sec=88.0, label=False, zoom=1.32)))),
     ("Это Путин", "foto", dict(key=ph("putin_2023", 1), place="Владимир Путин", date="13 июня 2023", cx=0.3, cy=0.35, zoom=0.16)),
-    ("Кремль, июнь", "clip", dict(key="p23", sec=58.0, zoom=1.08, icons=[("kremlin", 1620, 300, 0.2, 110)], word_="ИЮНЬ 2023", date="13 июня 2023 · kremlin.ru · трансляция «Известий»")),
+    ("Кремль, июнь", "clip", dict(key="p23", sec=58.0, zoom=1.32, icons=[("kremlin", 1620, 300, 0.2, 110)], word_="ИЮНЬ 2023", date="13 июня 2023 · kremlin.ru · трансляция «Известий»")),
     # 3 · начальник — Собчак, первый мэр Петербурга
-    ("Он пересказывает", "clip", dict(key="p23", sec=40.0, zoom=1.12, label=False, word_="ПЕРЕСКАЗЫВАЕТ")),
+    ("Он пересказывает", "clip", dict(key="p23", sec=40.0, zoom=1.32, label=False, word_="ПЕРЕСКАЗЫВАЕТ")),
     ("Анатолия Собчака", "foto", dict(key=ph("sobchak_1990", 1), place="Анатолий Собчак", date="1991", cx=0.45, cy=0.3, zoom=0.18), "wipe"),
     ("первого мэра", "map", dict(okno="BALT", points=[("Санкт-Петербург", "r")], ring="Санкт-Петербург", date="1992", label="Санкт-Петербург · мэрия", zoom=0.12, icons=[("parliament", "Санкт-Петербург", 0.2, 96)])),
-    ("Петербурга", "clip", dict(key="b", sec=0.3, zoom=1.06, flash_=True)),
     # 4 · запись существует
     ("Запись, на которую", "clip", dict(key="b", sec=60.0, zoom=1.08, drift=(0.03, 0.0))),
     ("существует", "clip", dict(key="b", sec=660.0, zoom=1.1, label=False, word_="ЗАПИСЬ ЕСТЬ")),
@@ -56,11 +55,11 @@ SPEC = [
     (q10 - 0.4, "zapis", dict(n=10, who="Анатолий Собчак", source="«Без ретуши», РТР · 8 января 1992 · 00:43:11", words="«Не предметом борьбы, не предметом территориальных захватов…»", tc="00:43:11")),
     # 11 · не захват — переговоры
     ("Не захват", "words", dict(text="ПЕРЕГОВОРЫ", px=170, bg=("clip", dict(key="b", sec=2595.0, label=False)))),
-    ("Этой половины", "clip", dict(key="p23", sec=40.0, zoom=1.1, label=False, bw=True, word_="НЕТ")),
+    ("Этой половины", "clip", dict(key="p23", sec=40.0, zoom=1.32, label=False, bw=True, word_="НЕТ")),
     ("пересказе нет", "clip", dict(key="b", sec=2597.0, zoom=1.08, label=False)),
     # 12 · журналист останавливает
     ("Дальше интереснее", "clip", dict(key="b", sec=2521.0, zoom=1.1, label=False)),
-    ("Прямо в студии", "clip", dict(key="b", sec=2480.0, zoom=1.0, drift=(0.04, 0.0), label=False)),
+    ("Прямо в студии", "clip", dict(key="b", sec=2577.0, zoom=1.04, drift=(0.04, 0.0), label=False)),
     ("его останавливает", "clip", dict(key="b", sec=2489.0, zoom=1.1, date="Олег Макаров · «Демократическая Россия»", icons=[("mic", 1620, 300, 0.2, 100)])),
     ("Вы не боитесь", "clip", dict(key="b", sec=2529.8, zoom=1.08, label=False)),
     ("вашими словами", "clip", dict(key="b", sec=2553.5, zoom=1.12, label=False, drift=(-0.03, 0.0))),
@@ -86,10 +85,10 @@ SPEC = [
     ("что вы увидите", "clip", dict(key="taran", sec=454.0, zoom=1.1, shake=5)),
     # 17 · тот же список — Путин; Севастополь 2014 живым видео
     ("Потому что почти", "clip", dict(key="p14b", sec=6486.0, zoom=1.08, date="клуб «Валдай» · 24 октября 2014")),
-    ("почти с тем же", "clip", dict(key="p14a", sec=3990.5, zoom=1.08, date="прямая линия · 17 апреля 2014")),
-    ("произнесёт Владимир", "wall", dict(cards=[("Харьковская · Одесская · Донецкая · Херсонская · Николаевская", "Собчак, 1995"), ("Харьков · Луганск · Донецк · Николаев · Херсон · Одесса", "Путин, 2014")], step=0.5, bg=("clip", dict(key="p14b", sec=6493.0, label=False)))),
-    ("В год, когда Крым", "clip", dict(key="sev14", sec=1.0, zoom=1.3, word_="2014")),
-    ("под контроль", "clip", dict(key="sev14", sec=59.0, zoom=1.3, label=False, icons=[("flag", 1620, 300, 0.1, 100)])),
+    ("почти с тем же", "clip", dict(key="p14a", sec=3990.5, zoom=1.3, date="прямая линия · 17 апреля 2014")),
+    ("произнесёт Владимир", "wall", dict(cards=[("Харьковская · Одесская · Донецкая · Херсонская · Николаевская", "Собчак, 1995"), ("Харьков · Луганск · Донецк · Николаев · Херсон · Одесса", "Путин, 2014")], step=0.5, cols=1, bg=("clip", dict(key="p14b", sec=6493.0, label=False)))),
+    ("В год, когда Крым", "clip", dict(key="sev14", sec=1.0, zoom=1.45, cy=0.4, word_="2014")),
+    ("под контроль", "clip", dict(key="sev14", sec=59.0, zoom=1.45, cy=0.4, label=False, icons=[("flag", 1620, 300, 0.1, 100)])),
     # 18 · предсказал или подсказал
     ("Так что сделал", "clip", dict(key="fin", sec=0.3, zoom=1.1, date="Финляндия, май 1992 · архив Yle")),
     ("Предсказал", "stamps", dict(items=[("ПРЕДСКАЗАЛ?", "white"), ("ПОДСКАЗАЛ?", "red")], px=104, step=0.7, bg=("clip", dict(key="fin", sec=9.0, label=False)))),

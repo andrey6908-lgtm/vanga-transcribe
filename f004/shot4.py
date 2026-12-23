@@ -31,8 +31,9 @@ def voice_env():
 S.voice_env = voice_env
 
 # ── хроника: кусок записи на весь кадр, живёт 1–4 с; движение — лёгкий наезд/сдвиг поверх живого видео; подпись источника
-def sh_clip(tt, d, t, key, sec, zoom=1.06, drift=(0.0, 0.0), word_=None, icons=(), label=True, bw=False, flash_=True, grade_k=0.35, shade=True, date=None, shake=0.0, speed=1.0):
-    v = f4.clip(key, sec, (W, H), zoom, 0.5 + drift[0] * tt / max(d, 0.1), 0.5 + drift[1] * tt / max(d, 0.1)) if abs(drift[0]) + abs(drift[1]) > 0 else f4.clip(key, sec, (W, H), zoom)
+def sh_clip(tt, d, t, key, sec, zoom=1.06, drift=(0.0, 0.0), word_=None, icons=(), label=True, bw=False, flash_=True, grade_k=0.35, shade=True, date=None, shake=0.0, speed=1.0, cx=0.5, cy=0.5):
+    # cx/cy — центр кропа (0..1): сдвигом вверх/в сторону срезаются чужие плашки и логотипы у края кадра (его правило: чужих надписей на экране нет)
+    v = f4.clip(key, sec, (W, H), zoom, cx + drift[0] * tt / max(d, 0.1), cy + drift[1] * tt / max(d, 0.1)) if abs(drift[0]) + abs(drift[1]) > 0 else f4.clip(key, sec, (W, H), zoom, cx, cy)
     img = v.at(tt * speed)
     if bw: img = img.convert("L").convert("RGB")
     img = grade(img, grade_k)
@@ -125,3 +126,28 @@ def dk(prefix):
     base = os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(f4.HERE, "archiv")), "dokumenty")
     m = sorted(_g.glob(os.path.join(base, prefix + "*")))
     return os.path.basename(m[0]) if m else prefix + ".png"
+
+# ── стена карточек с выбором числа колонок (cols=1 — столбиком: две длинные карточки не наезжают друг на друга)
+import numpy as _np
+from PIL import ImageDraw as _ImageDraw
+def sh_wall(tt, d, t, cards, seed=61, step=0.35, bg=None, cols=None, gap=50):
+    img = C.fade(S.SHOT[bg[0]](tt, d, t, **bg[1]), 0.55) if bg else lamp_bg(tt, d, seed, zoom=0.03)
+    n = len(cards); cols = cols or (2 if n <= 4 else 3); rows = math.ceil(n / cols); cw, ch = 560, 220; lays = []
+    rng = _np.random.default_rng(seed)
+    for i, (text, sub) in enumerate(cards):
+        k = C.seg(tt, 0.05 + i * step, 0.45 + i * step)
+        if k <= 0: continue
+        px_ = 44; lines_ = C.wrap(text.upper(), "head", px_, cw - 70, 0.04)
+        while (len(lines_) > 3 or any(C.text_w(_ImageDraw.Draw(Image.new("RGBA", (4, 4))), ln, C.font("head", px_ * SS), 0.04) / SS > cw - 70 for ln in lines_)) and px_ > 24:
+            px_ -= 2; lines_ = C.wrap(text.upper(), "head", px_, cw - 70, 0.04)
+        sub_lines = C.wrap(sub.upper(), "head_l", 22, cw - 70, 0.2)[:2] if sub else []
+        ch_ = max(ch, 60 + len(lines_) * int(px_ * 1.22) + (len(sub_lines) * 28 + 24 if sub_lines else 30))
+        card = Image.new("RGBA", (cw * SS, ch_ * SS), (0, 0, 0, 0)); dd = _ImageDraw.Draw(card)
+        dd.rectangle([0, 0, cw * SS, ch_ * SS], fill=C.PAPER + (255,)); dd.rectangle([0, 0, 10 * SS, ch_ * SS], fill=C.RED + (255,))
+        for j, ln in enumerate(lines_): C.tracked(dd, 36 * SS, (30 + px_ + j * int(px_ * 1.22)) * SS, ln, C.font("head", px_ * SS), C.INK + (255,), 0.04)
+        for j, ln in enumerate(sub_lines): C.tracked(dd, 36 * SS, (ch_ - 30 - (len(sub_lines) - 1 - j) * 28) * SS, ln, C.font("head_l", 22 * SS), (110, 100, 90, 255), 0.2)
+        card = card.resize((cw, ch_), Image.LANCZOS)
+        cx = W / 2 + (i % cols - (cols - 1) / 2) * (cw + gap); cy = H * 0.5 + (i // cols - (rows - 1) / 2) * (ch + gap)
+        kk = C.out_back(k); lays.append(card_layer(card, cx, cy + (1 - kk) * 120, 0.8 + 0.2 * kk, float(rng.uniform(-4, 4)), C.clamp(k * 2)))
+    return C.over(img, *lays).convert("RGB")
+S.SHOT["wall"] = sh_wall
