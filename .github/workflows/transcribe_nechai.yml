@@ -20,6 +20,7 @@ jobs:
           - V012_OKru_41s_Ukrainy_na_karte_ne_budet_clip_2007zayavl
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -U openai-whisper
       - env:
           F: ${{ matrix.f }}
