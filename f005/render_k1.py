@@ -54,7 +54,7 @@ T = dict(
     trebuet=cue("Потом кто то требует", 90.5), prikaz=cue("отдаёт приказ", 92.6), bumaga=cue("покажем бумагу", 96.3),
     zapis=cue("Но сначала сама запись", 98.3), vyrez=cue("обычно вырезают", 100.5),
 )
-T["frame_end"] = T["proverka"] - 1.0   # конец блока с записью (= конец реплики 2)
+T["frame_end"] = T["proverka"] - 0.4   # конец блока с записью: «ПРОВЕРЯТЬ» держится через паузу, уход в темноту 0,4 с перед листом
 T["chetyre_end"] = T["simf"]
 
 # ── окно записи
@@ -539,7 +539,7 @@ def frame(t):
     elif t < T["frame_end"]:
         img = s_zapis(t)
     elif t < T["proverka"]:
-        img = C.fade(s_zapis(T["frame_end"] - 0.01), 1 - C.seg(t, T["frame_end"], T["frame_end"] + 0.6))
+        img = C.fade(s_zapis(T["frame_end"] - 0.01), 1 - C.seg(t, T["frame_end"], T["frame_end"] + 0.4))
     elif t < T["aprel"] - 0.3:
         img = s_proverka(t)
     elif t < T["gazeta"] - 0.3:
