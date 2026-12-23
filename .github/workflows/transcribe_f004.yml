@@ -1,0 +1,59 @@
+name: transcribe_f004
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        f: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - name: download source audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          F: ${{ matrix.f }}
+        run: |
+          gh release download f004-src -R ${{ github.repository }} -p "f004_${F}_audio.opus" --clobber
+      - name: transcribe
+        env:
+          F: ${{ matrix.f }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, whisper
+          f = os.environ["F"]
+          path = f"f004_{f}_audio.opus"
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, path, language="ru", verbose=False)
+          def ts(sec):
+              h = int(sec // 3600); m_ = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{m_:02d}:{s:06.3f}"
+          with open(f"out/f004_{f}_transcript.txt", "w", encoding="utf-8") as o:
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          PYTHON_EOF
+      - name: commit result to branch f004
+        env:
+          F: ${{ matrix.f }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "=== BEGIN f004_${F}_transcript.txt (первые 40 строк) ==="
+          head -40 "out/f004_${F}_transcript.txt"
+          echo "=== END preview ==="
+          mkdir -p f004/results
+          install -m 0644 "out/f004_${F}_transcript.txt" "f004/results/f004_${F}_transcript.txt"
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add "f004/results/f004_${F}_transcript.txt"
+          git commit -m "transcribe: f004_${F}" || echo "nothing to commit"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin master && git push origin HEAD:master && break
+            sleep $((RANDOM % 20 + 5))
+          done
