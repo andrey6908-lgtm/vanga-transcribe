@@ -91,6 +91,8 @@ def sprite(name, size=64, color=C.WHITE, accent=C.RED, ang=0.0):
         elif base == "ring": cx, cy = P(*item[1]); r = item[2] * size * s; d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (255,), width=max(1, int(item[3] * size * s)))
         elif base == "line": d.line([P(*p) for p in item[1]], fill=col + (255,), width=max(1, int(item[2] * size * s)), joint="curve")
         elif base == "star": cx, cy = item[1]; d.polygon(_star(pad + cx * size, pad + cy * size, item[2] * size, s), fill=col + (255,))
+    if abs(ang) > 90:   # курс влево: зеркалим, потом доворачиваем — башня/рубка всегда сверху (его слово 23.12: «танчики едут башнями вниз»)
+        im = im.transpose(Image.FLIP_LEFT_RIGHT); ang = ang - 180 if ang > 0 else ang + 180
     if abs(ang) > 0.1: im = im.rotate(ang, Image.BICUBIC)
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 160), (0, 0, im.size[0], im.size[1]), im.split()[3]); sh = sh.filter(ImageFilter.GaussianBlur(4 * s))
     gl = im.filter(ImageFilter.GaussianBlur(6 * s)); gl = C.alpha(gl, 0.55)
