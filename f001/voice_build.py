@@ -14,10 +14,11 @@ CLIPS = os.path.join(HERE, "voice", "clips")
 OUT = os.path.join(HERE, "out_voice")
 SR = 44100
 HOP = 0.005
-GAP = 0.12          # минимальный зазор между соседними голосовыми событиями, с
+GAP = 0.12          # минимальный зазор между событиями РАЗНЫХ голосов (диктор↔переводчица↔оригинал), с
+GAP_SAME = 0.04     # зазор между двумя репликами одного голоса подряд (там пауза уже в самой речи), с
 HEAD_KEEP = 0.03    # тишины оставить перед первым звуком клипа
 TAIL_KEEP = 0.15    # тишины оставить после последнего звука
-MAX_TEMPO = 1.12
+MAX_TEMPO = 1.15
 
 
 def ff():
@@ -104,7 +105,14 @@ def main():
         if k and events[k - 1]["kind"] != "original" and placed:
             prev_end = placed[-1][1]
         next_start = events[k + 1]["start"] if k + 1 < len(events) else N / SR
-        lo, hi = prev_end + GAP, next_start - GAP
+        same_prev = k > 0 and events[k - 1]["kind"] == v
+        same_next = k + 1 < len(events) and events[k + 1]["kind"] == v
+        lo = prev_end + (GAP_SAME if same_prev else GAP)
+        hi = next_start - (GAP_SAME if same_next else GAP)
+        # граница куска — жёсткий предел: реплика не выезжает в следующий кусок
+        for b in bounds[:-1]:
+            if t["start"] < b < next_start + 1.0:
+                hi = min(hi, b - 0.05)
         L = len(clip) / SR
         start = t["start"]
         fl = []
@@ -143,7 +151,7 @@ def main():
     # контроль перекрытий
     ov = []
     for a, b in zip(placed, placed[1:]):
-        if a[1] > b[0] + 0.005:
+        if a[1] - (TAIL_KEEP if a[2] != "original" else 0.0) > b[0] + (HEAD_KEEP if b[2] != "original" else 0.0) + 0.005:
             ov.append("ПЕРЕКРЫТИЕ %.2f: %s «%s» → %s «%s»" % (a[1] - b[0], a[2], a[3], b[2], b[3]))
     peak = float(np.abs(new).max())
     if peak > 0.99:

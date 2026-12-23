@@ -26,8 +26,18 @@ jobs:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
           VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
         run: cd f001 && python3 voice_gen.py
+      - name: publish clips (сразу, чтобы не потерять при падении сборки)
+        if: ${{ inputs.skip_gen == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f001 && tar cf voice_clips.tar voice/clips && gh release upload f001-clips voice_clips.tar -R ${{ github.repository }} --clobber
+          git config user.name voice-bot; git config user.email voice-bot@users.noreply.github.com
+          git add voice/clips && git commit -qm "F001: клипы озвучки по репликам (voice_gen)" || true
+          git pull -q --rebase origin master && git push -q origin HEAD:master
       - name: voice_build (дорожка по слотам)
         run: |
+          git config user.name voice-bot; git config user.email voice-bot@users.noreply.github.com
           cd f001 && python3 voice_build.py
           cp out_voice/voice_K*.mp3 voice/
           cp out_voice/report.txt voice/report_voice_build.txt
@@ -37,13 +47,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd f001
-          tar cf voice_new.tar out_voice/voice.mp3 out_voice/voice_K*.mp3 out_voice/report.txt voice/clips
+          tar cf voice_new.tar out_voice/voice.mp3 out_voice/voice_K*.mp3 out_voice/report.txt
           gh release upload f001-clips voice_new.tar -R ${{ github.repository }} --clobber
           cp out_voice/report.txt voice_build_report.txt
           gh release upload f001-clips voice_build_report.txt -R ${{ github.repository }} --clobber
-          git config user.name voice-bot; git config user.email voice-bot@users.noreply.github.com
-          git add voice/clips voice/voice_K*.mp3 voice/report_voice_build.txt
-          git commit -qm "F001: голос по репликам (voice_gen+voice_build), новые voice_K1..K9" || true
+          git add voice/voice_K*.mp3 voice/report_voice_build.txt
+          git commit -qm "F001: дорожка голоса по слотам (voice_build), новые voice_K1..K9" || true
           git pull -q --rebase origin master && git push -q origin HEAD:master
       - name: archive prep
         env:
