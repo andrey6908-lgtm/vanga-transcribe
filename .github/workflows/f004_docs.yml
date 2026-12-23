@@ -1,0 +1,23 @@
+name: f004_docs
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils && pip install playwright && python -m playwright install --with-deps chromium
+      - name: PDF из релиза f004-docs (если есть)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download f004-docs -R ${{ github.repository }} -p "*.pdf" --clobber || echo "без PDF"
+      - run: python f004/docs.py
+      - name: выгрузка
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar cf f004_docs.tar -C out_docs .
+          gh release view f004-docs -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f004-docs -R ${{ github.repository }} -t "F004 docs" -n "сканы и снимки страниц для F004"
+          gh release upload f004-docs f004_docs.tar -R ${{ github.repository }} --clobber
