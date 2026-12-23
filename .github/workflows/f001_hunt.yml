@@ -30,7 +30,8 @@ jobs:
             tar cf hunt_${HUNT_MODE}.tar hunt/${HUNT_MODE}/*.jpg hunt/${HUNT_MODE}/manifest.json
             gh release upload f001-src hunt_${HUNT_MODE}.tar -R ${{ github.repository }} --clobber
           else
-            gh release download f001-src -R ${{ github.repository }} -p hunt_${HUNT_MODE}.tar --clobber && tar xf hunt_${HUNT_MODE}.tar
+            if gh release download f001-src -R ${{ github.repository }} -p hunt_${HUNT_MODE}.tar --clobber; then tar xf hunt_${HUNT_MODE}.tar;
+            else gh release download f001-src -R ${{ github.repository }} -p hunt_sheets.tar --clobber && tar xf hunt_sheets.tar && mkdir -p hunt/${HUNT_MODE} && mv hunt/manifest.json hunt/${HUNT_MODE}/; fi
             python3 hunt.py --get ${{ inputs.get }}
             tar cf hunt_get_${HUNT_MODE}.tar hunt/${HUNT_MODE}/get
             gh release upload f001-src hunt_get_${HUNT_MODE}.tar -R ${{ github.repository }} --clobber
