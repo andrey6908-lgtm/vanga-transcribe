@@ -423,27 +423,21 @@ def s_flag(t):
                         sign="Александр Лебедь", ks=C.seg(t, T["podpis"], T["podpis"] + 0.8), head_k=C.seg(t, T["zagolovok"], T["zagolovok"] + 1.2))
         cap = C.caption("«Флаг Родины», 5 октября 1996 года", "полоса условная: полного текста письма нет, заголовок по пересказам", None, k=C.seg(t, T["gazeta"] + 0.5, T["gazeta"] + 1.1))
         return C.over(img, lay, cap).convert("RGB")
-    # фото Лебедя (маленькое, честно) + шкала пяти недель
+    # Лебедь — карточка имени (снимок один раз на фильм: фото оставлено К6) + шкала пяти недель
     k = C.seg(t, T["lebed"], T["lebed"] + 0.5)
-    ph = foto("lebed_01.png")
-    pw = 420; phh = int(pw * ph.size[1] / ph.size[0])
-    lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA")
-    x0, y0 = SAFE_X + 60, (H - phh) // 2 - 40
-    sh, pad = C.shadow_box((pw * SS, phh * SS), blur=24 * SS, a=int(160 * C.smoother(k)))
-    comp(lay, sh, x0 * SS - pad, y0 * SS - pad + 8 * SS)
-    pim = ph.resize((pw * SS, phh * SS), Image.LANCZOS).convert("RGBA")
-    lay.alpha_composite(C.alpha(pim, C.smoother(k)), (x0 * SS, y0 * SS))
-    d.rectangle([x0 * SS, y0 * SS, (x0 + pw) * SS, (y0 + phh) * SS], outline=C.GREY2 + (int(255 * k),), width=2 * SS)
-    layers = [C.done(lay)]
-    layers.append(C.text_layer(["АЛЕКСАНДР ЛЕБЕДЬ"], "head", 54, C.WHITE, x0, y0 + phh + 70, "ls", track=0.08, a=k))
-    layers.append(C.text_layer(["генерал · секретарь Совета безопасности, 1996"], "head_l", 28, C.GREY, x0, y0 + phh + 110, "ls", track=0.16, a=k))
-    layers.append(C.caption("Фото 17 октября 1996 года", "Mikhail Evstafiev · CC BY-SA 2.5 · Викисклад", None, k=C.seg(t, T["lebed"] + 0.4, T["lebed"] + 1.0), y=H - 60))
+    x0 = SAFE_X + 60; layers = []
+    lay = C.layer(); d = ImageDraw.Draw(lay); a = int(255 * C.smoother(k)); dx = (1 - C.out_cubic(k)) * 30
+    d.rectangle([(x0 - 28) * SS, (H / 2 - 150) * SS, (x0 - 24) * SS, (H / 2 - 10) * SS], fill=C.RED + (a,))
+    C.tracked(d, (x0 + dx) * SS, (H / 2 - 80) * SS, "АЛЕКСАНДР ЛЕБЕДЬ", C.font("head", 64 * SS), C.WHITE + (a,), 0.08)
+    C.tracked(d, (x0 + dx) * SS, (H / 2 - 36) * SS, "генерал · секретарь Совета безопасности, 1996", C.font("head_l", 28 * SS), C.GREY + (a,), 0.16)
+    layers.append(C.done(lay))
+    pw = 0; phh = 0; x0 = SAFE_X + 60
     # шкала: 31 августа — Хасавюрт · 5 октября — письмо
     kt = C.seg(t, T["lebed"] + 0.6, T["lebed"] + 2.0)
-    RX = x0 + pw + 140
+    RX = SAFE_X + 60
     if kt > 0:
         lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA")
-        y = (H / 2 + 40) * SS; xa = RX * SS; xb = (W - SAFE_X - 40) * SS
+        y = (H / 2 + 150) * SS; xa = RX * SS; xb = (W - SAFE_X - 40) * SS
         d.line([(xa, y), (xa + (xb - xa) * C.out_cubic(kt), y)], fill=C.RED + (255,), width=3 * SS)
         for xx, l1, l2, anc, show in ((xa, "31 АВГУСТА 1996", "Хасавюрт: война остановлена", "ls", True), (xb, "5 ОКТЯБРЯ 1996", "письмо о Севастополе", "rs", kt > 0.95)):
             if not show: continue
@@ -453,7 +447,7 @@ def s_flag(t):
         layers.append(C.done(lay))
     kn = C.seg(t, T["nedel"], T["nedel"] + 1.0)
     if kn > 0:
-        layers.append(C.big_number("5 НЕДЕЛЬ", label_top="между миром в Чечне и письмом", k=kn, cx=(RX + W - SAFE_X - 40) / 2, cy=H / 2 - 150, px=170))
+        layers.append(C.big_number("5 НЕДЕЛЬ", label_top="между миром в Чечне и письмом", k=kn, cx=W - SAFE_X - 420, cy=H / 2 - 120, px=170))
     return C.over(img, *layers).convert("RGB")
 
 STEPS = ["ПРОСЬБА", "УГРОЗА", "ТРЕБОВАНИЕ", "ПРИКАЗ"]
