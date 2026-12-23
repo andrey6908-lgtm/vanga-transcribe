@@ -151,3 +151,12 @@ def sh_wall(tt, d, t, cards, seed=61, step=0.35, bg=None, cols=None, gap=50):
         kk = C.out_back(k); lays.append(card_layer(card, cx, cy + (1 - kk) * 120, 0.8 + 0.2 * kk, float(rng.uniform(-4, 4)), C.clamp(k * 2)))
     return C.over(img, *lays).convert("RGB")
 S.SHOT["wall"] = sh_wall
+
+# ── лента записи (как у Дудаева «через одиннадцать минут»), но ПОВЕРХ живой хроники и с длиной записи F004 (f5.REC_LEN задаёт render_kN)
+import inspect as _insp
+_src = _insp.getsource(S.sh_tape)
+for a, b in (('def sh_tape(tt, d, t, marks, active=None, title="ЗАПИСЬ · 1 Ч 29 МИН", scrub=None, counter=None):', 'def sh_tape(tt, d, t, marks, active=None, title="ЗАПИСЬ · 56 МИНУТ", scrub=None, counter=None, bg=None, end_label=None):'),
+             ('img = lamp_bg(tt, d, 97, zoom=0.03, r=1700, dark=0.08)', 'img = _bgclip(tt, d, t, bg, 0.5, 97) if bg else lamp_bg(tt, d, 97, zoom=0.03, r=1700, dark=0.08)'),
+             ('"01:29:27"', '(end_label or f5.hms(f5.REC_LEN))')):
+    assert a in _src, a[:40]; _src = _src.replace(a, b)
+S._bgclip = _bgclip; exec(_src, S.__dict__); S.SHOT["tape"] = S.sh_tape
