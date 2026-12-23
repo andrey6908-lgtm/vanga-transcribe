@@ -619,6 +619,9 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     if j > 2 * len(AMBIENT): raise SystemExit("ГЕЙТ: планов на подложке по кругу %d, подложек %d — один снимок пошёл бы чаще двух раз (его слово 23.12); нужно ≥ %d подложек" % (j, len(AMBIENT), (j + 1) // 2))
     if len(set(AMBIENT)) < len(AMBIENT): raise SystemExit("ГЕЙТ: в S.AMBIENT повторяется файл: %s" % sorted(k for k in set(AMBIENT) if AMBIENT.count(k) > 1))
     for k, v in AMB_SLOT.items(): kk = AMBIENT[v % len(AMBIENT)]; used[kk] = used.get(kk, 0) + 1
+    for i, (t0, kind, args, tr) in enumerate(lst):   # отчёт: планы длиннее 8 с (стандарт 23.12: кадр каждые 2–4 с) — смотреть в логе
+        t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR + EXTRA
+        if t1 - t0 > 8.0: print("ДОЛГИЙ ПЛАН: %.1f–%.1f с (%.1f с) %s %s" % (t0, t1, t1 - t0, kind, str(args.get("key", args.get("text", args.get("name", ""))))[:60]))
     for k, n in PH_USED.items(): used[k] = used.get(k, 0) + n
     for k in list(AMBIENT) + list(AMB_PICK.values()): used[k] = used.get(k, 0) - 1   # сам вызов ph() в списке/в amb= уже посчитан в PH_USED
     over = sorted((k, n) for k, n in used.items() if n > 2)
