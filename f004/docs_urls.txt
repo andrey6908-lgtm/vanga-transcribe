@@ -4,3 +4,6 @@ kremlin_2023_voenkory	http://kremlin.ru/events/president/news/71391
 kremlin_2014_pryamaya	http://kremlin.ru/events/president/news/20796
 kremlin_2014_valdai	http://kremlin.ru/events/president/news/46860
 kremlin_2022_obrashchenie	http://kremlin.ru/events/president/news/67828
+fontanka_2017	https://www.fontanka.ru/2017/09/08/096/
+gazeta_2020	https://www.gazeta.ru/politics/2020/06/21_a_13125541.shtml
+interfax_2020	https://www.interfax.ru/russia/714178

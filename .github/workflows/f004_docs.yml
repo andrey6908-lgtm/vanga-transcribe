@@ -14,6 +14,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download f004-docs -R ${{ github.repository }} -p "*.pdf" --clobber || echo "без PDF"
       - run: python f004/docs.py
+      - name: где Собчак в Известиях + состав пакета
+        run: |
+          for f in *.pdf; do n=$(pdfinfo "$f" | awk '/^Pages/{print $2}'); echo "PDF $f страниц $n"; for i in $(seq 1 $n); do pdftotext -f $i -l $i "$f" - 2>/dev/null | grep -qi 'собчак' && echo "  Собчак на стр $i"; done; done
+          ls out_docs | sed 's/-[0-9]*\.png$//' | sort | uniq -c
+          ls out_docs | grep -v '^izvest\|^sobchak_zhila' 
       - name: выгрузка
         env:
           GH_TOKEN: ${{ github.token }}
