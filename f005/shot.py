@@ -145,7 +145,7 @@ def card_layer(card, cx, cy, scale=1.0, rot=0.0, a=1.0):
     lay.alpha_composite(im, (int(cx - im.size[0] / 2), int(cy - im.size[1] / 2))); return C.alpha(lay, a)
 
 # ───────────────────────── окна карты
-CAUC = K.Okno(lon=(33.0, 53.0), lat=(38.5, 49.0))     # Чёрное море, Кавказ, Крым
+CAUC = K.Okno(lon=(33.0, 53.0), lat=(37.0, 48.5))     # Чёрное море, Кавказ, Крым
 BLACK = K.Okno(lon=(26.0, 46.0), lat=(40.5, 50.5))    # Крым и Чечня в одном окне
 RUW = K.Okno(lon=(18.0, 62.0), lat=(38.5, 62.5))      # запад России: Москва, Киев, Крым, Кавказ
 BALT = K.Okno(lon=(18.0, 34.0), lat=(52.5, 61.0))     # Прибалтика, Белоруссия
@@ -331,7 +331,7 @@ def sh_wall(tt, d, t, cards, seed=61, step=0.35, bg=None):
         for j, ln in enumerate(C.wrap(text, "head", 44, cw - 70)[:3]): C.tracked(dd, 36 * SS, (74 + j * 54) * SS, ln.upper(), C.font("head", 44 * SS), C.INK + (255,), 0.04)
         if sub: C.tracked(dd, 36 * SS, (ch - 30) * SS, sub.upper(), C.font("head_l", 22 * SS), (110, 100, 90, 255), 0.2)
         card = card.resize((cw, ch), Image.LANCZOS)
-        cx = W / 2 + (i % cols - (cols - 1) / 2) * (cw + 50); cy = H * 0.46 + (i // cols - (rows - 1) / 2) * (ch + 50)
+        cx = W / 2 + (i % cols - (cols - 1) / 2) * (cw + 50); cy = H * 0.5 + (i // cols - (rows - 1) / 2) * (ch + 50)
         kk = C.out_back(k); lays.append(card_layer(card, cx, cy + (1 - kk) * 120, 0.8 + 0.2 * kk, float(rng.uniform(-4, 4)), C.clamp(k * 2)))
     return C.over(img, *lays).convert("RGB")
 
