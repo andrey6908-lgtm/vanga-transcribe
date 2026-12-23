@@ -79,10 +79,10 @@ def s_zashita(t):
     kp = C.seg(t, T["pribalt"], T["pribalt"] + 0.8)
     if kp > 0:
         for nm in ("Estonia", "Latvia", "Lithuania"): layers.append(K.zone_layer(country_ring(nm), kp, OK_W, fill_a=55, outline=True))
-        layers.append(label(["ПРИБАЛТИКА — ВСТРЕВОЖИЛАСЬ ПЕРВОЙ"], kp, OK_W.xy(27.0, 57.0)[0] + 160, OK_W.xy(27.0, 57.0)[1], px=28, kind="head_r", color=C.WHITE, track=0.18))
+        layers.append(label(["ПРИБАЛТИКА — ВСТРЕВОЖИЛАСЬ ПЕРВОЙ"], kp, OK_W.xy(27.0, 57.0)[0] + 170, OK_W.xy(27.0, 57.0)[1] + 70, px=28, kind="head_r", color=C.WHITE, track=0.18))
     kl = C.seg(t, T["lebed"] - 0.3, T["lebed"] + 0.3)
     if kl > 0:
-        layers.append(name_card(t, kl, "Александр Лебедь", "генерал · одобрил заявление · «с ним мы ещё встретимся»", x=SAFE_X + 60, y=H - SAFE_Y - 120, px=54))
+        layers.append(name_card(t, kl, "Александр Лебедь", "генерал · одобрил заявление · «с ним мы ещё встретимся»", x=W / 2 + 140, y=SAFE_Y + 300, px=54))
     layers.append(mini_ladder(t, 1.0, 2))
     return C.over(img, *layers).convert("RGB")
 
@@ -166,8 +166,9 @@ def s_vzglyady(t):
         layers.append(label(["«пока Россия занята Чечнёй, Крым можно взять под полный контроль»"], C.seg(t, T["razvyazala"] + 0.8, T["razvyazala"] + 1.3), SAFE_X + 140, 790, px=28, kind="serif_i", track=0.0))
         layers.append(label(["когда именно он это сказал — мы не установили"], C.seg(t, T["kogda"], T["kogda"] + 0.5), SAFE_X + 140, 840, px=26, track=0.14))
     else:
-        layers.append(strike_lines([("ПОДДЕРЖАТЬ КРЫМСКИХ СЕПАРАТИСТОВ = ПОДБОДРИТЬ ЧЕЧЕНСКИХ", T["sderzh"] + 1.2, None), ("ЭТО МНЕНИЕ, А НЕ ДОКУМЕНТ", T["mnenie"], None),
-                                    ("СЕНТЯБРЬ 1995: «ТАНКОВУЮ АТАКУ ПРЕДСТАВИТЬ ТРУДНО»", T["tank"] - 1.0, None), ("ОГОВОРКА: ПОЛИТИКА РОССИИ НЕПРЕДСКАЗУЕМА", T["ogovorka"], None)], t, SAFE_X + 140, 790, px=26, step=42))
+        layers.append(label(["ЗАБОРСКИЙ, ПОДРОБНЕЕ:"], C.seg(t, T["sderzh"] + 0.8, T["sderzh"] + 1.3), W / 2 + 120, 300, px=24, track=0.26))
+        layers.append(strike_lines([("ПОДДЕРЖАТЬ КРЫМСКИХ СЕПАРАТИСТОВ —", T["sderzh"] + 1.2, None), ("ПОДБОДРИТЬ ЧЕЧЕНСКИХ", T["sderzh"] + 1.4, None), ("ЭТО МНЕНИЕ, А НЕ ДОКУМЕНТ", T["mnenie"], None),
+                                    ("СЕНТЯБРЬ 1995: «ТАНКОВУЮ АТАКУ", T["tank"] - 1.0, None), ("ПРЕДСТАВИТЬ ТРУДНО»", T["tank"] - 0.8, None), ("ОГОВОРКА: ПОЛИТИКА РОССИИ", T["ogovorka"], None), ("НЕПРЕДСКАЗУЕМА", T["ogovorka"] + 0.2, None)], t, W / 2 + 120, 370, px=28, step=56))
     layers.append(mini_ladder(t, 1.0, 2))
     return C.over(img, *layers).convert("RGB")
 
