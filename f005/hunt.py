@@ -77,12 +77,18 @@ def main():
         os.makedirs(os.path.join(OUT, "get"), exist_ok=True)
         for n in sys.argv[2:]:
             it = man[int(n)]
-            ext = os.path.splitext(it["url"])[1].lower()
+            ext = os.path.splitext(it["url"].split("?")[0])[1].lower()
             dst = os.path.join(OUT, "get", "%s_%03d%s" % (it["piece"], int(n), ext))
-            req = urllib.request.Request(it["url"], headers=UA)
-            with urllib.request.urlopen(req, timeout=600) as r, open(dst, "wb") as f:
-                f.write(r.read())
-            print("got", dst, os.path.getsize(dst))
+            for a in range(6):
+                try:
+                    req = urllib.request.Request(it["url"], headers=UA)
+                    with urllib.request.urlopen(req, timeout=600) as r, open(dst, "wb") as f:
+                        f.write(r.read())
+                    break
+                except Exception as e:  # noqa
+                    print("повтор", n, e); time.sleep(15 * (a + 1))
+            print("got", dst, os.path.getsize(dst) if os.path.exists(dst) else -1, flush=True)
+            time.sleep(2.0)
         return
     man = []
     seen = set()

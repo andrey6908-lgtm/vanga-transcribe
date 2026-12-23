@@ -145,11 +145,14 @@ def card_layer(card, cx, cy, scale=1.0, rot=0.0, a=1.0):
 CAUC = K.Okno(lon=(33.0, 53.0), lat=(38.5, 49.0))     # Чёрное море, Кавказ, Крым
 BLACK = K.Okno(lon=(26.0, 46.0), lat=(40.5, 50.5))    # Крым и Чечня в одном окне
 RUW = K.Okno(lon=(18.0, 62.0), lat=(40.0, 64.0))      # запад России: Москва, Киев, Крым, Кавказ
-OKNA = {"CAUC": CAUC, "BLACK": BLACK, "RUW": RUW, "UA": K.UA}
+BALT = K.Okno(lon=(18.0, 34.0), lat=(52.5, 61.0))     # Прибалтика, Белоруссия
+CASP = K.Okno(lon=(36.0, 58.0), lat=(35.5, 48.5))     # Каспий до иранской границы
+KAZ = K.Okno(lon=(44.0, 88.0), lat=(36.0, 58.0))      # Казахстан, Киргизия
+OKNA = {"CAUC": CAUC, "BLACK": BLACK, "RUW": RUW, "UA": K.UA, "BALT": BALT, "CASP": CASP, "KAZ": KAZ}
 PT = {"Москва": (37.62, 55.75), "Грозный": (45.69, 43.32), "Симферополь": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Киев": (30.52, 50.45),
       "Хасавюрт": (46.59, 43.25), "Таллин": (24.75, 59.44), "Тарту": (26.72, 58.38), "Сухуми": (41.02, 43.00), "Батуми": (41.64, 41.64), "Степанакерт": (46.75, 39.82),
       "Цхинвали": (43.97, 42.23), "Баку": (49.87, 40.41), "Астрахань": (48.04, 46.35), "Вильнюс": (25.28, 54.69), "Минск": (27.56, 53.90), "Рига": (24.11, 56.95),
-      "Нарва": (28.19, 59.38), "Алма-Ата": (76.95, 43.24), "Бишкек": (74.59, 42.87), "Красноярск": (92.87, 56.01), "Тирасполь": (29.63, 46.84), "Донецк": (37.80, 48.00)}
+      "Нарва": (28.19, 59.38), "Хунзах": (46.70, 42.54), "Чиркей": (46.87, 42.98), "Калининград": (20.51, 54.71), "Махачкала": (47.50, 42.98), "Астана": (71.43, 51.17), "Алма-Ата": (76.95, 43.24), "Бишкек": (74.59, 42.87), "Красноярск": (92.87, 56.01), "Тирасполь": (29.63, 46.84), "Донецк": (37.80, 48.00)}
 
 # ───────────────────────── кадры (tt — секунда внутри кадра, d — его длина, t — секунда куска)
 def sh_title(tt, d, t, name, sub=None, num="", px=170):
@@ -219,20 +222,24 @@ def sh_portrait(tt, d, t, key, who, what=None, bw=False, cx=0.5, cy=0.3, k_in=0.
     return flash(C.grain(C.over(bg, lay, cap, cap2).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, route=None, label=None, sub="карта условная", zoom_c=None, zoom=0.14,
-           word_=None, strike=(), date=None, fill=70, date_sub=None):
+           word_=None, strike=(), date=None, fill=70, date_sub=None, step=0.3):
     """карта: точки по одной, кольцо-пульс у ring, зона (имя страны из geojson или 'CRIMEA' или список), маршрут-стрелка; дата и подпись обязательны"""
     ok = OKNA[okno] if isinstance(okno, str) else okno
     if zoom_c is None and ring: x, y = ok.xy(*PT[ring]); zoom_c = (C.clamp(x / W, 0.2, 0.8), C.clamp(y / H, 0.2, 0.8))
     base = f5.map_base(ok, hot); img = C.kb(base, tt / max(d, 0.1), zoom, *(zoom_c or (0.5, 0.5)))
     # масштаб меняется — координаты точек надо считать в том же кадре: рисуем слои на базе и наезжаем вместе
     lays = []
-    if zone:
-        zc = K.CRIMEA if zone == "CRIMEA" else (f5.country_ring(zone) if isinstance(zone, str) else zone)
-        lays.append(K.zone_layer(zc, C.seg(tt, 0.05, 0.6), okno=ok, color=C.RED, fill_a=fill))
+    for zi, z in enumerate([zone] if isinstance(zone, str) else (zone or [])):
+        zc = K.CRIMEA if z == "CRIMEA" else f5.country_ring(z)
+        lays.append(K.zone_layer(zc, C.seg(tt, 0.05 + zi * 0.4, 0.6 + zi * 0.4), okno=ok, color=C.RED, fill_a=fill))
     if route:
         pts = [PT[p] if isinstance(p, str) else p for p in route]
         lays.append(K.line_layer(pts, C.seg(tt, 0.25, max(1.0, min(d * 0.7, 2.2))), okno=ok, color=C.RED, width=5, dash=(14, 10), glow=True, head=True))
-    items = [(p if isinstance(p, str) else p[0], *PT[p if isinstance(p, str) else p[0]], 0.1 + i * 0.3, (p[1] if not isinstance(p, str) else "r")) for i, p in enumerate(points)]
+    items = []
+    for i, p in enumerate(points):
+        if isinstance(p, str): items.append((p, *PT[p], 0.1 + i * step, "r"))
+        elif len(p) == 2: items.append((p[0], *PT[p[0]], 0.1 + i * step, p[1]))
+        else: items.append((p[0], *p[2], 0.1 + i * step, p[1]))
     lays.append(f5.map_points(tt, ok, items, px=30))
     for i, name in enumerate(strike):
         x, y = ok.xy(*PT[name]); ks = C.seg(tt, 0.6 + i * 0.4, 1.0 + i * 0.4)
@@ -442,7 +449,13 @@ def sh_zapis(tt, d, t, n, words="", tc="", label=None, pic_before=None, scale=1.
     if glitch_at is not None and glitch_at <= tt < glitch_at + 0.5: out = fx.glitch(out, 1 - (tt - glitch_at) / 0.5, seed=int(t * 7) % 9 + 1, slices=10, shift=60, rgb=10)
     return out
 
-SHOT = {"title": sh_title, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
+def sh_name(tt, d, t, name, role, seed=109, stamp_=None):
+    img = lamp_bg(tt, d, seed, zoom=0.04, sway=60)
+    lays = [f5.name_card(tt, C.seg(tt, 0.0, 0.5), name, role, x=SAFE_X + 80, y=H * 0.46, px=76)]
+    if stamp_: lays.append(stamp(stamp_, C.seg(tt, 0.7, 1.1), W * 0.68, H * 0.62, C.GREY, -6, 60))
+    return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
+
+SHOT = {"title": sh_title, "name": sh_name, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
         "paper": sh_paper, "newspaper": sh_newspaper, "timeline": sh_timeline, "wall": sh_wall, "strip": sh_strip, "mosaic": sh_mosaic, "ladder": sh_ladder, "act": sh_act,
         "calendar": sh_calendar, "seats": sh_seats, "tape": sh_tape, "strike": sh_strike, "quote": sh_quote, "zapis": sh_zapis}
 
