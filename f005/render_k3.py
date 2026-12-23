@@ -13,7 +13,7 @@ SRC = "источник в реестре"
 t_srav = cue("Крымские депутаты") - cue("Дудаев в мае")
 ZAB = ["…actions against Dudayev can be considered a first step", "on the way of strengthening Russian statehood", "and reunion of all Russian territories.",
        "It is time for Russia to put in order the situation", "in Sevastopol — the main Black Sea naval base,", "and in Crimea in general."]
-S.AMBIENT = [ph("соб_parlament_kryma", 1), ph("meshkov", 2), ph("соб_kremlin", 1), ph("соб_flot_sevastopol", 1), ph("dudaev", 10), ph("соб_parlament_kryma", 3)]
+S.AMBIENT = [ph("соб_parlament_kryma", 5), ph("соб_kremlin", 4), ph("соб_flot_sevastopol", 6), ph("dudaev", 14), ph("соб_parlament_kryma", 3), ph("соб_kremlin", 6)]
 SPEC = [
     (0.0, "act", dict(num="I", word_="ПРОСЬБА", date="январь 1995 года")),
     ("Войска в Чечне всего", "foto", dict(key=ph("соб_grozny_1995", 2), place="Чечня, январь 1995 · первый месяц войны", date=SRC, cx=0.5, cy=0.4, zoom=0.1, icons=[("tank", 300, 300, 0.2, 100), ("calendar", 1620, 300, 0.5, 90)])),
