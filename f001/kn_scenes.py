@@ -504,7 +504,7 @@ def build_k6():
                spread([dict(kind="vid", name="c177_K6.mp4", src=2.0, cap=("2014", "", "видео · Викисклад")), dict(name="c187_K6.jpg", cap=cap_msc), dict(name="c188_K6.jpg"), dict(name="c194_K6.jpg")],
                       t_geroy + 2.6, t_avt, cut="flash")
     fl_esli = spread([dict(name="c199_K6.jpg", cap=("Вашингтон", "2016", "фото · Госдеп США")), dict(name="c203_K6.jpg", cap=("Вашингтон", "2 октября 2015", "фото · Госдеп США")),
-                      dict(kind="vid", name="c245_K6.mp4", src=1.0, cap=("апрель 2016", "", "видео · Викисклад")), dict(name="c205_K6.jpg"), dict(name="c180_K6.jpg", cap=("Вашингтон", "10 марта 2016", "фото · Госдеп США"))],
+                      dict(name="c183_K6.jpg", cap=("Вашингтон", "26 апреля 2016", "фото · Госдеп США")), dict(name="c205_K6.jpg"), dict(name="c180_K6.jpg", cap=("Вашингтон", "10 марта 2016", "фото · Госдеп США"))],
                      t_postr, t_recept, cut="flash")
     fl_2022 = spread([dict(name="c233_K6.jpg", cap=("Харьков", "1 марта 2022", "фото · Викисклад")), dict(name="c237_K6.jpg", cap=("март 2022", "", "фото · Викисклад")),
                       dict(name="c247_K6.jpg", cap=("9 июля 2022", "", "фото · Викисклад")), dict(name="c248_K6.jpg")], t_iyun, t_spect - 0.3, cut="cut")
@@ -512,6 +512,7 @@ def build_k6():
     fl_out1 = spread([dict(name=war[0], cap=("2022", "", "фото · Викисклад")), dict(name=war[1]), dict(name=war[2])], t_first, t_first + 3.6, cut="cut")
     fl_out2 = spread([dict(name=war[3], cap=("июль 2022", "", "фото · Викисклад")), dict(name=war[4]), dict(name=war[5])], t_second, t_second + 3.0, cut="cut")
     fl_out3 = spread([dict(name=war[6], cap=("июнь 2022", "", "фото · Викисклад")), dict(name=war[7])], t_third, t_third + 2.6, cut="cut")
+    fl_out3b = spread([dict(name="c237_K6.jpg", cap=("март 2022", "", "фото · Викисклад")), dict(name="c232_K6.jpg")], t_third + 8.0, t_third + 10.6, cut="cut")
     fl_doors = spread([dict(name="c218_K6.jpg", cap=("Пентагон", "9 мая 2016", "фото · Минобороны США")), dict(name="c222_K6.jpg"), dict(name="c212_K6.jpg", cap=("Гамбург", "23 ноября 2015", "фото · Викисклад")),
                        dict(name="c228_K6.jpg"), dict(name="c184_K6.jpg", cap=("Вашингтон", "2015", "Hudson Institute")), dict(name="c266_K6.jpg", cap=("The Atlantic", "2023", "фото · Викисклад"))],
                       t_zatretiy, kn.DUR + 1, cut="flash")
@@ -583,6 +584,8 @@ def build_k6():
             return C.over(flow(t, fl_out2, dark=0.2), chip_out(2, C.seg(t, t_second, t_second + 0.5), "выбить")).convert("RGB")
         if t_third <= t < t_third + 2.6:
             return C.over(flow(t, fl_out3, dark=0.2), chip_out(3, C.seg(t, t_third, t_third + 0.5), "довоенная линия")).convert("RGB")
+        if t_third + 8.0 <= t < t_third + 10.6:
+            return C.over(flow(t, fl_out3b, dark=0.2), chip_out(3, 1.0, "довоенная линия")).convert("RGB")
         if t < t_second:
             tf = t_first + 3.6
             zones = [(K.ZONE_2022, C.seg(t, tf + 0.3, tf + 1.2), C.RED, 85, True)]
@@ -660,7 +663,7 @@ def build_k6():
               ("whoosh.mp3", t_second, 0.3), ("swoosh.mp3", t_second + 0.5, 0.3), ("swoosh.mp3", t_second + 0.9, 0.25), ("thud.mp3", t_voyna, 0.35),
               ("whoosh.mp3", t_third, 0.3), ("tick.mp3", t_25, 0.3), ("tick.mp3", t_45, 0.3), ("thud.mp3", t_zatretiy, 0.3),
               ("tick.mp3", t_dveri, 0.3), ("tick.mp3", t_dveri + 0.2, 0.3), ("tick.mp3", t_dveri + 0.4, 0.3), ("thud.mp3", t_dveri + 0.9, 0.3), ("scribble.mp3", t_mech, 0.3)] + \
-             [("click.mp3", sh["t0"], 0.18) for fl in (fl_geroy, fl_esli, fl_2022, fl_out1, fl_out2, fl_out3, fl_doors) for sh in fl[1:]]
+             [("click.mp3", sh["t0"], 0.18) for fl in (fl_geroy, fl_esli, fl_2022, fl_out1, fl_out2, fl_out3, fl_out3b, fl_doors) for sh in fl[1:]]
 
 
 # ═══════════════════════════════ К7 — доступ ═══════════════════════════════
@@ -744,6 +747,8 @@ def build_k7():
                        dict(name="c350_K7.jpg"), dict(name="c429_K7.jpg", cap=("Санкт-Петербург", "11 апреля 2025", "Уиткофф и Путин · kremlin.ru"))], t_kiss, t_bild, cut="flash")
     fl_izbran = spread([dict(kind="vid", name="c298_K7.mp4", src=1.0, cap=("21 ноября 2016", "", "обращение избранного президента")), dict(name="c318_K7.jpg", cap=("Вашингтон", "10 ноября 2016", "фото · Белый дом"))],
                        t_izbran, t_soobsh, cut="cut")
+    fl_soobsh = spread([dict(name="c322_K7.jpg"), dict(name="c306_K7.jpg"), dict(name="c305_K7.jpg")], t_soobsh, t_zveno3, cut="cut")
+    fl_sen = spread([dict(name="s037_K7.jpg"), dict(name="s040_K7.jpg"), dict(name="s038_K7.jpg")], t_pishet, t_olga3, cut="cut")
     fl_kreml = spread([dict(name="c381_K7.jpg", cap=("Кремль", "2 декабря 2025", "Уиткофф и Кушнер у Путина · kremlin.ru")), dict(kind="vid", name="kremlin_2025.mp4", src=0.0),
                        dict(name="c382_K7.jpg"), dict(name="c428_K7.jpg", cap=("Санкт-Петербург", "11 апреля 2025", "kremlin.ru")), dict(name="c397_K7.jpg", cap=("Кирилл Дмитриев", "", "фото · Викисклад"))],
                       t_dvoe, t_zamk, cut="flash")
@@ -852,7 +857,9 @@ def build_k7():
             return chain_bg(t)
         if t < t_soobsh:
             return flow(t, fl_izbran)
-        return doc_scene(t, "pres16", t_soobsh - 0.2, hl=1, t_hl=t_soobsh + 1.2, cap=("Нью-Йорк", "17 ноября 2016", "сообщение переходной команды"), t_cap=t_soobsh, scale=0.95)
+        img = flow(t, fl_soobsh, dark=0.5).convert("RGBA")
+        img = place_doc(img, "pres16", W / 2, H / 2, 0.9, C.seg(t, t_soobsh - 0.2, t_soobsh + 0.4), 1, C.seg(t, t_soobsh + 1.2, t_soobsh + 1.9))
+        return C.over(img, C.caption("Нью-Йорк", "17 ноября 2016", "сообщение переходной команды", C.seg(t, t_soobsh, t_soobsh + 0.5))).convert("RGB")
     S(t_zveno3, s_zveno2)
 
     def s_zveno3(t):
@@ -860,7 +867,9 @@ def build_k7():
             return vid_scene(t, "kushner_senate.mp4", t_zveno3, t_pishet - t_zveno3, src=0.0, zoom=0.06, film=0.15,
                              cap=("Вашингтон", "24 июля 2017", "Джаред Кушнер после показаний в Сенате"), t_cap=t_zveno3 + 0.2,
                              plate=("Джаред Кушнер", "зять и советник Дональда Трампа"), t_plate=t_zveno3 + 0.6)
-        return doc_scene(t, "sen17", t_pishet - 0.2, cap=("Сенат США", "24 июля 2017", "письменное заявление"), t_cap=t_pishet, scale=0.95)
+        img = flow(t, fl_sen, dark=0.5).convert("RGBA")
+        img = place_doc(img, "sen17", W / 2, H / 2, 0.9, C.seg(t, t_pishet - 0.2, t_pishet + 0.4))
+        return C.over(img, C.caption("Сенат США", "24 июля 2017", "письменное заявление", C.seg(t, t_pishet, t_pishet + 0.5))).convert("RGB")
     S(t_olga3, s_zveno3)
     S(t_zveno4, lambda t: text_quote_scene(t, "sen17", t_olga3 - 0.5, 0, t_olga3, "Я обращался к людям с большим опытом, таким как доктор Генри Киссинджер, за советом по политике для кандидата.",
                                           cap=("Сенат США", "24 июля 2017", "заявление Кушнера")))
@@ -930,7 +939,7 @@ def build_k7():
              [("click.mp3", t_zyat, 0.25), ("click.mp3", t_izbran, 0.25), ("click.mp3", t_soobsh, 0.25), ("click.mp3", t_pishet, 0.25), ("click.mp3", t_dvoe, 0.25),
               ("whoosh.mp3", t_zamk, 0.3), ("scribble.mp3", t_ukr + 0.3, 0.3), ("scribble.mp3", t_krym + 0.3, 0.3), ("scribble.mp3", t_ni + 0.3, 0.3), ("thud.mp3", t_8, 0.35),
               ("click.mp3", t_bild, 0.25), ("scribble.mp3", t_zhurn, 0.3), ("thud.mp3", t_prim, 0.35), ("thud.mp3", t_byl, 0.35), ("thud.mp3", t_sleda, 0.3)] + \
-             [("click.mp3", sh["t0"], 0.18) for fl in (fl_q, fl_brz, fl_fev, fl_mesyac, fl_chain, fl_izbran, fl_kreml, fl_bild, fl_itog) for sh in fl[1:]]
+             [("click.mp3", sh["t0"], 0.18) for fl in (fl_q, fl_brz, fl_fev, fl_mesyac, fl_chain, fl_izbran, fl_soobsh, fl_sen, fl_kreml, fl_bild, fl_itog) for sh in fl[1:]]
 
 
 # ═══════════════════════════════ К8 — документы ═══════════════════════════════
