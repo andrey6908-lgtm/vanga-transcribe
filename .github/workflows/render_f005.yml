@@ -29,7 +29,7 @@ jobs:
         run: |
           cd f005 && mkdir -p probe
           P=$(echo $PIECE | tr a-z A-Z)
-          i=0; for s in $(echo "$PROBE" | tr ',' ' '); do i=$((i+1)); python3 render_${PIECE}.py --frame "$s" --png "probe/$(printf %02d $i)_${s}.png"; done
+          python3 render_${PIECE}.py --frames "$PROBE" --out probe
           python3 - "$P" <<'PY'
           import sys, glob, math
           from PIL import Image, ImageDraw

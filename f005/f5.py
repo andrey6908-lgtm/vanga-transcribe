@@ -302,8 +302,14 @@ def render_chunk(args):
 def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
     global _FRAME; _FRAME = frame_fn
     ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--out", default="out")
-    ap.add_argument("--frame", type=float, default=None); ap.add_argument("--png", default="probe.png"); a = ap.parse_args()
+    ap.add_argument("--frame", type=float, default=None); ap.add_argument("--png", default="probe.png")
+    ap.add_argument("--frames", default=None, help="секунды через запятую: все пробы одним процессом в папку --out"); a = ap.parse_args()
     if a.frame is not None: frame_fn(a.frame).save(a.png); print("saved", a.png); return
+    if a.frames:
+        os.makedirs(a.out, exist_ok=True)
+        for i, s_ in enumerate(a.frames.split(",")):
+            png = os.path.join(a.out, "%02d_%s.png" % (i + 1, s_.strip())); frame_fn(float(s_)).save(png); print("saved", png, flush=True)
+        return
     os.makedirs(a.out, exist_ok=True)
     n = int(round(DUR * FPS)); step = int(math.ceil(n / a.workers))
     jobs = [(i, min(n, i + step), os.path.join(a.out, "chunk_%02d.mp4" % (i // step))) for i in range(0, n, step)]
