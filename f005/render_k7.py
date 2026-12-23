@@ -122,7 +122,7 @@ def s_nedel(t):
         layers.append(K.line_layer([(46.58, 43.25), (42.0, 44.4), (38.0, 45.0), (34.0, 44.7)], C.out_cubic(kv), OK_GS, width=6, dash=(20, 16)))
         layers.append(strike_lines([("ВОЙСКА — НЕ ПОШЛИ", T["neposhli"] - 1.5, T["neposhli"])], t, SAFE_X, H - SAFE_Y - 120, px=44))
     if kp > 0:
-        lay = C.layer(); d = ImageDraw.Draw(lay); x0, y0 = OK_GS.xy(33.52, 44.6); x0, y0 = x0 * SS, (y0 - 130) * SS; dw, dh = 90 * SS, 115 * SS
+        lay = C.layer(); d = ImageDraw.Draw(lay); x0, y0 = OK_GS.xy(33.52, 44.6); x0, y0 = (x0 + 190) * SS, (y0 - 40) * SS; dw, dh = 90 * SS, 115 * SS
         yy = y0 - (1 - C.out_cubic(kp)) * 200 * SS
         d.rectangle([x0 - dw / 2, yy - dh, x0 + dw / 2, yy], fill=C.PAPER + (int(240 * kp),))
         for j in range(6): d.rectangle([x0 - dw / 2 + 12 * SS, yy - dh + (18 + j * 15) * SS, x0 + dw / 2 - 12 * SS - (14 * SS if j == 5 else 0), yy - dh + (18 + j * 15 + 5) * SS], fill=(120, 112, 100, int(240 * kp)))
