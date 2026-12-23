@@ -25,34 +25,43 @@ def _decode(path, start=0.0, dur=None):
     a = np.abs(np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0); n = 8000 // ESR; m = len(a) // n
     return a[:m * n].reshape(m, n).max(axis=1) if m else np.zeros(1, np.float32)
 def voice_env():
-    """огибающая всего звука куска: голос диктора + куски Дудаева в своих слотах"""
+    """огибающая ТОЛЬКО речи персонажей (куски Дудаева в своих слотах); на речи диктора — нули (его слово 23.12: на дикторе диаграммы нет)"""
     global _ENV
     if _ENV is None:
-        e = _decode(os.path.join(HERE, "voice", "voice_%s.mp3" % f5.PIECE))
-        env = np.zeros(int(f5.DUR * ESR) + ESR, np.float32); env[:min(len(e), len(env))] = e[:len(env)]
+        env = np.zeros(int(f5.DUR * ESR) + ESR, np.float32)
         for o in f5.O:
             c = _decode(os.path.join(HERE, "archiv", "F005_dudaev_%02d.mp4" % o["clip"]), 0.0, o["clip_dur"]); i0 = int(f5.rel(o["clip_start"]) * ESR)
-            env[i0:i0 + len(c)] = np.maximum(env[i0:i0 + len(c)], c[:max(0, len(env) - i0)])
-        _ENV = np.clip(env / max(1e-3, float(np.percentile(env, 98))), 0, 1)
+            c = c / max(1e-3, float(np.percentile(c, 98))); n = min(len(c), len(env) - i0)
+            if n > 0: env[i0:i0 + n] = np.clip(c[:n], 0, 1)
+        _ENV = env
     return _ENV
-def voice_wave(t, k=1.0, y=VOICE_Y, x0=SAFE_X, x1=W - SAFE_X, h=30, window=3.2, color=NEON):
-    """осциллограмма: справа — сейчас, влево уходит прошлое; неон со свечением; ширина полосы 4 px"""
+def wave_k(t):
+    """видимость диаграммы: 1 внутри слота персонажа (вход/выход 0,25 с), 0 на дикторе"""
+    k = 0.0
+    for o in f5.O:
+        a0 = f5.rel(o["clip_start"]); a1 = a0 + o["clip_dur"]
+        k = max(k, min(C.seg(t, a0 - 0.25, a0), 1 - C.seg(t, a1, a1 + 0.3)))
+    return k
+def voice_wave(t, k=1.0, y=VOICE_Y, x0=SAFE_X, x1=W - SAFE_X, h=30, window=3.0, color=C.RED):
+    """осциллограмма речи персонажа: «сейчас» — по центру полосы (слева прошлое, справа ближайшее будущее), красная со свечением"""
+    k = k * wave_k(t)
     if k <= 0: return None
     env = voice_env(); s = SS; bw, bh = (x1 - x0) * s, (2 * h + 36) * s
     band = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(band); cy = bh // 2
-    pps = (x1 - x0) / window; step = 4
-    d.line([(0, cy), (bw, cy)], fill=color + (int(70 * k),), width=1 * s)
-    x = x1 - x0
-    while x > 0:
-        tm = t - (x1 - x0 - x) / pps; v = 0.0
+    pps = (x1 - x0) / window; step = 4; xm = (x1 - x0) / 2
+    d.line([(0, cy), (bw, cy)], fill=color + (int(90 * k),), width=1 * s)
+    x = 0
+    while x < (x1 - x0):
+        tm = t + (x - xm) / pps; v = 0.0
         if tm >= 0:
             i = int(tm * ESR)
             if i < len(env): v = float(env[i])
         if v > 0.02:
-            hh = max(1.5, (0.15 + 0.85 * v) * h); a = int(255 * k * (0.25 + 0.75 * (x / (x1 - x0)) ** 0.7))
-            d.rectangle([(x - 1.4) * s, cy - hh * s, (x + 1.4) * s, cy + hh * s], fill=color + (a,))
-        x -= step
-    glow = band.filter(ImageFilter.GaussianBlur(7 * s)); glow = C.alpha(glow, 0.9)
+            hh = max(1.5, (0.15 + 0.85 * v) * h); fade = 1 - 0.75 * abs(x - xm) / xm
+            d.rectangle([(x - 1.4) * s, cy - hh * s, (x + 1.4) * s, cy + hh * s], fill=color + (int(255 * k * fade),))
+        x += step
+    d.line([(xm * s, (cy - (h + 12) * s)), (xm * s, cy + (h + 12) * s)], fill=C.WHITE + (int(200 * k),), width=2 * s)
+    glow = C.alpha(band.filter(ImageFilter.GaussianBlur(7 * s)), 0.8)
     core = band.resize((x1 - x0, 2 * h + 36), Image.LANCZOS); glow = glow.resize(core.size, Image.LANCZOS)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.alpha_composite(glow, (x0, y - h - 18)); lay.alpha_composite(core, (x0, y - h - 18))
     return lay
@@ -62,7 +71,19 @@ def dark_paper(seed=31):
     key = ("dp", seed)
     if key not in f5._paper: f5._paper[key] = C.paper(W, H, seed=seed, tone=(30, 30, 34), dark=0.0)
     return f5._paper[key]
+AMBIENT = []        # фото-подложки куска (ключи файлов) — задаёт render_kN.py; текстовые кадры стоят на них (его слово 23.12: пустой фон — брак)
+AMBIENT_USED = {}
+def ambient_bg(tt, d, seed=31, dark=0.58, zoom=0.08):
+    """живая подложка: фото из набора куска, притемнено, наезд, ходящий свет; ключ seed выбирает снимок"""
+    if not AMBIENT: return None
+    key = AMBIENT[seed % len(AMBIENT)]
+    im = f5.foto(key)
+    img = C.kb(im, tt / max(d, 0.1), zoom, 0.5 + 0.03 * math.sin(seed), 0.4)
+    img = grade(img, 0.6); img = fx.lampa(img, W * (0.35 + 0.3 * C.smoother(tt / max(d, 0.1))), H * 0.35, r=1500, dark=0.25, cone=0.8)
+    return C.fade(img, 1 - dark)
 def lamp_bg(tt, d, seed=31, zoom=0.05, r=1300, dark=0.14, sway=70.0):
+    bg = ambient_bg(tt, d, seed)
+    if bg is not None: return bg
     img = C.kb(dark_paper(seed), tt / max(d, 0.1), zoom, 0.5, 0.5)
     return fx.lampa(img, W / 2 + sway * math.sin(tt * 1.1 + seed), H * 0.42, r=r, dark=dark)
 def flash(img, tt, d=0.1, a=0.55):
@@ -154,6 +175,18 @@ KAZ = K.Okno(lon=(44.0, 88.0), lat=(36.0, 58.0))      # Казахстан, Ки
 AFG = K.Okno(lon=(40.0, 76.0), lat=(27.0, 47.0))      # от Грозного до Кабула
 MOLD = K.Okno(lon=(22.0, 38.0), lat=(43.0, 52.0))     # Приднестровье, Молдавия, Одесса
 HASA = K.Okno(lon=(30.0, 50.0), lat=(40.5, 49.5))     # от Севастополя до Хасавюрта
+REGIONS = {   # условные контуры регионов (lon, lat) — «карта условная»
+ "Аджария": [(41.55, 41.45), (42.6, 41.5), (42.65, 41.85), (41.9, 41.95), (41.55, 41.7)],
+ "Абхазия": [(40.0, 43.4), (40.6, 43.55), (41.6, 43.35), (42.15, 43.2), (42.1, 42.75), (41.4, 42.8), (40.6, 43.1), (40.0, 43.4)],
+ "Южная Осетия": [(43.6, 42.65), (44.4, 42.65), (44.55, 42.3), (44.2, 42.05), (43.75, 42.1), (43.5, 42.4)],
+ "Карабах": [(46.2, 40.3), (47.1, 40.15), (47.2, 39.65), (46.6, 39.45), (46.2, 39.7)],
+ "Чечня": [(45.0, 43.6), (46.3, 43.75), (46.6, 43.1), (46.1, 42.55), (45.3, 42.6), (44.9, 43.1)],
+ "Дагестан": [(45.5, 44.3), (47.0, 44.5), (48.6, 43.3), (47.6, 41.5), (46.5, 41.3), (46.2, 42.4), (45.5, 43.0)],
+ "Приднестровье": [(29.2, 47.9), (30.1, 47.7), (30.0, 46.9), (29.6, 46.4), (29.2, 46.6), (28.9, 47.3)],
+ "Нарва": [(27.6, 59.5), (28.3, 59.5), (28.2, 59.2), (27.6, 59.25)],
+ "Калининград": [(19.7, 55.3), (22.9, 55.0), (22.8, 54.3), (19.8, 54.4)],
+ "Крым": None,  # K.CRIMEA
+}
 OKNA = {"CAUC": CAUC, "BLACK": BLACK, "RUW": RUW, "UA": K.UA, "BALT": BALT, "CASP": CASP, "KAZ": KAZ, "AFG": AFG, "MOLD": MOLD, "HASA": HASA}
 PT = {"Москва": (37.62, 55.75), "Грозный": (45.69, 43.32), "Симферополь": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Киев": (30.52, 50.45),
       "Хасавюрт": (46.59, 43.25), "Таллин": (24.75, 59.44), "Тарту": (26.72, 58.38), "Сухуми": (41.02, 43.00), "Батуми": (41.64, 41.64), "Степанакерт": (46.75, 39.82),
@@ -231,16 +264,24 @@ def sh_portrait(tt, d, t, key, who, what=None, bw=False, cx=0.5, cy=0.3, k_in=0.
     return flash(C.grain(C.over(bg, lay, cap, cap2).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, route=None, label=None, sub="карта условная", zoom_c=None, zoom=0.14,
-           word_=None, strike=(), date=None, fill=70, date_sub=None, step=0.3):
+           word_=None, strike=(), date=None, fill=90, date_sub=None, step=0.3, zone_step=0.4, zone_names=False, icons=(), lift=46):
     """карта: точки по одной, кольцо-пульс у ring, зона (имя страны из geojson или 'CRIMEA' или список), маршрут-стрелка; дата и подпись обязательны"""
     ok = OKNA[okno] if isinstance(okno, str) else okno
     if zoom_c is None and ring: x, y = ok.xy(*PT[ring]); zoom_c = (C.clamp(x / W, 0.2, 0.8), C.clamp(y / H, 0.2, 0.8))
-    base = f5.map_base(ok, hot); img = C.kb(base, tt / max(d, 0.1), zoom, *(zoom_c or (0.5, 0.5)))
+    base = f5.map_base(ok, hot, lift=lift)
     # масштаб меняется — координаты точек надо считать в том же кадре: рисуем слои на базе и наезжаем вместе
     lays = []
     for zi, z in enumerate([zone] if isinstance(zone, str) else (zone or [])):
-        zc = K.CRIMEA if z == "CRIMEA" else f5.country_ring(z)
-        lays.append(K.zone_layer(zc, C.seg(tt, 0.05 + zi * 0.4, 0.6 + zi * 0.4), okno=ok, color=C.RED, fill_a=fill))
+        zc = K.CRIMEA if z in ("CRIMEA", "Крым") else (REGIONS[z] if z in REGIONS else f5.country_ring(z))
+        kz = C.seg(tt, 0.05 + zi * zone_step, 0.6 + zi * zone_step)
+        if kz <= 0: continue
+        zl = K.zone_layer(zc, kz, okno=ok, color=C.RED, fill_a=fill)
+        # свечение зоны (его слово 23.12: «пускай светятся эти регионы»): размытая красная копия, пульс
+        gl = zl.filter(ImageFilter.GaussianBlur(18)); gl = C.alpha(gl, 0.55 + 0.35 * math.sin(tt * 3 + zi))
+        lays.append(gl); lays.append(zl)
+        if zone_names:
+            cx = sum(p[0] for p in zc) / len(zc); cy = sum(p[1] for p in zc) / len(zc); x, y = ok.xy(cx, cy)
+            lays.append(C.text_layer([z.upper()], "head_r", 28, C.WHITE, x, y - 16, "ms", 0.14, a=kz))
     if route:
         pts = [PT[p] if isinstance(p, str) else p for p in route]
         lays.append(K.line_layer(pts, C.seg(tt, 0.25, max(1.0, min(d * 0.7, 2.2))), okno=ok, color=C.RED, width=5, dash=(14, 10), glow=True, head=True))
@@ -256,6 +297,18 @@ def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, ro
             lay = C.layer(); dd = ImageDraw.Draw(lay); f = C.font("head_r", 30 * SS); tw = C.text_w(dd, name.upper(), f, 0.14)
             dd.line([((x + 14) * SS, (y + 2) * SS), ((x + 14) * SS + tw * C.out_cubic(ks), (y + 2) * SS)], fill=C.RED + (255,), width=4 * SS); lays.append(C.done(lay))
     if ring: lays.append(pulse(ok, *PT[ring], tt))
+    import ikon as IK
+    for ic in icons:
+        if ic[0] == "fly":
+            _, name, A, B, t0_, t1_, sz = ic[:7]; pa = ok.xy(*(PT[A] if isinstance(A, str) else A)); pb = ok.xy(*(PT[B] if isinstance(B, str) else B))
+            lays.append(IK.fly(name, C.seg(tt, t0_, t1_), pa, pb, sz, trail=True))
+            if len(ic) > 7 and ic[7] == "land": lays.append(IK.land("soldier", C.seg(tt, t1_, t1_ + 0.6), pb[0], pb[1]))
+        elif ic[0] == "column":
+            _, name, A, B, t0_, t1_, sz = ic[:7]; pa = ok.xy(*(PT[A] if isinstance(A, str) else A)); pb = ok.xy(*(PT[B] if isinstance(B, str) else B))
+            lays.append(IK.column(name, C.seg(tt, t0_, t1_), pa, pb, n=5, size=sz))
+        else:
+            name, at, t0_, sz = ic[:4]; x, y = ok.xy(*(PT[at] if isinstance(at, str) else at))
+            lays.append(IK.ikon(name, C.seg(tt, t0_, t0_ + 0.5), x, y - sz * 0.7, sz, pulse=1.0, t=tt))
     full = C.over(base, *lays).convert("RGB"); img = C.kb(full, tt / max(d, 0.1), zoom, *(zoom_c or (0.5, 0.5)))
     top = [date_tag(date, C.seg(tt, 0.05, 0.5), sub=date_sub or sub)] if date else []
     if label: top.append(caption(label, sub if not date else None, C.seg(tt, 0.2, 0.7)))
@@ -486,6 +539,12 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     """spec → frame(t); каждый кадр: (когда, вид, параметры[, переход]); переход 'wipe' — вайп от предыдущего (иначе засвет внутри кадра)"""
     lst = sorted([(resolve(s[0]), s[1], s[2], (s[3] if len(s) > 3 else None)) for s in spec], key=lambda x: x[0])
     SHOT_TIMES[:] = [(x[0], x[1]) for x in lst]
+    TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper", "ladder"}
+    if not AMBIENT: raise SystemExit("ГЕЙТ: не задан набор фото-подложек S.AMBIENT — текстовые кадры стояли бы на пустом фоне (его слово 23.12)")
+    run_ = 0
+    for i, (t0, kind, args, tr) in enumerate(lst):
+        run_ = run_ + 1 if kind in TEXT_KINDS else 0
+        if run_ >= 3: raise SystemExit("ГЕЙТ: три текстовых кадра подряд у %.1f с (%s) — текст сменяет текст, его слово 23.12" % (t0, kind))
     def pick(t):
         for i, (t0, kind, args, tr) in enumerate(lst):
             t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR
@@ -504,12 +563,19 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         img = C.grain(img, t, 0.02)
         return C.fade(img, 1 - C.seg(t, f5.DUR - tail_fade, f5.DUR))
     return frame
+SFX_VOL = 0.12   # его слово 23.12: «если сейчас 100 %, делай 40 %»
+SFX_SETS = {"map": ["whoosh.mp3", "sweep_lo.wav", "sweep_hi.wav"], "foto": ["click.mp3", "shutter.wav", "pop.wav"], "text": ["swoosh.mp3", "tick.mp3", "tap.wav", "pop.wav"],
+            "hit": ["thud.mp3", "boom_lo.wav", "knock.wav"], "paper": ["scribble.mp3", "rustle.wav"]}
 def sfx_auto(extra=()):
-    """звук на каждой склейке: первый — удар, карты/шкалы — свист, фото/окно — щелчок, остальное — взмах; штамп/число — удар через 0,4 с"""
-    ev = []
+    """звук на каждой склейке, тихо (SFX_VOL) и разный: по типу кадра свой набор, один и тот же звук не чаще чем через два других"""
+    import zvuk_gen; zvuk_gen.ensure()
+    ev = []; last = []
+    def pick(group):
+        pool = [n for n in SFX_SETS[group] if n not in last[-2:]] or SFX_SETS[group]
+        n = pool[len(ev) % len(pool)]; last.append(n); return zvuk_gen.path(n)
     for i, (t0, kind) in enumerate(SHOT_TIMES):
-        snd = "thud.mp3" if i == 0 else ("whoosh.mp3" if kind in ("map", "timeline", "tape", "strip", "flip") else ("click.mp3" if kind in ("foto", "portrait", "zapis", "mosaic", "newspaper") else "swoosh.mp3"))
-        ev.append((snd, max(0.05, t0 + 0.02), 0.3))
-        if kind in ("stamps", "counter", "act"): ev.append(("thud.mp3", t0 + 0.4, 0.3))
-        if kind in ("paper", "quote"): ev.append(("scribble.mp3", t0 + 0.3, 0.25))
+        g = "hit" if i == 0 else ("map" if kind in ("map", "timeline", "tape", "strip", "flip") else ("foto" if kind in ("foto", "portrait", "zapis", "mosaic", "newspaper") else "text"))
+        ev.append((pick(g), max(0.05, t0 + 0.02), SFX_VOL))
+        if kind in ("stamps", "counter", "act"): ev.append((pick("hit"), t0 + 0.4, SFX_VOL))
+        if kind in ("paper", "quote"): ev.append((pick("paper"), t0 + 0.3, SFX_VOL * 0.8))
     return ev + list(extra)

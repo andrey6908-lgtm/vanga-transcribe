@@ -154,8 +154,33 @@ def tracked(d, x, y, text, fnt, fill, track=0.0, anchor="ls"):
     return tw
 
 
+SAFE_X_EDGE = 96
+def fit_lines(lines, kind, px, x, anchor="ls", track=0.0, min_scale=0.72):
+    """ГЕЙТ ПОЛЕЙ (его слово 23.12.2026: надписи не вылезают за экран): кегль уменьшается до min_scale, дальше — перенос строк"""
+    d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    if anchor[0] == "m":
+        avail = 2 * min(x - SAFE_X_EDGE, W - SAFE_X_EDGE - x)
+    elif anchor[0] == "r":
+        avail = x - SAFE_X_EDGE
+    else:
+        avail = W - SAFE_X_EDGE - x
+    avail = max(60, avail)
+    widest = max((text_w(d, ln, font(kind, px * SS), track) / SS for ln in lines if ln), default=0)
+    if widest <= avail:
+        return lines, px
+    scale = avail / widest
+    if scale >= min_scale:
+        return lines, max(8, int(px * scale))
+    px2 = max(8, int(px * min_scale))
+    out = []
+    for ln in lines:
+        out.extend(wrap(ln, kind, px2, avail, track) if ln else [ln])
+    return out, px2
+
+
 def text_layer(lines, kind, px, color, x, y, anchor="ls", track=0.0, lead=1.2, a=1.0):
-    """строки текста слоем кадра; x,y в пикселях кадра; a — прозрачность"""
+    """строки текста слоем кадра; x,y в пикселях кадра; a — прозрачность; строки не выходят за поля (fit_lines)"""
+    lines, px = fit_lines(list(lines), kind, px, x, anchor, track)
     im = layer()
     d = ImageDraw.Draw(im)
     f = font(kind, px * SS)
@@ -167,14 +192,14 @@ def text_layer(lines, kind, px, color, x, y, anchor="ls", track=0.0, lead=1.2, a
     return done(im)
 
 
-def wrap(text, kind, px, maxw):
-    """разбить текст по ширине (пиксели кадра)"""
+def wrap(text, kind, px, maxw, track=0.0):
+    """разбить текст по ширине (пиксели кадра); track — разрядка, как при рисовании (иначе строка выйдет за поле)"""
     f = font(kind, px * SS)
     d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
     out, cur = [], ""
     for w in text.split():
         probe = (cur + " " + w).strip()
-        if d.textlength(probe, font=f) / SS <= maxw or not cur:
+        if text_w(d, probe, f, track) / SS <= maxw or not cur:
             cur = probe
         else:
             out.append(cur)
@@ -331,10 +356,13 @@ def caption(place, date=None, source=None, k=1.0, y=H - 92, x=96):
     hh = int(46 * SS * smoother(k))
     d.rectangle([x * SS, (y - 36) * SS, (x + 3) * SS, (y - 36) * SS + hh],
                 fill=RED + (a,))
-    tracked(d, (x + 22) * SS, (y - 4) * SS, place.upper(), f1, WHITE + (a,), 0.12)
+    pl, p1 = fit_lines([place.upper()], "head_r", 30, x + 22, "ls", 0.12)
+    tracked(d, (x + 22) * SS, (y - 4) * SS, pl[0], font("head_r", p1 * SS), WHITE + (a,), 0.12)
     sub = " · ".join(v for v in (date, source) if v)
     if sub:
-        tracked(d, (x + 22) * SS, (y + 26) * SS, sub.upper(), f2, GREY + (a,), 0.14)
+        sl, p2 = fit_lines([sub.upper()], "head_l", 23, x + 22, "ls", 0.14)
+        for i, ln in enumerate(sl[:2]):
+            tracked(d, (x + 22) * SS, (y + 26 + i * 26) * SS, ln, font("head_l", p2 * SS), GREY + (a,), 0.14)
     return done(im)
 
 

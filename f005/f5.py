@@ -240,7 +240,7 @@ def map_base(ok, hot=None, lift=22):
     if key not in _mb:
         im = K.base(ok, hot=hot or "")
         a = np.asarray(im, np.float32); mask = (a[:, :, 0] > 20).astype(np.float32)
-        a += (lift * mask)[:, :, None]
+        a += (lift * mask)[:, :, None]; a -= (8 * (1 - mask))[:, :, None]   # суша светлее, море темнее (его слово: «тёмно-серый экран — какашка»)
         _mb[key] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
     return _mb[key].copy()
 def map_points(t, ok, items, px=30):
@@ -328,7 +328,7 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
         parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=in:st=0:d=0.05,afade=t=out:st=%.2f:d=0.08,volume=0.95,adelay=%d|%d[d%d]" % (idx, o["clip_dur"] - 0.08, ms, ms, o["clip"]))
         mix.append("[d%d]" % o["clip"]); idx += 1
     for j, (name, at, vol) in enumerate(sfx):
-        inputs += ["-i", os.path.join(ZVUK, name)]; ms = int(max(0, at) * 1000)
+        inputs += ["-i", name if os.path.isabs(name) else os.path.join(ZVUK, name)]; ms = int(max(0, at) * 1000)
         parts.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.2f,adelay=%d|%d[s%d]" % (idx, vol, ms, ms, j)); mix.append("[s%d]" % j); idx += 1
     fc = ";".join(parts) + ";" + "".join(mix) + "amix=inputs=%d:duration=first:normalize=0[a]" % len(mix)
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
