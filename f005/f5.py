@@ -319,3 +319,92 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03):
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/2.4,scale=384:-1,tile=8x%d" % max(1, math.ceil(DUR / 2.4 / 8)), "-frames:v", "1", "-update", "1", os.path.join(a.out, "F005_%s_sheet.jpg" % PIECE)], check=True)
     print("done", final)
+
+# ── большая лестница (держит весь фильм): ступени, подписи, документы на пройденных ступенях
+STEPS = ["ПРОСЬБА", "УГРОЗА", "ТРЕБОВАНИЕ", "ПРИКАЗ"]
+def ladder(t, k, docs=(), lit=0, bx=180, base_y=900, sw=300, sh=150, new_doc=None, t_new=0.0):
+    """docs: [(ступень 0..2, подпись даты)] уже лежат; new_doc: (ступень, подпись) — прилетает в t_new; lit — сколько ступеней подписано"""
+    if k <= 0: return None
+    lay = C.layer(); d = ImageDraw.Draw(lay); kk = C.smoother(k); fs = C.font("head_r", 44 * SS)
+    for i in range(4):
+        x0 = bx + i * sw; y_top = base_y - (i + 1) * sh; a = int(255 * kk)
+        if i < 3:
+            on = i < lit
+            d.rectangle([x0 * SS, y_top * SS, (x0 + sw) * SS, base_y * SS], fill=(C.mix(C.BG2, (54, 54, 60), 1.0 if on else 0.0)) + (a,))
+            d.line([(x0 * SS, y_top * SS), ((x0 + sw) * SS, y_top * SS)], fill=C.WHITE + (a,), width=3 * SS)
+            C.tracked(d, (x0 + sw / 2) * SS, (y_top + 70) * SS, STEPS[i], fs, (C.WHITE if on else C.GREY2) + (a,), 0.18, "ms")
+        else:
+            dash = 18 * SS
+            def dline(p0, p1):
+                L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); nseg = int(L // (dash * 2))
+                for s_ in range(nseg + 1):
+                    f0 = s_ * 2 * dash / L; f1 = min(1.0, (s_ * 2 + 1) * dash / L)
+                    d.line([(p0[0] + (p1[0] - p0[0]) * f0, p0[1] + (p1[1] - p0[1]) * f0), (p0[0] + (p1[0] - p0[0]) * f1, p0[1] + (p1[1] - p0[1]) * f1)], fill=C.GREY2 + (a,), width=3 * SS)
+            dline((x0 * SS, y_top * SS), ((x0 + sw) * SS, y_top * SS)); dline(((x0 + sw) * SS, y_top * SS), ((x0 + sw) * SS, base_y * SS)); dline((x0 * SS, y_top * SS), (x0 * SS, (base_y - 3 * sh) * SS))
+            C.tracked(d, (x0 + sw / 2) * SS, (y_top + 70) * SS, STEPS[3], fs, C.GREY2 + (a,), 0.18, "ms")
+            C.tracked(d, (x0 + sw / 2) * SS, (y_top - 40) * SS, "?", C.font("head", 90 * SS), C.RED + (a,), 0.0, "ms")
+    def paper_icon(step, lab, kd, lift=0.0):
+        x0 = bx + step * sw; y_top = base_y - (step + 1) * sh; dw, dh = 110, 140
+        dx0 = x0 + sw / 2 - dw / 2; dy0 = y_top - dh - 18 - lift
+        sh_, pad = C.shadow_box((dw * SS, dh * SS), blur=10 * SS, a=int(120 * kd)); comp(lay, sh_, dx0 * SS - pad, dy0 * SS - pad + 4 * SS)
+        d.rectangle([dx0 * SS, dy0 * SS, (dx0 + dw) * SS, (dy0 + dh) * SS], fill=C.PAPER + (int(240 * kd),))
+        for j in range(7): d.rectangle([(dx0 + 16) * SS, (dy0 + 22 + j * 16) * SS, (dx0 + dw - 16 - (16 if j == 6 else 0)) * SS, (dy0 + 22 + j * 16 + 5) * SS], fill=(120, 112, 100, int(240 * kd)))
+        C.tracked(d, (dx0 + dw / 2) * SS, (dy0 - 14) * SS, lab, C.font("head_l", 22 * SS), C.GREY + (int(255 * kd),), 0.16, "ms")
+    for step, lab in docs: paper_icon(step, lab, kk)
+    if new_doc is not None:
+        kd = C.seg(t, t_new, t_new + 0.6)
+        if kd > 0: paper_icon(new_doc[0], new_doc[1], C.out_cubic(kd), lift=(1 - C.out_cubic(kd)) * 120)
+    return C.done(lay)
+
+def act_card(t, k, num, word, date):
+    """титр ступени: большой номер контуром, слово, дата (на тёмном)"""
+    if k <= 0: return None
+    lay = C.layer(); d = ImageDraw.Draw(lay); a = int(255 * C.smoother(k))
+    fn = C.font("head", 300 * SS); tw = C.text_w(d, num, fn)
+    d.text((W / 2 * SS - tw / 2, (H / 2 + 20) * SS), num, font=fn, fill=(0, 0, 0, 0), stroke_width=3 * SS, stroke_fill=C.GREY + (a,), anchor="ls")
+    C.tracked(d, W / 2 * SS, (H / 2 + 110) * SS, word.upper(), C.font("head_l", 54 * SS), C.WHITE + (a,), 0.32, "ms")
+    d.rectangle([(W / 2 - 40) * SS, (H / 2 + 150) * SS, (W / 2 + 40) * SS, (H / 2 + 153) * SS], fill=C.RED + (a,))
+    C.tracked(d, W / 2 * SS, (H / 2 + 210) * SS, date.upper(), C.font("head_l", 34 * SS), C.GREY + (a,), 0.3, "ms")
+    return C.done(lay)
+
+def name_card(t, k, name, role, x=SAFE_X + 60, y=300, px=64):
+    """имя и должность вместо фото (свободного снимка нет) — честно, без портрета"""
+    if k <= 0: return None
+    lay = C.layer(); d = ImageDraw.Draw(lay); a = int(255 * C.smoother(k)); dx = (1 - C.out_cubic(k)) * 30
+    d.rectangle([(x - 28) * SS, (y - px) * SS, (x - 24) * SS, (y + 44) * SS], fill=C.RED + (a,))
+    C.tracked(d, (x + dx) * SS, y * SS, name.upper(), C.font("head", px * SS), C.WHITE + (a,), 0.08)
+    C.tracked(d, (x + dx) * SS, (y + 40) * SS, role, C.font("head_l", 28 * SS), C.GREY + (a,), 0.16)
+    return C.done(lay)
+
+MONTHS = ["ЯНВАРЬ", "ФЕВРАЛЬ", "МАРТ", "АПРЕЛЬ", "МАЙ", "ИЮНЬ", "ИЮЛЬ", "АВГУСТ", "СЕНТЯБРЬ", "ОКТЯБРЬ", "НОЯБРЬ", "ДЕКАБРЬ"]
+def calendar(t, k, year, month, day, t_day, x=SAFE_X + 60, y=220, cell=92):
+    """лист календаря: сетка месяца, день подсвечивается в t_day"""
+    if k <= 0: return None
+    import calendar as _cal
+    lay = C.layer(); d = ImageDraw.Draw(lay); a = int(255 * C.smoother(k))
+    C.tracked(d, x * SS, y * SS, "%s %d" % (MONTHS[month - 1], year), C.font("head", 54 * SS), C.WHITE + (a,), 0.1)
+    for i, wd in enumerate(["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"]):
+        C.tracked(d, (x + i * cell + cell / 2) * SS, (y + 60) * SS, wd, C.font("head_l", 22 * SS), C.GREY2 + (a,), 0.2, "ms")
+    f = C.font("head_r", 36 * SS); kd = C.seg(t, t_day, t_day + 0.5)
+    for r, week in enumerate(_cal.Calendar(0).monthdayscalendar(year, month)):
+        for c, dd in enumerate(week):
+            if dd == 0: continue
+            cx, cy = x + c * cell + cell / 2, y + 100 + r * cell + cell / 2
+            if dd == day and kd > 0:
+                rr = cell * 0.42 * C.out_back(kd)
+                d.ellipse([(cx - rr) * SS, (cy - rr) * SS, (cx + rr) * SS, (cy + rr) * SS], outline=C.RED + (int(255 * kd),), width=4 * SS)
+            C.tracked(d, cx * SS, (cy + 12) * SS, str(dd), f, (C.WHITE if dd == day and kd > 0 else C.GREY) + (a,), 0.0, "ms")
+    return C.done(lay)
+
+def seat_grid(t, k, total, lit_idx, x=SAFE_X + 60, y=360, cols=14, cell=40, color=C.WHITE, miss=(), t_miss=0.0):
+    """схема зала: total кресел точками, lit_idx — какие горят (фракция), miss — какие обводятся красным в t_miss («не хватило»)"""
+    if k <= 0: return None
+    lay = C.layer(); d = ImageDraw.Draw(lay); a = int(255 * C.smoother(k)); km = C.seg(t, t_miss, t_miss + 0.5)
+    for i in range(total):
+        cx, cy = x + (i % cols) * cell + cell / 2, y + (i // cols) * cell + cell / 2; r = cell * 0.22 * SS
+        on = i in lit_idx
+        d.ellipse([cx * SS - r, cy * SS - r, cx * SS + r, cy * SS + r], fill=(color if on else C.GREY3) + (a,))
+        if i in miss and km > 0:
+            rr = cell * 0.42 * SS * C.out_back(km)
+            d.ellipse([cx * SS - rr, cy * SS - rr, cx * SS + rr, cy * SS + rr], outline=C.RED + (int(255 * km),), width=3 * SS)
+    return C.done(lay)
