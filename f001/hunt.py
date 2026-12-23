@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Поиск свободной хроники/фото на Викискладе под К4–К9 (в облаке). Выход: hunt/manifest.json + hunt/K4..K9_sheet_N.jpg
 (миниатюры с номерами — выбирать глазами), потом hunt.py --get <номера> качает оригиналы в hunt/get/."""
-import json, os, sys, time, urllib.parse, urllib.request, io
+import json, os, sys, time, urllib.parse, urllib.request, urllib.error, io
 from PIL import Image, ImageDraw
 
 API = "https://commons.wikimedia.org/w/api.php"
@@ -110,12 +110,27 @@ def main():
         os.makedirs(os.path.join(OUT, "get"), exist_ok=True)
         for n in sys.argv[2:]:
             it = man[int(n)]
-            ext = os.path.splitext(it["url"])[1].lower()
+            url = it["url"].split("?")[0]
+            ext = os.path.splitext(it["title"])[1].lower() or os.path.splitext(url)[1].lower()
             dst = os.path.join(OUT, "get", "%s%03d_%s%s" % (MODE[0], int(n), it["piece"], ext))
-            req = urllib.request.Request(it["url"], headers=UA)
-            with urllib.request.urlopen(req, timeout=600) as r, open(dst, "wb") as f:
-                f.write(r.read())
-            print("got", dst, os.path.getsize(dst))
+            if os.path.exists(dst) and os.path.getsize(dst) > 1000:
+                continue
+            for a in range(6):
+                try:
+                    req = urllib.request.Request(url, headers=UA)
+                    with urllib.request.urlopen(req, timeout=900) as r, open(dst, "wb") as f:
+                        f.write(r.read())
+                    print("got", os.path.basename(dst), os.path.getsize(dst), flush=True)
+                    break
+                except urllib.error.HTTPError as e:
+                    print("  retry", n, e.code, flush=True)
+                    time.sleep(15 * (a + 1))
+                except Exception as e:  # noqa
+                    print("  retry", n, str(e)[:60], flush=True)
+                    time.sleep(10)
+            else:
+                print("FAILED", n, it["title"], flush=True)
+            time.sleep(1.2)
         return
     man = []
     seen = set()
