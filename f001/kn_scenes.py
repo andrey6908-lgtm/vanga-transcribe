@@ -218,6 +218,7 @@ def _card_over(base, card_img):
 
 # ═══════════════════════════════ К5 — пятьсот миллиардов ═══════════════════════════════
 def build_k5():
+    from kn_flow import flow, spread, strobe, shake
     r0, r1, r2, r3, r4, r5, r6, o7, r8 = [rep(i) for i in range(9)]
     t_ulika = r0["start"]
     t_odna = mk(0, "Одна цитата")
@@ -262,15 +263,33 @@ def build_k5():
         ["Ни интервью, ни книги, ни записи выступления с этими словами не найдено.", "Самый ранний след — блог 2009 года с оговоркой «высказался примерно так».",
          "Вердикт: Бжезинский этого не говорил."])
 
+    # ── потоки хроники (находки hunt.py, Викисклад CC/PD)
+    cap_csis = ("Вашингтон", "14 ноября 2014", "CSIS")
+    fl_ulika = spread([dict(kind="vid", name="csis_broll_b.mp4", src=0.5, cap=cap_csis), dict(name="brzezinski_komorowski_2010.jpg", cap=("Варшава", "2010", "фото · Викисклад")),
+                       dict(kind="vid", name="csis_wide_podium.mp4", src=3.0)], t_ulika, t_quote, cut="flash")
+    fl_elita = spread([dict(name="c111_K5.jpg", cap=("Москва-Сити", "", "фото · Викисклад")), dict(name="c101_K5.jpg", cap=("Монако", "яхты", "фото · Викисклад")),
+                       dict(name="c158_K5.jpg", cap=("Лондон", "Белгравия", "фото · Викисклад")), dict(name="c118_K5.jpg", cap=("Куршевель", "", "фото · Викисклад")),
+                       dict(name="c149_K5.jpg"), dict(name="c173_K5.jpg", cap=("Лондон", "", "фото · Викисклад")), dict(name="c139_K5.jpg"), dict(name="c162_K5.jpg")],
+                      t_quote, t_priz, cut="cut")
+    fl_search = spread([dict(kind="vid", name="csis_broll_a.mp4", src=1.0, cap=cap_csis), dict(name="brzezinski_1998_washington.jpg", cap=("Вашингтон", "1998", "фото · Викисклад")),
+                        dict(kind="vid", name="csis_hall.mp4", src=6.0), dict(name="brzezinski_situationroom_2010.jpg", cap=("Белый дом", "2010", "фото · Белый дом")),
+                        dict(kind="vid", name="csis_wide_podium.mp4", src=6.0)], t_priz, t_prov, cut="flash")
+    fl_2009 = spread([dict(name="c115_K5.jpg", cap=("Москва", "", "фото · Викисклад")), dict(name="c111_K5.jpg"), dict(name="c104_K5.jpg", cap=("яхта", "", "фото · Викисклад"))], t_sled, t_blog + 0.2, cut="cut")
+    fl_echo = spread([dict(name="c110_K5.jpg", cap=("Москва", "«Эхо Москвы»", "фото · Викисклад")), dict(name="c092_K5.jpg", cap=("студия «Эха Москвы»", "", "фото · Викисклад")),
+                      dict(name="c098_K5.jpg"), dict(name="c093_K5.jpg")], t_2017, t_8let, cut="flash")
+    fl_mech = spread([dict(kind="vid", name="csis_broll_b.mp4", src=4.0, cap=cap_csis), dict(name="brzezinski_harold_brown_nara175981.jpg", cap=("Вашингтон", "1977", "фото · NARA")),
+                      dict(kind="vid", name="csis_hall.mp4", src=14.0), dict(name="brzezinski_ovaloffice_1977.jpg", cap=("Овальный кабинет", "1977", "фото · NARA"))], t_nast, kn.DUR + 1, cut="flash")
+
     def s_ulika(t):
-        img = card(["УЛИКА", "НОМЕР ОДИН"], t, [t_ulika, t_ulika + 0.3], px=110, cols=[C.GREY, C.WHITE], sub="любимая у версии «спланировали»", sub_t=t_odna)
+        base = flow(t, fl_ulika, dark=0.45)
+        img = _card_over(base, card(["УЛИКА", "НОМЕР ОДИН"], t, [t_ulika, t_ulika + 0.3], px=110, cols=[C.GREY, C.WHITE], sub="любимая у версии «спланировали»", sub_t=t_odna))
         st = stamp("ЦИТАТА", C.seg(t, t_odna, t_odna + 0.5), W / 2 + 420, H / 2 - 200)
-        return C.over(img, st).convert("RGB")
+        return shake(C.over(img, st).convert("RGB"), t, 0.6 * C.seg(t, t_odna, t_odna + 0.05) * (1 - C.seg(t, t_odna + 0.3, t_odna + 0.5)), amp=8)
     S(t_quote, s_ulika)
 
     def s_quote(t):
-        # цитата на чёрном: строки печатаются по времени реплики; «500» — крупно; подпись в конце
-        img = bg()
+        # цитата поверх «элиты»: яхты, Сити, Лондон; строки печатаются по времени реплики; «500» — крупно; подпись в конце
+        img = flow(t, fl_elita, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         n = len(Q)
@@ -285,14 +304,15 @@ def build_k5():
             d.line([(W / 2 + 120) * SS, (H / 2 + 250) * SS, (W / 2 + 140) * SS, (H / 2 + 250) * SS], fill=C.RED + (int(255 * kp),), width=3 * SS)
         kn5 = C.seg(t, t_500, t_500 + 0.8) * (1 - C.seg(t, t_vasha, t_vasha + 0.5))
         num = C.big_number("500 МЛРД", label_top="долларов «в наших банках»", k=kn5, cx=W / 2, cy=H / 2 - 290, px=120) if kn5 > 0 else None
-        return C.over(img, C.done(lay), num).convert("RGB")
+        out = C.over(img, C.done(lay), num).convert("RGB")
+        return shake(out, t, 0.7 * C.seg(t, t_500, t_500 + 0.05) * (1 - C.seg(t, t_500 + 0.3, t_500 + 0.6)), amp=10)
     S(t_priz, s_quote)
 
     def s_search(t):
         # поиск по документу (P29): три источника — три «нет», потом страница Проверено.Медиа
         if t >= t_prov:
             return doc_scene(t, "prov", t_prov - 0.2, hl=0, t_hl=t_prov + 0.3, cap=("Проверено.Медиа", "17 января 2022", "разбор цитаты"), t_cap=t_prov, scale=0.95)
-        img = bg()
+        img = flow(t, fl_search, dark=0.5)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kz = C.seg(t, t_priz, t_priz + 0.5)
@@ -314,8 +334,8 @@ def build_k5():
     S(t_sled, s_search)
 
     def s_2009(t):
-        # шкала 2009 — 2017 — 2022 с узлами; узел 2009 + блог
-        img = bg().convert("RGBA")
+        # шкала 2009 — 2017 — 2022 с узлами; узел 2009 + блог; под шкалой — Москва 2000-х
+        img = (flow(t, fl_2009, dark=0.45) if t < t_blog + 0.2 else bg()).convert("RGBA")
         if t >= t_blog + 0.2:
             img = place_doc(img, "kalash", W / 2, H / 2 + 60, 0.8, C.seg(t, t_blog + 0.2, t_blog + 0.8), 1 if t >= t_tri else None, C.seg(t, t_tri, t_tri + 0.7))
         lay = C.layer()
@@ -347,7 +367,7 @@ def build_k5():
     def s_primerno(t):
         # «примерно так»: без даты / без места / без ссылки — три строки; потом слова тают; 27.05.2017 — Эхо
         if t >= t_2017:
-            img = bg().convert("RGBA")
+            img = flow(t, fl_echo, dark=0.35).convert("RGBA")
             img = place_doc(img, "echo", W / 2, H / 2 + 60, 0.8, C.seg(t, t_echo - 0.2, t_echo + 0.4), 0, C.seg(t, t_echo + 0.3, t_echo + 1.0))
             lay = C.layer()
             d = ImageDraw.Draw(lay)
@@ -402,7 +422,7 @@ def build_k5():
                                    hl_ru=("рулетку",), cap=("Вашингтон", "14 ноября 2014", "CSIS · стенограмма, с. 3")))
 
     def s_mech(t):
-        img = bg()
+        img = flow(t, fl_mech, dark=0.55)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kn_ = C.seg(t, t_nast, t_nast + 0.5)
@@ -422,7 +442,8 @@ def build_k5():
         stp = stamp("УЛИКА", ke, W / 2 + 720, H / 2 + 100, ang=-8, px=56)
         kv = C.seg(t, t_vstret, t_vstret + 0.5)
         label(d, W / 2, H - SAFE_Y - 40, "ОН НАМ ЕЩЁ ВСТРЕТИТСЯ", 30, C.GREY, C.smoother(kv), "ms", "head_l", 0.3)
-        return C.over(img, C.done(lay), st, stp).convert("RGB")
+        out = C.over(img, C.done(lay), st, stp).convert("RGB")
+        return shake(out, t, 0.7 * C.seg(t, t_uberi + 0.7, t_uberi + 0.75) * (1 - C.seg(t, t_uberi + 1.0, t_uberi + 1.3)), amp=10)
     S(kn.DUR + 1, s_mech)
 
     kn.FLASHES = [t_quote, t_priz, t_prov, t_sled, t_vysk, t_2017, t_8let, t_realno, t_zal, t_orig, t_nast]
@@ -433,11 +454,13 @@ def build_k5():
               ("click.mp3", t_prov, 0.25), ("swoosh.mp3", t_sled, 0.3), ("click.mp3", t_blog, 0.25), ("scribble.mp3", t_tri, 0.3), ("thud.mp3", t_vysk, 0.35),
               ("tick.mp3", t_bez, 0.3), ("tick.mp3", t_bez + 0.45, 0.3), ("tick.mp3", t_bez + 0.9, 0.3), ("whoosh.mp3", t_ter, 0.25), ("thud.mp3", t_2017, 0.3), ("click.mp3", t_echo, 0.25),
               ("swoosh.mp3", t_8let, 0.3), ("thud.mp3", t_verdikt + 0.2, 0.4), ("click.mp3", t_realno, 0.25), ("click.mp3", t_zal, 0.25), ("click.mp3", t_orig, 0.25),
-              ("thud.mp3", t_nast, 0.3), ("scribble.mp3", t_uberi, 0.3), ("thud.mp3", t_uberi + 0.8, 0.4)]
+              ("thud.mp3", t_nast, 0.3), ("scribble.mp3", t_uberi, 0.3), ("thud.mp3", t_uberi + 0.8, 0.4)] + \
+             [("click.mp3", sh["t0"], 0.18) for fl in (fl_ulika, fl_elita, fl_search, fl_2009, fl_echo, fl_mech) for sh in fl[1:]]
 
 
 # ═══════════════════════════════ К6 — Киссинджер ═══════════════════════════════
 def build_k6():
+    from kn_flow import flow, spread, strobe, shake
     r0, o1, r2, r3, o4, r5, r6 = [rep(i) for i in range(7)]
     t_geroy = r0["start"]
     t_2014 = mk(0, "В четырнадцатом году")
@@ -478,10 +501,27 @@ def build_k6():
     doc("spect22", "The Spectator · 30 июня 2022", "Генри Киссинджер · четвёртый месяц большой войны",
         ["«У этой войны три возможных исхода»."], quote_idx=0)
 
+    # ── потоки хроники (находки hunt.py, Викисклад CC/PD)
+    cap_msc = ("Мюнхен", "1 февраля 2014", "конференция по безопасности · фото MSC")
+    fl_geroy = [dict(kind="vid", name="kiss_close_a.mp4", src=0.0, t0=t_geroy, t1=t_geroy + 2.6, plate=("Генри Киссинджер", "госсекретарь США 1973–1977 · запись 2023 года"), film=0.15)] + \
+               spread([dict(kind="vid", name="c177_K6.mp4", src=2.0, cap=("2014", "", "видео · Викисклад")), dict(name="c187_K6.jpg", cap=cap_msc), dict(name="c188_K6.jpg"), dict(name="c194_K6.jpg")],
+                      t_geroy + 2.6, t_avt, cut="flash")
+    fl_esli = spread([dict(name="c199_K6.jpg", cap=("Вашингтон", "2016", "фото · Госдеп США")), dict(name="c203_K6.jpg", cap=("Вашингтон", "2 октября 2015", "фото · Госдеп США")),
+                      dict(kind="vid", name="c245_K6.mp4", src=1.0, cap=("апрель 2016", "", "видео · Викисклад")), dict(name="c205_K6.jpg"), dict(name="c180_K6.jpg", cap=("Вашингтон", "10 марта 2016", "фото · Госдеп США"))],
+                     t_postr, t_recept, cut="flash")
+    fl_2022 = spread([dict(name="c233_K6.jpg", cap=("Харьков", "1 марта 2022", "фото · Викисклад")), dict(name="c237_K6.jpg", cap=("март 2022", "", "фото · Викисклад")),
+                      dict(kind="vid", name="c239_K6.mp4", src=0.0, cap=("30 июня 2022", "", "видео · Викисклад")), dict(name="c248_K6.jpg")], t_iyun, t_spect - 0.3, cut="cut")
+    war = ["c231_K6.jpg", "c232_K6.jpg", "c243_K6.jpg", "c247_K6.jpg", "c251_K6.jpg", "c253_K6.jpg", "c241_K6.jpg", "c236_K6.jpg"]
+    fl_out1 = spread([dict(name=war[0], cap=("2022", "", "фото · Викисклад")), dict(name=war[1]), dict(name=war[2])], t_first, t_first + 3.6, cut="cut")
+    fl_out2 = spread([dict(name=war[3], cap=("июль 2022", "", "фото · Викисклад")), dict(name=war[4]), dict(name=war[5])], t_second, t_second + 3.0, cut="cut")
+    fl_out3 = spread([dict(name=war[6], cap=("июнь 2022", "", "фото · Викисклад")), dict(name=war[7])], t_third, t_third + 2.6, cut="cut")
+    fl_doors = spread([dict(name="c218_K6.jpg", cap=("Пентагон", "9 мая 2016", "фото · Минобороны США")), dict(name="c222_K6.jpg"), dict(name="c212_K6.jpg", cap=("Гамбург", "23 ноября 2015", "фото · Викисклад")),
+                       dict(name="c228_K6.jpg"), dict(name="c184_K6.jpg", cap=("Вашингтон", "2015", "Hudson Institute")), dict(name="c266_K6.jpg", cap=("The Atlantic", "2023", "фото · Викисклад"))],
+                      t_zatretiy, kn.DUR + 1, cut="flash")
+
     def s_geroy(t):
         if t < t_avt:
-            return vid_scene(t, "kiss_close_a.mp4", t_geroy, t_avt - t_geroy, src=0.0, zoom=0.06, cx=0.5, cy=0.4, film=0.15,
-                             plate=("Генри Киссинджер", "госсекретарь США 1973–1977 · запись 2023 года"), t_plate=t_geroy + 0.4)
+            return flow(t, fl_geroy)
         if t < t_atl:
             crim = (K.CRIMEA, C.seg(t, t_avt, t_avt + 0.8), C.WHITE, 60, True)
             donb = (K.DONBAS_OLD, C.seg(t, t_donb, t_donb + 0.8), C.GREY, 70, True)
@@ -498,7 +538,7 @@ def build_k6():
 
     def s_esli(t):
         if t < t_recept:
-            img = bg()
+            img = flow(t, fl_esli, dark=0.55)
             lay = C.layer()
             d = ImageDraw.Draw(lay)
             kp = C.seg(t, t_postr, t_postr + 0.5)
@@ -516,7 +556,8 @@ def build_k6():
             st = strike_layer(W / 2 - 520, W / 2 - 80, H / 2 + 130, C.seg(t, t_pred - 0.2, t_pred + 0.3), col=C.GREY)
             kw = C.seg(t, t_pred, t_pred + 0.5)
             label(d, W / 2 + 320, H / 2 + 150, "ПРЕДУПРЕЖДЕНИЕ: НЕ ЗАБИРАЙТЕ", 44, C.WHITE, C.smoother(kw), "ms", "head", 0.08)
-            return C.over(img, C.done(lay), st).convert("RGB")
+            out = C.over(img, C.done(lay), st).convert("RGB")
+            return shake(out, t, 0.7 * C.seg(t, t_esli, t_esli + 0.05) * (1 - C.seg(t, t_esli + 0.3, t_esli + 0.6)), amp=10)
         donb = (K.DONBAS_OLD, C.seg(t, t_recept, t_recept + 0.9), C.WHITE, 60, True)
         img = ua_map(t, C.seg(t, t_recept, t_recept + 0.4), zones=[donb], cities=[(["Киев", "Донецк", "Луганск"], C.seg(t, t_recept + 0.2, t_recept + 0.8))],
                      labels=[("АВТОНОМИЯ ВНУТРИ УКРАИНЫ", 38.3, 48.9, C.seg(t, t_recept + 0.5, t_recept + 1.0), 30)],
@@ -528,23 +569,30 @@ def build_k6():
     S(t_iyun, s_esli)
 
     def s_iyun(t):
-        if t < t_spect:
-            img = ua_map(t, C.seg(t, t_iyun, t_iyun + 0.4), zones=[(K.ZONE_2022, C.seg(t, t_iyun + 0.2, t_iyun + 1.2), C.RED, 80, True)],
-                         lines=[(K.LINE_NOW, C.seg(t, t_iyun + 0.4, t_iyun + 1.4), C.RED, 5)], cities=[(["Киев", "Харьков", "Херсон", "Мариуполь"], C.seg(t, t_iyun + 0.3, t_iyun + 0.9))])
+        if t < t_spect - 0.3:
+            img = flow(t, fl_2022, dark=0.15)
             tag = K.date_tag("ИЮНЬ 2022", C.seg(t, t_iyun, t_iyun + 0.5), sub="четвёртый месяц большой войны")
-            return C.over(img, tag).convert("RGB")
+            return shake(C.over(img, tag).convert("RGB"), t, 0.5 * (1 - C.seg(t, t_iyun, t_iyun + 0.5)), amp=8)
         return doc_scene(t, "spect22", t_spect - 0.2, cap=("The Spectator", "30 июня 2022", "Генри Киссинджер"), t_cap=t_spect, scale=0.95,
                          extra=[K.date_tag("ИЮНЬ 2022", 1.0, sub="«Спектейтор»")])
     S(t_olga2, s_iyun)
     S(t_first, lambda t: text_quote_scene(t, "spect22", t_olga2 - 0.5, 0, t_olga2, "У этой войны три возможных исхода.", cap=("The Spectator", "30 июня 2022", "")))
 
     def s_outcomes(t):
+        # каждый исход открывается хроникой 2022 с чипом, карта — после
+        if t < t_first + 3.6:
+            return C.over(flow(t, fl_out1, dark=0.2), chip_out(1, C.seg(t, t_first, t_first + 0.5), "как есть")).convert("RGB")
+        if t_second <= t < t_second + 3.0:
+            return C.over(flow(t, fl_out2, dark=0.2), chip_out(2, C.seg(t, t_second, t_second + 0.5), "выбить")).convert("RGB")
+        if t_third <= t < t_third + 2.6:
+            return C.over(flow(t, fl_out3, dark=0.2), chip_out(3, C.seg(t, t_third, t_third + 0.5), "довоенная линия")).convert("RGB")
         if t < t_second:
-            zones = [(K.ZONE_2022, C.seg(t, t_first + 0.3, t_first + 1.2), C.RED, 85, True)]
-            lines = [(K.LINE_NOW, C.seg(t, t_first + 0.6, t_first + 1.6), C.RED, 5)]
-            img = ua_map(t, C.seg(t, t_first, t_first + 0.4), zones=zones, lines=lines, cities=[(["Киев", "Донецк", "Херсон", "Мариуполь"], C.seg(t, t_first + 0.2, t_first + 0.8))],
-                         drift=C.clamp((t - t_first) / max(1.0, t_second - t_first)))
-            items = [("РОССИЯ ОСТАЁТСЯ ТАМ, ГДЕ СТОИТ", SAFE_X, SAFE_Y + 110, t_first + 0.3, 36, C.WHITE),
+            tf = t_first + 3.6
+            zones = [(K.ZONE_2022, C.seg(t, tf + 0.3, tf + 1.2), C.RED, 85, True)]
+            lines = [(K.LINE_NOW, C.seg(t, tf + 0.6, tf + 1.6), C.RED, 5)]
+            img = ua_map(t, C.seg(t, tf, tf + 0.4), zones=zones, lines=lines, cities=[(["Киев", "Донецк", "Херсон", "Мариуполь"], C.seg(t, tf + 0.2, tf + 0.8))],
+                         drift=C.clamp((t - tf) / max(1.0, t_second - tf)))
+            items = [("РОССИЯ ОСТАЁТСЯ ТАМ, ГДЕ СТОИТ", SAFE_X, SAFE_Y + 110, tf + 0.3, 36, C.WHITE),
                      ("ПЯТАЯ ЧАСТЬ УКРАИНЫ · ДОНБАСС · ПОЛОСА ВДОЛЬ ЧЁРНОГО МОРЯ", SAFE_X, SAFE_Y + 165, t_pyat, 28, C.GREY)]
             kp = C.seg(t, t_pobeda, t_pobeda + 0.5)
             num = C.big_number("1/5", label_top="Украины", k=C.seg(t, t_pyat, t_pyat + 0.8), cx=W - SAFE_X - 200, cy=H / 2 + 40, px=150) if t >= t_pyat else None
@@ -553,19 +601,20 @@ def build_k6():
         if t < t_third:
             # исход 2: выбить отовсюду — стрелки с запада на восток, включая Крым
             rows = [(31.0, 50.4, 38.5), (31.0, 49.3, 39.0), (31.0, 48.2, 39.5), (31.5, 47.1, 37.5), (31.0, 45.9, 34.5)]
-            arr = K3.arrows_layer(t, t_second + 0.5, K.UA, rows, color=C.WHITE, length=0.3, dur=1.3, stagger=0.2, width=10)
-            zones = [(K.ZONE_2022, 1.0, C.RED, 50, True), (K.CRIMEA, C.seg(t, t_second + 1.0, t_second + 1.6), C.WHITE, 70, True)]
+            arr = K3.arrows_layer(t, t_second + 3.5, K.UA, rows, color=C.WHITE, length=0.3, dur=1.3, stagger=0.2, width=10)
+            zones = [(K.ZONE_2022, 1.0, C.RED, 50, True), (K.CRIMEA, C.seg(t, t_second + 4.0, t_second + 4.6), C.WHITE, 70, True)]
             img = ua_map(t, 1.0, zones=zones, cities=[(["Киев", "Донецк", "Севастополь"], 1.0)], extra=[arr])
-            items = [("РОССИЮ ПЫТАЮТСЯ ВЫБИТЬ ОТОВСЮДУ, ВКЛЮЧАЯ КРЫМ", SAFE_X, SAFE_Y + 110, t_second + 0.3, 36, C.WHITE),
+            items = [("РОССИЮ ПЫТАЮТСЯ ВЫБИТЬ ОТОВСЮДУ, ВКЛЮЧАЯ КРЫМ", SAFE_X, SAFE_Y + 110, t_second + 3.2, 36, C.WHITE),
                      ("ТОГДА — ВОПРОС О ВОЙНЕ С САМОЙ РОССИЕЙ", SAFE_X, SAFE_Y + 165, t_voyna, 34, C.RED)]
             cr = K3.cracks_layer(C.seg(t, t_voyna, t_voyna + 1.8), W * 0.78, H * 0.3, seed=5, n=7, length=700)
             return C.over(img, lines_layer(items, t), cr, chip_out(2, C.seg(t, t_second, t_second + 0.5), "выбить")).convert("RGB")
         # исход 3: линия 2015 + Крым, числа 2,5 % и 4,5 %, «оставляют переговорам»
-        zones = [(K.DONBAS_OLD, C.seg(t, t_third + 0.3, t_third + 1.2), C.GREY, 60, True), (K.CRIMEA, C.seg(t, t_third + 0.6, t_third + 1.4), C.GREY, 60, True)]
-        lines = [(K.LINE_2015, C.seg(t, t_third + 0.2, t_third + 1.2), C.WHITE, 4)]
+        t3 = t_third + 2.6
+        zones = [(K.DONBAS_OLD, C.seg(t, t3 + 0.3, t3 + 1.2), C.GREY, 60, True), (K.CRIMEA, C.seg(t, t3 + 0.6, t3 + 1.4), C.GREY, 60, True)]
+        lines = [(K.LINE_2015, C.seg(t, t3 + 0.2, t3 + 1.2), C.WHITE, 4)]
         img = ua_map(t, 1.0, zones=zones, lines=lines, cities=[(["Киев", "Донецк", "Луганск", "Севастополь"], 1.0)],
                      drift=C.clamp((t - t_third) / max(1.0, t_zatretiy - t_third)))
-        items = [("ЛИНИЯ ВОЗВРАЩАЕТСЯ ТУДА, ГДЕ ВОЙНА НАЧАЛАСЬ", SAFE_X, SAFE_Y + 110, t_third + 0.3, 36, C.WHITE),
+        items = [("ЛИНИЯ ВОЗВРАЩАЕТСЯ ТУДА, ГДЕ ВОЙНА НАЧАЛАСЬ", SAFE_X, SAFE_Y + 110, t3 + 0.3, 36, C.WHITE),
                  ("УКРАИНА ВООРУЖЕНА И СВЯЗАНА С НАТО", SAFE_X, SAFE_Y + 165, t_nato, 30, C.GREY),
                  ("ЭТО ОСТАВЛЯЮТ ПЕРЕГОВОРАМ", SAFE_X, H - SAFE_Y - 40, t_pereg, 30, C.GREY),
                  ("О КРЫМЕ — ОТДЕЛЬНО, КАК О СЛУЧАЕ ОСОБОМ", W - SAFE_X, H - SAFE_Y - 40, t_krym_os, 30, C.WHITE, "rs")]
@@ -575,7 +624,7 @@ def build_k6():
     S(t_zatretiy, s_outcomes)
 
     def s_doors(t):
-        img = bg()
+        img = flow(t, fl_doors, dark=0.55)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kz = C.seg(t, t_zatretiy, t_zatretiy + 0.5)
@@ -613,11 +662,13 @@ def build_k6():
               ("swoosh.mp3", t_iyun, 0.3), ("click.mp3", t_spect, 0.25), ("whoosh.mp3", t_first, 0.3), ("thud.mp3", t_pobeda, 0.35),
               ("whoosh.mp3", t_second, 0.3), ("swoosh.mp3", t_second + 0.5, 0.3), ("swoosh.mp3", t_second + 0.9, 0.25), ("thud.mp3", t_voyna, 0.35),
               ("whoosh.mp3", t_third, 0.3), ("tick.mp3", t_25, 0.3), ("tick.mp3", t_45, 0.3), ("thud.mp3", t_zatretiy, 0.3),
-              ("tick.mp3", t_dveri, 0.3), ("tick.mp3", t_dveri + 0.2, 0.3), ("tick.mp3", t_dveri + 0.4, 0.3), ("thud.mp3", t_dveri + 0.9, 0.3), ("scribble.mp3", t_mech, 0.3)]
+              ("tick.mp3", t_dveri, 0.3), ("tick.mp3", t_dveri + 0.2, 0.3), ("tick.mp3", t_dveri + 0.4, 0.3), ("thud.mp3", t_dveri + 0.9, 0.3), ("scribble.mp3", t_mech, 0.3)] + \
+             [("click.mp3", sh["t0"], 0.18) for fl in (fl_geroy, fl_esli, fl_2022, fl_out1, fl_out2, fl_out3, fl_doors) for sh in fl[1:]]
 
 
 # ═══════════════════════════════ К7 — доступ ═══════════════════════════════
 def build_k7():
+    from kn_flow import flow, spread, strobe, shake
     r0, r1, r2, o3, r4, r5, r6, o7, r8, r9, o10, r11, r12, r13, r14 = [rep(i) for i in range(15)]
     t_q = r0["start"]
     t_storony = mk(0, "Предсказатель смотрит со стороны")
@@ -681,8 +732,29 @@ def build_k7():
         ["Киссинджер готовит для Трампа стратегию: Россия уходит с востока Украины, Запад перестаёт поднимать вопрос Крыма.",
          "Украинские журналисты тогда же: в самой статье о Крыме нет ни слова — это добавили при пересказе."])
 
+    # ── потоки хроники (находки hunt.py: Белый дом/Госдеп PD, kremlin.ru CC BY 4.0, Викисклад)
+    cap_sit = ("Белый дом", "март 2014", "Ситуационная комната · фото Белого дома")
+    fl_q = spread([dict(name="c458_K7.jpg", cap=("Вашингтон", "Капитолий", "фото · Викисклад")), dict(name="s041_K7.jpg", cap=cap_sit), dict(name="c457_K7.jpg")], t_q, t_brz, cut="flash")
+    fl_brz = spread([dict(name="c473_K7.jpg", cap=("Вашингтон", "Капитолий", "фото · Викисклад")), dict(name="s035_K7.jpg", cap=cap_sit), dict(name="s042_K7.jpg"), dict(name="s044_K7.jpg"),
+                     dict(name="c321_K7.jpg", cap=("Вашингтон", "20 января 2017", "инаугурация · фото Белого дома")), dict(name="s047_K7.jpg")], t_brz + 4.0, t_vyh, cut="flash")
+    fl_fev = spread([dict(name="c437_K7.jpg", cap=("Овальный кабинет", "1 марта 2014", "фото · Белый дом")), dict(name="c438_K7.jpg", cap=("7 марта 2014", "", "фото · Белый дом")),
+                     dict(name="c441_K7.jpg", cap=("Гаага", "25 марта 2014", "фото · Викисклад"))], t_vyh, t_26, cut="cut")
+    fl_mesyac = spread([dict(name="s053_K7.jpg", cap=("Варшава", "3 июня 2014", "фото · Белый дом")), dict(name="c448_K7.jpg"), dict(name="s047_K7.jpg")], t_mesyac, t_kiss, cut="cut")
+    fl_chain = spread([dict(name="c305_K7.jpg", cap=("Нью-Йорк", "20 января 2017", "фото · Викисклад")), dict(name="c306_K7.jpg", cap=("Овальный кабинет", "10 октября 2017", "фото · Белый дом")),
+                       dict(name="s036_K7.jpg", cap=("Джаред Кушнер", "2017", "фото · Белый дом")), dict(name="c355_K7.jpg", cap=("Овальный кабинет", "10 мая 2017", "фото · Белый дом")),
+                       dict(name="c357_K7.jpg", cap=("Москва", "29 июня 2017", "Киссинджер и Путин · kremlin.ru")), dict(name="c301_K7.jpg", cap=("Берлин", "21 июня 2017", "фото · Белый дом")),
+                       dict(name="c373_K7.jpg", cap=("Белый дом", "17 октября 2025", "фото · Белый дом")), dict(name="c414_K7.jpg", cap=("Овальный кабинет", "6 мая 2025", "фото · Белый дом")),
+                       dict(name="c350_K7.jpg"), dict(name="c429_K7.jpg", cap=("Санкт-Петербург", "11 апреля 2025", "Уиткофф и Путин · kremlin.ru"))], t_kiss, t_bild, cut="flash")
+    fl_izbran = spread([dict(kind="vid", name="c298_K7.mp4", src=1.0, cap=("21 ноября 2016", "", "обращение избранного президента")), dict(name="c318_K7.jpg", cap=("Вашингтон", "10 ноября 2016", "фото · Белый дом"))],
+                       t_izbran, t_soobsh, cut="cut")
+    fl_kreml = spread([dict(name="c381_K7.jpg", cap=("Кремль", "2 декабря 2025", "Уиткофф и Кушнер у Путина · kremlin.ru")), dict(kind="vid", name="kremlin_2025.mp4", src=0.0),
+                       dict(name="c382_K7.jpg"), dict(name="c428_K7.jpg", cap=("Санкт-Петербург", "11 апреля 2025", "kremlin.ru")), dict(name="c397_K7.jpg", cap=("Кирилл Дмитриев", "", "фото · Викисклад"))],
+                      t_dvoe, t_zamk, cut="flash")
+    fl_bild = spread([dict(name="c303_K7.jpg", cap=("Берлин", "21 июня 2017", "фото · Белый дом")), dict(name="c309_K7.jpg"), dict(name="c305_K7.jpg")], t_bild, t_itog, cut="flash")
+    fl_itog = spread([dict(name="c306_K7.jpg"), dict(name="c350_K7.jpg")], t_itog, kn.DUR + 1, cut="flash")
+
     def s_q(t):
-        img = card(["ВОПРОС ВТОРОЙ", "ДОСТУП"], t, [t_q, t_q + 0.4], px=96, cols=[C.GREY, C.WHITE], sub="предсказатель смотрит со стороны. того, кто планирует, — слушают", sub_t=t_storony)
+        img = _card_over(flow(t, fl_q, dark=0.45), card(["ВОПРОС ВТОРОЙ", "ДОСТУП"], t, [t_q, t_q + 0.4], px=96, cols=[C.GREY, C.WHITE], sub="предсказатель смотрит со стороны. того, кто планирует, — слушают", sub_t=t_storony))
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         ks = C.seg(t, t_slush, t_slush + 0.5)
@@ -697,8 +769,10 @@ def build_k7():
             lon, lat = K.CITIES[nm]
             kr = C.seg(t, t_brz + 0.3 + i * 0.2, t_brz + 0.7 + i * 0.2)
             rings_.append(K3.ring_layer(t, kr, K.UA, lon, lat, t_brz + i * 0.2, color=C.WHITE, rmax=50))
-        img = ua_map(t, C.seg(t, t_brz, t_brz + 0.4), cities=[(names, C.seg(t, t_brz, t_brz + 0.8))], extra=rings_, drift=C.clamp((t - t_brz) / max(1.0, t_vyh - t_brz)))
-        img = C.fade(img, 1 - 0.45 * C.seg(t, t_kongress, t_kongress + 0.5))
+        if t < t_brz + 4.0:
+            img = ua_map(t, C.seg(t, t_brz, t_brz + 0.4), cities=[(names, C.seg(t, t_brz, t_brz + 0.8))], extra=rings_, drift=C.clamp((t - t_brz) / 4.0))
+        else:
+            img = flow(t, fl_brz, dark=0.5)
         items = [("ПОМНИТЕ ОРУЖИЕ ДЛЯ ГОРОДОВ?", SAFE_X, SAFE_Y + 110, t_brz + 0.3, 36, C.WHITE),
                  ("КОНГРЕСС — ЗА", SAFE_X, SAFE_Y + 190, t_kongress, 48, C.WHITE, "ls", "head"),
                  ("БЕЛЫЙ ДОМ ОБАМЫ — НЕ ДАЛ", SAFE_X, SAFE_Y + 250, t_belyy, 48, C.RED, "ls", "head"),
@@ -706,12 +780,13 @@ def build_k7():
                  ("ПРОТИВОТАНКОВЫЕ РАКЕТЫ — ДРУГАЯ АДМИНИСТРАЦИЯ", SAFE_X, H - SAFE_Y - 90, t_rakety, 30, C.WHITE),
                  ("ДЕКАБРЬ 2017 · БЖЕЗИНСКОГО ПОЛГОДА КАК НЕТ В ЖИВЫХ", SAFE_X, H - SAFE_Y - 40, t_dek17, 30, C.GREY)]
         tag = K.date_tag("ДЕКАБРЬ 2017", C.seg(t, t_dek17, t_dek17 + 0.5), y=SAFE_Y + 250, sub="† 26 мая 2017") if t >= t_dek17 else None
-        return C.over(img, lines_layer(items, t), tag).convert("RGB")
+        out = C.over(img, lines_layer(items, t), tag).convert("RGB")
+        return shake(out, t, 0.7 * C.seg(t, t_belyy, t_belyy + 0.05) * (1 - C.seg(t, t_belyy + 0.3, t_belyy + 0.6)), amp=10)
     S(t_vyh, s_brz)
 
     def s_fev(t):
         if t < t_26:
-            img = bg()
+            img = flow(t, fl_fev, dark=0.55)
             lay = C.layer()
             d = ImageDraw.Draw(lay)
             kv = C.seg(t, t_vyh, t_vyh + 0.5)
@@ -730,8 +805,8 @@ def build_k7():
                                      hl_ru=("сейчас",), vz=1.25, vcy=0.1, cap=("Брюссель", "26 марта 2014", "Белый дом · запись")))
 
     def s_mesyac(t):
-        # две позиции (A39): февраль — Бжезинский, март — Обама; слово «сейчас»; «бумаги нет» — пустой лист с «?»
-        img = bg()
+        # две позиции (A39): февраль — Бжезинский, март — Обама; слово «сейчас»; под ними — Обама в Европе 2014
+        img = flow(t, fl_mesyac, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         km = C.seg(t, t_mesyac, t_mesyac + 0.5)
@@ -759,7 +834,7 @@ def build_k7():
           ("ИЮЛЬ 2017", "Кушнер — Сенату: «обращался за советом»", t_zveno3), ("ОКТЯБРЬ 2025", "первый вариант 28 пунктов пишут Уиткофф и Кушнер", t_zveno4)]
 
     def chain_bg(t, gap_k=0.0):
-        img = bg()
+        img = flow(t, fl_chain, dark=0.55)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kk = C.seg(t, t_kiss, t_kiss + 0.5)
@@ -779,8 +854,7 @@ def build_k7():
         if t < t_izbran:
             return chain_bg(t)
         if t < t_soobsh:
-            return vid_scene(t, "trump_kiss.mp4", t_izbran, t_soobsh - t_izbran, src=0.0, zoom=0.06, film=0.15,
-                             cap=("Вашингтон", "10 октября 2017", "Белый дом · Трамп и Киссинджер"), t_cap=t_izbran + 0.2)
+            return flow(t, fl_izbran)
         return doc_scene(t, "pres16", t_soobsh - 0.2, hl=1, t_hl=t_soobsh + 1.2, cap=("Нью-Йорк", "17 ноября 2016", "сообщение переходной команды"), t_cap=t_soobsh, scale=0.95)
     S(t_zveno3, s_zveno2)
 
@@ -797,9 +871,7 @@ def build_k7():
     def s_zveno4(t):
         if t < t_dvoe:
             return chain_bg(t)
-        return vid_scene(t, "kremlin_2025.mp4", t_dvoe, t_zamk - t_dvoe, src=0.0, zoom=0.06, film=0.1,
-                         cap=("Москва", "2025", "Кремль · Уиткофф и Кушнер на переговорах"), t_cap=t_dvoe + 0.2,
-                         plate=("Кремль · 2025", "Уиткофф и Кушнер на переговорах"), t_plate=t_vitkoff)
+        return C.over(flow(t, fl_kreml), K1.plate("Кремль · 2025", "Уиткофф и Кушнер на переговорах", C.seg(t, t_vitkoff, t_vitkoff + 0.5))).convert("RGB")
     S(t_zamk, s_zveno4)
 
     def s_zamk(t):
@@ -824,8 +896,9 @@ def build_k7():
     S(t_bild, s_zamk)
 
     def s_bild(t):
-        img = doc_scene(t, "bild16", t_bild, hl=0 if t < t_zhurn else 1, t_hl=t_strateg if t < t_zhurn else t_zhurn,
-                        cap=("Берлин", "декабрь 2016", "BILD · по пересказам"), t_cap=t_bild + 0.3, scale=0.95, cy=H / 2 - 30)
+        img = flow(t, fl_bild, dark=0.45).convert("RGBA")
+        img = place_doc(img, "bild16", W / 2, H / 2 - 30, 0.9, C.seg(t, t_bild, t_bild + 0.6), 0 if t < t_zhurn else 1, C.seg(t, t_strateg if t < t_zhurn else t_zhurn, (t_strateg if t < t_zhurn else t_zhurn) + 0.7))
+        img = C.over(img, C.caption("Берлин", "декабрь 2016", "BILD · по пересказам", C.seg(t, t_bild + 0.3, t_bild + 0.8)))
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         ko = C.seg(t, t_orig_net, t_orig_net + 0.5)
@@ -837,7 +910,7 @@ def build_k7():
     S(t_itog, s_bild)
 
     def s_itog(t):
-        img = bg()
+        img = flow(t, fl_itog, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         ki = C.seg(t, t_itog, t_itog + 0.5)
@@ -859,11 +932,13 @@ def build_k7():
              [("thud.mp3", c[2], 0.32) for c in CH] + \
              [("click.mp3", t_zyat, 0.25), ("click.mp3", t_izbran, 0.25), ("click.mp3", t_soobsh, 0.25), ("click.mp3", t_pishet, 0.25), ("click.mp3", t_dvoe, 0.25),
               ("whoosh.mp3", t_zamk, 0.3), ("scribble.mp3", t_ukr + 0.3, 0.3), ("scribble.mp3", t_krym + 0.3, 0.3), ("scribble.mp3", t_ni + 0.3, 0.3), ("thud.mp3", t_8, 0.35),
-              ("click.mp3", t_bild, 0.25), ("scribble.mp3", t_zhurn, 0.3), ("thud.mp3", t_prim, 0.35), ("thud.mp3", t_byl, 0.35), ("thud.mp3", t_sleda, 0.3)]
+              ("click.mp3", t_bild, 0.25), ("scribble.mp3", t_zhurn, 0.3), ("thud.mp3", t_prim, 0.35), ("thud.mp3", t_byl, 0.35), ("thud.mp3", t_sleda, 0.3)] + \
+             [("click.mp3", sh["t0"], 0.18) for fl in (fl_q, fl_brz, fl_fev, fl_mesyac, fl_chain, fl_izbran, fl_kreml, fl_bild, fl_itog) for sh in fl[1:]]
 
 
 # ═══════════════════════════════ К8 — документы ═══════════════════════════════
 def build_k8():
+    from kn_flow import flow, spread, strobe, shake
     r0, r1, r2, r3, r4, r5, r6 = [rep(i) for i in range(7)]
     t_q = r0["start"]
     t_kladem = mk(0, "Кладём бумаги на стол")
@@ -931,9 +1006,34 @@ def build_k8():
     PAP = [("Проект договора", "Стамбул · апрель 2022", t_kladem + 0.2, "ПРОЕКТ"), ("Предложение США", "Париж · апрель 2025", t_kladem + 0.7, "ПРОЕКТ"),
            ("План из 28 пунктов", "ноябрь 2025", t_kladem + 1.2, "ПРОЕКТ"), ("План из 20 пунктов", "декабрь 2025", t_kladem + 1.7, "ПРОЕКТ")]
 
+    # ── потоки хроники (находки hunt.py: Госдеп/Белый дом PD, kremlin.ru и president.gov.ua CC BY 4.0, Викисклад)
+    cap_par = ("Париж", "17 апреля 2025", "фото · Госдеп США")
+    cap_kr = ("Кремль", "2 декабря 2025", "Уиткофф и Кушнер у Путина · kremlin.ru")
+    fl_q = spread([dict(name="s057_K8.jpg", cap=cap_par), dict(name="c525_K8.jpg", cap=("Стамбул", "Долмабахче", "фото · Викисклад")), dict(name="c650_K8.jpg", cap=("Москва", "19 декабря 2025", "kremlin.ru"))],
+                  t_q, t_kladem - 0.3, cut="flash")
+    fl_ist = spread([dict(name="c519_K8.jpg", cap=("Стамбул", "дворец Долмабахче", "фото · Викисклад")), dict(name="c528_K8.jpg"), dict(name="c508_K8.jpg"), dict(name="c511_K8.jpg")], t_b1, t_st8, cut="flash")
+    fl_ist2 = spread([dict(name="c500_K8.jpg", cap=("Босфор", "", "фото · Викисклад")), dict(name="c525_K8.jpg"), dict(name="c519_K8.jpg")], t_st8, t_defacto, cut="cut")
+    fl_defacto = spread([dict(kind="vid", name="csis_broll_a.mp4", src=2.0, cap=("Вашингтон", "14 ноября 2014", "CSIS")), dict(name="brzezinski_1998_washington.jpg")], t_defacto, t_soyuz, cut="cut")
+    fl_par = spread([dict(name="s069_K8.jpg", cap=cap_par), dict(name="s071_K8.jpg"), dict(name="s073_K8.jpg"), dict(name="s074_K8.jpg")], t_b2, t_deyure, cut="flash")
+    fl_par2 = spread([dict(name="s076_K8.jpg", cap=cap_par), dict(name="s072_K8.jpg"), dict(name="s070_K8.jpg"), dict(name="s057_K8.jpg")], t_deyure, t_b3, cut="cut")
+    fl_28 = spread([dict(name="s064_K8.jpg", cap=cap_kr), dict(name="c608_K8.jpg", cap=("Москва", "декабрь 2025", "kremlin.ru")), dict(name="s065_K8.jpg"), dict(name="c604_K8.jpg", cap=("Мюнхен", "16 февраля 2025", "Рубио · фото Викисклад"))],
+                   t_b3, t_donb, cut="flash")
+    fl_donb = spread([dict(name="c690_K8.jpg", cap=("Славянск", "гора Карачун · 1 июля 2014", "фото · Викисклад")), dict(name="c685_K8.jpg", cap=("Донбасс", "террикон", "фото · Викисклад")),
+                      dict(name="c711_K8.jpg", cap=("Донецк", "2018", "фото · Викисклад"))], t_donb, t_donb + 4.2, cut="cut")
+    fl_doors = spread([dict(name="c574_K8.jpg", cap=("Варшава", "19 декабря 2025", "president.gov.ua")), dict(name="c618_K8.jpg", cap=("Москва", "1 декабря 2025", "kremlin.ru"))], t_dveri, t_reut, cut="flash")
+    fl_reut = spread([dict(name="s064_K8.jpg", cap=cap_kr), dict(name="s065_K8.jpg")], t_reut, t_miami, cut="cut")
+    fl_miami = spread([dict(kind="vid", name="kremlin_2025_b.mp4", src=0.0, cap=("Кремль", "2025", "Дмитриев, Уиткофф, Кушнер · kremlin.ru")), dict(name="s077_K8.jpg", cap=("Санкт-Петербург", "11 апреля 2025", "Уиткофф и Путин · kremlin.ru")),
+                       dict(name="s078_K8.jpg")], t_miami, t_wsj, cut="flash")
+    fl_wsj = spread([dict(name="c568_K8.jpg", cap=("Вашингтон", "4 февраля 2025", "Рубио · фото Госдеп")), dict(name="c606_K8.jpg"), dict(name="c602_K8.jpg", cap=("Овальный кабинет", "28 февраля 2025", "фото · Белый дом")),
+                     dict(kind="vid", name="c564_K8.mp4", src=5.0, cap=("Овальный кабинет", "28 февраля 2025", "видео · Белый дом"))], t_wsj, t_b4, cut="flash")
+    fl_p20 = spread([dict(name="c548_K8.jpg", cap=("Гаага", "16 декабря 2025", "president.gov.ua")), dict(name="c557_K8.jpg"), dict(name="c577_K8.jpg", cap=("Варшава", "19 декабря 2025", "president.gov.ua")), dict(name="c543_K8.jpg")],
+                    t_b4, t_krymnet, cut="cut")
+    fl_krym = spread([dict(name="c537_K8.jpg", cap=("Киев", "3 декабря 2025", "president.gov.ua")), dict(name="c619_K8.jpg", cap=("Москва", "2 декабря 2025", "kremlin.ru")), dict(name="c560_K8.jpg"), dict(name="c652_K8.jpg")],
+                     t_krymnet, kn.DUR + 1, cut="flash")
+
     def s_q(t):
         if t < t_kladem - 0.3:
-            return card(["ВОПРОС ТРЕТИЙ. ГЛАВНЫЙ.", "ЧЕЙ ПОЧЕРК"], t, [t_q, t_q + 0.4], px=96, cols=[C.GREY, C.WHITE])
+            return _card_over(flow(t, fl_q, dark=0.45), card(["ВОПРОС ТРЕТИЙ. ГЛАВНЫЙ.", "ЧЕЙ ПОЧЕРК"], t, [t_q, t_q + 0.4], px=96, cols=[C.GREY, C.WHITE]))
         img = table_scene(t, [(a, b, c, d if t >= t_proekty else None) for (a, b, c, d) in PAP], t_kladem - 0.3)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
@@ -945,26 +1045,22 @@ def build_k8():
 
     def s_b1(t):
         if t < t_st8:
-            okno = K3.EU
-            img = K3.base("eu", okno, "Turkey")
             k = C.seg(t, t_b1, t_b1 + 0.5)
-            ring = K3.ring_layer(t, k, okno, 28.98, 41.01, t_b1, color=C.RED, rmax=80)
-            lay = C.layer()
-            d = ImageDraw.Draw(lay)
-            ix, iy = okno.xy(28.98, 41.01)
-            label(d, ix, iy - 40, "СТАМБУЛ", 40, C.WHITE, C.smoother(k), "ms", "head", 0.12)
+            img = flow(t, fl_ist, dark=0.1)
             tag = K.date_tag("АПРЕЛЬ 2022", k, sub="проект договора России и Украины")
-            pl = K1.plate("Бумага первая", "не подписан · опубликован The New York Times в 2024-м", C.seg(t, t_b1 + 0.6, t_b1 + 1.1))
-            return C.fade(C.over(img, ring, C.done(lay), tag, pl).convert("RGB"), k)
+            pl = K1.plate("Бумага первая", "Стамбул · не подписан · опубликован The New York Times в 2024-м", C.seg(t, t_b1 + 0.6, t_b1 + 1.1))
+            return C.over(img, tag, pl).convert("RGB")
         if t < t_defacto:
-            img = doc_scene(t, "ist22", t_st8 - 0.2, hl=0, t_hl=t_st8 + 0.3, cap=("Стамбул", "апрель 2022", "проект · The New York Times, 2024"), t_cap=t_st8, scale=0.95, cy=H / 2 - 40)
+            img = flow(t, fl_ist2, dark=0.5).convert("RGBA")
+            img = place_doc(img, "ist22", W / 2, H / 2 - 40, 0.9, C.seg(t, t_st8 - 0.2, t_st8 + 0.4), 0, C.seg(t, t_st8 + 0.3, t_st8 + 1.0))
+            img = C.over(img, C.caption("Стамбул", "апрель 2022", "проект · The New York Times, 2024", C.seg(t, t_st8, t_st8 + 0.5)))
             items = [("КРЫМ — ЗА СКОБКИ", SAFE_X, H - SAFE_Y - 100, t_skobki, 36, C.WHITE),
                      ("НЕ ПРИЗНАЮТ", W / 2 - 420, H - SAFE_Y - 40, t_nepr, 34, C.GREY, "ms", "head"),
                      ("НЕ ВОЗВРАЩАЮТ", W / 2, H - SAFE_Y - 40, t_nevoz, 34, C.GREY, "ms", "head"),
                      ("НЕ ОФОРМЛЯЮТ", W / 2 + 420, H - SAFE_Y - 40, t_neof, 34, C.WHITE, "ms", "head")]
             return C.over(img, lines_layer(items, t)).convert("RGB")
         if t < t_soyuz:
-            img = bg()
+            img = flow(t, fl_defacto, dark=0.6)
             lay = C.layer()
             d = ImageDraw.Draw(lay)
             kd = C.seg(t, t_defacto, t_defacto + 0.5)
@@ -986,10 +1082,11 @@ def build_k8():
 
     def s_b2(t):
         if t < t_deyure:
-            img = doc_scene(t, "par25", t_b2, cap=("Париж", "апрель 2025", "предложение США · по публикациям"), t_cap=t_b2 + 0.3, scale=0.95, cy=H / 2 - 40,
-                            extra=[K1.plate("Бумага вторая", "предложение посланника Уиткоффа", C.seg(t, t_vitk, t_vitk + 0.5))])
-            return img
-        img = bg()
+            img = flow(t, fl_par, dark=0.45).convert("RGBA")
+            img = place_doc(img, "par25", W / 2, H / 2 - 40, 0.9, C.seg(t, t_b2 + 1.5, t_b2 + 2.1))
+            return C.over(img, C.caption("Париж", "17 апреля 2025", "предложение США · по публикациям", C.seg(t, t_b2 + 0.3, t_b2 + 0.8)),
+                          K1.plate("Бумага вторая", "предложение посланника Уиткоффа", C.seg(t, t_vitk, t_vitk + 0.5))).convert("RGB")
+        img = flow(t, fl_par2, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kj = C.seg(t, t_deyure, t_deyure + 0.5)
@@ -1010,8 +1107,8 @@ def build_k8():
     S(t_b3, s_b2)
 
     def s_b3(t):
-        # 28 пунктов — лист К2 («right») с подсветкой п.21; п.7 — карточка
-        img = bg().convert("RGBA")
+        # 28 пунктов — лист К2 («right») с подсветкой п.21; п.7 — карточка; под листом — Кремль декабря 2025
+        img = flow(t, fl_28, dark=0.5).convert("RGBA")
         k_in = C.seg(t, t_b3, t_b3 + 0.6)
         hl = C.seg(t, t_p21, t_p21 + 0.8)
         pos = K2.place_sheet(img, "right", W * 0.68, H / 2 + 70, 1.12, a=C.smoother(k_in), hl=hl)
@@ -1034,17 +1131,21 @@ def build_k8():
     S(t_donb, s_b3)
 
     def s_donb(t):
+        if t < t_donb + 4.2:
+            items = [("А ТЕПЕРЬ ДОНБАСС", SAFE_X, SAFE_Y + 110, t_donb + 0.2, 40, C.WHITE, "ls", "head"),
+                     ("ОБА ОСТАВЛЯЛИ ЕГО В УКРАИНЕ", SAFE_X, SAFE_Y + 160, t_donb + 0.8, 28, C.GREY)]
+            return C.over(flow(t, fl_donb, dark=0.2), lines_layer(items, t)).convert("RGB")
         if t < t_dveri:
-            zones = [(K.OBLAST_DL, C.seg(t, t_plan, t_plan + 1.0), C.RED, 90, True), (K.DONBAS_OLD, C.seg(t, t_donb, t_donb + 0.8), C.GREY, 50, True)]
+            zones = [(K.OBLAST_DL, C.seg(t, t_plan, t_plan + 1.0), C.RED, 90, True), (K.DONBAS_OLD, C.seg(t, t_donb + 4.2, t_donb + 5.0), C.GREY, 50, True)]
             lines = [(K.LINE_NOW, C.seg(t, t_yug, t_yug + 1.2), C.RED, 5)]
-            img = ua_map(t, C.seg(t, t_donb, t_donb + 0.4), zones=zones, lines=lines, cities=[(["Донецк", "Луганск", "Запорожье", "Херсон", "Киев"], C.seg(t, t_donb + 0.2, t_donb + 0.8))],
+            img = ua_map(t, C.seg(t, t_donb + 4.2, t_donb + 4.6), zones=zones, lines=lines, cities=[(["Донецк", "Луганск", "Запорожье", "Херсон", "Киев"], C.seg(t, t_donb + 4.4, t_donb + 5.0))],
                          labels=[("ЗАПОРОЖЬЕ · ХЕРСОН — ПО ЛИНИИ ФРОНТА", 33.5, 46.3, C.seg(t, t_yug + 0.4, t_yug + 0.9), 26)], drift=C.clamp((t - t_donb) / max(1.0, t_dveri - t_donb)))
             items = [("А ТЕПЕРЬ ДОНБАСС", SAFE_X, SAFE_Y + 110, t_donb + 0.2, 40, C.WHITE, "ls", "head"),
                      ("ОБА ОСТАВЛЯЛИ ЕГО В УКРАИНЕ", SAFE_X, SAFE_Y + 160, t_donb + 0.8, 28, C.GREY),
                      ("КИССИНДЖЕР: ЗАБЕРЁТЕ — ПОЛУЧИТЕ ВРАГА НАВСЕГДА", SAFE_X, SAFE_Y + 210, t_vrag, 30, C.WHITE),
                      ("ПЛАН ДЕЛАЕТ ИМЕННО ЭТО — ВПЛОТЬ ДО ЧАСТИ, КОТОРУЮ УКРАИНА УДЕРЖИВАЕТ", SAFE_X, H - SAFE_Y - 40, t_plan, 28, C.RED)]
             return C.over(img, lines_layer(items, t)).convert("RGB")
-        img = bg()
+        img = flow(t, fl_doors, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kd = C.seg(t, t_dveri, t_dveri + 0.5)
@@ -1066,13 +1167,13 @@ def build_k8():
 
     def s_reut(t):
         if t < t_miami:
-            return doc_scene(t, "reut25", t_reut, hl=0, t_hl=t_oktyabr, cap=("Reuters", "26 ноября 2025", "три источника"), t_cap=t_reut + 0.3, scale=0.95, cy=H / 2 - 30,
-                             extra=[K.date_tag("НОЯБРЬ 2025", C.seg(t, t_reut, t_reut + 0.5), sub="находка, которая бьёт по идее «плана Киссинджера»")])
+            img = flow(t, fl_reut, dark=0.5).convert("RGBA")
+            img = place_doc(img, "reut25", W / 2, H / 2 - 30, 0.9, C.seg(t, t_reut, t_reut + 0.6), 0, C.seg(t, t_oktyabr, t_oktyabr + 0.7))
+            return C.over(img, C.caption("Reuters", "26 ноября 2025", "три источника", C.seg(t, t_reut + 0.3, t_reut + 0.8)),
+                          K.date_tag("НОЯБРЬ 2025", C.seg(t, t_reut, t_reut + 0.5), sub="находка, которая бьёт по идее «плана Киссинджера»")).convert("RGB")
         if t < t_wsj:
-            return vid_scene(t, "kremlin_2025_b.mp4", t_miami, t_wsj - t_miami, src=0.0, zoom=0.06, film=0.1,
-                             cap=("Москва", "2025", "Кремль · Дмитриев, Уиткофф, Кушнер — переговоры"), t_cap=t_miami + 0.2,
-                             plate=("Кремль · 2025", "переговоры с Уиткоффом и Кушнером · Дмитриев — три дня в Майами"), t_plate=t_miami + 0.5)
-        img = bg()
+            return C.over(flow(t, fl_miami), K1.plate("Кремль · 2025", "переговоры с Уиткоффом и Кушнером · Дмитриев — три дня в Майами", C.seg(t, t_miami + 0.5, t_miami + 1.0))).convert("RGB")
+        img = flow(t, fl_wsj, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         for side, (ttl, txt, t0, cx) in enumerate([("REUTERS", "В ОСНОВЕ — БУМАГА ИЗ МОСКВЫ, ОКТЯБРЬ", t_wsj, W * 0.27), ("THE WALL STREET JOURNAL", "БОЛЬШУЮ ЧАСТЬ ПУНКТОВ АМЕРИКАНЦЫ НАПИСАЛИ САМИ", t_wsj + 0.4, W * 0.73)]):
@@ -1099,9 +1200,11 @@ def build_k8():
 
     def s_b4(t):
         if t < t_krymnet:
-            return doc_scene(t, "p20", t_b4, hl=0, t_hl=t_p14, cap=("Киев", "декабрь 2025", "план из 20 пунктов · представил Зеленский"), t_cap=t_b4 + 0.3, scale=0.95, cy=H / 2 - 30,
-                             extra=[K1.plate("Бумага четвёртая", "20 пунктов · декабрь 2025", C.seg(t, t_b4 + 0.5, t_b4 + 1.0))])
-        img = bg()
+            img = flow(t, fl_p20, dark=0.5).convert("RGBA")
+            img = place_doc(img, "p20", W / 2, H / 2 - 30, 0.9, C.seg(t, t_b4 + 1.2, t_b4 + 1.8), 0, C.seg(t, t_p14, t_p14 + 0.7))
+            return C.over(img, C.caption("Киев", "декабрь 2025", "план из 20 пунктов · представил Зеленский", C.seg(t, t_b4 + 0.3, t_b4 + 0.8)),
+                          K1.plate("Бумага четвёртая", "20 пунктов · декабрь 2025", C.seg(t, t_b4 + 0.5, t_b4 + 1.0))).convert("RGB")
+        img = flow(t, fl_krym, dark=0.6)
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         kk = C.seg(t, t_krymnet, t_krymnet + 0.5)
@@ -1127,7 +1230,8 @@ def build_k8():
               ("click.mp3", t_b3, 0.25), ("thud.mp3", t_p7, 0.3), ("thud.mp3", t_p21, 0.3), ("scribble.mp3", t_p21 + 0.2, 0.3), ("thud.mp3", t_slovo, 0.35),
               ("swoosh.mp3", t_donb, 0.3), ("thud.mp3", t_plan, 0.35), ("swoosh.mp3", t_yug, 0.3), ("tick.mp3", t_dveri, 0.3), ("thud.mp3", t_pervaya, 0.35),
               ("click.mp3", t_reut, 0.25), ("scribble.mp3", t_oktyabr, 0.3), ("click.mp3", t_miami, 0.25), ("whoosh.mp3", t_wsj, 0.3), ("scribble.mp3", t_nikogo + 0.4, 0.3), ("scribble.mp3", t_nikogo + 0.6, 0.3),
-              ("click.mp3", t_b4, 0.25), ("scribble.mp3", t_p14, 0.3), ("tick.mp3", t_krymnet, 0.3), ("thud.mp3", t_krymnet + 0.5, 0.35), ("thud.mp3", t_sprosili, 0.3), ("thud.mp3", t_sprosili + 0.6, 0.3)]
+              ("click.mp3", t_b4, 0.25), ("scribble.mp3", t_p14, 0.3), ("tick.mp3", t_krymnet, 0.3), ("thud.mp3", t_krymnet + 0.5, 0.35), ("thud.mp3", t_sprosili, 0.3), ("thud.mp3", t_sprosili + 0.6, 0.3)] + \
+             [("click.mp3", sh["t0"], 0.18) for fl in (fl_q, fl_ist, fl_ist2, fl_defacto, fl_par, fl_par2, fl_28, fl_donb, fl_doors, fl_reut, fl_miami, fl_wsj, fl_p20, fl_krym) for sh in fl[1:]]
 
 
 # ═══════════════════════════════ К9 — итог и финал ═══════════════════════════════
