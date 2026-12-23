@@ -101,6 +101,16 @@ def comp(lay, im, x, y):
     if (w, h) != im.size: im = im.crop((0, 0, w, h))
     lay.alpha_composite(im, (x, y))
 
+_shade = None
+def bottom_shade(img, h=300, k=0.78):
+    """тёмный градиент снизу — чтобы подпись читалась на светлом фото"""
+    global _shade
+    if _shade is None:
+        g = np.linspace(0, 1, h, dtype=np.float32) ** 1.6
+        _shade = np.ones((H, W, 1), np.float32); _shade[H - h:, :, 0] = 1 - k * g
+    a = np.asarray(img.convert("RGB"), np.float32) * _shade
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+
 _foto_cache = {}
 def foto(name, maxw=2100):
     """фото из архива, один раз уменьшенное до разумной ширины (кэш на процесс)"""
@@ -290,15 +300,15 @@ def s_proverka(t):
     if T["simf"] <= t < T["simf"] + 4.8:
         ph = foto("crimea_parliament_01.jpg")
         kph = C.seg(t, T["simf"], T["simf"] + 0.5)
-        base = C.kb(ph, t - T["simf"], 0.05, 0.5, 0.45)
-        img = C.fade(base, 0.35 + 0.65 * kph)
+        base = C.kb(ph, t - T["simf"], 0.05, 0.72, 0.3)
+        img = bottom_shade(C.fade(base, 0.35 + 0.65 * kph))
         layers.append(C.caption("Симферополь · здание парламента Крыма", "фото 2021 года, Andrey Butko, CC BY-SA 4.0", None, k=C.seg(t, T["simf"] + 0.3, T["simf"] + 0.9)))
         layers.append(C.text_layer(["ЯНВАРЬ 1995"], "head", 72, C.WHITE, W - SAFE_X, SAFE_Y + 90, "rs", track=0.06, a=kph))
         return C.over(img, *layers).convert("RGB")
     # лист бумаги на графите
     pw, ph_ = 760, 980
     px0, py0 = SAFE_X + 40, (H - ph_) // 2 + 20
-    lay = C.layer(); d = ImageDraw.Draw(lay)
+    lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA")
     kk = C.smoother(k)
     sh, pad = C.shadow_box((pw * SS, ph_ * SS), blur=26 * SS, a=int(160 * kk))
     comp(lay, sh, px0 * SS - pad, py0 * SS - pad + 8 * SS)
@@ -325,7 +335,7 @@ def s_proverka(t):
         # шкала назад: МАЙ 1995 ← ЯНВАРЬ 1995, «4 МЕСЯЦА ДО»
         kt = C.seg(t, T["chetyre"], T["chetyre"] + 1.3)
         if kt > 0:
-            lay = C.layer(); d = ImageDraw.Draw(lay)
+            lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA")
             y = 430 * SS; x1 = (W - SAFE_X - 40) * SS; x0 = RX * SS
             d.line([(x1, y), (x1 - (x1 - x0) * C.out_cubic(kt), y)], fill=C.RED + (255,), width=3 * SS)
             d.rectangle([x1 - 2 * SS, y - 14 * SS, x1 + 2 * SS, y + 14 * SS], fill=C.WHITE + (255,))
@@ -337,7 +347,7 @@ def s_proverka(t):
             C.tracked(d, (x0 + x1) / 2, y - 30 * SS, "%d МЕСЯЦА ДО" % mes, C.font("head", 54 * SS), C.RED + (255,), 0.06, "ms")
             layers.append(C.done(lay))
         # не в Москве, не в Грозном — зачёркнуто
-        lay = C.layer(); d = ImageDraw.Draw(lay); f = C.font("head_r", 56 * SS)
+        lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA"); f = C.font("head_r", 56 * SS)
         for i, (txt, t0) in enumerate((("МОСКВА", T["moskva"]), ("ГРОЗНЫЙ", T["grozny"]))):
             k1 = C.seg(t, t0, t0 + 0.35)
             if k1 <= 0: continue
@@ -354,7 +364,7 @@ def s_proverka(t):
 
 def newspaper(t, k, head_lines, date_line, body_seed, quote=None, kq=0.0, sign=None, ks=0.0, head_k=1.0, w=1500, h=760):
     """стилизованная газетная полоса: шапку не копируем — только место и дата, заголовок, серые строки, одна выделенная цитата"""
-    lay = C.layer(); d = ImageDraw.Draw(lay)
+    lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA")
     kk = C.smoother(k)
     x0, y0 = (W - w) // 2, (H - h) // 2 - 30
     sh, pad = C.shadow_box((w * SS, h * SS), blur=26 * SS, a=int(170 * kk))
@@ -417,7 +427,7 @@ def s_flag(t):
     k = C.seg(t, T["lebed"], T["lebed"] + 0.5)
     ph = foto("lebed_01.png")
     pw = 420; phh = int(pw * ph.size[1] / ph.size[0])
-    lay = C.layer(); d = ImageDraw.Draw(lay)
+    lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA")
     x0, y0 = SAFE_X + 60, (H - phh) // 2 - 40
     sh, pad = C.shadow_box((pw * SS, phh * SS), blur=24 * SS, a=int(160 * C.smoother(k)))
     comp(lay, sh, x0 * SS - pad, y0 * SS - pad + 8 * SS)
@@ -432,7 +442,7 @@ def s_flag(t):
     kt = C.seg(t, T["lebed"] + 0.6, T["lebed"] + 2.0)
     RX = x0 + pw + 140
     if kt > 0:
-        lay = C.layer(); d = ImageDraw.Draw(lay)
+        lay = C.layer(); d = ImageDraw.Draw(lay, "RGBA")
         y = (H / 2 + 40) * SS; xa = RX * SS; xb = (W - SAFE_X - 40) * SS
         d.line([(xa, y), (xa + (xb - xa) * C.out_cubic(kt), y)], fill=C.RED + (255,), width=3 * SS)
         for xx, l1, l2, anc, show in ((xa, "31 АВГУСТА 1996", "Хасавюрт: война остановлена", "ls", True), (xb, "5 ОКТЯБРЯ 1996", "письмо о Севастополе", "rs", kt > 0.95)):
@@ -466,7 +476,7 @@ def s_lestnica(t):
             x += tw + 90 * SS
     # лестница
     if kl > 0:
-        n = 4; sw = 330; sh_ = 150; bx = 260; base_y = 900
+        n = 4; sw = 300; sh_ = 150; bx = 180; base_y = 900
         fs = C.font("head_r", 44 * SS)
         for i in range(n):
             k = C.seg(t, T["stupeni"] + i * 0.25, T["stupeni"] + i * 0.25 + 0.5)
@@ -507,7 +517,7 @@ def s_lestnica(t):
     kz = C.seg(t, T["zapis"], T["zapis"] + 0.6)
     if kz > 0:
         pic = tape(still(2, last=True), t, 0.6)
-        sc = 0.38; pos = (W - SAFE_X - FW * sc / 2 - 20, SAFE_Y + 60 + FH * sc / 2)
+        sc = 0.34; pos = (W - SAFE_X - FW * sc / 2, SAFE_Y + 40 + FH * sc / 2)
         layers.append(frame_window(pic, kz, sc, pos, 0.2))
         kv = C.seg(t, T["vyrez"], T["vyrez"] + 0.5)
         if kv > 0:
