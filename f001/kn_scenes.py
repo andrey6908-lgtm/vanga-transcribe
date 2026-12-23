@@ -38,8 +38,9 @@ def recall_strip(d, text, t, t0):
         label(d, W / 2, H - SAFE_Y - 30, text.upper(), 28, C.GREY, C.smoother(k), "ms", "head_l", 0.3)
 
 
-# ═══════════════════════════════ К4 — 1992 ═══════════════════════════════
+# ═══════════════════════════════ К4 — 1992 (v2: поток хроники, его слово 23.12) ═══════════════════════════════
 def build_k4():
+    from kn_flow import flow, spread, strobe, shake
     r0, r1, r2, o3, r4, o5, r6 = [rep(i) for i in range(7)]
     t_q = r0["start"]
     t_torg = mk(0, "Крым можно сделать предметом торга")
@@ -69,53 +70,65 @@ def build_k4():
         ["Зима 1992 года. Советского Союза нет два месяца. Бывший госсекретарь объезжает новые государства и пишет о том, что услышал в Москве.",
          "«Ни один русский, с которым я встречался, не допускал, что Украина может быть по-настоящему независимой»."], quote_idx=1)
 
+    # ── потоки хроники (имена — находки hunt.py: c### категории, s### запросы; все CC/PD, Викисклад)
+    cap_csis = ("Вашингтон", "14 ноября 2014", "CSIS")
+    fl_q = spread([dict(kind="vid", name="csis_hall.mp4", src=2.0, cap=cap_csis), dict(kind="vid", name="csis_wide_podium.mp4", src=1.0),
+                   dict(name="brzezinski_situationroom_2010.jpg", cap=("Белый дом", "2010", "фото · Белый дом")),
+                   dict(kind="vid", name="csis_broll_a.mp4", src=0.5)], t_q, t_otm, cut="flash")
+    fl_rewind = spread([dict(name="c001_K4.jpg", cap=("Москва", "август 1991", "фото · Викисклад")), dict(name="c012_K4.jpg", cap=("1991", "", "фото · Викисклад")),
+                        dict(name="c010_K4.jpg", cap=("Алма-Ата", "21 декабря 1991", "подписание соглашения СНГ")), dict(name="s022_K4.jpg", cap=("рубль", "1991", "")),
+                        dict(name="c013_K4.jpg", cap=("Москва", "13 февраля 1992", "фото · Викисклад")), dict(name="c005_K4.jpg", cap=("Вашингтон", "16 июня 1992", "фото · Белый дом"))],
+                       t_otm, t_vesna, cut="flash")
+    fl_vesna = spread([dict(name="c014_K4.jpg", cap=("Москва", "февраль 1992", "фото · Викисклад")), dict(name="c009_K4.jpg"), dict(name="c007_K4.jpg", cap=("Кремль", "1992", "фото · Викисклад"))],
+                      t_vesna, t_wp - 0.3, cut="cut")
+    fl_flot = spread([dict(name="s011_K4.jpg", cap=("Севастополь", "Черноморский флот", "фото · ВМС США")), dict(name="s013_K4.jpg"), dict(name="s019_K4.jpg"),
+                      dict(name="s015_K4.jpg", cap=("Севастопольская бухта", "", "фото · Викисклад")), dict(name="sevastopol_blacksea_fleet_commons.jpg")], t_flot, o3["start"], cut="flash")
+    fl_kiss = spread([dict(name="s002_K4.jpg", cap=("Вашингтон", "31 января 1992", "Киссинджер о СНГ · фото Викисклад")), dict(name="c025_K4.jpg"), dict(name="s003_K4.jpg"), dict(name="c026_K4.jpg")],
+                     r4["start"], t_news - 0.3, cut="cut")
+    fl_otvet = spread([dict(name="c004_K4.jpg", cap=("Белый дом", "июнь 1992", "фото · Белый дом")), dict(name="c006_K4.jpg"), dict(name="c008_K4.jpg", cap=("лидеры СНГ", "1991", "фото · Викисклад")),
+                       dict(name="c011_K4.jpg")], t_otvet, t_ochko, cut="flash")
+
     def s_q(t):
+        base = flow(t, fl_q, dark=0.45)
         img = card(["ВОПРОС ПЕРВЫЙ", "КТО СКАЗАЛ РАНЬШЕ?"], t, [t_q, t_q + 0.4], px=96, cols=[C.GREY, C.WHITE], sub="может быть, это Бжезинский придумал торг Крымом?", sub_t=t_torg)
+        # карточка K3.card рисуется на bg(); кладём её поверх хроники через яркостную маску
+        img = _card_over(base, img)
         panel = K1.map_panel(t, C.seg(t, t_torg, t_torg + 0.6), W - SAFE_X - K1.PW, H - SAFE_Y - K1.PH - 10, label="КРЫМ", t0=t_torg)
         return C.over(img, panel).convert("RGB")
     S(t_otm, s_q)
 
     def s_rewind(t):
-        # перемотка по годам (D2): фото Бжезинского разных лет сменяются, год бежит 2014 → 1992
-        photos = ["brzezinski_situationroom_2010.jpg", "brzezinski_komorowski_2010.jpg", "brzezinski_1998_washington.jpg", "brzezinski_harold_brown_nara175981.jpg",
-                  "brzezinski_carter_vance_1977_nara175908.jpg", "brzezinski_ovaloffice_1977.jpg"]
-        dur = t_vesna - t_otm
         if t < t_vesna:
-            idx = min(len(photos) - 1, int((t - t_otm) / dur * len(photos)))
-            img = foto_scene(t, photos[idx], t_otm + idx * dur / len(photos), dur / len(photos), zoom=0.1, film=0.45, dark=0.25)
-            yl = years_layer(t, t_otm, dur, 2014, 1992)
-            return C.over(img, yl).convert("RGB")
-        # весна 1992: газетная полоса
+            img = flow(t, fl_rewind, dark=0.15)
+            yl = years_layer(t, t_otm, t_vesna - t_otm, 2014, 1992)
+            return shake(C.over(img, yl).convert("RGB"), t, 0.5 * (1 - C.seg(t, t_otm, t_otm + 0.6)), amp=8)
         tag = K.date_tag("ВЕСНА 1992", C.seg(t, t_vesna, t_vesna + 0.5), sub="СССР нет два месяца")
-        hl = None
-        t_hl = None
+        if t < t_wp - 0.3:
+            return C.over(flow(t, fl_vesna, dark=0.1), tag).convert("RGB")
+        hl, t_hl = None, None
         if t >= t_zapiska:
             hl, t_hl = 1, t_zapiska
         elif t >= t_lakmus:
             hl, t_hl = 0, t_lakmus
         img = doc_scene(t, "wp92", t_wp - 0.3, hl=hl, t_hl=t_hl, cap=("Вашингтон", "1 марта 1992", "The Washington Post"), t_cap=t_wp, scale=0.95, cy=H / 2 + 40)
-        if t < t_wp - 0.3:
-            img = bg()
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         k_s = C.seg(t, t_serdce, t_serdce + 0.5) * (1 - C.seg(t, t_zapiska, t_zapiska + 0.4))
         if k_s > 0:
             label(d, SAFE_X, SAFE_Y + 120, "«БЬЁТ В САМОЕ СЕРДЦЕ»", 40, C.WHITE, C.smoother(k_s), "ls", "head", 0.1)
-        return C.over(img, tag, C.done(lay)).convert("RGB")
+        return shake(C.over(img, tag, C.done(lay)).convert("RGB"), t, 0.6 * C.seg(t, t_serdce, t_serdce + 0.05) * (1 - C.seg(t, t_serdce + 0.25, t_serdce + 0.5)), amp=10)
     S(t_lukin, s_rewind)
 
     def s_lukin(t):
-        img = foto_scene(t, "lukin_rokhlin_1996.jpg", t_lukin, t_flot - t_lukin, zoom=0.08, cx=0.4, cy=0.35, film=0.3,
-                         cap=("Москва", "1996", "фото · Wikimedia Commons"), t_cap=t_lukin + 0.3,
-                         plate=("Владимир Лукин", "окружение Ельцина · с 1992 — посол России в США"), t_plate=t_lukin + 0.6)
-        return img
+        return foto_scene(t, "lukin_rokhlin_1996.jpg", t_lukin, t_flot - t_lukin, zoom=0.12, cx=0.4, cy=0.35, film=0.3,
+                          cap=("Москва", "1996", "фото · Wikimedia Commons"), t_cap=t_lukin + 0.3,
+                          plate=("Владимир Лукин", "окружение Ельцина · с 1992 — посол России в США"), t_plate=t_lukin + 0.6)
     S(t_flot, s_lukin)
 
     def s_zapiska(t):
-        k_in = C.seg(t, t_flot, t_flot + 0.5)
+        base = flow(t, fl_flot, dark=0.35)
         ring = K3.ring_layer(t, C.seg(t, t_flot + 0.3, t_flot + 0.8), K.UA, 33.52, 44.6, t_flot)
-        crim = (K.CRIMEA, C.seg(t, t_flot, t_flot + 1.0), C.RED, 70, True)
-        img = ua_map(t, k_in, zones=[crim], cities=[(["Севастополь", "Киев"], C.seg(t, t_flot + 0.2, t_flot + 0.8))], extra=[ring])
+        panel = K1.map_panel(t, C.seg(t, t_flot + 0.2, t_flot + 0.8), W - SAFE_X - K1.PW, SAFE_Y + 80, label="КРЫМ", t0=t_flot + 0.2)
         items = [("ЗАПИСКА ЛУКИНА · ПО БЖЕЗИНСКОМУ", SAFE_X, SAFE_Y + 110, t_flot, 26, C.GREY),
                  ("ЧЕРНОМОРСКИЙ ФЛОТ И ПОРТЫ — РОССИЙСКИЕ", SAFE_X, SAFE_Y + 165, t_flot + 0.3, 36, C.WHITE),
                  ("ПЕРЕДАЧУ КРЫМА 1954 ГОДА — ПЕРЕСМОТРЕТЬ", SAFE_X, SAFE_Y + 220, t_1954, 36, C.WHITE)]
@@ -125,28 +138,36 @@ def build_k4():
         if ky > 0:
             label(d, W - SAFE_X, H - SAFE_Y - 40, "1954", 120, C.RED, C.smoother(ky), "rs", "head", 0.02)
             label(d, W - SAFE_X, H - SAFE_Y - 150, "КРЫМ ПЕРЕДАН УССР", 26, C.GREY, C.smoother(ky), "rs", "head_l", 0.3)
-        return C.over(img, lines_layer(items, t), C.done(lay)).convert("RGB")
+        out = C.over(base, panel, lines_layer(items, t), C.done(lay)).convert("RGB")
+        return shake(out, t, 0.7 * C.seg(t, t_1954, t_1954 + 0.05) * (1 - C.seg(t, t_1954 + 0.3, t_1954 + 0.6)), amp=10)
     S(o3["start"], s_zapiska)
 
     S(r4["start"], lambda t: text_quote_scene(t, "wp92", o3["start"] - 0.4, 2, o3["start"], "Российско-украинский конфликт может выйти из-под контроля.",
                                              cap=("The Washington Post", "1 марта 1992", "The Ukrainian Weekly, 19.04.1992")))
 
     def s_kiss(t):
-        # зима 1992: маршрут по бывшим республикам — карта точками с пунктиром (H2), потом «Ньюсуик»
-        k_in = C.seg(t, r4["start"], r4["start"] + 0.5)
-        okno = RU_EU
-        img = K3.base("rueu", okno, "Russia")
-        route = [(37.6, 55.75), (30.5, 50.45), (44.5, 40.2), (49.9, 40.4), (69.3, 41.3), (76.9, 43.2)]
-        kk = C.seg(t, r4["start"] + 0.3, t_news)
-        line = K.line_layer(route, kk, okno=okno, color=C.RED, width=4, dash=(14, 10), glow=True, head=True) if kk > 0 else None
-        cities = K.city_layer(["Москва", "Киев"], C.seg(t, r4["start"] + 0.2, r4["start"] + 0.7), okno=okno, px=24)
-        tag = K.date_tag("ЗИМА 1992", C.seg(t, r4["start"] + 0.2, r4["start"] + 0.7), sub="Киссинджер объезжает бывшие республики")
-        out = C.over(img, line, cities, tag).convert("RGB")
-        out = C.fade(out, k_in)
-        if t >= t_news - 0.2:
-            out2 = doc_scene(t, "nw92", t_news - 0.2, cap=("Newsweek", "10 февраля 1992", "перепечатка — The Ukrainian Weekly"), t_cap=t_news, scale=0.95)
-            return out2
-        return out
+        if t < t_news - 0.3:
+            img = flow(t, fl_kiss, dark=0.1)
+            tag = K.date_tag("ЗИМА 1992", C.seg(t, r4["start"] + 0.2, r4["start"] + 0.7), sub="Киссинджер объезжает бывшие республики")
+            # маршрут — малой картой-окном в углу
+            okno = RU_EU
+            k_in = C.seg(t, t_kiss, t_kiss + 0.6)
+            if k_in > 0:
+                mp = K3.base("rueu", okno, "Russia")
+                route = [(37.6, 55.75), (30.5, 50.45), (44.5, 40.2), (49.9, 40.4), (69.3, 41.3), (76.9, 43.2)]
+                kk = C.seg(t, t_kiss + 0.3, t_news - 0.5)
+                line = K.line_layer(route, kk, okno=okno, color=C.RED, width=4, dash=(14, 10), glow=True, head=True) if kk > 0 else None
+                mp = C.over(mp, line).convert("RGB")
+                pw, ph = 640, 360
+                small = mp.resize((pw, ph), Image.LANCZOS)
+                img = img.copy()
+                x0, y0 = W - SAFE_X - pw, H - SAFE_Y - ph
+                frame = Image.new("RGB", (pw + 6, ph + 6), (235, 235, 235))
+                img.paste(frame, (x0 - 3, y0 - 3))
+                img.paste(small, (x0, y0))
+                img = Image.blend(flow(t, fl_kiss, dark=0.1), img, C.smoother(k_in))
+            return C.over(img, tag).convert("RGB")
+        return doc_scene(t, "nw92", t_news - 0.3, cap=("Newsweek", "10 февраля 1992", "перепечатка — The Ukrainian Weekly"), t_cap=t_news, scale=0.95)
     S(o5["start"], s_kiss)
 
     S(t_otvet, lambda t: text_quote_scene(t, "nw92", o5["start"] - 0.4, 1, o5["start"], "Ни один русский, с которым я встречался, не допускал, что Украина может быть по-настоящему независимой.",
@@ -154,8 +175,8 @@ def build_k4():
 
     def s_otvet(t):
         if t < t_ochko:
+            base = flow(t, fl_otvet, dark=0.4)
             okno = WORLD
-            img = K3.base("world", okno, "Russia")
             kw = C.seg(t, t_otvet, t_otvet + 0.6)
             km = C.seg(t, t_moskva, t_moskva + 0.6)
             lay = C.layer()
@@ -167,22 +188,32 @@ def build_k4():
                 d.ellipse([(wx - 7) * SS, (wy - 7) * SS, (wx + 7) * SS, (wy + 7) * SS], fill=C.GREY + (int(255 * kw),))
             label(d, mx, my - 40, "МОСКВА", 44, C.WHITE, C.smoother(km), "ms", "head", 0.12)
             ring = K3.ring_layer(t, km, okno, 37.6, 55.75, t_moskva, color=C.RED, rmax=90)
-            # «не в Вашингтоне» — серая черта поперёк
             ks = C.seg(t, t_moskva - 0.4, t_moskva)
             st = strike_layer(wx - 120, wx + 120, wy - 42, ks, col=C.GREY) if ks > 0 else None
             items = [("ВОПРОС О КРЫМЕ ПОДНЯЛИ НЕ В ВАШИНГТОНЕ", SAFE_X, H - SAFE_Y - 90, t_otvet + 0.4, 34, C.WHITE),
                      ("БЖЕЗИНСКИЙ И КИССИНДЖЕР ЗАПИСАЛИ — И ПРЕДУПРЕДИЛИ", SAFE_X, H - SAFE_Y - 40, t_zapisali, 30, C.GREY)]
-            return C.over(img, ring, C.done(lay), st, lines_layer(items, t)).convert("RGB")
+            out = C.over(base, ring, C.done(lay), st, lines_layer(items, t)).convert("RGB")
+            return shake(out, t, 0.7 * C.seg(t, t_moskva, t_moskva + 0.05) * (1 - C.seg(t, t_moskva + 0.3, t_moskva + 0.6)), amp=10)
         return score_scene(t, t_ochko, 1, 0, note="но не спешите", t_note=t_nespesh, dim_after=t_nespesh + 0.5)
     S(kn.DUR + 1, s_otvet)
 
     kn.FLASHES = [t_otm, t_vesna, t_lukin, t_flot, o3["start"], r4["start"], t_news, o5["start"], t_otvet, t_ochko]
     kn.MUSIC = [("inception.mp3", 55.25, 0.0, t_otvet + 0.5, 0.0, 2.5, 0.07), ("calm.mp3", 0.0, t_otvet - 1.0, kn.DUR + 0.5, 2.0, 0.0, 0.07)]
+    cuts = [sh["t0"] for fl in (fl_q, fl_rewind, fl_vesna, fl_flot, fl_kiss, fl_otvet) for sh in fl[1:]]
     kn.SFX = [("thud.mp3", t_q, 0.3), ("swoosh.mp3", t_torg, 0.25), ("whoosh.mp3", t_otm, 0.3)] + \
              [("tick.mp3", t_otm + i * (t_vesna - t_otm) / 6, 0.22) for i in range(6)] + \
-             [("thud.mp3", t_vesna, 0.3), ("click.mp3", t_wp, 0.25), ("scribble.mp3", t_lakmus, 0.3), ("scribble.mp3", t_zapiska, 0.3), ("click.mp3", t_lukin, 0.25),
+             [("click.mp3", c, 0.18) for c in cuts] + \
+             [("thud.mp3", t_vesna, 0.3), ("click.mp3", t_wp, 0.25), ("scribble.mp3", t_lakmus, 0.3), ("thud.mp3", t_serdce, 0.3), ("scribble.mp3", t_zapiska, 0.3), ("click.mp3", t_lukin, 0.25),
               ("swoosh.mp3", t_flot, 0.3), ("tick.mp3", t_flot + 0.3, 0.3), ("thud.mp3", t_1954, 0.35), ("click.mp3", o3["start"], 0.25), ("swoosh.mp3", r4["start"], 0.3),
               ("click.mp3", t_news, 0.25), ("click.mp3", o5["start"], 0.25), ("swoosh.mp3", t_otvet, 0.3), ("thud.mp3", t_moskva, 0.35), ("thud.mp3", t_ochko + 0.4, 0.35)]
+
+
+def _card_over(base, card_img):
+    """карточка, нарисованная на тёмном фоне bg(), поверх хроники: светлые пиксели карточки — как маска"""
+    from PIL import ImageChops
+    c = card_img.convert("RGB")
+    mask = ImageChops.subtract(c, kn.bg().convert("RGB")).convert("L").point(lambda v: min(255, v * 3))
+    return Image.composite(c, base.convert("RGB"), mask)
 
 
 # ═══════════════════════════════ К5 — пятьсот миллиардов ═══════════════════════════════
