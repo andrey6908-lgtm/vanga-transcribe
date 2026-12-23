@@ -24,7 +24,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd f005 && (gh release download f005-clips -R ${{ github.repository }} -p f005_foto.tar --clobber && mkdir -p archiv/foto_sbor && tar xf f005_foto.tar -C archiv/foto_sbor && echo "фото из сбора: $(ls archiv/foto_sbor | wc -l)") || echo "без тарбола фото"
+          cd f005 && for i in 1 2 3; do gh release download f005-clips -R ${{ github.repository }} -p f005_foto.tar --clobber && tar tf f005_foto.tar >/dev/null 2>&1 && break; echo "тарбол не целый, повтор $i"; sleep 20; done
+          mkdir -p archiv/foto_sbor && tar xf f005_foto.tar -C archiv/foto_sbor && n=$(ls archiv/foto_sbor | wc -l) && echo "фото из сбора: $n" && [ "$n" -gt 100 ]
       - name: probe
         if: ${{ inputs.probe != '' }}
         env:

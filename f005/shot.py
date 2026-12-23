@@ -93,7 +93,8 @@ def ambient_bg(tt, d, seed=31, dark=0.58, zoom=0.08):
     im = f5.foto(key)
     img = C.kb(im, tt / max(d, 0.1), zoom, 0.5 + 0.03 * math.sin(seed), 0.4)
     img = grade(img, 0.6); img = fx.lampa(img, W * (0.35 + 0.3 * C.smoother(tt / max(d, 0.1))), H * 0.35, r=1500, dark=0.25, cone=0.8)
-    return C.fade(img, 1 - dark)
+    mean = float(np.asarray(img, np.float32).mean()); keep = min(1 - dark, 55.0 / max(1.0, mean))   # светлый снимок гасим сильнее: текст поверх читается
+    return C.fade(img, keep)
 def lamp_bg(tt, d, seed=31, zoom=0.05, r=1300, dark=0.14, sway=70.0):
     bg = ambient_bg(tt, d, seed)
     if bg is not None: return bg
@@ -264,15 +265,16 @@ def sh_foto(tt, d, t, key, place, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False
 def sh_doc(tt, d, t, key, place, date=None, cx=0.5, cy=0.25, zoom=0.14, word_=None, icon=None):
     """реальный документ/полоса газеты: лист на тёмном столе под лампой, наезд к фрагменту (cx, cy); подпись — источник"""
     im = f5.foto(key); iw, ih = im.size
-    ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
-    if pw > W * 0.78: pw = int(W * 0.78); ph_ = int(pw * ih / iw)
+    ph_ = int(H * 0.86); pw = int(ph_ * iw / ih); wmax = W * (0.5 if word_ else 0.78)
+    if pw > wmax: pw = int(wmax); ph_ = int(pw * ih / iw)
     bg = C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     k = C.out_cubic(C.seg(tt, 0.0, 0.5)); sc = 1.0 + zoom * C.smoother(tt / max(d, 0.1))
     tile = C.kb(im, tt / max(d, 0.1), zoom, cx, cy, (pw, ph_))
-    lay = card_layer(tile, W / 2 - 80, H / 2 - 20 + (1 - k) * 60, 1.0, -1.5 + 1.0 * math.sin(tt * 0.4), C.clamp(k * 2))
+    lay = card_layer(tile, (W * 0.34 if word_ else W / 2 - 80), H / 2 - 20 + (1 - k) * 60, 1.0, -1.5 + 1.0 * math.sin(tt * 0.4), C.clamp(k * 2))
     img = fx.lampa(C.over(bg, lay).convert("RGB"), W * 0.45 + 120 * math.sin(tt * 0.7), H * 0.25, r=1500, dark=0.2, cone=0.85)
     lays = [caption(place, date, C.seg(tt, 0.3, 0.8))]
-    if word_: lays.append(word(word_, C.seg(tt, 0.2, 0.7), H * 0.5, 120, 0.1, C.WHITE, W - SAFE_X - 40, "rs"))
+    if word_:
+        for j, ln in enumerate(C.wrap(word_, "head", 96, W * 0.36, 0.1)): lays.append(word(ln, C.seg(tt, 0.2 + j * 0.15, 0.7 + j * 0.15), H * 0.5 + j * 110, 96, 0.1, C.WHITE, W - SAFE_X - 40, "rs"))
     if icon:
         import ikon as IK; lays.append(IK.ikon(icon, C.seg(tt, 0.3, 0.8), W - SAFE_X - 120, SAFE_Y + 150, 96, pulse=1.0, t=tt))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
@@ -479,7 +481,8 @@ def sh_tape(tt, d, t, marks, active=None, title="ЗАПИСЬ · 1 Ч 29 МИН"
     dd.line([(x0 * SS, y * SS), ((x0 + (x1 - x0) * kk) * SS, y * SS)], fill=C.GREY2 + (255,), width=3 * SS)
     C.tracked(dd, x0 * SS, (y - 120) * SS, title, C.font("head_r", 30 * SS), C.GREY + (int(255 * kk),), 0.22)
     if kk > 0.98:
-        C.tracked(dd, x0 * SS, (y + 50) * SS, "00:00", C.font("head_l", 24 * SS), C.GREY2 + (255,), 0.15); C.tracked(dd, x1 * SS, (y + 50) * SS, "01:29:27", C.font("head_l", 24 * SS), C.GREY2 + (255,), 0.15, "rs")
+        if not any(m[0] < 200 for m in marks): C.tracked(dd, x0 * SS, (y + 50) * SS, "00:00", C.font("head_l", 24 * SS), C.GREY2 + (255,), 0.15)
+        if not any(m[0] > f5.REC_LEN - 200 for m in marks): C.tracked(dd, x1 * SS, (y + 50) * SS, "01:29:27", C.font("head_l", 24 * SS), C.GREY2 + (255,), 0.15, "rs")
     for i, (sec, lab, t0) in enumerate(marks):
         km = C.seg(tt, t0, t0 + 0.4)
         if km <= 0: continue
