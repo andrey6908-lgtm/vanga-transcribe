@@ -35,6 +35,7 @@ jobs:
         run: |
           cd f005 && mkdir -p probe
           P=$(echo $PIECE | tr a-z A-Z)
+          python3 gate_foto.py   # его слово 23.12: один снимок не больше двух раз на фильм — иначе рендер не стартует
           python3 render_${PIECE}.py --frames "$PROBE" --out probe
           python3 - "$P" <<'PY'
           import sys, glob, math
