@@ -1,0 +1,43 @@
+name: f004_words
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "окна через запятую (пусто = все)"
+        default: ""
+      model:
+        description: "модель whisper"
+        default: "medium"
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install openai-whisper
+      - name: звук из релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download f004-src -R ${{ github.repository }} -p "f004_b_audio.opus" --clobber
+          gh release download f004-putin-src -R ${{ github.repository }} -p "f004_put_21feb2022.opus" --clobber
+          gh release download f004-src -R ${{ github.repository }} -p "f004_ac_audio.opus" --clobber || echo "нет f004_ac_audio.opus"
+          gh release download f004-src -R ${{ github.repository }} -p "f004_valdai_audio.opus" --clobber || echo "нет f004_valdai_audio.opus"
+          ls -la *.opus
+      - env:
+          ONLY: ${{ inputs.only }}
+          MODEL: ${{ inputs.model }}
+        run: python f004/words.py
+      - name: commit results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f004/results && install -m 644 results/f004_words.txt results/f004_words.json results/f004_quotes.json f004/results/
+          git config user.email "actions@users.noreply.github.com"; git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f004/results/f004_words.txt f004/results/f004_words.json f004/results/f004_quotes.json
+          git commit -m "F004: пословный тайминг цитат" || echo "nothing to commit"
+          for attempt in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((RANDOM % 20 + 5)); done
