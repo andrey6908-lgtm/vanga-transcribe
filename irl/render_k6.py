@@ -11,7 +11,7 @@ SPEC = [
     V("И сразу уточняет", "208-un-163", 348, "Елисейские поля, колонны", "1945 · " + UN, move="in", zoom=0.08, bw_=True),
     W("Подожгли свои", "ПОДОЖГЛИ СВОИ", bg_f("paris_2005_04.jpg", move="in", zoom=0.1), px=150),
     V("Не те, кто пришёл", "48834UnknownRussianFilm7", 316, "танк на горной дороге", "1945 · archive.org", move="in", zoom=0.08, bw_=True, **PF),
-    F("А город сровняют с землёй", "ruinen_1945_06.jpg", "площадь ратуши в руинах", "1945", move="up", zoom=0.12, bw_=True),
+    F("А город сровняют с землёй", "freilassing_1945_05.jpg", "разрушенный город, аэрофото", "1945 · waralbum.ru", move="up", zoom=0.12, bw_=True),
     V("Он добавляет", "1948-10-25_Berlin_Airlift_increased", 24, "Эйфелева башня, флаги", "1948 · " + UN, move="in", zoom=0.1, bw_=True, word_="«ЭТО Я ВИЖУ СОВСЕМ ТОЧНО»", t_word=0.6),
     D("В издании пятьдесят пятого", "adlmaier_1955_p050.png", "Адльмайер, «Blick in die Zukunft», 1955", "город с железной башней", bg_v("29egzIoqhQtmBWLAmXTPxw4PQesXSv", 92, bw=True, **PF), cy=0.4, scale=1.0),
     V("Город с железной башней гибнет", "youtube-Zu5Fec_Xa7k", 364, "ликующая толпа, Париж", "1944 · archive.org", move="in", zoom=0.08, bw_=True),
@@ -19,7 +19,7 @@ SPEC = [
     V("Будет революция", "gj_paris_tuileries", 248, "колонна демонстрантов, Париж", "2019 · " + WC, move="in", zoom=0.08),
     W("Есть и свидетель", "ПРИНЦ КОНСТАНТИН БАВАРСКИЙ · 1920–1969", bg_f("koenigssee_05.jpg", move="in", zoom=0.1, bw=True), px=84),
     V("приезжал к Ирльмайеру", "vogt_berndt_teil1", 3960, None, None, frame=VBS, move="in", zoom=0.06),
-    F("и записывал за ним", "laufen_2_04.jpg", "старый дом, Бавария", "pinimg.com", move="in", zoom=0.12),
+    F("и записывал за ним", "koenigssee_02.jpg", "Кёнигзе, лодка и церковь", "panoramatours.com", move="in", zoom=0.12),
     V("Записи вышли в восемьдесят", "GermanyA1958", 420, "улица немецкого города", "1958 · archive.org", move="in", zoom=0.08, bw_=True),
     W("Там коротко", "«ПАРИЖ ТОЖЕ ГОРИТ»", bg_f("notre_dame_2019_03.jpg", move="in", zoom=0.1), px=120),
     V("Принц потом стал депутатом", "1948-10-25_Berlin_Airlift_increased", 28, "зал заседаний", "1948 · " + UN, move="in", zoom=0.08, bw_=True),
@@ -37,8 +37,8 @@ SPEC = [
     V("Это прикладывают другие", "gj_paris_tuileries", 220, "мост, колонна демонстрантов", "2019 · " + WC, move="in", zoom=0.08),
     W("У него только башня", "БАШНЯ · ОГОНЬ · «СВОИ»", bg_f("paris_02.jpg", move="in", zoom=0.1, bw=True), px=110),
     D("И порядок", "kurier_unbekannt_1945_p001.png", "Курьер-текст, лист 1", "«город с железной башней поджигает себя первым»", bg_v("72472VoiciLaFrance", 80, bw=True, **PF), cy=0.1, scale=1.0),
-    V("Раньше всего остального", "youtube-Zu5Fec_Xa7k", 256, "небо в парашютах", "1944 · archive.org", move="in", zoom=0.08, bw_=True),
-    F("И смута от этого идёт", "paris_2005_2_04.jpg", "горящая машина", "2005", move="right", zoom=0.14),
+    F("Раньше всего остального", "paris_08.jpg", "Париж, иллюминация Трокадеро", "1900 · cloudfront.net", move="in", zoom=0.12, bw_=True),
+    V("И смута от этого идёт", "WorldInFilm166", 340, "митинг, толпа", "1948 · Welt im Film · archive.org", move="right", zoom=0.08),
     V("Третий удар приходит", "storm_1900", 60, "бурное море", "1900 · " + WC, move="in", zoom=0.1, bw_=True, word_="НЕ ПО СУШЕ", t_word=0.5),
 ]
 if __name__ == "__main__":

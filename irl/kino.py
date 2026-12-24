@@ -32,7 +32,7 @@ def rep(n): return next(e["start"] for e in TL if e["n"] == n) - T0
 def rep_end(n): return next(e["end"] for e in TL if e["n"] == n) - T0
 def cue(phrase, after=0.0, n=None):
     """секунда куска, когда диктор начинает фразу: по пословному таймингу (первые ~12 букв фразы), иначе по доле букв в реплике"""
-    key = norm(phrase)[:12]
+    key = norm(phrase)[:20]
     ws = [w for w in WORDS if (n is None or w["n"] == n) and w["start"] - T0 >= after - 0.05 and w["start"] <= T1 + 1]
     for i in range(len(ws)):
         s = ""
