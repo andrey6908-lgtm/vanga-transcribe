@@ -31,8 +31,11 @@ jobs:
         run: |
           mkdir -p shorts/brazil_cc/in/fonts
           for W in Regular Bold ExtraBold; do
-            curl -sL --retry 3 -o "shorts/brazil_cc/in/fonts/Montserrat-$W.ttf" \
-              "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-$W.ttf"
+            for i in 1 2 3 4 5; do
+              curl -fsSL --retry 3 --retry-all-errors -o "shorts/brazil_cc/in/fonts/Montserrat-$W.ttf" \
+                "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-$W.ttf" && break
+              echo "попытка $i не удалась, повтор"; sleep 5
+            done
           done
           python3 shorts/brazil_cc/tools/check_fonts.py shorts/brazil_cc/in/fonts
 
