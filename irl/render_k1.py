@@ -70,7 +70,7 @@ SPEC = [
     ("На какой странице", "vid", V(clip("1945-03-26_Allies_Drive_Across_Rhine_To_Victory", 8), 0.0, "Германия, 1945", UN, move="in", zoom=0.08, bw_=True, word_="1949 · С. 7", t_word=0.2)),
     ("Что сказал он сам", "portrait", dict(key="irlmaier_01.jpg", place="Алоис Ирльмайер", sub="архивное фото · bolgegundem.com.tr", move="in", zoom=0.1, bw_=True)),
     ("Что дописали после", "foto", dict(key="irlmaier_09.jpg", place="могила семьи Ирльмайер, Фрайлассинг", sub="cont.ws", move="in", zoom=0.12)),
-    ("И что к этим словам", "vid", V(clip("nd_fire_2019_b", 12), 0.0, "Нотр-Дам после пожара", "2019 · " + WC, move="in", zoom=0.08)),
+    ("И что к этим словам", "vid", V(clip("nd_fire_2019_b", 12), 0.0, "Нотр-Дам после пожара", "2019 · " + WC, move="in", zoom=0.08, vzoom=0.4, cx=0.62, cy=0.62)),   # логотип канала в левом верхнем углу — срезан
     ("И главное", "foto", dict(key="sowjet_1945_03.jpg", place="колонна танков", sub="1940-е · waralbum.ru", move="in", zoom=0.12, bw_=True)),
     ("Что в этих записях сказано", "vid", V(clip("youtube-s4oh1WCGfdM", 20), 0.0, "Москва, Красная площадь", "1 мая 1950 · archive.org", move="in", zoom=0.1)),
     ("Потому что у каждого", "foto", dict(key="prag_03.jpg", place="колонна у Карлова моста, Прага", sub="1945 · waralbum.ru", move="right", zoom=0.12, bw_=True)),
