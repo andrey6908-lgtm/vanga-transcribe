@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import kino as Kn
 from kino import clip, rep, rep_end, cue
 PF = dict(vzoom=0.32, cy=0.2)             # PeriscopeFilm: водяной знак внизу — срезаем
-FJ = dict(vzoom=0.45, cx=0.65, cy=0.6)   # youtube-fjFN (Дуньхуан): логотип слева сверху и подпись внизу — срезаем
+FJ = dict(vzoom=0.6, cx=0.6, cy=0.5)   # youtube-fjFN (Дуньхуан): логотип слева сверху и подпись внизу — срезаем
 UN = "Universal Newsreel · archive.org"; CAST = "Castle Films · archive.org"; WC = "Wikimedia Commons"; VBS = "Vogt / Berndt · «Ich seh's ganz deutlich»"; PG = "Postwar Germany · archive.org"
 TL = json.load(open(os.path.join(HERE, "voice", "timeline.json"), encoding="utf-8"))
 OKNA = {o["n"]: o for o in json.load(open(os.path.join(HERE, "okna.json"), encoding="utf-8"))}
