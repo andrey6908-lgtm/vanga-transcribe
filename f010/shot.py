@@ -700,12 +700,12 @@ def sh_orig(tt, d, t, n, key, who, what, words="", doc=False, cx=0.5, cy=0.4, zo
     if words and t >= a0: lays.append(f5.typed(words, (t - a0) / max(0.5, dd * 0.9), SAFE_X + 60, H * 0.56, W - 2 * SAFE_X - 120, px=48))
     return C.over(img, *lays).convert("RGB")
 
-def sh_bars(tt, d, t, items, title=None, left="1926", right="2001", seed=131, unit="%"):
+def sh_bars(tt, d, t, items, title=None, left="1926", right="2001", seed=131, unit="%", step=0.55, t0=0.15):
     """растущие столбики парами: items = [(город, было, стало)] — переписи; числа бегут, столбики растут по одному"""
     img = lamp_bg(tt, d, seed, zoom=0.03)
     lay = C.layer(); dr = ImageDraw.Draw(lay); n = len(items); gw = (W - 2 * SAFE_X - 160) / n; base_y = H * 0.74; hmax = H * 0.40
     for i, (name, v0, v1) in enumerate(items):
-        k = C.seg(tt, 0.15 + i * 0.55, 1.0 + i * 0.55)
+        k = C.seg(tt, t0 + i * step, t0 + 0.85 + i * step)
         if k <= 0: continue
         kk = C.out_cubic(k); cx = SAFE_X + 80 + gw * (i + 0.5); bw = min(110, gw * 0.22)
         for j, (v, col, lab) in enumerate(((v0, C.GREY, left), (v1, C.RED, right))):

@@ -1,6 +1,186 @@
 [
- {"id": "putin", "kind": "url", "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B0%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9%20%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8%202022-02-21.webm",
-  "clips": [{"name": "putin_1", "start": 118.8, "dur": 5.4, "audio": true}, {"name": "putin_2", "start": 220.3, "dur": 13.7, "audio": true}]},
- {"id": "flag", "kind": "tar", "tar": "f010_flag.tar", "file": "aa_oJ09m6dFdyk_Спуск Советского флага 25 декабря 1991 года..mp4",
-  "clips": [{"name": "flag_a", "start": 0, "dur": 60}]}
+ {
+  "id": "putin",
+  "kind": "url",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B0%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9%20%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8%202022-02-21.webm",
+  "clips": [
+   {
+    "name": "putin_1",
+    "start": 118.8,
+    "dur": 5.4,
+    "audio": true
+   },
+   {
+    "name": "putin_2",
+    "start": 220.3,
+    "dur": 13.7,
+    "audio": true
+   }
+  ]
+ },
+ {
+  "id": "flag",
+  "kind": "tar",
+  "tar": "f010_flag.tar",
+  "file": "aa_oJ09m6dFdyk_Спуск Советского флага 25 декабря 1991 года..mp4",
+  "clips": [
+   {
+    "name": "flag_a",
+    "start": 0,
+    "dur": 40
+   }
+  ]
+ },
+ {
+  "id": "1941-06-23_Nazis_War_On_Russia",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "war1941_a",
+    "start": 10,
+    "dur": 5.0
+   },
+   {
+    "name": "war1941_b",
+    "start": 20,
+    "dur": 5.0
+   },
+   {
+    "name": "war1941_c",
+    "start": 60,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "111-adc-9701",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "yalta_a",
+    "start": 140,
+    "dur": 5.0
+   },
+   {
+    "name": "yalta_b",
+    "start": 200,
+    "dur": 5.0
+   },
+   {
+    "name": "yalta_c",
+    "start": 270,
+    "dur": 5.0
+   },
+   {
+    "name": "yalta_d",
+    "start": 330,
+    "dur": 5.0
+   },
+   {
+    "name": "yalta_g",
+    "start": 240,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "1945-02-15_Big_Three_Confer",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "yalta_e",
+    "start": 0,
+    "dur": 5.0
+   },
+   {
+    "name": "yalta_f",
+    "start": 140,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "NPC-10900",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "potsdam_a",
+    "start": 150,
+    "dur": 5.0
+   },
+   {
+    "name": "berlin_ruins_a",
+    "start": 250,
+    "dur": 5.0
+   },
+   {
+    "name": "berlin_ruins_b",
+    "start": 280,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "gov.archives.arc.39066",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "parade1945_a",
+    "start": 110,
+    "dur": 5.0
+   },
+   {
+    "name": "parade1945_b",
+    "start": 170,
+    "dur": 5.0
+   },
+   {
+    "name": "parade1945_c",
+    "start": 60,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "StalinReceivesAStandingOvation",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "ovation_a",
+    "start": 10,
+    "dur": 5.0
+   },
+   {
+    "name": "ovation_b",
+    "start": 20,
+    "dur": 5.0
+   },
+   {
+    "name": "ovation_c",
+    "start": 30,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "36j1ZD97FAwVmYUpYVN3dWaWTBccdN",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "china_a",
+    "start": 64,
+    "dur": 5.0
+   },
+   {
+    "name": "china_b",
+    "start": 184,
+    "dur": 5.0
+   },
+   {
+    "name": "china_c",
+    "start": 524,
+    "dur": 5.0
+   }
+  ]
+ }
 ]
