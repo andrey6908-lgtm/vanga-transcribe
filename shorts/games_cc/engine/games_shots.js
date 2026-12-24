@@ -119,33 +119,39 @@
     return AX;
   }
 
-  // Строка игры: влетает слева с отскоком, искра бежит по ветке от оси к плашке.
-  function gameRow(ctx, ax, y, entry, p, pulse) {
+  // Строка игры: влетает слева с отскоком, искра бежит по ветке от оси (от истинного года yearY)
+  // к строке (rowY — строки каскадом, чтобы совпадающие года не ложились друг на друга).
+  function gameRow(ctx, ax, yearY, rowY, entry, p, pulse) {
     var e = C.backOut(Math.min(1, p / 0.55));
     var x0 = ax + 70, xRow = C.lerp(-260, 0, e);
     ctx.save(); ctx.globalAlpha = C.clamp(p / 0.25, 0, 1);
     ctx.translate(xRow, 0);
-    // ветка от оси
-    var branchX = ax + 46;
-    neon(ctx, function (c) { c.beginPath(); c.moveTo(ax, y); c.lineTo(branchX, y); }, PK[entry.pk] || PK.MUL, 6);
-    // искра бегущая
-    var sp = (p * 2.4) % 1;
-    var sx = C.lerp(ax, branchX, sp);
-    halo(ctx, sx, y, 22, 'rgba(255,255,255,0.9)', Math.max(0, 1 - sp));
+    // ветка-уголок: от метки года на оси к строке
+    var branchX = ax + 46, elbowX = ax + 22;
+    var col = PK[entry.pk] || PK.MUL;
+    neon(ctx, function (c) {
+      c.beginPath(); c.moveTo(ax, yearY); c.lineTo(elbowX, yearY); c.lineTo(elbowX, rowY); c.lineTo(branchX, rowY);
+    }, col, 6);
+    // искра бегущая вдоль ветки
+    var sp = (p * 1.8) % 1;
+    var sx, sy;
+    if (sp < 0.5) { sx = C.lerp(ax, elbowX, sp / 0.5); sy = C.lerp(yearY, rowY, sp / 0.5); }
+    else { sx = C.lerp(elbowX, branchX, (sp - 0.5) / 0.5); sy = rowY; }
+    halo(ctx, sx, sy, 22, 'rgba(255,255,255,0.9)', Math.max(0, 1 - sp));
     // год
     ctx.font = '700 48px GamesSans'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillStyle = 'rgba(207,232,255,0.85)';
-    ctx.fillText(String(entry.year), x0 + 70, y);
+    ctx.fillText(String(entry.year), x0 + 70, rowY);
     // плашка балла
-    scorePlaque(ctx, x0 + 170, y, entry.score, entry.score >= 99 ? 1.08 : 0.92);
+    scorePlaque(ctx, x0 + 170, rowY, entry.score, entry.score >= 99 ? 1.08 : 0.92);
     // название — fit 56-64px, 1-2 строки
     var tx = x0 + 260, maxW = W - tx - 60;
     ctx.textAlign = 'left';
     var fsz = C.fitFontSize(ctx, entry.title, maxW, '800 {S}px GamesSans', 60, 40);
     ctx.font = '800 ' + fsz + 'px GamesSans';
     ctx.fillStyle = (pulse ? GOLD : PAPER);
-    ctx.fillText(entry.title, tx, y - 14);
-    platformDot(ctx, tx, y + 28, entry.pk, entry.plat, 12);
+    ctx.fillText(entry.title, tx, rowY - 14);
+    platformDot(ctx, tx, rowY + 28, entry.pk, entry.plat, 12);
     ctx.restore();
   }
 
@@ -220,13 +226,13 @@
       ctx.restore();
     }
     var rows = d.rows, n = rows.length;
-    var span = Math.min(900, AY1 - AY0 - 60), gapH = n > 1 ? span / (n - 1) : 0;
-    var baseY = n > 1 ? AY0 + 60 : (AY0 + AY1) / 2;
+    var rowSpan = Math.min(800, AY1 - AY0 - 200);
     for (var i = 0; i < n; i++) {
       var stagDelay = d.stagger ? i * 0.42 : (d.spaced ? i * 0.9 : (d.gap ? 1.2 : 0));
       var rp = C.smooth01(stagDelay, stagDelay + 0.5, lt);
-      var y = rows[i].__y != null ? rows[i].__y : (n > 1 ? axisY(d.yTop, d.yBot, rows[i].year, AY0, AY1) : (AY0 + AY1) / 2 + 40);
-      gameRow(ctx, ax, y, rows[i], rp, rows[i].score >= 99);
+      var yearY = axisY(d.yTop, d.yBot, rows[i].year, AY0, AY1);
+      var rowY = n > 1 ? (AY0 + 130 + i * (rowSpan / Math.max(1, n - 1))) : (AY0 + AY1) / 2 + 40;
+      gameRow(ctx, ax, yearY, rowY, rows[i], rp, rows[i].score >= 99);
     }
     if (d.fall) title(ctx, 'ВТОРАЯ — ПОЗЖЕ НА 28 ЛЕТ', 330, 42, Math.min(1, Math.max(0, (lt - 0.6) / 0.4)));
     if (d.echo && lt > 0.8) {
