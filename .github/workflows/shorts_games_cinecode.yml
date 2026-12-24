@@ -52,39 +52,54 @@ jobs:
         env:
           CINECODE_FRAME_TIMEOUT: '120'
         working-directory: shorts/games_cinecode/${{ matrix.style }}
-        run: python3 tools/make.py draft --show-anyway
+        run: |
+          python3 tools/make.py draft --show-anyway || { echo "=== logs/make-draft.log ==="; cat logs/make-draft.log 2>/dev/null; echo "=== logs/last-make.txt ==="; cat logs/last-make.txt 2>/dev/null; exit 1; }
 
       - name: родной конвейер cinecode — final (полный размер, мастер, чек-листы)
         env:
           CINECODE_FRAME_TIMEOUT: '120'
         working-directory: shorts/games_cinecode/${{ matrix.style }}
-        run: python3 tools/make.py final --show-anyway
+        run: |
+          python3 tools/make.py final --show-anyway || { echo "=== logs/make-final.log ==="; cat logs/make-final.log 2>/dev/null; echo "=== logs/last-make.txt ==="; cat logs/last-make.txt 2>/dev/null; exit 1; }
 
       - name: листы и контрольные кадры (sheet / sheet_big 3x4 / frames на секундах / qc.py all)
+        if: always()
         working-directory: shorts/games_cinecode/${{ matrix.style }}
         run: |
-          set -e
-          MP4=$(ls -1 *.mp4 2>/dev/null | head -1)
-          if [ -z "$MP4" ]; then echo "NO FINAL MP4 — см. logs/last-make.txt"; cat logs/last-make.txt 2>/dev/null || true; exit 1; fi
-          echo "final: $MP4"
           mkdir -p out frames
+          MP4=$(ls -1 *.mp4 2>/dev/null | head -1)
+          if [ -z "$MP4" ]; then echo "NO FINAL MP4 — логи выше в шагах draft/final"; exit 0; fi
+          echo "final: $MP4"
           cp "$MP4" "out/games_${{ matrix.style }}.mp4"
           python3 tools/qc.py sheet "$MP4" 1 6 || true
           cp review/qc-*/sheet.jpg out/sheet.jpg 2>/dev/null || true
           ffmpeg -y -nostdin -i "$MP4" -vf "select='not(mod(n\,30))',scale=480:-1,tile=3x4" -vsync vfr -frames:v 6 "out/sheet_big_%02d.jpg" || true
           for t in 3 9 17 24 31 40 50 58 66; do
-            ffmpeg -y -nostdin -ss "$t" -i "$MP4" -frames:v 1 -q:v 2 "frames/f_${t}s.jpg"
+            ffmpeg -y -nostdin -ss "$t" -i "$MP4" -frames:v 1 -q:v 2 "frames/f_${t}s.jpg" || true
           done
           { python3 tools/qc.py all "$MP4" || true; echo; echo "=== logs/last-make.txt ==="; cat logs/last-make.txt 2>/dev/null || true; } > out/qc_report.txt
           ls -la out frames
 
+      - name: диагностика при падении (логи и промежуточные кадры)
+        if: always()
+        working-directory: shorts/games_cinecode/${{ matrix.style }}
+        run: |
+          mkdir -p out/diag
+          cp logs/*.log out/diag/ 2>/dev/null || true
+          cp logs/last-make.txt out/diag/ 2>/dev/null || true
+          cp review/stills-*.jpg out/diag/ 2>/dev/null || true
+          cp review/qc-*/report.txt out/diag/qc-review-report.txt 2>/dev/null || true
+          ls -la out/diag || true
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: games-cinecode-${{ matrix.style }}
           path: |
             shorts/games_cinecode/${{ matrix.style }}/out/*.mp4
             shorts/games_cinecode/${{ matrix.style }}/out/*.jpg
             shorts/games_cinecode/${{ matrix.style }}/out/qc_report.txt
+            shorts/games_cinecode/${{ matrix.style }}/out/diag/*
             shorts/games_cinecode/${{ matrix.style }}/frames/*.jpg
           retention-days: 14
           if-no-files-found: warn
