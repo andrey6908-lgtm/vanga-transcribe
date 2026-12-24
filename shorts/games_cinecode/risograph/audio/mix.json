@@ -1,0 +1,8 @@
+{
+  "duration": 72,
+  "out": "audio/mix-v1.wav",
+  "layers": [
+    { "file": "audio/film.wav", "at": 0, "gain_db": 0, "bus": "music" },
+    { "file": "audio/vo/VO1.wav", "at": 0, "gain_db": 0, "bus": "dialogue" }
+  ]
+}

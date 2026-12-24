@@ -35,189 +35,435 @@
 // Seeded data (star fields, layouts) is built with lazy() and first used inside a draw call: SEED is set further down
 // the file, so a top-level rng() call here would run before it.
 
+
 // ============================== FILM ==============================
-const TITLE = 'Untitled';
-// Purpose (SKILL.md "First questions"): 'cinematic' or 'ad'.
+const TITLE = '33 ИГРЫ НА 96+';
 const PURPOSE = 'cinematic';
-// Look: one of the eight families (KIT/references/looks.md §1), applied to the whole frame by the look pass: grade (a
-// CSS filter), bloom (highlight glow), texture ('paper' fibre, 'scanlines', 'halftone' dots), vignette, grain (and
-// grainHold: frames per grain pattern; Infinity = static paper fibre), hold (drawings per second: 12 = on twos; sound,
-// captions and the camera keep 24). Draw functions read line (outline width, share of the short side; 0 = none) and
-// steps (toon light bands for shade(); 0 = smooth). palette is the family's starting PALETTE. A recipe from the style
-// library (KIT/styles/<id>.md) starts from its base family here and adds its own grammar in the draw functions.
-// ?look=<id> in the URL swaps the family for a preview (the director card's look line, quick-mode.md §2).
 const LOOKS = {
   'cinematic-realistic': { grade: 'contrast(1.06) saturate(0.92)', bloom: 0.18, texture: null, vignette: 0.35, grain: 0.05, grainHold: 1, hold: 24, line: 0, steps: 0,
     palette: { bg: '#0d0f13', ink: '#efe8dc', accent: '#e0a85a', dim: '#2c3340' } },
-  'anime-cel': { grade: 'saturate(1.18) contrast(1.05)', bloom: 0.1, texture: null, vignette: 0, grain: 0, grainHold: 1, hold: 24, line: 0.004, steps: 3,
-    palette: { bg: '#7ec3ef', ink: '#1b1f2e', accent: '#ff5a5f', dim: '#3d5a80' } },
-  'pastel-storybook': { grade: 'saturate(0.85) contrast(0.9) brightness(1.04)', bloom: 0.08, texture: 'paper', vignette: 0.15, grain: 0.025, grainHold: 1, hold: 24, line: 0.002, steps: 4,
-    palette: { bg: '#f6e7d8', ink: '#4a3f55', accent: '#f2a7a0', dim: '#b8c4d6' } },
-  'claymation': { grade: 'saturate(1.05) contrast(1.02)', bloom: 0, texture: null, vignette: 0.3, grain: 0.03, grainHold: 2, hold: 12, line: 0, steps: 0,
-    palette: { bg: '#e9d9c4', ink: '#3b2f2a', accent: '#d9643a', dim: '#8a9a7b' } },
-  'papercut-collage': { grade: 'contrast(1.04)', bloom: 0, texture: 'paper', vignette: 0.1, grain: 0.04, grainHold: Infinity, hold: 12, line: 0.0015, steps: 2,
-    palette: { bg: '#efe6d6', ink: '#1f1d1a', accent: '#d6402f', dim: '#7d8b8f' } },
-  'retro-synthwave-vhs': { grade: 'saturate(1.25) contrast(1.1)', bloom: 0.45, texture: 'scanlines', vignette: 0.4, grain: 0.06, grainHold: 1, hold: 24, line: 0, steps: 0,
-    palette: { bg: '#0c0620', ink: '#f5e9ff', accent: '#ff2e88', dim: '#2de2e6' } },
-  'glossy-commercial': { grade: 'contrast(1.04) saturate(1.04)', bloom: 0.12, texture: null, vignette: 0, grain: 0, grainHold: 1, hold: 24, line: 0, steps: 0,
-    palette: { bg: '#f4f5f7', ink: '#111318', accent: '#2f6bff', dim: '#c9ced8' } },
-  'handmade-ink': { grade: 'grayscale(0.6) sepia(0.15) contrast(1.1)', bloom: 0, texture: 'halftone', vignette: 0.2, grain: 0.04, grainHold: Infinity, hold: 12, line: 0.003, steps: 2,
-    palette: { bg: '#efe7d6', ink: '#16130f', accent: '#b3322a', dim: '#8c8475' } },
+  // Native style: Risograph Print (KIT/styles/risograph.md). Two spot inks overprinted on warm paper, flat shapes,
+  // no outlines, misregistration and halftone instead of gradients. See riInk()/riHalftone() below for the plates.
+  'riso': { grade: 'contrast(1.02)', bloom: 0, texture: null, vignette: 0, grain: 0.05, grainHold: 2, hold: 30, line: 0, steps: 0,
+    palette: { bg: '#F4EEE2', ink: '#1C2B2E', accent: '#FF7477', dim: '#B9AE9A' } },
 };
-const LOOK_ID = new URLSearchParams(location.search).get('look') || 'cinematic-realistic';
-const LOOK = LOOKS[LOOK_ID] ?? LOOKS['cinematic-realistic'];
-// Finishing: all off unless the user turned it on (the director card, quick-mode.md §2). Each one on its own:
-// shutter: 180° motion blur for scenes marked blur: true, { deg: 180, samples: 8 } (6 for ads); each sample is one
-// more draw, so render time × samples in those scenes; test one scene first. weave: gate weave in px at 1080 (0.6).
-// tone: the kit's print curve, { lift: 0.035, knee: 0.72, contrast: 0.12, split: 0.02 } (lifted blacks, soft highlight
-// roll-off, a light warm/cool split). KIT/references/purpose-cinematic.md §2.
-const FINISH = { shutter: null, weave: 0, tone: null };
-const FPS = 24;
-const DURATION = 8;                         // seconds; the picture and the sound both follow this
-const BPM = 96;                             // music grid; cue times sit on beats and bars: beat(n), bar(n)
-const BEAT0 = 0;                            // film time of beat 0 (a bar line); 0 when the music clip starts on a downbeat
+const LOOK_ID = new URLSearchParams(location.search).get('look') || 'riso';
+const LOOK = LOOKS[LOOK_ID] ?? LOOKS['riso'];
+const FINISH = { shutter: null, weave: 0, tone: null };   // the print's own grain/registration carries the texture, not camera finishing
+const FPS = 30;
+const DURATION = 72;
+const BPM = 100;                              // warm, dry, handmade groove (risograph.md §7)
+const BEAT0 = 0;
 const beat = (n) => BEAT0 + n * 60 / BPM, bar = (n) => beat(4 * n);
-// Own music (the user's song or track) instead of score(): null, or { file: 'audio/music.wav', gain: 0.8 }. Cut the
-// clip on a bar line and take BPM from tools/beat_grid.py (KIT/references/music-video.md); the file goes through the
-// same bus as everything else, so it ducks under the narration and plays in the browser preview.
 const OWN_MUSIC = null;
-// Recorded instruments for score() (CC0, `python3 tools/samples.py list`; `get cellos-pizz darbuka` copies them into
-// audio/samples/): name them in INSTRUMENTS, then sample(ctx, out, 'cellos-pizz', bar(2), { note: 'E3', vel: 0.7 }) in score().
 const INSTRUMENTS = [];
-// Characters, only when the film has them (KIT/references/characters.md): one design per actor, drawn by character().
-// { <name>: { skin: '#e2a57c', hair: '#2a1d16', hairStyle: 'bob', top: '#c8402f', bottom: '#2c3340', shoes: '#1c1c1c' } }
-// hairStyle: short | bob | long | bun | curly | cap | bald · build: 0.8 slim .. 1.3 broad · check: film.html?modelsheet=<name>
 const CAST = {};
-// Math typeset as TeX, only when the film shows formulas: { pyth: 'a^2 + b^2 = c^2' }; drawn with formula(). MathJax
-// (Apache-2.0, pinned) loads before READY only when this has entries; add its LICENSES.csv row when it does.
 const FORMULAS = {};
-const PALETTE = { ...LOOK.palette };          // the family's palette; replace with the film's own (measured from the board)
-// The film's type, by role (display: titles and big words · text: subtitles, labels, lower thirds, legal · mono: data,
-// code, timestamps). Chosen in the TYPE DIRECTION step (KIT/references/typography.md §10) from the dealt pairings in
-// KIT/references/type-library.json: copy the role objects deal.py printed. Fontsource fonts are pinned on jsDelivr
-// (latin + latin-ext, so Turkish renders the same everywhere; one LICENSES.csv row per family). A brand or Fontshare
-// font stays local: { family: 'Brand Sans', files: { 600: 'fonts/BrandSans-SemiBold.woff2' } } (fonts/ is gitignored,
-// never shared). A role that fails to load, or lacks a glyph of a checked string, stops the render.
-// null roles = the system sans (drafts only). check: strings that must render, sizes (share of the short side) that
-// must pass the phone minimum, maxChars per line. stops: faces for non-weight axes (the weight axis is continuous).
+// Two spot inks + paper (risograph.md §3): Teal and Fluorescent Coral, on warm off-white paper.
+const PALETTE = { ...LOOK.palette, paper: '#F4EEE2', ink1: '#00838A', ink2: '#FF7477' };
 const TYPE = {
-  lang: 'tr',                                 // casing locale for up()/low(): 'tr' turns i into İ and I into ı
-  roles: { display: null, text: null, mono: null },
-  // e.g. display: { family: 'Fraunces', pkg: 'fraunces', version: '5.3.0', variable: 'full',
-  //        axes: { wght: [100, 900], opsz: [9, 144], SOFT: [0, 100], WONK: [0, 1] }, stops: [{ SOFT: 0 }, { SOFT: 100 }] },
-  //      text: { family: 'Instrument Sans', pkg: 'instrument-sans', version: '5.3.0', weights: [400, 600] },
-  //      mono: { family: 'IBM Plex Mono', pkg: 'ibm-plex-mono', version: '5.3.0', weights: [400], features: '"tnum"' },
-  check: { strings: { display: [TITLE] }, sizes: { text: 0.04 } },
+  lang: 'ru',
+  roles: {
+    // Unbounded: a heavy geometric grotesque with native Cyrillic (Bricolage Grotesque, the style's own pick, has none).
+    display: { family: 'Unbounded', pkg: 'unbounded', version: '5.3.1', variable: 'wght', varVersion: '5.3.1',
+      axes: { wght: [200, 900] }, subsets: ['cyrillic', 'latin'], features: '"tnum"' },
+    text: { family: 'PT Sans', pkg: 'pt-sans', version: '5.3.1', weights: [400, 700], subsets: ['cyrillic', 'latin'] },
+    mono: null,
+  },
+  check: { strings: { display: [TITLE, 'GTA VI', '2026 · 96'] }, sizes: { text: 0.034 } },
 };
 
-// Cues are shared by picture and sound, so a hit on screen and its sound land on the same frame.
-const CUES = { gather: 0, impact: 3.0, reveal: 5.5, end: DURATION };
-
-// Narration: one row per line, dur measured from its WAV (ffprobe audio/vo/VO1.wav). The score ducks under each line in
-// renderAudio(); the WAVs are laid on top in the mix step. Empty = no narrator. Keep hits in the gaps between lines.
-const VO = [];                              // e.g. { id: 'VO1', at: 0.6, dur: 2.3 }
-// Optional talking-head captions for narrated films and ads (KIT/references/typography.md §8): word-locked, accent words
-// in a contrasting face, punch-in on emphasis. Paste the object tools/captions.py prints; null = no captions.
+const CUES = {
+  b1: 0.00, b2: 5.40, b3: 9.48, b4: 16.20, b5: 19.56, b6: 28.36, b7: 32.74, b8: 40.60,
+  b9: 47.00, b10: 58.40, b11: 60.52, b12: 65.16, b13: 68.10, b14: 70.43, end: DURATION,
+};
+const VO = [{ id: 'VO1', at: 0, dur: DURATION }];
 const CAPTIONS = null;
-const CAPTION_STYLE = { role: 'display', accentRole: 'display', size: 0.062, caps: false, ink: PALETTE.ink, hi: PALETTE.ink, accent: PALETTE.accent, punch: 0.07 };
+const CAPTION_STYLE = { role: 'text', accentRole: 'text', size: 0.062, caps: false, ink: PALETTE.ink, hi: PALETTE.ink, accent: PALETTE.accent, punch: 0.07 };
 
-// Scenes: [from, to) in seconds. Long films: chapters of 15-30 s are an internal structure (one function per scene,
-// for targeted edits); the viewer sees one film: one arc, one look, motifs that travel, connecting transitions.
-// action = what the subject does in the scene (one action; the camera move alone is not a scene; qc.py action checks it).
-// Each scene opens with its camera line: "name, seconds, speed easing, target" (KIT/references/camera-moves.md).
-// in = the transition INTO the scene: { type: 'cut' | 'smash' | 'match' | 'dissolve' | 'wipe' | 'whip', dur, dir }.
-// amb = the scene's ambience bed: { kind: 'room' | 'air' | 'water' | 'city', gain } (crossfades at the scene edges).
-// blur: true = motion blur from FINISH.shutter in this scene (fast moves: whips, impacts, fast pans, passing objects).
-// Hook rule: scene 1 leads with its action on frame 0 (ease-out = fastest at the start). No fade from black.
+const GAMES = [
+  { y: 1998, s: 99, t: 'ЗЕЛЬДА: ОКАРИНА ВРЕМЕНИ', p: 'nintendo', tag: 'N64' },
+  { y: 1998, s: 96, t: 'ТЕККЕН 3', p: 'multi', tag: '' },
+  { y: 1998, s: 96, t: 'ГРАН ТУРИЗМО', p: 'playstation', tag: 'PS' },
+  { y: 1998, s: 96, t: 'ХАЛФ-ЛАЙФ', p: 'pc', tag: 'PC' },
+  { y: 2001, s: 97, t: 'GTA III', p: 'multi', tag: '' },
+  { y: 2001, s: 97, t: 'ТОНИ ХОУК 3', p: 'multi', tag: '' },
+  { y: 2001, s: 96, t: 'МЕТАЛ ГИР СОЛИД 2', p: 'playstation', tag: 'PS' },
+  { y: 2001, s: 97, t: 'ХАЛО', p: 'xbox', tag: 'XBOX' },
+  { y: 2007, s: 96, t: 'БИОШОК', p: 'multi', tag: '' },
+  { y: 2007, s: 97, t: 'СУПЕР МАРИО ГЭЛАКСИ', p: 'nintendo', tag: '' },
+  { y: 2011, s: 96, t: 'СКАЙРИМ', p: 'multi', tag: '' },
+  { y: 2013, s: 97, t: 'GTA V', p: 'multi', tag: '' },
+  { y: 2017, s: 97, t: 'ЗЕЛЬДА: ДЫХАНИЕ ДИКОЙ ПРИРОДЫ', p: 'nintendo', tag: '' },
+  { y: 2022, s: 96, t: 'ЭЛДЕН РИНГ', p: 'multi', tag: '' },
+  { y: 2023, s: 96, t: 'БАЛДУРС ГЕЙТ 3', p: 'multi', tag: '' },
+  { y: 2023, s: 96, t: 'ЗЕЛЬДА: СЛЁЗЫ КОРОЛЕВСТВА', p: 'nintendo', tag: '' },
+  { y: 2026, s: 96, t: 'ОКАРИНА ВРЕМЕНИ', p: 'nintendo', tag: 'SWITCH 2' },
+  { y: 2026, s: 99, t: 'GTA VI', p: 'multi', tag: '' },
+];
+const EXCLUSIVES = [
+  { label: 'NINTENDO', n: 12 }, { label: 'PLAYSTATION', n: 5 }, { label: 'PC', n: 2 },
+  { label: 'SEGA', n: 2 }, { label: 'XBOX', n: 1 }, { label: 'МУЛЬТИ', n: 11 },
+];
+
+const SUBS = [
+  [0.12, 2.68, 'За тридцать лет лишь тридцать три игры получили'],
+  [2.68, 5.40, 'на Метакритике девяносто шесть баллов и выше. И'],
+  [5.40, 6.04, 'только две,'],
+  [6.199, 9.08, 'девяносто девять. Между ними двадцать восемь лет.'],
+  [9.479, 10.04, 'Первая,'],
+  [10.279, 12.20, '«Легенда о Зельде: Окарина времени»,'],
+  [12.359, 13.88, 'Нинтендо шестьдесят четыре,'],
+  [13.957, 15.96, 'девяносто восьмой год. Вторая,'],
+  [16.20, 17.32, 'GTA шесть,'],
+  [17.401, 19.48, 'двадцать шестой. Золотой век,'],
+  [19.56, 22.68, 'рубеж столетий. Девяносто восьмой: «Теккен 3»,'],
+  [22.76, 23.72, '«Гран Туризмо»,'],
+  [23.846, 25.32, '«Халф-Лайф» и «Зельда»,'],
+  [25.402, 28.36, 'четыре шедевра за один год. Две тысячи первый:'],
+  [28.36, 29.32, '«GTA III»,'],
+  [29.467, 30.20, '«Тони Хоук»,'],
+  [30.44, 31.80, '«Метал Гир Солид 2»,'],
+  [31.96, 32.60, '«Хало»,'],
+  [32.738, 35.48, 'ещё четыре. Потом всё реже. «Биошок»,'],
+  [35.64, 36.92, '«Супер Марио Гэлакси»,'],
+  [37.003, 37.80, '«Скайрим»,'],
+  [37.88, 40.60, '«GTA V». И самая длинная пауза'],
+  [40.60, 42.60, 'в списке: три с половиной года тишины,'],
+  [42.84, 45.00, 'от пятой GTA до «Дыхания дикой'],
+  [45.00, 46.92, 'природы». Кто хозяин списка?'],
+  [47.127, 47.88, 'Нинтендо,'],
+  [47.96, 50.28, 'двенадцать эксклюзивов. Плейстейшн,'],
+  [50.359, 51.88, 'пять. ПК и Сега,'],
+  [51.988, 53.32, 'по два. Иксбокс,'],
+  [53.464, 55.80, 'один. «Зельда» встречается пять раз,'],
+  [55.88, 58.36, 'больше любой другой серии. GTA,'],
+  [58.517, 60.44, 'четыре. Последние строчки,'],
+  [60.522, 61.32, '«Элден Ринг»,'],
+  [61.40, 62.60, '«Балдурс Гейт 3»,'],
+  [62.75, 65.08, '«Слёзы королевства». И снова «Окарина»,'],
+  [65.16, 67.96, 'переиздание на Switch 2. Девяносто девять,'],
+  [68.125, 70.28, 'потолок. Кто первым возьмёт сотню?'],
+  [70.427, 70.92, 'Подпишись,'],
+  [71.079, 71.88, 'узнаем первыми.'],
+];
+
 const SCENES = [
-  { chapter: 'C1', from: CUES.gather, to: CUES.impact, draw: fieldGathers, action: 'the dots swirl inward', amb: { kind: 'air', gain: 0.05 } },
-  { chapter: 'C1', from: CUES.impact, to: CUES.reveal, draw: ringSnaps, action: 'the swarm snaps into a ring', in: { type: 'smash' }, amb: { kind: 'room', gain: 0.06 }, blur: true },
-  { chapter: 'C1', from: CUES.reveal, to: CUES.end, draw: titleHolds, action: 'the ring closes around the title', in: { type: 'dissolve', dur: 0.4 }, amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b1, to: CUES.b2, draw: riOpen, action: 'the teal plate prints in and a halftone grid of dots adds up to 33', amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b2, to: CUES.b3, draw: riTwoNines, action: 'a teal 99 and a coral 99 disc slide together until they overlap', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b3, to: CUES.b4, draw: riZelda98, action: 'a knocked-out N64 silhouette fills in as its teal plate arrives', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 }, blur: true },
+  { from: CUES.b4, to: CUES.b5, draw: riGta26, action: 'a coral shape grows over the frame and shrinks into the 2026 page', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b5, to: CUES.b6, draw: riGolden1998, action: 'four pages turn, each printing one more game onto the sheet', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.05 } },
+  { from: CUES.b6, to: CUES.b7, draw: riGolden2001, action: 'four more pages turn for 2001', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.05 } },
+  { from: CUES.b7, to: CUES.b8, draw: riClimb, action: 'the registration drifts further apart as the years climb and space out', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b8, to: CUES.b9, draw: riGap, action: 'the sheet holds blank on a drifting registration, then snaps back on one hard print', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.02 }, blur: true },
+  { from: CUES.b9, to: CUES.b10, draw: riStats, action: 'six halftone dot fields grow, one per platform, into their totals', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b10, to: CUES.b11, draw: riSeries, action: 'teal stamps print a row of five, then coral stamps print a row of four', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b11, to: CUES.b12, draw: riLatest, action: 'three more pages turn for the newest games', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.05 } },
+  { from: CUES.b12, to: CUES.b13, draw: riAgain, action: 'two ghost prints of the same shape converge and snap into register', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 } },
+  { from: CUES.b13, to: CUES.b14, draw: riCeiling, action: 'the full overprint of both inks fills the 99 disc beside an empty knockout 100', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.03 } },
+  { from: CUES.b14, to: CUES.end, draw: riSubscribe, action: 'the finished sheet is pasted up on the wall as the last print of the day', in: { type: 'cut' }, amb: { kind: 'room', gain: 0.04 }, blur: true },
 ];
 
-// Picture-locked sound effects, one row per picture event, on the same CUES: { at, voice, gain, dur, kind, wet }.
-// voice: hit · whoosh (a low swell peaking at at + dur / 2: put that on a cut that matters) · riser · tick · air (a real
-// rush of air only) · foley (kind: step | tap | cloth); wet = send to the shared ROOM (0-1). Designed sounds are accents for
-// the moments that carry meaning, never one per cut: make.py counts them (references/sound.md §5).
 const SFX = [
-  { at: CUES.impact - 1.6, voice: 'riser', dur: 1.6, gain: 0.25, wet: 0.2 },  // builds into the impact
-  { at: CUES.impact, voice: 'hit', gain: 0.9, wet: 0.35 },                    // the impact (picture flashes here)
-  { at: CUES.impact + 0.04, voice: 'foley', kind: 'tap', gain: 0.35, wet: 0.3 },
-  { at: CUES.reveal - 0.35, voice: 'whoosh', dur: 0.7, gain: 0.3, wet: 0.25 }, // into the title
+  { at: CUES.b1, voice: 'foley', kind: 'tap', gain: 0.4, wet: 0.2 },
+  { at: CUES.b2, voice: 'hit', gain: 0.5, wet: 0.15 },
+  { at: CUES.b3, voice: 'whoosh', dur: 0.5, gain: 0.3, wet: 0.2 },
+  { at: CUES.b4, voice: 'whoosh', dur: 0.4, gain: 0.32, wet: 0.2 },
+  { at: CUES.b5, voice: 'tick', gain: 0.45, wet: 0.15 },
+  { at: CUES.b6, voice: 'tick', gain: 0.45, wet: 0.15 },
+  { at: CUES.b7, voice: 'air', dur: 1.2, gain: 0.16, wet: 0.25 },
+  { at: CUES.b8, voice: 'riser', dur: 2.0, gain: 0.22, wet: 0.3 },
+  { at: CUES.b8 + 4.4, voice: 'hit', gain: 0.62, wet: 0.2 },
+  { at: CUES.b9, voice: 'foley', kind: 'tap', gain: 0.32, wet: 0.2 },
+  { at: CUES.b10, voice: 'foley', kind: 'tap', gain: 0.3, wet: 0.2 },
+  { at: CUES.b11, voice: 'tick', gain: 0.4, wet: 0.15 },
+  { at: CUES.b12, voice: 'air', dur: 0.8, gain: 0.2, wet: 0.25 },
+  { at: CUES.b13, voice: 'riser', dur: 1.4, gain: 0.26, wet: 0.3 },
+  { at: CUES.b14, voice: 'hit', gain: 0.6, wet: 0.2 },
+];
+const ROOM = { secs: 1.8, decay: 2.0, tone: 3200 };
+const ARRANGEMENT = [
+  { section: 'intro', from: CUES.b1, to: CUES.b8, parts: ['vibes', 'bass', 'brush'] },
+  { section: 'quiet', from: CUES.b8, to: CUES.b9, parts: ['bass'] },
+  { section: 'stats', from: CUES.b9, to: CUES.b13, parts: ['vibes', 'bass', 'brush', 'guitar'] },
+  { section: 'finale', from: CUES.b13, to: DURATION, parts: ['vibes', 'bass', 'brush', 'guitar'] },
 ];
 
-// One shared reverb space for the whole film (a generated, seeded impulse), so every sound sits in the same room.
-const ROOM = { secs: 2.2, decay: 3.2, tone: 5000 };
+// ---------------------------------------------------------------- the print (risograph.md §2) ----------------------------------------------------------------
+// Two plates, each a density 0..1; composited paper × mix(1, ink, density) via 'multiply' (true overprint), with a
+// halftone screen at mid densities, a fixed misregistration offset per shot and a paper-white knockout for reveals.
+const halftoneTile = lazy(() => {
+  const mk = (angleDeg, rgb) => {
+    const cell = Math.max(5, Math.round(S.u / 150)), c = document.createElement('canvas');
+    c.width = cell; c.height = cell;
+    const x = c.getContext('2d'); x.clearRect(0, 0, cell, cell);
+    x.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},1)`;
+    x.beginPath(); x.arc(cell / 2, cell / 2, cell * 0.33, 0, TAU); x.fill();
+    return { c, angle: angleDeg * Math.PI / 180 };
+  };
+  return { a: mk(15, hexToRgb(PALETTE.ink1)), b: mk(-15, hexToRgb(PALETTE.ink2)) };
+});
+function hexToRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 
-// Music arrangement: who plays where. Sections tile the film; a part plays only inside its sections; sustained parts
-// run once across neighbouring sections (spans()), beat parts use half-open beat lists (beats()), so nothing doubles at
-// a section or loop boundary. checkArrangement() validates the table before any render.
-const ARRANGEMENT = [                       // the music's sections; parts: the players this film's card names
-  { section: 'intro', from: 0, to: CUES.impact, parts: [] },
-  { section: 'drive', from: CUES.impact, to: CUES.reveal, parts: [] },
-  { section: 'title', from: CUES.reveal, to: CUES.end, parts: [] },
-];
+function riInk(g, S, path, ink, density, which) {                  // fill path with a plate: solid above ~0.9, else a halftone screen
+  if (density <= 0.02) return;
+  g.save(); path(g); g.clip();
+  g.globalCompositeOperation = 'multiply';
+  if (density >= 0.92) { g.fillStyle = ink; g.fillRect(0, 0, S.W, S.H); }
+  else {
+    const tile = which === 1 ? halftoneTile().a : halftoneTile().b;
+    g.globalAlpha = Math.min(1, density * 1.15);
+    g.translate(S.W / 2, S.H / 2); g.rotate(tile.angle); g.translate(-S.W / 2, -S.H / 2);
+    g.fillStyle = g.createPattern(tile.c, 'repeat'); g.fillRect(-S.W, -S.H, S.W * 3, S.H * 3);
+  }
+  g.restore();
+}
+function riKnock(g, S, path) {                                     // paper-white knockout: forces paper regardless of plates beneath
+  g.save(); path(g); g.clip(); g.globalCompositeOperation = 'source-over'; g.fillStyle = PALETTE.paper; g.fillRect(0, 0, S.W, S.H); g.restore();
+}
+function riPaper(g, S) { g.fillStyle = PALETTE.paper; g.fillRect(0, 0, S.W, S.H); }
+function regOffset(seed, t, kickAt = -1, kickAmt = 10) {            // fixed per-shot misregistration + an optional decaying kick
+  const r = rng(seed), dx = (r() - 0.5) * 4, dy = (r() - 0.5) * 3;
+  let kx = 0, ky = 0;
+  if (kickAt >= 0) { const dt = t - kickAt; if (dt >= 0 && dt < 0.3) { const e = Math.exp(-dt * 10) * Math.cos(dt * 40); kx = kickAmt * e; ky = kickAmt * 0.6 * e; } }
+  return [dx + kx, dy + ky];
+}
+function riText(g, S, str, x, y, size, ink, weight = 700, align = 'center', role = 'display') {
+  setType(g, TYPE, role, size, { weight }); g.fillStyle = ink; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(str, x, y);
+}
+function rectPath(x, y, w, h) { return (g) => { g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); }; }
+function circPath(x, y, r) { return (g) => { g.beginPath(); g.arc(x, y, r, 0, TAU); }; }
 
-// EXAMPLE SCENES (fieldGathers, ringSnaps, titleHolds): they only show how the helpers work. Delete them, their SCENES
-// rows, CUES and SFX before the first preview; nothing of them appears in a film (SKILL.md Hard rules: no shortcuts).
-function fieldGathers(g, k, t, S) {
-  // dolly in, 3 s, medium ease-out, toward the centre
-  const cam = CAM.base(); CAM.dolly(cam, EASE.out(k), 1.3, 0.75);
-  for (const z of [0.9, 0.35, 0]) plane(g, S, cam, z, (g) => {        // three depth planes: real parallax
-    const r = rng(11 + z * 10);
-    for (let i = 0; i < 90; i++) {
-      const a = r() * TAU, d = 0.15 + r() * 0.9, sp = 0.2 + r() * 0.8, pull = EASE.in(k);
-      const x = Math.cos(a + t * 0.25 * sp) * d * (1 - 0.7 * pull);
-      const y = Math.sin(a + t * 0.25 * sp) * d * (1 - 0.7 * pull) * 1.6;
-      dot(g, S, x, y, 0.004 + r() * 0.006, i % 17 ? PALETTE.ink : PALETTE.accent, 0.35 + 0.65 * r());
-    }
-  });
+// Plain-line subtitles from the SRT (craft.md §5): a paper-white knockout strip, text on one plate — the style's own
+// subtitle language (styles/risograph.md §4). 64 px; the strip's bottom edge never passes y=1720 at 1080x1920.
+function riCaptions(g, S, t) {
+  const row = SUBS.find((r) => t >= r[0] && t < r[1]);
+  if (!row) return;
+  const txt = row[2], size = 64 * (S.H / 1920);
+  setType(g, TYPE, 'text', size, { weight: 700 });
+  g.textAlign = 'center';
+  const maxW = S.W * 0.86, lines = wrap(g, txt, maxW, true), lh = size * 1.22;
+  const padY = size * 0.5, boxH = lines.length * lh + padY * 2, yBottom = Math.min(S.H - 200 * (S.H / 1920), S.H * 0.895);
+  const yTop = yBottom - boxH, cx = S.W / 2, cw = maxW + size * 1.2;
+  riKnock(g, S, rectPath(cx, yTop + boxH / 2, cw, boxH));
+  g.fillStyle = PALETTE.ink1; g.textBaseline = 'middle';
+  for (let i = 0; i < lines.length; i++) g.fillText(lines[i], cx, yTop + padY + lh * i + lh / 2);
 }
 
-function ringSnaps(g, k, t, S) {
-  // handheld, 2.5 s, fast settle, on the ring (shake decays after the impact)
-  const cam = CAM.base(); CAM.dolly(cam, EASE.out(k), 0.75, 0.85); CAM.handheld(cam, t * 6, 4 * (1 - EASE.out(Math.min(1, k * 2))) + 0.3);
-  plane(g, S, cam, 0, (g) => {
-    const r = rng(11), ring = 0.32 + 0.04 * Math.sin(t * 3);
-    for (let i = 0; i < 260; i++) {
-      const a = (i / 260) * TAU + t * 0.6, j = (r() - 0.5) * 0.6 * (1 - EASE.out(Math.min(1, k * 1.5)));
-      dot(g, S, Math.cos(a) * (ring + j), Math.sin(a) * (ring + j), 0.006, i % 17 ? PALETTE.ink : PALETTE.accent, 0.9);
-    }
-  });
-  flash(g, S, Math.max(0, 1 - k * 6) * 0.6);
+// ---------------------------------------------------------------- scenes ----------------------------------------------------------------
+function riOpen(g, k, t, S) {
+  riPaper(g, S);
+  const [dx, dy] = regOffset(1, t);
+  g.save(); g.translate(dx, dy);
+  riText(g, S, 'ЗА ТРИДЦАТЬ ЛЕТ', S.W / 2, S.H * 0.18, S.u * 0.044, PALETTE.ink1, 800);
+  const n = Math.round(33 * EASE.out(Math.min(1, k * 1.3))), cols = 6, rows = 6, cell = S.u * 0.075;
+  const x0 = S.W / 2 - cols * cell / 2, y0 = S.H * 0.30;
+  for (let i = 0; i < 33; i++) {
+    const c = i % cols, r = Math.floor(i / cols), on = i < n;
+    if (!on) continue;
+    riInk(g, S, circPath(x0 + c * cell + cell / 2, y0 + r * cell + cell / 2, cell * 0.33), PALETTE.ink1, 1, 1);
+  }
+  riText(g, S, String(n), S.W / 2, S.H * 0.62, S.u * 0.15, PALETTE.ink2, 800);
+  riText(g, S, 'ИГРЫ НА 96+', S.W / 2, S.H * 0.71, S.u * 0.03, PALETTE.ink1, 600, 'center', 'text');
+  g.restore();
+  riCaptions(g, S, t);
 }
 
-function titleHolds(g, k, t, S) {
-  // dolly zoom, 3 s, slow ease-in-out, on the title (the title holds its size, the field behind it looms)
-  const cam = CAM.base(); CAM.dollyZoom(cam, EASE.inOut(k), 0.8, 1.8, 0);
-  plane(g, S, cam, 1.2, (g) => {
-    const r = rng(5);
-    for (let i = 0; i < 160; i++) dot(g, S, (r() - 0.5) * 3, (r() - 0.5) * 4, 0.006, PALETTE.dim, 0.8);
-  });
-  plane(g, S, cam, 0, (g) => {
-    const R = lerp(0.36, 0.2, EASE.inOut(Math.min(1, k * 1.4)));
-    // a disc lit from the upper left: shade() bands the light by the look (smooth, or toon steps), inkLine() outlines it
-    for (let i = 0; i < 8; i++) {
-      const l = 0.25 + 0.6 * i / 7, rr = R * 0.9 * (1 - 0.55 * i / 7);
-      g.beginPath(); g.arc(-R * 0.25 * i / 7, -R * 0.25 * i / 7, rr, 0, TAU); g.fillStyle = shade(PALETTE.dim, l); g.fill();
-    }
-    g.beginPath(); g.arc(0, 0, R * 0.9, 0, TAU); inkLine(g, S);
-    circle(g, S, 0, 0, R, PALETTE.accent, 0.006);
-    // the title rises in letter by letter; on a variable display face its weight breathes with the beat
-    const breathing = TYPE.roles.display?.axes?.wght ? breathe(t, BPM, 560, 760) : 700;
-    text(g, S, TITLE, 0, 0, 0.085, PALETTE.ink, 1, null, { weight: breathing, reveal: Math.min(1, k * 1.6), spread: 0.55 });
-  });
+function riTwoNines(g, k, t, S) {
+  riPaper(g, S);
+  const [dx, dy] = regOffset(2, t); g.save(); g.translate(dx, dy);
+  const slide = EASE.out(Math.min(1, k * 1.6)), r = S.u * 0.2;
+  const ax = lerp(S.W * 0.28, S.W * 0.42, slide), bx = lerp(S.W * 0.72, S.W * 0.58, slide), ay = S.H * 0.4;
+  riInk(g, S, circPath(ax, ay, r), PALETTE.ink1, 1, 1);
+  riInk(g, S, circPath(bx, ay, r), PALETTE.ink2, 1, 2);
+  riText(g, S, '99', ax - r * 0.5, ay, S.u * 0.08, PALETTE.paper, 800);
+  riText(g, S, '99', bx + r * 0.5, ay, S.u * 0.08, PALETTE.paper, 800);
+  riText(g, S, 'ТОЛЬКО ДВЕ ДОШЛИ ДО ПОТОЛКА', S.W / 2, S.H * 0.18, S.u * 0.036, PALETTE.ink1, 700);
+  if (k > 0.3) riText(g, S, Math.round(lerp(0, 28, EASE.out(Math.min(1, (k - 0.3) / 0.6)))) + ' ЛЕТ МЕЖДУ НИМИ', S.W / 2, S.H * 0.68, S.u * 0.034, PALETTE.ink2, 700);
+  g.restore(); riCaptions(g, S, t);
 }
 
-// Music, in the same timeline: one continuous track following ARRANGEMENT; chapters follow its sections, it never
-// restarts per chapter. ctx is an OfflineAudioContext; out is the music bus. Ambience (SCENES amb), SFX and the ROOM
-// are added by renderAudio(). Leads: pluck() or lead() (low-passed, soft attack), never a raw saw or square.
+function riZelda98(g, k, t, S) {
+  riPaper(g, S);
+  const [dx, dy] = regOffset(3, t); g.save(); g.translate(dx, dy);
+  riText(g, S, 'ПЕРВАЯ', S.W / 2, S.H * 0.16, S.u * 0.04, PALETTE.ink1, 700);
+  const fill = EASE.out(Math.min(1, k * 1.6));
+  // a triangle (N64-ish mark) knocked out of the paper, then filled by its own plate arriving
+  const cx = S.W / 2, cy = S.H * 0.42, rr = S.u * 0.22;
+  const tri = (g) => { g.beginPath(); g.moveTo(cx, cy - rr); g.lineTo(cx + rr * 0.87, cy + rr * 0.5); g.lineTo(cx - rr * 0.87, cy + rr * 0.5); g.closePath(); };
+  riInk(g, S, tri, PALETTE.ink1, fill, 1);
+  riText(g, S, '99', cx, cy, S.u * 0.07, fill > 0.6 ? PALETTE.paper : PALETTE.ink1, 800);
+  riText(g, S, 'ЗЕЛЬДА: ОКАРИНА ВРЕМЕНИ', cx, S.H * 0.62, S.u * 0.03, PALETTE.ink1, 700);
+  riText(g, S, '1998 · N64', cx, S.H * 0.67, S.u * 0.024, PALETTE.ink2, 600, 'center', 'text');
+  g.restore(); riCaptions(g, S, t);
+}
+
+function riGta26(g, k, t, S) {
+  riPaper(g, S);
+  const [dx, dy] = regOffset(4, t); g.save(); g.translate(dx, dy);
+  const grow = EASE.out(Math.min(1, k * 2)), shrink = k > 0.4 ? EASE.inOut(Math.min(1, (k - 0.4) / 0.6)) : 0;
+  const r = lerp(0, S.u * 1.4, grow) * (1 - shrink * 0.78);
+  riInk(g, S, circPath(S.W / 2, S.H * 0.46, r), PALETTE.ink2, 1, 2);
+  if (shrink > 0.3) {
+    riText(g, S, '99', S.W / 2, S.H * 0.46, S.u * 0.08, PALETTE.paper, 800);
+    riText(g, S, 'GTA VI', S.W / 2, S.H * 0.62, S.u * 0.036, PALETTE.ink2, 800);
+    riText(g, S, '2026', S.W / 2, S.H * 0.67, S.u * 0.024, PALETTE.ink1, 600, 'center', 'text');
+  }
+  riText(g, S, 'ВТОРАЯ', S.W / 2, S.H * 0.16, S.u * 0.04, PALETTE.ink1, 700);
+  g.restore(); riCaptions(g, S, t);
+}
+
+function pagesTurn(g, S, k, t, seed, cardName, games, ink1first = true) {
+  riPaper(g, S);
+  const [dx, dy] = regOffset(seed, t); g.save(); g.translate(dx, dy);
+  riText(g, S, cardName, S.W / 2, S.H * 0.14, S.u * 0.04, PALETTE.ink1, 700);
+  const rowY = [0.30, 0.47, 0.64, 0.81];
+  for (let i = 0; i < games.length; i++) {
+    const kk = Math.min(1, Math.max(0, k * 1.5 - i * 0.16) * 2.2);
+    if (kk <= 0) continue;
+    const ink = (i % 2 === 0) === ink1first ? PALETTE.ink1 : PALETTE.ink2, which = ((i % 2 === 0) === ink1first) ? 1 : 2;
+    riInk(g, S, rectPath(S.W / 2, S.H * rowY[i], S.W * 0.78, S.u * 0.13), ink, Math.min(1, kk * 1.4), which);
+    if (kk > 0.5) {
+      riText(g, S, games[i].t, S.W * 0.14, S.H * rowY[i] - S.u * 0.012, S.u * 0.024, PALETTE.paper, 700, 'left');
+      riText(g, S, String(games[i].y) + ' · ' + games[i].s, S.W * 0.14, S.H * rowY[i] + S.u * 0.02, S.u * 0.018, PALETTE.paper, 500, 'left', 'text');
+    }
+  }
+  g.restore();
+}
+function riGolden1998(g, k, t, S) { pagesTurn(g, S, k, t, 5, '1998 · ЗОЛОТОЙ ГОД', GAMES.slice(1, 4).concat([GAMES[0]])); riCaptions(g, S, t); }
+function riGolden2001(g, k, t, S) { pagesTurn(g, S, k, t, 6, '2001', GAMES.slice(4, 8), false); riCaptions(g, S, t); }
+
+function riClimb(g, k, t, S) {
+  riPaper(g, S);
+  const drift = lerp(2, 14, k), r0 = rng(7), dx1 = (r0() - 0.5) * 2 + drift * 0.5, dy1 = (r0() - 0.5) * 2;
+  const dx2 = (r0() - 0.5) * 2 - drift * 0.5, dy2 = (r0() - 0.5) * 2;
+  riText(g, S, 'ПОТОМ ВСЁ РЕЖЕ', S.W / 2, S.H * 0.14, S.u * 0.038, PALETTE.ink1, 700);
+  const games4 = [GAMES[8], GAMES[9], GAMES[10], GAMES[11]], ys = [0.30, 0.48, 0.66, 0.84];
+  for (let i = 0; i < 4; i++) {
+    const kk = Math.min(1, Math.max(0, k * 1.1 - i * 0.22) * 2.5); if (kk <= 0) continue;
+    g.save(); g.translate(i % 2 ? dx1 : dx2, i % 2 ? dy1 : dy2);
+    riInk(g, S, rectPath(S.W / 2, S.H * ys[i], S.W * 0.78, S.u * 0.12), i % 2 ? PALETTE.ink1 : PALETTE.ink2, Math.min(1, kk * 1.4), i % 2 ? 1 : 2);
+    riText(g, S, games4[i].t + '  ' + games4[i].y, S.W / 2, S.H * ys[i], S.u * 0.022, PALETTE.paper, 700);
+    g.restore();
+  }
+  riCaptions(g, S, t);
+}
+
+function riGap(g, k, t, S) {
+  riPaper(g, S);
+  const drift = lerp(2, 20, Math.min(1, k * 1.5)), ph = t * 1.3;
+  const dx = Math.sin(ph) * drift, dy = Math.cos(ph * 0.7) * drift * 0.5;
+  riText(g, S, '3,5 ГОДА ТИШИНЫ', S.W / 2 + dx, S.H * 0.4 + dy, S.u * 0.04, PALETTE.dim, 600);
+  if (k > 0.62) {
+    const kk = (k - 0.62) / 0.38, [kx, ky] = regOffset(8, t, CUES.b8 - CUES.b8, 12);
+    g.save(); g.translate(kx, ky);
+    riInk(g, S, rectPath(S.W / 2, S.H * 0.5, S.W * 0.86, S.u * 0.24), PALETTE.ink1, Math.min(1, kk * 2.4), 1);
+    riText(g, S, 'ДЫХАНИЕ ДИКОЙ ПРИРОДЫ', S.W / 2, S.H * 0.46, S.u * 0.03, PALETTE.paper, 800);
+    riText(g, S, '2017 · 97', S.W / 2, S.H * 0.54, S.u * 0.022, PALETTE.paper, 600, 'center', 'text');
+    g.restore();
+  }
+  riCaptions(g, S, t);
+}
+
+function riStats(g, k, t, S) {
+  riPaper(g, S);
+  riText(g, S, 'КТО ХОЗЯИН СПИСКА?', S.W / 2, S.H * 0.12, S.u * 0.04, PALETTE.ink1, 700);
+  const n = EXCLUSIVES.length, cols = 3, rows = 2, cw = S.W / cols, chh = S.H * 0.3;
+  for (let i = 0; i < n; i++) {
+    const e = EXCLUSIVES[i], col = i % cols, row = Math.floor(i / cols);
+    const cx = cw * col + cw / 2, cy = S.H * 0.3 + row * chh;
+    const kk = Math.min(1, Math.max(0, k * 1.4 - i * 0.1) * 1.8), on = Math.round(e.n * EASE.out(kk));
+    const cols2 = Math.min(e.n, 4), rows2 = Math.ceil(e.n / cols2), cell = S.u * 0.045;
+    const gx0 = cx - cols2 * cell / 2, gy0 = cy - rows2 * cell / 2;
+    for (let j = 0; j < e.n; j++) { if (j >= on) continue; const c = j % cols2, r2 = Math.floor(j / cols2);
+      riInk(g, S, circPath(gx0 + c * cell + cell / 2, gy0 + r2 * cell + cell / 2, cell * 0.32), i % 2 ? PALETTE.ink2 : PALETTE.ink1, 1, i % 2 ? 2 : 1); }
+    riText(g, S, String(on), cx, cy + S.u * 0.07, S.u * 0.034, PALETTE.ink1, 700);
+    riText(g, S, e.label, cx, cy + S.u * 0.1, S.u * 0.018, PALETTE.ink2, 600, 'center', 'text');
+  }
+  riCaptions(g, S, t);
+}
+
+function riSeries(g, k, t, S) {
+  riPaper(g, S);
+  riText(g, S, 'САМЫЕ ЧАСТЫЕ СЕРИИ', S.W / 2, S.H * 0.14, S.u * 0.038, PALETTE.ink1, 700);
+  const stamp = (n, y, ink, which, label, kOff) => {
+    const w = S.u * 0.1, gap = S.u * 0.02, x0 = S.W / 2 - (n * (w + gap)) / 2;
+    for (let i = 0; i < n; i++) { const kk = Math.min(1, Math.max(0, (k - kOff) * 1.8 - i * 0.14) * 3); if (kk <= 0) continue;
+      riInk(g, S, circPath(x0 + i * (w + gap) + w / 2, y, w / 2), ink, Math.min(1, kk * 1.6), which); }
+    riText(g, S, label + ' ×' + n, S.W / 2, y + S.u * 0.11, S.u * 0.03, ink, 700);
+  };
+  stamp(5, S.H * 0.40, PALETTE.ink1, 1, 'ЗЕЛЬДА', 0);
+  stamp(4, S.H * 0.68, PALETTE.ink2, 2, 'GTA', 0.42);
+  riCaptions(g, S, t);
+}
+
+function riLatest(g, k, t, S) { pagesTurn(g, S, k, t, 9, 'ПОСЛЕДНИЕ СТРОЧКИ', GAMES.slice(13, 16)); riCaptions(g, S, t); }
+
+function riAgain(g, k, t, S) {
+  riPaper(g, S);
+  const conv = EASE.inOut(Math.min(1, k * 1.6)), sep = lerp(S.u * 0.5, 0, conv);
+  riText(g, S, 'И СНОВА ОКАРИНА', S.W / 2, S.H * 0.16, S.u * 0.038, PALETTE.ink1, 700);
+  g.save(); g.globalAlpha = 1; riInk(g, S, circPath(S.W / 2 - sep, S.H * 0.46, S.u * 0.2), PALETTE.ink1, 1, 1);
+  riInk(g, S, circPath(S.W / 2 + sep, S.H * 0.46, S.u * 0.2), PALETTE.ink2, conv > 0.1 ? 1 : 0.6, 2);
+  g.restore();
+  if (conv > 0.7) { riText(g, S, '96', S.W / 2, S.H * 0.46, S.u * 0.07, PALETTE.paper, 800); riText(g, S, 'SWITCH 2 · 2026', S.W / 2, S.H * 0.62, S.u * 0.026, PALETTE.ink2, 600, 'center', 'text'); }
+  riCaptions(g, S, t);
+}
+
+function riCeiling(g, k, t, S) {
+  riPaper(g, S);
+  riText(g, S, '99 · ПОТОЛОК', S.W / 2, S.H * 0.16, S.u * 0.044, PALETTE.ink1, 800);
+  const full = EASE.out(Math.min(1, k * 1.6));
+  riInk(g, S, circPath(S.W * 0.36, S.H * 0.44, S.u * 0.2), PALETTE.ink1, 1, 1);
+  riInk(g, S, circPath(S.W * 0.36, S.H * 0.44, S.u * 0.2 * full), PALETTE.ink2, full, 2);
+  riText(g, S, '99', S.W * 0.36, S.H * 0.44, S.u * 0.07, PALETTE.paper, 800);
+  const blink = (Math.floor(t * 2.2) % 2) ? 1 : 0.5;
+  g.save(); g.globalAlpha = blink;
+  const path100 = circPath(S.W * 0.66, S.H * 0.44, S.u * 0.2);
+  riKnock(g, S, path100);
+  g.lineWidth = S.u * 0.005; g.strokeStyle = PALETTE.ink2; path100(g); g.stroke();
+  riText(g, S, '100?', S.W * 0.66, S.H * 0.44, S.u * 0.055, PALETTE.ink2, 700);
+  g.restore();
+  riText(g, S, 'КТО ПЕРВЫМ ВОЗЬМЁТ СОТНЮ?', S.W / 2, S.H * 0.68, S.u * 0.03, PALETTE.ink1, 600, 'center', 'text');
+  riCaptions(g, S, t);
+}
+
+function riSubscribe(g, k, t, S) {
+  riPaper(g, S);
+  const [dx, dy] = regOffset(14, t); g.save(); g.translate(dx, dy);
+  const sweep = EASE.out(Math.min(1, k * 1.6));
+  riInk(g, S, rectPath(S.W / 2, S.H * 0.46, S.W * 0.7 * sweep, S.u * 0.2), PALETTE.ink1, 1, 1);
+  if (sweep > 0.5) riText(g, S, 'ПОДПИШИСЬ', S.W / 2, S.H * 0.46, S.u * 0.075, PALETTE.paper, 800);
+  if (k > 0.3) riText(g, S, 'УЗНАЕМ ПЕРВЫМИ', S.W / 2, S.H * 0.62, S.u * 0.032, PALETTE.ink2, 700);
+  g.restore(); riCaptions(g, S, t);
+}
+
 function score(ctx, out) {
-  // Written for this film only when the user chose music in code (STATE.md Music line); a recording or the user's
-  // track goes in OWN_MUSIC instead. Everything comes from the card's music line: genre, tempo, key or mode, the
-  // harmony (or none), the groove and the players (KIT/references/sound.md §8).
+  // Warm, dry, handmade (risograph.md §7): vibraphone-style pluck motif, upright bass, a brushed hat, dropping to
+  // bass alone in the "quiet" section.
+  const prog = ['Dm', 'Bb', 'F', 'C'], barLen = bar(1) - bar(0);
+  for (const [a, b] of spans('vibes')) {
+    for (let n = Math.ceil((a - BEAT0) / barLen - 1e-6); bar(n) < b - 1e-6; n++) {
+      const tb = bar(n); if (tb < a - 1e-6) continue;
+      const notes = chord(prog[((n % 4) + 4) % 4], 5);
+      pluck(ctx, out, tb, notes[0], 0.12); pluck(ctx, out, tb + barLen * 0.5, notes[2], 0.09);
+    }
+  }
+  for (const st of grid('brush', 'x...x.x...x.x...')) foley(ctx, out, st.t, 'cloth', st.accent ? 0.07 : 0.045);
+  for (const [a, b] of spans('bass')) {
+    for (let n = Math.ceil((a - BEAT0) / barLen - 1e-6); bar(n) < b - 1e-6; n++) {
+      const tb = bar(n); if (tb < a - 1e-6) continue;
+      bass(ctx, out, tb, barLen * 1.8, hz(prog[((n % 4) + 4) % 4] + '2'), 0.2, { cutoff: 650 });
+    }
+  }
+  for (const [a, b] of spans('guitar')) {
+    for (let n = Math.ceil((a - BEAT0) / barLen - 1e-6); bar(n) < b - 1e-6; n++) {
+      const tb = bar(n); if (tb < a - 1e-6) continue;
+      const notes = chord(prog[((n % 4) + 4) % 4], 4); pluck(ctx, out, tb + barLen * 0.25, notes[1], 0.06);
+    }
+  }
 }
-
 // ============================== HELPERS (picture) ==============================
 const q = new URLSearchParams(location.search);
 const W = +q.get('w') || 1080, H = +q.get('h') || 1920, SEED = +q.get('seed') || 7;
