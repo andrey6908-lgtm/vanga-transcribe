@@ -1,0 +1,33 @@
+name: f007_sbor
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "части плана через запятую (1,2,3)"
+        default: "1,2,3"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: sbor
+        if: contains(format(',{0},', inputs.parts), format(',{0},', matrix.part))
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f007
+          export SBOR_ROOT=$PWD/sbor_out; mkdir -p $SBOR_ROOT
+          python3 sbor.py sbor_plan_${{ matrix.part }}.json 2>&1 | tee sbor_out/sbor.log || true
+          python3 sbor.py sbor_plan_${{ matrix.part }}.json --sheets || true
+          tar cf f007_sbor_${{ matrix.part }}.tar sbor_out
+          tar cf f007_sbor_${{ matrix.part }}_sheets.tar sbor_out/_sheets sbor_out/sbor.log sbor_out/sources.tsv || tar cf f007_sbor_${{ matrix.part }}_sheets.tar sbor_out/sbor.log
+          gh release view f007-src -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f007-src -R ${{ github.repository }} --title "F007 исходники" --notes "F007 «Примаков»: сбор фото (Яндекс), листы, тарболы"
+          gh release upload f007-src f007_sbor_${{ matrix.part }}.tar f007_sbor_${{ matrix.part }}_sheets.tar -R ${{ github.repository }} --clobber
