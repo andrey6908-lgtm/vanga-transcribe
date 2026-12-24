@@ -38,7 +38,8 @@ if not bf:
 fname = bf["name"]
 url = f"https://archive.org/download/{IDENTIFIER}/{fname}"
 dest = os.path.join(OUT, f"{IDENTIFIER}__{fname}")
-r = subprocess.run(["curl", "-L", "-sS", "-o", dest, url, "-A", "F010StalinFilm/1.0 (contact: cptand@gmail.com)"])
+r = subprocess.run(["curl", "-L", "-sS", "-f", "--retry", "5", "--retry-delay", "8", "--retry-all-errors",
+                     "-o", dest, url, "-A", "F010StalinFilm/1.0 (contact: cptand@gmail.com)"])
 if r.returncode != 0 or not os.path.exists(dest) or os.path.getsize(dest) < 10000:
     meta_out["status"] = "DOWNLOAD_FAILED"
     meta_out["file"] = fname
