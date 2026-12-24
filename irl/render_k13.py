@@ -52,7 +52,7 @@ SPEC = [
     W(rep_end(139) + 0.2, "ЗАПИСИ СТАРЫЕ. ГОДЫ НОВЫЕ.", bg_v("WorldInFilm166", 96, bw=True), px=110),
     F("Записи старые", "internet_3_06.jpg", "экран", "", move="in", zoom=0.12),
     V("Годы каждый раз новые", "WorldInFilm166", 96, "газета", "1948 · Welt im Film · archive.org", move="in", zoom=0.08, bw_=True),
-    F("В пятидесятом читатели брошюры", "bender_01.jpg", "машинопись", "", move="in", zoom=0.12, bw_=True, word_="1950", t_word=0.2),
+    F("В пятидесятом читатели брошюры", "rosenheim_1945_01.jpg", "руины города с часовой башней", "1945", move="in", zoom=0.12, bw_=True, word_="1950", t_word=0.2),
     V("В девятнадцатом считали дни", "NASA_Launchpad_Eclipse_HD", 140, "корона", "NASA · archive.org", move="in", zoom=0.08, word_="2019", t_word=0.2),
     F("Между записью и датой всегда", "praha_3_03.jpg", "Карлов мост", "", move="in", zoom=0.12),
     V("который соединяет одно с другим", "ARC-39131", 356, "крестьяне идут по полю", "1944 · archive.org", move="in", zoom=0.08, bw_=True),

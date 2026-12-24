@@ -17,7 +17,7 @@ SPEC = [
     F("Каждый раз кто-то открывал", "compact_3_06.jpg", "стопка журналов", "", move="in", zoom=0.12),
     W("вот он, третий", "«ВОТ ОН, ТРЕТИЙ»", bg_v("2IYG9dUCgBw85Nj8aNW1n16KMcTRo6", 60, bw=True, **PF), px=130),
     V("И каждый раз ночь не наступала", "eclipse_australia", 24, "затмение", "2012 · " + WC, move="out", zoom=0.08),
-    F("Что остаётся", "bender_05.jpg", "печатная машинка", "", move="in", zoom=0.12, bw_=True, word_="ЧТО ОСТАЁТСЯ?", t_word=0.2),
+    F("Что остаётся", "sowjet_1945_07.jpg", "советские танки на дороге", "1945", move="in", zoom=0.12, bw_=True, word_="ЧТО ОСТАЁТСЯ?", t_word=0.2),
     D("Колодезник, которого суд", "urteil_1947_scan_p001.png", "приговор, 19 мая 1947", "«нельзя назвать шарлатаном»", bg_v("ADC-9927", 108, bw=True), box=[50, 282, 1165, 350], cy=0.2, zoom_box=0.6),
     V("Десяток газетных полос", "GermanyHandleWithCare", 68, "улица, 1948", "March of Time · archive.org", move="in", zoom=0.08, bw_=True),
     D("Три издания одной брошюры", "adlmaier_1955_p001.png", "Адльмайер, «Blick in die Zukunft»", "1950 · 1955 · 1961", bg_v("PostwarG_4", 288, bw=True), cy=0.2, scale=1.0),
