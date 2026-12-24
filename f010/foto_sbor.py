@@ -1,11 +1,23 @@
-import json, os, re, sys, urllib.request, urllib.parse
+import json, os, re, sys, time, urllib.request, urllib.parse
 
 UA = "F010StalinFilm/1.0 (research; contact: cptand@gmail.com)"
 
-def http_get(url, headers=None):
+def http_get(url, headers=None, retries=4):
     req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read(), r.headers.get_content_type()
+    last = None
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            time.sleep(1.5)
+            return data, None
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 429:
+                time.sleep(15 * (i + 1))
+                continue
+            raise
+    raise last
 
 def og_image(url):
     data, ctype = http_get(url)
