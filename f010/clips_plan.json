@@ -12,8 +12,8 @@
    },
    {
     "name": "putin_2",
-    "start": 220.3,
-    "dur": 13.7,
+    "start": 220.1,
+    "dur": 14.1,
     "audio": true
    }
   ]
@@ -179,6 +179,177 @@
    {
     "name": "china_c",
     "start": 524,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "ADC-10225",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "zavod_a",
+    "start": 230,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "111-adc-10229",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "zavod_b",
+    "start": 20,
+    "dur": 5.0
+   },
+   {
+    "name": "zavod_d",
+    "start": 60,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "stride-soviet-1926-by-dziga-vertov",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "zavod_c",
+    "start": 100,
+    "dur": 5.0
+   },
+   {
+    "name": "stroyka1926_a",
+    "start": 50,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "ChelovekskinoapparatomManWithAMovieCamera",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "gorod1929_a",
+    "start": 120,
+    "dur": 5.0
+   },
+   {
+    "name": "gorod1929_b",
+    "start": 1220,
+    "dur": 5.0
+   },
+   {
+    "name": "gorod1929_c",
+    "start": 1470,
+    "dur": 5.0
+   },
+   {
+    "name": "gorod1929_d",
+    "start": 60,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "MoscowStrikesBack",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "moscow1941_a",
+    "start": 440,
+    "dur": 5.0
+   },
+   {
+    "name": "moscow1941_b",
+    "start": 540,
+    "dur": 5.0
+   },
+   {
+    "name": "moscow1941_c",
+    "start": 490,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "CB-104",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "korea_a",
+    "start": 190,
+    "dur": 5.0
+   },
+   {
+    "name": "korea_b",
+    "start": 220,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "111-adc-9444",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "korea_c",
+    "start": 20,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "1956-06-07_Red_Carpet_for_Tito",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "tito1956_a",
+    "start": 10,
+    "dur": 5.0
+   },
+   {
+    "name": "tito1956_b",
+    "start": 50,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "mao-zedong-and-stalin-sign-treaty-in-moscow-1950-360p",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "mao1950_a",
+    "start": 0,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "lenins-funeral-moscow-1924",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "lenin1924_a",
+    "start": 30,
+    "dur": 5.0
+   },
+   {
+    "name": "lenin1924_b",
+    "start": 50,
+    "dur": 5.0
+   }
+  ]
+ },
+ {
+  "id": "silent-kino-pravda-no-2",
+  "kind": "archive",
+  "clips": [
+   {
+    "name": "kinopravda1922_a",
+    "start": 40,
     "dur": 5.0
    }
   ]

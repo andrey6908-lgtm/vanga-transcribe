@@ -16,7 +16,7 @@ jobs:
         run: |
           cd f010 && mkdir -p voice/src archiv
           gh release download f010-src -R ${{ github.repository }} -p f010_voice_src.tar -p f010_material.tar --clobber
-          tar xf f010_voice_src.tar -C voice/src && tar xf f010_material.tar -C archiv
+          tar xf f010_voice_src.tar -C voice/src && tar xf f010_material.tar -C archiv && cp voice/src/olga.mp3 archiv/audio/
           for t in $(gh release view f010-clips -R ${{ github.repository }} --json assets --jq '.assets[].name' | grep '^f010_clips_'); do gh release download f010-clips -R ${{ github.repository }} -p "$t" --clobber; done
           mkdir -p archiv/clips && for t in f010_clips_*.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/clips; done; ls archiv/clips | head -40
           cp words/planeta.json voice/src/planeta_words.json

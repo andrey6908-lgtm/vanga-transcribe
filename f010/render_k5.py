@@ -74,7 +74,7 @@ SPEC = [
     ("Только не так, как он пугал", "foto", dict(key=ph("stalin2_1946_stalin2_1946_02.jpg"), place="Сталин, 1946", date=FOTO, cx=0.5, cy=0.3, zoom=0.06, bw=True, word_="НЕ ТАК"), "wipe"),
     ("В октябре пятьдесят второго он в последний раз", "foto", dict(key=ph("stalin_1952_xix_sjezd.jpg"), place="XIX съезд партии · Москва, октябрь 1952", date=FOTO, cx=0.5, cy=0.4, zoom=0.08)),
     ("Запись сохранилась", "chron", dict(file="ovation_a.mp4", start=1.5, place="Сталин в зале · овация", date="год записи не установлен · archive.org")),
-    (o4, "orig", dict(n=4, key=ph("stalin_1952_xix_sjezd.jpg"), who="Иосиф Сталин", what="речь на XIX съезде · 14 октября 1952 · staroeradio.ru", words="", cx=0.5, cy=0.4, zoom=0.05, place="XIX съезд, октябрь 1952", date="фото: Яндекс.Картинки · запись: staroeradio.ru, reportage.su")),
+    (o4, "orig", dict(n=4, key=ph("stalin_1952_xix_sjezd.jpg"), who="Иосиф Сталин", what="речь на XIX съезде · 14 октября 1952 · staroeradio.ru", words="«Товарищи! Разрешите выразить благодарность от имени нашего съезда…»", cx=0.5, cy=0.4, zoom=0.05, place="XIX съезд, октябрь 1952", date="фото: Яндекс.Картинки · запись: staroeradio.ru, reportage.su")),
     ("Через пять месяцев его не станет", "chron", dict(file="ovation_c.mp4", start=1.5, place="Сталин в зале · овация", date="год записи не установлен · archive.org", word_="ПЯТЬ МЕСЯЦЕВ")),
     ("А мы возвращаемся в победный год", "flip", dict(values=["1953", "1951", "1949", "1947", "1945"], label="назад, в победный год", px=240), "wipe"),
     ("Главное слово он сказал там", "words", dict(text="«СНОВА»", sub="главное слово он сказал там", px=170)),

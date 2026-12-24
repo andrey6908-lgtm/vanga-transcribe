@@ -27,6 +27,7 @@ jobs:
           cd f010 && mkdir -p archiv/clips
           for i in 1 2 3; do gh release download f010-src -R ${{ github.repository }} -p f010_material.tar --clobber && tar tf f010_material.tar >/dev/null 2>&1 && break; echo "повтор $i"; sleep 20; done
           tar xf f010_material.tar -C archiv && echo "фото: $(ls archiv/photo | wc -l), сканы: $(ls archiv/scans | wc -l)"
+          gh release download f010-src -R ${{ github.repository }} -p f010_voice_src.tar --clobber && tar xf f010_voice_src.tar -C archiv/audio olga.mp3
           for t in $(gh release view f010-clips -R ${{ github.repository }} --json assets --jq '.assets[].name' | grep '^f010_clips_'); do gh release download f010-clips -R ${{ github.repository }} -p "$t" --clobber; done
           for t in f010_clips_*.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/clips; done; echo "клипов: $(ls archiv/clips | wc -l)"
       - name: probe
