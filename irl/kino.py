@@ -415,8 +415,8 @@ def run(spec, name, music=None, extra=0.0):
         for t in ts: frame(t).save(os.path.join(a.out, "%s_%07.2f.png" % (name, t)))
         sheet(a.out, os.path.join(a.out, "%s_probe.jpg" % name)); print("проб:", len(ts)); return
     total = DUR + extra; n = max(1, a.workers * 2); edges = [total * i / n for i in range(n + 1)]
-    from multiprocessing import Pool
-    with Pool(a.workers) as pool: chunks = pool.map(_chunk, [(i, edges[i], edges[i + 1], a.out) for i in range(n)])
+    import multiprocessing as mp   # Python 3.14: по умолчанию forkserver — глобальные SHOTS не наследуются; нужен fork
+    with mp.get_context("fork").Pool(a.workers) as pool: chunks = pool.map(_chunk, [(i, edges[i], edges[i + 1], a.out) for i in range(n)])
     lst = os.path.join(a.out, "list.txt"); open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(c) for c in chunks))
     silent = os.path.join(a.out, "%s_video.mp4" % name); subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
     wav = os.path.join(a.out, "%s_mix.wav" % name); audio_mix(wav, music, extra=extra)
