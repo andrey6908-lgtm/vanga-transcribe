@@ -1,0 +1,38 @@
+name: f010_words
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "sources | planeta | all"
+        default: "all"
+permissions:
+  contents: write
+jobs:
+  w:
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [sources, planeta]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    if: ${{ inputs.what == 'all' || inputs.what == 'sources' || inputs.what == 'planeta' }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: ${{ inputs.what == 'all' || inputs.what == matrix.what }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q openai-whisper
+      - if: ${{ inputs.what == 'all' || inputs.what == matrix.what }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WHAT: ${{ matrix.what }}
+        run: |
+          cd f010
+          if [ "$WHAT" = "sources" ]; then gh release download f010-src -R ${{ github.repository }} -p f010_material.tar --clobber; else gh release download f010-src -R ${{ github.repository }} -p f010_voice_src.tar --clobber; fi
+          python3 words.py
+      - if: ${{ inputs.what == 'all' || inputs.what == matrix.what }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email "actions@users.noreply.github.com"; git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f010/words && git commit -m "F010: пословная разметка (${{ matrix.what }})" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*7)); done
