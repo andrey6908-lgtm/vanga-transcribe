@@ -1,4 +1,4 @@
-import sys, os, json, subprocess, urllib.request
+import sys, os, json, subprocess, urllib.request, urllib.parse
 
 IDENTIFIER = sys.argv[1]
 CLIPS = json.loads(sys.argv[2])  # [{"start":12.5,"dur":4,"label":"..."}]
@@ -17,7 +17,7 @@ cands = [f for f in meta.get("files", []) if f["name"].lower().endswith(GOOD_EXT
 cands.sort(key=lambda f: int(f.get("size", 0) or 0), reverse=True)
 bf = cands[0]
 fname = bf["name"]
-url = f"https://archive.org/download/{IDENTIFIER}/{fname}"
+url = f"https://archive.org/download/{IDENTIFIER}/" + urllib.parse.quote(fname)
 src = os.path.join(OUT, f"{IDENTIFIER}__src")
 subprocess.run(["curl", "-L", "-sS", "-o", src, url, "-A", "F010StalinFilm/1.0 (contact: cptand@gmail.com)"], check=True)
 
