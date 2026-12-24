@@ -11,7 +11,7 @@ SPEC = [
     V("И заголовок", "vogt_berndt_teil1", 2880, None, None, frame=VBS, move="in", zoom=0.06),
     F("Фамилия с ошибкой", "schreibmaschine_3_02.jpg", "машинопись", "", move="in", zoom=0.12, bw_=True, word_="«IRLMAYR AUS ITZLING»", t_word=0.2),
     V("И городок не тот", "PostwarG_4", 312, "Мюнхен, 1947", PG, move="in", zoom=0.08, bw_=True),
-    F("Название тексту дали", "laufen_2_06.jpg", "Лауфен на закате", "", move="in", zoom=0.12),
+    F("Название тексту дали", "alpen_3_06.jpg", "церковь на Кёнигзе, теплоход", "", move="in", zoom=0.12),
     V("Будто бы его напечатал", "WorldInFilm166", 96, "немецкая газета", "1948 · Welt im Film · archive.org", move="in", zoom=0.08, bw_=True),
     W("Какой именно", "КАКОЙ «КУРЬЕР» — НЕ ЗНАЕТ НИКТО", bg_v("GermanyHandleWithCare", 68, bw=True), px=96),
     D("Читаем по строкам", "kurier_unbekannt_1945_p002.png", "Курьер-текст, лист 2", "машинописная копия", bg_v("1945-03-26_Allies_Drive_Across_Rhine_To_Victory", 216, bw=True), cy=0.3, scale=1.0),
