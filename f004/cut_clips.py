@@ -3,7 +3,7 @@
 """F004: нарезка кусков хроники по списку clips_KN.json (ключ, старт, длина) и кусков цитат по quotes.json → archiv/clips/ (локально, лёгкая механика:
 короткие куски ≤5 с, 1280 по ширине, nice 19, 1 поток). Затем tar → релиз f004-clips (clips_KN.tar)."""
 import json, os, subprocess, sys, glob
-V = "/mnt/i/YouTube/ФИЛЬМЫ/ПОЛИТИЧЕСКИЕ_ПРЕДСКАЗАНИЯ/F004/archiv/video"; OUT = "/mnt/i/YouTube/ФИЛЬМЫ/ПОЛИТИЧЕСКИЕ_ПРЕДСКАЗАНИЯ/F004/archiv/clips"
+V = "/mnt/i/YouTube/ФИЛЬМЫ/ПОЛИТИЧЕСКИЕ_ПРЕДСКАЗАНИЯ/СОБЧАК/archiv/video"; OUT = "/mnt/i/YouTube/ФИЛЬМЫ/ПОЛИТИЧЕСКИЕ_ПРЕДСКАЗАНИЯ/СОБЧАК/archiv/clips"
 FILES = {"b": "b_yNr5ro8TaeI", "s92": "d_VUY-Vhp79U0", "p23": "ac_5864493550086", "deb96": "i_-_vGNy1DKww", "yur1": "c_goSFv2t4PPg", "yur2": "e_1oD-I5dXEb0", "yur4": "g_16AQSnTvwJc",
          "kr": "q_K6lO0uIU0Po", "cl92": "j_-JNEJNeBB2s", "us1": "ad1_nbc", "us2": "ad2_nbc", "us3": "ad3_cbs", "us4": "ad4_nbc", "us5": "ad5_russia", "us6": "ad6_rand",
          "p14a": "w_5IE54L3Xpqc", "p14b": "n_VJGsDaLaXuY", "p22": "m_CkhSJBK5P-k", "fin": "s_X0vryrJ4BuE", "flag": "aa_oJ09m6dFdyk", "rada": "z_bm7cFTUSoEY", "x91": "x_nguMv-O0lGc", "fin2": "k_jGO2AZWHFlw",
