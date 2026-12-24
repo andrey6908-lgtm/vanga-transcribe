@@ -30,6 +30,17 @@ if WHAT == "sources":
     r2 = whisper.transcribe(m, "w/p2.wav", language="ru", word_timestamps=True, condition_on_previous_text=False)
     open("words/putin_okno2_bez_podskazki.txt", "w", encoding="utf-8").write("\n".join("[%7.2f–%7.2f] %s" % (200 + s["start"], 200 + s["end"], s["text"].strip()) for s in r2["segments"]))
     print("=== okno2 без подсказки:\n" + open("words/putin_okno2_bez_podskazki.txt", encoding="utf-8").read())
+elif WHAT == "check":
+    # п. 5.4: спорные места голоса ПЛАНЕТЫ (medium пропустил слова) — large-v3 без подсказки, окна ±8 с вокруг якорных слов; Ольга целиком
+    subprocess.run(["tar", "xf", "f010_voice_src.tar", "planeta.mp3", "olga.mp3"], check=True)
+    pw = json.load(open("words/planeta.json", encoding="utf-8")); m = whisper.load_model("large-v3", device="cpu")
+    for anchor in ["гадает", "игрой", "особой", "культуры", "Советский", "поджигателям", "латышским", "Балицкого", "Цзывэнь", "Боднэраша", "Джилас", "Жокс", "Косиора", "Меркулова", "опет"]:
+        hit = [x for x in pw if anchor.lower()[:5] in x["word"].lower()]
+        if not hit: print("якорь не найден:", anchor); continue
+        a = max(0, hit[0]["start"] - 8); cut("planeta.mp3", a, a + 16, "w/chk.wav")
+        r = whisper.transcribe(m, "w/chk.wav", language="ru", word_timestamps=False, condition_on_previous_text=False)
+        print("=== %s (%.1f–%.1f): %s" % (anchor, a, a + 16, " ".join(s_["text"].strip() for s_ in r["segments"])), flush=True)
+    r = whisper.transcribe(m, "olga.mp3", language="ru", condition_on_previous_text=False); print("=== ОЛЬГА large-v3:", " ".join(s_["text"].strip() for s_ in r["segments"]))
 else:
     subprocess.run(["tar", "xf", "f010_voice_src.tar", "planeta.mp3", "olga.mp3"], check=True)
     m = whisper.load_model("medium", device="cpu")

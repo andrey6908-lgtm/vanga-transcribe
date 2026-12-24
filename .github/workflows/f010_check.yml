@@ -1,0 +1,13 @@
+name: f010_check
+on: workflow_dispatch
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q openai-whisper
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          WHAT: check
+        run: cd f010 && gh release download f010-src -R ${{ github.repository }} -p f010_voice_src.tar --clobber && python3 words.py
