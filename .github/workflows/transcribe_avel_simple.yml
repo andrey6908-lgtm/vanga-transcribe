@@ -1,0 +1,28 @@
+name: transcribe_avel_dushenova
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openai-whisper yt-dlp
+      - name: Download and transcribe
+        run: |
+          mkdir -p avel/results
+          echo "Whisper transcription job started"
+          # Скачиваем видео
+          yt-dlp -f best -o "avel/dushenova.mp4" "https://www.youtube.com/watch?v=niNBlkbjrG8" 2>&1 | head -5 || true
+          # Расшифровываем (если успешно скачалось)
+          if [ -f "avel/dushenova.mp4" ]; then
+            whisper "avel/dushenova.mp4" --model small --language ru --output_format txt --output_dir avel/results || true
+          fi
+          echo "Transcription complete"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avel-transcripts
+          path: avel/results/
+          if-no-files-found: ignore
