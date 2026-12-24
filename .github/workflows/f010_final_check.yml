@@ -1,0 +1,43 @@
+name: f010_final_check
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q openai-whisper
+      - name: машинная проверка целого (п. 9.1) и листы кадров раз в 5 с (п. 9.2)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download f010-src -R ${{ github.repository }} -p f010_voice_src.tar --clobber
+          mkdir -p w && cd w
+          gh release download f010-clips -R ${{ github.repository }} -p "F010_FULL.part*" --clobber && cat F010_FULL.part* > full.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate,sample_rate -of default=nw=1 full.mp4 | tee probe.txt
+          echo "== тишина дольше 2 с"; ffmpeg -i full.mp4 -af silencedetect=noise=-45dB:d=2 -f null - 2>&1 | grep silence_ | tee silence.txt || true
+          echo "== чёрные кадры"; ffmpeg -i full.mp4 -vf blackdetect=d=0.5:pix_th=0.10 -f null - 2>&1 | grep black_ | tee black.txt || true
+          echo "== громкость"; ffmpeg -i full.mp4 -af loudnorm=print_format=summary -f null - 2>&1 | grep -E "Input (Integrated|True Peak|LRA)" | tee loud.txt
+          ffmpeg -y -loglevel error -i full.mp4 -vn -ac 1 -ar 16000 full.wav
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 full.mp4); N=$(python3 -c "import math;print(math.ceil($D/5/80))")
+          for i in $(seq 0 $((N-1))); do ffmpeg -y -loglevel error -ss $((i*400)) -t 400 -i full.mp4 -vf "fps=1/5,scale=384:-1,tile=8x10" -frames:v 1 -update 1 sheet_$(printf %02d $i).jpg; done; ls sheet_*.jpg
+          python3 - <<'PY'
+          import whisper, json, re, difflib
+          m = whisper.load_model("medium", device="cpu"); r = whisper.transcribe(m, "full.wav", language="ru", condition_on_previous_text=False)
+          heard = " ".join(s["text"].strip() for s in r["segments"]); open("full_whisper.txt", "w", encoding="utf-8").write("\n".join("[%7.1f] %s" % (s["start"], s["text"].strip()) for s in r["segments"]))
+          norm = lambda s: re.sub(r"[^а-яёa-z0-9]", "", s.lower().replace("ё", "е"))
+          text = open("../f010/voice/src/planeta.txt", encoding="utf-8").read() if False else ""
+          import subprocess; subprocess.run(["tar", "xf", "../f010_voice_src.tar", "planeta.txt"], check=False)
+          text = open("planeta.txt", encoding="utf-8").read()
+          tw = [norm(x) for x in text.split() if norm(x)]; ww = [norm(x) for x in heard.split() if norm(x)]
+          sm = difflib.SequenceMatcher(None, tw, ww, autojunk=False); bad = [(t, " ".join(tw[i1:i2]), " ".join(ww[j1:j2])) for t, i1, i2, j1, j2 in sm.get_opcodes() if t != "equal"]
+          dropped = [b for b in bad if b[0] in ("delete", "replace") and len(b[1].split()) >= 3]
+          open("full_compare.txt", "w", encoding="utf-8").write("слов в тексте %d, услышано %d, расхождений %d, пропусков ≥3 слов: %d\n" % (len(tw), len(ww), len(bad), len(dropped)) + "\n".join("%s | текст: %s | слышно: %s" % b for b in bad))
+          print(open("full_compare.txt", encoding="utf-8").read()[:3000])
+          PY
+          cd .. && mkdir -p results/f010/final && cp w/probe.txt w/silence.txt w/black.txt w/loud.txt w/full_whisper.txt w/full_compare.txt w/sheet_*.jpg results/f010/final/ 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"; git config user.name "github-actions"
+          git add results/f010/final && git commit -m "F010: машинная проверка целого и листы раз в 5 с" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
