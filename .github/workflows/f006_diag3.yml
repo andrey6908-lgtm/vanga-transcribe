@@ -1,0 +1,40 @@
+name: f006_diag3
+on: workflow_dispatch
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install -U yt-dlp
+      - name: try 1tv.ru (official, non-YouTube) for pozner
+        run: |
+          yt-dlp -f "bestaudio/best" -x --audio-format mp3 -o "pozner1tv.%(ext)s" \
+            "https://www.1tv.ru/shows/pozner/vypuski/gost-eduard-limonov-pozner-vypusk-ot-30-03-2020" 2>&1 | tail -25
+          ls -la pozner1tv.mp3 2>&1 || echo "NO 1TV FILE"
+      - name: try plain youtube on ubuntu runner (baseline)
+        run: |
+          yt-dlp -f "bestaudio/best" -x --audio-format mp3 -o "ub_%(id)s.%(ext)s" \
+            "https://www.youtube.com/watch?v=BczQl1MNe9c" 2>&1 | tail -15
+          ls -la ub_BczQl1MNe9c.mp3 2>&1 || echo "NO UBUNTU FILE"
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install -U yt-dlp --break-system-packages || pip3 install -U yt-dlp
+      - name: try youtube on macos runner (different IP pool)
+        run: |
+          python3 -m pip install -U yt-dlp --break-system-packages 2>&1 | tail -5
+          python3 -m yt_dlp -f "bestaudio/best" -x --audio-format mp3 -o "mac_%(id)s.%(ext)s" \
+            "https://www.youtube.com/watch?v=BczQl1MNe9c" 2>&1 | tail -25
+          ls -la mac_BczQl1MNe9c.mp3 2>&1 || echo "NO MACOS FILE"
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install -U yt-dlp
+      - name: try youtube on windows runner (different IP pool)
+        shell: bash
+        run: |
+          yt-dlp -f "bestaudio/best" -x --audio-format mp3 -o "win_%(id)s.%(ext)s" \
+            "https://www.youtube.com/watch?v=BczQl1MNe9c" 2>&1 | tail -25
+          ls -la win_BczQl1MNe9c.mp3 2>&1 || echo "NO WINDOWS FILE"
