@@ -4,6 +4,7 @@
 диаграмма голоса только на подлинных кусках, титры и призыв. Остальные виды (foto, doc, portrait, map, wall, strip, mosaic,
 counter, flip, words, stamps, timeline, calendar, strike, quote, paper, newspaper) — из shot.py как есть."""
 import math, os
+import json as _json, re as _re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import f4
@@ -65,7 +66,6 @@ PLATE = {"b": ("СТУДИЯ РТР · «БЕЗ РЕТУШИ»", "8 января
          "cl92": ("АНАТОЛИЙ СОБЧАК", "1992"), "kr": ("КРЫМ · МИТИНГ", "начало 1990-х"), "flag": ("КРЕМЛЬ · СПУСК ФЛАГА СССР", "25 декабря 1991"), "rada": ("КИЕВ · ДЕНЬ НЕЗАВИСИМОСТИ", "24 августа 1991"),
          "x91": ("КИЕВ · ВЕРХОВНАЯ РАДА", "1991"), "kiev91": ("КИЕВ", "24 августа 1991"), "sev14": ("СЕВАСТОПОЛЬ", "март 2014"), "krym54": ("КРЫМ", "1950-е · кинохроника"), "taran": ("ЧЁРНОЕ МОРЕ · ТАРАН", "12 февраля 1988 · съёмка ВМС США"),
          "spb17": ("САНКТ-ПЕТЕРБУРГ · НЕВСКИЙ", "2017")}
-import json as _json, re as _re
 _MM = {}
 def minimap_img(cfg):
     kk = _json.dumps(cfg, sort_keys=True, ensure_ascii=False)
@@ -78,8 +78,9 @@ def minimap_img(cfg):
         _MM[kk] = C.over(base, *lays).convert("RGB")
     return _MM[kk]
 def enrich(img, tt, d, key, sec, label):
-    mode = (int(float(sec) * 10) + len(key) * 7) % 3
-    if label and mode == 0: mode = 1 if int(float(sec)) % 2 == 0 else 2   # подпись источника уже есть — плашку не дублируем
+    got = ASSIGN.get((key, float(sec)))
+    if not got: return img, []
+    mode = {"plate": 0, "minimap": 1, "year": 2}[got[0]]; payload = got[2]
     k = C.seg(tt, 0.12, 0.55); lays = []
     if mode == 0:
         head, sub = PLATE.get(key, (SRC_LABEL.get(key, (key, ""))[0].upper(), SRC_LABEL.get(key, (key, ""))[1]))
@@ -88,7 +89,7 @@ def enrich(img, tt, d, key, sec, label):
         lays.append(C.text_layer([head], "head", 44, C.WHITE, x + 28, y, "ls", 0.08, a=k))
         if sub: lays.append(C.text_layer([sub.upper()], "head_l", 26, C.GREY, x + 28, y + 36, "ls", 0.22, a=k))
     elif mode == 1:
-        cfg = MINIMAP[(int(float(sec)) // 7) % len(MINIMAP)]; MW, MH = 480, 270; sc = 0.85 + 0.15 * C.out_cubic(k)
+        cfg = payload; MW, MH = 480, 270; sc = 0.85 + 0.15 * C.out_cubic(k)
         mw, mh = int(MW * sc), int(MH * sc); x1 = W - SAFE_X; y0 = SAFE_Y + 24; x0 = x1 - mw
         small = minimap_img(cfg).resize((mw, mh), Image.LANCZOS)
         frame = Image.new("RGB", (mw + 6, mh + 6), (255, 255, 255)); frame.paste(small, (3, 3))
@@ -96,8 +97,7 @@ def enrich(img, tt, d, key, sec, label):
         if cfg.get("label"): lays.append(C.text_layer([cfg["label"].upper()], "head_l", 24, C.WHITE, x1, y0 + mh + 34, "rs", 0.2, a=k))
         lays.append(C.text_layer(["КАРТА УСЛОВНАЯ"], "head_l", 18, C.GREY, x1, y0 + mh + 60, "rs", 0.24, a=k))
     else:
-        dt = PLATE.get(key, SRC_LABEL.get(key, (key, "")))[1]; m = _re.search(r"(1[89]\d\d|20\d\d)", dt or "")
-        yr = m.group(1) if m else None
+        yr = payload
         if yr:
             lays.append(C.text_layer([yr], "head", 128, C.RED, W - SAFE_X, SAFE_Y + 150, "rs", 0.04, a=k))
             lays.append(C.text_layer(["ГОД ЗАПИСИ"], "head_l", 26, C.GREY, W - SAFE_X, SAFE_Y + 190, "rs", 0.26, a=k))
@@ -168,8 +168,55 @@ def spec_clips(spec):
         if s[1] in ("words", "stamps", "counter", "wall", "strike", "quote", "flip") and s[2].get("bg") and s[2]["bg"][0] == "clip": f4.need(s[2]["bg"][1]["key"], s[2]["bg"][1]["sec"], 4.5)
         if s[1] in ("dok", "flip", "calendar") and s[2].get("bg"): f4.need(s[2]["bg"][0], s[2]["bg"][1], 4.5)
 
+ASSIGN = {}
+def assign_overlays(spec):
+    """его слово 24.12 (вечер): «одну и ту же карту лепишь во всплывашку… не больше 2 раз на весь видеоряд» — голые куски получают РАЗНЫЕ наложения:
+    пул = мини-карты S4.MINIMAP (каждая ≤2), плашка источника (≤2), год записи (≤2); раздаётся по порядку времени; не хватило — ГЕЙТ (нужны явные врезки в SPEC)."""
+    import sys as _sys
+    bare = []
+    for s_ in spec:
+        if s_[1] == "clip" and not s_[2].get("word_") and not s_[2].get("icons"):
+            try: t0 = S.resolve(s_[0])
+            except Exception: t0 = 0.0
+            bare.append((t0, s_[2]["key"], float(s_[2]["sec"]), bool(s_[2].get("label", True))))
+    bare.sort()
+    pool = []   # (тип, подпись-идентификатор, payload), по кругу типов для разнообразия
+    mm = [("minimap", _json.dumps(c, sort_keys=True, ensure_ascii=False), c) for c in MINIMAP]
+    keys = []
+    for _, k, _, _ in bare:
+        if k not in keys: keys.append(k)
+    pl = [("plate", "plate:" + PLATE.get(k, SRC_LABEL.get(k, (k, "")))[0], k) for k in keys]
+    yr = []
+    for k in keys:
+        dt = PLATE.get(k, SRC_LABEL.get(k, (k, "")))[1]; m = _re.search(r"(1[89]\d\d|20\d\d)", dt or "")
+        if m: yr.append(("year", "year:" + m.group(1), m.group(1)))
+    quota = {}
+    def take(kind_list, used_key):
+        for typ, ident, payload in kind_list:
+            if quota.get(ident, 0) < 2:
+                quota[ident] = quota.get(ident, 0) + 1; return (typ, ident, payload)
+        return None
+    order = [mm, pl, yr]; i = 0; short = []
+    for t0, k, sec, lab in bare:
+        got = None
+        for j in range(3):
+            lst = order[(i + j) % 3]
+            if lst is pl and lab: continue   # подпись источника уже есть — плашку не дублируем
+            got = take(lst, k)
+            if got: break
+        i += 1
+        if got: ASSIGN[(k, sec)] = got
+        else: short.append("%.1f с %s_%s" % (t0, k, ("%.1f" % sec).rstrip("0").rstrip(".")))
+    reg = os.path.join(f4.HERE, "overlays_%s.json" % f4.PIECE)
+    if "--clips" in _sys.argv:
+        _json.dump({"bare": len(bare), "assigned": [{"t": round(t, 1), "key": k, "sec": sec, "ident": ASSIGN[(k, sec)][1]} for t, k, sec, _ in bare if (k, sec) in ASSIGN], "short": short},
+                   open(reg, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if short:
+        raise SystemExit("ГЕЙТ НАЛОЖЕНИЙ: голых кусков %d, уникальных наложений хватило на %d; без своего элемента остались: %s — добавить явные врезки (карта места/слово/иконка/документ) в SPEC или расширить S4.MINIMAP (его слово 24.12: одно и то же ≤2 раз на фильм)" % (len(bare), len(bare) - len(short), ", ".join(short)))
+
 def build(spec, **kw):
     spec_clips(spec)
+    assign_overlays(spec)
     S.TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "tape", "timeline", "title", "act", "paper", "dok"}
     return S.build(spec, **kw)
 def sfx_auto(extra=()): return S.sfx_auto(extra)

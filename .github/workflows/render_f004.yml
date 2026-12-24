@@ -47,6 +47,7 @@ jobs:
           cd f004 && mkdir -p probe && P=$(echo $PIECE | tr a-z A-Z)
           python3 gate_foto.py   # его слово 23.12: один снимок не больше двух раз на фильм
           python3 check_clips.py $PIECE   # все куски на месте, иначе заглушка с путём в кадре (его слово 24.12)
+          python3 gate_overlays.py   # одно и то же наложение ≤2 раз на фильм (его слово 24.12 вечер)
           python3 render_${PIECE}.py --frames "$PROBE" --out probe
           python3 - "$P" <<'PY'
           import sys, glob, math
@@ -63,7 +64,7 @@ jobs:
           gh release upload f004-clips probe/F004_${P}_probe_*.jpg -R ${{ github.repository }} --clobber
       - name: render
         if: ${{ inputs.probe == '' }}
-        run: cd f004 && python3 gate_foto.py && python3 check_clips.py ${{ inputs.piece }} && python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out && ls -la out
+        run: cd f004 && python3 gate_foto.py && python3 gate_overlays.py && python3 check_clips.py ${{ inputs.piece }} && python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out && ls -la out
       - name: publish
         if: ${{ inputs.probe == '' }}
         env:
