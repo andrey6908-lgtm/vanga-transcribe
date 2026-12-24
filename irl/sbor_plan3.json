@@ -1,0 +1,318 @@
+[
+ {
+  "slug": "finsternis_3",
+  "what": "затмение и тьма",
+  "need": 10,
+  "minw": 1000,
+  "q": [
+   "totale Sonnenfinsternis Korona Foto",
+   "solar eclipse totality photo",
+   "Sonnenfinsternis 1999 Deutschland Foto",
+   "dunkler Himmel Stadt Nacht Foto",
+   "три дня тьмы затмение фото",
+   "Finsternis Himmel Wolken dramatisch Foto"
+  ]
+ },
+ {
+  "slug": "nacht_3",
+  "what": "ночь, свеча, тёмные окна",
+  "need": 8,
+  "minw": 1000,
+  "q": [
+   "Kerze im Fenster Nacht Foto",
+   "candle in window dark room photo",
+   "verdunkelte Fenster Stadt Nacht",
+   "ночной город без света фото",
+   "Gewitter Nacht Blitz Stadt Foto"
+  ]
+ },
+ {
+  "slug": "weinberg_3",
+  "what": "виноградники и урожай",
+  "need": 10,
+  "minw": 1000,
+  "q": [
+   "Weinlese Franken Foto",
+   "Weinberge Bayern Herbst Foto",
+   "Feigenbaum Früchte Foto",
+   "Weinberg Donau Wachau Foto",
+   "сбор винограда фото Германия",
+   "Weinlese Hände Trauben Foto"
+  ]
+ },
+ {
+  "slug": "alpen_3",
+  "what": "Альпы, Кёнигзе, Берхтесгаден",
+  "need": 10,
+  "minw": 1000,
+  "q": [
+   "Königssee St. Bartholomä Foto",
+   "Berchtesgaden Watzmann Foto",
+   "Berchtesgadener Land Alpen Panorama",
+   "Bayerische Alpen Sonnenaufgang Foto",
+   "Berchtesgaden Altstadt Foto",
+   "Högl Freilassing Berg Foto"
+  ]
+ },
+ {
+  "slug": "krone_3",
+  "what": "короны и коронации",
+  "need": 8,
+  "minw": 1000,
+  "q": [
+   "Krönung Elisabeth II 1953 Foto",
+   "Kaiserkrone Wien Schatzkammer Foto",
+   "Krönung Zeremonie historisch Foto",
+   "Reichskrone Foto",
+   "королевская корона фото музей"
+  ]
+ },
+ {
+  "slug": "koeln_3",
+  "what": "Кёльнский собор сегодня",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Kölner Dom Foto Nacht",
+   "Kölner Dom innen Foto",
+   "Kölner Dom Rhein Panorama Foto",
+   "Kölner Dom Fassade Foto"
+  ]
+ },
+ {
+  "slug": "schreibmaschine_3",
+  "what": "печатная машинка, бумага",
+  "need": 8,
+  "minw": 1000,
+  "q": [
+   "alte Schreibmaschine 1940er Foto",
+   "Schreibmaschine Blatt Papier Foto",
+   "печатная машинка 1945 фото",
+   "Durchschlag Maschinenschrift Dokument Foto",
+   "vergilbtes Papier Maschinenschrift Foto"
+  ]
+ },
+ {
+  "slug": "zeitung_3",
+  "what": "газетный архив, старые газеты",
+  "need": 8,
+  "minw": 1000,
+  "q": [
+   "Zeitungsarchiv alte Zeitungen Stapel Foto",
+   "alte deutsche Zeitung 1949 Foto",
+   "Zeitungsdruckerei 1950 Rotation Foto",
+   "старые газеты стопка фото",
+   "Zeitungsleser 1950 Foto"
+  ]
+ },
+ {
+  "slug": "internet_3",
+  "what": "интернет-форум, компьютер 2002",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Computer 2002 Monitor Foto",
+   "Internetforum Bildschirm 2000er Foto",
+   "старый компьютер 2002 монитор фото",
+   "Internetcafé 2002 Foto"
+  ]
+ },
+ {
+  "slug": "compact_3",
+  "what": "журнал COMPACT",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "COMPACT Magazin Oktober 2025 Cover",
+   "COMPACT Magazin Irlmaier",
+   "COMPACT Magazin Titelseite 2025",
+   "compact-online Irlmaier Prophezeiung"
+  ]
+ },
+ {
+  "slug": "dobler_3",
+  "what": "книги Доблера",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Michael Dobler Irlmaier 2027 Buch Cover",
+   "Dobler Alois Irlmaier Buchreihe Cover",
+   "Dobler Gelbe Linie Buch",
+   "Dobler Finsternis Irlmaier Buch",
+   "Dobler Sintflut Irlmaier Buch"
+  ]
+ },
+ {
+  "slug": "budapest_3",
+  "what": "Будапешт",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Budapest Parlament Donau Foto",
+   "Budapest Kettenbrücke Foto",
+   "Будапешт панорама фото",
+   "Budapest Burg Donau Nacht Foto"
+  ]
+ },
+ {
+  "slug": "bukarest_3",
+  "what": "Бухарест",
+  "need": 4,
+  "minw": 1000,
+  "q": [
+   "Bukarest Parlamentspalast Foto",
+   "Бухарест центр фото",
+   "Bucharest Athenaeum photo"
+  ]
+ },
+ {
+  "slug": "warschau_3",
+  "what": "Польша, Варшава",
+  "need": 4,
+  "minw": 1000,
+  "q": [
+   "Warschau Altstadt Foto",
+   "Warszawa Stare Miasto zdjęcie",
+   "Варшава панорама фото"
+  ]
+ },
+ {
+  "slug": "nostradamus_3",
+  "what": "Нострадамус",
+  "need": 5,
+  "minw": 1000,
+  "q": [
+   "Nostradamus Porträt Stich",
+   "Nostradamus Prophezeiungen Buch alt Foto",
+   "Нострадамус гравюра портрет"
+  ]
+ },
+ {
+  "slug": "bender_3",
+  "what": "Ханс Бендер",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Hans Bender Parapsychologe Freiburg Foto",
+   "Hans Bender Professor Parapsychologie",
+   "Institut für Grenzgebiete der Psychologie Freiburg Foto",
+   "Hans Bender 1907-1991 Foto"
+  ]
+ },
+ {
+  "slug": "backmund_3",
+  "what": "Норберт Бакмунд",
+  "need": 4,
+  "minw": 1000,
+  "q": [
+   "Norbert Backmund Prämonstratenser Windberg",
+   "Pater Norbert Backmund Historiker Foto",
+   "Kloster Windberg Foto"
+  ]
+ },
+ {
+  "slug": "wien_salzburg_3",
+  "what": "Вена и Зальцбург",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Wien Stephansdom Panorama Foto",
+   "Salzburg Altstadt Festung Foto",
+   "Вена панорама фото",
+   "Salzburg Panorama Foto"
+  ]
+ },
+ {
+  "slug": "ostsee_3",
+  "what": "Балтика, побережье",
+  "need": 5,
+  "minw": 1000,
+  "q": [
+   "Ostsee Küste Sturm Foto",
+   "Danziger Bucht Foto",
+   "Балтийское море берег фото",
+   "Ostsee Strand Wolken Foto"
+  ]
+ },
+ {
+  "slug": "staffelstein_3",
+  "what": "Штаффельштайн, липа",
+  "need": 4,
+  "minw": 1000,
+  "q": [
+   "Staffelstein Linde Foto",
+   "Bad Staffelstein Altstadt Foto",
+   "alte Linde Dorf Foto"
+  ]
+ },
+ {
+  "slug": "praha_3",
+  "what": "Прага сегодня",
+  "need": 5,
+  "minw": 1000,
+  "q": [
+   "Prag Karlsbrücke Foto",
+   "Prag Altstadt Panorama Foto",
+   "Prag Wenzelsplatz Foto",
+   "Прага панорама фото"
+  ]
+ },
+ {
+  "slug": "karte_3",
+  "what": "старая карта Европы",
+  "need": 5,
+  "minw": 1000,
+  "q": [
+   "alte Landkarte Europa 1950 Foto",
+   "historische Europakarte Foto",
+   "старая карта Европы фото"
+  ]
+ },
+ {
+  "slug": "trump_putin_3",
+  "what": "Трамп и Путин, конференция",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Trump Putin Gipfel Foto 2025",
+   "Trump Putin meeting photo",
+   "Трамп Путин встреча фото",
+   "Budapest Gipfel Trump Putin"
+  ]
+ },
+ {
+  "slug": "ratusha_3",
+  "what": "Фрайлассинг сегодня",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Freilassing Rathaus Foto",
+   "Freilassing Stadtzentrum Foto",
+   "Freilassing Lokwelt Foto",
+   "Freilassing Salzach Brücke Foto"
+  ]
+ },
+ {
+  "slug": "glocke_3",
+  "what": "колокол, церковь, молитва",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Kirchenglocke Foto",
+   "betende Hände Kirche Foto",
+   "Kirche innen Kerzen Foto",
+   "Dorfkirche Bayern Foto"
+  ]
+ },
+ {
+  "slug": "jugend_3",
+  "what": "молодёжь, протест, толпа",
+  "need": 6,
+  "minw": 1000,
+  "q": [
+   "Jugendliche Demonstration Nacht Feuer Foto",
+   "молодёжь протест огонь фото",
+   "riot youth night fire photo"
+  ]
+ }
+]
