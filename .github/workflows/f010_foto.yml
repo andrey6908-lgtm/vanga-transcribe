@@ -1,0 +1,24 @@
+name: f010_foto
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: |
+          cd f010
+          python3 foto_sbor.py foto_plan.json
+      - run: |
+          cd f010
+          tar cf f010_foto.tar foto_out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f010
+          gh release view f010-src -R ${{ github.repository }} || gh release create f010-src -R ${{ github.repository }} --title f010-src --notes "F010 Сталин — сырьё"
+          gh release upload f010-src f010_foto.tar -R ${{ github.repository }} --clobber
