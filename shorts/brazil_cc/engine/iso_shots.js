@@ -240,11 +240,15 @@
     ctx.strokeStyle = GOLD; ctx.lineWidth = 7; ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
     var capA = Math.min(1, Math.max(0, (lt - 0.3) / 0.4));
     ctx.save(); ctx.globalAlpha = capA;
-    var by = cy + h / 2 - 118;
-    ctx.fillStyle = 'rgba(14,36,22,0.88)'; C.roundRect(ctx, cx - 430, by, 860, 100, 16); ctx.fill();
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 3; C.roundRect(ctx, cx - 430, by, 860, 100, 16); ctx.stroke();
-    ctx.font = '700 ' + LABEL_MIN + 'px BrazilSans'; ctx.textAlign = 'center'; ctx.fillStyle = PAPER;
-    ctx.fillText(s.data.caption, cx, by + 64);
+    var capFont = 54, plateW = 880, lineH = capFont * 1.25;
+    ctx.font = '700 ' + capFont + 'px BrazilSans'; ctx.textAlign = 'center';
+    var capLines = C.wrapLines(ctx, s.data.caption, plateW - 90);
+    var plateH = capLines.length * lineH + 46;
+    var by = cy + h / 2 - 18 - plateH;
+    ctx.fillStyle = 'rgba(14,36,22,0.88)'; C.roundRect(ctx, cx - plateW / 2, by, plateW, plateH, 16); ctx.fill();
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 3; C.roundRect(ctx, cx - plateW / 2, by, plateW, plateH, 16); ctx.stroke();
+    ctx.fillStyle = PAPER;
+    for (var li = 0; li < capLines.length; li++) ctx.fillText(capLines[li], cx, by + 46 + (li + 1) * lineH - lineH * 0.3);
     ctx.restore();
   }
 

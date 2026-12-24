@@ -211,10 +211,15 @@
     ctx.restore();
     var capA = Math.min(1, Math.max(0, (lt - 0.3) / 0.4));
     ctx.save(); ctx.globalAlpha = capA;
-    var by = cy + h / 2 - 108;
-    steppedBar(ctx, cx, by + 50, 820, 104, 1);
-    ctx.font = '700 ' + LABEL_MIN + 'px BrazilSans'; ctx.textAlign = 'center'; ctx.fillStyle = PAPER;
-    ctx.fillText(s.data.caption, cx, by + 62);
+    var capFont = 54, plateW = 880, lineH = capFont * 1.25;
+    ctx.font = '700 ' + capFont + 'px BrazilSans'; ctx.textAlign = 'center';
+    var capLines = C.wrapLines(ctx, s.data.caption, plateW - 90);
+    var plateH = capLines.length * lineH + 46;
+    var plateCy = cy + h / 2 - 18 - plateH / 2;
+    steppedBar(ctx, cx, plateCy, plateW, plateH, 1);
+    ctx.fillStyle = PAPER;
+    var topY = plateCy - plateH / 2;
+    for (var li = 0; li < capLines.length; li++) ctx.fillText(capLines[li], cx, topY + 36 + (li + 1) * lineH - lineH * 0.3);
     ctx.restore();
   }
 
@@ -277,9 +282,11 @@
     rayArrow(ctx, W / 2, 760, W / 2, 1110, lt, 11);
     var a = Math.min(1, Math.max(0, (lt - 0.6) / 0.5));
     ctx.save(); ctx.globalAlpha = a;
-    steppedBar(ctx, W / 2, 940, 620, 118, 1);
-    ctx.font = '800 ' + LABEL_MIN + 'px BrazilSans'; ctx.fillStyle = GOLD; ctx.textAlign = 'center';
-    ctx.fillText('ПОКУПАТЕЛЬ С ' + s.data.since, W / 2, 954);
+    var buyTxt = 'ПОКУПАТЕЛЬ С ' + s.data.since;
+    ctx.textAlign = 'center';
+    C.fitFontSize(ctx, buyTxt, 740, '800 {S}px BrazilSans', LABEL_MIN, 42);
+    steppedBar(ctx, W / 2, 940, 820, 118, 1);
+    ctx.fillStyle = GOLD; ctx.fillText(buyTxt, W / 2, 954);
     ctx.restore();
   }
 
@@ -337,7 +344,7 @@
     rayArrow(ctx, 440, 700, 820, 1020, lt, 9);
     ctx.save(); ctx.globalAlpha = Math.min(1, Math.max(0, (lt - 0.6) / 0.4));
     medallion(ctx, 880, 1080, 80, 1);
-    ctx.font = '700 30px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText('УДОБРЕНИЯ', 880, 1092);
+    ctx.font = '700 52px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText('УДОБРЕНИЯ', 880, 1108);
     ctx.restore();
     var a2 = Math.min(1, Math.max(0, (lt - 1.3) / 0.6));
     ctx.save(); ctx.globalAlpha = a2;

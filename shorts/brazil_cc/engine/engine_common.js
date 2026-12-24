@@ -110,6 +110,19 @@
     ctx.closePath();
   }
 
+  // Подбирает наибольший размер шрифта (кратно font-weight/family строке) от startSize до minSize,
+  // при котором однострочный text помещается в maxW. Возвращает размер (px); ставит ctx.font перед возвратом.
+  function fitFontSize(ctx, text, maxW, fontTemplate, startSize, minSize) {
+    var size = startSize;
+    while (size > minSize) {
+      ctx.font = fontTemplate.replace('{S}', size);
+      if (ctx.measureText(text).width <= maxW) break;
+      size -= 2;
+    }
+    ctx.font = fontTemplate.replace('{S}', size);
+    return size;
+  }
+
   function wrapLines(ctx, text, maxWidth) {
     var words = text.split(' '), lines = [], cur = '';
     for (var i = 0; i < words.length; i++) {
@@ -316,6 +329,6 @@
     unionBBox: unionBBox, fitProjector: fitProjector, ringPath: ringPath, ringCentroid: ringCentroid,
     fmtInt: fmtInt, roundRect: roundRect, wrapLines: wrapLines, boot: boot, drawFlagShape: drawFlagShape,
     drawCaption: drawCaption, rnd: rnd, lightSweep: lightSweep, floatingParticles: floatingParticles,
-    waveDelay: waveDelay
+    waveDelay: waveDelay, fitFontSize: fitFontSize
   };
 })(window);
