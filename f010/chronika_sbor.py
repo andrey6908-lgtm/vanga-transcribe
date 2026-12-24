@@ -1,4 +1,4 @@
-import sys, os, json, subprocess, urllib.request, glob
+import sys, os, json, subprocess, urllib.request, urllib.parse, glob
 
 IDENTIFIER = sys.argv[1]
 OUT = "chr_out"
@@ -36,7 +36,7 @@ if not bf:
     sys.exit(0)
 
 fname = bf["name"]
-url = f"https://archive.org/download/{IDENTIFIER}/{fname}"
+url = f"https://archive.org/download/{IDENTIFIER}/" + urllib.parse.quote(fname)
 dest = os.path.join(OUT, f"{IDENTIFIER}__{fname}")
 r = subprocess.run(["curl", "-L", "-sS", "-f", "--retry", "5", "--retry-delay", "8", "--retry-all-errors",
                      "-o", dest, url, "-A", "F010StalinFilm/1.0 (contact: cptand@gmail.com)"])
