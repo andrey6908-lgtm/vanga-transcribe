@@ -1,0 +1,107 @@
+name: transcribe_nechai_largev3
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: V001
+            src: V001_Mudrist_karpatskogo_molfara_FULL_2007
+            ss: "01:36:00"
+            to: "01:40:49"
+            lang: uk
+            clips: "1"
+          - id: V004
+            src: V004_Mudrist_karpatskogo_molfara_chast3_2007
+            ss: "00:29:00"
+            to: "00:30:30"
+            lang: uk
+            clips: "0"
+          - id: V011
+            src: V011_Mudrist_karpatskogo_molfara_film1_seriya5
+            ss: "00:03:00"
+            to: "00:04:00"
+            lang: uk
+            clips: "0"
+          - id: V012
+            src: V012_OKru_41s_Ukrainy_na_karte_ne_budet_clip_2007zayavl
+            ss: "00:00:00"
+            to: "00:00:41"
+            lang: uk
+            clips: "0"
+          - id: V009
+            src: V009_OKru_kopiya_neopublikovane_interviu_2011zayavl
+            ss: "00:50:20"
+            to: "00:51:50"
+            lang: uk
+            clips: "0"
+          - id: V010
+            src: V010_Mudrist_karpatskogo_molfara_film1_seriya3
+            ss: "00:11:10"
+            to: "00:12:40"
+            lang: uk
+            clips: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: download source audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC: ${{ matrix.src }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "${SRC}.audio.mp3" -D src --repo ${{ github.repository }}
+      - name: cut segment (and key clips for V001)
+        env:
+          SRC: ${{ matrix.src }}
+          SS: ${{ matrix.ss }}
+          TO: ${{ matrix.to }}
+          CLIPS: ${{ matrix.clips }}
+          ID: ${{ matrix.id }}
+        run: |
+          ffmpeg -y -ss "$SS" -to "$TO" -i "src/${SRC}.audio.mp3" -ar 16000 -ac 1 out/seg.wav
+          if [ "$CLIPS" = "1" ]; then
+            ffmpeg -y -ss 01:36:40 -to 01:37:25 -i "src/${SRC}.audio.mp3" -c:a libmp3lame -b:a 128k "out/${ID}_clip_a_kuda_chast.mp3"
+            ffmpeg -y -ss 01:36:55 -to 01:37:45 -i "src/${SRC}.audio.mp3" -c:a libmp3lame -b:a 128k "out/${ID}_clip_b_na_karte.mp3"
+            ffmpeg -y -ss 01:37:45 -to 01:38:35 -i "src/${SRC}.audio.mp3" -c:a libmp3lame -b:a 128k "out/${ID}_clip_c_2012.mp3"
+          fi
+      - name: transcribe large-v3 with word timestamps
+        env:
+          ID: ${{ matrix.id }}
+          SS: ${{ matrix.ss }}
+          LANG: ${{ matrix.lang }}
+        run: |
+          python3 - <<'EOF'
+          import os, whisper
+          id_ = os.environ["ID"]
+          ss = os.environ["SS"]
+          lang = os.environ["LANG"]
+          h, mi, s = ss.split(":")
+          offset = int(h) * 3600 + int(mi) * 60 + float(s)
+
+          def fmt(t):
+              t = t + offset
+              h = int(t // 3600); mi = int((t % 3600) // 60); s = t % 60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+
+          m = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(m, "out/seg.wav", language=lang, word_timestamps=True, fp16=False, verbose=False)
+
+          with open(f"out/{id_}_largev3.txt", "w", encoding="utf-8") as o:
+              o.write(f"# {id_} large-v3 lang={lang} absolute_window={ss}..\n\n## По сегментам\n")
+              for seg in r["segments"]:
+                  o.write(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}\n")
+              o.write("\n## Пословно\n")
+              for seg in r["segments"]:
+                  for w in seg.get("words", []):
+                      o.write(f"[{fmt(w['start'])} - {fmt(w['end'])}] {w['word']}\n")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai_lv3_${{ matrix.id }}
+          path: out/*
+          retention-days: 14
