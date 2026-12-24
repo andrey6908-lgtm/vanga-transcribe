@@ -150,7 +150,7 @@ _OK = {}
 def okno_img(name, maxw=1500):
     if name not in _OK:
         p = apath("okno", name); im = Image.open(p).convert("RGB") if os.path.exists(p) else C.placeholder(name, (1400, 160))
-        s = min(1.0, maxw / im.size[0]); im = im.resize((int(im.size[0] * s), int(im.size[1] * s)), Image.LANCZOS)
+        s = maxw / im.size[0]; im = im.resize((int(im.size[0] * s), int(im.size[1] * s)), Image.LANCZOS)   # строка всегда на ширину окна (сканы разного разрешения)
         _OK[name] = im
     return _OK[name]
 def sh_okno(tt, d, t, bg, line, source, perevod, t_perevod, hold=4.8, y=300):
@@ -275,7 +275,7 @@ def sh_title(tt, d, t, bg, name, sub=None, px=190):
     """титр блока поверх живого кадра — не дольше 2 с"""
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.35); k = C.seg(tt, 0.0, 0.6)
     lays = [word_layer(name, k, H * 0.52, px, 0.14)]
-    if sub: lays.append(C.text_layer([sub.upper()], "head_l", 34, (225, 225, 228), W / 2, H * 0.52 + 70, "ms", 0.2, a=C.seg(tt, 0.3, 0.8)))
+    if sub: lays.append(C.text_layer([sub.upper()], "head_l", 34, (225, 225, 228), W / 2, H * 0.52 + px * 0.75, "ms", 0.2, a=C.seg(tt, 0.3, 0.8)))
     return C.over(img, *lays).convert("RGB")
 def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None):
     """крупное слово поверх живого кадра"""
