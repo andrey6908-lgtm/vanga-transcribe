@@ -614,7 +614,7 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     if not AMBIENT: raise SystemExit("ГЕЙТ: не задан набор фото-подложек S.AMBIENT — текстовые кадры стояли бы на пустом фоне (его слово 23.12)")
     run_ = 0; j = 0; AMB_SLOT.clear(); AMB_PICK.clear(); used = {}
     for i, (t0, kind, args, tr) in enumerate(lst):
-        run_ = run_ + 1 if kind in TEXT_KINDS else 0
+        run_ = run_ + 1 if (kind in TEXT_KINDS and not args.get("bg")) else 0   # F010: кадр с явной подложкой bg=(фото/карта/хроника) — картинка, не текст
         if run_ >= 3: raise SystemExit("ГЕЙТ: три текстовых кадра подряд у %.1f с (%s) — текст сменяет текст, его слово 23.12" % (t0, kind))
         amb = args.pop("amb", None)
         if kind in AMBIENT_KINDS and not (args.get("bg") or args.get("bg_key")):
