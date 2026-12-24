@@ -21,10 +21,12 @@ jobs:
           mkdir -p archiv/clips && for t in f010_clips_*.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/clips; done; ls archiv/clips | head -40
           cp words/planeta.json voice/src/planeta_words.json
           python3 make_segments.py && python3 voice_build.py voice
+          python3 tables.py || echo 'ТАБЛИЦА: есть замечания (см. raskadrovka_check.txt)'
+          mkdir -p ../results/f010 && cp raskadrovka.tsv raskadrovka_check.txt voice/tekst_s_sekundami.tsv ../results/f010/ 2>/dev/null || true
           rm -f voice/src/planeta.mp3.bak; ls -la voice | head -40
       - name: коммит voice/
         run: |
           git config user.name "f010-voice" && git config user.email "f010@users.noreply.github.com"
-          git add f010/voice && git commit -m "F010: дорожка голоса собрана (реплики по словам, врезки, паузы)" || echo "без изменений"
+          git add f010/voice results/f010 && git commit -m "F010: дорожка голоса собрана (реплики по словам, врезки, паузы)" || echo "без изменений"
           git pull --rebase -q origin master || true
           git push origin HEAD:master
