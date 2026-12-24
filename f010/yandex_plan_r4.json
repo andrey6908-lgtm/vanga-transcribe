@@ -1,0 +1,14 @@
+[
+{"slug":"kaganovich_r4","what":"Лазарь Каганович (добор 3)","q":["Каганович на трибуне фото архивное","Лазарь Каганович нарком путей сообщения фото"],"need":3,"minw":1000},
+{"slug":"djilas_r4","what":"Милован Джилас (добор 3)","q":["Милован Джилас СССР визит фото 1945","Djilas Tito Belgrade photo archive"],"need":3,"minw":1000},
+{"slug":"kollontai_r4","what":"Александра Коллонтай (добор 3)","q":["Коллонтай Норвегия посол фотография архивная","Александра Коллонтай 1930-е фото архив"],"need":2,"minw":1000},
+{"slug":"tito_r4","what":"Иосип Броз Тито (добор 3)","q":["Тито партизан фото 1944 архив","Josip Broz Tito young photo archive"],"need":3,"minw":1000},
+{"slug":"mao_r4","what":"Мао Цзэдун (добор 3)","q":["Мао Цзэдун Яньань фото архив","Mao Zedong 1930s photo archive young","Мао Цзэдун советская делегация фото"],"need":4,"minw":1000},
+{"slug":"kosior_r4","what":"Станислав Косиор (добор 3, последняя попытка)","q":["Станислав Косиор партийный съезд фото архив","Kosior Ukraine Communist Party photo archive"],"need":4,"minw":1000},
+{"slug":"beria_r4","what":"Лаврентий Берия (добор 2)","q":["Берия на параде фото архив","Lavrentiy Beria photo archive 1945"],"need":2,"minw":1000},
+{"slug":"lenin_1922_r4","what":"Ленин, 1922 (добор 2)","q":["Ленин больной 1922 фото архив","Lenin 1922 illness photo archive"],"need":2,"minw":1000},
+{"slug":"stalin2_1926_r4","what":"Сталин, 1926 (добор 2)","q":["Сталин 1926 партсъезд фото архив","Stalin 1926 photo archive"],"need":2,"minw":1000},
+{"slug":"stalin2_1930_r4","what":"Сталин, 1930 (добор 2)","q":["Сталин 1930 съезд партии фото чёрно-белое архив","Stalin 1930 photo archive black and white"],"need":2,"minw":1000},
+{"slug":"stalin2_1935_r4","what":"Сталин, 1935 (добор 2)","q":["Сталин 1935 Кремль фото архив","Stalin 1935 photo Kremlin archive"],"need":2,"minw":1000},
+{"slug":"golod_wienerberger_r4","what":"Голод, Харьков 1933, Винербергер (добор 2)","q":["Wienerberger Kharkiv 1933 starvation street photo archive","Голод 1933 Харьков очередь фото архив"],"need":2,"minw":1000}
+]
