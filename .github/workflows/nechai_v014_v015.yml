@@ -1,0 +1,51 @@
+name: nechai_v014_v015
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: V014
+            src: V014_Molfar_Nechai_Prorochestvo_Ukrainy
+          - id: V015
+            src: V015_Molfar_Nechai_1_canva
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: download source audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC: ${{ matrix.src }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "${SRC}.audio.mp3" -D src --repo ${{ github.repository }}
+      - name: transcribe full audio (large-v3, uk)
+        env:
+          ID: ${{ matrix.id }}
+          SRC: ${{ matrix.src }}
+        run: |
+          python3 - <<'EOF'
+          import os, whisper
+          id_ = os.environ["ID"]
+          src = os.environ["SRC"]
+          m = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(m, f"src/{src}.audio.mp3", language="uk", fp16=False, verbose=False, temperature=0.0)
+
+          def fmt(t):
+              h = int(t // 3600); mi = int((t % 3600) // 60); s = t % 60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+
+          with open(f"out/{id_}_FULL.txt", "w", encoding="utf-8") as o:
+              o.write(f"# {id_} ({src}) — полная расшифровка large-v3, lang=uk, temp=0\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}\n")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai_${{ matrix.id }}_full
+          path: out/*
+          retention-days: 14
