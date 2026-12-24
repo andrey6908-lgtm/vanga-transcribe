@@ -1,0 +1,27 @@
+name: f006_diag
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: pip install -U yt-dlp
+      - name: try bypass methods
+        run: |
+          ID=BczQl1MNe9c
+          URL="https://www.youtube.com/watch?v=$ID"
+          try() {
+            echo "### TRY: $1"
+            shift
+            timeout 60 yt-dlp -f "bestaudio/best" -x --audio-format mp3 -o "test_%(id)s.%(ext)s" "$@" "$URL" 2>&1 | tail -15
+            echo "### RESULT: $([ -f test_${ID}.mp3 ] && echo OK || echo FAIL)"
+            rm -f test_${ID}.mp3
+          }
+          try "missing_pot formats flag" --extractor-args "youtube:formats=missing_pot"
+          try "mweb client" --extractor-args "youtube:player_client=mweb"
+          try "tv_embedded client" --extractor-args "youtube:player_client=tv_embedded"
+          try "web_embedded client" --extractor-args "youtube:player_client=web_embedded"
+          try "web_music client" --extractor-args "youtube:player_client=web_music"
+          try "web_creator client" --extractor-args "youtube:player_client=web_creator"
+          try "default+missing_pot" --extractor-args "youtube:player_client=default;formats=missing_pot"
+          echo "done"
