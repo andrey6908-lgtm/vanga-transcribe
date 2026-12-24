@@ -1,9 +1,9 @@
-"""Все визуальные элементы ролика — рисуются кодом (numpy + PIL)."""
+"""Все визуальные элементы ролика v2 — плотная композиция слоями (numpy + PIL)."""
 import math
 import random
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 import fonts
 
@@ -20,6 +20,7 @@ RED = (227, 54, 43)
 BLUE_LINK = (59, 179, 230)
 WHITE_TXT = (245, 241, 230)
 GREEN_FLAG = (30, 90, 43)
+DARK_OUTLINE = (10, 30, 18)
 
 
 def new_layer():
@@ -36,20 +37,89 @@ def ease_in_out(x):
     return x * x * (3 - 2 * x)
 
 
-# ---------------------------------------------------------------- фон/ bg(t)
+def ease_out_back(x, overshoot=1.7):
+    x = max(0.0, min(1.0, x))
+    c = overshoot
+    x -= 1
+    return 1 + (c + 1) * x ** 3 + c * x ** 2
+
+
+def punch(x):
+    """0..1 -> масштаб с ударом 1.15 -> 1.0 (для роста счётчиков)."""
+    x = max(0.0, min(1.0, x))
+    if x < 0.7:
+        return 1.15 * ease_out(x / 0.7)
+    return 1.15 + (1.0 - 1.15) * ease_out((x - 0.7) / 0.3)
+
+
+def alpha_scale(layer, k):
+    if k >= 0.999:
+        return layer
+    r, g, b, a = layer.split()
+    a = a.point(lambda p: int(p * max(0.0, k)))
+    return Image.merge("RGBA", (r, g, b, a))
+
+
+def additive(base, layer):
+    """Аддитивное наложение RGB (для бум-свечения), альфа layer используется как вес."""
+    r, g, b, a = layer.split()
+    rgb = Image.merge("RGB", (r, g, b))
+    base_rgb = base.convert("RGB")
+    weighted = Image.composite(rgb, Image.new("RGB", base.size, (0, 0, 0)), a)
+    added = ImageChops.add(base_rgb, weighted)
+    out = added.convert("RGBA")
+    out.putalpha(255)
+    return out
+
+
+def _fit_font(draw, text, size, max_width, bold=True, min_size=22):
+    f = (fonts.extrabold if bold else fonts.bold)(size)
+    while size > min_size:
+        bbox = draw.textbbox((0, 0), text, font=f)
+        if bbox[2] - bbox[0] <= max_width:
+            break
+        size = int(size * 0.92)
+        f = (fonts.extrabold if bold else fonts.bold)(size)
+    return f
+
+
+def draw_text_glow(img, text, cx, cy, size, color=GOLD, bold=True, max_width=1000,
+                    glow_blur=25, outline=2, anchor_mid=True):
+    layer = new_layer()
+    d = ImageDraw.Draw(layer)
+    f = _fit_font(d, text, size, max_width, bold=bold)
+    bbox = d.textbbox((0, 0), text, font=f)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    x = cx - tw / 2 - bbox[0] if anchor_mid else cx
+    y = cy - th / 2 - bbox[1] if anchor_mid else cy
+    d.text((x, y), text, font=f, fill=(*color, 255), stroke_width=outline, stroke_fill=(*DARK_OUTLINE, 255))
+    glow = layer.filter(ImageFilter.GaussianBlur(glow_blur))
+    img = Image.alpha_composite(img, glow)
+    img = Image.alpha_composite(img, glow)
+    img = Image.alpha_composite(img, layer)
+    return img
+
+
+# ---------------------------------------------------------------- частицы/фон
 _rng = random.Random(42)
-_particles = [
-    (
-        _rng.uniform(0, W),
-        _rng.uniform(0, H),
-        _rng.uniform(6, 22),
-        _rng.uniform(0.35, 1.0),
-        _rng.uniform(10, 28),
-    )
-    for _ in range(46)
-]
+
+
+def _make_particles():
+    out = []
+    specs = [(6, 24, (8, 16)), (12, 16, (16, 28)), (20, 8, (26, 42))]
+    for size, n, speed_rng in specs:
+        for _ in range(n):
+            out.append((
+                _rng.uniform(0, W), _rng.uniform(0, H), size,
+                _rng.uniform(0, 6.28), _rng.uniform(*speed_rng),
+            ))
+    return out
+
+
+_particles = _make_particles()
 
 _grad_cache = {}
+_vignette_cache = {}
 
 
 def _vertical_gradient():
@@ -63,9 +133,6 @@ def _vertical_gradient():
     img = Image.fromarray(arr, "RGB")
     _grad_cache["g"] = img
     return img
-
-
-_vignette_cache = {}
 
 
 def _vignette_mask():
@@ -82,7 +149,7 @@ def _vignette_mask():
 
 
 def bg(t):
-    """Вертикальный градиент, виньетка, плавающие золотые частицы."""
+    """Вертикальный градиент, виньетка, плавающие золотые частицы трёх размеров."""
     img = _vertical_gradient().convert("RGBA")
     black = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     vign = _vignette_mask()
@@ -93,42 +160,71 @@ def bg(t):
     for (x0, y0, size, phase, speed) in _particles:
         y = (y0 - t * speed) % H
         tw = 0.5 + 0.5 * math.sin(t * 1.4 + phase)
-        a = int(60 + 90 * tw)
-        r = size * (0.6 + 0.4 * tw)
+        a = int(50 + 80 * tw)
+        r = size * (0.7 + 0.3 * tw) / 2
         d.ellipse([x0 - r, y - r, x0 + r, y + r], fill=(*GOLD, a))
-    layer = layer.filter(ImageFilter.GaussianBlur(3))
+    layer = layer.filter(ImageFilter.GaussianBlur(2.5))
     img = Image.alpha_composite(img, layer)
     return img
 
 
-# --------------------------------------------------------- brazil_glow(t)
-def brazil_glow(img, rings, t, t0, cx, cy, scale, pulse=False):
-    """Силуэт Бразилии: заливка зелёным, золотой контур с ореолом, медленный зум."""
-    if not rings:
-        return img
-    glow = new_layer()
-    body = new_layer()
-    gd = ImageDraw.Draw(glow)
-    bd = ImageDraw.Draw(body)
-    zoom = scale * (1.0 + 0.04 * math.sin((t - t0) * 0.5))
-    pts_all = []
-    for ring in rings:
-        pts = [(cx + (x - W / 2) * zoom, cy + (y - H / 2) * zoom) for (x, y) in ring]
-        pts_all.append(pts)
-        bd.polygon(pts, fill=(*GREEN_FLAG, 235))
-        gd.line(pts + [pts[0]], fill=(*GOLD, 255), width=6)
-    halo_k = 0.55 if not pulse else (0.55 + 0.35 * (0.5 + 0.5 * math.sin((t - t0) * 6)))
-    glow_big = glow.filter(ImageFilter.GaussianBlur(18))
-    r, g, b, a = glow_big.split()
-    a = a.point(lambda p: int(p * halo_k))
-    glow_big = Image.merge("RGBA", (r, g, b, a))
-    img = Image.alpha_composite(img, glow_big)
-    img = Image.alpha_composite(img, body)
-    img = Image.alpha_composite(img, glow)
+def light_sweep(img, t, period=4.0, width=260, alpha=0.08):
+    """Медленная диагональная золотая полоса, проходит по кадру каждые period секунд."""
+    phase = (t % period) / period
+    diag = W + H
+    pos = -width + phase * (diag + width * 2)
+    layer = new_layer()
+    d = ImageDraw.Draw(layer)
+    a = int(255 * alpha)
+    d.polygon([
+        (pos, 0), (pos + width, 0),
+        (pos + width - H, H), (pos - H, H),
+    ], fill=(*YELLOW_LIGHT, a))
+    img = Image.alpha_composite(img, layer)
     return img
 
 
-# --------------------------------------------------------------- globe(t)
+# --------------------------------------------------------- brazil_glow(t) — бум-слой
+def brazil_glow(img, rings, t, t0, cx, cy, scale, pulse=False, breathe=True):
+    """Силуэт Бразилии: тёмно-зелёная заливка с градиентом, золотой контур 6px,
+    двухслойное аддитивное свечение (blur 18 + blur 60), дыхание."""
+    if not rings:
+        return img
+    zoom = scale * (1.0 + (0.04 * math.sin((t - t0) * 0.5) if breathe else 0))
+    pts_all = [[(cx + (x - W / 2) * zoom, cy + (y - H / 2) * zoom) for (x, y) in ring] for ring in rings]
+
+    fill_layer = new_layer()
+    fd = ImageDraw.Draw(fill_layer)
+    for pts in pts_all:
+        fd.polygon(pts, fill=(*GREEN_FLAG, 235))
+    # лёгкий светлый градиент внутри (верх светлее)
+    grad = Image.new("L", (W, H), 0)
+    ga = np.tile(np.linspace(70, 0, H, dtype=np.uint8)[:, None], (1, W))
+    grad = Image.fromarray(ga, "L")
+    light = Image.new("RGBA", (W, H), (*YELLOW_LIGHT, 0))
+    light.putalpha(grad)
+    mask = fill_layer.split()[3]
+    light_masked = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    light_masked.paste(light, (0, 0), mask)
+    fill_layer = Image.alpha_composite(fill_layer, light_masked)
+
+    outline_layer = new_layer()
+    od = ImageDraw.Draw(outline_layer)
+    for pts in pts_all:
+        od.line(pts + [pts[0]], fill=(*GOLD, 255), width=6)
+
+    breathe_k = 0.75 if not pulse else (0.75 + 0.35 * (0.5 + 0.5 * math.sin((t - t0) * 6)))
+    glow60 = alpha_scale(outline_layer.filter(ImageFilter.GaussianBlur(60)), breathe_k * 0.8)
+    glow18 = alpha_scale(outline_layer.filter(ImageFilter.GaussianBlur(18)), breathe_k)
+
+    img = additive(img, glow60)
+    img = additive(img, glow18)
+    img = Image.alpha_composite(img, fill_layer)
+    img = Image.alpha_composite(img, outline_layer)
+    return img
+
+
+# --------------------------------------------------------------- globe(t) — задний слой
 CAPITALS = [
     ("Brasilia", -15.8, -47.9),
     ("Washington", 38.9, -77.0),
@@ -154,25 +250,35 @@ def _project_sphere(lat, lon, lon0, lat0, R, cx, cy):
     return cx + x, cy - y, cosc
 
 
-def globe(img, t, t0, cx, cy, R, speed=10.0, node_names=None, arcs=None):
-    """Каркасный глобус: меридианы/параллели, вращение, узлы-столицы, дуги."""
+def globe(img, t, cx=820, cy=1150, R=820, speed=6.0, node_names=None, arcs=None,
+          line_alpha=0.45, t0_anim=0.0):
+    """Каркасный глобус — задний слой, виден почти всегда. Освещённая половина светлее."""
+    lon0 = t * speed
+    lat0 = -12
+    light_lon = lon0 + 35  # источник света смещён от центра камеры
+
     layer = new_layer()
     d = ImageDraw.Draw(layer)
-    lon0 = (t - t0) * speed
-    lat0 = -12
-    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=(*BLUE_LINK, 70), width=2)
+
+    def lit_k(lon_mid):
+        _, _, c_light = _project_sphere(0, lon_mid, light_lon, 0, 1, 0, 0)
+        return 0.45 + 0.55 * max(0.0, c_light)
+
+    base_a = int(255 * line_alpha)
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=(*BLUE_LINK, int(base_a * 0.5)), width=2)
     for lon_step in range(-150, 181, 30):
         pts = []
+        k = lit_k(lon_step)
         for lat_step in range(-90, 91, 6):
             x, y, c = _project_sphere(lat_step, lon_step, lon0, lat0, R, cx, cy)
             if c >= -0.05:
                 pts.append((x, y))
             else:
                 if len(pts) > 1:
-                    d.line(pts, fill=(*BLUE_LINK, 60), width=1)
+                    d.line(pts, fill=(*BLUE_LINK, int(base_a * k)), width=2)
                 pts = []
         if len(pts) > 1:
-            d.line(pts, fill=(*BLUE_LINK, 60), width=1)
+            d.line(pts, fill=(*BLUE_LINK, int(base_a * k)), width=2)
     for lat_step in range(-60, 61, 30):
         pts = []
         for lon_step in range(0, 361, 6):
@@ -181,10 +287,12 @@ def globe(img, t, t0, cx, cy, R, speed=10.0, node_names=None, arcs=None):
                 pts.append((x, y))
             else:
                 if len(pts) > 1:
-                    d.line(pts, fill=(*BLUE_LINK, 60), width=1)
+                    k = lit_k(lon_step - 180)
+                    d.line(pts, fill=(*BLUE_LINK, int(base_a * k)), width=2)
                 pts = []
         if len(pts) > 1:
-            d.line(pts, fill=(*BLUE_LINK, 60), width=1)
+            k = lit_k(0)
+            d.line(pts, fill=(*BLUE_LINK, int(base_a * k)), width=2)
 
     node_pos = {}
     for name, lat, lon in CAPITALS:
@@ -203,29 +311,33 @@ def globe(img, t, t0, cx, cy, R, speed=10.0, node_names=None, arcs=None):
             dx, dy = x1 - x0, y1 - y0
             dist = math.hypot(dx, dy) + 1e-6
             nx, ny = -dy / dist, dx / dist
-            bend = -min(dist * 0.22, 70)
+            bend = -min(dist * 0.22, 140)
             ctrl = (mx + nx * bend, my + ny * bend)
             pts = []
-            for i in range(21):
-                s = i / 20
+            for i in range(26):
+                s = i / 25
                 x = (1 - s) ** 2 * x0 + 2 * (1 - s) * s * ctrl[0] + s ** 2 * x1
                 y = (1 - s) ** 2 * y0 + 2 * (1 - s) * s * ctrl[1] + s ** 2 * y1
                 pts.append((x, y))
-            d.line(pts, fill=(*BLUE_LINK, 170), width=3)
+            d.line(pts, fill=(*BLUE_LINK, 190), width=3)
+            phase = (t * 0.45 + hash((a, b)) % 10 / 10.0) % 1.0
+            idx = int(phase * (len(pts) - 1))
+            sx, sy = pts[idx]
+            d.ellipse([sx - 9, sy - 9, sx + 9, sy + 9], fill=(255, 255, 255, 235))
+            d.ellipse([sx - 16, sy - 16, sx + 16, sy + 16], fill=(255, 255, 255, 90))
 
     if node_names is None:
         node_names = [c[0] for c in CAPITALS]
     for name in node_names:
         x, y, c = node_pos.get(name, (0, 0, -1))
-        if c < -0.05:
+        if c < -0.1:
             continue
-        glow_a = 255 if c > 0.2 else int(255 * max(0, (c + 0.05) / 0.25))
-        r = 7 if name == "Brasilia" else 5
-        col = GOLD if name == "Brasilia" else (*BLUE_LINK,)
-        d.ellipse([x - r - 4, y - r - 4, x + r + 4, y + r + 4], fill=(*col[:3], glow_a // 3))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(*col[:3], glow_a))
-    layer_blur = layer.filter(ImageFilter.GaussianBlur(1.2))
-    img = Image.alpha_composite(img, layer_blur)
+        r = 10 if name != "Brasilia" else 13
+        glow_a = 230
+        d.ellipse([x - r - 10, y - r - 10, x + r + 10, y + r + 10], fill=(*GOLD, 60))
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(*GOLD, glow_a))
+    layer = layer.filter(ImageFilter.GaussianBlur(0.8))
+    img = Image.alpha_composite(img, layer)
     return img
 
 
@@ -237,7 +349,7 @@ def _rounded_mask(size, radius):
     return m
 
 
-def flag(code, size=(220, 150)):
+def flag(code, size=(460, 300)):
     w, h = size
     im = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -248,9 +360,10 @@ def flag(code, size=(220, 150)):
         r = h * 0.26
         d.ellipse([w / 2 - r, h / 2 - r, w / 2 + r, h / 2 + r], fill=(FLAG_BLUE[0], FLAG_BLUE[1], FLAG_BLUE[2], 255))
         d.arc([w / 2 - r * 0.8, h / 2 - r * 0.3, w / 2 + r * 0.8, h / 2 + r * 0.9], 200, 340,
-              fill=(255, 255, 255, 255), width=3)
+              fill=(255, 255, 255, 255), width=4)
     elif code == "CHN":
         d.rectangle([0, 0, w, h], fill=(222, 41, 16, 255))
+
         def star(cx, cy, r, rot=0):
             pts = []
             for i in range(10):
@@ -258,8 +371,9 @@ def flag(code, size=(220, 150)):
                 rad = r if i % 2 == 0 else r * 0.4
                 pts.append((cx + rad * math.cos(ang), cy - rad * math.sin(ang)))
             d.polygon(pts, fill=(255, 222, 0, 255))
+
         star(w * 0.2, h * 0.22, h * 0.17)
-        for i, (sx, sy) in enumerate([(0.35, 0.08), (0.42, 0.18), (0.4, 0.30), (0.33, 0.37)]):
+        for sx, sy in [(0.35, 0.08), (0.42, 0.18), (0.4, 0.30), (0.33, 0.37)]:
             star(w * sx, h * sy, h * 0.05)
     elif code == "IND":
         d.rectangle([0, 0, w, h / 3], fill=(255, 153, 51, 255))
@@ -287,42 +401,83 @@ def flag(code, size=(220, 150)):
             col = (178, 34, 52, 255) if i % 2 == 0 else (255, 255, 255, 255)
             d.rectangle([0, i * stripe_h, w, (i + 1) * stripe_h], fill=col)
         d.rectangle([0, 0, w * 0.42, h * 4 / 7], fill=(60, 59, 110, 255))
-        rng = random.Random(7)
+        rr = random.Random(7)
         for i in range(10):
-            x = rng.uniform(w * 0.05, w * 0.37)
-            y = rng.uniform(h * 0.05, h * 0.5)
+            x = rr.uniform(w * 0.05, w * 0.37)
+            y = rr.uniform(h * 0.05, h * 0.5)
             d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(255, 255, 255, 255))
+    elif code == "JPN":
+        d.rectangle([0, 0, w, h], fill=(255, 255, 255, 255))
+        r = h * 0.3
+        d.ellipse([w / 2 - r, h / 2 - r, w / 2 + r, h / 2 + r], fill=(220, 30, 40, 255))
+    elif code == "KOR":
+        d.rectangle([0, 0, w, h], fill=(255, 255, 255, 255))
+        r = h * 0.24
+        d.pieslice([w / 2 - r, h / 2 - r, w / 2 + r, h / 2 + r], 200, 20, fill=(205, 40, 40, 255))
+        d.pieslice([w / 2 - r, h / 2 - r, w / 2 + r, h / 2 + r], 20, 200, fill=(30, 60, 150, 255))
+        for corner in [(-1, -1), (1, -1), (-1, 1), (1, 1)]:
+            bx = w / 2 + corner[0] * r * 1.7
+            by = h / 2 + corner[1] * r * 1.7
+            for k in range(3):
+                d.line([(bx - 22, by + (k - 1) * 10), (bx + 22, by + (k - 1) * 10)], fill=(10, 10, 10, 255), width=5)
+    elif code == "CAN":
+        third = w / 3
+        d.rectangle([0, 0, third, h], fill=(210, 20, 40, 255))
+        d.rectangle([third, 0, 2 * third, h], fill=(255, 255, 255, 255))
+        d.rectangle([2 * third, 0, w, h], fill=(210, 20, 40, 255))
+        cx0, cy0, r = w / 2, h / 2, h * 0.22
+        d.polygon([(cx0, cy0 - r), (cx0 + r * 0.25, cy0 - r * 0.3), (cx0 + r * 0.7, cy0 - r * 0.35),
+                   (cx0 + r * 0.35, cy0), (cx0 + r * 0.6, cy0 + r * 0.45), (cx0, cy0 + r * 0.2),
+                   (cx0 - r * 0.6, cy0 + r * 0.45), (cx0 - r * 0.35, cy0), (cx0 - r * 0.7, cy0 - r * 0.35),
+                   (cx0 - r * 0.25, cy0 - r * 0.3)], fill=(210, 20, 40, 255))
     else:
         d.rectangle([0, 0, w, h], fill=(90, 90, 90, 255))
 
-    mask = _rounded_mask(size, int(h * 0.1))
+    # диагональный блик
+    sheen = Image.new("L", size, 0)
+    sd = ImageDraw.Draw(sheen)
+    sd.polygon([(0, 0), (w * 0.4, 0), (w * 0.1, h), (-w * 0.1, h)], fill=90)
+    sheen = sheen.filter(ImageFilter.GaussianBlur(10))
+    white = Image.new("RGBA", size, (255, 255, 255, 255))
+    im = Image.composite(white, im, sheen)
+
+    mask = _rounded_mask(size, 24)
     out = Image.new("RGBA", size, (0, 0, 0, 0))
     out.paste(im, (0, 0), mask)
-    shadow = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(shadow)
-    sd.rounded_rectangle([20, 24, 20 + w, 24 + h], radius=int(h * 0.1), fill=(0, 0, 0, 140))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(10))
-    shadow.paste(out, (20, 20), out)
+    shadow = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
+    sdd = ImageDraw.Draw(shadow)
+    sdd.rounded_rectangle([30, 36, 30 + w, 36 + h], radius=24, fill=(0, 0, 0, 150))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(12))
+    shadow.paste(out, (30, 30), out)
     return shadow
 
 
-def paste_flag(img, code, cx, cy, size=(220, 150), t=0, t0=0, grow=0.35):
+def paste_flag(img, code, cx, cy, size=(460, 300), t=0, t0=0, grow=0.5, from_edge=None):
+    """Плитка флага 'влетает' с небольшим перелётом (overshoot)."""
     tile = flag(code, size)
-    k = ease_out((t - t0) / grow) if grow > 0 else 1.0
-    if k <= 0:
+    prog = (t - t0) / grow if grow > 0 else 1.0
+    prog = max(0.0, min(1.0, prog))
+    k = ease_out_back(prog)
+    if k <= 0.01:
         return img
-    sw, sh = int(tile.width * k), int(tile.height * k)
-    if sw < 2 or sh < 2:
-        return img
+    sw, sh = max(2, int(tile.width * max(k, 0.05))), max(2, int(tile.height * max(k, 0.05)))
     tile_r = tile.resize((sw, sh), Image.LANCZOS)
-    x = int(cx - tile.width / 2 * k - 20 * k)
-    y = int(cy - tile.height / 2 * k - 20 * k)
+    offset = (1 - ease_out(prog)) * 220
+    ox, oy = 0, 0
+    if from_edge == "top":
+        oy = -offset
+    elif from_edge == "left":
+        ox = -offset
+    elif from_edge == "right":
+        ox = offset
+    x = int(cx - tile.width / 2 * k - 30 * k + ox)
+    y = int(cy - tile.height / 2 * k - 36 * k + oy)
     img.alpha_composite(tile_r, (x, y))
     return img
 
 
 # ----------------------------------------------------------------- arrow()
-def arrow(img, p0, p1, color, t, t0, grow=0.4, curve=0.25, width=14, light=True, speed=1.1):
+def arrow(img, p0, p1, color, t, t0, grow=0.4, curve=0.25, width=26, light=True, speed=1.0):
     x0, y0 = p0
     x1, y1 = p1
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2
@@ -330,7 +485,7 @@ def arrow(img, p0, p1, color, t, t0, grow=0.4, curve=0.25, width=14, light=True,
     dist = math.hypot(dx, dy) + 1e-6
     nx, ny = -dy / dist, dx / dist
     ctrl = (mx + nx * dist * curve, my + ny * dist * curve)
-    n = 40
+    n = 50
     pts = []
     for i in range(n + 1):
         s = i / n
@@ -345,23 +500,44 @@ def arrow(img, p0, p1, color, t, t0, grow=0.4, curve=0.25, width=14, light=True,
         return img
     layer = new_layer()
     d = ImageDraw.Draw(layer)
-    d.line(pts, fill=(*color, 235), width=width, joint="curve")
+    d.line(pts, fill=(*color, 240), width=width, joint="curve")
     for (px, py) in (pts[0], pts[-1]):
-        d.ellipse([px - width / 2, py - width / 2, px + width / 2, py + width / 2], fill=(*color, 235))
+        d.ellipse([px - width / 2, py - width / 2, px + width / 2, py + width / 2], fill=(*color, 240))
     if k >= 0.98:
         ang = math.atan2(pts[-1][1] - pts[-2][1], pts[-1][0] - pts[-2][0])
-        hl = width * 1.8
+        hl = width * 2.2
         tipx, tipy = pts[-1]
         p_a = (tipx + hl * math.cos(ang), tipy + hl * math.sin(ang))
         p_b = (tipx + hl * math.cos(ang + 2.5), tipy + hl * math.sin(ang + 2.5))
         p_c = (tipx + hl * math.cos(ang - 2.5), tipy + hl * math.sin(ang - 2.5))
-        d.polygon([p_a, p_b, p_c], fill=(*color, 245))
+        d.polygon([p_a, p_b, p_c], fill=(*color, 250))
         if light:
             phase = ((t - t0 - grow) * speed) % 1.0
             idx = int(phase * (len(pts) - 1))
             lx, ly = pts[idx]
-            d.ellipse([lx - 10, ly - 10, lx + 10, ly + 10], fill=(255, 255, 255, 230))
-    glow = layer.filter(ImageFilter.GaussianBlur(6))
+            d.ellipse([lx - 12, ly - 12, lx + 12, ly + 12], fill=(255, 255, 255, 235))
+            d.ellipse([lx - 22, ly - 22, lx + 22, ly + 22], fill=(255, 255, 255, 90))
+    glow = layer.filter(ImageFilter.GaussianBlur(9))
+    img = Image.alpha_composite(img, glow)
+    img = Image.alpha_composite(img, layer)
+    return img
+
+
+def crystal_icon(img, cx, cy, t, t0, size=300):
+    """Крупная иконка кристалла (редкоземельные металлы) с бликом."""
+    r = size / 2
+    pulse = 1.0 + 0.05 * math.sin((t - t0) * 4)
+    r *= pulse
+    layer = new_layer()
+    d = ImageDraw.Draw(layer)
+    pts = [(cx, cy - r), (cx + r * 0.65, cy - r * 0.25), (cx + r * 0.4, cy + r),
+           (cx - r * 0.4, cy + r), (cx - r * 0.65, cy - r * 0.25)]
+    d.polygon(pts, fill=(201, 168, 120, 240), outline=(*GOLD, 255))
+    d.line([(cx, cy - r), (cx, cy + r * 0.3)], fill=(*GOLD, 180), width=3)
+    d.line([(cx - r * 0.5, cy - r * 0.1), (cx + r * 0.3, cy + r * 0.3)], fill=(*GOLD, 140), width=2)
+    d.polygon([(cx - r * 0.1, cy - r * 0.7), (cx + r * 0.15, cy - r * 0.5), (cx - r * 0.05, cy - r * 0.2)],
+              fill=(255, 255, 255, 180))
+    glow = layer.filter(ImageFilter.GaussianBlur(14))
     img = Image.alpha_composite(img, glow)
     img = Image.alpha_composite(img, layer)
     return img
@@ -374,17 +550,17 @@ ICON_NAMES = ["leaf", "network", "handshake", "mountains", "people"]
 def _draw_icon(d, name, cx, cy, r, color):
     if name == "leaf":
         d.polygon([(cx, cy - r), (cx + r * 0.8, cy), (cx, cy + r), (cx - r * 0.8, cy)], fill=color)
-        d.line([(cx, cy - r * 0.8), (cx, cy + r * 0.8)], fill=(20, 40, 25, 255), width=2)
+        d.line([(cx, cy - r * 0.8), (cx, cy + r * 0.8)], fill=(20, 40, 25, 255), width=3)
     elif name == "network":
         pts = [(cx, cy - r), (cx - r, cy + r * 0.6), (cx + r, cy + r * 0.6)]
         for p in pts:
-            d.line([p, (cx, cy)], fill=color, width=3)
-            d.ellipse([p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5], fill=color)
-        d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=color)
+            d.line([p, (cx, cy)], fill=color, width=4)
+            d.ellipse([p[0] - 6, p[1] - 6, p[0] + 6, p[1] + 6], fill=color)
+        d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=color)
     elif name == "handshake":
-        d.ellipse([cx - r, cy - r * 0.3, cx, cy + r * 0.3], outline=color, width=4)
-        d.ellipse([cx, cy - r * 0.3, cx + r, cy + r * 0.3], outline=color, width=4)
-        d.line([(cx - r * 0.3, cy), (cx + r * 0.3, cy)], fill=color, width=5)
+        d.ellipse([cx - r, cy - r * 0.3, cx, cy + r * 0.3], outline=color, width=5)
+        d.ellipse([cx, cy - r * 0.3, cx + r, cy + r * 0.3], outline=color, width=5)
+        d.line([(cx - r * 0.3, cy), (cx + r * 0.3, cy)], fill=color, width=6)
     elif name == "mountains":
         d.polygon([(cx - r, cy + r * 0.6), (cx - r * 0.2, cy - r * 0.7), (cx + r * 0.3, cy + r * 0.6)], fill=color)
         d.polygon([(cx - r * 0.1, cy + r * 0.6), (cx + r * 0.4, cy - r * 0.5), (cx + r, cy + r * 0.6)], fill=color)
@@ -394,51 +570,49 @@ def _draw_icon(d, name, cx, cy, r, color):
             d.pieslice([cx + off - r * 0.35, cy - r * 0.1, cx + off + r * 0.35, cy + r * 0.6], 180, 360, fill=color)
 
 
-def icon_strip(img, t, lit, cy=1680, r=34):
+def icon_strip(img, t, lit, cy=1655, r=55):
     n = len(ICON_NAMES)
-    margin = 110
+    margin = 120
     step = (W - 2 * margin) / (n - 1)
+    glow_layer = new_layer()
+    gd = ImageDraw.Draw(glow_layer)
     layer = new_layer()
     d = ImageDraw.Draw(layer)
     for i, name in enumerate(ICON_NAMES):
         cx = margin + step * i
         on = lit[i] if i < len(lit) else 0.0
         bg_col = tuple(int(30 + (GOLD[j] - 30) * on) for j in range(3))
-        ring_a = int(90 + 120 * on)
-        d.ellipse([cx - r - 6, cy - r - 6, cx + r + 6, cy + r + 6], outline=(*GOLD, ring_a), width=3)
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(*bg_col, 220))
+        ring_a = int(90 + 140 * on)
+        if on > 0.05:
+            gd.ellipse([cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14], fill=(*GOLD, int(120 * on)))
+        d.ellipse([cx - r - 7, cy - r - 7, cx + r + 7, cy + r + 7], outline=(*GOLD, ring_a), width=4)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(*bg_col, 225))
         icon_col = (20, 40, 25, 255) if on > 0.5 else (*WHITE_TXT, 230)
         _draw_icon(d, name, cx, cy, r * 0.55, icon_col)
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(16))
+    img = Image.alpha_composite(img, glow_layer)
     img = Image.alpha_composite(img, layer)
     return img
 
 
 # ----------------------------------------------------------------- counter()
-def counter(img, cx, cy, kind, t, t0, dur=0.8, size=86):
-    k = ease_out((t - t0) / dur)
-    f = fonts.extrabold(size)
-    layer = new_layer()
-    d = ImageDraw.Draw(layer)
+def counter(img, cx, cy, kind, t, t0, dur=0.8, size=240, max_width=1000):
+    prog = (t - t0) / dur
+    k = ease_out(prog)
+    sc = punch(prog)
     if kind == "parliament_265_513":
         a = int(265 * k)
-        txt = f"{a} / 513"
+        txt = f"{a}/513"
     elif kind == "debt_87":
         a = 87 * k
-        txt = f"{a:.0f} % ВВП"
+        txt = f"{a:.0f}% ВВП"
     elif kind == "years_2030":
         a = 2027 + int(3 * k)
         txt = f"{a} →"
     else:
         txt = str(kind)
-    bbox = d.textbbox((0, 0), txt, font=f)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    x, y = cx - tw / 2, cy - th / 2
-    for ox, oy in [(-3, -3), (3, -3), (-3, 3), (3, 3), (0, 4)]:
-        d.text((x + ox, y + oy), txt, font=f, fill=(20, 40, 25, 230))
-    d.text((x, y), txt, font=f, fill=(*GOLD, 255))
-    glow = layer.filter(ImageFilter.GaussianBlur(4))
-    img = Image.alpha_composite(img, glow)
-    img = Image.alpha_composite(img, layer)
+    eff_size = max(28, int(size * sc))
+    img = draw_text_glow(img, txt, cx, cy, eff_size, color=YELLOW_LIGHT, max_width=max_width, glow_blur=25)
     return img
 
 
@@ -451,7 +625,7 @@ def _crack_points(cx, cy, length, seed=11):
     steps = 9
     for i in range(steps):
         y += length / steps
-        x += rng.uniform(-36, 36)
+        x += rng.uniform(-40, 40)
         pts.append((x, y))
     return pts
 
@@ -463,43 +637,49 @@ def crack(img, t, t0, cx, cy, length=900, dur=0.5):
     shown = pts[:cut]
     layer = new_layer()
     d = ImageDraw.Draw(layer)
-    d.line(shown, fill=(*GOLD, 255), width=7, joint="curve")
-    if (t - t0) < dur + 0.15:
-        flash_a = int(max(0, 1 - (t - t0 - dur) / 0.15) * 160) if (t - t0) > dur else 0
+    d.line(shown, fill=(*GOLD, 255), width=8, joint="curve")
+    if 0 <= (t - t0) < dur + 0.15:
+        flash_a = int(max(0, 1 - (t - t0 - dur) / 0.15) * 180) if (t - t0) > dur else 0
         if flash_a > 0:
-            d.ellipse([cx - 120, cy - 120, cx + 120, cy + 120], fill=(255, 255, 255, flash_a))
-    glow = layer.filter(ImageFilter.GaussianBlur(8))
+            d.ellipse([cx - 140, cy - 140, cx + 140, cy + 140], fill=(255, 255, 255, flash_a))
+    glow = layer.filter(ImageFilter.GaussianBlur(9))
     img = Image.alpha_composite(img, glow)
     img = Image.alpha_composite(img, layer)
     return img
 
 
 # -------------------------------------------------------------- parliament()
-def parliament(img, t, t0, cx, cy, radius=420, total=513, highlighted=265, dur=4.0):
+def parliament(img, t, t0, cx, cy, radius=480, total=513, highlighted=265, dur=4.0, dot_r=14):
+    """Точки упорядочены строго слева направо по углу — заполнение «тикает» красным."""
     prog = ease_in_out((t - t0) / dur)
     n_shown = max(1, int(total * min(1.0, prog + 0.02)))
-    rows = 9
-    layer = new_layer()
-    d = ImageDraw.Draw(layer)
-    idx = 0
-    order = []
+    rows = 7
+    seats = []
     for row in range(rows):
-        r = radius * (0.35 + 0.65 * row / (rows - 1))
-        seats_in_row = max(6, int(total / rows * (0.6 + row / rows)))
+        r = radius * (0.32 + 0.68 * row / (rows - 1))
+        seats_in_row = max(10, int(total / rows * (0.55 + row / rows)))
         for s in range(seats_in_row):
             frac = s / max(1, seats_in_row - 1)
             ang = math.pi * frac
-            order.append((r, ang))
-    order = order[:total] if len(order) >= total else order + order[: total - len(order)]
-    for i, (r, ang) in enumerate(order):
+            seats.append((ang, r))
+    # x = cx - r*cos(ang): ang=0 -> крайний левый, ang=pi -> крайний правый.
+    # сортировка по возрастанию угла даёт порядок заполнения строго слева направо.
+    seats.sort(key=lambda s: s[0])
+    if len(seats) >= total:
+        seats = seats[:total]
+    else:
+        seats = seats + seats[: total - len(seats)]
+    layer = new_layer()
+    d = ImageDraw.Draw(layer)
+    for i, (ang, r) in enumerate(seats):
         if i >= n_shown:
             break
         x = cx - r * math.cos(ang)
         y = cy - r * math.sin(ang)
         col = RED if i < highlighted else LIME
-        appear = ease_out(min(1.0, (n_shown - i) * 0.3))
-        rad = 7 * appear
-        d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=(*col, 235))
+        appear = ease_out(min(1.0, (n_shown - i) * 0.4))
+        rad = dot_r * appear
+        d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=(*col, 240))
     img = Image.alpha_composite(img, layer)
     return img
 
@@ -511,9 +691,7 @@ def scales(img, t, t0, cx, cy, dur=4.5):
     ang = math.radians(swing + tilt)
     beam_len = 300
     x0 = cx - beam_len * math.cos(ang)
-    y0 = cy - beam_len * math.sin(ang) * 0.3 - 40 * math.sin(ang)
     x1 = cx + beam_len * math.cos(ang)
-    y1 = cy + beam_len * math.sin(ang) * 0.3 + 40 * math.sin(ang)
     y0 = cy - beam_len * math.sin(ang)
     y1 = cy + beam_len * math.sin(ang)
     layer = new_layer()
@@ -530,6 +708,21 @@ def scales(img, t, t0, cx, cy, dur=4.5):
     d.text((x0 - 90, y0 + 100), "БРИКС", font=f, fill=(*WHITE_TXT, 255))
     d.text((x1 - 140, y1 + 100), "Вашингтон / Брюссель", font=fonts.bold(26), fill=(*WHITE_TXT, 255))
     glow = layer.filter(ImageFilter.GaussianBlur(3))
+    img = Image.alpha_composite(img, glow)
+    img = Image.alpha_composite(img, layer)
+    return img
+
+
+def shockwave_ring(img, t, t0, cx, cy, dur=0.6, max_r=520):
+    k = ease_out((t - t0) / dur)
+    if k <= 0 or k >= 1:
+        return img
+    r = max_r * k
+    a = int(220 * (1 - k))
+    layer = new_layer()
+    d = ImageDraw.Draw(layer)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(*GOLD, a), width=max(2, int(14 * (1 - k))))
+    glow = layer.filter(ImageFilter.GaussianBlur(4))
     img = Image.alpha_composite(img, glow)
     img = Image.alpha_composite(img, layer)
     return img

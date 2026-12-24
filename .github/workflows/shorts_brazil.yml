@@ -28,11 +28,11 @@ jobs:
             https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-ExtraBold.ttf
           python3 -c "from PIL import ImageFont; ImageFont.truetype('shorts/brazil/fonts/Montserrat-Bold.ttf', 40); ImageFont.truetype('shorts/brazil/fonts/Montserrat-ExtraBold.ttf', 40); print('шрифты ок')"
 
-      - name: фото Лулы (Agência Brasil, официальное; при неудаче — без фото)
+      - name: фото Лулы (Agência Brasil, официальное соло-портрет; при неудаче — без фото)
         continue-on-error: true
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-          URL="https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2025/05/21/54535758699_799092399a_o.jpg"
+          URL="https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2025/07/17/whatsapp_image_2025-07-17_at_20.31.35_3.jpg"
           curl -sL --max-time 25 -A "$UA" -e "https://agenciabrasil.ebc.com.br/" \
             -o shorts/brazil/in/lula.jpg "$URL" || true
           python3 - <<'PY'
@@ -63,7 +63,7 @@ jobs:
       - name: публикация артефакта
         uses: actions/upload-artifact@v4
         with:
-          name: brazil-short
+          name: brazil-short-v2
           path: |
             shorts/brazil/out/brazil_short.mp4
             shorts/brazil/out/sheet.jpg

@@ -23,9 +23,28 @@ def scene_for_t(t):
         if s0 <= t < s1:
             return i, s0, s1
     if t < scenes.SCENES[0][0]:
-        return 0, scenes.SCENES[0][0], scenes.SCENES[0][1]
+        # сцена 0 стартует визуально с самого начала видео (без паузы/мусора на 0 с)
+        return 0, 0.0, scenes.SCENES[0][1]
     i = len(scenes.SCENES) - 1
     return i, scenes.SCENES[i][0], scenes.SCENES[i][1]
+
+
+GLOBE_ARCS = [
+    ("Brasilia", "Washington"), ("Brasilia", "Beijing"), ("Brasilia", "Moscow"),
+    ("Brasilia", "Delhi"), ("Brasilia", "Pretoria"), ("Brasilia", "Tokyo"),
+]
+
+
+def _camera(img, t, t0, t1):
+    """Лёгкое движение камеры всего слоя — свой зум на каждую сцену."""
+    dur = max(0.4, t1 - t0)
+    prog = el.ease_in_out(min(1.0, max(0.0, (t - t0) / dur)))
+    z = 1.00 + 0.035 * prog
+    nw, nh = int(round(W * z)), int(round(H * z))
+    big = img.resize((nw, nh), Image.LANCZOS)
+    x0 = (nw - W) // 2
+    y0 = (nh - H) // 2
+    return big.crop((x0, y0, x0 + W, y0 + H))
 
 
 ICON_START = {
@@ -47,7 +66,13 @@ def icon_lit(t):
 
 def build_frame(t, idx, s0, s1, srt_entries):
     img = el.bg(t)
+    if idx != scenes.PHOTO_SCENE_IDX:
+        img = el.globe(img, t, cx=820, cy=1150, R=820, speed=6.0, arcs=GLOBE_ARCS)
+        img = el.brazil_glow(img, scenes.rings(), t, s0, scenes.BRAZIL_CX, scenes.BRAZIL_CY, 1.0,
+                              pulse=(idx == 3))
     img = scenes.draw_scene(img, idx, t, s0, s1)
+    img = el.light_sweep(img, t)
+    img = _camera(img, t, s0, s1)
     img = el.icon_strip(img, t, icon_lit(t))
     if idx != 18:
         text = captions.current_caption(srt_entries, t)
