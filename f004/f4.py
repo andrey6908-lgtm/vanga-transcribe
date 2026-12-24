@@ -31,6 +31,7 @@ def init(piece):
     f5._CUES = [(rel(e["start"]), rel(e["end"]), e["text"]) for e in P]
 def rel(x): return x - T0
 def norm(s): return re.sub(r"[^а-яёa-z0-9]", "", s.lower().replace("ё", "е"))
+from difflib import SequenceMatcher as _SM
 _F5CUE = f5.cue   # исходная (по доле букв в реплике) — до подмены, иначе рекурсия
 def cue(phrase, default=None, after=0.0):
     """начало фразы (с от начала куска): по пословным меткам Whisper (первые 2–3 слова подряд), иначе по доле букв в реплике"""
@@ -40,8 +41,9 @@ def cue(phrase, default=None, after=0.0):
         for i in range(len(WORDS)):
             if rel(WORDS[i]["start"]) < after: continue
             cand = "".join(norm(WORDS[j]["word"]) for j in range(i, min(i + 3, len(WORDS))))
-            if cand[:len(target)] == target or (len(target) >= 6 and cand.startswith(target[:max(6, int(len(target) * 0.8))])):
-                return rel(WORDS[i]["start"])
+            c = cand[:len(target)]
+            if c == target or (len(target) >= 6 and (cand.startswith(target[:max(6, int(len(target) * 0.8))]) or _SM(None, c, target).ratio() >= 0.86)):
+                return rel(WORDS[i]["start"])   # ratio — ослышки Whisper («Одессскую»): иначе метка улетала к следующему похожему слову
     return _F5CUE(phrase, default, after)
 f5.cue = cue
 def pstart(i): return rel(P[i]["start"])

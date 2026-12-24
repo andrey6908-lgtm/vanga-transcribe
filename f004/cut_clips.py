@@ -7,7 +7,7 @@ V = "/mnt/i/YouTube/ФИЛЬМЫ/ПОЛИТИЧЕСКИЕ_ПРЕДСКАЗАНИ
 FILES = {"b": "b_yNr5ro8TaeI", "s92": "d_VUY-Vhp79U0", "p23": "ac_5864493550086", "deb96": "i_-_vGNy1DKww", "yur1": "c_goSFv2t4PPg", "yur2": "e_1oD-I5dXEb0", "yur4": "g_16AQSnTvwJc",
          "kr": "q_K6lO0uIU0Po", "cl92": "j_-JNEJNeBB2s", "us1": "ad1_nbc", "us2": "ad2_nbc", "us3": "ad3_cbs", "us4": "ad4_nbc", "us5": "ad5_russia", "us6": "ad6_rand",
          "p14a": "w_5IE54L3Xpqc", "p14b": "n_VJGsDaLaXuY", "p22": "m_CkhSJBK5P-k", "fin": "s_X0vryrJ4BuE", "flag": "aa_oJ09m6dFdyk", "rada": "z_bm7cFTUSoEY", "x91": "x_nguMv-O0lGc", "fin2": "k_jGO2AZWHFlw",
-         "taran": "taran_1988_N4jQhnXrWbg", "taran2": "taran_1988_SME4w037FgA", "kiev91": "kiev_1991_kpwKeVbaDhI", "sev14": "sevastopol_2014_UTb-6xgQGpY", "krym54": "crimea_1950s_maWJ5Vx8tHw"}
+         "taran": "taran_1988_N4jQhnXrWbg", "taran2": "taran_1988_SME4w037FgA", "kiev91": "kiev_1991_kpwKeVbaDhI", "sev14": "sevastopol_2014_UTb-6xgQGpY", "krym54": "crimea_1950s_maWJ5Vx8tHw", "spb17": "spb_2017_wv8hnbGAOAc"}
 def src(key):
     m = [f for f in glob.glob(os.path.join(V, "*.mp4")) + glob.glob(os.path.join(V, "dobor", "*.mp4")) if os.path.basename(f).startswith(FILES.get(key, key))]
     return m[0] if m else None
