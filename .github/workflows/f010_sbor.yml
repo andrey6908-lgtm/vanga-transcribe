@@ -15,14 +15,14 @@ jobs:
       - name: скачать аудио
         run: |
           mkdir -p out/audio out/scans out/report
-          dl() { curl -fsSL --retry 3 --max-time 300 -o "$1" "$2" || echo "НЕ СКАЧАЛОСЬ: $2" >> out/report/missing.txt; }
-          dl out/audio/a1944_staroeradio.mp3 "https://staroeradio.ru/audio/16138"
-          dl out/audio/a1944_reportage.mp3 "https://reportage.su/audio/388"
-          dl out/audio/a1941_reportage.mp3 "https://reportage.su/audio/260"
-          dl out/audio/a1952_staroeradio.mp3 "https://staroeradio.ru/audio/8086"
-          dl out/audio/a1952_reportage.mp3 "https://reportage.su/audio/465"
-          dl out/audio/a1946_staroeradio.mp3 "https://staroeradio.ru/audio/33926"
-          dl out/audio/a1945_reportage.mp3 "https://reportage.su/audio/439"
+          dl() { o="$1"; u="$2"; shift 2; curl -fsSL --retry 3 --max-time 300 "$@" -o "$o" "$u" || echo "НЕ СКАЧАЛОСЬ: $u" >> out/report/missing.txt; }
+          dl out/audio/a1944_staroeradio.mp3 "https://staroeradio.ru/ap/get_mp3_radio_128.php?id=16138" -e "https://staroeradio.ru/audio/16138"
+          dl out/audio/a1944_reportage.mp3 "https://reportage.su/ap/get_mp3_project_1.php?site=reportage&id=388" -e "https://reportage.su/audio/388"
+          dl out/audio/a1941_reportage.mp3 "https://reportage.su/ap/get_mp3_project_1.php?site=reportage&id=260" -e "https://reportage.su/audio/260"
+          dl out/audio/a1952_staroeradio.mp3 "https://staroeradio.ru/ap/get_mp3_radio_128.php?id=8086" -e "https://staroeradio.ru/audio/8086"
+          dl out/audio/a1952_reportage.mp3 "https://reportage.su/ap/get_mp3_project_1.php?site=reportage&id=465" -e "https://reportage.su/audio/465"
+          dl out/audio/a1946_staroeradio.mp3 "https://staroeradio.ru/ap/get_mp3_radio_128.php?id=33926" -e "https://staroeradio.ru/audio/33926"
+          dl out/audio/a1945_reportage.mp3 "https://reportage.su/ap/get_mp3_project_1.php?site=reportage&id=439" -e "https://reportage.su/audio/439"
           ls -la out/audio
       - name: whisper расшифровка (слово-уровень, ru)
         run: |
