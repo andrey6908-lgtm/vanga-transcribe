@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       dpi:
+        description: "разрешение"
+        required: false
         default: "200"
 permissions:
   contents: write
@@ -11,15 +13,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: poppler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: издание 1955 с archive.org
         run: |
-          B="https://archive.org/download/AdlmaierConradDerBlickInDieZukunft2.Auflage195551Doppels.Scan"
-          curl -s "https://archive.org/metadata/AdlmaierConradDerBlickInDieZukunft2.Auflage195551Doppels.Scan/files" | python3 -c "import sys,json; fs=json.load(sys.stdin)['result']; print('\n'.join(f['name'] for f in fs if f['name'].lower().endswith('.pdf')))" > pdfs.txt; cat pdfs.txt
-          mkdir -p pdf; while read -r n; do [ -n "$n" ] && curl -fsSL --retry 3 --max-time 900 -o "pdf/adlmaier_1955.pdf" "$B/$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$n")" && break; done < pdfs.txt
+          mkdir -p pdf
+          curl -fsSL --retry 3 --max-time 900 -o pdf/adlmaier_1955.pdf "https://archive.org/download/AdlmaierConradDerBlickInDieZukunft2.Auflage195551Doppels.Scan/Adlmaier%2C%20Conrad%20-%20Der%20Blick%20in%20die%20Zukunft%20%282.%20Auflage%201955%2C%2051%20Doppels.%2C%20Scan%29.pdf"
           ls -la pdf
       - name: рендер
-        run: mkdir -p pages/adlmaier_1955 && pdftoppm -r ${{ inputs.dpi }} -png pdf/adlmaier_1955.pdf pages/adlmaier_1955/p && echo "стр.: $(ls pages/adlmaier_1955 | wc -l)" && tar cf pages_1955.tar pages
+        run: |
+          mkdir -p pages/adlmaier_1955
+          pdftoppm -r ${{ inputs.dpi }} -png pdf/adlmaier_1955.pdf pages/adlmaier_1955/p
+          ls pages/adlmaier_1955 | wc -l
+          tar cf pages_1955.tar pages
       - name: релиз
         env:
           GH_TOKEN: ${{ github.token }}
