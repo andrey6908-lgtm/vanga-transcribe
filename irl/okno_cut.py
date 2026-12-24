@@ -25,4 +25,6 @@ for o in okna:
 if os.path.exists(os.path.join(HERE, "doc_pages.txt")):
     for line in open(os.path.join(HERE, "doc_pages.txt"), encoding="utf-8"):
         if not line.strip() or line.startswith("#"): continue
-        pdf, page = line.split()[:2]; dst = os.path.join(OUT, "doc", "%s_p%03d.png" % (pdf, int(page))); page_png(pdf, int(page), 200, dst); print("doc", dst)
+        pdf, page = line.split()[:2]; dst = os.path.join(OUT, "doc", "%s_p%03d.png" % (pdf, int(page)))
+        try: page_png(pdf, int(page), 200, dst); print("doc", dst)
+        except Exception as e: print("doc НЕТ", pdf, page, e)
