@@ -1,0 +1,122 @@
+name: f010_sbor
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg poppler-utils >/dev/null
+          pip install -q openai-whisper pillow
+      - name: скачать аудио
+        run: |
+          mkdir -p out/audio out/scans out/report
+          dl() { curl -fsSL --retry 3 --max-time 300 -o "$1" "$2" || echo "НЕ СКАЧАЛОСЬ: $2" >> out/report/missing.txt; }
+          dl out/audio/a1944_staroeradio.mp3 "https://staroeradio.ru/audio/16138"
+          dl out/audio/a1944_reportage.mp3 "https://reportage.su/audio/388"
+          dl out/audio/a1941_reportage.mp3 "https://reportage.su/audio/260"
+          dl out/audio/a1952_staroeradio.mp3 "https://staroeradio.ru/audio/8086"
+          dl out/audio/a1952_reportage.mp3 "https://reportage.su/audio/465"
+          dl out/audio/a1946_staroeradio.mp3 "https://staroeradio.ru/audio/33926"
+          dl out/audio/a1945_reportage.mp3 "https://reportage.su/audio/439"
+          ls -la out/audio
+      - name: whisper расшифровка (слово-уровень, ru)
+        run: |
+          python3 - <<'EOF'
+          import glob, os, json, whisper
+          m = whisper.load_model("small", device="cpu")
+          for f in sorted(glob.glob("out/audio/*.mp3")):
+              name = os.path.splitext(os.path.basename(f))[0]
+              try:
+                  r = whisper.transcribe(m, f, language="ru", word_timestamps=True)
+              except Exception as e:
+                  open(f"out/report/{name}_ERROR.txt","w",encoding="utf-8").write(str(e)); continue
+              with open(f"out/audio/{name}.json","w",encoding="utf-8") as o:
+                  json.dump(r, o, ensure_ascii=False)
+              with open(f"out/audio/{name}.txt","w",encoding="utf-8") as o:
+                  for s in r["segments"]:
+                      t=s["start"]
+                      o.write("[%02d:%02d:%05.2f] %s\n"%(int(t)//3600,int(t)%3600//60,t%60,s["text"].strip()))
+          EOF
+          ls -la out/audio
+      - name: поиск цитаты 1944 и опорных слов 1941
+        run: |
+          python3 - <<'EOF'
+          import glob, json, re
+          def norm(s):
+              return re.sub(r"[^а-яё0-9 ]", "", s.lower().replace("ё","е"))
+          report = []
+          target = norm("история показывает что достаточно короткого периода времени в 20 30 лет чтобы германия оправилась от поражения и восстановила свою мощь")
+          target_nodigits = norm("история показывает что достаточно короткого периода времени в")
+          for f in glob.glob("out/audio/a1944*.json"):
+              try:
+                  r = json.load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  report.append(f"{f}: ERROR {e}"); continue
+              words = [w for s in r["segments"] for w in (s.get("words") or [])]
+              if not words:
+                  report.append(f"{f}: нет word-level таймкодов"); continue
+              joined = " ".join(norm(w["word"]) for w in words)
+              idx = joined.find(target_nodigits[:30])
+              if idx == -1:
+                  report.append(f"{f}: фраза НЕ НАЙДЕНА")
+              else:
+                  # найти ближайшее слово по позиции символа
+                  pos = 0; start_t = None; end_t = None
+                  acc = ""
+                  for w in words:
+                      wn = norm(w["word"])
+                      if acc == "" and pos <= idx < pos + len(wn) + 20:
+                          start_t = w["start"]
+                      acc += wn + " "
+                      pos += len(wn) + 1
+                      if start_t is not None and "мощь" in wn:
+                          end_t = w["end"]; break
+                  report.append(f"{f}: НАЙДЕНО, начало~{start_t:.1f}с конец~{end_t if end_t else '?'}с" if start_t else f"{f}: найдено по подстроке, но не сопоставил тайминг")
+          for f in glob.glob("out/audio/a1941*.json"):
+              try:
+                  r = json.load(open(f, encoding="utf-8"))
+              except Exception:
+                  continue
+              words = [w for s in r["segments"] for w in (s.get("words") or [])]
+              for i,w in enumerate(words[:200]):
+                  wn = norm(w["word"])
+                  if "гражд" in wn or "братья" in wn or "товарищ" in wn:
+                      report.append(f"{f}: опорное слово '{w['word'].strip()}' на {w['start']:.1f}с")
+          open("out/report/quote_search.txt","w",encoding="utf-8").write("\n".join(report))
+          EOF
+          cat out/report/quote_search.txt || true
+      - name: вырезка клипов 1941 и 1952 (звук, предварительно)
+        run: |
+          [ -f out/audio/a1941_reportage.mp3 ] && ffmpeg -y -i out/audio/a1941_reportage.mp3 -t 20 out/audio/CUT_1941_nachalo.mp3 || true
+          [ -f out/audio/a1952_reportage.mp3 ] && ffmpeg -y -ss 60 -i out/audio/a1952_reportage.mp3 -t 10 out/audio/CUT_1952_predvaritelno.mp3 || true
+          ls -la out/audio/CUT_* 2>/dev/null || true
+      - name: сканы
+        run: |
+          dl() { curl -fsSL --retry 3 --max-time 300 -o "$1" "$2" || echo "НЕ СКАЧАЛОСЬ: $2" >> out/report/missing.txt; }
+          dl out/scans/donesenie_2279_01_s_rezolyuciey.jpg "https://upload.wikimedia.org/wikipedia/commons/c/c1/NKGB_letter_%E2%84%96_2279_%281941-06-17%29_01.jpg"
+          dl out/scans/donesenie_2279_02.jpg "https://upload.wikimedia.org/wikipedia/commons/9/99/NKGB_letter_%E2%84%96_2279_%281941-06-17%29_02.jpg"
+          dl out/scans/donesenie_2279_03.jpg "https://upload.wikimedia.org/wikipedia/commons/3/39/NKGB_letter_%E2%84%96_2279_%281941-06-17%29_03.jpg"
+          dl out/scans/tom13_1951.pdf "http://history.org.ua/LiberUA/StSobrSoch13_1951/StSobrSoch13_1951.pdf"
+          python3 -c "
+          from PIL import Image
+          import glob
+          for f in glob.glob('out/scans/*.jpg'):
+              try:
+                  print(f, Image.open(f).size)
+              except Exception as e:
+                  print(f, 'ERROR', e)
+          " | tee out/report/scan_sizes.txt
+          if [ -f out/scans/tom13_1951.pdf ]; then
+            pdftoppm -png -f 39 -l 39 -r 200 out/scans/tom13_1951.pdf out/scans/tom13_p39 || echo "стр.39 не вышла" >> out/report/missing.txt
+            pdftoppm -png -f 1 -l 1 -r 150 out/scans/tom13_1951.pdf out/scans/tom13_cover || echo "обложка не вышла" >> out/report/missing.txt
+          fi
+          ls -la out/scans
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f010_sbor
+          path: out/
