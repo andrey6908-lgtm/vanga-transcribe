@@ -1,0 +1,37 @@
+name: nechai_v013_compilation
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: download source audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "V013_Byt_Bede_compilation.audio.mp3" -D src --repo ${{ github.repository }}
+      - name: transcribe full audio (large-v3, uk)
+        run: |
+          python3 - <<'EOF'
+          import whisper
+          m = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(m, "src/V013_Byt_Bede_compilation.audio.mp3", language="uk", fp16=False, verbose=False, temperature=0.0)
+
+          def fmt(t):
+              h = int(t // 3600); mi = int((t % 3600) // 60); s = t % 60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+
+          with open("out/V013_FULL.txt", "w", encoding="utf-8") as o:
+              o.write("# V013 (БЫТЬ БЕДЕ! ... МОЛЬФАРА НЕЧАЯ) — полная расшифровка large-v3, lang=uk, temp=0\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}\n")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai_v013_full
+          path: out/*
+          retention-days: 14
