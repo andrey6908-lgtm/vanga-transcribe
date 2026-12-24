@@ -1,15 +1,19 @@
-// Стиль DECO — ар-деко: золотая линия на тёмно-зелёном лаке, симметрия по центральной оси.
+// Стиль DECO — ар-деко, v2 (правки координатора: крупнее, живой фон, темп).
 (function () {
   'use strict';
   var C = window.CC, W = C.W, H = C.H;
   var GOLD = '#F2C14E', GOLD2 = '#E0A82E', YELLOW = '#FFD54A', BLUE = '#1B3F8F',
       LIME = '#7ED957', RED = '#E3362B', CYAN = '#3BB3E6', BLACK = '#0B2A1A', INK = '#081A10', PAPER = '#F5F1E6';
+  var TITLE_Y = 1560, LABEL_MIN = 58;
 
   function bg(ctx, t) {
     var g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#081A10'); g.addColorStop(0.55, '#0B2A1A'); g.addColorStop(1, '#0E3420');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    sunburst(ctx, W / 2, H * 0.42, 1500, 28, 0.06, t * 0.02);
+    var breathe = 0.055 + 0.02 * Math.sin(t * 0.8);
+    sunburst(ctx, W / 2, H * 0.42, 1500, 28, breathe, t * 0.035); // ~2°/с
+    C.floatingParticles(ctx, t, 22, GOLD);
+    C.lightSweep(ctx, t, 'rgba(255,214,110,0.10)', 7.5);
     var v = ctx.createRadialGradient(W / 2, H * 0.4, H * 0.1, W / 2, H * 0.4, H * 0.85);
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
@@ -28,32 +32,40 @@
   }
 
   function gline(ctx, drawPath, lw) {
-    lw = lw || 6;
+    lw = Math.max(lw || 8, 6);
     ctx.save();
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(5,10,7,0.85)'; ctx.lineWidth = lw + 3; drawPath(ctx); ctx.stroke();
+    ctx.strokeStyle = 'rgba(5,10,7,0.85)'; ctx.lineWidth = lw + 4; drawPath(ctx); ctx.stroke();
     var g = ctx.createLinearGradient(-200, -200, 200, 200);
     g.addColorStop(0, GOLD2); g.addColorStop(0.45, GOLD); g.addColorStop(0.55, YELLOW); g.addColorStop(1, GOLD2);
     ctx.strokeStyle = g; ctx.lineWidth = lw; drawPath(ctx); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = Math.max(1, lw * 0.22); drawPath(ctx); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = Math.max(2, lw * 0.26); drawPath(ctx); ctx.stroke();
+    ctx.restore();
+  }
+
+  function halo(ctx, cx, cy, r, alpha) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, 'rgba(255,214,74,0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
     ctx.restore();
   }
 
   function steppedBar(ctx, cx, cy, w, h, e) {
     var ww = w * e;
-    ctx.save();
     gline(ctx, function (c) {
       c.beginPath();
-      c.moveTo(cx - ww / 2 - 26, cy + h / 2); c.lineTo(cx - ww / 2, cy + h / 2); c.lineTo(cx - ww / 2, cy - h / 2);
-      c.lineTo(cx - ww / 2 - 26, cy - h / 2);
+      c.moveTo(cx - ww / 2 - 30, cy + h / 2); c.lineTo(cx - ww / 2, cy + h / 2); c.lineTo(cx - ww / 2, cy - h / 2);
+      c.lineTo(cx - ww / 2 - 30, cy - h / 2);
       c.moveTo(cx - ww / 2, cy - h / 2); c.lineTo(cx + ww / 2, cy - h / 2); c.lineTo(cx + ww / 2, cy + h / 2); c.lineTo(cx - ww / 2, cy + h / 2);
-      c.moveTo(cx + ww / 2, cy - h / 2); c.lineTo(cx + ww / 2 + 26, cy - h / 2); c.lineTo(cx + ww / 2 + 26, cy + h / 2); c.lineTo(cx + ww / 2, cy + h / 2);
-    }, 5);
+      c.moveTo(cx + ww / 2, cy - h / 2); c.lineTo(cx + ww / 2 + 30, cy - h / 2); c.lineTo(cx + ww / 2 + 30, cy + h / 2); c.lineTo(cx + ww / 2, cy + h / 2);
+    }, 7);
     ctx.fillStyle = 'rgba(8,26,16,0.72)'; ctx.fillRect(cx - ww / 2, cy - h / 2, ww, h);
-    ctx.restore();
   }
 
   function title(ctx, text, y, size, alpha) {
+    size = Math.max(size, LABEL_MIN);
     ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha;
     ctx.font = '800 ' + size + 'px BrazilSans, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = INK; ctx.fillText(text, W / 2 + 3, y + 3);
@@ -64,30 +76,42 @@
   }
 
   function medallion(ctx, cx, cy, r, e) {
-    gline(ctx, function (c) { c.beginPath(); c.arc(cx, cy, r * e, 0, 7); }, 6);
-    gline(ctx, function (c) { c.beginPath(); c.arc(cx, cy, r * e * 0.84, 0, 7); }, 3);
+    gline(ctx, function (c) { c.beginPath(); c.arc(cx, cy, r * e, 0, 7); }, 8);
+    gline(ctx, function (c) { c.beginPath(); c.arc(cx, cy, r * e * 0.84, 0, 7); }, 6);
   }
 
-  function flagPlaque(ctx, cx, cy, code, scale, label, lit, e) {
-    scale = scale || 1; e = e == null ? 1 : e;
-    var w = 150 * scale * e, h = 118 * scale * e;
-    gline(ctx, function (c) { c.beginPath(); c.moveTo(cx, cy - h / 2 - 16); c.lineTo(cx + w / 2 + 10, cy - h / 2); c.lineTo(cx + w / 2 + 10, cy + h / 2); c.lineTo(cx - w / 2 - 10, cy + h / 2); c.lineTo(cx - w / 2 - 10, cy - h / 2); c.closePath(); }, 5);
+  function glowNumber(ctx, cx, cy, text, size, pulse) {
+    halo(ctx, cx, cy, Math.max(380, size * 1.9) * (pulse || 1));
+    ctx.save();
+    ctx.font = '900 ' + size + 'px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = INK; ctx.fillText(text, cx + 4, cy + 5);
+    var g = ctx.createLinearGradient(cx - size, cy - size, cx + size, cy + size);
+    g.addColorStop(0, YELLOW); g.addColorStop(0.5, GOLD); g.addColorStop(1, GOLD2);
+    ctx.fillStyle = g; ctx.fillText(text, cx, cy);
+    ctx.restore();
+  }
+
+  // Флаг-«геройский» размер — wPx задаёт ширину (требование: ≥ 420 px для одиночных флагов).
+  function flagPlaque(ctx, cx, cy, code, wPx, label, lit) {
+    var w = wPx, h = wPx * 0.75;
+    halo(ctx, cx, cy, w * 0.7, 0.5);
+    gline(ctx, function (c) { c.beginPath(); c.moveTo(cx, cy - h / 2 - 22); c.lineTo(cx + w / 2 + 14, cy - h / 2); c.lineTo(cx + w / 2 + 14, cy + h / 2); c.lineTo(cx - w / 2 - 14, cy + h / 2); c.lineTo(cx - w / 2 - 14, cy - h / 2); c.closePath(); }, 7);
     ctx.save();
     if (!lit) ctx.globalAlpha = 0.3;
-    C.drawFlagShape(ctx, code, cx - w / 2, cy - h / 2 + 4, w, h - 6);
+    C.drawFlagShape(ctx, code, cx - w / 2, cy - h / 2 + 4, w, h - 8);
     ctx.restore();
-    if (label) { ctx.font = '700 24px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText(label, cx, cy + h / 2 + 38); }
+    if (label) { ctx.font = '700 ' + LABEL_MIN + 'px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText(label, cx, cy + h / 2 + 54); }
   }
 
   function rayArrow(ctx, x0, y0, x1, y1, t, lw) {
-    gline(ctx, function (c) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); }, lw || 7);
+    gline(ctx, function (c) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); }, lw || 9);
     var ang = Math.atan2(y1 - y0, x1 - x0);
     ctx.save(); ctx.translate(x1, y1); ctx.rotate(ang);
-    ctx.fillStyle = YELLOW; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-30, -16); ctx.lineTo(-30, 16); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = YELLOW; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-38, -20); ctx.lineTo(-38, 20); ctx.closePath(); ctx.fill();
     ctx.restore();
     var pr = (t * 0.6) % 1;
     ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.85;
-    ctx.beginPath(); ctx.arc(C.lerp(x0, x1, pr), C.lerp(y0, y1, pr), 8, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(C.lerp(x0, x1, pr), C.lerp(y0, y1, pr), 9, 0, 7); ctx.fill();
     ctx.restore();
   }
 
@@ -97,156 +121,165 @@
     for (var i = 0; i < codes.length; i++) {
       var ring = window.BRAZIL_DATA.geo[codes[i]]; if (!ring) continue;
       var hi = highlightCode === codes[i];
-      ctx.save();
-      if (hi && hiColor) { C.ringPath(ctx, ring, proj); ctx.fillStyle = hiColor; ctx.globalAlpha = 0.35; ctx.fill(); }
-      ctx.restore();
-      gline(ctx, function (c) { C.ringPath(c, ring, proj); }, hi ? 6 : 4);
+      if (hi && hiColor) { ctx.save(); C.ringPath(ctx, ring, proj); ctx.fillStyle = hiColor; ctx.globalAlpha = 0.35; ctx.fill(); ctx.restore(); }
+      gline(ctx, function (c) { C.ringPath(c, ring, proj); }, hi ? 8 : 6);
     }
     return proj;
   }
 
   function dial(ctx, cx, cy, r, frac) {
-    gline(ctx, function (c) { c.beginPath(); c.arc(cx, cy, r, Math.PI * 0.75, Math.PI * 2.25); }, 8);
+    gline(ctx, function (c) { c.beginPath(); c.arc(cx, cy, r, Math.PI * 0.75, Math.PI * 2.25); }, 10);
     var a = Math.PI * 0.75 + frac * Math.PI * 1.5;
     ctx.save();
-    ctx.strokeStyle = YELLOW; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.strokeStyle = YELLOW; ctx.lineWidth = 8; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * r * 0.82, cy + Math.sin(a) * r * 0.82); ctx.stroke();
-    ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(cx, cy, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(cx, cy, 13, 0, 7); ctx.fill();
     ctx.restore();
   }
 
   function bulbRow(ctx, cx, cy, n, lit, spacing) {
-    spacing = spacing || 46;
+    spacing = spacing || 54;
     var x0 = cx - (n - 1) * spacing / 2;
     for (var i = 0; i < n; i++) {
       var on = i < lit;
       ctx.save();
-      if (on) { ctx.shadowColor = YELLOW; ctx.shadowBlur = 18; }
+      if (on) { ctx.shadowColor = YELLOW; ctx.shadowBlur = 22; }
       ctx.fillStyle = on ? YELLOW : 'rgba(242,193,78,0.18)';
-      ctx.beginPath(); ctx.arc(x0 + i * spacing, cy, 9, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(x0 + i * spacing, cy, 11, 0, 7); ctx.fill();
       ctx.restore();
     }
   }
 
   // ------------------------- 19 kinds ---------------------------------
   function kBigNumber(ctx, s, lt, p) {
-    steppedBar(ctx, W / 2, 980, 740, 460, Math.min(1, lt / 0.5));
+    steppedBar(ctx, W / 2, 940, 760, 480, Math.min(1, lt / 0.5));
     var pop = C.backOut(Math.min(1, lt / 0.5));
-    ctx.save(); ctx.translate(W / 2, 900); ctx.scale(pop, pop);
-    ctx.font = '900 320px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = INK; ctx.fillText(s.data.num, 4, 6);
-    var g = ctx.createLinearGradient(-140, -140, 140, 140); g.addColorStop(0, YELLOW); g.addColorStop(0.5, GOLD); g.addColorStop(1, GOLD2);
-    ctx.fillStyle = g; ctx.fillText(s.data.num, 0, 0);
+    ctx.save(); ctx.translate(W / 2, 860); ctx.scale(pop, pop);
+    glowNumber(ctx, 0, 0, s.data.num, 300, 1 + 0.04 * Math.sin(lt * 3));
     ctx.restore();
-    title(ctx, s.data.label, 1200, 52, Math.min(1, lt / 0.3));
-    bulbRow(ctx, W / 2, 1250, 9, Math.floor(Math.min(1, lt / 0.6) * 9));
+    title(ctx, s.data.label, 1230, 64, Math.min(1, lt / 0.3));
+    bulbRow(ctx, W / 2, 1300, 9, Math.floor(Math.min(1, lt / 0.6) * 9));
   }
 
   function kCounterSeats(ctx, s, lt, p) {
-    medallion(ctx, W / 2, 940, 300, Math.min(1, lt / 0.5));
     var v = Math.round(s.data.value * C.easeOutCubic(Math.min(1, lt / 0.9)));
-    ctx.save(); ctx.font = '800 170px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = INK; ctx.fillText(C.fmtInt(v), W / 2 + 3, 943);
-    ctx.fillStyle = RED; ctx.fillText(C.fmtInt(v), W / 2, 940);
+    medallion(ctx, W / 2, 860, 330, Math.min(1, lt / 0.5));
+    ctx.save(); ctx.font = '800 250px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = INK; ctx.fillText(C.fmtInt(v), W / 2 + 4, 865);
+    ctx.fillStyle = RED; ctx.fillText(C.fmtInt(v), W / 2, 860);
     ctx.restore();
-    ctx.font = '700 46px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText('ИЗ ' + s.data.total, W / 2, 1080);
-    title(ctx, s.data.label, 1180, 44);
+    ctx.font = '700 60px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText('ИЗ ' + s.data.total, W / 2, 1060);
+    title(ctx, s.data.label, TITLE_Y, 62);
   }
 
   function kDebtArrow(ctx, s, lt, p) {
-    dial(ctx, W / 2, 960, 360, C.easeOutCubic(Math.min(1, lt / 0.9)) * (s.data.pct / 100));
-    ctx.save(); ctx.font = '800 150px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    dial(ctx, W / 2, 960, 430, C.easeOutCubic(Math.min(1, lt / 0.9)) * (s.data.pct / 100));
+    ctx.save(); ctx.font = '800 250px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     var pctv = Math.round(s.data.pct * C.easeOutCubic(Math.min(1, lt / 0.9)));
-    ctx.fillStyle = INK; ctx.fillText(pctv + '%', W / 2 + 3, 963);
+    ctx.fillStyle = INK; ctx.fillText(pctv + '%', W / 2 + 4, 965);
     ctx.fillStyle = GOLD; ctx.fillText(pctv + '%', W / 2, 960);
     ctx.restore();
-    title(ctx, s.data.label, 1420, 46);
+    title(ctx, s.data.label, TITLE_Y, 58);
   }
 
   function kBrazilFlare(ctx, s, lt, p) {
-    sunburst(ctx, W / 2, 1040, 700, 20, Math.min(0.14, lt * 0.08), lt * 0.3);
-    mapGold(ctx, ['BR'], W / 2, 1000, 540, 660);
-    title(ctx, 'ЦЕНТР СИЛЫ?', 1580, 58, Math.min(1, Math.max(0, (lt - 1.6) / 0.6)));
+    sunburst(ctx, W / 2, 1000, 700, 20, Math.min(0.14, lt * 0.08), lt * 0.3);
+    mapGold(ctx, ['BR'], W / 2, 980, 640, 760);
+    title(ctx, 'ЦЕНТР СИЛЫ?', TITLE_Y, 68, Math.min(1, Math.max(0, (lt - 1.6) / 0.6)));
   }
 
   function kPortrait(ctx, s, lt, p) {
+    var dur = s.t1 - s.t0;
     var img = window.LULA_IMG;
-    var cx = W / 2, cy = 900, w = 700, h = 980;
-    var zoom = 1.06 + 0.10 * C.easeOutCubic(Math.min(1, lt / (s.t1 - s.t0)));
-    gline(ctx, function (c) { c.beginPath(); c.moveTo(cx, cy - h / 2 - 20); c.lineTo(cx + w / 2 + 14, cy - h / 2); c.lineTo(cx + w / 2 + 14, cy + h / 2); c.lineTo(cx - w / 2 - 14, cy + h / 2); c.lineTo(cx - w / 2 - 14, cy - h / 2); c.closePath(); }, 6);
+    var cx = W / 2, cy = 860, w = 1000, h = 1260;
+    var zoom = 1.0 + 0.15 * C.easeOutCubic(Math.min(1, lt / dur));
+    gline(ctx, function (c) { c.beginPath(); c.moveTo(cx, cy - h / 2 - 24); c.lineTo(cx + w / 2 + 16, cy - h / 2); c.lineTo(cx + w / 2 + 16, cy + h / 2); c.lineTo(cx - w / 2 - 16, cy + h / 2); c.lineTo(cx - w / 2 - 16, cy - h / 2); c.closePath(); }, 8);
     ctx.save();
     ctx.beginPath(); ctx.rect(cx - w / 2, cy - h / 2, w, h); ctx.clip();
     if (img && img.complete && img.naturalWidth) {
       var ir = img.naturalWidth / img.naturalHeight, tr = w / h, sw, sh, sx, sy;
       if (ir > tr) { sh = img.naturalHeight; sw = sh * tr; } else { sw = img.naturalWidth; sh = sw / tr; }
-      sx = (img.naturalWidth - sw) / 2; sy = (img.naturalHeight - sh) * 0.18;
+      sx = (img.naturalWidth - sw) / 2; sy = (img.naturalHeight - sh) * 0.14;
       ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
       ctx.drawImage(img, sx, sy, sw, sh, cx - w / 2, cy - h / 2, w, h);
-      ctx.fillStyle = 'rgba(8,26,16,0.22)'; ctx.fillRect(cx - w / 2 - 100, cy - h / 2 - 100, w + 200, h + 200);
     } else {
       ctx.fillStyle = '#10241A'; ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
     }
+    var vg = ctx.createRadialGradient(cx, cy, h * 0.25, cx, cy, h * 0.62);
+    vg.addColorStop(0, 'rgba(242,193,78,0)'); vg.addColorStop(1, 'rgba(8,26,16,0.88)');
+    ctx.fillStyle = vg; ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
     ctx.restore();
     var capA = Math.min(1, Math.max(0, (lt - 0.3) / 0.4));
     ctx.save(); ctx.globalAlpha = capA;
-    var by = cy + h / 2 + 6;
-    steppedBar(ctx, cx, by + 50, 740, 96, 1);
-    ctx.font = '700 32px BrazilSans'; ctx.textAlign = 'center'; ctx.fillStyle = PAPER;
+    var by = cy + h / 2 - 108;
+    steppedBar(ctx, cx, by + 50, 820, 104, 1);
+    ctx.font = '700 ' + LABEL_MIN + 'px BrazilSans'; ctx.textAlign = 'center'; ctx.fillStyle = PAPER;
     ctx.fillText(s.data.caption, cx, by + 62);
     ctx.restore();
   }
 
   function kSeatsGrid(ctx, s, lt, p) {
     var total = s.data.total, red = s.data.red;
-    var cols = 27, rows = Math.ceil(total / cols), cw = 28, ch = 28, gx = 6, gy = 6;
-    var gridW = cols * (cw + gx), gridH = rows * (ch + gy);
-    var ox = W / 2 - gridW / 2, oy = 780;
-    steppedBar(ctx, W / 2, oy + gridH / 2, gridW + 120, gridH + 170, 1);
-    var n = Math.floor(C.easeOutCubic(Math.min(1, lt / 3.2)) * total);
-    for (var i = 0; i < n; i++) {
+    var cols = 30, cell = 28, gap = 5, pitch = cell + gap;
+    var rows = Math.ceil(total / cols);
+    var gridW = cols * pitch, gridH = rows * pitch;
+    var ox = W / 2 - gridW / 2, oy = 720;
+    var waveDur = 2.6;
+    for (var i = 0; i < total; i++) {
+      var delay = C.waveDelay(i, cols, total) * waveDur;
+      var reveal = C.backOut(C.clamp((lt - delay) / 0.35, 0, 1));
+      if (reveal <= 0.02) continue;
       var c = i % cols, r = Math.floor(i / cols);
+      var cx2 = ox + c * pitch + cell / 2, cy2 = oy + r * pitch + cell / 2;
+      var sz = cell * reveal;
       ctx.fillStyle = i < red ? RED : 'rgba(242,193,78,0.9)';
-      ctx.fillRect(ox + c * (cw + gx), oy + r * (ch + gy), cw, ch);
+      ctx.fillRect(cx2 - sz / 2, cy2 - sz / 2, sz, sz);
     }
-    title(ctx, 'КАЖДЫЙ БЮДЖЕТ — БОЙ', oy + gridH + 80, 42);
+    var tallyV = Math.min(red, Math.round(C.clamp(lt / waveDur, 0, 1) * red));
+    ctx.save();
+    ctx.font = '900 86px BrazilSans'; ctx.textAlign = 'center';
+    ctx.fillStyle = INK; ctx.fillText(C.fmtInt(tallyV) + ' ПРОТИВ', W / 2 + 3, oy + gridH + 84);
+    ctx.fillStyle = RED; ctx.fillText(C.fmtInt(tallyV) + ' ПРОТИВ', W / 2, oy + gridH + 81);
+    ctx.restore();
+    title(ctx, 'КАЖДЫЙ БЮДЖЕТ — БОЙ', TITLE_Y, 50);
   }
 
   function kGauges(ctx, s, lt, p) {
-    dial(ctx, W / 2 - 220, 1020, 220, C.easeOutCubic(Math.min(1, lt / 1.0)) * (s.data.growth / 6));
-    dial(ctx, W / 2 + 220, 1020, 220, C.easeOutCubic(Math.min(1, Math.max(0, lt - 0.3) / 1.0)) * (s.data.debt / 100));
-    ctx.font = '700 28px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center';
-    ctx.fillText('РОСТ', W / 2 - 220, 1300); ctx.fillText('ДОЛГ / ВВП', W / 2 + 220, 1300);
-    title(ctx, 'НИЖЕ — ВЫШЕ', 1420, 46, Math.min(1, Math.max(0, (lt - 1.2) / 0.5)));
+    dial(ctx, W / 2 - 260, 1000, 290, C.easeOutCubic(Math.min(1, lt / 1.0)) * (s.data.growth / 6));
+    dial(ctx, W / 2 + 260, 1000, 290, C.easeOutCubic(Math.min(1, Math.max(0, lt - 0.3) / 1.0)) * (s.data.debt / 100));
+    ctx.font = '700 ' + LABEL_MIN + 'px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center';
+    ctx.fillText('РОСТ', W / 2 - 260, 1380); ctx.fillText('ДОЛГ / ВВП', W / 2 + 260, 1380);
+    title(ctx, 'НИЖЕ — ВЫШЕ', TITLE_Y, 56, Math.min(1, Math.max(0, (lt - 1.2) / 0.5)));
   }
 
   function kPullToGlobe(ctx, s, lt, p) {
     var e = C.easeInOutCubic(p);
-    sunburst(ctx, W / 2, 1200, C.lerp(500, 900, e), 24, 0.08, lt * 0.15);
-    var scale = C.lerp(1.0, 0.4, e);
-    ctx.save(); ctx.translate(W / 2, C.lerp(1000, 680, e)); ctx.scale(scale, scale); ctx.translate(-W / 2, -1000);
-    mapGold(ctx, ['BR'], W / 2, 1000, 460, 560);
+    sunburst(ctx, W / 2, 1200, C.lerp(500, 960, e), 24, 0.09, lt * 0.15);
+    var scale = C.lerp(1.0, 0.5, e);
+    ctx.save(); ctx.translate(W / 2, C.lerp(1000, 700, e)); ctx.scale(scale, scale); ctx.translate(-W / 2, -1000);
+    mapGold(ctx, ['BR'], W / 2, 1000, 620, 740);
     ctx.restore();
-    title(ctx, 'В МИР', 1580, 56, e);
+    title(ctx, 'В МИР', TITLE_Y, 56, e);
   }
 
   function kFlagArrowDuo(ctx, s, lt, p) {
-    flagPlaque(ctx, W / 2, 600, 'BR', 1.0, 'БРАЗИЛИЯ', true, 1);
-    flagPlaque(ctx, W / 2, 1420, s.data.code, 1.0, 'ВАШИНГТОН', true, 1);
+    flagPlaque(ctx, W / 2, 600, 'BR', 440, 'БРАЗИЛИЯ', true);
+    flagPlaque(ctx, W / 2, 1300, s.data.code, 440, 'ВАШИНГТОН', true);
     var swing = Math.sin(lt * 1.8);
-    if (swing > 0) rayArrow(ctx, W / 2 - 70, 1340, W / 2 - 70, 720, lt, 8);
-    else rayArrow(ctx, W / 2 + 70, 720, W / 2 + 70, 1340, lt, 8);
-    title(ctx, 'НЕ ССОРИТСЯ — ТОРГУЕТСЯ', 1580, 44);
+    if (swing > 0) rayArrow(ctx, W / 2 - 80, 1160, W / 2 - 80, 760, lt, 9);
+    else rayArrow(ctx, W / 2 + 80, 760, W / 2 + 80, 1160, lt, 9);
+    title(ctx, 'НЕ ССОРИТСЯ — ТОРГУЕТСЯ', TITLE_Y, 52);
   }
 
   function kFlagArrowIn(ctx, s, lt, p) {
-    flagPlaque(ctx, W / 2, 560, s.data.code, 1.2, 'ПЕКИН', true, 1);
-    flagPlaque(ctx, W / 2, 1460, 'BR', 1.2, 'БРАЗИЛИЯ', true, 1);
-    rayArrow(ctx, W / 2, 660, W / 2, 1340, lt, 10);
+    flagPlaque(ctx, W / 2, 560, s.data.code, 460, 'ПЕКИН', true);
+    flagPlaque(ctx, W / 2, 1280, 'BR', 460, 'БРАЗИЛИЯ', true);
+    rayArrow(ctx, W / 2, 760, W / 2, 1110, lt, 11);
     var a = Math.min(1, Math.max(0, (lt - 0.6) / 0.5));
     ctx.save(); ctx.globalAlpha = a;
-    steppedBar(ctx, W / 2, 1020, 560, 110, 1);
-    ctx.font = '800 32px BrazilSans'; ctx.fillStyle = GOLD; ctx.textAlign = 'center';
-    ctx.fillText('ПОКУПАТЕЛЬ С ' + s.data.since, W / 2, 1032);
+    steppedBar(ctx, W / 2, 940, 620, 118, 1);
+    ctx.font = '800 ' + LABEL_MIN + 'px BrazilSans'; ctx.fillStyle = GOLD; ctx.textAlign = 'center';
+    ctx.fillText('ПОКУПАТЕЛЬ С ' + s.data.since, W / 2, 954);
     ctx.restore();
   }
 
@@ -254,132 +287,149 @@
     var stages = ['СОЯ', 'КОНТЕЙНЕР', 'КНР'];
     var n = Math.min(stages.length, 1 + Math.floor(lt / 0.8));
     for (var i = 0; i < 3; i++) {
-      var cx = 260 + i * 280, cy = 1000, active = i < n;
+      var cx = 190 + i * 350, cy = 1000, active = i < n;
       ctx.save(); if (!active) ctx.globalAlpha = 0.25;
-      medallion(ctx, cx, cy, 130, 1);
-      if (i === 0) { ctx.fillStyle = GOLD2; ctx.beginPath(); ctx.ellipse(cx, cy, 58, 50, 0, 0, 7); ctx.fill(); }
-      else if (i === 1) { ctx.strokeStyle = GOLD; ctx.lineWidth = 4; ctx.strokeRect(cx - 60, cy - 40, 120, 80); }
-      else { C.drawFlagShape(ctx, 'CN', cx - 60, cy - 44, 120, 88); }
-      ctx.font = '700 24px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText(stages[i], cx, cy + 160);
+      medallion(ctx, cx, cy, 170, 1);
+      if (i === 0) { ctx.fillStyle = GOLD2; ctx.beginPath(); ctx.ellipse(cx, cy, 86, 72, 0, 0, 7); ctx.fill(); }
+      else if (i === 1) { ctx.strokeStyle = GOLD; ctx.lineWidth = 7; ctx.strokeRect(cx - 90, cy - 60, 180, 120); }
+      else { C.drawFlagShape(ctx, 'CN', cx - 90, cy - 66, 180, 132); }
+      ctx.font = '700 ' + LABEL_MIN + 'px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText(stages[i], cx, cy + 220);
       ctx.restore();
-      if (i < 2) rayArrow(ctx, cx + 120, cy, cx + 160, cy, lt, 6);
+      if (i < 2) rayArrow(ctx, cx + 175, cy, cx + 240, cy, lt, 6);
     }
-    title(ctx, 'ДАЖЕ ПРАВЫЕ ФЕРМЕРЫ — ЗА КИТАЙ', 1360, 40);
+    title(ctx, 'ДАЖЕ ПРАВЫЕ ФЕРМЕРЫ — ЗА КИТАЙ', TITLE_Y, 46);
   }
 
   function kBricsArc(ctx, s, lt, p) {
     var codes = s.data.codes, n = codes.length;
-    medallion(ctx, W / 2, 1200, 160, Math.min(1, lt / 0.6));
+    medallion(ctx, W / 2, 1220, 230, Math.min(1, lt / 0.6));
     for (var i = 0; i < n; i++) {
-      var a = Math.PI * (0.18 + 0.64 * (i / (n - 1)));
-      var tx = W / 2 - Math.cos(a) * 420, ty = 1200 - Math.sin(a) * 440 - 60;
+      var a = Math.PI * (0.12 + 0.76 * (i / (n - 1)));
+      var tx = W / 2 - Math.cos(a) * 460, ty = 1220 - Math.sin(a) * 600 * 0.72 - 120;
       var reveal = C.backOut(Math.min(1, Math.max(0, (lt - i * 0.28) / 0.5)));
       if (reveal <= 0) continue;
       ctx.save(); ctx.translate(tx, ty); ctx.scale(reveal, reveal); ctx.translate(-tx, -ty);
-      flagPlaque(ctx, tx, ty, codes[i], 0.6, codes[i], true, 1);
+      flagPlaque(ctx, tx, ty, codes[i], 300, codes[i], true);
       ctx.restore();
     }
-    title(ctx, 'БРИКС — СВОИ ВАЛЮТЫ', 1580, 42, Math.min(1, Math.max(0, (lt - 1.6) / 0.5)));
+    title(ctx, 'БРИКС — СВОИ ВАЛЮТЫ', TITLE_Y, 50, Math.min(1, Math.max(0, (lt - 1.6) / 0.5)));
   }
 
   function kLever(ctx, s, lt, p) {
-    var cx = W / 2, fy = 1120;
+    var cx = W / 2, fy = 1080;
     var tilt = Math.sin(Math.min(1, lt / 1.2) * Math.PI * 0.5) * 0.24 * C.easeOutCubic(Math.min(1, lt / 1.2));
-    gline(ctx, function (c) { c.beginPath(); c.moveTo(cx - 30, fy + 60); c.lineTo(cx + 30, fy + 60); c.lineTo(cx, fy); c.closePath(); }, 5);
+    gline(ctx, function (c) { c.beginPath(); c.moveTo(cx - 40, fy + 90); c.lineTo(cx + 40, fy + 90); c.lineTo(cx, fy); c.closePath(); }, 7);
     ctx.save(); ctx.translate(cx, fy); ctx.rotate(tilt);
-    gline(ctx, function (c) { c.beginPath(); c.moveTo(-320, 0); c.lineTo(320, 0); }, 9);
-    plaque(-320, -40, 'БРИКС-ПУЛ'); plaque(320, 40, 'ЗАПАД');
-    function plaque(dx, dy, label) {
+    gline(ctx, function (c) { c.beginPath(); c.moveTo(-460, 0); c.lineTo(460, 0); }, 12);
+    plate(-460, -60, 'БРИКС-ПУЛ'); plate(460, 60, 'ЗАПАД');
+    function plate(dx, dy, label) {
       ctx.save(); ctx.translate(dx, dy);
-      gline(ctx, function (c) { c.beginPath(); c.rect(-140, -40, 280, 80); }, 4);
-      ctx.font = '700 26px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText(label, 0, 8);
+      gline(ctx, function (c) { c.beginPath(); c.rect(-200, -56, 400, 112); }, 6);
+      ctx.font = '700 ' + LABEL_MIN + 'px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText(label, 0, 12);
       ctx.restore();
     }
     ctx.restore();
-    title(ctx, 'РЫЧАГ, НЕ ОКОП', 1540, 46);
+    title(ctx, 'РЫЧАГ, НЕ ОКОП', TITLE_Y, 54);
   }
 
   function kRuAfrica(ctx, s, lt, p) {
-    flagPlaque(ctx, 300, 560, 'RU', 1.0, 'РОССИЯ', true, 1);
-    rayArrow(ctx, 380, 660, 700, 980, lt, 8);
+    flagPlaque(ctx, 320, 560, 'RU', 420, 'РОССИЯ', true);
+    rayArrow(ctx, 440, 700, 820, 1020, lt, 9);
     ctx.save(); ctx.globalAlpha = Math.min(1, Math.max(0, (lt - 0.6) / 0.4));
-    medallion(ctx, 760, 1020, 60, 1);
-    ctx.font = '700 22px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText('УДОБРЕНИЯ', 760, 1030);
+    medallion(ctx, 880, 1080, 80, 1);
+    ctx.font = '700 30px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center'; ctx.fillText('УДОБРЕНИЯ', 880, 1092);
     ctx.restore();
     var a2 = Math.min(1, Math.max(0, (lt - 1.3) / 0.6));
     ctx.save(); ctx.globalAlpha = a2;
-    mapGold(ctx, ['AO', 'MZ'], W / 2, 1480, 500, 540, (Math.floor(lt * 1.2) % 2 === 0) ? 'AO' : 'MZ', YELLOW);
+    mapGold(ctx, ['AO', 'MZ'], W / 2, 1270, 560, 520, (Math.floor(lt * 1.2) % 2 === 0) ? 'AO' : 'MZ', YELLOW);
     ctx.restore();
-    title(ctx, 'АНГОЛА И МОЗАМБИК — ОДИН ЯЗЫК', 1580, 36, a2);
+    title(ctx, 'АНГОЛА И МОЗАМБИК', TITLE_Y, 50, a2);
   }
 
   function kCrack(ctx, s, lt, p) {
-    mapGold(ctx, ['BR', 'AR', 'UY'], W / 2, 1100, 720, 940, (Math.floor(lt) % 2 === 0) ? 'AR' : 'UY', RED);
+    mapGold(ctx, ['BR', 'AR', 'UY'], W / 2, 1080, 880, 1080, (Math.floor(lt) % 2 === 0) ? 'AR' : 'UY', RED);
     var e = C.easeOutCubic(Math.min(1, lt / 1.0));
-    var pts = [[W / 2 - 40, 720], [W / 2 + 30, 880], [W / 2 - 50, 1040], [W / 2 + 20, 1220], [W / 2 - 30, 1420]];
+    var pts = [[W / 2 - 60, 660], [W / 2 + 50, 860], [W / 2 - 70, 1060], [W / 2 + 30, 1300], [W / 2 - 40, 1500]];
     gline(ctx, function (c) {
       c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
       for (var i = 1; i < pts.length; i++) {
         var tt = C.clamp((e * (pts.length - 1)) - (i - 1), 0, 1); if (tt <= 0) break;
         c.lineTo(C.lerp(pts[i - 1][0], pts[i][0], tt), C.lerp(pts[i - 1][1], pts[i][1], tt));
       }
-    }, 7);
-    title(ctx, 'ДОМА ТРЕЩИНА', 1580, 44);
+    }, 9);
+    title(ctx, 'ДОМА ТРЕЩИНА', TITLE_Y, 52);
   }
 
   function kTripleArrow(ctx, s, lt, p) {
     var codes = s.data.codes, labels = ['ЯПОНИЯ', 'КОРЕЯ', 'КАНАДА'];
-    mapGold(ctx, ['BR'], W / 2, 1150, 320, 400);
+    mapGold(ctx, ['BR'], W / 2, 1200, 420, 500);
     for (var i = 0; i < 3; i++) {
       var ang = -0.9 + i * 0.9;
-      var ex = W / 2 + Math.sin(ang) * 420, ey = 1150 - 420 + i * 40;
+      var ex = W / 2 + Math.sin(ang) * 400, ey = 740 + i * 10;
       var reveal = Math.min(1, Math.max(0, (lt - i * 0.5) / 0.5));
       if (reveal <= 0) continue;
       ctx.save(); ctx.globalAlpha = reveal;
-      rayArrow(ctx, W / 2, 950, ex, ey, lt, 7);
-      flagPlaque(ctx, ex, ey - 70, codes[i], 0.5, labels[i], true, 1);
+      rayArrow(ctx, W / 2, 970, ex, ey + 130, lt, 8);
+      flagPlaque(ctx, ex, ey, codes[i], 300, labels[i], true);
       ctx.restore();
     }
-    title(ctx, 'ТОГДА И МЫ САМИ', 1580, 48);
+    title(ctx, 'ТОГДА И МЫ САМИ', TITLE_Y, 56);
   }
 
   function kFlagsFade(ctx, s, lt, p) {
     var codes = s.data.codes;
     var a = 1 - C.easeOutCubic(Math.min(1, lt / 1.4));
     ctx.save(); ctx.globalAlpha = Math.max(0.06, a);
-    flagPlaque(ctx, W / 2 - 220, 900, codes[0], 1.0, 'ТРАМП', true, 1);
-    flagPlaque(ctx, W / 2 + 220, 900, codes[1], 1.0, 'ПЕКИН', true, 1);
+    flagPlaque(ctx, W / 2 - 290, 950, codes[0], 380, 'ТРАМП', true);
+    flagPlaque(ctx, W / 2 + 290, 950, codes[1], 380, 'ПЕКИН', true);
     ctx.restore();
-    title(ctx, 'ГЛАВНАЯ УГРОЗА — НЕ ОНИ', 1280, 52, Math.min(1, Math.max(0, (lt - 0.7) / 0.5)));
+    title(ctx, 'ГЛАВНАЯ УГРОЗА — НЕ ОНИ', 1340, 60, Math.min(1, Math.max(0, (lt - 0.7) / 0.5)));
   }
 
   function kYearCounter(ctx, s, lt, p) {
-    var e = C.easeOutCubic(Math.min(1, lt / 2.6));
+    var e = C.easeOutCubic(Math.min(1, lt / 2.2));
     var yr = Math.round(C.lerp(s.data.fro, s.data.to, e));
-    medallion(ctx, W / 2, 940, 300, 1);
-    ctx.save(); ctx.font = '800 150px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = INK; ctx.fillText(String(yr), W / 2 + 3, 943);
-    ctx.fillStyle = GOLD; ctx.fillText(String(yr), W / 2, 940);
-    ctx.restore();
-    bulbRow(ctx, W / 2, 1120, 10, Math.floor(e * 10));
-    title(ctx, 'ПАРЛАМЕНТ УЖЕ ЖДЁТ', 1580, 46);
+    medallion(ctx, W / 2, 760, 330, 1);
+    glowNumber(ctx, W / 2, 760, String(yr), 260);
+    title(ctx, 'ПАРЛАМЕНТ УЖЕ ЖДЁТ', 1040, 58, Math.min(1, lt / 0.6));
+    var a2 = Math.min(1, Math.max(0, (lt - 2.3) / 0.6));
+    if (a2 > 0) {
+      ctx.save(); ctx.globalAlpha = a2; ctx.translate(W / 2, 1380);
+      gline(ctx, function (c) {
+        c.beginPath();
+        c.moveTo(-260, 180); c.lineTo(-260, 20); c.lineTo(-170, -120); c.lineTo(0, -190);
+        c.lineTo(170, -120); c.lineTo(260, 20); c.lineTo(260, 180); c.closePath();
+      }, 6);
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 6;
+      for (var col = -2; col <= 2; col++) { ctx.beginPath(); ctx.moveTo(col * 70, 170); ctx.lineTo(col * 70, -10); ctx.stroke(); }
+      ctx.fillStyle = INK; ctx.fillRect(-70, 60, 140, 110); ctx.fillRect(-70, -10, 140, 70);
+      var qPop = C.backOut(Math.min(1, (lt - 2.6) / 0.4));
+      if (qPop > 0) {
+        ctx.save(); ctx.scale(qPop, qPop);
+        ctx.font = '900 110px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = YELLOW; ctx.fillText('?', 0, 40);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
   }
 
   function kEnding(ctx, s, lt, p) {
-    sunburst(ctx, W / 2, 820, 760, 24, 0.1, lt * 0.1);
-    mapGold(ctx, ['BR'], W / 2, 860, 540, 680);
+    sunburst(ctx, W / 2, 820, 760, 24, 0.11, lt * 0.1);
+    mapGold(ctx, ['BR'], W / 2, 840, 620, 760);
     var pop = C.backOut(Math.min(1, lt / 0.5));
-    ctx.save(); ctx.translate(W / 2, 840); ctx.scale(pop, pop);
-    ctx.font = '900 210px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = INK; ctx.fillText('?', 4, 6);
-    var g = ctx.createLinearGradient(-100, -100, 100, 100); g.addColorStop(0, YELLOW); g.addColorStop(1, GOLD2);
+    ctx.save(); ctx.translate(W / 2, 820); ctx.scale(pop, pop);
+    halo(ctx, 0, 0, 420, 0.5);
+    ctx.font = '900 250px BrazilSans'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = INK; ctx.fillText('?', 5, 7);
+    var g = ctx.createLinearGradient(-110, -110, 110, 110); g.addColorStop(0, YELLOW); g.addColorStop(1, GOLD2);
     ctx.fillStyle = g; ctx.fillText('?', 0, 0);
     ctx.restore();
     var a2 = Math.min(1, Math.max(0, (lt - 0.9) / 0.5));
     ctx.save(); ctx.globalAlpha = a2;
-    steppedBar(ctx, W / 2, 1550, 580, 150, 1);
-    ctx.font = '900 62px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center';
-    ctx.fillText('ПОДПИШИСЬ', W / 2, 1572);
+    steppedBar(ctx, W / 2, 1540, 640, 160, 1);
+    ctx.font = '900 70px BrazilSans'; ctx.fillStyle = PAPER; ctx.textAlign = 'center';
+    ctx.fillText('ПОДПИШИСЬ', W / 2, 1564);
     ctx.restore();
   }
 

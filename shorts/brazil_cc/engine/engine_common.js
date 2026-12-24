@@ -145,6 +145,55 @@
     ctx.restore();
   }
 
+  // Детерминированный псевдослучайный хэш от целого seed — НЕ Math.random() (кадр обязан быть
+  // чистой функцией времени: captures.mjs сверяет детерминизм между воркерами).
+  function rnd(seed) {
+    var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  // Медленный диагональный световой блик поверх кадра (оба стиля, фон «живой» даже без контента).
+  function lightSweep(ctx, t, color, period) {
+    period = period || 7;
+    var ph = (t % period) / period; // 0..1
+    var cx = -W * 0.3 + (W * 1.6) * ph, cy = H * 0.3;
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.55);
+    g.addColorStop(0, color || 'rgba(255,230,160,0.10)');
+    g.addColorStop(1, 'rgba(255,230,160,0)');
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Плавающие золотые частицы трёх калибров — детерминированные позиции (rnd(i)), дрейф по t.
+  function floatingParticles(ctx, t, n, color) {
+    ctx.save();
+    for (var i = 0; i < n; i++) {
+      var baseX = rnd(i * 3.1) * W, baseY = rnd(i * 7.7 + 1) * H;
+      var speed = 10 + rnd(i * 5.3 + 2) * 18;
+      var sway = 18 + rnd(i * 9.1 + 3) * 26;
+      var size = [2.2, 3.6, 5.2][i % 3];
+      var y = ((baseY - t * speed) % (H + 40) + (H + 40)) % (H + 40) - 20;
+      var x = baseX + Math.sin(t * 0.4 + i) * sway;
+      var tw = 0.35 + 0.35 * Math.sin(t * 1.3 + i * 2.1);
+      ctx.globalAlpha = tw;
+      ctx.fillStyle = color || '#F2C14E';
+      ctx.beginPath(); ctx.arc(x, y, size, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Порядок «волны» для сетки N ячеек (cols в ряд): задержка растёт по диагонали row+col,
+  // с лёгким синусоидальным дрожанием, чтобы заливка читалась как бегущая волна, а не просто
+  // построчно. Возвращает задержку 0..1 (умножить на желаемую длительность волны).
+  function waveDelay(index, cols, totalCells) {
+    var row = Math.floor(index / cols), col = index % cols;
+    var rows = Math.ceil(totalCells / cols);
+    var diag = row + col * 0.55;
+    var maxDiag = rows + cols * 0.55;
+    return clamp(diag / maxDiag, 0, 1);
+  }
+
   // ---- READY / renderFrame / captureFrame boilerplate ----------------
   function boot(canvas, drawFn) {
     var ctx = canvas.getContext('2d', { alpha: false });
@@ -266,6 +315,7 @@
     backOut: backOut, smooth01: smooth01, shotAt: shotAt, captionAt: captionAt,
     unionBBox: unionBBox, fitProjector: fitProjector, ringPath: ringPath, ringCentroid: ringCentroid,
     fmtInt: fmtInt, roundRect: roundRect, wrapLines: wrapLines, boot: boot, drawFlagShape: drawFlagShape,
-    drawCaption: drawCaption
+    drawCaption: drawCaption, rnd: rnd, lightSweep: lightSweep, floatingParticles: floatingParticles,
+    waveDelay: waveDelay
   };
 })(window);

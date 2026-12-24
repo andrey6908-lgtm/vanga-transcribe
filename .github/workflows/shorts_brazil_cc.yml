@@ -59,7 +59,7 @@ jobs:
       - name: публикация артефакта
         uses: actions/upload-artifact@v4
         with:
-          name: brazil-cc-${{ matrix.variant }}
+          name: brazil-cc-${{ matrix.variant }}-v2
           path: |
             shorts/brazil_cc/out/${{ matrix.variant }}/brazil_${{ matrix.variant }}.mp4
             shorts/brazil_cc/out/${{ matrix.variant }}/sheet.jpg
