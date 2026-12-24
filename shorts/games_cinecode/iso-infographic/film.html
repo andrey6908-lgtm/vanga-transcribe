@@ -474,7 +474,7 @@ function score(ctx, out) {
   for (const [a, b] of spans('bass')) {
     for (let n = Math.ceil((a - BEAT0) / barLen - 1e-6); bar(n) < b - 1e-6; n++) {
       const tb = bar(n); if (tb < a - 1e-6) continue;
-      bass(ctx, out, tb, barLen * 1.8, hz(prog[((n % 4) + 4) % 4] + '2'), 0.16, { cutoff: 700 });
+      bass(ctx, out, tb, barLen * 1.8, chord(prog[((n % 4) + 4) % 4], 2)[0], 0.16, { cutoff: 700 });
     }
   }
   for (const [a, b] of spans('marimba')) {
