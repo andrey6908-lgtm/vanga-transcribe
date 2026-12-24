@@ -35,8 +35,8 @@ SPEC = [
     W("Дату к нему приставляют", "ДАТУ ПРИСТАВЛЯЮТ КАЖДЫЙ РАЗ ЗАНОВО", bg_v("iraqi_sandstorm", 56), px=90),
     V("Он сам не назвал ни одной", "vogt_berndt_teil1", 3960, None, None, frame=VBS, move="in", zoom=0.06),
     D(rep_end(151) + 0.3, "landeszeitung_1949-10-22_p001.png", "Bayerische Landeszeitung, 22 октября 1949", "«Nach dem dritten Mord!»", bg_v("Flickr-36335368056", 12), box=[870, 1392, 1171, 1430], cy=0.35, zoom_box=0.9),
-    CR(rep_end(151) + 3.0, LINES, bg_v("vignes_france", 24), speed=62.0),
-    CTA(rep_end(151) + 14.5, bg_v("alps_aerial", 0)),
+    CTA(rep_end(151) + 3.0, bg_v("alps_aerial", 0)),
+    CR(rep_end(151) + 10.9, LINES, bg_v("vignes_france", 24, vzoom=0.4, cx=0.6, cy=0.6), speed=62.0),
 ]
 if __name__ == "__main__":
     run(15, SPEC, music="topass.mp3", extra=22.0, hush=[(rep(146) - 0.8, 0.8)])
