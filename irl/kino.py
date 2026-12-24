@@ -224,9 +224,14 @@ def map_base(ok=EU):
                 if len(pts) > 2: d.polygon(pts, fill=(226, 219, 203), outline=(165, 158, 145))
         _MAP[key] = C.vignette(sea.filter(ImageFilter.GaussianBlur(0.6)), 0.25)
     return _MAP[key].copy()
-def sh_map(tt, d, t, ok=EU, wedges=(), donau=True, points=(), date="", sub="карта условная", label=None, zoom=0.1, zoom_c=(0.5, 0.5), glow=(), word_=None, t_word=1.0):
-    """wedges: список ((lon,lat) откуда, (lon,lat) куда) — три клина с востока растут за 0,3–2,0 с; glow — имена точек, которые пульсируют"""
+def sh_map(tt, d, t, ok=EU, wedges=(), donau=True, points=(), date="", sub="карта условная", label=None, zoom=0.1, zoom_c=(0.5, 0.5), glow=(), word_=None, t_word=1.0, band=None, band_w=70):
+    """wedges: список ((lon,lat) откуда, (lon,lat) куда) — три клина с востока растут за 0,3–2,0 с; glow — имена точек, которые пульсируют;
+    band — список (lon,lat) точек: широкая жёлтая полоса («жёлтая черта»), ложится за 0,3–2,2 с"""
     base = map_base(ok); lays = []
+    if band:
+        kb_ = C.seg(tt, 0.3, 2.2); pts = ok.pts(band); n = max(2, int(len(pts) * kb_)); xy = [(x * SS, y * SS) for x, y in pts[:n]]
+        lay = C.layer(); ImageDraw.Draw(lay).line(xy, fill=(240, 200, 40, 170), width=band_w * SS, joint="curve"); lay = lay.filter(ImageFilter.GaussianBlur(14)); lays.append(C.done(lay))
+        lay2 = C.layer(); ImageDraw.Draw(lay2).line(xy, fill=(230, 180, 20, 230), width=int(band_w * 0.4) * SS, joint="curve"); lays.append(C.done(lay2))
     if donau:
         kd = C.seg(tt, 0.1, 1.6); pts = DONAU[:max(2, int(len(DONAU) * kd))]
         lay = C.layer(); dd = ImageDraw.Draw(lay); xy = [(x * SS, y * SS) for x, y in ok.pts(pts)]
