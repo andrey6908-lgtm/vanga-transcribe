@@ -62,7 +62,7 @@ SPEC = [
     D("А самые подробные строки", "kurier_unbekannt_1945_p001.png", "Курьер-текст", "известен с 2002 года", bg_v("thunderstorm_night", 56), cy=0.1, scale=1.0),
     V("Был и современник", "NewsMaga00_7", 400, "процессия у собора", "1950-е · archive.org", move="in", zoom=0.08, bw_=True),
     F("Монах-историк Норберт Бакмунд", "backmund_02.jpg", "Норберт Бакмунд (?)", "", move="in", zoom=0.12, bw_=True),
-    V("писал о трёхдневной тьме", "44934TheCoronationOfPopeJohnXIII", 348, "кардиналы", "1958 · archive.org", move="in", zoom=0.08, bw_=True, word_="С ОТКРЫТЫМ СОМНЕНИЕМ · 1961", t_word=0.3),
+    V("писал о трёхдневной тьме", "44934TheCoronationOfPopeJohnXIII", 348, "кардиналы", "1958 · archive.org", move="in", zoom=0.08, bw_=True, word_="С ОТКРЫТЫМ СОМНЕНИЕМ · 1961", t_word=0.3, **PF),
     F("Правда, сам он с Ирльмайером", "alpen_3_10.jpg", "церковь", "", move="in", zoom=0.12),
     V("Рядом с тьмой в том же издании", "vogt_berndt_teil1", 3360, None, None, frame=VBS, move="in", zoom=0.06),
     F("И про них он говорит честнее", "nacht_3_07.jpg", "свечи на подоконнике", "", move="in", zoom=0.12),

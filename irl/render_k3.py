@@ -43,7 +43,7 @@ SPEC = [
     M("Направление", ok=BALK, wedges=[((12.98, 47.84), (19.0, 44.8))], donau=True, points=[("Фрайлассинг", "t"), ("Вена", "r"), ("Белград", "r")], glow=["Фрайлассинг"], date="7 ДЕКАБРЯ 1952", label="«к юго-востоку от нас»", zoom=0.1, zoom_c=(0.45, 0.45)),
     D("Брошюра называется", "adlmaier_1950_p001.png", "Адльмайер, «Blick in die Zukunft»", "первое издание, 1950", bg_v("PostwarG_4", 288, bw=True), cy=0.2, scale=1.0),
     F("Её выпустил в феврале", "hoegl_03.jpg", "Бавария, долина реки", "pinimg.com", move="in", zoom=0.12),
-    V("хозяин газеты", "GermanyHandleWithCare", 388, "заводские трубы, Германия", "1948 · March of Time · archive.org", move="in", zoom=0.08, bw_=True),
+    V("хозяин газеты", "GermanyHandleWithCare", 328, "река, индустриальный пейзаж", "1948 · March of Time · archive.org", move="in", zoom=0.08, bw_=True),
     N("Восемьдесят маленьких", "80 СТРАНИЦ", "брошюра", bg_v("WorldInFilm166", 96, bw=True), px=200),
     D("Из них о судьбе мира", "adlmaier_1955_p050.png", "Адльмайер, «Blick in die Zukunft», 1955", "пять страниц о судьбе мира", bg_v("PostwarG_2", 200, bw=True), cy=0.3, scale=1.0),
     F("За полвека их продали", "berndt_01.jpg", "Штефан Берндт, исследователь", "", move="in", zoom=0.1),
