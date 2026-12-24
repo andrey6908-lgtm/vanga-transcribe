@@ -303,8 +303,8 @@ def sh_cta(tt, d, t, bg, text1="ЧТО ВЫ ДУМАЕТЕ?", text2="напиш�
     lays = [word_layer(text1, C.seg(tt, 0.0, 0.6), H * 0.42, 120, 0.12), C.text_layer([text2.upper()], "head_l", 40, (228, 228, 230), W / 2, H * 0.42 + 80, "ms", 0.16, a=C.seg(tt, 0.5, 1.0)),
             word_layer(text3, C.seg(tt, 1.2, 1.8), H * 0.42 + 230, 96, 0.12, RED)]
     return C.over(img, *lays).convert("RGB")
-SHOT = {"vid": sh_vid, "foto": sh_foto, "okno": sh_okno, "doc": sh_doc, "map": sh_map, "title": sh_title, "word": sh_word, "number": sh_number, "credits": sh_credits, "cta": sh_cta}
-LIVE = {"vid", "foto"}; INSERT = {"okno", "doc", "map", "title", "word", "number"}; TEXTY = {"title", "word", "number"}
+SHOT = {"vid": sh_vid, "foto": sh_foto, "portrait": sh_foto, "okno": sh_okno, "doc": sh_doc, "map": sh_map, "title": sh_title, "word": sh_word, "number": sh_number, "credits": sh_credits, "cta": sh_cta}
+LIVE = {"vid", "foto", "portrait"}; INSERT = {"okno", "doc", "map", "title", "word", "number"}; TEXTY = {"title", "word", "number"}
 
 # ───────────────────────── переходы и звук склеек
 TRANS = ["cut", "flash", "wipe", "dip", "cut", "wipe", "flash", "cut", "dip", "wipe"]
