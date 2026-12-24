@@ -1,0 +1,78 @@
+name: transcribe_f006
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: voina2014
+            id: lUwbvqh8C-g
+          - key: pontiy_pilat
+            id: OAPnigcSI8I
+          - key: minsk_donbass
+            id: Ac88uOVuLvY
+          - key: ukraina2017
+            id: Xli9DiZro9k
+          - key: sizo2003
+            id: BczQl1MNe9c
+          - key: gordon2007
+            id: -jLuKCP341c
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U yt-dlp openai-whisper
+      - name: download audio
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          for client in android web ios; do
+            yt-dlp -f "bestaudio/best" -x --audio-format mp3 \
+              --extractor-args "youtube:player_client=${client}" \
+              -o "audio.%(ext)s" "https://www.youtube.com/watch?v=${ID}" && break
+            sleep 5
+          done
+          ls -la audio.mp3
+      - name: transcribe (whisper medium, word timestamps)
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, json, whisper
+          key = os.environ["KEY"]
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, "audio.mp3", language=None, word_timestamps=True,
+                                  condition_on_previous_text=False, verbose=False)
+          words = [{"start": round(w["start"], 3), "end": round(w["end"], 3),
+                    "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                   for s in r["segments"] for w in s.get("words", [])]
+          json.dump(words, open(f"out/{key}_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump(r["segments"], open(f"out/{key}_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mm:02d}:{s:06.3f}"
+          with open(f"out/{key}_text.txt", "w", encoding="utf-8") as o:
+              o.write(f"язык (авто): {r.get('language')}\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print("=== TEXT", key, "===")
+          print(r["text"][:3000])
+          PYTHON_EOF
+      - name: commit result
+        env:
+          KEY: ${{ matrix.key }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/results
+          cp out/${KEY}_words.json out/${KEY}_segments.json out/${KEY}_text.txt f006/results/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/results/${KEY}_words.json f006/results/${KEY}_segments.json f006/results/${KEY}_text.txt
+          git commit -m "F006: расшифровка ${KEY}" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
