@@ -1,0 +1,37 @@
+name: irl_prep_doc
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null && pip install -q pillow
+      - name: сканы (закрытый репозиторий + релиз)
+        env:
+          T: ${{ secrets.IRL_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${T}@github.com/andrey6908-lgtm/irlmaier-transcribe.git" src
+          gh release download irl-src -R ${{ github.repository }} -p adlmaier_1955.pdf -p spiegel_1948-09-25.pdf -D src/pdf --clobber
+          curl -fsSL --retry 3 -o src/pdf/berndt_2009.pdf "https://archive.org/download/berndt-stephan-alois-irlmaier-ein-mann-sagt-was-er-sieht-der-seher/berndt-stephan-alois-irlmaier-ein-mann-sagt-was-er-sieht-der-seher.pdf" || true
+          ls src/pdf | wc -l
+      - name: строки окон и страницы документов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 irl/okno_cut.py src/pdf irl/archiv
+          cd irl && tar cf archiv_doc.tar archiv/okno archiv/doc && gh release upload irl-src archiv_doc.tar -R ${{ github.repository }} --clobber
+          python3 - <<'PY'
+          import glob, math
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob("archiv/okno/*.png")); W = 900
+          ims = [Image.open(f).convert("RGB") for f in fs]; hs = [int(im.size[1] * W / im.size[0]) + 24 for im in ims]
+          sh = Image.new("RGB", (W, sum(hs)), (30, 30, 30)); y = 0
+          for f, im, h in zip(fs, ims, hs):
+              sh.paste(im.resize((W, h - 24)), (0, y)); ImageDraw.Draw(sh).text((6, y + h - 20), f, fill=(255, 220, 0)); y += h
+          sh.save("okna_sheet.jpg", quality=88)
+          PY
+          gh release upload irl-src okna_sheet.jpg -R ${{ github.repository }} --clobber

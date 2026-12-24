@@ -1,0 +1,58 @@
+name: irl_render
+on:
+  workflow_dispatch:
+    inputs:
+      piece:
+        description: "кусок (k1 … k15)"
+        required: true
+        default: "k1"
+      probe:
+        description: "пробы: шаг в секундах (например 2.5) или список секунд через запятую; пусто = полный рендер"
+        default: ""
+      workers:
+        default: "4"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
+      - name: архив из релиза irl-src (фото, документы, нарезанная хроника, голос)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd irl && mkdir -p archiv/video archiv/foto voice
+          for a in archiv_foto.tar archiv_doc.tar voice.mp3 timeline.json words.json; do gh release download irl-src -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"; done
+          gh release download irl-src -R ${{ github.repository }} -p "cuts_*.tar" --clobber || true
+          for t in archiv_foto.tar archiv_doc.tar; do [ -f $t ] && tar xf $t; done
+          for t in cuts_*.tar; do [ -f "$t" ] && tar xf "$t" && cp -n video_out/cut/*.mp4 archiv/video/ 2>/dev/null; done; rm -rf video_out
+          mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
+          echo "фото: $(ls archiv/foto | wc -l), видео: $(ls archiv/video | wc -l), окна: $(ls archiv/okno 2>/dev/null | wc -l), док: $(ls archiv/doc 2>/dev/null | wc -l)"
+      - name: пробы
+        if: ${{ inputs.probe != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          cd irl && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
+          case "$PROBE" in *,*) ARG="--frames $PROBE";; *) ARG="--step $PROBE";; esac
+          python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt || python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt
+          cp probe/${P}_probe.jpg IRL_${P}_probe.jpg && gh release upload irl-src IRL_${P}_probe.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/irl && cp IRL_${P}_probe.jpg probe/log_$P.txt ../results/irl/
+          cd .. && git config user.name irl && git config user.email irl@users.noreply.github.com && git add results/irl && git commit -qm "ИРЛЬМАЙЕР $P: пробные кадры" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
+      - name: рендер
+        if: ${{ inputs.probe == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd irl && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
+          python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out 2>&1 | tee log_$P.txt
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/IRL_$P.mp4
+          gh release upload irl-src out/IRL_$P.mp4 out/IRL_${P}_sheet.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/irl && cp out/IRL_${P}_sheet.jpg log_$P.txt ../results/irl/
+          cd .. && git config user.name irl && git config user.email irl@users.noreply.github.com && git add results/irl && git commit -qm "ИРЛЬМАЙЕР $P: контактный лист" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
