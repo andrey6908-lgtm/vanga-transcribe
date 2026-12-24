@@ -685,7 +685,7 @@ def sh_chron(tt, d, t, file, start=0.0, place="", date=None, cx=0.5, cy=0.5, zoo
     for name, x, y, t0_, sz in icons: lays.append(IK.ikon(name, C.seg(tt, t0_, t0_ + 0.5), x, y, sz, pulse=1.0, t=tt))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.02), tt, 0.08, 0.45)
 
-def sh_orig(tt, d, t, n, key, who, what, words="", doc=False, cx=0.5, cy=0.4, zoom=0.08, bw=False, place=None, date=None):
+def sh_orig(tt, d, t, n, key, who, what, words="", doc=False, cx=0.5, cy=0.4, zoom=0.08, bw=False, place=None, date=None, tag="ПОДЛИННАЯ ЗАПИСЬ", t_words=None):
     """подлинная запись голоса (слот n): фото/документ живёт наездом, слева сверху плашка «ПОДЛИННАЯ ЗАПИСЬ», слова печатаются по мере речи; диаграмма голоса — общая"""
     o = next(o for o in f5.O if o["clip"] == n); a0 = f5.rel(o["clip_start"]); dd = o["clip_dur"]
     base = sh_doc(tt, d, t, key, place or who, date, cx, cy, zoom) if doc else sh_foto(tt, d, t, key, place or who, date, cx, cy, zoom, bw, light=True)
@@ -693,11 +693,11 @@ def sh_orig(tt, d, t, n, key, who, what, words="", doc=False, cx=0.5, cy=0.4, zo
     lay = C.layer(); dr = ImageDraw.Draw(lay); k = C.smoother(C.seg(tt, 0.1, 0.6)); a = int(255 * k)
     x0, y0 = SAFE_X, SAFE_Y + 40
     dr.rectangle([x0 * SS, y0 * SS, (x0 + 10) * SS, (y0 + 118) * SS], fill=C.RED + (a,))
-    C.tracked(dr, (x0 + 34) * SS, (y0 + 40) * SS, "ПОДЛИННАЯ ЗАПИСЬ", C.font("head_r", 30 * SS), C.RED + (a,), 0.3)
+    C.tracked(dr, (x0 + 34) * SS, (y0 + 40) * SS, tag, C.font("head_r", 30 * SS), C.RED + (a,), 0.3)
     C.tracked(dr, (x0 + 34) * SS, (y0 + 86) * SS, who.upper(), C.font("head", 44 * SS), C.WHITE + (a,), 0.06)
     C.tracked(dr, (x0 + 34) * SS, (y0 + 118) * SS, what, C.font("head_l", 26 * SS), C.GREY + (a,), 0.16)
     lays = [C.done(lay)]
-    if words and t >= a0: lays.append(f5.typed(words, (t - a0) / max(0.5, dd * 0.9), SAFE_X + 60, H * 0.56, W - 2 * SAFE_X - 120, px=48))
+    if words and t >= a0: lays.append(f5.typed(words, (t - a0) / max(0.5, (t_words or dd) * 0.9), SAFE_X + 60, H * 0.56, W - 2 * SAFE_X - 120, px=48))
     return C.over(img, *lays).convert("RGB")
 
 def sh_bars(tt, d, t, items, title=None, left="1926", right="2001", seed=131, unit="%", step=0.55, t0=0.15):
