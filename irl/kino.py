@@ -53,6 +53,9 @@ def apath(sub, name):
         p = os.path.join(ARCHIV, s, name)
         if os.path.exists(p): return p
     return os.path.join(ARCHIV, sub, name)
+def clip(vid_id, start):
+    """имя нарезанного куска: <id>_<start>p<дробь>.mp4 (как режет video_hunt.py --cut)"""
+    return "%s_%s.mp4" % (vid_id, str(float(start)).replace(".", "p"))
 def vid_at(key, src_start, t, zoom=1.0, cx=0.5, cy=0.5):
     k = (key, round(src_start, 2), zoom, cx, cy, os.getpid())
     if k not in _VID: _VID[k] = C.Vid(apath("video", key), src_start=src_start, zoom=zoom, cx=cx, cy=cy)
@@ -76,7 +79,7 @@ def live(spec, tt, d):
     elif move == "up": zz, cxx, cyy = z * 0.5 + 0.02, cx, cy + 0.12 * (0.5 - k)
     else: zz, cxx, cyy = z * k + 0.01, cx, cy
     if kind == "vid":
-        fr = vid_at(spec[1], spec[2] + tt * p.get("speed", 1.0) - tt, tt * p.get("speed", 1.0), zoom=1.0 + p.get("vzoom", 0.0), cx=cx, cy=cy)
+        fr = vid_at(spec[1], spec[2], tt * p.get("speed", 1.0), zoom=1.0 + p.get("vzoom", 0.0), cx=cx, cy=cy)
         im = C.kb(fr, 1.0, zz, C.clamp(cxx), C.clamp(cyy))
     else:
         im = C.kb(foto(spec[1]), 1.0, 0.04 + zz, C.clamp(cxx), C.clamp(cyy))
@@ -130,7 +133,6 @@ def typed_layer(text, k, x, y, maxw, px=44, kind="serif_i", color=WHITE):
 def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.06, move="in", bw_=None, speed=1.0, frame=None, dark=0.0, word_=None, t_word=0.3, vzoom=0.0):
     """живая хроника: кусок архива с движением; frame=«источник» — чужое видео в рамке с подписью (куски ≤5 с, не подряд)"""
     img = live(("vid", key, src, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, speed=speed, dark=dark, vzoom=vzoom)), tt, d)
-    if frame: img = C.kb(img, 0.0, -0.06, 0.5, 0.5) if False else img
     lays = []
     if place: img = shade(img, bottom=220); lays.append(caption(place, sub, C.seg(tt, 0.15, 0.6)))
     if frame: lays += [frame_box(C.seg(tt, 0.0, 0.3)), source_tag(frame, C.seg(tt, 0.1, 0.5))]
