@@ -1,0 +1,71 @@
+name: shorts_brazil
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+
+      - name: силуэт Бразилии (Natural Earth 1:50m admin0)
+        run: |
+          mkdir -p shorts/brazil/geo
+          curl -sL --retry 3 -o shorts/brazil/geo/ne_50m_admin_0_countries.geojson \
+            https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+          python3 -c "import json; d=json.load(open('shorts/brazil/geo/ne_50m_admin_0_countries.geojson')); print('features:', len(d['features']))"
+
+      - name: шрифт Montserrat (кириллица)
+        run: |
+          mkdir -p shorts/brazil/fonts
+          curl -sL --retry 3 -o shorts/brazil/fonts/Montserrat-Bold.ttf \
+            https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Bold.ttf
+          curl -sL --retry 3 -o shorts/brazil/fonts/Montserrat-ExtraBold.ttf \
+            https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-ExtraBold.ttf
+          python3 -c "from PIL import ImageFont; ImageFont.truetype('shorts/brazil/fonts/Montserrat-Bold.ttf', 40); ImageFont.truetype('shorts/brazil/fonts/Montserrat-ExtraBold.ttf', 40); print('шрифты ок')"
+
+      - name: фото Лулы (Agência Brasil, официальное; при неудаче — без фото)
+        continue-on-error: true
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+          URL="https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2025/05/21/54535758699_799092399a_o.jpg"
+          curl -sL --max-time 25 -A "$UA" -e "https://agenciabrasil.ebc.com.br/" \
+            -o shorts/brazil/in/lula.jpg "$URL" || true
+          python3 - <<'PY'
+          import os
+          from PIL import Image
+          p = "shorts/brazil/in/lula.jpg"
+          ok = False
+          if os.path.exists(p):
+              try:
+                  im = Image.open(p)
+                  im.load()
+                  ok = im.width >= 1600
+              except Exception as e:
+                  print("фото повреждено:", e)
+          if not ok:
+              print("фото Лулы не добыто — рендер соберёт кадр 5 из силуэта + надписи")
+              if os.path.exists(p):
+                  os.remove(p)
+          else:
+              print("фото Лулы ок:", im.size)
+          PY
+
+      - name: рендер (numpy + PIL + ffmpeg)
+        run: |
+          cd shorts/brazil && python3 render.py --out out
+          ls -la out
+
+      - name: публикация артефакта
+        uses: actions/upload-artifact@v4
+        with:
+          name: brazil-short
+          path: |
+            shorts/brazil/out/brazil_short.mp4
+            shorts/brazil/out/sheet.jpg
+            shorts/brazil/out/sheet_big_*.jpg
+          retention-days: 14
