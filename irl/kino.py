@@ -413,7 +413,7 @@ def sheet(frames_dir, out_path, cols=4, w=480):
         d.text((x + 6, y + h + 4), os.path.basename(f)[:-4], fill=(255, 220, 0))
     sh.save(out_path, quality=86)
 def run(spec, name, music=None, extra=0.0):
-    ap = argparse.ArgumentParser(); ap.add_argument("--frames", default=""); ap.add_argument("--step", type=float, default=0.0); ap.add_argument("--out", default="out"); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--gates", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--frames", default=""); ap.add_argument("--step", type=float, default=0.0); ap.add_argument("--out", default="out"); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--gates", action="store_true"); ap.add_argument("--nchunks", type=int, default=0); ap.add_argument("--chunks", default=""); ap.add_argument("--assemble", action="store_true")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     if a.gates:
         os.environ["KINO_GATES"] = "0"; build(spec, extra=extra); return
@@ -423,9 +423,18 @@ def run(spec, name, music=None, extra=0.0):
         ts = [float(x) for x in a.frames.split(",") if x] if a.frames else list(np.arange(0.5, DUR + extra, a.step))
         for t in ts: frame(t).save(os.path.join(a.out, "%s_%07.2f.png" % (name, t)))
         sheet(a.out, os.path.join(a.out, "%s_probe.jpg" % name)); print("проб:", len(ts)); return
-    total = DUR + extra; n = max(1, a.workers * 2); edges = [total * i / n for i in range(n + 1)]
+    total = DUR + extra; n = a.nchunks or max(1, a.workers * 2); edges = [total * i / n for i in range(n + 1)]
     import multiprocessing as mp   # Python 3.14: по умолчанию forkserver — глобальные SHOTS не наследуются; нужен fork
-    with mp.get_context("fork").Pool(a.workers) as pool: chunks = pool.map(_chunk, [(i, edges[i], edges[i + 1], a.out) for i in range(n)])
+    if a.assemble:   # чанки уже отрендерены отдельными прогонами и лежат в out/
+        chunks = [os.path.join(a.out, "chunk_%03d.mp4" % i) for i in range(n)]
+        missing = [c for c in chunks if not os.path.exists(c)]
+        if missing: raise SystemExit("нет чанков: %s" % missing)
+    else:
+        idx = list(range(n))
+        if a.chunks:   # "0-3" — только эти чанки (длинный кусок частями, раннер гибнет после ~70 мин)
+            i0, i1 = [int(x) for x in a.chunks.split("-")]; idx = [i for i in idx if i0 <= i <= i1]
+        with mp.get_context("fork").Pool(a.workers) as pool: chunks = pool.map(_chunk, [(i, edges[i], edges[i + 1], a.out) for i in idx])
+        if a.chunks: print("чанки:", chunks); return
     lst = os.path.join(a.out, "list.txt"); open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(c) for c in chunks))
     silent = os.path.join(a.out, "%s_video.mp4" % name); subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
     wav = os.path.join(a.out, "%s_mix.wav" % name); audio_mix(wav, music, extra=extra)

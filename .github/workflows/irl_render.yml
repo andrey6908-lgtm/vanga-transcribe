@@ -9,6 +9,9 @@ on:
       probe:
         description: "пробы: шаг в секундах (например 2.5) или список секунд через запятую; пусто = полный рендер"
         default: ""
+      chunks:
+        description: "рендер по частям: N:i0-i1 (например 8:0-3) — только эти чанки из N; assemble — собрать из чанков релиза"
+        default: ""
       workers:
         default: "4"
 permissions:
@@ -50,7 +53,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd irl && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
-          python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out 2>&1 | tee log_$P.txt
+          CH="${{ inputs.chunks }}"
+          if [ -n "$CH" ] && [ "$CH" != "assemble" ]; then
+            N=${CH%%:*}; R=${CH#*:}
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --nchunks $N --chunks $R --out out 2>&1 | tee log_$P.txt
+            for f in out/chunk_*.mp4; do cp $f IRL_${P}_$(basename $f); done
+            gh release upload irl-src IRL_${P}_chunk_*.mp4 -R ${{ github.repository }} --clobber
+            echo "чанки $R из $N выложены"; exit 0
+          fi
+          if [ "$CH" = "assemble" ]; then
+            N=$(gh release view irl-src -R ${{ github.repository }} --json assets --jq "[.assets[] | select(.name|startswith(\"IRL_${P}_chunk_\"))] | length")
+            mkdir -p out && gh release download irl-src -R ${{ github.repository }} -p "IRL_${P}_chunk_*.mp4" -D out --clobber
+            for f in out/IRL_${P}_chunk_*.mp4; do mv $f out/${f#out/IRL_${P}_}; done; ls out
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --nchunks $N --assemble --out out 2>&1 | tee log_$P.txt
+          else
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out 2>&1 | tee log_$P.txt
+          fi
           ffprobe -v error -show_entries format=duration -of csv=p=0 out/IRL_$P.mp4
           gh release upload irl-src out/IRL_$P.mp4 out/IRL_${P}_sheet.jpg -R ${{ github.repository }} --clobber
           mkdir -p ../results/irl && cp out/IRL_${P}_sheet.jpg log_$P.txt ../results/irl/
