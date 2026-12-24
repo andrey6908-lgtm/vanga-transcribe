@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Бразилия — ISO</title>
+<style>
+  @font-face { font-family: 'BrazilSans'; src: url('in/fonts/Montserrat-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'BrazilSans'; src: url('in/fonts/Montserrat-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'BrazilSans'; src: url('in/fonts/Montserrat-ExtraBold.ttf') format('truetype'); font-weight: 800 900; }
+  html,body { margin:0; background:#000; }
+  canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="engine/data_block.js"></script>
+<script src="engine/engine_common.js"></script>
+<script src="engine/iso_shots.js"></script>
+<script>
+  (function () {
+    var canvas = document.getElementById('c');
+    var img = new Image();
+    var imgReady = new Promise(function (resolve) {
+      img.onload = function () { resolve(true); };
+      img.onerror = function () { resolve(false); };
+    });
+    img.src = 'in/lula.jpg?v=1';
+    window.LULA_IMG = img;
+
+    window.CC.boot(canvas, function (ctx, t) { window.drawVariant(ctx, t); });
+    var baseReady = window.READY;
+    window.READY = Promise.all([baseReady, imgReady]).then(function (r) { return r[0]; });
+  })();
+</script>
+</body></html>

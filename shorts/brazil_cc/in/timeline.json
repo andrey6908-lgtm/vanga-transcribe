@@ -1,0 +1,82 @@
+{
+ "fps": 30,
+ "dur": 72.0,
+ "sfx": [
+  {
+   "t": 0.0,
+   "name": "impact"
+  },
+  {
+   "t": 1.16,
+   "name": "ticktick"
+  },
+  {
+   "t": 2.47,
+   "name": "whistle"
+  },
+  {
+   "t": 3.5,
+   "name": "whooshgul"
+  },
+  {
+   "t": 6.84,
+   "name": "step"
+  },
+  {
+   "t": 9.96,
+   "name": "ticks"
+  },
+  {
+   "t": 15.53,
+   "name": "lowgul"
+  },
+  {
+   "t": 21.08,
+   "name": "rise"
+  },
+  {
+   "t": 23.19,
+   "name": "click"
+  },
+  {
+   "t": 30.14,
+   "name": "impact"
+  },
+  {
+   "t": 33.05,
+   "name": "click"
+  },
+  {
+   "t": 35.78,
+   "name": "chord"
+  },
+  {
+   "t": 40.63,
+   "name": "creak"
+  },
+  {
+   "t": 45.9,
+   "name": "click2"
+  },
+  {
+   "t": 51.21,
+   "name": "crack"
+  },
+  {
+   "t": 55.97,
+   "name": "whoosh3"
+  },
+  {
+   "t": 59.55,
+   "name": "fadeout"
+  },
+  {
+   "t": 62.87,
+   "name": "ticktick"
+  },
+  {
+   "t": 69.23,
+   "name": "impact"
+  }
+ ]
+}
