@@ -5,7 +5,7 @@ from plan import *
 init(14)
 SPEC = [
     V(0.0, "1945-03-15_Allies_Open_Final_Drive_In_Germany", 112, "Германия, 1945", UN, move="in", zoom=0.08, bw_=True, word_="СЧЁТ", t_word=0.1),
-    W("Слева то, что напечатано", "НАПЕЧАТАНО ПРИ ЖИЗНИ", bg_v("WorldInFilm166", 96, bw=True), px=120),
+    W("что напечатано при его жизни", "НАПЕЧАТАНО ПРИ ЖИЗНИ", bg_v("WorldInFilm166", 96, bw=True), px=120),
     V("Третье убийство", "youtube-fZXjnot1vsY", 8, "Ганди", "1940-е · archive.org", move="in", zoom=0.08, bw_=True, word_="ТРЕТЬЕ УБИЙСТВО", t_word=0.1),
     F("Ночь нападения", "jugend_3_03.jpg", "ночной костёр", "", move="in", zoom=0.12, word_="НОЧЬ НАПАДЕНИЯ", t_word=0.1),
     V("Три клина и Дунай", "danube_vienna", 72, "Дунай", WC, move="in", zoom=0.08, word_="ТРИ КЛИНА · ДУНАЙ", t_word=0.1),
@@ -13,12 +13,12 @@ SPEC = [
     V("Город с железной башней", "72472VoiciLaFrance", 80, "Эйфелева башня", "1950-е · archive.org", move="in", zoom=0.08, word_="ЖЕЛЕЗНАЯ БАШНЯ", t_word=0.1, **PF),
     F("Большая вода", "ostsee_3_05.jpg", "пирс, море", "", move="in", zoom=0.12, word_="БОЛЬШАЯ ВОДА", t_word=0.1),
     V("Жёлтый дождь", "dubai_sandstorm", 0, "жёлтая мгла", WC, move="in", zoom=0.08, word_="ЖЁЛТЫЙ ДОЖДЬ", t_word=0.1),
-    F("Тройка", "finsternis_3_04.jpg", "затмение", "", move="in", zoom=0.12, word_="ТРОЙКА", t_word=0.1),
-    V("Короли", "a-queen-is-crowned-1953", 4, "Вестминстер", "1953 · archive.org", move="in", zoom=0.08, word_="КОРОЛИ", t_word=0.1),
-    F("Тёплая Бавария", "weinberg_3_06.jpg", "виноградник", "", move="in", zoom=0.12, word_="ТЁПЛАЯ БАВАРИЯ", t_word=0.1),
-    V("Справа то, что появилось позже", "youtube-fjFN9jnsX1A", 124, "пыль", WC, move="in", zoom=0.08, word_="ПОЗЖЕ · СО СЛОВ ДРУГИХ", t_word=0.2),
-    F("Семьдесят два часа тьмы", "nacht_3_06.jpg", "свеча", "", move="in", zoom=0.12, word_="72 ЧАСА", t_word=0.1),
-    V("Цифры", "eclipse_1999_hungary", 8, "затмение", "1999 · " + WC, move="in", zoom=0.08, word_="8 · 8 · 9", t_word=0.1),
+    N("Тройка", "3", "тройка", bg_v("eclipse_australia", 16), px=300),
+    F("Короли", "krone_02.jpg", "королевская семья на коронации", "1953", move="in", zoom=0.12, word_="КОРОЛИ", t_word=0.1),
+    V("Тёплая Бавария", "napa_vineyard", 0, "виноградник", WC, move="in", zoom=0.08, word_="ТЁПЛАЯ БАВАРИЯ", t_word=0.1),
+    W("Справа то, что появилось позже", "ПОЗЖЕ · СО СЛОВ ДРУГИХ", bg_v("youtube-fjFN9jnsX1A", 124), px=120),
+    V("Семьдесят два часа тьмы", "NASA_Launchpad_Eclipse_HD", 184, "корона", "NASA · archive.org", move="in", zoom=0.08, word_="72 ЧАСА", t_word=0.1),
+    F("Цифры", "finsternis_3_04.jpg", "затмение", "", move="in", zoom=0.12, word_="8 · 8 · 9", t_word=0.1),
     F("Записи принца", "alpen_3_06.jpg", "церковь на Кёнигзе", "", move="in", zoom=0.12, word_="ЗАПИСИ ПРИНЦА", t_word=0.1),
     V("Кёльн", "88364-epic-of-flight", 444, "Кёльнский собор", "1950-е · archive.org", move="in", zoom=0.08, word_="КЁЛЬН", t_word=0.1, **PF),
     D("Курьер-текст", "kurier_unbekannt_1945_p003.png", "Курьер-текст", "2002", bg_v("1945-05-17_U-Boat_Menace_Ended", 156, bw=True), cy=0.5, scale=1.0),
@@ -35,7 +35,7 @@ SPEC = [
     V("Пятидесятый год читателю внушил", "GermanyA1958", 420, "улица, 1958", "archive.org", move="in", zoom=0.08, bw_=True),
     F("одной ловкой фразой", "bender_04.jpg", "печатная машинка", "", move="in", zoom=0.12, bw_=True),
     V("И добавляет: институт Бендера", "GermanyHandleWithCare", 240, "рабочие", "1948 · March of Time · archive.org", move="in", zoom=0.08, bw_=True),
-    W("Оба довода перед вами", "ОБА ДОВОДА ПЕРЕД ВАМИ. ВЫБИРАТЬ НЕ НАМ.", bg_v("alps_aerial", 0), px=80),
+    W(rep_end(144) + 0.2, "ОБА ДОВОДА ПЕРЕД ВАМИ. ВЫБИРАТЬ НЕ НАМ.", bg_v("alps_aerial", 0), px=80),
 ]
 if __name__ == "__main__":
     run(14, SPEC, music="inception.mp3")
