@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ИРЛЬМАЙЕР — К3: ЗНАКИ ПЕРЕД ВОЙНОЙ (блок 3, реплики 25–36): деньги, революция, третье убийство, Landeszeitung, Ганди и Бернадот, брошюра Адльмайера."""
+from plan import *
+init(3)
+Kn.PT.update({"Белград": (20.46, 44.82), "Сараево": (18.41, 43.86), "Зальцбург": (13.04, 47.81)})
+BALK = Kn.K.Okno(lon=(9.0, 25.0), lat=(40.5, 50.5))
+SPEC = [
+    T(0.0, "ЗНАКИ", "перед войной — по порядку", bg_v("xd-10254-castle-film-news-parade-of-1953-vwr", 244, bw=True, **PF)),
+    V("война не приходит", "2IYG9dUCgBw85Nj8aNW1n16KMcTRo6", 60, "толпа, дым", "1948 · archive.org", move="in", zoom=0.08, bw_=True, **PF),
+    F("Перед ней идут знаки", "markt_1948_07.jpg", "толпа на рынке у ратуши", "1940-е · pastvu.com", move="in", zoom=0.12, bw_=True),
+    V("По порядку", "WorldInFilm166", 340, "митинг, Берлин", "1948 · Welt im Film · archive.org", move="right", zoom=0.08),
+    W("Знак первый", "ЗНАК ПЕРВЫЙ · ДЕНЬГИ", bg_v("WorldInFilmI161", 68, bw=True), px=120),
+    F("Высокая инфляция", "markt_1948_01.jpg", "чёрный рынок, Германия", "1940-е · hanisauland.de", move="in", zoom=0.12, bw_=True),
+    V("цена денег падает", "WorldInFilmI161", 176, "рыночная улица", "1948 · Welt im Film · archive.org", move="left", zoom=0.08),
+    W("Знак второй", "ЗНАК ВТОРОЙ · РЕВОЛЮЦИЯ", bg_v("xd-10254-castle-film-news-parade-of-1953-vwr", 264, bw=True, **PF), px=120),
+    V("Где революция", "64064Kveten1945PragueRebellionMosVwr", 108, "люди бегут по улице", "1945 · archive.org", move="in", zoom=0.1, bw_=True, **PF),
+    F("В записях это не Россия", "paris_2005_2_01.jpg", "пригороды Парижа", "ноябрь 2005", move="in", zoom=0.12),
+    V("Волнения в самой Германии", "xd-10254-castle-film-news-parade-of-1953-vwr", 248, "Берлин, 17 июня 1953", CAST, move="in", zoom=0.08, bw_=True, **PF),
+    F("огонь в Италии", "paris_2005_2_04.jpg", "горящая машина, пригороды Парижа", "ноябрь 2005", move="in", zoom=0.14),
+    V("Сначала Европа загорается", "gj_paris_tuileries", 220, "Париж, протесты", "2019 · " + WC, move="in", zoom=0.08),
+    W("И знак третий", "ЗНАК ТРЕТИЙ", bg_v("63814bYesterdaysNewsreelStateOfIsraelVwr", 276, bw=True, **PF), px=150),
+    V("Октябрь сорок девятого", "72492NewsParadeOfTheYear1949", 132, "колонна грузовиков, 1949", CAST, move="in", zoom=0.08, bw_=True, **PF),
+    D("Журналист спрашивает прямо", "landeszeitung_1949-10-22_p001.png", "Bayerische Landeszeitung, 22 октября 1949", "с. 7", bg_v("PostwarG_2", 20, bw=True), box=[870, 1392, 1171, 1430], cy=0.35, zoom_box=0.9),
+    O(rep(29) - 1.0, 29, 4, bg_f("prag_06.jpg", move="in", zoom=0.08, bw=True), "Bayerische Landeszeitung · № 41 · 22 октября 1949 · с. 7", hold=2.6),
+    V(rep_end(29) + 0.3, "1945-04-05_Air_Army_Invades_Germany", 196, "колонна техники в снегу", "1945 · " + UN, move="right", zoom=0.08, bw_=True),
+    M("Журналист спрашивает: где", ok=BALK, wedges=(), donau=True, points=[("Вена", "l"), ("Белград", "r"), ("Сараево", "b"), ("Фрайлассинг", "t")], glow=["Сараево"], date="ОКТЯБРЬ 1949", label="«нечто, похожее на балканский город»", zoom=0.1, zoom_c=(0.55, 0.55)),
+    F("И пишет, что расслышал", "donau_06.jpg", "Дунай у Дюрнштайна", "pinimg.com", move="in", zoom=0.12),
+    V("Политическое убийство", "2IYG9dUCgBw85Nj8aNW1n16KMcTRo6", 44, "траурное шествие", "1948 · archive.org", move="in", zoom=0.08, bw_=True, **PF),
+    W("от которого вздрогнет", "ВЗДРОГНЕТ ВЕСЬ МИР", bg_f("sowjet_1945_01.jpg", move="in", zoom=0.1, bw=True), px=120),
+    V("Первые два в газете", "youtube-fZXjnot1vsY", 0, "Махатма Ганди", "1940-е · archive.org", move="in", zoom=0.08, bw_=True),
+    F("Ганди застрелен", "gandhi_06.jpg", "церемония памяти Ганди", "magnumphotos.com", move="up", zoom=0.12, bw_=True),
+    V("Граф Бернадот, посредник", "63814bYesterdaysNewsreelStateOfIsraelVwr", 252, "Палестина, 1948", "Yesterday's Newsreel · archive.org", move="in", zoom=0.08, bw_=True, **PF),
+    W("Третье впереди", "ТРЕТЬЕ — ВПЕРЕДИ", bg_v("63814bYesterdaysNewsreelStateOfIsraelVwr", 156, bw=True, **PF), px=130),
+    V("Через несколько месяцев", "1945-03-26_Allies_Drive_Across_Rhine_To_Victory", 216, "колонна на дороге", "1945 · " + UN, move="in", zoom=0.08, bw_=True),
+    D("то же самое печатает", "echo_1950-05-12_p001.png", "Echo der Woche, 12 мая 1950", "с. 7", bg_v("1945-05-17_U-Boat_Menace_Ended", 164, bw=True), box=[140, 266, 300, 300], cy=0.15, zoom_box=0.9),
+    V("Ту строку вы видели", "1945-05-17_U-Boat_Menace_Ended", 172, "руины кварталов", "1945 · " + UN, move="left", zoom=0.08, bw_=True),
+    F("Две редакции", "ruinen_1945_01.jpg", "руины с церковью, аэрофото", "1945 · livejournal.com", move="in", zoom=0.12, bw_=True),
+    W("Убийство, потом ночь", "УБИЙСТВО. ПОТОМ НОЧЬ.", bg_v("Flickr-36335368056", 12), px=110),
+    D("В брошюре его издателя", "adlmaier_1955_p049.png", "Адльмайер, «Blick in die Zukunft», 1955", "второе издание", bg_v("PostwarG_2", 96, bw=True), cy=0.2, scale=1.0),
+    V("сказано седьмого декабря", "36j1ZD97FAwVmYUpYVN3dWaWTBccdN", 84, "колонна солдат", "archive.org", move="in", zoom=0.08, bw_=True, **PF),
+    F("И место там указано", "donau_01.jpg", "Дунай у Пассау", "travelscout24.de", move="right", zoom=0.12),
+    M("Направление", ok=BALK, wedges=[((12.98, 47.84), (19.0, 44.8))], donau=True, points=[("Фрайлассинг", "t"), ("Вена", "r"), ("Белград", "r")], glow=["Фрайлассинг"], date="7 ДЕКАБРЯ 1952", label="«к юго-востоку от нас»", zoom=0.1, zoom_c=(0.45, 0.45)),
+    D("Брошюра называется", "adlmaier_1950_p001.png", "Адльмайер, «Blick in die Zukunft»", "первое издание, 1950", bg_v("PostwarG_4", 288, bw=True), cy=0.2, scale=1.0),
+    F("Её выпустил в феврале", "hoegl_03.jpg", "Бавария, долина реки", "pinimg.com", move="in", zoom=0.12),
+    V("хозяин газеты", "GermanyHandleWithCare", 388, "заводские трубы, Германия", "1948 · March of Time · archive.org", move="in", zoom=0.08, bw_=True),
+    N("Восемьдесят маленьких", "80 СТРАНИЦ", "брошюра", bg_v("WorldInFilm166", 96, bw=True), px=200),
+    D("Из них о судьбе мира", "adlmaier_1955_p050.png", "Адльмайер, «Blick in die Zukunft», 1955", "пять страниц о судьбе мира", bg_v("PostwarG_2", 200, bw=True), cy=0.3, scale=1.0),
+    F("За полвека их продали", "berndt_01.jpg", "Штефан Берндт, исследователь", "", move="in", zoom=0.1),
+    N("от ста пятидесяти", "200 000", "брошюр за полвека", bg_v("PostwarG_2", 52, bw=True), bottom="по оценке Берндта", px=200),
+    D("Эти пять страниц", "adlmaier_1950_p021.png", "Адльмайер, 1950", "с. 37–38", bg_v("1945-05-10_Funeral_Pyres_of_Nazidom", 36, bw=True), cy=0.2, scale=1.0),
+    W("Кого убьют", "КОГО?", bg_v("63814bYesterdaysNewsreelStateOfIsraelVwr", 160, bw=True, **PF), px=190),
+    V("Ни в газете, ни в брошюре", "1945-05-17_U-Boat_Menace_Ended", 196, "руины", "1945 · " + UN, move="in", zoom=0.08, bw_=True),
+    F("Ни имени, ни страны", "ruinen_1945_08.jpg", "улица в руинах, разбитый трамвай", "1945 · waralbum.ru", move="in", zoom=0.12, bw_=True),
+    V("Есть только порядок", "NewsMaga1957", 136, "уличная толпа, Германия", "1950-е · archive.org", move="in", zoom=0.08, bw_=True),
+    F("А потом, в ту же ночь", "finsternis_03.jpg", "затмение над горами", "msn.com", move="in", zoom=0.14),
+    V("И начинается оно", "54904-russian-film-liberation-of-zcechslovakia-mos", 196, "колонна танков", "1945 · archive.org", move="in", zoom=0.1, bw_=True, word_="С ВОСТОКА", t_word=0.3, **PF),
+]
+if __name__ == "__main__":
+    run(3, SPEC, music="calm.mp3", hush=[(rep(29) - 1.2, 1.0)])
