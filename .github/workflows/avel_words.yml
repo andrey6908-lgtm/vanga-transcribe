@@ -1,0 +1,21 @@
+name: avel_words
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q openai-whisper
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd avel && gh release download avel -R ${{ github.repository }} -p voice_clips.tar -p timeline.json --clobber && tar xf voice_clips.tar && mv -f timeline.json voice/ && python3 words.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd avel && gh release upload avel voice/words.json voice/words_check.txt -R ${{ github.repository }} --clobber
+          cd .. && git config user.name avel-words && git config user.email avel@users.noreply.github.com
+          git add avel/voice/words.json avel/voice/words_check.txt && git commit -qm "АВЕЛЬ: пословный тайминг озвучки" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done

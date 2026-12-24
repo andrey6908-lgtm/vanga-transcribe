@@ -1,0 +1,38 @@
+name: avel_voice
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "перезаписать реплики (номера через запятую; пусто = только недостающие)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy
+      - name: клипы из релиза (докачка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd avel && (gh release download avel -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar) || echo "клипов ещё нет"
+      - name: реплики из текста → segments.json + текст «АВЕЛЬ — ОЗВУЧКА»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd avel && python3 make_segments.py voice/src/tekst.txt voice/src && gh release upload avel voice/src/ozvuchka.txt voice/src/segments.json -R ${{ github.repository }} --clobber
+      - name: озвучка по репликам
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: cd avel && if [ -n "${{ inputs.redo }}" ]; then python3 voice_gen.py --redo "${{ inputs.redo }}"; else python3 voice_gen.py; fi
+      - name: дорожка и выгрузка
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd avel && python3 voice_build.py && ffprobe -v error -show_entries format=duration -of csv=p=0 voice/voice.mp3
+          tar cf voice_clips.tar voice/clips && gh release upload avel voice_clips.tar voice/voice.mp3 voice/timeline.json -R ${{ github.repository }} --clobber
+          cd .. && git config user.name avel-voice && git config user.email avel@users.noreply.github.com
+          git add avel/voice/timeline.json avel/voice/src && git commit -qm "АВЕЛЬ: дорожка голоса по репликам (timeline)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
