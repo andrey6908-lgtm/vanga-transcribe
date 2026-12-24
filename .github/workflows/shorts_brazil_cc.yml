@@ -30,44 +30,20 @@ jobs:
       - name: шрифт Montserrat (кириллица, 'ё' проверена)
         run: |
           mkdir -p shorts/brazil_cc/in/fonts
-          cd shorts/brazil_cc/in/fonts
           for W in Regular Bold ExtraBold; do
-            curl -sL --retry 3 -o "Montserrat-$W.ttf" \
+            curl -sL --retry 3 -o "shorts/brazil_cc/in/fonts/Montserrat-$W.ttf" \
               "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-$W.ttf"
           done
-          python3 -c "
-from PIL import ImageFont
-for w in ['Regular','Bold','ExtraBold']:
-    f = ImageFont.truetype('Montserrat-%s.ttf' % w, 40)
-    f.getmask('ёЁ четвёртый срок')
-print('шрифты + буква ё — ок')
-"
+          python3 shorts/brazil_cc/tools/check_fonts.py shorts/brazil_cc/in/fonts
 
       - name: фото Лулы (Agência Brasil, официальное соло-портрет; при неудаче — рендер соберёт кадр без фото)
         continue-on-error: true
         run: |
-          mkdir -p shorts/brazil_cc/in
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
           URL="https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2025/07/17/whatsapp_image_2025-07-17_at_20.31.35_3.jpg"
           curl -sL --max-time 25 -A "$UA" -e "https://agenciabrasil.ebc.com.br/" \
             -o shorts/brazil_cc/in/lula.jpg "$URL" || true
-          python3 - <<'PY'
-import os
-from PIL import Image
-p = "shorts/brazil_cc/in/lula.jpg"
-ok = False
-if os.path.exists(p):
-    try:
-        im = Image.open(p); im.load(); ok = im.width >= 1600
-    except Exception as e:
-        print("фото повреждено:", e)
-if not ok:
-    print("фото Лулы не добыто — кадр 5 соберётся без фото")
-    if os.path.exists(p):
-        os.remove(p)
-else:
-    print("фото Лулы ок:", im.size)
-PY
+          python3 shorts/brazil_cc/tools/check_photo.py shorts/brazil_cc/in/lula.jpg
 
       - name: рендер движком cinecode (Chrome -> видео) + синтез звука + мастер + листы
         env:
