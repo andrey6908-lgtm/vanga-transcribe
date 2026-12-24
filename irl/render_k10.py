@@ -5,7 +5,7 @@ from plan import *
 init(10)
 SPEC = [
     V(0.0, "Flickr-36335368056", 12, "гроза ночью", WC, move="in", zoom=0.08, word_="ВОСЕМЬ. ВОСЕМЬ. ДЕВЯТЬ.", t_word=0.1),
-    O(rep(108) - 1.0, 108, 10, bg_v("youtube-fjFN9jnsX1A", 124), "Адльмайер · «Blick in die Zukunft» · 1961 · с. 106", hold=4.4),
+    O(rep(108) - 1.0, 108, 10, bg_v("youtube-fjFN9jnsX1A", 124, **FJ), "Адльмайер · «Blick in die Zukunft» · 1961 · с. 106", hold=4.4),
     V(rep(108) + 4.6, "eclipse_south_carolina", 24, "корона затмения", "2017 · " + WC, move="in", zoom=0.08),
     W("И тут же: что это значит", "8 · 8 · 9 — «ЧТО ЭТО ЗНАЧИТ, Я НЕ ЗНАЮ»", bg_v("dubai_sandstorm", 0), px=84),
     F("Времени назвать не могу", "finsternis_3_01.jpg", "затмение", "", move="in", zoom=0.12),

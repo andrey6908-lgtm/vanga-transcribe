@@ -32,7 +32,7 @@ SPEC = [
     V(("Тьма", rep(150) - 0.5), "NASA_Launchpad_Eclipse_HD", 204, "тёмный диск", "NASA · archive.org", move="in", zoom=0.08, word_="ТЬМА", t_word=0.1),
     F(("И потом мир", rep(150) - 0.5), "weinberg_3_10.jpg", "виноградник", "", move="in", zoom=0.12, word_="МИР", t_word=0.1),
     V("под Альпами зреет инжир", "70352Berchtesgarten", 24, "Альпы", "1950-е · archive.org", move="in", zoom=0.08, **PF),
-    W("Дату к нему приставляют", "ДАТУ ПРИСТАВЛЯЮТ КАЖДЫЙ РАЗ ЗАНОВО", bg_v("youtube-fjFN9jnsX1A", 60), px=90),
+    W("Дату к нему приставляют", "ДАТУ ПРИСТАВЛЯЮТ КАЖДЫЙ РАЗ ЗАНОВО", bg_v("youtube-fjFN9jnsX1A", 60, **FJ), px=90),
     V("Он сам не назвал ни одной", "vogt_berndt_teil1", 3960, None, None, frame=VBS, move="in", zoom=0.06),
     D(rep_end(151) + 0.3, "landeszeitung_1949-10-22_p001.png", "Bayerische Landeszeitung, 22 октября 1949", "«Nach dem dritten Mord!»", bg_v("Flickr-36335368056", 12), box=[870, 1392, 1171, 1430], cy=0.35, zoom_box=0.9),
     CR(rep_end(151) + 3.0, LINES, bg_v("vignes_france", 24), speed=62.0),

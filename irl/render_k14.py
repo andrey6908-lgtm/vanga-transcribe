@@ -16,7 +16,7 @@ SPEC = [
     N("Тройка", "3", "тройка", bg_v("eclipse_australia", 16), px=300),
     F("Короли", "krone_02.jpg", "королевская семья на коронации", "1953", move="in", zoom=0.12, word_="КОРОЛИ", t_word=0.1),
     V("Тёплая Бавария", "napa_vineyard", 0, "виноградник", WC, move="in", zoom=0.08, word_="ТЁПЛАЯ БАВАРИЯ", t_word=0.1),
-    W("Справа то, что появилось позже", "ПОЗЖЕ · СО СЛОВ ДРУГИХ", bg_v("youtube-fjFN9jnsX1A", 124), px=120),
+    W("Справа то, что появилось позже", "ПОЗЖЕ · СО СЛОВ ДРУГИХ", bg_v("youtube-fjFN9jnsX1A", 124, **FJ), px=120),
     V("Семьдесят два часа тьмы", "NASA_Launchpad_Eclipse_HD", 184, "корона", "NASA · archive.org", move="in", zoom=0.08, word_="72 ЧАСА", t_word=0.1),
     F("Цифры", "finsternis_3_04.jpg", "затмение", "", move="in", zoom=0.12, word_="8 · 8 · 9", t_word=0.1),
     V("Записи принца", "Flickr-2946112413", 0, "Кёнигзе", WC, move="in", zoom=0.08, word_="ЗАПИСИ ПРИНЦА", t_word=0.1),
