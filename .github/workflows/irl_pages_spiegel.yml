@@ -1,0 +1,30 @@
+name: irl_pages_spiegel
+on:
+  workflow_dispatch:
+    inputs:
+      dpi:
+        description: "разрешение"
+        required: false
+        default: "200"
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: poppler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Der Spiegel 39/1948 с archive.org
+        run: |
+          mkdir -p pdf pages/spiegel_1948-09-25
+          curl -fsSL --retry 3 --max-time 900 -o pdf/spiegel_1948-09-25.pdf "https://archive.org/download/sim_spiegel_1948-09-25_2_39/sim_spiegel_1948-09-25_2_39.pdf"
+          curl -fsSL --retry 3 -o pages/spiegel_1948-09-25/djvu.txt "https://archive.org/download/sim_spiegel_1948-09-25_2_39/sim_spiegel_1948-09-25_2_39_djvu.txt" || true
+          pdftoppm -r ${{ inputs.dpi }} -png pdf/spiegel_1948-09-25.pdf pages/spiegel_1948-09-25/p
+          ls pages/spiegel_1948-09-25 | wc -l
+          grep -n -i 'rotes Kleid\|Irlmaier' pages/spiegel_1948-09-25/djvu.txt | head
+          tar cf pages_spiegel.tar pages
+      - name: релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload irl-src pages_spiegel.tar pdf/spiegel_1948-09-25.pdf -R ${{ github.repository }} --clobber
