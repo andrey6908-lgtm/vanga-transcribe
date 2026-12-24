@@ -25,7 +25,7 @@ SPEC = [
     V("Принц потом стал депутатом", "1948-10-25_Berlin_Airlift_increased", 28, "зал заседаний", "1948 · " + UN, move="in", zoom=0.08, bw_=True),
     F("и в шестьдесят девятом", "flugzeug_1940_05.jpg", "посадка в самолёт", "pinimg.com", move="right", zoom=0.12, bw_=True),
     D("А в Курьер-тексте сказано", "kurier_unbekannt_1945_p003.png", "Курьер-текст, лист 3", "«молодёжь»", bg_v("gj_toulouse_2019", 196, bw=True), cy=0.3, scale=1.0),
-    V("Молодёжь", "xd-10524-revolt-in-hungary-vwr", 220, "молодёжь на улице", "1956 · " + CAST, move="in", zoom=0.08, bw_=True, **PF),
+    V("Молодёжь", "xd-10524-revolt-in-hungary-vwr", 196, "молодёжь на улице", "1956 · " + CAST, move="in", zoom=0.08, bw_=True, **PF),
     F("Дальше начинаются прочтения", "berndt_06.jpg", "Штефан Берндт", "", move="in", zoom=0.1),
     V("вспоминает осень две тысячи", "gj_toulouse_2019", 196, "улица в дыму", "2019 · " + WC, move="left", zoom=0.08),
     F("Французские пригороды", "paris_2005_05.jpg", "полицейский у горящей машины", "2005 · kurir.rs", move="in", zoom=0.14),
