@@ -1,0 +1,30 @@
+name: irl_sbor
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "файл плана в irl/ (json: slug, what, q[], need, minw)"
+        default: "sbor_plan1.json"
+      tag:
+        description: "метка набора (sbor_<tag>.tar в релизе irl-src)"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: сбор через Яндекс.Картинки
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd irl && export SBOR_ROOT=$PWD/sbor_out && mkdir -p $SBOR_ROOT
+          python3 sbor.py ${{ inputs.plan }} 2>&1 | tee sbor_out/sbor.log || true
+          python3 sbor.py ${{ inputs.plan }} --sheets || true
+          tar cf sbor_${{ inputs.tag }}.tar sbor_out
+          tar cf sbor_${{ inputs.tag }}_sheets.tar sbor_out/_sheets sbor_out/sbor.log sbor_out/sources.tsv || tar cf sbor_${{ inputs.tag }}_sheets.tar sbor_out/sbor.log
+          gh release view irl-src -R ${{ github.repository }} >/dev/null 2>&1 || gh release create irl-src -R ${{ github.repository }} -t "ИРЛЬМАЙЕР: исходники" -n "материал фильма"
+          gh release upload irl-src sbor_${{ inputs.tag }}.tar sbor_${{ inputs.tag }}_sheets.tar -R ${{ github.repository }} --clobber

@@ -1,0 +1,47 @@
+name: irl_video
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "список в irl/ (tsv: id, url, источник, что, блок)"
+        default: "video_list.tsv"
+      only:
+        description: "только эти id через пробел (пусто = все)"
+        default: ""
+      tag:
+        description: "метка набора (video_<tag>.tar, video_<tag>_sheets.tar)"
+        default: "1"
+      cuts:
+        description: "файл вырезок в irl/ (tsv: id, start, dur) — режим нарезки"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q -U yt-dlp
+      - name: скачать и снять листы
+        if: ${{ inputs.cuts == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd irl && python3 video_hunt.py ${{ inputs.list }} ${{ inputs.only }}
+          ls -la video_out/raw | head -80; du -sh video_out/raw
+          tar cf video_${{ inputs.tag }}_sheets.tar video_out/_sheets
+          gh release view irl-src -R ${{ github.repository }} >/dev/null 2>&1 || gh release create irl-src -R ${{ github.repository }} -t "ИРЛЬМАЙЕР: исходники" -n "материал фильма"
+          gh release upload irl-src video_${{ inputs.tag }}_sheets.tar -R ${{ github.repository }} --clobber
+          cd video_out/raw && for f in *; do s=$(stat -c %s "$f"); if [ "$s" -gt 1900000000 ]; then split -b 1900m -d "$f" "$f.part_"; rm "$f"; fi; done; cd ../..
+          for f in video_out/raw/*; do gh release upload irl-src "$f" -R ${{ github.repository }} --clobber || gh release upload irl-src "$f" -R ${{ github.repository }} --clobber; done
+      - name: нарезка кусков из релиза
+        if: ${{ inputs.cuts != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd irl && mkdir -p video_out/raw
+          for id in $(cut -f1 ${{ inputs.cuts }} | grep -v '^#' | sort -u); do gh release download irl-src -R ${{ github.repository }} -D video_out/raw -p "$id.*" --clobber; done
+          cd video_out/raw && for p0 in *.part_00; do [ -f "$p0" ] && cat "${p0%part_00}"part_* > "${p0%.part_00}" && rm -f "${p0%part_00}"part_*; done; cd ../..
+          python3 video_hunt.py --cut ${{ inputs.cuts }}
+          tar cf cuts_${{ inputs.tag }}.tar video_out/cut && gh release upload irl-src cuts_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
