@@ -42,25 +42,36 @@ jobs:
           ffmpeg -y -nostdin -i shorts/games_cinecode/voice/TEXT.mp3 -ar 48000 -ac 2 "$D/audio/vo/VO1.wav"
           ls -la "$D/audio/vo"
 
-      - name: родной конвейер cinecode — stills (проверка кадра)
+      - name: родной конвейер cinecode — stills (проверка кадра, с повтором на сетевой сбой шрифтов)
         env:
           CINECODE_FRAME_TIMEOUT: '120'
         working-directory: shorts/games_cinecode/${{ matrix.style }}
-        run: python3 tools/make.py stills
+        run: |
+          for i in 1 2 3; do python3 tools/make.py stills && break; echo "попытка $i не удалась, повтор через 10с"; sleep 10; done
 
       - name: родной конвейер cinecode — draft (половинный размер, звук целиком, гейты)
         env:
           CINECODE_FRAME_TIMEOUT: '120'
         working-directory: shorts/games_cinecode/${{ matrix.style }}
         run: |
-          python3 tools/make.py draft --show-anyway || { echo "=== logs/make-draft.log ==="; cat logs/make-draft.log 2>/dev/null; echo "=== logs/last-make.txt ==="; cat logs/last-make.txt 2>/dev/null; exit 1; }
+          ok=0
+          for i in 1 2 3; do
+            if python3 tools/make.py draft --show-anyway; then ok=1; break; fi
+            echo "попытка $i не удалась"; cat logs/make-draft.log 2>/dev/null | tail -40; sleep 10
+          done
+          if [ "$ok" != "1" ]; then echo "=== logs/make-draft.log (полный) ==="; cat logs/make-draft.log 2>/dev/null; echo "=== logs/last-make.txt ==="; cat logs/last-make.txt 2>/dev/null; exit 1; fi
 
       - name: родной конвейер cinecode — final (полный размер, мастер, чек-листы)
         env:
           CINECODE_FRAME_TIMEOUT: '120'
         working-directory: shorts/games_cinecode/${{ matrix.style }}
         run: |
-          python3 tools/make.py final --show-anyway || { echo "=== logs/make-final.log ==="; cat logs/make-final.log 2>/dev/null; echo "=== logs/last-make.txt ==="; cat logs/last-make.txt 2>/dev/null; exit 1; }
+          ok=0
+          for i in 1 2 3; do
+            if python3 tools/make.py final --show-anyway --force; then ok=1; break; fi
+            echo "попытка $i не удалась"; cat logs/make-final.log 2>/dev/null | tail -40; sleep 10
+          done
+          if [ "$ok" != "1" ]; then echo "=== logs/make-final.log (полный) ==="; cat logs/make-final.log 2>/dev/null; echo "=== logs/last-make.txt ==="; cat logs/last-make.txt 2>/dev/null; exit 1; fi
 
       - name: листы и контрольные кадры (sheet / sheet_big 3x4 / frames на секундах / qc.py all)
         if: always()

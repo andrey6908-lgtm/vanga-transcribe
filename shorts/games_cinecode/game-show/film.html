@@ -109,7 +109,7 @@ const GAMES = [
 const EXCLUSIVES = [
   { p: 'nintendo', n: 12, label: 'NINTENDO' }, { p: 'playstation', n: 5, label: 'PLAYSTATION' },
   { p: 'pc', n: 2, label: 'PC' }, { p: 'sega', n: 2, label: 'SEGA' },
-  { p: 'xbox', n: 1, label: 'XBOX' }, { p: 'multi', n: 11, label: 'МУЛЬТИПЛАТФОРМА' },
+  { p: 'xbox', n: 1, label: 'XBOX' }, { p: 'multi', n: 11, label: 'МУЛЬТИ' },
 ];
 
 // Plain-line subtitles, straight from voice/TEXT.srt (craft.md §5: no word-locking needed). 64 px, bottom of frame,
@@ -210,6 +210,9 @@ const HUE = { nintendo: '#E8463C', playstation: '#2F6BFF', pc: '#B36CFF', sega: 
 const SET_HUE = ['#FFB870', '#8FE3C9', '#FFD35C', '#7FB8FF', '#FF9FD1', '#B8E986', '#C9A6FF', '#232A4A',
   '#FF8A65', '#9BE7E0', '#FFE08A', '#86D1FF', '#2B2B2B', '#FFE14D'];
 
+let CUR_T = 0;                                                    // set at the top of every scene; drives the idle bob/breathe below
+const BREATHE = () => 1 + 0.035 * Math.sin(CUR_T * (BPM / 60) * Math.PI);        // a continuous pulse, half a beat long
+const HOP = () => Math.sin(CUR_T * (BPM / 60) * Math.PI) * 0.016;                // a continuous small bob, in world units
 function stroked(g, path, fill, S, ox = 0, oy = 0) {               // hard offset shadow, then the flat shape, then ink
   const off = S.u * 0.012;
   g.save(); g.translate(ox + off, oy + off); g.fillStyle = PALETTE.ink; path(g); g.fill(); g.restore();
@@ -231,9 +234,9 @@ function stage(g, S, hue, k, stripeShift = 0) {                    // a set: sat
 }
 
 function cardTitle(g, S, title, sub, hue, k, y = -0.30) {          // round card: back-ease pop, title + sub, top-left-ish
-  const p = MOTION.back(Math.min(1, k * 2.2));
+  const p = MOTION.back(Math.min(1, k * 2.2)) * BREATHE();
   const w = S.u * 0.9, h = S.u * 0.30, cx = 0, cy = y * S.u;
-  g.save(); g.translate(cx, cy * S.H / S.u); g.scale(p, p);
+  g.save(); g.translate(cx, cy * S.H / S.u + HOP() * S.u * 0.6); g.scale(p, p);
   stroked(g, roundRectPath(g, 0, 0, w, h, h * 0.22), PALETTE.ink === hue ? '#fff' : '#FFF7E6', S);
   setType(g, TYPE, 'display', S.u * 0.07, { weight: 800 });
   g.fillStyle = PALETTE.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(title, 0, h * -0.12);
@@ -242,8 +245,8 @@ function cardTitle(g, S, title, sub, hue, k, y = -0.30) {          // round card
 }
 
 function plate(g, S, x, y, game, k, scale = 1) {                   // one game plate: year, score badge, title, tag
-  const p = MOTION.back(Math.min(1, k * 2.4));
-  g.save(); g.translate(x * S.u, y * S.u); g.scale(p * scale, p * scale);
+  const p = MOTION.back(Math.min(1, k * 2.4)) * BREATHE();
+  g.save(); g.translate(x * S.u, y * S.u + HOP() * S.u); g.scale(p * scale, p * scale);
   const w = S.u * 0.86, h = S.u * 0.155;
   stroked(g, roundRectPath(g, 0, 0, w, h, h * 0.3), '#FFF7E6', S);
   // score badge, gold plate, top-left of the card
@@ -259,7 +262,7 @@ function plate(g, S, x, y, game, k, scale = 1) {                   // one game p
 }
 
 function judge(g, S, word, k, color = '#FFE14D', angle = -8) {     // judgement word: big outlined word, pop at an angle
-  const p = MOTION.back(Math.min(1, k * 2.6));
+  const p = MOTION.back(Math.min(1, k * 2.6)) * BREATHE();
   g.save(); g.translate(S.W / 2, S.H * 0.30); g.rotate(angle * Math.PI / 180); g.scale(p, p);
   setType(g, TYPE, 'display', S.u * 0.11, { weight: 900 });
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -268,13 +271,19 @@ function judge(g, S, word, k, color = '#FFE14D', angle = -8) {     // judgement 
   g.restore();
 }
 
+function outlineTitle(g, S, str, x, y, size, weight = 800, color = '#fff') {   // ink stroke under the fill: always readable
+  setType(g, TYPE, 'display', size, { weight }); g.textAlign = 'center'; g.lineJoin = 'round';
+  g.lineWidth = size * 0.22; g.strokeStyle = PALETTE.ink; g.strokeText(str, x, y);
+  g.fillStyle = color; g.fillText(str, x, y);
+}
 function counter(g, S, value, max, y, k, suffix = '') {            // a racing number counter
   const n = Math.round(lerp(0, max, EASE.out(Math.min(1, k * 1.3))));
-  setType(g, TYPE, 'display', S.u * 0.16, { weight: 900 });
+  const bsize = S.u * 0.16 * BREATHE();
+  setType(g, TYPE, 'display', bsize, { weight: 900 });
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   g.lineWidth = S.u * 0.014; g.strokeStyle = PALETTE.ink; g.fillStyle = '#fff';
   const str = n + suffix;
-  g.strokeText(str, S.W / 2, y * S.u); g.fillText(str, S.W / 2, y * S.u);
+  g.strokeText(str, S.W / 2, y * S.u + HOP() * S.u * 0.4); g.fillText(str, S.W / 2, y * S.u + HOP() * S.u * 0.4);
 }
 
 function gsCut(g, S, k, t) {                // a very short white flash on the bar line (the only transition), then captions
@@ -285,6 +294,7 @@ function gsCut(g, S, k, t) {                // a very short white flash on the b
 
 // ---------------------------------------------------------------- scenes ----------------------------------------------------------------
 function gsOpen(g, k, t, S) {
+  CUR_T = t;
   // locked frontal wide, 5.4 s — the whole stage as the game board
   const cam = CAM.base();
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[0], k, t * S.u * 0.01); });
@@ -307,6 +317,7 @@ function gsOpen(g, k, t, S) {
 }
 
 function gsTwoNines(g, k, t, S) {
+  CUR_T = t;
   // two punches, 0.16 s decay each, the gap counter races between them
   const cam = CAM.base(); CAM.zoom(cam, EASE.out(Math.min(1, k * 4)), 1, 1.04);
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[1], k); });
@@ -329,6 +340,7 @@ function plate95(g, S, x, y, score, sub, k) {
 }
 
 function gsZelda98(g, k, t, S) {
+  CUR_T = t;
   // handheld settle, 6.7 s, into the first round card
   const cam = CAM.base(); CAM.dolly(cam, EASE.out(Math.min(1, k * 3)), 1.1, 1); CAM.handheld(cam, t * 5, 2.5 * Math.max(0, 1 - k * 4));
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[2], k); });
@@ -339,6 +351,7 @@ function gsZelda98(g, k, t, S) {
 }
 
 function gsGta26(g, k, t, S) {
+  CUR_T = t;
   // split stage, 3.4 s: the 1998 plate shrinks left, 2026 flies in right
   const cam = CAM.base();
   g.save(); g.beginPath(); g.rect(0, 0, S.W / 2, S.H); g.clip();
@@ -349,8 +362,7 @@ function gsGta26(g, k, t, S) {
   const shrink = lerp(1, 0.6, EASE.out(Math.min(1, k * 2)));
   g.save(); g.translate(-S.W * 0.21, -S.H * 0.02); g.scale(shrink, shrink); plate(g, S, 0, 0, GAMES[0], 1); g.restore();
   if (k > 0.2) plate(g, S, S.W * 0.21 / S.u, -0.02, GAMES[17], (k - 0.2) / 0.5, 0.9);
-  setType(g, TYPE, 'display', S.u * 0.034, { weight: 800 }); g.fillStyle = '#fff'; g.textAlign = 'center';
-  g.fillText('28 ЛЕТ СПУСТЯ', S.W / 2, S.H * 0.24);
+  outlineTitle(g, S, '28 ЛЕТ СПУСТЯ', S.W / 2, S.H * 0.24, S.u * 0.034, 800);
   if (k > 0.5) judge(g, S, 'НОВЫЙ 99!', (k - 0.5) / 0.5, '#FFE14D', 7);
   gsCut(g, S, k, t);
 }
@@ -368,10 +380,11 @@ function roundCrowd(g, S, k, hue, cardName, cardSub, games, judgeWord) {
 }
 function i_sign(k) { return (Math.floor(k * 37) % 2 ? 1 : -1) * 7; }
 
-function gsRound1998(g, k, t, S) { roundCrowd(g, S, k, SET_HUE[4], '1998 · ЗОЛОТОЙ ГОД', 'ЧЕТЫРЕ ШЕДЕВРА', GAMES.slice(1, 4).concat([GAMES[0]]).slice(0, 4), 'x4!'); gsCut(g, S, k, t); }
-function gsRound2001(g, k, t, S) { roundCrowd(g, S, k, SET_HUE[5], '2001', 'ЕЩЁ ЧЕТЫРЕ', GAMES.slice(4, 8), 'x4!'); gsCut(g, S, k, t); }
+function gsRound1998(g, k, t, S) { CUR_T = t; roundCrowd(g, S, k, SET_HUE[4], '1998 · ЗОЛОТОЙ ГОД', 'ЧЕТЫРЕ ШЕДЕВРА', GAMES.slice(1, 4).concat([GAMES[0]]).slice(0, 4), 'x4!'); gsCut(g, S, k, t); }
+function gsRound2001(g, k, t, S) { CUR_T = t; roundCrowd(g, S, k, SET_HUE[5], '2001', 'ЕЩЁ ЧЕТЫРЕ', GAMES.slice(4, 8), 'x4!'); gsCut(g, S, k, t); }
 
 function gsSlower(g, k, t, S) {
+  CUR_T = t;
   // vertical scroll of the set, floor to sky — the years climbing, the drops spacing out
   const cam = CAM.base(); CAM.crane(cam, EASE.inOut(k), 0, -0.5);
   plane(g, S, cam, 0.2, (g) => { stage(g, S, SET_HUE[6], k); });
@@ -386,13 +399,13 @@ function gsSlower(g, k, t, S) {
 }
 
 function gsPause(g, k, t, S) {
+  CUR_T = t;
   // locked wide, empty stage, a half-time bar of silence, then one plate drops hard
   const cam = CAM.base();
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[7], k); });
   g.save(); g.setLineDash([S.u * 0.02, S.u * 0.015]); g.strokeStyle = PALETTE.ink; g.lineWidth = S.u * 0.006;
   g.beginPath(); g.moveTo(S.W * 0.18, S.H * 0.46); g.lineTo(S.W * 0.82, S.H * 0.46); g.stroke(); g.restore();
-  setType(g, TYPE, 'display', S.u * 0.042, { weight: 800 }); g.fillStyle = '#fff'; g.textAlign = 'center';
-  g.fillText('3,5 ГОДА ТИШИНЫ', S.W / 2, S.H * 0.38);
+  outlineTitle(g, S, '3,5 ГОДА ТИШИНЫ', S.W / 2, S.H * 0.38, S.u * 0.042, 800);
   if (k > 0.6) {
     const kk = (k - 0.6) / 0.4, drop = EASE.in(Math.min(1, kk * 1.6));
     g.save(); g.translate(0, -(1 - drop) * S.H * 0.5); plate(g, S, 0, 0.1, GAMES[12], Math.min(1, kk * 3), 1.15); g.restore();
@@ -402,12 +415,13 @@ function gsPause(g, k, t, S) {
 }
 
 function gsStats(g, k, t, S) {
+  CUR_T = t;
   // locked frame while things accumulate: six podium bars hammer up to their totals
   const cam = CAM.base();
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[8], k); });
   setType(g, TYPE, 'display', S.u * 0.044, { weight: 800 }); g.fillStyle = PALETTE.ink; g.textAlign = 'center';
   g.fillText('КТО ХОЗЯИН СПИСКА?', S.W / 2, S.H * 0.14);
-  const n = EXCLUSIVES.length, maxN = 12, baseY = S.H * 0.82, top = S.H * 0.22, bw = S.u * 0.11, gap = S.u * 0.02;
+  const n = EXCLUSIVES.length, maxN = 12, baseY = S.H * 0.66, top = S.H * 0.20, bw = S.u * 0.11, gap = S.u * 0.02;
   const totalW = n * bw + (n - 1) * gap, x0 = S.W / 2 - totalW / 2;
   for (let i = 0; i < n; i++) {
     const e = EXCLUSIVES[i], kk = Math.min(1, Math.max(0, k * 1.5 - i * 0.12) * 1.8);
@@ -423,6 +437,7 @@ function gsStats(g, k, t, S) {
 }
 
 function gsSeries(g, k, t, S) {
+  CUR_T = t;
   // remix board: five Zelda tokens, then four GTA tokens, bounce into rows
   const cam = CAM.base();
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[9], k); });
@@ -445,9 +460,10 @@ function token5(g, S, label, n, k, y, color) {
   g.fillText('×' + n, x0 + n * (w + gap) + S.u * 0.02, y * S.u + S.H / 2 + S.u * 0.065);
 }
 
-function gsLatest(g, k, t, S) { roundCrowd(g, S, k, SET_HUE[10], 'ПОСЛЕДНИЕ СТРОЧКИ', '2022 · 2023', GAMES.slice(13, 16), 'x3!'); gsCut(g, S, k, t); }
+function gsLatest(g, k, t, S) { CUR_T = t; roundCrowd(g, S, k, SET_HUE[10], 'ПОСЛЕДНИЕ СТРОЧКИ', '2022 · 2023', GAMES.slice(13, 16), 'x3!'); gsCut(g, S, k, t); }
 
 function gsAgain(g, k, t, S) {
+  CUR_T = t;
   // match cut: the first plate flies back beside the new Switch 2 plate
   const cam = CAM.base(); CAM.zoom(cam, EASE.out(Math.min(1, k * 3)), 1.06, 1);
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[11], k); });
@@ -460,11 +476,11 @@ function gsAgain(g, k, t, S) {
 }
 
 function gsCeiling(g, k, t, S) {
+  CUR_T = t;
   // report card: every plate shrinks into a leaderboard under a blinking "100?" slot
   const cam = CAM.base();
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[12], k); });
-  setType(g, TYPE, 'display', S.u * 0.05, { weight: 900 }); g.fillStyle = '#fff'; g.textAlign = 'center';
-  g.fillText('99 · ПОТОЛОК', S.W / 2, S.H * 0.24);
+  outlineTitle(g, S, '99 · ПОТОЛОК', S.W / 2, S.H * 0.24, S.u * 0.05, 900);
   const blink = (Math.floor(t * (BPM / 60) * 2) % 2) ? 1 : 0.35;
   g.save(); g.translate(S.W / 2, S.H * 0.42); const p = MOTION.back(Math.min(1, k * 2));
   g.scale(p, p); g.globalAlpha = blink;
@@ -472,13 +488,13 @@ function gsCeiling(g, k, t, S) {
   setType(g, TYPE, 'display', S.u * 0.1, { weight: 900 }); g.fillStyle = '#FFE14D'; g.textBaseline = 'middle';
   g.fillText('100?', 0, 0); g.restore();
   if (k > 0.4) {
-    setType(g, TYPE, 'display', S.u * 0.034, { weight: 700 }); g.fillStyle = '#fff'; g.textAlign = 'center';
-    g.fillText('КТО ПЕРВЫМ ВОЗЬМЁТ СОТНЮ?', S.W / 2, S.H * 0.58);
+    outlineTitle(g, S, 'КТО ПЕРВЫМ ВОЗЬМЁТ СОТНЮ?', S.W / 2, S.H * 0.58, S.u * 0.034, 700);
   }
   gsCut(g, S, k, t);
 }
 
 function gsSubscribe(g, k, t, S) {
+  CUR_T = t;
   // the finale: a judgement banner slams down, then the curtain drops bar by bar
   const cam = CAM.base();
   plane(g, S, cam, 0, (g) => { stage(g, S, SET_HUE[13], k); });

@@ -199,6 +199,9 @@ const ARRANGEMENT = [
 
 // ---------------------------------------------------------------- iso engine (projection, three tones, pins) ----------------------------------------------------------------
 const ISO_COS = Math.cos(Math.PI / 6), ISO_SIN = 0.5;
+let CUR_T = 0;                                                    // set at the top of every scene; drives the idle pulse below
+const BREATHE = () => 1 + 0.03 * Math.sin(CUR_T * (BPM / 60) * Math.PI);          // a continuous pulse, half a beat long
+const HOP = () => Math.sin(CUR_T * (BPM / 60) * Math.PI) * 0.025;                 // a continuous small bob, world z units
 function isoCam() { return { cx: 0, cy: 0, k: 1 }; }                 // world centre + log zoom k (px per unit)
 function isoP(S, cam, x, y, z) {                                     // project a world point (x right-down, y left-down, z up)
   const u = S.u * cam.k;
@@ -276,6 +279,7 @@ function endframe(g, S, k) {}  // placeholder kept short on purpose
 
 // ---------------------------------------------------------------- scenes ----------------------------------------------------------------
 function isoOpen(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = lerp(0.6, 1, EASE.out(Math.min(1, k * 3)));
   lattice(g, S, cam);
   for (let i = 0; i < 6; i++) isoBox(g, S, cam, -3 + i * 1.1, 2, 0, 0.8, 0.8, 0.25 + 0.05 * (i % 3), '#C9BFA6', Math.min(1, k * 3 - i * 0.12));
@@ -286,16 +290,17 @@ function isoOpen(g, k, t, S) {
 }
 
 function plinth(g, S, cam, x, y, score, title, sub, k, hue) {
-  const h = 0.45 + score / 300, reveal = EASE.out(Math.min(1, k * 2));
-  isoBox(g, S, cam, x, y, 0, 0.9, 0.9, h, hue, reveal);
+  const h = (0.45 + score / 300) * BREATHE(), reveal = EASE.out(Math.min(1, k * 2));
+  isoBox(g, S, cam, x, y, HOP() * 0.3, 0.9, 0.9, h, hue, reveal);
   if (reveal > 0.5) {
-    const [px, py] = isoP(S, cam, x + 0.45, y + 0.45, h * reveal);
+    const [px, py] = isoP(S, cam, x + 0.45, y + 0.45, h * reveal + HOP() * 0.3);
     haloText(g, S, String(score), px, py - S.u * 0.05, S.u * 0.05, PALETTE.ink, 700);
     if (title) pin(g, S, cam, x + 0.45, y, h, title, sub, 1, hue);
   }
 }
 
 function isoTwoNines(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = 0.85; cam.cx = 0; cam.cy = lerp(-5, 3, EASE.inOut(k));
   lattice(g, S, cam);
   plinth(g, S, cam, -2, -6, 99, 'ОКАРИНА ВРЕМЕНИ', '1998 · N64', Math.min(1, k * 2), HUE.nintendo);
@@ -305,6 +310,7 @@ function isoTwoNines(g, k, t, S) {
 }
 
 function isoZelda98(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = lerp(0.75, 1.25, EASE.inOut(Math.min(1, k * 1.4))); cam.cy = -6;
   lattice(g, S, cam);
   plinth(g, S, cam, -0.4, -6.4, 99, 'ЗЕЛЬДА: ОКАРИНА ВРЕМЕНИ', '1998 · N64', 1, HUE.nintendo);
@@ -315,6 +321,7 @@ function isoZelda98(g, k, t, S) {
 }
 
 function isoGta26(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = lerp(1.3, 0.55, EASE.inOut(Math.min(1, k * 1.2))); cam.cy = lerp(-6, 8, EASE.inOut(Math.min(1, k * 1.2)));
   lattice(g, S, cam);
   plinth(g, S, cam, -0.4, -6.4, 99, '', '', 1, HUE.nintendo);
@@ -324,6 +331,7 @@ function isoGta26(g, k, t, S) {
 }
 
 function roundIso(g, S, k, t, hue, cardName, items, camCy) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = 0.78; cam.cy = camCy; cam.cx = 0;
   lattice(g, S, cam);
   const xs = [-3.2, -1.6, 0, 1.6];
@@ -337,6 +345,7 @@ function isoGolden1998(g, k, t, S) { roundIso(g, S, k, t, null, '1998 · ЗОЛ�
 function isoGolden2001(g, k, t, S) { roundIso(g, S, k, t, null, '2001', GAMES.slice(4, 8), -2); isoCaptions(g, S, t); }
 
 function isoClimb(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = 0.6; cam.cy = lerp(2, 10, EASE.inOut(k)); cam.cx = 0;
   lattice(g, S, cam);
   const games4 = [GAMES[8], GAMES[9], GAMES[10], GAMES[11]], ys = [2, 5, 7.5, 10];
@@ -349,6 +358,7 @@ function isoClimb(g, k, t, S) {
 }
 
 function isoGap(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = 0.55; cam.cy = 10; cam.cx = 0;
   lattice(g, S, cam);
   g.save(); g.setLineDash([S.u * 0.015, S.u * 0.012]); g.strokeStyle = PALETTE.dim; g.lineWidth = S.u * 0.003;
@@ -364,6 +374,7 @@ function isoGap(g, k, t, S) {
 }
 
 function isoStats(g, k, t, S) {
+  CUR_T = t;
   haloText(g, S, 'КТО ХОЗЯИН СПИСКА?', S.W / 2, S.H * 0.12, S.u * 0.042, PALETTE.ink, 600);
   const n = EXCLUSIVES.length, rows = 3, cols = 2, cw = S.W * 0.42, ch = S.H * 0.17;
   for (let i = 0; i < n; i++) {
@@ -379,6 +390,7 @@ function isoStats(g, k, t, S) {
 }
 
 function isoSeries(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = lerp(0.6, 0.38, EASE.inOut(k)); cam.cy = 4;
   lattice(g, S, cam);
   haloText(g, S, 'САМЫЕ ЧАСТЫЕ СЕРИИ', S.W / 2, S.H * 0.10, S.u * 0.038, PALETTE.ink, 600);
@@ -393,6 +405,7 @@ function isoSeries(g, k, t, S) {
 function isoLatest(g, k, t, S) { roundIso(g, S, k, t, null, 'ПОСЛЕДНИЕ СТРОЧКИ', GAMES.slice(13, 16), 14); isoCaptions(g, S, t); }
 
 function isoAgain(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = 0.45; cam.cy = 4; cam.cx = 0;
   lattice(g, S, cam);
   plinth(g, S, cam, -1.5, -6.4, 99, '', '1998', 1, HUE.nintendo);
@@ -404,6 +417,7 @@ function isoAgain(g, k, t, S) {
 }
 
 function isoCeiling(g, k, t, S) {
+  CUR_T = t;
   // scale reveal: a fast log pull-out until the whole route and every year tick is on screen (iso-infographic.md §6)
   const cam = isoCam(); cam.k = lerp(0.95, 0.26, EASE.out(k)); cam.cy = 2;
   lattice(g, S, cam);
@@ -429,6 +443,7 @@ function isoCeiling(g, k, t, S) {
 }
 
 function isoSubscribe(g, k, t, S) {
+  CUR_T = t;
   const cam = isoCam(); cam.k = 0.3; cam.cy = 0;
   lattice(g, S, cam);
   const p = MOTION.back(Math.min(1, k * 2.4));
