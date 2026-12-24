@@ -18,6 +18,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: cd irl && (gh release download irl-src -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar) || echo "клипов ещё нет"
+      - name: реплики из таблицы КАДРЫ → segments.json + текст «ИРЛЬМАЙЕР — ОЗВУЧКА»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd irl && python3 make_segments.py voice/src/kadry.tsv voice/src && gh release upload irl-src voice/src/ozvuchka.txt voice/src/segments.json -R ${{ github.repository }} --clobber
       - name: озвучка по репликам
         env:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
