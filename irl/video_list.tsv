@@ -1,74 +1,25 @@
 # id	url	источник	что в ролике, год	темы (T1,T3…)
-# T12 - Vogt/Berndt film (known sources)
-vogt_berndt_teil1	https://archive.org/download/alois-irlmaier-ich-sehs-ganz-deutlich-teil-1/alois-irlmaier-ich-sehs-ganz-deutlich-teil-1_sd.mp4	archive.org	Ich seh's ganz deutlich Teil 1 - Vogt/Berndt film	T12
-vogt_berndt_teil2	https://archive.org/download/alois-irlmaier-ich-sehs-ganz-deutlich-teil-2/alois-irlmaier-ich-sehs-ganz-deutlich-teil-2_sd.mp4	archive.org	Ich seh's ganz deutlich Teil 2 - Vogt/Berndt film	T12
-# End T12
 # T1 - Германия и Бавария 1945-1950
 postwar_germany_28m	https://archive.org/details/PostwarG	archive.org	Postwar Germany: 28 Months After V-E Day	T1
-bavaria_1945_newsreel	https://archive.org/search.php?query=Bavaria+1945+newsreel&output=json	archive.org	Bavaria 1945 newsreel footage	T1
-munich_destruction	https://archive.org/search.php?query=Munich+destruction+1945&output=json	archive.org	Munich destruction and rebuilding 1945-1947	T1,T1
-# T1 YouTube - добором
-british_pathe_germany	https://www.youtube.com/@BritishPathé	youtube	British Pathé - newsreels including Germany 1940s-50s	T1,T3
-ap_archive_germany	https://www.youtube.com/@aparchives	youtube	AP Archive - newsreels and documentaries 1940s-50s	T1,T3,T4
-# T2 - Послевоенные рынки, инфляция
-german_markets_1945	https://archive.org/search.php?query=German+market+1945+1946+rationing&output=json	archive.org	German markets postwar rationing 1945-1946	T2
-currency_reform_1948	https://archive.org/search.php?query=German+currency+reform+1948&output=json	archive.org	German currency reform 1948	T2
-inflation_germany	https://archive.org/search.php?query=inflation+Germany+1948&output=json	archive.org	Inflation in Germany 1948	T2
+wac_dress_parade_london	https://archive.org/details/111-ADC-4363	archive.org	WAC Dress Parade London, England 1945	T1
 # T3 - Советские войска и техника
-soviet_army_1945	https://archive.org/search.php?query=Soviet+army+1945+tanks+columns&output=json	archive.org	Soviet army 1945 tanks columns Europe	T3
-red_army_europe	https://archive.org/search.php?query=Red+Army+Europe+1945+1946&output=json	archive.org	Red Army in Europe 1945-1946	T3
-soviet_parade	https://archive.org/search.php?query=Soviet+military+parade+1945&output=json	archive.org	Soviet military parade 1945	T3
-prague_1945_soviet	https://archive.org/search.php?query=Prague+1945+liberation+Soviet&output=json	archive.org	Prague liberation 1945 Soviet forces	T3
-# T3 YouTube
-dw_soviet_military	https://www.youtube.com/@DeutscheWelle	youtube	Deutsche Welle - documentaries on Soviet forces	T3
-# T4 - Рим, папа Пий XII, толпы Италия/Франция
-vatican_pope	https://archive.org/search.php?query=Vatican+Pope+Pius+XII+1945&output=json	archive.org	Vatican and Pope Pius XII 1945-1958	T4
-rome_1945	https://archive.org/search.php?query=Rome+1945+1946+Vatican&output=json	archive.org	Rome 1945-1946 Vatican	T4
-italian_riots	https://archive.org/search.php?query=Italy+riots+1947+1948&output=json	archive.org	Italian riots 1947-1948	T4
-french_riots	https://archive.org/search.php?query=France+riots+1947+1948+1949&output=json	archive.org	French social unrest 1947-1949	T4
-# T5 - Париж, Нотр-Дам, французские протесты
-paris_1945	https://archive.org/search.php?query=Paris+1945+1946+Eiffel+Tower&output=json	archive.org	Paris 1945-1946 Eiffel Tower postwar	T5
-paris_2005_riots	https://archive.org/search.php?query=2005+Paris+riots+burning+cars&output=json	archive.org	2005 Paris riots burning vehicles	T5
-notre_dame_fire	https://archive.org/search.php?query=Notre+Dame+fire+2019&output=json	archive.org	Notre-Dame cathedral fire 2019	T5
-french_protests	https://archive.org/search.php?query=French+protests+1948+1949+1950&output=json	archive.org	French protests 1948-1950	T5,T4
-# T6 - Северное море, наводнение, Лондон
-north_sea_1953	https://archive.org/search.php?query=North+Sea+1953+flood+storm&output=json	archive.org	1953 North Sea flood Holland England	T6
-london_1940s	https://archive.org/search.php?query=London+1940+1941+1945+Thames&output=json	archive.org	London 1940s-50s Thames Blitz	T6
-british_coastal	https://archive.org/search.php?query=British+coast+storm+1953&output=json	archive.org	British coastal flooding 1953	T6
-# T6 YouTube
-bbc_archive_london	https://www.youtube.com/@BBCArchive	youtube	BBC Archive - London and British coastal history	T6
-# T7 - Самолёты, бури, беспилотники
-aircraft_1940s	https://archive.org/search.php?query=aircraft+flying+1940s+1945&output=json	archive.org	Aircraft 1940s aviation footage	T7
-dust_storm	https://archive.org/search.php?query=dust+storm+sand+desert&output=json	archive.org	Dust storms and sand storms	T7
-# T7 YouTube - DVIDS for military drones
-dvids_drones	https://www.dvidshub.net/	youtube	DVIDS - MQ-9 and military aircraft public domain	T7
-# T8 - Затмение, тьма, гроза
-eclipse_solar	https://archive.org/search.php?query=solar+eclipse+dark+sky&output=json	archive.org	Solar eclipse dark sky	T8
-thunderstorm	https://archive.org/search.php?query=thunderstorm+night+lightning&output=json	archive.org	Thunderstorms and lightning 1940s-50s	T8
-darkness_night	https://archive.org/search.php?query=blackout+darkness+night+1940s&output=json	archive.org	Blackout and darkness 1940s wartime	T8
-# T9 - Коронация, короны, соборы
-coronation_elizabeth	https://archive.org/search.php?query=coronation+Elizabeth+II+1953&output=json	archive.org	Coronation of Elizabeth II 1953	T9
-crowns_ceremony	https://archive.org/search.php?query=crowns+royal+ceremony+1950s&output=json	archive.org	Royal ceremonies and coronations 1950s	T9
-cologne_cathedral	https://archive.org/search.php?query=Cologne+cathedral+Köln&output=json	archive.org	Cologne cathedral (Kölner Dom) Germany	T9
-danube_river	https://archive.org/search.php?query=Danube+Ruhr+Aachen+river&output=json	archive.org	Danube, Ruhr, Aachen geographic features	T9
-# T10 - Виноградники, Альпы, природа
-vineyards_alpine	https://archive.org/search.php?query=vineyards+Alpine+mountains&output=json	archive.org	Vineyards and Alpine mountains	T10
-berchtesgaden	https://archive.org/search.php?query=Berchtesgaden+Königssee+lakes&output=json	archive.org	Berchtesgaden, Königssee, Alpine lakes	T10
-farmers_bavaria	https://archive.org/search.php?query=farmers+Bavaria+agriculture+1940s&output=json	archive.org	Bavarian farmers and agriculture 1940s-50s	T10
-# T10 YouTube
-nature_dw	https://www.youtube.com/@DeutscheWelle	youtube	Nature documentaries - Alpine regions	T10
-# T11 - Ганди, Бернадот, суды, типографии
-gandhi_1947	https://archive.org/search.php?query=Gandhi+1947+1948+funeral&output=json	archive.org	Gandhi 1947-1948 death and funeral	T11
-bernadotte_1948	https://archive.org/search.php?query=Folke+Bernadotte+1948+assassination&output=json	archive.org	Count Folke Bernadotte 1948 assassination	T11
-trials_court	https://archive.org/search.php?query=courtroom+trial+justice+1940s&output=json	archive.org	Courtrooms and trials 1940s	T11
-newspaper_press	https://archive.org/search.php?query=newspaper+printing+press+1940s&output=json	archive.org	Newspaper printing and press 1940s	T11
-typewriter	https://archive.org/search.php?query=typewriter+typing+1940s&output=json	archive.org	Typewriters and typing machines 1940s	T11
-# T11 YouTube
-reuters_archive	https://www.youtube.com/@Reuters	youtube	Reuters historical newsreels	T11
-# Additional: Newsreels and documentary collections
-universal_newsreel	https://archive.org/search.php?query=collection:universal_newsreel&output=json	archive.org	Universal Newsreel collection 1945-1950	T1,T3,T4,T5
-british_pathe_archive	https://archive.org/search.php?query=collection:britishpathe+1945+1946&output=json	archive.org	British Pathé newsreels 1945-1946	T1,T3,T5,T6
-movietone	https://archive.org/search.php?query=collection:movietone_news+1945&output=json	archive.org	Movietone News 1945-1950	T1,T3,T4,T5,T6
-prelinger_postwar	https://archive.org/search.php?query=collection:prelinger+postwar+Germany&output=json	archive.org	Prelinger Archives - postwar Germany	T1,T2
-nara_collection	https://archive.org/search.php?query=collection:nara+1945+1946&output=json	archive.org	NARA World War II and postwar	T1,T3,T6
-fed_flix	https://archive.org/search.php?query=collection:FedFlix+1945+1946&output=json	archive.org	FedFlix government films 1945-1950	T1,T3,T6
+ussr_navy_day_1950	https://archive.org/details/cia-readingroom-document-cia-rdp80-00809a000600350203-7	archive.org	USSR Celebrates Navy Day 1950	T3
+navy_icebreaker_1950s	https://archive.org/details/76934IceBreaker	archive.org	1950s U.S. Navy Icebreaker Documentary	T3
+# T4 - Рим, папа
+pope_vatican_rome_1944	https://archive.org/details/NPC-4280	archive.org	Pope Speaks To People In Public Square Rome Vatican 1944	T4
+june_1944_newsreel_rome	https://archive.org/details/ARC-39015	archive.org	June 1944 Newsreel: 20th Air Force Attack Japan Rome Liberated	T4
+giornale_luce_1943	https://archive.org/details/NPC-10437	archive.org	Giornale Luce #4 1943	T4
+# T8 - Гроза, ночь
+black_market_1940	https://archive.org/details/BlackMarketi	archive.org	Black Marketing 1940	T8,T2
+german_trial_1945	https://archive.org/details/youtube-NkQzZgdADh4	archive.org	A German Is Tried for Murder 1945	T11
+# YouTube - добором (требуют yt-dlp)
+british_pathe_youtube	https://www.youtube.com/@BritishPathé/videos	youtube	British Pathé - newsreels 1940s-50s	T1,T3,T4
+ap_archive_youtube	https://www.youtube.com/@aparchives/videos	youtube	AP Archive - documentaries 1940s-50s	T1,T3,T4,T5
+# Archive collections (generic searches - workflow will find items)
+universal_newsreel_coll	https://archive.org/details/universal_newsreel	archive.org	Universal Newsreel collection	T1,T3,T4,T5
+british_pathe_coll	https://archive.org/details/britishpathe	archive.org	British Pathé collection	T1,T3,T5,T6
+movietone_1945	https://archive.org/details/movietone_news	archive.org	Movietone News 1945-1950	T1,T3,T4,T5,T6
+prelinger_postwar	https://archive.org/details/prelinger_archive	archive.org	Prelinger Archives postwar	T1,T2
+nara_collection	https://archive.org/details/nara	archive.org	NARA World War II and postwar	T1,T3,T6
+# T12 - Vogt/Berndt film (проверим реальные ссылки позже)
+vogt_berndt_archive	https://archive.org/search.php?query=Vogt+Berndt+Irmaier	archive.org	Vogt/Berndt film about Irmaier	T12
