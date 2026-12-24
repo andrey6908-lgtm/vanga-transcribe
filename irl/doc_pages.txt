@@ -16,3 +16,14 @@ adlmaier_1961 1
 berndt_2009 1
 adlmaier_1950 3
 adlmaier_1961 55
+urteil_1947_scan 1
+adlmaier_1955 47
+adlmaier_1955 49
+adlmaier_1955 50
+adlmaier_1961 54
+adlmaier_1961 56
+adlmaier_1950 20
+adlmaier_1950 22
+berndt_2009 2
+heimatpost_1949-11-20 2
+merkur_1949-10-18 2
