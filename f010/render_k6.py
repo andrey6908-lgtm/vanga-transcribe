@@ -48,7 +48,7 @@ SPEC = [
     ("Снова. Что именно", "words", dict(text="СНОВА", sub="что именно?", px=220), "wipe"),
     ("В одном русском переводе", "strike", dict(items=[("«ПОПРОБУЕМ ЕЩЁ» — русский перевод", 0.0, dt("Мы нашли сербский текст", "В одном русском переводе")), ("«PA OPET NANOVO» — сербский текст", dt("Мы нашли сербский текст", "В одном русском переводе"), None), ("ОПЯТЬ ЗАНОВО", dt("Опять заново", "В одном русском переводе"), None)], title="как в тексте", px=52, y0=320,
                                       bg=("foto", dict(key=ph("djilas2_djilas2_03.png"), place="Джилас", date=FOTO, cx=0.5, cy=0.3, zoom=0.04, bw=True)))),
-    ("Опять заново", "words", dict(text="ОПЯТЬ ЗАНОВО", sub="«pa opet nanovo» · сербский текст Джиласа", px=130, bg=("foto", dict(key=ph("tito2_tito2_03.jpg"), place="Тито", date=FOTO, cx=0.5, cy=0.3, zoom=0.05, bw=True)))),
+    ("Мы нашли сербский текст", "words", dict(text="ОПЯТЬ ЗАНОВО", sub="«pa opet nanovo» · сербский текст Джиласа", px=130, bg=("foto", dict(key=ph("tito2_tito2_03.jpg"), place="Тито", date=FOTO, cx=0.5, cy=0.3, zoom=0.05, bw=True)))),
     ("Слово «снова» точное", "stamps", dict(items=[("ТОЧНОЕ", "red")], px=150, bg=("foto", dict(key=ph("djilas2_djilas2_04.jpg"), place="Джилас", date=FOTO, cx=0.5, cy=0.3, zoom=0.04, bw=True)))),
     ("Теперь оговорки, все сразу", "paper", dict(head="ОГОВОРКИ", lines=["свидетель один", "записано по памяти, через годы"], seed=94, px=48), "wipe"),
     ("За столом сидело не меньше десяти", "seats", dict(total=12, lit=[0], cols=12, top="за столом — не меньше десяти человек · рассказ один", number=("1 СВИДЕТЕЛЬ", "второго рассказа нет"), t_num=1.0)),
