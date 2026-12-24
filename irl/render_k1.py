@@ -19,10 +19,11 @@ SPEC = [
     (0.0, "vid", V(clip("1945-05-10_Funeral_Pyres_of_Nazidom", 4), 0.0, None, None, dark=0.55, bw_=True, move="out", zoom=0.1)),
     ("Сначала убьют человека", "foto", dict(key="gandhi_02.jpg", place="похороны Ганди, Дели", sub="1948 · magnumphotos.com", move="in", zoom=0.12, bw_=True)),
     ("Высокопоставленного", "vid", V(clip("gandhi_footage", 8), 0.0, "похороны Ганди", "1948 · " + WC, move="in", zoom=0.08)),
-    ("Третьего по счёту", "doc", dict(bg=vid("1945-05-10_Funeral_Pyres_of_Nazidom", 28), page="echo_1950-05-12_p001.png", place="Echo der Woche, 12 мая 1950", sub="строка о третьем убийстве", box=[140, 266, 300, 300], cx=0.5, cy=0.15, zoom_box=0.9)),
+    ("Третьего по счёту", "foto", dict(key="gandhi_01.jpg", place="похороны Ганди, солдаты и толпа", sub="1948 · magnumphotos.com", move="right", zoom=0.1, bw_=True)),
     ("Двое уже убиты", "vid", V(clip("gandhi_video", 180), 0.0, "Махатма Ганди", "убит в январе 1948 · " + WC, move="in", zoom=0.1)),
     ("и граф Бернадот", "word", dict(bg=vid("2IYG9dUCgBw85Nj8aNW1n16KMcTRo6", 104, bw=True), text="ГРАФ БЕРНАДОТ · 1948", px=120, place="Палестина, 1948", sub="News Review of 1948 · archive.org")),
-    ("Имени третьего", "vid", V(clip("63814bYesterdaysNewsreelStateOfIsraelVwr", 156), 0.0, "Иерусалим, 1948", "Yesterday's Newsreel · archive.org", move="left", zoom=0.08, bw_=True)),
+    ("Имени третьего", "doc", dict(bg=vid("63814bYesterdaysNewsreelStateOfIsraelVwr", 156, bw=True), page="echo_1950-05-12_p001.png", place="Echo der Woche, 12 мая 1950", sub="строка о третьем убийстве", box=[140, 266, 300, 300], cx=0.5, cy=0.15, zoom_box=0.9)),
+    (("after_2", 0), "foto", dict(key="ruinen_1945_06.jpg", place="Германия, 1945", sub="архивное фото", move="in", zoom=0.1, bw_=True)),
     (("okno1", 0), "okno", dict(bg=fot("ruinen_1945_02.jpg", move="in", zoom=0.08, bw=True), line="okno_01.png", source="Echo der Woche · 12 мая 1950 · с. 7",
                                 perevod="Мировая катастрофа разразится за одну ночь, когда случится третье убийство.", t_perevod=rep(3))),
     (("after_okno1", 0), "vid", V(clip("1945-03-15_Allies_Open_Final_Drive_In_Germany", 112), 0.0, "Германия, весна 1945", UN, move="right", zoom=0.08)),
@@ -40,10 +41,12 @@ SPEC = [
     ("В Италии убивают священников", "vid", V(clip("44934TheCoronationOfPopeJohnXIII", 348), 0.0, "процессия кардиналов, Рим", "1958 · archive.org", move="in", zoom=0.1)),
     ("Рушатся церкви", "foto", dict(key="koeln_dom_01.jpg", place="собор в руинах, Кёльн", sub="1945 · livejournal.com", move="up", zoom=0.12, bw_=True)),
     ("Папа бежит из Рима", "vid", V(clip("48014CastleFilmsTheStoryOfPopePiusXII", 200), 0.0, "Пий XII в толпе, Рим", "1954 · " + CAST, move="in", zoom=0.1)),
+    ("в одежде паломника", "foto", dict(key="rom_vatikan_10.jpg", place="Пий XII на седиа гестатория", sub="1950-е · sib-catholic.ru", move="in", zoom=0.12)),
     ("Горит город с высокой", "foto", dict(key="paris_03.jpg", place="Париж, ночь", sub="1940-е · ww2abc.com", move="in", zoom=0.14, cy=0.4)),
     ("Поджигают его не те", "vid", V(clip("gj_toulouse_2019", 196), 0.0, "Франция, протесты", "2019 · " + WC, move="in", zoom=0.08)),
     ("Свои", "foto", dict(key="paris_2005_03.jpg", place="пригороды Парижа", sub="ноябрь 2005 · cgtn.com", move="in", zoom=0.14)),
     ("И город сровняют", "vid", V(clip("24692nuremburg", 24), 0.0, "Нюрнберг, 1945", "archive.org", move="out", zoom=0.1, bw_=True)),
+    ("с землёй", "foto", dict(key="ruinen_1945_07.jpg", place="арка в руинах", sub="1945 · zb-media.com", move="up", zoom=0.12, bw_=True)),
     ("С востока летит самолёт", "vid", V(clip("1944-6_Battle_For_Rome", 200), 0.0, "бомбардировщик", "1944 · " + UN, move="in", zoom=0.1, bw_=True), "cut"),
     ("Бросает что-то в море", "foto", dict(key="flugzeug_1940_01.jpg", place="бомбардировщик He-111 в полёте", sub="1940-е · mk.ru", move="right", zoom=0.12, bw_=True)),
     ("Вода встаёт, как башня", "vid", V(clip("CEP00110", 24), 0.0, "столб воды, Бикини", "1946 · archive.org", move="in", zoom=0.1)),
@@ -72,7 +75,7 @@ SPEC = [
     (("title", 0), "title", dict(bg=vid("1945-04-05_Air_Army_Invades_Germany", 96, bw=True), name="ПРЕДСКАЗАНИЯ АЛОИСА ИРЛЬМАЙЕРА", sub="будущее России, Европы и человечества", px=120)),
 ]
 # именованные моменты
-MARK = {"okno1": rep(3) - 1.0, "after_okno1": rep(3) + 4.4, "pause_before_5": rep_end(4) + 0.3, "vinograd": rep_end(10) - 1.6,
+MARK = {"okno1": rep(3) - 1.0, "after_okno1": rep(3) + 4.4, "pause_before_5": cue("он видит дальше"), "vinograd": cue("виноград"), "after_2": rep_end(2) + 0.1,
         "pause_before_11": rep_end(10) + 0.4, "title": rep_end(12) + 0.3}
 SPEC = [((MARK[w[0]] if isinstance(w, tuple) and w[0] in MARK else w), k, p) + tuple(rest) for (w, k, p, *rest) in SPEC]
 Kn.HUSH = [(rep(1) - 1.0, 1.0), (rep(12) - 0.3, 0.5)]
