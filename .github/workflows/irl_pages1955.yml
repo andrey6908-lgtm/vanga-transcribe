@@ -1,0 +1,26 @@
+name: irl_pages1955
+on:
+  workflow_dispatch:
+    inputs:
+      dpi:
+        default: "200"
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: издание 1955 с archive.org
+        run: |
+          B="https://archive.org/download/AdlmaierConradDerBlickInDieZukunft2.Auflage195551Doppels.Scan"
+          curl -s "https://archive.org/metadata/AdlmaierConradDerBlickInDieZukunft2.Auflage195551Doppels.Scan/files" | python3 -c "import sys,json; fs=json.load(sys.stdin)['result']; print('\n'.join(f['name'] for f in fs if f['name'].lower().endswith('.pdf')))" > pdfs.txt; cat pdfs.txt
+          mkdir -p pdf; while read -r n; do [ -n "$n" ] && curl -fsSL --retry 3 --max-time 900 -o "pdf/adlmaier_1955.pdf" "$B/$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$n")" && break; done < pdfs.txt
+          ls -la pdf
+      - name: рендер
+        run: mkdir -p pages/adlmaier_1955 && pdftoppm -r ${{ inputs.dpi }} -png pdf/adlmaier_1955.pdf pages/adlmaier_1955/p && echo "стр.: $(ls pages/adlmaier_1955 | wc -l)" && tar cf pages_1955.tar pages
+      - name: релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload irl-src pages_1955.tar pdf/adlmaier_1955.pdf -R ${{ github.repository }} --clobber
