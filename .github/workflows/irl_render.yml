@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PROBE: ${{ inputs.probe }}
         run: |
-          cd irl && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
+          cd irl && P=$(echo ${{ inputs.piece }} | tr a-z A-Z) && mkdir -p probe
           case "$PROBE" in *,*) ARG="--frames $PROBE";; *) ARG="--step $PROBE";; esac
           python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt || python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt
           cp probe/${P}_probe.jpg IRL_${P}_probe.jpg && gh release upload irl-src IRL_${P}_probe.jpg -R ${{ github.repository }} --clobber
