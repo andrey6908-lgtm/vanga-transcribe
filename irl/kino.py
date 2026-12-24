@@ -325,7 +325,7 @@ def resolve(when):
     if isinstance(when, (int, float)): return float(when)
     if isinstance(when, tuple): return cue(when[0], after=when[1]) if len(when) > 1 else cue(when[0])
     return cue(when)
-def build(spec, first_minute=None):
+def build(spec, first_minute=None, extra=0.0):
     """раскладывает SPEC по секундам, ставит переходы и звуки склеек, проверяет гейты. Возвращает список кадров [(t0,t1,kind,params,trans,sfx)]."""
     global SHOTS
     fm = FIRST_MINUTE if first_minute is None else first_minute
@@ -336,7 +336,7 @@ def build(spec, first_minute=None):
     rows.sort(key=lambda r: r[0])
     errs = []; last_sfx = []; rng = random.Random(len(rows))
     for i, r in enumerate(rows):
-        t0 = r[0]; t1 = rows[i + 1][0] if i + 1 < len(rows) else DUR; d = t1 - t0; kind = r[1]
+        t0 = r[0]; t1 = rows[i + 1][0] if i + 1 < len(rows) else DUR + extra; d = t1 - t0; kind = r[1]
         tr = r[3] or TRANS[i % len(TRANS)]
         pool = [s for s in SFX_POOL if s not in last_sfx[-2:]]; sfx = rng.choice(pool); last_sfx.append(sfx)
         r += [t1, tr, sfx]
@@ -345,6 +345,7 @@ def build(spec, first_minute=None):
         if kind in ("credits", "cta"): pass
         elif kind in ("okno", "doc", "map"):
             if d > 5.6: errs.append("%6.2f %-7s вставка дольше 5 с (%.2f)" % (t0, kind, d))
+        elif kind == "title" and d > 2.6: errs.append("%6.2f титр дольше 2 с (%.2f)" % (t0, d))
         elif fm and t0 < 60 and d > lim_first: errs.append("%6.2f %-7s первая минута: кадр дольше 2 с (%.2f)" % (t0, kind, d))
         elif d > lim: errs.append("%6.2f %-7s кадр дольше 4 с (%.2f)" % (t0, kind, d))
         if i >= 2 and all(rows[j][1] in INSERT for j in (i - 2, i - 1, i)): errs.append("%6.2f три вставки подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))
@@ -408,7 +409,7 @@ def run(spec, name, music=None, extra=0.0):
     ap = argparse.ArgumentParser(); ap.add_argument("--frames", default=""); ap.add_argument("--step", type=float, default=0.0); ap.add_argument("--out", default="out"); ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     import zvuk_gen; zvuk_gen.ensure()
-    build(spec)
+    build(spec, extra=extra)
     if a.frames or a.step:
         ts = [float(x) for x in a.frames.split(",") if x] if a.frames else list(np.arange(0.5, DUR + extra, a.step))
         for t in ts: frame(t).save(os.path.join(a.out, "%s_%07.2f.png" % (name, t)))
