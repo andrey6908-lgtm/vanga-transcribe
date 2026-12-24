@@ -1,0 +1,30 @@
+name: f010_voice
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - name: дорожка голоса
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f010 && mkdir -p voice/src archiv
+          gh release download f010-src -R ${{ github.repository }} -p f010_voice_src.tar -p f010_material.tar --clobber
+          tar xf f010_voice_src.tar -C voice/src && tar xf f010_material.tar -C archiv
+          for t in $(gh release view f010-clips -R ${{ github.repository }} --json assets --jq '.assets[].name' | grep '^f010_clips_'); do gh release download f010-clips -R ${{ github.repository }} -p "$t" --clobber; done
+          mkdir -p archiv/clips && for t in f010_clips_*.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/clips; done; ls archiv/clips | head -40
+          cp words/planeta.json voice/src/planeta_words.json
+          python3 make_segments.py && python3 voice_build.py voice
+          rm -f voice/src/planeta.mp3.bak; ls -la voice | head -40
+      - name: коммит voice/
+        run: |
+          git config user.name "f010-voice" && git config user.email "f010@users.noreply.github.com"
+          git add f010/voice && git commit -m "F010: дорожка голоса собрана (реплики по словам, врезки, паузы)" || echo "без изменений"
+          git pull --rebase -q origin master || true
+          git push origin HEAD:master

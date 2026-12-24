@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1920, 1080
-FPS = 30
+FPS = 25
 SS = 2                                   # суперсэмплинг текстовых слоёв
 
 # ── палитра
@@ -406,7 +406,7 @@ def placeholder(label, size=(W, H)):
 
 def apath(name):
     """файл архива: в корне папки архива или в подпапках foto/video/dokumenty"""
-    for sub in ("", "foto", "foto_sbor", "video", "dokumenty"):
+    for sub in ("", "foto", "foto_sbor", "video", "dokumenty", "photo", "scans", "audio", "clips"):
         p = os.path.join(ARCHIV, sub, name)
         if os.path.exists(p):
             return p

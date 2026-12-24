@@ -1,0 +1,79 @@
+name: render_f010
+on:
+  workflow_dispatch:
+    inputs:
+      piece:
+        description: "кусок (k1 … k7)"
+        required: true
+        default: "k1"
+      probe:
+        description: "пробные кадры: секунды через запятую (пусто = полный рендер)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материал (фото, сканы, звук) и клипы хроники из релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f010 && mkdir -p archiv/clips
+          for i in 1 2 3; do gh release download f010-src -R ${{ github.repository }} -p f010_material.tar --clobber && tar tf f010_material.tar >/dev/null 2>&1 && break; echo "повтор $i"; sleep 20; done
+          tar xf f010_material.tar -C archiv && echo "фото: $(ls archiv/photo | wc -l), сканы: $(ls archiv/scans | wc -l)"
+          for t in $(gh release view f010-clips -R ${{ github.repository }} --json assets --jq '.assets[].name' | grep '^f010_clips_'); do gh release download f010-clips -R ${{ github.repository }} -p "$t" --clobber; done
+          for t in f010_clips_*.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/clips; done; echo "клипов: $(ls archiv/clips | wc -l)"
+      - name: probe
+        if: ${{ inputs.probe != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECE: ${{ inputs.piece }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          cd f010 && mkdir -p probe
+          P=$(echo $PIECE | tr a-z A-Z)
+          python3 gate_foto.py   # его слово 23.12: один снимок не больше двух раз на фильм — иначе рендер не стартует
+          python3 render_${PIECE}.py --frames "$PROBE" --out probe
+          python3 - "$P" <<'PY'
+          import sys, glob, math
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob("probe/*.png")); n = len(fs); cols = 3; rows = math.ceil(n / cols)
+          W, H = 640, 360
+          sheet = Image.new("RGB", (cols * W, rows * H), (0, 0, 0))
+          for i, f in enumerate(fs):
+              im = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS)
+              ImageDraw.Draw(im).text((8, 6), f.split("_", 1)[1][:-4] + " s", fill=(255, 255, 0))
+              sheet.paste(im, ((i % cols) * W, (i // cols) * H))
+          sheet.save("probe/F010_%s_probe.jpg" % sys.argv[1], quality=88)
+          PY
+          gh release view f010-clips -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f010-clips -R ${{ github.repository }} -t "F010 clips" -n "куски F010 «Сталин», собранные в облаке"
+          gh release upload f010-clips "probe/F010_${P}_probe.jpg" -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f010 && install -m 644 "probe/F010_${P}_probe.jpg" ../results/f010/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f010 && git commit -m "F010 ${P}: пробные кадры" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
+      - name: render
+        if: ${{ inputs.probe == '' }}
+        run: |
+          cd f010 && python3 render_${{ inputs.piece }}.py --workers 4 --out out && ls -la out
+      - name: publish
+        if: ${{ inputs.probe == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECE: ${{ inputs.piece }}
+        run: |
+          P=$(echo $PIECE | tr a-z A-Z)
+          MP4=f010/out/F010_${P}.mp4; SHEET=f010/out/F010_${P}_sheet.jpg
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$MP4"
+          gh release view f010-clips -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f010-clips -R ${{ github.repository }} -t "F010 clips" -n "куски F010 «Сталин», собранные в облаке"
+          gh release upload f010-clips "$MP4" "$SHEET" -R ${{ github.repository }} --clobber
+          mkdir -p results/f010 && install -m 644 "$SHEET" results/f010/
+          git config user.email "actions@users.noreply.github.com"; git config user.name "github-actions"
+          git add results/f010 && git commit -m "F010 ${P}: контактный лист" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done

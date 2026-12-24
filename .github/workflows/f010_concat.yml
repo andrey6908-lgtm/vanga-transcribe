@@ -1,0 +1,28 @@
+name: f010_concat
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку"
+        default: "K1,K2,K3,K4,K5,K6,K7"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: concat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          mkdir -p w && cd w
+          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download f010-clips -R ${{ github.repository }} -p "F010_${p}.mp4" --clobber; echo "file 'F010_${p}.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy F010_FULL.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 F010_FULL.mp4
+          ffmpeg -y -loglevel error -i F010_FULL.mp4 -vf "fps=1/10,scale=320:-1,tile=10x13" -frames:v 1 -update 1 F010_FULL_sheet.jpg
+          split -b 1900M -d F010_FULL.mp4 F010_FULL.part
+          ls -la
+          gh release upload f010-clips F010_FULL_sheet.jpg F010_FULL.part* -R ${{ github.repository }} --clobber

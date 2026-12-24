@@ -1,0 +1,53 @@
+name: f010_clips
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "id источников через запятую (пусто = все из clips_plan.json)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.p.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          ids = [s["id"] for s in json.load(open("f010/clips_plan.json", encoding="utf-8"))]
+          only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
+          if only: ids = [i for i in ids if i in only]
+          print("ids=" + json.dumps(ids))
+          PY
+  cut:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f010
+          SAFE=$(echo '${{ matrix.id }}' | tr -c 'A-Za-z0-9_-' '-' | sed 's/-*$//')
+          if grep -q '"tar": "f010_flag.tar"' clips_plan.json && [ "${{ matrix.id }}" = "flag" ]; then gh release download f010-src -R ${{ github.repository }} -p f010_flag.tar --clobber; fi
+          python3 clips_cut.py '${{ matrix.id }}'
+          cd cut_out && tar -cf ../f010_clips_${SAFE}.tar *.mp4 && cd ..
+          mkdir -p ../results/f010/clip_sheets && cp cut_out/*_sheet.jpg ../results/f010/clip_sheets/ 2>/dev/null || true
+          gh release view f010-clips -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f010-clips -R ${{ github.repository }} -t "F010 clips" -n "клипы хроники и куски фильма «Сталин», собранные в облаке"
+          for i in 1 2 3; do gh release upload f010-clips f010_clips_${SAFE}.tar -R ${{ github.repository }} --clobber && break; sleep 15; done
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f010 && git commit -m "F010: листы клипов ${{ matrix.id }}" || echo nothing
+          for i in 1 2 3 4 5 6; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*7)); done
