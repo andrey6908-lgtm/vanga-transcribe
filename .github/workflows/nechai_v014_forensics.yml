@@ -41,39 +41,34 @@ jobs:
               for seg in r["segments"]:
                   report.append(f"[{seg['start']:.3f} - {seg['end']:.3f}] {seg['text'].strip()}")
 
-          # forced decoding probes
+          # forced decoding probes (encoder run ONCE per clip, single decoder
+          # forward per candidate — no per-token re-encode, much faster on CPU)
+          import subprocess
           tok = get_tokenizer(multilingual=True, language="uk", task="transcribe")
 
-          def logprob_of(audio_path, ss, to, text):
-              import subprocess
+          def encode_clip(audio_path, ss, to):
               clip = "out/_probe_clip.wav"
               subprocess.run(["ffmpeg","-y","-ss",str(ss),"-to",str(to),"-i",audio_path,"-ar","16000","-ac","1",clip], check=True, capture_output=True)
               audio = whisper.load_audio(clip)
               audio = whisper.pad_or_trim(audio)
               mel = whisper.log_mel_spectrogram(audio, n_mels=model.dims.n_mels).to(model.device)
-              tokens = list(tok.sot_sequence) + tok.encode(text)
-              tokens_t = torch.tensor([tokens])
               with torch.no_grad():
-                  logits = model(mel.unsqueeze(0), tokens_t)
-              logprobs = torch.log_softmax(logits.float(), dim=-1)
+                  audio_features = model.encoder(mel.unsqueeze(0))
+              return audio_features
+
+          def logprob_of(audio_features, text):
+              prefix = list(tok.sot_sequence)
+              target_tokens = tok.encode(text)
+              full = prefix + target_tokens
+              input_tokens = torch.tensor([full[:-1]])
+              with torch.no_grad():
+                  logits = model.decoder(input_tokens, audio_features)
+              logprobs = torch.log_softmax(logits[0].float(), dim=-1)
+              start = len(prefix) - 1
               total = 0.0
-              n = 0
-              start = len(tok.sot_sequence)
-              for i in range(start, len(tokens)-0):
-                  if i+1 >= tokens_t.shape[1]:
-                      break
-              # simpler: score next-token prediction for each target token after context
-              total = 0.0
-              n = 0
-              ctx = list(tok.sot_sequence)
-              for target in tok.encode(text):
-                  ctx_t = torch.tensor([ctx])
-                  with torch.no_grad():
-                      lg = model(mel.unsqueeze(0), ctx_t)
-                  lp = torch.log_softmax(lg[0, -1].float(), dim=-1)
-                  total += lp[target].item()
-                  n += 1
-                  ctx.append(target)
+              for i, tgt in enumerate(target_tokens):
+                  total += logprobs[start + i, tgt].item()
+              n = len(target_tokens)
               return total, total/max(n,1), n
 
           probes = [
@@ -105,9 +100,10 @@ jobs:
           for name, ss, to, cands in probes:
               report.append(f"\nПроба «{name}» [{ss}-{to}s]:")
               scored = []
+              audio_features = encode_clip("out/seg_enh.wav", ss, to)
               for c in cands:
                   try:
-                      total, avg, n = logprob_of("out/seg_enh.wav", ss, to, c)
+                      total, avg, n = logprob_of(audio_features, c)
                       scored.append((avg, total, n, c))
                   except Exception as e:
                       report.append(f"  ОШИБКА на варианте «{c}»: {e}")
