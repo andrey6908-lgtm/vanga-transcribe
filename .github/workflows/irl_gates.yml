@@ -1,0 +1,22 @@
+name: irl_gates
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски через пробел"
+        default: "k2 k3 k4 k5 k6 k7 k8"
+permissions:
+  contents: read
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          KINO_VERBOSE: "1"
+        run: |
+          cd irl && mkdir -p voice && gh release download irl-src -R ${{ github.repository }} -p timeline.json -p words.json -D voice --clobber
+          for p in ${{ inputs.pieces }}; do echo "=== $p"; python3 render_$p.py --gates 2>&1 | grep -v Warning; done

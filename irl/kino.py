@@ -358,6 +358,8 @@ def build(spec, first_minute=None, extra=0.0):
         if i >= 1 and rows[i - 1][1] in TEXTY and kind in TEXTY: errs.append("%6.2f текст на тексте (%s → %s)" % (t0, rows[i - 1][1], kind))
         if i >= 1 and kind == "vid" and rows[i - 1][1] == "vid" and r[2].get("frame") and rows[i - 1][2].get("frame"): errs.append("%6.2f чужое видео подряд" % t0)
     SHOTS = rows
+    if os.environ.get("KINO_VERBOSE"):
+        for r in rows: print("  %7.2f %-8s %5.2f  %s" % (r[0], r[1], r[4] - r[0], str(r[2].get("key") or r[2].get("text") or r[2].get("page") or r[2].get("name") or r[2].get("line") or r[2].get("value") or r[2].get("date") or "")[:48]))
     live_s = sum(r[4] - r[0] for r in rows if r[1] in LIVE); ins_s = sum(r[4] - r[0] for r in rows if r[1] in INSERT); longest = max(rows, key=lambda r: r[4] - r[0])
     print("КУСОК %s: %.1f с, кадров %d · живая картинка %.1f с (%.0f%%) · вставки %.1f с (%.0f%%) · самый долгий кадр %.2f с (%s @%.1f)" % (
         PIECE, DUR, len(rows), live_s, 100 * live_s / max(DUR, 1), ins_s, 100 * ins_s / max(DUR, 1), longest[4] - longest[0], longest[1], longest[0]))
@@ -411,8 +413,10 @@ def sheet(frames_dir, out_path, cols=4, w=480):
         d.text((x + 6, y + h + 4), os.path.basename(f)[:-4], fill=(255, 220, 0))
     sh.save(out_path, quality=86)
 def run(spec, name, music=None, extra=0.0):
-    ap = argparse.ArgumentParser(); ap.add_argument("--frames", default=""); ap.add_argument("--step", type=float, default=0.0); ap.add_argument("--out", default="out"); ap.add_argument("--workers", type=int, default=4)
+    ap = argparse.ArgumentParser(); ap.add_argument("--frames", default=""); ap.add_argument("--step", type=float, default=0.0); ap.add_argument("--out", default="out"); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--gates", action="store_true")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    if a.gates:
+        os.environ["KINO_GATES"] = "0"; build(spec, extra=extra); return
     import zvuk_gen; zvuk_gen.ensure()
     build(spec, extra=extra)
     if a.frames or a.step:
