@@ -133,7 +133,7 @@ def align(segs, cues, audio, tag):
 GAIN = {}
 def mean_db(path, ss=0.0, t=None):
     cmd = ["ffmpeg","-v","info"] + (["-ss",str(ss)] if ss else []) + (["-t",str(t)] if t else []) + ["-i",path,"-af","volumedetect","-f","null","-"]
-    err = subprocess.run(cmd, capture_output=True, text=True).stderr; m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", err)
+    err = subprocess.run(cmd, capture_output=True).stderr.decode("utf-8", "replace"); m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", err)
     return float(m.group(1)) if m else -99.0
 def assemble(segs, audio, cues, bounds, tag, lead=0.0):
     out = []; timing = []; t = lead
