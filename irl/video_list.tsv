@@ -1,25 +1,62 @@
-# id	url	источник	что в ролике, год	темы (T1,T3…)
-# T1 - Германия и Бавария 1945-1950
-postwar_germany_28m	https://archive.org/details/PostwarG	archive.org	Postwar Germany: 28 Months After V-E Day	T1
-wac_dress_parade_london	https://archive.org/details/111-ADC-4363	archive.org	WAC Dress Parade London, England 1945	T1
-# T3 - Советские войска и техника
-ussr_navy_day_1950	https://archive.org/details/cia-readingroom-document-cia-rdp80-00809a000600350203-7	archive.org	USSR Celebrates Navy Day 1950	T3
-navy_icebreaker_1950s	https://archive.org/details/76934IceBreaker	archive.org	1950s U.S. Navy Icebreaker Documentary	T3
-# T4 - Рим, папа
-pope_vatican_rome_1944	https://archive.org/details/NPC-4280	archive.org	Pope Speaks To People In Public Square Rome Vatican 1944	T4
-june_1944_newsreel_rome	https://archive.org/details/ARC-39015	archive.org	June 1944 Newsreel: 20th Air Force Attack Japan Rome Liberated	T4
-giornale_luce_1943	https://archive.org/details/NPC-10437	archive.org	Giornale Luce #4 1943	T4
-# T8 - Гроза, ночь
-black_market_1940	https://archive.org/details/BlackMarketi	archive.org	Black Marketing 1940	T8,T2
-german_trial_1945	https://archive.org/details/youtube-NkQzZgdADh4	archive.org	A German Is Tried for Murder 1945	T11
-# YouTube - добором (требуют yt-dlp)
-british_pathe_youtube	https://www.youtube.com/@BritishPathé/videos	youtube	British Pathé - newsreels 1940s-50s	T1,T3,T4
-ap_archive_youtube	https://www.youtube.com/@aparchives/videos	youtube	AP Archive - documentaries 1940s-50s	T1,T3,T4,T5
-# Archive collections (generic searches - workflow will find items)
-universal_newsreel_coll	https://archive.org/details/universal_newsreel	archive.org	Universal Newsreel collection	T1,T3,T4,T5
-british_pathe_coll	https://archive.org/details/britishpathe	archive.org	British Pathé collection	T1,T3,T5,T6
-movietone_1945	https://archive.org/details/movietone_news	archive.org	Movietone News 1945-1950	T1,T3,T4,T5,T6
-prelinger_postwar	https://archive.org/details/prelinger_archive	archive.org	Prelinger Archives postwar	T1,T2
-nara_collection	https://archive.org/details/nara	archive.org	NARA World War II and postwar	T1,T3,T6
-# T12 - Vogt/Berndt film (проверим реальные ссылки позже)
-vogt_berndt_archive	https://archive.org/search.php?query=Vogt+Berndt+Irmaier	archive.org	Vogt/Berndt film about Irmaier	T12
+55354WingsToGermany	https://archive.org/download/55354WingsToGermany/55354%20Wings%20To%20Germany.mov	archive.org/55354WingsToGermany	PAN AM AIRLINES WINGS TO GERMANY 1950s TRAVELOGUE MOVIE 55354, ?	T10_alps_vineyards
+88364-epic-of-flight	https://archive.org/download/88364-epic-of-flight/88364%20Epic%20Of%20Flight.mov	archive.org/88364-epic-of-flight	“ S.A.S. AIRLINES / WEST GERMANY, RHINELAND ” 1950s TRAVELOGUE HAMBURG, WEST BERLIN, KOBLE, ?	T10_alps_vineyards
+26854-us-army-quartermaster-in-europe-vwr	https://archive.org/download/26854-us-army-quartermaster-in-europe-vwr/26854%20US%20Army%20Quartermaster%20In%20Europe_vwr.mov	archive.org/26854-us-army-quartermaster-in-europe-vwr	1950s U.S. ARMY FILM " QUARTERMASTER CORPS IN EUROPE " SUPPLY CHAIN & LOGISTICS MANAGEMENT, ?	T10_alps_vineyards
+1945-06-04_Allies_Sieze_German_Loot_and_Criminals	https://archive.org/download/1945-06-04_Allies_Sieze_German_Loot_and_Criminals/1945-06-04_Allies_Sieze_German_Loot_and_Criminals.mpeg	archive.org/1945-06-04_Allies_Sieze_German_Loot_and_Criminals	Allies Seize German Loot and Criminals,1945/06/04, 1945	T10_alps_vineyards
+mariaOrsicByDarrylMonroe	https://archive.org/download/mariaOrsicByDarrylMonroe/DarrylMonroemariaOrsicTake3.ogv	archive.org/mariaOrsicByDarrylMonroe	"Maria Orsic" by Darryl Monroe, ?	T10_alps_vineyards
+2IYG9dUCgBw85Nj8aNW1n16KMcTRo6	https://archive.org/download/2IYG9dUCgBw85Nj8aNW1n16KMcTRo6/tmpxfxlf12i.mov	archive.org/2IYG9dUCgBw85Nj8aNW1n16KMcTRo6	NEWS REVIEW OF 1948 GANDHI ASSASSINATED RED SCARE PALESTINE CONFLICT FREEDOM TRAIN XD6037, ?	T11_gandhi_bernadotte
+63814bYesterdaysNewsreelStateOfIsraelVwr	https://archive.org/download/63814bYesterdaysNewsreelStateOfIsraelVwr/63814b%2BYesterdays%2BNewsreel%2BState%2BOf%2BIsrael_vwr.mov	archive.org/63814bYesterdaysNewsreelStateOfIsraelVwr	YESTERDAY'S NEWSREEL 1948 FOUNDING OF MODERN ISRAEL JOSEPHUS DANIELS BLACK CAT STUNTMEN 63, ?	T11_gandhi_bernadotte
+unfaktheworld-6a900b1a-mataram-o-mediador	https://archive.org/download/unfaktheworld-6a900b1a-mataram-o-mediador/6a900b1a-f7e8-48b0-b19a-ff916127e731.mp4	archive.org/unfaktheworld-6a900b1a-mataram-o-mediador	MATARAM O MEDIADOR, ?	T11_gandhi_bernadotte
+unfaktheworld-6ad62177-comecou-em-7-de-outubro	https://archive.org/download/unfaktheworld-6ad62177-comecou-em-7-de-outubro/6ad62177-378b-454f-8400-0dc465aa5cb3.mp4	archive.org/unfaktheworld-6ad62177-comecou-em-7-de-outubro	COMECOU EM 7 DE OUTUBRO, ?	T11_gandhi_bernadotte
+ADC-9927	https://archive.org/download/ADC-9927/ADC-9927.mov	archive.org/ADC-9927	Nuremberg Trials, 11/21/1945, 1945	T11_gandhi_bernadotte
+24692nuremburg	https://archive.org/download/24692nuremburg/24692%20Nuremburg.mov	archive.org/24692nuremburg	"NUREMBERG: IT'S LESSON FOR TODAY" WWII NUREMBERG WAR CRIME TRIALS DOCUMENTARY FILM Short , ?	T11_gandhi_bernadotte
+1945-04-05_Air_Army_Invades_Germany	https://archive.org/download/1945-04-05_Air_Army_Invades_Germany/1945-04-05_Air_Army_Invades_Germany.mpeg	archive.org/1945-04-05_Air_Army_Invades_Germany	Air Army Invades Germany, 1945/04/05, 1945	T1_germany_1945
+1945-03-12_Air_Smashes_Devastate_Germany	https://archive.org/download/1945-03-12_Air_Smashes_Devastate_Germany/1945-03-12_Air_Smashes_Devastate_Germany.mpeg	archive.org/1945-03-12_Air_Smashes_Devastate_Germany	Air Smashes Devastate Germany, 1945/03/12, 1945	T1_germany_1945
+1945-05-10_Funeral_Pyres_of_Nazidom	https://archive.org/download/1945-05-10_Funeral_Pyres_of_Nazidom/1945-05-10_Funeral_Pyres_of_Nazidom.mpeg	archive.org/1945-05-10_Funeral_Pyres_of_Nazidom	Funeral Pyres of Nazidom, 1945/05/10, 1945	T1_germany_1945
+1945-03-15_Allies_Open_Final_Drive_In_Germany	https://archive.org/download/1945-03-15_Allies_Open_Final_Drive_In_Germany/1945-03-15_Allies_Open_Final_Drive_In_Germany.mpeg	archive.org/1945-03-15_Allies_Open_Final_Drive_In_Germany	Allies Open Final Drive In Germany, 1945/03/15, 1945	T1_germany_1945
+1945-05-17_U-Boat_Menace_Ended	https://archive.org/download/1945-05-17_U-Boat_Menace_Ended/1945-05-17_U-Boat_Menace_Ended.mpeg	archive.org/1945-05-17_U-Boat_Menace_Ended	U-Boat Menace Ended, 1945/05/17, 1945	T1_germany_1945
+1941-12-24-Die-Deutsche-Wochenschau-590	https://archive.org/download/1941-12-24-Die-Deutsche-Wochenschau-590/1941-12-24-DieDeutscheWochenschauNr.59026m22s720x544.ogv	archive.org/1941-12-24-Die-Deutsche-Wochenschau-590	1941-12-24 - Die Deutsche Wochenschau Nr. 590, ?	T1_germany_1945
+Europeanposte-DuSiehstVonHeinzDuthel267	https://archive.org/download/Europeanposte-DuSiehstVonHeinzDuthel267/Europeanposte-DuSiehstVonHeinzDuthel267.mp4	archive.org/Europeanposte-DuSiehstVonHeinzDuthel267	'Du siehst'.. von Heinz Duthel, ?	T2_markets_money
+Europeanposte-HeinzDuthelFewBooksFromLulucom528	https://archive.org/download/Europeanposte-HeinzDuthelFewBooksFromLulucom528/Europeanposte-HeinzDuthelFewBooksFromLulucom528.mpg	archive.org/Europeanposte-HeinzDuthelFewBooksFromLulucom528	Heinz Duthel few books from Lulu.com, ?	T2_markets_money
+WorldInFilmI161	https://archive.org/download/WorldInFilmI161/World%20In%20Film%20Issue%20161%201948.mp4	archive.org/WorldInFilmI161	Welt Im Film / World In Film #161, 1948	T2_markets_money
+e-07-meaner-than-a-junkyard-cat	https://archive.org/download/e-07-meaner-than-a-junkyard-cat/E07%20-%20Meaner%20Than%20A%20Junkyard%20Cat.mp4	archive.org/e-07-meaner-than-a-junkyard-cat	Fraidy Cat, 1975	T2_markets_money
+GermanyHandleWithCare	https://archive.org/download/GermanyHandleWithCare/Germany%20Handle%20With%20Care%201948.mp4	archive.org/GermanyHandleWithCare	The March of Time: Germany, "Handle With Care", 1948	T2_markets_money
+DuckandC1951	https://archive.org/download/DuckandC1951/DuckandC1951.mpeg	archive.org/DuckandC1951	Duck and Cover, 1951	T3_soviet_army
+TheFuhrerGivesTheJewsACity-LifeInTheresienstadtCamp	https://archive.org/download/TheFuhrerGivesTheJewsACity-LifeInTheresienstadtCamp/TheFuhrerGivesTheJewsACityPart2.mp4	archive.org/TheFuhrerGivesTheJewsACity-LifeInTheresienstadtCamp	THE FUHRER GIVES THE JEWS A CITY - Life in Theresienstadt Camp, ?	T3_soviet_army
+DontBeaS1947	https://archive.org/download/DontBeaS1947/DontBeaS1947.mpeg	archive.org/DontBeaS1947	Don't Be a Sucker, 1947	T3_soviet_army
+redstone_years	https://archive.org/download/redstone_years/redstone_years_512kb.mp4	archive.org/redstone_years	Redstone Arsenal Through The Years, 2003	T3_soviet_army
+Challeng1961	https://archive.org/download/Challeng1961/Challeng1961.mpeg	archive.org/Challeng1961	Challenge of Ideas, The (Part I), 1961	T3_soviet_army
+36j1ZD97FAwVmYUpYVN3dWaWTBccdN	https://archive.org/download/36j1ZD97FAwVmYUpYVN3dWaWTBccdN/tmpacoe1sg8.mov	archive.org/36j1ZD97FAwVmYUpYVN3dWaWTBccdN	SINO-SOVIET RELATIONS FOOTAGE CHAIRMAN MAO, NIKITA KHRUSHCHEV, STALIN USSR / CHINA XD8656, ?	T3_soviet_army
+NewsMaga00_7	https://archive.org/download/NewsMaga00_7/NewsMaga00_7.mpeg	archive.org/NewsMaga00_7	News Magazine of the Screen, The (Vol. 7, Issue 3), 1956	T4_rome_pope
+NewsMaga1957	https://archive.org/download/NewsMaga1957/NewsMaga1957.mpeg	archive.org/NewsMaga1957	News Magazine of the Screen, The (1957), 1957	T4_rome_pope
+77294TheCoronationOfPopePuisXII	https://archive.org/download/77294TheCoronationOfPopePuisXII/77294%20The%20Coronation%20Of%20Pope%20Puis%20XII.mov	archive.org/77294TheCoronationOfPopePuisXII	1939 CORONATION OF POPE PIUS XII VATICAN CITY CATHOLIC CHURCH 77294, ?	T4_rome_pope
+ARC-39131	https://archive.org/download/ARC-39131/ARC-39131.mov	archive.org/ARC-39131	July 1944 Newsreel: Turkey, DeGaulle, Normandy Campaign, 1944	T4_rome_pope
+ARC-39067	https://archive.org/download/ARC-39067/ARC-39067.mov	archive.org/ARC-39067	May/June 1945 Newseel: Norway Liberated; Berlin Declaration; Britain Takes Rangoon; UNRAA;, 1945	T5_paris
+1945-02-21_FDR_confers_with_Middle_East_Chiefs	https://archive.org/download/1945-02-21_FDR_confers_with_Middle_East_Chiefs/1945-02-21_FDR_confers_with_Middle_East_Chiefs.mpeg	archive.org/1945-02-21_FDR_confers_with_Middle_East_Chiefs	FDR confers with Middle East Chiefs, 1945/02/21, 1945	T5_paris
+1945-06-18_Gen_Ike_Man_of_the_Hour	https://archive.org/download/1945-06-18_Gen_Ike_Man_of_the_Hour/1945-06-18_Gen_Ike_Man_of_the_Hour.mpeg	archive.org/1945-06-18_Gen_Ike_Man_of_the_Hour	Gen. "Ike" Man of the Hour, 1945/06/18, 1945	T5_paris
+77214-flying-bomb-sites	https://archive.org/download/77214-flying-bomb-sites/77214%20Flying%20Bomb%20Sites.mov	archive.org/77214-flying-bomb-sites	WWII NEWSREEL 1945 FLYING BOMB LAUNCH SITES, ROCKET BOMBS 77214, ?	T5_paris
+23084TheNavalWorkersDigestAttackCounterAttackVwr	https://archive.org/download/23084TheNavalWorkersDigestAttackCounterAttackVwr/23084%20The%20Naval%20Workers%20Digest%20Attack%20Counter%20Attack_vwr.mov	archive.org/23084TheNavalWorkersDigestAttackCounterAttackVwr	U.S. NAVAL WORKERS DIGEST 1945 WWII NEWSREEL AIRCRAFT DEVELOPMENT 23084, ?	T5_paris
+youtube-Zu5Fec_Xa7k	https://archive.org/download/youtube-Zu5Fec_Xa7k/Zu5Fec_Xa7k.mp4	archive.org/youtube-Zu5Fec_Xa7k	The Year 1944 - United News Newsreel Review, 1945	T5_paris
+oi28801	https://archive.org/download/oi28801/28800.WEEKNUMMER541-HRE0001DB31.mpg	archive.org/oi28801	Boeren uit het rampgebied vinden nieuwe toekomst in Noordoostpolder, 1954	T6_north_sea
+Antonwithagen-DutchKatrina349	https://archive.org/download/Antonwithagen-DutchKatrina349/Antonwithagen-DutchKatrina349.mov	archive.org/Antonwithagen-DutchKatrina349	Dutch Katrina, ?	T6_north_sea
+oi26368	https://archive.org/download/oi26368/26367.WEEKNUMMER590-HRE0001DB8B.mpg	archive.org/oi26368	Zes jaar na de stormvloed, ?	T6_north_sea
+xd-10254-castle-film-news-parade-of-1953-vwr	https://archive.org/download/xd-10254-castle-film-news-parade-of-1953-vwr/XD10254%2BCastle%2BFilm%2BNews%2BParade%2BOf%2B1953_vwr.mov	archive.org/xd-10254-castle-film-news-parade-of-1953-vwr	CASTLE FILMS NEWS PARADE OF 1953 PRESIDENT EISENHOWER NORTH SEA FLOOD ATOMIC BOMB XD10254, ?	T6_north_sea
+oi28784	https://archive.org/download/oi28784/28783.WEEKNUMMER531-HRE0000D50F.mpg	archive.org/oi28784	Herstel van in het rampgebied verdronken archieven, 1953	T6_north_sea
+Birthoft1945	https://archive.org/download/Birthoft1945/Birthoft1945.mpeg	archive.org/Birthoft1945	Birth of the B-29, 1945	T7_planes_drones
+SpecialD1946	https://archive.org/download/SpecialD1946/SpecialD1946.mpeg	archive.org/SpecialD1946	Special Delivery, 1946	T7_planes_drones
+NewsOfTheDay1943	https://archive.org/download/NewsOfTheDay1943/NewsOfTheDay1943.mov	archive.org/NewsOfTheDay1943	Newsreels: News Of The Day 1943, 1943	T7_planes_drones
+0184_Special_Delivery_03_00_45_00	https://archive.org/download/0184_Special_Delivery_03_00_45_00/0184_Special_Delivery_03_00_45_00.m4v	archive.org/0184_Special_Delivery_03_00_45_00	Special Delivery, 1946	T7_planes_drones
+gov_archives_arc_65422_b	https://archive.org/download/gov.archives.arc.65422.b/gov.archives.arc.65422.b.mkv	archive.org/gov.archives.arc.65422.b	Battle of Midway, 1942	T7_planes_drones
+42504-the-sky-is-your-target-vwr	https://archive.org/download/42504-the-sky-is-your-target-vwr/42504%2BThe%2BSky%2BIs%2BYour%2BTarget_vwr.mov	archive.org/42504-the-sky-is-your-target-vwr	“ THE SKY IS YOUR TARGET ” 1955 GROUND OBSERVER CORPS USAF CIVIL DEFENSE PROGRAM FILM 4250, ?	T7_planes_drones
+astronomy-for-you	https://archive.org/download/astronomy-for-you/Astronomy%20For%20You%2003%20The%20Earth%20In%20Space.mp4	archive.org/astronomy-for-you	Astronomy For You ★🥅 Educational Films from the 1950's, 1959	T8_darkness
+csmha_000306	https://archive.org/download/csmha_000306/csmha_000306_r03_access.HD.mp4	archive.org/csmha_000306	Mount Wilson Observatory Film Footage, 1930	T8_darkness
+trans-1-9-2010-ramdan-sahab	https://archive.org/download/trans-1-9-2010-ramdan-sahab/ramadan_day21.ogv	archive.org/trans-1-9-2010-ramdan-sahab	مواعظ رمضانية - 12- 21, ?	T8_darkness
+NASA_Launchpad_Eclipse_HD	https://archive.org/download/NASA_Launchpad_Eclipse_HD/NASA_Launchpad_Eclipse_HD.mov	archive.org/NASA_Launchpad_Eclipse_HD	Launchpad: Solar Eclipses, ?	T8_darkness
+LaunchpadSolarEclipses	https://archive.org/download/LaunchpadSolarEclipses/NASA_Launchpad_Eclipse_HD.mov	archive.org/LaunchpadSolarEclipses	Launchpad: Solar Eclipses, 2010	T8_darkness
+00001_201708	https://archive.org/download/00001_201708/00001.m4v	archive.org/00001_201708	Total Solar Eclipse, Willow Creek, Oregon, August 21, 2017, 2017	T8_darkness
+a-queen-is-crowned-1953	https://archive.org/download/a-queen-is-crowned-1953/A%20Queen%20is%20Crowned%201953.ia.mp4	archive.org/a-queen-is-crowned-1953	A Queen Is Crowned 1953 D.D.Teoli Jr. A.C., ?	T9_crowns
+queen-elizabeth-ii-visits-panama-canal-1953	https://archive.org/download/queen-elizabeth-ii-visits-panama-canal-1953/Queen%20Elizabeth%20II%20visits%20Panama%20Canal%201953.ia.mp4	archive.org/queen-elizabeth-ii-visits-panama-canal-1953	Queen Elizabeth II Visits Panama Canal 1953 D.D.Teoli Jr. A.C., ?	T9_crowns
+aGLppyKl9VevjQx8ipBSQEVUIzNC4c	https://archive.org/download/aGLppyKl9VevjQx8ipBSQEVUIzNC4c/tmpkdfxs8yc.mov	archive.org/aGLppyKl9VevjQx8ipBSQEVUIzNC4c	"AROUND THE WORLD" 1953 ARABIC LANGUAGE NEWSREEL QUEEN ELIZABETH VISITS ST. PAUL' XD3158, ?	T9_crowns
+NPC-10588	https://archive.org/download/NPC-10588/428-npc-10588_Giornale_Luce_No_366_1943_has_sound.mp4	archive.org/NPC-10588	Giornale Luce #366, 1943, 1943	T9_crowns
+34024-us-navy-china-sea-action	https://archive.org/download/34024-us-navy-china-sea-action/34024%20Us%20Navy%20China%20Sea%20Action.mov	archive.org/34024-us-navy-china-sea-action	U.S. NAVY RESTRICTED COMBAT BULLETIN # 3 1945 IWO JIMA CAMPAIGN BOMBING OF DRESDEN & TOKYO, ?	T9_crowns
+vogt_berndt_teil1	https://archive.org/download/alois-irlmaier-ich-sehs-ganz-deutlich-teil-1/Alois%20Irlmaier%20-%20Ich%20seh%27s%20ganz%20deutlich%20%28Teil%201%29.mp4	archive.org/alois-irlmaier-ich-sehs-ganz-deutlich-teil-1	Alois Irlmaier - Ich seh's ganz deutlich (Teil 1), ?	T12_vogt_berndt
+vogt_berndt_teil2	https://archive.org/download/alois-irlmaier-ich-sehs-ganz-deutlich-teil-1/Alois%20Irlmaier%20-%20Ich%20seh%27s%20ganz%20deutlich%21%20%20%28Teil%202%29.mp4	archive.org/alois-irlmaier-ich-sehs-ganz-deutlich-teil-1	Alois Irlmaier - Ich seh's ganz deutlich! (Teil 2), ?	T12_vogt_berndt
