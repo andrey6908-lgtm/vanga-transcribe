@@ -45,9 +45,63 @@ def sh_clip(tt, d, t, key, sec, zoom=1.06, drift=(0.0, 0.0), word_=None, icons=(
     if word_: lays.append(word(word_, C.seg(tt, 0.1, 0.5), H * 0.7, 140, 0.1))
     for ic in icons:
         name, x, y, t0, sz = ic[:5]; lays.append(IK.ikon(name, C.seg(tt, t0, t0 + 0.5), x, y, sz, pulse=1.0, t=tt))
+    if not word_ and not icons and _BG[0] == 0 and ENRICH:   # его слово 24.12: голый кусок без добавленной ценности — брак → плашка / мини-карта / год
+        img, extra = enrich(img, tt, d, key, sec, label)
+        lays += extra
     out = C.grain(C.over(img, *lays).convert("RGB"), t, 0.03)
     return flash(out, tt, 0.08, 0.45) if flash_ else out
 S.SHOT["clip"] = sh_clip
+
+# ── добавленная ценность на голых кусках (его слово 24.12: «идёт видео, Собчак говорит — и ничего не всплывает, ни карты в углу, ни плашки — так нельзя»):
+#    по очереди (детерминированно от ключа и секунды) — 0: крупная плашка «что за запись · дата», 1: мини-карта темы куска в правом верхнем углу,
+#    2: крупный год записи. На фонах под текстом (_BG>0) и на кусках со словом/иконками — не рисуется. Тему мини-карты задаёт render_kN через S4.MINIMAP.
+ENRICH = True
+_BG = [0]
+MINIMAP = [dict(okno="BLACK", zone="Крым", ring="Севастополь", label="Крым · Черноморский флот"), dict(okno="UA", zone="Ukraine", ring="Киев", label="Украина · границы 1922 года")]
+PLATE = {"b": ("СТУДИЯ РТР · «БЕЗ РЕТУШИ»", "8 января 1992 · прямой эфир"), "s92": ("СТУДИЯ РТР · «БЕЗ РЕТУШИ»", "8 января 1992 · прямой эфир"),
+         "deb96": ("ТЕЛЕДЕБАТЫ СОБЧАК — ЯКОВЛЕВ", "Санкт-Петербург · 1996 · выборы губернатора"), "yur1": ("ИНТЕРВЬЮ В ИЗГНАНИИ", "Юрмала · август 1998"), "yur2": ("ИНТЕРВЬЮ В ИЗГНАНИИ", "Юрмала · август 1998"),
+         "yur4": ("ИНТЕРВЬЮ В ИЗГНАНИИ", "Юрмала · август 1998"), "p23": ("КРЕМЛЬ · ВСТРЕЧА С ВОЕНКОРАМИ", "13 июня 2023 · kremlin.ru"), "p14a": ("ПРЯМАЯ ЛИНИЯ С ПРЕЗИДЕНТОМ", "17 апреля 2014 · kremlin.ru"),
+         "p14b": ("КЛУБ «ВАЛДАЙ» · СОЧИ", "24 октября 2014 · kremlin.ru"), "p22": ("ОБРАЩЕНИЕ ПРЕЗИДЕНТА РОССИИ", "21 февраля 2022 · kremlin.ru"), "fin": ("ФИНЛЯНДИЯ · ДАЧА НА ОЗЕРЕ", "май 1992 · архив Yle"),
+         "cl92": ("АНАТОЛИЙ СОБЧАК", "1992"), "kr": ("КРЫМ · МИТИНГ", "начало 1990-х"), "flag": ("КРЕМЛЬ · СПУСК ФЛАГА СССР", "25 декабря 1991"), "rada": ("КИЕВ · ДЕНЬ НЕЗАВИСИМОСТИ", "24 августа 1991"),
+         "x91": ("КИЕВ · ВЕРХОВНАЯ РАДА", "1991"), "kiev91": ("КИЕВ", "24 августа 1991"), "sev14": ("СЕВАСТОПОЛЬ", "март 2014"), "krym54": ("КРЫМ", "1950-е · кинохроника"), "taran": ("ЧЁРНОЕ МОРЕ · ТАРАН", "12 февраля 1988 · съёмка ВМС США"),
+         "spb17": ("САНКТ-ПЕТЕРБУРГ · НЕВСКИЙ", "2017")}
+import json as _json, re as _re
+_MM = {}
+def minimap_img(cfg):
+    kk = _json.dumps(cfg, sort_keys=True, ensure_ascii=False)
+    if kk not in _MM:
+        ok = S.OKNA[cfg["okno"]]; base = f5.map_base(ok); lays = []
+        for z in ([cfg["zone"]] if isinstance(cfg.get("zone"), str) else (cfg.get("zone") or [])):
+            zc = K.CRIMEA if z in ("CRIMEA", "Крым") else (S.REGIONS[z] if z in S.REGIONS else f5.country_ring(z))
+            lays.append(K.zone_layer(zc, 1.0, okno=ok, color=C.RED, fill_a=90))
+        if cfg.get("ring"): lays.append(f5.map_points(10.0, ok, [(cfg["ring"], *S.PT[cfg["ring"]], 0.0, "r")], px=30))
+        _MM[kk] = C.over(base, *lays).convert("RGB")
+    return _MM[kk]
+def enrich(img, tt, d, key, sec, label):
+    mode = (int(float(sec) * 10) + len(key) * 7) % 3
+    if label and mode == 0: mode = 1 if int(float(sec)) % 2 == 0 else 2   # подпись источника уже есть — плашку не дублируем
+    k = C.seg(tt, 0.12, 0.55); lays = []
+    if mode == 0:
+        head, sub = PLATE.get(key, (SRC_LABEL.get(key, (key, ""))[0].upper(), SRC_LABEL.get(key, (key, ""))[1]))
+        y = CAP_Y - 130; x = SAFE_X + (1 - C.out_cubic(k)) * 60
+        bar = C.layer(); ImageDraw.Draw(bar).rectangle([SAFE_X * SS, (y - 48) * SS, (SAFE_X + 8) * SS, (y + 44) * SS], fill=C.RED + (int(255 * k),)); lays.append(C.done(bar))
+        lays.append(C.text_layer([head], "head", 44, C.WHITE, x + 28, y, "ls", 0.08, a=k))
+        if sub: lays.append(C.text_layer([sub.upper()], "head_l", 26, C.GREY, x + 28, y + 36, "ls", 0.22, a=k))
+    elif mode == 1:
+        cfg = MINIMAP[(int(float(sec)) // 7) % len(MINIMAP)]; MW, MH = 480, 270; sc = 0.85 + 0.15 * C.out_cubic(k)
+        mw, mh = int(MW * sc), int(MH * sc); x1 = W - SAFE_X; y0 = SAFE_Y + 24; x0 = x1 - mw
+        small = minimap_img(cfg).resize((mw, mh), Image.LANCZOS)
+        frame = Image.new("RGB", (mw + 6, mh + 6), (255, 255, 255)); frame.paste(small, (3, 3))
+        img = img.copy(); img.paste(Image.blend(img.crop((x0 - 3, y0 - 3, x0 + mw + 3, y0 + mh + 3)), frame, k), (x0 - 3, y0 - 3))
+        if cfg.get("label"): lays.append(C.text_layer([cfg["label"].upper()], "head_l", 24, C.WHITE, x1, y0 + mh + 34, "rs", 0.2, a=k))
+        lays.append(C.text_layer(["КАРТА УСЛОВНАЯ"], "head_l", 18, C.GREY, x1, y0 + mh + 60, "rs", 0.24, a=k))
+    else:
+        dt = PLATE.get(key, SRC_LABEL.get(key, (key, "")))[1]; m = _re.search(r"(1[89]\d\d|20\d\d)", dt or "")
+        yr = m.group(1) if m else None
+        if yr:
+            lays.append(C.text_layer([yr], "head", 128, C.RED, W - SAFE_X, SAFE_Y + 150, "rs", 0.04, a=k))
+            lays.append(C.text_layer(["ГОД ЗАПИСИ"], "head_l", 26, C.GREY, W - SAFE_X, SAFE_Y + 190, "rs", 0.26, a=k))
+    return img, lays
 
 # ── окно записи: кусок q<реплика> в рамке с подписью «кто · дата · источник», слова строкой, красная диаграмма внизу (shot.voice_wave)
 def sh_zapis(tt, d, t, n, who, source, words="", tc="", pic_before=None, scale=1.0, small=False, bg_clip=None, note=None):
@@ -160,3 +214,13 @@ for a, b in (('def sh_tape(tt, d, t, marks, active=None, title="ЗАПИСЬ · 
              ('"01:29:27"', '(end_label or f5.hms(f5.REC_LEN))')):
     assert a in _src, a[:40]; _src = _src.replace(a, b)
 S._bgclip = _bgclip; exec(_src, S.__dict__); S.SHOT["tape"] = S.sh_tape
+
+# ── фоны под текстом: пока рисуется текстовый вид, sh_clip наложений не добавляет (текст на тексте — брак). В конце файла: после всех переопределений видов.
+for _kind in ("words", "stamps", "counter", "wall", "strike", "quote"):
+    def _wrap(fn):
+        def w(*a, **kw):
+            _BG[0] += 1
+            try: return fn(*a, **kw)
+            finally: _BG[0] -= 1
+        return w
+    S.SHOT[_kind] = _wrap(S.SHOT[_kind])
