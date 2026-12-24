@@ -18,6 +18,8 @@ f4.f5.REC_LEN = 3359.7
 Q = {n: pstart_n(n) for n in (42, 46)}
 BEL = dk("belovezh_dokumenty_1991-12-03")
 
+S4.MINIMAP = [dict(okno="UA", zone="Ukraine", ring="Киев", label="Украина · границы 1922 года"), dict(okno="KAZ", zone="Kazakhstan", ring="Алма-Ата", label="Казахстан · формула 1922"), dict(okno="BALT", zone="Lithuania", ring="Вильнюс", label="Литва · договор 1939 отменён")]
+
 SPEC = [
     # 38 · 42-я минута: лента записи; Макаров с табличкой
     ("Сорок вторая минута", "tape", dict(marks=[(2521.0, "42-я минута · вопрос Макарова", 0.2), (3359.7, "конец записи", 0.0)], scrub=(0.0, 2521.0), counter="%d МИНУТ", title="ЗАПИСЬ · «БЕЗ РЕТУШИ» · 8 ЯНВАРЯ 1992", bg=("b", 2486.0))),

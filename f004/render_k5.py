@@ -18,6 +18,8 @@ S4.SRC_LABEL.update({"rada": ("Киев, День независимости", "
 Q = {69: pstart_n(69)}
 VS20 = dk("vs_sssr_12_6_2-20"); BOOK = dk("sobchak_zhila-byla_1995-00")
 
+S4.MINIMAP = [dict(okno="RUW", zone="Ukraine", ring="Киев", label="Киев · август 1991"), dict(okno="RUW", ring="Москва", label="Москва · август 1991")]
+
 SPEC = [
     # 58 · за четыре месяца до эфира: август, путч провалился, Украина объявила независимость
     ("За четыре месяца", "clip", dict(key="us2", sec=10.0, zoom=1.1, drift=(0.03, 0.0))),

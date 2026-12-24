@@ -18,6 +18,8 @@ S4.SRC_LABEL.update({"deb96": ("теледебаты Собчак — Яковл
                      "krym54": ("Крым", "1950-е · кинохроника"), "p14b": ("клуб «Валдай», Сочи", "24 октября 2014 · kremlin.ru"), "fin": ("Финляндия, архив Yle", "май 1992")})
 P112 = ph("doc_sobchak_str112", 1)
 
+S4.MINIMAP = [dict(okno="UA", zone="Ukraine", ring="Донецк", label="Донецкая губерния · 1922"), dict(okno="UA", zone="Ukraine", ring="Харьков", label="Харьков · столица УССР")]
+
 SPEC = [
     # 71 · книга и страница 112
     ("Книга называется", "clip", dict(key="deb96", sec=1380.0, zoom=1.1, icons=[("book", 1620, 300, 0.2, 100)])),

@@ -22,6 +22,8 @@ q8 = pstart_n(8); q10 = pstart_n(10)
 f4.f5.REC_LEN = 3359.7   # «Без ретуши», копия Б — 56 минут (лента записи)
 IZV = dk("izvestiya_1992-01-10_no8-1"); BOOK = dk("sobchak_zhila-byla_1995-00"); P112 = ph("doc_sobchak_str112", 1); VS = dk("vs_sssr_12_6_2-20")
 
+S4.MINIMAP = [dict(okno="BLACK", zone="Крым", ring="Севастополь", label="Крым · Черноморский флот"), dict(okno="SPB", ring="Санкт-Петербург", label="Санкт-Петербург · мэрия")]
+
 SPEC = [
     # 1 · тишина 1 с: Кремль, стол, резкий наезд, удар
     (0.0, "clip", dict(key="p23", sec=1.0, zoom=1.36, shake=6, label=False, grade_k=0.5)),

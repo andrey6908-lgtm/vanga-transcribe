@@ -20,6 +20,8 @@ PRYAM = dk("kremlin_2014_pryamaya_top"); VALD = dk("kremlin_2014_valdai_top"); F
 ST21 = dk("kremlin_2021_statya_top"); ST21F = dk("kremlin_2021_statya_full"); OBR22 = dk("kremlin_2022_obrashchenie_top"); VOEN = dk("kremlin_2023_voenkory_top")
 SPISOK = [("Харьков", "r"), ("Луганск", "r"), ("Донецк", "r"), ("Херсон", "b"), ("Николаев", "l"), ("Одесса", "l")]
 
+S4.MINIMAP = [dict(okno="UA", zone="Ukraine", ring="Донецк", label="Харьков · Луганск · Донецк · Херсон · Николаев · Одесса"), dict(okno="BLACK", zone="Крым", ring="Севастополь", label="Крым · 2014")]
+
 SPEC = [
     # 90 · весна 2014, прямая линия, список
     ("Весна четырнадцатого", "clip", dict(key="sev14", sec=20.0, zoom=1.45, cy=0.4, word_="ВЕСНА 2014")),
