@@ -6,7 +6,7 @@ permissions:
 jobs:
   transcribe:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -18,7 +18,7 @@ jobs:
           for f in avel/audio/*.mp3; do
             name=$(basename "$f" .mp3)
             echo "=== Transcribing $name ==="
-            whisper "$f" --model large --language ru --output_format txt --output_dir avel/transcripts
+            whisper "$f" --model medium --language ru --output_format txt --output_dir avel/transcripts
           done
           cat avel/transcripts/dushenova_part*.txt > avel/transcripts/DUSHENOVA_COMBINED.txt 2>/dev/null || true
       - uses: actions/upload-artifact@v4
