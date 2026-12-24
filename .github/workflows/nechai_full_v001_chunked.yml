@@ -1,0 +1,68 @@
+name: nechai_full_v001_chunked
+on: workflow_dispatch
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - idx: "0"
+            ss: "00:00:00"
+            to: "00:17:00"
+          - idx: "1"
+            ss: "00:16:50"
+            to: "00:33:50"
+          - idx: "2"
+            ss: "00:33:40"
+            to: "00:50:40"
+          - idx: "3"
+            ss: "00:50:30"
+            to: "01:07:30"
+          - idx: "4"
+            ss: "01:07:20"
+            to: "01:24:20"
+          - idx: "5"
+            ss: "01:24:10"
+            to: "01:40:49"
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: download + cut chunk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SS: ${{ matrix.ss }}
+          TO: ${{ matrix.to }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3" -D src --repo ${{ github.repository }}
+          ffmpeg -y -ss "$SS" -to "$TO" -i "src/V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3" -ar 16000 -ac 1 out/chunk.wav
+      - name: transcribe chunk (large-v3)
+        env:
+          SS: ${{ matrix.ss }}
+          IDX: ${{ matrix.idx }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, whisper
+          ss = os.environ["SS"]
+          idx = os.environ["IDX"]
+          h, m, s = ss.split(":")
+          offset = int(h) * 3600 + int(m) * 60 + float(s)
+
+          def fmt(t):
+              t = t + offset
+              h = int(t // 3600); mi = int((t % 3600) // 60); s = t % 60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+
+          model = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(model, "out/chunk.wav", language="uk", fp16=False, verbose=False, temperature=0.0)
+          with open(f"out/V001_FULL_chunk{idx}.txt", "w", encoding="utf-8") as f:
+              for seg in r["segments"]:
+                  f.write(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}\n")
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai3_full_v001_chunk${{ matrix.idx }}
+          path: out/V001_FULL_chunk${{ matrix.idx }}.txt
+          retention-days: 14
