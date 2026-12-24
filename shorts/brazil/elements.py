@@ -685,28 +685,30 @@ def parliament(img, t, t0, cx, cy, radius=480, total=513, highlighted=265, dur=4
 
 
 # ------------------------------------------------------------------ scales()
-def scales(img, t, t0, cx, cy, dur=4.5):
+def scales(img, t, t0, cx, cy, dur=4.5, scale=1.0):
     swing = 10 * math.sin((t - t0) * 1.3)
     tilt = -6 * ease_in_out(min(1.0, (t - t0) / dur))
     ang = math.radians(swing + tilt)
-    beam_len = 300
+    beam_len = 300 * scale
     x0 = cx - beam_len * math.cos(ang)
     x1 = cx + beam_len * math.cos(ang)
     y0 = cy - beam_len * math.sin(ang)
     y1 = cy + beam_len * math.sin(ang)
     layer = new_layer()
     d = ImageDraw.Draw(layer)
-    d.polygon([(cx - 14, cy + 60), (cx + 14, cy + 60), (cx, cy - 10)], fill=(*GOLD_WARM, 230))
-    d.line([(x0, y0), (x1, y1)], fill=(*GOLD, 240), width=10)
+    d.polygon([(cx - 14 * scale, cy + 60 * scale), (cx + 14 * scale, cy + 60 * scale), (cx, cy - 10 * scale)],
+              fill=(*GOLD_WARM, 230))
+    d.line([(x0, y0), (x1, y1)], fill=(*GOLD, 240), width=int(10 * scale))
     d.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=(*GOLD, 255))
-    pan_r = 70
-    for (px, py) in [(x0, y0 + 90), (x1, y1 + 90)]:
-        d.line([(px, py - 90), (px - pan_r * 0.8, py - 6)], fill=(*GOLD, 200), width=4)
-        d.line([(px, py - 90), (px + pan_r * 0.8, py - 6)], fill=(*GOLD, 200), width=4)
-        d.ellipse([px - pan_r, py - 18, px + pan_r, py + 18], outline=(*GOLD, 230), width=5)
-    f = fonts.bold(34)
-    d.text((x0 - 90, y0 + 100), "БРИКС", font=f, fill=(*WHITE_TXT, 255))
-    d.text((x1 - 140, y1 + 100), "Вашингтон / Брюссель", font=fonts.bold(26), fill=(*WHITE_TXT, 255))
+    pan_r = 70 * scale
+    for (px, py) in [(x0, y0 + 90 * scale), (x1, y1 + 90 * scale)]:
+        d.line([(px, py - 90 * scale), (px - pan_r * 0.8, py - 6)], fill=(*GOLD, 200), width=max(2, int(4 * scale)))
+        d.line([(px, py - 90 * scale), (px + pan_r * 0.8, py - 6)], fill=(*GOLD, 200), width=max(2, int(4 * scale)))
+        d.ellipse([px - pan_r, py - 18, px + pan_r, py + 18], outline=(*GOLD, 230), width=max(2, int(5 * scale)))
+    f = fonts.bold(int(34 * scale))
+    d.text((x0 - 90 * scale, y0 + 100 * scale), "БРИКС", font=f, fill=(*WHITE_TXT, 255))
+    d.text((x1 - 140 * scale, y1 + 100 * scale), "Вашингтон / Брюссель", font=fonts.bold(int(26 * scale)),
+           fill=(*WHITE_TXT, 255))
     glow = layer.filter(ImageFilter.GaussianBlur(3))
     img = Image.alpha_composite(img, glow)
     img = Image.alpha_composite(img, layer)
@@ -725,4 +727,56 @@ def shockwave_ring(img, t, t0, cx, cy, dur=0.6, max_r=520):
     glow = layer.filter(ImageFilter.GaussianBlur(4))
     img = Image.alpha_composite(img, glow)
     img = Image.alpha_composite(img, layer)
+    return img
+
+
+def palace(img, t, t0, cx=540, cy=1150, width=700, grow_dur=0.4):
+    """Силуэт дворца (геометрия в духе Планалту): плоская крыша-плита, 6 колонн-парабол,
+    внутри — пустое кресло-трон контуром с пульсирующим «?» (v3 п.2)."""
+    rel = t - t0
+    grow = ease_out(min(1.0, max(0.0, rel / grow_dur)))
+    if grow <= 0.01:
+        return img
+    w = width * grow
+    h = w * 0.62
+    roof_y = cy - h * 0.55
+    layer = new_layer()
+    d = ImageDraw.Draw(layer)
+    slab_h = h * 0.11
+    d.rectangle([cx - w / 2, roof_y, cx + w / 2, roof_y + slab_h], fill=(*GOLD_WARM, 60),
+                outline=(*GOLD, 255), width=5)
+    n = 6
+    col_w = w / (n * 1.7)
+    top_y = roof_y + slab_h
+    bot_y = cy + h * 0.46
+    steps = 10
+    for i in range(n):
+        ccx = cx - w / 2 + w * (i + 0.5) / n
+        bulge = col_w * 0.85
+        left = []
+        right = []
+        for s in range(steps + 1):
+            f = s / steps
+            yy = top_y + (bot_y - top_y) * f
+            xx_l = ccx - col_w / 2 - bulge * math.sin(math.pi * f)
+            xx_r = ccx + col_w / 2 + bulge * math.sin(math.pi * f)
+            left.append((xx_l, yy))
+            right.append((xx_r, yy))
+        d.line(left, fill=(*GOLD, 235), width=4)
+        d.line(right, fill=(*GOLD, 235), width=4)
+    d.line([(cx - w / 2, bot_y), (cx + w / 2, bot_y)], fill=(*GOLD, 200), width=4)
+    # кресло-трон контуром
+    tw, th = w * 0.17, h * 0.3
+    tx, ty = cx, bot_y - 6
+    d.rectangle([tx - tw / 2, ty - th, tx + tw / 2, ty], outline=(*GOLD, 235), width=4)
+    d.line([(tx - tw / 2, ty - th), (tx - tw / 2 - 16, ty - th * 0.3), (tx - tw / 2, ty - th * 0.2)],
+           fill=(*GOLD, 220), width=4)
+    d.line([(tx + tw / 2, ty - th), (tx + tw / 2 + 16, ty - th * 0.3), (tx + tw / 2, ty - th * 0.2)],
+           fill=(*GOLD, 220), width=4)
+    glow = layer.filter(ImageFilter.GaussianBlur(12))
+    img = Image.alpha_composite(img, glow)
+    img = Image.alpha_composite(img, layer)
+    pulse = 0.85 + 0.15 * math.sin(rel * 4)
+    qsize = max(10, int(90 * pulse * grow))
+    img = draw_text_glow(img, "?", tx, ty - th * 0.55, qsize, color=YELLOW_LIGHT, max_width=260, glow_blur=14)
     return img

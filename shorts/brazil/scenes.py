@@ -55,6 +55,33 @@ SFX_EVENTS = [
 # сцена фото (глобус/силуэт на заднем плане скрываются)
 PHOTO_SCENE_IDX = 4
 
+# сцены со своим сет-писом — средний слой (силуэт Бразилии) убирается целиком,
+# фон там — только глобус + частицы + световой проход (правка координатора v3 п.3)
+SILHOUETTE_REMOVE = {5, 6, 11, 12, 13, 14, 15}
+
+PALACE_T = 66.0   # с 66с — силуэт дворца вместо статики (v3 п.2)
+PHOTO2_T = 68.0   # 68-69.29с — второе и последнее появление фото Лулы (v3 п.2)
+
+
+def base_silhouette(idx, t, t0, t1):
+    """Параметры среднего слоя (силуэт Бразилии) для текущего кадра: (show, cx, cy, scale)."""
+    if idx in SILHOUETTE_REMOVE:
+        return False, BRAZIL_CX, BRAZIL_CY, 1.0
+    if idx == 17:
+        if t >= PHOTO2_T:
+            return False, BRAZIL_CX, BRAZIL_CY, 1.0
+        if t >= PALACE_T:
+            k = el.ease_out(min(1.0, (t - PALACE_T) / 1.0))
+            scale = 1.0 - (1.0 - 260 / 760) * k
+            cx = BRAZIL_CX - (BRAZIL_CX - 220) * k
+            cy = BRAZIL_CY - (BRAZIL_CY - 260) * k
+            return True, cx, cy, scale
+        return True, BRAZIL_CX, BRAZIL_CY, 1.0
+    if idx in (1, 2):
+        # число остаётся рядом с картой — карту уменьшаем до 520px и сдвигаем вправо-вниз (v3 п.4)
+        return True, BRAZIL_CX + 150, BRAZIL_CY + 150, 520 / 760
+    return True, BRAZIL_CX, BRAZIL_CY, 1.0
+
 BRAZIL_RINGS = None
 LULA_IMG = None
 _SA_SETUP = None
@@ -127,14 +154,13 @@ def _title_iv(img, t, t0, dur=0.5):
     return img
 
 
-def _bars_debt(img, t, t0, dur=3.5, show_growth=True):
+def _bars_debt(img, t, t0, dur=3.5, show_growth=True, bar_w=160):
     """Долг/рост: столбики на 2/3 высоты кадра, подпись растёт поверх, стрелка через кадр."""
     k = el.ease_in_out(min(1.0, (t - t0) / dur))
     max_h = H * 2 / 3
     base_y = 1540
     layer = el.new_layer()
     d = ImageDraw.Draw(layer)
-    bar_w = 160
     if show_growth:
         gx1, gx2 = 360, 720
         gh = max_h * (0.18 - 0.1 * k)
@@ -157,14 +183,15 @@ def draw_scene(img, idx, t, t0, t1):
         img = _title_iv(img, t, t0)
 
     elif idx == 1:
-        img = el.counter(img, W / 2, 820, "parliament_265_513", t, t0, dur=0.8, size=220)
-        _label(img, "ПАРЛАМЕНТ ПРОТИВ", W / 2, 1020, 44)
+        # число — в свободной зоне слева-сверху (карта сдвинута вправо-вниз, v3 п.4)
+        img = el.counter(img, 300, 500, "parliament_265_513", t, t0, dur=0.8, size=200, max_width=520)
+        _label(img, "ПАРЛАМЕНТ ПРОТИВ", 300, 660, 38)
 
     elif idx == 2:
-        img = el.arrow(img, (ARROW_BOTTOM[0], 1580), (ARROW_BOTTOM[0], 650), el.GOLD, t, t0,
+        img = el.arrow(img, (ARROW_BOTTOM[0] + 160, 1580), (ARROW_BOTTOM[0] + 160, 650), el.GOLD, t, t0,
                         grow=0.5, width=26, curve=0.08)
         img = _bars_debt(img, t, t0 + 0.1, dur=1.0, show_growth=False)
-        img = el.counter(img, W / 2, 820, "debt_87", t, t0 + 0.2, dur=0.8, size=190)
+        img = el.counter(img, 300, 500, "debt_87", t, t0 + 0.2, dur=0.8, size=180, max_width=520)
 
     elif idx == 3:
         pass  # глобус+силуэт на заднем плане уже вспыхивают (render.py включает pulse)
@@ -205,14 +232,15 @@ def draw_scene(img, idx, t, t0, t1):
                 _label(img, "ЛУЛА ДА СИЛВА", W / 2, 900, 80, el.GOLD)
 
     elif idx == 5:
-        img = el.parliament(img, t, t0, W / 2, 1300, radius=480, dur=5.0, dot_r=14)
-        img = el.counter(img, W / 2, 560, "parliament_265_513", t, t0, dur=1.0, size=220)
-        _label(img, "КАЖДЫЙ БЮДЖЕТ — БОЙ", W / 2, 760, 38)
+        # силуэт Бразилии убран (свой сет-пис) — объекты крупнее на 20%
+        img = el.parliament(img, t, t0, W / 2, 1340, radius=576, dur=5.0, dot_r=17)
+        img = el.counter(img, W / 2, 520, "parliament_265_513", t, t0, dur=1.0, size=264)
+        _label(img, "КАЖДЫЙ БЮДЖЕТ — БОЙ", W / 2, 740, 46)
 
     elif idx == 6:
-        img = _bars_debt(img, t, t0, dur=4.6, show_growth=True)
-        img = el.counter(img, W / 2, 560, "debt_87", t, t0 + 1.0, dur=0.8, size=190)
-        img = el.arrow(img, (W / 2, 1580), (W / 2, 420), el.GOLD, t, t0 + 1.8, grow=0.8, width=20, curve=0.0)
+        img = _bars_debt(img, t, t0, dur=4.6, show_growth=True, bar_w=192)
+        img = el.counter(img, W / 2, 500, "debt_87", t, t0 + 1.0, dur=0.8, size=228)
+        img = el.arrow(img, (W / 2, 1580), (W / 2, 380), el.GOLD, t, t0 + 1.8, grow=0.8, width=24, curve=0.0)
 
     elif idx == 7:
         if rel > 0.2:
@@ -259,7 +287,7 @@ def draw_scene(img, idx, t, t0, t1):
             arc_y = 260 + 90 * math.sin(math.pi * frac)
             rot = (frac - 0.5) * -40
             is_center = (code == "BRA")
-            size = (300, 195) if is_center else (230, 150)
+            size = (360, 234) if is_center else (276, 180)
             tile = el.flag(code, size)
             tile = tile.rotate(rot, expand=True, resample=Image.BICUBIC)
             prog = max(0.0, min(1.0, (t - (t0 + i * 0.18)) / 0.5))
@@ -272,26 +300,27 @@ def draw_scene(img, idx, t, t0, t1):
         _label(img, "БРИКС", W / 2, 620, 60, el.GOLD)
 
     elif idx == 12:
-        img = el.scales(img, t, t0, W / 2, 1150, dur=5.0)
+        img = el.scales(img, t, t0, W / 2, 1150, dur=5.0, scale=1.2)
 
     elif idx == 13:
         africa_rings, abw, abh = _africa_setup()
         all_r, ang_r, moz_r = africa_rings
         ax, ay = 760, 1050
+        geo_scale = 1.2
         layer = el.new_layer()
         d = ImageDraw.Draw(layer)
         for pts in all_r:
-            poly = [(ax - abw / 2 + x, ay - abh / 2 + y) for (x, y) in pts]
+            poly = [(ax + (x - abw / 2) * geo_scale, ay + (y - abh / 2) * geo_scale) for (x, y) in pts]
             d.polygon(poly, fill=(*el.GREEN_FLAG, 215), outline=(*el.GOLD, 120))
         flash = 0.5 + 0.5 * math.sin((t - t0 - 2.0) * 4)
         hi_a = int(160 + 90 * flash) if rel > 2.0 else 120
         for pts in ang_r + moz_r:
-            poly = [(ax - abw / 2 + x, ay - abh / 2 + y) for (x, y) in pts]
+            poly = [(ax + (x - abw / 2) * geo_scale, ay + (y - abh / 2) * geo_scale) for (x, y) in pts]
             d.polygon(poly, fill=(*el.GOLD, hi_a))
         img = Image.alpha_composite(img, layer)
-        _label(img, "АНГОЛА", ax - 60, ay - 160, 30)
-        _label(img, "МОЗАМБИК", ax + 70, ay + 170, 30)
-        img = el.arrow(img, ARROW_BOTTOM, (ax, ay + 40), el.RED, t, t0 + 0.2, grow=0.6, curve=-0.2, width=24)
+        _label(img, "АНГОЛА", ax - 70, ay - 190, 34)
+        _label(img, "МОЗАМБИК", ax + 85, ay + 205, 34)
+        img = el.arrow(img, ARROW_BOTTOM, (ax, ay + 40), el.RED, t, t0 + 0.2, grow=0.6, curve=-0.2, width=28)
         # мешок — поверх всех слоёв (в самом конце отрисовки сцены)
         sack_a = min(1.0, max(0.0, (rel - 0.6) / 0.3))
         if sack_a > 0:
@@ -307,45 +336,80 @@ def draw_scene(img, idx, t, t0, t1):
     elif idx == 14:
         proj, bw, bh = _sa_setup()
         bra_r, arg_r, uru_r = proj
-        ox, oy = 540 - bw / 2, 1150 - bh / 2
+        gs = 1.2
+        ox, oy = 540, 1150
         k = el.ease_out(min(1.0, rel / 1.2))
         shake = (random.Random(int(t * 30)).uniform(-3, 3) * (1 - k)) if rel < 1.2 else 0
         layer = el.new_layer()
         d = ImageDraw.Draw(layer)
         for pts in bra_r:
-            d.polygon([(ox + x, oy + y) for (x, y) in pts], fill=(*el.GREEN_FLAG, 220))
+            d.polygon([(ox + (x - bw / 2) * gs, oy + (y - bh / 2) * gs) for (x, y) in pts], fill=(*el.GREEN_FLAG, 220))
         for pts in arg_r:
-            d.polygon([(ox + x - 60 * k + shake, oy + y + 30 * k) for (x, y) in pts], fill=(70, 120, 80, 220))
+            d.polygon([(ox + (x - bw / 2) * gs - 72 * k + shake, oy + (y - bh / 2) * gs + 36 * k) for (x, y) in pts],
+                       fill=(70, 120, 80, 220))
         for pts in uru_r:
-            d.polygon([(ox + x + 60 * k + shake, oy + y + 40 * k) for (x, y) in pts], fill=(70, 120, 80, 220))
+            d.polygon([(ox + (x - bw / 2) * gs + 72 * k + shake, oy + (y - bh / 2) * gs + 48 * k) for (x, y) in pts],
+                       fill=(70, 120, 80, 220))
         img = Image.alpha_composite(img, layer)
-        _label(img, "АРГЕНТИНА", 540 - 220, 1150 + 260, 30)
-        _label(img, "УРУГВАЙ", 540 + 220, 1150 + 300, 30)
-        img = el.crack(img, t, t0 + 0.4, 540, 1150, length=760, dur=0.6)
+        _label(img, "АРГЕНТИНА", 540 - 260, 1150 + 310, 34)
+        _label(img, "УРУГВАЙ", 540 + 260, 1150 + 360, 34)
+        img = el.crack(img, t, t0 + 0.4, 540, 1150, length=912, dur=0.6)
 
     elif idx == 15:
         targets = [("JPN", 230, 420), ("KOR", 540, 360), ("CAN", 850, 420)]
         for i, (code, fx, fy) in enumerate(targets):
             bt0 = t0 + i * 0.4
-            img = el.paste_flag(img, code, fx, fy, size=(220, 145), t=t, t0=bt0, grow=0.45, from_edge="top")
+            img = el.paste_flag(img, code, fx, fy, size=(264, 174), t=t, t0=bt0, grow=0.45, from_edge="top")
             if t >= bt0 + 0.1:
                 img = el.arrow(img, ARROW_BOTTOM, (fx, fy + 90), el.LIME, t, bt0 + 0.1, grow=0.5,
-                                curve=0.2 + 0.1 * i, width=22)
+                                curve=0.2 + 0.1 * i, width=26)
 
     elif idx == 16:
-        a = max(0, 1 - rel / 1.4)
-        for cx, colors in [(300, [(178, 34, 52), (255, 255, 255), (60, 59, 110)]),
-                            (780, [(222, 41, 16), (255, 222, 0)])]:
-            layer = el.new_layer()
-            d = ImageDraw.Draw(layer)
-            for i, c in enumerate(colors):
-                d.rectangle([cx - 110, 1000 + i * 50, cx + 110, 1050 + i * 50], fill=(*c, int(200 * a)))
-            img = Image.alpha_composite(img, layer)
-        _label(img, "НЕ ТРАМП, НЕ ПЕКИН", W / 2, 1300, 40, el.GOLD)
+        # плитки флагов США/Китая по центру — теряют цвет и гаснут за 1с, с лёгким уходом вниз (v3 п.1)
+        k = min(1.0, max(0.0, rel / 1.0))
+        drop = 50 * k
+        alpha_k = 1.0 - 0.85 * k
+        for i, code in enumerate(["USA", "CHN"]):
+            tile = el.flag(code, (460, 300))
+            gray = tile.convert("L").convert("RGB")
+            blended = Image.blend(tile.convert("RGB"), gray, k).convert("RGBA")
+            blended.putalpha(tile.split()[3])
+            r, g, b, a_ch = blended.split()
+            a_ch = a_ch.point(lambda p: int(p * alpha_k))
+            blended = Image.merge("RGBA", (r, g, b, a_ch))
+            cx = W / 2 + (i - 0.5) * 560
+            x = int(cx - blended.width / 2)
+            y = int(1000 - blended.height / 2 + drop)
+            img.alpha_composite(blended, (x, y))
+        img = el.draw_text_glow(img, "НЕ ТРАМП, НЕ ПЕКИН", W / 2, 1420, 90, color=el.GOLD,
+                                 max_width=1000, glow_blur=18)
 
     elif idx == 17:
-        img = el.counter(img, W / 2, 700, "years_2030", t, t0, dur=1.2, size=200)
-        _label(img, "ХОЗЯИН ДВОРЦА", W / 2, 950, 40)
+        if t < PALACE_T:
+            img = el.counter(img, W / 2, 700, "years_2030", t, t0, dur=1.2, size=200)
+            _label(img, "ХОЗЯИН ДВОРЦА", W / 2, 950, 40)
+        elif t < PHOTO2_T:
+            img = el.palace(img, t, PALACE_T, cx=540, cy=1150, width=700)
+        else:
+            lula = _lula()
+            if lula:
+                k = el.ease_out(min(1.0, (t - PHOTO2_T) / 1.2))
+                zoom = 1.0 + 0.3 * k
+                lw, lh = lula.size
+                avail_h = lh / zoom
+                crop_h = avail_h
+                crop_w = crop_h * (W / H)
+                cx0, cy0 = lw * 0.50, lh * 0.5
+                x0 = max(0, min(lw - crop_w, cx0 - crop_w / 2))
+                y0 = max(0, min(lh - crop_h, cy0 - crop_h / 2))
+                crop = lula.crop((x0, y0, x0 + crop_w, y0 + crop_h)).resize((W, H), Image.LANCZOS)
+                img = Image.alpha_composite(img, crop.convert("RGBA"))
+                tint = el.new_layer()
+                td = ImageDraw.Draw(tint)
+                td.rectangle([0, 0, W, H], fill=(*el.GREEN_FLAG, 150))
+                img = Image.alpha_composite(img, tint)
+            else:
+                img = el.draw_text_glow(img, "ЛУЛА ДА СИЛВА", W / 2, 900, 70, color=el.GOLD, max_width=950)
 
     elif idx == 18:
         pulse = 0.85 + 0.15 * math.sin(rel * 4)

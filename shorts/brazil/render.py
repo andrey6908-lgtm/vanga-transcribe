@@ -68,8 +68,9 @@ def build_frame(t, idx, s0, s1, srt_entries):
     img = el.bg(t)
     if idx != scenes.PHOTO_SCENE_IDX:
         img = el.globe(img, t, cx=820, cy=1150, R=820, speed=6.0, arcs=GLOBE_ARCS)
-        img = el.brazil_glow(img, scenes.rings(), t, s0, scenes.BRAZIL_CX, scenes.BRAZIL_CY, 1.0,
-                              pulse=(idx == 3))
+        show, scx, scy, sscale = scenes.base_silhouette(idx, t, s0, s1)
+        if show:
+            img = el.brazil_glow(img, scenes.rings(), t, s0, scx, scy, sscale, pulse=(idx == 3))
     img = scenes.draw_scene(img, idx, t, s0, s1)
     img = el.light_sweep(img, t)
     img = _camera(img, t, s0, s1)
