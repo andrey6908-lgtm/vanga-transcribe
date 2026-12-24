@@ -12,8 +12,8 @@
   var AXIS_X = 30;
   var ZONE_TOP = 330, ZONE_BOTTOM = 1230;
   var ROW_STEP = 180;
-  var ROW_YEAR_X = 60;
-  var PLAQUE_CX = 200, PLAQUE_W = 150, PLAQUE_H = 110, PLAQUE_DIGIT = 80;
+  var ROW_YEAR_RIGHT = 190; // год пишется справа налево так, чтобы не задевать плашку (она начинается с x=200)
+  var PLAQUE_X = 200, PLAQUE_W = 150, PLAQUE_H = 110, PLAQUE_DIGIT = 80, PLAQUE_CX = PLAQUE_X + PLAQUE_W / 2;
   var TITLE_X = 380, TITLE_WRAP = 640;
   var BOTTOM_SLOT_Y = 1050; // слот самой новой строки (под 4 строки список центрирован в зоне)
 
@@ -123,33 +123,40 @@
     var xOff = C.lerp(-340, 0, flyE);
     ctx.translate(xOff, 0);
     var col = PK[entry.pk] || PK.MUL;
-    var elbowX = ROW_YEAR_X - 24;
+    var elbowX = 70;
     neon(ctx, function (c) {
-      c.beginPath(); c.moveTo(AXIS_X, yearY); c.lineTo(elbowX, yearY); c.lineTo(elbowX, rowY); c.lineTo(ROW_YEAR_X - 6, rowY);
+      c.beginPath(); c.moveTo(AXIS_X, yearY); c.lineTo(elbowX, yearY); c.lineTo(elbowX, rowY); c.lineTo(PLAQUE_X - 6, rowY);
     }, col, 6);
     var sp = (flyE * 1.6) % 1;
     var sx, sy;
     if (sp < 0.5) { sx = C.lerp(AXIS_X, elbowX, sp / 0.5); sy = C.lerp(yearY, rowY, sp / 0.5); }
-    else { sx = C.lerp(elbowX, ROW_YEAR_X - 6, (sp - 0.5) / 0.5); sy = rowY; }
+    else { sx = C.lerp(elbowX, PLAQUE_X - 6, (sp - 0.5) / 0.5); sy = rowY; }
     halo(ctx, sx, sy, 20, 'rgba(255,255,255,0.9)', Math.max(0, 1 - sp));
 
-    // год — 64px серым, x=60
-    ctx.font = '700 64px GamesSans'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    // год — 64px серым, у x=60..190 (правый край, чтобы не задевать плашку с x=200)
+    ctx.font = '700 64px GamesSans'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillStyle = GREY;
-    ctx.fillText(String(entry.year), ROW_YEAR_X, rowY);
+    ctx.fillText(String(entry.year), ROW_YEAR_RIGHT, rowY);
 
     // плашка балла — 150x110, цифра 80px
     scorePlaque(ctx, PLAQUE_CX, rowY, entry.score, PLAQUE_W, PLAQUE_H, PLAQUE_DIGIT);
 
-    // название — 64px Montserrat Bold, перенос на 2 строки при ширине > 640px (measureText)
+    // название — 64px Montserrat Bold, перенос на 2 строки при ширине > 640px (measureText).
+    // Вертикальная раскладка подобрана так, чтобы 2-строчный заголовок + точка платформы не
+    // задевали соседние строки списка (шаг между строками 180px — бюджет тесный).
     ctx.font = '700 64px GamesSans';
     var lines = C.wrapLines(ctx, entry.title, TITLE_WRAP);
     if (lines.length > 2) lines = lines.slice(0, 2);
-    var lh = 70;
-    var titleTop = lines.length > 1 ? rowY - lh / 2 : rowY - 8;
-    ctx.textAlign = 'left'; ctx.fillStyle = pulse ? GOLD : PAPER;
-    for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], TITLE_X, titleTop + li * lh + 10);
-    var platY = titleTop + (lines.length - 1) * lh + 44;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = pulse ? GOLD : PAPER;
+    var platY;
+    if (lines.length > 1) {
+      ctx.fillText(lines[0], TITLE_X, rowY - 26);
+      ctx.fillText(lines[1], TITLE_X, rowY + 34);
+      platY = rowY + 70;
+    } else {
+      ctx.fillText(lines[0], TITLE_X, rowY + 6);
+      platY = rowY + 58;
+    }
     platformDot(ctx, TITLE_X, platY, entry.pk, entry.plat, 24, 40);
     ctx.restore();
   }
@@ -221,20 +228,22 @@
 
   // ---- 2. КАРТОЧКА «ДВЕ ДЕВЯТКИ» ----
   function kTwoNines(ctx, s, lt, p) {
+    // x=120 и x=600 — левые края плашек 360px (брифу); центры — +180
+    var c1x = 120 + 180, c2x = 600 + 180;
     var e1 = C.backOut(Math.min(1, lt / 0.5));
     var e2 = C.backOut(Math.min(1, Math.max(0, (lt - 0.35) / 0.5)));
-    ctx.save(); ctx.translate(120, 640); ctx.scale(e1, e1); scorePlaque(ctx, 0, 0, 99, 360, 260, 200); ctx.restore();
-    ctx.save(); ctx.translate(600, 640); ctx.scale(e2, e2); scorePlaque(ctx, 0, 0, 99, 360, 260, 200); ctx.restore();
+    ctx.save(); ctx.translate(c1x, 640); ctx.scale(e1, e1); scorePlaque(ctx, 0, 0, 99, 360, 260, 200); ctx.restore();
+    ctx.save(); ctx.translate(c2x, 640); ctx.scale(e2, e2); scorePlaque(ctx, 0, 0, 99, 360, 260, 200); ctx.restore();
     var la = Math.min(1, Math.max(0, (lt - 0.6) / 0.3));
     ctx.save(); ctx.globalAlpha = la;
     ctx.font = '700 56px GamesSans'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.fillText('1998 · ЗЕЛЬДА', 120, 820);
-    ctx.fillText('2026 · GTA VI', 600, 820);
+    ctx.fillText('1998 · ЗЕЛЬДА', c1x, 820);
+    ctx.fillText('2026 · GTA VI', c2x, 820);
     ctx.restore();
     var a = Math.min(1, Math.max(0, (lt - 0.7) / 0.3));
     ctx.save(); ctx.globalAlpha = a;
     ctx.strokeStyle = CYAN; ctx.lineWidth = 6; ctx.setLineDash([4, 18]); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(300, 640); ctx.lineTo(420, 640); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(c1x + 180, 640); ctx.lineTo(c2x - 180, 640); ctx.stroke();
     ctx.restore();
     var e3 = C.easeOutCubic(Math.min(1, Math.max(0, (lt - 0.9) / 1.6)));
     var yrs = Math.round(C.lerp(0, s.data.gap, e3));
@@ -259,7 +268,8 @@
       var rp = C.smooth01(rowDelay, rowDelay + 0.5, lt);
       if (rp <= 0) continue;
       ctx.save();
-      ctx.font = '800 48px GamesSans'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      C.fitFontSize(ctx, b.name, labelW - 16, '800 {S}px GamesSans', 48, 26);
       ctx.fillStyle = PK[b.pk] || PK.MUL; ctx.fillText(b.name, labelX, y);
       ctx.restore();
       var filled = Math.floor(C.clamp((lt - rowDelay - 0.15) / 0.11, 0, b.value));
