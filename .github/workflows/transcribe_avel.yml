@@ -1,0 +1,26 @@
+name: transcribe_avel
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openai-whisper
+      - name: transcribe Avel audio clips
+        run: |
+          set -x
+          mkdir -p avel/transcripts
+          for f in avel/audio/*.mp3; do
+            name=$(basename "$f" .mp3)
+            echo "=== Transcribing $name ==="
+            whisper "$f" --model large --language ru --output_format txt --output_dir avel/transcripts
+          done
+          cat avel/transcripts/dushenova_part*.txt > avel/transcripts/DUSHENOVA_COMBINED.txt 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avel-transcripts
+          path: avel/transcripts/
