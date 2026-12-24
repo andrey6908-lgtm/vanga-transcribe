@@ -1,0 +1,36 @@
+name: f010_yandex
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f010/sbor_out
+        run: |
+          cd f010
+          python3 sbor_yandex.py yandex_plan.json
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f010/sbor_out
+        run: |
+          cd f010
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          import sbor_yandex as s
+          s.sheets(s.ROOT)
+          EOF
+      - run: |
+          cd f010
+          tar cf f010_yandex.tar sbor_out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f010
+          gh release view f010-src -R ${{ github.repository }} || gh release create f010-src -R ${{ github.repository }} --title f010-src --notes "F010 Сталин — сырьё"
+          gh release upload f010-src f010_yandex.tar -R ${{ github.repository }} --clobber
