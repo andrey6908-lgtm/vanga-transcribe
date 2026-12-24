@@ -5,23 +5,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - run: pip install -U yt-dlp
-      - name: try bypass methods
+      - run: node -v; npm -v
+      - name: check bgutil po-token provider packages
         run: |
+          echo "=== npm view bgutil-ytdlp-pot-provider ==="
+          npm view bgutil-ytdlp-pot-provider 2>&1 | head -30
+          echo "=== pip index bgutil-ytdlp-pot-provider ==="
+          pip index versions bgutil-ytdlp-pot-provider 2>&1 | head -10
+          echo "=== pip index yt-dlp-get-pot ==="
+          pip index versions yt-dlp-get-pot 2>&1 | head -10
+      - run: pip install -U yt-dlp
+      - name: install and start bgutil pot provider
+        run: |
+          set -x
+          npm install -g bgutil-ytdlp-pot-provider 2>&1 | tail -20
+          which bgutil-ytdlp-pot-provider || true
+          find / -iname "*bgutil*" 2>/dev/null | grep -v proc | head -20
+      - name: install python plugin side
+        run: |
+          pip install bgutil-ytdlp-pot-provider 2>&1 | tail -20 || true
+          pip show bgutil-ytdlp-pot-provider 2>&1 || true
+      - name: start server and try download
+        run: |
+          set -x
+          ( bgutil-ytdlp-pot-provider & ) 2>&1 || ( npx -y bgutil-ytdlp-pot-provider & ) 2>&1 || true
+          sleep 5
+          curl -s http://127.0.0.1:4416/ping 2>&1 || echo "no server on 4416"
           ID=BczQl1MNe9c
-          URL="https://www.youtube.com/watch?v=$ID"
-          try() {
-            echo "### TRY: $1"
-            shift
-            timeout 60 yt-dlp -f "bestaudio/best" -x --audio-format mp3 -o "test_%(id)s.%(ext)s" "$@" "$URL" 2>&1 | tail -15
-            echo "### RESULT: $([ -f test_${ID}.mp3 ] && echo OK || echo FAIL)"
-            rm -f test_${ID}.mp3
-          }
-          try "missing_pot formats flag" --extractor-args "youtube:formats=missing_pot"
-          try "mweb client" --extractor-args "youtube:player_client=mweb"
-          try "tv_embedded client" --extractor-args "youtube:player_client=tv_embedded"
-          try "web_embedded client" --extractor-args "youtube:player_client=web_embedded"
-          try "web_music client" --extractor-args "youtube:player_client=web_music"
-          try "web_creator client" --extractor-args "youtube:player_client=web_creator"
-          try "default+missing_pot" --extractor-args "youtube:player_client=default;formats=missing_pot"
-          echo "done"
+          yt-dlp -f "bestaudio/best" -x --audio-format mp3 -o "test_%(id)s.%(ext)s" \
+            --extractor-args "youtube:player_client=web" \
+            "https://www.youtube.com/watch?v=$ID" 2>&1 | tail -25
+          echo "RESULT: $([ -f test_${ID}.mp3 ] && echo OK || echo FAIL)"
