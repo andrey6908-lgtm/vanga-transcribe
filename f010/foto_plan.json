@@ -1,0 +1,61 @@
+{
+  "items": [
+    {"id":"stalin_1921_1","subject":"Сталин 1921","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Stalin_1921-1.jpg","note":"Дом Орджоникидзе, RGASPI"},
+
+    {"id":"stalin_1931_a","subject":"Сталин 1931","type":"category","category":"Joseph_Stalin_in_1931","count":3,"note":"конференция хозяйственников, фон года"},
+
+    {"id":"stalin_1932_a","subject":"Сталин 1932","type":"category","category":"Joseph_Stalin_in_1932","count":2},
+
+    {"id":"stalin_1941_a","subject":"Сталин 1941","type":"category","category":"Joseph_Stalin_in_1941","count":2,"prefer_contains":["parade","Mavzoleya","Мавзолея"]},
+
+    {"id":"stalin_1945_yalta_1","subject":"Сталин 1945 Ялта","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Franklin_D._Roosevelt,_Stalin,_Churchill,_and_others_at_Livadia_Palace_in_Yalta,_USSR_-_NARA_-_197001.jpg","note":"NARA, Большая тройка"},
+    {"id":"stalin_1945_yalta_2","subject":"Сталин 1945 Ялта","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/LC-USZ62-135318_(24696359655).jpg"},
+
+    {"id":"stalin_1950_a","subject":"Сталин 1950","type":"category","category":"Joseph_Stalin_in_1950","count":2},
+
+    {"id":"kaganovich","subject":"Каганович","type":"category","category":"Lazar_Kaganovich","count":4},
+
+    {"id":"kosior_1","subject":"Косиор","type":"og_image","url":"https://russiainphoto.ru/photos/7639/","note":"за Сталиным, президиум съезда ударников-колхозников 1933"},
+
+    {"id":"balitsky","subject":"Балицкий","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Vsevolod_Balitsky.jpg"},
+
+    {"id":"kollontai_1","subject":"Коллонтай","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Alexandra_Kollontai.jpg"},
+    {"id":"kollontai_cat","subject":"Коллонтай","type":"category","category":"Alexandra_Kollontai","count":3},
+
+    {"id":"djilas_1","subject":"Джилас","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Stevan_Kragujevic,_Milovan_Djilas,1950.JPG"},
+    {"id":"djilas_2","subject":"Джилас","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Milovan_%C4%90ilas.jpg"},
+
+    {"id":"tito_1","subject":"Тито","type":"og_image","url":"https://russiainphoto.ru/photos/180445/","note":"парадный портрет, 1945"},
+    {"id":"tito_cat","subject":"Тито","type":"category","category":"Josip_Broz_Tito","count":3},
+
+    {"id":"mao_1","subject":"Мао","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Vyshinsky,_Molotov,_Stalin_and_Mao_Zedong.jpg"},
+    {"id":"mao_2","subject":"Мао","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Mao,_Bulganin,_Stalin,_Ulbricht_Tsedenbal.jpeg"},
+    {"id":"mao_cat","subject":"Мао","type":"category","category":"Mao_Zedong_in_1949","count":2},
+
+    {"id":"soong","subject":"Сун Цзывэнь","type":"category","category":"T._V._Soong","count":4},
+
+    {"id":"merkulov_1","subject":"Меркулов","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Всеволод_Николаевич_Меркулов.jpg"},
+    {"id":"merkulov_cat","subject":"Меркулов","type":"category","category":"Vsevolod_Merkulov","count":2},
+
+    {"id":"khrushchev_1","subject":"Хрущёв","type":"og_image","url":"https://russiainphoto.ru/photos/117560/","note":"портрет, 1930-е"},
+    {"id":"khrushchev_2","subject":"Хрущёв","type":"og_image","url":"https://russiainphoto.ru/photos/65833/","note":"с Кагановичем на субботнике"},
+    {"id":"khrushchev_cat","subject":"Хрущёв","type":"category","category":"Nikita_Khrushchev","count":2},
+
+    {"id":"dacha_1","subject":"Ближняя дача","type":"og_image","url":"https://pastvu.com/p/97856","note":"главные ворота"},
+    {"id":"dacha_2","subject":"Ближняя дача","type":"og_image","url":"https://pastvu.com/p/1170587","note":"вход в главный дом"},
+    {"id":"dacha_3","subject":"Ближняя дача","type":"og_image","url":"https://pastvu.com/p/74464","note":"большая столовая"},
+
+    {"id":"gori_museum","subject":"Музей в Гори","type":"category","category":"Main_building_of_Stalin_Museum,_Gori","count":3},
+
+    {"id":"gorki_house_1","subject":"Дом в Горках","type":"file","url":"https://commons.wikimedia.org/wiki/Special:FilePath/Gorki_Leninskie_Main_House_1.JPG"},
+    {"id":"gorki_house_cat","subject":"Дом в Горках","type":"category","category":"Gorki_Leninskiye","count":2}
+  ],
+  "excluded": [
+    {"subject":"Ленин и Сталин в Горках, 1922","reason":"подлинность НЕ подтверждена независимо; есть обсуждение (ru_history.livejournal.com/4524330.html), называющее снимок фотомонтажом/ретушью для «Биографии» Сталина (искажена кисть руки, угол света). Правило задания: без проверки в кадр не ставить. НЕ СКАЧИВАТЬ."}
+  ],
+  "known_gaps": [
+    "Сталин 1922 — на Commons в категории Joseph_Stalin_in_1922 только варианты спорного кадра с Лениным в Горках (исключены); независимого портрета 1922 года не найдено.",
+    "Сталин 1944 — фото именно к докладу/приказу 6-7 ноября 1944 года не найдено ≥1000px; единственный файл Commons-категории 1944 года (Stalin presenting coat of arms of Poland, 15.11.1944) — 826×874, не проходит порог.",
+    "Сталин 1952 — фото XIX съезда (14.10.1952) не найдено в структурированных архивах, только кинохроника (net-film.ru/film-97818, видео, не фото)."
+  ]
+}
