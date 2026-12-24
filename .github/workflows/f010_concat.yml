@@ -12,7 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install -q numpy pillow
+      - name: обложка из подлинного фото
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f010 && mkdir -p archiv && gh release download f010-src -R ${{ github.repository }} -p f010_material.tar --clobber && tar xf f010_material.tar -C archiv && python3 oblozhka.py && gh release upload f010-clips out/*.jpg -R ${{ github.repository }} --clobber
       - name: concat
         env:
           GH_TOKEN: ${{ github.token }}
