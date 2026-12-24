@@ -166,7 +166,7 @@
   function kBrazilFlare(ctx, s, lt, p) {
     sunburst(ctx, W / 2, 1040, 700, 20, Math.min(0.14, lt * 0.08), lt * 0.3);
     mapGold(ctx, ['BR'], W / 2, 1000, 540, 660);
-    title(ctx, 'ЦЕНТР СИЛЫ?', 1680, 58, Math.min(1, Math.max(0, (lt - 1.6) / 0.6)));
+    title(ctx, 'ЦЕНТР СИЛЫ?', 1580, 58, Math.min(1, Math.max(0, (lt - 1.6) / 0.6)));
   }
 
   function kPortrait(ctx, s, lt, p) {
@@ -226,7 +226,7 @@
     ctx.save(); ctx.translate(W / 2, C.lerp(1000, 680, e)); ctx.scale(scale, scale); ctx.translate(-W / 2, -1000);
     mapGold(ctx, ['BR'], W / 2, 1000, 460, 560);
     ctx.restore();
-    title(ctx, 'В МИР', 1700, 56, e);
+    title(ctx, 'В МИР', 1580, 56, e);
   }
 
   function kFlagArrowDuo(ctx, s, lt, p) {
@@ -235,7 +235,7 @@
     var swing = Math.sin(lt * 1.8);
     if (swing > 0) rayArrow(ctx, W / 2 - 70, 1340, W / 2 - 70, 720, lt, 8);
     else rayArrow(ctx, W / 2 + 70, 720, W / 2 + 70, 1340, lt, 8);
-    title(ctx, 'НЕ ССОРИТСЯ — ТОРГУЕТСЯ', 1680, 44);
+    title(ctx, 'НЕ ССОРИТСЯ — ТОРГУЕТСЯ', 1580, 44);
   }
 
   function kFlagArrowIn(ctx, s, lt, p) {
@@ -279,7 +279,7 @@
       flagPlaque(ctx, tx, ty, codes[i], 0.6, codes[i], true, 1);
       ctx.restore();
     }
-    title(ctx, 'БРИКС — СВОИ ВАЛЮТЫ', 1720, 42, Math.min(1, Math.max(0, (lt - 1.6) / 0.5)));
+    title(ctx, 'БРИКС — СВОИ ВАЛЮТЫ', 1580, 42, Math.min(1, Math.max(0, (lt - 1.6) / 0.5)));
   }
 
   function kLever(ctx, s, lt, p) {
@@ -310,7 +310,7 @@
     ctx.save(); ctx.globalAlpha = a2;
     mapGold(ctx, ['AO', 'MZ'], W / 2, 1480, 500, 540, (Math.floor(lt * 1.2) % 2 === 0) ? 'AO' : 'MZ', YELLOW);
     ctx.restore();
-    title(ctx, 'АНГОЛА И МОЗАМБИК — ОДИН ЯЗЫК', 1760, 36, a2);
+    title(ctx, 'АНГОЛА И МОЗАМБИК — ОДИН ЯЗЫК', 1580, 36, a2);
   }
 
   function kCrack(ctx, s, lt, p) {
@@ -324,7 +324,7 @@
         c.lineTo(C.lerp(pts[i - 1][0], pts[i][0], tt), C.lerp(pts[i - 1][1], pts[i][1], tt));
       }
     }, 7);
-    title(ctx, 'ДОМА ТРЕЩИНА', 1760, 44);
+    title(ctx, 'ДОМА ТРЕЩИНА', 1580, 44);
   }
 
   function kTripleArrow(ctx, s, lt, p) {
@@ -340,7 +340,7 @@
       flagPlaque(ctx, ex, ey - 70, codes[i], 0.5, labels[i], true, 1);
       ctx.restore();
     }
-    title(ctx, 'ТОГДА И МЫ САМИ', 1760, 48);
+    title(ctx, 'ТОГДА И МЫ САМИ', 1580, 48);
   }
 
   function kFlagsFade(ctx, s, lt, p) {
@@ -362,7 +362,7 @@
     ctx.fillStyle = GOLD; ctx.fillText(String(yr), W / 2, 940);
     ctx.restore();
     bulbRow(ctx, W / 2, 1120, 10, Math.floor(e * 10));
-    title(ctx, 'ПАРЛАМЕНТ УЖЕ ЖДЁТ', 1680, 46);
+    title(ctx, 'ПАРЛАМЕНТ УЖЕ ЖДЁТ', 1580, 46);
   }
 
   function kEnding(ctx, s, lt, p) {

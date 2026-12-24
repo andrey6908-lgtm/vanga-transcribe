@@ -194,7 +194,7 @@
     globe(ctx, W / 2, 1150, 480, lt);
     var glowA = 0.3 + 0.5 * Math.sin(lt * 2.2) * Math.min(1, lt / 1.5) * 0.5 + Math.min(1, lt / 2);
     mapSilhouette(ctx, ['BR'], W / 2, 1020, 520, 620, { base: 'rgba(46,155,79,0.9)' }, 'rgba(242,193,78,' + Math.min(0.9, glowA) + ')');
-    title(ctx, 'ЦЕНТР СИЛЫ?', 1660, 62, GOLD, Math.min(1, Math.max(0, (lt - 1.6) / 0.6)));
+    title(ctx, 'ЦЕНТР СИЛЫ?', 1580, 62, GOLD, Math.min(1, Math.max(0, (lt - 1.6) / 0.6)));
   }
 
   function kPortrait(ctx, s, lt, p) {
@@ -274,7 +274,7 @@
     ctx.save(); ctx.translate(W / 2, by); ctx.scale(scale, scale); ctx.translate(-W / 2, -by);
     mapSilhouette(ctx, ['BR'], W / 2, by, 460, 560, { base: 'rgba(46,155,79,0.95)' }, 'rgba(242,193,78,0.6)');
     ctx.restore();
-    title(ctx, 'ТЕСНО ДОМА — В МИР', 1660, 50, GOLD, e);
+    title(ctx, 'ТЕСНО ДОМА — В МИР', 1580, 50, GOLD, e);
   }
 
   function kFlagArrowDuo(ctx, s, lt, p) {
@@ -288,7 +288,7 @@
     ctx.fillStyle = CYAN; ctx.beginPath(); ctx.arc(W / 2 + 230, 1020, 54, 0, 7); ctx.fill();
     ctx.font = '700 26px BrazilSans'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('РУДА', W / 2 + 230, 1030);
     ctx.restore();
-    title(ctx, 'НЕ ССОРИТСЯ — ТОРГУЕТСЯ', 1680, 44, PAPER);
+    title(ctx, 'НЕ ССОРИТСЯ — ТОРГУЕТСЯ', 1580, 44, PAPER);
   }
 
   function kFlagArrowIn(ctx, s, lt, p) {
@@ -335,7 +335,7 @@
       flagPlinth(ctx, tx, ty, codes[i], 0.62, codes[i], true);
       ctx.restore();
     }
-    title(ctx, 'БРИКС — СВОИ ВАЛЮТЫ, СВОЙ БАНК', 1700, 42, PAPER, Math.min(1, Math.max(0, (lt - 1.6) / 0.5)));
+    title(ctx, 'БРИКС — СВОИ ВАЛЮТЫ, СВОЙ БАНК', 1580, 42, PAPER, Math.min(1, Math.max(0, (lt - 1.6) / 0.5)));
   }
 
   function kLever(ctx, s, lt, p) {
@@ -371,7 +371,7 @@
     ctx.save(); ctx.globalAlpha = a2;
     mapSilhouette(ctx, ['AO', 'MZ'], W / 2, 1480, 520, 560, { base: 'rgba(245,241,230,0.14)', hi: GOLD }, null, (Math.floor(lt * 1.2) % 2 === 0) ? 'AO' : 'MZ');
     ctx.restore();
-    title(ctx, 'АФРИКА: АНГОЛА И МОЗАМБИК — ОДИН ЯЗЫК', 1770, 38, PAPER, a2);
+    title(ctx, 'АФРИКА: АНГОЛА И МОЗАМБИК — ОДИН ЯЗЫК', 1580, 38, PAPER, a2);
   }
 
   function kCrack(ctx, s, lt, p) {
@@ -390,7 +390,7 @@
     }
     ctx.shadowColor = YELLOW; ctx.shadowBlur = 18; ctx.stroke();
     ctx.restore();
-    title(ctx, 'ДОМА ТРЕЩИНА: АРГЕНТИНА И УРУГВАЙ', 1760, 40, PAPER);
+    title(ctx, 'ДОМА ТРЕЩИНА: АРГЕНТИНА И УРУГВАЙ', 1580, 40, PAPER);
   }
 
   function kTripleArrow(ctx, s, lt, p) {
@@ -406,7 +406,7 @@
       flagPlinth(ctx, ex, ey - 70, codes[i], 0.55, labels[i], true);
       ctx.restore();
     }
-    title(ctx, 'ТОГДА И МЫ САМИ', 1740, 48, GOLD);
+    title(ctx, 'ТОГДА И МЫ САМИ', 1580, 48, GOLD);
   }
 
   function kFlagsFade(ctx, s, lt, p) {
@@ -432,7 +432,7 @@
     ctx.fillStyle = INK; ctx.beginPath(); ctx.rect(-54, -36, 108, 120); ctx.fill();
     ctx.restore();
     ctx.restore();
-    title(ctx, 'ПАРЛАМЕНТ УЖЕ ЖДЁТ', 1680, 48, PAPER);
+    title(ctx, 'ПАРЛАМЕНТ УЖЕ ЖДЁТ', 1580, 48, PAPER);
   }
 
   function kEnding(ctx, s, lt, p) {

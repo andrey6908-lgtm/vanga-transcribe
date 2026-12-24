@@ -130,7 +130,7 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     var lines = wrapLines(ctx, cap.text.toUpperCase(), maxW);
     if (lines.length > 2) { fontPx = 46; ctx.font = '800 ' + fontPx + 'px BrazilSans, sans-serif'; lines = wrapLines(ctx, cap.text.toUpperCase(), maxW); }
-    var lineH = fontPx * 122 / 1000 + fontPx * 0.28;
+    var lineH = fontPx * 1.28;
     var baseY = H - 150 - (lines.length - 1) * lineH;
     ctx.fillStyle = accent || '#F2C14E';
     ctx.fillRect(cx - 60, baseY - fontPx - 26, 120, 5);
