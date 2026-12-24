@@ -1,0 +1,13 @@
+name: f006_diag_mac
+on: workflow_dispatch
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - run: python3 -m pip install -U yt-dlp --break-system-packages
+      - name: try youtube on macos runner
+        run: |
+          python3 -m yt_dlp -f "bestaudio/best" -x --audio-format mp3 -o "mac_%(id)s.%(ext)s" \
+            "https://www.youtube.com/watch?v=BczQl1MNe9c" 2>&1 | tail -25 || true
+          ls -la mac_BczQl1MNe9c.mp3 2>&1 || echo "NO MACOS FILE"
