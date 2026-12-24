@@ -45,7 +45,7 @@ SPEC = [
     ("Есть одна фраза", "clip", dict(key="p23", sec=22.0, zoom=1.32)),
     ("из того же выступления", "clip", dict(key="p23", sec=73.0, zoom=1.34, label=False)),
     ("Я с ним долго работал", "quote", dict(text="Я с ним долго работал", tc="13 июня 2023", who="Владимир Путин · встреча с военкорами · kremlin.ru", px=60, bg=("clip", dict(key="fin", sec=231.0, label=False)))),
-    ("Больше ничего", "clip", dict(key="fin", sec=38.0, zoom=1.4, cx=0.55, cy=0.62, label=False, word_="БОЛЬШЕ НИЧЕГО")),
+    ("Больше ничего", "clip", dict(key="fin", sec=234.0, zoom=1.1, label=False, word_="БОЛЬШЕ НИЧЕГО")),
     # 89 · откуда совпадение
     ("Тогда откуда совпадение", "clip", dict(key="fin", sec=266.0, zoom=1.1)),
     ("которое вы сейчас увидите", "clip", dict(key="fin", sec=271.0, zoom=1.15, shake=3, label=False, word_="СОВПАДЕНИЕ")),
