@@ -41,6 +41,13 @@ def main():
 
     run([sys.executable, 'make_sheets.py', final_mp4, outdir])
 
+    # контрольные кадры 1:1 для проверки планки координатором (не контактный лист, не уменьшено)
+    frames_dir = os.path.join(outdir, 'frames')
+    os.makedirs(os.path.join(HERE, frames_dir), exist_ok=True)
+    for t in (3, 9, 17, 24, 31, 40, 50, 58, 66):
+        run(['ffmpeg', '-y', '-ss', str(t), '-i', final_mp4, '-frames:v', '1',
+             os.path.join(frames_dir, 'f_%02ds.jpg' % t)])
+
     r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
                          '-of', 'csv=p=0', os.path.join(HERE, final_mp4)],
                         capture_output=True, text=True, check=True)

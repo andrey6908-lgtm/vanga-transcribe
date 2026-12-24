@@ -1,11 +1,11 @@
 window.GAMES_DATA = {
  "fps": 30, "w": 1080, "h": 1920, "dur": 72.0,
  "shots": [
-  {"id": 1, "t0": 0.00, "t1": 5.40, "kind": "intro", "data": {"target": 33, "label": "ИГРЫ НА 96+", "badge": "96+"}},
+  {"id": 1, "t0": 0.00, "t1": 5.40, "kind": "intro", "data": {"target": 33, "label": "ИГРЫ НА 96+"}},
   {"id": 2, "t0": 5.40, "t1": 9.08, "kind": "twoNines", "data": {"gap": 28}},
-  {"id": 3, "t0": 9.08, "t1": 16.20, "kind": "gamesScene", "data": {"yTop": 1996, "yBot": 2001, "highlight": true,
+  {"id": 3, "t0": 9.08, "t1": 16.20, "kind": "gamesScene", "data": {"yTop": 1996, "yBot": 2001,
     "rows": [{"year": 1998, "score": 99, "title": "Легенда о Зельде: Окарина времени", "plat": "N64", "pk": "NIN"}]}},
-  {"id": 4, "t0": 16.20, "t1": 19.56, "kind": "gamesScene", "data": {"yTop": 2024, "yBot": 2029, "fall": true, "echo": 1998,
+  {"id": 4, "t0": 16.20, "t1": 19.56, "kind": "gamesScene", "data": {"yTop": 2024, "yBot": 2029,
     "rows": [{"year": 2026, "score": 99, "title": "GTA VI", "plat": "мульти", "pk": "MUL"}]}},
   {"id": 5, "t0": 19.56, "t1": 28.36, "kind": "gamesScene", "data": {"yTop": 1996, "yBot": 2000, "stagger": true,
     "rows": [
@@ -28,7 +28,7 @@ window.GAMES_DATA = {
       {"year": 2011, "score": 96, "title": "Скайрим", "plat": "мульти", "pk": "MUL"},
       {"year": 2013, "score": 97, "title": "GTA V", "plat": "мульти", "pk": "MUL"}
     ]}},
-  {"id": 8, "t0": 40.60, "t1": 47.13, "kind": "gamesScene", "data": {"yTop": 2012, "yBot": 2019,
+  {"id": 8, "t0": 40.60, "t1": 47.13, "kind": "gamesScene", "data": {"yTop": 2012.4, "yBot": 2019.6,
     "gap": {"from": 2013, "to": 2017, "label": "3,5 ГОДА ТИШИНЫ"},
     "rows": [{"year": 2017, "score": 97, "title": "Зельда: Дыхание дикой природы", "plat": "Switch", "pk": "NIN"}]}},
   {"id": 9, "t0": 47.13, "t1": 53.46, "kind": "exclusivesChart", "data": {"bars": [
@@ -48,7 +48,7 @@ window.GAMES_DATA = {
       {"year": 2023, "score": 96, "title": "Балдурс Гейт 3", "plat": "мульти", "pk": "MUL"},
       {"year": 2023, "score": 96, "title": "Слёзы королевства", "plat": "Switch", "pk": "NIN"}
     ]}},
-  {"id": 12, "t0": 65.16, "t1": 68.13, "kind": "gamesScene", "data": {"yTop": 2024, "yBot": 2029, "echo": 1998,
+  {"id": 12, "t0": 65.16, "t1": 68.13, "kind": "gamesScene", "data": {"yTop": 2024, "yBot": 2029,
     "rows": [{"year": 2026, "score": 96, "title": "Окарина времени", "plat": "Switch 2", "pk": "NIN"}]}},
   {"id": 13, "t0": 68.13, "t1": 70.43, "kind": "ceiling99", "data": {}},
   {"id": 14, "t0": 70.43, "t1": 72.00, "kind": "subscribe", "data": {}}

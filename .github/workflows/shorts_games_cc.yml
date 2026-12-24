@@ -39,20 +39,21 @@ jobs:
           done
           python3 shorts/games_cc/tools/check_fonts.py shorts/games_cc/in/fonts
 
-      - name: рендер движком cinecode (Chrome -> видео) + синтез звука + мастер + листы
+      - name: рендер движком cinecode (Chrome -> видео) + синтез звука + мастер + листы + контрольные кадры 1:1
         env:
           CINECODE_FRAME_TIMEOUT: '120'
         run: |
           cd shorts/games_cc
-          python3 render.py --out out --workers 3
-          ls -la out
+          python3 render.py --out out2 --workers 3
+          ls -la out2 out2/frames
 
       - name: публикация артефакта
         uses: actions/upload-artifact@v4
         with:
-          name: games-short
+          name: games-short-v2
           path: |
-            shorts/games_cc/out/games_short.mp4
-            shorts/games_cc/out/sheet.jpg
-            shorts/games_cc/out/sheet_big_*.jpg
+            shorts/games_cc/out2/games_short.mp4
+            shorts/games_cc/out2/sheet.jpg
+            shorts/games_cc/out2/sheet_big_*.jpg
+            shorts/games_cc/out2/frames/*.jpg
           retention-days: 14
