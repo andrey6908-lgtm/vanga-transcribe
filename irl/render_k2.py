@@ -56,7 +56,7 @@ SPEC = [
     V(rep_end(23) + 0.2, "alps_aerial", 0, "Альпы с борта самолёта", WC, move="in", zoom=0.08),
     F("После суда к нему", "flugzeug_1940_03.jpg", "механики у бомбардировщика", "1940-е · pinimg.com", move="in", zoom=0.12, bw_=True),
     V("И спрашивали уже не о бомбах", "GermanyHandleWithCare", 68, "улица, уличная торговля", "1948 · March of Time · archive.org", move="in", zoom=0.08),
-    V("О следующей войне", "48834UnknownRussianFilm7", 28, "атака через поле", "1945 · archive.org", move="in", zoom=0.1, bw_=True, word_="О СЛЕДУЮЩЕЙ ВОЙНЕ", t_word=0.2, **PF),
+    W("О следующей войне", "О СЛЕДУЮЩЕЙ ВОЙНЕ", bg_v("48834UnknownRussianFilm7", 28, bw=True, **PF), px=120),
 ]
 if __name__ == "__main__":
     run(2, SPEC, music="tense.mp3", hush=[(rep(18) - 1.2, 1.0)])
