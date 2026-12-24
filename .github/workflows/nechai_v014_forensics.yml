@@ -1,0 +1,129 @@
+name: nechai_v014_forensics
+on: workflow_dispatch
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper demucs
+      - name: download source audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "V014_Molfar_Nechai_Prorochestvo_Ukrainy.audio.mp3" -D src --repo ${{ github.repository }}
+      - name: cut new segment and enhance (demucs + loudnorm)
+        run: |
+          ffmpeg -y -ss 0 -to 112 -i "src/V014_Molfar_Nechai_Prorochestvo_Ukrainy.audio.mp3" -ar 16000 -ac 1 out/seg_raw.wav
+          python3 -m demucs --two-stems vocals -n htdemucs -o out/demucs out/seg_raw.wav
+          VOC=$(find out/demucs -iname "vocals.wav" | head -1)
+          ffmpeg -y -i "$VOC" -af loudnorm -ar 16000 -ac 1 out/seg_enh.wav
+      - name: multi-ASR + forced-decoding logprob on disputed phrases
+        run: |
+          python3 - <<'PYEOF'
+          import whisper, torch
+          from whisper.tokenizer import get_tokenizer
+
+          report = ["# V014 (0:00-1:52, новый фрагмент) — усиление звука + мульти-ASR + форс-декодинг\n"]
+
+          model = whisper.load_model("large-v3", device="cpu")
+          init_prompt = "Янукович, Верховна Рада, газета, синьо-жовтий, трезуб, коліна, город"
+
+          for label, kw in [
+              ("temp0_noprompt", dict(temperature=0.0)),
+              ("temp0.2_noprompt", dict(temperature=0.2)),
+              ("temp0_prompt", dict(temperature=0.0, initial_prompt=init_prompt)),
+          ]:
+              r = whisper.transcribe(model, "out/seg_enh.wav", language="uk", word_timestamps=False, fp16=False, verbose=False, **kw)
+              report.append(f"\n## ASR: large-v3 / {label}\n")
+              for seg in r["segments"]:
+                  report.append(f"[{seg['start']:.3f} - {seg['end']:.3f}] {seg['text'].strip()}")
+
+          # forced decoding probes
+          tok = get_tokenizer(multilingual=True, language="uk", task="transcribe")
+
+          def logprob_of(audio_path, ss, to, text):
+              import subprocess
+              clip = "out/_probe_clip.wav"
+              subprocess.run(["ffmpeg","-y","-ss",str(ss),"-to",str(to),"-i",audio_path,"-ar","16000","-ac","1",clip], check=True, capture_output=True)
+              audio = whisper.load_audio(clip)
+              audio = whisper.pad_or_trim(audio)
+              mel = whisper.log_mel_spectrogram(audio, n_mels=model.dims.n_mels).to(model.device)
+              tokens = list(tok.sot_sequence) + tok.encode(text)
+              tokens_t = torch.tensor([tokens])
+              with torch.no_grad():
+                  logits = model(mel.unsqueeze(0), tokens_t)
+              logprobs = torch.log_softmax(logits.float(), dim=-1)
+              total = 0.0
+              n = 0
+              start = len(tok.sot_sequence)
+              for i in range(start, len(tokens)-0):
+                  if i+1 >= tokens_t.shape[1]:
+                      break
+              # simpler: score next-token prediction for each target token after context
+              total = 0.0
+              n = 0
+              ctx = list(tok.sot_sequence)
+              for target in tok.encode(text):
+                  ctx_t = torch.tensor([ctx])
+                  with torch.no_grad():
+                      lg = model(mel.unsqueeze(0), ctx_t)
+                  lp = torch.log_softmax(lg[0, -1].float(), dim=-1)
+                  total += lp[target].item()
+                  n += 1
+                  ctx.append(target)
+              return total, total/max(n,1), n
+
+          probes = [
+              ("yanukovych", 32, 38, [
+                  "Чи правда то, що Янукович буде президентом?",
+                  "Чи правда то, що Янукевич буде президентом?",
+              ]),
+              ("krov_pivkolina", 83, 87, [
+                  "вона тоді стане справжня, коли стане кров'ю півколіна",
+                  "вона тоді стане справжня, коли стане кров'ю повна",
+                  "вона тоді стане справжня, коли стане кров'ю повите коліна",
+              ]),
+              ("syno_zhovtyi", 80, 83, [
+                  "і буде синьо-жовтий прапор, і тризуб буде висіти",
+                  "і буде сино-жовтий прапор, і тризуб буде висіти",
+              ]),
+              ("tiytes_agoroku", 59, 65, [
+                  "надійтеся на город, надійтесь на свої робочі бідні руки",
+                  "тіштеся городу, надійтесь на свої робочі бідні руки",
+                  "тіштеся, аграрику, надійтесь на свої робочі бідні руки",
+              ]),
+              ("centrufudi", 48, 59, [
+                  "а половину десь поділи, та їх молоко й сметана, в Центроспілці",
+                  "а половину десь поділи вліво, та їх молоко й сметана, в Центрофуді",
+              ]),
+          ]
+
+          report.append("\n## Форс-декодинг: сравнение вероятности вариантов\n")
+          for name, ss, to, cands in probes:
+              report.append(f"\nПроба «{name}» [{ss}-{to}s]:")
+              scored = []
+              for c in cands:
+                  try:
+                      total, avg, n = logprob_of("out/seg_enh.wav", ss, to, c)
+                      scored.append((avg, total, n, c))
+                  except Exception as e:
+                      report.append(f"  ОШИБКА на варианте «{c}»: {e}")
+              scored.sort(reverse=True)
+              for avg, total, n, c in scored:
+                  report.append(f"  avg_logprob={avg:7.3f}  total={total:8.2f}  (n_tok={n})  — «{c}»")
+              if len(scored) >= 2:
+                  delta = scored[0][0] - scored[1][0]
+                  status = "вероятно" if delta > 0.3 else "неразборчиво (разрыв мал)"
+                  report.append(f"  ИТОГ: лидер: «{scored[0][3]}», отрыв от второго места Δ={delta:.3f} — статус: {status} по этому методу")
+
+          with open("out/V014_forensics.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(report))
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai_v014_forensics_out
+          path: out/V014_forensics.txt
+          retention-days: 14
