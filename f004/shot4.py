@@ -71,7 +71,7 @@ S.SHOT["zapis"] = sh_zapis
 # ── документ поверх ЖИВОЙ хроники (его слово 23.12: карточки/документы — вставки поверх затемнённой хроники, не на тёмном фоне):
 #    скан/полоса влетает карточкой на затемнённый движущийся кусок, лёгкий наезд к фрагменту (cx, cy), подпись — источник; слово справа — при word_
 def sh_dok(tt, d, t, key, place, date=None, bg=None, cx=0.5, cy=0.25, zoom=0.14, word_=None, icons=(), dim=0.42, tilt=-1.2, side=None):
-    if bg: base = C.fade(grade(f4.clip(bg[0], bg[1], (W, H), 1.05).at(tt), 0.55), dim)
+    if bg: base = C.fade(grade(f4.clip(bg[0], bg[1], (W, H), *(tuple(bg[2:]) or (1.05,))).at(tt), 0.55), dim)   # bg=(ключ, сек[, zoom, cx, cy]) — кроп чужих плашек
     else: base = ambient_bg(tt, d, 61)
     im = f5.foto(key); iw, ih = im.size
     ph_ = int(H * 0.84); pw = int(ph_ * iw / ih); wmax = W * (0.5 if word_ else 0.72)
@@ -91,7 +91,7 @@ S.SHOT["dok"] = sh_dok
 # ── перещёлкиватель и календарь ПОВЕРХ живой хроники (bg=(ключ, секунда)) — в f005 они жили на тёмном фоне
 import fx as _fx
 def _bgclip(tt, d, t, bg, dim=0.45, seed=57):
-    return C.fade(grade(f4.clip(bg[0], bg[1], (W, H), 1.05).at(tt), 0.55), dim) if bg else lamp_bg(tt, d, seed)
+    return C.fade(grade(f4.clip(bg[0], bg[1], (W, H), *(tuple(bg[2:]) or (1.05,))).at(tt), 0.55), dim) if bg else lamp_bg(tt, d, seed)
 def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None, bg=None):
     img = _bgclip(tt, d, t, bg, 0.45, seed)
     lays = [_fx.flip_number(values, C.seg(tt, 0.0, max(0.5, min(d - 0.2, 1.6))), W / 2, H * 0.48, px, color)]

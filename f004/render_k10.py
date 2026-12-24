@@ -37,7 +37,7 @@ SPEC = [
     ("Завтра кто-нибудь скажет", "quote", dict(text="Завтра кто-нибудь скажет…", tc="8 января 1992", who="Олег Макаров, та же запись", px=60, bg=("clip", dict(key="b", sec=2486.0, label=False)))),
     ("Он ждал, что словами", "map", dict(okno="RUW", zone=["Ukraine", "Kazakhstan"], points=[("Киев", "l"), ("Москва", "r")], date="1992", label="ждал: на Украине или в Казахстане", zoom=0.08, step=0.3, zone_step=0.5, fill=45, icons=[("flag", "Киев", 0.3, 80)])),
     ("Сослались на них в Москве", "clip", dict(key="p23", sec=88.0, zoom=1.34, label=False, word_="В МОСКВЕ")),
-    ("Через тридцать один год", "counter", dict(value="31 ГОД", top="через", px=240, count_from=0, bg=("clip", dict(key="p23", sec=58.0, label=False)))),
+    ("Через тридцать один год", "counter", dict(value="31 ГОД", top="через", px=240, count_from=0, bg=("clip", dict(key="p23", sec=58.0, zoom=1.34, cy=0.55, label=False)))),
     # 120 · жаловался: толкуют, как хочется
     ("Собчак в том эфире", "clip", dict(key="b", sec=2187.0, zoom=1.1)),
     ("его слова толкуют", "clip", dict(key="b", sec=2183.0, zoom=1.12, label=False, word_="ТОЛКУЮТ")),
