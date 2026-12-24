@@ -9,6 +9,9 @@ on:
       probe:
         description: "пробные кадры: секунды через запятую (пусто = полный рендер)"
         default: ""
+      workers:
+        description: "потоков рендера (4; при «runner lost communication» — 2)"
+        default: "4"
 permissions:
   contents: write
 jobs:
@@ -59,7 +62,7 @@ jobs:
           gh release upload f004-clips probe/F004_${P}_probe_*.jpg -R ${{ github.repository }} --clobber
       - name: render
         if: ${{ inputs.probe == '' }}
-        run: cd f004 && python3 gate_foto.py && python3 render_${{ inputs.piece }}.py --workers 4 --out out && ls -la out
+        run: cd f004 && python3 gate_foto.py && python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out && ls -la out
       - name: publish
         if: ${{ inputs.probe == '' }}
         env:
