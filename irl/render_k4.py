@@ -36,7 +36,7 @@ SPEC = [
     W("Вечером мир, утром война", "ВЕЧЕРОМ МИР. УТРОМ ВОЙНА.", bg_v("48834UnknownRussianFilm7", 220, bw=True, **PF), px=100),
     V("Третье", "48834UnknownRussianFilm7", 316, "танк на горной дороге", "1945 · archive.org", move="in", zoom=0.08, bw_=True, **PF),
     M("Он видит три клина", ok=EU, wedges=[((24.0, 53.5), (7.5, 52.0)), ((23.0, 51.0), (8.5, 50.0)), ((22.0, 48.8), (11.5, 48.4))], donau=True, points=[("Берлин", "t"), ("Мюнхен", "b"), ("Рур", "l")], date="ТРИ КЛИНА", label="три ударных потока на запад · карта условная", zoom=0.1, zoom_c=(0.45, 0.5)),
-    V("Три ударных потока", "54904-russian-film-liberation-of-zcechslovakia-mos", 32, "танки идут по полю", "1945 · archive.org", move="in", zoom=0.1, bw_=True, **PF),
+    V("Три ударных потока", "54904-russian-film-liberation-of-zcechslovakia-mos", 204, "танки идут по полю", "1945 · archive.org", move="in", zoom=0.1, bw_=True, **PF),
     F("И границу, за которую", "donau_05.jpg", "Дунай у Пассау", "forbes.com", move="in", zoom=0.12),
     V("Голубая вода", "danube_vienna", 72, "Дунай у Вены", WC, move="left", zoom=0.08),
     M("Издатель в скобках", ok=EU, wedges=(), donau=True, points=[("Регенсбург", "t"), ("Пассау", "b"), ("Вена", "r"), ("Будапешт", "b")], glow=["Пассау"], date="ДУНАЙ", label="«голубая вода» — Дунай · карта условная", zoom=0.12, zoom_c=(0.5, 0.55)),
