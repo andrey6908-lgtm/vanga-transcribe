@@ -63,7 +63,7 @@ jobs:
       - name: публикация артефакта
         uses: actions/upload-artifact@v4
         with:
-          name: brazil-short-v2
+          name: brazil-short-v3
           path: |
             shorts/brazil/out/brazil_short.mp4
             shorts/brazil/out/sheet.jpg
