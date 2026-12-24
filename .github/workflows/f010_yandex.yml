@@ -1,6 +1,13 @@
 name: f010_yandex
 on:
   workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в f010/"
+        default: "yandex_plan.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "main"
 permissions:
   contents: write
 jobs:
@@ -11,12 +18,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install pillow
       - env:
-          SBOR_ROOT: ${{ github.workspace }}/f010/sbor_out
+          SBOR_ROOT: ${{ github.workspace }}/f010/sbor_out_${{ inputs.tag }}
         run: |
           cd f010
-          python3 sbor_yandex.py yandex_plan.json
+          python3 sbor_yandex.py ${{ inputs.plan }}
       - env:
-          SBOR_ROOT: ${{ github.workspace }}/f010/sbor_out
+          SBOR_ROOT: ${{ github.workspace }}/f010/sbor_out_${{ inputs.tag }}
         run: |
           cd f010
           python3 - <<'EOF'
@@ -27,10 +34,10 @@ jobs:
           EOF
       - run: |
           cd f010
-          tar cf f010_yandex.tar sbor_out
+          tar cf f010_yandex_${{ inputs.tag }}.tar sbor_out_${{ inputs.tag }}
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd f010
           gh release view f010-src -R ${{ github.repository }} || gh release create f010-src -R ${{ github.repository }} --title f010-src --notes "F010 Сталин — сырьё"
-          gh release upload f010-src f010_yandex.tar -R ${{ github.repository }} --clobber
+          gh release upload f010-src f010_yandex_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
