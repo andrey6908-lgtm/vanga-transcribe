@@ -1,0 +1,42 @@
+name: f010_chronika
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: "comma-separated archive.org identifiers"
+        required: true
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+    steps:
+      - id: gen
+        env:
+          ITEMS: ${{ inputs.items }}
+        run: |
+          python3 -c "
+          import json, os
+          items = [x.strip() for x in os.environ['ITEMS'].split(',') if x.strip()]
+          print('matrix=' + json.dumps(items))
+          " >> "$GITHUB_OUTPUT"
+  fetch:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        id: ${{ fromJson(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: safe name
+        run: echo "SAFE=$(echo '${{ matrix.id }}' | tr -c 'A-Za-z0-9_-' '-')" >> "$GITHUB_ENV"
+      - run: python3 f010/chronika_sbor.py "${{ matrix.id }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chr-${{ env.SAFE }}
+          path: chr_out/
+          if-no-files-found: warn
