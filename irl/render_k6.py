@@ -14,7 +14,7 @@ SPEC = [
     F("А город сровняют с землёй", "freilassing_1945_05.jpg", "разрушенный город, аэрофото", "1945 · waralbum.ru", move="up", zoom=0.12, bw_=True),
     V("Он добавляет", "1948-10-25_Berlin_Airlift_increased", 24, "Эйфелева башня, флаги", "1948 · " + UN, move="in", zoom=0.1, bw_=True, word_="«ЭТО Я ВИЖУ СОВСЕМ ТОЧНО»", t_word=0.6),
     D("В издании пятьдесят пятого", "adlmaier_1955_p050.png", "Адльмайер, «Blick in die Zukunft», 1955", "город с железной башней", bg_v("29egzIoqhQtmBWLAmXTPxw4PQesXSv", 92, bw=True, **PF), cy=0.4, scale=1.0),
-    V("Город с железной башней гибнет", "youtube-Zu5Fec_Xa7k", 364, "ликующая толпа, Париж", "1944 · archive.org", move="in", zoom=0.08, bw_=True),
+    F("Город с железной башней гибнет", "paris_2005_01.jpg", "горящий автобус, пожарные", "2005 · sky.com", move="in", zoom=0.14),
     V("Поджигают свои", "gj_paris_tuileries", 248, "колонна демонстрантов, Париж", "2019 · " + WC, move="in", zoom=0.08),
     F("Будет революция", "paris_2005_2_06.jpg", "пригороды Парижа", "2005", move="in", zoom=0.14),
     V("Есть и свидетель", "GermanyA1958", 420, "улица немецкого города", "1958 · archive.org", move="in", zoom=0.08, bw_=True, word_="ПРИНЦ КОНСТАНТИН БАВАРСКИЙ · 1920–1969", t_word=0.3),
