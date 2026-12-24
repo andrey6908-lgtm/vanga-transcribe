@@ -5,7 +5,7 @@
 Режим --cut <id> <start> <dur> — вырезать кусок в video_out/cut/<id>_<start>.mp4 со звуком."""
 import os, sys, subprocess, csv, math
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get("VIDEO_OUT", os.path.join(HERE, "video_out"))
-MAXLEN = int(os.environ.get("MAXLEN", "1800")); STEP = float(os.environ.get("SHEET_STEP", "4"))
+MAXLEN = int(os.environ.get("MAXLEN", "1800")); STEP = float(os.environ.get("SHEET_STEP", "4")); MAXFR = int(os.environ.get("MAXFR", "120"))
 os.makedirs(os.path.join(OUT, "_sheets"), exist_ok=True); os.makedirs(os.path.join(OUT, "raw"), exist_ok=True)
 def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def dur_of(p):
@@ -27,7 +27,7 @@ def rawpath(vid):
     for f in os.listdir(os.path.join(OUT, "raw")):
         if f.startswith(vid + "."): return os.path.join(OUT, "raw", f)
 def sheet(vid):
-    src = rawpath(vid); d = dur_of(src); n = min(int(d // STEP) + 1, 120); cols = 6; rows = math.ceil(n / cols)
+    src = rawpath(vid); d = dur_of(src); n = min(int(d // STEP) + 1, MAXFR); cols = 6; rows = math.ceil(n / cols)
     vf = "fps=1/%g,scale=320:180,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%%{pts\\:hms}':x=6:y=4:fontsize=20:fontcolor=yellow:box=1:boxcolor=black@0.5,tile=%dx%d" % (STEP, cols, rows)
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-t", str(min(d, n * STEP)), "-vf", vf, "-frames:v", "1", "-q:v", "4", os.path.join(OUT, "_sheets", vid + ".jpg")])
     print("лист", vid, "%.0f с, %d кадров" % (d, n), flush=True)

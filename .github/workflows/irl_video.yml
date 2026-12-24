@@ -14,6 +14,12 @@ on:
       cuts:
         description: "файл вырезок в irl/ (tsv: id, start, dur) — режим нарезки"
         default: ""
+      step:
+        description: "шаг листа кадров, с"
+        default: "4"
+      maxfr:
+        description: "максимум плиток на лист"
+        default: "120"
 permissions:
   contents: write
 jobs:
@@ -27,6 +33,8 @@ jobs:
         if: ${{ inputs.cuts == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          SHEET_STEP: ${{ inputs.step }}
+          MAXFR: ${{ inputs.maxfr }}
         run: |
           cd irl && python3 video_hunt.py ${{ inputs.list }} ${{ inputs.only }}
           ls -la video_out/raw | head -80; du -sh video_out/raw
