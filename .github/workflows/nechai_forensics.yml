@@ -1,0 +1,308 @@
+name: nechai_forensics
+on: workflow_dispatch
+jobs:
+  enhance_asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: V001
+            src: V001_Mudrist_karpatskogo_molfara_FULL_2007
+            ss: "01:36:00"
+            to: "01:40:49"
+            probes: '[{"name":"karti","ss":"01:37:12.0","to":"01:37:15.0","candidates":["ну і на карті її не буде","ну і на які її не буде","ну і на каркі її не буде","ну і на калькі її не буде"]},{"name":"panuvannya","ss":"01:37:05.5","to":"01:37:09.0","candidates":["так як і було вже панування таке","так як і було вже планування таке"]},{"name":"tretya_svitova","ss":"01:38:13.5","to":"01:38:18.0","candidates":["і зірветься третя світова","і зірветься трата світова"]},{"name":"tretya_zalyshytsya","ss":"01:38:20.5","to":"01:38:26.0","candidates":["третя залишиться на кулі земній","трата залишиться на кулі земських","третінка залишиться на кулі земній"]},{"name":"vid_boha","ss":"01:38:07.5","to":"01:38:18.0","candidates":["катаклізми страшні від бога","катаклізми страшні благослови бога"]}]'
+          - id: V004
+            src: V004_Mudrist_karpatskogo_molfara_chast3_2007
+            ss: "00:29:00"
+            to: "00:32:00"
+            probes: '[{"name":"karti","ss":"00:29:43.0","to":"00:29:46.0","candidates":["ну і на карті її не буде","ну і на які її не буде","ну і на каркі її не буде"]},{"name":"panuvannya","ss":"00:29:35.0","to":"00:29:39.5","candidates":["так як і було вже панування таке","так як і було вже планування таке"]},{"name":"tretya_svitova","ss":"00:30:40.0","to":"00:30:45.0","candidates":["і зірветься третя світова","і зірветься трата світова"]}]'
+          - id: V011
+            src: V011_Mudrist_karpatskogo_molfara_film1_seriya5
+            ss: "00:03:00"
+            to: "00:05:30"
+            probes: '[{"name":"panuvannya","ss":"00:03:22.0","to":"00:03:26.5","candidates":["так як і було вже панування таке","так як і було вже планування таке"]},{"name":"tretya_svitova","ss":"00:04:35.0","to":"00:04:41.0","candidates":["і зірветься третя світова","і зірветься трата світова"]}]'
+          - id: V012
+            src: V012_OKru_41s_Ukrainy_na_karte_ne_budet_clip_2007zayavl
+            ss: "00:00:00"
+            to: "00:00:41"
+            probes: '[{"name":"karti","ss":"00:00:38.5","to":"00:00:41.0","candidates":["та певні вона на карті і не буде","та певні вона на калькі і не буде","та певні вона на які і не буде"]}]'
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper demucs transformers soundfile
+      - name: download source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC: ${{ matrix.src }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "${SRC}.audio.mp3" -D src --repo ${{ github.repository }}
+      - name: cut segment and enhance (demucs + loudnorm)
+        env:
+          SRC: ${{ matrix.src }}
+          SS: ${{ matrix.ss }}
+          TO: ${{ matrix.to }}
+        run: |
+          ffmpeg -y -ss "$SS" -to "$TO" -i "src/${SRC}.audio.mp3" -ar 16000 -ac 1 out/seg_raw.wav
+          python3 -m demucs --two-stems vocals -n htdemucs -o out/demucs out/seg_raw.wav
+          VOC=$(find out/demucs -iname "vocals.wav" | head -1)
+          ffmpeg -y -i "$VOC" -af loudnorm -ar 16000 -ac 1 out/seg_enh.wav
+      - name: multi-ASR + ukrainian model + forced-decoding logprob
+        env:
+          ID: ${{ matrix.id }}
+          SS: ${{ matrix.ss }}
+          PROBES: ${{ matrix.probes }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, json, subprocess, whisper, torch
+          from whisper.tokenizer import get_tokenizer
+
+          id_ = os.environ["ID"]
+          ss_root = os.environ["SS"]
+          probes = json.loads(os.environ["PROBES"])
+
+          def to_sec(t):
+              h, m, s = t.split(":")
+              return int(h) * 3600 + int(m) * 60 + float(s)
+
+          root_off = to_sec(ss_root)
+
+          def fmt(t):
+              t = t + root_off
+              h = int(t // 3600); mi = int((t % 3600) // 60); s = t % 60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+
+          report = [f"# {id_} — усиление звука + мульти-ASR + форс-декодинг, окно {ss_root}..\n"]
+
+          model = whisper.load_model("large-v3", device="cpu")
+
+          print_init = os.environ.get("INIT_PROMPT", "")
+          init_prompt = "карті, третя світова, панування, планування, трата, путін"
+
+          for label, kw in [
+              ("temp0_noprompt", dict(temperature=0.0)),
+              ("temp0.2_noprompt", dict(temperature=0.2)),
+              ("temp0_prompt", dict(temperature=0.0, initial_prompt=init_prompt)),
+          ]:
+              r = whisper.transcribe(model, "out/seg_enh.wav", language="uk", word_timestamps=False, fp16=False, verbose=False, **kw)
+              report.append(f"\n## ASR: large-v3 / {label}\n")
+              for seg in r["segments"]:
+                  report.append(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}")
+
+          # украинская модель (best-effort, не критично если недоступна)
+          report.append("\n## ASR: украинская модель (wav2vec2)\n")
+          uk_ok = False
+          for mid in ["Yehor/wav2vec2-xls-r-300m-uk-with-small-lm", "robinhad/wav2vec2-xls-r-300m-uk"]:
+              try:
+                  from transformers import pipeline
+                  asr = pipeline("automatic-speech-recognition", model=mid)
+                  import soundfile as sf
+                  audio, sr = sf.read("out/seg_enh.wav")
+                  res = asr({"array": audio, "sampling_rate": sr})
+                  report.append(f"модель {mid}: {res.get('text','')}")
+                  uk_ok = True
+                  break
+              except Exception as e:
+                  report.append(f"модель {mid} — ошибка/недоступна: {e}")
+          if not uk_ok:
+              report.append("украинская модель НЕДОСТУПНА ни одна из опробованных — пропущено.")
+
+          # форс-декодинг logprob
+          tokenizer = get_tokenizer(multilingual=True, language="uk", task="transcribe")
+
+          def score_candidates(mel, candidates):
+              results = []
+              with torch.no_grad():
+                  audio_features = model.encoder(mel)
+                  for text in candidates:
+                      toks = tokenizer.encode(text)
+                      sot = list(tokenizer.sot_sequence_including_notimestamps)
+                      seq = sot + toks
+                      inp = torch.tensor([seq]).to(model.device)
+                      logits = model.decoder(inp, audio_features)
+                      logprobs = torch.log_softmax(logits.float(), dim=-1)
+                      total = 0.0
+                      for i, tok in enumerate(toks):
+                          pos = len(sot) - 1 + i
+                          total += logprobs[0, pos, tok].item()
+                      avg = total / max(len(toks), 1)
+                      results.append((text, round(total, 2), round(avg, 3), len(toks)))
+              results.sort(key=lambda r: r[2], reverse=True)
+              return results
+
+          report.append("\n## Форс-декодинг: сравнение вероятности вариантов\n")
+          for p in probes:
+              p_ss = to_sec(p["ss"]) - root_off
+              p_to = to_sec(p["to"]) - root_off
+              clip = f"out/probe_{p['name']}.wav"
+              subprocess.run(["ffmpeg", "-y", "-ss", str(p_ss), "-to", str(p_to), "-i", "out/seg_enh.wav", clip], check=True)
+              audio = whisper.load_audio(clip)
+              audio = whisper.pad_or_trim(audio)
+              mel = whisper.log_mel_spectrogram(audio, model.dims.n_mels).to(model.device).unsqueeze(0)
+              scores = score_candidates(mel, p["candidates"])
+              report.append(f"\nПроба «{p['name']}» [{p['ss']}–{p['to']}]:")
+              for text, total, avg, ntok in scores:
+                  report.append(f"  avg_logprob={avg:>8}  total={total:>8}  (n_tok={ntok})  — «{text}»")
+              if len(scores) >= 2:
+                  margin = scores[0][2] - scores[1][2]
+                  verdict = f"лидер: «{scores[0][0]}», отрыв от второго места Δ={round(margin,3)}"
+                  if margin < 0.25:
+                      verdict += " — РАЗРЫВ МАЛ, статус: неразборчиво по этому методу"
+                  else:
+                      verdict += " — статус: вероятно по этому методу"
+                  report.append(f"  ИТОГ: {verdict}")
+
+          with open(f"out/{id_}_forensics.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(report))
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai3_enhance_asr_${{ matrix.id }}
+          path: out/*.txt
+          retention-days: 14
+
+  diarize_v001:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper speechbrain scikit-learn soundfile
+      - name: download + cut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3" -D src --repo ${{ github.repository }}
+          ffmpeg -y -ss 01:36:00 -to 01:40:49 -i "src/V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3" -ar 16000 -ac 1 out/seg.wav
+      - name: whisper boundaries + speaker embeddings + clustering
+        run: |
+          python3 - <<'PYEOF'
+          import whisper, torch, subprocess, soundfile as sf, numpy as np
+          from sklearn.cluster import AgglomerativeClustering
+          from speechbrain.inference.speaker import EncoderClassifier
+
+          offset = 1*3600 + 36*60
+          def fmt(t):
+              t = t + offset
+              h = int(t // 3600); mi = int((t % 3600) // 60); s = t % 60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+
+          model = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(model, "out/seg.wav", language="uk", fp16=False, verbose=False, temperature=0.0)
+          segs = [s for s in r["segments"] if s["end"] - s["start"] >= 0.4]
+
+          classifier = EncoderClassifier.from_hparams(source="speechbrain/spkrec-ecapa-voxceleb", savedir="pretrained_ecapa")
+          audio, sr = sf.read("out/seg.wav")
+
+          embs = []
+          for s in segs:
+              a = audio[int(s["start"]*sr):int(s["end"]*sr)]
+              if len(a) < sr * 0.2:
+                  embs.append(None)
+                  continue
+              sig = torch.tensor(a).float().unsqueeze(0)
+              with torch.no_grad():
+                  e = classifier.encode_batch(sig).squeeze().numpy()
+              embs.append(e / (np.linalg.norm(e) + 1e-8))
+
+          valid_idx = [i for i, e in enumerate(embs) if e is not None]
+          X = np.stack([embs[i] for i in valid_idx])
+          labels = AgglomerativeClustering(n_clusters=2, metric="cosine", linkage="average").fit_predict(X)
+
+          dur = {0: 0.0, 1: 0.0}
+          for i, lab in zip(valid_idx, labels):
+              dur[lab] += segs[i]["end"] - segs[i]["start"]
+          main_cluster = 0 if dur[0] >= dur[1] else 1
+          name = {main_cluster: "Нечай (вероятно, говорит дольше)", 1 - main_cluster: "Корреспондент (вероятно, говорит меньше)"}
+
+          lab_map = {i: l for i, l in zip(valid_idx, labels)}
+          out = ["# V001 01:36:00-01:40:49 — диаризация (speechbrain ECAPA + agglomerative, 2 кластера)\n"]
+          out.append(f"Суммарная длительность речи: кластер0={round(dur[0],1)}с, кластер1={round(dur[1],1)}с\n")
+          for i, s in enumerate(segs):
+              lab = lab_map.get(i)
+              who = name.get(lab, "?") if lab is not None else "(слишком коротко для анализа)"
+              out.append(f"[{fmt(s['start'])} - {fmt(s['end'])}] [{who}] {s['text'].strip()}")
+
+          with open("out/v001_diarization.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(out))
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai3_diarize_v001
+          path: out/v001_diarization.txt
+          retention-days: 14
+
+  subtitles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: V001
+            url: "https://www.youtube.com/watch?v=yEAWoBeJ5Y4"
+          - id: V002
+            url: "https://www.youtube.com/watch?v=EU1v6ygmxDg"
+          - id: V003
+            url: "https://www.youtube.com/watch?v=2TQeEfJ2GR8"
+          - id: V004
+            url: "https://www.youtube.com/watch?v=Y9BeW4Lk68Q"
+          - id: V006
+            url: "https://www.youtube.com/watch?v=xCKAwiLcTnY"
+          - id: V008
+            url: "https://www.youtube.com/watch?v=1eIwklZEulQ"
+          - id: V010
+            url: "https://youtu.be/bnTxFHH3BwM"
+          - id: V011
+            url: "https://youtu.be/SVId8j07ysM"
+    steps:
+      - run: pip install -U yt-dlp
+      - name: download subs
+        env:
+          ID: ${{ matrix.id }}
+          URL: ${{ matrix.url }}
+        run: |
+          mkdir -p out
+          yt-dlp --write-subs --write-auto-subs --sub-langs "uk,uk-orig,ru,en" --skip-download -o "out/${ID}.%(ext)s" "$URL" || echo "NOSUBS_OR_FAILED" > "out/${ID}_FAILED.txt"
+          ls -la out || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai3_subtitles_${{ matrix.id }}
+          path: out/*
+          retention-days: 14
+          if-no-files-found: ignore
+
+  full_v001:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: download full audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src out
+          gh release download nechai-audio-v1 -p "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3" -D src --repo ${{ github.repository }}
+      - name: full transcribe
+        run: |
+          python3 - <<'PYEOF'
+          import whisper
+          model = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(model, "src/V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3", language="uk", fp16=False, verbose=False, temperature=0.0)
+          def fmt(t):
+              h = int(t // 3600); mi = int((t % 3600) // 60); s = t % 60
+              return f"{h:02d}:{mi:02d}:{s:06.3f}"
+          with open("out/V001_FULL_largev3.txt", "w", encoding="utf-8") as f:
+              for seg in r["segments"]:
+                  f.write(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}\n")
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechai3_full_v001
+          path: out/V001_FULL_largev3.txt
+          retention-days: 14
