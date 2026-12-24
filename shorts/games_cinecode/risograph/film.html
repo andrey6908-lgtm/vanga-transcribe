@@ -223,14 +223,18 @@ function riKnock(g, S, path) {                                     // paper-whit
   g.save(); path(g); g.clip(); g.globalCompositeOperation = 'source-over'; g.fillStyle = PALETTE.paper; g.fillRect(0, 0, S.W, S.H); g.restore();
 }
 function riPaper(g, S) { g.fillStyle = PALETTE.paper; g.fillRect(0, 0, S.W, S.H); }
-function regOffset(seed, t, kickAt = -1, kickAmt = 10) {            // fixed per-shot misregistration + an optional decaying kick
+function regOffset(seed, t, kickAt = -1, kickAmt = 10) {            // fixed per-shot misregistration + a slow drift + an optional decaying kick
   const r = rng(seed), dx = (r() - 0.5) * 4, dy = (r() - 0.5) * 3;
+  const wob = Math.sin(t * 2.1 + seed * 1.7) * 3.4, wob2 = Math.cos(t * 1.4 + seed * 2.3) * 2.1;    // registration never sits dead still
   let kx = 0, ky = 0;
   if (kickAt >= 0) { const dt = t - kickAt; if (dt >= 0 && dt < 0.3) { const e = Math.exp(-dt * 10) * Math.cos(dt * 40); kx = kickAmt * e; ky = kickAmt * 0.6 * e; } }
-  return [dx + kx, dy + ky];
+  return [dx + wob + kx, dy + wob2 + ky];
 }
 function riText(g, S, str, x, y, size, ink, weight = 700, align = 'center', role = 'display') {
-  setType(g, TYPE, role, size, { weight }); g.fillStyle = ink; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(str, x, y);
+  setType(g, TYPE, role, size, { weight }); g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const halo = ink === PALETTE.paper ? PALETTE.ink : PALETTE.paper;
+  g.lineWidth = size * 0.24; g.strokeStyle = halo; g.strokeText(str, x, y);
+  g.fillStyle = ink; g.fillText(str, x, y);
 }
 function rectPath(x, y, w, h) { return (g) => { g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); }; }
 function circPath(x, y, r) { return (g) => { g.beginPath(); g.arc(x, y, r, 0, TAU); }; }
@@ -318,7 +322,7 @@ function pagesTurn(g, S, k, t, seed, cardName, games, ink1first = true) {
   riPaper(g, S);
   const [dx, dy] = regOffset(seed, t); g.save(); g.translate(dx, dy);
   riText(g, S, cardName, S.W / 2, S.H * 0.14, S.u * 0.04, PALETTE.ink1, 700);
-  const rowY = [0.30, 0.47, 0.64, 0.81];
+  const rowY = [0.24, 0.40, 0.56, 0.72];
   for (let i = 0; i < games.length; i++) {
     const kk = Math.min(1, Math.max(0, k * 1.5 - i * 0.16) * 2.2);
     if (kk <= 0) continue;
@@ -368,6 +372,7 @@ function riGap(g, k, t, S) {
 
 function riStats(g, k, t, S) {
   riPaper(g, S);
+  const [dxS, dyS] = regOffset(10, t); g.save(); g.translate(dxS, dyS);
   riText(g, S, 'КТО ХОЗЯИН СПИСКА?', S.W / 2, S.H * 0.12, S.u * 0.04, PALETTE.ink1, 700);
   const n = EXCLUSIVES.length, cols = 3, rows = 2, cw = S.W / cols, chh = S.H * 0.3;
   for (let i = 0; i < n; i++) {
@@ -381,11 +386,13 @@ function riStats(g, k, t, S) {
     riText(g, S, String(on), cx, cy + S.u * 0.07, S.u * 0.034, PALETTE.ink1, 700);
     riText(g, S, e.label, cx, cy + S.u * 0.1, S.u * 0.018, PALETTE.ink2, 600, 'center', 'text');
   }
+  g.restore();
   riCaptions(g, S, t);
 }
 
 function riSeries(g, k, t, S) {
   riPaper(g, S);
+  const [dxR, dyR] = regOffset(11, t); g.save(); g.translate(dxR, dyR);
   riText(g, S, 'САМЫЕ ЧАСТЫЕ СЕРИИ', S.W / 2, S.H * 0.14, S.u * 0.038, PALETTE.ink1, 700);
   const stamp = (n, y, ink, which, label, kOff) => {
     const w = S.u * 0.1, gap = S.u * 0.02, x0 = S.W / 2 - (n * (w + gap)) / 2;
@@ -395,6 +402,7 @@ function riSeries(g, k, t, S) {
   };
   stamp(5, S.H * 0.40, PALETTE.ink1, 1, 'ЗЕЛЬДА', 0);
   stamp(4, S.H * 0.68, PALETTE.ink2, 2, 'GTA', 0.42);
+  g.restore();
   riCaptions(g, S, t);
 }
 
@@ -413,6 +421,7 @@ function riAgain(g, k, t, S) {
 
 function riCeiling(g, k, t, S) {
   riPaper(g, S);
+  const [dxC, dyC] = regOffset(12, t); g.save(); g.translate(dxC, dyC);
   riText(g, S, '99 · ПОТОЛОК', S.W / 2, S.H * 0.16, S.u * 0.044, PALETTE.ink1, 800);
   const full = EASE.out(Math.min(1, k * 1.6));
   riInk(g, S, circPath(S.W * 0.36, S.H * 0.44, S.u * 0.2), PALETTE.ink1, 1, 1);
@@ -426,6 +435,7 @@ function riCeiling(g, k, t, S) {
   riText(g, S, '100?', S.W * 0.66, S.H * 0.44, S.u * 0.055, PALETTE.ink2, 700);
   g.restore();
   riText(g, S, 'КТО ПЕРВЫМ ВОЗЬМЁТ СОТНЮ?', S.W / 2, S.H * 0.68, S.u * 0.03, PALETTE.ink1, 600, 'center', 'text');
+  g.restore();
   riCaptions(g, S, t);
 }
 
@@ -1829,7 +1839,7 @@ if (q.get('textcheck')) {
     const pad = 3 + (this.shadowBlur || 0) + Math.abs(this.shadowOffsetX || 0) + Math.abs(this.shadowOffsetY || 0);
     const x0 = Math.max(0, Math.floor(Math.min(...pts.map((p) => p[0])) - pad)), x1 = Math.min(W, Math.ceil(Math.max(...pts.map((p) => p[0])) + pad));
     const y0 = Math.max(0, Math.floor(Math.min(...pts.map((p) => p[1])) - pad)), y1 = Math.min(H, Math.ceil(Math.max(...pts.map((p) => p[1])) + pad));
-    if (x1 - x0 < 2 || y1 - y0 < 2) return orig.call(this, str, x, y, ...rest);
+    if (!Number.isFinite(x0) || !Number.isFinite(x1) || !Number.isFinite(y0) || !Number.isFinite(y1) || x1 - x0 < 2 || y1 - y0 < 2) return orig.call(this, str, x, y, ...rest);
     const before = this.getImageData(x0, y0, x1 - x0, y1 - y0).data;
     const result = orig.call(this, str, x, y, ...rest);
     const after = this.getImageData(x0, y0, x1 - x0, y1 - y0).data;
