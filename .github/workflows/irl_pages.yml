@@ -1,0 +1,38 @@
+name: irl_pages
+on:
+  workflow_dispatch:
+    inputs:
+      dpi:
+        description: "разрешение рендера страниц"
+        default: "200"
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: сканы из закрытого репозитория irlmaier-transcribe
+        env:
+          T: ${{ secrets.IRL_TOKEN }}
+        run: git clone -q --depth 1 "https://x-access-token:${T}@github.com/andrey6908-lgtm/irlmaier-transcribe.git" src && ls src/pdf | wc -l
+      - name: книга Берндта (archive.org, PDF)
+        run: |
+          curl -fsSL --retry 3 --max-time 600 -o src/pdf/berndt_2009.pdf "https://archive.org/download/berndt-stephan-alois-irlmaier-ein-mann-sagt-was-er-sieht-der-seher/berndt-stephan-alois-irlmaier-ein-mann-sagt-was-er-sieht-der-seher.pdf" || echo "Берндт не скачался"
+          ls -la src/pdf/berndt_2009.pdf || true
+      - name: рендер всех страниц в PNG
+        env:
+          DPI: ${{ inputs.dpi }}
+        run: |
+          mkdir -p pages
+          for f in src/pdf/*.pdf; do b=$(basename "$f" .pdf); mkdir -p "pages/$b"; pdftoppm -r "$DPI" -png "$f" "pages/$b/p"; echo "$b: $(ls pages/$b | wc -l) стр."; done
+          cp src/pdf/urteil_1947_scan.jpg pages/
+          du -sh pages; tar cf pages_${DPI}.tar pages
+      - name: релиз irl-src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view irl-src -R ${{ github.repository }} >/dev/null 2>&1 || gh release create irl-src -R ${{ github.repository }} -t "ИРЛЬМАЙЕР: исходники" -n "страницы сканов, материал, озвучка фильма «Предсказания Алоиса Ирльмайера»"
+          gh release upload irl-src pages_${{ inputs.dpi }}.tar -R ${{ github.repository }} --clobber
