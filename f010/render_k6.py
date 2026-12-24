@@ -14,7 +14,7 @@ EUR = K.Okno((16.0, 71.6), (40.0, 60.0))
 FOTO = "фото: Яндекс.Картинки, источник в реестре"; SRC = "хроника · archive.org"
 S.AMBIENT = [ph("berlin_1945_ruins_berlin_1945_ruins_01.webp"), ph("berlin_1945_ruins_berlin_1945_ruins_06.jpg"), ph("berlin_1945_ruins_b_berlin_1945_ruins_b_01.jpg"), ph("berlin_1945_ruins_b_berlin_1945_ruins_b_02.jpg"),
              ph("berlin_rebuilt_berlin_rebuilt_01.jpg"), ph("berlin_rebuilt_berlin_rebuilt_03.jpg"), ph("berlin_rebuilt_berlin_rebuilt_04.jpg"), ph("berlin_rebuilt_berlin_rebuilt_06.webp"),
-             ph("tokyo_1945_ruins_tokyo_1945_ruins_02.jpg"), ph("tokyo_1945_ruins_tokyo_1945_ruins_04.jpg"), ph("molotov_b_molotov_b_02.jpg"), ph("molotov_b_molotov_b_03.jpg")]
+             ph("tokyo_1945_ruins_tokyo_1945_ruins_04.jpg"), ph("beria_r4_beria_r4_01.jpg"), ph("molotov_b_molotov_b_02.jpg"), ph("molotov_b_molotov_b_03.jpg")]
 def dt(a, b): return max(0.0, cue(a) - cue(b))
 SPEC = [
     (0.0, "title", dict(name="6 НОЯБРЯ 1944", sub="Москва · доклад о двадцать седьмой годовщине Октября", px=160)),
@@ -24,9 +24,11 @@ SPEC = [
     ("Этих слов в записи его голосом", "paper", dict(head="ЗАПИСИ ГОЛОСОМ НЕТ", lines=["доклад 6 ноября 1944 · Сочинения, том 15, с. 201", "в доступных записях этих слов не нашлось", "читаем по тексту"], mark=1, seed=91, px=44)),
     ("«История показывает", "quote", dict(text="История показывает, что достаточно короткого периода времени в 20–30 лет, чтобы Германия оправилась от поражения и восстановила свою мощь.", tc="6 НОЯБРЯ 1944", who="доклад · Сочинения, том 15, с. 201 · читает диктор", px=46,
                                       bg=("foto", dict(key=ph("berlin_1945_ruins_berlin_1945_ruins_05.jpg"), place="Берлин, 1945", date=FOTO, cx=0.5, cy=0.4, zoom=0.04)))),
+    ("чтобы Германия оправилась", "chron", dict(file="berlin_ruins_b.mp4", start=1.5, place="Берлин, июль 1945 · цветная хроника флота США", date=SRC, tape_k=0.15, word_="20–30 ЛЕТ")),
     ("Июль сорок пятого. Германия разбита", "chron", dict(file="berlin_ruins_a.mp4", start=1.5, place="Берлин, июль 1945 · цветная хроника флота США", date=SRC, tape_k=0.15, word_="РАЗБИТА"), "wipe"),
     ("В Кремле премьер Китая", "portrait", dict(key=ph("soong_a.jpg"), who="Сун Цзывэнь", what="премьер Китайской Республики · переговоры в Москве, июль 1945", year="1945", cy=0.2)),
     ("Китайская сторона записывает за Сталиным", "paper", dict(head="ЗАПИСЬ КИТАЙСКОЙ СТОРОНЫ · 2 И 7 ИЮЛЯ 1945", lines=["все думали, что Германия не встанет —", "ей хватило пятнадцати — двадцати лет", "с Японией будет то же самое"], mark=1, seed=92, px=44, caption_=("Центр Вильсона, цифровой архив · перевод наш", None))),
+    ("а ей хватило пятнадцати", "flip", dict(values=["1918", "1925", "1933", "1939"], label="Германия поднялась за 15–20 лет", px=240, sub="1918 → 1939")),
     ("С Японией будет то же самое", "foto", dict(key=ph("tokyo_1945_ruins_tokyo_1945_ruins_01.jpg"), place="Токио, 1945", date=FOTO, cx=0.5, cy=0.4, zoom=0.08, word_="ЯПОНИЯ")),
     ("Что вышло? Поднялись обе", "mosaic", dict(keys=[ph("berlin_1945_ruins_berlin_1945_ruins_03.jpg"), ph("berlin_rebuilt_berlin_rebuilt_05.jpg"), ph("tokyo_1945_ruins_tokyo_1945_ruins_03.jpg"), ph("berlin_rebuilt_berlin_rebuilt_02.jpg")], caps=[("Берлин 1945 и наши дни · Токио 1945", FOTO)]), "wipe"),
     ("Новой войны не начала ни та", "stamps", dict(items=[("НОВОЙ ВОЙНЫ — НЕТ", "grey")], px=100, bg=("foto", dict(key=ph("berlin_rebuilt_berlin_rebuilt_02.jpg"), place="Берлин, наши дни", date=FOTO, cx=0.5, cy=0.4, zoom=0.05)))),
@@ -46,6 +48,7 @@ SPEC = [
     ("Снова. Что именно", "words", dict(text="СНОВА", sub="что именно?", px=220), "wipe"),
     ("В одном русском переводе", "strike", dict(items=[("«ПОПРОБУЕМ ЕЩЁ» — русский перевод", 0.0, dt("Мы нашли сербский текст", "В одном русском переводе")), ("«PA OPET NANOVO» — сербский текст", dt("Мы нашли сербский текст", "В одном русском переводе"), None), ("ОПЯТЬ ЗАНОВО", dt("Опять заново", "В одном русском переводе"), None)], title="как в тексте", px=52, y0=320,
                                       bg=("foto", dict(key=ph("djilas2_djilas2_03.png"), place="Джилас", date=FOTO, cx=0.5, cy=0.3, zoom=0.04, bw=True)))),
+    ("Опять заново", "words", dict(text="ОПЯТЬ ЗАНОВО", sub="«pa opet nanovo» · сербский текст Джиласа", px=130, bg=("foto", dict(key=ph("tito2_tito2_03.jpg"), place="Тито", date=FOTO, cx=0.5, cy=0.3, zoom=0.05, bw=True)))),
     ("Слово «снова» точное", "stamps", dict(items=[("ТОЧНОЕ", "red")], px=150, bg=("foto", dict(key=ph("djilas2_djilas2_04.jpg"), place="Джилас", date=FOTO, cx=0.5, cy=0.3, zoom=0.04, bw=True)))),
     ("Теперь оговорки, все сразу", "paper", dict(head="ОГОВОРКИ", lines=["свидетель один", "записано по памяти, через годы"], seed=94, px=48), "wipe"),
     ("За столом сидело не меньше десяти", "seats", dict(total=12, lit=[0], cols=12, top="за столом — не меньше десяти человек · рассказ один", number=("1 СВИДЕТЕЛЬ", "второго рассказа нет"), t_num=1.0)),
