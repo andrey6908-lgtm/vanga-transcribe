@@ -40,7 +40,7 @@ jobs:
           cd irl && P=$(echo ${{ inputs.piece }} | tr a-z A-Z) && mkdir -p probe
           case "$PROBE" in *,*) ARG="--frames $PROBE";; *) ARG="--step $PROBE";; esac
           python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt || python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt
-          cp probe/${P}_probe.jpg IRL_${P}_probe.jpg && gh release upload irl-src IRL_${P}_probe.jpg -R ${{ github.repository }} --clobber
+          cp probe/IRL_${P}_probe.jpg IRL_${P}_probe.jpg && gh release upload irl-src IRL_${P}_probe.jpg -R ${{ github.repository }} --clobber
           mkdir -p ../results/irl && cp IRL_${P}_probe.jpg probe/log_$P.txt ../results/irl/
           cd .. && git config user.name irl && git config user.email irl@users.noreply.github.com && git add results/irl && git commit -qm "ИРЛЬМАЙЕР $P: пробные кадры" || true
           for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
