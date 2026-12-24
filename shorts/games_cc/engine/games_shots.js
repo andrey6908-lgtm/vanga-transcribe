@@ -123,14 +123,15 @@
     var xOff = C.lerp(-340, 0, flyE);
     ctx.translate(xOff, 0);
     var col = PK[entry.pk] || PK.MUL;
-    var elbowX = 70;
+    var elbowX = 70, runY = rowY - 58; // горизонтальный пролёт НАД годом, чтобы не пересекать цифры
     neon(ctx, function (c) {
-      c.beginPath(); c.moveTo(AXIS_X, yearY); c.lineTo(elbowX, yearY); c.lineTo(elbowX, rowY); c.lineTo(PLAQUE_X - 6, rowY);
+      c.beginPath(); c.moveTo(AXIS_X, yearY); c.lineTo(elbowX, yearY); c.lineTo(elbowX, runY); c.lineTo(PLAQUE_X - 6, runY); c.lineTo(PLAQUE_X - 6, rowY - PLAQUE_H / 2);
     }, col, 6);
     var sp = (flyE * 1.6) % 1;
     var sx, sy;
-    if (sp < 0.5) { sx = C.lerp(AXIS_X, elbowX, sp / 0.5); sy = C.lerp(yearY, rowY, sp / 0.5); }
-    else { sx = C.lerp(elbowX, PLAQUE_X - 6, (sp - 0.5) / 0.5); sy = rowY; }
+    if (sp < 0.4) { sx = C.lerp(AXIS_X, elbowX, sp / 0.4); sy = C.lerp(yearY, runY, sp / 0.4); }
+    else if (sp < 0.8) { sx = C.lerp(elbowX, PLAQUE_X - 6, (sp - 0.4) / 0.4); sy = runY; }
+    else { sx = PLAQUE_X - 6; sy = C.lerp(runY, rowY - PLAQUE_H / 2, (sp - 0.8) / 0.2); }
     halo(ctx, sx, sy, 20, 'rgba(255,255,255,0.9)', Math.max(0, 1 - sp));
 
     // год — 64px серым, у x=60..190 (правый край, чтобы не задевать плашку с x=200)
