@@ -1,0 +1,29 @@
+name: f007_sbor_one
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "файл плана в f007/"
+        default: "sbor_plan_r2.json"
+      tag:
+        description: "метка (имя тарбола f007_sbor_<tag>.tar)"
+        default: "r2"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f007
+          export SBOR_ROOT=$PWD/sbor_out; mkdir -p $SBOR_ROOT
+          python3 sbor.py ${{ inputs.plan }} 2>&1 | tee sbor_out/sbor.log || true
+          python3 sbor.py ${{ inputs.plan }} --sheets || true
+          tar cf f007_sbor_${{ inputs.tag }}.tar sbor_out
+          tar cf f007_sbor_${{ inputs.tag }}_sheets.tar sbor_out/_sheets sbor_out/sbor.log sbor_out/sources.tsv || tar cf f007_sbor_${{ inputs.tag }}_sheets.tar sbor_out/sbor.log
+          gh release upload f007-src f007_sbor_${{ inputs.tag }}.tar f007_sbor_${{ inputs.tag }}_sheets.tar -R ${{ github.repository }} --clobber
