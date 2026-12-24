@@ -1,0 +1,21 @@
+name: f010_tables
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy pillow
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f010 && mkdir -p archiv/clips
+          gh release download f010-src -R ${{ github.repository }} -p f010_material.tar --clobber && tar xf f010_material.tar -C archiv
+          python3 tables.py || true
+          mkdir -p ../results/f010 && cp raskadrovka.tsv raskadrovka_check.txt voice/tekst_s_sekundami.tsv ../results/f010/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f010 && git commit -m "F010: таблица раскадровки и проверки" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
