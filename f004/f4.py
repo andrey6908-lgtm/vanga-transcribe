@@ -72,7 +72,17 @@ def clip_name(key, sec): return "%s_%s.mp4" % (key, ("%.1f" % float(sec)).rstrip
 def clip(key, sec, size=(W, H), zoom=1.0, cx=0.5, cy=0.5):
     nm = (key, sec, size, zoom, cx, cy)
     if nm not in _cv: _cv[nm] = C.Vid(os.path.join(CLIPS, clip_name(key, sec)), size=size, zoom=zoom, cx=cx, cy=cy)
+    _used.add(nm)
     return _cv[nm]
+_used = set()
+def prune_clips():
+    """после кадра: закрыть ffmpeg у кусков, не тронутых в этом кадре — иначе десятки живых декодеров на воркер, раннер GitHub (7 ГБ) теряет связь (24.12: K1–K7 падали)"""
+    for nm, v in _cv.items():
+        if nm not in _used and v.p is not None:
+            try: v.p.kill(); v.p.wait(timeout=2)
+            except Exception: pass
+            v.p = None
+    _used.clear()
 NEEDED = {}
 def need(key, sec, dur): NEEDED[(key, float(sec))] = max(NEEDED.get((key, float(sec)), 0.0), float(dur))
 
@@ -122,7 +132,7 @@ def render_chunk(args):
     cmd = [C.ffmpeg(), "-nostdin", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(i0, i1): p.stdin.write(_FRAME(i / FPS).tobytes())
+    for i in range(i0, i1): p.stdin.write(_FRAME(i / FPS).tobytes()); prune_clips()
     p.stdin.close(); p.wait(); return out
 def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.07, duck_vol=0.025, extra=0.0, name=None):
     global _FRAME; _FRAME = frame_fn; TOTAL = DUR + extra; name = name or "F004_%s" % PIECE
