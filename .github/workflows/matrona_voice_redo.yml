@@ -1,0 +1,59 @@
+name: matrona_voice_redo
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "перезаписать реплики диктора (номера через пробел или запятую)"
+        default: "5 25"
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy openai-whisper
+
+      - name: клипы из релиза (докачка) + лог попыток
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona
+          gh release download matrona -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+          gh release download matrona -R ${{ github.repository }} -p golos_clips.tar --clobber && tar xf golos_clips.tar && rm golos_clips.tar
+          (gh release download matrona -R ${{ github.repository }} -p attempts_log.json -D voice/src --clobber) || echo "лога попыток ещё нет"
+          test -f voice/src/segments.json || { echo "нет voice/src/segments.json в репозитории"; exit 1; }
+
+      - name: перезапись указанных реплик
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd matrona
+          REDO=$(echo "${{ inputs.redo }}" | tr ' ' ',' | tr -s ',')
+          echo "реплики на перезапись: $REDO"
+          python3 voice_gen.py --redo "$REDO"
+
+      - name: дорожка (пересборка)
+        run: cd matrona && python3 voice_build.py && ffprobe -v error -show_entries format=duration -of csv=p=0 voice/voice.mp3
+
+      - name: сверка Whisper'ом (одна попытка, без падения по расхождению)
+        run: cd matrona && MT_ATTEMPT=1 python3 words.py || true
+
+      - name: выгрузка в релиз matrona
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona
+          tar cf voice_clips.tar voice/clips
+          gh release upload matrona voice_clips.tar voice/voice.mp3 voice/timeline.json voice/words_check.txt voice/words.json voice/src/attempts_log.json -R ${{ github.repository }} --clobber
+
+      - name: коммит timeline.json + words_check.txt (другие файлы matrona/ не трогаем)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name matrona-voice && git config user.email matrona-voice@users.noreply.github.com
+          git add matrona/voice/timeline.json matrona/voice/words_check.txt
+          git commit -qm "МАТРОНА: произношение реплик ${{ inputs.redo }} (переозвучка)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done

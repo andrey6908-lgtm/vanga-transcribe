@@ -5,11 +5,25 @@
 [{n, type: planeta|golos, text, pre}], выход matrona/voice/clips/seg_NNN.mp3 (+ .srt) для реплик типа planeta.
 Повторный запуск докачивает недостающие. Режим --redo 5,17 — перезаписать указанные реплики (его правило:
 проглочен слог — реплику перезаписать)."""
-import json, os, sys, time, urllib.request
+import json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, "voice", "src"); CLIPS = os.path.join(HERE, "voice", "clips")
 URL = os.environ.get("VOICEGEN_API_URL", "https://api.qw1voicegencore.pro").rstrip("/"); KEY = os.environ.get("VOICEGEN_API_KEY", "")
 TEMPLATE = {"planeta": "ПЛАНЕТА"}
+# Подсказка произношения голосу (его слово 25.12, расхождения из ozvuchka_rashozhdeniya.md): применяется
+# ТОЛЬКО к тексту, который уходит в озвучку, — в segments.json/timeline.json текст остаётся исходным.
+PRONOUNCE = {
+    "приставляли": "приставля\u0301ли",
+    "колоколен": "колоколе\u0301н",
+}
+_WORD_RE = re.compile(r"[А-Яа-яЁё]+")
+def apply_pronounce(text):
+    def repl(m):
+        w = m.group(0); rep = PRONOUNCE.get(w.lower())
+        if not rep: return w
+        if w[0].isupper(): rep = rep[0].upper() + rep[1:]
+        return rep
+    return _WORD_RE.sub(repl, text)
 def req(method, path, body=None, raw=False, timeout=180):
     url = path if path.startswith("http") else URL + path
     data = json.dumps(body).encode("utf-8") if body is not None else None
@@ -20,10 +34,11 @@ def req(method, path, body=None, raw=False, timeout=180):
 def one(i, text, tpl_id, force=False):
     mp3 = os.path.join(CLIPS, "seg_%03d.mp3" % i)
     if not force and os.path.exists(mp3) and os.path.getsize(mp3) > 1000: return i, "есть"
+    speak_text = apply_pronounce(text)
     err = ""
     for attempt in range(3):
         try:
-            ans = req("POST", "/api/v1/client/tasks", {"text": text, "template_id": tpl_id, "include_timestamps": True, "timestamps_granularity": "phrase", "auto_start": True})
+            ans = req("POST", "/api/v1/client/tasks", {"text": speak_text, "template_id": tpl_id, "include_timestamps": True, "timestamps_granularity": "phrase", "auto_start": True})
             task = ans.get("task") or {}; tid = task.get("task_id") or task.get("id")
             if not tid: raise RuntimeError("нет номера задачи: %s" % str(ans)[:200])
             deadline = time.time() + 900
