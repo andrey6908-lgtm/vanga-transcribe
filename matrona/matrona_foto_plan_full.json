@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "name": "Матрона_прижизненная_1952",
+    "urls": [
+      "https://semyaivera.ru/wp-content/uploads/2015/12/Prizhiznennaya-fotografiya-blazhennoy-Matronushki.jpg",
+      "https://svyatmatrona.ru/fotogalereya/"
+    ],
+    "description": "Матрона Московская — прижизненная фотография, 1952 г., на постели",
+    "source": "semyaivera.ru, svyatmatrona.ru",
+    "year": "1952",
+    "note": "СТАТУС: найдены ссылки, но размеры маленькие (400x285 пикс). Ищу оригинал большего размера в архивах."
+  },
+  {
+    "id": 2,
+    "name": "Матрона_молодость",
+    "urls": [
+      "https://semyaivera.ru/wp-content/uploads/2015/12/Blazhennaya-Matrona-v-modolosti-fotografiya.jpg"
+    ],
+    "description": "Блаженная Матрона в молодости",
+    "source": "semyaivera.ru",
+    "year": "неизвестен",
+    "note": "СТАТУС: найдена, размер 285x400 пикс (меньше 1000px)"
+  },
+  {
+    "id": 3,
+    "name": "Матрона_прощание_май_1952",
+    "urls": [
+      "https://svyatmatrona.ru/fotogalereya/",
+      "https://www.pravenc.ru/text/2562616.html"
+    ],
+    "description": "Прощание с Матроной — 2 мая 1952 года на Даниловом кладбище",
+    "source": "svyatmatrona.ru, pravenc.ru",
+    "year": "1952",
+    "note": "СТАТУС: описано в источниках, точная ссылка на фото найти не удалось. Нужен прямой доступ к архиву музея."
+  },
+  {
+    "id": 4,
+    "name": "Матрона_групповое_фото",
+    "urls": [
+      "http://svyatmatrona.ru/wp-content/uploads/2017/12/image1.jpeg.jpg"
+    ],
+    "description": "Групповое фото (по мнению музея)",
+    "source": "svyatmatrona.ru",
+    "year": "неизвестен",
+    "note": "по_мнению_музея — непроверённая атрибуция"
+  },
+  {
+    "id": 5,
+    "name": "Матрона_в_16_лет_НЕ_ПОДТВЕРЖДЕНО",
+    "urls": [],
+    "description": "Матрона в шестнадцать лет (НЕ ПОДТВЕРЖДЕНО)",
+    "source": "неизвестен",
+    "year": "1920-е",
+    "note": "НЕ_ПОДТВЕРЖДЕНО — спорная фотография, гуляющая в сети. Статус: не найдена достоверная ссылка."
+  },
+  {
+    "id": 6,
+    "name": "Матрона_паспорт_НЕ_ПОДТВЕРЖДЕНО",
+    "urls": [],
+    "description": "Матрона — паспортное фото (НЕ ПОДТВЕРЖДЕНО)",
+    "source": "неизвестен",
+    "year": "1920-е-1930-е",
+    "note": "НЕ_ПОДТВЕРЖДЕНО — спорная фотография. Статус: не найдена достоверная ссылка."
+  },
+  {
+    "id": 7,
+    "name": "Жданова_Зинаида_1949",
+    "urls": [
+      "https://svyatmatrona.ru/zhitie-blazhennoj-staricy-matrony/"
+    ],
+    "description": "Зинаида Владимировна Жданова (1917-2007), биограф Матроны",
+    "source": "svyatmatrona.ru",
+    "year": "1949",
+    "note": "СТАТУС: биограф Матроны, жила с ней в 1941-1949. Портреты в архивах, точная ссылка на 1949 г. не найдена."
+  },
+  {
+    "id": 8,
+    "name": "Антонина_Малахова",
+    "urls": [],
+    "description": "Антонина Малахова — близкая к Матроне",
+    "source": "жития Матроны",
+    "year": "неизвестен",
+    "note": "СТАТУС: персонаж жития Матроны, но в интернете нет фотографий. Поиск невозможен — имя слишком распространённо."
+  },
+  {
+    "id": 9,
+    "name": "Отец_Наум_архимандрит",
+    "urls": [
+      "https://fotokto.ru/photo/view/2284543.html",
+      "https://globus.aquaviva.ru/people/evstafiy-zhakov"
+    ],
+    "description": "Архимандрит Наум Байбородин (1927-2022)",
+    "source": "fotokto.ru, aquaviva.ru",
+    "year": "2000-е-2010-е",
+    "note": "СТАТУС: портреты найдены на нескольких сайтах, но прямых ссылок на JPG нет. Требуется парсинг сайта."
+  },
+  {
+    "id": 10,
+    "name": "Ikona_Stalin_Strelnya_2008",
+    "urls": [
+      "https://www.fontanka.ru/2008/11/26/078/",
+      "https://en.wikipedia.org/wiki/Matryona"
+    ],
+    "description": "Икона 'Матрона и Сталин' в Стрельне, 2008 год",
+    "source": "fontanka.ru, wikipedia",
+    "year": "2008",
+    "note": "СТАТУС: описано в новостях, фото иконы в источниках. Требуется поиск на архивных сайтах/новостных серверах."
+  },
+  {
+    "id": 11,
+    "name": "Hram_Nikolaya_Staroe_Vagankovo",
+    "urls": [
+      "http://www.temples.ru/show_picture.php?PictureID=88958",
+      "https://commons.wikimedia.org/wiki/Category:Church_of_Saint_Nicholas_in_Old_Vagankovo"
+    ],
+    "description": "Храм Николая Чудотворца в Старом Ваганькове — ДО закраски (роспись)",
+    "source": "temples.ru, wikimedia commons",
+    "year": "1896-1898 (роспись), 1920-1950 (период закраски)",
+    "note": "СТАТУС: найдены сайты с фото (sobory.ru, temples.ru), но требуется прямой поиск в их галереях."
+  },
+  {
+    "id": 12,
+    "name": "Starokonyushenny_pereulok_1940",
+    "urls": [
+      "http://oldmos.ru/old/photo/view/109393",
+      "https://retromap.ru/pv_pics/pictures_p8.html"
+    ],
+    "description": "Староконюшенный переулок, Москва, 1940-е годы — историческое фото",
+    "source": "oldmos.ru, retromap.ru",
+    "year": "1940-1941",
+    "note": "СТАТУС: архив старых фото Москвы. Фото найдено на oldmos.ru (арка дома 41)."
+  },
+  {
+    "id": 13,
+    "name": "Shodnya_istoricheskoe",
+    "urls": [
+      "https://m.russiainphoto.ru/photos/106046/",
+      "https://pastvu.com/p/812288"
+    ],
+    "description": "Сходня, подмосковный посёлок — исторические фото",
+    "source": "russiainphoto.ru, pastvu.com",
+    "year": "1900-1908, 1941",
+    "note": "СТАТУС: архив фото России. Найдены ссылки на фото дач в Сходне начала XX века."
+  },
+  {
+    "id": 14,
+    "name": "Igumen_Evstafiy_Zhakov",
+    "urls": [
+      "https://globus.aquaviva.ru/people/evstafiy-zhakov",
+      "https://fotokto.ru/photo/view/2284543.html"
+    ],
+    "description": "Игумен Евстафий Жаков — он же настоятель храма в Стрельне с иконой Сталина",
+    "source": "aquaviva.ru, fotokto.ru",
+    "year": "2000-е-2010-е",
+    "note": "СТАТУС: портреты на сайтах, но требуется прямой доступ к JPG."
+  }
+]
