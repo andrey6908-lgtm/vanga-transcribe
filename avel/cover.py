@@ -104,9 +104,9 @@ def build(title1, title2, sub, out_path):
     panel = left_panel(grab_frame("1SpgwugpSGU", 62.0))
     bg.paste(panel, (0, 0))
 
-    seal = seal_circle(grab_frame("BP3dkINr_iU", 33.0), d=420)
+    seal = seal_circle(grab_frame("BP3dkINr_iU", 33.0), d=360)
     bg = bg.convert("RGBA")
-    bg.alpha_composite(seal, (W - seal.width - 70, H - seal.height - 60))
+    bg.alpha_composite(seal, (W - seal.width - 60, H - seal.height - 50))
     bg = bg.convert("RGB")
 
     # вырезка документа, в карточке с красной рамкой-подсветкой, верх-лево
@@ -135,21 +135,22 @@ def build(title1, title2, sub, out_path):
     # неподвижной обложки точности PIL-антиалиасинга truetype достаточно)
     d = ImageDraw.Draw(bg)
     tx = int(W * 0.64)
-    lines, px1 = core.fit_lines([title1.upper()], "head", 118, tx, "ls", 0.04)
+    # кегль/отступы подобраны так, чтобы подпись гарантированно заканчивалась ВЫШЕ круга-печати
+    lines, px1 = core.fit_lines([title1.upper()], "head", 100, tx, "ls", 0.04)
     for i, ln in enumerate(lines):
-        core.tracked(d, tx, 420 + i * (px1 + 14), ln, core.font("head", px1),
+        core.tracked(d, tx, 260 + i * (px1 + 10), ln, core.font("head", px1),
                       core.WHITE, 0.04)
-    y2 = 420 + len(lines) * (px1 + 14) + 6
-    lines2, px2 = core.fit_lines([title2.upper()], "head", 118, tx, "ls", 0.04)
+    y2 = 260 + len(lines) * (px1 + 10) + 6
+    lines2, px2 = core.fit_lines([title2.upper()], "head", 100, tx, "ls", 0.04)
     for i, ln in enumerate(lines2):
-        core.tracked(d, tx, y2 + i * (px2 + 14), ln, core.font("head", px2),
+        core.tracked(d, tx, y2 + i * (px2 + 10), ln, core.font("head", px2),
                       core.WHITE, 0.04)
-    ysub = y2 + len(lines2) * (px2 + 14) + 46
-    sub_lines, px3 = core.fit_lines([sub], "head_l", 30, tx, "ls", 0.10)
+    ysub = y2 + len(lines2) * (px2 + 10) + 30
+    sub_lines, px3 = core.fit_lines([sub], "head_l", 26, tx, "ls", 0.10)
     for i, ln in enumerate(sub_lines):
-        core.tracked(d, tx, ysub + i * (px3 + 10), ln, core.font("head_l", px3),
+        core.tracked(d, tx, ysub + i * (px3 + 8), ln, core.font("head_l", px3),
                       core.GREY, 0.10)
-    d.line([(tx, ysub - 24), (tx + 70, ysub - 24)], fill=core.RED, width=4)
+    d.line([(tx, ysub - 22), (tx + 70, ysub - 22)], fill=core.RED, width=4)
 
     bg.save(out_path, quality=92)
     print("OK", out_path, bg.size)
