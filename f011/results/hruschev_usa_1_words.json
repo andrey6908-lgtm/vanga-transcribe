@@ -1,0 +1,1976 @@
+[
+ {
+  "start": 1.76,
+  "end": 2.72,
+  "word": "Music",
+  "p": 0.04
+ },
+ {
+  "start": 7.0,
+  "end": 7.96,
+  "word": "Music",
+  "p": 0.05
+ },
+ {
+  "start": 13.66,
+  "end": 14.62,
+  "word": "This",
+  "p": 0.36
+ },
+ {
+  "start": 14.62,
+  "end": 15.3,
+  "word": "is",
+  "p": 0.99
+ },
+ {
+  "start": 15.3,
+  "end": 16.12,
+  "word": "Movietone,",
+  "p": 0.69
+ },
+ {
+  "start": 16.4,
+  "end": 16.58,
+  "word": "Jeffrey",
+  "p": 0.7
+ },
+ {
+  "start": 16.58,
+  "end": 16.92,
+  "word": "Shelley",
+  "p": 0.46
+ },
+ {
+  "start": 16.92,
+  "end": 17.6,
+  "word": "reporting.",
+  "p": 0.92
+ },
+ {
+  "start": 21.56,
+  "end": 21.86,
+  "word": "An",
+  "p": 0.47
+ },
+ {
+  "start": 21.86,
+  "end": 22.42,
+  "word": "interesting",
+  "p": 1.0
+ },
+ {
+  "start": 22.42,
+  "end": 22.74,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 22.74,
+  "end": 23.24,
+  "word": "historic",
+  "p": 0.94
+ },
+ {
+  "start": 23.24,
+  "end": 23.7,
+  "word": "arrival",
+  "p": 0.99
+ },
+ {
+  "start": 23.7,
+  "end": 23.96,
+  "word": "at",
+  "p": 0.98
+ },
+ {
+  "start": 23.96,
+  "end": 24.38,
+  "word": "Andrews",
+  "p": 0.97
+ },
+ {
+  "start": 24.38,
+  "end": 24.74,
+  "word": "Airfield",
+  "p": 0.96
+ },
+ {
+  "start": 24.74,
+  "end": 24.94,
+  "word": "near",
+  "p": 0.95
+ },
+ {
+  "start": 24.94,
+  "end": 25.44,
+  "word": "Washington.",
+  "p": 1.0
+ },
+ {
+  "start": 25.44,
+  "end": 26.12,
+  "word": "the",
+  "p": 0.38
+ },
+ {
+  "start": 26.12,
+  "end": 26.48,
+  "word": "huge",
+  "p": 0.99
+ },
+ {
+  "start": 26.48,
+  "end": 26.94,
+  "word": "TU",
+  "p": 0.36
+ },
+ {
+  "start": 26.94,
+  "end": 27.6,
+  "word": "-114",
+  "p": 0.86
+ },
+ {
+  "start": 27.6,
+  "end": 28.18,
+  "word": "airliner",
+  "p": 1.0
+ },
+ {
+  "start": 28.18,
+  "end": 28.54,
+  "word": "bringing",
+  "p": 0.81
+ },
+ {
+  "start": 28.54,
+  "end": 28.86,
+  "word": "Mr.",
+  "p": 0.95
+ },
+ {
+  "start": 29.1,
+  "end": 29.26,
+  "word": "Khrushchev",
+  "p": 0.89
+ },
+ {
+  "start": 29.26,
+  "end": 29.5,
+  "word": "on",
+  "p": 0.98
+ },
+ {
+  "start": 29.5,
+  "end": 29.76,
+  "word": "his",
+  "p": 1.0
+ },
+ {
+  "start": 29.76,
+  "end": 30.04,
+  "word": "first",
+  "p": 1.0
+ },
+ {
+  "start": 30.04,
+  "end": 30.34,
+  "word": "visit",
+  "p": 1.0
+ },
+ {
+  "start": 30.34,
+  "end": 30.54,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 30.54,
+  "end": 30.7,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 30.7,
+  "end": 31.0,
+  "word": "United",
+  "p": 0.99
+ },
+ {
+  "start": 31.0,
+  "end": 32.36,
+  "word": "States.",
+  "p": 1.0
+ },
+ {
+  "start": 34.38,
+  "end": 34.56,
+  "word": "President",
+  "p": 0.97
+ },
+ {
+  "start": 34.56,
+  "end": 35.08,
+  "word": "Eisenhower",
+  "p": 1.0
+ },
+ {
+  "start": 35.08,
+  "end": 35.3,
+  "word": "was",
+  "p": 1.0
+ },
+ {
+  "start": 35.3,
+  "end": 35.46,
+  "word": "there",
+  "p": 1.0
+ },
+ {
+  "start": 35.46,
+  "end": 35.6,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 35.6,
+  "end": 35.72,
+  "word": "meet",
+  "p": 1.0
+ },
+ {
+  "start": 35.72,
+  "end": 35.92,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 35.92,
+  "end": 36.2,
+  "word": "Soviet",
+  "p": 0.99
+ },
+ {
+  "start": 36.2,
+  "end": 36.62,
+  "word": "Premier.",
+  "p": 0.55
+ },
+ {
+  "start": 36.88,
+  "end": 37.06,
+  "word": "The",
+  "p": 0.98
+ },
+ {
+  "start": 37.06,
+  "end": 37.28,
+  "word": "last",
+  "p": 1.0
+ },
+ {
+  "start": 37.28,
+  "end": 37.48,
+  "word": "time",
+  "p": 1.0
+ },
+ {
+  "start": 37.48,
+  "end": 37.64,
+  "word": "they",
+  "p": 0.94
+ },
+ {
+  "start": 37.64,
+  "end": 37.76,
+  "word": "had",
+  "p": 0.48
+ },
+ {
+  "start": 37.76,
+  "end": 37.88,
+  "word": "met",
+  "p": 1.0
+ },
+ {
+  "start": 37.88,
+  "end": 38.04,
+  "word": "was",
+  "p": 0.99
+ },
+ {
+  "start": 38.04,
+  "end": 38.2,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 38.2,
+  "end": 38.58,
+  "word": "Geneva",
+  "p": 1.0
+ },
+ {
+  "start": 38.58,
+  "end": 39.0,
+  "word": "four",
+  "p": 0.74
+ },
+ {
+  "start": 39.0,
+  "end": 39.3,
+  "word": "years",
+  "p": 1.0
+ },
+ {
+  "start": 39.3,
+  "end": 39.7,
+  "word": "ago.",
+  "p": 1.0
+ },
+ {
+  "start": 40.12,
+  "end": 40.32,
+  "word": "And",
+  "p": 0.31
+ },
+ {
+  "start": 40.32,
+  "end": 40.44,
+  "word": "the",
+  "p": 0.94
+ },
+ {
+  "start": 40.44,
+  "end": 40.6,
+  "word": "present",
+  "p": 0.99
+ },
+ {
+  "start": 40.6,
+  "end": 41.16,
+  "word": "occasion",
+  "p": 0.99
+ },
+ {
+  "start": 41.16,
+  "end": 41.46,
+  "word": "might",
+  "p": 0.97
+ },
+ {
+  "start": 41.46,
+  "end": 41.8,
+  "word": "perhaps",
+  "p": 0.98
+ },
+ {
+  "start": 41.8,
+  "end": 42.06,
+  "word": "point",
+  "p": 1.0
+ },
+ {
+  "start": 42.06,
+  "end": 42.3,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 42.3,
+  "end": 42.6,
+  "word": "another",
+  "p": 1.0
+ },
+ {
+  "start": 42.6,
+  "end": 42.94,
+  "word": "summit",
+  "p": 0.94
+ },
+ {
+  "start": 42.94,
+  "end": 43.26,
+  "word": "meeting",
+  "p": 1.0
+ },
+ {
+  "start": 43.26,
+  "end": 43.56,
+  "word": "later",
+  "p": 1.0
+ },
+ {
+  "start": 43.56,
+  "end": 44.6,
+  "word": "on.",
+  "p": 1.0
+ },
+ {
+  "start": 50.06,
+  "end": 50.24,
+  "word": "Heading",
+  "p": 0.97
+ },
+ {
+  "start": 50.24,
+  "end": 50.5,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 50.5,
+  "end": 50.88,
+  "word": "official",
+  "p": 0.99
+ },
+ {
+  "start": 50.88,
+  "end": 51.26,
+  "word": "reception",
+  "p": 1.0
+ },
+ {
+  "start": 51.26,
+  "end": 51.52,
+  "word": "line",
+  "p": 1.0
+ },
+ {
+  "start": 51.52,
+  "end": 51.7,
+  "word": "was",
+  "p": 0.98
+ },
+ {
+  "start": 51.7,
+  "end": 51.94,
+  "word": "Mr.",
+  "p": 1.0
+ },
+ {
+  "start": 52.12,
+  "end": 52.28,
+  "word": "Herter,",
+  "p": 0.83
+ },
+ {
+  "start": 52.4,
+  "end": 52.54,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 52.54,
+  "end": 52.8,
+  "word": "Secretary",
+  "p": 0.88
+ },
+ {
+  "start": 52.8,
+  "end": 53.04,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 53.04,
+  "end": 53.38,
+  "word": "State,",
+  "p": 0.99
+ },
+ {
+  "start": 53.64,
+  "end": 53.78,
+  "word": "with",
+  "p": 0.99
+ },
+ {
+  "start": 53.78,
+  "end": 53.88,
+  "word": "whom",
+  "p": 0.96
+ },
+ {
+  "start": 53.88,
+  "end": 54.08,
+  "word": "Mr.",
+  "p": 0.53
+ },
+ {
+  "start": 54.34,
+  "end": 54.6,
+  "word": "Khrushchev",
+  "p": 0.86
+ },
+ {
+  "start": 54.6,
+  "end": 55.02,
+  "word": "exchanged",
+  "p": 0.72
+ },
+ {
+  "start": 55.02,
+  "end": 55.54,
+  "word": "greetings.",
+  "p": 0.99
+ },
+ {
+  "start": 57.48,
+  "end": 57.6,
+  "word": "In",
+  "p": 0.95
+ },
+ {
+  "start": 57.6,
+  "end": 57.76,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 57.76,
+  "end": 58.02,
+  "word": "Russian",
+  "p": 0.99
+ },
+ {
+  "start": 58.02,
+  "end": 58.5,
+  "word": "party",
+  "p": 0.89
+ },
+ {
+  "start": 58.5,
+  "end": 58.74,
+  "word": "was",
+  "p": 0.89
+ },
+ {
+  "start": 58.74,
+  "end": 58.9,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 58.9,
+  "end": 59.26,
+  "word": "Premier's",
+  "p": 0.83
+ },
+ {
+  "start": 59.26,
+  "end": 59.56,
+  "word": "wife,",
+  "p": 1.0
+ },
+ {
+  "start": 59.6,
+  "end": 59.9,
+  "word": "Nina,",
+  "p": 0.98
+ },
+ {
+  "start": 59.98,
+  "end": 60.2,
+  "word": "who",
+  "p": 0.99
+ },
+ {
+  "start": 60.2,
+  "end": 60.42,
+  "word": "speaks",
+  "p": 1.0
+ },
+ {
+  "start": 60.42,
+  "end": 60.72,
+  "word": "English",
+  "p": 0.99
+ },
+ {
+  "start": 60.72,
+  "end": 60.92,
+  "word": "by",
+  "p": 0.56
+ },
+ {
+  "start": 60.92,
+  "end": 61.08,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 61.08,
+  "end": 61.28,
+  "word": "way,",
+  "p": 1.0
+ },
+ {
+  "start": 61.52,
+  "end": 61.76,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 61.76,
+  "end": 61.94,
+  "word": "other",
+  "p": 0.99
+ },
+ {
+  "start": 61.94,
+  "end": 62.18,
+  "word": "members",
+  "p": 1.0
+ },
+ {
+  "start": 62.18,
+  "end": 62.34,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 62.34,
+  "end": 62.44,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 62.44,
+  "end": 62.84,
+  "word": "Khrushchev",
+  "p": 1.0
+ },
+ {
+  "start": 62.84,
+  "end": 63.44,
+  "word": "family.",
+  "p": 0.98
+ },
+ {
+  "start": 70.78,
+  "end": 71.26,
+  "word": "There",
+  "p": 0.87
+ },
+ {
+  "start": 71.26,
+  "end": 71.42,
+  "word": "were",
+  "p": 0.98
+ },
+ {
+  "start": 71.42,
+  "end": 71.54,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 71.54,
+  "end": 71.9,
+  "word": "usual",
+  "p": 1.0
+ },
+ {
+  "start": 71.9,
+  "end": 72.36,
+  "word": "ceremonies",
+  "p": 0.99
+ },
+ {
+  "start": 72.36,
+  "end": 72.62,
+  "word": "for",
+  "p": 1.0
+ },
+ {
+  "start": 72.62,
+  "end": 72.76,
+  "word": "a",
+  "p": 0.96
+ },
+ {
+  "start": 72.76,
+  "end": 72.96,
+  "word": "visiting",
+  "p": 0.99
+ },
+ {
+  "start": 72.96,
+  "end": 73.16,
+  "word": "head",
+  "p": 0.89
+ },
+ {
+  "start": 73.16,
+  "end": 73.38,
+  "word": "of",
+  "p": 0.98
+ },
+ {
+  "start": 73.38,
+  "end": 73.6,
+  "word": "state,",
+  "p": 0.95
+ },
+ {
+  "start": 73.94,
+  "end": 74.24,
+  "word": "after",
+  "p": 1.0
+ },
+ {
+  "start": 74.24,
+  "end": 74.42,
+  "word": "which",
+  "p": 1.0
+ },
+ {
+  "start": 74.42,
+  "end": 74.7,
+  "word": "the",
+  "p": 0.97
+ },
+ {
+  "start": 74.7,
+  "end": 74.92,
+  "word": "talks",
+  "p": 1.0
+ },
+ {
+  "start": 74.92,
+  "end": 75.14,
+  "word": "were",
+  "p": 0.96
+ },
+ {
+  "start": 75.14,
+  "end": 75.2,
+  "word": "due",
+  "p": 0.99
+ },
+ {
+  "start": 75.2,
+  "end": 75.44,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 75.44,
+  "end": 75.62,
+  "word": "begin",
+  "p": 1.0
+ },
+ {
+  "start": 75.62,
+  "end": 76.0,
+  "word": "almost",
+  "p": 0.99
+ },
+ {
+  "start": 76.0,
+  "end": 76.26,
+  "word": "at",
+  "p": 0.99
+ },
+ {
+  "start": 76.26,
+  "end": 76.44,
+  "word": "once",
+  "p": 1.0
+ },
+ {
+  "start": 76.44,
+  "end": 78.04,
+  "word": "in",
+  "p": 0.97
+ },
+ {
+  "start": 78.04,
+  "end": 78.04,
+  "word": "Washington.",
+  "p": 1.0
+ },
+ {
+  "start": 82.2,
+  "end": 82.8,
+  "word": "Speeches",
+  "p": 0.73
+ },
+ {
+  "start": 82.8,
+  "end": 82.98,
+  "word": "at",
+  "p": 0.94
+ },
+ {
+  "start": 82.98,
+  "end": 83.14,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 83.14,
+  "end": 83.66,
+  "word": "airfield",
+  "p": 0.93
+ },
+ {
+  "start": 83.66,
+  "end": 83.98,
+  "word": "were",
+  "p": 0.98
+ },
+ {
+  "start": 83.98,
+  "end": 84.38,
+  "word": "brief,",
+  "p": 1.0
+ },
+ {
+  "start": 84.66,
+  "end": 84.9,
+  "word": "formal",
+  "p": 1.0
+ },
+ {
+  "start": 84.9,
+  "end": 85.16,
+  "word": "and",
+  "p": 0.52
+ },
+ {
+  "start": 85.16,
+  "end": 85.68,
+  "word": "courteous.",
+  "p": 1.0
+ },
+ {
+  "start": 85.92,
+  "end": 86.2,
+  "word": "Here's",
+  "p": 0.84
+ },
+ {
+  "start": 86.2,
+  "end": 86.36,
+  "word": "a",
+  "p": 0.99
+ },
+ {
+  "start": 86.36,
+  "end": 86.5,
+  "word": "phrase",
+  "p": 1.0
+ },
+ {
+  "start": 86.5,
+  "end": 86.68,
+  "word": "of",
+  "p": 0.96
+ },
+ {
+  "start": 86.68,
+  "end": 86.88,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 86.88,
+  "end": 87.2,
+  "word": "presidents.",
+  "p": 0.49
+ },
+ {
+  "start": 88.18,
+  "end": 88.18,
+  "word": "I",
+  "p": 0.56
+ },
+ {
+  "start": 88.18,
+  "end": 88.48,
+  "word": "know",
+  "p": 0.96
+ },
+ {
+  "start": 88.48,
+  "end": 88.78,
+  "word": "that",
+  "p": 0.98
+ },
+ {
+  "start": 88.78,
+  "end": 89.1,
+  "word": "you",
+  "p": 1.0
+ },
+ {
+  "start": 89.1,
+  "end": 89.58,
+  "word": "seek",
+  "p": 0.97
+ },
+ {
+  "start": 89.58,
+  "end": 90.16,
+  "word": "better",
+  "p": 0.92
+ },
+ {
+  "start": 90.16,
+  "end": 90.8,
+  "word": "understanding",
+  "p": 0.99
+ },
+ {
+  "start": 90.8,
+  "end": 91.04,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 91.04,
+  "end": 91.28,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 91.28,
+  "end": 91.72,
+  "word": "system,",
+  "p": 0.96
+ },
+ {
+  "start": 92.28,
+  "end": 92.44,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 92.44,
+  "end": 92.68,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 92.68,
+  "end": 93.12,
+  "word": "people,",
+  "p": 1.0
+ },
+ {
+  "start": 93.56,
+  "end": 93.7,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 93.7,
+  "end": 93.84,
+  "word": "of",
+  "p": 0.98
+ },
+ {
+  "start": 93.84,
+  "end": 94.04,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 94.04,
+  "end": 94.54,
+  "word": "principles",
+  "p": 0.98
+ },
+ {
+  "start": 94.54,
+  "end": 95.04,
+  "word": "which",
+  "p": 0.96
+ },
+ {
+  "start": 95.04,
+  "end": 95.32,
+  "word": "guide",
+  "p": 0.99
+ },
+ {
+  "start": 95.32,
+  "end": 95.58,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 95.58,
+  "end": 95.9,
+  "word": "motivate",
+  "p": 1.0
+ },
+ {
+  "start": 95.9,
+  "end": 96.28,
+  "word": "them.",
+  "p": 1.0
+ },
+ {
+  "start": 97.04,
+  "end": 97.3,
+  "word": "I",
+  "p": 1.0
+ },
+ {
+  "start": 97.3,
+  "end": 97.62,
+  "word": "assure",
+  "p": 1.0
+ },
+ {
+  "start": 97.62,
+  "end": 97.88,
+  "word": "you",
+  "p": 1.0
+ },
+ {
+  "start": 97.88,
+  "end": 98.02,
+  "word": "that",
+  "p": 0.97
+ },
+ {
+  "start": 98.02,
+  "end": 98.24,
+  "word": "they",
+  "p": 1.0
+ },
+ {
+  "start": 98.24,
+  "end": 98.44,
+  "word": "have",
+  "p": 1.0
+ },
+ {
+  "start": 98.44,
+  "end": 98.78,
+  "word": "no",
+  "p": 1.0
+ },
+ {
+  "start": 98.78,
+  "end": 99.12,
+  "word": "ill",
+  "p": 1.0
+ },
+ {
+  "start": 99.12,
+  "end": 99.34,
+  "word": "will",
+  "p": 0.82
+ },
+ {
+  "start": 99.34,
+  "end": 99.64,
+  "word": "toward",
+  "p": 0.93
+ },
+ {
+  "start": 99.64,
+  "end": 99.98,
+  "word": "any",
+  "p": 1.0
+ },
+ {
+  "start": 99.98,
+  "end": 100.24,
+  "word": "other",
+  "p": 1.0
+ },
+ {
+  "start": 100.24,
+  "end": 100.8,
+  "word": "people,",
+  "p": 1.0
+ },
+ {
+  "start": 101.44,
+  "end": 101.58,
+  "word": "that",
+  "p": 0.89
+ },
+ {
+  "start": 101.58,
+  "end": 101.92,
+  "word": "they",
+  "p": 1.0
+ },
+ {
+  "start": 101.92,
+  "end": 102.1,
+  "word": "covet",
+  "p": 0.93
+ },
+ {
+  "start": 102.1,
+  "end": 102.42,
+  "word": "no",
+  "p": 0.99
+ },
+ {
+  "start": 102.42,
+  "end": 103.06,
+  "word": "territory,",
+  "p": 0.99
+ },
+ {
+  "start": 103.06,
+  "end": 103.76,
+  "word": "no",
+  "p": 0.02
+ },
+ {
+  "start": 103.76,
+  "end": 104.28,
+  "word": "additional",
+  "p": 0.97
+ },
+ {
+  "start": 104.28,
+  "end": 105.0,
+  "word": "power,",
+  "p": 0.99
+ },
+ {
+  "start": 105.72,
+  "end": 106.0,
+  "word": "nor",
+  "p": 0.99
+ },
+ {
+  "start": 106.0,
+  "end": 106.44,
+  "word": "do",
+  "p": 0.97
+ },
+ {
+  "start": 106.44,
+  "end": 106.78,
+  "word": "they",
+  "p": 1.0
+ },
+ {
+  "start": 106.78,
+  "end": 107.02,
+  "word": "seek",
+  "p": 1.0
+ },
+ {
+  "start": 107.02,
+  "end": 107.3,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 107.3,
+  "end": 107.68,
+  "word": "interfere",
+  "p": 1.0
+ },
+ {
+  "start": 107.68,
+  "end": 108.02,
+  "word": "in",
+  "p": 0.98
+ },
+ {
+  "start": 108.02,
+  "end": 108.32,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 108.32,
+  "end": 108.6,
+  "word": "internal",
+  "p": 0.99
+ },
+ {
+  "start": 108.6,
+  "end": 109.14,
+  "word": "affairs",
+  "p": 0.99
+ },
+ {
+  "start": 109.14,
+  "end": 109.66,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 109.66,
+  "end": 109.96,
+  "word": "any",
+  "p": 0.99
+ },
+ {
+  "start": 109.96,
+  "end": 110.34,
+  "word": "other",
+  "p": 1.0
+ },
+ {
+  "start": 110.34,
+  "end": 111.18,
+  "word": "nation.\"",
+  "p": 0.56
+ },
+ {
+  "start": 111.54,
+  "end": 111.84,
+  "word": "Then",
+  "p": 0.96
+ },
+ {
+  "start": 111.84,
+  "end": 112.12,
+  "word": "his",
+  "p": 0.78
+ },
+ {
+  "start": 112.12,
+  "end": 112.42,
+  "word": "guest",
+  "p": 0.85
+ },
+ {
+  "start": 112.42,
+  "end": 112.66,
+  "word": "got",
+  "p": 1.0
+ },
+ {
+  "start": 112.66,
+  "end": 112.94,
+  "word": "ready",
+  "p": 1.0
+ },
+ {
+  "start": 112.94,
+  "end": 116.44,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 116.44,
+  "end": 116.44,
+  "word": "reply.",
+  "p": 1.0
+ },
+ {
+  "start": 120.84,
+  "end": 121.12,
+  "word": "Mr.",
+  "p": 0.77
+ },
+ {
+  "start": 121.22,
+  "end": 121.54,
+  "word": "Khrushchev",
+  "p": 0.96
+ },
+ {
+  "start": 121.54,
+  "end": 121.86,
+  "word": "spoke",
+  "p": 0.99
+ },
+ {
+  "start": 121.86,
+  "end": 122.04,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 122.04,
+  "end": 122.42,
+  "word": "Russian,",
+  "p": 0.99
+ },
+ {
+  "start": 122.68,
+  "end": 122.76,
+  "word": "but",
+  "p": 0.97
+ },
+ {
+  "start": 122.76,
+  "end": 123.04,
+  "word": "his",
+  "p": 1.0
+ },
+ {
+  "start": 123.04,
+  "end": 123.38,
+  "word": "interpreter",
+  "p": 1.0
+ },
+ {
+  "start": 123.38,
+  "end": 123.6,
+  "word": "was",
+  "p": 1.0
+ },
+ {
+  "start": 123.6,
+  "end": 123.76,
+  "word": "at",
+  "p": 0.99
+ },
+ {
+  "start": 123.76,
+  "end": 123.94,
+  "word": "his",
+  "p": 1.0
+ },
+ {
+  "start": 123.94,
+  "end": 124.1,
+  "word": "side.",
+  "p": 0.99
+ },
+ {
+  "start": 124.1,
+  "end": 124.22,
+  "word": "We",
+  "p": 0.11
+ },
+ {
+  "start": 124.22,
+  "end": 124.46,
+  "word": "have",
+  "p": 0.84
+ },
+ {
+  "start": 124.46,
+  "end": 124.68,
+  "word": "come",
+  "p": 0.99
+ },
+ {
+  "start": 124.68,
+  "end": 125.08,
+  "word": "here",
+  "p": 0.99
+ },
+ {
+  "start": 125.08,
+  "end": 125.28,
+  "word": "with",
+  "p": 0.99
+ },
+ {
+  "start": 125.28,
+  "end": 125.5,
+  "word": "an",
+  "p": 0.99
+ },
+ {
+  "start": 125.5,
+  "end": 125.78,
+  "word": "open",
+  "p": 1.0
+ },
+ {
+  "start": 125.78,
+  "end": 126.22,
+  "word": "heart",
+  "p": 0.98
+ },
+ {
+  "start": 126.22,
+  "end": 126.46,
+  "word": "and",
+  "p": 0.97
+ },
+ {
+  "start": 126.46,
+  "end": 126.74,
+  "word": "good",
+  "p": 0.99
+ },
+ {
+  "start": 126.74,
+  "end": 127.36,
+  "word": "intentions.",
+  "p": 0.95
+ },
+ {
+  "start": 127.94,
+  "end": 128.08,
+  "word": "The",
+  "p": 0.99
+ },
+ {
+  "start": 128.08,
+  "end": 128.4,
+  "word": "Soviet",
+  "p": 0.93
+ },
+ {
+  "start": 128.4,
+  "end": 129.1,
+  "word": "people",
+  "p": 0.99
+ },
+ {
+  "start": 129.1,
+  "end": 129.42,
+  "word": "want",
+  "p": 0.99
+ },
+ {
+  "start": 129.42,
+  "end": 129.64,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 129.64,
+  "end": 129.78,
+  "word": "live",
+  "p": 1.0
+ },
+ {
+  "start": 129.78,
+  "end": 130.4,
+  "word": "friendship",
+  "p": 0.16
+ },
+ {
+  "start": 130.4,
+  "end": 130.62,
+  "word": "with",
+  "p": 0.98
+ },
+ {
+  "start": 130.62,
+  "end": 130.82,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 130.82,
+  "end": 131.18,
+  "word": "American",
+  "p": 0.98
+ },
+ {
+  "start": 131.18,
+  "end": 131.72,
+  "word": "people.",
+  "p": 0.98
+ },
+ {
+  "start": 132.04,
+  "end": 132.3,
+  "word": "There",
+  "p": 0.97
+ },
+ {
+  "start": 132.3,
+  "end": 132.6,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 132.6,
+  "end": 132.88,
+  "word": "no",
+  "p": 1.0
+ },
+ {
+  "start": 132.88,
+  "end": 133.52,
+  "word": "obstacles",
+  "p": 1.0
+ },
+ {
+  "start": 133.52,
+  "end": 133.8,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 133.8,
+  "end": 134.3,
+  "word": "having",
+  "p": 1.0
+ },
+ {
+  "start": 134.3,
+  "end": 134.9,
+  "word": "relations",
+  "p": 0.96
+ },
+ {
+  "start": 134.9,
+  "end": 135.26,
+  "word": "between",
+  "p": 0.99
+ },
+ {
+  "start": 135.26,
+  "end": 135.56,
+  "word": "our",
+  "p": 0.99
+ },
+ {
+  "start": 135.56,
+  "end": 136.0,
+  "word": "countries",
+  "p": 0.99
+ },
+ {
+  "start": 136.0,
+  "end": 136.7,
+  "word": "developed",
+  "p": 0.67
+ },
+ {
+  "start": 136.7,
+  "end": 137.12,
+  "word": "as",
+  "p": 0.98
+ },
+ {
+  "start": 137.12,
+  "end": 137.38,
+  "word": "good",
+  "p": 0.99
+ },
+ {
+  "start": 137.38,
+  "end": 138.42,
+  "word": "neighborly",
+  "p": 0.79
+ },
+ {
+  "start": 138.42,
+  "end": 138.88,
+  "word": "relations.",
+  "p": 0.96
+ },
+ {
+  "start": 139.66,
+  "end": 139.86,
+  "word": "The",
+  "p": 0.97
+ },
+ {
+  "start": 139.86,
+  "end": 140.34,
+  "word": "Soviets",
+  "p": 0.44
+ },
+ {
+  "start": 140.34,
+  "end": 140.72,
+  "word": "and",
+  "p": 0.83
+ },
+ {
+  "start": 140.72,
+  "end": 140.96,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 140.96,
+  "end": 141.32,
+  "word": "American",
+  "p": 0.99
+ },
+ {
+  "start": 141.32,
+  "end": 141.86,
+  "word": "people",
+  "p": 0.99
+ },
+ {
+  "start": 141.86,
+  "end": 142.18,
+  "word": "and",
+  "p": 0.85
+ },
+ {
+  "start": 142.18,
+  "end": 142.36,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 142.36,
+  "end": 142.56,
+  "word": "people",
+  "p": 1.0
+ },
+ {
+  "start": 142.56,
+  "end": 142.82,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 142.82,
+  "end": 142.96,
+  "word": "all",
+  "p": 0.66
+ },
+ {
+  "start": 142.96,
+  "end": 143.24,
+  "word": "other",
+  "p": 0.99
+ },
+ {
+  "start": 143.24,
+  "end": 143.8,
+  "word": "countries",
+  "p": 1.0
+ },
+ {
+  "start": 143.8,
+  "end": 144.52,
+  "word": "and",
+  "p": 0.5
+ },
+ {
+  "start": 144.52,
+  "end": 144.76,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 144.76,
+  "end": 145.02,
+  "word": "people",
+  "p": 1.0
+ },
+ {
+  "start": 145.02,
+  "end": 145.3,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 145.3,
+  "end": 145.48,
+  "word": "other",
+  "p": 1.0
+ },
+ {
+  "start": 145.48,
+  "end": 146.3,
+  "word": "countries",
+  "p": 1.0
+ },
+ {
+  "start": 146.3,
+  "end": 146.9,
+  "word": "fought",
+  "p": 0.88
+ },
+ {
+  "start": 146.9,
+  "end": 147.22,
+  "word": "well",
+  "p": 0.99
+ },
+ {
+  "start": 147.22,
+  "end": 147.7,
+  "word": "together",
+  "p": 1.0
+ },
+ {
+  "start": 147.7,
+  "end": 148.0,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 148.0,
+  "end": 148.22,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 148.22,
+  "end": 148.46,
+  "word": "Second",
+  "p": 0.75
+ },
+ {
+  "start": 148.46,
+  "end": 148.88,
+  "word": "World",
+  "p": 1.0
+ },
+ {
+  "start": 148.88,
+  "end": 149.42,
+  "word": "War",
+  "p": 1.0
+ },
+ {
+  "start": 149.42,
+  "end": 150.0,
+  "word": "against",
+  "p": 0.98
+ },
+ {
+  "start": 150.0,
+  "end": 150.52,
+  "word": "the",
+  "p": 0.98
+ },
+ {
+  "start": 150.52,
+  "end": 150.84,
+  "word": "common",
+  "p": 0.99
+ },
+ {
+  "start": 150.84,
+  "end": 151.3,
+  "word": "enemy",
+  "p": 0.97
+ },
+ {
+  "start": 151.3,
+  "end": 151.78,
+  "word": "and",
+  "p": 0.96
+ },
+ {
+  "start": 151.78,
+  "end": 152.2,
+  "word": "broke",
+  "p": 1.0
+ },
+ {
+  "start": 152.2,
+  "end": 152.74,
+  "word": "his",
+  "p": 1.0
+ },
+ {
+  "start": 152.74,
+  "end": 153.2,
+  "word": "backbone.",
+  "p": 0.98
+ },
+ {
+  "start": 153.92,
+  "end": 154.18,
+  "word": "In",
+  "p": 0.99
+ },
+ {
+  "start": 154.18,
+  "end": 154.6,
+  "word": "peaceful",
+  "p": 1.0
+ },
+ {
+  "start": 154.6,
+  "end": 155.18,
+  "word": "conditions",
+  "p": 1.0
+ },
+ {
+  "start": 155.18,
+  "end": 155.42,
+  "word": "we",
+  "p": 0.6
+ },
+ {
+  "start": 155.42,
+  "end": 155.64,
+  "word": "have",
+  "p": 0.99
+ },
+ {
+  "start": 155.64,
+  "end": 155.92,
+  "word": "even",
+  "p": 0.99
+ },
+ {
+  "start": 155.92,
+  "end": 156.24,
+  "word": "more",
+  "p": 1.0
+ },
+ {
+  "start": 156.24,
+  "end": 156.54,
+  "word": "reason",
+  "p": 0.99
+ },
+ {
+  "start": 156.54,
+  "end": 156.9,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 156.9,
+  "end": 157.7,
+  "word": "possibilities",
+  "p": 0.79
+ },
+ {
+  "start": 157.7,
+  "end": 158.46,
+  "word": "for",
+  "p": 0.97
+ },
+ {
+  "start": 158.46,
+  "end": 158.98,
+  "word": "friendship",
+  "p": 0.95
+ },
+ {
+  "start": 158.98,
+  "end": 159.34,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 159.34,
+  "end": 160.08,
+  "word": "cooperation",
+  "p": 0.96
+ },
+ {
+  "start": 160.08,
+  "end": 160.66,
+  "word": "between",
+  "p": 0.99
+ },
+ {
+  "start": 160.66,
+  "end": 160.88,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 160.88,
+  "end": 161.2,
+  "word": "people",
+  "p": 1.0
+ },
+ {
+  "start": 161.2,
+  "end": 161.54,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 161.54,
+  "end": 161.76,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 161.76,
+  "end": 162.28,
+  "word": "country.",
+  "p": 0.98
+ },
+ {
+  "start": 163.1,
+  "end": 163.34,
+  "word": "Then",
+  "p": 0.87
+ },
+ {
+  "start": 163.34,
+  "end": 163.74,
+  "word": "with",
+  "p": 0.63
+ },
+ {
+  "start": 163.74,
+  "end": 164.2,
+  "word": "Ike",
+  "p": 0.89
+ },
+ {
+  "start": 164.2,
+  "end": 164.56,
+  "word": "wedged",
+  "p": 0.98
+ },
+ {
+  "start": 164.56,
+  "end": 164.92,
+  "word": "between",
+  "p": 0.99
+ },
+ {
+  "start": 164.92,
+  "end": 165.28,
+  "word": "Mr.",
+  "p": 0.96
+ },
+ {
+  "start": 165.34,
+  "end": 165.34,
+  "word": "and",
+  "p": 0.95
+ },
+ {
+  "start": 165.34,
+  "end": 165.58,
+  "word": "Mrs.",
+  "p": 1.0
+ },
+ {
+  "start": 165.76,
+  "end": 166.24,
+  "word": "Khrushchev,",
+  "p": 0.87
+ },
+ {
+  "start": 166.5,
+  "end": 166.74,
+  "word": "they're",
+  "p": 0.93
+ },
+ {
+  "start": 166.74,
+  "end": 166.96,
+  "word": "off",
+  "p": 1.0
+ },
+ {
+  "start": 166.96,
+  "end": 167.16,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 167.16,
+  "end": 167.3,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 167.3,
+  "end": 168.0,
+  "word": "capital.",
+  "p": 0.48
+ }
+]
