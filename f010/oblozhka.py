@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
 from PIL import Image, ImageDraw, ImageFilter
 import core as C
-W, H = 1280, 720
+W, H = 1920, 1080   # считаем в полном кадре (зерно движка рассчитано на 1920×1080), сохраняем 1280×720
 VARIANTS = [("a", "СРОК СОВПАЛ.", "ДАЛЬШЕ — «СНОВА»"), ("b", "ЧТО ОН ЗНАЛ", "НА САМОМ ДЕЛЕ?"), ("c", "ПЯТАЯ ФРАЗА —", "ПОДДЕЛКА")]
 im = C.foto("stalin_1945_yalta_portret_LC.jpg").convert("L").convert("RGB")
 base = C.cover(im, (W, H), 0.62, 0.22)
@@ -17,10 +17,10 @@ base = C.grain(a.convert("RGB"), 0.0, 0.03)
 os.makedirs("out", exist_ok=True)
 for tag, l1, l2 in VARIANTS:
     img = base.copy(); d = ImageDraw.Draw(img, "RGBA")
-    f1 = C.font("head", 118); f2 = C.font("head", 118); f3 = C.font("head_l", 34)
-    d.rectangle([64, 150, 76, 520], fill=C.RED + (255,))
-    d.text((100, 230), l1, font=f1, fill=C.WHITE, anchor="ls"); d.text((100, 360), l2, font=f2, fill=C.RED, anchor="ls")
-    d.text((100, 440), "СТАЛИН ПРЕДСКАЗАЛ. А ПОТОМ СНОВА", font=f3, fill=C.GREY, anchor="ls")
-    d.text((100, 490), "ТОЛЬКО ПО ДОКУМЕНТАМ · 1921 · 1931 · 1941 · 1945", font=C.font("head_l", 26), fill=C.GREY2, anchor="ls")
-    img.save("out/Сталин — обложка %s.jpg" % tag, quality=92)
+    f1 = C.font("head", 177); f2 = C.font("head", 177); f3 = C.font("head_l", 51)
+    d.rectangle([96, 225, 114, 780], fill=C.RED + (255,))
+    d.text((150, 345), l1, font=f1, fill=C.WHITE, anchor="ls"); d.text((150, 540), l2, font=f2, fill=C.RED, anchor="ls")
+    d.text((150, 660), "СТАЛИН ПРЕДСКАЗАЛ. А ПОТОМ СНОВА", font=f3, fill=C.GREY, anchor="ls")
+    d.text((150, 735), "ТОЛЬКО ПО ДОКУМЕНТАМ · 1921 · 1931 · 1941 · 1945", font=C.font("head_l", 39), fill=C.GREY2, anchor="ls")
+    img.resize((1280, 720), Image.LANCZOS).save("out/Сталин — обложка %s.jpg" % tag, quality=92)
     print("обложка", tag)
