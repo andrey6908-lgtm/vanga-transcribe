@@ -1,0 +1,26 @@
+name: f007_concat_pub
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку"
+        default: "K1,K2,K3,K4,K5,K6,K7,K8,K9,K10"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - env:
+          GH_TOKEN: ${{ secrets.OLGA_TOKEN }}
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          mkdir -p w && cd w
+          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download f007-clips -R 19olga78gr-rgb/f007-primakov-cloud -p "F007_${p}.mp4" --clobber; echo "file 'F007_${p}.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy F007_FULL.mp4
+          ffprobe -v error -show_entries format=duration,size -of csv=p=0 F007_FULL.mp4
+          ffmpeg -y -loglevel error -i F007_FULL.mp4 -vf "fps=1/10,scale=320:-1,tile=10x14" -frames:v 1 -update 1 F007_FULL_sheet.jpg
+          split -b 1900M -d F007_FULL.mp4 F007_FULL.part
+          gh release upload f007-clips F007_FULL_sheet.jpg F007_FULL.part* -R 19olga78gr-rgb/f007-primakov-cloud --clobber
