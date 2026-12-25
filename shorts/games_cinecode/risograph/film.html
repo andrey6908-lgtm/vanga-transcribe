@@ -224,7 +224,7 @@ function riKnock(g, S, path) {                                     // paper-whit
 }
 function riPaper(g, S) { g.fillStyle = PALETTE.paper; g.fillRect(0, 0, S.W, S.H); }
 let CUR_T = 0;
-const jit = (seed, amp = 4) => [Math.sin(CUR_T * 1.6 + seed) * amp, Math.cos(CUR_T * 1.3 + seed * 1.9) * amp * 0.75];   // per-shape, independent of any whole-frame camera move
+const jit = (seed, amp = 12) => [Math.sin(CUR_T * 1.6 + seed) * amp, Math.cos(CUR_T * 1.3 + seed * 1.9) * amp * 0.75];   // per-shape, independent of any whole-frame camera move
 function regOffset(seed, t, kickAt = -1, kickAmt = 10) {            // fixed per-shot misregistration + a slow drift + an optional decaying kick
   const r = rng(seed), dx = (r() - 0.5) * 4, dy = (r() - 0.5) * 3;
   const wob = Math.sin(t * 2.1 + seed * 1.7) * 3.4, wob2 = Math.cos(t * 1.4 + seed * 2.3) * 2.1;    // registration never sits dead still
@@ -296,10 +296,11 @@ function riZelda98(g, k, t, S) {
   CUR_T = t;
   riPaper(g, S);
   const [dx, dy] = regOffset(3, t); g.save(); g.translate(dx, dy);
-  riText(g, S, 'ПЕРВАЯ', S.W / 2, S.H * 0.16, S.u * 0.04, PALETTE.ink1, 700);
+  const [jtx, jty] = jit(9, 9);
+  riText(g, S, 'ПЕРВАЯ', S.W / 2 + jtx, S.H * 0.16 + jty, S.u * 0.04, PALETTE.ink1, 700);
   const fill = EASE.out(Math.min(1, k * 1.6));
   // a triangle (N64-ish mark) knocked out of the paper, then filled by its own plate arriving
-  const [jcx, jcy] = jit(4);
+  const [jcx, jcy] = jit(4, 15);
   const cx = S.W / 2 + jcx, cy = S.H * 0.42 + jcy, rr = S.u * 0.22;
   const tri = (g) => { g.beginPath(); g.moveTo(cx, cy - rr); g.lineTo(cx + rr * 0.87, cy + rr * 0.5); g.lineTo(cx - rr * 0.87, cy + rr * 0.5); g.closePath(); };
   riInk(g, S, tri, PALETTE.ink1, fill, 1);
@@ -315,14 +316,15 @@ function riGta26(g, k, t, S) {
   const [dx, dy] = regOffset(4, t); g.save(); g.translate(dx, dy);
   const grow = EASE.out(Math.min(1, k * 2)), shrink = k > 0.4 ? EASE.inOut(Math.min(1, (k - 0.4) / 0.6)) : 0;
   const r = lerp(0, S.u * 1.4, grow) * (1 - shrink * 0.78);
-  const [jgx, jgy] = jit(5, 6);
+  const [jgx, jgy] = jit(5, 16);
+  const [jtx2, jty2] = jit(10, 9);
   riInk(g, S, circPath(S.W / 2 + jgx, S.H * 0.46 + jgy, r), PALETTE.ink2, 1, 2);
   if (shrink > 0.3) {
     riText(g, S, '99', S.W / 2 + jgx, S.H * 0.46 + jgy, S.u * 0.08, PALETTE.paper, 800);
     riText(g, S, 'GTA VI', S.W / 2 + jgx, S.H * 0.62 + jgy, S.u * 0.036, PALETTE.ink2, 800);
     riText(g, S, '2026', S.W / 2 + jgx, S.H * 0.67 + jgy, S.u * 0.024, PALETTE.ink1, 600, 'center', 'text');
   }
-  riText(g, S, 'ВТОРАЯ', S.W / 2, S.H * 0.16, S.u * 0.04, PALETTE.ink1, 700);
+  riText(g, S, 'ВТОРАЯ', S.W / 2 + jtx2, S.H * 0.16 + jty2, S.u * 0.04, PALETTE.ink1, 700);
   g.restore(); riCaptions(g, S, t);
 }
 
@@ -348,7 +350,7 @@ function riGolden2001(g, k, t, S) { pagesTurn(g, S, k, t, 6, '2001', GAMES.slice
 
 function riClimb(g, k, t, S) {
   riPaper(g, S);
-  const drift = lerp(2, 14, k), r0 = rng(7), dx1 = (r0() - 0.5) * 2 + drift * 0.5, dy1 = (r0() - 0.5) * 2;
+  const drift = lerp(6, 30, k), r0 = rng(7), dx1 = (r0() - 0.5) * 2 + drift * 0.5, dy1 = (r0() - 0.5) * 2;
   const dx2 = (r0() - 0.5) * 2 - drift * 0.5, dy2 = (r0() - 0.5) * 2;
   riText(g, S, 'ПОТОМ ВСЁ РЕЖЕ', S.W / 2, S.H * 0.14, S.u * 0.038, PALETTE.ink1, 700);
   const games4 = [GAMES[8], GAMES[9], GAMES[10], GAMES[11]], ys = [0.30, 0.48, 0.66, 0.84];
