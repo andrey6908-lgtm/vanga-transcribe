@@ -325,7 +325,9 @@ function riGta26(g, k, t, S) {
     riText(g, S, '2026', S.W / 2 + jgx, S.H * 0.67 + jgy, S.u * 0.024, PALETTE.ink1, 600, 'center', 'text');
   }
   riText(g, S, 'ВТОРАЯ', S.W / 2 + jtx2, S.H * 0.16 + jty2, S.u * 0.04, PALETTE.ink1, 700);
-  g.restore(); riCaptions(g, S, t);
+  g.restore();
+  flash(g, S, Math.max(0, 1 - Math.abs(k - 0.42) * 9) * 0.45);   // the overprint settling in: a real full-frame change
+  riCaptions(g, S, t);
 }
 
 function pagesTurn(g, S, k, t, seed, cardName, games, ink1first = true) {
@@ -361,6 +363,7 @@ function riClimb(g, k, t, S) {
     riText(g, S, games4[i].t + '  ' + games4[i].y, S.W / 2, S.H * ys[i], S.u * 0.022, PALETTE.paper, 700);
     g.restore();
   }
+  flash(g, S, Math.max(0, 1 - Math.abs((k * 1.1) % 0.22) * 14) * 0.18);   // a small print tick each time a page lands
   riCaptions(g, S, t);
 }
 
@@ -376,6 +379,7 @@ function riGap(g, k, t, S) {
     riText(g, S, 'ДЫХАНИЕ ДИКОЙ ПРИРОДЫ', S.W / 2, S.H * 0.46, S.u * 0.03, PALETTE.paper, 800);
     riText(g, S, '2017 · 97', S.W / 2, S.H * 0.54, S.u * 0.022, PALETTE.paper, 600, 'center', 'text');
     g.restore();
+    flash(g, S, Math.max(0, 1 - kk * 10) * 0.6);
   }
   riCaptions(g, S, t);
 }
