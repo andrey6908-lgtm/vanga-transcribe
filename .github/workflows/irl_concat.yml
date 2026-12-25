@@ -8,6 +8,9 @@ on:
       name:
         description: "имя целого файла"
         default: "IRL_CELIKOM"
+      encode:
+        description: "1 — пережать H.264 crf 19; 0 — склеить копированием без пережатия"
+        default: "1"
 permissions:
   contents: write
 jobs:
@@ -24,7 +27,8 @@ jobs:
           : > list.txt; for p in ${{ inputs.pieces }}; do echo "file 'in/IRL_$p.mp4'" >> list.txt; done
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy raw_${{ inputs.name }}.mp4
           ffprobe -v error -show_entries format=duration,size -of csv=p=0 raw_${{ inputs.name }}.mp4
-          ffmpeg -y -loglevel error -i raw_${{ inputs.name }}.mp4 -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a copy -movflags +faststart ${{ inputs.name }}.mp4
+          if [ "${{ inputs.encode }}" = "0" ]; then mv raw_${{ inputs.name }}.mp4 ${{ inputs.name }}.mp4; else
+          ffmpeg -y -loglevel error -i raw_${{ inputs.name }}.mp4 -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a copy -movflags +faststart ${{ inputs.name }}.mp4; rm -f raw_${{ inputs.name }}.mp4; fi
           ffprobe -v error -show_entries format=duration,size -of csv=p=0 ${{ inputs.name }}.mp4 | tee ${{ inputs.name }}_probe.txt
           sha256sum ${{ inputs.name }}.mp4 | tee -a ${{ inputs.name }}_probe.txt
           ffmpeg -y -loglevel error -i ${{ inputs.name }}.mp4 -vf "fps=1/20,scale=320:180,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:hms}':x=6:y=4:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.5,tile=6x14" -frames:v 1 -q:v 4 ${{ inputs.name }}_sheet.jpg || true
