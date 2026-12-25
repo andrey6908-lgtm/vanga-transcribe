@@ -79,7 +79,9 @@ def seal_circle(im, d=420):
 def doc_snippet(box_frac=(0.436, 0.327, 0.742, 0.342)):
     """вырезка строки «беды, монахомъ Авелемъ предсказанной» из archiv/doc/d01.png —
     тот же box, что у render_k1.py n4 (RASKADROVKA: box=«беды, монахом Авелем предсказанной»)."""
-    p = os.path.join(core.ARCHIV, "doc", "d01.png")
+    p = os.path.join(HERE, "archiv", "doc", "d01.png")
+    if not os.path.exists(p):
+        p = os.path.join(core.ARCHIV, "doc", "d01.png")
     if not os.path.exists(p):
         p = os.path.join(core.ARCHIV, "d01.png")
     im = Image.open(p).convert("RGB")
