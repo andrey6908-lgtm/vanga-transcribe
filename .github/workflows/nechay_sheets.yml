@@ -31,7 +31,7 @@ jobs:
           for n in names:
               m = re.match(r"^listy_(.+)\.tar$", n)
               if m:
-                  done.add(m.group(1) + ".mp4")
+                  done.add(m.group(1).rstrip("-") + ".mp4")
 
           only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
           if only:
@@ -72,7 +72,7 @@ jobs:
           NAME="${{ matrix.item.name }}"
           INT="${{ matrix.item.interval }}"
           BASE="${NAME%.mp4}"
-          SAFE=$(echo "$BASE" | tr -c 'A-Za-z0-9_-' '-' )
+          SAFE=$(printf '%s' "$BASE" | tr -c 'A-Za-z0-9_-' '-')
           mkdir -p work && cd work
           gh release download nechay -R andrey6908-lgtm/vanga-transcribe -p "$NAME" --clobber
           ffmpeg -y -loglevel error -i "$NAME" \
