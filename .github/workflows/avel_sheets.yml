@@ -5,9 +5,31 @@ on:
       film:
         description: "режим «film»: листы ЦЕЛОГО фильма из релиза (имя*.part* или имя.mp4) вместо обычных листов — кадр раз в 5 с, 6×6, подпись мм:сс"
         default: ""
+      cover:
+        description: "режим «cover»: собрать обложку(и) avel/cover.py — 1/2/3 или «all»"
+        default: ""
 permissions:
   contents: write
 jobs:
+  cover:
+    if: ${{ inputs.cover != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow numpy
+      - name: исходники (кадры-доноры + d01.png) и рендер обложки(ек)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd avel && mkdir -p archiv/doc
+          gh release download avel -R ${{ github.repository }} -p "1SpgwugpSGU.mp4" -p "BP3dkINr_iU.mp4" --clobber
+          gh release download avel -R ${{ github.repository }} -p archiv_doc.tar --clobber
+          tar xf archiv_doc.tar -C archiv
+          V="${{ inputs.cover }}"; [ "$V" = "all" ] && V="1 2 3" || true
+          for n in $V; do python3 cover.py $n; done
+          ls -la AVEL_COVER*.jpg
+          gh release upload avel AVEL_COVER*.jpg -R ${{ github.repository }} --clobber
   film:
     if: ${{ inputs.film != '' }}
     runs-on: ubuntu-latest
@@ -32,7 +54,7 @@ jobs:
           ls -la ${N}_film_*.jpg
           gh release upload avel ${N}_film_*.jpg -R ${{ github.repository }} --clobber
   s:
-    if: ${{ inputs.film == '' }}
+    if: ${{ inputs.film == '' && inputs.cover == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

@@ -62,12 +62,18 @@ def hush_windows():
     return out
 
 
+CREDITS_TAIL_S = 25.0   # его слово 25.12: K12 держит титры после конца voice.mp3 — это не брак,
+                        # сравнивать длительность видео надо с (voice + титры), а не с голой voice
+
+
 def check_duration(video, report):
     vd = duration_of(video)
     ad = duration_of(os.path.join(HERE, "voice", "voice.mp3"))
-    diff = vd - ad
-    report.append("1) ДЛИТЕЛЬНОСТЬ: видео %.2f с, voice.mp3 %.2f с, разница %.2f с — %s" %
-                   (vd, ad, diff, "ОШИБКА (> 1,5 с)" if abs(diff) > 1.5 else "ок"))
+    expect = ad + CREDITS_TAIL_S
+    diff = vd - expect
+    report.append("1) ДЛИТЕЛЬНОСТЬ: видео %.2f с, voice.mp3 %.2f с, + титры %.1f с = ожидание %.2f с, "
+                   "разница %.2f с — %s" %
+                   (vd, ad, CREDITS_TAIL_S, expect, diff, "ОШИБКА (> 1,5 с)" if abs(diff) > 1.5 else "ок"))
     return vd
 
 

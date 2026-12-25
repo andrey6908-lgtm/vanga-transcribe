@@ -1,0 +1,50 @@
+name: avel_master
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку через пробел"
+        default: "K1 K2 K3 K4 K5 K6 K7 K8 K9 K10 K11 K12"
+      name:
+        description: "имя мастера"
+        default: "AVEL_CELIKOM_v2"
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: склейка (copy) + один проход мастер-перекодирования (видео 1920x1080/25fps/crf21, звук двухпроходный loudnorm)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ inputs.name }}
+        run: |
+          mkdir -p in && for p in ${{ inputs.pieces }}; do gh release download avel -R ${{ github.repository }} -p AVEL_$p.mp4 -D in --clobber; done
+          : > list.txt; for p in ${{ inputs.pieces }}; do echo "file 'in/AVEL_$p.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy raw_$N.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 raw_$N.mp4
+
+          # --- двухпроходный loudnorm: первый проход — измерить, второй — применить measured_* ---
+          M=$(ffmpeg -i raw_$N.mp4 -af loudnorm=I=-16.5:TP=-1.0:LRA=7:print_format=json -f null - 2>&1 | tail -n 20)
+          echo "$M"
+          MI=$(echo "$M" | python3 -c "import sys,json,re; s=sys.stdin.read(); j=json.loads(s[s.index('{'):s.rindex('}')+1]); print(j['input_i'])")
+          MTP=$(echo "$M" | python3 -c "import sys,json,re; s=sys.stdin.read(); j=json.loads(s[s.index('{'):s.rindex('}')+1]); print(j['input_tp'])")
+          MLRA=$(echo "$M" | python3 -c "import sys,json,re; s=sys.stdin.read(); j=json.loads(s[s.index('{'):s.rindex('}')+1]); print(j['input_lra'])")
+          MTH=$(echo "$M" | python3 -c "import sys,json,re; s=sys.stdin.read(); j=json.loads(s[s.index('{'):s.rindex('}')+1]); print(j['input_thresh'])")
+          MOFF=$(echo "$M" | python3 -c "import sys,json,re; s=sys.stdin.read(); j=json.loads(s[s.index('{'):s.rindex('}')+1]); print(j['target_offset'])")
+          echo "measured: I=$MI TP=$MTP LRA=$MLRA thresh=$MTH offset=$MOFF"
+
+          ffmpeg -y -loglevel error -i raw_$N.mp4 \
+            -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=25" \
+            -af "loudnorm=I=-16.5:TP=-1.0:LRA=7:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$MOFF:linear=true:print_format=summary" \
+            -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -r 25 \
+            -c:a aac -b:a 192k -ar 48000 \
+            -movflags +faststart $N.mp4
+
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height,r_frame_rate,sample_rate -of default=nw=1 $N.mp4 | tee ${N}_probe.txt
+          ffmpeg -i $N.mp4 -af loudnorm=print_format=summary -f null - 2>&1 | grep -E "Input (Integrated|True Peak|LRA)" | tee -a ${N}_probe.txt
+          sha256sum $N.mp4 | tee -a ${N}_probe.txt
+          split -b 1900M -d -a 1 $N.mp4 ${N}.part; ls -la ${N}.part*
+          gh release upload avel ${N}.part* ${N}_probe.txt -R ${{ github.repository }} --clobber
