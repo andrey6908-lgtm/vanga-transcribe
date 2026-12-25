@@ -1,0 +1,1499 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 9.16,
+  "end": 13.98,
+  "text": " The United Nations came right into the picture when Mr. Khrushchev visited New York.",
+  "tokens": [
+   50364,
+   440,
+   2824,
+   16459,
+   1361,
+   558,
+   666,
+   264,
+   3036,
+   562,
+   2221,
+   13,
+   591,
+   1703,
+   1498,
+   1876,
+   85,
+   11220,
+   1873,
+   3609,
+   13,
+   51060
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.22531724905038808,
+  "compression_ratio": 1.5154185022026432,
+  "no_speech_prob": 0.033765655010938644,
+  "words": [
+   {
+    "word": " The",
+    "start": 9.16,
+    "end": 9.72,
+    "probability": 0.36697065830230713
+   },
+   {
+    "word": " United",
+    "start": 9.72,
+    "end": 10.12,
+    "probability": 0.9880412817001343
+   },
+   {
+    "word": " Nations",
+    "start": 10.12,
+    "end": 10.5,
+    "probability": 0.9872029423713684
+   },
+   {
+    "word": " came",
+    "start": 10.5,
+    "end": 10.76,
+    "probability": 0.99177086353302
+   },
+   {
+    "word": " right",
+    "start": 10.76,
+    "end": 11.0,
+    "probability": 0.9915264248847961
+   },
+   {
+    "word": " into",
+    "start": 11.0,
+    "end": 11.18,
+    "probability": 0.9833895564079285
+   },
+   {
+    "word": " the",
+    "start": 11.18,
+    "end": 11.34,
+    "probability": 0.9937194585800171
+   },
+   {
+    "word": " picture",
+    "start": 11.34,
+    "end": 11.62,
+    "probability": 0.999114453792572
+   },
+   {
+    "word": " when",
+    "start": 11.62,
+    "end": 12.04,
+    "probability": 0.8493489027023315
+   },
+   {
+    "word": " Mr.",
+    "start": 12.04,
+    "end": 12.32,
+    "probability": 0.9823911786079407
+   },
+   {
+    "word": " Khrushchev",
+    "start": 12.48,
+    "end": 12.8,
+    "probability": 0.9741150498390198
+   },
+   {
+    "word": " visited",
+    "start": 12.8,
+    "end": 13.22,
+    "probability": 0.9838271141052246
+   },
+   {
+    "word": " New",
+    "start": 13.22,
+    "end": 13.52,
+    "probability": 0.9958024621009827
+   },
+   {
+    "word": " York.",
+    "start": 13.52,
+    "end": 13.98,
+    "probability": 0.9979379773139954
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 14.28,
+  "end": 19.94,
+  "text": " Seen here arriving with an impressive escort, the Soviet Premier had previously drawn world attention to this occasion.",
+  "tokens": [
+   51060,
+   1100,
+   268,
+   510,
+   22436,
+   365,
+   364,
+   8992,
+   37353,
+   11,
+   264,
+   11348,
+   25194,
+   632,
+   8046,
+   10117,
+   1002,
+   3202,
+   281,
+   341,
+   9674,
+   13,
+   51360
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.22531724905038808,
+  "compression_ratio": 1.5154185022026432,
+  "no_speech_prob": 0.033765655010938644,
+  "words": [
+   {
+    "word": " Seen",
+    "start": 14.28,
+    "end": 14.56,
+    "probability": 0.9811442792415619
+   },
+   {
+    "word": " here",
+    "start": 14.56,
+    "end": 14.82,
+    "probability": 0.9970412850379944
+   },
+   {
+    "word": " arriving",
+    "start": 14.82,
+    "end": 15.16,
+    "probability": 0.5609499216079712
+   },
+   {
+    "word": " with",
+    "start": 15.16,
+    "end": 15.34,
+    "probability": 0.9949153661727905
+   },
+   {
+    "word": " an",
+    "start": 15.34,
+    "end": 15.54,
+    "probability": 0.9917877316474915
+   },
+   {
+    "word": " impressive",
+    "start": 15.54,
+    "end": 15.86,
+    "probability": 0.9991649389266968
+   },
+   {
+    "word": " escort,",
+    "start": 15.86,
+    "end": 16.28,
+    "probability": 0.9900407195091248
+   },
+   {
+    "word": " the",
+    "start": 16.42,
+    "end": 16.48,
+    "probability": 0.97139972448349
+   },
+   {
+    "word": " Soviet",
+    "start": 16.48,
+    "end": 16.82,
+    "probability": 0.9892191290855408
+   },
+   {
+    "word": " Premier",
+    "start": 16.82,
+    "end": 17.14,
+    "probability": 0.5371604561805725
+   },
+   {
+    "word": " had",
+    "start": 17.14,
+    "end": 17.34,
+    "probability": 0.9834747910499573
+   },
+   {
+    "word": " previously",
+    "start": 17.34,
+    "end": 17.84,
+    "probability": 0.994049072265625
+   },
+   {
+    "word": " drawn",
+    "start": 17.84,
+    "end": 18.14,
+    "probability": 0.9944944977760315
+   },
+   {
+    "word": " world",
+    "start": 18.14,
+    "end": 18.54,
+    "probability": 0.9825464487075806
+   },
+   {
+    "word": " attention",
+    "start": 18.54,
+    "end": 19.04,
+    "probability": 0.9913426637649536
+   },
+   {
+    "word": " to",
+    "start": 19.04,
+    "end": 19.28,
+    "probability": 0.989504337310791
+   },
+   {
+    "word": " this",
+    "start": 19.28,
+    "end": 19.38,
+    "probability": 0.9958064556121826
+   },
+   {
+    "word": " occasion.",
+    "start": 19.38,
+    "end": 19.94,
+    "probability": 0.9959728121757507
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 23.46,
+  "end": 29.68,
+  "text": " Having announced that he had an important proposal to make on the subject of disarmament, he was assured of a large and attentive audience.",
+  "tokens": [
+   51360,
+   10222,
+   7548,
+   300,
+   415,
+   632,
+   364,
+   1021,
+   11494,
+   281,
+   652,
+   322,
+   264,
+   3983,
+   295,
+   717,
+   4452,
+   2466,
+   11,
+   415,
+   390,
+   23426,
+   295,
+   257,
+   2416,
+   293,
+   43661,
+   4034,
+   13,
+   51860
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.22531724905038808,
+  "compression_ratio": 1.5154185022026432,
+  "no_speech_prob": 0.033765655010938644,
+  "words": [
+   {
+    "word": " Having",
+    "start": 23.46,
+    "end": 23.64,
+    "probability": 0.99382084608078
+   },
+   {
+    "word": " announced",
+    "start": 23.64,
+    "end": 23.96,
+    "probability": 0.9972061514854431
+   },
+   {
+    "word": " that",
+    "start": 23.96,
+    "end": 24.12,
+    "probability": 0.9871386885643005
+   },
+   {
+    "word": " he",
+    "start": 24.12,
+    "end": 24.22,
+    "probability": 0.9969249367713928
+   },
+   {
+    "word": " had",
+    "start": 24.22,
+    "end": 24.36,
+    "probability": 0.9915639162063599
+   },
+   {
+    "word": " an",
+    "start": 24.36,
+    "end": 24.64,
+    "probability": 0.9958789348602295
+   },
+   {
+    "word": " important",
+    "start": 24.64,
+    "end": 24.88,
+    "probability": 0.9995653033256531
+   },
+   {
+    "word": " proposal",
+    "start": 24.88,
+    "end": 25.28,
+    "probability": 0.9979386925697327
+   },
+   {
+    "word": " to",
+    "start": 25.28,
+    "end": 25.52,
+    "probability": 0.9979261159896851
+   },
+   {
+    "word": " make",
+    "start": 25.52,
+    "end": 25.66,
+    "probability": 0.9991912245750427
+   },
+   {
+    "word": " on",
+    "start": 25.66,
+    "end": 25.84,
+    "probability": 0.9895594120025635
+   },
+   {
+    "word": " the",
+    "start": 25.84,
+    "end": 25.98,
+    "probability": 0.9990425705909729
+   },
+   {
+    "word": " subject",
+    "start": 25.98,
+    "end": 26.26,
+    "probability": 0.9986286163330078
+   },
+   {
+    "word": " of",
+    "start": 26.26,
+    "end": 26.62,
+    "probability": 0.9965550899505615
+   },
+   {
+    "word": " disarmament,",
+    "start": 26.62,
+    "end": 27.1,
+    "probability": 0.9962473511695862
+   },
+   {
+    "word": " he",
+    "start": 27.36,
+    "end": 27.52,
+    "probability": 0.9888207912445068
+   },
+   {
+    "word": " was",
+    "start": 27.52,
+    "end": 27.72,
+    "probability": 0.9987605810165405
+   },
+   {
+    "word": " assured",
+    "start": 27.72,
+    "end": 27.96,
+    "probability": 0.9955393671989441
+   },
+   {
+    "word": " of",
+    "start": 27.96,
+    "end": 28.14,
+    "probability": 0.9969081282615662
+   },
+   {
+    "word": " a",
+    "start": 28.14,
+    "end": 28.32,
+    "probability": 0.9950549602508545
+   },
+   {
+    "word": " large",
+    "start": 28.32,
+    "end": 28.6,
+    "probability": 0.9987890124320984
+   },
+   {
+    "word": " and",
+    "start": 28.6,
+    "end": 28.84,
+    "probability": 0.9868195056915283
+   },
+   {
+    "word": " attentive",
+    "start": 28.84,
+    "end": 29.12,
+    "probability": 0.9993367791175842
+   },
+   {
+    "word": " audience.",
+    "start": 29.12,
+    "end": 29.68,
+    "probability": 0.9991760849952698
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 2968,
+  "start": 29.68,
+  "end": 33.24,
+  "text": " Well, I suppose he'd have had that anyway, but there's nothing like a bit of advanced",
+  "tokens": [
+   50364,
+   1042,
+   11,
+   286,
+   7297,
+   415,
+   1116,
+   362,
+   632,
+   300,
+   4033,
+   11,
+   457,
+   456,
+   311,
+   1825,
+   411,
+   257,
+   857,
+   295,
+   7339,
+   50542
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.14944189444355582,
+  "compression_ratio": 1.4711538461538463,
+  "no_speech_prob": 0.14328975975513458,
+  "words": [
+   {
+    "word": " Well,",
+    "start": 29.68,
+    "end": 29.96,
+    "probability": 0.15539896488189697
+   },
+   {
+    "word": " I",
+    "start": 30.48,
+    "end": 30.56,
+    "probability": 0.9817395210266113
+   },
+   {
+    "word": " suppose",
+    "start": 30.56,
+    "end": 30.8,
+    "probability": 0.9796517491340637
+   },
+   {
+    "word": " he'd",
+    "start": 30.8,
+    "end": 30.98,
+    "probability": 0.7147715091705322
+   },
+   {
+    "word": " have",
+    "start": 30.98,
+    "end": 31.1,
+    "probability": 0.9076793193817139
+   },
+   {
+    "word": " had",
+    "start": 31.1,
+    "end": 31.18,
+    "probability": 0.967036783695221
+   },
+   {
+    "word": " that",
+    "start": 31.18,
+    "end": 31.4,
+    "probability": 0.99599289894104
+   },
+   {
+    "word": " anyway,",
+    "start": 31.4,
+    "end": 31.82,
+    "probability": 0.7971062064170837
+   },
+   {
+    "word": " but",
+    "start": 32.0,
+    "end": 32.12,
+    "probability": 0.9554094672203064
+   },
+   {
+    "word": " there's",
+    "start": 32.12,
+    "end": 32.24,
+    "probability": 0.8696556985378265
+   },
+   {
+    "word": " nothing",
+    "start": 32.24,
+    "end": 32.42,
+    "probability": 0.9980118274688721
+   },
+   {
+    "word": " like",
+    "start": 32.42,
+    "end": 32.62,
+    "probability": 0.9969743490219116
+   },
+   {
+    "word": " a",
+    "start": 32.62,
+    "end": 32.62,
+    "probability": 0.9868011474609375
+   },
+   {
+    "word": " bit",
+    "start": 32.62,
+    "end": 32.82,
+    "probability": 0.9961709380149841
+   },
+   {
+    "word": " of",
+    "start": 32.82,
+    "end": 33.04,
+    "probability": 0.9976832866668701
+   },
+   {
+    "word": " advanced",
+    "start": 33.04,
+    "end": 33.24,
+    "probability": 0.6601395606994629
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 2968,
+  "start": 33.24,
+  "end": 33.74,
+  "text": " publicity.",
+  "tokens": [
+   50542,
+   37264,
+   13,
+   50592
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.14944189444355582,
+  "compression_ratio": 1.4711538461538463,
+  "no_speech_prob": 0.14328975975513458,
+  "words": [
+   {
+    "word": " publicity.",
+    "start": 33.24,
+    "end": 33.74,
+    "probability": 0.9857613444328308
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 2968,
+  "start": 35.88,
+  "end": 39.06,
+  "text": " He got a good hand as he walked to the rostrum, and he gave a good hand back.",
+  "tokens": [
+   50592,
+   634,
+   658,
+   257,
+   665,
+   1011,
+   382,
+   415,
+   7628,
+   281,
+   264,
+   367,
+   555,
+   6247,
+   11,
+   293,
+   415,
+   2729,
+   257,
+   665,
+   1011,
+   646,
+   13,
+   50840
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.14944189444355582,
+  "compression_ratio": 1.4711538461538463,
+  "no_speech_prob": 0.14328975975513458,
+  "words": [
+   {
+    "word": " He",
+    "start": 35.88,
+    "end": 36.0,
+    "probability": 0.9437230825424194
+   },
+   {
+    "word": " got",
+    "start": 36.0,
+    "end": 36.16,
+    "probability": 0.9947793483734131
+   },
+   {
+    "word": " a",
+    "start": 36.16,
+    "end": 36.28,
+    "probability": 0.9979820251464844
+   },
+   {
+    "word": " good",
+    "start": 36.28,
+    "end": 36.44,
+    "probability": 0.9986191987991333
+   },
+   {
+    "word": " hand",
+    "start": 36.44,
+    "end": 36.7,
+    "probability": 0.9976900815963745
+   },
+   {
+    "word": " as",
+    "start": 36.7,
+    "end": 36.86,
+    "probability": 0.8994066119194031
+   },
+   {
+    "word": " he",
+    "start": 36.86,
+    "end": 37.04,
+    "probability": 0.9963085055351257
+   },
+   {
+    "word": " walked",
+    "start": 37.04,
+    "end": 37.14,
+    "probability": 0.9937310814857483
+   },
+   {
+    "word": " to",
+    "start": 37.14,
+    "end": 37.3,
+    "probability": 0.9714136123657227
+   },
+   {
+    "word": " the",
+    "start": 37.3,
+    "end": 37.42,
+    "probability": 0.9974780678749084
+   },
+   {
+    "word": " rostrum,",
+    "start": 37.42,
+    "end": 37.78,
+    "probability": 0.9635658264160156
+   },
+   {
+    "word": " and",
+    "start": 37.8,
+    "end": 37.98,
+    "probability": 0.9884138703346252
+   },
+   {
+    "word": " he",
+    "start": 37.98,
+    "end": 38.12,
+    "probability": 0.9938076138496399
+   },
+   {
+    "word": " gave",
+    "start": 38.12,
+    "end": 38.24,
+    "probability": 0.9974034428596497
+   },
+   {
+    "word": " a",
+    "start": 38.24,
+    "end": 38.36,
+    "probability": 0.9931821227073669
+   },
+   {
+    "word": " good",
+    "start": 38.36,
+    "end": 38.5,
+    "probability": 0.9969185590744019
+   },
+   {
+    "word": " hand",
+    "start": 38.5,
+    "end": 38.78,
+    "probability": 0.99894779920578
+   },
+   {
+    "word": " back.",
+    "start": 38.78,
+    "end": 39.06,
+    "probability": 0.9970239996910095
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 2968,
+  "start": 39.2,
+  "end": 40.34,
+  "text": " It's an old Russian custom.",
+  "tokens": [
+   50840,
+   467,
+   311,
+   364,
+   1331,
+   7220,
+   2375,
+   13,
+   51336
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.14944189444355582,
+  "compression_ratio": 1.4711538461538463,
+  "no_speech_prob": 0.14328975975513458,
+  "words": [
+   {
+    "word": " It's",
+    "start": 39.2,
+    "end": 39.26,
+    "probability": 0.9904386401176453
+   },
+   {
+    "word": " an",
+    "start": 39.26,
+    "end": 39.4,
+    "probability": 0.9927759170532227
+   },
+   {
+    "word": " old",
+    "start": 39.4,
+    "end": 39.52,
+    "probability": 0.9926733374595642
+   },
+   {
+    "word": " Russian",
+    "start": 39.52,
+    "end": 39.84,
+    "probability": 0.9726250767707825
+   },
+   {
+    "word": " custom.",
+    "start": 39.84,
+    "end": 40.34,
+    "probability": 0.9980779886245728
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 2968,
+  "start": 49.06,
+  "end": 51.66,
+  "text": " His proposal created the sort of sensation you'd expect.",
+  "tokens": [
+   51336,
+   2812,
+   11494,
+   2942,
+   264,
+   1333,
+   295,
+   20069,
+   291,
+   1116,
+   2066,
+   13,
+   51496
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.14944189444355582,
+  "compression_ratio": 1.4711538461538463,
+  "no_speech_prob": 0.14328975975513458,
+  "words": [
+   {
+    "word": " His",
+    "start": 49.06,
+    "end": 49.22,
+    "probability": 0.9309638738632202
+   },
+   {
+    "word": " proposal",
+    "start": 49.22,
+    "end": 49.66,
+    "probability": 0.9978824257850647
+   },
+   {
+    "word": " created",
+    "start": 49.66,
+    "end": 50.08,
+    "probability": 0.9970398545265198
+   },
+   {
+    "word": " the",
+    "start": 50.08,
+    "end": 50.28,
+    "probability": 0.9952902793884277
+   },
+   {
+    "word": " sort",
+    "start": 50.28,
+    "end": 50.44,
+    "probability": 0.9975811243057251
+   },
+   {
+    "word": " of",
+    "start": 50.44,
+    "end": 50.64,
+    "probability": 0.9990001320838928
+   },
+   {
+    "word": " sensation",
+    "start": 50.64,
+    "end": 50.96,
+    "probability": 0.9949793219566345
+   },
+   {
+    "word": " you'd",
+    "start": 50.96,
+    "end": 51.34,
+    "probability": 0.9845709502696991
+   },
+   {
+    "word": " expect.",
+    "start": 51.34,
+    "end": 51.66,
+    "probability": 0.9990983009338379
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 2968,
+  "start": 52.02,
+  "end": 54.88,
+  "text": " Total disarmament over a period of four years.",
+  "tokens": [
+   51496,
+   23170,
+   717,
+   4452,
+   2466,
+   670,
+   257,
+   2896,
+   295,
+   1451,
+   924,
+   13,
+   51765
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.14944189444355582,
+  "compression_ratio": 1.4711538461538463,
+  "no_speech_prob": 0.14328975975513458,
+  "words": [
+   {
+    "word": " Total",
+    "start": 52.02,
+    "end": 52.38,
+    "probability": 0.9768368601799011
+   },
+   {
+    "word": " disarmament",
+    "start": 52.38,
+    "end": 53.02,
+    "probability": 0.9960562586784363
+   },
+   {
+    "word": " over",
+    "start": 53.02,
+    "end": 53.44,
+    "probability": 0.9505542516708374
+   },
+   {
+    "word": " a",
+    "start": 53.44,
+    "end": 53.52,
+    "probability": 0.9687638878822327
+   },
+   {
+    "word": " period",
+    "start": 53.52,
+    "end": 53.86,
+    "probability": 0.9980133771896362
+   },
+   {
+    "word": " of",
+    "start": 53.86,
+    "end": 54.16,
+    "probability": 0.9990372657775879
+   },
+   {
+    "word": " four",
+    "start": 54.16,
+    "end": 54.46,
+    "probability": 0.8630363345146179
+   },
+   {
+    "word": " years.",
+    "start": 54.46,
+    "end": 54.88,
+    "probability": 0.9991125464439392
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 5488,
+  "start": 57.28,
+  "end": 60.58,
+  "text": " This was a proposal that called for close examination and study.",
+  "tokens": [
+   50364,
+   639,
+   390,
+   257,
+   11494,
+   300,
+   1219,
+   337,
+   1998,
+   23874,
+   293,
+   2979,
+   13,
+   50656
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.23100176493326824,
+  "compression_ratio": 1.4577114427860696,
+  "no_speech_prob": 0.1631152331829071,
+  "words": [
+   {
+    "word": " This",
+    "start": 57.28,
+    "end": 57.72,
+    "probability": 0.7172079086303711
+   },
+   {
+    "word": " was",
+    "start": 57.72,
+    "end": 57.94,
+    "probability": 0.9904026985168457
+   },
+   {
+    "word": " a",
+    "start": 57.94,
+    "end": 58.06,
+    "probability": 0.9823501110076904
+   },
+   {
+    "word": " proposal",
+    "start": 58.06,
+    "end": 58.44,
+    "probability": 0.997467041015625
+   },
+   {
+    "word": " that",
+    "start": 58.44,
+    "end": 58.72,
+    "probability": 0.9600450992584229
+   },
+   {
+    "word": " called",
+    "start": 58.72,
+    "end": 58.9,
+    "probability": 0.9883158802986145
+   },
+   {
+    "word": " for",
+    "start": 58.9,
+    "end": 59.16,
+    "probability": 0.9965829253196716
+   },
+   {
+    "word": " close",
+    "start": 59.16,
+    "end": 59.38,
+    "probability": 0.9909275770187378
+   },
+   {
+    "word": " examination",
+    "start": 59.38,
+    "end": 59.94,
+    "probability": 0.9949294328689575
+   },
+   {
+    "word": " and",
+    "start": 59.94,
+    "end": 60.34,
+    "probability": 0.9915711879730225
+   },
+   {
+    "word": " study.",
+    "start": 60.34,
+    "end": 60.58,
+    "probability": 0.9869836568832397
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "seek": 5488,
+  "start": 60.78,
+  "end": 62.14,
+  "text": " He gave no details of the plan.",
+  "tokens": [
+   50656,
+   634,
+   2729,
+   572,
+   4365,
+   295,
+   264,
+   1393,
+   13,
+   50812
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.23100176493326824,
+  "compression_ratio": 1.4577114427860696,
+  "no_speech_prob": 0.1631152331829071,
+  "words": [
+   {
+    "word": " He",
+    "start": 60.78,
+    "end": 60.86,
+    "probability": 0.9842468500137329
+   },
+   {
+    "word": " gave",
+    "start": 60.86,
+    "end": 61.06,
+    "probability": 0.9960745573043823
+   },
+   {
+    "word": " no",
+    "start": 61.06,
+    "end": 61.3,
+    "probability": 0.9970852732658386
+   },
+   {
+    "word": " details",
+    "start": 61.3,
+    "end": 61.72,
+    "probability": 0.997780978679657
+   },
+   {
+    "word": " of",
+    "start": 61.72,
+    "end": 61.94,
+    "probability": 0.9377721548080444
+   },
+   {
+    "word": " the",
+    "start": 61.94,
+    "end": 62.1,
+    "probability": 0.9531399011611938
+   },
+   {
+    "word": " plan.",
+    "start": 62.1,
+    "end": 62.14,
+    "probability": 0.2725495398044586
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 5488,
+  "start": 63.52,
+  "end": 67.08,
+  "text": " Outside the building, the sort of protest that Mr. Khrushchev must certainly have expected",
+  "tokens": [
+   50812,
+   28218,
+   264,
+   2390,
+   11,
+   264,
+   1333,
+   295,
+   11281,
+   300,
+   2221,
+   13,
+   591,
+   1703,
+   1498,
+   1876,
+   85,
+   1633,
+   3297,
+   362,
+   5176,
+   50970
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.23100176493326824,
+  "compression_ratio": 1.4577114427860696,
+  "no_speech_prob": 0.1631152331829071,
+  "words": [
+   {
+    "word": " Outside",
+    "start": 63.52,
+    "end": 63.9,
+    "probability": 0.9855459928512573
+   },
+   {
+    "word": " the",
+    "start": 63.9,
+    "end": 64.1,
+    "probability": 0.9859315156936646
+   },
+   {
+    "word": " building,",
+    "start": 64.1,
+    "end": 64.34,
+    "probability": 0.9977589845657349
+   },
+   {
+    "word": " the",
+    "start": 64.54,
+    "end": 64.54,
+    "probability": 0.992986261844635
+   },
+   {
+    "word": " sort",
+    "start": 64.54,
+    "end": 64.66,
+    "probability": 0.9626790285110474
+   },
+   {
+    "word": " of",
+    "start": 64.66,
+    "end": 64.92,
+    "probability": 0.9985904097557068
+   },
+   {
+    "word": " protest",
+    "start": 64.92,
+    "end": 65.18,
+    "probability": 0.5963068604469299
+   },
+   {
+    "word": " that",
+    "start": 65.18,
+    "end": 65.34,
+    "probability": 0.9326470494270325
+   },
+   {
+    "word": " Mr.",
+    "start": 65.34,
+    "end": 65.5,
+    "probability": 0.9842699766159058
+   },
+   {
+    "word": " Khrushchev",
+    "start": 65.64,
+    "end": 65.94,
+    "probability": 0.870738422870636
+   },
+   {
+    "word": " must",
+    "start": 65.94,
+    "end": 66.12,
+    "probability": 0.9153656959533691
+   },
+   {
+    "word": " certainly",
+    "start": 66.12,
+    "end": 66.44,
+    "probability": 0.8142240047454834
+   },
+   {
+    "word": " have",
+    "start": 66.44,
+    "end": 66.64,
+    "probability": 0.9904069304466248
+   },
+   {
+    "word": " expected",
+    "start": 66.64,
+    "end": 67.08,
+    "probability": 0.9951667785644531
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "seek": 5488,
+  "start": 67.08,
+  "end": 68.4,
+  "text": " were being paraded.",
+  "tokens": [
+   50970,
+   645,
+   885,
+   971,
+   12777,
+   13,
+   51120
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.23100176493326824,
+  "compression_ratio": 1.4577114427860696,
+  "no_speech_prob": 0.1631152331829071,
+  "words": [
+   {
+    "word": " were",
+    "start": 67.08,
+    "end": 67.34,
+    "probability": 0.9047939777374268
+   },
+   {
+    "word": " being",
+    "start": 67.34,
+    "end": 67.62,
+    "probability": 0.9966909885406494
+   },
+   {
+    "word": " paraded.",
+    "start": 67.62,
+    "end": 68.4,
+    "probability": 0.980991542339325
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "seek": 5488,
+  "start": 75.54,
+  "end": 79.08,
+  "text": " Don't know whether he saw much of them, but they certainly spoke eloquently for those",
+  "tokens": [
+   51120,
+   1468,
+   380,
+   458,
+   1968,
+   415,
+   1866,
+   709,
+   295,
+   552,
+   11,
+   457,
+   436,
+   3297,
+   7179,
+   38682,
+   47519,
+   337,
+   729,
+   51566
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.23100176493326824,
+  "compression_ratio": 1.4577114427860696,
+  "no_speech_prob": 0.1631152331829071,
+  "words": [
+   {
+    "word": " Don't",
+    "start": 75.54,
+    "end": 75.64,
+    "probability": 0.8097622692584991
+   },
+   {
+    "word": " know",
+    "start": 75.64,
+    "end": 75.76,
+    "probability": 0.9959287047386169
+   },
+   {
+    "word": " whether",
+    "start": 75.76,
+    "end": 75.92,
+    "probability": 0.9931864738464355
+   },
+   {
+    "word": " he",
+    "start": 75.92,
+    "end": 76.12,
+    "probability": 0.9983856678009033
+   },
+   {
+    "word": " saw",
+    "start": 76.12,
+    "end": 76.3,
+    "probability": 0.9983545541763306
+   },
+   {
+    "word": " much",
+    "start": 76.3,
+    "end": 76.54,
+    "probability": 0.9950076341629028
+   },
+   {
+    "word": " of",
+    "start": 76.54,
+    "end": 76.74,
+    "probability": 0.9986294507980347
+   },
+   {
+    "word": " them,",
+    "start": 76.74,
+    "end": 77.06,
+    "probability": 0.9982855916023254
+   },
+   {
+    "word": " but",
+    "start": 77.14,
+    "end": 77.36,
+    "probability": 0.9930270314216614
+   },
+   {
+    "word": " they",
+    "start": 77.36,
+    "end": 77.6,
+    "probability": 0.9957969188690186
+   },
+   {
+    "word": " certainly",
+    "start": 77.6,
+    "end": 77.86,
+    "probability": 0.9982727766036987
+   },
+   {
+    "word": " spoke",
+    "start": 77.86,
+    "end": 78.18,
+    "probability": 0.9993557333946228
+   },
+   {
+    "word": " eloquently",
+    "start": 78.18,
+    "end": 78.64,
+    "probability": 0.9887661039829254
+   },
+   {
+    "word": " for",
+    "start": 78.64,
+    "end": 78.86,
+    "probability": 0.983258068561554
+   },
+   {
+    "word": " those",
+    "start": 78.86,
+    "end": 79.08,
+    "probability": 0.9976059198379517
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "seek": 7908,
+  "start": 79.08,
+  "end": 81.58,
+  "text": " people who don't really care for Mr. Kane.",
+  "tokens": [
+   50364,
+   561,
+   567,
+   500,
+   380,
+   534,
+   1127,
+   337,
+   2221,
+   13,
+   39161,
+   13,
+   50714
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.38998634474618094,
+  "compression_ratio": 0.84,
+  "no_speech_prob": 0.16646763682365417,
+  "words": [
+   {
+    "word": " people",
+    "start": 79.08,
+    "end": 79.38,
+    "probability": 0.3120546042919159
+   },
+   {
+    "word": " who",
+    "start": 79.38,
+    "end": 79.56,
+    "probability": 0.9823862314224243
+   },
+   {
+    "word": " don't",
+    "start": 79.56,
+    "end": 79.92,
+    "probability": 0.98271843791008
+   },
+   {
+    "word": " really",
+    "start": 79.92,
+    "end": 80.24,
+    "probability": 0.9110357761383057
+   },
+   {
+    "word": " care",
+    "start": 80.24,
+    "end": 80.72,
+    "probability": 0.9392921924591064
+   },
+   {
+    "word": " for",
+    "start": 80.72,
+    "end": 80.92,
+    "probability": 0.8532149195671082
+   },
+   {
+    "word": " Mr.",
+    "start": 80.92,
+    "end": 81.22,
+    "probability": 0.9433079361915588
+   },
+   {
+    "word": " Kane.",
+    "start": 81.34,
+    "end": 81.58,
+    "probability": 0.2934516370296478
+   }
+  ]
+ }
+]
