@@ -1,0 +1,39 @@
+name: konyukhova_transcribe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q openai-whisper
+          mkdir -p konyukhova/words konyukhova/json
+      - name: Скачивание видео и субтитров
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          # Скачивание видео из релиза
+          gh release download konyukhova -R ${{ github.repository }} -p "*.mp4" -p "*.vtt" --clobber 2>&1 | head -5
+          ls -lh *.mp4 *.vtt 2>&1 | head -20
+      - name: Расшифровка Whisper (large-v3, русский)
+        run: |
+          cd konyukhova
+          for video in *.mp4; do
+            echo "=== Расшифровываю $video ==="
+            whisper "$video" --model large-v3 --language ru --output_format json --output_dir json/ --verbose False 2>&1 | tail -3
+          done
+          ls -la json/
+      - name: Загрузка результатов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          git config user.name konyukhova-bot && git config user.email konyukhova@users.noreply.github.com
+          gh release upload konyukhova json/*.json -R ${{ github.repository }} --clobber 2>&1 | tail -5
+          echo "Расшифровка завершена!"
