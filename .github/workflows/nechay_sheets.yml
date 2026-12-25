@@ -1,0 +1,91 @@
+name: nechay_sheets
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "имена файлов релиза nechay через запятую (пусто = все .mp4 из релиза, которых ещё нет в listy_*.tar)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      items: ${{ steps.p.outputs.items }}
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess, re
+
+          assets = json.loads(subprocess.check_output([
+              "gh", "release", "view", "nechay", "-R", "andrey6908-lgtm/vanga-transcribe",
+              "--json", "assets", "--jq", ".assets"
+          ]))
+          names = [a["name"] for a in assets]
+          mp4 = [n for n in names if n.lower().endswith(".mp4")]
+          done = set()
+          for n in names:
+              m = re.match(r"^listy_(.+)\.tar$", n)
+              if m:
+                  done.add(m.group(1) + ".mp4")
+
+          only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
+          if only:
+              todo = [n for n in mp4 if n in only]
+          else:
+              todo = [n for n in mp4 if n not in done]
+
+          def interval(name):
+              # V001 — фильм Яковлева целиком: кадр раз в 10 с
+              if re.match(r"^V001\.mp4$", name, re.I):
+                  return 10
+              # остальные записи Нечая V002…V015: раз в 15 с
+              if re.match(r"^V0\d\d\.mp4$", name, re.I):
+                  return 15
+              # хроника и прочие клипы: раз в 10 с
+              return 10
+
+          items = [{"name": n, "interval": interval(n)} for n in todo]
+          print("items=" + json.dumps(items))
+          PY
+  sheets:
+    needs: plan
+    if: ${{ needs.plan.outputs.items != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        item: ${{ fromJSON(needs.plan.outputs.items) }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - name: лист(ы) кадров ${{ matrix.item.name }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          NAME="${{ matrix.item.name }}"
+          INT="${{ matrix.item.interval }}"
+          BASE="${NAME%.mp4}"
+          SAFE=$(echo "$BASE" | tr -c 'A-Za-z0-9_-' '-' )
+          mkdir -p work && cd work
+          gh release download nechay -R andrey6908-lgtm/vanga-transcribe -p "$NAME" --clobber
+          ffmpeg -y -loglevel error -i "$NAME" \
+            -vf "fps=1/$INT,scale=320:180,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:hms}':x=6:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black@0.6:boxborderw=4,tile=6x5" \
+            -q:v 3 "${SAFE}_sheet_%03d.jpg"
+          # перенумеровать ffmpeg-порядок (001,002,...) в двузначный NN, порядок сохраняется
+          n=1
+          for f in $(ls ${SAFE}_sheet_*.jpg | sort); do
+            nn=$(printf "%02d" "$n")
+            mv "$f" "${SAFE}_sheet_${nn}.jpg"
+            n=$((n+1))
+          done
+          ls -la ${SAFE}_sheet_*.jpg
+          tar cf "../listy_${SAFE}.tar" ${SAFE}_sheet_*.jpg
+          cd ..
+          for i in 1 2 3; do gh release upload nechay "listy_${SAFE}.tar" -R andrey6908-lgtm/vanga-transcribe --clobber && break; sleep 15; done
