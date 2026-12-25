@@ -1,0 +1,49 @@
+name: konyukhova_frames
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick >/dev/null
+          pip install -q pillow
+          mkdir -p konyukhova/frames
+      - name: Скачивание видео
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          gh release download konyukhova -R ${{ github.repository }} -p "*.mp4" --clobber 2>&1 | head -5
+      - name: Создание листов кадров
+        run: |
+          cd konyukhova
+          for video in *.mp4; do
+            echo "=== Создаю лист кадров для $video ==="
+            # Извлекаю кадры каждые 10 секунд
+            ffmpeg -i "$video" -vf "fps=1/10,scale=320:-1" -f image2 frames/${video%.mp4}_%04d.png 2>&1 | tail -1
+            
+            # Создаю контактный лист (montage)
+            if ls frames/${video%.mp4}_*.png 2>/dev/null | head -1; then
+              convert -tile 4x3 -geometry 320x240+5+5 frames/${video%.mp4}_*.png frames/${video%.mp4}_sheet.jpg 2>&1 | tail -1 || echo "montage не работает"
+            fi
+          done
+          
+          ls -lh frames/
+      - name: Загрузка результатов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          # Загружаю листы кадров в релиз
+          if ls frames/*sheet.jpg 2>/dev/null; then
+            gh release upload konyukhova frames/*sheet.jpg -R ${{ github.repository }} --clobber 2>&1 | tail -3
+          fi
+          
+          # Загружаю индивидуальные кадры архивом
+          tar czf frames.tar.gz frames/ 2>&1 | tail -1
+          gh release upload konyukhova frames.tar.gz -R ${{ github.repository }} --clobber 2>&1 | tail -1
