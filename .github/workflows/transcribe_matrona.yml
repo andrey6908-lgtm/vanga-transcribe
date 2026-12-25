@@ -11,30 +11,24 @@ jobs:
       matrix:
         include:
           - key: malahova_radonezh_1
-            id: FnwBj06zotU
           - key: malahova_radonezh_2
-            id: MGnV55jQXxY
           - key: malahova_radonezh_3
-            id: i3noQx8WFLw
           - key: matrona_istoriya_zhizni
-            id: QO73MoSI3wQ
           - key: svyataya_matrona_stariy
-            id: mirHommAkz8
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -U yt-dlp openai-whisper
-      - name: download audio
+      - run: pip install -U openai-whisper
+      - name: check audio file exists
         env:
-          ID: ${{ matrix.id }}
+          KEY: ${{ matrix.key }}
         run: |
-          for client in android web ios; do
-            yt-dlp -f "bestaudio/best" -x --audio-format mp3 \
-              --extractor-args "youtube:player_client=${client}" \
-              -o "audio.%(ext)s" "https://www.youtube.com/watch?v=${ID}" && break
-            sleep 5
-          done
-          ls -la audio.mp3
+          if [ ! -f "matrona/audio/${KEY}.mp3" ]; then
+            echo "ERROR: matrona/audio/${KEY}.mp3 not found"
+            ls -la matrona/audio/ || echo "No audio directory"
+            exit 1
+          fi
+          ls -lh "matrona/audio/${KEY}.mp3"
       - name: transcribe (whisper medium, word timestamps)
         env:
           KEY: ${{ matrix.key }}
@@ -43,8 +37,9 @@ jobs:
           python - <<'PYTHON_EOF'
           import os, json, whisper
           key = os.environ["KEY"]
+          audio_file = f"matrona/audio/{key}.mp3"
           m = whisper.load_model("medium", device="cpu")
-          r = whisper.transcribe(m, "audio.mp3", language=None, word_timestamps=True,
+          r = whisper.transcribe(m, audio_file, language=None, word_timestamps=True,
                                   condition_on_previous_text=False, verbose=False)
           words = [{"start": round(w["start"], 3), "end": round(w["end"], 3),
                     "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
