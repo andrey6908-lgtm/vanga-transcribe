@@ -1,0 +1,113 @@
+name: matrona_captions
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  captions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -U yt-dlp
+      - name: download youtube captions for matrona videos
+        run: |
+          mkdir -p matrona/captions
+
+          # Малахова Радонеж 1-3 и основные видео
+          VIDEOS=(
+            "malahova_radonezh_1:FnwBj06zotU"
+            "malahova_radonezh_2:MGnV55jQXxY"
+            "malahova_radonezh_3:i3noQx8WFLw"
+            "matrona_istoriya_zhizni:QO73MoSI3wQ"
+            "svyataya_matrona_stariy:mirHommAkz8"
+          )
+
+          for entry in "${VIDEOS[@]}"; do
+            IFS=':' read -r key id <<< "$entry"
+            echo "Downloading captions for $key ($id)..."
+            yt-dlp --write-auto-sub --skip-download --sub-lang ru --no-warnings \
+              -o "matrona/captions/${key}" "https://www.youtube.com/watch?v=${id}" || echo "No captions for $key"
+            sleep 3
+          done
+
+          ls -la matrona/captions/
+      - name: get chudotvorica playlist videos
+        run: |
+          mkdir -p matrona/chudotvorica
+          echo "Fetching playlist..."
+          yt-dlp --flat-playlist -J "https://www.youtube.com/playlist?list=PLVz78VZQu2l4ujdfPJRB2b-wDNkJa_kNi" > matrona/chudotvorica/playlist.json || echo "Playlist fetch failed"
+
+          # Try to extract video IDs from playlist
+          if [ -f matrona/chudotvorica/playlist.json ]; then
+            python3 - <<'PYTHON_EOF'
+          import json
+          try:
+              with open('matrona/chudotvorica/playlist.json', 'r', encoding='utf-8') as f:
+                  data = json.load(f)
+              entries = data.get('entries', [])
+              ids = [e.get('id') for e in entries if e.get('id')]
+              print(f"Found {len(ids)} videos in playlist")
+              with open('matrona/chudotvorica/video_ids.txt', 'w') as out:
+                  for i, vid_id in enumerate(ids, 1):
+                      out.write(f"chudotvorica_{i:02d}:{vid_id}\n")
+          except Exception as e:
+              print(f"Error: {e}")
+          PYTHON_EOF
+          fi
+      - name: download captions from chudotvorica playlist
+        run: |
+          if [ -f matrona/chudotvorica/video_ids.txt ]; then
+            while IFS=':' read -r key id; do
+              echo "Downloading captions for $key ($id)..."
+              yt-dlp --write-auto-sub --skip-download --sub-lang ru --no-warnings \
+                -o "matrona/chudotvorica/${key}" "https://www.youtube.com/watch?v=${id}" || echo "No captions for $key"
+              sleep 3
+            done < matrona/chudotvorica/video_ids.txt
+          fi
+
+          ls -la matrona/chudotvorica/ || echo "Playlist directory empty"
+      - name: search for keywords in captions (Малахова, 2000, преемница, Жданова, Себино)
+        run: |
+          python3 - <<'PYTHON_EOF'
+          import os, re
+
+          keywords = ["Малахова", "2000", "преемница", "Жданова", "Себино"]
+          results = {}
+
+          # Search in main captions
+          for fname in os.listdir("matrona/captions"):
+              if fname.endswith(".vtt"):
+                  fpath = os.path.join("matrona/captions", fname)
+                  with open(fpath, 'r', encoding='utf-8', errors='ignore') as f:
+                      text = f.read()
+                  for kw in keywords:
+                      if kw in text:
+                          results[fname] = results.get(fname, []) + [kw]
+
+          # Search in playlist captions
+          for fname in os.listdir("matrona/chudotvorica"):
+              if fname.endswith(".vtt"):
+                  fpath = os.path.join("matrona/chudotvorica", fname)
+                  with open(fpath, 'r', encoding='utf-8', errors='ignore') as f:
+                      text = f.read()
+                  for kw in keywords:
+                      if kw in text:
+                          results[fname] = results.get(fname, []) + [kw]
+
+          with open("matrona/captions/search_results.txt", "w", encoding="utf-8") as out:
+              out.write("Результаты поиска ключевых слов в субтитрах YouTube:\n\n")
+              for fname in sorted(results.keys()):
+                  keywords_found = list(set(results[fname]))
+                  out.write(f"{fname}: {', '.join(keywords_found)}\n")
+
+          print(f"Search completed: {len(results)} files with keywords")
+          PYTHON_EOF
+      - name: commit captions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add matrona/captions/ matrona/chudotvorica/ || echo "Nothing to add"
+          git commit -m "Матрона: YouTube субтитры и разведка плейлиста" || echo "Nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
