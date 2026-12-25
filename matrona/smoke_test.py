@@ -13,6 +13,7 @@ WORK = os.path.join(HERE, "_smoke")
 ARCHIV = os.path.join(WORK, "archiv")
 VOICE = os.path.join(WORK, "voice")
 os.environ["KINO_ARCHIV"] = ARCHIV
+os.environ["KINO_VOICE"] = VOICE   # свой синтетический таймлайн — настоящий matrona/voice/ не трогаем
 os.environ["KINO_GATES"] = "0"   # смоук проверяет рендер приёмов, не монтажные гейты раскадровки
 sys.path.insert(0, HERE)
 
@@ -105,9 +106,8 @@ def build_spec(Kn):
 
 def main():
     make_assets()
-    import kino as Kn
-    import plan as P
-    P.init(1)
+    import kino as Kn   # НЕ импортируем plan.py: оно читает настоящий matrona/voice/timeline.json
+    Kn.init("SMOKE", 0.0, 100.0, first_minute=False)   # свой KINO_VOICE (см. выше) — заглушка на 3 реплики
     spec = build_spec(Kn)
     rows = Kn.build(spec, first_minute=False, extra=2.0)
     os.makedirs(os.path.join(WORK, "frames"), exist_ok=True)

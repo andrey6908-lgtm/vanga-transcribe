@@ -17,7 +17,8 @@ import core as C
 import karta as K
 import fx as FX
 from core import W, H, FPS, SS
-ARCHIV = os.environ["KINO_ARCHIV"]; VOICE = os.path.join(HERE, "voice"); ZVUK1 = os.path.join(HERE, "..", "f001", "zvuk"); ZVUKG = os.path.join(HERE, "zvuk_gen")
+ARCHIV = os.environ["KINO_ARCHIV"]; VOICE = os.environ.get("KINO_VOICE", os.path.join(HERE, "voice")); ZVUK1 = os.path.join(HERE, "..", "f001", "zvuk"); ZVUKG = os.path.join(HERE, "zvuk_gen")
+# KINO_VOICE — только для smoke_test.py (синтетический таймлайн вместо настоящего voice/, который трогать нельзя)
 SAFE_X, SAFE_Y = 96, 54
 WHITE = C.WHITE; RED = C.RED
 
