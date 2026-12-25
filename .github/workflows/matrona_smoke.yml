@@ -1,0 +1,28 @@
+name: matrona_smoke
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            matrona
+            .github/workflows
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - name: по одному кадру каждого нового вида (синтетический фон, без клипов из релиза)
+        run: |
+          cd matrona && python3 smoke_test.py
+      - name: лист в релиз matrona
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona
+          gh release view matrona -R ${{ github.repository }} >/dev/null 2>&1 || gh release create matrona -R ${{ github.repository }} -t "МАТРОНА" -n "материалы и сборка"
+          cp smoke.jpg smoke_${{ github.run_id }}.jpg
+          gh release upload matrona smoke_${{ github.run_id }}.jpg -R ${{ github.repository }} --clobber
+          echo "SMOKE_RUN=${{ github.run_id }}" >> $GITHUB_STEP_SUMMARY

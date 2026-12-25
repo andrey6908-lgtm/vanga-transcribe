@@ -1,0 +1,59 @@
+name: matrona_render
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски через запятую (например k1,k3,k7)"
+        required: true
+        default: "k1"
+      probe:
+        description: "пробы: шаг в секундах (пусто = полный рендер; K1 обычно 2, остальные 5)"
+        default: ""
+      workers:
+        default: "2"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
+      - name: архив из релиза matrona (фото, документы, нарезанная хроника, голос, врезки подлинного голоса)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona && mkdir -p archiv/video archiv/foto archiv/doc archiv/okno archiv/golos_clips voice
+          for a in archiv_foto.tar archiv_doc.tar archiv_okno.tar archiv_golos.tar voice.mp3 timeline.json words.json; do
+            gh release download matrona -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"
+          done
+          gh release download matrona -R ${{ github.repository }} -p "cuts_*.tar" --clobber || true
+          for t in archiv_foto.tar archiv_doc.tar archiv_okno.tar; do [ -f "$t" ] && tar xf "$t" -C archiv; done
+          [ -f archiv_golos.tar ] && tar xf archiv_golos.tar -C archiv/golos_clips
+          for t in cuts_*.tar; do [ -f "$t" ] && tar xf "$t" && cp -n video_out/cut/*.mp4 archiv/video/ 2>/dev/null; done; rm -rf video_out
+          mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
+          echo "фото: $(ls archiv/foto | wc -l), видео: $(ls archiv/video | wc -l), документы: $(ls archiv/doc 2>/dev/null | wc -l), голос-врезки: $(ls archiv/golos_clips 2>/dev/null | wc -l)"
+          python3 gate_ban.py || exit 1
+          python3 check_assets.py || exit 1
+      - name: рендер/пробы по каждому куску из списка
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona
+          IFS=',' read -ra KS <<< "${{ inputs.pieces }}"
+          for piece in "${KS[@]}"; do
+            P=$(echo "$piece" | tr a-z A-Z); p=$(echo "$piece" | tr A-Z a-z)
+            if [ -n "${{ inputs.probe }}" ]; then
+              [ "$p" = "k1" ] && STEP=2 || STEP=5   # его слово ENGINE_SPEC: K1 раз в 2 с, остальные раз в 5 с
+              mkdir -p probe
+              python3 render_${p}.py --step $STEP --out probe 2>&1 | tee probe/log_$P.txt
+              cp probe/MATRONA_${P}_probe.jpg MATRONA_${P}_probe.jpg
+              gh release upload matrona MATRONA_${P}_probe.jpg -R ${{ github.repository }} --clobber
+            else
+              mkdir -p out
+              python3 render_${p}.py --workers ${{ inputs.workers }} --out out 2>&1 | tee log_$P.txt
+              ffprobe -v error -show_entries format=duration -of csv=p=0 out/MATRONA_$P.mp4
+              gh release upload matrona out/MATRONA_$P.mp4 out/MATRONA_${P}_sheet.jpg -R ${{ github.repository }} --clobber
+            fi
+          done
