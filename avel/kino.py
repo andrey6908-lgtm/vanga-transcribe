@@ -59,12 +59,19 @@ def clip(vid_id, start):
     return "%s_%s.mp4" % (vid_id, str(float(start)).replace(".", "p"))
 def vid_at(key, src_start, t, zoom=1.0, cx=0.5, cy=0.5):
     k = (key, round(src_start, 2), zoom, cx, cy, os.getpid())
-    if k not in _VID: _VID[k] = C.Vid(apath("video", key), src_start=src_start, zoom=zoom, cx=cx, cy=cy)
+    if k not in _VID:
+        p = apath("video", key)
+        if not os.path.exists(p):   # его слово 25.12: движок не имеет права рисовать заглушку/путь в кадр — только падать
+            raise SystemExit("АВЕЛЬ: нет файла хроники archiv/video/%s (кусок %s)" % (key, PIECE))
+        _VID[k] = C.Vid(key, src_start=src_start, zoom=zoom, cx=cx, cy=cy)   # имя, не путь — core.Vid сам резолвит apath()
     return _VID[k].at(t)
 _FOTO = {}
 def foto(key, maxw=2400):
     if key not in _FOTO:
-        p = apath("foto", key); im = Image.open(p).convert("RGB") if os.path.exists(p) else C.placeholder(key)
+        p = apath("foto", key)
+        if not os.path.exists(p):
+            raise SystemExit("АВЕЛЬ: нет файла фото archiv/foto/%s (кусок %s)" % (key, PIECE))
+        im = Image.open(p).convert("RGB")
         if im.size[0] > maxw: im = im.resize((maxw, int(im.size[1] * maxw / im.size[0])), Image.LANCZOS)
         _FOTO[key] = im
     return _FOTO[key]
@@ -150,7 +157,9 @@ def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move
 _OK = {}
 def okno_img(name, maxw=1500):
     if name not in _OK:
-        p = apath("okno", name); im = Image.open(p).convert("RGB") if os.path.exists(p) else C.placeholder(name, (1400, 160))
+        p = apath("okno", name)
+        if not os.path.exists(p): raise SystemExit("АВЕЛЬ: нет файла окна archiv/okno/%s (кусок %s)" % (name, PIECE))
+        im = Image.open(p).convert("RGB")
         s = maxw / im.size[0]; im = im.resize((int(im.size[0] * s), int(im.size[1] * s)), Image.LANCZOS)   # строка всегда на ширину окна (сканы разного разрешения)
         _OK[name] = im
     return _OK[name]
@@ -178,7 +187,9 @@ def sh_okno(tt, d, t, bg, line, source, perevod, t_perevod, hold=4.8, y=300):
 _DOC = {}
 def doc_img(name):
     if name not in _DOC:
-        p = apath("doc", name); _DOC[name] = Image.open(p).convert("RGB") if os.path.exists(p) else C.placeholder(name, (1240, 1754))
+        p = apath("doc", name)
+        if not os.path.exists(p): raise SystemExit("АВЕЛЬ: нет файла документа archiv/doc/%s (кусок %s)" % (name, PIECE))
+        _DOC[name] = Image.open(p).convert("RGB")
     return _DOC[name]
 def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, cy=0.2, scale=0.9, word_=None):
     """документ действует: влетает снизу с лёгким поворотом, нужная строка (box) загорается красной рамкой, в конце уходит вверх. Не дольше 5 с. Поверх живого затемнённого кадра."""

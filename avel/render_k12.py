@@ -27,7 +27,7 @@ SPEC += [
     V(W121[0], "-Ah0radb2HM", 5, "допрос · 1796", None, move="in", zoom=0.1),
     V(W121[1], "heONwalByHQ", 40, "письмо · 1825", None, move="in", zoom=0.12),
     W(W121[2], "ОСТАВЛЕНО БЕЗ ВНИМАНИЯ", bg_v("heONwalByHQ", 44, dark=0.65), px=80),
-    V(W121[3], "2jgkDpQY6FE", 14, "письмо старца · 1903", None, move="in", zoom=0.1),
+    V(W121[3], "d9yiyGs73Rw", 20, "письмо старца · 1903", None, move="in", zoom=0.1),
     V(W121[4], "WAtzYXPNCHY", 30, "ларец · 1901", None, move="in", zoom=0.08),
     V(W121[5], "pXTzcInZngs", 336, "не тот самый", None, move="in", zoom=0.14),
     V(W121[6], "BP3dkINr_iU", 36, None, None, move="out", zoom=0.14),

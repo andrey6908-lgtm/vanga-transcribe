@@ -30,11 +30,11 @@ SPEC += seq(21, [  # (16,0)
     ("vid", lambda w: V(w, "dd2nyHI5EuU", 520, None, None, move="in", zoom=0.1), None),
     ("word", lambda w: W(w, "ЕСТЬ ЛИ БОГ?", bg_v("1SpgwugpSGU", 340), px=130), 2.5),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 44, None, None, move="in", zoom=0.12), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 64, None, None, move="out", zoom=0.08), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 346, None, None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(22, [  # (10,1)
-    ("vid", lambda w: V(w, "pXTzcInZngs", 145, "«предать смертной казни и тело моё сжечь»", "тот же протокол", move="in", zoom=0.16), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 142, None, None, move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "pXTzcInZngs", 331, "«предать смертной казни и тело моё сжечь»", "тот же протокол", move="in", zoom=0.16), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 347.5, None, None, move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "1SpgwugpSGU", 755, None, None, move="out", zoom=0.08, dark=0.3), None),
 ])
 W23 = repl(23, [1.6, 0.9, None])

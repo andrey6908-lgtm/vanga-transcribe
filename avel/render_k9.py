@@ -12,17 +12,17 @@ SPEC = [T(W84t[0], "СЕРАФИМ", "Саров · июль 1903", bg_v("RUOA5j
         F(W84t[1], "W05.jpg", "Серафим Саровский", "икона по прижизненному портрету", move="in", zoom=0.1)]
 LAST_KIND[0] = "foto"
 SPEC += seq(85, [  # (14,4)
-    ("vid", lambda w: V(w, "RUOA5jlrp3k", 12, "Саров · июль 1903", "хроника 1903", move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "RUOA5jlrp3k", 22, "Саров · июль 1903", "хроника 1903", move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "RUOA5jlrp3k", 102, None, None, move="in", zoom=0.1), None),
     ("vid", lambda w: V(w, "y6f7hbFYOeg", 45, "толпы у монастыря", None, move="in", zoom=0.1, **EN), None),
-    ("vid", lambda w: V(w, "y6f7hbFYOeg", 5, None, None, move="in", zoom=0.1, **EN), None),
+    ("vid", lambda w: V(w, "y6f7hbFYOeg", 30, None, None, move="in", zoom=0.1, **EN), None),
     ("vid", lambda w: V(w, "mnCp2oLQG10", 100, "офицеры, царь", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(86, [  # (12,7)
-    ("vid", lambda w: V(w, "2jgkDpQY6FE", 12, "Дивеево · 20 июля 1903", "свидетельство игумена Серафима (Кузнецова), 1920", move="in", zoom=0.08), None),
-    ("vid", lambda w: V(w, "2jgkDpQY6FE", 42, None, None, move="in", zoom=0.1), None),
+    ("vid", lambda w: V(w, "d9yiyGs73Rw", 25, "Дивеево · 20 июля 1903", "свидетельство игумена Серафима (Кузнецова), 1920", move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "d9yiyGs73Rw", 30, None, None, move="in", zoom=0.1), None),
     ("vid", lambda w: V(w, "heONwalByHQ", 18, "игумения Мария", None, move="in", zoom=0.12), None),
-    ("vid", lambda w: V(w, "2jgkDpQY6FE", 112, "звонница", None, move="out", zoom=0.08), None),
+    ("vid", lambda w: V(w, "d9yiyGs73Rw", 110, "звонница", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(87, [  # (4,9)
     ("vid", lambda w: V(w, "heONwalByHQ", 44, "Елена Мотовилова", "предание", move="in", zoom=0.12), None),
@@ -46,7 +46,7 @@ SPEC += seq(91, [  # (13,9)
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 50, "1917", None, move="in", zoom=0.1, **EN), None),
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 90, None, None, move="in", zoom=0.1, **EN), None),
     ("vid", lambda w: V(w, "heONwalByHQ", 22, "княгиня Урусова", "воспоминания · свидетельство позднее", move="in", zoom=0.12), None),
-    ("vid", lambda w: V(w, "X_5KuUnuvV8", 10, "Кремль", None, move="in", zoom=0.1, **EN), None),
+    ("vid", lambda w: V(w, "X_5KuUnuvV8", 40, "Кремль", None, move="in", zoom=0.1, **EN), None),
     ("vid", lambda w: V(w, "-Bc7-nK8vA4", 205, "толпа", None, move="out", zoom=0.08, **BC), None),
 ])
 SPEC += seq(92, [  # (8,8)
@@ -62,8 +62,8 @@ SPEC += seq(93, [  # (12,9)
     ("vid", lambda w: V(w, "1SpgwugpSGU", 344, None, None, move="out", zoom=0.08), 2.4),
 ])
 SPEC += seq(94, [
-    ("vid", lambda w: V(w, "pXTzcInZngs", 144, None, None, move="in", zoom=0.14), 1.2),
-    ("vid", lambda w: V(w, "pXTzcInZngs", 146, None, None, move="out", zoom=0.16), None),
+    ("vid", lambda w: V(w, "pXTzcInZngs", 363, None, None, move="in", zoom=0.14), 1.2),
+    ("vid", lambda w: V(w, "pXTzcInZngs", 366, None, None, move="out", zoom=0.16), None),
 ])
 
 if __name__ == "__main__":

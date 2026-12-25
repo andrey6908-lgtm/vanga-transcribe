@@ -16,7 +16,7 @@ SPEC += seq(109, [  # (6,5)
 ])
 SPEC += seq(110, [  # (11,2)
     ("word", lambda w: W(w, "ВЕЛИКИЙ КНЯЗЬ", bg_v("-Bc7-nK8vA4", 210, **BC), px=100), 3.0),
-    ("vid", lambda w: V(w, "4tHxVoOyJrE", 105, None, None, move="in", zoom=0.08, dark=0.3), 3.0),
+    ("vid", lambda w: V(w, "4tHxVoOyJrE", 132, None, None, move="in", zoom=0.08, dark=0.3), 3.0),
     ("vid", lambda w: V(w, "_in8mseuiuM", 365, None, None, move="in", zoom=0.1), 2.6),
     ("vid", lambda w: V(w, "VzY-dNr4c5I", 602, "герб, потолок", None, move="out", zoom=0.08), 2.6),
 ])
@@ -38,7 +38,7 @@ SPEC += seq(113, [  # (11,3)
 SPEC += seq(114, [  # (12,3)
     ("vid", lambda w: V(w, "EiOMPbJzFXI", 605, "князь Владимир · крещение Руси", "Петропавловский собор", move="in", zoom=0.08), 3.2),
     ("vid", lambda w: V(w, "-Bc7-nK8vA4", 12, "Ленин", None, move="in", zoom=0.1, **BC), 2.9),
-    ("vid", lambda w: V(w, "4tHxVoOyJrE", 110, "Инаугурация · 7 мая 2024", "kremlin.ru", move="in", zoom=0.08), 3.2),
+    ("vid", lambda w: V(w, "4tHxVoOyJrE", 138, "Инаугурация · 7 мая 2024", "kremlin.ru", move="in", zoom=0.08), 3.2),
     ("vid", lambda w: V(w, "4tHxVoOyJrE", 425, "Кремлёвская стена", "РЕН ТВ, 2015 · РИА Новости, 2025", move="out", zoom=0.08), 3.2),
 ])
 SPEC += seq(115, [  # (14,0)
@@ -60,13 +60,13 @@ SPEC += seq(116, [  # (20,4) — монтаж через XX-XXI века
     ("vid", lambda w: V(w, "4tHxVoOyJrE", 120, "2024", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(117, [  # (10,4)
-    ("vid", lambda w: V(w, "y6f7hbFYOeg", 50, "1903", None, move="in", zoom=0.1, vzoom=0.22, cy=0.35), 3.4),
+    ("vid", lambda w: V(w, "y6f7hbFYOeg", 55, "1903", None, move="in", zoom=0.1, vzoom=0.22, cy=0.35), 3.4),
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 55, "1917", None, move="in", zoom=0.1, vzoom=0.22, cy=0.35), 3.5),
     ("vid", lambda w: V(w, "53GQiLulT3Y", 610, "1998", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(118, [  # (7,1)
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 8, "рука и перо", None, move="in", zoom=0.14), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 146, None, None, move="out", zoom=0.1), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 349.5, None, None, move="out", zoom=0.1), None),
 ])
 
 if __name__ == "__main__":

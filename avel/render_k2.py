@@ -19,7 +19,7 @@ SPEC += seq(9, [  # (15,5)
 SPEC += seq(10, [  # (9,7)
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 20, None, None, move="in", zoom=0.14), None),
     ("portrait", lambda w: P(w, "V02.jpg", "Павел I", "предание · Шабельский-Борк, 1938", zoom=0.1), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 60, None, None, move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 343, None, None, move="in", zoom=0.08), None),
 ])
 # n11 (9,9): четыре портрета государей — гейт «один вид подряд» держит P-P-P-P, между ними короткая связка «печать» (v006)
 W11 = repl(11, [1.5, None, 1.5, None, 1.5, None, 1.5, None])

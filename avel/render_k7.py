@@ -47,7 +47,7 @@ SPEC += seq(69, [  # (11,9)
     ("vid", lambda w: V(w, "1SpgwugpSGU", 752, None, None, move="in", zoom=0.1), 3.0),
     ("doc", lambda w: D(w, "d06.png", "М. Толстой, 1893", "видел его в детстве", bg_v("1SpgwugpSGU", 340),
                          box=box_px((0.05, 0.560, 0.95, 0.600), (1275, 2000))), 3.0),
-    ("vid", lambda w: V(w, "pXTzcInZngs", 148, None, None, move="out", zoom=0.14), 2.9),
+    ("vid", lambda w: V(w, "pXTzcInZngs", 337, None, None, move="out", zoom=0.14), 2.9),
 ])
 SPEC += seq(70, [  # (7,2)
     ("number", lambda w: N(w, "83", "отмерил себе лет", bg_v("MKZVfi68YeE", 20), bottom="и четыре месяца"), 1.5),

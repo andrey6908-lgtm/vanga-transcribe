@@ -59,7 +59,7 @@ SPEC += seq(82, [  # (8,7)
 ])
 SPEC += seq(83, [  # (4,7) — последняя реплика куска, конец «висит» до границы с K9: разбито на два плана, чтобы не вылезти за 4,5 с
     ("vid", lambda w: V(w, "RUOA5jlrp3k", 52, "Саров · 1903", None, move="in", zoom=0.08), 2.4),
-    ("vid", lambda w: V(w, "2jgkDpQY6FE", 10, None, None, move="out", zoom=0.1), None),
+    ("vid", lambda w: V(w, "d9yiyGs73Rw", 15, None, None, move="out", zoom=0.1), None),
 ])
 
 if __name__ == "__main__":

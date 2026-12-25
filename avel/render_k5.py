@@ -12,7 +12,7 @@ LAST_KIND[0] = "vid"
 SPEC += seq(40, [  # (12,3) — без d07 (правка режиссёра)
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 42, None, None, move="in", zoom=0.14), None),
     ("foto", lambda w: F(w, "V18.jpg", "Пожар Москвы · 1812", "гравюра Ругендаса, 1813", move="in", zoom=0.1), None),
-    ("vid", lambda w: V(w, "ATsAJqoam3Y", 225, "Энгельгардт, Записки · 1860", "мемуары · реконструкция Бородино", move="in", zoom=0.1), 3.5),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 8, "Энгельгардт, Записки · 1860", "мемуары · реконструкция Бородино", move="in", zoom=0.1), 3.5),
     ("vid", lambda w: V(w, "I5_2tOU3UdU", 5, "реконструкция · Бородино", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(41, [  # (5,4)
@@ -22,7 +22,7 @@ SPEC += seq(41, [  # (5,4)
 SPEC += seq(42, [  # (9,9)
     ("map", lambda w: M(w, band=[Kn.PT["Неман"], Kn.PT["Бородино"], Kn.PT["Москва"]], points=[("Бородино", "t"), ("Москва", "r")],
                          glow=["Москва"], date="1812", label="карта условная", zoom=0.1), 3.0),
-    ("vid", lambda w: V(w, "ATsAJqoam3Y", 205, "реконструкция · Бородино, 2023", None, move="in", zoom=0.1), None),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 12, "реконструкция · Бородино, 2023", None, move="in", zoom=0.1), None),
     ("foto", lambda w: F(w, "V18.jpg", "Москва горит", None, move="out", zoom=0.1, bw_=True), 2.5),
     ("vid", lambda w: V(w, "I5_2tOU3UdU", 12, "реконструкция", None, move="in", zoom=0.08), None),
 ])

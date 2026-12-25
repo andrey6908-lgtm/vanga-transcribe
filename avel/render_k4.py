@@ -22,7 +22,7 @@ SPEC += seq(31, [  # (19,9)
     ("doc", lambda w: D(w, "d05t.png", "«Житие»", "«Русская старина», 1875, титульный лист", bg_v("VzY-dNr4c5I", 115)), 3.0),
     ("vid", lambda w: V(w, "dd2nyHI5EuU", 610, None, None, move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 24, None, None, move="in", zoom=0.14), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 66, None, None, move="out", zoom=0.08), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 348, None, None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(32, [  # (10,2)
     ("vid", lambda w: V(w, "_9bs_VmPhhY", 5, "Валаам · 1800", None, move="in", zoom=0.08), None),
@@ -53,9 +53,9 @@ SPEC += seq(36, [  # (17,8)
     ("doc", lambda w: D(w, "d09.png", "Чтения ОИДР, 1863", "рассказ Ермолова · напечатан через 60 лет", bg_v("dd2nyHI5EuU", 362),
                          box=box_px((0.04, 0.13, 0.97, 0.15), (1331, 2000))), 4.0),
     ("vid", lambda w: V(w, "ATsAJqoam3Y", 5, "реконструкция · Бородино, 2023", None, move="in", zoom=0.1), None),
-    ("number", lambda w: N(w, "60", "лет спустя", bg_v("ATsAJqoam3Y", 210)), 2.5),
-    ("vid", lambda w: V(w, "ATsAJqoam3Y", 212, None, None, move="in", zoom=0.08), 2.5),
-    ("vid", lambda w: V(w, "ATsAJqoam3Y", 215, "пушки, дым · реконструкция", None, move="out", zoom=0.08), None),
+    ("number", lambda w: N(w, "60", "лет спустя", bg_v("ATsAJqoam3Y", 22)), 2.5),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 25, None, None, move="in", zoom=0.08), 2.5),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 28, "пушки, дым · реконструкция", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(37, [  # (16,6)
     ("vid", lambda w: V(w, "_in8mseuiuM", 5, "Михайловский замок · 11 марта 1801", None, move="in", zoom=0.08), None),

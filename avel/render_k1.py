@@ -11,7 +11,7 @@ SPEC = []
 SPEC += seq(1, [  # (13,5): ларец, Гатчина 1901, Павел I
     ("vid", lambda w: V(w, "WAtzYXPNCHY", 0, "Гатчина · 1901", "предание · Нилус (со слов Герингер)", move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "BP3dkINr_iU", 22, None, None, move="in", zoom=0.14), None),
-    ("vid", lambda w: V(w, "pXTzcInZngs", 40, "ларец из музея", "не тот самый", move="in", zoom=0.1), None),
+    ("vid", lambda w: V(w, "pXTzcInZngs", 334, "ларец из музея", "не тот самый", move="in", zoom=0.1), None),
     ("vid", lambda w: V(w, "mnCp2oLQG10", 36, "хроника начала XX века", None, move="right", zoom=0.08), None),
     ("vid", lambda w: V(w, "heONwalByHQ", 14, None, None, move="in", zoom=0.14), None),
     ("portrait", lambda w: P(w, "V03.jpg", "Павел I", "Боровиковский", zoom=0.18), None),
@@ -21,7 +21,7 @@ SPEC += seq(1, [  # (13,5): ларец, Гатчина 1901, Павел I
 ])
 SPEC += seq(2, [  # (6,5): перо, свеча, монах со спины
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 12, "Музей имени Андрея Рублёва", None, move="in", zoom=0.14), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 62, None, None, move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 341, None, None, move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "56N0iFYMhZM", 14, None, None, move="in", zoom=0.14), None),
     ("vid", lambda w: V(w, "1SpgwugpSGU", 702, None, None, move="in", zoom=0.08), None),
 ])
@@ -43,16 +43,16 @@ SPEC += seq(4, [  # (17,3): письмо 1825, Александр I, карта 
     ("map", lambda w: M(w, band=[Kn.PT["Петербург"], Kn.PT["Таганрог"]], points=[("Петербург", "r"), ("Таганрог", "b")],
                          glow=["Таганрог"], date="1825", label="карта условная", zoom=0.1), 2.5),
     ("vid", lambda w: V(w, "AFR56ZGTlGQ", 205, "Таганрог", "съёмка наших дней", move="in", zoom=0.1), None),
-    ("vid", lambda w: V(w, "AFR56ZGTlGQ", 610, None, None, move="right", zoom=0.08), None),
+    ("vid", lambda w: V(w, "AFR56ZGTlGQ", 215, None, None, move="right", zoom=0.08), None),
     ("vid", lambda w: V(w, "AFR56ZGTlGQ", 365, "19 ноября 1825", "смерть Александра I", move="in", zoom=0.1), None),
     ("vid", lambda w: V(w, "heONwalByHQ", 40, "это письмо цело", None, move="in", zoom=0.12), None),
     ("vid", lambda w: V(w, "heONwalByHQ", 50, None, None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(5, [  # (6,9): Саров 1903
-    ("vid", lambda w: V(w, "RUOA5jlrp3k", 12, "Саров · 1903", "свидетельство игумена Серафима (Кузнецова), 1920", move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "RUOA5jlrp3k", 20, "Саров · 1903", "свидетельство игумена Серафима (Кузнецова), 1920", move="in", zoom=0.08), None),
     ("foto", lambda w: F(w, "W05.jpg", None, None, move="in", zoom=0.12), None),
     ("vid", lambda w: V(w, "RUOA5jlrp3k", 55, None, None, move="in", zoom=0.08), None),
-    ("vid", lambda w: V(w, "2jgkDpQY6FE", 15, None, None, move="right", zoom=0.08), None),
+    ("vid", lambda w: V(w, "d9yiyGs73Rw", 18, None, None, move="right", zoom=0.08), None),
 ])
 SPEC += seq(6, [  # (11,6): монтаж через века — дом Ипатьева, 1917, Кремль наши дни, коронация 1896, Кремль 2024
     ("vid", lambda w: V(w, "AV08", 0, "Екатеринбург · 1918", None, move="in", zoom=0.08, bw_=True), None),
@@ -60,11 +60,11 @@ SPEC += seq(6, [  # (11,6): монтаж через века — дом Ипат
     ("vid", lambda w: V(w, "4tHxVoOyJrE", 2, "Москва · наши дни", None, move="right", zoom=0.08), None),
     ("vid", lambda w: V(w, "R68bn4STCGk", 12, "Коронация · 1896", None, move="in", zoom=0.1, bw_=True), None),
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 85, "1917", None, move="in", zoom=0.1, vzoom=0.22, cy=0.35), None),
-    ("vid", lambda w: V(w, "4tHxVoOyJrE", 105, "Кремль · 2024", None, move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "4tHxVoOyJrE", 135, "Кремль · 2024", None, move="in", zoom=0.08), None),
 ])
 SPEC += seq(7, [  # (6,4): свеча, рука у свечи — обрыв в чёрное
     ("vid", lambda w: V(w, "1SpgwugpSGU", 342, None, None, move="in", zoom=0.1), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 142, None, None, move="in", zoom=0.16), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 345.5, None, None, move="in", zoom=0.16), None),
     ("vid", lambda w: V(w, "1SpgwugpSGU", 752, None, None, move="in", zoom=0.08, dark=0.5), None),
     ("vid", lambda w: V(w, "1SpgwugpSGU", 753, None, None, move="out", zoom=0.06, dark=0.95), None),
 ])

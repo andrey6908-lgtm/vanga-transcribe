@@ -13,7 +13,7 @@ W95t = repl(95, [2.0, None, None, None])
 SPEC = [T(W95t[0], "СКАЗАНИЕ", "Берлин · 1930", bg_v("R68bn4STCGk", 12), px=92),
         V(W95t[1], "56N0iFYMhZM", 16, None, None, move="in", zoom=0.14),
         V(W95t[2], "Uw5PmBD-y6I", 130, None, None, move="in", zoom=0.08),
-        V(W95t[3], "1SpgwugpSGU", 68, None, None, move="out", zoom=0.08)]
+        V(W95t[3], "1SpgwugpSGU", 341.5, None, None, move="out", zoom=0.08)]
 LAST_KIND[0] = "vid"
 SPEC += seq(96, [  # (7,8)
     ("vid", lambda w: V(w, "R68bn4STCGk", 12, "Коронация · 1896", "сказание · Шабельский-Борк, 1930", move="in", zoom=0.08), 2.0),
@@ -92,7 +92,7 @@ SPEC += seq(106, [  # (4,7)
 ])
 SPEC += seq(107, [  # (6,4)
     ("vid", lambda w: V(w, "4tHxVoOyJrE", 5, "Москва · наши дни", None, move="in", zoom=0.08), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 61, None, None, move="in", zoom=0.14), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 343.5, None, None, move="in", zoom=0.14), None),
     ("vid", lambda w: V(w, "4tHxVoOyJrE", 205, "флаг", None, move="out", zoom=0.08), None),
 ])
 
