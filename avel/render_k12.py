@@ -16,8 +16,8 @@ SPEC = [
 ]
 LAST_KIND[0] = "vid"
 SPEC += seq(120, [  # (5,5)
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 753, None, None, move="in", zoom=0.08), 3.0),
-    ("vid", lambda w: V(w, "pXTzcInZngs", 150, None, None, move="out", zoom=0.14, dark=0.85), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 145.7, None, None, move="in", zoom=0.08), 3.0),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 145.9, None, None, move="out", zoom=0.14, dark=0.85), None),
 ])
 # n121 (21,2) — «по одному кадру», порядок хронологический и смысловой (допрос->письмо->отказ->Дивеево->ларец->печать) —
 # намеренно БЕЗ seq(), чтобы не потерять последовательность (его слово в раскадровке: «по одному кадру»); гейт
@@ -26,18 +26,18 @@ W121 = repl(121, [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, None])
 SPEC += [
     V(W121[0], "-Ah0radb2HM", 5, "допрос · 1796", None, move="in", zoom=0.1),
     V(W121[1], "heONwalByHQ", 40, "письмо · 1825", None, move="in", zoom=0.12),
-    W(W121[2], "ОСТАВЛЕНО БЕЗ ВНИМАНИЯ", bg_v("heONwalByHQ", 44, dark=0.65), px=80),
+    W(W121[2], "ОСТАВЛЕНО БЕЗ ВНИМАНИЯ", bg_v("SD2jRHN1FEQ", 60, dark=0.65), px=80),
     V(W121[3], "d9yiyGs73Rw", 20, "письмо старца · 1903", None, move="in", zoom=0.1),
     V(W121[4], "WAtzYXPNCHY", 30, "ларец · 1901", None, move="in", zoom=0.08),
-    V(W121[5], "pXTzcInZngs", 336, "не тот самый", None, move="in", zoom=0.14),
-    V(W121[6], "BP3dkINr_iU", 36, None, None, move="out", zoom=0.14),
+    F(W121[5], "V15.jpg", "не тот самый", None, move="in", zoom=0.1),
+    V(W121[6], "Uw5PmBD-y6I", 140, None, None, move="out", zoom=0.14),
 ]
 LAST_KIND[0] = "vid"
 W122 = repl(122, [3.0, 3.0, None])
 SPEC += [
     V(W122[0], "BP3dkINr_iU", 38, None, None, move="in", zoom=0.2),
-    V(W122[1], "pXTzcInZngs", 370, None, None, move="in", zoom=0.1),
-    V(W122[2], "pXTzcInZngs", 372, None, None, move="out", zoom=0.12),
+    V(W122[1], "Uw5PmBD-y6I", 145, None, None, move="in", zoom=0.1),
+    V(W122[2], "mnCp2oLQG10", 162, None, None, move="out", zoom=0.12),
 ]
 LAST_KIND[0] = "vid"
 W123 = rep(123)

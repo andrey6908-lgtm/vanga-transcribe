@@ -3,23 +3,23 @@
 """АВЕЛЬ — К7: НИКОЛАЙ I И КОНЕЦ МОНАХА (n64-n72, 683,1-797,5 с)."""
 from plan import *
 init(7)
-PS = dict(vzoom=0.25, cx=0.5, cy=0.4)   # Lo__m6fiR0Q — водяной знак photosculptur.ru
-IC = dict(vzoom=0.3, cy=0.15)           # ic65gUigP8Q — лого дрона в углу
+PS = dict(vzoom=0.15, cx=0.45, cy=0.45)   # Lo__m6fiR0Q/dwikWrmdDPg — «photosuzdal.ru» справа внизу (его слово 25.12)
+IC = dict(vzoom=0.18, cy=0.42)            # ic65gUigP8Q — лого слева внизу и текст справа внизу (его слово 25.12)
 
 W64t = repl(64, [2.0, None, None, None])
 SPEC = [T(W64t[0], "НИКОЛАЙ", "1826-1831", bg_v("Lo__m6fiR0Q", 22, **PS), px=92),
         V(W64t[1], "Uw5PmBD-y6I", 110, None, None, move="in", zoom=0.08),
-        P(W64t[2], "V29.jpg", "четвёртый государь", None, zoom=0.1, bw_=True),
-        V(W64t[3], "dd2nyHI5EuU", 175, None, None, move="out", zoom=0.08)]
+        V(W64t[2], "mnCp2oLQG10", 158, "четвёртый государь", None, zoom=0.1),
+        V(W64t[3], "S6YSSk2_bmA", 60, None, None, move="out", zoom=0.08)]
 LAST_KIND[0] = "vid"
 SPEC += seq(65, [  # (23,5)
     ("portrait", lambda w: P(w, "V32.jpg", "Денис Давыдов", "Доу, Эрмитаж", zoom=0.1), 3.0),
     ("doc", lambda w: D(w, "d08.png", "Давыдов, Записки · Лондон-Брюссель, 1863", "предание · напечатано 1863", bg_v("Uw5PmBD-y6I", 120),
                          box=box_px((0.04, 0.80, 0.95, 0.86), (1218, 2000))), 3.5),
-    ("vid", lambda w: V(w, "ATsAJqoam3Y", 20, "реконструкция", None, move="in", zoom=0.1), 3.0),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 215, "реконструкция", None, move="in", zoom=0.1), 3.0),
     ("portrait", lambda w: P(w, "V29.jpg", "змей здесь — Николай", None, zoom=0.26), 3.0),
-    ("number", lambda w: N(w, "29", "лет царствовал", bg_v("dd2nyHI5EuU", 175)), 2.5),
-    ("vid", lambda w: V(w, "dd2nyHI5EuU", 177, None, None, move="in", zoom=0.1), 2.0),
+    ("number", lambda w: N(w, "29", "лет царствовал", bg_v("S6YSSk2_bmA", 62)), 2.5),
+    ("vid", lambda w: V(w, "S6YSSk2_bmA", 64, None, None, move="in", zoom=0.1), 2.0),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 6, "рукописи Давыдова мы не видели", None, move="in", zoom=0.14), 3.0),
     ("vid", lambda w: V(w, "S6YSSk2_bmA", 25, None, None, move="out", zoom=0.08), None),
 ])
@@ -32,7 +32,7 @@ SPEC += seq(66, [  # (11,2)
 ])
 SPEC += seq(67, [  # (6,4) — четыре тюрьмы другими кадрами, по 1,6 с
     ("vid", lambda w: V(w, "ic65gUigP8Q", 10, None, None, move="in", zoom=0.1, **IC), 1.6),
-    ("vid", lambda w: V(w, "dd2nyHI5EuU", 495, None, None, move="in", zoom=0.1), 1.6),
+    ("vid", lambda w: V(w, "S6YSSk2_bmA", 32, None, None, move="in", zoom=0.1), 1.6),
     ("vid", lambda w: V(w, "quT52fvd_Xo", 15, None, None, move="in", zoom=0.1), 1.6),
     ("vid", lambda w: V(w, "_cJO3cd307k", 25, None, None, move="out", zoom=0.1), 1.6),
 ])
@@ -43,11 +43,11 @@ SPEC += seq(68, [  # (9,6)
                          box=box_px((0.0, 0.178, 1.0, 0.357), (600, 869))), 3.5),
 ])
 SPEC += seq(69, [  # (11,9)
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 705, "лица нет", None, move="in", zoom=0.08), 3.0),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 752, None, None, move="in", zoom=0.1), 3.0),
-    ("doc", lambda w: D(w, "d06.png", "М. Толстой, 1893", "видел его в детстве", bg_v("1SpgwugpSGU", 340),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 143.5, "лица нет", None, move="in", zoom=0.08), 3.0),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 144.3, None, None, move="in", zoom=0.1), 3.0),
+    ("doc", lambda w: D(w, "d06.png", "М. Толстой, 1893", "видел его в детстве", bg_v("1SpgwugpSGU", 145.5),
                          box=box_px((0.05, 0.560, 0.95, 0.600), (1275, 2000))), 3.0),
-    ("vid", lambda w: V(w, "pXTzcInZngs", 337, None, None, move="out", zoom=0.14), 2.9),
+    ("vid", lambda w: V(w, "S6YSSk2_bmA", 34, None, None, move="out", zoom=0.14), 2.9),
 ])
 SPEC += seq(70, [  # (7,2)
     ("number", lambda w: N(w, "83", "отмерил себе лет", bg_v("MKZVfi68YeE", 20), bottom="и четыре месяца"), 1.5),
@@ -68,7 +68,7 @@ SPEC += seq(71, [  # (22,3)
 SPEC += seq(72, [  # (8,0)
     ("vid", lambda w: V(w, "MKZVfi68YeE", 25, None, None, move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "WAtzYXPNCHY", 10, "Гатчина", "снова ларец", move="in", zoom=0.08), None),
-    ("vid", lambda w: V(w, "pXTzcInZngs", 332, "не тот самый", None, move="out", zoom=0.14), None),
+    ("vid", lambda w: V(w, "S6YSSk2_bmA", 36, None, None, move="out", zoom=0.14), None),
 ])
 
 if __name__ == "__main__":

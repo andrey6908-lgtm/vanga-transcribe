@@ -12,8 +12,8 @@ LAST_KIND[0] = "vid"
 SPEC += seq(40, [  # (12,3) — без d07 (правка режиссёра)
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 42, None, None, move="in", zoom=0.14), None),
     ("foto", lambda w: F(w, "V18.jpg", "Пожар Москвы · 1812", "гравюра Ругендаса, 1813", move="in", zoom=0.1), None),
-    ("vid", lambda w: V(w, "ATsAJqoam3Y", 8, "Энгельгардт, Записки · 1860", "мемуары · реконструкция Бородино", move="in", zoom=0.1), 3.5),
-    ("vid", lambda w: V(w, "I5_2tOU3UdU", 5, "реконструкция · Бородино", None, move="out", zoom=0.08), None),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 13, "Энгельгардт, Записки · 1860", "мемуары · реконструкция Бородино", move="in", zoom=0.1), 3.5),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 17, "реконструкция · Бородино", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(41, [  # (5,4)
     ("vid", lambda w: V(w, "yGSclt1ofRA", 22, "Соловки", "монастырь-тюрьма", move="in", zoom=0.08), None),
@@ -24,7 +24,7 @@ SPEC += seq(42, [  # (9,9)
                          glow=["Москва"], date="1812", label="карта условная", zoom=0.1), 3.0),
     ("vid", lambda w: V(w, "ATsAJqoam3Y", 12, "реконструкция · Бородино, 2023", None, move="in", zoom=0.1), None),
     ("foto", lambda w: F(w, "V18.jpg", "Москва горит", None, move="out", zoom=0.1, bw_=True), 2.5),
-    ("vid", lambda w: V(w, "I5_2tOU3UdU", 12, "реконструкция", None, move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 28, "реконструкция", None, move="in", zoom=0.08), None),
 ])
 SPEC += seq(43, [  # (8,0)
     ("vid", lambda w: V(w, "7xFdqn_fLFo", 25, "Соловки на закате", None, move="in", zoom=0.08), None),
@@ -32,9 +32,9 @@ SPEC += seq(43, [  # (8,0)
     ("vid", lambda w: V(w, "A_m6Fmz3VEI", 305, None, None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(44, [  # (21,0)
-    ("doc", lambda w: D(w, "d07t.png", "напечатано · 1860", "Энгельгардт, Записки, титульный лист", bg_f("V18.jpg")), 3.0),
+    ("doc", lambda w: D(w, "d07t.png", "напечатано · 1860", "Энгельгардт, Записки, титульный лист", bg_v("SD2jRHN1FEQ", 68)), 3.0),
     ("vid", lambda w: V(w, "ATsAJqoam3Y", 15, "реконструкция", None, move="in", zoom=0.1), 3.0),
-    ("doc", lambda w: D(w, "d05t.png", "напечатано · 1875", "«Русская старина», титульный лист", bg_v("I5_2tOU3UdU", 20)), 3.0),
+    ("doc", lambda w: D(w, "d05t.png", "напечатано · 1875", "«Русская старина», титульный лист", bg_v("ATsAJqoam3Y", 205)), 3.0),
     ("vid", lambda w: V(w, "A_m6Fmz3VEI", 105, "Соловки с воды", None, move="in", zoom=0.08), 3.0),
     ("word", lambda w: W(w, "1812", bg_v("quT52fvd_Xo", 20), px=150), 3.0),
     ("vid", lambda w: V(w, "A_m6Fmz3VEI", 685, "паломники", None, move="in", zoom=0.1), 3.0),
@@ -43,12 +43,12 @@ SPEC += seq(44, [  # (21,0)
 SPEC += seq(45, [  # (15,4)
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 28, None, None, move="in", zoom=0.14), None),
     ("word", lambda w: W(w, "ИМЕННЫМ УКАЗОМ", bg_v("SD2jRHN1FEQ", 36), px=110), 3.0),
-    ("portrait", lambda w: P(w, "V28.jpg", "от лица государя", None, zoom=0.1, bw_=True), None),
+    ("vid", lambda w: V(w, "mnCp2oLQG10", 154, "от лица государя", None, zoom=0.1), None),
     ("vid", lambda w: V(w, "A_m6Fmz3VEI", 310, None, None, move="in", zoom=0.08), None),
-    ("vid", lambda w: V(w, "heONwalByHQ", 30, "письмо", None, move="out", zoom=0.12), None),
+    ("vid", lambda w: V(w, "SD2jRHN1FEQ", 62, "письмо", None, move="out", zoom=0.12), None),
 ])
 SPEC += seq(46, [  # (6,1)
-    ("vid", lambda w: V(w, "heONwalByHQ", 45, "письмо складывают", None, move="in", zoom=0.12), None),
+    ("vid", lambda w: V(w, "heONwalByHQ", 26, "письмо складывают", None, move="in", zoom=0.12), None),
     ("vid", lambda w: V(w, "_cJO3cd307k", 205, "монастырь", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(47, [  # (3,1)

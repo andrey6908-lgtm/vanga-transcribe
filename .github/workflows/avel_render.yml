@@ -34,6 +34,7 @@ jobs:
           for t in cuts_*.tar; do [ -f "$t" ] && tar xf "$t" && cp -n video_out/cut/*.mp4 archiv/video/ 2>/dev/null; done; rm -rf video_out
           mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
           echo "фото: $(ls archiv/foto | wc -l), видео: $(ls archiv/video | wc -l), окна: $(ls archiv/okno 2>/dev/null | wc -l), док: $(ls archiv/doc 2>/dev/null | wc -l)"
+          python3 gate_ban.py || exit 1
           python3 check_assets.py || exit 1
       - name: пробы
         if: ${{ inputs.probe != '' }}

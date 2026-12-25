@@ -11,25 +11,25 @@ LAST_KIND[0] = "vid"
 SPEC += seq(9, [  # (15,5)
     ("vid", lambda w: V(w, "Uw5PmBD-y6I", 50, "Гатчинский дворец", "смена караула · наши дни", move="in", zoom=0.08), None),
     ("foto", lambda w: F(w, "V16.jpg", "Гатчина, Арсенальный зал", "открытка до 1917", move="left", zoom=0.1), None),
-    ("vid", lambda w: V(w, "pXTzcInZngs", 362, "ларец из музея", "не тот самый", move="in", zoom=0.1), None),
-    ("vid", lambda w: V(w, "heONwalByHQ", 20, None, None, move="in", zoom=0.12), None),
-    ("vid", lambda w: V(w, "BP3dkINr_iU", 24, None, None, move="in", zoom=0.14), None),
+    ("foto", lambda w: F(w, "V44.jpg", None, None, move="in", zoom=0.1), None),
+    ("vid", lambda w: V(w, "S6YSSk2_bmA", 82, None, None, move="in", zoom=0.12), None),
+    ("vid", lambda w: V(w, "mnCp2oLQG10", 164, None, None, move="in", zoom=0.14), None),
     ("foto", lambda w: F(w, "V17.jpg", "Гатчина", "начало XX века", move="in", zoom=0.1), None),
 ])
 SPEC += seq(10, [  # (9,7)
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 20, None, None, move="in", zoom=0.14), None),
     ("portrait", lambda w: P(w, "V02.jpg", "Павел I", "предание · Шабельский-Борк, 1938", zoom=0.1), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 343, None, None, move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 61, None, None, move="in", zoom=0.08), None),
 ])
 # n11 (9,9): четыре портрета государей — гейт «один вид подряд» держит P-P-P-P, между ними короткая связка «печать» (v006)
 W11 = repl(11, [1.5, None, 1.5, None, 1.5, None, 1.5, None])
 SPEC += [
     P(W11[0], "V28.jpg", "Александр I", None, zoom=0.1),
-    V(W11[1], "BP3dkINr_iU", 31, None, None, move="in", zoom=0.14),
+    V(W11[1], "SD2jRHN1FEQ", 34, None, None, move="in", zoom=0.14),
     P(W11[2], "V29.jpg", "Николай I", None, zoom=0.1),
-    V(W11[3], "BP3dkINr_iU", 33, None, None, move="in", zoom=0.16),
+    V(W11[3], "SD2jRHN1FEQ", 36, None, None, move="in", zoom=0.16),
     P(W11[4], "W01.jpg", "Александр II", "Ботман, 1856", zoom=0.1),
-    V(W11[5], "BP3dkINr_iU", 35, None, None, move="in", zoom=0.18),
+    V(W11[5], "Uw5PmBD-y6I", 150, None, None, move="in", zoom=0.18),
     P(W11[6], "W02.jpg", "Александр III", "Крамской, 1886", zoom=0.1),
     V(W11[7], "BP3dkINr_iU", 37, "печать цела", None, move="out", zoom=0.08),
 ]
@@ -54,7 +54,7 @@ SPEC += seq(14, [  # (2,0)
 SPEC += seq(15, [  # (10,9)
     ("portrait", lambda w: P(w, "V33.jpg", "Сергей Нилус", "фото 1920-х", zoom=0.1), None),
     ("foto", lambda w: F(w, "V43.jpg", "кабинет Нилуса", "иллюстрация", move="right", zoom=0.1), None),
-    ("doc", lambda w: D(w, "d16.png", "Мария Герингер", "ГА РФ 625-1-439", bg_v("mnCp2oLQG10", 140)), 3.0),
+    ("vid", lambda w: V(w, "mnCp2oLQG10", 136, "Мария Герингер", "ГА РФ 625-1-439", move="in", zoom=0.08), 3.0),
     ("vid", lambda w: V(w, "mnCp2oLQG10", 134, None, None, move="in", zoom=0.08), None),
 ])
 SPEC += seq(16, [  # (13,2)
@@ -65,8 +65,8 @@ SPEC += seq(16, [  # (13,2)
     ("foto", lambda w: F(w, "V44.jpg", "Гатчина", "акварель Щедрина, около 1798", move="in", zoom=0.1), None),
 ])
 SPEC += seq(17, [  # (5,4)
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 700, None, None, move="in", zoom=0.08), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 345, None, None, move="out", zoom=0.14), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 146, None, None, move="in", zoom=0.08), None),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 62, None, None, move="out", zoom=0.14), None),
 ])
 Kn.HUSH = [(rep(14) - 0.6, 0.6)]
 if __name__ == "__main__":
