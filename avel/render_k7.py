@@ -19,7 +19,7 @@ SPEC += seq(65, [  # (23,5)
     ("vid", lambda w: V(w, "ATsAJqoam3Y", 20, "реконструкция", None, move="in", zoom=0.1), 3.0),
     ("portrait", lambda w: P(w, "V29.jpg", "змей здесь — Николай", None, zoom=0.26), 3.0),
     ("number", lambda w: N(w, "29", "лет царствовал", bg_v("dd2nyHI5EuU", 175)), 2.5),
-    ("doc", lambda w: D(w, "d08t.png", "Давыдов, Записки", "титульный лист", bg_v("dd2nyHI5EuU", 177)), 2.0),
+    ("vid", lambda w: V(w, "dd2nyHI5EuU", 177, None, None, move="in", zoom=0.1), 2.0),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 6, "рукописи Давыдова мы не видели", None, move="in", zoom=0.14), 3.0),
     ("vid", lambda w: V(w, "S6YSSk2_bmA", 25, None, None, move="out", zoom=0.08), None),
 ])

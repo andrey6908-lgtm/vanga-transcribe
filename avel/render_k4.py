@@ -54,7 +54,7 @@ SPEC += seq(36, [  # (17,8)
                          box=box_px((0.04, 0.13, 0.97, 0.15), (1331, 2000))), 4.0),
     ("vid", lambda w: V(w, "ATsAJqoam3Y", 5, "реконструкция · Бородино, 2023", None, move="in", zoom=0.1), None),
     ("number", lambda w: N(w, "60", "лет спустя", bg_v("ATsAJqoam3Y", 210)), 2.5),
-    ("doc", lambda w: D(w, "d09t.png", "Чтения ОИДР", "титульный лист", bg_v("ATsAJqoam3Y", 212)), 2.5),
+    ("vid", lambda w: V(w, "ATsAJqoam3Y", 212, None, None, move="in", zoom=0.08), 2.5),
     ("vid", lambda w: V(w, "ATsAJqoam3Y", 215, "пушки, дым · реконструкция", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(37, [  # (16,6)

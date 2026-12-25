@@ -66,8 +66,8 @@ LAST_KIND[0] = "doc"
 SPEC += seq(103, [  # (12,7) — веер старых титулов
     ("doc", lambda w: D(w, "d02t.png", "«Русский архив»", "титульный лист", bg_v("dd2nyHI5EuU", 625)), 2.5),
     ("vid", lambda w: V(w, "dd2nyHI5EuU", 505, None, None, move="in", zoom=0.1), 2.0),
-    ("doc", lambda w: D(w, "d09t.png", "Чтения ОИДР", "титульный лист", bg_v("S6YSSk2_bmA", 48)), 2.5),
-    ("vid", lambda w: V(w, "S6YSSk2_bmA", 48, None, None, move="in", zoom=0.08), 2.0),
+    ("vid", lambda w: V(w, "S6YSSk2_bmA", 48, None, None, move="in", zoom=0.08), 2.5),
+    ("vid", lambda w: V(w, "S6YSSk2_bmA", 52, None, None, move="in", zoom=0.08), 2.0),
     ("doc", lambda w: D(w, "d06t.png", "М. Толстой", "титульный лист", bg_v("dd2nyHI5EuU", 160)), 2.5),
     ("vid", lambda w: V(w, "dd2nyHI5EuU", 162, "ни слова о Николае Втором, ни слова о ларце", None, move="out", zoom=0.1), 1.2),
 ])
