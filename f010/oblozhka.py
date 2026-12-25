@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F010: обложка 1280×720 из подлинного фото Сталина (Library of Congress, 1945) — ч/б, зерно, красное слово; без нейросетевых лиц. Три варианта текста (задание 24.12, п. 9.3)."""
+"""F010: обложка 1280×720 из подлинного фото Сталина (1950) — ч/б, зерно, красное слово; без нейросетевых лиц. Три варианта текста (задание 24.12, п. 9.3)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "engine"))
 os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
@@ -8,8 +8,8 @@ from PIL import Image, ImageDraw, ImageFilter
 import core as C
 W, H = 1920, 1080   # считаем в полном кадре (зерно движка рассчитано на 1920×1080), сохраняем 1280×720
 VARIANTS = [("a", "СРОК СОВПАЛ.", "ДАЛЬШЕ — «СНОВА»"), ("b", "ЧТО ОН ЗНАЛ", "НА САМОМ ДЕЛЕ?"), ("c", "ПЯТАЯ ФРАЗА —", "ПОДДЕЛКА")]
-im = C.foto("stalin_1945_yalta_portret_LC.jpg").convert("L").convert("RGB")
-base = C.cover(im, (W, H), 0.62, 0.22)
+im = C.foto("stalin_1950_a.jpg").convert("L").convert("RGB")   # подлинная фотография 1950 года (warheroes.ru), не плакат
+base = C.cover(im, (W, H), 0.5, 0.12)
 a = base.copy(); d = ImageDraw.Draw(a, "RGBA")
 d.rectangle([0, 0, W * 0.56, H], fill=(10, 10, 12, 150))
 for y in range(H): d.line([(0, y), (W, y)], fill=(0, 0, 0, int(140 * (y / H) ** 2)))
