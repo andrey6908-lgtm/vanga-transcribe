@@ -107,9 +107,10 @@ def build_spec(Kn):
 def main():
     make_assets()
     import kino as Kn   # НЕ импортируем plan.py: оно читает настоящий matrona/voice/timeline.json
-    Kn.init("SMOKE", 0.0, 100.0, first_minute=False)   # свой KINO_VOICE (см. выше) — заглушка на 3 реплики
+    Kn.PT.update({"Тула": (37.62, 54.19), "Себино": (38.75, 53.78)})   # точки для arc=/points= (обычно их даёт plan.py)
+    Kn.init("SMOKE", 0.0, 40.0, first_minute=False)   # свой KINO_VOICE (см. выше) — заглушка на 3 реплики
     spec = build_spec(Kn)
-    rows = Kn.build(spec, first_minute=False, extra=2.0)
+    rows = Kn.build(spec, first_minute=False, extra=1.0)
     os.makedirs(os.path.join(WORK, "frames"), exist_ok=True)
     paths = []
     for i, r in enumerate(rows):
