@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "name": "Matron_prizhiznennaya_1952",
+    "urls": [
+      "https://semyaivera.ru/wp-content/uploads/2015/12/Prizhiznennaya-fotografiya-blazhennoy-Matronushki.jpg"
+    ],
+    "description": "Матрона Московская — прижизненная фотография, 1952 г.",
+    "source": "semyaivera.ru",
+    "year": "1952",
+    "note": "найдено_но_меньше_1000px: 400×285 пикс"
+  },
+  {
+    "id": 2,
+    "name": "Matron_molodost",
+    "urls": [],
+    "description": "Матрона в молодости (Матрона в 16 лет)",
+    "source": "неизвестен",
+    "year": "1920-е",
+    "note": "НЕ_ПОДТВЕРЖДЕНО | найдено_но_меньше_1000px: 285×400 пикс"
+  },
+  {
+    "id": 3,
+    "name": "Matron_gruppovoe",
+    "urls": [
+      "http://svyatmatrona.ru/wp-content/uploads/2017/12/image1.jpeg.jpg"
+    ],
+    "description": "Групповое фото (по мнению музея)",
+    "source": "svyatmatrona.ru",
+    "year": "неизвестен",
+    "note": "по_мнению_музея | найдено_но_меньше_1000px: 800×600 пикс"
+  },
+  {
+    "id": 4,
+    "name": "Matron_pasport",
+    "urls": [],
+    "description": "Матрона на паспорт (паспортное фото)",
+    "source": "неизвестен",
+    "year": "1920-е-1930-е",
+    "note": "НЕ_ПОДТВЕРЖДЕНО | не_найдено"
+  },
+  {
+    "id": 5,
+    "name": "Zhdanova_Zinaida",
+    "urls": [],
+    "description": "Зинаида Жданова (1917-2007), биограф Матроны",
+    "source": "архивы церкви",
+    "year": "1949",
+    "note": "не_найдено_подходящее_по_размеру"
+  },
+  {
+    "id": 6,
+    "name": "Antonina_Malahova",
+    "urls": [],
+    "description": "Антонина Малахова — близкая к Матроне",
+    "source": "неизвестен",
+    "year": "неизвестен",
+    "note": "не_найдено"
+  },
+  {
+    "id": 7,
+    "name": "Arhimandrit_Naum",
+    "urls": [],
+    "description": "Архимандрит Наум Байбородин (1927-2022)",
+    "source": "архивы церкви",
+    "year": "2000-е",
+    "note": "не_найдено_подходящее_по_размеру"
+  },
+  {
+    "id": 8,
+    "name": "Ikona_Stalin_Strelnya",
+    "urls": [],
+    "description": "Икона 'Матрона и Сталин' в Стрельне, 2008",
+    "source": "news-архивы",
+    "year": "2008",
+    "note": "не_найдено_подходящее_по_размеру"
+  },
+  {
+    "id": 9,
+    "name": "Igumen_Evstafiy_1",
+    "urls": [
+      "https://www.sestroretsk.com/upload/information_system_4/3/7/7/item_37709/information_items_37709.jpg"
+    ],
+    "description": "Игумен Евстафий Жаков, портрет, 2015",
+    "source": "sestroretsk.com",
+    "year": "2015",
+    "note": "успешно"
+  },
+  {
+    "id": 10,
+    "name": "Igumen_Evstafiy_2",
+    "urls": [
+      "https://www.sestroretsk.com/upload/information_system_4/3/7/7/item_37710/information_items_37710.jpg"
+    ],
+    "description": "Игумен Евстафий Жаков, портрет, 2015",
+    "source": "sestroretsk.com",
+    "year": "2015",
+    "note": "успешно"
+  },
+  {
+    "id": 11,
+    "name": "Hram_Nikolaya_1",
+    "urls": [
+      "https://sobory.ru/pic/02200/02249_20150201_125009.jpg"
+    ],
+    "description": "Храм Николая Чудотворца в Старом Ваганькове, фото 2014",
+    "source": "sobory.ru",
+    "year": "2014 (фото), 1896-1898 (роспись)",
+    "note": "успешно"
+  },
+  {
+    "id": 12,
+    "name": "Hram_Nikolaya_posle_zakraski",
+    "urls": [
+      "https://sobory.ru/pic/02200/02249_20111127_232819.jpg"
+    ],
+    "description": "Храм Николая Чудотворца — период закраски",
+    "source": "sobory.ru",
+    "year": "2011 (фото)",
+    "note": "найдено_но_меньше_1000px: 850×679 пикс"
+  },
+  {
+    "id": 13,
+    "name": "Starokonyushenny_pereulok",
+    "urls": [],
+    "description": "Староконюшенный переулок, 1940-е",
+    "source": "oldmos.ru",
+    "year": "1940-1941",
+    "note": "не_найдено_подходящее_по_размеру (oldmos.ru с ошибкой SSL)"
+  },
+  {
+    "id": 14,
+    "name": "Shodnya_istoricheskoe",
+    "urls": [
+      "https://735606.selcdn.ru/thumbnails/photos/2016/11/29/wdlvkhkptjhktpcy_1024.jpg"
+    ],
+    "description": "Дача в Сходне, 1900-1908 (1024px в названии)",
+    "source": "russiainphoto.ru",
+    "year": "1900-1908",
+    "note": "найдено_но_403_forbidden"
+  }
+]
