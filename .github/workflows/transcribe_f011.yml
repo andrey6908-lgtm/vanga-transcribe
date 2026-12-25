@@ -10,16 +10,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - key: andropov_60let_1
-          - key: andropov_60let_2
-          - key: brezhnev_podpisanie
-          - key: brezhnev_vstrechi
-          - key: hruschev_usa_1
-          - key: hruschev_usa_2
-          - key: hruschev_usa_3
-          - key: hruschev_usa_4
-          - key: kennedy_address
-          - key: petrov_intervyu
           - key: andropov_16iunya_izbranie
           - key: andropov_16iunya_vremya
     steps:
