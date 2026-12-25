@@ -7,6 +7,7 @@ from plan import *
 init(10)
 AV1 = dict(vzoom=0.3, cx=0.4, cy=0.35)   # AV01 — лого внизу справа
 IR = dict(vzoom=0.2, cy=0.4)             # I-RZEfditf8 — титры глав
+BC = dict(vzoom=0.22, cy=0.4)            # -Bc7-nK8vA4 — надписи
 
 W95t = repl(95, [2.0, None, None, None])
 SPEC = [T(W95t[0], "СКАЗАНИЕ", "Берлин · 1930", bg_v("R68bn4STCGk", 12), px=92),
@@ -38,16 +39,16 @@ SPEC += seq(99, [  # (4,8)
 SPEC += seq(100, [  # (14,1) — три «текстовых» вставки (W/N/W/N), гейт «текст на тексте» держит TEXTY подряд —
     # три живых разбивки вместо двух, чтобы ни одна текстовая вставка не стояла рядом с другой
     ("word", lambda w: W(w, "БЕРЛИН · 1930", bg_f("V19.jpg", dark=0.7), px=84), 3.4),
-    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 208, None, None, move="in", zoom=0.08), 1.2),
+    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 208, None, None, move="in", zoom=0.08, **BC), 1.2),
     ("number", lambda w: N(w, "13", "лет после революции", bg_v("X_5KuUnuvV8", 70)), 2.2),
-    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 210, None, None, move="in", zoom=0.08), 1.2),
+    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 210, None, None, move="in", zoom=0.08, **BC), 1.2),
     ("number", lambda w: N(w, "12", "лет после расстрела", bg_v("AV08", 3)), 2.2),
-    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 110, None, None, move="in", zoom=0.08), 1.2),
+    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 110, None, None, move="in", zoom=0.08, **BC), 1.2),
     ("word", lambda w: W(w, "ХАРБИН · 1931", bg_v("I-RZEfditf8", 110, dark=0.5, **IR), px=90), 2.7),
 ])
 Kn.HUSH = [(rep(100) - 1.6, 1.6)]
 SPEC += seq(101, [  # (17,5)
-    ("doc", lambda w: D(w, "d13.png", "«Руль», Берлин · 13 июля 1922", "обложка выпуска", bg_v("-Bc7-nK8vA4", 75)), 3.0),
+    ("doc", lambda w: D(w, "d13.png", "«Руль», Берлин · 13 июля 1922", "обложка выпуска", bg_v("-Bc7-nK8vA4", 75, **BC)), 3.0),
     ("foto", lambda w: F(w, "V22.jpg", "Шабельский-Борк и Таборицкий", "«Руль», 1922, судебный рисунок", move="in", zoom=0.1), 3.5),
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 75, None, None, move="in", zoom=0.1, vzoom=0.22, cy=0.35), 2.5),
     ("foto", lambda w: F(w, "W04.jpg", "Владимир Набоков, отец писателя", "фото · kommersant.ru", move="right", zoom=0.1), 3.5),

@@ -5,6 +5,7 @@
 from plan import *
 init(9)
 EN = dict(vzoom=0.22, cy=0.35)   # y6f7hbFYOeg / X_5KuUnuvV8 — англ. подписи внизу кадра
+BC = dict(vzoom=0.22, cy=0.4)    # -Bc7-nK8vA4 — надписи
 
 W84t = repl(84, [2.0, None])
 SPEC = [T(W84t[0], "СЕРАФИМ", "Саров · июль 1903", bg_v("RUOA5jlrp3k", 14), px=92),
@@ -46,12 +47,12 @@ SPEC += seq(91, [  # (13,9)
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 90, None, None, move="in", zoom=0.1, **EN), None),
     ("vid", lambda w: V(w, "heONwalByHQ", 22, "княгиня Урусова", "воспоминания · свидетельство позднее", move="in", zoom=0.12), None),
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 10, "Кремль", None, move="in", zoom=0.1, **EN), None),
-    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 205, "толпа", None, move="out", zoom=0.08), None),
+    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 205, "толпа", None, move="out", zoom=0.08, **BC), None),
 ])
 SPEC += seq(92, [  # (8,8)
     ("vid", lambda w: V(w, "AV08", 1, "Екатеринбург · 1918", "поздние пересказы · «якобы»", move="in", zoom=0.08, bw_=True), None),
     ("vid", lambda w: V(w, "AV08", 6, None, None, move="in", zoom=0.1, bw_=True), None),
-    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 105, None, None, move="out", zoom=0.08), None),
+    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 105, None, None, move="out", zoom=0.08, **BC), None),
 ])
 SPEC += seq(93, [  # (12,9)
     ("vid", lambda w: V(w, "heONwalByHQ", 28, None, None, move="in", zoom=0.12), None),
