@@ -1,0 +1,60 @@
+name: Matrona Sheets
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'MP4 filenames (space-separated); empty = all missing from sheets_done.txt'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            matrona
+            .github/workflows
+
+      - name: Install deps
+        run: |
+          apt-get update
+          apt-get install -y ffmpeg python3-pil python3-pip
+          pip3 install pillow --upgrade
+
+      - name: Download sheets.py
+        run: |
+          gh release download matrona -p sheets_done.txt -D . --repo andrey6908-lgtm/vanga-transcribe
+          [ -f sheets_done.txt ] || touch sheets_done.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Generate sheets
+        run: |
+          python3 matrona/sheets.py \
+            --input "${{ github.event.inputs.only }}" \
+            --done-file sheets_done.txt \
+            --output sheets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: andrey6908-lgtm/vanga-transcribe
+
+      - name: Pack and upload
+        if: success()
+        run: |
+          if [ -d sheets ] && [ -n "$(find sheets -name '*.jpg' 2>/dev/null)" ]; then
+            tar cf sheets_${{ github.run_id }}.tar sheets
+            gh release upload matrona sheets_${{ github.run_id }}.tar \
+              --clobber --repo andrey6908-lgtm/vanga-transcribe
+            gh release upload matrona sheets_done.txt \
+              --clobber --repo andrey6908-lgtm/vanga-transcribe
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
