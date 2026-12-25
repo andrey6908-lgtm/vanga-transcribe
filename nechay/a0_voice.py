@@ -123,9 +123,10 @@ def classify_copy(copy_name, seg_times):
 
     os.makedirs(CUT_DIR, exist_ok=True)
     feats = {}
-    for name, (st, en) in seg_times.items():
+    for name, val in seg_times.items():
         if name == "prefix":
             continue
+        st, en = val
         out_wav = os.path.join(CUT_DIR, f"{copy_name}_{name}.wav")
         cut_segment(src, st, en, out_wav)
         feats[name] = analyze(out_wav)
