@@ -63,7 +63,7 @@ def make_assets():
     json.dump(tl, open(os.path.join(VOICE, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 
-def build_spec(Kn):
+def build_spec(Kn, ru_war):
     bg_f = ("foto", "bg.jpg", {})
     bg_v = ("vid", "clip_0p0.mp4", 0.0, {})
     bg_list = [(0.0, bg_v), (3.5, bg_f)]
@@ -99,7 +99,7 @@ def build_spec(Kn):
     add("compare", bg=bg_v, left=("ТОГДА", ["слепая", "странница", "предание"]), right=("ТЕПЕРЬ", ["святая", "храм", "житие"]),
         pairs=[("предание", "житие")], title="СРАВНЕНИЕ")
     # 9. map arc (Тула) + badge на предсказании
-    add("map", wedges=(), donau=False, arc=[("Тула",)], points=[("Тула", "r"), ("Себино", "b")],
+    add("map", ok=ru_war, wedges=(), donau=False, arc=[("Тула",)], points=[("Тула", "r"), ("Себино", "b")],
         glow=["Себино"], date="1952", label="карта условная · приём 9: arc", badge="предание · 1993")
     return spec
 
@@ -108,8 +108,9 @@ def main():
     make_assets()
     import kino as Kn   # НЕ импортируем plan.py: оно читает настоящий matrona/voice/timeline.json
     Kn.PT.update({"Тула": (37.62, 54.19), "Себино": (38.75, 53.78)})   # точки для arc=/points= (обычно их даёт plan.py)
+    RU_WAR = Kn.K.Okno(lon=(35.5, 39.5), lat=(53.0, 56.5))   # как в plan.py — иначе Тула/Себино не попадут в окно EU по умолчанию
     Kn.init("SMOKE", 0.0, 40.0, first_minute=False)   # свой KINO_VOICE (см. выше) — заглушка на 3 реплики
-    spec = build_spec(Kn)
+    spec = build_spec(Kn, RU_WAR)
     rows = Kn.build(spec, first_minute=False, extra=1.0)
     os.makedirs(os.path.join(WORK, "frames"), exist_ok=True)
     paths = []

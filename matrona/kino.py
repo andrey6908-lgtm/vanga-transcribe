@@ -381,10 +381,10 @@ def sh_shkala(tt, d, t, bg, points, active=None, gap=None, mark=None, title=None
         if lab:
             for j, ln in enumerate(C.wrap(lab, "head_l", 24, 320)[:2]):
                 lays.append(C.text_layer([ln.upper()], "head_l", 24, (200, 200, 204), x, y + 56 + j * 30, "ms", 0.2, a=k))
-        if thumb and k > 0.3:
+        if thumb and k > 0.3:   # выше года/подписи — не пересекается с ними (его слово «один угол — одна надпись» того же духа)
             im = foto(thumb); s = 110 / im.size[1]; tw_ = int(im.size[0] * s); th_ = 110
             im = im.resize((tw_, th_), Image.LANCZOS).convert("RGBA")
-            lay3 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay3.paste(im, (int(x - tw_ / 2), int(y - 170)), im)
+            lay3 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay3.paste(im, (int(x - tw_ / 2), int(y - 280)), im)
             lays.append(C.alpha(lay3, C.seg(tt, t0_ + 0.2, t0_ + 0.6)))
     if title: lays.append(C.text_layer([title.upper()], "head_l", 34, (200, 200, 204), W / 2, SAFE_Y + 70, "ms", 0.3, a=C.seg(tt, 0.0, 0.5)))
     return C.over(img, *lays).convert("RGB")
