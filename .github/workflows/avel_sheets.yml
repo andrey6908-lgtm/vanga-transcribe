@@ -1,0 +1,56 @@
+name: avel_sheets
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q pillow
+      - name: архив (фото/документы/нарезка) + исходники для листов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd avel && mkdir -p archiv/video archiv/foto archiv/doc
+          gh release download avel -R ${{ github.repository }} -p archiv_foto.tar -p archiv_doc.tar --clobber
+          tar xf archiv_foto.tar -C archiv && tar xf archiv_doc.tar -C archiv
+          gh release download avel -R ${{ github.repository }} -p "cuts_*.tar" --clobber
+          for t in cuts_*.tar; do tar xf "$t" && cp -n video_out/cut/*.mp4 archiv/video/; done; rm -rf video_out
+          for c in pXTzcInZngs AFR56ZGTlGQ 1SpgwugpSGU RUOA5jlrp3k 4tHxVoOyJrE 2jgkDpQY6FE d9yiyGs73Rw \
+                   y6f7hbFYOeg X_5KuUnuvV8 heONwalByHQ BP3dkINr_iU hVxsa_G98lk ATsAJqoam3Y VzY-dNr4c5I \
+                   Kz3C_MRzDSc mnCp2oLQG10; do
+            gh release download avel -R ${{ github.repository }} -p "$c.mp4" --clobber
+          done
+          echo "фото: $(ls archiv/foto | wc -l), видео: $(ls archiv/video | wc -l), док: $(ls archiv/doc | wc -l)"
+      - name: (а) листы нарезки (cuts_1+cuts_2, два кадра на клип)
+        run: cd avel && python3 sheets.py clips
+      - name: (б) листы исходников
+        run: |
+          cd avel
+          python3 sheets.py src pXTzcInZngs 0 577 5
+          python3 sheets.py src AFR56ZGTlGQ 0 832 5
+          python3 sheets.py src 1SpgwugpSGU 0 1560 10
+          python3 sheets.py src RUOA5jlrp3k 0 300 5
+          python3 sheets.py src 4tHxVoOyJrE 0 600 5
+          python3 sheets.py src 2jgkDpQY6FE 0 242 5
+          python3 sheets.py src d9yiyGs73Rw 0 107 5
+          python3 sheets.py src y6f7hbFYOeg 0 240 5
+          python3 sheets.py src X_5KuUnuvV8 0 180 5
+          python3 sheets.py src heONwalByHQ 0 146 5
+          python3 sheets.py src BP3dkINr_iU 0 65 5
+          python3 sheets.py src hVxsa_G98lk 0 1500 10
+          python3 sheets.py src ATsAJqoam3Y 0 579 5
+          python3 sheets.py src VzY-dNr4c5I 0 1120 10
+          python3 sheets.py src Kz3C_MRzDSc 0 400 5
+          python3 sheets.py src mnCp2oLQG10 0 200 5
+      - name: (в) листы archiv/foto и archiv/doc
+        run: cd avel && python3 sheets.py foto && python3 sheets.py doc
+      - name: выгрузить все листы в релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd avel/sheets_out
+          ls -la AVEL_*.jpg | wc -l
+          gh release upload avel AVEL_*.jpg -R ${{ github.repository }} --clobber
