@@ -1,0 +1,33 @@
+name: nechay_foto
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: nechay
+
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Run foto collector (Яндекс.Картинки)
+        working-directory: nechay
+        run: python3 foto.py foto_plan.json
+
+      - name: Upload release assets
+        run: |
+          cd nechay
+          tar cf foto.tar foto
+          gh release view nechay -R ${{ github.repository }} || gh release create nechay -R ${{ github.repository }} --title nechay --notes "НЕЧАЙ — снимки экрана и фото"
+          gh release upload nechay foto.tar -R ${{ github.repository }} --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

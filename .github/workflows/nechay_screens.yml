@@ -1,0 +1,38 @@
+name: nechay_screens
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: nechay
+
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install playwright pillow requests
+          playwright install --with-deps chromium
+
+      - name: Run screens
+        working-directory: nechay
+        run: python3 screens.py
+
+      - name: Upload release assets
+        run: |
+          cd nechay
+          tar cf scans.tar scans
+          gh release view nechay -R ${{ github.repository }} || gh release create nechay -R ${{ github.repository }} --title nechay --notes "НЕЧАЙ — снимки экрана и фото"
+          gh release upload nechay scans.tar -R ${{ github.repository }} --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
