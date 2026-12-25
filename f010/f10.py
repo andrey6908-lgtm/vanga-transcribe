@@ -334,7 +334,7 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03, ex
     duck = "+".join("between(t,%.2f,%.2f)" % (rel(o["start"]), rel(o["end"])) for o in O) or "0"
     # quiet — отрезки куска (с от начала), где музыка почти убрана (голод, слова из Ялты): его задание 24.12, п. 8.2
     qt = "+".join("between(t,%.2f,%.2f)" % (q0, q1) for q0, q1 in quiet) or "0"
-    inputs = ["-i", silent, "-i", os.path.join(HERE, "voice", "voice_%s.mp3" % PIECE), "-i", music if os.path.isabs(music) else os.path.join(ZVUK, music)]
+    inputs = ["-i", silent, "-i", os.path.join(HERE, "voice", "voice_%s.mp3" % PIECE), "-stream_loop", "-1", "-i", music if os.path.isabs(music) else os.path.join(ZVUK, music)]   # треки 125–162 с короче кусков — музыка зациклена (проверка целого 25.12: тишина после конца трека)
     parts = ["[2:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1.5,afade=t=out:st=%.2f:d=1.2,volume='if(%s,%.3f,if(%s,%.3f,%.3f))':eval=frame[m]" % (music_start, music_start + TOTAL, TOTAL - 1.2, duck, duck_vol, qt, music_vol * 0.25, music_vol),
              "[1:a]apad=whole_dur=%.3f[v]" % TOTAL]
     mix = ["[v]", "[m]"]; idx = 3
