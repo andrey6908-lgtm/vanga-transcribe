@@ -46,4 +46,4 @@ SPEC += [CTA(rep(124), bg_v("WAtzYXPNCHY", 20))]
 SPEC += [CR(rep(124) + 6.9, credits.LINES, bg_v("7xFdqn_fLFo", 40))]
 Kn.HUSH = [(rep(123) - 0.1, 2.2)]
 if __name__ == "__main__":
-    run(12, SPEC, music="tense.mp3", extra=0.0)
+    run(12, SPEC, music="mystery.mp3", extra=0.0)

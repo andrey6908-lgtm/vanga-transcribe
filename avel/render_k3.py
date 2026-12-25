@@ -58,15 +58,19 @@ SPEC += seq(25, [  # (13,1)
     ("foto", lambda w: F(w, "V04.jpg", "Екатерина II", "Боровиковский, посмертный портрет", move="in", zoom=0.1), 3.0),
     ("vid", lambda w: V(w, "-Ah0radb2HM", 95, "«вся земля Турецкая» — тоже мимо", None, move="out", zoom=0.08), None),
 ])
-SPEC += seq(26, [  # (20,2)
-    ("doc", lambda w: D(w, "d05.png", "«Житие» · «Русская старина», 1875", "поздний рассказ", bg_v("dd2nyHI5EuU", 640),
-                         box=box_px((0.04, 0.2425, 0.97, 0.2600), (1274, 2000))), 4.5),
-    ("foto", lambda w: F(w, "V05.jpg", "Екатерина II", "Эриксен, 1778", move="out", zoom=0.1), 3.0),
-    ("doc", lambda w: D(w, "d07t.png", "Энгельгардт, Записки", "мемуары · 1860, титульный лист", bg_v("dd2nyHI5EuU", 160)), 3.0),
-    ("vid", lambda w: V(w, "SD2jRHN1FEQ", 16, None, None, move="in", zoom=0.12), 3.0),
-    ("vid", lambda w: V(w, "KciFkS48_fM", 20, "архивный кадр", None, move="in", zoom=0.1, bw_=True), 3.0),
-    ("vid", lambda w: V(w, "S6YSSk2_bmA", 45, None, None, move="out", zoom=0.08), 3.7),
-])
+# n26 (20,2) — порядок задан руками (не seq()): foto должен остаться МЕЖДУ двумя doc, а не уйти в
+# конец реплики (иначе на стыке с n27 — ещё одно фото, два foto подряд; vid-vid теперь не проблема)
+W26 = repl(26, [4.5, 3.0, 3.0, 3.0, 3.0, 3.7])
+SPEC += [
+    D(W26[0], "d05.png", "«Житие» · «Русская старина», 1875", "поздний рассказ", bg_v("dd2nyHI5EuU", 640),
+      box=box_px((0.04, 0.2425, 0.97, 0.2600), (1274, 2000))),
+    F(W26[1], "V05.jpg", "Екатерина II", "Эриксен, 1778", move="out", zoom=0.1),
+    D(W26[2], "d07t.png", "Энгельгардт, Записки", "мемуары · 1860, титульный лист", bg_v("dd2nyHI5EuU", 160)),
+    V(W26[3], "SD2jRHN1FEQ", 16, None, None, move="in", zoom=0.12),
+    V(W26[4], "KciFkS48_fM", 20, "архивный кадр", None, move="in", zoom=0.1, bw_=True),
+    V(W26[5], "S6YSSk2_bmA", 45, None, None, move="out", zoom=0.08),
+]
+LAST_KIND[0] = "vid"
 SPEC += seq(27, [  # (9,0)
     ("foto", lambda w: F(w, "V04.jpg", "ноябрь 1796", "смерть Екатерины", move="in", zoom=0.1, bw_=True, dark=0.3), None),
     ("foto", lambda w: F(w, "V19.jpg", "Зимний дворец", "фото 1890-1900", move="right", zoom=0.1), None),

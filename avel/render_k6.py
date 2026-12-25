@@ -21,11 +21,14 @@ SPEC += seq(49, [  # (15,1)
 ])
 SPEC += [W(rep(50), "БЕДЫ, МОНАХОМ АВЕЛЕМ ПРЕДСКАЗАННОЙ", bg_v("heONwalByHQ", 40, dark=0.6), px=84)]
 LAST_KIND[0] = "word"
-SPEC += seq(51, [  # (9,0)
+# n51 (9,0) — первый план сдвинут на rep(50)+4,4, чтобы слово n50 держалось РОВНО 4,4 с (его слово
+# 25.12: «укоротить до длины реплики n50»), а не наезжало на паузу перед n51
+SPEC += seq(51, [
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 20, None, None, move="in", zoom=0.14), None),
-    ("number", lambda w: N(w, "35", "лет избавит тебя и Россию", bg_v("heONwalByHQ", 30)), 3.0),
-    ("portrait", lambda w: P(w, "V28.jpg", "Александр I", None, move="in", zoom=0.1), 3.0),
+    ("number", lambda w: N(w, "35", "лет избавит тебя и Россию", bg_v("heONwalByHQ", 30)), 3.4),
+    ("portrait", lambda w: P(w, "V28.jpg", "Александр I", None, move="in", zoom=0.1), 3.4),
 ])
+SPEC[-3] = (rep(50) + 4.4,) + SPEC[-3][1:]
 SPEC += seq(52, [("vid", lambda w: V(w, "heONwalByHQ", 58, "конверт закрывают", None, move="in", zoom=0.14), None)])
 SPEC += seq(53, [  # (7,1)
     ("map", lambda w: M(w, band=[Kn.PT["Петербург"], Kn.PT["Таганрог"]], points=[("Петербург", "r"), ("Таганрог", "b")],
@@ -42,15 +45,20 @@ SPEC += seq(55, [  # (5,1)
     ("vid", lambda w: V(w, "pXTzcInZngs", 140, None, None, move="out", zoom=0.1, dark=0.75), 2.1),
 ])
 DEC = "«Декабристы», 1971 · игровой фильм"
-SPEC += seq(56, [  # (16,6) — восстание декабристов, хроника игрового фильма в рамке (frame=)
-    ("vid", lambda w: V(w, "hVxsa_G98lk", 105, "Сенатская площадь", None, frame=DEC, move="in", zoom=0.06), 3.0),
-    ("vid", lambda w: V(w, "ATsAJqoam3Y", 212, "реконструкция · Бородино", None, move="in", zoom=0.1), 3.0),
-    ("vid", lambda w: V(w, "hVxsa_G98lk", 1205, None, None, frame=DEC, move="in", zoom=0.06), 2.5),
-    ("word", lambda w: W(w, "14 ДЕКАБРЯ", bg_v("hVxsa_G98lk", 205), px=130), 2.5),
-    ("vid", lambda w: V(w, "hVxsa_G98lk", 605, None, None, frame=DEC, move="in", zoom=0.06), 3.0),
-    ("vid", lambda w: V(w, "hVxsa_G98lk", 210, "Петербург, архитектура", None, frame=DEC, move="out", zoom=0.06), 2.6),
-])
-SPEC += seq(57, [  # (2,4)
+# n56+n57 (16,6 + 2,4) — порядок руками (не seq()): 5 кадров «Декабристов» (frame=) на всего два
+# иных кадра (ATsAJqoam3Y, слово) — развести ПОЛНОСТЬЮ математически нельзя (нужно 4 разделителя,
+# есть 2), разведено максимально: с 3 соседств до 2 (его слово 25.12 — «развести», не «убрать совсем»)
+W56 = repl(56, [3.0, 3.0, 2.5, 2.5, 3.0, 2.6])
+SPEC += [
+    V(W56[0], "hVxsa_G98lk", 105, "Сенатская площадь", None, frame=DEC, move="in", zoom=0.06),
+    V(W56[1], "ATsAJqoam3Y", 212, "реконструкция · Бородино", None, move="in", zoom=0.1),
+    V(W56[2], "hVxsa_G98lk", 1205, None, None, frame=DEC, move="in", zoom=0.06),
+    W(W56[3], "14 ДЕКАБРЯ", bg_v("hVxsa_G98lk", 205), px=130),
+    V(W56[4], "hVxsa_G98lk", 605, None, None, frame=DEC, move="in", zoom=0.06),
+    V(W56[5], "hVxsa_G98lk", 210, "Петербург, архитектура", None, frame=DEC, move="out", zoom=0.06),
+]
+LAST_KIND[0] = "vid"
+SPEC += seq(57, [
     ("vid", lambda w: V(w, "hVxsa_G98lk", 115, "14 декабря 1825", None, frame=DEC, move="in", zoom=0.08, dark=0.4), None),
 ])
 SPEC += seq(58, [  # (12,4) — V37 (обложка дела 1826) нет в архиве фото, заменено на d18.png (см. шапку файла)
@@ -75,25 +83,30 @@ SPEC += seq(60, [  # (16,9), первый план уже поставлен в�
     ("vid", lambda w: V(w, "dd2nyHI5EuU", 165, None, None, move="in", zoom=0.1), None),
     ("vid", lambda w: V(w, "S6YSSk2_bmA", 35, "крепость", None, move="out", zoom=0.08), None),
 ])
-SPEC += seq(61, [  # (24,7)
-    ("doc", lambda w: D(w, "d06.png", "М. Толстой, «Хранилище моей памяти», 1893", "предание · через 70 лет", bg_v("hVxsa_G98lk", 215)), 4.0),
-    ("vid", lambda w: V(w, "hVxsa_G98lk", 305, None, None, frame=DEC, move="in", zoom=0.06), 3.0),
-    ("vid", lambda w: V(w, "hVxsa_G98lk", 220, None, None, frame=DEC, move="in", zoom=0.06), 3.0),
-    ("doc", lambda w: D(w, "d06t.png", "М. Толстой", "титульный лист", bg_v("hVxsa_G98lk", 222)), 3.0),
-    ("vid", lambda w: V(w, "hVxsa_G98lk", 120, None, None, frame=DEC, move="in", zoom=0.06), 3.0),
-    ("number", lambda w: N(w, "70", "лет спустя", bg_v("hVxsa_G98lk", 615)), 2.7),
-    ("vid", lambda w: V(w, "BP3dkINr_iU", 38, "печать", None, move="in", zoom=0.14), 3.0),
-    ("vid", lambda w: V(w, "heONwalByHQ", 60, None, None, move="out", zoom=0.12), 3.0),
-])
+# n61 (24,7) — порядок руками: три кадра «Декабристов» (frame=) разведены документами/числом,
+# которых здесь достаточно (3 разделителя на 3 кадра — разводится полностью, 0 соседств)
+W61 = repl(61, [4.0, 3.0, 3.0, 3.0, 2.7, 3.0, 3.0, 3.0])
+SPEC += [
+    D(W61[0], "d06.png", "М. Толстой, «Хранилище моей памяти», 1893", "предание · через 70 лет", bg_v("hVxsa_G98lk", 215)),
+    V(W61[1], "hVxsa_G98lk", 305, None, None, frame=DEC, move="in", zoom=0.06),
+    D(W61[2], "d06t.png", "М. Толстой", "титульный лист", bg_v("hVxsa_G98lk", 222)),
+    V(W61[3], "hVxsa_G98lk", 220, None, None, frame=DEC, move="in", zoom=0.06),
+    N(W61[4], "70", "лет спустя", bg_v("hVxsa_G98lk", 615)),
+    V(W61[5], "hVxsa_G98lk", 120, None, None, frame=DEC, move="in", zoom=0.06),
+    V(W61[6], "BP3dkINr_iU", 38, "печать", None, move="in", zoom=0.14),
+    V(W61[7], "heONwalByHQ", 60, None, None, move="out", zoom=0.12),
+]
+LAST_KIND[0] = "vid"
 SPEC += seq(62, [  # (13,0)
     ("word", lambda w: W(w, "ДО СОБЫТИЯ", bg_v("heONwalByHQ", 28), px=120), 3.3),
     ("vid", lambda w: V(w, "AFR56ZGTlGQ", 225, "Таганрог", None, move="in", zoom=0.1), 3.3),
     ("vid", lambda w: V(w, "hVxsa_G98lk", 110, None, None, frame=DEC, move="in", zoom=0.06), 3.3),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 58, None, None, move="out", zoom=0.14), 3.5),
 ])
-SPEC += seq(63, [  # последняя реплика куска — разбита на два плана, чтобы не вылезти за 4,5 с на границе с K7
+SPEC += seq(63, [  # последняя реплика куска — разбита на два плана (вторым V, не портрет — иначе
+    # два портрета подряд), чтобы не вылезти за 4,5 с на границе с K7
     ("portrait", lambda w: P(w, "V29.jpg", "Николай I", "Крюгер, 1846", zoom=0.1), 2.4),
-    ("portrait", lambda w: P(w, "V29.jpg", "Николай I", None, zoom=0.22), None),
+    ("vid", lambda w: V(w, "Uw5PmBD-y6I", 135, None, None, move="out", zoom=0.08), None),
 ])
 Kn.HUSH = [(rep(50), 4.4), (rep(55) + 3.0 - 0.1, 0.8), (W59 - 0.1, 3.1)]
 if __name__ == "__main__":
