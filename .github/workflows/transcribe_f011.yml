@@ -20,6 +20,8 @@ jobs:
           - key: hruschev_usa_4
           - key: kennedy_address
           - key: petrov_intervyu
+          - key: andropov_16iunya_izbranie
+          - key: andropov_16iunya_vremya
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
