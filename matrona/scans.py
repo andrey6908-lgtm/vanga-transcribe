@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from datetime import datetime
 from urllib.parse import urljoin, urlparse
@@ -21,39 +22,58 @@ SCANS_DATA = [
     ("god2022_ura", "https://ura.news/articles/1053142729", "2022"),
     ("god2025_ria", "https://ria.ru/20250228/matrona-2002191625.html", "28.02.2025"),
     ("ikona_2008_kommersant", "https://www.kommersant.ru/doc/1086264", "28.11.2008"),
+    ("vostok_2019_grimuar", "https://grimuar.ru/mediums/predskazaniya-matronyi.html", "25.01.2019"),
+    ("vostok_2021_riafan", "https://riafan.ru/23060260-opublikovano_predskazanie_svyatoi_matroni_moskovskoi_o_buduschem_rossii", "18.11.2021"),
+    ("ikona_2008_grani", "https://graniru.org/Society/m.144646.html", "27.11.2008"),
 ]
 
-ARCHIVE_SEARCHES = [
-    ("god2027", ["dzen.ru", "ura.news", "ria.ru", "kp.ru"], 2027),
-    ("vostok_2019_grimuar", ["grimuar.ru"], 2019),
-    ("vostok_2021_riafan", ["riafan.ru"], 2021),
-    ("es_2019_argumenti", ["argumenti.ru", "dzen.ru"], 2019),
-    ("lider_2023_78ru", ["78.ru"], 2023),
-    ("ikona_2008_grani", ["graniru.org"], 2008),
+ARCHIVE_SEARCHES_CDX = [
+    ("es_2019_argumenti", ["argumenti.ru"], 2019, "matron"),
+    ("lider_2023_78ru", ["78.ru"], 2023, "matron"),
+    ("god2027", ["ura.news", "ria.ru", "kp.ru"], 2027, "matron"),
 ]
 
 registry = []
 
-async def find_archive_url(name, domains, year):
-    """CDX поиск для страницы"""
-    for domain in domains:
-        cdx_url = f"https://web.archive.org/cdx/search/cdx?url={domain}/*&filter=original:.*matron.*&output=json&limit=50&from={year}0101&to={year}1231"
-        try:
-            resp = requests.get(cdx_url, timeout=30)
-            resp.raise_for_status()
-            data = resp.json()
-            if len(data) > 1:
-                for row in data[1:]:
-                    if row[1] and "matron" in row[1].lower():
-                        ts = row[1]
-                        full_url = f"https://web.archive.org/web/{ts}/{row[2]}"
-                        return full_url, f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}"
-        except Exception as e:
-            print(f"CDX error for {domain}: {e}", file=sys.stderr)
-            continue
+async def find_wayback_snapshot(url, year, month_day=None):
+    """Запросить ближайший снимок через Wayback API"""
+    if month_day:
+        timestamp = f"{year}{month_day.replace('.', '')}"
+    else:
+        timestamp = f"{year}0101"
+    
+    try:
+        api_url = f"https://archive.org/wayback/available?url={url}&timestamp={timestamp}"
+        resp = requests.get(api_url, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        if data.get("archived_snapshots"):
+            snap = data["archived_snapshots"]["closest"]
+            ts = snap["timestamp"]
+            snap_url = f"https://archive.org/web/{ts}id_/{url}"
+            return snap_url, ts[:4] + "-" + ts[4:6] + "-" + ts[6:8]
+    except Exception as e:
+        print(f"Wayback API error for {url}: {e}", file=sys.stderr)
     return None, None
 
-async def fetch_page(url, name, date_str):
+async def find_archive_cdx_simple(domain, year, filter_text="matron"):
+    """CDX запрос с простым фильтром"""
+    try:
+        cdx_url = f"https://web.archive.org/cdx/search/cdx?url={domain}/*&filter=original:.*{filter_text}.*&output=json&limit=20&fl=timestamp,original&from={year}0101&to={year}1231"
+        resp = requests.get(cdx_url, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        if len(data) > 1:
+            for row in data[1:]:
+                ts = row[0]
+                orig = row[1]
+                full_url = f"https://web.archive.org/web/{ts}/{orig}"
+                return full_url, f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}"
+    except Exception as e:
+        print(f"CDX error for {domain}: {e}", file=sys.stderr)
+    return None, None
+
+async def fetch_page(url, name, date_str, is_archive_fallback=False):
     """Загрузить страницу Chromium и снять скриншот"""
     async with async_playwright() as p:
         browser = await p.chromium.launch()
@@ -63,7 +83,7 @@ async def fetch_page(url, name, date_str):
         )
         page = await context.new_page()
         
-        is_archive = False
+        is_archive = is_archive_fallback
         actual_url = url
         title = ""
         
@@ -79,26 +99,9 @@ async def fetch_page(url, name, date_str):
             screenshot = await page.screenshot(full_page=False)
             
         except Exception as e:
-            print(f"Live fetch failed for {name}: {e}. Trying archive...", file=sys.stderr)
-            
-            # Try archive - attempt multiple years
-            for try_year in [2024, 2023, 2022, 2021, 2020]:
-                try:
-                    archive_url = f"https://web.archive.org/web/{try_year}0101000000*/{url}"
-                    await page.goto(archive_url, wait_until="domcontentloaded", timeout=60000)
-                    await page.wait_for_timeout(3000)
-                    title = await page.title()
-                    screenshot = await page.screenshot(full_page=False)
-                    is_archive = True
-                    actual_url = archive_url
-                    break
-                except:
-                    continue
-            
-            if not is_archive:
-                print(f"Archive also failed", file=sys.stderr)
-                await browser.close()
-                return False, None, None
+            print(f"Live fetch failed for {name}: {e}", file=sys.stderr)
+            await browser.close()
+            return False, None, None
         
         await browser.close()
         
@@ -112,7 +115,6 @@ async def fetch_page(url, name, date_str):
             new_img.paste(img, (0, 70))
             img = new_img
         else:
-            # Вставляем полосу сверху
             top_bar = Image.new("RGB", (1920, 70), color=(220, 220, 220))
             new_img = Image.new("RGB", (1920, img.height + 70), color=(220, 220, 220))
             new_img.paste(top_bar, (0, 0))
@@ -143,24 +145,55 @@ async def main():
     # Обработать живые ссылки
     for name, url, date_str in SCANS_DATA:
         print(f"Processing {name}...", file=sys.stderr)
-        success, actual_url, title = await fetch_page(url, name, date_str)
+        success, actual_url, title = await fetch_page(url, name, date_str, is_archive_fallback=False)
+        
         if success:
             registry.append((name, url, date_str, "live", title))
         else:
-            registry.append((name, url, date_str, "FAILED", ""))
-    
-    # Обработать архивные поиски
-    for name, domains, year in ARCHIVE_SEARCHES:
-        print(f"Searching archive for {name}...", file=sys.stderr)
-        archive_url, archive_date = await find_archive_url(name, domains, year)
-        if archive_url:
-            success, actual_url, title = await fetch_page(archive_url, name, archive_date or str(year))
-            if success:
-                registry.append((name, archive_url, archive_date or str(year), "archive", title))
+            # Попробовать архив через Wayback API (3 попытки с ожиданием)
+            archive_url = None
+            archive_date = None
+            
+            # Извлечь год и дату
+            parts = date_str.split('.')
+            if len(parts) >= 2:
+                day_month = f"{parts[0]}.{parts[1]}"
+                year = parts[2] if len(parts) > 2 else "2019"
             else:
-                registry.append((name, "", "", "FAILED", ""))
+                day_month = "01.01"
+                year = date_str if date_str.isdigit() and len(date_str) == 4 else "2019"
+            
+            for attempt in range(3):
+                print(f"Wayback attempt {attempt+1} for {name}...", file=sys.stderr)
+                archive_url, archive_date = await find_wayback_snapshot(url, year, day_month)
+                if archive_url:
+                    break
+                if attempt < 2:
+                    print(f"Waiting 180s before retry...", file=sys.stderr)
+                    await asyncio.sleep(180)
+            
+            if archive_url:
+                success, actual_url, title = await fetch_page(archive_url, name, archive_date or date_str, is_archive_fallback=True)
+                if success:
+                    registry.append((name, archive_url, archive_date or date_str, "archive", title))
+                else:
+                    registry.append((name, "", "", "FAILED", ""))
+            else:
+                registry.append((name, "", "", "NOT_FOUND", ""))
+    
+    # Обработать архивные CDX поиски (по разу)
+    for name, domains, year, filter_text in ARCHIVE_SEARCHES_CDX:
+        print(f"CDX search for {name}...", file=sys.stderr)
+        for domain in domains:
+            archive_url, archive_date = await find_archive_cdx_simple(domain, year, filter_text)
+            if archive_url:
+                success, actual_url, title = await fetch_page(archive_url, name, archive_date or str(year), is_archive_fallback=True)
+                if success:
+                    registry.append((name, archive_url, archive_date or str(year), "archive", title))
+                else:
+                    registry.append((name, "", "", "FAILED", ""))
+                break
         else:
-            print(f"Archive URL not found for {name}", file=sys.stderr)
             registry.append((name, "", "", "NOT_FOUND", ""))
     
     # Записать reestr.txt
