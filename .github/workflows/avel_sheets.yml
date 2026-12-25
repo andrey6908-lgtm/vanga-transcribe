@@ -1,9 +1,38 @@
 name: avel_sheets
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "режим «film»: листы ЦЕЛОГО фильма из релиза (имя*.part* или имя.mp4) вместо обычных листов — кадр раз в 5 с, 6×6, подпись мм:сс"
+        default: ""
 permissions:
   contents: write
 jobs:
+  film:
+    if: ${{ inputs.film != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - name: листы целого — раз в 5 с, 6×6, подпись мм:сс
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=${{ inputs.film }}
+          gh release download avel -R ${{ github.repository }} -p "$N*" --clobber
+          if ls $N.part* >/dev/null 2>&1; then cat $N.part* > full.mp4; else cp $N.mp4 full.mp4; fi
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 full.mp4)
+          SEG=180   # 36 кадров по 5 с = 6×6 на лист
+          NS=$(python3 -c "import math; print(math.ceil($D/$SEG))")
+          for i in $(seq 0 $((NS-1))); do
+            ffmpeg -y -loglevel error -ss $((i*SEG)) -t $SEG -i full.mp4 \
+              -vf "fps=1/5,scale=320:180,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:hms}':x=6:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black@0.5,tile=6x6" \
+              -frames:v 1 -q:v 3 ${N}_film_$(printf %02d $i).jpg || true
+          done
+          ls -la ${N}_film_*.jpg
+          gh release upload avel ${N}_film_*.jpg -R ${{ github.repository }} --clobber
   s:
+    if: ${{ inputs.film == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
