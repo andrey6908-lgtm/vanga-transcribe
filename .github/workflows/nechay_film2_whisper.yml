@@ -1,0 +1,110 @@
+name: nechay_film2_whisper
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - idx: "0"
+            ss: "00:00:00"
+            to: "00:17:00"
+          - idx: "1"
+            ss: "00:16:50"
+            to: "00:33:50"
+          - idx: "2"
+            ss: "00:33:40"
+            to: "00:50:40"
+          - idx: "3"
+            ss: "00:50:30"
+            to: "01:07:30"
+          - idx: "4"
+            ss: "01:07:20"
+            to: "01:24:20"
+          - idx: "5"
+            ss: "01:24:10"
+            to: "01:41:10"
+          - idx: "6"
+            ss: "01:41:00"
+            to: "01:54:37"
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: download + cut chunk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SS: ${{ matrix.ss }}
+          TO: ${{ matrix.to }}
+        run: |
+          mkdir -p src out
+          gh release download nechay -p "moliar_1992_JmhCntzcJCA.mp4" -D src --repo ${{ github.repository }} --clobber
+          ffmpeg -y -ss "$SS" -to "$TO" -i "src/moliar_1992_JmhCntzcJCA.mp4" -ar 16000 -ac 1 out/chunk.wav
+          rm -f src/moliar_1992_JmhCntzcJCA.mp4
+      - name: transcribe chunk (large-v3, word timestamps)
+        env:
+          SS: ${{ matrix.ss }}
+          IDX: ${{ matrix.idx }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, json, whisper
+          ss = os.environ["SS"]
+          idx = os.environ["IDX"]
+          h, m, s = ss.split(":")
+          offset = int(h) * 3600 + int(m) * 60 + float(s)
+
+          def fmt(t):
+              t = t + offset
+              hh = int(t // 3600); mi = int((t % 3600) // 60); se = t % 60
+              return f"{hh:02d}:{mi:02d}:{se:06.3f}"
+
+          model = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(
+              model, "out/chunk.wav", language="uk", fp16=False,
+              verbose=False, temperature=0.0, word_timestamps=True,
+          )
+
+          with open(f"out/film2_chunk{idx}.txt", "w", encoding="utf-8") as f:
+              for seg in r["segments"]:
+                  f.write(f"[{fmt(seg['start'])} - {fmt(seg['end'])}] {seg['text'].strip()}\n")
+
+          words_out = []
+          for seg in r["segments"]:
+              for w in seg.get("words", []):
+                  words_out.append({
+                      "start": round(w["start"] + offset, 3),
+                      "end": round(w["end"] + offset, 3),
+                      "word": w.get("word", "").strip(),
+                  })
+          with open(f"out/film2_chunk{idx}_words.json", "w", encoding="utf-8") as f:
+              json.dump(words_out, f, ensure_ascii=False, indent=1)
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nechay_film2_chunk${{ matrix.idx }}
+          path: out/film2_chunk${{ matrix.idx }}*
+          retention-days: 14
+
+  collect:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nechay_film2_chunk*
+          path: artifacts
+          merge-multiple: true
+      - name: commit results
+        run: |
+          mkdir -p nechay/results/film2
+          cp artifacts/film2_chunk*.txt artifacts/film2_chunk*_words.json nechay/results/film2/
+          cat nechay/results/film2/film2_chunk0.txt nechay/results/film2/film2_chunk1.txt nechay/results/film2/film2_chunk2.txt nechay/results/film2/film2_chunk3.txt nechay/results/film2/film2_chunk4.txt nechay/results/film2/film2_chunk5.txt nechay/results/film2/film2_chunk6.txt > nechay/results/film2/film2_full.txt
+          git config user.name nechay-bot; git config user.email nechay-bot@users.noreply.github.com
+          git add nechay/results/film2
+          git commit -qm "НЕЧАЙ: расшифровка фильма 2 (Яковлев, 2009, moliar_1992) large-v3, word timestamps" || true
+          git pull -q --rebase origin master
+          git push -q origin HEAD:master
