@@ -1,0 +1,66 @@
+name: Matrona - Archive.org fetch
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs to download (format: filename.mp4|URL; separated by ;)'
+        required: true
+        type: string
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1500
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download files
+        run: |
+          IFS=';' read -ra ITEMS <<< "${{ github.event.inputs.urls }}"
+          for item in "${ITEMS[@]}"; do
+            IFS='|' read -r fname url <<< "$item"
+            fname=$(echo "$fname" | xargs)
+            url=$(echo "$url" | xargs)
+            echo "Downloading: $fname from $url"
+            curl -L --connect-timeout 60 --max-time 1500 "$url" -o "$fname"
+            if [ -f "$fname" ]; then
+              filesize=$(stat -f%z "$fname" 2>/dev/null || stat -c%s "$fname")
+              echo "$fname: $(numfmt --to=iec $filesize 2>/dev/null || printf '%.1f MB' $(echo "$filesize / 1048576" | bc -l))"
+              
+              # Check if OGV, convert to MP4
+              if [[ "$fname" == *.ogv ]]; then
+                size_mb=$(echo "$filesize / 1048576" | bc -l)
+                if (( $(echo "$size_mb < 1000" | bc -l) )); then
+                  echo "Converting OGV to MP4: $fname"
+                  mp4name="${fname%.ogv}.mp4"
+                  ffmpeg -i "$fname" -c:v libx264 -crf 20 -preset fast -an "$mp4name"
+                  rm "$fname"
+                  fname="$mp4name"
+                fi
+              fi
+              
+              # Verify video
+              ffprobe -v error -show_entries format=duration "$fname" 2>/dev/null && echo "✓ Video OK"
+            else
+              echo "ERROR: $fname not downloaded"
+              exit 1
+            fi
+          done
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IFS=';' read -ra ITEMS <<< "${{ github.event.inputs.urls }}"
+          for item in "${ITEMS[@]}"; do
+            IFS='|' read -r fname url <<< "$item"
+            fname=$(echo "$fname" | xargs)
+            if [[ "$fname" == *.ogv ]]; then
+              fname="${fname%.ogv}.mp4"
+            fi
+            if [ -f "$fname" ]; then
+              gh release upload matrona "$fname" --clobber
+              echo "✓ Uploaded: $fname"
+            fi
+          done
