@@ -320,19 +320,20 @@ function isoTwoNines(g, k, t, S) {
 }
 
 function isoZelda98(g, k, t, S) {
+  // zoom capped at 0.85 (was 1.25): any higher and this box's own top runs off the frame before the pin even lands
   CUR_T = t;
-  const cam = isoCam(); cam.k = lerp(0.75, 1.25, EASE.inOut(Math.min(1, k * 1.4))); cam.cy = -6;
+  const cam = isoCam(); cam.k = lerp(0.6, 0.85, EASE.inOut(Math.min(1, k * 1.4))); cam.cy = -6;
   lattice(g, S, cam);
   plinth(g, S, cam, -0.4, -6.4, 99, 'ЗЕЛЬДА: ОКАРИНА ВРЕМЕНИ', '1998 · N64', 1, HUE.nintendo);
   if (k > 0.3) cutLine(g, S, S.W / 2, S.H * 0.46, S.u * 0.22, (k - 0.3) / 0.3);
-  if (k > 0.45) { const [x, y] = isoP(S, cam, -0.4, -6.4, 0.95); pin(g, S, cam, -0.4, -6.4, 0.95, 'ПЕРВАЯ 99', 'ЗОЛОТОЙ СТАНДАРТ', 1, HUE.nintendo); }
+  if (k > 0.45) { pin(g, S, cam, -0.4, -6.4, 0.45, 'ПЕРВАЯ 99', 'ЗОЛОТОЙ СТАНДАРТ', 1, HUE.nintendo); }
   label(g, S, 'ПЕРВАЯ', '', 0.10);
   isoCaptions(g, S, t);
 }
 
 function isoGta26(g, k, t, S) {
   CUR_T = t;
-  const cam = isoCam(); cam.k = lerp(1.3, 0.55, EASE.inOut(Math.min(1, k * 1.2))); cam.cy = lerp(-6, 8, EASE.inOut(Math.min(1, k * 1.2)));
+  const cam = isoCam(); cam.k = lerp(0.8, 0.55, EASE.inOut(Math.min(1, k * 1.2))); cam.cy = lerp(-6, 8, EASE.inOut(Math.min(1, k * 1.2)));
   lattice(g, S, cam);
   plinth(g, S, cam, -0.4, -6.4, 99, '', '', 1, HUE.nintendo);
   plinth(g, S, cam, -0.4, 8, 99, 'GTA VI', '2026', Math.min(1, k * 2), HUE.multi);

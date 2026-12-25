@@ -78,9 +78,10 @@ jobs:
         working-directory: shorts/games_cinecode/${{ matrix.style }}
         run: |
           mkdir -p out frames
-          MP4=$(ls -1 *.mp4 2>/dev/null | head -1)
+          MP4=$(ls -1 *.mp4 2>/dev/null | grep -v -- '-draft' | head -1)
           if [ -z "$MP4" ]; then echo "NO FINAL MP4 — логи выше в шагах draft/final"; exit 0; fi
           echo "final: $MP4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name -of csv=p=0 "$MP4" || true
           cp "$MP4" "out/games_${{ matrix.style }}.mp4"
           python3 tools/qc.py sheet "$MP4" 1 6 || true
           cp review/qc-*/sheet.jpg out/sheet.jpg 2>/dev/null || true
@@ -105,7 +106,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: games-cinecode-${{ matrix.style }}
+          name: games-cinecode-${{ matrix.style }}-final
           path: |
             shorts/games_cinecode/${{ matrix.style }}/out/*.mp4
             shorts/games_cinecode/${{ matrix.style }}/out/*.jpg
