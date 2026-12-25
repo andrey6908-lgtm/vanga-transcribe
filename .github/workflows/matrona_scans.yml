@@ -1,0 +1,33 @@
+name: matrona_scans
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          sparse-checkout: matrona
+          
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          
+      - name: Install dependencies
+        run: |
+          pip install playwright pillow requests
+          playwright install --with-deps chromium
+          
+      - name: Run scans
+        working-directory: matrona
+        run: python3 scans.py
+        
+      - name: Upload release assets
+        run: |
+          cd matrona
+          tar cf scans.tar scans
+          gh release upload matrona scans.tar -R ${{ github.repository }} --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
