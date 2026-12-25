@@ -28,7 +28,7 @@ SPEC += seq(111, [  # (9,4)
 ])
 SPEC += seq(112, [  # (5,0)
     ("word", lambda w: W(w, "МИХАИЛ", bg_v("VzY-dNr4c5I", 118), px=130), 3.0),
-    ("vid", lambda w: V(w, "_in8mseuiuM", 370, None, None, move="out", zoom=0.1), None),
+    ("vid", lambda w: V(w, "_in8mseuiuM", 5, None, None, move="out", zoom=0.1), None),
 ])
 SPEC += seq(113, [  # (11,3)
     ("word", lambda w: W(w, "ВЛАДИМИР", bg_v("UUySkx_3TLo", 42, **UU), px=130), 3.0),

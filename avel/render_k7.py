@@ -31,7 +31,7 @@ SPEC += seq(66, [  # (11,2)
     ("word", lambda w: W(w, "ДЛЯ СМИРЕНИЯ", bg_v("Lo__m6fiR0Q", 1005, **PS), px=110), 2.4),
 ])
 SPEC += seq(67, [  # (6,4) — четыре тюрьмы другими кадрами, по 1,6 с
-    ("vid", lambda w: V(w, "ic65gUigP8Q", 10, None, None, move="in", zoom=0.1, **IC), 1.6),
+    ("vid", lambda w: V(w, "-Ah0radb2HM", 35, None, None, move="in", zoom=0.1), 1.6),
     ("vid", lambda w: V(w, "S6YSSk2_bmA", 32, None, None, move="in", zoom=0.1), 1.6),
     ("vid", lambda w: V(w, "quT52fvd_Xo", 15, None, None, move="in", zoom=0.1), 1.6),
     ("vid", lambda w: V(w, "_cJO3cd307k", 25, None, None, move="out", zoom=0.1), 1.6),

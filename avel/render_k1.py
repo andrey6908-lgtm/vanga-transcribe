@@ -62,11 +62,12 @@ SPEC += seq(6, [  # (11,6): монтаж через века — дом Ипат
     ("vid", lambda w: V(w, "X_5KuUnuvV8", 85, "1917", None, move="in", zoom=0.1, vzoom=0.22, cy=0.35), None),
     ("vid", lambda w: V(w, "4tHxVoOyJrE", 135, "Кремль · 2024", None, move="in", zoom=0.08), None),
 ])
-SPEC += seq(7, [  # (6,4): свеча, рука у свечи — обрыв в чёрное
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 64, None, None, move="in", zoom=0.1), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 65, None, None, move="in", zoom=0.16), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 144, None, None, move="in", zoom=0.08, dark=0.5), None),
-    ("vid", lambda w: V(w, "1SpgwugpSGU", 145, None, None, move="out", zoom=0.06, dark=0.95), None),
+SPEC += seq(7, [  # (6,4): свеча, рука у свечи — обрыв в чёрное; последний план явно короткий
+    # (его слово 25.12: «dark=0,95 не длиннее 0,8 с» — иначе стык с K2 читается как брак)
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 64, None, None, move="in", zoom=0.1), 2.15),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 65, None, None, move="in", zoom=0.16), 2.15),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 144, None, None, move="in", zoom=0.08, dark=0.5), 2.16),
+    ("vid", lambda w: V(w, "1SpgwugpSGU", 145, None, None, move="out", zoom=0.06, dark=0.4), 0.8),
 ])
 
 if __name__ == "__main__":
