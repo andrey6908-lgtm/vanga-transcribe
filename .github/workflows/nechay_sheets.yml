@@ -46,8 +46,8 @@ jobs:
               # остальные записи Нечая V002…V015: раз в 15 с
               if re.match(r"^V0\d\d\.mp4$", name, re.I):
                   return 15
-              # хроника и прочие клипы: раз в 10 с
-              return 10
+              # хроника и прочие клипы: раз в 10 с, короче 3 мин — раз в 5 с (решается по факту длительности в шаге sheets)
+              return "auto"
 
           items = [{"name": n, "interval": interval(n)} for n in todo]
           print("items=" + json.dumps(items))
@@ -75,6 +75,10 @@ jobs:
           SAFE=$(printf '%s' "$BASE" | tr -c 'A-Za-z0-9_-' '-')
           mkdir -p work && cd work
           gh release download nechay -R andrey6908-lgtm/vanga-transcribe -p "$NAME" --clobber
+          if [ "$INT" = "auto" ]; then
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME")
+            INT=$(python3 -c "print(5 if float('$D') < 180 else 10)")
+          fi
           ffmpeg -y -loglevel error -i "$NAME" \
             -vf "fps=1/$INT,scale=320:180,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:hms}':x=6:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black@0.6:boxborderw=4,tile=6x5" \
             -q:v 3 "${SAFE}_sheet_%03d.jpg"
