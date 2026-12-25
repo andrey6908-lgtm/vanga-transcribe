@@ -1,0 +1,75 @@
+name: f007_render_pub
+on:
+  workflow_dispatch:
+    inputs:
+      piece:
+        description: "кусок (K1 … K10)"
+        required: true
+        default: "K1"
+      probe:
+        description: "пробные кадры: секунды через запятую (пусто = полный рендер); 'auto' = каждые 4 с"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: 19olga78gr-rgb/f007-primakov-cloud
+          token: ${{ secrets.OLGA_TOKEN }}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install numpy pillow
+      - name: медиа (релизы f007-media, f007-hron, f007-local-batch)
+        env:
+          GH_TOKEN: ${{ secrets.OLGA_TOKEN }}
+        run: |
+          cd f007 && mkdir -p archiv/foto_sbor archiv/dokumenty archiv/video
+          gh release download f007-media -R 19olga78gr-rgb/f007-primakov-cloud -p "f007_foto.tar" -p "f007_docs_img.tar" -p "f007_orig.tar" --clobber
+          tar xf f007_foto.tar && find отобрано -type f -exec mv -t archiv/foto_sbor/ {} + && rm -rf отобрано
+          tar xf f007_docs_img.tar && mv screens/* pdfpng/* archiv/dokumenty/ && rm -rf screens pdfpng
+          tar xf f007_orig.tar && mv originals/*.wav originals_video/*.mp4 archiv/ && rm -rf originals originals_video
+          gh release download f007-hron -R 19olga78gr-rgb/f007-primakov-cloud -D archiv/video --clobber || true
+          gh release download f007-local-batch-1798021859 -R 19olga78gr-rgb/f007-primakov-cloud -D archiv/video -p "GbkfnFetYDA__.mkv" -p "BYQoz-MzoSw_20_-_.mkv" -p "QNQxfyHr10c_Russia_-_Albright_meets_Primakov_for_NATO_talks.webm" -p "8Vo_xyckJEA__.mp4" -p "pravda_14152_primakov_razvorot.mp4" --clobber || true
+          mv archiv/video/* archiv/ 2>/dev/null || true
+          echo "фото: $(ls archiv/foto_sbor | wc -l), документы: $(ls archiv/dokumenty | wc -l), видео: $(ls archiv/*.mp4 archiv/*.mkv archiv/*.webm 2>/dev/null | wc -l)"
+      - name: probe
+        if: ${{ inputs.probe != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.OLGA_TOKEN }}
+          PIECE: ${{ inputs.piece }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          cd f007 && mkdir -p probe
+          if [ "$PROBE" = "auto" ]; then PROBE=$(python3 -c "import f5; a,b=f5.piece_range('$PIECE'); print(','.join(str(round(x,1)) for x in __import__('numpy').arange(1.0,b-a-0.5,4.0)))"); fi
+          python3 render.py --piece $PIECE --frames "$PROBE" --out probe 2>&1 | tee probe/log.txt
+          python3 - "$PIECE" <<'PY'
+          import sys, glob, math
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob("probe/*.png"), key=lambda p: float(p.split("_",1)[1][:-4])); n = len(fs); cols = 4; rows = math.ceil(n / cols)
+          W, H = 480, 270
+          sheet = Image.new("RGB", (cols * W, rows * H), (0, 0, 0))
+          for i, f in enumerate(fs):
+              im = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS)
+              ImageDraw.Draw(im).text((8, 6), f.split("_", 1)[1][:-4] + " s", fill=(255, 255, 0))
+              sheet.paste(im, ((i % cols) * W, (i // cols) * H))
+          sheet.save("probe/F007_%s_probe.jpg" % sys.argv[1], quality=85)
+          PY
+          gh release view f007-clips -R 19olga78gr-rgb/f007-primakov-cloud >/dev/null 2>&1 || gh release create f007-clips -R 19olga78gr-rgb/f007-primakov-cloud -t "F007 clips" -n "куски фильма F007 «Примаков», собранные в облаке"
+          gh release upload f007-clips "probe/F007_${PIECE}_probe.jpg" -R 19olga78gr-rgb/f007-primakov-cloud --clobber
+          cp probe/log.txt "probe/F007_${PIECE}_probe_log.txt" && gh release upload f007-clips "probe/F007_${PIECE}_probe_log.txt" -R 19olga78gr-rgb/f007-primakov-cloud --clobber
+      - name: render
+        if: ${{ inputs.probe == '' }}
+        run: cd f007 && python3 render.py --piece ${{ inputs.piece }} --workers 4 --out out 2>&1 | tail -80 && ls -la out
+      - name: publish
+        if: ${{ inputs.probe == '' }}
+        env:
+          GH_TOKEN: ${{ secrets.OLGA_TOKEN }}
+          PIECE: ${{ inputs.piece }}
+        run: |
+          MP4=f007/out/F007_${PIECE}.mp4; SHEET=f007/out/F007_${PIECE}_sheet.jpg
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$MP4"
+          gh release view f007-clips -R 19olga78gr-rgb/f007-primakov-cloud >/dev/null 2>&1 || gh release create f007-clips -R 19olga78gr-rgb/f007-primakov-cloud -t "F007 clips" -n "куски фильма F007 «Примаков»"
+          gh release upload f007-clips "$MP4" "$SHEET" -R 19olga78gr-rgb/f007-primakov-cloud --clobber
