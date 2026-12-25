@@ -342,7 +342,9 @@ function isoGta26(g, k, t, S) {
 
 function roundIso(g, S, k, t, hue, cardName, items, camCy) {
   CUR_T = t;
-  const cam = isoCam(); cam.k = 0.78; cam.cy = camCy; cam.cx = 0;
+  // zoomed out enough that four plinths spread across x (isometric x maps to a wide screen swing) all stay
+  // on screen: cam.k was 0.78 (fine for one plinth) but pushed the outer two of four off both edges
+  const cam = isoCam(); cam.k = 0.14; cam.cy = camCy; cam.cx = 0;
   lattice(g, S, cam);
   const xs = [-3.2, -1.6, 0, 1.6];
   for (let i = 0; i < items.length; i++) {
@@ -419,13 +421,15 @@ function isoSeries(g, k, t, S) {
 function isoLatest(g, k, t, S) { roundIso(g, S, k, t, null, 'ПОСЛЕДНИЕ СТРОЧКИ', GAMES.slice(13, 16), 14); isoCaptions(g, S, t); }
 
 function isoAgain(g, k, t, S) {
+  // both Ocarina plinths placed close together on their own small board, not at their real route distance: the
+  // point here is the match, not the span (a deliberate compromise so both sit in frame at a readable zoom)
   CUR_T = t;
-  const cam = isoCam(); cam.k = 0.45; cam.cy = 4; cam.cx = 0;
+  const cam = isoCam(); cam.k = 0.6; cam.cy = 0; cam.cx = 0;
   lattice(g, S, cam);
-  plinth(g, S, cam, -1.5, -6.4, 99, '', '1998', 1, HUE.nintendo);
-  plinth(g, S, cam, 1.5, 17, GAMES[16].s, GAMES[16].t, 'SWITCH 2 · 2026', Math.min(1, k * 2), HUE.nintendo);
+  plinth(g, S, cam, -2.2, -1, 99, '', '1998', 1, HUE.nintendo);
+  plinth(g, S, cam, 1.2, 1, GAMES[16].s, GAMES[16].t, 'SWITCH 2 · 2026', Math.min(1, k * 2), HUE.nintendo);
   if (k > 0.3) { g.save(); g.setLineDash([S.u * 0.01, S.u * 0.008]); g.strokeStyle = PALETTE.accent; g.lineWidth = S.u * 0.003;
-    const a = isoP(S, cam, -1.5, -6.4, 0.3), b = isoP(S, cam, 1.5, 17, 0.3); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.restore(); }
+    const a = isoP(S, cam, -2.2, -1, 0.3), b = isoP(S, cam, 1.2, 1, 0.3); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.restore(); }
   label(g, S, 'И СНОВА ОКАРИНА', '', 0.10);
   isoCaptions(g, S, t);
 }
