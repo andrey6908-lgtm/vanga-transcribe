@@ -17,7 +17,7 @@ SPEC += seq(65, [  # (23,5)
     ("doc", lambda w: D(w, "d08.png", "Давыдов, Записки · Лондон-Брюссель, 1863", "предание · напечатано 1863", bg_v("Uw5PmBD-y6I", 120),
                          box=box_px((0.04, 0.80, 0.95, 0.86), (1218, 2000))), 3.5),
     ("vid", lambda w: V(w, "ATsAJqoam3Y", 215, "реконструкция", None, move="in", zoom=0.1), 3.0),
-    ("portrait", lambda w: P(w, "V29.jpg", "змей здесь — Николай", None, zoom=0.26), 3.0),
+    ("vid", lambda w: V(w, "mnCp2oLQG10", 176, None, None, move="in", zoom=0.1), 3.0),
     ("number", lambda w: N(w, "29", "лет царствовал", bg_v("S6YSSk2_bmA", 62)), 2.5),
     ("vid", lambda w: V(w, "S6YSSk2_bmA", 64, None, None, move="in", zoom=0.1), 2.0),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 6, "рукописи Давыдова мы не видели", None, move="in", zoom=0.14), 3.0),

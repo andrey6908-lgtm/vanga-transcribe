@@ -66,7 +66,7 @@ SPEC += seq(37, [  # (16,6)
     ("number", lambda w: N(w, "40", "дней прожил в замке", bg_v("_in8mseuiuM", 20)), 2.3),
 ])
 SPEC += seq(38, [  # (5,8)
-    ("portrait", lambda w: P(w, "V28.jpg", "Александр I", "Боровиковский", zoom=0.22), None),
+    ("vid", lambda w: V(w, "mnCp2oLQG10", 180, None, None, move="in", zoom=0.1), None),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 10, None, None, move="in", zoom=0.14), None),
 ])
 

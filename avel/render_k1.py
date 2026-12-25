@@ -39,12 +39,12 @@ SPEC += seq(3, [  # (8,1): четыре крепости, 21 год под за�
 SPEC += seq(4, [  # (17,3): письмо 1825, Александр I, карта на Таганрог, смерть Александра I
     ("doc", lambda w: D(w, "d01.png", "12 августа 1825", "документ · ГА РФ ф. 48, д. 13", bg_v("heONwalByHQ", 24),
                          box=box_px((0.436, 0.327, 0.742, 0.342), (1414, 2000))), 3.5),
-    ("word", lambda w: W(w, "АЛЕКСАНДР I", bg_v("4tHxVoOyJrE", 150), px=90), 1.5),
+    ("portrait", lambda w: P(w, "V28.jpg", "Александр I", None, zoom=0.1), 1.5),
     ("map", lambda w: M(w, band=[Kn.PT["Петербург"], Kn.PT["Таганрог"]], points=[("Петербург", "r"), ("Таганрог", "b")],
                          glow=["Таганрог"], date="1825", label="карта условная", zoom=0.1), 2.5),
     ("vid", lambda w: V(w, "AFR56ZGTlGQ", 205, "Таганрог", "съёмка наших дней", move="in", zoom=0.1), None),
-    ("vid", lambda w: V(w, "AFR56ZGTlGQ", 210, None, None, move="right", zoom=0.08), None),
-    ("portrait", lambda w: P(w, "V28.jpg", "19 ноября 1825", "смерть Александра I", zoom=0.1, bw_=True), None),
+    ("vid", lambda w: V(w, "AFR56ZGTlGQ", 210, "19 ноября 1825", "смерть Александра I", move="right", zoom=0.08), None),
+    ("vid", lambda w: V(w, "mnCp2oLQG10", 178, None, None, move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "S6YSSk2_bmA", 78, "это письмо цело", None, move="in", zoom=0.12), None),
     ("vid", lambda w: V(w, "S6YSSk2_bmA", 80, None, None, move="out", zoom=0.08), None),
 ])

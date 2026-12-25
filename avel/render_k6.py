@@ -27,10 +27,10 @@ LAST_KIND[0] = "word"
 SPEC += seq(51, [
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 20, None, None, move="in", zoom=0.14), None),
     ("number", lambda w: N(w, "35", "лет избавит тебя и Россию", bg_v("SD2jRHN1FEQ", 22)), 3.4),
-    ("vid", lambda w: V(w, "mnCp2oLQG10", 150, "Александр I", None, move="in", zoom=0.1), 3.4),
+    ("portrait", lambda w: P(w, "V28.jpg", "Александр I", None, move="in", zoom=0.08, bw_=True), 3.4),
 ])
 SPEC[-3] = (rep(50) + 4.4,) + SPEC[-3][1:]
-SPEC += seq(52, [("vid", lambda w: V(w, "Uw5PmBD-y6I", 165, "конверт закрывают", None, move="in", zoom=0.08), None)])
+SPEC += seq(52, [("vid", lambda w: V(w, "heONwalByHQ", 58, "конверт закрывают", None, move="in", zoom=0.08), None)])
 SPEC += seq(53, [  # (7,1)
     ("map", lambda w: M(w, band=[Kn.PT["Петербург"], Kn.PT["Таганрог"]], points=[("Петербург", "r"), ("Таганрог", "b")],
                          glow=["Таганрог"], date="1 сентября 1825", label="карта условная", zoom=0.1), 3.0),
@@ -38,7 +38,7 @@ SPEC += seq(53, [  # (7,1)
     ("vid", lambda w: V(w, "AFR56ZGTlGQ", 210, None, None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(54, [  # (4,2)
-    ("vid", lambda w: V(w, "Uw5PmBD-y6I", 170, "половина ноября 1825", "срок из письма", move="in", zoom=0.1, dark=0.3), None),
+    ("vid", lambda w: V(w, "hVxsa_G98lk", 210, "половина ноября 1825", "срок из письма", frame=DEC, move="in", zoom=0.06, dark=0.3), None),
     ("vid", lambda w: V(w, "_9bs_VmPhhY", 105, None, None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(55, [  # (5,1)
@@ -71,7 +71,7 @@ SPEC += [
 LAST_KIND[0] = "vid"
 SPEC += seq(58, [  # (12,4) — V37 (обложка дела 1826) нет в архиве фото, заменено на d18.png (см. шапку файла)
     ("portrait", lambda w: P(w, "V29.jpg", "Николай I · 22 декабря 1825", "помета карандашом", zoom=0.1), 3.0),
-    ("doc", lambda w: D(w, "d01.png", "помета Николая I", "документ · ГА РФ", bg_v("Uw5PmBD-y6I", 175),
+    ("doc", lambda w: D(w, "d01.png", "помета Николая I", "документ · ГА РФ", bg_v("hVxsa_G98lk", 115),
                          box=box_px((0.538, 0.758, 0.612, 0.771), (1414, 2000))), 4.0),
     ("vid", lambda w: V(w, "SD2jRHN1FEQ", 26, None, None, move="in", zoom=0.12), 2.4),
     ("doc", lambda w: D(w, "d18.png", "следственное дело", "воспроизведение обложки", bg_v("SD2jRHN1FEQ", 32)), 3.0),
@@ -95,14 +95,14 @@ SPEC += seq(60, [  # (16,9), первый план уже поставлен в�
 # которых здесь достаточно (3 разделителя на 3 кадра — разводится полностью, 0 соседств)
 W61 = repl(61, [4.0, 3.0, 3.0, 3.0, 2.7, 3.0, 3.0, 3.0])
 SPEC += [
-    D(W61[0], "d06.png", "М. Толстой, «Хранилище моей памяти», 1893", "предание · через 70 лет", bg_v("hVxsa_G98lk", 613)),
+    D(W61[0], "d06.png", "М. Толстой, «Хранилище моей памяти», 1893", "предание · через 70 лет", bg_v("hVxsa_G98lk", 110)),
     V(W61[1], "hVxsa_G98lk", 608, None, None, frame=DEC, move="in", zoom=0.06),
     D(W61[2], "d06t.png", "М. Толстой", "титульный лист", bg_v("hVxsa_G98lk", 609)),
     V(W61[3], "hVxsa_G98lk", 220, None, None, frame=DEC, move="in", zoom=0.06),
-    N(W61[4], "70", "лет спустя", bg_v("hVxsa_G98lk", 607)),
+    N(W61[4], "70", "лет спустя", bg_v("hVxsa_G98lk", 1205)),
     V(W61[5], "hVxsa_G98lk", 120, None, None, frame=DEC, move="in", zoom=0.06),
     V(W61[6], "BP3dkINr_iU", 38, "печать", None, move="in", zoom=0.14),
-    V(W61[7], "hVxsa_G98lk", 621, None, None, frame=DEC, move="out", zoom=0.06),
+    V(W61[7], "hVxsa_G98lk", 140, None, None, frame=DEC, move="out", zoom=0.06),
 ]
 LAST_KIND[0] = "vid"
 SPEC += seq(62, [  # (13,0)
@@ -113,7 +113,7 @@ SPEC += seq(62, [  # (13,0)
 ])
 SPEC += seq(63, [  # последняя реплика куска — разбита на два плана (вторым V, не портрет — иначе
     # два портрета подряд), чтобы не вылезти за 4,5 с на границе с K7
-    ("vid", lambda w: V(w, "mnCp2oLQG10", 156, "Николай I", "Крюгер, 1846", zoom=0.1), 2.4),
+    ("portrait", lambda w: P(w, "V29.jpg", "Николай I", "Крюгер, 1846", zoom=0.1), 2.4),
     ("vid", lambda w: V(w, "Uw5PmBD-y6I", 135, None, None, move="out", zoom=0.08), None),
 ])
 Kn.HUSH = [(rep(50), 4.4), (rep(55) + 3.0 - 0.1, 0.8), (W59 - 0.1, 3.1)]

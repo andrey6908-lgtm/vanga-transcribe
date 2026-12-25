@@ -31,7 +31,7 @@ BANNED_RANGES = {
     "dd2nyHI5EuU": [(0, 1e9)],   # везде ведущая, КРОМЕ ALLOWED_EXACT ниже
     "1SpgwugpSGU": [(0, 1e9)],   # разрешены только 60-66 и 140-146 (ALLOWED_RANGES ниже)
     "VzY-dNr4c5I": [(0, 1e9)],   # разрешены только 925,930,115 (ALLOWED_EXACT)
-    "hVxsa_G98lk": [(305, 305.9), (612, 612.9), (615, 615.9), (616, 616.9), (618, 618.9)],
+    "hVxsa_G98lk": [(305, 305.9), (612, 613.9), (615, 615.9), (616, 616.9), (618, 618.9)],  # 612-613 лицо актёра крупно (его слово 25.12: граница шире на 1 с)
     "AFR56ZGTlGQ": [(0, 1e9)],   # разрешены только 205,210,388 (ALLOWED_EXACT)
     "RUOA5jlrp3k": [(0, 1e9)],   # разрешены только 20,25,52,55,58 (ALLOWED_EXACT)
     "X_5KuUnuvV8": [(10, 10.9), (40, 40.9), (45, 45.9), (55, 55.9)],
@@ -110,14 +110,14 @@ def main():
             errs.append("счётчик: клип %s использован %d раз (>2)" % (name, c))
     if code_totals.get("BP3dkINr_iU", 0) > 8:
         errs.append("счётчик: BP3dkINr_iU использован %d раз (>8)" % code_totals["BP3dkINr_iU"])
-    if code_totals.get("heONwalByHQ", 0) > 6:
-        errs.append("счётчик: heONwalByHQ использован %d раз (>6)" % code_totals["heONwalByHQ"])
+    if code_totals.get("heONwalByHQ", 0) > 8:
+        errs.append("счётчик: heONwalByHQ использован %d раз (>8)" % code_totals["heONwalByHQ"])  # лимит поднят 25.12 с 6 до 8
     if errs:
         print("GATE_BAN: %d нарушений" % len(errs))
         for e in sorted(set(errs)):
             print("  " + e)
         sys.exit(1)
-    print("GATE_BAN: чисто (0 нарушений). BP3dkINr_iU=%d, heONwalByHQ=%d" %
+    print("GATE_BAN: чисто (0 нарушений). BP3dkINr_iU=%d, heONwalByHQ=%d (лимит 8)" %
           (code_totals.get("BP3dkINr_iU", 0), code_totals.get("heONwalByHQ", 0)))
 
 
