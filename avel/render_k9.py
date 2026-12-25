@@ -22,7 +22,7 @@ SPEC += seq(86, [  # (12,7)
     ("vid", lambda w: V(w, "d9yiyGs73Rw", 25, "Дивеево · 20 июля 1903", "свидетельство игумена Серафима (Кузнецова), 1920", move="in", zoom=0.08), None),
     ("vid", lambda w: V(w, "d9yiyGs73Rw", 30, None, None, move="in", zoom=0.1), None),
     ("vid", lambda w: V(w, "heONwalByHQ", 18, "игумения Мария", None, move="in", zoom=0.12), None),
-    ("vid", lambda w: V(w, "d9yiyGs73Rw", 110, "звонница", None, move="out", zoom=0.08), None),
+    ("vid", lambda w: V(w, "d9yiyGs73Rw", 100, "звонница", None, move="out", zoom=0.08), None),
 ])
 SPEC += seq(87, [  # (4,9)
     ("vid", lambda w: V(w, "heONwalByHQ", 44, "Елена Мотовилова", "предание", move="in", zoom=0.12), None),

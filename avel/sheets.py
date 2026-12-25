@@ -29,10 +29,17 @@ def ffmpeg():
     return "ffmpeg"
 
 
+FAILED = []
 def grab(src, t, dst, w=TILE_W, h=TILE_H):
+    """кадр в dst; если ffmpeg не дал ни кадра (клип короче/пуст) — серая заглушка, чтобы один
+    плохой кусок не ронял весь прогон, и запись в FAILED для отчёта."""
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-ss", "%.3f" % max(0.0, t), "-i", src,
                     "-vframes", "1", "-vf", "scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d" % (w, h, w, h),
                     dst], check=False)
+    if not os.path.exists(dst) or os.path.getsize(dst) == 0:
+        from PIL import Image
+        Image.new("RGB", (w, h), (60, 20, 20)).save(dst)
+        FAILED.append("%s @%.1f" % (src, t))
 
 
 def label(path, text, color="yellow"):
@@ -148,3 +155,7 @@ if __name__ == "__main__":
         mode_archiv(out_dir, "doc")
     else:
         raise SystemExit("неизвестный режим: " + mode)
+    if FAILED:
+        print("БЕЗ КАДРА (%d) — короткий/пустой источник или секунда за концом записи:" % len(FAILED))
+        for f in FAILED:
+            print("  " + f)

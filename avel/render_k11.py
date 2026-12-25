@@ -53,7 +53,7 @@ SPEC += seq(116, [  # (20,4) — монтаж через XX-XXI века
     ("vid", lambda w: V(w, "53GQiLulT3Y", 52, "дворец", None, move="in", zoom=0.1), 3.0),
     ("word", lambda w: W(w, "СЛУХ", bg_v("53GQiLulT3Y", 1200), px=140), 3.0),
     ("vid", lambda w: V(w, "-Bc7-nK8vA4", 602, "толпа", None, move="in", zoom=0.08, **BC), 3.0),
-    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 1800, None, None, move="in", zoom=0.1, **BC), 3.0),
+    ("vid", lambda w: V(w, "-Bc7-nK8vA4", 1310, None, None, move="in", zoom=0.1, **BC), 3.0),
     ("vid", lambda w: V(w, "4tHxVoOyJrE", 205, "флаг", None, move="in", zoom=0.08), 1.8),
     ("vid", lambda w: V(w, "-Bc7-nK8vA4", 14, None, None, move="in", zoom=0.1, **BC), 1.2),
     ("vid", lambda w: V(w, "UUySkx_3TLo", 45, "2000", None, move="in", zoom=0.1), 1.2),

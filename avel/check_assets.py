@@ -14,11 +14,18 @@ os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
 import kino as Kn
 
 
+MIN_SIZE = {"video": 20000, "foto": 500, "doc": 500, "okno": 500}   # его слово 25.12: не просто
+# «файл есть» — поймана секунда за концом источника: ffmpeg написал mp4-контейнер в 261 байт без
+# кадров (apath()/os.path.exists() этого не видят, нужен порог по размеру)
+
+
 def need(sub, name):
-    """как apath(), но без запасного пути (который всегда что-то возвращает) — просто True/False."""
+    """как apath(), но без запасного пути (который всегда что-то возвращает) — True/False плюс
+    проверка размера (слишком маленький файл = ffmpeg не дал ни кадра, секунда за концом источника)."""
     for s in (sub, "", "foto", "video", "doc", "okno", "foto_sbor"):
-        if os.path.exists(os.path.join(Kn.ARCHIV, s, name)):
-            return True
+        p = os.path.join(Kn.ARCHIV, s, name)
+        if os.path.exists(p):
+            return os.path.getsize(p) >= MIN_SIZE.get(sub, 500)
     return False
 
 
