@@ -29,10 +29,9 @@ jobs:
           sudo apt-get install -y ffmpeg python3-pil python3-pip
           pip3 install pillow --upgrade
 
-      - name: Download sheets.py
+      - name: Prepare done file
         run: |
-          gh release download matrona -p sheets_done.txt -D . --repo andrey6908-lgtm/vanga-transcribe
-          [ -f sheets_done.txt ] || touch sheets_done.txt
+          gh release download matrona -p sheets_done.txt -D . --repo andrey6908-lgtm/vanga-transcribe 2>/dev/null || touch sheets_done.txt
         env:
           GH_TOKEN: ${{ github.token }}
 

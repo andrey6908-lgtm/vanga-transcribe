@@ -103,24 +103,22 @@ def create_contact_sheets(frames, duration, step_sec, basename, output_dir):
         
         # Draw frames
         y_offset = title_h
-        for idx, frame_idx in enumerate(start_idx + i for i in range(len(sheet_frames))):
-            if frame_idx >= len(frames):
-                break
-            
+        for idx, frame_path in enumerate(sheet_frames):
             row = idx // cols
             col = idx % cols
             x = col * frame_w
             y = y_offset + row * (frame_h + label_h)
             
             try:
-                frame_img = Image.open(sheet_frames[idx])
+                frame_img = Image.open(frame_path)
                 frame_img = frame_img.resize((frame_w, frame_h), Image.Resampling.LANCZOS)
                 sheet.paste(frame_img, (x, y))
             except Exception as e:
                 print(f"  Error loading frame {idx}: {e}")
             
             # Draw timestamp
-            timestamp = seconds_to_mmss(start_idx + idx) * step_sec)
+            frame_time_sec = (start_idx + idx) * step_sec
+            timestamp = seconds_to_mmss(frame_time_sec)
             label_y = y + frame_h + 5
             
             # Black background for label
