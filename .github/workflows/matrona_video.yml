@@ -1,0 +1,76 @@
+name: matrona_video
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "метка набора (video_<tag>)"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q -U yt-dlp
+      - name: скачать видео и нарезать листы
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHEET_STEP: "5"
+          MAXFR: "100"
+        run: |
+          cat > matrona_videos.tsv << 'EOF'
+          march_1998	https://www.youtube.com/watch?v=plfvomFMhcw
+          pokrovskii_film	https://www.youtube.com/watch?v=qgDU-px31mQ
+          queues	https://www.youtube.com/watch?v=Ym6w4bP_-sU
+          tomb_danilovo	https://www.youtube.com/watch?v=1dCgEFVoAh4
+          live_51min	https://www.youtube.com/watch?v=CEoXsEIsNXU
+          mamontov_2019	https://www.youtube.com/watch?v=BwfeQQt3C1g
+          EOF
+          python3 matrona_video_process.py matrona_videos.tsv
+
+          ls -lah video_out/ | head -20
+          du -sh video_out/*
+
+      - name: запаковать и загрузить результаты
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd video_out
+
+          # Листы кадров
+          tar czf sheets_${{ inputs.tag }}.tar.gz _sheets/
+
+          # Ключевые кадры
+          tar czf frames_${{ inputs.tag }}.tar.gz _frames/
+
+          # Текстовые карты
+          tar czf maps_${{ inputs.tag }}.tar.gz карта_*.txt
+
+          # Видеофайлы (может быть большим, разбить на части)
+          cd raw
+          for f in *; do
+            s=$(stat -c %s "$f")
+            if [ "$s" -gt 1900000000 ]; then
+              split -b 1900m -d "$f" "$f.part_"
+              rm "$f"
+            fi
+          done
+          cd ..
+
+          # Создать Release если не существует
+          gh release view matrona -R ${{ github.repository }} >/dev/null 2>&1 || gh release create matrona -R ${{ github.repository }} -t "МАТРОНА: видео" -n "Исходные видеоматериалы"
+
+          # Загрузить листы и кадры
+          gh release upload matrona sheets_${{ inputs.tag }}.tar.gz -R ${{ github.repository }} --clobber
+          gh release upload matrona frames_${{ inputs.tag }}.tar.gz -R ${{ github.repository }} --clobber
+          gh release upload matrona maps_${{ inputs.tag }}.tar.gz -R ${{ github.repository }} --clobber
+
+          # Загрузить видео
+          for f in raw/*; do
+            echo "Загружаю $(basename $f) ..."
+            gh release upload matrona "$f" -R ${{ github.repository }} --clobber
+          done
+
+          echo "✓ Все файлы загружены в Release 'matrona'"
