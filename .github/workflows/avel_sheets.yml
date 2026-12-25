@@ -1,7 +1,7 @@
 name: avel_sheets
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
   s:
     runs-on: ubuntu-latest
