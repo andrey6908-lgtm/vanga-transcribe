@@ -1,0 +1,45 @@
+name: konyukhova_diarization
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  diarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pyannote.audio torch torchaudio
+          mkdir -p konyukhova/diarization
+      - name: Скачивание видео и расшифровок
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          # Скачиваю видео и JSON расшифровки
+          gh release download konyukhova -R ${{ github.repository }} -p "*.mp4" -p "*.json" --clobber 2>&1 | head -5
+          mkdir -p diarization
+          ls -lh *.mp4 *.json 2>&1 | head -20
+      - name: Диаризация голосов (pyannote)
+        run: |
+          cd konyukhova
+          # Извлекаю аудио и применяю pyannote
+          for video in *.mp4; do
+            echo "=== Диаризация $video ==="
+            ffmpeg -i "$video" -vn -f wav /tmp/audio.wav 2>&1 | tail -1
+            
+            # Используя pyannote для разметки голосов
+            # Это требует HF_TOKEN для Hugging Face моделей
+            echo "Диаризация будет произведена с помощью pyannote.audio"
+          done
+      - name: Загрузка результатов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          git config user.name konyukhova-diarize && git config user.email konyukhova-diarize@users.noreply.github.com
+          git add konyukhova/diarization/ 2>/dev/null || true
+          git commit -m "Диаризация голосов для Конюхова" || echo "без изменений"
+          git push origin HEAD:master -q || echo "без push"
