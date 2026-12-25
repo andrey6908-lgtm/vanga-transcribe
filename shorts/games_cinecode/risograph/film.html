@@ -223,6 +223,8 @@ function riKnock(g, S, path) {                                     // paper-whit
   g.save(); path(g); g.clip(); g.globalCompositeOperation = 'source-over'; g.fillStyle = PALETTE.paper; g.fillRect(0, 0, S.W, S.H); g.restore();
 }
 function riPaper(g, S) { g.fillStyle = PALETTE.paper; g.fillRect(0, 0, S.W, S.H); }
+let CUR_T = 0;
+const jit = (seed, amp = 4) => [Math.sin(CUR_T * 1.6 + seed) * amp, Math.cos(CUR_T * 1.3 + seed * 1.9) * amp * 0.75];   // per-shape, independent of any whole-frame camera move
 function regOffset(seed, t, kickAt = -1, kickAmt = 10) {            // fixed per-shot misregistration + a slow drift + an optional decaying kick
   const r = rng(seed), dx = (r() - 0.5) * 4, dy = (r() - 0.5) * 3;
   const wob = Math.sin(t * 2.1 + seed * 1.7) * 3.4, wob2 = Math.cos(t * 1.4 + seed * 2.3) * 2.1;    // registration never sits dead still
@@ -275,26 +277,30 @@ function riOpen(g, k, t, S) {
 }
 
 function riTwoNines(g, k, t, S) {
+  CUR_T = t;
   riPaper(g, S);
   const [dx, dy] = regOffset(2, t); g.save(); g.translate(dx, dy);
   const slide = EASE.out(Math.min(1, k * 1.6)), r = S.u * 0.2;
-  const ax = lerp(S.W * 0.28, S.W * 0.42, slide), bx = lerp(S.W * 0.72, S.W * 0.58, slide), ay = S.H * 0.4;
-  riInk(g, S, circPath(ax, ay, r), PALETTE.ink1, 1, 1);
-  riInk(g, S, circPath(bx, ay, r), PALETTE.ink2, 1, 2);
-  riText(g, S, '99', ax - r * 0.5, ay, S.u * 0.08, PALETTE.paper, 800);
-  riText(g, S, '99', bx + r * 0.5, ay, S.u * 0.08, PALETTE.paper, 800);
+  const [jax, jay] = jit(1), [jbx, jby] = jit(2.5);
+  const ax = lerp(S.W * 0.28, S.W * 0.42, slide) + jax, bx = lerp(S.W * 0.72, S.W * 0.58, slide) + jbx, ay = S.H * 0.4;
+  riInk(g, S, circPath(ax, ay + jay, r), PALETTE.ink1, 1, 1);
+  riInk(g, S, circPath(bx, ay + jby, r), PALETTE.ink2, 1, 2);
+  riText(g, S, '99', ax - r * 0.5, ay + jay, S.u * 0.08, PALETTE.paper, 800);
+  riText(g, S, '99', bx + r * 0.5, ay + jby, S.u * 0.08, PALETTE.paper, 800);
   riText(g, S, 'ТОЛЬКО ДВЕ ДОШЛИ ДО ПОТОЛКА', S.W / 2, S.H * 0.18, S.u * 0.036, PALETTE.ink1, 700);
   if (k > 0.3) riText(g, S, Math.round(lerp(0, 28, EASE.out(Math.min(1, (k - 0.3) / 0.6)))) + ' ЛЕТ МЕЖДУ НИМИ', S.W / 2, S.H * 0.68, S.u * 0.034, PALETTE.ink2, 700);
   g.restore(); riCaptions(g, S, t);
 }
 
 function riZelda98(g, k, t, S) {
+  CUR_T = t;
   riPaper(g, S);
   const [dx, dy] = regOffset(3, t); g.save(); g.translate(dx, dy);
   riText(g, S, 'ПЕРВАЯ', S.W / 2, S.H * 0.16, S.u * 0.04, PALETTE.ink1, 700);
   const fill = EASE.out(Math.min(1, k * 1.6));
   // a triangle (N64-ish mark) knocked out of the paper, then filled by its own plate arriving
-  const cx = S.W / 2, cy = S.H * 0.42, rr = S.u * 0.22;
+  const [jcx, jcy] = jit(4);
+  const cx = S.W / 2 + jcx, cy = S.H * 0.42 + jcy, rr = S.u * 0.22;
   const tri = (g) => { g.beginPath(); g.moveTo(cx, cy - rr); g.lineTo(cx + rr * 0.87, cy + rr * 0.5); g.lineTo(cx - rr * 0.87, cy + rr * 0.5); g.closePath(); };
   riInk(g, S, tri, PALETTE.ink1, fill, 1);
   riText(g, S, '99', cx, cy, S.u * 0.07, fill > 0.6 ? PALETTE.paper : PALETTE.ink1, 800);
@@ -304,15 +310,17 @@ function riZelda98(g, k, t, S) {
 }
 
 function riGta26(g, k, t, S) {
+  CUR_T = t;
   riPaper(g, S);
   const [dx, dy] = regOffset(4, t); g.save(); g.translate(dx, dy);
   const grow = EASE.out(Math.min(1, k * 2)), shrink = k > 0.4 ? EASE.inOut(Math.min(1, (k - 0.4) / 0.6)) : 0;
   const r = lerp(0, S.u * 1.4, grow) * (1 - shrink * 0.78);
-  riInk(g, S, circPath(S.W / 2, S.H * 0.46, r), PALETTE.ink2, 1, 2);
+  const [jgx, jgy] = jit(5, 6);
+  riInk(g, S, circPath(S.W / 2 + jgx, S.H * 0.46 + jgy, r), PALETTE.ink2, 1, 2);
   if (shrink > 0.3) {
-    riText(g, S, '99', S.W / 2, S.H * 0.46, S.u * 0.08, PALETTE.paper, 800);
-    riText(g, S, 'GTA VI', S.W / 2, S.H * 0.62, S.u * 0.036, PALETTE.ink2, 800);
-    riText(g, S, '2026', S.W / 2, S.H * 0.67, S.u * 0.024, PALETTE.ink1, 600, 'center', 'text');
+    riText(g, S, '99', S.W / 2 + jgx, S.H * 0.46 + jgy, S.u * 0.08, PALETTE.paper, 800);
+    riText(g, S, 'GTA VI', S.W / 2 + jgx, S.H * 0.62 + jgy, S.u * 0.036, PALETTE.ink2, 800);
+    riText(g, S, '2026', S.W / 2 + jgx, S.H * 0.67 + jgy, S.u * 0.024, PALETTE.ink1, 600, 'center', 'text');
   }
   riText(g, S, 'ВТОРАЯ', S.W / 2, S.H * 0.16, S.u * 0.04, PALETTE.ink1, 700);
   g.restore(); riCaptions(g, S, t);
