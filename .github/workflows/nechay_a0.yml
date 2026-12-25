@@ -1,0 +1,31 @@
+name: nechay_a0
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q librosa numpy soundfile
+      - name: скачать реплики V001/V004/V011 из релиза nechai-audio-v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p nechay/audio_raw
+          cd nechay/audio_raw
+          gh release download nechai-audio-v1 -R ${{ github.repository }} -p "V001_*.mp3" -p "V004_*.mp3" -p "V011_*.mp3" --clobber
+          ls -la
+      - name: голос (librosa F0 + MFCC) — А0
+        run: python3 nechay/a0_voice.py
+      - name: закоммитить результат
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name nechay-a0
+          git config user.email nechay-a0@users.noreply.github.com
+          git add nechay/results
+          git commit -qm "НЕЧАЙ А0: голос — список богатств и рубеж 2012 (librosa F0+MFCC)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
