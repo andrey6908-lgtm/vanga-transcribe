@@ -1,0 +1,14 @@
+name: f010_oblozhka
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  o:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd f010 && mkdir -p archiv && gh release download f010-src -R ${{ github.repository }} -p f010_material.tar --clobber && tar xf f010_material.tar -C archiv && python3 oblozhka.py && gh release upload f010-clips out/*.jpg -R ${{ github.repository }} --clobber

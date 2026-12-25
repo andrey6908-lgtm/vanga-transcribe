@@ -9,10 +9,12 @@ import core as C
 W, H = 1920, 1080   # считаем в полном кадре (зерно движка рассчитано на 1920×1080), сохраняем 1280×720
 VARIANTS = [("a", "СРОК СОВПАЛ.", "ДАЛЬШЕ — «СНОВА»"), ("b", "ЧТО ОН ЗНАЛ", "НА САМОМ ДЕЛЕ?"), ("c", "ПЯТАЯ ФРАЗА —", "ПОДДЕЛКА")]
 im = C.foto("stalin_1950_a.jpg").convert("L").convert("RGB")   # подлинная фотография 1950 года (warheroes.ru), не плакат
-base = C.cover(im, (W, H), 0.5, 0.12)
+# портрет справа (лицо открыто), слева тёмное поле под текст
+ph = im.resize((int(H * im.size[0] / im.size[1]), H), Image.LANCZOS)
+base = Image.new("RGB", (W, H), (22, 22, 25)); px0 = W - ph.size[0] - 60; base.paste(ph, (px0, 0))
 a = base.copy(); d = ImageDraw.Draw(a, "RGBA")
-d.rectangle([0, 0, W * 0.56, H], fill=(10, 10, 12, 150))
-for y in range(H): d.line([(0, y), (W, y)], fill=(0, 0, 0, int(140 * (y / H) ** 2)))
+for x in range(px0, px0 + 260): d.line([(x, 0), (x, H)], fill=(22, 22, 25, int(255 * (1 - (x - px0) / 260) ** 1.5)))
+for y in range(H): d.line([(0, y), (W, y)], fill=(0, 0, 0, int(120 * (y / H) ** 2)))
 base = C.grain(a.convert("RGB"), 0.0, 0.03)
 os.makedirs("out", exist_ok=True)
 for tag, l1, l2 in VARIANTS:
