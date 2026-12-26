@@ -480,7 +480,7 @@ def main():
     import sudlib as L
     tl = L.load_timeline(); shots = L.build_shots(tl, plan(), S_question, dict(timer_from=0.0), S_text)
     if a.smoke: L.smoke(shots, a.out, "smoke_v.jpg"); return
-    L.encode(shots, a.out, "ДЕЛО-1 — концепция В МУЛЬТФИЛЬМ.mp4", SFX, "calm.mp3", 0.14, "sheet_v.jpg")
+    L.encode(shots, a.out, "delo1_V_multfilm.mp4", SFX, "calm.mp3", 0.14, "sheet_v.jpg")
 
 if __name__ == "__main__":
     main()

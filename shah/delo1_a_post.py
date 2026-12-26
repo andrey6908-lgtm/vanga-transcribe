@@ -156,7 +156,7 @@ def main():
         for i, (t, im) in enumerate(tiles):
             sh.paste(im.resize((tw, th), Image.LANCZOS), ((i % cols) * tw, (i // cols) * (th + 24))); d.text(((i % cols) * tw + 6, (i // cols) * (th + 24) + th + 4), "%.1f с" % t, fill=(230, 230, 230))
         sh.save(os.path.join(a.out, "smoke_a.jpg"), quality=85); print("smoke →", len(tiles), "кадров"); return
-    L.encode_frames(FRAMES, total, ov, a.out, "ДЕЛО-1 — концепция А ЗАЛ СУДА.mp4", sfx_events(tl, ov.shots), "tense.mp3", 0.12, "sheet_a.jpg")
+    L.encode_frames(FRAMES, total, ov, a.out, "delo1_A_zal.mp4", sfx_events(tl, ov.shots), "tense.mp3", 0.12, "sheet_a.jpg")
 
 if __name__ == "__main__":
     main()

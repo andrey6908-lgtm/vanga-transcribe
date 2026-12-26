@@ -461,7 +461,7 @@ def main():
     import sudlib as L
     tl = L.load_timeline(); shots = L.build_shots(tl, plan(), S_question, dict(timer_from=0.0), S_type)
     if a.smoke: L.smoke(shots, a.out, "smoke_b.jpg"); return
-    L.encode(shots, a.out, "ДЕЛО-1 — концепция Б ПАПКА ДЕЛА.mp4", SFX, "mystery.mp3", 0.16, "sheet_b.jpg", post=lambda im, t: C.grain(im, t, 0.03))
+    L.encode(shots, a.out, "delo1_B_papka.mp4", SFX, "mystery.mp3", 0.16, "sheet_b.jpg", post=lambda im, t: C.grain(im, t, 0.03))
 
 if __name__ == "__main__":
     main()
