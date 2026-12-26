@@ -53,18 +53,10 @@ def cut_clip(source: str, start: float, end: float, out_wav: Path):
         check=True
     )
 
-def transcribe_clip(wav: Path, model_name: str, tag: str) -> dict:
-    """Расшифровывает WAV одной моделью с пословным таймингом"""
-    try:
-        import whisper
-    except ImportError:
-        print("ERROR: openai-whisper не установлен", file=sys.stderr)
-        sys.exit(1)
-    
-    model = whisper.load_model(model_name, device="cpu")
-    result = whisper.transcribe(
+def transcribe_clip(wav: Path, model, model_name: str, tag: str) -> dict:
+    """Расшифровывает WAV уже загруженной моделью с пословным таймингом"""
+    result = model.transcribe(
         str(wav),
-        model=model,
         language="ru",
         word_timestamps=True,
         condition_on_previous_text=False
@@ -116,24 +108,34 @@ def compare_transcripts(tag: str, r_medium: dict, r_large: dict) -> dict:
 def main():
     # Шаг 1: скачивание источников
     download_sources()
-    
-    # Шаг 2: режу клипы и расшифровываю
+
+    # Шаг 2: загружаю обе модели один раз
+    try:
+        import whisper
+    except ImportError:
+        print("ERROR: openai-whisper не установлен", file=sys.stderr)
+        sys.exit(1)
+    print("\n>>> Загрузка моделей (medium, large-v3)...")
+    model_medium = whisper.load_model("medium", device="cpu")
+    model_large = whisper.load_model("large-v3", device="cpu")
+
+    # Шаг 3: режу клипы и расшифровываю
     print("\n>>> Расшифровка клипов (medium и large-v3)...")
     all_results = []
-    
+
     for i, clip in enumerate(CLIPS, 1):
         tag = clip["tag"]
         source = clip["source"]
         start = clip["start"]
         end = clip["end"]
-        
+
         wav_file = WAV_DIR / f"{tag}.wav"
         print(f"  [{i}/{len(CLIPS)}] {tag} ({source} {start}-{end}s)")
-        
+
         try:
             cut_clip(source, start, end, wav_file)
-            r_m = transcribe_clip(wav_file, "medium", tag)
-            r_l = transcribe_clip(wav_file, "large-v3", tag)
+            r_m = transcribe_clip(wav_file, model_medium, "medium", tag)
+            r_l = transcribe_clip(wav_file, model_large, "large-v3", tag)
             comp = compare_transcripts(tag, r_m, r_l)
             all_results.append(comp)
         except Exception as e:

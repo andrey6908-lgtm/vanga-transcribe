@@ -12,7 +12,7 @@ jobs:
       - name: скачивание ассетов, расшифровка двумя моделями
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cd f008 && python3 transcribe_two_models.py
+        run: python3 f008/transcribe_two_models.py
       - name: выгрузка результатов
         env:
           GH_TOKEN: ${{ github.token }}
