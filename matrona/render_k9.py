@@ -16,7 +16,7 @@ Kn.PT.update({"Хабаровск": (135.07, 48.48), "Амур": (135.0, 48.5)})
 CROP.update({
     "Pathe2": dict(vzoom=1.3, cx=0.40, cy=0.60),
     "Pervyi2": dict(vzoom=1.5, cx=0.38, cy=0.62),
-    "AlJazeera2": dict(vzoom=1.4, cx=0.60, cy=0.36),
+    "AlJazeera2": dict(vzoom=1.9, cx=0.64, cy=0.32),
     "AP2": dict(vzoom=1.5, cx=0.38, cy=0.62),
     "AFP02": dict(vzoom=1.4, cx=0.40, cy=0.60),
 })
@@ -89,7 +89,7 @@ SPEC += [
 t105 = repl(105, [3.5, 2.5, None])
 SPEC += [
     SH(t105[0], points=[("янв 2019", "сайт предсказаний"), ("ноя 2021", "новостное агентство"), ("фев 2022", "события")],
-       mark=2, bg=bg_v("brics_summit_2024", 17, dark=0.78), n=105, badge=BADGE),
+       mark=2, bg=bg_v("brics_summit_2024", 17, dark=0.78, **aljaz()), n=105, badge=BADGE),
     V(t105[1], "brussels_ec_building", 90, None, None, **ap()),
     V(t105[2], "kremlin_moscow_1960", 75, None, None, **pathe()),
 ]
