@@ -142,11 +142,54 @@ def check_yo(report):
     report += ["   " + b for b in bad]
 
 
+def check_insert_volume(video, report):
+    """его слово 26.12: громкость вставок/щелчков-эффектов против диктора — выборочно (volumedetect
+    по коротким сэмплам: середина нескольких реплик диктора vs паузы между репликами, где кладутся
+    щелчки/sfx-эффекты движка). Не точная замена ручного прослушивания, но ловит явный перекос."""
+    try:
+        import plan as P
+        import random
+        tl = P.TL
+        narrator = [e for e in tl if e.get("end", 0) - e.get("start", 0) > 2.0]
+
+        def sample_db(t0, dur):
+            if dur <= 0.2:
+                return None
+            r = ff(["ffmpeg", "-ss", "%.2f" % t0, "-t", "%.2f" % dur, "-i", video,
+                    "-af", "volumedetect", "-vn", "-f", "null", "-"])
+            m = re.search(r"mean_volume: ([\-\d.]+) dB", r.stderr)
+            return float(m.group(1)) if m else None
+
+        rng = random.Random(7)
+        nar_pts = rng.sample(narrator, min(12, len(narrator)))
+        nar_db = [v for e in nar_pts
+                  for v in [sample_db(e["start"] + 0.3, min(1.5, e["end"] - e["start"] - 0.3))] if v is not None]
+        gaps = []
+        for i in range(len(tl) - 1):
+            g0, g1 = tl[i]["end"], tl[i + 1]["start"]
+            if g1 - g0 > 0.6:
+                gaps.append((g0 + 0.1, min(1.2, g1 - g0 - 0.2)))
+        gap_pts = rng.sample(gaps, min(12, len(gaps))) if gaps else []
+        gap_db = [v for (t0, dur) in gap_pts for v in [sample_db(t0, dur)] if v is not None]
+        report.append("8) ГРОМКОСТЬ ВСТАВОК/ЭФФЕКТОВ ПРОТИВ ДИКТОРА (mean_volume, выборочно по сэмплам):")
+        if nar_db:
+            report.append("   диктор: среднее %.1f dB (%d сэмплов)" % (sum(nar_db) / len(nar_db), len(nar_db)))
+        if gap_db:
+            report.append("   щелчки/эффекты в паузах: среднее %.1f dB (%d сэмплов)" % (sum(gap_db) / len(gap_db), len(gap_db)))
+        if nar_db and gap_db:
+            delta = sum(gap_db) / len(gap_db) - sum(nar_db) / len(nar_db)
+            report.append("   разница: %+.1f dB — %s" % (delta, "ВСТАВКИ ГРОМЧЕ ДИКТОРА, возможный брак" if delta > 3 else "ок"))
+        if not nar_db or not gap_db:
+            report.append("   (мало сэмплов для сравнения — смотреть вручную)")
+    except Exception as e:
+        report.append("8) ГРОМКОСТЬ ВСТАВОК/ЭФФЕКТОВ: не посчитано (%s)" % e)
+
+
 def check_whisper(wav, report):
     import whisper
     import difflib
     model = whisper.load_model("medium", device="cpu")
-    result = whisper.transcribe(model, wav, language="ru", condition_on_previous_text=False)
+    result = whisper.transcribe(model, wav, language="ru", word_timestamps=True, condition_on_previous_text=False)
     heard = " ".join(s["text"].strip() for s in result["segments"])
     open(os.path.join(HERE, "full_whisper.txt"), "w", encoding="utf-8").write(
         "\n".join("[%7.1f] %s" % (s["start"], s["text"].strip()) for s in result["segments"]))
@@ -162,6 +205,37 @@ def check_whisper(wav, report):
                    (len(tw), len(ww), ratio, len(bad), len(dropped)))
     for b in dropped[:60]:
         report.append("   %s | текст: %s | слышно: %s" % b)
+
+    # его слово 26.12: тот же Whisper, но сверка ПО РЕПЛИКАМ (как words.py — там по отдельным
+    # seg_NNN.mp3 сразу после озвучки; здесь — по готовому смикшированному звуку целого фильма,
+    # слова приписываются реплике по таймстампу попадания в [start,end) из timeline.json)
+    try:
+        import plan as P
+        words_heard = []
+        for seg in result["segments"]:
+            ws = seg.get("words") or [{"word": seg["text"], "start": seg["start"], "end": seg["end"]}]
+            for w in ws:
+                words_heard.append((w.get("start", seg["start"]), w.get("word", "").strip()))
+        rows = []
+        for e in P.TL:
+            n, t0, t1 = e["n"], e["start"], e["end"]
+            txt = e.get("text", "")
+            if not txt:
+                continue
+            heard_n = " ".join(w for (ts, w) in words_heard if t0 - 0.3 <= ts < t1 + 0.3)
+            r = difflib.SequenceMatcher(None, norm(txt), norm(heard_n)).ratio()
+            rows.append((n, e.get("block"), txt, heard_n, r))
+        bad_rows = [r for r in rows if r[4] < 0.75]
+        avg = sum(r[4] for r in rows) / max(1, len(rows))
+        report.append("")
+        report.append("7б) WHISPER ПО РЕПЛИКАМ (готовый звук против timeline.json): реплик %d, среднее "
+                       "совпадение %.0f%%, расхождений (<75%%) %d" % (len(rows), avg * 100, len(bad_rows)))
+        for n, blk, txt, heard_n, r in bad_rows:
+            report.append("   реплика %3d (блок %s) совпадение %.0f%%" % (n, blk, r * 100))
+            report.append("       текст:   %s" % txt[:140])
+            report.append("       слышно:  %s" % heard_n[:140])
+    except Exception as e:
+        report.append("7б) WHISPER ПО РЕПЛИКАМ: не посчитано (%s)" % e)
 
 
 def main():
@@ -185,6 +259,8 @@ def main():
     if not os.path.exists(wav):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
     check_whisper(wav, report)
+    report.append("")
+    check_insert_volume(video, report)
     out = os.path.join(HERE, "check_report.txt")
     open(out, "w", encoding="utf-8").write("\n".join(report))
     print("\n".join(report)[:4000])

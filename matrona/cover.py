@@ -74,17 +74,20 @@ def build(title_lines, out_name):
     # ── чёрная полоса поверх верхнего абзаца — положена не впритык к верху: у её
     #    верхней кромки виден край первой строки «Ты не бойся…» (бар «приподнят»)
     bx0, by0, bx1, by1 = box
-    reveal = int((by1 - by0) * 0.17)   # тонкая полоска первой строки видна над баром
+    # его слово 26.12 (после разбора первого прогона): при reveal=0.17 и тени 24 px строка целиком
+    # тонула в тени — не читалась вообще. Строка видна целиком (~0,24 box = высота одной строки
+    # абзаца), тень — только тонкая узкая полоска у самой кромки бара, не поверх текста
+    reveal = int((by1 - by0) * 0.24)
     bar_y0 = py0 + by0 + reveal
     bar_y1 = py0 + by1
     bar_w, bar_h = (bx1 - bx0), (bar_y1 - bar_y0)
-    # тень от приподнятой кромки — будто полоса чуть отстаёт от страницы
-    sh = Image.new("L", (bar_w, 24), 0)
-    ImageDraw.Draw(sh).rectangle([0, 0, bar_w, 24], fill=140)
-    sh = sh.filter(ImageFilter.GaussianBlur(8))
+    # тень от приподнятой кромки — узкая полоска ТОЛЬКО над самим баром, текст строки над ней чистый
+    sh = Image.new("L", (bar_w, 10), 0)
+    ImageDraw.Draw(sh).rectangle([0, 4, bar_w, 10], fill=100)
+    sh = sh.filter(ImageFilter.GaussianBlur(3))
     shl = Image.new("RGBA", sh.size, (0, 0, 0, 255))
     shl.putalpha(sh)
-    bg.alpha_composite(shl, (px0 + bx0, bar_y0 - 14))
+    bg.alpha_composite(shl, (px0 + bx0, bar_y0 - 10))
     bar = Image.new("RGBA", (bar_w, bar_h), (9, 8, 7, 255))
     bg.alpha_composite(bar, (px0 + bx0, bar_y0))
 
