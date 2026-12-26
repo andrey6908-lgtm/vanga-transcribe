@@ -28,7 +28,10 @@ BANNED_RANGES = {}
 ALLOWED_RANGES = {}   # для кодов, где BANNED_RANGES — "весь код", разрешённые окна-исключения
 
 # ───────────────────────── исключения для счётчика повторов (файл -> разрешённый максимум)
-EXCEPT = {}
+# «страница книги 1993» с bar= — сквозной приём фильма (окно «закрытой строки», ENGINE_SPEC/plan.py docstring):
+# раскадровка намеренно показывает её в К1 (дважды), К5 и К6 («та же, что в К1») — это не лень монтажёра,
+# а единственный повторяющийся предмет сюжета; поднял потолок, не снял счётчик.
+EXCEPT = {"kniga1993_stranitsa.png": 6}
 
 
 def norm_start(s):
@@ -59,17 +62,31 @@ def kuski():
     return sorted(ns) or list(range(1, 12))
 
 
+def direct_item(spec_item):
+    """счётчик повторов считает, сколько раз файл показан САМ ПО СЕБЕ как план (vid/foto/portrait/doc) —
+    НЕ background= чужой вставки (bg= у D/N/NC/T/W/golos/tracks/shkala): одна живая подложка под чередой
+    коротких графических вставок в одной сцене — обычный приём (см. ENGINE_SPEC «golos»/счётчик года),
+    а не повторный показ плана; без этого разделения любая сцена с bg= на 3+ вставках ложно считается
+    «тем же клипом 5-10 раз подряд» (поймано на К1/К5 25.12 — исправлено)."""
+    _, kind, params = spec_item[0], spec_item[1], spec_item[2]
+    if kind == "vid": return ("video", params.get("key"))
+    if kind in ("foto", "portrait"): return ("foto", params.get("key"))
+    if kind == "doc": return ("doc", params.get("page"))
+    return None
+
+
 def main():
     import check_assets as ca
     errs = []
-    counts = {}   # (sub, name) -> count
+    counts = {}   # (sub, name) -> count (только «свой» план, не bg= — см. direct_item)
     for k in kuski():
         mod_name = "render_k%d" % k
         sys.modules.pop(mod_name, None)
         m = __import__(mod_name)
         for it in getattr(m, "SPEC", []):
+            d = direct_item(it)
+            if d: counts[d] = counts.get(d, 0) + 1
             for sub, name in ca.items_of(it):
-                counts[(sub, name)] = counts.get((sub, name), 0) + 1
                 if sub == "video":
                     code, start = name.rsplit("_", 1)
                     start = start.replace(".mp4", "").replace("p", ".")
