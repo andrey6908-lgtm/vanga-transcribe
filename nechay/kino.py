@@ -475,6 +475,12 @@ def _stamp_layer(tt_stamp, text, year=None, pos="niz"):
     f = C.font("head", int(px_text * SS))
     _probe = Image.new("RGBA", (4, 4)); _pd = ImageDraw.Draw(_probe)
     text_w_px = C.text_w(_pd, text.upper(), f, 0.04) / SS
+    # лист K10 26.12 (~93 с): «РАССКАЗ ОДНОГО ЧЕЛОВЕКА · ПРОВЕРИТЬ НЕЛЬЗЯ» при 86 px шире кадра — штамп обрезался с обеих
+    # сторон. Штамп не шире W-120: уменьшаем кегль, пока текст с полями не влезет (не ниже 48 px).
+    while px_text > 48 and text_w_px + 2 * 80 + 24 > W - 120:
+        px_text -= 4
+        f = C.font("head", int(px_text * SS))
+        text_w_px = C.text_w(_pd, text.upper(), f, 0.04) / SS
     sw_ = max(660, int(text_w_px) + 2 * 80 + 24); sh_ = 220
     stamp = Image.new("RGBA", (sw_ * SS, sh_ * SS), (0, 0, 0, 0))
     dd = ImageDraw.Draw(stamp)
