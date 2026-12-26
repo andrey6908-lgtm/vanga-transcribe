@@ -194,8 +194,8 @@
   "vid": "B3_panuvannya_1",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:05.0",
-  "end": "01:37:07.0"
+  "start": "01:37:07.45",
+  "end": "01:37:08.28"
  },
  {
   "n": 28,
@@ -213,8 +213,8 @@
   "vid": "B3_panuvannya_2",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:05.0",
-  "end": "01:37:07.0"
+  "start": "01:37:07.45",
+  "end": "01:37:08.28"
  },
  {
   "n": 30,
@@ -295,8 +295,8 @@
   "vid": "B4_tymchasove",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:13.0",
-  "end": "01:37:15.0"
+  "start": "01:37:14.93",
+  "end": "01:37:16.74"
  },
  {
   "n": 41,
@@ -314,8 +314,8 @@
   "vid": "B4_zbuduyetsya",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:18.0",
-  "end": "01:37:20.0"
+  "start": "01:37:18.95",
+  "end": "01:37:19.92"
  },
  {
   "n": 43,
@@ -361,8 +361,8 @@
   "vid": "B4_tymchasove_2",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:13.0",
-  "end": "01:37:15.0"
+  "start": "01:37:14.93",
+  "end": "01:37:16.74"
  },
  {
   "n": 49,
@@ -387,8 +387,8 @@
   "vid": "B5_vona_zbudovana",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:18.0",
-  "end": "01:37:22.0"
+  "start": "01:37:19.57",
+  "end": "01:37:23.92"
  },
  {
   "n": 52,
@@ -406,8 +406,8 @@
   "vid": "B5_tretya_storona",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:26.0",
-  "end": "01:37:29.0"
+  "start": "01:37:29.31",
+  "end": "01:37:31.16"
  },
  {
   "n": 54,
@@ -481,8 +481,8 @@
   "vid": "B6_derzhavy",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:16:12.74",
-  "end": "01:16:15.30"
+  "start": "01:16:14.47",
+  "end": "01:16:16.14"
  },
  {
   "n": 64,
@@ -526,8 +526,8 @@
   "vid": "B6_apogeya",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:16:47.00",
-  "end": "01:16:50.10"
+  "start": "01:16:48.19",
+  "end": "01:16:50.60"
  },
  {
   "n": 69,
@@ -561,13 +561,13 @@
   "n": 73,
   "blok": "6",
   "type": "nechay",
-  "text": "«Україна не буде справжня» (вырез из хвоста общей фразы 01:17:21.54-01:17:27.16, граница слова не установлена покадрово)",
+  "text": "«Україна не буде справжня» (окно по слову, Whisper 26.12: 01:17:25.89-27.48)",
   "pre": 0.0,
   "vid": "B6_ukraina_spravzhnya",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:17:25.00",
-  "end": "01:17:27.16"
+  "start": "01:17:25.89",
+  "end": "01:17:27.48"
  },
  {
   "n": 74,
@@ -587,13 +587,13 @@
   "n": 76,
   "blok": "6",
   "type": "nechay",
-  "text": "«Але то теж не буде» (конец не зафиксирован отдельно, оценка +2.6с)",
+  "text": "«Але то теж не буде» (окно по слову, Whisper 26.12: 01:17:47.51-48.98, конец точный)",
   "pre": 0.0,
   "vid": "B6_ale_to_tezh",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:17:47.38",
-  "end": "01:17:50.00"
+  "start": "01:17:47.51",
+  "end": "01:17:48.98"
  },
  {
   "n": 77,
@@ -651,8 +651,8 @@
   "vid": "B7_znayu",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:03.0",
-  "end": "01:38:08.0"
+  "start": "01:38:03.85",
+  "end": "01:38:05.10"
  },
  {
   "n": 84,
@@ -670,8 +670,8 @@
   "vid": "B7_zirvetsya",
   "src": "av",
   "file": "V011_Mudrist_karpatskogo_molfara_film1_seriya5.audio.mp3",
-  "start": "00:04:28.0",
-  "end": "00:04:36.0"
+  "start": "00:04:33.35",
+  "end": "00:04:35.56"
  },
  {
   "n": 86,
@@ -689,8 +689,8 @@
   "vid": "B7_tretya_svitova_2",
   "src": "av",
   "file": "V011_Mudrist_karpatskogo_molfara_film1_seriya5.audio.mp3",
-  "start": "00:04:28.0",
-  "end": "00:04:36.0"
+  "start": "00:04:33.35",
+  "end": "00:04:35.56"
  },
  {
   "n": 88,
@@ -778,8 +778,8 @@
   "vid": "B8_tretynka",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:19.0",
-  "end": "01:38:24.0"
+  "start": "01:38:21.69",
+  "end": "01:38:22.72"
  },
  {
   "n": 100,
@@ -811,8 +811,8 @@
   "vid": "B8_nichogo",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:28.0",
-  "end": "01:38:36.0"
+  "start": "01:38:30.63",
+  "end": "01:38:33.48"
  },
  {
   "n": 104,
@@ -1054,8 +1054,8 @@
   "vid": "B10_nichogo_final",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:28.0",
-  "end": "01:38:36.0"
+  "start": "01:38:30.63",
+  "end": "01:38:33.48"
  },
  {
   "n": 138,
