@@ -1,0 +1,105 @@
+name: f008_render
+on:
+  workflow_dispatch:
+    inputs:
+      piece:
+        description: "кусок (k1 … k10)"
+        required: true
+        default: "k1"
+      probe:
+        description: "пробные кадры: секунды через запятую; пусто = полный рендер"
+        default: ""
+      nchunks:
+        description: "на сколько частей резать длинный кусок (0 = не резать, как в f005)"
+        default: "0"
+      chunks:
+        description: "рендер только этих частей, диапазон i0-i1 (например 0-2); пусто + nchunks>0 = все сразу"
+        default: ""
+      assemble:
+        description: "true — собрать уже отрендеренные части (после того как все chunks готовы) и наложить звук"
+        default: "false"
+      workers:
+        default: "4"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
+
+      - name: материал из релизов (фото f005-подобный тарбол, видео f008-video, дорожка f008-voice)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          mkdir -p archiv video video/dobor voice
+          (gh release download f008-foto -R ${{ github.repository }} -p "f008_foto.tar" --clobber && mkdir -p archiv/foto_sbor && tar xf f008_foto.tar -C archiv/foto_sbor) || echo "фото ещё не собраны"
+          (gh release download f008-video -R ${{ github.repository }} -p "video.tar*" --clobber && cat video.tar* > video_all.tar 2>/dev/null && tar xf video_all.tar -C video && rm -f video.tar* video_all.tar) || echo "видео ещё не в релизе"
+          gh release download f008-voice -R ${{ github.repository }} -p "voice.mp3" -p "timeline.json" -p "timing.json" -D voice --clobber
+          echo "фото: $(find archiv/foto_sbor -type f 2>/dev/null | wc -l), видео: $(find video -type f | wc -l)"
+
+      - name: пробы
+        if: ${{ inputs.probe != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          cd f008 && P=$(echo ${{ inputs.piece }} | tr a-z A-Z) && mkdir -p probe
+          python3 render_${{ inputs.piece }}.py --frames "$PROBE" --out probe
+          python3 - "$P" <<'PY'
+          import sys, glob, math
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob("probe/*.png")); n = len(fs); cols = 3; rows = math.ceil(n / cols)
+          W, H = 640, 360
+          sheet = Image.new("RGB", (cols * W, rows * H), (0, 0, 0))
+          for i, f in enumerate(fs):
+              im = Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS)
+              ImageDraw.Draw(im).text((8, 6), f.split("_", 1)[1][:-4] + " s", fill=(255, 255, 0))
+              sheet.paste(im, ((i % cols) * W, (i // cols) * H))
+          sheet.save("probe/F008_%s_probe.jpg" % sys.argv[1], quality=88)
+          PY
+          gh release view f008-proby -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f008-proby -R ${{ github.repository }} -t "F008 proby" -n "пробные кадры и листы «Горбачёв и Немцов»"
+          gh release upload f008-proby "probe/F008_${P}_probe.jpg" -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f008 && install -m 644 "probe/F008_${P}_probe.jpg" ../results/f008/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f008 && git commit -m "F008 ${P}: пробные кадры" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
+
+      - name: рендер (чанками, если nchunks>0 и задан диапазон chunks)
+        if: ${{ inputs.probe == '' && inputs.assemble == 'false' && inputs.nchunks != '0' && inputs.chunks != '' }}
+        run: |
+          cd f008 && python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --nchunks ${{ inputs.nchunks }} --chunks "${{ inputs.chunks }}" --out out
+      - name: выгрузка чанков видео (без звука, промежуточно — релиз f008-proby)
+        if: ${{ inputs.probe == '' && inputs.assemble == 'false' && inputs.nchunks != '0' && inputs.chunks != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008 && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
+          for f in out/chunk_*.mp4; do cp "$f" "F008_${P}_$(basename $f)"; done
+          gh release view f008-proby -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f008-proby -R ${{ github.repository }} -t "F008 proby" -n "пробные кадры и листы «Горбачёв и Немцов»"
+          gh release upload f008-proby F008_${P}_chunk_*.mp4 -R ${{ github.repository }} --clobber
+
+      - name: рендер (целиком или сборка чанков + звук)
+        if: ${{ inputs.probe == '' && (inputs.nchunks == '0' || inputs.assemble == 'true') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008 && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
+          if [ "${{ inputs.assemble }}" = "true" ]; then
+            mkdir -p out
+            gh release download f008-proby -R ${{ github.repository }} -p "F008_${P}_chunk_*.mp4" -D . --clobber
+            for f in F008_${P}_chunk_*.mp4; do mv "$f" "out/${f#F008_${P}_}"; done
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --nchunks ${{ inputs.nchunks }} --assemble --out out
+          else
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out
+          fi
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/F008_${P}.mp4
+          gh release view f008-video-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f008-video-out -R ${{ github.repository }} -t "F008 render" -n "готовые куски «Горбачёв и Немцов»"
+          gh release upload f008-video-out out/F008_${P}.mp4 out/F008_${P}_sheet.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f008 && install -m 644 out/F008_${P}_sheet.jpg ../results/f008/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f008 && git commit -m "F008 ${P}: контактный лист" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done

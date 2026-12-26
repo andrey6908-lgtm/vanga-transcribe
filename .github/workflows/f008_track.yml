@@ -1,0 +1,60 @@
+name: f008_track
+on:
+  workflow_dispatch:
+# ВНИМАНИЕ (задание Б): не запускать, пока нет f008/voice/src/golosa.tsv (его готовит поток «А1 ГОЛОСА»,
+# таблица с H:\...\sborka\golosa.tsv — скопировать и закоммитить сюда) и видео первоисточников в релизе
+# f008-video. Без подлинных голосов дорожку собирать рано — звук Б5 блокер для этапов Г/Д.
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy openai-whisper
+
+      - name: клипы диктора + видео первоисточников
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          test -f voice/src/golosa.tsv || { echo "нет voice/src/golosa.tsv — поток «А1 ГОЛОСА» ещё не готов"; exit 1; }
+          gh release download f008-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+          mkdir -p video
+          (gh release download f008-video -R ${{ github.repository }} -p "video.tar*" --clobber && cat video.tar* > video_all.tar && tar xf video_all.tar -C video && rm -f video.tar* video_all.tar) || { echo "нет релиза f008-video"; exit 1; }
+          (gh release download f008-voice -R ${{ github.repository }} -p attempts_log.json -D voice/src --clobber) || echo "лога попыток ещё нет"
+
+      - name: подлинные голоса — нарезка и выравнивание громкости (golos_cut.py)
+        run: cd f008 && python3 golos_cut.py
+
+      - name: "дорожка (сборка: диктор + подлинные голоса + паузы сценария)"
+        run: cd f008 && python3 voice_build.py && ffprobe -v error -show_entries format=duration -of csv=p=0 voice/voice.mp3
+
+      - name: сверка Whisper'ом + до трёх попыток на расхождения (задание Б4)
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd f008
+          for attempt in 1 2 3; do
+            MT_ATTEMPT=$attempt python3 words.py
+            REDO=$(cat voice/src/redo_list.txt)
+            if [ -z "$REDO" ]; then echo "всё принято на попытке $attempt"; break; fi
+            if [ "$attempt" = "3" ]; then echo "после 3 попыток расхождения остались у реплик: $REDO — приняты как есть"; break; fi
+            echo "попытка $attempt: перезаписываю реплики $REDO"
+            python3 voice_gen.py --redo "$REDO"
+            python3 voice_build.py
+          done
+
+      - name: выгрузка в релиз f008-voice и коммит
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          tar cf voice_clips.tar voice/clips
+          tar cf golos_clips.tar voice/golos
+          gh release upload f008-voice voice_clips.tar golos_clips.tar voice/voice.mp3 voice/timeline.json voice/timing.json voice/voice_report.md voice/words_check.txt voice/golos/golos_report.json voice/src/attempts_log.json -R ${{ github.repository }} --clobber
+          cd ..
+          git config user.name f008-voice && git config user.email f008-voice@users.noreply.github.com
+          git add f008/voice/timeline.json f008/voice/voice_report.md f008/voice/words_check.txt
+          git commit -qm "F008: дорожка (диктор + подлинные голоса) собрана, сверено Whisper'ом" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done

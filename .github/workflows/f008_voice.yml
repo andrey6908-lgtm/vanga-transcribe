@@ -1,0 +1,48 @@
+name: f008_voice
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "перезаписать реплики диктора (номера через запятую; пусто = обычный прогон, докачка недостающих)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy
+
+      - name: клипы диктора из релиза (докачка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          (gh release download f008-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar) || echo "клипов диктора ещё нет"
+
+      - name: реплики из СЦЕНАРИЙ.md → replicas.json (161 реплика, 22 подлинных голоса)
+        run: cd f008 && python3 make_segments.py voice/src/СЦЕНАРИЙ.md voice
+
+      - name: озвучка диктора по репликам (голос ПЛАНЕТА, запас 0,3 с перед первым словом, ударения)
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd f008
+          if [ -n "${{ inputs.redo }}" ]; then python3 voice_gen.py --redo "${{ inputs.redo }}"; else python3 voice_gen.py; fi
+
+      - name: выгрузка в релиз f008-voice и коммит
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          gh release view f008-voice -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f008-voice -R ${{ github.repository }} -t "F008 voice" -n "озвучка «Горбачёв и Немцов»: клипы диктора, подлинные голоса, дорожка"
+          tar cf voice_clips.tar voice/clips
+          gh release upload f008-voice voice_clips.tar voice/src/ozvuchka.txt -R ${{ github.repository }} --clobber
+          cd ..
+          git config user.name f008-voice && git config user.email f008-voice@users.noreply.github.com
+          git add f008/voice/replicas.json f008/voice/src/ozvuchka.txt
+          git commit -qm "F008: озвучка диктора по 161 реплике (голос ПЛАНЕТА)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done

@@ -1,0 +1,48 @@
+name: f008_concat
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку через запятую"
+        default: "K1,K2,K3,K4,K5,K6,K7,K8,K9,K10"
+      check:
+        description: "true — не выгружать, только проверить длительность/листы"
+        default: "false"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: куски из релиза f008-video-out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008 && mkdir -p out
+          IFS=',' read -ra P <<< "${{ inputs.pieces }}"
+          for p in "${P[@]}"; do
+            gh release download f008-video-out -R ${{ github.repository }} -p "F008_${p}.mp4" -D out --clobber
+          done
+          : > out/list.txt
+          for p in "${P[@]}"; do echo "file '$(pwd)/out/F008_${p}.mp4'" >> out/list.txt; done
+          cat out/list.txt
+      - name: склейка
+        run: |
+          cd f008
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/F008_ЦЕЛИКОМ.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/F008_ЦЕЛИКОМ.mp4
+          ffmpeg -y -loglevel error -i out/F008_ЦЕЛИКОМ.mp4 -vf "fps=1/4,scale=384:-1,tile=8x20" -frames:v 1 -update 1 out/F008_ЦЕЛИКОМ_sheet.jpg
+      - name: выгрузка целого в релиз f008-video-out
+        if: ${{ inputs.check == 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          gh release upload f008-video-out out/F008_ЦЕЛИКОМ.mp4 out/F008_ЦЕЛИКОМ_sheet.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f008 && install -m 644 out/F008_ЦЕЛИКОМ_sheet.jpg ../results/f008/F008_CELIKOM_sheet.jpg
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f008 && git commit -m "F008: целое — лист целого" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
