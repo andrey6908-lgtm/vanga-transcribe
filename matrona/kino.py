@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "engine"))
 os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 import core as C
 import karta as K
 import fx as FX
@@ -108,6 +108,8 @@ def live(spec, tt, d):
         im = C.kb(foto(spec[1]), 1.0, 0.04 + zz, C.clamp(cxx), C.clamp(cyy))
     if p.get("bw"): im = bw(im, p["bw"] if isinstance(p["bw"], float) else 1.0)
     if p.get("dark"): im = Image.blend(im, Image.new("RGB", (W, H), (0, 0, 0)), p["dark"])
+    if p.get("bright"):   # его слово 26.12: тёмная зернистая хроника (Сталин на Мавзолее) читалась плохо —
+        b = p["bright"]; im = ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(1 + b)).enhance(1 + 0.5 * b)
     return im
 def shade(img, top=0, bottom=0):
     if bottom:
@@ -181,9 +183,9 @@ def typed_layer(text, k, x, y, maxw, px=44, kind="serif_i", color=WHITE):
     return C.text_layer(out, kind, px, color, x, y, "ls", 0.0, lead=1.25)
 
 # ───────────────────────── вставки поверх живого кадра
-def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.06, move="in", bw_=None, speed=1.0, frame=None, dark=0.0, word_=None, t_word=0.3, vzoom=0.0):
+def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.06, move="in", bw_=None, speed=1.0, frame=None, dark=0.0, word_=None, t_word=0.3, vzoom=0.0, bright=0.0):
     """живая хроника: кусок архива с движением; frame=«источник» — чужое видео в рамке с подписью (куски ≤5 с, не подряд)"""
-    img = live(("vid", key, src, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, speed=speed, dark=dark, vzoom=vzoom)), tt, d)
+    img = live(("vid", key, src, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, speed=speed, dark=dark, vzoom=vzoom, bright=bright)), tt, d)
     lays = []
     if place: img = shade(img, bottom=220); lays.append(caption(place, sub, C.seg(tt, 0.15, 0.6)))
     if frame: lays += [frame_box(C.seg(tt, 0.0, 0.3)), source_tag(frame, C.seg(tt, 0.1, 0.5))]
@@ -292,7 +294,7 @@ def _bar_rect(bar_box, s, x0, y0):
     return X0 * s + x0, Y0 * s + y0, X1 * s + x0, Y1 * s + y0
 
 def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, cy=0.2, scale=0.9, word_=None,
-           bar=None, bar_box=None, hold=2.4, bar_lines=1):
+           bar=None, bar_box=None, hold=2.4, bar_lines=1, lupa=None):
     """документ действует: влетает снизу с лёгким поворотом, нужная строка (box) загорается красной рамкой, в конце уходит вверх. Не дольше 5 с. Поверх живого затемнённого кадра.
     bar= «закрытая строка» (приём 1 ENGINE_SPEC), чёрная полоса поверх bar_box (пиксели страницы, как box):
       bar="on"     — полоса лежит всё время, появляется щелчком (0,12 с);
@@ -351,7 +353,27 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
             lays.append(C.done(bl))
     lays.append(caption(place, sub, C.seg(tt, 0.3, 0.8) * (1 - k_out)))
     if word_: lays.append(word_layer(word_, C.seg(tt, 1.2, 1.8) * (1 - k_out)))
-    return C.over(img, *lays).convert("RGB")
+    out = C.over(img, *lays).convert("RGB")
+    if lupa and abs(ang) <= 0.05:
+        # приём «лупа» (его слово 26.12): кружок с увеличенным фрагментом страницы поверх заголовка —
+        # lupa=(доля_x, доля_y, радиус_px) в координатах СТРАНИЦЫ (как box=, но точка, не прямоугольник)
+        klupa = C.seg(tt, 1.0, 1.3) * (1 - C.seg(tt, d - 0.6, d - 0.05))
+        if klupa > 0:
+            lx, ly, rad = lupa; s = ph / h
+            cxs, cys = x0 + lx * w * s, y0 + ly * h * s
+            zf = 1.9; half = rad / zf / s
+            bx0, by0 = int(lx * w - half), int(ly * h - half); bx1, by1 = int(lx * w + half), int(ly * h + half)
+            reg = im.crop((max(0, bx0), max(0, by0), min(w, bx1), min(h, by1)))
+            if reg.size[0] > 0 and reg.size[1] > 0:
+                R = int(rad)
+                reg = reg.resize((R * 2, R * 2), Image.LANCZOS)
+                msk = Image.new("L", reg.size, 0); ImageDraw.Draw(msk).ellipse([0, 0, reg.size[0], reg.size[1]], fill=int(255 * klupa))
+                out = out.convert("RGBA"); out.paste(reg.convert("RGBA"), (int(cxs - R), int(cys - R)), msk)
+                out = out.convert("RGB")
+                dd2 = ImageDraw.Draw(out); a2 = int(255 * klupa)
+                dd2.ellipse([cxs - R, cys - R, cxs + R, cys + R], outline=(240, 240, 242, a2), width=5)
+                dd2.line([cxs + R * 0.68, cys + R * 0.68, cxs + R * 1.25, cys + R * 1.25], fill=(240, 240, 242, a2), width=8)
+    return out
 
 # ───────────────────────── приём 2: golos — подлинный голос без перевода
 _GOLOS_WAV = {}
