@@ -12,14 +12,14 @@ init(1)
 SPEC = []
 SPEC += seq(1, [
     ("vid", lambda w: V(w, "putin_july_2026_Zo5h2GkFr2g", 2, 'конец июля 2026', None, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 1.6),
-    ("doc", lambda w: D(w, "putin_ukrpravda_2026_view.png", 'Украинская правда', '26.07.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 8, move='in'), box=None), 1.4),
-    ("doc", lambda w: D(w, "putin_espreso_2026_view.png", 'Еспресо', '27.07.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 8), box=None), 1.4),
+    ("doc", lambda w: D(w, "putin_ukrpravda_2026_view.png", 'Украинская правда', '26.07.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 8, move='in'), box=box_px((400, 145, 1160, 300), (1600, 900))), 1.4),
+    ("doc", lambda w: D(w, "putin_espreso_2026_view.png", 'Еспресо', '27.07.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 8), box=box_px((280, 370, 1030, 560), (1600, 900))), 1.4),
     ("vid", lambda w: V(w, "putin_july_2026_Zo5h2GkFr2g", 20, None, None), 1.6),
     ("word", lambda w: W(w, 'ПОЛЬШЕ · ВЕНГРИИ · РУМЫНИИ', bg_v("putin_july_2026_Zo5h2GkFr2g", 30), px=72), 1.6),
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 5, None, None), 1.4),
     ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 40, None, None), 1.4),
     ("vid", lambda w: V(w, "V001", 5793, None, None, move='in'), 1.4),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'zakarp', 'bukov', 'galich'}, label=None), 1.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp', 'bukov'}, label=None), 1.6),
     ("vid", lambda w: V(w, "V001", 5815, None, None), 1.4),
 ])
 SPEC += seq(2, [
@@ -33,15 +33,15 @@ SPEC += seq(2, [
     ("vid", lambda w: V(w, "V001", 560, None, None), 1.4),
     ("vid", lambda w: V(w, "V001", 2600, None, None), 1.6),
     ("vid", lambda w: V(w, "nechay_death_2011_e8b4vifVbKQ", 20, None, None), 1.6),
-    ("number", lambda w: N(w, '2011', '2011 · убит во время приёма', bg_v("nechay_death_2011_e8b4vifVbKQ", 40), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 1.6),
+    ("number", lambda w: N(w, '2011', '2011 · убит во время приёма', bg_v("nechay_death_2011_e8b4vifVbKQ", 25), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 1.6),
     ("vid", lambda w: V(w, "nechay_death_2011_e8b4vifVbKQ", 60, None, None), 1.4),
     ("vid", lambda w: V(w, "nechay_death_2011_e8b4vifVbKQ", 100, None, None), 1.6),
 ])
 SPEC += seq(3, [
     ("vid", lambda w: V(w, "V001", 5860, None, None), 1.5),
     ("word", lambda w: W(w, 'РАЗДЕЛ', bg_v("V001", 5799, move='left'), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
-    ("word", lambda w: W(w, 'ВРАГ САМ СЕБЕ', bg_v("maidan_2014_OhWa4SW-prY", 40), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
-    ("word", lambda w: W(w, 'ВОЙНА', bg_v("war_tech_column_Q9I0RlxaqhA", 10), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
+    ("word", lambda w: W(w, 'ВРАГ САМ СЕБЕ', bg_v("maidan_2014_OhWa4SW-prY", 135), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
+    ("word", lambda w: W(w, 'ВОЙНА', bg_v("war_tech_column_Q9I0RlxaqhA", 10, vzoom=0.3, cy=0.4), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
     ("vid", lambda w: V(w, "V001", 5900, None, None), 1.6),
     ("golos", lambda w: GD(w, bg_v("V001", 5905), 40.11, 50.333, gap=None, title=None), 1.8),
 ])
@@ -50,13 +50,13 @@ SPEC += seq(4, [
     ("narost", lambda w: NAROST(w, bg_v("V001", 5889, move="out"), ['Путин', 'Война с Россией']), 1.7),
     ("narost", lambda w: NAROST(w, bg_v("V001", 5891, move="left"), ['Путин', 'Война с Россией', '2021']), 1.7),
     ("narost", lambda w: NAROST(w, bg_v("V001", 5894, move="right"), ['Путин', 'Война с Россией', '2021', 'Торонто']), 1.7),
-    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 12, None, None), 1.3),
+    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 12, None, None, vzoom=0.3, cy=0.4), 1.3),
     ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 19, move='out'), '?'), 1.1),
     ("vid", lambda w: V(w, "V001", 745, None, None), 1.0),
 ])
 SPEC += seq(5, [
     ("vid", lambda w: V(w, "V001", 1, None, None, evt_sfx=[(0.05, "rustle.wav", Kn.SFX_VOL)]), 1.8),
-    ("title", lambda w: T(w, '«Мудрость карпатского мольфара»', 'Ярослав Яковлев', bg_v("V001", 10)), 1.7),
+    ("title", lambda w: T(w, '«Мудрость карпатского мольфара»', 'Ярослав Яковлев', bg_v("V001", 15)), 1.7),
     ("vid", lambda w: V(w, "V001", 540, None, None), 1.7),
     ("number", lambda w: N(w, '12', '12 тем · последняя — «Пророчество»', bg_v("V001", 3420), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
     ("vid", lambda w: V(w, "V001", 3870, None, None), 1.7),
@@ -76,12 +76,12 @@ SPEC += seq(7, [
     # ПРОВЕРИТЬ строка 59: okna4 без [...]: 'съезжаются в одно'
     ("vid", lambda w: V(w, "V012", 10, 'ЧУЖИЕ СУБТИТРЫ', None), 2.3),
     ("vid", lambda w: V(w, "V011", 30, None, None), 2.3),
-    ("word", lambda w: W(w, 'свидетель один: плёнка', bg_v("V001", 3), px=72, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.3),
+    ("word", lambda w: W(w, 'свидетель один: плёнка', bg_v("V001", 14), px=72, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.3),
     ("vid", lambda w: V(w, "V001", 12, None, None), 2.5),
     ("vid", lambda w: V(w, "V001", 5400, None, None), 2.5),
 ])
 SPEC += seq(8, [
-    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5990), bg_v("V001", 5400), place_l=None, place_r=None), 3.4),
+    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5990), bg_v("V001", 5400, dark=0.55), place_l=None, place_r=None), 3.4),
     ("vid", lambda w: V(w, "V001", 2500, None, None), 2.4),
     ("word", lambda w: W(w, 'где кончаются его слова и начинаются чужие', bg_v("carpathians_drone_cf4IBzeZO3g", 40), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 60, None, None), 2.0),
@@ -89,14 +89,14 @@ SPEC += seq(8, [
 
 # n9: порядок явно задан координатором в RASKADROVKA.tsv (его слово 26.12, круг 8) — plashki -> vid ->
 # pechat -> vid -> pechat -> okno; НЕ через seq()/altorder() (тот бы переставил иначе), прямое repl()
-W9 = repl(9, [2.0, 1.4, 1.8, 1.2, 1.6, 1.6])
+W9 = repl(9, [3.2, 1.2, 1.6, 1.0, 1.4, 1.4])
 SPEC += [
     PLASHKI(W9[0], bg_v("carpathians_drone_cf4IBzeZO3g", 40), ["В ЗАПИСИ", "ДОПИСАЛИ", "ПРОИЗОШЛО"]),
     V(W9[1], "V001", 5990, None, None),
     PECH(W9[2], bg_v("V001", 2520), "В ЗАПИСИ ЕСТЬ"),
     V(W9[3], "verkhniy_yasenov_PJLunPfyVB8", 100, None, None),
     PECH(W9[4], bg_v("V012", 12), "В ЗАПИСИ НЕТ"),
-    OKNO(W9[5], bg_v("V001", 5792), perevod=None, source="голос корреспондента опережает (подклад)"),
+    OKNO(W9[5], bg_v("V001", 5792), perevod=None, source=None),
 ]
 LAST_KIND[0] = "okno"
 

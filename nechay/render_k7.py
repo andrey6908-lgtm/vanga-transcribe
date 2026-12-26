@@ -23,7 +23,7 @@ SPEC += seq(83, [
 ])
 SPEC += seq(84, [
     ("word", lambda w: W(w, 'всемирная катастрофа', bg_v("V001", 5890), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.0),
-    ("word", lambda w: W(w, 'страшные катаклизмы', bg_v("war_tech_column_Q9I0RlxaqhA", 25), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.0),
+    ("word", lambda w: W(w, 'страшные катаклизмы', bg_v("war_tech_column_Q9I0RlxaqhA", 25, vzoom=0.3, cy=0.4), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.0),
     ("vid", lambda w: V(w, "floods_carpathians_2008_oqin4Sdef-8", 100, None, None), 2.0),
 ])
 SPEC += seq(85, [
@@ -64,9 +64,9 @@ SPEC += seq(93, [
     ("doc", lambda w: D(w, "S008_100m_if_2023_view.png", '100m.if.ua', '16.01.2023', bg_v("V001", 5988, move='out'), box=None), 3.0),
     ("word", lambda w: W(w, 'третья мировая — после войны в Украине', bg_v("V001", 5991, move='left'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5994, move='right'), 'В ЗАПИСИ НЕТ · 2023'), 2.6),
-    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 15, None, None), 2.6),
+    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 15, None, None, vzoom=0.3, cy=0.4), 2.6),
     ("lenta", lambda w: LENTA(w, bg_v("V001", 5997, move='in'), [2005, 2006, 2008, 2009, 2010, 2011, 2012, 2014, 2018, 2019, 2020, 2022, 2023, 2025, 2026], 6), 2.6),
-    ("okno", lambda w: OKNO(w, bg_v("V001", 5894), perevod=None, source='голос подкладом'), 2.6),
+    ("okno", lambda w: OKNO(w, bg_v("V001", 5894), perevod=None, source=None), 2.6),
     ("word", lambda w: W(w, 'к Украине не привязана', bg_v("V001", 6000, move='out'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
 ])
 SPEC += seq(94, [

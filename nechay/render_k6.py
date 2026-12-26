@@ -33,7 +33,7 @@ SPEC += seq(64, [
     ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'газета', '«лучшей Рады не будет»', bg_v("carpathians_drone_cf4IBzeZO3g", 184), box=None), 2.6),
 ])
 SPEC += seq(65, [
-    ("okno", lambda w: OKNO(w, bg_v("moliar_1992_JmhCntzcJCA", 4596), perevod=None, source='голос спрашивающего подкладом'), 2.2),
+    ("okno", lambda w: OKNO(w, bg_v("moliar_1992_JmhCntzcJCA", 4596), perevod=None, source=None), 2.2),
     ("vid", lambda w: V(w, "yanukovich_2010_JRFbBNnaalk", 5, 'Янукович · 2010', None), 2.2),
 ])
 SPEC += seq(66, [
@@ -78,7 +78,7 @@ SPEC += seq(74, [
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4655, None, None), 2.0),
 ])
 SPEC += seq(75, [
-    ("okno", lambda w: OKNO(w, bg_v("moliar_1992_JmhCntzcJCA", 4660), perevod=None, source='голос подкладом'), 2.4),
+    ("okno", lambda w: OKNO(w, bg_v("moliar_1992_JmhCntzcJCA", 4660), perevod=None, source=None), 2.4),
     ("word", lambda w: W(w, 'чтобы один народ воцарился над остальными', bg_v("moliar_1992_JmhCntzcJCA", 4662), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("silhouette", lambda w: SILH(w, []), 2.4),
 ])

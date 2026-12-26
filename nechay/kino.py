@@ -298,8 +298,11 @@ def sh_title(tt, d, t, bg, name, sub=None, px=190):
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 34, (225, 225, 228), W / 2, H * 0.52 + px * 0.75, "ms", 0.2, a=C.seg(tt, 0.3, 0.8)))
     return C.over(img, *lays).convert("RGB")
 def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None):
-    """крупное слово поверх живого кадра"""
-    img = live(bg, tt, d); img = shade(img, bottom=200) if place else img
+    """крупное слово поверх живого кадра — его замечание 26.12 круг 9: слово на пёстром фоне не читалось
+    (напр. «ПОЛЬШЕ · ВЕНГРИИ · РУМЫНИИ» на лице Путина) — тёмная подложка dark=0.35 ВСЕГДА, не только
+    когда есть place."""
+    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.35)
+    img = shade(img, bottom=200) if place else img
     lays = [word_layer(text, C.seg(tt, 0.05, 0.6), y, px)]
     if place: lays.append(caption(place, sub, C.seg(tt, 0.2, 0.6)))
     return C.over(img, *lays).convert("RGB")
@@ -370,14 +373,19 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
     border_col = RED if is_est else (56, 56, 60); text_col = RED if is_est else WHITE
     sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
     ang = (5.5 if (hash(text) % 2 == 0) else -5.5) * C.out_back(min(1.0, k))
-    sw_, sh_ = 660, 220
+    # ширина штампа по тексту (его замечание 26.12 круг 9: длинный текст обрезался правым краем) — поля
+    # >=80 px от текста до рамки; минимум 660 px (короткое/одиночное «?» — тот же крупный штамп, не мельче)
+    f = C.font("head", int(86 * SS))
+    _probe = Image.new("RGBA", (4, 4)); _pd = ImageDraw.Draw(_probe)
+    text_w_px = C.text_w(_pd, text.upper(), f, 0.04) / SS
+    sw_ = max(660, int(text_w_px) + 2 * 80 + 24); sh_ = 220
     stamp = Image.new("RGBA", (sw_ * SS, sh_ * SS), (0, 0, 0, 0))
     dd = ImageDraw.Draw(stamp)
     a = int(235 * C.smoother(C.seg(tt, 0.0, 0.16)))
     # тёмная подложка 40% под печатью — его замечание 26.12: на пёстрой одежде «В ЗАПИСИ ЕСТЬ» читалось с трудом
     dd.rectangle([0, 0, stamp.size[0], stamp.size[1]], fill=(0, 0, 0, int(102 * (a / 235.0))))
     dd.rectangle([12 * SS, 12 * SS, stamp.size[0] - 12 * SS, stamp.size[1] - 12 * SS], outline=border_col + (a,), width=7 * SS)
-    f = C.font("head", int(86 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.44, text.upper(), f, text_col + (a,), 0.04, "ms")
+    C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.44, text.upper(), f, text_col + (a,), 0.04, "ms")
     if year:
         f2 = C.font("head_l", int(40 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.78, str(year), f2, text_col + (a,), 0.12, "ms")
     stamp = stamp.resize((max(1, int(sw_ * sc)), max(1, int(sh_ * sc))), Image.LANCZOS).rotate(ang, resample=Image.BICUBIC, expand=True)
@@ -508,23 +516,29 @@ def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
     (evt_sfx 'crumble.wav' добавить в раскадровке на d-1.1 с). Фон (лицо) с наездом, не статика (_bg_live)."""
     img = C.kb(_bg_live(bg_face, tt, d), min(tt, 6.0) / 6.0, 0.10, 0.5, 0.42)
     n = min(k if k is not None else len(items), len(items)); lay = C.layer()
-    bw_, bh_ = 560, 82; step = d / max(n, 1); cxc, cyc = W * 0.5, H * 0.46
+    # его замечание 26.12 круг 9: к k=0.75 лицо всё ещё открыто — на каждый заголовок 2-3 плашки-дубля
+    # под разными углами/размерами (не один кадр на item), плашки крупнее (80-100 px высотой), разброс
+    # растёт с индексом — к k=0.75 закрыто ~70%, к k=1 закрыто полностью
+    bw_, bh_ = 620, 92; REPS = 3; step = d / max(n, 1); cxc, cyc = W * 0.5, H * 0.46
     for i in range(n):
         ti = C.seg(tt, i * step * 0.5, i * step * 0.5 + 0.4)
         if ti <= 0: continue
-        rx = (_pseudo(i, 1) - 0.5) * 2 * 260; ry = (_pseudo(i, 2) - 0.5) * 2 * 190
-        ang = (_pseudo(i, 3) - 0.5) * 24; cx_i, cy_i = cxc + rx, cyc + ry; al = ti
-        if mode == "osypaetsya":
-            fall = C.seg(tt, d - 1.2, d); cy_i += 520 * C.out_cubic(max(0.0, fall - i * 0.03))
-            if fall > 0: al = max(0.0, 1.0 - fall * 1.3)
-        a = int(255 * C.clamp(al)); sc = 0.85 + 0.25 * C.out_back(min(1.0, ti))
-        card = Image.new("RGBA", (max(1, int(bw_ * sc * SS)), max(1, int(bh_ * sc * SS))), (18, 18, 20, int(a * 0.88)))
-        cdd = ImageDraw.Draw(card); cdd.rectangle([2, 2, card.size[0] - 3, card.size[1] - 3], outline=RED + (a,), width=4 * SS)
-        f = C.font("head_l", max(4, int(37 * sc * SS))); yy = 12 * SS
-        for pl in items[i].split(" · ")[:3]:
-            C.tracked(cdd, 18 * SS, yy + 32 * SS, pl.upper(), f, WHITE + (a,), 0.02); yy += int(36 * sc * SS)
-        card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
-        lay.paste(card, (int(cx_i * SS - card.size[0] / 2), int(cy_i * SS - card.size[1] / 2)), card)
+        spread = 230 + 110 * (i / max(1, n - 1))
+        for j in range(REPS):
+            seed = i * 11 + j * 3
+            rx = (_pseudo(seed, 1) - 0.5) * 2 * spread; ry = (_pseudo(seed, 2) - 0.5) * 2 * (spread * 0.74)
+            ang = (_pseudo(seed, 3) - 0.5) * 30; cx_i, cy_i = cxc + rx, cyc + ry; al = ti
+            if mode == "osypaetsya":
+                fall = C.seg(tt, d - 1.2, d); cy_i += 520 * C.out_cubic(max(0.0, fall - (i * REPS + j) * 0.015))
+                if fall > 0: al = max(0.0, 1.0 - fall * 1.3)
+            a = int(255 * C.clamp(al)); sc = (0.85 + 0.28 * C.out_back(min(1.0, ti))) * (0.9 + 0.16 * _pseudo(seed, 4))
+            card = Image.new("RGBA", (max(1, int(bw_ * sc * SS)), max(1, int(bh_ * sc * SS))), (18, 18, 20, int(a * 0.88)))
+            cdd = ImageDraw.Draw(card); cdd.rectangle([2, 2, card.size[0] - 3, card.size[1] - 3], outline=RED + (a,), width=4 * SS)
+            f = C.font("head_l", max(4, int(40 * sc * SS))); yy = 14 * SS
+            for pl in items[i].split(" · ")[:3]:
+                C.tracked(cdd, 20 * SS, yy + 34 * SS, pl.upper(), f, WHITE + (a,), 0.02); yy += int(38 * sc * SS)
+            card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
+            lay.paste(card, (int(cx_i * SS - card.size[0] / 2), int(cy_i * SS - card.size[1] / 2)), card)
     return C.over(img, C.done(lay)).convert("RGB")
 
 def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2):
@@ -651,12 +665,16 @@ def sh_plashki_gasnut(tt, d, t, bg, items):
     растянуто на бОльшую часть кадра (не все разом в последние 1-2 с, его замечание 26.12 — «ничего не меняется»)."""
     img = Image.blend(_bg_live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.4)
     lay = C.layer(); dd = ImageDraw.Draw(lay)
-    n = len(items); y0 = H * 0.5 - n * 55; f = C.font("head_l", 42 * SS)
-    appear_end = 0.1 + max(0, n - 1) * 0.25 + 0.35; span = max(1.0, d - appear_end - 0.5)
+    n = len(items); y0 = H * 0.5 - n * 55; f = C.font("head_l", 44 * SS)
+    # его замечание 26.12 круг 9: в коротком кадре (после масштабирования seq()) плашки не успевали
+    # показаться по очереди — таймер был АБСОЛЮТНЫЙ (не зависел от d). Теперь доля времени на плашку —
+    # d/n, с фиксированной долей на появление/уход внутри своей доли — все N всегда видны по очереди.
+    step = max(0.35, d / max(n, 1)); seg_in = min(0.3, step * 0.3)
     for i, txt in enumerate(items):
         y = y0 + i * 110
-        on = C.seg(tt, 0.1 + i * 0.25, 0.1 + i * 0.25 + 0.35)
-        off_t0 = appear_end + span * i / max(1, n); off = C.seg(tt, off_t0, off_t0 + 0.5)
+        t0i = i * step
+        on = C.seg(tt, t0i, t0i + seg_in)
+        off = C.seg(tt, t0i + step - seg_in, t0i + step)
         al = C.smoother(on) * (1 - off)
         if al <= 0: continue
         w_ = min(W - 200, 40 + int(len(txt) * 26))

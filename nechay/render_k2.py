@@ -13,7 +13,7 @@ SPEC = []
 SPEC += seq(10, [
     ("vid", lambda w: V(w, "V001", 575, None, None), 2.4),
     ("vid", lambda w: V(w, "V001", 760, None, None), 2.4),
-    ("okno", lambda w: OKNO(w, bg_v("V001", 5792), perevod=None, source='голос корреспондента подкладом тихо'), 2.4),
+    ("okno", lambda w: OKNO(w, bg_v("V001", 5792), perevod=None, source=None), 2.4),
     ("vid", lambda w: V(w, "V001", 5817, None, None, move='in'), 1.8),
 ])
 SPEC += seq(11, [
@@ -63,7 +63,7 @@ SPEC += seq(20, [
     ("golos", lambda w: GD(w, bg_v("carpathians_drone_cf4IBzeZO3g", 63, move='out'), 206.167, 227.524, gap=None, title=None), 3.0),
     ("doc", lambda w: D(w, "S002_report_2010_view.png", '«Репортер»', '09.02.2010', bg_v("carpathians_drone_cf4IBzeZO3g", 63), box=None), 2.6),
     ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", '', None, bg_v("carpathians_drone_cf4IBzeZO3g", 74, move='left'), box=None), 2.6),
-    ("okno", lambda w: OKNO(w, bg_v("V001", 5840), perevod=None, source='голос Нечая подкладом'), 2.6),
+    ("okno", lambda w: OKNO(w, bg_v("V001", 5840), perevod=None, source=None), 2.6),
     ("vid", lambda w: V(w, "V014", 10, 'вторая запись · 2009', None), 2.6),
     ("golos", lambda w: GD(w, bg_v("V001", 5845), 206.167, 227.524, gap=(212.5741, 221.1169), title='неразборчиво'), 2.6),
     ("vid", lambda w: V(w, "V001", 5847, None, None, move='left'), 2.6),

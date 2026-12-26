@@ -33,7 +33,7 @@ SPEC += seq(55, [
     ("word", lambda w: W(w, 'не названа · ни страной, ни именем', bg_v("V001", 5919, move='left'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.5),
 ])
 SPEC += seq(56, [
-    ("okno", lambda w: OKNO(w, bg_v("V001", 5850), perevod=None, source='голос Нечая подкладом'), 2.6),
+    ("okno", lambda w: OKNO(w, bg_v("V001", 5850), perevod=None, source=None), 2.6),
     ("slovo", lambda w: SLOVO(w, bg_v("V001", 5922, move='right'), ['чернозём', '·', 'золото', '·', 'серебро', '·', 'уран', '·', 'газ', '·', 'нефть'], gap_index=None), 2.8),
     ("golos", lambda w: GD(w, bg_v("V001", 5855), 544.267, 567.545, gap=None, title=None), 2.6),
     ("word", lambda w: W(w, 'голос: Нечай', bg_v("V001", 5858), px=90, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
@@ -47,7 +47,7 @@ SPEC += seq(57, [
     ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("carpathians_drone_cf4IBzeZO3g", 162, move='left'), box=None), 3.0),
     ("word", lambda w: W(w, 'когда две партии дерутся — третья лапу наложит', bg_v("carpathians_drone_cf4IBzeZO3g", 162), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.8),
     ("silhouette", lambda w: SILH(w, ["Россия", "Запад", "враги"]), 9.0),
-    ("okno", lambda w: OKNO(w, bg_v("V001", 5865), perevod=None, source='голос подкладом'), 3.0),
+    ("okno", lambda w: OKNO(w, bg_v("V001", 5865), perevod=None, source=None), 3.0),
 ])
 SPEC += seq(58, [
     ("silhouette", lambda w: SILH(w, []), 2.4),
