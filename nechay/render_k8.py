@@ -17,7 +17,7 @@ SPEC += seq(97, [
 ])
 SPEC += seq(98, [
     ("figury3", lambda w: FIG3(w, ["?", "?", "?"], keep=2), 4.3),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 11, None, None, move='out'), None),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 284, None, None, move='out'), None),
     ("vid", lambda w: V(w, "V001", 5902.0, None, None), None),
 ])
 SPEC += seq(100, [
@@ -54,7 +54,7 @@ SPEC += seq(106, [
     ("word", lambda w: W(w, '…але це тимчасове явище — ОТРЕЗАНО', bg_v("V012", 14.0), px=72), 3.0),
     ("doc", lambda w: D(w, "S013_360ru_2025_full.png", '360.ru', '2025 · «на карте не будет»', bg_v("V012", 14.0), box=box_px((0, 370, 1090, 560), (1600, 5665))), 2.733),
     ("vid", lambda w: V(w, "V012", 16.0, None, None), None),
-    ("pechat", lambda w: PECH(w, bg_v("verkhniy_yasenov_PJLunPfyVB8", 19, move='right'), 'СТРАШНЫЙ ЗАГОЛОВОК РАСХОДИТСЯ ЛУЧШЕ'), 3.1),
+    ("pechat", lambda w: PECH(w, bg_v("verkhniy_yasenov_PJLunPfyVB8", 3, move='right'), 'СТРАШНЫЙ ЗАГОЛОВОК РАСХОДИТСЯ ЛУЧШЕ'), 3.1),
 ])
 SPEC += seq(107, [
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 220, None, None), 4.0),
@@ -65,9 +65,9 @@ SPEC += seq(108, [
     ("vid", lambda w: V(w, "floods_carpathians_2008_oqin4Sdef-8", 60, 'паводок · Прикарпатье', None), 2.4),
     ("vid", lambda w: V(w, "V001", 14, None, None), 2.4),
     ("vid", lambda w: V(w, "V001", 32, None, None), 2.4),
-    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'pravda.if.ua', 'ноябрь 2008', bg_v("verkhniy_yasenov_PJLunPfyVB8", 27, move='out'), box=None), 2.827),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 29.0, None, None), None),
-    ("word", lambda w: W(w, 'наводнения — кара за вырубленные леса', bg_v("verkhniy_yasenov_PJLunPfyVB8", 27), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'pravda.if.ua', 'ноябрь 2008', bg_v("verkhniy_yasenov_PJLunPfyVB8", 11, move='out'), box=None), 2.827),
+    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 13.0, None, None), None),
+    ("word", lambda w: W(w, 'наводнения — кара за вырубленные леса', bg_v("verkhniy_yasenov_PJLunPfyVB8", 11), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("number", lambda w: N(w, '12', 'молиться двенадцать ночей', bg_v("V001", 85), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.4),
     ("vid", lambda w: V(w, "V001", 1420, None, None), 2.4),
     ("word", lambda w: W(w, 'беда приходит как счёт и как урок', bg_v("V001", 45), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),

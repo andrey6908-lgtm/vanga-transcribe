@@ -41,16 +41,16 @@ SPEC += seq(130, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 6018, move='right'), ['Торонто']), 2.2),
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5796, move='in'), ['2021']), 2.2),
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5799, move='in'), ['война с Россией']), 2.2),
-    ("word", lambda w: W(w, 'единственная дата — 2012 · и ту назвал не он', bg_v("V001", 589, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'единственная дата — 2012 · и ту назвал не он', bg_v("V001", 569, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("vid", lambda w: V(w, "V001", 579, None, None, move='out'), 0.7),
+    ("vid", lambda w: V(w, "V001", 589, None, None, move='right'), 0.7),
     ("vid", lambda w: V(w, "V001", 599, None, None, move='out'), 0.7),
     ("vid", lambda w: V(w, "V001", 609, None, None, move='right'), 0.7),
-    ("vid", lambda w: V(w, "V001", 619, None, None, move='out'), 0.7),
-    ("vid", lambda w: V(w, "V001", 629, None, None, move='right'), 0.7),
 ])
 SPEC += seq(131, [
     ("karta", lambda w: KUA(w, mode='pustaya', parts=None, label='раздела нет'), 2.4),
     ("kalendar", lambda w: KAL(w, bg_v("V001", 5802, move='in'), [2011, 2012, 2013], stop=2012, label='рубеж прошёл без катастрофы'), 2.4),
-    ("word", lambda w: W(w, 'третьей мировой нет', bg_v("V001", 589), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'третьей мировой нет', bg_v("V001", 569), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5995, move="left"), ["2021", "короткая война"]), 3.6),
     ("vid", lambda w: V(w, "V001", 5995, None, None), None),
     ("vid", lambda w: V(w, "V001", 5805, None, None, move='in'), 2.4),
@@ -76,7 +76,7 @@ SPEC += seq(134, [
     ("vid", lambda w: V(w, "V001", 6005, None, None), 2.6),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 280, None, None), 2.6),
     ("word", lambda w: W(w, 'запись не доказывает и не опровергает', bg_v("carpathians_drone_cf4IBzeZO3g", 282), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("number", lambda w: N(w, '20 лет', 'несколько минут → двадцать лет → десятки пророчеств', bg_v("V001", 639, move='out'), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("number", lambda w: N(w, '20 лет', 'несколько минут → двадцать лет → десятки пророчеств', bg_v("V001", 619, move='out'), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "V001", 2640, None, None), 2.5),
 ])
 SPEC += seq(135, [
@@ -85,7 +85,7 @@ SPEC += seq(135, [
     ("pechat", lambda w: PECH(w, bg_v("V001", 5832, move='in'), '?'), 1.5),
     ("narost", lambda w: NAROST(w, bg_v("V001", 5835, move='in'), ['ЗАГОЛОВОК ПРО МОЛЬФАРА']), 4.025),
     ("vid", lambda w: V(w, "V001", 5837.0, None, None), None),
-    ("vid", lambda w: V(w, "V001", 649, None, None, move='right'), None),
+    ("vid", lambda w: V(w, "V001", 629, None, None, move='right'), None),
 ])
 SPEC += seq(136, [
     ("vid", lambda w: V(w, "V001", 5841, None, None, move='in'), 2.4),

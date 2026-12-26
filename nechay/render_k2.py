@@ -44,31 +44,29 @@ SPEC += seq(16, [
     ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'pravda.if.ua', 'запись ноября 2008 · «родова карма»', bg_v("carpathians_drone_cf4IBzeZO3g", 44, move='out'), box=None), 2.378),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 46.0, None, None), None),
     ("foto", lambda w: F(w, "molfar_nechay_03.png", None, None, zoom=0.12), 2.5),
-    ("word", lambda w: W(w, 'со времён князя Владимира · виноват не власть, а народ', bg_f("molfar_nechay_03.png", zoom=0.12), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.5),
+    ("word", lambda w: W(w, 'со времён князя Владимира · виноват не власть, а народ', bg_v("V001", 2450), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.5),
     ("vid", lambda w: V(w, "V001", 2450, None, None), 2.5),
     ("vid", lambda w: V(w, "V001", 3450, None, None), 2.5),
     ("word", lambda w: W(w, 'счастливое государство?', bg_v("V001", 3455), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 3.0),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 52, None, None, move='right'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 64, None, None, move='left'), 0.7),
 ])
 SPEC += seq(17, [
     ("word", lambda w: W(w, '«ще не пора»', bg_v("V001", 3460), px=90), None),
 ])
 SPEC += seq(18, [
-    ("word", lambda w: W(w, 'Ещё не время', bg_v("carpathians_drone_cf4IBzeZO3g", 72, move='in'), px=90), 1.1),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 80, None, None, move='left'), 0.7),
+    ("word", lambda w: W(w, 'Ещё не время', bg_v("carpathians_drone_cf4IBzeZO3g", 52, move='right'), px=90), 1.1),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 64, None, None, move='left'), 0.7),
 ])
 SPEC += seq(19, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5844, move='out'), ['ВОЙНА', 'РАЗДЕЛ', 'РОССИЯ-ВРАГ']), 3.0),
-    ("doc", lambda w: D(w, "S001_unian_2008_view.png", '', None, bg_v("carpathians_drone_cf4IBzeZO3g", 72), box=None), 2.6),
+    ("doc", lambda w: D(w, "S001_unian_2008_view.png", '', None, bg_v("carpathians_drone_cf4IBzeZO3g", 52), box=None), 2.6),
     ("vid", lambda w: V(w, "V001", 4212, None, None), 2.6),
     ("foto", lambda w: F(w, "gutsulshchyna_01.jpg", 'Гуцульщина', None, zoom=0.1), 2.6),
     ("vid", lambda w: V(w, "V001", 1175, None, None), 2.6),
 ])
 SPEC += seq(20, [
-    ("golos", lambda w: GD(w, bg_v("carpathians_drone_cf4IBzeZO3g", 88, move='in'), 206.167, 227.524, gap=None, title=None), 3.0),
-    ("doc", lambda w: D(w, "S002_report_2010_view.png", '«Репортер»', '09.02.2010', bg_v("carpathians_drone_cf4IBzeZO3g", 88), box=None), 2.6),
-    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", '', None, bg_v("carpathians_drone_cf4IBzeZO3g", 96, move='left'), box=None), 2.6),
+    ("golos", lambda w: GD(w, bg_v("carpathians_drone_cf4IBzeZO3g", 72, move='in'), 206.167, 227.524, gap=None, title=None), 3.0),
+    ("doc", lambda w: D(w, "S002_report_2010_view.png", '«Репортер»', '09.02.2010', bg_v("carpathians_drone_cf4IBzeZO3g", 72), box=None), 2.6),
+    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", '', None, bg_v("carpathians_drone_cf4IBzeZO3g", 80, move='left'), box=None), 2.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5840), perevod=None, source=None), 2.6),
     ("vid", lambda w: V(w, "V014", 10, 'вторая запись · 2009', None), 2.6),
     ("golos", lambda w: GD(w, bg_v("V001", 5845), 206.167, 227.524, gap=(212.5741, 221.1169), title='неразборчиво'), 2.6),

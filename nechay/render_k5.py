@@ -45,12 +45,12 @@ SPEC += seq(56, [
     ("vid", lambda w: V(w, "V001", 100, None, None), 2.6),
 ])
 SPEC += seq(57, [
-    ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("carpathians_drone_cf4IBzeZO3g", 172, move='out'), box=None), 2.21),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 174.0, None, None), None),
-    ("word", lambda w: W(w, 'когда две партии дерутся — третья лапу наложит', bg_v("carpathians_drone_cf4IBzeZO3g", 172), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.8),
+    ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("carpathians_drone_cf4IBzeZO3g", 156, move='out'), box=None), 2.21),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 158.0, None, None), None),
+    ("word", lambda w: W(w, 'когда две партии дерутся — третья лапу наложит', bg_v("carpathians_drone_cf4IBzeZO3g", 156), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.8),
     ("silhouette", lambda w: SILH(w, ["Россия", "Запад", "враги"]), 4.8),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 180, None, None, move='right'), None),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 176.0, None, None), None),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 164, None, None, move='right'), None),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 160.0, None, None), None),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5865), perevod=None, source=None), 3.0),
 ])
 SPEC += seq(58, [
@@ -58,7 +58,7 @@ SPEC += seq(58, [
     ("silhouette", lambda w: SILH(w, []), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5931, move='left'), 'В ЗАПИСИ НЕТ'), 2.2),
     ("silhouette", lambda w: SILH(w, []), 2.0),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 188, None, None, move='out'), 0.7),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 172, None, None, move='out'), 0.7),
 ])
 SPEC += seq(59, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5934, move='right'), ['Россия — противник', 'война']), 2.6),
@@ -67,7 +67,7 @@ SPEC += seq(59, [
     ("vid", lambda w: V(w, "V001", 5946, None, None, move='right'), 2.6),
     ("number", lambda w: N(w, '2008', '2008', bg_v("elections_2007_hf0QyqIjAoU", 10), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "elections_2007_hf0QyqIjAoU", 110, None, None), 2.6),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 196, None, None, move='right'), 0.7),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 180, None, None, move='right'), 0.7),
 ])
 SPEC += seq(60, [
     ("vid", lambda w: V(w, "elections_2007_hf0QyqIjAoU", 20, '2007', None), 2.6),

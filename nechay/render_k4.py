@@ -55,23 +55,23 @@ SPEC += seq(45, [
     ("word", lambda w: W(w, 'конец декабря 2026 · фронт стабилизирован', bg_v("carpathians_drone_cf4IBzeZO3g", 100), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 20, None, None), 2.6),
     ("word", lambda w: W(w, 'перемирия на Новый год и Рождество', bg_v("uzhhorod_drone_INYiFNM5BTQ", 22), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("word", lambda w: W(w, 'мирных переговоров нет', bg_v("carpathians_drone_cf4IBzeZO3g", 140, move='out'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("number", lambda w: N(w, 'июнь 2027', 'Блумберг: не раньше июня 2027', bg_v("carpathians_drone_cf4IBzeZO3g", 140), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
+    ("word", lambda w: W(w, 'мирных переговоров нет', bg_v("carpathians_drone_cf4IBzeZO3g", 124, move='out'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("number", lambda w: N(w, 'июнь 2027', 'Блумберг: не раньше июня 2027', bg_v("carpathians_drone_cf4IBzeZO3g", 124), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "odesa_drone_LJjR50j1784", 200, None, None), 2.6),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 148, None, None, move='right'), 0.7),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 132, None, None, move='right'), 0.7),
 ])
 SPEC += seq(46, [
     ("karta", lambda w: KUA(w, mode='pustaya', parts=None, label='?'), 2.6),
-    ("word", lambda w: W(w, 'временное', bg_v("carpathians_drone_cf4IBzeZO3g", 156, move='out'), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("word", lambda w: W(w, 'временное', bg_v("carpathians_drone_cf4IBzeZO3g", 140, move='out'), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "V001", 5901, None, None, move='in'), 2.6),
 ])
 SPEC += seq(47, [
     ("doc", lambda w: D(w, "S010_unian_2023_view.png", 'УНИАН', '10.02.2023', bg_v("V001", 5904, move='out'), box=None, stamp='В ЗАПИСИ НЕТ · 2023', stamp_at=0.6), 3.771),
     ("vid", lambda w: V(w, "V001", 5906.0, None, None), None),
     ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 20, None, None, vzoom=0.5, cx=0.6, cy=0.35), 2.6),
-    ("doc", lambda w: D(w, "S004_tsn_2026_view.png", 'ТСН', '29.04.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 164, move='right'), box=None, stamp='В ЗАПИСИ НЕТ · 2026', stamp_at=0.6), 3.771),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 166.0, None, None), None),
-    ("word", lambda w: W(w, 'ни та, ни другая фраза в записи не звучит', bg_v("carpathians_drone_cf4IBzeZO3g", 164), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("doc", lambda w: D(w, "S004_tsn_2026_view.png", 'ТСН', '29.04.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 148, move='right'), box=None, stamp='В ЗАПИСИ НЕТ · 2026', stamp_at=0.6), 3.771),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 150.0, None, None), None),
+    ("word", lambda w: W(w, 'ни та, ни другая фраза в записи не звучит', bg_v("carpathians_drone_cf4IBzeZO3g", 148), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5833), perevod=None, source=None), 2.6),
     ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='сказано о разделе'), 2.6),
 ])
