@@ -1,0 +1,34 @@
+name: f008_docs
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в f008/"
+        default: "docs_plan.json"
+      tag:
+        description: "метка тарбола"
+        default: "docs1"
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f008/sbor_out_docs_${{ inputs.tag }}
+        run: |
+          cd f008
+          python3 sbor_docs.py ${{ inputs.plan }}
+      - run: |
+          cd f008
+          tar cf f008_docs_${{ inputs.tag }}.tar sbor_out_docs_${{ inputs.tag }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          gh release view f008-docs -R ${{ github.repository }} || gh release create f008-docs -R ${{ github.repository }} --title f008-docs --notes "F008 Горбачёв и Немцов — сканы документов"
+          gh release upload f008-docs f008_docs_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
