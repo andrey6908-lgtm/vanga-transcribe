@@ -31,13 +31,14 @@ SCANS_DATA = [
     ("putin_ukrpravda_2026", "https://www.pravda.com.ua/eng/news/2026/07/26/8045999/", "Українська правда, заголовок про промову Путіна", "26.07.2026"),
     ("putin_espreso_2026", "https://espreso.tv/poglyad-putin-sformulyuvav-doktrinu-likvidatsii-ukraini", "Еспресо, заголовок про промову Путіна", "26.07.2026"),
     ("putin_polskieradio_2026", "https://polskieradio24.pl/swiat/wladimir-putin-mowi-o-polsce-przedstawil-swoja-wizje-granic-ukrainy", "Polskie Radio, заголовок про промову Путіна", "26.07.2026"),
+    ("ugkc_2014", "https://archives.ugcc.ua/ru/news/prorochestvo_grekokatolicheskogo_svyashchennika_o_maydane_i_yanukovicht_ne_imeet_nikakogo_otnosheniya_k_ierm_germanu_budzinskomu_69051.html", "Архів УГКЦ, офіційне спростування (отримувач — ієром. Герман Будзінський, в народі відоме як «о. Григорій»)", "30.01.2014"),
 ]
 
 # Адреса не найдены напрямую (известны только «через S009» — Т020/Т024/Т025 в «Хронологии»):
 # пробуем ближайший снимок в архиве по домену и ключевому слову.
 ARCHIVE_SEARCHES_CDX = [
-    ("ugkc_2014", ["ugcc.ua", "ugcc.org.ua"], 2014, "molfar", "заява УГКЦ про мольфарів", "30.01.2014"),
-    ("ukrlife_2019", ["ukr-life.in.ua", "ukrlife.org"], 2019, "nechaj", "Ukr-Life, переказ", "29.11.2019"),
+    # ugkc_2014 перенесён в SCANS_DATA — прямой адрес найден (archives.ugcc.ua) 26.12.2026.
+    ("ukrlife_2019", ["ukr-life.in.ua", "ukrlife.org", "ukr-life.com.ua", "ukr-life.ua"], 2019, "nechaj", "Ukr-Life, переказ", "29.11.2019"),
     ("znajua_2020", ["znaj.ua"], 2020, "nechaj", "Знай.ua, переказ", "02.07.2020"),
 ]
 
