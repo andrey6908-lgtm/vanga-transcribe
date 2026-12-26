@@ -1,0 +1,54 @@
+name: F011 Download Brezhnev Photos
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Download Brezhnev photos
+        run: |
+          mkdir -p /tmp/f011_photos
+          cd /tmp/f011_photos
+
+          # Download each photo
+          curl -f -o "brezhnev_1943_wwii_officer.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/%D0%9B._%D0%98._%D0%91%D1%80%D0%B5%D0%B6%D0%BD%D0%B5%D0%B2_1943.jpeg/440px-%D0%9B._%D0%98._%D0%91%D1%80%D0%B5%D0%B6%D0%BD%D0%B5%D0%B2_1943.jpeg" || echo "Failed: 1943"
+          sleep 2
+          curl -f -o "brezhnev_1967_honecker_andropov.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Bundesarchiv_Bild_183-F0417-0001-028%2C_Berlin%2C_VII._SED-Parteitag%2C_1.Tag.jpg/440px-Bundesarchiv_Bild_183-F0417-0001-028%2C_Berlin%2C_VII._SED-Parteitag%2C_1.Tag.jpg" || echo "Failed: 1967"
+          sleep 2
+          curl -f -o "brezhnev_1971_honecker_hunting.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Bundesarchiv_Bild_183-W0910-327%2C_Erich_Honecker%2C_Leonid_Breshnew.jpg/440px-Bundesarchiv_Bild_183-W0910-327%2C_Erich_Honecker%2C_Leonid_Breshnew.jpg" || echo "Failed: 1971"
+          sleep 2
+          curl -f -o "brezhnev_1972_nixon_salt.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/President_Richard_Nixon_and_General_Secretary_Leonid_Brezhnev_Signing_the_Anti-Ballistic_Missile_%28ABM%29_Treaty_and_Interim_Strategic_Arms_Limitations_Talks_%28SALT%29_Agreement_-_DPLA_-_e8e61af3f57b9fdb3beb10652b1fc770.jpg/640px-thumbnail.jpg" || echo "Failed: 1972"
+          sleep 2
+          curl -f -o "brezhnev_1973_usa_visit.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Brezhnev_1973-2.jpg/440px-Brezhnev_1973-2.jpg" || echo "Failed: 1973"
+          sleep 2
+          curl -f -o "brezhnev_1975_helsinki_ford_kissinger.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Henry_Kissinger%2C_Leonid_Brezhnev%2C_President_Gerald_Ford%2C_and_Andrei_Gromyko.jpg/640px-Henry_Kissinger%2C_Leonid_Brezhnev%2C_President_Gerald_Ford%2C_and_Andrei_Gromyko.jpg" || echo "Failed: 1975"
+          sleep 2
+          curl -f -o "brezhnev_1979_carter_salt2.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Carter_Brezhnev_sign_SALT_II.jpg/640px-Carter_Brezhnev_sign_SALT_II.jpg" || echo "Failed: 1979"
+          sleep 2
+          curl -f -o "brezhnev_1979_ustinov_parade.jpg" "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/%D0%A3%D1%81%D1%82%D0%B8%D0%BD%D0%BE%D0%B2_%D0%B8_%D0%91%D1%80%D0%B5%D0%B6%D0%BD%D0%B5%D0%B2.jpg/440px-%D0%A3%D1%81%D1%82%D0%B8%D0%BD%D0%BE%D0%B2_%D0%B8_%D0%91%D1%80%D0%B5%D0%B6%D0%BD%D0%B5%D0%B2.jpg" || echo "Failed: 1979-2"
+
+          echo ""
+          echo "Downloaded files:"
+          ls -lh *.jpg || echo "No files downloaded"
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/f011_photos
+          if [ -f "brezhnev_1943_wwii_officer.jpg" ]; then
+            gh release upload f011-brezhnev-photos brezhnev_*.jpg --clobber -R andrey6908-lgtm/vanga-transcribe 2>/dev/null || gh release create f011-brezhnev-photos brezhnev_*.jpg -R andrey6908-lgtm/vanga-transcribe --notes "Brezhnev photos for F011"
+          fi
