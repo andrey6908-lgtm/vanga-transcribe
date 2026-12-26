@@ -15,9 +15,9 @@ import os
 os.environ["KINO_GATES"] = "0"
 from plan import *
 
-FACE_V, FACE0 = "yEAWoBeJ5Y4", 5792.0
-DRONE_V = "cf4IBzeZO3g"
-HUTS_V = "hERTTBfjrqA"
+FACE_V, FACE0 = "V001", 5792.0   # исходник в релизе nechay лежит как V001.mp4 (не как ytid yEAWoBeJ5Y4.mp4)
+DRONE_V = "carpathians_drone_cf4IBzeZO3g"   # исходник: carpathians_drone_cf4IBzeZO3g.mp4
+HUTS_V = "hutsul_village_hERTTBfjrqA"   # исходник: hutsul_village_hERTTBfjrqA.mp4
 
 SPEC = []
 _t = [0.0]
