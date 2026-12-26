@@ -4,7 +4,7 @@
 Самый быстрый блок: кадр 1,5-2,5 с, щелчки, музыка ритмичная. Правки координатора 26.12 (первый лист не
 принят): Козлов суммарно ≤5,5 с в рамке ТВ, TR виден ≥4 с, K2-159 (2020_moskva_pustaya) кроп ARAB NEWS
 и не дольше 2 с за показ, video_2_pokrovskii НЕ использовать на 1250-1261 (там дети — запрещено, в этом
-диапазоне только 1240-1250/1260-1270), kniga_1993 обложка — третий показ, заменена на титр
+диапазоне не всё безопасно — видел на листе детей даже на 1240-1250; используем только проверенные 1060-1069/1261-1279/1301-1309), kniga_1993 обложка — третий показ, заменена на титр
 kniga1993_oblozhka_titr.jpg (как у К11/125). Дыры фото теперь отобраны: televizor_komnata_05.jpg,
 kuranty_novyj_god_04.jpg — настоящие фото вместо запасных кода; foto:staruha_u_okna не берём (бюджет
 занят другим куском) — bg golos_05 заменён на K2-490 (moscow_1950s_tram)."""
@@ -28,27 +28,27 @@ SPEC += [
       frame="Первый канал · 2012"),
     V(t87[1], "golos__QO73MoSI3wQ", 2390, "протоиерей Максим Козлов", "настоятель храма при МГУ"),
     TR(t87[2], tracks=[("Малахова", (200, 60, 56)), ("слова из книги", (120, 120, 124)), ("диктор", (60, 120, 200))],
-       bg=bg_v("video_2_pokrovskii", 1240, dark=0.85), title="слова сходятся?"),
-    V(t87[3], "video_2_pokrovskii", 1242, None, None),
-    V(t87[4], "video_2_pokrovskii", 1244, None, None),
-    V(t87[5], "video_2_pokrovskii", 1246, None, None),
+       bg=bg_v("video_2_pokrovskii", 1261, dark=0.85), title="слова сходятся?"),
+    V(t87[3], "video_2_pokrovskii", 1262, None, None),
+    V(t87[4], "video_2_pokrovskii", 1263, None, None),
+    V(t87[5], "video_2_pokrovskii", 1264, None, None),
 ]
 
 # ── 88 ГОЛОС 4 (2.9 с): «И якобы назвала цифру 2017» — число вспыхивает поверх G()
 t88 = repl(88, [None])
 SPEC += [
-    GOLOSFLASH(t88[0], "golos_04.mp3", bg=[(0.0, bg_v("video_2_pokrovskii", 1244, dark=0.4))],
+    GOLOSFLASH(t88[0], "golos_04.mp3", bg=[(0.0, bg_v("video_2_pokrovskii", 1265, dark=0.4))],
                flash="2017", flash_at=1.3, flash_dur=1.3, kto="диктор фильма", god="Первый канал · 2012", win=2.6),
 ]
 
 # ── 89 (6.7 с): те же три дорожки, шов на стыке (краснеет, имена расходятся) → «якобы»
 t89 = repl(89, [1.0, 2.2, 2.0, None])
 SPEC += [
-    V(t89[0], "video_2_pokrovskii", 1247, None, None),
+    V(t89[0], "video_2_pokrovskii", 1266, None, None),
     TR(t89[1], tracks=[("Малахова", (200, 60, 56)), ("слова из книги", (120, 120, 124)), ("диктор", (60, 120, 200))],
-       bg=bg_v("video_2_pokrovskii", 1246, dark=0.85), seam=1.6),
-    W(t89[2], "якобы", bg_v("video_2_pokrovskii", 1248, dark=0.85)),
-    V(t89[3], "video_2_pokrovskii", 1249, None, None),
+       bg=bg_v("video_2_pokrovskii", 1267, dark=0.85), seam=1.6),
+    W(t89[2], "якобы", bg_v("video_2_pokrovskii", 1268, dark=0.85)),
+    V(t89[3], "video_2_pokrovskii", 1269, None, None),
 ]
 
 # ── 90 (5.85 с): запись Малаховой — катушки, «без склейки»
@@ -88,8 +88,8 @@ BOX_HEAD_EZ = box_px((0.26, 0.25, 0.74, 0.29), (1920, 1150))
 t94 = repl(94, [2.2, 1.8, 2.5, 1.8, None])
 SPEC += [
     LUPA(t94[0], bg_v("2020_moskva_pustaya", 24, dark=0.65, **arab()), "god2017_2019_ezoterik.png", [BOX_ADDR, BOX_HEAD_EZ], cap="ezoterik-page.com · 27.10.2016"),
-    NC(t94[1], [2017, 2019], bg_v("video_2_pokrovskii", 1243, dark=0.75), mode="step"),
-    V(t94[2], "video_2_pokrovskii", 1245, None, None),
+    NC(t94[1], [2017, 2019], bg_v("video_2_pokrovskii", 1271, dark=0.75), mode="step"),
+    V(t94[2], "video_2_pokrovskii", 1272, None, None),
     V(t94[3], "video_2_pokrovskii", 1061, None, None),
     V(t94[4], "video_2_pokrovskii", 1062, None, None),
 ]
@@ -107,8 +107,8 @@ SPEC += [
     NC(t95[7], [2025], bg_v("video_2_pokrovskii", 1067, dark=0.75)),
     D(t95[8], "god2025_ria.png", "ria.ru", "2025", bg_v("video_2_pokrovskii", 1067, dark=0.6)),
     V(t95[9], "video_2_pokrovskii", 1069, None, None),
-    NC(t95[10], [2027], bg_v("video_2_pokrovskii", 1241, dark=0.8)),
-    V(t95[11], "video_2_pokrovskii", 1243, None, None),
+    NC(t95[10], [2027], bg_v("video_2_pokrovskii", 1273, dark=0.8)),
+    V(t95[11], "video_2_pokrovskii", 1274, None, None),
 ]
 
 # ── 96 (2.6 с): «Одна фраза. Шесть разных лет.» — шесть лет в ряд
@@ -122,7 +122,7 @@ SPEC += [
 # ── 97 (13.4 с): плашка 78.ru → строка поиска «0» → живой план (без детей — безопасные секунды)
 t97 = repl(97, [4.2, 1.5, 3.9, None])
 SPEC += [
-    V(t97[0], "video_2_pokrovskii", 1241, "монастырский двор", None, word_="78.ru · 22 ноября 2023", t_word=0.3),
+    V(t97[0], "video_2_pokrovskii", 1275, "монастырский двор", None, word_="78.ru · 22 ноября 2023", t_word=0.3),
     SEARCH(t97[1], bg_v("video_2_pokrovskii", 1064, dark=0.7), query="2017 2019 2020 2022 2025 2027", result="совпадений: 0", alt=True),
     V(t97[2], "video_2_pokrovskii", 1066, "монастырский двор", None),
     V(t97[3], "video_2_pokrovskii", 1067, None, None),

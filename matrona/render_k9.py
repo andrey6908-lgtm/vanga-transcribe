@@ -48,10 +48,10 @@ SPEC += [
 # ── 102 (6.77 с): искали в книге 1993 / житии / расшифровках — ничего (безопасные секунды, без детей)
 t102 = repl(102, [2.3, 1.1, None])
 SPEC += [
-    SEARCH(t102[0], bg_v("video_2_pokrovskii", 1240, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
+    SEARCH(t102[0], bg_v("video_2_pokrovskii", 1276, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
            result="совпадений: 0", lines=["в книге 1993 года", "в житии", "в расшифровках записей"]),
-    V(t102[1], "video_2_pokrovskii", 1242, "монастырский двор", None),
-    SEARCH(t102[2], bg_v("video_2_pokrovskii", 1244, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
+    V(t102[1], "video_2_pokrovskii", 1277, "монастырский двор", None),
+    SEARCH(t102[2], bg_v("video_2_pokrovskii", 1278, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
            result="совпадений: 0", lines=["в житии блаженной старицы", "в расшифровках записей"], alt=True),
 ]
 
@@ -63,8 +63,8 @@ SPEC += [
                      "Малахова — «войны теперь не будет»"], bg_v("video_2_pokrovskii", 1061, dark=0.65),
           empty_last=True, start=0.2, step=0.9),
     V(t103[2], "video_2_pokrovskii", 1063, "Покровский монастырь", None),
-    V(t103[3], "video_2_pokrovskii", 1246, None, None),
-    V(t103[4], "video_2_pokrovskii", 1248, None, None),
+    V(t103[3], "video_2_pokrovskii", 1279, None, None),
+    V(t103[4], "video_2_pokrovskii", 1301, None, None),
 ]
 
 # ── 104 (15.7 с, ПРЕДСКАЗАНИЕ): скан grimuar (лупа на адресной строке) → плашка riafan → шкала → ОДИН план БРИКС (≤3 с, кроп, без титров)
@@ -77,24 +77,24 @@ SPEC += [
     SH(t104[2], points=[("янв 2019", "сайт предсказаний"), ("ноя 2021", "новостное агентство")],
        bg=bg_v("video_2_pokrovskii", 1069, dark=0.7)),
     V(t104[3], "brics_summit_2024", 16, "саммит БРИКС", "2024", **crop("AlJazeera"), n=104, badge=BADGE),
-    V(t104[4], "video_2_pokrovskii", 1241, None, None),
-    V(t104[5], "video_2_pokrovskii", 1244, None, None),
+    V(t104[4], "video_2_pokrovskii", 1302, None, None),
+    V(t104[5], "video_2_pokrovskii", 1303, None, None),
 ]
 
 # ── 105 (9.4 с, ПРЕДСКАЗАНИЕ): третья дата краснеет (фев 2022)
 t105 = repl(105, [3.5, 2.5, None])
 SPEC += [
     SH(t105[0], points=[("янв 2019", "сайт предсказаний"), ("ноя 2021", "новостное агентство"), ("фев 2022", "события")],
-       mark=2, bg=bg_v("video_2_pokrovskii", 1243, dark=0.7), n=105, badge=BADGE),
-    V(t105[1], "video_2_pokrovskii", 1245, None, None),
-    V(t105[2], "video_2_pokrovskii", 1247, None, None),
+       mark=2, bg=bg_v("video_2_pokrovskii", 1304, dark=0.7), n=105, badge=BADGE),
+    V(t105[1], "video_2_pokrovskii", 1305, None, None),
+    V(t105[2], "video_2_pokrovskii", 1306, None, None),
 ]
 
 # ── 106 (5.6 с, ПРЕДСКАЗАНИЕ): «чей он, неизвестно» — штамп поверх того же затемнённого плана БРИКС (2-й и последний показ)
 t106 = repl(106, [3.0, None])
 SPEC += [
     V(t106[0], "brics_summit_2024", 16, None, None, dark=0.5, **crop("AlJazeera"), n=106, badge=BADGE),
-    V(t106[1], "video_2_pokrovskii", 1249, None, None),
+    V(t106[1], "video_2_pokrovskii", 1307, None, None),
 ]
 
 # ── 107 (7.0 с, ПРЕДСКАЗАНИЕ): «новый духовный лидер» — плашка 78.ru, башня ночью (другая секунда, кроп «Первый» везде)
