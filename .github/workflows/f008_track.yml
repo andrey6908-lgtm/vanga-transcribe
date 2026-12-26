@@ -48,6 +48,17 @@ jobs:
             python3 voice_build.py
           done
 
+      - name: страховка — артефакт на случай сбоя выгрузки (его слово 26.12)
+        uses: actions/upload-artifact@v4
+        with:
+          name: f008-track-result
+          path: |
+            f008/voice/voice.mp3
+            f008/voice/timeline.json
+            f008/voice/timing.json
+            f008/voice/voice_report.md
+          retention-days: 14
+
       - name: выгрузка в релиз f008-voice и коммит
         env:
           GH_TOKEN: ${{ github.token }}
