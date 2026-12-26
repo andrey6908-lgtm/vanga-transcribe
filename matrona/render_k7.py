@@ -83,7 +83,7 @@ t78 = repl(78, [0.7, 2.0, 0.7, None])
 SPEC += [
     V(t78[0], "1941_parade_7nov", 87, "Кремль", "1941", dark=0.3),
     T(t78[1], "Вот что стоит в книге перед страшными словами", None, bg70, typed=True, px=50),
-    V(t78[2], "1941_parade_7nov", 92, "Кремль", "1941", dark=0.5),
+    V(t78[2], "1941_parade_7nov", 81, "Кремль", "1941", dark=0.5),
     W(t78[3], "Утешение", bg70),
 ]
 
@@ -103,7 +103,7 @@ t80 = repl(80, [1.6, 3.5, None])
 SPEC += [
     T(t80[0], "Между абзацами — пустая строка", None, bg_v("1953_stalin_funeral", 300, dark=0.85), typed=True, px=52),
     F(t80[1], "zhitie_oblozhka_08.jpg", "каноническое житие", None, zoom=0.12, move="in", badge="в житии этих слов нет"),
-    V(t80[2], "1941_parade_7nov", 94, "Кремль", "1941", dark=0.3),
+    V(t80[2], "1941_parade_7nov", 82, "Кремль", "1941", dark=0.3),
 ]
 
 # ── 81 (15.21 с): CMP двух фраз, слова-пары загораются; поле «Земля» как метафора
@@ -158,11 +158,11 @@ SPEC += [
 t85 = repl(85, [0.65, 2.0, 0.65, 2.0, None])
 bgEnd = bg_v("1941_parade_7nov", 80, dark=1.0)
 SPEC += [
-    V(t85[0], "1941_parade_7nov", 90, None, None, dark=0.4),
+    V(t85[0], "1941_parade_7nov", 83, None, None, dark=0.4),
     NC(t85[1], [2017], bgEnd, bottom="не находит места"),
-    V(t85[2], "1941_parade_7nov", 95, None, None, dark=0.4),
+    V(t85[2], "1941_parade_7nov", 84, None, None, dark=0.4),
     T(t85[3], "В книге его нет.", None, bgEnd),
-    V(t85[4], "1941_parade_7nov", 100, None, None, dark=0.5),
+    V(t85[4], "1941_parade_7nov", 86, None, None, dark=0.5),
 ]
 
 if __name__ == "__main__":
