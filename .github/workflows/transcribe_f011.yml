@@ -12,6 +12,12 @@ jobs:
         include:
           - key: andropov_16iunya_izbranie
           - key: andropov_16iunya_vremya
+          - key: hruschev_oon1959_vs1960
+          - key: hruschev_oon_clean
+          - key: hruschev_rech_data_mesto
+          - key: hruschev_kitchen_debate_1
+          - key: hruschev_kitchen_debate_2
+          - key: brezhnev_congress_mira_1973
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
