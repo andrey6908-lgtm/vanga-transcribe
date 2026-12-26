@@ -59,12 +59,14 @@ jobs:
             P=$(echo "$piece" | tr a-z A-Z); p=$(echo "$piece" | tr A-Z a-z)
             if [ -n "${{ inputs.probe }}" ]; then
               [ "$p" = "k1" ] && STEP=2 || STEP=5   # его слово ENGINE_SPEC: K1 раз в 2 с, остальные раз в 5 с
-              mkdir -p probe
+              rm -rf probe; mkdir -p probe   # kino.sheet() берёт ВСЕ *.png из --out — не чистить между
+              # кусками, значит лист следующего куска склеивает кадры предыдущего (найдено 26.12, пробы
+              # k10+k11 в одном запуске дали перемешанный лист) — очищаем перед каждым куском
               python3 render_${p}.py --step $STEP --out probe 2>&1 | tee probe/log_$P.txt
               cp probe/MATRONA_${P}_probe.jpg MATRONA_${P}_probe.jpg
               gh release upload matrona MATRONA_${P}_probe.jpg -R ${{ github.repository }} --clobber
             else
-              mkdir -p out
+              rm -rf out/sheet; mkdir -p out   # та же причина — out/sheet/*.png не чистится между кусками
               python3 render_${p}.py --workers ${{ inputs.workers }} --out out 2>&1 | tee log_$P.txt
               ffprobe -v error -show_entries format=duration -of csv=p=0 out/MATRONA_$P.mp4
               gh release upload matrona out/MATRONA_$P.mp4 out/MATRONA_${P}_sheet.jpg -R ${{ github.repository }} --clobber
