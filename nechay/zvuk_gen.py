@@ -21,8 +21,14 @@ def gen():
     n = int(0.5 * SR); _w("boom_lo.wav", np.sin(2 * np.pi * 55 * t(n) * (1 + 0.3 * np.exp(-t(n) * 8))) * _env(n, 0.003, 0.18) * 0.9)
     n = int(0.2 * SR); _w("knock.wav", (np.sin(2 * np.pi * 140 * t(n)) + 0.5 * rng.normal(0, 1, n)) * _env(n, 0.002, 0.045) * 0.8)
     n = int(0.4 * SR); x = rng.normal(0, 1, n); x = np.convolve(x, np.ones(6) / 6, "same"); _w("rustle.wav", x * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t(n))) * _env(n, 0.02, 0.2) * 0.6)
+    # ── новые sfx для сквозных ходов (печать, карта, лента, календарь, нарост) — его слова по заданию 25.12
+    n = int(0.22 * SR); _w("stamp.wav", np.sin(2 * np.pi * 90 * t(n) * (1 + 0.5 * np.exp(-t(n) * 25))) * _env(n, 0.001, 0.05) * 0.9 + rng.normal(0, 1, n) * _env(n, 0.001, 0.02) * 0.6)  # удар печати
+    n = int(0.45 * SR); x = rng.normal(0, 1, n); x = np.convolve(x, np.ones(3) / 3, "same"); _w("tear.wav", x * _env(n, 0.002, 0.2) * (1 + 0.4 * np.sin(2 * np.pi * 35 * t(n))))  # разрыв бумаги/карты
+    n = int(0.08 * SR); _w("click_tape.wav", (0.6 * np.sin(2 * np.pi * 2200 * t(n)) + 0.4 * rng.normal(0, 1, n)) * _env(n, 0.0007, 0.01))  # щелчок ленты
+    n = int(0.18 * SR); _w("flip.wav", rng.normal(0, 1, n) * _env(n, 0.002, 0.03) * 0.5 + 0.5 * np.sin(2 * np.pi * (500 - 250 * t(n) / 0.18) * t(n)) * _env(n, 0.002, 0.05))  # перекидка календаря
+    n = int(0.6 * SR); x = rng.normal(0, 1, n); x = np.convolve(x, np.ones(10) / 10, "same"); _w("crumble.wav", x * _env(n, 0.03, 0.3) * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * t(n))))  # осыпание
 def ensure():
-    if not os.path.exists(os.path.join(OUT, "rustle.wav")): gen()
+    if not os.path.exists(os.path.join(OUT, "crumble.wav")): gen()
 def path(name):
     return os.path.join(OUT, name) if name.endswith(".wav") else os.path.join(F001, name)
 if __name__ == "__main__": gen(); print(sorted(os.listdir(OUT)))

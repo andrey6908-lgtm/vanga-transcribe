@@ -1,0 +1,38 @@
+name: nechay_pack
+on:
+  workflow_dispatch: {}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: собрать foto_ok.tar (photo/ без _brak_/_dubl_) и scans_ok.tar (screens/*.png) из сырых архивов релиза nechay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=${{ github.repository }}
+          mkdir -p raw/foto raw/scans ok/foto ok/scans
+          gh release download nechay -R "$R" -p foto.tar -O foto.tar --clobber
+          gh release download nechay -R "$R" -p scans.tar -O scans.tar --clobber
+          tar xf foto.tar -C raw/foto
+          tar xf scans.tar -C raw/scans
+          n=0; nb=0
+          while IFS= read -r -d '' f; do
+            b=$(basename "$f")
+            case "$b" in
+              *_brak_*|*_dubl_*) nb=$((nb+1));;
+              *) cp -n "$f" "ok/foto/$b"; n=$((n+1));;
+            esac
+          done < <(find raw/foto -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print0)
+          m=0
+          while IFS= read -r -d '' f; do
+            b=$(basename "$f"); cp -n "$f" "ok/scans/$b"; m=$((m+1))
+          done < <(find raw/scans -type f -iname '*.png' -print0)
+          echo "фото годных: $n (брак/дубль отсеяно: $nb) · снимков экрана: $m"
+          [ "$n" -gt 0 ] || { echo "НЕЧАЙ pack: 0 годных фото — проверить foto.tar"; exit 1; }
+          [ "$m" -gt 0 ] || { echo "НЕЧАЙ pack: 0 снимков — проверить scans.tar"; exit 1; }
+          ( cd ok/foto && tar cf ../../foto_ok.tar . )
+          ( cd ok/scans && tar cf ../../scans_ok.tar . )
+          echo "--- foto_ok.tar:"; tar tf foto_ok.tar | sed -n '1,5p'
+          echo "--- scans_ok.tar:"; tar tf scans_ok.tar | sed -n '1,5p'
+          gh release upload nechay foto_ok.tar scans_ok.tar -R "$R" --clobber

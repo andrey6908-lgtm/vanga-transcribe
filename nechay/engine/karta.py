@@ -59,6 +59,29 @@ class Okno:
 
 UA = Okno()
 
+# ── области Украины (Natural Earth 10m admin-1), для приёма karta_ua (kino.py): карта рвётся/срастается/версии/пустая.
+# Файл коммитит облачный workflow nechay_geo.yml (НЕ скачивать Natural Earth локально) — каждая область
+# размечена properties["group"]: zakarp (Закарпатье), galich (Галичина: Львов/Ив.-Франковск/Тернополь),
+# bukov (Буковина: Черновцы), vostok_yug (восток и юг: Донецк/Луганск/Херсон/Запорожье/Крым/Севастополь) или null.
+GEO_UA1 = os.path.join(HERE, "geo", "ua-admin1.geojson")
+_feat_ua1 = None
+
+
+def feats_ua1():
+    global _feat_ua1
+    if _feat_ua1 is None:
+        if not os.path.exists(GEO_UA1):
+            raise SystemExit("НЕЧАЙ карта: нет engine/geo/ua-admin1.geojson — сначала запустить nechay_geo.yml")
+        _feat_ua1 = json.load(open(GEO_UA1, encoding="utf-8"))["features"]
+    return _feat_ua1
+
+
+def group_of(ft):
+    return (ft.get("properties") or {}).get("group")
+
+
+UA1 = Okno(lon=(21.8, 40.4), lat=(44.0, 52.6))   # окно карты областей (вся Украина)
+
 # ── точки и линии (lon, lat)
 CITIES = {
     "Киев": (30.52, 50.45), "Донецк": (37.80, 48.00), "Луганск": (39.31, 48.57),

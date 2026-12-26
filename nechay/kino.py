@@ -326,8 +326,263 @@ def sh_cta(tt, d, t, bg, text1="ЧТО ВЫ ДУМАЕТЕ?", text2="напиш�
     lays = [word_layer(text1, C.seg(tt, 0.0, 0.6), H * 0.42, 120, 0.12), C.text_layer([text2.upper()], "head_l", 40, (228, 228, 230), W / 2, H * 0.42 + 80, "ms", 0.16, a=C.seg(tt, 0.5, 1.0)),
             word_layer(text3, C.seg(tt, 1.2, 1.8), H * 0.42 + 230, 96, 0.12, RED)]
     return C.over(img, *lays).convert("RGB")
-SHOT = {"vid": sh_vid, "foto": sh_foto, "portrait": sh_foto, "okno": sh_okno, "doc": sh_doc, "map": sh_map, "title": sh_title, "word": sh_word, "number": sh_number, "credits": sh_credits, "cta": sh_cta}
-LIVE = {"vid", "foto", "portrait"}; INSERT = {"okno", "doc", "map", "title", "word", "number"}; TEXTY = {"title", "word", "number"}
+
+# ───────────────────────── НОВЫЕ ВИДЫ (задание 26.12: сквозные ходы Нечая) — печать, дорожка голоса, карта
+# областей, нарост заголовков, окна/сплит/силуэт/лента/календарь/плашки/три фигуры/набор слова. Движение
+# в каждом кадре, звук через zvuk_gen.py (evt_sfx в params — своя пара (секунда_от_начала_кадра, файл, громкость),
+# смешивается в audio_mix() ОТДЕЛЬНО от обычного звука склейки r[6]).
+_STAMP_CACHE = {}
+def sh_pechat(tt, d, t, bg, text, year=None, color=None):
+    """штамп «В ЗАПИСИ ЕСТЬ»/«В ЗАПИСИ НЕТ» (+год): падает на живой кадр за ~0,25 с (масштаб 1.6→1.0 с лёгким перелётом),
+    лёгкая тряска кадра на ударе, слегка повёрнут; звук удара — evt_sfx=[(0.0,'stamp.wav',...)] (ставит plan.PECH)."""
+    k = C.seg(tt, 0.0, 0.25); shake = (1 - C.clamp(tt / 0.3)) * 9 if tt < 0.3 else 0.0
+    cxx = 0.5 + (shake / W) * math.sin(t * 55); cyy = 0.5 + (shake / H) * math.cos(t * 47)
+    img = live(bg, tt, d) if shake <= 0.01 else C.kb(live(bg, tt, d), 0.0, 0.01, C.clamp(cxx), C.clamp(cyy))
+    col = color or (RED if "ЕСТЬ" in text.upper() else C.GREY2)
+    sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
+    ang = -7.0 + 7.0 * C.out_back(min(1.0, k))
+    sw_, sh_ = 760, 230
+    stamp = Image.new("RGBA", (int(sw_ * SS), int(sh_ * SS)), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(stamp)
+    a = int(235 * C.smoother(C.seg(tt, 0.0, 0.16)))
+    dd.rectangle([10 * SS, 10 * SS, stamp.size[0] - 10 * SS, stamp.size[1] - 10 * SS], outline=col + (a,), width=8 * SS)
+    f = C.font("head", int(96 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.46, text.upper(), f, col + (a,), 0.06, "ms")
+    if year:
+        f2 = C.font("head_l", int(38 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.78, str(year), f2, col + (a,), 0.1, "ms")
+    stamp = stamp.resize((int(sw_ * sc), int(sh_ * sc)), Image.LANCZOS).rotate(ang, resample=Image.BICUBIC, expand=True)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(stamp, (int(W / 2 - stamp.size[0] / 2), int(H / 2 - stamp.size[1] / 2)), stamp)
+    return C.over(img, lay).convert("RGB")
+
+_VOICE_ENV = {}
+def _voice_env(t0, t1, n=160):
+    key = (round(t0, 2), round(t1, 2), n)
+    if key not in _VOICE_ENV:
+        SR = 22050
+        cmd = [C.ffmpeg(), "-v", "error", "-ss", "%.3f" % t0, "-i", os.path.join(VOICE, "voice.mp3"), "-t", "%.3f" % max(0.1, t1 - t0), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
+        raw = np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32)
+        if len(raw) < n: raw = np.pad(raw, (0, n - len(raw) + 1))
+        env = np.array([float(np.abs(c).mean()) for c in np.array_split(raw, n)], np.float32)
+        _VOICE_ENV[key] = env / (env.max() or 1.0)
+    return _VOICE_ENV[key]
+def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 150, amp=90):
+    """красная волна голоса Нечая — реальная огибающая voice.mp3 на отрезке t0…t1 ДОРОЖКИ (не кадра) — бежит
+    поверх живого фона внизу по ходу кадра; gap=(g0,g1) (те же абс. секунды дорожки) — волна рассыпается в шум,
+    в титре «[неразборчиво]»."""
+    img = shade(live(bg, tt, d), bottom=240); n = 160; env = _voice_env(t0, t1, n)
+    shown = max(2, int(n * C.clamp(tt / max(d, 0.1))))
+    lay = C.layer(); dd = ImageDraw.Draw(lay); rng = np.random.default_rng(int(tt * 29) + 1)
+    xs = np.linspace(W * 0.08, W * 0.92, n)
+    for i in range(shown - 1):
+        tsec = t0 + (t1 - t0) * i / n
+        is_gap = gap and gap[0] <= tsec <= gap[1]
+        h1 = (0.25 + rng.random() * 0.9) * amp if is_gap else env[i] * amp
+        h2 = (0.25 + rng.random() * 0.9) * amp if is_gap else env[min(i + 1, n - 1)] * amp
+        col = (120, 120, 126, 170) if is_gap else RED + (235,)
+        x0, x1 = xs[i] * SS, xs[i + 1] * SS
+        dd.line([(x0, (y - h1) * SS), (x1, (y - h2) * SS)], fill=col, width=4 * SS)
+        dd.line([(x0, (y + h1) * SS), (x1, (y + h2) * SS)], fill=col, width=4 * SS)
+    px = xs[min(shown, n - 1)] * SS
+    dd.ellipse([px - 7 * SS, y * SS - 7 * SS, px + 7 * SS, y * SS + 7 * SS], fill=WHITE + (255,))
+    lays = [C.done(lay)]
+    if gap and title:
+        gt = C.clamp((gap[0] - t0) / max(0.01, t1 - t0)) * d
+        lays.append(C.text_layer([title.upper()], "head_l", 28, (210, 210, 214), W / 2, y + 58, "ms", 0.14, a=C.seg(tt, gt, gt + 0.5)))
+    return C.over(img, *lays).convert("RGB")
+
+_UA1_POLYS = None
+def _ua1_polys():
+    global _UA1_POLYS
+    if _UA1_POLYS is None:
+        out = []
+        for ft in K.feats_ua1():
+            g = K.group_of(ft)
+            for ring in K.rings(ft):
+                pts = K.UA1.pts(ring)
+                if len(pts) > 2: out.append((g, pts))
+        _UA1_POLYS = out
+    return _UA1_POLYS
+UA1_CENTER = (W * 0.52, H * 0.5)
+def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None):
+    """карта Украины по областям (Natural Earth admin-1, engine/geo/ua-admin1.geojson): rezhem — группы parts
+    отрываются от карты по линии разрыва (растёт весь кадр, звук разрыва), srastaetsya — обратно (сходятся),
+    versii — несколько полупрозрачных вариантов границы мигают поверх друг друга, pustaya — только контур,
+    гаснет к концу кадра. parts: подмножество {zakarp, galich, bukov, vostok_yug} (None = все четыре)."""
+    groups = set(parts) if parts else {"zakarp", "galich", "bukov", "vostok_yug"}
+    k = C.out_cubic(C.seg(tt, 0.15, min(d - 0.1, 2.0)))
+    im = Image.new("RGB", (W, H), (120, 138, 156)); d_ = ImageDraw.Draw(im)
+    fade_out = C.seg(tt, d - 0.9, d) if mode == "pustaya" else 0.0
+    for i, (g, pts) in enumerate(_ua1_polys()):
+        cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
+        off = (0.0, 0.0)
+        if g in groups and mode in ("rezhem", "srastaetsya"):
+            vx, vy = cx - UA1_CENTER[0], cy - UA1_CENTER[1]; n_ = math.hypot(vx, vy) or 1.0
+            amp = 95.0 * (k if mode == "rezhem" else (1 - k))
+            off = (vx / n_ * amp, vy / n_ * amp)
+        pts2 = [(x + off[0], y + off[1]) for x, y in pts]
+        if mode == "pustaya":
+            d_.polygon(pts2, outline=(66, 67, 72), width=3)
+        elif mode == "versii":
+            ph = (tt * 0.6 + i * 0.37) % 1.0
+            fill = (190, 60, 56) if ph < 0.4 else (205, 199, 183)
+            d_.polygon(pts2, fill=fill, outline=(90, 46, 44))
+        else:
+            fill = (190, 60, 56) if g in groups else (226, 219, 203)
+            d_.polygon(pts2, fill=fill, outline=(90, 46, 44) if g in groups else (165, 158, 145))
+    base = C.vignette(im.filter(ImageFilter.GaussianBlur(0.4)), 0.3)
+    img = C.kb(base, tt / max(d, 0.1), 0.06, 0.5, 0.5)
+    if mode == "pustaya": img = Image.blend(img, Image.new("RGB", (W, H), (120, 138, 156)), fade_out)
+    top = []
+    if date: top.append(C.text_layer([date.upper()], "head", 54, (28, 28, 32), W - SAFE_X, SAFE_Y + 60, "rs", 0.08, a=C.seg(tt, 0.05, 0.5)))
+    if label: top.append(C.text_layer([label.upper()], "head_r", 28, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.12, a=C.seg(tt, 0.2, 0.7)))
+    return C.over(img, *top).convert("RGB")
+
+def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
+    """заголовки («издание · дата · строка») налипают на лицо/фон один за другим до k штук (None = все);
+    mode='osypaetsya' — к концу кадра осыпаются вниз и гаснут (звук — evt_sfx 'crumble.wav', ставит plan.NAROST)."""
+    img = live(bg_face, tt, d)
+    n = min(k if k is not None else len(items), len(items)); lay = C.layer()
+    cols = 3; cell_w, cell_h = W / cols, 150; bw_, bh_ = 420, 86; step = d / max(n, 1)
+    for i in range(n):
+        ti = C.seg(tt, i * step * 0.55, i * step * 0.55 + 0.4)
+        if ti <= 0: continue
+        cx = (i % cols + 0.5) * cell_w; cy_ = 150 + (i // cols) * cell_h; al = ti
+        if mode == "osypaetsya":
+            fall = C.seg(tt, d - 1.2, d)
+            cy_ += 520 * C.out_cubic(max(0.0, fall - i * 0.03))
+            if fall > 0: al = max(0.0, 1.0 - fall * 1.3)
+        a = int(255 * C.clamp(al)); sc = 0.8 + 0.3 * C.out_back(min(1.0, ti))
+        card = Image.new("RGBA", (max(1, int(bw_ * sc * SS)), max(1, int(bh_ * sc * SS))), (18, 18, 20, int(a * 0.82)))
+        cdd = ImageDraw.Draw(card); cdd.rectangle([2, 2, card.size[0] - 3, card.size[1] - 3], outline=RED + (a,), width=3 * SS)
+        f = C.font("head_l", max(4, int(23 * sc * SS))); yy = 16 * SS
+        for pl in items[i].split(" · ")[:3]:
+            C.tracked(cdd, 16 * SS, yy + 18 * SS, pl.upper(), f, WHITE + (a,), 0.04); yy += int(24 * sc * SS)
+        lay.paste(card, (int(cx * SS - card.size[0] / 2), int(cy_ * SS - card.size[1] / 2)), card)
+    return C.over(img, C.done(lay)).convert("RGB")
+
+def sh_okna4(tt, d, t, clips4, place=None, sub=None):
+    """четыре окна хроники съезжаются в одно: за первую половину кадра каждое окно смещается к центру и растёт
+    до полноэкранного (на стыке — звук щелчка, evt_sfx). clips4: 4×(vid_key, src_start)."""
+    k = C.out_cubic(C.seg(tt, 0.0, min(1.6, d * 0.6)))
+    quads = [(-1, -1), (1, -1), (-1, 1), (1, 1)]
+    out = Image.new("RGB", (W, H), (0, 0, 0))
+    for (key, start), (sx, sy) in zip(clips4, quads):
+        fr = vid_at(key, start, tt)
+        half = C.kb(fr, 0.0, 0.02, 0.5 + sx * 0.22, 0.5 + sy * 0.22, size=(W // 2, H // 2))
+        s = 1.0 + k; qw, qh = max(1, int(W // 2 * s)), max(1, int(H // 2 * s))
+        half = half.resize((qw, qh), Image.LANCZOS)
+        x0 = int(W / 2 + sx * (W / 4) * (1 - k) - qw / 2); y0 = int(H / 2 + sy * (H / 4) * (1 - k) - qh / 2)
+        cx0, cy0 = max(0, -x0), max(0, -y0); cx1, cy1 = min(qw, W - x0), min(qh, H - y0)
+        if cx1 > cx0 and cy1 > cy0: out.paste(half.crop((cx0, cy0, cx1, cy1)), (max(0, x0), max(0, y0)))
+    lays = []
+    if place: out = shade(out, bottom=220); lays.append(caption(place, sub, C.seg(tt, d - 1.2, d - 0.6)))
+    return C.over(out, *lays).convert("RGB")
+
+def sh_split2(tt, d, t, left, right, place_l=None, place_r=None):
+    """экран пополам: два живых потока рядом (left/right — тот же формат, что у live(): ('vid',key,src,p) / ('foto',key,p)),
+    тонкая красная черта посередине, чуть пульсирует."""
+    fl = live(left, tt, d); fr = live(right, tt, d)
+    out = Image.new("RGB", (W, H))
+    out.paste(fl.resize((W // 2, H)), (0, 0)); out.paste(fr.resize((W // 2, H)), (W // 2, 0))
+    lay = C.layer(); pulse = 3 + 1.5 * (0.5 + 0.5 * math.sin(t * 3.0))
+    ImageDraw.Draw(lay).line([(W // 2 * SS, 0), (W // 2 * SS, H * SS)], fill=RED + (220,), width=int(pulse * SS))
+    lays = [C.done(lay)]
+    if place_l: lays.append(caption(place_l, None, C.seg(tt, 0.2, 0.6), x=48))
+    if place_r: lays.append(caption(place_r, None, C.seg(tt, 0.2, 0.6), x=W // 2 + 48))
+    return C.over(out, *lays).convert("RGB")
+
+def sh_silhouette(tt, d, t, labels, bg=None):
+    """тёмный силуэт человека по центру; подписи-варианты примеряются к нему одна за другой и слетают прочь."""
+    img = live(bg, tt, d) if bg else Image.new("RGB", (W, H), (14, 14, 16))
+    img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.55)
+    lay = C.layer(); dd = ImageDraw.Draw(lay); sw, sh_ = 360, 760; x0, y0 = (W - sw) / 2, H * 0.16
+    dd.ellipse([(x0 + sw * 0.28) * SS, y0 * SS, (x0 + sw * 0.72) * SS, (y0 + sh_ * 0.22) * SS], fill=(8, 8, 9, 255))
+    dd.rounded_rectangle([(x0 + sw * 0.12) * SS, (y0 + sh_ * 0.2) * SS, (x0 + sw * 0.88) * SS, (y0 + sh_) * SS], radius=60 * SS, fill=(8, 8, 9, 255))
+    n = len(labels); step = d / max(n, 1); f = C.font("head_l", 34 * SS)
+    for i, txt in enumerate(labels):
+        ti = C.seg(tt, i * step, i * step + 0.5); fly = C.seg(tt, i * step + step * 0.72, i * step + step)
+        if ti <= 0: continue
+        x = W / 2 + (1 if i % 2 else -1) * 420 * fly; y_ = H * 0.5 + (i - n / 2) * 44
+        al = int(255 * C.smoother(ti) * (1 - fly))
+        C.tracked(dd, x * SS, y_ * SS, txt.upper(), f, WHITE + (al,), 0.1, "ms")
+    return C.over(img, C.done(lay)).convert("RGB")
+
+def sh_lenta(tt, d, t, bg, dates, active, side="b"):
+    """лента времени: даты одна за другой по строке, активная подсвечена красным и крупнее; щелчок на каждую (evt_sfx)."""
+    img = live(bg, tt, d); lay = C.layer(); dd = ImageDraw.Draw(lay)
+    y = H - 160 if side == "b" else H * 0.5
+    n = len(dates); x0, x1 = W * 0.08, W * 0.92
+    dd.line([(x0 * SS, y * SS), (x1 * SS, y * SS)], fill=(170, 170, 174, 200), width=3 * SS)
+    f = C.font("head_r", 30 * SS); f2 = C.font("head_l", 24 * SS)
+    for i, dt_ in enumerate(dates):
+        x = x0 + (x1 - x0) * i / max(1, n - 1)
+        t0i = 0.05 + i * (d - 0.3) / max(1, n); on = C.seg(tt, t0i, t0i + 0.3)
+        if on <= 0: continue
+        is_active = (i == active); r = (9 if is_active else 6) * SS * (0.6 + 0.4 * C.out_back(on))
+        col = RED if is_active else WHITE
+        dd.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=col + (int(255 * on),))
+        C.tracked(dd, x * SS, y * SS - 24 * SS, str(dt_), f if is_active else f2, col + (int(255 * on),), 0.06, "ms")
+    return C.over(img, C.done(lay)).convert("RGB")
+
+def sh_kalendar(tt, d, t, bg, years, stop=None, label=None):
+    """перекидные годы (FX.flip_number) с остановкой на stop; звук перекидки на каждый щелчок (evt_sfx)."""
+    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
+    vals = [str(y) for y in years]
+    stop_i = vals.index(str(stop)) if stop is not None and str(stop) in vals else len(vals) - 1
+    seq_ = vals[:stop_i + 1]; run_dur = max(0.3, min(d - 0.5, 0.35 * len(seq_))); k = C.clamp(tt / run_dur)
+    card = FX.flip_number(seq_, k, W / 2, H * 0.5, px=260)
+    lays = [card]
+    if label: lays.append(C.text_layer([label.upper()], "head_l", 32, (220, 220, 224), W / 2, H * 0.5 + 170, "ms", 0.16, a=C.seg(tt, run_dur, run_dur + 0.5)))
+    return C.over(img, *lays).convert("RGB")
+
+def sh_plashki_gasnut(tt, d, t, bg, items):
+    """плашки с утверждениями одна под другой; гаснут по очереди к концу кадра."""
+    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.4)
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    n = len(items); y0 = H * 0.5 - n * 50; f = C.font("head_l", 32 * SS)
+    for i, txt in enumerate(items):
+        y = y0 + i * 100
+        on = C.seg(tt, 0.1 + i * 0.25, 0.1 + i * 0.25 + 0.35); off = C.seg(tt, max(0.0, d - 1.4) + i * 0.2, max(0.0, d - 1.4) + i * 0.2 + 0.5)
+        al = C.smoother(on) * (1 - off)
+        if al <= 0: continue
+        w_ = min(W - 200, 30 + int(len(txt) * 20))
+        dd.rectangle([(W / 2 - w_ / 2) * SS, (y - 44) * SS, (W / 2 + w_ / 2) * SS, (y + 26) * SS], fill=(22, 22, 24, int(al * 210)))
+        C.tracked(dd, W / 2 * SS, y * SS, txt.upper(), f, WHITE + (int(al * 255),), 0.06, "ms")
+    return C.over(img, C.done(lay)).convert("RGB")
+
+def sh_figury3(tt, d, t, items, bg=None):
+    """три фигуры-силуэта в ряд с подписями (имя/кто) снизу; появляются по очереди."""
+    img = live(bg, tt, d) if bg else Image.new("RGB", (W, H), (14, 14, 16))
+    img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.5)
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    xs = [W * 0.22, W * 0.5, W * 0.78]; fw, fh = 220, 480; f = C.font("head_l", 28 * SS)
+    for i, item in enumerate(items[:3]):
+        name, who = (item, None) if isinstance(item, str) else item
+        on = C.seg(tt, i * 0.35, i * 0.35 + 0.5)
+        if on <= 0: continue
+        x = xs[i]; y0 = H * 0.5 - fh / 2 + (1 - C.out_back(on)) * 60; a = int(255 * C.smoother(on))
+        dd.rounded_rectangle([(x - fw * 0.3) * SS, y0 * SS, (x + fw * 0.3) * SS, (y0 + fh) * SS], radius=50 * SS, fill=(10, 10, 11, a))
+        C.tracked(dd, x * SS, (y0 + fh + 46) * SS, name.upper(), f, WHITE + (a,), 0.08, "ms")
+        if who: C.tracked(dd, x * SS, (y0 + fh + 78) * SS, who.upper(), C.font("head_l", 22 * SS), (190, 190, 194, a), 0.12, "ms")
+    return C.over(img, C.done(lay)).convert("RGB")
+
+def sh_slovo_nabor(tt, d, t, bg, words, gap_index=None, px=70):
+    """фраза набирается по словам поверх живого кадра; слово под gap_index заменяется «…» (неразборчиво)."""
+    img = live(bg, tt, d); n = len(words); step = d / max(n, 1); shown = []
+    for i in range(n):
+        ti = C.seg(tt, i * step, i * step + step * 0.7)
+        if ti <= 0: break
+        shown.append("…" if (gap_index is not None and i == gap_index) else words[i])
+    lay = C.text_layer([" ".join(shown).upper()], "head", px, WHITE, W / 2, H * 0.56, "ms", 0.06)
+    return C.over(img, lay).convert("RGB")
+
+SHOT = {"vid": sh_vid, "foto": sh_foto, "portrait": sh_foto, "okno": sh_okno, "doc": sh_doc, "map": sh_map, "title": sh_title, "word": sh_word, "number": sh_number, "credits": sh_credits, "cta": sh_cta,
+        "pechat": sh_pechat, "golos_dorozhka": sh_golos_dorozhka, "karta_ua": sh_karta_ua, "narost": sh_narost, "okna4": sh_okna4, "split2": sh_split2, "silhouette": sh_silhouette,
+        "lenta": sh_lenta, "kalendar": sh_kalendar, "plashki_gasnut": sh_plashki_gasnut, "figury3": sh_figury3, "slovo_nabor": sh_slovo_nabor}
+LIVE = {"vid", "foto", "portrait"}
+INSERT = {"okno", "doc", "map", "title", "word", "number", "pechat", "golos_dorozhka", "karta_ua", "narost", "okna4", "split2", "silhouette", "lenta", "kalendar", "plashki_gasnut", "figury3", "slovo_nabor"}
+TEXTY = {"title", "word", "number", "pechat", "slovo_nabor", "plashki_gasnut"}
+LONG_INSERT = {"okno", "doc", "map", "karta_ua", "lenta", "kalendar", "silhouette", "figury3", "okna4", "split2"}   # вставки-«сцены» до 5,6 с (не короткая перебивка 4,5 с)
 
 # ───────────────────────── переходы и звук склеек
 TRANS = ["cut", "flash", "wipe", "dip", "cut", "wipe", "flash", "cut", "dip", "wipe"]
@@ -366,11 +621,13 @@ def build(spec, first_minute=None, extra=0.0):
         lim_first = 2.6; lim = 4.5
         if d < 0.6: errs.append("%6.2f %-7s короче 0,6 с (%.2f)" % (t0, kind, d))
         if kind in ("credits", "cta"): pass
-        elif kind in ("okno", "doc", "map"):
+        elif kind in LONG_INSERT:
             if d > 5.6: errs.append("%6.2f %-7s вставка дольше 5 с (%.2f)" % (t0, kind, d))
         elif kind == "title" and d > 2.6: errs.append("%6.2f титр дольше 2 с (%.2f)" % (t0, d))
         elif fm and t0 < 60 and d > lim_first: errs.append("%6.2f %-7s первая минута: кадр дольше 2 с (%.2f)" % (t0, kind, d))
         elif d > lim: errs.append("%6.2f %-7s кадр дольше 4 с (%.2f)" % (t0, kind, d))
+        if kind in ("foto", "portrait") and r[2].get("zoom", 0.1) == 0.0 and r[2].get("move", "in") not in ("left", "right", "up"):
+            errs.append("%6.2f %-7s фото без движения (zoom=0, без пана) — брак" % (t0, kind))
         if i >= 2 and all(rows[j][1] in INSERT for j in (i - 2, i - 1, i)): errs.append("%6.2f три вставки подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))
         if i >= 1 and rows[i - 1][1] == kind and kind != "credits":
             if kind == "vid":   # его слово 25.12: хроника — основа; два vid подряд ОК, если это разные (код,секунда)
@@ -390,13 +647,16 @@ def build(spec, first_minute=None, extra=0.0):
         print("\n".join("ГЕЙТ: " + e for e in errs));
         if os.environ.get("KINO_GATES", "1") == "1": raise SystemExit("гейты не пройдены: %d" % len(errs))
     return rows
+def _kw(p):
+    """параметры кадра для SHOT[...](): evt_sfx — служебное поле для audio_mix() (звук сквозного хода), не аргумент рисовальщика"""
+    return {k: v for k, v in p.items() if k != "evt_sfx"}
 def frame(t):
     """кадр куска на секунде t"""
     i = max(0, max((j for j, r in enumerate(SHOTS) if r[0] <= t), default=0)); r = SHOTS[i]
     tt = t - r[0]; d = r[4] - r[0]
-    cur = SHOT[r[1]](tt, d, t, **r[2])
+    cur = SHOT[r[1]](tt, d, t, **_kw(r[2]))
     if tt < 0.28 and i > 0 and r[5] != "cut":
-        pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **pr[2]) if r[5] == "wipe" else None
+        pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **_kw(pr[2])) if r[5] == "wipe" else None
         cur = transition(prev, cur, r[5], tt / 0.28)
     return C.grain(cur, t, 0.03)
 
@@ -417,6 +677,11 @@ def audio_mix(out_wav, music=None, music_vol=0.07, extra=0.0):
         if r[0] < 0.05: continue
         if any(h0 <= r[0] < h0 + hd for h0, hd in HUSH): continue
         s = load(sfx_path(r[6])); i0 = int(r[0] * SR); n = min(len(s), len(mix) - i0); mix[i0:i0 + n] += s[:n] * SFX_VOL
+    for r in SHOTS:   # НОВОЕ 26.12: собственные звуки сквозных ходов внутри кадра (удар печати, разрыв карты, щелчки, осыпание) —
+        for off, name, vol in r[2].get("evt_sfx", []):   # evt_sfx=[(секунда_от_начала_кадра, файл, громкость), ...], ставит plan.py
+            if any(h0 <= r[0] + off < h0 + hd for h0, hd in HUSH): continue
+            s = load(sfx_path(name)); i0 = int((r[0] + off) * SR); n = min(len(s), len(mix) - i0)
+            if n > 0: mix[i0:i0 + n] += s[:n] * vol
     if music:
         m = load(os.path.join(ZVUK1, music), 0.0, total); env = np.ones(len(m), np.float32)
         for h0, hd in HUSH:

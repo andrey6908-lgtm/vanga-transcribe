@@ -1,0 +1,21 @@
+name: nechay_geo
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: скачать Natural Earth 10m admin-1 (области), отфильтровать только Украину, разметить группы, закоммитить
+        run: |
+          curl -fsSL -o ne.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson
+          python3 nechay/engine/geo/_build_ua1.py ne.geojson
+          rm -f ne.geojson
+          ls -la nechay/engine/geo/
+          git config user.name nechay && git config user.email nechay@users.noreply.github.com
+          git add nechay/engine/geo/ua-admin1.geojson
+          git commit -qm "НЕЧАЙ: карта областей Украины (Natural Earth 10m admin-1, отфильтровано и размечено по группам)" || echo "нечего коммитить"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done

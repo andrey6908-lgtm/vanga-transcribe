@@ -8,6 +8,13 @@
   D(когда, страница, место, подпись, bg, box=None, **p) — документ действует     M(когда, **p) — карта
   T(когда, название, подзаголовок, bg) — титр;  W(когда, слово, bg, **p) — слово;  N(когда, число, подпись, bg, **p) — число
   CR(когда, строки, bg) — титры источников;  CTA(когда, bg) — призыв к подписке
+  НОВОЕ (26.12, сквозные ходы): PECH(когда, bg, text, year) — штамп «В ЗАПИСИ ЕСТЬ/НЕТ»; GD(когда, bg, t0, t1, gap, title) — дорожка
+  голоса; KUA(когда, mode, parts, date, label) — карта Украины по областям (rezhem/srastaetsya/versii/pustaya); NAROST(когда, bg_face,
+  items, k, mode) — нарост заголовков на лице; OKNA4(когда, clips4, place) — четыре окна в одно; SPLIT2(когда, left, right) — экран
+  пополам; SILH(когда, labels, bg) — силуэт с подписями-вариантами; LENTA(когда, bg, dates, active, side) — лента времени; KAL(когда, bg,
+  years, stop, label) — перекидной календарь; PLASHKI(когда, bg, items) — плашки гаснут; FIG3(когда, items, bg) — три фигуры; SLOVO(когда,
+  bg, words, gap_index) — набор фразы по словам. У нескольких из них evt_sfx (звук сквозного хода) нужно доставить руками в раскадровке,
+  когда известна длительность кадра d — см. docstring каждой функции.
   bg_v(id, start, **p) / bg_f(файл, **p) — живой фон под вставкой.   Переход третьим элементом не нужен — ставится автоматически.
 NB: функция VB() (кусок фильма Фогта/Берндта в рамке) из irl/plan.py не перенесена — это источник, специфичный для фильма про Ирльмайера;
 для Авеля заводите свой аналог (frame=<подпись источника> прямо в V(..., frame="...")), если понадобится чужое видео в рамке."""
@@ -105,5 +112,33 @@ def W(when, text, bg, px=150, **p): return (when, "word", dict(bg=bg, text=text,
 def N(when, value, top, bg, bottom=None, px=220): return (when, "number", dict(bg=bg, value=value, top=top, bottom=bottom, px=px))
 def CR(when, lines, bg, **p): return (when, "credits", dict(bg=bg, lines=lines, **p))
 def CTA(when, bg): return (when, "cta", dict(bg=bg))
+
+# ───────────────────────── НОВЫЕ ВИДЫ (задание 26.12: сквозные ходы Нечая — печать/карта/лента/нарост/…).
+# Короткие обёртки в стиле V/F/P/D/M/T/W/N — звук (evt_sfx) ставится здесь по умолчанию, чтобы в раскадровке
+# (render_kN.py) не повторять его руками; evt_sfx — [(секунда_от_начала_кадра, wav, громкость), ...].
+def PECH(when, bg, text, year=None, **p): return (when, "pechat", dict(bg=bg, text=text, year=year, evt_sfx=[(0.02, "stamp.wav", Kn.SFX_VOL * 2.2)], **p))
+def GD(when, bg, t0, t1, gap=None, title=None, **p): return (when, "golos_dorozhka", dict(bg=bg, t0=t0, t1=t1, gap=gap, title=title, **p))
+def KUA(when, mode="rezhem", parts=None, date=None, label=None, **p):
+    sfx = {"rezhem": [(0.3, "tear.wav", Kn.SFX_VOL * 2.2)], "srastaetsya": [(0.3, "tear.wav", Kn.SFX_VOL * 1.6)]}.get(mode, [])
+    p.setdefault("evt_sfx", sfx); return (when, "karta_ua", dict(parts=parts, mode=mode, date=date, label=label, **p))
+def NAROST(when, bg_face, items, k=None, mode=None, **p):
+    """mode=osypaetsya осыпается в последние ~1,2 с кадра — здесь длительность кадра ещё не известна (резолвится в kino.build()),
+    поэтому evt_sfx со звуком осыпания по умолчанию НЕ ставим: добавить руками в раскадровке, когда длительность кадра известна,
+    напр. evt_sfx=[(d - 1.1, "crumble.wav", Kn.SFX_VOL * 1.4)]."""
+    return (when, "narost", dict(bg_face=bg_face, items=items, k=k, mode=mode, **p))
+def OKNA4(when, clips4, place=None, sub=None, **p): return (when, "okna4", dict(clips4=[(clip(v, s), 0.0) for v, s in clips4], place=place, sub=sub, evt_sfx=[(1.0, "click_tape.wav", Kn.SFX_VOL * 1.4)], **p))
+def SPLIT2(when, left, right, place_l=None, place_r=None, **p): return (when, "split2", dict(left=left, right=right, place_l=place_l, place_r=place_r, **p))
+def SILH(when, labels, bg=None, **p): return (when, "silhouette", dict(labels=labels, bg=bg, **p))
+def LENTA(when, bg, dates, active, side="b", **p):
+    """щелчок на каждую дату в sh_lenta зависит от длительности кадра (d), ещё не известной здесь — звук по умолчанию
+    не ставим, добавить в раскадровке: evt_sfx=[(0.05+i*(d-0.3)/len(dates), "click_tape.wav", Kn.SFX_VOL) for i in range(len(dates))]."""
+    return (when, "lenta", dict(bg=bg, dates=dates, active=active, side=side, **p))
+def KAL(when, bg, years, stop=None, label=None, **p):
+    """перекидка FX.flip_number идёт по 0,35 с на год — звук по умолчанию не ставим (число лет/длительность кадра
+    известны только в раскадровке): evt_sfx=[(0.35*i, "flip.wav", Kn.SFX_VOL*0.9) for i in range(min(len(years),8))]."""
+    return (when, "kalendar", dict(bg=bg, years=years, stop=stop, label=label, **p))
+def PLASHKI(when, bg, items, **p): return (when, "plashki_gasnut", dict(bg=bg, items=items, **p))
+def FIG3(when, items, bg=None, **p): return (when, "figury3", dict(items=items, bg=bg, **p))
+def SLOVO(when, bg, words, gap_index=None, **p): return (when, "slovo_nabor", dict(bg=bg, words=words, gap_index=gap_index, **p))
 def run(k, spec, music=None, extra=0.0, hush=()):
     Kn.HUSH = list(hush); Kn.run(spec, "NECHAY_K%d" % k, music=music, extra=extra)
