@@ -1,0 +1,33 @@
+name: matrona_cut
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "tsv в matrona/ (id<TAB>start<TAB>dur)"
+        required: true
+        default: "cuts_k1_k5_k6.tsv"
+      tag:
+        description: "метка набора (cuts_<tag>.tar)"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: скачать исходники и нарезать
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona && mkdir -p video_out/raw video_out/cut
+          for id in $(cut -f1 ${{ inputs.list }} | grep -v '^#' | sort -u); do
+            gh release download matrona -R ${{ github.repository }} -D video_out/raw -p "${id}__*" --clobber || echo "нет исходника $id"
+          done
+          ls -la video_out/raw | head -40
+          python3 video_cut.py ${{ inputs.list }}
+          ls video_out/cut | wc -l
+          cd video_out && tar cf ../cuts_${{ inputs.tag }}.tar cut && cd ..
+          gh release upload matrona cuts_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber

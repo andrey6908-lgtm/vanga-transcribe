@@ -189,13 +189,56 @@ def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.
     if frame: lays += [frame_box(C.seg(tt, 0.0, 0.3)), source_tag(frame, C.seg(tt, 0.1, 0.5))]
     if word_: lays.append(word_layer(word_, C.seg(tt, t_word, t_word + 0.6)))
     return C.over(img, *lays).convert("RGB")
-def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move="in", bw_=None, word_=None, t_word=0.3, dark=0.0, light=True):
-    """фото всегда с движением; подпись: кто/что · год · источник"""
+def pen_layer(text, k, x, y, maxw, px=44, color=WHITE):
+    """приём «перо дописывает строку» (реплика 7 ENGINE_SPEC): typed_layer курсивом + маленькое перо-контур
+    у текущего конца строки. Позиция пера — по намеренной оценке ширины показанных символов (getlength),
+    точный пиксель не важен — важно, что перо идёт вместе со строкой."""
+    if k <= 0: return None
+    base = typed_layer(text, k, x, y, maxw, px=px, kind="serif_i", color=color)
+    lines = C.wrap(text, "serif_i", px, maxw); total = sum(len(l) for l in lines); n = int(total * C.clamp(k))
+    row = 0; left = n
+    for l in lines:
+        if left <= len(l): break
+        left -= len(l); row += 1
+    shown = lines[row][:left] if row < len(lines) else lines[-1]
+    f = C.font("serif_i", px)
+    try: w_shown = f.getlength(shown)
+    except Exception: w_shown = px * 0.52 * len(shown)
+    px_, py_ = x + min(w_shown, maxw - 20), y - px * 0.78
+    pen = C.layer(); d = ImageDraw.Draw(pen); a = int(230 * C.smoother(min(1.0, k * 3))); s = 15 * SS
+    d.line([(px_ * SS, (py_ - s) * SS), ((px_ + s * 0.8) * SS, (py_ + s * 0.9) * SS)], fill=color + (a,), width=int(3 * SS))
+    d.line([((px_ + s * 0.8) * SS, (py_ + s * 0.9) * SS), ((px_ + s * 1.25) * SS, (py_ + s * 1.35) * SS)], fill=color + (a,), width=int(2 * SS))
+    return C.over(base, C.done(pen))
+def brush_layer(k_cover, k_reveal, w=W, h=H):
+    """приём «кисть закрашивает фигуру» (реплика 52 ENGINE_SPEC): тёмный мазок расширяется по области
+    (неровные пятна вдоль диагонали), затем три контурных силуэта-ангела проступают внутри закрашенной зоны."""
+    lay = C.layer(); d = ImageDraw.Draw(lay)
+    if k_cover > 0:
+        rng = random.Random(11); steps = 16; kk = C.out_cubic(k_cover)
+        for i in range(steps):
+            if i / steps > kk: break
+            cx_ = w * 0.18 + (w * 0.64) * (i / steps); cy_ = h * 0.30 + (h * 0.35) * (i / steps) + rng.uniform(-28, 28)
+            rr = rng.uniform(65, 125) * SS
+            d.ellipse([(cx_ * SS - rr), (cy_ * SS - rr), (cx_ * SS + rr), (cy_ * SS + rr)], fill=(8, 8, 8, 238))
+    if k_reveal > 0:
+        a = int(255 * C.smoother(k_reveal))
+        for cxp in (w * 0.33, w * 0.5, w * 0.67):
+            cyp = h * 0.45
+            d.polygon([(cxp * SS, (cyp - 70) * SS), ((cxp - 38) * SS, (cyp + 58) * SS), ((cxp + 38) * SS, (cyp + 58) * SS)], outline=(235, 235, 238, a), width=3 * SS)
+            d.arc([(cxp - 92) * SS, (cyp - 42) * SS, cxp * SS, (cyp + 42) * SS], 200, 340, fill=(235, 235, 238, a), width=3 * SS)
+            d.arc([cxp * SS, (cyp - 42) * SS, (cxp + 92) * SS, (cyp + 42) * SS], 200, 340, fill=(235, 235, 238, a), width=3 * SS)
+    return C.done(lay)
+def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move="in", bw_=None, word_=None, t_word=0.3, dark=0.0, light=True,
+            pen_text=None, t_pen=0.2, brush=None):
+    """фото всегда с движением; подпись: кто/что · год · источник. pen_text — приём «перо» (реплика 7);
+    brush=(t_cover0,t_cover1,t_reveal0,t_reveal1) — приём «кисть» (реплика 52)."""
     img = live(("foto", key, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, dark=dark)), tt, d)
     if light: img = FX.lampa(img, *FX.lampa_pos(t, amp=380.0), r=1500.0, dark=0.22)
     lays = []
     if place: img = shade(img, bottom=220); lays.append(caption(place, sub, C.seg(tt, 0.15, 0.6)))
     if word_: lays.append(word_layer(word_, C.seg(tt, t_word, t_word + 0.6)))
+    if pen_text: lays.append(pen_layer(pen_text, C.seg(tt, t_pen, d - 0.2), SAFE_X + 60, H - 150, W - 2 * SAFE_X - 120, px=40))
+    if brush: lays.append(brush_layer(C.seg(tt, brush[0], brush[1]), C.seg(tt, brush[2], brush[3])))
     return C.over(img, *lays).convert("RGB")
 _OK = {}
 def okno_img(name, maxw=1500):
@@ -453,11 +496,18 @@ def map_base(ok=EU):
                 if len(pts) > 2: d.polygon(pts, fill=(226, 219, 203), outline=(165, 158, 145))
         _MAP[key] = C.vignette(sea.filter(ImageFilter.GaussianBlur(0.6)), 0.25)
     return _MAP[key].copy()
-def sh_map(tt, d, t, ok=EU, wedges=(), donau=True, points=(), date="", sub="карта условная", label=None, zoom=0.1, zoom_c=(0.5, 0.5), glow=(), word_=None, t_word=1.0, band=None, band_w=70, arc=()):
+def sh_map(tt, d, t, ok=EU, wedges=(), donau=True, points=(), date="", sub="карта условная", label=None, zoom=0.1, zoom_c=(0.5, 0.5), glow=(), word_=None, t_word=1.0, band=None, band_w=70, arc=(), cracks=()):
     """wedges: список ((lon,lat) откуда, (lon,lat) куда) — три клина с востока растут за 0,3–2,0 с; glow — имена точек, которые пульсируют;
     band — список (lon,lat) точек: широкая жёлтая полоса («жёлтая черта»), ложится за 0,3–2,2 с;
-    arc — приём 9 ENGINE_SPEC (Тула «в полукольце»): список (имя_точки[, span_градусов=270[, start_градусов=135]]) — дуга строится за 0,2-1,0 с."""
+    arc — приём 9 ENGINE_SPEC (Тула «в полукольце»): список (имя_точки[, span_градусов=270[, start_градусов=135]]) — дуга строится за 0,2-1,0 с.
+    cracks — приём «трещины» (карта USSR, реплика 56 ENGINE_SPEC): список полилиний [[(lon,lat),...],...] — каждая растёт тонкой
+    белой линией за 0,2-1,5 с (имитация трещин по границам республик на условном контуре; сам контур СССР рисует внешний fill= в wedges/points)."""
     base = map_base(ok); lays = []
+    for i, line in enumerate(cracks):
+        k = C.seg(tt, 0.2 + i * 0.12, 1.5 + i * 0.12); pts = line[:max(2, int(len(line) * C.out_cubic(k)))]
+        if len(pts) < 2: continue
+        xy = [(x * SS, y * SS) for x, y in ok.pts(pts)]
+        lay = C.layer(); ImageDraw.Draw(lay).line(xy, fill=(235, 235, 238, 210), width=3 * SS, joint="curve"); lays.append(C.done(lay))
     for it in arc:
         name = it[0] if isinstance(it, (list, tuple)) else it
         span = it[1] if isinstance(it, (list, tuple)) and len(it) > 1 else 270
@@ -513,12 +563,24 @@ def sh_map(tt, d, t, ok=EU, wedges=(), donau=True, points=(), date="", sub="ка
     if label: top.append(C.text_layer([label.upper()], "head_r", 30, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.12, a=C.seg(tt, 0.2, 0.7)))
     if word_: top.append(word_layer(word_, C.seg(tt, t_word, t_word + 0.6), color=(28, 28, 32)))
     return C.over(img, *top).convert("RGB")
-def sh_title(tt, d, t, bg, name, sub=None, px=190):
-    """титр блока поверх живого кадра — не дольше 2 с"""
-    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.35); k = C.seg(tt, 0.0, 0.6)
-    lays = [word_layer(name, k, H * 0.52, px, 0.14)]
+def sh_title(tt, d, t, bg, name, sub=None, px=190, typed=False, shake=None):
+    """титр блока поверх живого кадра — не дольше 2 с. typed=True (реплика 1 ENGINE_SPEC: чёрный экран,
+    фраза печатается по словам, не одно огромное слово) — typed_layer слева, перенос строк по ширине.
+    shake=(секунда_удара[, amp]) — на сильном слове короткая дрожь всего кадра (приём «удар», 0,5 с)."""
+    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.35)
+    if typed:
+        k = C.seg(tt, 0.0, max(0.8, d - 0.2))
+        lays = [typed_layer(name, k, SAFE_X + 40, H * 0.5, W - 2 * SAFE_X - 80, px=px, kind="head_r")]
+    else:
+        k = C.seg(tt, 0.0, 0.6); lays = [word_layer(name, k, H * 0.52, px, 0.14)]
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 34, (225, 225, 228), W / 2, H * 0.52 + px * 0.75, "ms", 0.2, a=C.seg(tt, 0.3, 0.8)))
-    return C.over(img, *lays).convert("RGB")
+    out = C.over(img, *lays).convert("RGB")
+    if shake:
+        t0 = shake[0]; amp = shake[1] if len(shake) > 1 else 16.0
+        env = max(0.0, 1.0 - max(0.0, tt - t0) / 0.5) if tt >= t0 else 0.0
+        if env > 0:
+            dx, dy = FX.handheld(tt * 22.0, amp=amp * env); canvas = Image.new("RGB", (W, H), (0, 0, 0)); canvas.paste(out, (int(dx), int(dy))); out = canvas
+    return out
 def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None):
     """крупное слово поверх живого кадра"""
     img = live(bg, tt, d); img = shade(img, bottom=200) if place else img
@@ -591,6 +653,8 @@ def build(spec, first_minute=None, extra=0.0):
         if kind in ("credits", "cta"): pass
         elif kind in ("okno", "doc", "map"):
             if d > 5.0: errs.append("%6.2f %-7s документ/карта/снимок дольше 5 с (%.2f)" % (t0, kind, d))   # новый гейт ENGINE_SPEC (было 5,6 у Авеля)
+        elif kind in ("golos", "tracks", "shkala"):   # приёмы 2-4 ENGINE_SPEC — сустейн-сцены (длина = реальный голос/веха), не быстрая вставка
+            if d > 24.0: errs.append("%6.2f %-7s голос/дорожки/шкала дольше 24 с (%.2f)" % (t0, kind, d))
         elif kind == "title" and d > 2.6: errs.append("%6.2f титр дольше 2 с (%.2f)" % (t0, d))
         elif fm and t0 < 60 and d > lim_first: errs.append("%6.2f %-7s первая минута: кадр дольше 2 с (%.2f)" % (t0, kind, d))
         elif d > lim: errs.append("%6.2f %-7s кадр дольше 4 с (%.2f)" % (t0, kind, d))
@@ -599,8 +663,9 @@ def build(spec, first_minute=None, extra=0.0):
         if i >= 2 and all(rows[j][1] in INSERT for j in (i - 2, i - 1, i)): errs.append("%6.2f три вставки подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))
         if i >= 2 and all(rows[j][1] in FOTODOC for j in (i - 2, i - 1, i)): errs.append("%6.2f три фото/документа подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))   # новый гейт ENGINE_SPEC
         if i >= 1 and rows[i - 1][1] == kind and kind != "credits":
-            if kind == "vid":   # его слово 25.12: хроника — основа; два vid подряд ОК, если это разные (код,секунда)
-                if rows[i - 1][2].get("key") == r[2].get("key"): errs.append("%6.2f два кадра ОДНОГО И ТОГО ЖЕ клипа подряд (vid)" % t0)
+            if kind in ("vid", "portrait"):   # его слово 25.12 (vid) + «лента портретов» ENGINE_SPEC (portrait):
+                # хроника/лица — можно подряд, если это разные (код,секунда)/(файл); два ОДИНАКОВЫХ кадра подряд всё равно брак
+                if rows[i - 1][2].get("key") == r[2].get("key"): errs.append("%6.2f два кадра ОДНОГО И ТОГО ЖЕ %s подряд" % (t0, kind))
             else:
                 errs.append("%6.2f два кадра одного вида подряд (%s)" % (t0, kind))
         if i >= 1 and rows[i - 1][1] in TEXTY and kind in TEXTY: errs.append("%6.2f текст на тексте (%s → %s)" % (t0, rows[i - 1][1], kind))
