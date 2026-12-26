@@ -20,6 +20,14 @@ import ikon as I
 import zvuk
 from core import W, H, SS
 
+def _apath_f011(name):
+    """core.apath ищет foto/video/dokumenty (конвенция f004/f005) — у нас clips/foto/scans; доращиваем список"""
+    for sub in ("", "clips", "foto", "scans", "foto_sbor", "video", "dokumenty"):
+        p = os.path.join(C.ARCHIV, sub, name)
+        if os.path.exists(p): return p
+    return os.path.join(C.ARCHIV, name)
+C.apath = _apath_f011
+
 SAFE_X, SAFE_Y = 96, 54
 CAP_Y = H - 150            # полоса подписи хроники/фото
 VOICE_Y = H - 70           # полоса диаграммы голоса — НИЖЕ подписи, не пересекается (ГЕЙТЫ п.4)
