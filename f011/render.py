@@ -3,6 +3,8 @@
 """F011 «Три генсека» — рендер по раскадровке. Запуск из f011/:
   python3 render.py --block 1 --probe 2          # контактный лист пробных кадров каждые 2с
   python3 render.py --block 1                    # полный рендер блока → out/K1.mp4 (+ out/K1_sheet.jpg)
+  python3 render.py --block 1 --chunks 3:0        # рендер только видео-чанка 0 из 3 (без звука) → out/K1_chunk_00.mp4
+  python3 render.py --block 1 --chunks 3:assemble # склейка 3 чанков + звук (музыка/голоса/sfx) + лист → out/K1.mp4
   python3 render.py --block 0 --raskadrovka raskadrovka_test.json --probe 1   # проба движка (ЗАДАЧА 5)
 До рендера ВСЕГДА прогоняются гейты (gates.py)."""
 import os, sys, math, json, argparse, subprocess
@@ -15,6 +17,30 @@ import zvuk
 import core as C  # уже на sys.path (его подключил shot.py)
 
 OUT = os.path.join(HERE, "out")
+MUSIC_DIR = os.path.join(HERE, "music")
+
+# ── музыка по блокам (треки f001/zvuk — та же медиатека, что у f005/f001; его команда 26.12, п.2)
+BLOCK_MUSIC = {1: "tense.mp3", 2: "tense.mp3", 3: "mystery.mp3", 4: "calm.mp3", 5: "mystery.mp3",
+               6: "tense.mp3", 7: "tense.mp3", 8: "inception.mp3", 9: "mystery.mp3", 10: "tense.mp3",
+               11: "eyes.mp3", 12: "topass.mp3"}
+# тишины по КАРТА-УДЕРЖАНИЯ.md — секунды ДОРОЖКИ (абсолютные); музыка и звуки склеек там не звучат
+SILENCE_WINDOWS = [(72.3, 76.3), (151.2, 151.7), (189.0, 189.5), (234.9, 235.2), (270.6, 271.0),
+                   (347.1, 347.5), (407.4, 408.1), (516.2, 517.1), (584.0, 584.3), (624.1, 625.0),
+                   (713.0, 713.3), (820.0, 822.0), (856.7, 857.0), (869.5, 869.9), (973.7, 974.0),
+                   (1050.8, 1051.1), (1059.0, 1060.5)]
+
+
+def music_cut_at():
+    """музыка обрывается на слове «войны» в слоте 138 (его команда 26.12, п.2) — абсолютная секунда дорожки"""
+    gol = S.golosa().get(138)
+    e = next((x for x in S.timing_entries() if x["n"] == 138), None)
+    if not gol or not e: return None
+    w = next((w for w in gol.get("words", []) if "войн" in w["w"].lower()), None)
+    return (e["start"] + (w["s"] - gol["start"])) if w else None
+
+
+def in_any(t_abs, windows):
+    return any(a <= t_abs <= b for a, b in windows)
 
 
 def sheet_from_frames(images_with_tc, out_path, cols=6, rows_per_sheet=4, tile_w=320, tile_h=180):
@@ -53,9 +79,11 @@ def do_probe(frames, block, step):
 
 
 def collect_sfx_events(frames, block_t0):
-    """звук на каждой склейке (его слово 23.12: 40%, 8–10 разных, не раньше чем через два других)"""
+    """звук на каждой склейке (40%, 8–10 разных, не раньше чем через два других); пропускаем тишины"""
     ev = []; last = []; names = zvuk.NAMES
     for i, f in enumerate(frames):
+        at_abs = f["t0"]
+        if in_any(at_abs, SILENCE_WINDOWS): continue
         pool = [n for n in names if n not in last[-2:]] or names
         n = pool[i % len(pool)]; last.append(n)
         ev.append((zvuk.path(n), max(0.0, f["t0"] - block_t0 + 0.02), 0.40))
@@ -80,7 +108,7 @@ def ffmpeg():
     return C.ffmpeg()
 
 
-def mix_audio(block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
+def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
     dur = block_t1 - block_t0
     inputs = ["-ss", "%.3f" % block_t0, "-t", "%.3f" % dur, "-i", base_wav]
     filters = ["[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono[b0]"]; labels = []; idx = 1
@@ -99,6 +127,26 @@ def mix_audio(block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
         filters.append("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,adelay=%d|%d,volume=%.2f[s%d]" %
                         (idx, d_ms, d_ms, vol, idx))
         labels.append("[s%d]" % idx); idx += 1
+    # музыка по блоку: фейд 1с на входе/выходе блока (его команда 26.12 — «кроссфейд на стыках» без
+    # заимствования времени у соседних блоков, т.к. длина каждого блока жёстко задана дорожкой голоса);
+    # тише на -8дБ (×0.40) под слотами подлинных голосов; тишина в окнах КАРТА-УДЕРЖАНИЯ.md; обрыв на
+    # слове «войны» (слот 138) — дальше музыки нет вообще, включая титры.
+    mpath = os.path.join(MUSIC_DIR, BLOCK_MUSIC.get(block, ""))
+    if BLOCK_MUSIC.get(block) and os.path.exists(mpath):
+        inputs += ["-stream_loop", "-1", "-t", "%.3f" % dur, "-i", mpath]
+        duck_terms = ["between(t,%.3f,%.3f)" % (max(0.0, v["at"] - 0.1), min(dur, v["end"] + 0.1)) for v in voice_ev]
+        gate_terms = []
+        for a0, a1 in SILENCE_WINDOWS:
+            if a1 <= block_t0 or a0 >= block_t1: continue
+            gate_terms.append("between(t,%.3f,%.3f)" % (max(0.0, a0 - block_t0), min(dur, a1 - block_t0)))
+        cut = music_cut_at(); cut_rel = (cut - block_t0) if cut is not None else None
+        mf = ("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,"
+              "afade=t=in:st=0:d=1.0,afade=t=out:st=%.3f:d=1.0,volume=0.11" % (idx, max(0.0, dur - 1.0)))
+        if duck_terms: mf += ",volume=0.40:enable='%s'" % "+".join(duck_terms)
+        if gate_terms: mf += ",volume=0:enable='%s'" % "+".join(gate_terms)
+        if cut_rel is not None and 0.0 <= cut_rel <= dur: mf += ",volume=0:enable='gte(t,%.3f)'" % cut_rel
+        mf += "[mus]"
+        filters.append(mf); labels.append("[mus]"); idx += 1
     mix_in = "[b0]" + "".join(labels)
     filters.append("%samix=inputs=%d:duration=first:dropout_transition=0,volume=1.6[mix]" % (mix_in, 1 + len(labels)))
     fc = ";".join(filters)
@@ -106,15 +154,13 @@ def mix_audio(block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
     subprocess.run(cmd, check=True)
 
 
-def do_render(frames, block, voice_wav, out_dir):
-    t0, t1 = frames[0]["t0"], frames[-1]["t1"]; dur = t1 - t0
-    os.makedirs(out_dir, exist_ok=True)
-    raw = os.path.join(out_dir, "K%s_raw.mp4" % block)
+def render_video_only(frames, t0, t1, raw_path):
+    """рисует кадры [t0,t1) и кодирует в raw_path (видео без звука, libx264)"""
     proc = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                               "-s", "%dx%d" % (S.W, S.H), "-r", str(S.FPS), "-i", "-", "-an",
-                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", raw],
+                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", raw_path],
                              stdin=subprocess.PIPE)
-    n_frames = int(round(dur * S.FPS)); used_now = set()
+    n_frames = int(round((t1 - t0) * S.FPS)); used_now = set()
     for i in range(n_frames):
         t = t0 + i / S.FPS
         fr = frame_at(frames, t)
@@ -124,11 +170,15 @@ def do_render(frames, block, voice_wav, out_dir):
         if i % (S.FPS * 10) == 0:
             S.close_unused(used_now); used_now = set()
     proc.stdin.close(); proc.wait()
-    timing = json.load(open(os.path.join(HERE, "voice", "timing.json"), encoding="utf-8"))
+    if proc.returncode: raise SystemExit("РЕНДЕР: ffmpeg упал на %s" % raw_path)
+
+
+def finish_block(frames, block, t0, t1, raw, voice_wav, out_dir):
+    """звук (голоса+музыка+sfx) + мукс + лист — общий хвост и для обычного, и для «assemble» чанков"""
     sfx_ev = collect_sfx_events(frames, t0)
-    voice_ev = collect_voice_events(frames, t0, t1, timing)
+    voice_ev = collect_voice_events(frames, t0, t1, S.timing_entries())
     wav_out = os.path.join(out_dir, "K%s_audio.wav" % block)
-    mix_audio(t0, t1, sfx_ev, voice_ev, voice_wav, wav_out)
+    mix_audio(block, t0, t1, sfx_ev, voice_ev, voice_wav, wav_out)
     mp4 = os.path.join(out_dir, "K%s.mp4" % block)
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", raw, "-i", wav_out,
                      "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], check=True)
@@ -137,7 +187,35 @@ def do_render(frames, block, voice_wav, out_dir):
     while t < t1 - 1e-6:
         sheet_imgs.append((S.compose(frame_at(frames, t), t), "%.0fс" % t)); t += 10.0
     sheet_from_frames(sheet_imgs, os.path.join(out_dir, "K%s_sheet.jpg" % block), rows_per_sheet=100)
-    print("РЕНДЕР K%s: %s (%.1f с)" % (block, mp4, dur))
+    print("РЕНДЕР K%s: %s (%.1f с)" % (block, mp4, t1 - t0))
+
+
+def do_render(frames, block, voice_wav, out_dir, chunks=None):
+    t0, t1 = frames[0]["t0"], frames[-1]["t1"]
+    os.makedirs(out_dir, exist_ok=True)
+    if chunks:
+        n, part = chunks
+        if part == "assemble":
+            parts = [os.path.join(out_dir, "K%s_chunk_%02d.mp4" % (block, i)) for i in range(n)]
+            for p in parts:
+                if not os.path.exists(p): raise SystemExit("ЧАНК не готов (нет файла): %s — запустить --chunks %d:%d" % (p, n, parts.index(p)))
+            lst = os.path.join(out_dir, "K%s_chunks.txt" % block)
+            open(lst, "w", encoding="utf-8").write("\n".join("file '%s'" % os.path.abspath(p) for p in parts))
+            raw = os.path.join(out_dir, "K%s_raw.mp4" % block)
+            subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", raw], check=True)
+            for p in parts: os.remove(p)
+            os.remove(lst)
+            finish_block(frames, block, t0, t1, raw, voice_wav, out_dir)
+            return
+        i = part
+        c0 = t0 + (t1 - t0) * i / n; c1 = t0 + (t1 - t0) * (i + 1) / n
+        raw = os.path.join(out_dir, "K%s_chunk_%02d.mp4" % (block, i))
+        render_video_only(frames, c0, c1, raw)
+        print("ЧАНК %d/%d готов: %s (%.1f–%.1f с)" % (i, n, raw, c0, c1))
+        return
+    raw = os.path.join(out_dir, "K%s_raw.mp4" % block)
+    render_video_only(frames, t0, t1, raw)
+    finish_block(frames, block, t0, t1, raw, voice_wav, out_dir)
 
 
 def main():
@@ -146,6 +224,7 @@ def main():
     ap.add_argument("--probe", type=float, default=None)
     ap.add_argument("--raskadrovka", default=None)
     ap.add_argument("--voice", default=None)
+    ap.add_argument("--chunks", default=None, help="N:i (рендер чанка i из N, без звука) или N:assemble (склейка + звук)")
     a = ap.parse_args()
     path = a.raskadrovka or os.path.join(HERE, "raskadrovka.json")
     block = int(a.block)
@@ -154,9 +233,13 @@ def main():
     frames = S.block_frames(frames_all, block)
     if a.probe:
         do_probe(frames, block, a.probe)
-    else:
-        voice_wav = a.voice or os.path.join(HERE, "voice", "voice.wav")
-        do_render(frames, block, voice_wav, OUT)
+        return
+    chunks = None
+    if a.chunks:
+        n_s, part_s = a.chunks.split(":")
+        chunks = (int(n_s), "assemble" if part_s == "assemble" else int(part_s))
+    voice_wav = a.voice or os.path.join(HERE, "voice", "voice.wav")
+    do_render(frames, block, voice_wav, OUT, chunks=chunks)
 
 
 if __name__ == "__main__":

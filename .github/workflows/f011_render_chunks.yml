@@ -1,0 +1,94 @@
+name: f011_render_chunks
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "номер блока (1…12)"
+        required: true
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka.json"
+      n:
+        description: "на сколько чанков делить (его грабли: целый блок на одном раннере умирает через ~час)"
+        required: false
+        default: "3"
+permissions:
+  contents: write
+jobs:
+  chunk:
+    strategy:
+      max-parallel: 2
+      matrix:
+        i: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          mkdir -p archiv/clips archiv/foto archiv/scans voice
+          for i in 1 2 3; do gh release download f011-src -R ${{ github.repository }} -D archiv/clips --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download f011-foto -R ${{ github.repository }} -p f011_foto.tar.gz -D . --clobber && tar tzf f011_foto.tar.gz >/dev/null 2>&1 && break; sleep 15; done
+          tar xzf f011_foto.tar.gz; cp -n photo/* archiv/foto/ 2>/dev/null || true; cp -n scans/* archiv/scans/ 2>/dev/null || true
+          rm -f f011_foto.tar.gz; rm -rf photo scans
+          for i in 1 2 3; do gh release download f011-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
+      - name: гейты + чанк ${{ matrix.i }} из ${{ inputs.n }}
+        env:
+          BLOCK: ${{ inputs.block }}
+          RASK: ${{ inputs.raskadrovka }}
+          N: ${{ inputs.n }}
+          I: ${{ matrix.i }}
+        run: |
+          cd f011
+          if [ "$I" -ge "$N" ]; then echo "чанк $I не нужен при n=$N"; exit 0; fi
+          python3 render.py --block "$BLOCK" --raskadrovka "$RASK" --chunks "${N}:${I}"
+      - name: публикация чанка (в релиз f011-out, его заберёт assemble)
+        if: ${{ matrix.i < fromJson(inputs.n) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          gh release view f011-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f011-out -R ${{ github.repository }} -t "F011 — рендер" -n "Пробы, чанки и готовые куски «Три генсека»"
+          gh release upload f011-out out/*_chunk_*.mp4 -R ${{ github.repository }} --clobber
+  assemble:
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы (нужны archiv/clips для подлинных голосов и voice.wav для дорожки)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          mkdir -p archiv/clips voice out
+          for i in 1 2 3; do gh release download f011-src -R ${{ github.repository }} -D archiv/clips --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download f011-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
+          N=${{ inputs.n }}
+          for i in $(seq 0 $((N-1))); do gh release download f011-out -R ${{ github.repository }} -p "K${{ inputs.block }}_chunk_$(printf %02d $i).mp4" -D out --clobber; done
+      - name: склейка чанков + звук
+        env:
+          BLOCK: ${{ inputs.block }}
+          RASK: ${{ inputs.raskadrovka }}
+          N: ${{ inputs.n }}
+        run: |
+          cd f011 && python3 render.py --block "$BLOCK" --raskadrovka "$RASK" --chunks "${N}:assemble"
+      - name: публикация
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCK: ${{ inputs.block }}
+        run: |
+          cd f011
+          gh release upload f011-out out/K${BLOCK}.mp4 out/K${BLOCK}_sheet.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f011 && cp out/K${BLOCK}_sheet.jpg ../results/f011/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f011 && git commit -m "F011: K${BLOCK} чанками — контактный лист" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done

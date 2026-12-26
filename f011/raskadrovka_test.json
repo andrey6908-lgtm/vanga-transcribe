@@ -11,7 +11,7 @@
     "base": {"type": "photo", "file": "brezhnev_01_official_1972.jpg", "motion": "zoom_in"},
     "overlays": [
       {"type": "photo_print", "file": "andropov_01.jpg", "pos": "left", "anim": "slide_in", "until": 3.0},
-      {"type": "map", "title": "Москва", "date": "1959", "at": 3.2, "until": 5.75,
+      {"type": "map", "title": "Москва", "date": "1959", "anim": "ring", "pos": "right", "at": 3.2, "until": 5.75,
         "places": [{"name": "Москва", "lat": 55.75, "lon": 37.62, "pulse": true}]}
     ]},
   {"id": "t04", "block": 0, "t0": 12.0, "t1": 16.0,
@@ -35,5 +35,14 @@
         {"type": "photo", "file": "bolshoi_de_wiki_03.jpg", "motion": "zoom_in"},
         {"type": "video", "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4", "s": 15.0, "e": 19.0, "crop": "none", "motion": "still_zoom"}
       ]},
-    "overlays": [], "note": "golyi_ok"}
+    "overlays": [], "note": "golyi_ok"},
+  {"id": "t09", "block": 0, "t0": 35.0, "t1": 39.0,
+    "base": {"type": "photo", "file": "andropov_1962.jpg", "motion": "push"},
+    "overlays": [{"type": "title", "text": "ТРИ ГЕНСЕКА\nПРОБА ДВИЖКА", "pos": "center"}]},
+  {"id": "t10", "block": 0, "t0": 39.0, "t1": 42.0,
+    "base": {"type": "video", "file": "brezhnev_1973_podpisanie_scQq9bftwdU.mp4", "s": 20.0, "e": 23.0, "crop": "none", "motion": "zoom_in"},
+    "overlays": [{"type": "q", "pos": "center"}]},
+  {"id": "t11", "block": 0, "t0": 42.0, "t1": 48.0,
+    "base": {"type": "video", "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4", "s": 40.0, "e": 46.0, "crop": "none", "motion": "still_zoom"},
+    "overlays": [{"type": "credits", "items": ["ИСТОЧНИКИ ХРОНИКИ", "British Movietone News", "NSArchive.gwu.edu", "карты условные · границы приблизительные"]}]}
 ]

@@ -14,7 +14,7 @@ FORBIDDEN_FILES = {"O-kMo3AudC0", "5CJmqFJRS8w", "M2onqtED-oU", "afgan_1979_1", 
 FORBIDDEN_NAMES = ["Пригожин", "Гиркин", "Солженицын", "Новодворская", "Горбачёв"]
 TECH_RE = re.compile(r"(Traceback|/[a-zA-Z0-9_\-./]+\.(py|mp4|jpg|jpeg|png|json|txt|wav)\b|File \"|f011/|archiv/|\bNone\b.*Error|KINO_ARCHIV)")
 INSERT_TYPES = {"map", "doc", "number"}
-TEXT_OVERLAY_TYPES = {"plashka", "caption", "year", "number", "doc", "map", "checklist", "timeline", "date_strip", "scale"}
+TEXT_OVERLAY_TYPES = {"plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title"}
 MAX_DUR_HARD = 8.0
 MAX_DUR_WARN = 5.0
 
@@ -91,7 +91,7 @@ def gate_bare(frames, bad):
 def gate_margins(frames, bad):
     for f in frames:
         for ov in f.get("overlays", []):
-            if ov["type"] not in ("plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale"): continue
+            if ov["type"] not in ("plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title"): continue
             x0, y0, x1, y1 = S.zone_rect(ov["type"], ov.get("pos"))
             if x0 < S.SAFE_X - 40 or y0 < S.SAFE_Y - 40 or x1 > S.W - S.SAFE_X + 40 or y1 > S.H - S.SAFE_Y + 40:
                 bad.append("ПОЛЯ 96/54: кадр %s, наложение %s выходит за безопасную зону" % (f["id"], ov["type"]))
@@ -127,14 +127,25 @@ def gate_runs(frames, bad):
 
 
 def gate_repeat(frames, bad):
+    """ПОВТОР ≤2 на весь фильм. Фото — ≤1 раз, но соседние кадры с одним и тем же фото (непрерывное
+    движение, t1 одного ≈ t0 следующего) считаются ОДНИМ использованием (его команда 26.12, п.5)."""
     from collections import Counter
     cnt = {}
     def bump(bucket, ident):
         cnt.setdefault(bucket, Counter())[ident] += 1
     photo_cnt = Counter()
-    for f in frames:
+    frames_sorted = sorted(frames, key=lambda f: f["t0"])
+    last_file, last_t1 = None, None
+    for f in frames_sorted:
         b = f["base"]
-        if b.get("type") == "photo": photo_cnt[b["file"]] += 1
+        if b.get("type") == "photo":
+            fn = b["file"]
+            contiguous = (fn == last_file and last_t1 is not None and abs(float(f["t0"]) - last_t1) < 0.05)
+            if not contiguous: photo_cnt[fn] += 1
+            last_file, last_t1 = fn, float(f["t1"])
+        else:
+            last_file, last_t1 = None, None
+    for f in frames:
         for ov in f.get("overlays", []):
             t = ov["type"]
             if t == "knopka": continue
