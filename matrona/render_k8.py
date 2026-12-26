@@ -122,9 +122,9 @@ SPEC += [
 # ── 97 (13.4 с): плашка 78.ru → строка поиска «0» → живой план (без детей — безопасные секунды)
 t97 = repl(97, [4.2, 1.5, 3.9, None])
 SPEC += [
-    V(t97[0], "video_2_pokrovskii", 1069, "монастырский двор", None, word_="78.ru · 22 ноября 2023", t_word=0.3),
+    V(t97[0], "2020_moskva_pustaya", 56, "Москва", "2020", word_="78.ru · 22 ноября 2023", t_word=0.3, **arab()),
     SEARCH(t97[1], bg_v("video_2_pokrovskii", 1064, dark=0.7), query="2017 2019 2020 2022 2025 2027", result="совпадений: 0", alt=True),
-    V(t97[2], "video_2_pokrovskii", 1066, "монастырский двор", None),
+    V(t97[2], "2020_moskva_pustaya", 58, "Москва", "2020", **arab()),
     V(t97[3], "2020_moskva_pustaya", 46, None, None, **arab()),
 ]
 
