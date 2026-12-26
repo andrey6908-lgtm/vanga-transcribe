@@ -21,7 +21,7 @@ SPEC += seq(51, [
 SPEC += seq(52, [
     ("word", lambda w: W(w, 'Она уже была построена, но распалась на два лагеря', bg_v("V001", 5842), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("split2", lambda w: SPLIT2(w, bg_v("elections_2007_hf0QyqIjAoU", 100), bg_v("yanukovich_2010_JRFbBNnaalk", 60), place_l=None, place_r=None), 2.6),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5916, move='out'), 'В ЗАПИСИ ЕСТЬ'), 2.4),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5919, move='left'), 'В ЗАПИСИ ЕСТЬ'), 2.4),
 ])
 SPEC += seq(53, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5846), perevod='Третя сторона так зробила', source=None), None),
@@ -31,17 +31,17 @@ SPEC += seq(54, [
 ])
 SPEC += seq(55, [
     ("silhouette", lambda w: SILH(w, []), 2.6),
-    ("word", lambda w: W(w, 'не названа · ни страной, ни именем', bg_v("V001", 5919, move='left'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.5),
+    ("word", lambda w: W(w, 'не названа · ни страной, ни именем', bg_v("V001", 5922, move='right'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.5),
 ])
 SPEC += seq(56, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5850), perevod=None, source=None), 2.6),
-    ("slovo_nabor", lambda w: SLOVO(w, bg_v("V001", 5922, move='right'), ['чернозём', '·', 'золото', '·', 'серебро', '·', 'уран', '·', 'газ', '·', 'нефть'], gap_index=None), 2.8),
+    ("slovo_nabor", lambda w: SLOVO(w, bg_v("V001", 5928, move='out'), ['чернозём', '·', 'золото', '·', 'серебро', '·', 'уран', '·', 'газ', '·', 'нефть'], gap_index=None), 2.8),
     ("golos", lambda w: GD(w, bg_v("V001", 5855), 544.267, 567.545, gap=None, title=None), 2.6),
     ("word", lambda w: W(w, 'голос: Нечай', bg_v("V001", 5858), px=90, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5928, move='out'), 'В ЗАПИСИ ЕСТЬ'), 2.6),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5931, move='left'), 'В ЗАПИСИ ЕСТЬ'), 2.6),
     ("karta", lambda w: KUA(w, mode='pustaya', parts=None, label='землю делят ради того, что в ней лежит'), 2.6),
     ("silhouette", lambda w: SILH(w, []), 2.6),
-    ("vid", lambda w: V(w, "V001", 5931, None, None, move='left'), 2.6),
+    ("vid", lambda w: V(w, "V001", 5934, None, None, move='right'), 2.6),
     ("vid", lambda w: V(w, "V001", 100, None, None), 2.6),
 ])
 SPEC += seq(57, [
@@ -56,15 +56,15 @@ SPEC += seq(57, [
 SPEC += seq(58, [
     ("silhouette", lambda w: SILH(w, []), 2.4),
     ("silhouette", lambda w: SILH(w, []), 2.4),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5934, move='right'), 'В ЗАПИСИ НЕТ'), 2.2),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5937, move='in'), 'В ЗАПИСИ НЕТ'), 2.2),
     ("silhouette", lambda w: SILH(w, []), 2.0),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 228, None, None, move='right'), 0.7),
 ])
 SPEC += seq(59, [
-    ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5937, move='in'), ['Россия — противник', 'война']), 2.6),
-    ("word", lambda w: W(w, 'два лагеря — о стране, которая уже распалась', bg_v("V001", 5943, move='left'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5946, move='right'), 'НЕ ПОЗЖЕ 2008'), 2.6),
-    ("vid", lambda w: V(w, "V001", 5949, None, None, move='in'), 2.6),
+    ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5943, move='left'), ['Россия — противник', 'война']), 2.6),
+    ("word", lambda w: W(w, 'два лагеря — о стране, которая уже распалась', bg_v("V001", 5946, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5949, move='in'), 'НЕ ПОЗЖЕ 2008'), 2.6),
+    ("vid", lambda w: V(w, "V001", 5952, None, None, move='out'), 2.6),
     ("number", lambda w: N(w, '2008', '2008', bg_v("elections_2007_hf0QyqIjAoU", 10), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "elections_2007_hf0QyqIjAoU", 110, None, None), 2.6),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 236, None, None, move='out'), 0.7),
