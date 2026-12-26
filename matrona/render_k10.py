@@ -32,7 +32,7 @@ SPEC += [
     F(t111[1], "hram_zakryt_sklad_04.jpg", "закрытый храм", "1930-е", zoom=0.12, move="left"),
     V(t111[2], "1931_christ_cathedral", 269, "закрытый храм", "1931", zoom=0.18, cx=0.40, cy=0.60),
     F(t111[3], "kommunalka_1930_01.jpg", "Зинаида Жданова", None, zoom=0.10, move="in"),
-    V(t111[4], "1931_christ_cathedral", 275, "закрытый храм", "1931", badge="житие", zoom=0.18, cx=0.40, cy=0.60),
+    V(t111[4], "1931_christ_cathedral", 272, "закрытый храм", "1931", badge="житие", zoom=0.18, cx=0.40, cy=0.60),
 ]
 
 # ── 112 (окно 8.44 с, ЗАМЕНА krest_hleb — своя графика): настоящие foto:ochered_hleb_1940/1991
