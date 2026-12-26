@@ -1,0 +1,43 @@
+name: shah_foto_yandex
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в shah/"
+        default: "shah_foto_yandex.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "main"
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/shah/sbor_out_${{ inputs.tag }}
+        run: |
+          cd shah
+          python3 sbor_yandex.py ${{ inputs.plan }}
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/shah/sbor_out_${{ inputs.tag }}
+        run: |
+          cd shah
+          python3 - <<'PYEOF'
+          import sys
+          sys.path.insert(0, ".")
+          import sbor_yandex as s
+          s.sheets(s.ROOT)
+          PYEOF
+      - run: |
+          cd shah
+          tar cf shah_foto_yandex_${{ inputs.tag }}.tar sbor_out_${{ inputs.tag }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah
+          gh release view shah-src -R ${{ github.repository }} || gh release create shah-src -R ${{ github.repository }} --title shah-src --notes "Шахматный суд — фото и материалы"
+          gh release upload shah-src shah_foto_yandex_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber

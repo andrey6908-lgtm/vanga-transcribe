@@ -1,0 +1,8 @@
+[
+ {"slug":"noritsyn","what":"Николай Норицын, шахматист, портрет и за доской","q":["Nikolay Noritsyn chess","Николай Норицын шахматист","Noritsyn Canadian chess championship 2017"],"need":10,"minw":800},
+ {"slug":"sambuev","what":"Батор Самбуев, гроссмейстер, портрет и за доской","q":["Bator Sambuev chess","Батор Самбуев шахматы","Sambuev Canadian champion 2017"],"need":10,"minw":800},
+ {"slug":"montreal2017","what":"Чемпионат Канады по шахматам 2017, Монреаль, зал, партии","q":["Canadian Chess Championship 2017 Montreal","Championnat canadien d'échecs 2017 Montréal","Canadian Zonal 2017 chess Montreal playing hall"],"need":10,"minw":900},
+ {"slug":"denommee","what":"Пьер Денонме, арбитр ФИДЕ","q":["Pierre Dénommée arbitre échecs","Pierre Denommee chess arbiter"],"need":6,"minw":600},
+ {"slug":"upside_rook","what":"перевёрнутая ладья на доске вместо ферзя","q":["upside down rook queen chess board photo","перевёрнутая ладья ферзь шахматы фото"],"need":10,"minw":900},
+ {"slug":"blitz_clock","what":"шахматные часы крупно, блиц, цейтнот, рука на часах","q":["chess clock blitz hand pressing close-up photo","шахматные часы блиц рука цейтнот фото"],"need":10,"minw":1000}
+]
