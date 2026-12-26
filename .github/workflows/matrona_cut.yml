@@ -24,7 +24,9 @@ jobs:
         run: |
           cd matrona && mkdir -p video_out/raw video_out/cut
           for id in $(cut -f1 ${{ inputs.list }} | grep -v '^#' | sort -u); do
-            gh release download matrona -R ${{ github.repository }} -D video_out/raw -p "${id}__*" --clobber || echo "нет исходника $id"
+            gh release download matrona -R ${{ github.repository }} -D video_out/raw -p "${id}__*" --clobber || \
+            gh release download matrona -R ${{ github.repository }} -D video_out/raw -p "${id}.mp4" --clobber || \
+            echo "нет исходника $id"
           done
           ls -la video_out/raw | head -40
           python3 video_cut.py ${{ inputs.list }}
