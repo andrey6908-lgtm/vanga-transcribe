@@ -1,0 +1,57 @@
+name: konyukhova_transcribe_chunks
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Список кусков через запятую, имена ассетов без .m4a (например NTV_Zhivaya_Vanga_20231008_chunk00,...)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+    steps:
+      - id: gen
+        run: |
+          list="${{ github.event.inputs.chunks }}"
+          json=$(python3 -c "import json,sys; print(json.dumps([s for s in '$list'.split(',') if s]))")
+          echo "matrix={\"chunk\":$json}" >> "$GITHUB_OUTPUT"
+  transcribe:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q openai-whisper
+          mkdir -p work/json
+      - name: Скачивание куска
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work
+          gh release download konyukhova-chunks -R ${{ github.repository }} -p "${{ matrix.chunk }}.m4a" --clobber
+          ls -lh "${{ matrix.chunk }}.m4a"
+      - name: Расшифровка Whisper large-v3 (русский)
+        run: |
+          cd work
+          whisper "${{ matrix.chunk }}.m4a" --model large-v3 --language ru --output_format json --output_dir json/ --verbose False
+          ls -la json/
+      - name: Загрузка результата сразу после этого куска
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work
+          if ls json/*.json 2>/dev/null; then
+            gh release upload konyukhova-chunks json/*.json -R ${{ github.repository }} --clobber
+            echo "Загружено: ${{ matrix.chunk }}"
+          else
+            echo "НЕТ JSON для ${{ matrix.chunk }} — расшифровка не завершилась"
+          fi
