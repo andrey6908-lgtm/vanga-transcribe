@@ -553,7 +553,7 @@ class Vid:
             if not ok_frame:
                 first_dark = self.last is None or _is_dark(self.last, thresh=14.0)
                 if first_dark:
-                    raise SystemExit("НЕЧАЙ: клип не прогружается (чёрный/смаз после 3 попыток сдвига) — %s" % self.path)
+                    raise RuntimeError("НЕЧАЙ: клип не прогружается (чёрный/смаз после 3 попыток сдвига) — %s" % self.path)
         return self.last if self.last is not None else placeholder(self.label, self.size)
 
 

@@ -682,7 +682,7 @@ def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2):
         _ov0 = _source_crop(_ck)
         _frame0 = vid_at(_ck, _cstart, 0.01, zoom=1.0 + _ov0.get("vzoom", 0.0), cx=_ov0.get("cx", 0.5), cy=_ov0.get("cy", 0.5))
         if C._is_dark(_frame0):
-            raise SystemExit("НЕЧАЙ: окно4 чёрное даже после перезагрузки — %s@%s (кусок %s)" % (_ck, _cstart, PIECE))
+            raise RuntimeError("НЕЧАЙ: окно4 чёрное даже после перезагрузки — %s@%s (кусок %s)" % (_ck, _cstart, PIECE))
     GAP = 16; cw, ch = (W - 3 * GAP) // 2, (H - 3 * GAP) // 2
     rects = [(GAP, GAP), (GAP * 2 + cw, GAP), (GAP, GAP * 2 + ch), (GAP * 2 + cw, GAP * 2 + ch)]
     conv = min(1.6, max(0.6, d - hold - 0.2))

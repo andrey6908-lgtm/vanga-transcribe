@@ -27,7 +27,7 @@ SPEC += seq(128, [
     ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='временно · отстроится'), 1.6),
     ("silhouette", lambda w: SILH(w, []), 1.6),
     ("vid", lambda w: V(w, "floods_carpathians_2008_oqin4Sdef-8", 150, 'катастрофа', None), 1.6),
-    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 30, 'большая война', None, vzoom=0.5, cx=0.6, cy=0.35), 1.6),
+    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 12, 'большая война', None, vzoom=0.5, cx=0.6, cy=0.35), 1.6),
     ("figury3", lambda w: FIG3(w, ["?", "?", "?"]), 1.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5909), perevod=None, source=None), 1.6),
     ("pechat", lambda w: PECH(w, bg_v("V001", 6015, move='left'), 'В ЗАПИСИ ЕСТЬ'), 1.5),

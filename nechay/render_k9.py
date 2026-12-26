@@ -82,7 +82,7 @@ SPEC += seq(118, [
 ])
 SPEC += seq(119, [
     ("lenta", lambda w: LENTA(w, bg_v("V001", 5961, move='in'), [2005, 2006, 2008, 2009, 2010, 2011, 2012, 2014, 2018, 2019, 2020, 2022, 2023, 2025, 2026], 11), 2.0),
-    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 28, None, None, vzoom=0.5, cx=0.6, cy=0.35), 2.2),
+    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 8, None, None, vzoom=0.5, cx=0.6, cy=0.35), 2.2),
     ("doc", lambda w: D(w, "S007_fakty_ictv_2022_view.png", 'Факти ICTV', '16.03.2022', bg_v("verkhniy_yasenov_PJLunPfyVB8", 75, move='out'), box=None), 2.9),
     ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 77.0, None, None), None),
     ("word", lambda w: W(w, 'слова жены — без указания, откуда', bg_v("verkhniy_yasenov_PJLunPfyVB8", 75), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.2),
