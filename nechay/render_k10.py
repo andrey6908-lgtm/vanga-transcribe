@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """НЕЧАЙ — K10: Нарост осыпается; финал голосом Нечая; призыв до титров (n126-138 + хвост)
-Переведено из sborka/RASKADROVKA.tsv механиком-агентом 26.12.2026 (задание п.3, правки координатора по
-RASKADROVKA_check.txt — круг 2: разнесение повторов "лица у стены" с вариацией движения, doc() через
-_view/_full+box, третя/світова, CTA с текстом). Порядок внутри реплики — через seq()/altorder(). ТАЙМЛАЙН
-ЧЕРНОВОЙ (озвучка пересобирается) — секунды блоков пересчитаются сами через bounds()/repl()."""
+Переведено из sborka/RASKADROVKA.tsv механиком-агентом 26.12.2026 (задание п.3, правки координатора:
+круг 2 — "лицо у стены"/doc _view-_full/CTA; круг 3 — абстрактные bg= через нейтральный пул
+карпаты/село/руки/город-с-дрона, шаг >=8с, кэп 2 на (файл,секунда) по всему фильму, не "последний
+живой план"). Порядок внутри реплики — через seq()/altorder(). Таймлайн финален (voice.mp3 1356.3с,
+релиз nechay-voice)."""
 from plan import *
 init(10)
 
 SPEC = []
 SPEC += seq(126, [
-    ("narost", lambda w: NAROST(w, bg_v("V001", 5871, move='left'), [], mode="osypaetsya"), 4.7),
+    ("narost", lambda w: NAROST(w, bg_v("V001", 5817, move='in'), [], mode="osypaetsya"), 4.7),
 ])
 SPEC += seq(127, [
     ("vid", lambda w: V(w, "V001", 2470, None, None), 2.4),
     ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 20, None, None), 2.3),
-    ("vid", lambda w: V(w, "V001", 5874, None, None, move='right'), 2.3),
+    ("vid", lambda w: V(w, "V001", 5823, None, None, move='in'), 2.3),
 ])
 SPEC += seq(128, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5798), perevod=None, source=None), 1.6),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'bukov', 'zakarp', 'vostok_yug', 'galich'}, label='страну поделят соседи'), 1.6),
-    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'bukov', 'zakarp', 'vostok_yug', 'galich'}, label='временно · отстроится'), 1.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'galich', 'bukov'}, label='страну поделят соседи'), 1.6),
+    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'zakarp', 'galich', 'bukov'}, label='временно · отстроится'), 1.6),
     ("silhouette", lambda w: SILH(w, []), 1.6),
     ("vid", lambda w: V(w, "floods_carpathians_2008_oqin4Sdef-8", 150, 'катастрофа', None), 1.6),
     ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 30, 'большая война', None), 1.6),
     ("figury3", lambda w: FIG3(w, ["?", "?", "?"]), 1.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5909), perevod=None, source='голос Нечая подкладом тихо'), 1.6),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5877, move='in'), 'В ЗАПИСИ ЕСТЬ'), 1.5),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5826, move='in'), 'В ЗАПИСИ ЕСТЬ'), 1.5),
 ])
 SPEC += seq(129, [
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4645, None, None), 2.6),
@@ -35,21 +36,21 @@ SPEC += seq(129, [
     ("silhouette", lambda w: SILH(w, []), 2.4),
 ])
 SPEC += seq(130, [
-    ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5880, move='out'), ['Путин']), 2.2),
+    ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5829, move='in'), ['Путин']), 2.2),
     ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5995, move="out"), ["Путин", "Торонто", "2021", "война с Россией"]), 8.8),
 ])
 SPEC += seq(131, [
     ("karta", lambda w: KUA(w, mode='pustaya', parts=None, label='раздела нет'), 2.4),
-    ("kalendar", lambda w: KAL(w, bg_v("V001", 5883, move='left'), [2011, 2012, 2013], stop=2012, label='рубеж прошёл без катастрофы'), 2.4),
-    ("word", lambda w: W(w, 'третьей мировой нет', bg_v("moliar_1992_JmhCntzcJCA", 4650), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("kalendar", lambda w: KAL(w, bg_v("V001", 5832, move='in'), [2011, 2012, 2013], stop=2012, label='рубеж прошёл без катастрофы'), 2.4),
+    ("word", lambda w: W(w, 'третьей мировой нет', bg_v("verkhniy_yasenov_PJLunPfyVB8", 84, move='right'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 18, None, None), 2.4),
     ("word", lambda w: W(w, 'временное ли явление — не знает никто', bg_v("carpathians_drone_cf4IBzeZO3g", 170), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("vid", lambda w: V(w, "V001", 5960, None, None), 2.4),
+    ("vid", lambda w: V(w, "V001", 5835, None, None, move='in'), 2.4),
 ])
 SPEC += seq(132, [
-    ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5892, move='out'), ['2021']), 2.4),
+    ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5841, move='in'), ['2021']), 2.4),
     ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5995, move="left"), ["2021", "короткая война"]), 4.8),
-    ("word", lambda w: W(w, 'исключают друг друга', bg_v("V001", 5898, move='right'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'исключают друг друга', bg_v("V001", 5844, move='in'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("vid", lambda w: V(w, "V012", 33, None, None), 2.4),
 ])
 SPEC += seq(133, [
@@ -57,7 +58,7 @@ SPEC += seq(133, [
     ("word", lambda w: W(w, 'за десять дней до гибели — съёмочная группа', bg_f("berdnyk_01.jpg", zoom=0.1), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "V001", 2375, None, None), 2.6),
     ("word", lambda w: W(w, 'отказывал во встречах после 15 июля', bg_v("V001", 55), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("kalendar", lambda w: KAL(w, bg_v("V001", 5901, move='in'), [2010, 2011, 2012], stop='15 июля 2011', label='15 июля 2011'), 2.6),
+    ("kalendar", lambda w: KAL(w, bg_v("V001", 5847, move='in'), [2010, 2011, 2012], stop='15 июля 2011', label='15 июля 2011'), 2.6),
     ("vid", lambda w: V(w, "nechay_death_2011_e8b4vifVbKQ", 30, None, None), 2.6),
     ("pechat", lambda w: PECH(w, bg_v("nechay_death_2011_e8b4vifVbKQ", 50), 'РАССКАЗ ОДНОГО ЧЕЛОВЕКА · ПРОВЕРИТЬ НЕЛЬЗЯ'), 2.6),
     ("vid", lambda w: V(w, "nechay_death_2011_e8b4vifVbKQ", 130, None, None), 2.6),
@@ -66,24 +67,24 @@ SPEC += seq(134, [
     ("vid", lambda w: V(w, "V001", 6005, None, None), 2.6),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 280, None, None), 2.6),
     ("word", lambda w: W(w, 'запись не доказывает и не опровергает', bg_v("carpathians_drone_cf4IBzeZO3g", 282), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("number", lambda w: N(w, '20 лет', 'несколько минут → двадцать лет → десятки пророчеств', bg_v("carpathians_drone_cf4IBzeZO3g", 282), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("number", lambda w: N(w, '20 лет', 'несколько минут → двадцать лет → десятки пророчеств', bg_v("verkhniy_yasenov_PJLunPfyVB8", 93, move='in'), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "V001", 2640, None, None), 2.5),
 ])
 SPEC += seq(135, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5795), perevod=None, source=None), 2.4),
-    ("word", lambda w: W(w, 'или это сказали за него?', bg_v("V001", 5904, move='out'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5913, move='in'), '?'), 1.5),
-    ("narost", lambda w: NAROST(w, bg_v("V001", 5916, move='out'), ['ЗАГОЛОВОК ПРО МОЛЬФАРА']), 4.8),
+    ("word", lambda w: W(w, 'или это сказали за него?', bg_v("V001", 5853, move='in'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5856, move='in'), '?'), 1.5),
+    ("narost", lambda w: NAROST(w, bg_v("V001", 5859, move='in'), ['ЗАГОЛОВОК ПРО МОЛЬФАРА']), 4.8),
 ])
 SPEC += seq(136, [
-    ("vid", lambda w: V(w, "V001", 5919, None, None, move='left'), 2.4),
+    ("vid", lambda w: V(w, "V001", 5862, None, None, move='in'), 2.4),
     ("golos", lambda w: GD(w, bg_v("V001", 5945), 1343.913, 1348.401, gap=None, title=None), 2.1),
 ])
 SPEC += seq(137, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5908), perevod='Нічого так не учить людину як біда', source=None), None),
 ])
 SPEC += seq(138, [
-    ("word", lambda w: W(w, 'Ничто так не учит человека, как беда', bg_v("V001", 5922, move='right'), px=72), 2.9),
+    ("word", lambda w: W(w, 'Ничто так не учит человека, как беда', bg_v("V001", 5868, move='in'), px=72), 2.9),
 ])
 
 # ---- ХВОСТ после голоса n138 (музыка тихо, ~30 с; его слово: призыв ДО титров источников) ----

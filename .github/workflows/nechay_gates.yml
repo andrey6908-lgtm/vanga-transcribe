@@ -18,5 +18,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           KINO_VERBOSE: "1"
         run: |
-          cd nechay && mkdir -p voice && gh release download nechay -R ${{ github.repository }} -p timeline.json -p words.json -D voice --clobber
+          cd nechay && mkdir -p voice && gh release download nechay-voice -R ${{ github.repository }} -p timeline.json -p words.json -D voice --clobber
           for p in ${{ inputs.pieces }}; do echo "=== $p"; python3 render_$p.py --gates 2>&1 | grep -v Warning; done

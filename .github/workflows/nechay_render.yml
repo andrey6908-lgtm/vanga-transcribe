@@ -23,12 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
-      - name: архив из релиза nechay (фото, снимки экрана, голос; хроника — ленивая нарезка cut_cache.py при рендере)
+      - name: архив из релизов nechay (фото, снимки экрана) и nechay-voice (дорожка; хроника — ленивая нарезка cut_cache.py при рендере)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd nechay && mkdir -p archiv/video archiv/foto archiv/doc archiv/_src voice
-          for a in foto_ok.tar scans_ok.tar voice.mp3 timeline.json words.json; do gh release download nechay -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"; done
+          for a in foto_ok.tar scans_ok.tar; do gh release download nechay -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"; done
+          for a in voice.mp3 timeline.json words.json; do gh release download nechay-voice -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"; done
           [ -f foto_ok.tar ] && tar xf foto_ok.tar -C archiv/foto
           [ -f scans_ok.tar ] && tar xf scans_ok.tar -C archiv/doc
           mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true

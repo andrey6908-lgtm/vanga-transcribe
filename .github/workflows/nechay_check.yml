@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd nechay && mkdir -p voice
-          gh release download nechay -R ${{ github.repository }} -p timeline.json -p words.json -p voice.mp3 -D voice --clobber
+          gh release download nechay-voice -R ${{ github.repository }} -p timeline.json -p words.json -p voice.mp3 -D voice --clobber
           gh release download nechay -R ${{ github.repository }} -p "${{ inputs.name }}*" --clobber
           if ls ${{ inputs.name }}.part* >/dev/null 2>&1; then cat ${{ inputs.name }}.part* > full.mp4; else cp ${{ inputs.name }}.mp4 full.mp4; fi
           ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate,sample_rate -of default=nw=1 full.mp4
