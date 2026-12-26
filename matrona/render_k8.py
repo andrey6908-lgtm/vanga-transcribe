@@ -63,7 +63,7 @@ SPEC += [
 t91 = repl(91, [None])
 SPEC += [
     G(t91[0], "golos_05.mp3", kto="Антонина Малахова", god="радио «Радонеж»", win=9.0,
-      bg=[(0.0, bg_v("moscow_1950s_tram", 300)), (4.0, bg_f("katushka_04.jpg")),
+      bg=[(0.0, bg_v("moscow_1950s_tram", 300, **crop("RFE"))), (4.0, bg_f("katushka_04.jpg")),
           (7.5, bg_v("shodnya_station", 140))]),
 ]
 
