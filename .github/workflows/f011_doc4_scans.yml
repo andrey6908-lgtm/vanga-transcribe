@@ -14,10 +14,15 @@ jobs:
           mkdir -p f011/scans
           pdftoppm -png -f 2 -l 16 -r 200 f011/scans/doc4_harriman_meeting_eng.pdf f011/scans/doc4_harriman_eng_s
           ls -la f011/scans/doc4_harriman_eng_s*
-      - name: commit result
+      - name: commit result (с повтором при гонке с другими пушами)
         run: |
           git config user.email "andrey6908-lgtm@users.noreply.github.com"
           git config user.name "andrey6908-lgtm"
           git add f011/scans/doc4_harriman_eng_s*.png
           git commit -m "f011: страницы 2-16 doc4 (Гарриман-Андропов) извлечены" || echo "nothing to commit"
-          git push
+          for i in 1 2 3 4 5; do
+            git push && break
+            echo "push отклонён, пробую rebase (попытка $i)"
+            git pull --rebase origin HEAD
+            sleep 5
+          done
