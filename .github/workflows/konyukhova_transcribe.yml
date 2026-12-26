@@ -10,9 +10,49 @@ on:
         description: "Список видео через запятую (пусто = все 10)"
         required: false
         default: ""
+      extra_audio:
+        description: "Имя произвольного аудио-ассета уже в релизе konyukhova (с расширением, напр. 5-3MSwHQq8I.wav) — расшифровать отдельно от основной матрицы"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
+  transcribe_extra:
+    if: github.event.inputs.extra_audio != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q openai-whisper
+          mkdir -p konyukhova_extra/json
+      - name: Скачивание аудио-ассета
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova_extra
+          gh release download konyukhova -R ${{ github.repository }} -p "${{ github.event.inputs.extra_audio }}" --clobber
+          ls -lh "${{ github.event.inputs.extra_audio }}"
+      - name: Расшифровка Whisper (русский)
+        run: |
+          cd konyukhova_extra
+          model="${{ github.event.inputs.model }}"
+          model="${model:-large-v3}"
+          whisper "${{ github.event.inputs.extra_audio }}" --model "$model" --language ru --output_format json --output_dir json/ --verbose False
+          ls -la json/
+      - name: Загрузка результата
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova_extra
+          if ls json/*.json 2>/dev/null; then
+            gh release upload konyukhova json/*.json -R ${{ github.repository }} --clobber
+          else
+            echo "НЕТ JSON — расшифровка не завершилась"
+          fi
   transcribe:
     runs-on: ubuntu-latest
     timeout-minutes: 360
