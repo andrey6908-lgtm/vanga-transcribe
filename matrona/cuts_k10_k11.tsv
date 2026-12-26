@@ -1,0 +1,34 @@
+# МАТРОНА — нарезка для К10/К11 (id<TAB>start<TAB>dur), см. matrona_cut.yml. id = slug файла-источника
+# (как в katalog_ALL.tsv, без __ytid/.mp4). 1930_bells_demolition@0 и moscow_1950s_tram@60 уже нарезаны
+# первым инженером (cuts_k1_k5_k6*.tsv) — здесь не повторяем.
+1930_bells_demolition	15	5
+2020_moskva_pustaya_02	10	5
+bread_queue_1991	2	5
+bread_queue_1991	18	5
+cathedral_closure_1930	265	5
+cathedral_closure_1930	280	5
+golos__i3noQx8WFLw	10	5
+kremlin_moscow_1960	100	5
+shodnya_station	0	6
+video_2_pokrovskii	465	6
+video_4_tomb	350	6
+video_4_tomb	440	6
+matron_danilovo	160	6
+matron_danilovo	260	5
+matron_danilovo	460	25
+matrona_ochered	20	5
+matrona_ochered	150	5
+staroe_i_novoe_1929	1120	5
+staroe_i_novoe_1929	1124	5
+video_1_march1998	1050	5
+video_1_march1998	1060	5
+video_1_march1998	10	6
+video_1_march1998	1100	5
+video_1_march1998	1200	5
+video_1_march1998	20	5
+video_2_pokrovskii	10	5
+video_2_pokrovskii	560	6
+video_3_queues	960	5
+video_4_tomb	380	6
+video_6_mamontov_2019	1770	5
+video_6_mamontov_2019	2470	5
