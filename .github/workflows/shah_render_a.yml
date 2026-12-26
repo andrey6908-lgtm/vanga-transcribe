@@ -1,0 +1,88 @@
+name: shah_render_a
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "машин параллельно"
+        default: "20"
+      smoke:
+        description: "1 = каждый 45-й кадр одной машиной → контактный лист"
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      frames: ${{ steps.m.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shah/voice && gh release download shah -R ${{ github.repository }} -p timeline.json -D shah/voice --clobber
+          python3 - <<'EOF2' >> $GITHUB_OUTPUT
+          import json, math
+          tl = json.load(open("shah/voice/timeline.json", encoding="utf-8")); F = math.ceil((tl[-1]["end"] + 1.0) * 30)
+          S = 1 if "${{ inputs.smoke }}" == "1" else int("${{ inputs.shards }}"); per = math.ceil(F / S)
+          items = [{"i": i, "from": i * per, "to": min(F, (i + 1) * per)} for i in range(S) if i * per < F]
+          print("matrix=" + json.dumps({"include": items})); print("frames=%d" % F)
+          EOF2
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: материалы
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get install -y fonts-dejavu-core >/dev/null 2>&1 || (sudo apt-get update -y && sudo apt-get install -y fonts-dejavu-core)
+          npm init -y >/dev/null && npm i puppeteer@23 >/dev/null 2>&1
+          mkdir -p shah/voice && gh release download shah -R ${{ github.repository }} -p timeline.json -D shah/voice --clobber
+          cd shah && gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo1.tar --clobber && tar xf shah_foto_yandex_delo1.tar && rm shah_foto_yandex_delo1.tar
+      - name: рендер шарда
+        env:
+          FRAMES: ${{ matrix.to }}
+          FROM: ${{ matrix.from }}
+          STEP: ${{ inputs.smoke == '1' && '45' || '1' }}
+          SUBS: "1"
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          node shah/zal/render.mjs
+          ls shah/zal/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zal-${{ matrix.i }}
+          path: shah/zal/frames/*.jpg
+          retention-days: 2
+  encode:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zal-*
+          path: shah/zal/frames
+          merge-multiple: true
+      - name: накладки, звук, сборка
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+          cd shah && mkdir -p voice && gh release download shah -R ${{ github.repository }} -p voice.mp3 -p timeline.json -D voice --clobber
+          ls zal/frames | wc -l
+          if [ "${{ inputs.smoke }}" = "1" ]; then python3 delo1_a_post.py --out out_a --smoke; else python3 delo1_a_post.py --out out_a; fi
+          cd out_a && for f in *.jpg *.mp4; do [ -f "$f" ] && gh release upload shah "$f" -R ${{ github.repository }} --clobber; done; ls

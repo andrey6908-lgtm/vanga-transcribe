@@ -81,3 +81,39 @@ def encode(shots, out, name, sfx, music="mystery.mp3", music_gain=0.16, sheet_na
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", vpath, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1,scale=384:-1,tile=5x%d" % (int(total) // 5 + 1), "-frames:v", "1", os.path.join(out, sheet_name)], check=True)
     os.remove(vpath); print("готово:", final)
+
+def encode_frames(frames_dir, total, overlay, out, name, sfx_events, music="tense.mp3", music_gain=0.14, sheet_name="sheet.jpg"):
+    """видео из готовых кадров NNNNN.jpg (3D) + 2D-накладка overlay(im, t) + звук; sfx_events [(t, имя.mp3, усиление)]"""
+    os.makedirs(out, exist_ok=True); nfr = int(total * FPS); vpath = os.path.join(out, "video_tmp.mp4")
+    p = subprocess.Popen([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", vpath], stdin=subprocess.PIPE)
+    last = None
+    for f in range(nfr):
+        fp = os.path.join(frames_dir, "%05d.jpg" % f)
+        if os.path.exists(fp): last = Image.open(fp).convert("RGB")
+        im = last if last is not None else Image.new("RGB", (W, H), (0, 0, 0))
+        if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
+        im = overlay(im, f / FPS); p.stdin.write(np.asarray(im, np.uint8).tobytes())
+        if f % 300 == 0: print("кадр", f, "/", nfr, flush=True)
+    p.stdin.close(); p.wait()
+    SR = 48000
+    def load(path, dur=None):
+        cmd = [C.ffmpeg(), "-v", "error", "-i", path] + (["-t", "%.3f" % dur] if dur else []) + ["-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
+        return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32)
+    mix = np.zeros(int(total * SR) + SR, np.float32); v = load(os.path.join(VOICE, "voice.mp3")); mix[:len(v)] += v
+    if music:
+        try:
+            m = load(os.path.join(ZVUK, music))
+            if len(m) < len(mix): m = np.tile(m, int(len(mix) / len(m)) + 1)
+            m = m[:len(mix)].copy(); m[-2 * SR:] *= np.linspace(1, 0, 2 * SR); mix += m * music_gain
+        except Exception as e: print("подложка:", e)
+    for t, nm, g in sfx_events:
+        try:
+            s = load(os.path.join(ZVUK, nm), 1.6); i0 = int(t * SR); mix[i0:i0 + len(s)] += s[:len(mix) - i0] * g
+        except Exception as e: print("sfx", nm, e)
+    pk = float(np.max(np.abs(mix))) or 1.0
+    if pk > 0.98: mix *= 0.98 / pk
+    wav = os.path.join(out, "mix.wav"); subprocess.run([C.ffmpeg(), "-y", "-v", "error", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-i", "-", wav], input=mix[:int(total * SR)].astype(np.float32).tobytes(), check=True)
+    final = os.path.join(out, name)
+    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", vpath, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
+    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1,scale=384:-1,tile=5x%d" % (int(total) // 5 + 1), "-frames:v", "1", os.path.join(out, sheet_name)], check=True)
+    os.remove(vpath); print("готово:", final)
