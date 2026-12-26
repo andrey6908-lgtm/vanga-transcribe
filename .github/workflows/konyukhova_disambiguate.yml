@@ -1,0 +1,69 @@
+name: konyukhova_disambiguate
+on:
+  workflow_dispatch:
+    inputs:
+      clips:
+        description: "Список ассетов (без .wav) через запятую, лежат в релизе konyukhova-chunks"
+        required: true
+        default: "ntv_4718_4728,vng_1208_1220"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+    steps:
+      - id: gen
+        run: |
+          clips="${{ github.event.inputs.clips }}"
+          passes='["largev3_greedy","largev3_sampled","medium"]'
+          python3 -c "
+          import json
+          clips = [c for c in '''$clips'''.split(',') if c]
+          passes = json.loads('$passes')
+          combos = [{'clip': c, 'pass': p} for c in clips for p in passes]
+          print(json.dumps(combos))
+          " > combos.json
+          echo "matrix={\"include\":$(cat combos.json)}" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q openai-whisper
+          mkdir -p work/out
+      - name: Скачивание фрагмента
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work
+          gh release download konyukhova-chunks -R ${{ github.repository }} -p "${{ matrix.clip }}.wav" --clobber
+      - name: Прогон (${{ matrix.pass }})
+        run: |
+          cd work
+          case "${{ matrix.pass }}" in
+            largev3_greedy)
+              whisper "${{ matrix.clip }}.wav" --model large-v3 --language ru --temperature 0 --output_format txt --output_dir out/ --verbose False ;;
+            largev3_sampled)
+              whisper "${{ matrix.clip }}.wav" --model large-v3 --language ru --temperature 0.2 --best_of 5 --output_format txt --output_dir out/ --verbose False ;;
+            medium)
+              whisper "${{ matrix.clip }}.wav" --model medium --language ru --temperature 0 --output_format txt --output_dir out/ --verbose False ;;
+          esac
+          mv "out/${{ matrix.clip }}.txt" "out/${{ matrix.clip }}__${{ matrix.pass }}.txt" 2>/dev/null || true
+          cat "out/${{ matrix.clip }}__${{ matrix.pass }}.txt" || echo "НЕТ РЕЗУЛЬТАТА"
+      - name: Загрузка результата
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work
+          if ls out/*.txt 2>/dev/null; then
+            gh release upload konyukhova-chunks out/*.txt -R ${{ github.repository }} --clobber
+          fi
