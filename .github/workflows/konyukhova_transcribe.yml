@@ -6,34 +6,48 @@ jobs:
   transcribe:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        video:
+          - NTV_Zhivaya_Vanga_20231008
+          - YT_4C0b5tzLysw
+          - YT_5n_AJToasmM
+          - YT_9NI0fShTFA4
+          - YT_LhTTpdRV1YA
+          - YT_OQPv4juKmS0
+          - YT_P0lVzwv4L1c
+          - YT_VI3v_s2lwro
+          - YT_VNgKJYxvVzU
+          - YT_fRZy0HM6Nyw
     steps:
       - uses: actions/checkout@v4
       - name: Подготовка
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q openai-whisper
-          mkdir -p konyukhova/words konyukhova/json
-      - name: Скачивание видео и субтитров
+          mkdir -p konyukhova/json
+      - name: Скачивание одного видео
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd konyukhova
-          # Скачивание видео из релиза
-          gh release download konyukhova -R ${{ github.repository }} -p "*.mp4" -p "*.vtt" --clobber 2>&1 | head -5
-          ls -lh *.mp4 *.vtt 2>&1 | head -20
+          gh release download konyukhova -R ${{ github.repository }} -p "${{ matrix.video }}.mp4" --clobber
+          ls -lh "${{ matrix.video }}.mp4"
       - name: Расшифровка Whisper (large-v3, русский)
         run: |
           cd konyukhova
-          for video in *.mp4; do
-            echo "=== Расшифровываю $video ==="
-            whisper "$video" --model large-v3 --language ru --output_format json --output_dir json/ --verbose False 2>&1 | tail -3
-          done
+          whisper "${{ matrix.video }}.mp4" --model large-v3 --language ru --output_format json --output_dir json/ --verbose False
           ls -la json/
-      - name: Загрузка результатов
+      - name: Загрузка результата сразу после этого видео
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd konyukhova
-          git config user.name konyukhova-bot && git config user.email konyukhova@users.noreply.github.com
-          gh release upload konyukhova json/*.json -R ${{ github.repository }} --clobber 2>&1 | tail -5
-          echo "Расшифровка завершена!"
+          if ls json/*.json 2>/dev/null; then
+            gh release upload konyukhova json/*.json -R ${{ github.repository }} --clobber
+            echo "Загружено: ${{ matrix.video }}"
+          else
+            echo "НЕТ JSON для ${{ matrix.video }} — расшифровка не завершилась"
+          fi
