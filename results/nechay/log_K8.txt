@@ -1,0 +1,9 @@
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V012.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/verkhniy_yasenov_PJLunPfyVB8.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V004.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/floods_carpathians_2008_oqin4Sdef-8.mp4 (кэш ограничен 2)
+КУСОК K8: 100.9 с, кадров 41 · живая картинка 81.6 с (81%) · вставки 19.3 с (19%) · самый долгий кадр 4.35 с (vid @65.5)
+готово: out/NECHAY_K8.mp4
