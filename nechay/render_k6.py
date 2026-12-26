@@ -16,8 +16,8 @@ SPEC += seq(61, [
     ("vid", lambda w: V(w, "V014", 5, None, None), 2.6),
     ("word", lambda w: W(w, 'первые две минуты — текст, которого в фильме нет', bg_v("moliar_1992_JmhCntzcJCA", 4570), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 5890, None, None), 2.6),
-    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', 'перевод Карасёва · 29.08.2009', bg_v("carpathians_drone_cf4IBzeZO3g", 151, move='out'), box=None), 3.0),
-    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 151), 'НЕ ПОЗЖЕ АВГУСТА 2009'), 2.6),
+    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', 'перевод Карасёва · 29.08.2009', bg_v("carpathians_drone_cf4IBzeZO3g", 173, move='right'), box=None), 3.0),
+    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 173), 'НЕ ПОЗЖЕ АВГУСТА 2009'), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4575, None, None), 2.6),
     ("title", lambda w: T(w, 'Одна копия', 'не позднее августа 2009 · статус: вероятно', bg_v("moliar_1992_JmhCntzcJCA", 4578)), 3.0),
 ])
@@ -29,8 +29,8 @@ SPEC += seq(63, [
 ])
 SPEC += seq(64, [
     ("word", lambda w: W(w, 'Государства нет', bg_v("moliar_1992_JmhCntzcJCA", 4576), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 162, move='left'), 'В ЗАПИСИ ЕСТЬ · одна копия'), 2.4),
-    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'газета', '«лучшей Рады не будет»', bg_v("carpathians_drone_cf4IBzeZO3g", 162), box=None), 2.6),
+    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 184, move='in'), 'В ЗАПИСИ ЕСТЬ · одна копия'), 2.4),
+    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'газета', '«лучшей Рады не будет»', bg_v("carpathians_drone_cf4IBzeZO3g", 184), box=None), 2.6),
 ])
 SPEC += seq(65, [
     ("okno", lambda w: OKNO(w, bg_v("moliar_1992_JmhCntzcJCA", 4596), perevod=None, source='голос спрашивающего подкладом'), 2.2),
@@ -51,8 +51,8 @@ SPEC += seq(69, [
     ("word", lambda w: W(w, 'Мы ещё не дошли до вершины беды', bg_v("moliar_1992_JmhCntzcJCA", 4610), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.0),
 ])
 SPEC += seq(70, [
-    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', '29.08.2009 · «будет в семь раз хуже»', bg_v("carpathians_drone_cf4IBzeZO3g", 173, move='right'), box=None), 3.0),
-    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 173), 'В ЗВУКЕ НЕ НАЙДЕНО'), 2.7),
+    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', '29.08.2009 · «будет в семь раз хуже»', bg_v("carpathians_drone_cf4IBzeZO3g", 195, move='out'), box=None), 3.0),
+    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 195), 'В ЗВУКЕ НЕ НАЙДЕНО'), 2.7),
 ])
 SPEC += seq(71, [
     ("vid", lambda w: V(w, "hutsul_village_hERTTBfjrqA", 60, None, None), 2.0),
@@ -71,9 +71,9 @@ SPEC += seq(73, [
 ])
 SPEC += seq(74, [
     ("word", lambda w: W(w, 'Украина не будет настоящей', bg_v("moliar_1992_JmhCntzcJCA", 4648), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 184, move='in'), 'В ЗАПИСИ ЕСТЬ · одна копия'), 2.6),
+    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 206, move='left'), 'В ЗАПИСИ ЕСТЬ · одна копия'), 2.6),
     ("golos", lambda w: GD(w, bg_v("moliar_1992_JmhCntzcJCA", 4650), 722.73, 737.536, gap=(727.1718, 733.0942), title='неразборчиво'), 2.6),
-    ("word", lambda w: W(w, 'каждая религия, каждое государство — через кровь · войнами', bg_v("carpathians_drone_cf4IBzeZO3g", 195, move='out'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("word", lambda w: W(w, 'каждая религия, каждое государство — через кровь · войнами', bg_v("carpathians_drone_cf4IBzeZO3g", 217, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "maidan_2014_OhWa4SW-prY", 120, '2014', None), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4655, None, None), 2.0),
 ])
@@ -93,14 +93,14 @@ SPEC += seq(78, [
 ])
 SPEC += seq(79, [
     ("word", lambda w: W(w, 'человек предполагает, а Бог располагает', bg_v("moliar_1992_JmhCntzcJCA", 4676), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.1),
-    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 206, move='left'), 'В ЗАПИСИ ЕСТЬ · машина слышит неуверенно'), 2.1),
+    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 228, move='in'), 'В ЗАПИСИ ЕСТЬ · машина слышит неуверенно'), 2.1),
 ])
 SPEC += seq(80, [
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4680, None, None), 2.6),
     ("word", lambda w: W(w, 'какие враги · какой народ — не сказано', bg_v("moliar_1992_JmhCntzcJCA", 4682), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "yanukovich_2010_JRFbBNnaalk", 140, 'флаг и трезубец — давно государственные', None), 2.6),
     ("karta", lambda w: KUA(w, mode='pustaya', parts=None, label='страна уже есть'), 2.6),
-    ("word", lambda w: W(w, 'настоящей, по его мерке, ещё не стала', bg_v("carpathians_drone_cf4IBzeZO3g", 217, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("word", lambda w: W(w, 'настоящей, по его мерке, ещё не стала', bg_v("carpathians_drone_cf4IBzeZO3g", 239, move='out'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 5895, None, None), 2.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5883), perevod=None, source=None), 2.5),
 ])

@@ -58,7 +58,12 @@ def repl(n, durs):
     t1 = (nxt["start"] - Kn.T0) if same_block else rep_end(n)   # до начала СЛЕДУЮЩЕЙ реплики ТОГО ЖЕ блока (не до конца своей — иначе
     total = t1 - t0                                             # пауза между репликами целиком достаётся тому плану, что оказался последним после seq())
     fixed = sum(d for d in durs if d is not None); nimpl = durs.count(None)
-    if nimpl == 0 and fixed > total > 0:
+    if nimpl == 0 and fixed > 0 and total > 0 and abs(fixed - total) > 0.01:
+        # его слово 26.12 (круг 8): раньше масштабировали только когда сумма БОЛЬШЕ бюджета — если
+        # раскадровка (с черновыми длительностями) даёт сумму МЕНЬШЕ бюджета финального таймлайна,
+        # остаток целиком доставался последнему кадру реплики (visually «завис» дольше, чем нарисован
+        # в раскадровке — ломало правило «кадр не длиннее 2/4 с»). Масштабируем пропорционально в ОБЕ
+        # стороны, как и было для сжатия — так все кадры реплики получают честную долю остатка.
         k = total / fixed; durs = [d * k for d in durs]; fixed = total
     impl = max(0.0, total - fixed) / nimpl if nimpl else 0.0
     out = []; t = t0
@@ -77,13 +82,21 @@ def altorder(items, last=None):
     на каждом шаге берётся самый частый из ОСТАВШИХСЯ вид, которым можно не повторить предыдущий; когда
     выбора нет (один вид исчерпал «соседей») — одно соседство того же вида неизбежно, это не ошибка алгоритма,
     а нехватка видов разного типа в этой реплике (см. список для режиссёра в отчёте). last — вид, которым
-    закончилась предыдущая реплика (чтобы не повторить его первым же кадром этой)."""
+    закончилась предыдущая реплика (чтобы не повторить его первым же кадром этой).
+    Его слово 26.12 (круг 8): тот же гейт держит «текст на тексте» — соседство ЛЮБЫХ двух видов из Kn.TEXTY
+    (title/word/number/pechat/slovo_nabor/plashki_gasnut), не только одинаковых — altorder теперь избегает
+    и этого тоже (conflicts), тем же жадным алгоритмом."""
     from collections import Counter
+    texty = Kn.TEXTY
+
+    def conflicts(a, b):
+        if a == b: return True
+        return a in texty and b in texty
     pool = list(items); out = []
     while pool:
         cnt = Counter(it[0] for it in pool); prev = out[-1][0] if out else last
         pool.sort(key=lambda it: -cnt[it[0]])
-        pick = next((it for it in pool if it[0] != prev), pool[0])
+        pick = next((it for it in pool if not conflicts(it[0], prev)), pool[0])
         pool.remove(pick); out.append(pick)
     return out
 def seq(n, items):

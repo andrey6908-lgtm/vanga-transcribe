@@ -706,6 +706,28 @@ INSERT = {"okno", "doc", "map", "title", "word", "number", "pechat", "golos_doro
 TEXTY = {"title", "word", "number", "pechat", "slovo_nabor", "plashki_gasnut"}
 LONG_INSERT = {"okno", "doc", "map", "karta_ua", "lenta", "kalendar", "silhouette", "figury3", "okna4", "split2"}   # вставки-«сцены» до 5,6 с (не короткая перебивка 4,5 с)
 
+# ───────────────────────── КЛАССИФИКАЦИЯ ПО ФАКТУ (его слово 26.12, круг 8): гейты «три вставки подряд»
+# и «доля вставок» унаследованы от Авеля, где вставка = статичная графика. У НЕЧАЯ pechat/golos_dorozhka/
+# narost/okna4/split2/okno/slovo_nabor/plashki_gasnut/word/number — НАЛОЖЕНИЯ ПОВЕРХ ЖИВОГО ВИДЕО (bg —
+# видео с движением) и для правил доли/«три подряд» считаются «живой картинкой», НЕ вставкой. okno/okna4/
+# split2 показывают видео всегда по своей природе — живые безусловно. Чисто графические виды БЕЗ видео
+# (map условная, karta_ua, silhouette, figury3, lenta/kalendar на нейтральном фоне, title/cta/credits, doc)
+# остаются вставкой всегда, даже если у них есть слабо просвечивающий bg-видео фон — их основной визуальный
+# характер графический (диаграмма/пиктограмма), не «смотрим видео». Правило «текст на тексте» (TEXTY) эта
+# классификация не трогает — оно по-прежнему про соседство word/number/title/pechat/plashki/slovo_nabor.
+_ALWAYS_LIVE_KIND = {"vid", "foto", "portrait", "okno", "okna4", "split2"}
+_ALWAYS_INSERT_KIND = {"doc", "map", "title", "cta", "credits", "karta_ua", "silhouette", "figury3", "lenta", "kalendar"}
+_DYNAMIC_KIND = {"pechat", "golos_dorozhka", "narost", "word", "number", "slovo_nabor", "plashki_gasnut"}
+def _is_video_backed(params):
+    bg = params.get("bg")
+    return isinstance(bg, tuple) and len(bg) > 0 and bg[0] == "vid"
+def _is_insert(kind, params):
+    """True — считать «вставкой» (гейты «три подряд» и «доля экрана»); False — «живая картинка»."""
+    if kind in _ALWAYS_LIVE_KIND: return False
+    if kind in _ALWAYS_INSERT_KIND: return True
+    if kind in _DYNAMIC_KIND: return not _is_video_backed(params)
+    return True  # неизвестный вид — безопасный дефолт (как раньше)
+
 # ───────────────────────── ГЕЙТ ЯЗЫКА (его слово 26.12 круг 3): надписи только по-русски (ё обязательна),
 # украинские буквы і/ї/є/ґ допустимы ТОЛЬКО внутри «кавычек» (цитата Нечая) — slovo_nabor/okno исключены целиком
 # (там украинский текст — сама суть приёма, не брак).
@@ -782,7 +804,7 @@ def build(spec, first_minute=None, extra=0.0):
         if kind in ("foto", "portrait") and r[2].get("zoom", 0.1) == 0.0 and r[2].get("move", "in") not in ("left", "right", "up"):
             errs.append("%6.2f %-7s фото без движения (zoom=0, без пана) — брак" % (t0, kind))
         _check_ru_only(kind, r[2], errs, t0)
-        if i >= 2 and all(rows[j][1] in INSERT for j in (i - 2, i - 1, i)): errs.append("%6.2f три вставки подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))
+        if i >= 2 and all(_is_insert(rows[j][1], rows[j][2]) for j in (i - 2, i - 1, i)): errs.append("%6.2f три вставки подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))
         if i >= 1 and rows[i - 1][1] == kind and kind != "credits":
             if kind == "vid":   # его слово 25.12: хроника — основа; два vid подряд ОК, если это разные (код,секунда)
                 if rows[i - 1][2].get("key") == r[2].get("key"): errs.append("%6.2f два кадра ОДНОГО И ТОГО ЖЕ клипа подряд (vid)" % t0)
@@ -793,7 +815,7 @@ def build(spec, first_minute=None, extra=0.0):
     SHOTS = rows
     if os.environ.get("KINO_VERBOSE"):
         for r in rows: print("  %7.2f %-8s %5.2f  %s" % (r[0], r[1], r[4] - r[0], str(r[2].get("key") or r[2].get("text") or r[2].get("page") or r[2].get("name") or r[2].get("line") or r[2].get("value") or r[2].get("date") or "")[:48]))
-    live_s = sum(r[4] - r[0] for r in rows if r[1] in LIVE); ins_s = sum(r[4] - r[0] for r in rows if r[1] in INSERT); longest = max(rows, key=lambda r: r[4] - r[0])
+    live_s = sum(r[4] - r[0] for r in rows if not _is_insert(r[1], r[2])); ins_s = sum(r[4] - r[0] for r in rows if _is_insert(r[1], r[2])); longest = max(rows, key=lambda r: r[4] - r[0])
     print("КУСОК %s: %.1f с, кадров %d · живая картинка %.1f с (%.0f%%) · вставки %.1f с (%.0f%%) · самый долгий кадр %.2f с (%s @%.1f)" % (
         PIECE, DUR, len(rows), live_s, 100 * live_s / max(DUR, 1), ins_s, 100 * ins_s / max(DUR, 1), longest[4] - longest[0], longest[1], longest[0]))
     if ins_s > DUR / 3 + 0.01: errs.append("вставки больше трети экранного времени (%.0f%%)" % (100 * ins_s / DUR))
