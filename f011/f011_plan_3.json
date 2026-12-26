@@ -1,0 +1,90 @@
+[
+ {
+  "slug": "n26_soviet_missiles_parade_60s",
+  "what": "советские ракеты на параде начало 1960-х",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "ракеты на параде Красная площадь 1960-е",
+   "парад ракетная техника 1961 1962",
+   "Soviet missiles parade Red Square early 1960s"
+  ]
+ },
+ {
+  "slug": "n45_fulbright_portrait",
+  "what": "сенатор Фулбрайт портрет начало 1970-х",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "сенатор Фулбрайт фото портрет",
+   "Senator William Fulbright portrait 1970s photo",
+   "Fulbright senator official photo"
+  ]
+ },
+ {
+  "slug": "n65_brezhnev_andropov_gromyko_ustinov",
+  "what": "Брежнев Андропов Громыко Устинов за столом конец 1970-х",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "Брежнев Андропов Громыко Устинов за столом фото",
+   "Политбюро заседание конец 1970-х фото",
+   "Brezhnev Andropov Gromyko Ustinov table photo 1970s"
+  ]
+ },
+ {
+  "slug": "n79_andropov_1980_window",
+  "what": "Андропов 1980 у окна",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "Андропов 1980 фото у окна",
+   "Андропов стоит у окна кабинет фото",
+   "Yuri Andropov 1980 by window photo"
+  ]
+ },
+ {
+  "slug": "n89_chernovol_1970",
+  "what": "Вячеслав Черновол около 1970",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "Вячеслав Чорновіл фото 1970",
+   "В'ячеслав Чорновіл портрет початок 1970-х",
+   "Vyacheslav Chornovil 1970 photo portrait"
+  ]
+ },
+ {
+  "slug": "n92c_dzyuba_1972",
+  "what": "Иван Дзюба 1972",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "Іван Дзюба фото 1972",
+   "Иван Дзюба портрет фото",
+   "Ivan Dzyuba 1972 photo portrait"
+  ]
+ },
+ {
+  "slug": "n109_petrov_uniform_80s",
+  "what": "Станислав Петров в форме 1980-е",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "Станислав Петров подполковник форма фото",
+   "Станислав Петров ПВО фото форма",
+   "Stanislav Petrov Soviet officer uniform photo"
+  ]
+ },
+ {
+  "slug": "n135_andropov_1983_closeup_last",
+  "what": "Андропов 1983 крупно последний год",
+  "need": 2,
+  "minw": 1000,
+  "q": [
+   "Андропов 1983 крупный план фото последний портрет",
+   "Андропов больной 1983 фото",
+   "Yuri Andropov 1983 last year close-up photo"
+  ]
+ }
+]
