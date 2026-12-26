@@ -13,64 +13,64 @@
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:07.45",
-  "end": "01:37:08.28",
+  "start": "01:37:07.60",
+  "end": "01:37:08.08",
   "titr": "панування"
  },
  "B3_panuvannya_2": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:07.45",
-  "end": "01:37:08.28",
+  "start": "01:37:07.60",
+  "end": "01:37:08.08",
   "titr": "панування"
  },
  "B4_tymchasove": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:14.93",
-  "end": "01:37:16.74",
+  "start": "01:37:15.08",
+  "end": "01:37:16.54",
   "titr": "«але це тимчасове явище»"
  },
  "B4_zbuduyetsya": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:18.95",
-  "end": "01:37:19.92",
+  "start": "01:37:19.10",
+  "end": "01:37:19.72",
   "titr": "«збудується»"
  },
  "B4_tymchasove_2": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:14.93",
-  "end": "01:37:16.74",
+  "start": "01:37:15.08",
+  "end": "01:37:16.54",
   "titr": "«тимчасове явище» (повтор)"
  },
  "B5_vona_zbudovana": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:19.57",
-  "end": "01:37:23.92",
+  "start": "01:37:19.72",
+  "end": "01:37:23.72",
   "titr": "«Вона вже і збудована була, але розпалася на два табори»"
  },
  "B5_tretya_storona": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:37:29.31",
-  "end": "01:37:31.16",
+  "start": "01:37:29.46",
+  "end": "01:37:30.96",
   "titr": "«Третя сторона так зробила»"
  },
  "B6_derzhavy": {
   "type": "nechay",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:16:14.47",
-  "end": "01:16:16.14",
+  "start": "01:16:14.62",
+  "end": "01:16:15.94",
   "titr": "«Держави нема»"
  },
  "B6_yaka_riznytsya": {
@@ -85,24 +85,24 @@
   "type": "nechay",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:16:48.19",
-  "end": "01:16:50.60",
+  "start": "01:16:48.34",
+  "end": "01:16:50.40",
   "titr": "«Ми ще до апогея біди не дійшли»"
  },
  "B6_ukraina_spravzhnya": {
   "type": "nechay",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:17:25.89",
-  "end": "01:17:27.48",
+  "start": "01:17:26.04",
+  "end": "01:17:27.28",
   "titr": "«Україна не буде справжня» (окно по слову, Whisper 26.12: 01:17:25.89-27.48)"
  },
  "B6_ale_to_tezh": {
   "type": "nechay",
   "src": "film2",
   "file": "moliar_1992_JmhCntzcJCA.mp4",
-  "start": "01:17:47.51",
-  "end": "01:17:48.98",
+  "start": "01:17:47.66",
+  "end": "01:17:48.78",
   "titr": "«Але то теж не буде» (окно по слову, Whisper 26.12: 01:17:47.51-48.98, конец точный)"
  },
  "B6_lyudyna_myslyt": {
@@ -117,7 +117,7 @@
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:03.85",
+  "start": "01:38:04.00",
   "end": "01:38:05.10",
   "titr": "«Знаю»"
  },
@@ -125,40 +125,40 @@
   "type": "nechay",
   "src": "av",
   "file": "V011_Mudrist_karpatskogo_molfara_film1_seriya5.audio.mp3",
-  "start": "00:04:33.35",
-  "end": "00:04:35.56",
+  "start": "00:04:33.50",
+  "end": "00:04:35.36",
   "titr": "«зірветься третя світова»"
  },
  "B7_tretya_svitova_2": {
   "type": "nechay",
   "src": "av",
   "file": "V011_Mudrist_karpatskogo_molfara_film1_seriya5.audio.mp3",
-  "start": "00:04:33.35",
-  "end": "00:04:35.56",
+  "start": "00:04:33.50",
+  "end": "00:04:35.36",
   "titr": "«третя світова» (повтор)"
  },
  "B8_tretynka": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:21.69",
-  "end": "01:38:22.72",
+  "start": "01:38:21.84",
+  "end": "01:38:22.52",
   "titr": "«третинка»"
  },
  "B8_nichogo": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:30.63",
-  "end": "01:38:33.48",
+  "start": "01:38:30.78",
+  "end": "01:38:33.28",
   "titr": "«Нічого так не учить людину як біда»"
  },
  "B10_nichogo_final": {
   "type": "nechay",
   "src": "av",
   "file": "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3",
-  "start": "01:38:30.63",
-  "end": "01:38:33.48",
+  "start": "01:38:30.78",
+  "end": "01:38:33.28",
   "titr": "«Нічого так не учить людину як біда» (финал, самая чистая копия)"
  }
 }
