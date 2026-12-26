@@ -20,7 +20,8 @@ OUT = os.path.join(HERE, "out")
 MUSIC_DIR = os.path.join(HERE, "music")
 
 # ── музыка по блокам (треки f001/zvuk — та же медиатека, что у f005/f001; его команда 26.12, п.2)
-BLOCK_MUSIC = {1: "tense.mp3", 2: "tense.mp3", 3: "mystery.mp3", 4: "calm.mp3", 5: "mystery.mp3",
+BLOCK_MUSIC = {0: "tense.mp3",  # 0 — тестовая раскадровка (ЗАДАЧА 5), чтобы проверить звуковой тракт
+               1: "tense.mp3", 2: "tense.mp3", 3: "mystery.mp3", 4: "calm.mp3", 5: "mystery.mp3",
                6: "tense.mp3", 7: "tense.mp3", 8: "inception.mp3", 9: "mystery.mp3", 10: "tense.mp3",
                11: "eyes.mp3", 12: "topass.mp3"}
 # тишины по КАРТА-УДЕРЖАНИЯ.md — секунды ДОРОЖКИ (абсолютные); музыка и звуки склеек там не звучат
