@@ -41,6 +41,18 @@ def rms_db(a):
     r = np.sqrt(np.mean(np.square(a)) + 1e-12)
     return 20 * np.log10(r + 1e-12)
 
+MIN_DUR = 0.3  # с, его правило: клип диктора короче -- брак (пустой/обрезанный)
+MIN_RMS_DB = -55.0  # ниже -- тишина, значит клип не озвучился
+
+
+def check_clip(n, a):
+    dur = len(a) / SR
+    if dur < MIN_DUR:
+        raise RuntimeError("seg %d: клип диктора короче %.2fс (%.3fс) -- пустой/битый, в --redo" % (n, MIN_DUR, dur))
+    r = rms_db(a)
+    if r < MIN_RMS_DB:
+        raise RuntimeError("seg %d: клип диктора -- тишина (RMS %.1f дБ) -- не озвучился, в --redo" % (n, r))
+
 def fade_edges(a, sr, fade_s=FADE):
     n = int(fade_s * sr)
     if a.size < 2 * n or n <= 0: return a
@@ -75,6 +87,7 @@ def main():
         src_start = src_end = ""; afile = ""
         if s["type"] == "planeta":
             a = trim(load(os.path.join(V, "clips", "seg_%03d.mp3" % s["n"])))
+            check_clip(s["n"], a)
             planeta_rms.append(rms_db(a))
             planeta_rms[:] = planeta_rms[-6:]
         elif s["type"] == "nechay":
