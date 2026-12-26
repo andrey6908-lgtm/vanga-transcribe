@@ -327,31 +327,64 @@ def sh_cta(tt, d, t, bg, text1="ЧТО ВЫ ДУМАЕТЕ?", text2="напиш�
             word_layer(text3, C.seg(tt, 1.2, 1.8), H * 0.42 + 230, 96, 0.12, RED)]
     return C.over(img, *lays).convert("RGB")
 
-# ───────────────────────── НОВЫЕ ВИДЫ (задание 26.12: сквозные ходы Нечая) — печать, дорожка голоса, карта
-# областей, нарост заголовков, окна/сплит/силуэт/лента/календарь/плашки/три фигуры/набор слова. Движение
+# ───────────────────────── НОВЫЕ ВИДЫ (задание 26.12, правки Fable 26.12 круг 3) — печать, дорожка голоса,
+# карта областей, нарост заголовков, окна/сплит/силуэт/лента/календарь/плашки/три фигуры/набор слова. Движение
 # в каждом кадре, звук через zvuk_gen.py (evt_sfx в params — своя пара (секунда_от_начала_кадра, файл, громкость),
-# смешивается в audio_mix() ОТДЕЛЬНО от обычного звука склейки r[6]).
-_STAMP_CACHE = {}
-def sh_pechat(tt, d, t, bg, text, year=None, color=None):
-    """штамп «В ЗАПИСИ ЕСТЬ»/«В ЗАПИСИ НЕТ» (+год): падает на живой кадр за ~0,25 с (масштаб 1.6→1.0 с лёгким перелётом),
-    лёгкая тряска кадра на ударе, слегка повёрнут; звук удара — evt_sfx=[(0.0,'stamp.wav',...)] (ставит plan.PECH)."""
+# смешивается в audio_mix() ОТДЕЛЬНО от обычного звука склейки r[6]). НАДПИСИ — ТОЛЬКО по-русски (ё обязательна);
+# украинский допускается только как цитата Нечая внутри «кавычек» (slovo_nabor) — гейт в build() это проверяет.
+def _bg_live(bg, tt, d, pace=6.0):
+    """живой фон для ДОЛГИХ (>pace) вставок: Ken Burns прогоняется за первые pace секунд и держится дальше —
+    иначе едва заметное движение размазано на все 8-14 с кадра и выглядит статикой (его слово 26.12)."""
+    return live(bg, min(tt, pace), min(d, pace))
+def _pseudo(i, seed):
+    """детерминированное псевдослучайное число 0..1 по индексу — без состояния, одинаково на каждом кадре пробы"""
+    x = math.sin(i * 12.9898 + seed * 78.233) * 43758.5453
+    return x - math.floor(x)
+def _rotate_pts(pts, cx, cy, deg):
+    if abs(deg) < 0.05: return pts
+    a = math.radians(deg); ca, sa = math.cos(a), math.sin(a)
+    return [(cx + (x - cx) * ca - (y - cy) * sa, cy + (x - cx) * sa + (y - cy) * ca) for x, y in pts]
+def _person_icon(dd, cx, cy, w, h, color):
+    """пиктограмма человека (голова + плечи + торс) — НЕ прямоугольник-цензура (его замечание 26.12: silhouette/figury3
+    читались как чёрная заглушка на лице). cx,cy,w,h — в SS-пространстве (как и остальная отрисовка в lay)."""
+    head_r = h * 0.15
+    dd.ellipse([cx - head_r, cy - h * 0.40 - head_r, cx + head_r, cy - h * 0.40 + head_r], fill=color)
+    top_w, bot_w = w * 0.30, w * 0.50
+    body_top = cy - h * 0.40 + head_r * 0.8; body_bot = cy + h * 0.5
+    dd.ellipse([cx - top_w * 0.75, body_top - top_w * 0.4, cx + top_w * 0.75, body_top + top_w * 0.7], fill=color)
+    dd.polygon([(cx - top_w / 2, body_top + (body_bot - body_top) * 0.16), (cx + top_w / 2, body_top + (body_bot - body_top) * 0.16),
+                (cx + bot_w / 2, body_bot), (cx - bot_w / 2, body_bot)], fill=color)
+def _neutral_bg():
+    """свой нейтральный фон для silhouette/figury3 — тёмный вертикальный градиент, без лица (его слово 26.12)."""
+    g = np.zeros((H, 1, 3), np.uint8)
+    for y in range(H): g[y, 0] = (12 + int(16 * y / H), 12 + int(16 * y / H), 15 + int(20 * y / H))
+    return Image.fromarray(g, "RGB").resize((W, H))
+
+def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
+    """штамп «В ЗАПИСИ ЕСТЬ/НЕТ» (+год строкой ниже): падает с ударом (масштаб 1.6→1.0 с перелётом, тряска кадра,
+    evt_sfx stamp.wav), наклон 4-7°. pos: niz (нижняя треть кадра, по умолчанию — НЕ на лицо) / levyi_ugol / pravyi_ugol.
+    «ЕСТЬ» — красная рамка и текст; «НЕТ» — тёмно-серая рамка, текст БЕЛЫМ (не серый по серому — его замечание:
+    на камне не видно). Фон живой (Ken Burns), не стоит статикой все 8-12 с (_bg_live)."""
     k = C.seg(tt, 0.0, 0.25); shake = (1 - C.clamp(tt / 0.3)) * 9 if tt < 0.3 else 0.0
     cxx = 0.5 + (shake / W) * math.sin(t * 55); cyy = 0.5 + (shake / H) * math.cos(t * 47)
-    img = live(bg, tt, d) if shake <= 0.01 else C.kb(live(bg, tt, d), 0.0, 0.01, C.clamp(cxx), C.clamp(cyy))
-    col = color or (RED if "ЕСТЬ" in text.upper() else C.GREY2)
+    bgimg = _bg_live(bg, tt, d)
+    img = bgimg if shake <= 0.01 else C.kb(bgimg, 0.0, 0.01, C.clamp(cxx), C.clamp(cyy))
+    is_est = "ЕСТЬ" in text.upper()
+    border_col = RED if is_est else (56, 56, 60); text_col = RED if is_est else WHITE
     sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
-    ang = -7.0 + 7.0 * C.out_back(min(1.0, k))
-    sw_, sh_ = 760, 230
-    stamp = Image.new("RGBA", (int(sw_ * SS), int(sh_ * SS)), (0, 0, 0, 0))
+    ang = (5.5 if (hash(text) % 2 == 0) else -5.5) * C.out_back(min(1.0, k))
+    sw_, sh_ = 660, 220
+    stamp = Image.new("RGBA", (sw_ * SS, sh_ * SS), (0, 0, 0, 0))
     dd = ImageDraw.Draw(stamp)
     a = int(235 * C.smoother(C.seg(tt, 0.0, 0.16)))
-    dd.rectangle([10 * SS, 10 * SS, stamp.size[0] - 10 * SS, stamp.size[1] - 10 * SS], outline=col + (a,), width=8 * SS)
-    f = C.font("head", int(96 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.46, text.upper(), f, col + (a,), 0.06, "ms")
+    dd.rectangle([12 * SS, 12 * SS, stamp.size[0] - 12 * SS, stamp.size[1] - 12 * SS], outline=border_col + (a,), width=7 * SS)
+    f = C.font("head", int(86 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.44, text.upper(), f, text_col + (a,), 0.04, "ms")
     if year:
-        f2 = C.font("head_l", int(38 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.78, str(year), f2, col + (a,), 0.1, "ms")
-    stamp = stamp.resize((int(sw_ * sc), int(sh_ * sc)), Image.LANCZOS).rotate(ang, resample=Image.BICUBIC, expand=True)
+        f2 = C.font("head_l", int(40 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.78, str(year), f2, text_col + (a,), 0.12, "ms")
+    stamp = stamp.resize((max(1, int(sw_ * sc)), max(1, int(sh_ * sc))), Image.LANCZOS).rotate(ang, resample=Image.BICUBIC, expand=True)
+    cx_pos, cy_pos = {"niz": (W / 2, H * 0.78), "levyi_ugol": (W * 0.24, H * 0.24), "pravyi_ugol": (W * 0.76, H * 0.24)}.get(pos, (W / 2, H * 0.78))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    lay.paste(stamp, (int(W / 2 - stamp.size[0] / 2), int(H / 2 - stamp.size[1] / 2)), stamp)
+    lay.paste(stamp, (int(cx_pos - stamp.size[0] / 2), int(cy_pos - stamp.size[1] / 2)), stamp)
     return C.over(img, lay).convert("RGB")
 
 _VOICE_ENV = {}
@@ -365,29 +398,31 @@ def _voice_env(t0, t1, n=160):
         env = np.array([float(np.abs(c).mean()) for c in np.array_split(raw, n)], np.float32)
         _VOICE_ENV[key] = env / (env.max() or 1.0)
     return _VOICE_ENV[key]
-def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 150, amp=90):
-    """красная волна голоса Нечая — реальная огибающая voice.mp3 на отрезке t0…t1 ДОРОЖКИ (не кадра) — бежит
-    поверх живого фона внизу по ходу кадра; gap=(g0,g1) (те же абс. секунды дорожки) — волна рассыпается в шум,
-    в титре «[неразборчиво]»."""
-    img = shade(live(bg, tt, d), bottom=240); n = 160; env = _voice_env(t0, t1, n)
+def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp=85):
+    """красная волна голоса Нечая — РЕАЛЬНАЯ огибающая voice.mp3 на отрезке t0…t1 ДОРОЖКИ (секунды timeline.json,
+    НЕ секунды исходного ytid-видео!) — заметная полоса с заливкой внизу (высота 2·amp≈170 px), бегунок; на gap=(g0,g1)
+    (те же абс. секунды дорожки) волна рассыпается в шум, титр «[неразборчиво]» крупно (≥48 px). Фон живой (_bg_live)."""
+    img = shade(_bg_live(bg, tt, d), bottom=280); n = 160; env = _voice_env(t0, t1, n)
     shown = max(2, int(n * C.clamp(tt / max(d, 0.1))))
     lay = C.layer(); dd = ImageDraw.Draw(lay); rng = np.random.default_rng(int(tt * 29) + 1)
     xs = np.linspace(W * 0.08, W * 0.92, n)
-    for i in range(shown - 1):
+    top_pts, bot_pts = [], []
+    for i in range(shown):
         tsec = t0 + (t1 - t0) * i / n
         is_gap = gap and gap[0] <= tsec <= gap[1]
-        h1 = (0.25 + rng.random() * 0.9) * amp if is_gap else env[i] * amp
-        h2 = (0.25 + rng.random() * 0.9) * amp if is_gap else env[min(i + 1, n - 1)] * amp
-        col = (120, 120, 126, 170) if is_gap else RED + (235,)
-        x0, x1 = xs[i] * SS, xs[i + 1] * SS
-        dd.line([(x0, (y - h1) * SS), (x1, (y - h2) * SS)], fill=col, width=4 * SS)
-        dd.line([(x0, (y + h1) * SS), (x1, (y + h2) * SS)], fill=col, width=4 * SS)
-    px = xs[min(shown, n - 1)] * SS
-    dd.ellipse([px - 7 * SS, y * SS - 7 * SS, px + 7 * SS, y * SS + 7 * SS], fill=WHITE + (255,))
+        h = (0.3 + rng.random() * 0.85) * amp if is_gap else max(0.08, float(env[i])) * amp
+        top_pts.append((xs[i] * SS, (y - h) * SS)); bot_pts.append((xs[i] * SS, (y + h) * SS))
+    if len(top_pts) >= 2:
+        dd.polygon(top_pts + bot_pts[::-1], fill=RED + (95,))
+        dd.line(top_pts, fill=RED + (235,), width=6 * SS, joint="curve")
+        dd.line(bot_pts, fill=RED + (235,), width=6 * SS, joint="curve")
+        px_, py_ = top_pts[-1][0], y * SS
+        dd.ellipse([px_ - 9 * SS, py_ - 9 * SS, px_ + 9 * SS, py_ + 9 * SS], fill=WHITE + (255,))
     lays = [C.done(lay)]
     if gap and title:
-        gt = C.clamp((gap[0] - t0) / max(0.01, t1 - t0)) * d
-        lays.append(C.text_layer([title.upper()], "head_l", 28, (210, 210, 214), W / 2, y + 58, "ms", 0.14, a=C.seg(tt, gt, gt + 0.5)))
+        gt = C.clamp((gap[0] - t0) / max(0.01, t1 - t0)) * d; ge = C.clamp((gap[1] - t0) / max(0.01, t1 - t0)) * d
+        a_ = C.seg(tt, gt, gt + 0.3) * (1 - C.seg(tt, ge + 0.6, ge + 1.1))
+        lays.append(C.text_layer([title.upper()], "head", 52, (232, 232, 235), W / 2, y - amp - 70, "ms", 0.08, a=a_))
     return C.over(img, *lays).convert("RGB")
 
 _UA1_POLYS = None
@@ -403,88 +438,115 @@ def _ua1_polys():
         _UA1_POLYS = out
     return _UA1_POLYS
 UA1_CENTER = (W * 0.52, H * 0.5)
-def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None):
-    """карта Украины по областям (Natural Earth admin-1, engine/geo/ua-admin1.geojson): rezhem — группы parts
-    отрываются от карты по линии разрыва (растёт весь кадр, звук разрыва), srastaetsya — обратно (сходятся),
-    versii — несколько полупрозрачных вариантов границы мигают поверх друг друга, pustaya — только контур,
-    гаснет к концу кадра. parts: подмножество {zakarp, galich, bukov, vostok_yug} (None = все четыре)."""
+VERSII_DEFAULT = [("юг и восток", {"vostok_yug"}), ("закарпатье", {"zakarp"}),
+                  ("галичина и буковина", {"galich", "bukov"}), ("вся западная часть", {"zakarp", "galich", "bukov"})]
+VERSII_COLORS = [(190, 60, 56), (60, 118, 190), (196, 150, 40), (124, 74, 172)]
+def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, versii=None):
+    """карта Украины по областям (Natural Earth admin-1, engine/geo/ua-admin1.geojson):
+    rezhem — группы parts ЗАМЕТНО отъезжают от тела карты (60-120 px) с тёмной щелью на месте разрыва и лёгким
+      поворотом (±9°, звук разрыва); srastaetsya — то же в обратную сторону (сходятся, щель затягивается);
+    versii — 3-4 именованных варианта (versii=[(label, {группы}), …] или VERSII_DEFAULT) накладываются
+      ПОСЛЕДОВАТЕЛЬНО, каждый своим цветом, предыдущие остаются полупрозрачными, подпись текущего варианта крупно;
+    pustaya — контур без заливки, с медленным наездом (не статика все 8 с).
+    date — ТОЛЬКО если передан явно (по умолчанию дата не рисуется)."""
     groups = set(parts) if parts else {"zakarp", "galich", "bukov", "vostok_yug"}
-    k = C.out_cubic(C.seg(tt, 0.15, min(d - 0.1, 2.0)))
+    k = C.out_cubic(C.seg(tt, 0.1, min(d - 0.1, 2.2)))
     im = Image.new("RGB", (W, H), (120, 138, 156)); d_ = ImageDraw.Draw(im)
-    fade_out = C.seg(tt, d - 0.9, d) if mode == "pustaya" else 0.0
+    fade_out = C.seg(tt, d - 1.4, d) if mode == "pustaya" else 0.0
     for i, (g, pts) in enumerate(_ua1_polys()):
-        cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
-        off = (0.0, 0.0)
-        if g in groups and mode in ("rezhem", "srastaetsya"):
-            vx, vy = cx - UA1_CENTER[0], cy - UA1_CENTER[1]; n_ = math.hypot(vx, vy) or 1.0
-            amp = 95.0 * (k if mode == "rezhem" else (1 - k))
-            off = (vx / n_ * amp, vy / n_ * amp)
-        pts2 = [(x + off[0], y + off[1]) for x, y in pts]
         if mode == "pustaya":
-            d_.polygon(pts2, outline=(66, 67, 72), width=3)
-        elif mode == "versii":
-            ph = (tt * 0.6 + i * 0.37) % 1.0
-            fill = (190, 60, 56) if ph < 0.4 else (205, 199, 183)
-            d_.polygon(pts2, fill=fill, outline=(90, 46, 44))
+            d_.polygon(pts, outline=(66, 67, 72), width=3); continue
+        if mode == "versii":
+            d_.polygon(pts, fill=(226, 219, 203), outline=(165, 158, 145)); continue
+        cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
+        if g in groups:
+            amp = 110.0 * (k if mode == "rezhem" else (1 - k)); ang_off = (9.0 if i % 2 == 0 else -9.0) * (k if mode == "rezhem" else (1 - k))
+            if amp > 2: d_.polygon(pts, fill=C.mix((226, 219, 203), (42, 40, 44), C.clamp(amp / 110.0)), outline=(140, 134, 122))
+            vx, vy = cx - UA1_CENTER[0], cy - UA1_CENTER[1]; n_ = math.hypot(vx, vy) or 1.0
+            off = (vx / n_ * amp, vy / n_ * amp)
+            pts2 = [(x + off[0], y + off[1]) for x, y in _rotate_pts(pts, cx, cy, ang_off)]
+            d_.polygon(pts2, fill=(190, 60, 56), outline=(90, 46, 44))
         else:
-            fill = (190, 60, 56) if g in groups else (226, 219, 203)
-            d_.polygon(pts2, fill=fill, outline=(90, 46, 44) if g in groups else (165, 158, 145))
+            d_.polygon(pts, fill=(226, 219, 203), outline=(165, 158, 145))
+    if mode == "versii":
+        presets = versii or VERSII_DEFAULT; nseg = max(1, len(presets)); seg_d = d / nseg
+        idx_now = min(nseg - 1, int(tt / seg_d))
+        lay_v = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dv = ImageDraw.Draw(lay_v)
+        for i in range(idx_now + 1):
+            lbl, gset = presets[i]; a_ = 225 if i == idx_now else 85; col = VERSII_COLORS[i % len(VERSII_COLORS)]
+            for g, pts in _ua1_polys():
+                if g in gset: dv.polygon(pts, fill=col + (a_,), outline=(250, 250, 250, a_))
+        im = Image.alpha_composite(im.convert("RGBA"), lay_v).convert("RGB")
     base = C.vignette(im.filter(ImageFilter.GaussianBlur(0.4)), 0.3)
-    img = C.kb(base, tt / max(d, 0.1), 0.06, 0.5, 0.5)
+    img = C.kb(base, min(tt, 6.0) / 6.0, 0.14, 0.5, 0.5)
     if mode == "pustaya": img = Image.blend(img, Image.new("RGB", (W, H), (120, 138, 156)), fade_out)
     top = []
     if date: top.append(C.text_layer([date.upper()], "head", 54, (28, 28, 32), W - SAFE_X, SAFE_Y + 60, "rs", 0.08, a=C.seg(tt, 0.05, 0.5)))
     if label: top.append(C.text_layer([label.upper()], "head_r", 28, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.12, a=C.seg(tt, 0.2, 0.7)))
+    if mode == "versii":
+        presets = versii or VERSII_DEFAULT; nseg = max(1, len(presets)); seg_d = d / nseg; idx_now = min(nseg - 1, int(tt / seg_d))
+        top.append(C.text_layer([("ВАРИАНТ: " + presets[idx_now][0]).upper()], "head_l", 32, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.1, a=C.seg(tt, idx_now * seg_d + 0.1, idx_now * seg_d + 0.5)))
     return C.over(img, *top).convert("RGB")
 
 def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
-    """заголовки («издание · дата · строка») налипают на лицо/фон один за другим до k штук (None = все);
-    mode='osypaetsya' — к концу кадра осыпаются вниз и гаснут (звук — evt_sfx 'crumble.wav', ставит plan.NAROST)."""
-    img = live(bg_face, tt, d)
+    """заголовки налипают НА ЛИЦО (центр кадра), крупно (плашка 80 px, текст ≥36 px), под случайными углами ±12°,
+    перекрывая друг друга — к k=1 лицо закрыто целиком; mode='osypaetsya' — к концу кадра осыпаются и гаснут
+    (evt_sfx 'crumble.wav' добавить в раскадровке на d-1.1 с). Фон (лицо) с наездом, не статика (_bg_live)."""
+    img = C.kb(_bg_live(bg_face, tt, d), min(tt, 6.0) / 6.0, 0.10, 0.5, 0.42)
     n = min(k if k is not None else len(items), len(items)); lay = C.layer()
-    cols = 3; cell_w, cell_h = W / cols, 150; bw_, bh_ = 420, 86; step = d / max(n, 1)
+    bw_, bh_ = 560, 82; step = d / max(n, 1); cxc, cyc = W * 0.5, H * 0.46
     for i in range(n):
-        ti = C.seg(tt, i * step * 0.55, i * step * 0.55 + 0.4)
+        ti = C.seg(tt, i * step * 0.5, i * step * 0.5 + 0.4)
         if ti <= 0: continue
-        cx = (i % cols + 0.5) * cell_w; cy_ = 150 + (i // cols) * cell_h; al = ti
+        rx = (_pseudo(i, 1) - 0.5) * 2 * 260; ry = (_pseudo(i, 2) - 0.5) * 2 * 190
+        ang = (_pseudo(i, 3) - 0.5) * 24; cx_i, cy_i = cxc + rx, cyc + ry; al = ti
         if mode == "osypaetsya":
-            fall = C.seg(tt, d - 1.2, d)
-            cy_ += 520 * C.out_cubic(max(0.0, fall - i * 0.03))
+            fall = C.seg(tt, d - 1.2, d); cy_i += 520 * C.out_cubic(max(0.0, fall - i * 0.03))
             if fall > 0: al = max(0.0, 1.0 - fall * 1.3)
-        a = int(255 * C.clamp(al)); sc = 0.8 + 0.3 * C.out_back(min(1.0, ti))
-        card = Image.new("RGBA", (max(1, int(bw_ * sc * SS)), max(1, int(bh_ * sc * SS))), (18, 18, 20, int(a * 0.82)))
-        cdd = ImageDraw.Draw(card); cdd.rectangle([2, 2, card.size[0] - 3, card.size[1] - 3], outline=RED + (a,), width=3 * SS)
-        f = C.font("head_l", max(4, int(23 * sc * SS))); yy = 16 * SS
+        a = int(255 * C.clamp(al)); sc = 0.85 + 0.25 * C.out_back(min(1.0, ti))
+        card = Image.new("RGBA", (max(1, int(bw_ * sc * SS)), max(1, int(bh_ * sc * SS))), (18, 18, 20, int(a * 0.88)))
+        cdd = ImageDraw.Draw(card); cdd.rectangle([2, 2, card.size[0] - 3, card.size[1] - 3], outline=RED + (a,), width=4 * SS)
+        f = C.font("head_l", max(4, int(37 * sc * SS))); yy = 12 * SS
         for pl in items[i].split(" · ")[:3]:
-            C.tracked(cdd, 16 * SS, yy + 18 * SS, pl.upper(), f, WHITE + (a,), 0.04); yy += int(24 * sc * SS)
-        lay.paste(card, (int(cx * SS - card.size[0] / 2), int(cy_ * SS - card.size[1] / 2)), card)
+            C.tracked(cdd, 18 * SS, yy + 32 * SS, pl.upper(), f, WHITE + (a,), 0.02); yy += int(36 * sc * SS)
+        card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
+        lay.paste(card, (int(cx_i * SS - card.size[0] / 2), int(cy_i * SS - card.size[1] / 2)), card)
     return C.over(img, C.done(lay)).convert("RGB")
 
-def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0):
-    """четыре окна хроники съезжаются в одно: первые ~1,6 с — 4 окна ФИКСИРОВАННОГО размера (W/2×H/2) скользят
-    от углов к центру (не растут — иначе при сходе в одну точку закрывают друг друга); на стыке звук щелчка
-    (evt_sfx) и дальше — один общий план (clips4[main]) на весь экран до конца кадра. clips4: 4×(vid_key, src_start)."""
-    conv = min(1.6, d * 0.6); qw, qh = W // 2, H // 2
-    if tt >= conv:
-        key, start = clips4[main]
-        fr = vid_at(key, start, tt, zoom=1.03)
-        img = C.kb(fr, C.seg(tt, conv, d), 0.05, 0.5, 0.5)
-        lays = []
-        if place: img = shade(img, bottom=220); lays.append(caption(place, sub, C.seg(tt, conv + 0.1, conv + 0.5)))
-        return C.over(img, *lays).convert("RGB")
-    k = C.out_cubic(C.seg(tt, 0.0, conv))
-    quads = [(-1, -1), (1, -1), (-1, 1), (1, 1)]
-    out = Image.new("RGB", (W, H), (0, 0, 0))
-    for (key, start), (sx, sy) in zip(clips4, quads):
-        fr = vid_at(key, start, tt)
-        half = C.kb(fr, 0.0, 0.02, 0.5 + sx * 0.22, 0.5 + sy * 0.22, size=(qw, qh))
-        x0 = int(W / 2 + sx * (W / 4) * (1 - k) - qw / 2); y0 = int(H / 2 + sy * (H / 4) * (1 - k) - qh / 2)
-        out.paste(half, (x0, y0))
-    return C.over(out).convert("RGB")
+def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2):
+    """2×2 сетка из ЧЕТЫРЁХ окон (зазор 16 px) держится ОДНОВРЕМЕННО ≥hold секунд, подпись места — мелко (20 px)
+    в углу КАЖДОГО окна; затем clips4[main] расширяется на весь экран, остальные три сжимаются к центру и гаснут
+    (звук щелчка — evt_sfx, ставит plan.OKNA4). place: список из 4 подписей (или None). sub — общая подпись
+    главного клипа после схода. clips4: 4×(vid_key, src_start)."""
+    GAP = 16; cw, ch = (W - 3 * GAP) // 2, (H - 3 * GAP) // 2
+    rects = [(GAP, GAP), (GAP * 2 + cw, GAP), (GAP, GAP * 2 + ch), (GAP * 2 + cw, GAP * 2 + ch)]
+    conv = min(1.6, max(0.6, d - hold - 0.2))
+    k = C.out_cubic(C.seg(tt, hold, hold + conv)) if tt >= hold else 0.0
+    base = Image.new("RGBA", (W, H), (10, 10, 11, 255))
+    cxw, cyw = W / 2 - cw / 2, H / 2 - ch / 2
+    order = sorted(range(min(4, len(clips4))), key=lambda i: 0 if i == main else 1)
+    for i in order:
+        key, start = clips4[i]; rx, ry = rects[i]
+        fr = vid_at(key, start, tt, zoom=1.0)
+        if i == main:
+            x0, y0 = rx * (1 - k), ry * (1 - k); w_, h_ = cw + (W - cw) * k, ch + (H - ch) * k; alpha_ = 1.0
+        else:
+            x0, y0 = rx + (cxw - rx) * k, ry + (cyw - ry) * k; w_, h_ = cw, ch; alpha_ = max(0.0, 1.0 - k * 1.3)
+        if alpha_ <= 0.01: continue
+        win = C.kb(fr, min(tt, 4.0) / 4.0, 0.08, 0.5, 0.45, size=(max(1, int(w_)), max(1, int(h_)))).convert("RGBA")
+        if alpha_ < 0.999:
+            r_, g_, b_, a_ = win.split(); a_ = a_.point(lambda v, m=alpha_: int(v * m)); win = Image.merge("RGBA", (r_, g_, b_, a_))
+        base.alpha_composite(win, (int(x0), int(y0)))
+        if tt < hold + 0.3 and place and i < len(place) and place[i]:
+            cap = C.text_layer([place[i].upper()], "head_l", 20, (225, 225, 228), int(x0) + 14, int(y0) + int(h_) - 14, "ls", 0.08, a=C.seg(tt, 0.1, 0.5)).convert("RGBA")
+            base.alpha_composite(cap)
+    out_img = base.convert("RGB"); lays = []
+    if sub and tt >= hold + conv - 0.1: lays.append(caption(sub, None, C.seg(tt, hold + conv, hold + conv + 0.4)))
+    return C.over(out_img, *lays).convert("RGB")
 
 def sh_split2(tt, d, t, left, right, place_l=None, place_r=None):
-    """экран пополам: два живых потока рядом (left/right — тот же формат, что у live(): ('vid',key,src,p) / ('foto',key,p)),
-    тонкая красная черта посередине, чуть пульсирует."""
+    """экран пополам: два живых потока рядом (left/right — формат live(): ('vid',key,src,p) / ('foto',key,p)),
+    тонкая красная черта посередине, чуть пульсирует. Фон живой весь кадр (_bg_live не нужен — left/right короче)."""
     fl = live(left, tt, d); fr = live(right, tt, d)
     out = Image.new("RGB", (W, H))
     out.paste(fl.resize((W // 2, H)), (0, 0)); out.paste(fr.resize((W // 2, H)), (W // 2, 0))
@@ -496,82 +558,117 @@ def sh_split2(tt, d, t, left, right, place_l=None, place_r=None):
     return C.over(out, *lays).convert("RGB")
 
 def sh_silhouette(tt, d, t, labels, bg=None):
-    """тёмный силуэт человека по центру; подписи-варианты примеряются к нему одна за другой и слетают прочь."""
-    img = live(bg, tt, d) if bg else Image.new("RGB", (W, H), (14, 14, 16))
-    img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.55)
-    lay = C.layer(); dd = ImageDraw.Draw(lay); sw, sh_ = 360, 760; x0, y0 = (W - sw) / 2, H * 0.16
-    dd.ellipse([(x0 + sw * 0.28) * SS, y0 * SS, (x0 + sw * 0.72) * SS, (y0 + sh_ * 0.22) * SS], fill=(8, 8, 9, 255))
-    dd.rounded_rectangle([(x0 + sw * 0.12) * SS, (y0 + sh_ * 0.2) * SS, (x0 + sw * 0.88) * SS, (y0 + sh_) * SS], radius=60 * SS, fill=(8, 8, 9, 255))
-    n = len(labels); step = d / max(n, 1); f = C.font("head_l", 34 * SS)
+    """силуэт человека (пиктограмма голова+плечи+торс — НЕ чёрный прямоугольник, его замечание 26.12) на СВОЁМ
+    нейтральном фоне (тёмный градиент; если передан bg — сильно затемнённый живой план, но НЕ лицо). Подписи-варианты
+    ≥40 px примеряются к силуэту: вылетают сверху, держатся 0,8 с, срываются вниз."""
+    img = Image.blend(_bg_live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.82) if bg else _neutral_bg()
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    cx, cy, sw_, sh_ = W / 2, H * 0.54, 420, 620
+    _person_icon(dd, cx * SS, cy * SS, sw_ * SS, sh_ * SS, (232, 232, 235, 255))
+    n = len(labels); step = max(1.9, d / max(n, 1)); f = C.font("head_l", 44 * SS); y_top = cy - 260
     for i, txt in enumerate(labels):
-        ti = C.seg(tt, i * step, i * step + 0.5); fly = C.seg(tt, i * step + step * 0.72, i * step + step)
-        if ti <= 0: continue
-        x = W / 2 + (1 if i % 2 else -1) * 420 * fly; y_ = H * 0.5 + (i - n / 2) * 44
-        al = int(255 * C.smoother(ti) * (1 - fly))
-        C.tracked(dd, x * SS, y_ * SS, txt.upper(), f, WHITE + (al,), 0.1, "ms")
+        t0i = i * step; fly_in = C.seg(tt, t0i, t0i + 0.3); hold_k = C.seg(tt, t0i + 0.3, t0i + 1.1); drop = C.seg(tt, t0i + 1.1, t0i + 1.7)
+        if fly_in <= 0 and hold_k <= 0 and drop <= 0: continue
+        y_ = y_top - 150 * (1 - fly_in) if drop <= 0 else y_top + 760 * C.out_cubic(drop)
+        al = C.smoother(max(fly_in, hold_k)) * (1 - drop)
+        if al <= 0: continue
+        C.tracked(dd, cx * SS, y_ * SS, txt.upper(), f, WHITE + (int(255 * al),), 0.06, "ms")
     return C.over(img, C.done(lay)).convert("RGB")
 
 def sh_lenta(tt, d, t, bg, dates, active, side="b"):
-    """лента времени: даты одна за другой по строке, активная подсвечена красным и крупнее; щелчок на каждую (evt_sfx)."""
-    img = live(bg, tt, d); lay = C.layer(); dd = ImageDraw.Draw(lay)
-    y = H - 160 if side == "b" else H * 0.5
-    n = len(dates); x0, x1 = W * 0.08, W * 0.92
-    dd.line([(x0 * SS, y * SS), (x1 * SS, y * SS)], fill=(170, 170, 174, 200), width=3 * SS)
-    f = C.font("head_r", 30 * SS); f2 = C.font("head_l", 24 * SS)
+    """лента времени: полоса в нижней трети (высота 110 px, полупрозрачная подложка), засечки, годы ≥34 px
+    (активный — 44 px, красный); щелчок на каждую дату — evt_sfx (ставить в раскадровке по формуле в plan.LENTA)."""
+    img = _bg_live(bg, tt, d); band_h = 110
+    y0 = H - band_h - 40 if side == "b" else H * 0.5 - band_h / 2
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    dd.rectangle([0, y0 * SS, W * SS, (y0 + band_h) * SS], fill=(10, 10, 13, 150))
+    yline = y0 + band_h * 0.55; x0, x1 = W * 0.08, W * 0.92
+    dd.line([(x0 * SS, yline * SS), (x1 * SS, yline * SS)], fill=(195, 195, 198, 210), width=3 * SS)
+    n = len(dates); f_act = C.font("head", 44 * SS); f_norm = C.font("head_l", 34 * SS)
     for i, dt_ in enumerate(dates):
         x = x0 + (x1 - x0) * i / max(1, n - 1)
         t0i = 0.05 + i * (d - 0.3) / max(1, n); on = C.seg(tt, t0i, t0i + 0.3)
         if on <= 0: continue
-        is_active = (i == active); r = (9 if is_active else 6) * SS * (0.6 + 0.4 * C.out_back(on))
+        is_active = (i == active); r = (15 if is_active else 8) * SS * (0.6 + 0.4 * C.out_back(on))
+        dd.line([(x * SS, (yline - 16) * SS), (x * SS, (yline + 16) * SS)], fill=(195, 195, 198, int(200 * on)), width=2 * SS)
         col = RED if is_active else WHITE
-        dd.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=col + (int(255 * on),))
-        C.tracked(dd, x * SS, y * SS - 24 * SS, str(dt_), f if is_active else f2, col + (int(255 * on),), 0.06, "ms")
+        dd.ellipse([x * SS - r, yline * SS - r, x * SS + r, yline * SS + r], fill=col + (int(255 * on),))
+        C.tracked(dd, x * SS, (yline - 30) * SS, str(dt_), f_act if is_active else f_norm, col + (int(255 * on),), 0.05, "ms")
     return C.over(img, C.done(lay)).convert("RGB")
 
 def sh_kalendar(tt, d, t, bg, years, stop=None, label=None):
-    """перекидные годы (FX.flip_number) с остановкой на stop; звук перекидки на каждый щелчок (evt_sfx)."""
-    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
+    """перекидной календарь — лист схлопывается по вертикали (имитация переворота) за 0,2 с на год, держит stop;
+    подпись под календарём по-русски. Фон живой (_bg_live)."""
+    img = Image.blend(_bg_live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.5)
     vals = [str(y) for y in years]
     stop_i = vals.index(str(stop)) if stop is not None and str(stop) in vals else len(vals) - 1
-    seq_ = vals[:stop_i + 1]; run_dur = max(0.3, min(d - 0.5, 0.35 * len(seq_))); k = C.clamp(tt / run_dur)
-    card = FX.flip_number(seq_, k, W / 2, H * 0.5, px=260)
-    lays = [card]
-    if label: lays.append(C.text_layer([label.upper()], "head_l", 32, (220, 220, 224), W / 2, H * 0.5 + 170, "ms", 0.16, a=C.seg(tt, run_dur, run_dur + 0.5)))
+    seq_ = vals[:stop_i + 1]; per = 0.2; total_run = max(0.1, per * max(1, len(seq_) - 1))
+    idx_f = C.clamp(tt / total_run) * max(1, len(seq_) - 1)
+    idx = min(len(seq_) - 1, int(idx_f)); frac = C.clamp(idx_f - idx)
+    cur_val = seq_[idx]; nxt_val = seq_[idx + 1] if idx + 1 < len(seq_) else cur_val
+    cw_, ch_ = 380, 260; cx, cy = W / 2, H * 0.5
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    dd.rounded_rectangle([(cx - cw_ / 2) * SS, (cy - ch_ / 2) * SS, (cx + cw_ / 2) * SS, (cy + ch_ / 2) * SS], radius=20 * SS, fill=(24, 24, 28, 235), outline=(82, 82, 88, 255), width=3 * SS)
+    dd.line([(cx - cw_ / 2 + 16) * SS, cy * SS, (cx + cw_ / 2 - 16) * SS, cy * SS], fill=(72, 72, 78, 200), width=2 * SS)
+    card_img = C.done(lay)
+    f = C.font("head", 150 * SS)
+    sq = abs(math.cos(frac * math.pi))   # 1→0→1: старое число схлопывается по высоте, новое раскрывается — эффект переворота листа
+    show_val = cur_val if frac < 0.5 else nxt_val
+    txt_full = C.layer(); tdd = ImageDraw.Draw(txt_full)
+    C.tracked(tdd, cx * SS, (cy + 50) * SS, show_val, f, WHITE + (255,), 0.02, "ms")
+    txt_img = C.done(txt_full)
+    sqh = max(1, int(txt_img.size[1] * max(0.04, sq)))
+    txt_small = txt_img.resize((txt_img.size[0], sqh), Image.LANCZOS)
+    tmp = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tmp.paste(txt_small, (0, int(cy - sqh / 2)), txt_small.convert("RGBA"))
+    out_img = Image.alpha_composite(card_img.convert("RGBA"), tmp)
+    lays = [out_img]
+    if label: lays.append(C.text_layer([label.upper()], "head_l", 34, (222, 222, 226), cx, cy + ch_ / 2 + 56, "ms", 0.12, a=C.seg(tt, total_run, total_run + 0.5)))
     return C.over(img, *lays).convert("RGB")
 
 def sh_plashki_gasnut(tt, d, t, bg, items):
-    """плашки с утверждениями одна под другой; гаснут по очереди к концу кадра."""
-    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.4)
+    """плашки с утверждениями одна под другой (текст ≥40 px); появляются по очереди, ПОТОМ гаснут ПО ОЧЕРЕДИ,
+    растянуто на бОльшую часть кадра (не все разом в последние 1-2 с, его замечание 26.12 — «ничего не меняется»)."""
+    img = Image.blend(_bg_live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.4)
     lay = C.layer(); dd = ImageDraw.Draw(lay)
-    n = len(items); y0 = H * 0.5 - n * 50; f = C.font("head_l", 32 * SS)
+    n = len(items); y0 = H * 0.5 - n * 55; f = C.font("head_l", 42 * SS)
+    appear_end = 0.1 + max(0, n - 1) * 0.25 + 0.35; span = max(1.0, d - appear_end - 0.5)
     for i, txt in enumerate(items):
-        y = y0 + i * 100
-        on = C.seg(tt, 0.1 + i * 0.25, 0.1 + i * 0.25 + 0.35); off = C.seg(tt, max(0.0, d - 1.4) + i * 0.2, max(0.0, d - 1.4) + i * 0.2 + 0.5)
+        y = y0 + i * 110
+        on = C.seg(tt, 0.1 + i * 0.25, 0.1 + i * 0.25 + 0.35)
+        off_t0 = appear_end + span * i / max(1, n); off = C.seg(tt, off_t0, off_t0 + 0.5)
         al = C.smoother(on) * (1 - off)
         if al <= 0: continue
-        w_ = min(W - 200, 30 + int(len(txt) * 20))
-        dd.rectangle([(W / 2 - w_ / 2) * SS, (y - 44) * SS, (W / 2 + w_ / 2) * SS, (y + 26) * SS], fill=(22, 22, 24, int(al * 210)))
-        C.tracked(dd, W / 2 * SS, y * SS, txt.upper(), f, WHITE + (int(al * 255),), 0.06, "ms")
+        w_ = min(W - 200, 40 + int(len(txt) * 26))
+        dd.rectangle([(W / 2 - w_ / 2) * SS, (y - 48) * SS, (W / 2 + w_ / 2) * SS, (y + 30) * SS], fill=(22, 22, 24, int(al * 210)))
+        C.tracked(dd, W / 2 * SS, y * SS, txt.upper(), f, WHITE + (int(al * 255),), 0.05, "ms")
     return C.over(img, C.done(lay)).convert("RGB")
 
-def sh_figury3(tt, d, t, items, bg=None):
-    """три фигуры-силуэта в ряд с подписями (имя/кто) снизу; появляются по очереди."""
-    img = live(bg, tt, d) if bg else Image.new("RGB", (W, H), (14, 14, 16))
-    img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.5)
+def sh_figury3(tt, d, t, items, bg=None, keep=None):
+    """фигуры-силуэты (пиктограммы, НЕ лицо) в ряд с подписями «имя / кто» (≥40 px) на своём нейтральном фоне;
+    если keep (индекс 0..2) указан — остальные гаснут по очереди, последней остаётся keep; иначе появляются и
+    остаются все."""
+    img = Image.blend(_bg_live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.82) if bg else _neutral_bg()
     lay = C.layer(); dd = ImageDraw.Draw(lay)
-    xs = [W * 0.22, W * 0.5, W * 0.78]; fw, fh = 220, 480; f = C.font("head_l", 28 * SS)
-    for i, item in enumerate(items[:3]):
+    n = min(3, len(items)); xs = [W * 0.22, W * 0.5, W * 0.78][:n]; fw, fh = 230, 420; f = C.font("head_l", 40 * SS)
+    fade_order = [i for i in range(n) if i != keep] if keep is not None else []
+    for i, item in enumerate(items[:n]):
         name, who = (item, None) if isinstance(item, str) else item
         on = C.seg(tt, i * 0.35, i * 0.35 + 0.5)
         if on <= 0: continue
-        x = xs[i]; y0 = H * 0.5 - fh / 2 + (1 - C.out_back(on)) * 60; a = int(255 * C.smoother(on))
-        dd.rounded_rectangle([(x - fw * 0.3) * SS, y0 * SS, (x + fw * 0.3) * SS, (y0 + fh) * SS], radius=50 * SS, fill=(10, 10, 11, a))
-        C.tracked(dd, x * SS, (y0 + fh + 46) * SS, name.upper(), f, WHITE + (a,), 0.08, "ms")
-        if who: C.tracked(dd, x * SS, (y0 + fh + 78) * SS, who.upper(), C.font("head_l", 22 * SS), (190, 190, 194, a), 0.12, "ms")
+        al = C.smoother(on)
+        if keep is not None and i in fade_order:
+            j = fade_order.index(i); off_t0 = n * 0.35 + 0.6 + j * 1.1
+            al *= (1 - C.seg(tt, off_t0, off_t0 + 0.8))
+        if al <= 0.01: continue
+        a = int(255 * al); x = xs[i]; y0 = H * 0.5 - fh / 2 + (1 - C.out_back(on)) * 50
+        _person_icon(dd, x * SS, (y0 + fh * 0.5) * SS, fw * SS, fh * SS, (235, 235, 238, a))
+        C.tracked(dd, x * SS, (y0 + fh + 46) * SS, name.upper(), f, WHITE + (a,), 0.04, "ms")
+        if who: C.tracked(dd, x * SS, (y0 + fh + 86) * SS, who.upper(), C.font("head_l", 26 * SS), (192, 192, 196, a), 0.1, "ms")
     return C.over(img, C.done(lay)).convert("RGB")
 
 def sh_slovo_nabor(tt, d, t, bg, words, gap_index=None, px=70):
-    """фраза набирается по словам поверх живого кадра; слово под gap_index заменяется «…» (неразборчиво)."""
+    """фраза набирается по словам поверх живого кадра; слово под gap_index заменяется «…» (неразборчиво).
+    ЕДИНСТВЕННЫЙ вид, где украинский текст допустим (words — дословная цитата Нечая), исключён из гейта языка."""
     img = live(bg, tt, d); n = len(words); step = d / max(n, 1); shown = []
     for i in range(n):
         ti = C.seg(tt, i * step, i * step + step * 0.7)
@@ -587,6 +684,37 @@ LIVE = {"vid", "foto", "portrait"}
 INSERT = {"okno", "doc", "map", "title", "word", "number", "pechat", "golos_dorozhka", "karta_ua", "narost", "okna4", "split2", "silhouette", "lenta", "kalendar", "plashki_gasnut", "figury3", "slovo_nabor"}
 TEXTY = {"title", "word", "number", "pechat", "slovo_nabor", "plashki_gasnut"}
 LONG_INSERT = {"okno", "doc", "map", "karta_ua", "lenta", "kalendar", "silhouette", "figury3", "okna4", "split2"}   # вставки-«сцены» до 5,6 с (не короткая перебивка 4,5 с)
+
+# ───────────────────────── ГЕЙТ ЯЗЫКА (его слово 26.12 круг 3): надписи только по-русски (ё обязательна),
+# украинские буквы і/ї/є/ґ допустимы ТОЛЬКО внутри «кавычек» (цитата Нечая) — slovo_nabor/okno исключены целиком
+# (там украинский текст — сама суть приёма, не брак).
+_UA_ONLY = set("іїєґІЇЄҐ")
+def _strip_quoted(s):
+    return re.sub(r"«[^»]*»", "", s)
+_RU_TEXT_FIELDS = {
+    "vid": ("place", "sub", "word_", "frame"), "foto": ("place", "sub", "word_"), "portrait": ("place", "sub", "word_"),
+    "doc": ("place", "sub", "word_"), "map": ("date", "sub", "label", "word_"), "title": ("name", "sub"),
+    "word": ("text",), "number": ("top", "bottom"), "cta": ("text1", "text2", "text3"),
+    "pechat": ("text",), "golos_dorozhka": ("title",), "karta_ua": ("date", "label"), "narost": ("items",),
+    "okna4": ("place", "sub"), "split2": ("place_l", "place_r"), "silhouette": ("labels",), "lenta": ("dates",),
+    "kalendar": ("label",), "plashki_gasnut": ("items",), "figury3": ("items",),
+}
+def _check_ru_only(kind, params, errs, t0):
+    if kind in ("okno", "slovo_nabor", "credits"): return
+    texts = []
+    def add(x):
+        if isinstance(x, str): texts.append(x)
+        elif isinstance(x, (list, tuple)):
+            for y in x:
+                if isinstance(y, str): texts.append(y)
+                elif isinstance(y, (list, tuple)):
+                    for z in y:
+                        if isinstance(z, str): texts.append(z)
+    for f in _RU_TEXT_FIELDS.get(kind, ()):
+        if f in params and params[f] is not None: add(params[f])
+    for s in texts:
+        bad = sorted(set(ch for ch in _strip_quoted(s) if ch in _UA_ONLY))
+        if bad: errs.append("%6.2f %-7s украинская буква вне «кавычек» (%s): %r" % (t0, kind, "".join(bad), s[:48]))
 
 # ───────────────────────── переходы и звук склеек
 TRANS = ["cut", "flash", "wipe", "dip", "cut", "wipe", "flash", "cut", "dip", "wipe"]
@@ -632,6 +760,7 @@ def build(spec, first_minute=None, extra=0.0):
         elif d > lim: errs.append("%6.2f %-7s кадр дольше 4 с (%.2f)" % (t0, kind, d))
         if kind in ("foto", "portrait") and r[2].get("zoom", 0.1) == 0.0 and r[2].get("move", "in") not in ("left", "right", "up"):
             errs.append("%6.2f %-7s фото без движения (zoom=0, без пана) — брак" % (t0, kind))
+        _check_ru_only(kind, r[2], errs, t0)
         if i >= 2 and all(rows[j][1] in INSERT for j in (i - 2, i - 1, i)): errs.append("%6.2f три вставки подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))
         if i >= 1 and rows[i - 1][1] == kind and kind != "credits":
             if kind == "vid":   # его слово 25.12: хроника — основа; два vid подряд ОК, если это разные (код,секунда)

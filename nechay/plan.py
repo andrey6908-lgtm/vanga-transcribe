@@ -126,7 +126,10 @@ def NAROST(when, bg_face, items, k=None, mode=None, **p):
     поэтому evt_sfx со звуком осыпания по умолчанию НЕ ставим: добавить руками в раскадровке, когда длительность кадра известна,
     напр. evt_sfx=[(d - 1.1, "crumble.wav", Kn.SFX_VOL * 1.4)]."""
     return (when, "narost", dict(bg_face=bg_face, items=items, k=k, mode=mode, **p))
-def OKNA4(when, clips4, place=None, sub=None, **p): return (when, "okna4", dict(clips4=[(clip(v, s), 0.0) for v, s in clips4], place=place, sub=sub, evt_sfx=[(1.5, "click_tape.wav", Kn.SFX_VOL * 1.4)], **p))
+def OKNA4(when, clips4, place=None, sub=None, **p):
+    """place теперь СПИСОК из 4 мелких подписей (по одной на каждое окно сетки 2x2) — None элемент списка = без подписи
+    у этого окна; sub — общая подпись под главным (main) клипом после схода. hold/main — через **p (см. sh_okna4)."""
+    return (when, "okna4", dict(clips4=[(clip(v, s), 0.0) for v, s in clips4], place=place, sub=sub, evt_sfx=[(2.2, "click_tape.wav", Kn.SFX_VOL * 1.4)], **p))
 def SPLIT2(when, left, right, place_l=None, place_r=None, **p): return (when, "split2", dict(left=left, right=right, place_l=place_l, place_r=place_r, **p))
 def SILH(when, labels, bg=None, **p): return (when, "silhouette", dict(labels=labels, bg=bg, **p))
 def LENTA(when, bg, dates, active, side="b", **p):
