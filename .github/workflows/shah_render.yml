@@ -1,0 +1,39 @@
+name: shah_render
+on:
+  workflow_dispatch:
+    inputs:
+      concept:
+        description: "концепция: b (папка дела) | v (мультфильм) | a (зал суда)"
+        default: "b"
+      smoke:
+        description: "1 = только контактный лист планов, без видео"
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - name: голос и фото из релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah && mkdir -p voice
+          gh release download shah -R ${{ github.repository }} -p voice.mp3 -p timeline.json -p words.json -D voice --clobber
+          gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo1.tar --clobber && tar xf shah_foto_yandex_delo1.tar && rm shah_foto_yandex_delo1.tar
+          ls voice; ls sbor_out_delo1
+      - name: рендер
+        run: |
+          cd shah
+          if [ "${{ inputs.smoke }}" = "1" ]; then python3 delo1_${{ inputs.concept }}.py --out out_${{ inputs.concept }} --smoke; else python3 delo1_${{ inputs.concept }}.py --out out_${{ inputs.concept }}; fi
+          ls -la out_${{ inputs.concept }}
+      - name: выгрузка в релиз shah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah/out_${{ inputs.concept }}
+          for f in *.jpg *.mp4; do [ -f "$f" ] || continue; case "$f" in delo1_*_video.mp4) continue;; esac; gh release upload shah "$f" -R ${{ github.repository }} --clobber; done
+          ls
