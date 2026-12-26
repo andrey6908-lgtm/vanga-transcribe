@@ -128,7 +128,7 @@ def spec_for(piece):
             try: kwargs["n"] = int(r["replika"])
             except ValueError: pass
         clean, extra = sanitize(kind, kwargs)
-        if extra: DROP_WARNINGS.append("%s кадр %d: отброшены неизвестные параметры %s" % (piece, r["kadr"], extra))
+        if extra: DROP_WARNINGS.append("%s кадр %s: отброшены неизвестные параметры %s" % (piece, r["kadr"], extra))
         spec.append((round(r["t0"] - t0_piece, 3), kind, clean))
     return spec
 
@@ -175,18 +175,18 @@ def check_assets(pieces=None):
         for r in load_kadry(piece):
             kw = r["kwargs"]
             if r["vid"] == "roll" and "name" in kw and not _exists_roll(kw["name"]):
-                missing.append("%s кадр %d: нет видео %s" % (piece, r["kadr"], kw["name"]))
+                missing.append("%s кадр %s: нет видео %s" % (piece, r["kadr"], kw["name"]))
             if r["vid"] == "foto" and "key" in kw and not _exists_foto(kw["key"]):
-                missing.append("%s кадр %d: нет фото %s" % (piece, r["kadr"], kw["key"]))
+                missing.append("%s кадр %s: нет фото %s" % (piece, r["kadr"], kw["key"]))
             if r["vid"] == "golos_okno" and kw.get("foto") and not _exists_foto(kw["foto"]):
-                missing.append("%s кадр %d: нет фото (golos_okno фолбэк) %s" % (piece, r["kadr"], kw["foto"]))
+                missing.append("%s кадр %s: нет фото (golos_okno фолбэк) %s" % (piece, r["kadr"], kw["foto"]))
             for side in ("left", "right"):
                 v = kw.get(side)
                 if isinstance(v, list) and len(v) == 2 and isinstance(v[1], dict):
                     if v[0] == "roll" and "name" in v[1] and not _exists_roll(v[1]["name"]):
-                        missing.append("%s кадр %d: нет видео (split2.%s) %s" % (piece, r["kadr"], side, v[1]["name"]))
+                        missing.append("%s кадр %s: нет видео (split2.%s) %s" % (piece, r["kadr"], side, v[1]["name"]))
                     if v[0] == "foto" and "key" in v[1] and not _exists_foto(v[1]["key"]):
-                        missing.append("%s кадр %d: нет фото (split2.%s) %s" % (piece, r["kadr"], side, v[1]["key"]))
+                        missing.append("%s кадр %s: нет фото (split2.%s) %s" % (piece, r["kadr"], side, v[1]["key"]))
     return missing
 
 

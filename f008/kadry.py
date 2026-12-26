@@ -10,7 +10,7 @@
 istochnik в параметры нужного SHOT-вида (ДВИЖОК.md разд. 2). Выход: f008/kadry_kN.json на каждый кусок K1..K10
 (список словарей {kadr, replika, t0, t1, dur, vid, kwargs, note, needs_review}) + f008/kadry_log.txt.
 Рендер не запускает (это render_kN.py); если voice/timeline.json ещё нет — печатает это и выходит кодом 1."""
-import csv, json, math, os, re, sys
+import csv, difflib, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TSV = os.path.join(HERE, "raskadrovka.tsv")
@@ -42,18 +42,18 @@ DOC_DATE_OVERRIDE = {"doc_nemtsov_post_2015_01_31": "январь 2015"}  # на
 DOC_VERIFY_ON_PROBE = {"doc_nemtsov_post_2014_03_01": "ПРОВЕРИТЬ НА ПРОБЕ: если текста записи на скане нет — "
                                                         "заменить стилизацией (recon_note=«реконструкция»)"}
 
-# ручные правки по номеру кадра (его слово 26.12, добор n8/доков):
+# ручные правки по номеру кадра (его слово 26.12, добор n8/доков) — КЛЮЧИ СТРОКОЙ (кадры бывают «107a»):
 # — кадр 284 был «foto пустой коридор» — нашёлся хвост видео эфира (n8zamena_setevizor_2), меняем на roll;
 #   секунды ориентировочные (тег n8v_vlast в clips.json: фрагмент 2, 120–270 с от начала — берём конец этого окна)
 # — кадр 18 «Шпигель»: обложка (index) подлетает и раскрывается в страницу статьи — ключ cover+key2
 MANUAL_OVERRIDES = {
-    284: {"vid": "roll", "istochnik": "video/dobor/n8zamena_setevizor_2_dfSrZU97ER4.mkv 4:28–4:30.5;"
+    "284": {"vid": "roll", "istochnik": "video/dobor/n8zamena_setevizor_2_dfSrZU97ER4.mkv 4:28–4:30.5;"
                                         "place=«Эхо Москвы» · 27.02.2015",
           "note": "хвост тега n8v_vlast (120–270 с фрагмента 2) — Fable сверит точный момент по листу"},
 }
 # патч kwargs ПОСЛЕ разбора istochnik (когда нужно добавить параметр, которого нет в самой таблице)
 KWARGS_PATCH_BY_KADR = {
-    18: {"key": "doc_spiegel_2015_01_10_index", "key2": "doc_spiegel_2015_01_10"},
+    "18": {"key": "doc_spiegel_2015_01_10_index", "key2": "doc_spiegel_2015_01_10"},
 }
 
 
@@ -95,7 +95,7 @@ def read_rows():
             cells = line.rstrip("\n").split("\t")
             if len(cells) < 9: continue
             kusok, kadr, replika, yakor, dur, vid, istochnik, deystvie, zvuk = cells[:9]
-            kadr = int(kadr)
+            kadr = kadr.strip()  # строкой: вставки правок раскадровки — id вида «107a»
             row = {"kusok": kusok, "kadr": kadr, "replika": replika, "yakor": yakor, "dur": float(dur),
                    "vid": vid, "istochnik": istochnik, "deystvie_podpis": deystvie, "zvuk": zvuk}
             if kadr in MANUAL_OVERRIDES:
@@ -134,13 +134,21 @@ def resolve_anchor(row, tl_by_n, words_by_n, group_start, log):
     if yakor.startswith("сл:"):
         target = yakor[3:].strip()
         words = words_by_n.get(n, []) if n is not None else []
-        pref_len = min(5, max(4, len(norm_word(target))))
-        tgt = norm_word(target)[:pref_len]
+        tnorm = norm_word(target)
+        pref_len = min(5, max(4, len(tnorm)))
+        tgt = tnorm[:pref_len]
         for w in words:
             nw = norm_word(w["word"])
             if nw[:pref_len] == tgt or (len(tgt) >= 4 and nw.startswith(tgt[:4])):
                 return w["start"]
-        log.append("ПРЕДУПРЕЖДЕНИЕ: слово-якорь «%s» не найдено в timing.json для реплики %s (кадр %d) — "
+        if words:
+            # не нашли точно (ослышка Whisper дальше первых букв) — берём БЛИЖАЙШЕЕ по сходству слово той же реплики
+            best = max(words, key=lambda w: difflib.SequenceMatcher(None, tnorm, norm_word(w["word"])).ratio())
+            ratio = difflib.SequenceMatcher(None, tnorm, norm_word(best["word"])).ratio()
+            log.append("ПРЕДУПРЕЖДЕНИЕ: слово-якорь «%s» не найдено точно в timing.json для реплики %s (кадр %s) — "
+                        "взято ближайшее слово «%s» (схожесть %.0f%%)" % (target, replika, row["kadr"], best["word"], ratio * 100))
+            return best["start"]
+        log.append("ПРЕДУПРЕЖДЕНИЕ: слово-якорь «%s» — для реплики %s (кадр %s) в timing.json нет НИ ОДНОГО слова — "
                     "взят старт реплики" % (target, replika, row["kadr"]))
         return group_start
     return group_start
@@ -356,7 +364,7 @@ def parse_generic(istochnik, deystvie):
 
 def parse_istochnik(vid, istochnik, deystvie, log):
     if vid == "roll":
-        kw, note, nr, dur = parse_roll(istochnik); return kw, note, nr
+        kw, note, nr, dur = parse_roll(istochnik); kw["_src_dur"] = dur; return kw, note, nr
     if vid == "foto": return parse_foto(istochnik)
     if vid == "dokument": return parse_dokument(istochnik, log)
     if vid == "golos_okno": return parse_golos_okno(istochnik)
@@ -384,7 +392,7 @@ def fill_slot(rows, slot_start, slot_end, log):
     if shortfall > 0.05 and last_kind in TEXT_KINDS:
         # текстовый кадр не клонируем (иначе два текстовых подряд — гейт build()): просто досиживаем слот
         out[-1]["t1"] = round(out[-1]["t1"] + shortfall, 3)
-        log.append("СТАТИКА: кадр %d (текстовый, %s) досижен до конца слота реплики %s вместо деления (+%.1f с)"
+        log.append("СТАТИКА: кадр %s (текстовый, %s) досижен до конца слота реплики %s вместо деления (+%.1f с)"
                     % (out[-1]["row"]["kadr"], last_kind, out[-1]["row"]["replika"], shortfall))
         shortfall = 0.0
     tries = 0
@@ -394,7 +402,7 @@ def fill_slot(rows, slot_start, slot_end, log):
         clone = dict(r); clone["_split_echo"] = True
         clone.setdefault("kwargs_patch", {})["cy"] = 0.42 if tries % 2 == 0 else 0.58  # другой наезд/направление
         out.append({"row": clone, "t0": round(last["t1"], 3), "t1": round(last["t1"] + extra, 3)})
-        log.append("СТАТИКА: кадр %d разделён на два (не хватало кадров на слот реплики %s, +%.1f с, другой наезд)"
+        log.append("СТАТИКА: кадр %s разделён на два (не хватало кадров на слот реплики %s, +%.1f с, другой наезд)"
                    % (r["kadr"], r["replika"], extra))
         t += extra; shortfall = slot_end - t; tries += 1
     if shortfall > 0.05:
@@ -402,6 +410,27 @@ def fill_slot(rows, slot_start, slot_end, log):
     if shortfall < -0.3:
         log.append("ПЕРЕБОР слота реплики %s: кадры не влезли, превышение %.1f с (даже на минимуме 0,5 с)" % (rows[0]["replika"], -shortfall))
     return out
+
+
+def fix_roll_overlaps(by_kusok, log):
+    """правки раскадровки разд. A: ни одна пара (файл, секунды) roll не пересекается по всему фильму;
+    при пересечении — сдвигаем БОЛЕЕ ПОЗДНИЙ (по месту в фильме, t0) кадр на +3 с внутри того же ролика"""
+    items = [e for entries in by_kusok.values() for e in entries if e["vid"] == "roll" and "_src_dur" in e["kwargs"]]
+    by_file = {}
+    for e in items: by_file.setdefault(e["kwargs"]["name"], []).append(e)
+    for name, es in by_file.items():
+        es.sort(key=lambda e: e["t0"])
+        occupied = []
+        for e in es:
+            s = e["kwargs"]["src_start"]; dur = e["kwargs"]["_src_dur"]; s0 = s; shifted = 0.0
+            while any(s < oe and os_ < s + dur for os_, oe in occupied):
+                s += 3.0; shifted += 3.0
+            if shifted:
+                log.append("ГЕЙТ (пересечение roll): %s — кадр %s сдвинут на +%.1f с (%.2f→%.2f; секунды пересекались "
+                            "с более ранним по фильму использованием этого же файла)" % (name, e["kadr"], shifted, s0, s))
+            e["kwargs"]["src_start"] = round(s, 2)
+            occupied.append((s, s + dur))
+    for e in items: e["kwargs"].pop("_src_dur", None)
 
 
 def main():
@@ -437,11 +466,10 @@ def main():
             # QA: сверить якорь первого кадра группы с реальным началом слота (лог, не блокирует)
             anchor_abs = resolve_anchor(p["row"], tl_by_n, words_by_n, slot_start, log)
             if abs(anchor_abs - p["t0"]) > 3.0 and p["row"]["yakor"] != "н":
-                log.append("ЗАМЕТКА: якорь «%s» кадра %d указывает на %.1f с, фактический t0 (после заполнения слота) %.1f с"
+                log.append("ЗАМЕТКА: якорь «%s» кадра %s указывает на %.1f с, фактический t0 (после заполнения слота) %.1f с"
                             % (p["row"]["yakor"], p["row"]["kadr"], anchor_abs, p["t0"]))
             placed_all.append(p)
 
-    placed_all.sort(key=lambda p: p["row"]["kadr"] if not p["row"].get("_split_echo") else p["row"]["kadr"] + 0.5)
     by_kusok = {}
     for p in placed_all:
         r = p["row"]; kusok = r["kusok"]
@@ -455,11 +483,14 @@ def main():
                   "split_echo": bool(r.get("_split_echo"))}
         by_kusok.setdefault(kusok, []).append(entry)
 
-    for kusok, entries in sorted(by_kusok.items()):
+    for entries in by_kusok.values():
         entries.sort(key=lambda e: e["t0"])
+    fix_roll_overlaps(by_kusok, log)
+
+    for kusok, entries in sorted(by_kusok.items()):
         for i in range(1, len(entries)):
             if entries[i]["vid"] in TEXT_KINDS and entries[i - 1]["vid"] in TEXT_KINDS:
-                log.append("ГЕЙТ (раскадровка): два текстовых кадра подряд — кадры %d (%s) и %d (%s), нужна живая "
+                log.append("ГЕЙТ (раскадровка): два текстовых кадра подряд — кадры %s (%s) и %s (%s), нужна живая "
                             "перебивка между ними (roll/foto) — правит Fable в raskadrovka.tsv"
                             % (entries[i - 1]["kadr"], entries[i - 1]["vid"], entries[i]["kadr"], entries[i]["vid"]))
         out_path = os.path.join(HERE, "kadry_%s.json" % kusok.lower())
