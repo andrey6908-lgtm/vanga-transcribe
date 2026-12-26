@@ -7,6 +7,14 @@ on:
         description: 'MP4 filename of the release asset to process'
         required: true
         default: 'afgan_1979_3_F3YCyjdxJVE.mp4'
+      release:
+        description: 'Release tag holding the source video'
+        required: false
+        default: 'f011-src'
+      step:
+        description: 'Frame step seconds (0 = auto by duration)'
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -33,7 +41,8 @@ jobs:
         run: |
           python3 f011/sheets.py \
             --video "${{ github.event.inputs.video }}" \
-            --release f011 \
+            --release "${{ github.event.inputs.release }}" \
+            --step "${{ github.event.inputs.step }}" \
             --output sheets
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,7 +53,7 @@ jobs:
         run: |
           if [ -d sheets ] && [ -n "$(find sheets -name '*.jpg' 2>/dev/null)" ]; then
             tar cf sheets_${{ github.run_id }}.tar sheets
-            gh release upload f011 sheets_${{ github.run_id }}.tar \
+            gh release upload "${{ github.event.inputs.release }}" sheets_${{ github.run_id }}.tar \
               --clobber --repo andrey6908-lgtm/vanga-transcribe
           fi
         env:

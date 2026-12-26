@@ -5,7 +5,16 @@ import argparse
 import tempfile
 from PIL import Image, ImageDraw, ImageFont
 
-STEP_SEC = 10.0  # кадр каждые 10 секунд, по заданию
+STEP_SEC = 5.0  # по умолчанию кадр каждые 5 секунд (задание 26.12); для длинных роликов шаг растёт, см. auto_step()
+
+def auto_step(duration, requested_step):
+    if requested_step:
+        return requested_step
+    # не больше ~25 листов (750 кадров) на ролик, иначе шаг крупнее
+    for step in (5.0, 10.0, 15.0, 20.0, 30.0, 60.0, 120.0):
+        if duration / step <= 750:
+            return step
+    return 180.0
 
 def get_duration_ffprobe(video_path):
     cmd = [
@@ -46,9 +55,9 @@ def create_contact_sheets(frames, step_sec, basename, output_dir):
     os.makedirs(output_dir, exist_ok=True)
     frames_per_sheet = 30
     cols = 6
-    frame_w, frame_h = 480, 360
-    label_h = 30
-    title_h = 40
+    frame_w, frame_h = 320, 180
+    label_h = 24
+    title_h = 32
     sheet_w = cols * frame_w
     sheet_h = title_h + (frames_per_sheet // cols) * (frame_h + label_h)
 
@@ -97,7 +106,7 @@ def create_contact_sheets(frames, step_sec, basename, output_dir):
         print(f"    Sheet {sheet_num}: {os.path.getsize(sheet_path) / 1024:.1f} KB")
     return sheets
 
-def process_video(video_name, release_tag, gh_repo, output_dir):
+def process_video(video_name, release_tag, gh_repo, output_dir, requested_step):
     print(f"\n{video_name}:")
     with tempfile.TemporaryDirectory() as temp_dir:
         in_dir = os.path.join(temp_dir, 'in')
@@ -116,29 +125,31 @@ def process_video(video_name, release_tag, gh_repo, output_dir):
             return False
 
         duration = get_duration_ffprobe(video_path)
+        step = auto_step(duration, requested_step)
         print(f"  Duration: {duration:.1f}s ({duration/60:.1f} min)")
-        print(f"  Frame step: {STEP_SEC:.1f}s (fixed)")
+        print(f"  Frame step: {step:.1f}s")
 
-        frames = extract_frames(video_path, STEP_SEC, temp_dir)
+        frames = extract_frames(video_path, step, temp_dir)
         print(f"  Frames extracted: {len(frames)}")
         if not frames:
             print("  No frames extracted")
             return False
 
         basename = os.path.splitext(video_name)[0]
-        sheets = create_contact_sheets(frames, STEP_SEC, basename, output_dir)
+        sheets = create_contact_sheets(frames, step, basename, output_dir)
         print(f"  Sheets created: {len(sheets)}")
         return True
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--video', required=True, help='Filename of asset in the release')
-    parser.add_argument('--release', default='f011', help='Release tag holding the video asset')
+    parser.add_argument('--release', default='f011-src', help='Release tag holding the video asset')
     parser.add_argument('--output', required=True, help='Output directory')
+    parser.add_argument('--step', type=float, default=0.0, help='Frame step seconds (0 = auto by duration)')
     args = parser.parse_args()
 
     gh_repo = os.environ.get('GH_REPO', 'andrey6908-lgtm/vanga-transcribe')
-    process_video(args.video, args.release, gh_repo, args.output)
+    process_video(args.video, args.release, gh_repo, args.output, args.step or None)
 
 if __name__ == '__main__':
     main()
