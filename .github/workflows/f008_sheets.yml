@@ -1,0 +1,40 @@
+name: f008_sheets
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "секунд между кадрами листа"
+        required: false
+        default: "3"
+      pattern:
+        description: "какие файлы релиза f008-video (glob)"
+        required: false
+        default: "*"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: sheets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ inputs.step }}
+          PAT: ${{ inputs.pattern }}
+        run: |
+          mkdir -p src out && cd src
+          gh release download f008-video -R ${{ github.repository }} -p "$PAT"
+          for f in *.mkv *.webm *.mp4; do
+            [ -f "$f" ] || continue
+            n="${f%.*}"
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+            [ -z "$dur" ] && dur=60
+            rows=$(( (dur / STEP) / 8 + 1 ))
+            ffmpeg -y -loglevel error -an -i "$f" -vf "fps=1/${STEP},scale=320:-2,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6,tile=8x${rows}" -frames:v 1 -update 1 "../out/${n}_sheet.jpg"
+            echo "$n: ${dur}s rows=${rows}"
+          done
+          cd ../out && ls -la
+          gh release create f008-kadry-sheets --title "F008 kadry sheets" --notes "Контактные листы" -R ${{ github.repository }} || true
+          gh release upload f008-kadry-sheets *_sheet.jpg -R ${{ github.repository }} --clobber
