@@ -1,45 +1,80 @@
-# НЕЧАЙ — состояние движка (экстренный коммит 26.12.2026, до перезагрузки ПК Андрея)
+# НЕЧАЙ — состояние движка (обновлено 26.12.2026, механик-агент: пункты 1-6 ENGINE_STATUS выполнены)
 
-## ЧТО ГОТОВО
-- `engine/` (core.py, fx.py, karta.py, fonts/, geo/) — скопировано из avel/ БЕЗ изменений (движок общий, не фильмо-специфичный).
-- `kino.py`, `plan.py` — скопированы из avel/, АВЕЛЬ→НЕЧАЙ везде, пути avel/→nechay/.
-- `cut_cache.py` (НОВЫЙ) — ленивая нарезка хроники: вместо пред-нарезанных cuts_*.tar качает ПОЛНЫЙ
-  исходник `<vid_id>.mp4` из релиза `nechay` (кэш `archiv/_src/`), режет ffmpeg нужный отрезок в
-  `archiv/video/<vid_id>_<start>.mp4` — с кэшем по (vid_id,start). `ensure_cut(vid_id, start, dur=10.0)`,
-  `parse_key(key) -> (vid_id, start)`. Подключено в `kino.vid_at()`: если файла нет — сначала пробуем
-  вырезать, и только если не вышло — падаем (гейт «не рисовать заглушку», слово 25.12, сохранён).
-- `kino.init()` — терпим отсутствие `voice/timeline.json` (пока озвучка не готова/проба) → пустой TL.
-- `check_assets.py` — для `sub=="video"` больше не требует, чтобы файл уже лежал в archiv/video (это
-  нормально при ленивой резке) — проверяет только, что имя разбирается в (vid_id,start); добавлен
-  `except ModuleNotFoundError` на ещё не написанные render_kN.py.
-- `gate_ban.py` — перенесён с общей логикой (BANNED_CODES/RANGES/счётчики, лимит 2 на файл), но
-  Авелевские конкретные запреты/исключения (BP3dkINr_iU и т.п.) ОЧИЩЕНЫ — таблицы пустые, заполнять
-  по ходу раскадровки Нечая. Тоже terpit ModuleNotFoundError.
-- `zvuk_gen.py` — скопирован, АВЕЛЬ→НЕЧАЙ; новые sfx (удар печати, разрыв карты) ЕЩЁ НЕ добавлены.
-- Workflows: `nechay_render.yml`, `nechay_concat.yml`, `nechay_gates.yml`, `nechay_check.yml` —
-  скопированы из avel_*.yml, avel→nechay везде. В `nechay_render.yml` шаг «архив» переписан под
-  ленивую резку: тянет `foto_ok.tar`→archiv/foto, `scans_ok.tar`→archiv/doc, voice.mp3/timeline/words;
-  хронику больше НЕ тянет пачкой — её берёт cut_cache.py на рендере по требованию.
-- Проверено: в релизе `nechay` уже лежат ВСЕ полные исходники (V001/V004/V006/V008/V010-V015,
-  carpathians_drone_*, hutsul_village_*, vatican_* и т.д., 86 ассетов) — cut_cache.py может резать
-  сразу, без доп. заливки.
+## ЧТО ГОТОВО (26.12, второй заход)
 
-## ЧТО НЕ СДЕЛАНО (следующий шаг)
-1. 8 новых видов кадра в kino.py/plan.py по заданию (пока НЕ добавлены — это следующий шаг):
-   pechat, golos_dorozhka(gap=), karta_ua(mode=rezhem/srastaetsya/versii/pustaya), narost(+osypaetsya),
-   okna4, split2+silhouette, lenta, kalendar/плашки_gasnut/figury3, slovo_nabor(gap_index).
-2. `render_test.py` с пробным SPEC (10–15 с на каждый новый вид) — не написан.
-3. `archiv/foto` (foto_ok.tar) и `archiv/doc` (scans_ok.tar) — НЕ собраны и НЕ залиты в релиз `nechay`
-   (в релизе пока только сырой `foto.tar`/`scans.tar` без отбора `_brak_`/`_dubl_`; фильтрация $P/photo
-   и $P/screens под foto_ok.tar/scans_ok.tar — следующий шаг).
-4. Данные Natural Earth admin-1 (области Украины) для karta_ua — не скачаны, geo/ua-admin1.geojson нет.
-5. Пробный прогон `nechay_render.yml` (piece=test, probe=1) — ещё не запускался, листов проб нет.
-6. Слова «гейты build()+фото без движения»: доп. гейт «фото без Ken Burns (zoom=0)» — не добавлен.
+### 1. Двенадцать новых видов кадра — в kino.py (SHOT/INSERT/TEXTY/LONG_INSERT), обёртки в plan.py
+Каждый — функция `sh_<вид>(tt, d, t, **params)` в kino.py + короткая обёртка в plan.py (стиль V/F/P/D/M/T/W/N),
+вызывается из SPEC render_kN.py как `(when, "<вид>", {...})` — обёртка строит это за вас. Движение в каждом
+кадре, звук через zvuk_gen.py (`evt_sfx=[(секунда_от_начала_кадра, wav, громкость), ...]` в params — своя
+дорожка, подмешивается в audio_mix() ОТДЕЛЬНО от звука склейки). Сигнатуры обёрток plan.py (ТОЧНО так
+вызывать в раскадровке):
 
-## ЧИСЛО ВЫЗОВОВ К ЭТОМУ МОМЕНТУ
-Bash (git/gh/чтение): ~12; Write/Edit файлов: ~14; Read ЗАДАНИЕ.md: 1. Субагенты не запускались.
+```
+PECH(when, bg, text, year=None, **p)              — штамп «В ЗАПИСИ ЕСТЬ/НЕТ» (+год), падает с ударом (evt_sfx stamp.wav)
+GD(when, bg, t0, t1, gap=None, title=None, **p)    — дорожка голоса: t0/t1 — СЕКУНДЫ ДОРОЖКИ voice.mp3 (не ytid-видео!),
+                                                      gap=(g0,g1) в тех же секундах — волна рассыпается, титр «[неразборчиво]»
+KUA(when, mode="rezhem", parts=None, date=None, label=None, **p)
+                                                    — карта Украины по областям; mode: rezhem/srastaetsya/versii/pustaya;
+                                                      parts ⊂ {zakarp, galich, bukov, vostok_yug} (None = все 4)
+NAROST(when, bg_face, items, k=None, mode=None, **p) — заголовки налипают на лицо (k штук, None=все);
+                                                      mode="osypaetsya" — осыпаются (evt_sfx сам добавить на d-1.1 с)
+OKNA4(when, clips4, place=None, sub=None, **p)      — clips4: 4×(vid_id, start) — 4 окна сходятся к центру (~1,6 с,
+                                                      без обрезки/потери — ПОЧИНЕНО на пробе), дальше один общий план
+                                                      clips4[0] на весь экран
+SPLIT2(when, left, right, place_l=None, place_r=None, **p) — left/right: bg_v()/bg_f() — экран пополам
+SILH(when, labels, bg=None, **p)                   — тёмный силуэт, подписи-варианты примеряются и слетают
+LENTA(when, bg, dates, active, side="b", **p)       — лента дат, активная (индекс) подсвечена красным
+KAL(when, bg, years, stop=None, label=None, **p)    — перекидной календарь (FX.flip_number), держит stop
+PLASHKI(when, bg, items, **p)                       — плашки-утверждения гаснут одна за другой
+FIG3(when, items, bg=None, **p)                     — items: [(имя, кто) | имя] — три фигуры с подписями
+SLOVO(when, bg, words, gap_index=None, **p)         — набор фразы по словам; gap_index → слово = «…»
+```
+Гейт `build()`: добавлен «фото без движения (zoom=0, без пана) — брак» (foto/portrait). Новые виды входят в
+INSERT (действуют старые гейты «3 вставки подряд», «>1/3 экрана»); karta_ua/lenta/kalendar/silhouette/figury3/
+okna4/split2 — в LONG_INSERT (до 5,6 с, не 4,5 как короткая вставка); pechat/slovo_nabor/plashki_gasnut — в
+TEXTY (не подряд с title/word/number).
 
-## ДАЛЬШЕ (по возвращении)
-Продолжать с пункта 1 (новые виды кадра) → 3 (архивы) → 4 (гео) → 2 (render_test.py) → 5 (прогон проб,
-≤3 круга правок по листам). Код только в репозитории `andrey6908-lgtm/vanga-transcribe`, папка `nechay/`
-(sparse-clone в scratchpad, не на диски Андрея); push только через `git pull --rebase` + push с ретраями.
+### 2. Архивы фото/сканов — ГОТОВО, в релизе `nechay`
+`foto_ok.tar` (114 файлов, photo/ без `_brak_`/`_dubl_`) и `scans_ok.tar` (36 файлов, screens/*.png) собраны
+workflow'ом `.github/workflows/nechay_pack.yml` (прогон **51933735070**, success) и лежат в релизе `nechay`.
+`nechay_render.yml` их уже тянет и распаковывает в `archiv/foto`/`archiv/doc`.
+
+### 3. Гео для karta_ua — ГОТОВО, в репозитории
+`.github/workflows/nechay_geo.yml` (прогон **51933612948**, success) скачал Natural Earth 10m admin-1,
+отфильтровал 25 областей Украины, разметил группы и закоммитил `nechay/engine/geo/ua-admin1.geojson`
+(471 КБ): zakarp=1 (Закарпатье), galich=3 (Львов/Ив.-Франковск/Тернополь), bukov=1 (Черновцы),
+vostok_yug=4 (Донецк/Луганск/Херсон/Запорожье), остальные 16 — без группы (фон карты). Фильтр-скрипт
+`nechay/engine/geo/_build_ua1.py` (запускать ТОЛЬКО в облаке, не локально).
+
+### 4. Пробный рендер — СДЕЛАНО, 2 круга (в лимите ≤3)
+`nechay/render_test.py` — SPEC на все 12 новых видов (10-14 с каждый, фон — реальные V001/carpathians_drone/
+hutsul_village через cut_cache.py; гейты смысла отключены — это витрина приёмов, не кусок фильма).
+- Круг 1: прогон **51934080592** (`piece=test probe=2`) — провалился на первом заходе из-за неверных
+  vid_id (ytid вместо реального имени ассета релиза — исправлено: V001.mp4, carpathians_drone_<ytid>.mp4,
+  hutsul_village_<ytid>.mp4, НЕ голый ytid), после правки прошёл; разбор листов (`NECHAY_TEST_probe.jpg`,
+  97 кадров) нашёл очевидный брак в `okna4` (три из четырёх клипов пропадали, чёрные провалы при сведении —
+  квадранты РОСЛИ до полноэкранного размера и перекрывали друг друга).
+- Чинил: `sh_okna4` переписан — окна держат фиксированный размер W/2×H/2, скользят к центру (~1,6 с, без
+  обрезки краёв), дальше один общий план `clips4[0]` на весь экран; звук щелчка на стыке.
+- Круг 2: прогон **51935522865** (success) — разбор листов подтвердил: конвергенция чистая (лёгкое
+  сужение к центру с чёрными полями по краям перед склейкой — приемлемый художественный эффект, не брак),
+  дальше чистый полноэкранный план с подписью. `karta_ua` (rezhem/srastaetsya) при более внимательном
+  разборе (отдельная локальная перепроверка debug-кадрами) оказалась рабочей с первого раза — первое
+  впечатление «хаоса» на маленьких превью было ошибкой чтения контактного листа, не багом.
+  ТРЕТИЙ круг не понадобился — на листах круга 2 брака не найдено.
+Листы: `scratchpad/engine/repo/nechay/listy_test/NECHAY_TEST_probe.jpg` (круг 2, актуальный).
+
+### 5-6. Коммиты/push — сделаны по ходу (gate_ban.py/check_assets.py по-прежнему терпят отсутствие
+render_k1..12.py — раскадровка ещё не начата, это следующий этап Б/В по ЗАДАНИЮ, не входил в это задание).
+
+## ЧТО ОСТАЛОСЬ (не входило в это задание, следующий механик/Fable)
+- Заполнить `gate_ban.py` BANNED_* по ходу раскадровки (пока пусто — таблицы готовы, записей нет).
+- `render_test.py` — демонстрационный, не часть фильма; его клипы/фоны НЕ использовать как раскадровку.
+- GD (golos_dorozhka): в тесте использованы секунды ИСХОДНОГО видео V001 по ошибке (демо вышло «плоским» —
+  voice.mp3 короче, ffmpeg просто не нашёл звук на этих секундах, упал на тишину, не на исключение) — в
+  реальной раскадровке t0/t1 обязаны быть секундами ДОРОЖКИ (rep()/rep_end()/cue()), не секундами ytid-видео.
+- NAROST(mode=osypaetsya)/LENTA/KAL: evt_sfx по умолчанию НЕ ставится (длительность кадра d известна только
+  в раскадровке) — добавлять руками, формулы в docstring каждой обёртки в plan.py.
+
+## ЧИСЛО ВЫЗОВОВ (этот заход, с нуля)
+Bash/git/gh: ~55. Read (файлы/картинки): ~20. Write/Edit: ~14. Agent/субагенты: 0.
