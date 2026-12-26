@@ -125,18 +125,31 @@ def build(title_lines, out_name):
     d2 = ImageDraw.Draw(bg)
 
     # ── крупный заголовок, верх-лево; одна красная деталь — чёрточка под ним
-    # его слово 26.12 №2: страница теперь шире (до px0) — заголовок не должен в неё
-    # упираться; считаем доступную ширину fit_lines до реального левого края страницы,
-    # не до условного правого поля экрана (рисуем всё равно от x=96, anchor «ls»)
-    fit_x = W - 96 - max(30, px0 - 96 - 30)
+    # его слово 26.12 №3: в варианте C («ЧТО ДОПИСАЛИ» / «ЗА НЕЁ») старая логика звала
+    # fit_lines ОТДЕЛЬНО на каждую строку — у длинной строки кегль ужимался (и местами
+    # ещё и переносился словом внутри себя), у короткой оставался полным 108 px; из-за
+    # разных px межстрочный шаг (px+16) считался по МЕНЬШЕМУ кеглю предыдущей строки,
+    # а следующая строка рисовалась уже БОЛЬШИМ кеглем — буквы наезжали друг на друга
+    # по вертикали. Теперь: кегль ОДИН на весь заголовок (минимальный из нужных двум
+    # строкам, без переноса — title_lines сами по себе уже разбиты на 2 строки
+    # смыслово), и в ширину меряем с явным зазором 40 px до левого края страницы
+    avail = max(60, (px0 - 96) - 40)
+    track = 0.03
+
+    def line_w(text, px):
+        d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+        return core.text_w(d, text, core.font("head", px * core.SS), track) / core.SS
+
+    ups = [ln.upper() for ln in title_lines]
+    px_title = 108
+    while px_title > 40 and max(line_w(t, px_title) for t in ups) > avail:
+        px_title -= 2
+
     ty = 150   # «ls»-anchor — это БАЗОВАЯ линия; с запасом под капительную высоту, чтобы не срезало верх буквы
-    px_used = 100
-    for ln in title_lines:
-        lines, px = core.fit_lines([ln.upper()], "head", 108, fit_x, "ls", 0.03)
-        px_used = px
-        for l2 in lines:
-            core.tracked(d2, 96, ty, l2, core.font("head", px), core.WHITE, 0.03)
-            ty += px + 16
+    line_gap = int(px_title * 1.18)
+    for t in ups:
+        core.tracked(d2, 96, ty, t, core.font("head", px_title), core.WHITE, track)
+        ty += line_gap
     d2.rectangle([96, ty + 4, 96 + 150, ty + 4 + 5], fill=core.RED)   # тоньше — основная красная деталь теперь у полосы
 
     bg.save(out_name + ".png")
