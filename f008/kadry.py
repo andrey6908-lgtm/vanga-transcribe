@@ -314,6 +314,22 @@ def parse_golos_okno(istochnik):
     return kwargs, "", needs_review
 
 
+PT_SOUTH_NAMES = ["Крым", "Севастополь", "Донецк", "Луганск", "Новоазовск", "Мариуполь", "Запорожье", "Херсон", "Керчь"]
+CORRIDOR_ROUTE = ["Новоазовск", "Мариуполь", "Запорожье", "Херсон"]
+
+
+def _extract_places(text):
+    found = []
+    for name in PT_SOUTH_NAMES:
+        i = text.find(name)
+        if i >= 0: found.append((i, name))
+    found.sort()
+    out = []
+    for _, n in found:
+        if n not in out: out.append(n)
+    return out
+
+
 def parse_karta_yug(istochnik):
     kv = parse_kv(istochnik)
     kwargs = {}
@@ -322,14 +338,31 @@ def parse_karta_yug(istochnik):
         for m in re.finditer(r"\(([^,]+),\s*([^)]+)\)", kv["points"]):
             name = m.group(1).strip(); off = m.group(2).strip()
             try: off = float(off.lstrip("+"))
-            except ValueError: off = 0.3
+            except ValueError: off = 0.3  # «сл:<слово>» и т.п. — числового смысла у sh_karta_yug.points нет, берём разумную отметку
             pts.append([name, off])
         kwargs["points"] = pts
-    if "open_names" in kv: kwargs["open_names"] = kv["open_names"].strip().lower() not in ("false", "0", "нет")
+    if "open_names" in kv: kwargs["open_names"] = kv["open_names"].strip().lower().startswith(("true", "1"))
     if "date" in kv: kwargs["date"] = kv["date"]
     if "ring" in kv: kwargs["ring"] = kv["ring"]
-    if "route" in kv: kwargs["route"] = [s.strip() for s in kv["route"].split(",")]
-    return kwargs, "", False
+    if "route" in kv:
+        places = _extract_places(kv["route"])
+        if places: kwargs["route"] = places
+    needs_review = False
+    if not kwargs.get("points") and not kwargs.get("route"):
+        # правки листа №3 (К10 кадр 338 и ряд других): свободный текст без points=/route= — его слово:
+        # имена в тексте по порядку появления → points/route; «коридор» без имён → весь коридор; иначе —
+        # последний безопасный фолбэк (Запорожье/Херсон, сквозные точки блока)
+        places = _extract_places(istochnik)
+        if places:
+            if len(places) == 1: kwargs["points"] = [[places[0], 0.2]]
+            else: kwargs["route"] = places
+        elif "коридор" in istochnik.lower():
+            kwargs["route"] = CORRIDOR_ROUTE
+        else:
+            kwargs["points"] = [["Запорожье", 0.2], ["Херсон", 0.6]]
+        needs_review = True
+    note = "points/route не заданы явно в istochnik — восстановлены по словам в тексте: " + istochnik[:100] if needs_review else ""
+    return kwargs, note, needs_review
 
 
 def parse_split2(istochnik):
@@ -358,6 +391,10 @@ def parse_split2(istochnik):
 MAP_ZONE_WORDS = ["Крым", "Чечня", "Приднестровье", "Абхазия", "Южная Осетия", "Карабах", "Калининград", "Нарва", "Аджария"]
 
 
+MAP_POINT_NAMES = ["Москва", "Грозный", "Симферополь", "Севастополь", "Киев", "Донецк", "Луганск", "Мариуполь",
+                    "Запорожье", "Херсон", "Новоазовск", "Керчь", "Белград", "Тбилиси", "Цхинвали", "Сухуми"]
+
+
 def parse_map(istochnik):
     """map у f005-видов часто описан свободным текстом (не key=value) — лучшее приближение + needs_review"""
     kwargs = {}
@@ -370,6 +407,17 @@ def parse_map(istochnik):
         kwargs["bg"] = ["roll", {"name": bn(bgm.group(1)), "src_start": round(mmss(bgm.group(2)), 2)}]
     for zw in MAP_ZONE_WORDS:
         if zw in istochnik: kwargs["zone"] = zw; kwargs["zone_names"] = True; break
+    if "zone" not in kwargs and "Донбасс" in istochnik:
+        kwargs["points"] = ["Донецк", "Луганск"]
+    if "zone" not in kwargs and "points" not in kwargs and "Украин" in istochnik:
+        kwargs["points"] = ["Киев", "Донецк"]  # country_ring("Украина") по geojson не гарантирован — точками надёжнее
+    if "zone" not in kwargs and "points" not in kwargs:
+        found = [p for p in MAP_POINT_NAMES if p in istochnik]
+        if found: kwargs["points"] = found
+    if "zone" not in kwargs and "points" not in kwargs and "route" not in kwargs:
+        # правки листа №3 п.3 (гейт в kadry.py): свободный текст совсем без узнаваемого места/региона —
+        # последний безопасный фолбэк, чтобы карта не осталась пустой; Fable поправит руками по смыслу
+        kwargs["points"] = ["Донецк"]
     return kwargs, "описание свободным текстом — проверить вручную: " + istochnik[:140], True
 
 
