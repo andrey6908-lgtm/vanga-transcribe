@@ -1,0 +1,76 @@
+name: f011_planeta_check
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: planeta_check
+            model: large-v3
+            lang: ru
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: check audio file exists
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          f="f011/audio/${KEY}.mp3"
+          [ -f "$f" ] || f="f011/audio/${KEY}.wav"
+          if [ ! -f "$f" ]; then
+            echo "ERROR: audio for ${KEY} not found"
+            ls -la f011/audio/ || true
+            exit 1
+          fi
+          echo "AUDIO_FILE=$f" >> "$GITHUB_ENV"
+          ls -lh "$f"
+      - name: transcribe (word timestamps, language forced)
+        env:
+          KEY: ${{ matrix.key }}
+          MODEL: ${{ matrix.model }}
+          LANG: ${{ matrix.lang }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, json, whisper
+          key = os.environ["KEY"]
+          model_name = os.environ["MODEL"]
+          lang = os.environ["LANG"]
+          audio_file = os.environ["AUDIO_FILE"]
+          m = whisper.load_model(model_name, device="cpu")
+          r = whisper.transcribe(m, audio_file, language=lang, word_timestamps=True,
+                                  condition_on_previous_text=False, fp16=False, verbose=False)
+          words = [{"start": round(w["start"], 3), "end": round(w["end"], 3),
+                    "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                   for s in r["segments"] for w in s.get("words", [])]
+          json.dump(words, open(f"out/{key}_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump(r["segments"], open(f"out/{key}_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mm:02d}:{s:06.3f}"
+          with open(f"out/{key}_text.txt", "w", encoding="utf-8") as o:
+              o.write(f"модель: {model_name}, язык принудительно: {lang}\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print("=== TEXT", key, "===")
+          print(r["text"][:3000])
+          PYTHON_EOF
+      - name: commit result
+        env:
+          KEY: ${{ matrix.key }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f011/results
+          cp out/${KEY}_words.json out/${KEY}_segments.json out/${KEY}_text.txt f011/results/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f011/results/${KEY}_words.json f011/results/${KEY}_segments.json f011/results/${KEY}_text.txt
+          git commit -m "F011: расшифровка ${KEY} (проверка озвучки ПЛАНЕТА)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
