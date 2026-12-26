@@ -1,0 +1,26 @@
+name: nechay_cover
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "вариант обложки nechay/cover.py — a/b/c или «all»"
+        default: "all"
+permissions:
+  contents: write
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow numpy
+      - name: исходники (кадры-доноры Нечая) и рендер обложки(ек)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay
+          gh release download nechay -R ${{ github.repository }} -p "V001.mp4" -p "moliar_1992_JmhCntzcJCA.mp4" --clobber
+          V="${{ inputs.variant }}"; [ "$V" = "all" ] && V="a b c" || true
+          for n in $V; do python3 cover.py $n; done
+          ls -la NECHAY_COVER_*.jpg
+          gh release upload nechay NECHAY_COVER_*.jpg -R ${{ github.repository }} --clobber
