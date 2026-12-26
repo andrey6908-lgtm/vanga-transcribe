@@ -1,0 +1,43 @@
+name: f008_foto_yandex
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в f008/"
+        default: "yandex_plan.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "dobor1"
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f008/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f008
+          python3 sbor_yandex.py ${{ inputs.plan }}
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f008/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f008
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          import sbor_yandex as s
+          s.sheets(s.ROOT)
+          EOF
+      - run: |
+          cd f008
+          tar cf f008_yandex_${{ inputs.tag }}.tar sbor_out_${{ inputs.tag }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008
+          gh release view f008-foto -R ${{ github.repository }} || gh release create f008-foto -R ${{ github.repository }} --title f008-foto --notes "F008 Горбачёв и Немцов — фото (Яндекс)"
+          gh release upload f008-foto f008_yandex_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
