@@ -19,7 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 # ───────────────────────── полный запрет — код целиком (заполняет раскадровка по мере разбора)
-BANNED_CODES = {}
+BANNED_CODES = {
+    "1950s_collective_farm": "вшитый таймкод источника в кадре (00:04:23:17, по центру внизу) — брак, найден режиссёром по листам целого 26.12",
+}
 BANNED_FOTO = {}
 BANNED_DOC = {}
 
