@@ -1,0 +1,10 @@
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/war_tech_column_Q9I0RlxaqhA.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V011.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V012.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/war_tech_column_Q9I0RlxaqhA.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/vatican_UqpnEniMnOI.mp4 (кэш ограничен 2)
+КУСОК K7: 119.0 с, кадров 50 · живая картинка 110.8 с (93%) · вставки 8.2 с (7%) · самый долгий кадр 3.43 с (kalendar @60.1)
+готово: out/NECHAY_K7.mp4
