@@ -1,5 +1,15 @@
 name: konyukhova_transcribe
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Модель whisper (large-v3 / medium / small)"
+        required: false
+        default: "large-v3"
+      videos:
+        description: "Список видео через запятую (пусто = все 10)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -21,26 +31,42 @@ jobs:
           - YT_VNgKJYxvVzU
           - YT_fRZy0HM6Nyw
     steps:
+      - name: Проверка, нужно ли это видео
+        id: check
+        run: |
+          list="${{ github.event.inputs.videos }}"
+          if [ -z "$list" ] || echo ",$list," | grep -q ",${{ matrix.video }},"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.check.outputs.run == 'true'
       - name: Подготовка
+        if: steps.check.outputs.run == 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q openai-whisper
           mkdir -p konyukhova/json
       - name: Скачивание одного видео
+        if: steps.check.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd konyukhova
           gh release download konyukhova -R ${{ github.repository }} -p "${{ matrix.video }}.mp4" --clobber
           ls -lh "${{ matrix.video }}.mp4"
-      - name: Расшифровка Whisper (large-v3, русский)
+      - name: Расшифровка Whisper (русский)
+        if: steps.check.outputs.run == 'true'
         run: |
           cd konyukhova
-          whisper "${{ matrix.video }}.mp4" --model large-v3 --language ru --output_format json --output_dir json/ --verbose False
+          model="${{ github.event.inputs.model }}"
+          model="${model:-large-v3}"
+          echo "Модель: $model"
+          whisper "${{ matrix.video }}.mp4" --model "$model" --language ru --output_format json --output_dir json/ --verbose False
           ls -la json/
       - name: Загрузка результата сразу после этого видео
-        if: always()
+        if: always() && steps.check.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
