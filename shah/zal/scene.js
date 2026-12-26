@@ -55,7 +55,7 @@ for (const lx of [-1.7, 1.7]) {
 // стол улик
 const table = new THREE.Group(); scene.add(table); table.position.set(0, 0, -0.2);
 table.add(mk(new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.07, 1.1), woodMid), 0, 0.76, 0));
-table.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.004, 0.8), felt), { receiveShadow: true, position: new THREE.Vector3(0, 0.797, 0) }));
+table.add(mk(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.004, 0.8), felt), 0, 0.797, 0, false));
 for (const [x, z] of [[-0.85, -0.45], [0.85, -0.45], [-0.85, 0.45], [0.85, 0.45]]) table.add(mk(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.73, 16), woodDark), x, 0.365, z));
 const TY = 0.8; // поверхность стола
 

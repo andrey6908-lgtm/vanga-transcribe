@@ -258,7 +258,7 @@ def shake(t, amp=10): return (amp * math.sin(t * 61), amp * math.cos(t * 47))
 
 def S_open(tl, dur, ta):
     """доска сверху, пешка на d2 потеет, часы трясутся"""
-    im = bg(MINT, 1).convert("RGBA"); sq = 92; pcs = {"d2": (pawn(220, IVORY, (0, 1), "o", 0, True, 0.4), 1.0), "e1": (king(220, IVORY, (-1, 0), "flat"), 1.0), "e8": (king(220, DARK, (0, 1), "smile"), 1.0), "a8": (rook(220, DARK), 1.0), "c6": (pawn(220, DARK, (1, 0)), 1.0)}
+    im = bg(MINT, 1).convert("RGBA"); sq = 92; pcs = {"d2": (pawn(220, IVORY, (0, 1), "o", 0, True, 0.4), 0.5), "e1": (king(220, IVORY, (-1, 0), "flat"), 0.5), "e8": (king(220, DARK, (0, 1), "smile"), 0.5), "a8": (rook(220, DARK), 0.5), "c6": (pawn(220, DARK, (1, 0)), 0.5)}
     b = board(8, 8, sq, pcs, ["d1"]); paste(im, b, W * 0.33, H * 0.5 + 40 - (1 - ease(tl / 0.5)) * 60, "mm")
     sx, sy = shake(ta, 6 * (1 if tl > 0.3 else 0)); paste(im, clock(300, "0:31", "0:06"), W * 0.78 + sx, H * 0.58 + sy, "mm")
     im.alpha_composite(big_text("МОНРЕАЛЬ · 2017", 64, W * 0.78, H * 0.22, OUT, min(1, tl / 0.5), WHITE)); return im
