@@ -11,6 +11,9 @@ on:
         default: ""
       workers:
         default: "2"
+      kino_gates:
+        description: "1=гейты держат сборку (по умолчанию), 0=пропустить гейт для этого прогона (только с его прямого слова по конкретному куску)"
+        default: "1"
 permissions:
   contents: write
 jobs:
@@ -52,6 +55,7 @@ jobs:
       - name: рендер/пробы по каждому куску из списка
         env:
           GH_TOKEN: ${{ github.token }}
+          KINO_GATES: ${{ inputs.kino_gates }}
         run: |
           cd matrona
           IFS=',' read -ra KS <<< "${{ inputs.pieces }}"
