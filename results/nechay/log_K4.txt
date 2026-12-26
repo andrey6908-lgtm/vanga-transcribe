@@ -5,11 +5,11 @@
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V012.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/war_tech_column_Q9I0RlxaqhA.mp4 (кэш ограничен 2)
-НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/lviv_drone_ZPACtYooz0Q.mp4 (кэш ограничен 2)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/uzhhorod_drone_INYiFNM5BTQ.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/odesa_drone_LJjR50j1784.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/war_tech_column_Q9I0RlxaqhA.mp4 (кэш ограничен 2)
-КУСОК K4: 122.6 с, кадров 45 · живая картинка 104.6 с (85%) · вставки 18.0 с (15%) · самый долгий кадр 4.26 с (vid @31.9)
+КУСОК K4: 122.6 с, кадров 44 · живая картинка 102.0 с (83%) · вставки 20.6 с (17%) · самый долгий кадр 4.39 с (vid @45.4)
 готово: out/NECHAY_K4.mp4
