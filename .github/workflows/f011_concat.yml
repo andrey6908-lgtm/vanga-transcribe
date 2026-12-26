@@ -1,0 +1,40 @@
+name: f011_concat
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку"
+        default: "K1,K2,K3,K4,K5,K6,K7,K8,K9,K10,K11,K12"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: скачать куски + voice.wav + гейты всей раскадровки
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          cd f011 && mkdir -p out voice
+          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download f011-out -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
+          gh release download f011-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber
+      - name: склейка
+        env:
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          cd f011 && python3 concat.py --pieces "$PIECES"
+      - name: публикация
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          gh release upload f011-out out/TRI_GENSEKA_CELIKOM.mp4 out/TRI_GENSEKA_sheet.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f011 && cp out/TRI_GENSEKA_sheet.jpg ../results/f011/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f011 && git commit -m "F011: целое — контактный лист" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done

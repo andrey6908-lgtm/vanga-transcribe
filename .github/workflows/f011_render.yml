@@ -1,0 +1,78 @@
+name: f011_render
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "номер блока (1…12; 0 — тестовая раскадровка ЗАДАЧА 5)"
+        required: true
+        default: "0"
+      probe:
+        description: "пробные кадры каждые N секунд (пусто = полный рендер блока)"
+        required: false
+        default: "1"
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka_test.json"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы — f011-src (хроника), f011-foto (фото+сканы), f011-voice (дорожка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          mkdir -p archiv/clips archiv/foto archiv/scans
+          for i in 1 2 3; do gh release download f011-src -R ${{ github.repository }} -D archiv/clips --clobber && break; echo "повтор $i"; sleep 15; done
+          n=$(ls archiv/clips | wc -l); echo "кусков хроники: $n"; [ "$n" -gt 0 ]
+          for i in 1 2 3; do gh release download f011-foto -R ${{ github.repository }} -p f011_foto.tar.gz -D . --clobber && tar tzf f011_foto.tar.gz >/dev/null 2>&1 && break; echo "тарбол не целый, повтор $i"; sleep 15; done
+          tar xzf f011_foto.tar.gz
+          cp -n photo/* archiv/foto/ 2>/dev/null || true
+          cp -n scans/* archiv/scans/ 2>/dev/null || true
+          rm -f f011_foto.tar.gz; rm -rf photo scans
+          echo "фото: $(ls archiv/foto | wc -l), сканы: $(ls archiv/scans | wc -l)"
+          for i in 1 2 3; do gh release download f011-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; echo "повтор $i"; sleep 15; done
+          ls -la voice
+      - name: гейты + рендер/проба
+        env:
+          BLOCK: ${{ inputs.block }}
+          PROBE: ${{ inputs.probe }}
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd f011
+          if [ -n "$PROBE" ]; then
+            python3 render.py --block "$BLOCK" --probe "$PROBE" --raskadrovka "$RASK"
+          else
+            python3 render.py --block "$BLOCK" --raskadrovka "$RASK"
+          fi
+          ls -la out
+      - name: публикация
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCK: ${{ inputs.block }}
+        run: |
+          cd f011
+          gh release view f011-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f011-out -R ${{ github.repository }} -t "F011 — рендер" -n "Пробы и готовые куски «Три генсека»"
+          FILES=$(ls out/*.jpg out/*.mp4 2>/dev/null || true)
+          [ -n "$FILES" ] && gh release upload f011-out $FILES -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f011 && cp out/*.jpg ../results/f011/ 2>/dev/null || true
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f011 2>/dev/null || true
+          git commit -m "F011: блок ${BLOCK} — листы/гейты" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
+      - name: гейты (даже при падении рендера) — артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f011-block-${{ inputs.block }}
+          path: |
+            f011/out/*.jpg
+            f011/out/gates_report.json
+          if-no-files-found: ignore
