@@ -45,7 +45,7 @@ SPEC += seq(44, [
     ("vid", lambda w: V(w, "V012", 2.0, None, None, stamp='ПОЛОВИНА ФРАЗЫ ОТРЕЗАНА', stamp_at=0.6), 4.395),
     ("vid", lambda w: V(w, "V012", 4.0, None, None), None),
     ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='раздел — не конец'), 2.4),
-    ("word", lambda w: W(w, 'ни года · ни срока', bg_v("V012", 2.0), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'ни года · ни срока', bg_v("carpathians_drone_cf4IBzeZO3g", 92), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("vid", lambda w: V(w, "V001", 5895, None, None, move='left'), 2.4),
 ])
 SPEC += seq(45, [
