@@ -1,0 +1,51 @@
+name: F011 Sheets
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: 'MP4 filename of the release asset to process'
+        required: true
+        default: 'afgan_1979_3_F3YCyjdxJVE.mp4'
+
+permissions:
+  contents: write
+
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            f011
+            .github/workflows
+
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pil python3-pip
+          pip3 install pillow --upgrade
+
+      - name: Generate sheets
+        run: |
+          python3 f011/sheets.py \
+            --video "${{ github.event.inputs.video }}" \
+            --release f011 \
+            --output sheets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: andrey6908-lgtm/vanga-transcribe
+
+      - name: Pack and upload
+        if: success()
+        run: |
+          if [ -d sheets ] && [ -n "$(find sheets -name '*.jpg' 2>/dev/null)" ]; then
+            tar cf sheets_${{ github.run_id }}.tar sheets
+            gh release upload f011 sheets_${{ github.run_id }}.tar \
+              --clobber --repo andrey6908-lgtm/vanga-transcribe
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
