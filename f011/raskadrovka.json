@@ -1,0 +1,10739 @@
+[
+ {
+  "id": "B1-00",
+  "block": 1,
+  "t0": 0.0,
+  "t1": 1.0,
+  "base": {
+   "type": "dark"
+  },
+  "overlays": [],
+  "sfx": [
+   "shutter"
+  ]
+ },
+ {
+  "id": "B1-01",
+  "block": 1,
+  "t0": 1.0,
+  "t1": 3.0,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 153.4,
+   "e": 155.4,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Никита Хрущёв · Москва, Сокольники · 24 июля 1959",
+    "pos": "bl"
+   },
+   {
+    "type": "voice_diagram"
+   }
+  ],
+  "sfx": [],
+  "n": 1
+ },
+ {
+  "id": "B1-02",
+  "block": 1,
+  "t0": 3.0,
+  "t1": 4.2,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 155.4,
+   "e": 156.6,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "icon",
+    "name": "flag_ussr",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "icon",
+    "name": "flag_usa",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 1
+ },
+ {
+  "id": "B1-03",
+  "block": 1,
+  "t0": 4.2,
+  "t1": 6.5,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 156.6,
+   "e": 158.6,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "ГЛУПЦУ",
+    "anim": "flash",
+    "at": 1.46
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 1
+ },
+ {
+  "id": "B1-04",
+  "block": 1,
+  "t0": 6.5,
+  "t1": 8.0,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 45.0,
+   "e": 46.5,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "khrushchev_1959_official_portrait.jpg",
+    "pos": "left"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 2
+ },
+ {
+  "id": "B1-05",
+  "block": 1,
+  "t0": 8.0,
+  "t1": 9.5,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 46.5,
+   "e": 48.0,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Москва · Сокольники",
+    "date": "1959",
+    "places": [
+     {
+      "name": "Сокольники",
+      "lat": 55.79,
+      "lon": 37.68,
+      "pulse": true
+     }
+    ],
+    "anim": "ring"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 2
+ },
+ {
+  "id": "B1-06",
+  "block": 1,
+  "t0": 9.5,
+  "t1": 11.0,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 120.0,
+   "e": 121.5,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "nixon_og_wiki.jpg",
+    "pos": "right"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 2
+ },
+ {
+  "id": "B1-07",
+  "block": 1,
+  "t0": 11.0,
+  "t1": 13.8,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 121.5,
+   "e": 123.9,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "flag_ussr",
+    "anim": "drop",
+    "at": 0.0
+   },
+   {
+    "type": "icon",
+    "name": "flag_usa",
+    "anim": "drop",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Американская выставка · Москва · 1959",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 2
+ },
+ {
+  "id": "B1-08",
+  "block": 1,
+  "t0": 13.8,
+  "t1": 15.6,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 335.0,
+   "e": 336.8,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 1
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 3
+ },
+ {
+  "id": "B1-09",
+  "block": 1,
+  "t0": 15.6,
+  "t1": 18.8,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 336.8,
+   "e": 339.6,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 1
+   },
+   {
+    "type": "word",
+    "text": "ЗАПОМНИТЕ",
+    "anim": "rise",
+    "at": 1.65
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 3
+ },
+ {
+  "id": "B1-10",
+  "block": 1,
+  "t0": 18.8,
+  "t1": 20.3,
+  "base": {
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 450.0,
+   "e": 451.5,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "1959 → 1983",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 4
+ },
+ {
+  "id": "B1-11",
+  "block": 1,
+  "t0": 20.3,
+  "t1": 22.0,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 95.0,
+   "e": 97.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "24 ГОДА",
+    "anim": "rise",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 4
+ },
+ {
+  "id": "B1-12",
+  "block": 1,
+  "t0": 22.0,
+  "t1": 24.4,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 0.0,
+   "e": 2.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Юрий Андропов · Кремлёвский дворец съездов · 1982",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 4
+ },
+ {
+  "id": "B1-13",
+  "block": 1,
+  "t0": 24.4,
+  "t1": 26.4,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 95.0,
+   "e": 97.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "АНДРОПОВ",
+    "anim": "stamp",
+    "at": 0.71
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 5
+ },
+ {
+  "id": "B1-14",
+  "block": 1,
+  "t0": 26.4,
+  "t1": 28.2,
+  "base": {
+   "type": "photo",
+   "file": "andropov_1983-07-04.png",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…у ядерной кнопки может оказаться пьяный американский сержант или наркоман",
+    "highlight": "пьяный американский сержант",
+    "anim": "fly",
+    "sub": "по записи беседы, 11.01.1983"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 5
+ },
+ {
+  "id": "B1-15",
+  "block": 1,
+  "t0": 28.2,
+  "t1": 30.2,
+  "base": {
+   "type": "video",
+   "file": "pershing2_kolonna_nikXMg_g_Es.mp4",
+   "s": 4.0,
+   "e": 6.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "«Першинг-2» · армия США",
+    "pos": "bottom"
+   },
+   {
+    "type": "icon",
+    "name": "epaulet",
+    "anim": "drop",
+    "at": 0.0,
+    "series": "knopka"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 5
+ },
+ {
+  "id": "B1-16",
+  "block": 1,
+  "t0": 30.2,
+  "t1": 31.8,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 70.0,
+   "e": 71.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   },
+   {
+    "type": "icon",
+    "name": "phone",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 5
+ },
+ {
+  "id": "B1-17",
+  "block": 1,
+  "t0": 31.8,
+  "t1": 34.2,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 71.6,
+   "e": 73.6,
+   "crop": "none",
+   "dim": 0.4,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ПЬЯНЫЙ СЕРЖАНТ",
+    "anim": "assemble",
+    "at": 0.69
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 5
+ },
+ {
+  "id": "B1-18",
+  "block": 1,
+  "t0": 34.2,
+  "t1": 35.8,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 1017.0,
+   "e": 1018.6,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "brezhnev_1973_usvisit_portrait.jpg",
+    "pos": "center"
+   },
+   {
+    "type": "caption",
+    "text": "Вашингтон · июнь 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 6
+ },
+ {
+  "id": "B1-19",
+  "block": 1,
+  "t0": 35.8,
+  "t1": 38.2,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2312.0,
+   "e": 2314.4,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "glasses",
+    "anim": "bounce",
+    "at": 0.0
+   },
+   {
+    "type": "plashka",
+    "text": "Блэр-хаус · сенаторы · 19 июня 1973",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 6
+ },
+ {
+  "id": "B1-20",
+  "block": 1,
+  "t0": 38.2,
+  "t1": 41.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2337.0,
+   "e": 2339.7,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ОКОНЧЕНА",
+    "anim": "fall",
+    "at": 2.01
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 6
+ },
+ {
+  "id": "B1-21",
+  "block": 1,
+  "t0": 41.3,
+  "t1": 43.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 1154.0,
+   "e": 1156.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "0 → 127",
+    "anim": "count",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 7
+ },
+ {
+  "id": "B1-22",
+  "block": 1,
+  "t0": 43.3,
+  "t1": 45.4,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_3_VI9htp0uaIc.mp4",
+   "s": 40.0,
+   "e": 42.1,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "envelope",
+    "anim": "arc",
+    "at": 0.0,
+    "from": "Москва",
+    "to": "Вашингтон"
+   },
+   {
+    "type": "caption",
+    "text": "Ближний Восток · октябрь 1973 · AP",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 7
+ },
+ {
+  "id": "B1-23",
+  "block": 1,
+  "t0": 45.4,
+  "t1": 48.1,
+  "base": {
+   "type": "video",
+   "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
+   "s": 40.0,
+   "e": 42.3,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ТРЕВОГА",
+    "anim": "flash",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 7
+ },
+ {
+  "id": "B1-24",
+  "block": 1,
+  "t0": 48.1,
+  "t1": 50.2,
+  "base": {
+   "type": "windows3",
+   "items": [
+    {
+     "type": "video",
+     "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+     "s": 300.0,
+     "e": 302.1,
+     "crop": "br",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "хроника США (kitchen debate)"
+    },
+    {
+     "type": "video",
+     "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+     "s": 80.0,
+     "e": 82.1,
+     "crop": "none",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "советская хроника"
+    },
+    {
+     "type": "video",
+     "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+     "s": 55.0,
+     "e": 57.1,
+     "crop": "bl",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "советская хроника"
+    }
+   ],
+   "stagger": 0.3
+  },
+  "overlays": [
+   {
+    "type": "title",
+    "text": "ТРОЕ У КНОПКИ"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 8
+ },
+ {
+  "id": "B1-25",
+  "block": 1,
+  "t0": 50.2,
+  "t1": 52.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_dekabr_1972_sywcb8OK3xA.mp4",
+   "s": 0.0,
+   "e": 2.0999999999999943,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s1.png",
+    "highlight": "Совершенно секретно",
+    "anim": "fly",
+    "sub": "рабочая запись Политбюро, март 1979"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 8
+ },
+ {
+  "id": "B1-26",
+  "block": 1,
+  "t0": 52.3,
+  "t1": 54.8,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 53.0,
+   "e": 55.1,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "СЕКРЕТНО",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "хроника США · 1962",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 8
+ },
+ {
+  "id": "B1-27",
+  "block": 1,
+  "t0": 54.8,
+  "t1": 56.8,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 88.0,
+   "e": 90.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "date_strip",
+    "items": [
+     "9 листков"
+    ]
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан · рубеж 1979–1980 · AP",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "pop"
+  ],
+  "n": 9
+ },
+ {
+  "id": "B1-28",
+  "block": 1,
+  "t0": 56.8,
+  "t1": 58.8,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 208.0,
+   "e": 210.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "tank",
+    "anim": "march",
+    "at": 0.0
+   },
+   {
+    "type": "year",
+    "text": "1979"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 9
+ },
+ {
+  "id": "B1-29",
+  "block": 1,
+  "t0": 58.8,
+  "t1": 60.8,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 95.3,
+   "e": 97.3,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ВВЁЛ",
+    "anim": "stamp",
+    "at": 5.06
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 9
+ },
+ {
+  "id": "B1-30",
+  "block": 1,
+  "t0": 60.8,
+  "t1": 62.4,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 193.0,
+   "e": 194.6,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "tank",
+    "anim": "march",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан · 1979–1980 · AP",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 9
+ },
+ {
+  "id": "B1-31",
+  "block": 1,
+  "t0": 62.4,
+  "t1": 64.4,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 148.0,
+   "e": 149.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "9 МЕСЯЦЕВ",
+    "anim": "rise",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 9
+ },
+ {
+  "id": "B1-32",
+  "block": 1,
+  "t0": 64.4,
+  "t1": 66.4,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 20.0,
+   "e": 22.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Кремль · обращение · 21 февраля 2022",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 10
+ },
+ {
+  "id": "B1-33",
+  "block": 1,
+  "t0": 66.4,
+  "t1": 68.0,
+  "base": {
+   "type": "video",
+   "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
+   "s": 0.0,
+   "e": 1.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "rocket",
+    "anim": "arc",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 10
+ },
+ {
+  "id": "B1-34",
+  "block": 1,
+  "t0": 68.0,
+  "t1": 69.6,
+  "base": {
+   "type": "video",
+   "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
+   "s": 68.0,
+   "e": 69.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "МИНУТЫ",
+    "anim": "rise",
+    "at": 1.5
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 10
+ },
+ {
+  "id": "B1-35",
+  "block": 1,
+  "t0": 69.6,
+  "t1": 72.3,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_3_zfdv8_bPe5Q.mp4",
+   "s": 2.0,
+   "e": 4.3,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "КРАСНАЯ ЛИНИЯ",
+    "anim": "crack",
+    "at": 1.7
+   },
+   {
+    "type": "caption",
+    "text": "Киев · 24 февраля 2022",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "shutter"
+  ],
+  "n": 10
+ },
+ {
+  "id": "B1-36",
+  "block": 1,
+  "t0": 72.3,
+  "t1": 73.5,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 480.0,
+   "e": 481.2,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "cmc_khrushchev_01.jpg",
+    "pos": "left"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 11
+ },
+ {
+  "id": "B1-37",
+  "block": 1,
+  "t0": 73.5,
+  "t1": 74.7,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 130.0,
+   "e": 131.2,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "q"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 11
+ },
+ {
+  "id": "B1-38",
+  "block": 1,
+  "t0": 74.7,
+  "t1": 76.4,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 15.0,
+   "e": 16.3,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "q"
+   },
+   {
+    "type": "word",
+    "text": "КТО?",
+    "anim": "tremble",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 11
+ },
+ {
+  "id": "B1-39",
+  "block": 1,
+  "t0": 76.4,
+  "t1": 78.4,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 160.0,
+   "e": 162.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "reel",
+    "anim": "spin",
+    "at": 0.0
+   },
+   {
+    "type": "icon",
+    "name": "folder",
+    "anim": "open",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 12
+ },
+ {
+  "id": "B1-40",
+  "block": 1,
+  "t0": 78.4,
+  "t1": 80.6,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 267.0,
+   "e": 269.2,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "year",
+    "text": "1962",
+    "anim": "grow"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 12
+ },
+ {
+  "id": "B1-41a",
+  "block": 1,
+  "t0": 80.6,
+  "t1": 81.65,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 310.0,
+   "e": 311.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ДНИ",
+    "anim": "fall",
+    "at": 1.88
+   },
+   {
+    "type": "caption",
+    "text": "хроника США · октябрь 1962",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 12
+ },
+ {
+  "id": "B1-41b",
+  "block": 1,
+  "t0": 81.65,
+  "t1": 83.1,
+  "base": {
+   "type": "video",
+   "file": "kennedy_address_22_okt_1962_archive.mp4",
+   "s": 10.0,
+   "e": 11.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "архив США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ДНИ",
+    "anim": "fall",
+    "at": 0.83
+   },
+   {
+    "type": "caption",
+    "text": "хроника США · октябрь 1962",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 12
+ },
+ {
+  "id": "B2-01",
+  "block": 2,
+  "t0": 83.1,
+  "t1": 85.1,
+  "base": {
+   "type": "photo",
+   "file": "kreml_nochyu_nachalo1960h.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "22 октября 1962",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 13
+ },
+ {
+  "id": "B2-02",
+  "block": 2,
+  "t0": 85.1,
+  "t1": 88.0,
+  "base": {
+   "type": "photo",
+   "file": "cmc_02_san_cristobal.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "pin",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "аэроснимок · Куба · октябрь 1962 · nsarchive.gwu.edu",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 13
+ },
+ {
+  "id": "B2-03",
+  "block": 2,
+  "t0": 88.0,
+  "t1": 91.2,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 267.0,
+   "e": 269.8,
+   "crop": "bl",
+   "dim": 0.5,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Куба и Флорида",
+    "date": "1962",
+    "places": [
+     {
+      "name": "Куба",
+      "lat": 21.5,
+      "lon": -79.5,
+      "pulse": true
+     },
+     {
+      "name": "Флорида",
+      "lat": 27.8,
+      "lon": -81.7,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 13
+ },
+ {
+  "id": "B2-04",
+  "block": 2,
+  "t0": 91.2,
+  "t1": 94.2,
+  "base": {
+   "type": "photo",
+   "file": "stalin_khrushchev_50s_khrushchev_50s_02.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Президиум ЦК · 22 октября 1962 · краткая запись",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 14
+ },
+ {
+  "id": "B2-05",
+  "block": 2,
+  "t0": 94.2,
+  "t1": 97.6,
+  "base": {
+   "type": "photo",
+   "file": "stalin_khrushchev_50s_khrushchev_50s_02.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "Трагичное — они могут напасть, мы ответим. Может вылиться в большую войну",
+    "highlight": "большую войну",
+    "anim": "underline",
+    "sub": "протокол № 60, «Архивы Кремля»"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 14
+ },
+ {
+  "id": "B2-06",
+  "block": 2,
+  "t0": 97.6,
+  "t1": 100.0,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 160.0,
+   "e": 162.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ВОЙНУ",
+    "anim": "tremble",
+    "at": 2.13
+   },
+   {
+    "type": "caption",
+    "text": "хроника США · 1962",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 14
+ },
+ {
+  "id": "B2-07",
+  "block": 2,
+  "t0": 100.0,
+  "t1": 103.5,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 660.0,
+   "e": 663.5,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "reel",
+    "anim": "spin",
+    "at": 0.0
+   },
+   {
+    "type": "number",
+    "text": "1962 → 1959",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 15
+ },
+ {
+  "id": "B2-08",
+  "block": 2,
+  "t0": 103.5,
+  "t1": 107.4,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 900.0,
+   "e": 903.6,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "та же плёнка · за секунды до слов о глупце",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 15
+ },
+ {
+  "id": "B2-09",
+  "block": 2,
+  "t0": 107.4,
+  "t1": 110.4,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 146.4,
+   "e": 149.4,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Хрущёв — Никсону · Американская выставка · 1959",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 16
+ },
+ {
+  "id": "B2-10",
+  "block": 2,
+  "t0": 110.4,
+  "t1": 112.4,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 149.4,
+   "e": 151.4,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "icon",
+    "name": "handshake",
+    "anim": "pulse",
+    "at": 0.94
+   }
+  ],
+  "sfx": [],
+  "n": 16
+ },
+ {
+  "id": "B2-11",
+  "block": 2,
+  "t0": 112.4,
+  "t1": 114.9,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 151.4,
+   "e": 153.6,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "НЕ СМЕЙ",
+    "anim": "flash",
+    "at": 0.64
+   }
+  ],
+  "sfx": [],
+  "n": 16
+ },
+ {
+  "id": "B2-12",
+  "block": 2,
+  "t0": 114.9,
+  "t1": 117.4,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_1_ZDh_vLULCuM.mp4",
+   "s": 155.0,
+   "e": 157.5,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ЗА УШКО",
+    "anim": "shatter",
+    "at": 0.72
+   },
+   {
+    "type": "caption",
+    "text": "Хрущёв в США · сентябрь 1959",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "pop"
+  ],
+  "n": 17
+ },
+ {
+  "id": "B2-13",
+  "block": 2,
+  "t0": 117.4,
+  "t1": 120.2,
+  "base": {
+   "type": "photo",
+   "file": "hrushchev_eisenhower_1959_rukopozhatie.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "handshake",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "plashka",
+    "text": "двое сильных · 1959",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 17
+ },
+ {
+  "id": "B2-14",
+  "block": 2,
+  "t0": 120.2,
+  "t1": 122.8,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 53.0,
+   "e": 55.6,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "ship_crates",
+    "anim": "arc",
+    "at": 0.0,
+    "from": "СССР",
+    "to": "Куба"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 18
+ },
+ {
+  "id": "B2-15",
+  "block": 2,
+  "t0": 122.8,
+  "t1": 125.9,
+  "base": {
+   "type": "photo",
+   "file": "cmc_03_submarine.jpg",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "советская подлодка у Кубы · 1962 · nsarchive.gwu.edu",
+    "pos": "bottom"
+   },
+   {
+    "type": "word",
+    "text": "ПРИВЁЗ",
+    "anim": "stamp",
+    "at": 1.58
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 18
+ },
+ {
+  "id": "B2-16",
+  "block": 2,
+  "t0": 125.9,
+  "t1": 129.0,
+  "base": {
+   "type": "video",
+   "file": "kennedy_address_22_okt_1962_archive.mp4",
+   "s": 30.0,
+   "e": 33.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архив США"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Джон Кеннеди · Белый дом · вечер 22 октября 1962",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 19
+ },
+ {
+  "id": "B2-17",
+  "block": 2,
+  "t0": 129.0,
+  "t1": 133.4,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 53.0,
+   "e": 57.0,
+   "crop": "bl",
+   "dim": 0.5,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Атлантика · линия блокады",
+    "date": "1962",
+    "places": [
+     {
+      "name": "Куба",
+      "lat": 21.5,
+      "lon": -79.5,
+      "pulse": true
+     },
+     {
+      "name": "Гавана",
+      "lat": 23.1,
+      "lon": -82.4,
+      "pulse": true
+     }
+    ],
+    "anim": "arrow"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 19
+ },
+ {
+  "id": "B2-18",
+  "block": 2,
+  "t0": 133.4,
+  "t1": 135.8,
+  "base": {
+   "type": "photo",
+   "file": "bolshoi_theatre_01.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "curtain",
+    "anim": "open",
+    "at": 0.0
+   },
+   {
+    "type": "plashka",
+    "text": "Большой театр · 23 октября 1962",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 20
+ },
+ {
+  "id": "B2-19",
+  "block": 2,
+  "t0": 135.8,
+  "t1": 139.3,
+  "base": {
+   "type": "photo",
+   "file": "bolshoi_theatre_02_ru.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "СПОКОЙНЫ",
+    "anim": "rise",
+    "at": 2.84
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 20
+ },
+ {
+  "id": "B2-20",
+  "block": 2,
+  "t0": 139.3,
+  "t1": 141.6,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 310.0,
+   "e": 312.3,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "date_strip",
+    "items": [
+     "22",
+     "23",
+     "24",
+     "25",
+     "26"
+    ]
+   }
+  ],
+  "sfx": [
+   "pop"
+  ],
+  "n": 21
+ },
+ {
+  "id": "B2-21",
+  "block": 2,
+  "t0": 141.6,
+  "t1": 144.6,
+  "base": {
+   "type": "photo",
+   "file": "khrushchev_1962_closeup.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "teletype",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 21
+ },
+ {
+  "id": "B2-22a",
+  "block": 2,
+  "t0": 144.6,
+  "t1": 147.9,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 310.0,
+   "e": 314.0,
+   "crop": "bl",
+   "dim": 0.7,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…то не в нашей власти будет её задержать, остановить, ибо такова логика войны",
+    "highlight": "не в нашей власти",
+    "anim": "type",
+    "sub": "письмо Хрущёва Кеннеди, 26.10.1962 · «Международная жизнь», 1992"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 22
+ },
+ {
+  "id": "B2-22b",
+  "block": 2,
+  "t0": 147.9,
+  "t1": 151.2,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 53.0,
+   "e": 55.5,
+   "crop": "bl",
+   "dim": 0.7,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…то не в нашей власти будет её задержать, остановить, ибо такова логика войны",
+    "highlight": "не в нашей власти",
+    "anim": "type",
+    "sub": "письмо Хрущёва Кеннеди, 26.10.1962 · «Международная жизнь», 1992"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 22
+ },
+ {
+  "id": "B2-23",
+  "block": 2,
+  "t0": 151.2,
+  "t1": 152.1,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 55.5,
+   "e": 56.4,
+   "crop": "bl",
+   "dim": 0.7,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…то не в нашей власти будет её задержать, остановить, ибо такова логика войны",
+    "highlight": "не в нашей власти",
+    "anim": "type",
+    "sub": "письмо Хрущёва Кеннеди, 26.10.1962 · «Международная жизнь», 1992"
+   },
+   {
+    "type": "caption",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 22,
+  "silence": true
+ },
+ {
+  "id": "B2-24",
+  "block": 2,
+  "t0": 152.1,
+  "t1": 155.0,
+  "base": {
+   "type": "video",
+   "file": "hruschev_oon_clean_HJAzdB5B9WE.mp4",
+   "s": 5.0,
+   "e": 7.9,
+   "crop": "bottom",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "кинохроника ООН"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Хрущёв · трибуна ООН · 1960",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 23
+ },
+ {
+  "id": "B2-25",
+  "block": 2,
+  "t0": 155.0,
+  "t1": 157.8,
+  "base": {
+   "type": "photo",
+   "file": "cmc_01_u2_plane.jpg",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НЕ СМОЖЕТ",
+    "anim": "fall",
+    "at": 1.94
+   },
+   {
+    "type": "caption",
+    "text": "самолёт-разведчик U-2 · 1962 · nsarchive.gwu.edu",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 23
+ },
+ {
+  "id": "B2-26",
+  "block": 2,
+  "t0": 157.8,
+  "t1": 162.5,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 267.0,
+   "e": 271.0,
+   "crop": "bl",
+   "dim": 0.6,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "kanat",
+    "anim": "stretch"
+   },
+   {
+    "type": "photo_print",
+    "file": "kennedy_01_oval_office_1963.jpg",
+    "pos": "left"
+   },
+   {
+    "type": "photo_print",
+    "file": "stalin_khrushchev_50s_khrushchev_50s_01.jpg",
+    "pos": "right"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 24
+ },
+ {
+  "id": "B2-27",
+  "block": 2,
+  "t0": 162.5,
+  "t1": 167.4,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 160.0,
+   "e": 164.0,
+   "crop": "bl",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "kanat",
+    "anim": "stretch"
+   },
+   {
+    "type": "word",
+    "text": "УЗЕЛ",
+    "anim": "rise",
+    "at": 4.28
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 24
+ },
+ {
+  "id": "B2-28",
+  "block": 2,
+  "t0": 167.4,
+  "t1": 170.5,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 267.0,
+   "e": 270.0,
+   "crop": "bl",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "kanat",
+    "anim": "tighten"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 25
+ },
+ {
+  "id": "B2-29",
+  "block": 2,
+  "t0": 170.5,
+  "t1": 173.9,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 53.0,
+   "e": 56.0,
+   "crop": "bl",
+   "dim": 0.7,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…даже тот, кто завязал его, не в силах будет развязать",
+    "highlight": "развязать",
+    "anim": "underline",
+    "sub": "то же письмо, 26.10.1962"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 25
+ },
+ {
+  "id": "B2-30",
+  "block": 2,
+  "t0": 173.9,
+  "t1": 177.0,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 267.0,
+   "e": 270.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ВЫ",
+    "anim": "mirror",
+    "at": 1.29
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 26
+ },
+ {
+  "id": "B2-31",
+  "block": 2,
+  "t0": 177.0,
+  "t1": 180.0,
+  "base": {
+   "type": "photo",
+   "file": "sovetskie_rakety_parad_nachalo1960h.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "pos": "bottom"
+   },
+   {
+    "type": "plashka",
+    "text": "«оружие оборонительное» · из того же письма",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 26
+ },
+ {
+  "id": "B2-32",
+  "block": 2,
+  "t0": 180.0,
+  "t1": 183.4,
+  "base": {
+   "type": "photo",
+   "file": "stalin_khrushchev_50s_khrushchev_50s_03.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "САМ",
+    "anim": "stamp",
+    "at": 2.79
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 26
+ },
+ {
+  "id": "B2-33",
+  "block": 2,
+  "t0": 183.4,
+  "t1": 185.8,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 53.0,
+   "e": 55.4,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "plane",
+    "anim": "arc",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 27
+ },
+ {
+  "id": "B2-34",
+  "block": 2,
+  "t0": 185.8,
+  "t1": 189.7,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 267.0,
+   "e": 270.5,
+   "crop": "bl",
+   "dim": 0.5,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Куба · восток острова",
+    "date": "27 октября 1962",
+    "places": [
+     {
+      "name": "Куба",
+      "lat": 21.5,
+      "lon": -79.5,
+      "pulse": true
+     }
+    ],
+    "anim": "ring"
+   },
+   {
+    "type": "word",
+    "text": "ТУЖЕ",
+    "anim": "tremble",
+    "at": 3.17
+   }
+  ],
+  "sfx": [],
+  "n": 27,
+  "silence": true
+ },
+ {
+  "id": "B2-35",
+  "block": 2,
+  "t0": 189.7,
+  "t1": 194.6,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 310.0,
+   "e": 314.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "ship_crates",
+    "anim": "arc",
+    "at": 0.0,
+    "from": "Куба",
+    "to": "СССР"
+   },
+   {
+    "type": "number",
+    "text": "28 октября",
+    "anim": "stamp",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 28
+ },
+ {
+  "id": "B2-36",
+  "block": 2,
+  "t0": 194.6,
+  "t1": 197.6,
+  "base": {
+   "type": "photo",
+   "file": "hrushchev_kennedy_vena_1961.webp",
+   "motion": "zoom_in",
+   "dim": 0.4
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 2
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 29
+ },
+ {
+  "id": "B2-37",
+  "block": 2,
+  "t0": 197.6,
+  "t1": 200.0,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_2_LARG1FSdQzo.mp4",
+   "s": 14.0,
+   "e": 16.4,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "УСПЕЛ",
+    "anim": "rise",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Хрущёв в США · 1959",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 29
+ },
+ {
+  "id": "B2-38",
+  "block": 2,
+  "t0": 200.0,
+  "t1": 202.6,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_3_YjNgwFmxum0.mp4",
+   "s": 18.0,
+   "e": 20.2,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "year",
+    "text": "1956",
+    "anim": "grow"
+   },
+   {
+    "type": "caption",
+    "text": "Хрущёв в США · 1959",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 29
+ },
+ {
+  "id": "B3-01",
+  "block": 3,
+  "t0": 202.6,
+  "t1": 205.6,
+  "base": {
+   "type": "photo",
+   "file": "hrushchev_priem_1956_bokal.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Москва · польское посольство · 18 ноября 1956",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 30
+ },
+ {
+  "id": "B3-02",
+  "block": 3,
+  "t0": 205.6,
+  "t1": 209.0,
+  "base": {
+   "type": "photo",
+   "file": "stalin_khrushchev_50s_khrushchev_50s_04.jpg",
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "Нравится вам или нет, но история на нашей стороне",
+    "highlight": "история на нашей стороне",
+    "anim": "type",
+    "sub": "по газетным отчётам, ноябрь 1956"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 30
+ },
+ {
+  "id": "B3-03",
+  "block": 3,
+  "t0": 209.0,
+  "t1": 213.7,
+  "base": {
+   "type": "video",
+   "file": "hruschev_rech_data_mesto_s4hpJr7PNIA.mp4",
+   "s": 15.0,
+   "e": 19.3,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ПОХОРОНИМ",
+    "anim": "shatter",
+    "at": 3.83
+   },
+   {
+    "type": "caption",
+    "text": "Хрущёв на трибуне · архивная съёмка",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 30
+ },
+ {
+  "id": "B3-04",
+  "block": 3,
+  "t0": 213.7,
+  "t1": 216.8,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_3_YjNgwFmxum0.mp4",
+   "s": 100.0,
+   "e": 103.1,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "(текст по публикации, без скана)",
+    "highlight": "",
+    "anim": "fly",
+    "sub": "пресса, ноябрь 1956"
+   },
+   {
+    "type": "caption",
+    "text": "газетчики вокруг Хрущёва · США · 1959",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 31
+ },
+ {
+  "id": "B3-05",
+  "block": 3,
+  "t0": 216.8,
+  "t1": 220.3,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_3_YjNgwFmxum0.mp4",
+   "s": 190.0,
+   "e": 193.1,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "newspaper",
+    "anim": "arc",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "ОБЛЕТАЕТ",
+    "anim": "rise",
+    "at": 2.45
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 31
+ },
+ {
+  "id": "B3-06",
+  "block": 3,
+  "t0": 220.3,
+  "t1": 223.8,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_4_7nVmbeX08U0.mp4",
+   "s": 10.0,
+   "e": 13.5,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Вашингтон · сентябрь 1959",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "shutter"
+  ],
+  "n": 32
+ },
+ {
+  "id": "B3-07",
+  "block": 3,
+  "t0": 223.8,
+  "t1": 226.2,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_1_ZDh_vLULCuM.mp4",
+   "s": 130.0,
+   "e": 132.4,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "hourglass",
+    "anim": "spin",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Хрущёв и Эйзенхауэр · сентябрь 1959",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "shutter"
+  ],
+  "n": 32
+ },
+ {
+  "id": "B3-08",
+  "block": 3,
+  "t0": 226.2,
+  "t1": 228.7,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_3_YjNgwFmxum0.mp4",
+   "s": 55.0,
+   "e": 57.1,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ИСКАЗИЛИ",
+    "anim": "tremble",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Белый дом · 1959",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 32
+ },
+ {
+  "id": "B3-09",
+  "block": 3,
+  "t0": 228.7,
+  "t1": 232.7,
+  "base": {
+   "type": "video",
+   "file": "fleg_sssr_spusk_25dec1991_1.mkv",
+   "s": 10.0,
+   "e": 14.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 25 декабря 1991"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "25 декабря 1991",
+    "anim": "stamp",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 33
+ },
+ {
+  "id": "B3-10",
+  "block": 3,
+  "t0": 232.7,
+  "t1": 234.9,
+  "base": {
+   "type": "video",
+   "file": "fleg_rf_podyom_25dec1991_2.mkv",
+   "s": 5.0,
+   "e": 6.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 25 декабря 1991"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ПРОВЕРИМ",
+    "anim": "rise",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Кремль · 25 декабря 1991",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 33
+ },
+ {
+  "id": "B3-11",
+  "block": 3,
+  "t0": 234.9,
+  "t1": 238.0,
+  "base": {
+   "type": "video",
+   "file": "fleg_sssr_spusk_25dec1991_1.mkv",
+   "s": 0.0,
+   "e": 3.1,
+   "crop": "none",
+   "dim": 0.3,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "архивная съёмка, 25 декабря 1991"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НАОБОРОТ",
+    "anim": "mirror",
+    "at": 1.73
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 34
+ },
+ {
+  "id": "B3-12",
+  "block": 3,
+  "t0": 238.0,
+  "t1": 241.6,
+  "base": {
+   "type": "photo",
+   "file": "stalin_khrushchev_c.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Хрущёв · 1954",
+    "pos": "bl"
+   },
+   {
+    "type": "word",
+    "text": "ЦЕНА",
+    "anim": "rise",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 34
+ },
+ {
+  "id": "B4-01",
+  "block": 4,
+  "t0": 241.6,
+  "t1": 244.6,
+  "base": {
+   "type": "video",
+   "file": "nd54_novosti_dnya_31_1954.mp4",
+   "s": 3.0,
+   "e": 6.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "«Новости дня» №31, 1954"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Крым",
+    "date": "1954",
+    "places": [
+     {
+      "name": "Крым",
+      "lat": 45.3,
+      "lon": 34.4,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "«Новости дня» № 31 · 1954",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 35
+ },
+ {
+  "id": "B4-02",
+  "block": 4,
+  "t0": 244.6,
+  "t1": 247.2,
+  "base": {
+   "type": "video",
+   "file": "nd54_novosti_dnya_31_1954.mp4",
+   "s": 58.0,
+   "e": 60.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "«Новости дня» №31, 1954"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "Указ · 19 февраля 1954 · О передаче Крымской области",
+    "highlight": "19 февраля 1954",
+    "anim": "fly",
+    "sub": "газетная публикация 1954"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 35
+ },
+ {
+  "id": "B4-03",
+  "block": 4,
+  "t0": 247.2,
+  "t1": 250.1,
+  "base": {
+   "type": "photo",
+   "file": "stalin_khrushchev_50s_khrushchev_50s_05.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ХРУЩЁВ",
+    "anim": "stamp",
+    "at": 2.16
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 35
+ },
+ {
+  "id": "B4-04",
+  "block": 4,
+  "t0": 250.1,
+  "t1": 253.1,
+  "base": {
+   "type": "video",
+   "file": "sevastopol_1958_EoJic1YKKcQ.mp4",
+   "s": 104.0,
+   "e": 107.0,
+   "crop": "none",
+   "dim": 0.3,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника, 1958"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "book",
+    "anim": "open",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Севастополь · 1958",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 36
+ },
+ {
+  "id": "B4-05",
+  "block": 4,
+  "t0": 253.1,
+  "t1": 255.6,
+  "base": {
+   "type": "photo",
+   "file": "hrushchev_s_synom_sergeem_1950e.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Сергей Хрущёв · сын · воспоминания",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 36
+ },
+ {
+  "id": "B4-06",
+  "block": 4,
+  "t0": 255.6,
+  "t1": 258.6,
+  "base": {
+   "type": "video",
+   "file": "sevastopol_1958_EoJic1YKKcQ.mp4",
+   "s": 164.0,
+   "e": 166.6,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника, 1958"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "magnifier",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Севастополь · 1958",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 36
+ },
+ {
+  "id": "B4-07",
+  "block": 4,
+  "t0": 258.6,
+  "t1": 261.4,
+  "base": {
+   "type": "video",
+   "file": "nd54_novosti_dnya_31_1954.mp4",
+   "s": 88.0,
+   "e": 90.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "«Новости дня» №31, 1954"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НИЧЕГО",
+    "anim": "tremble",
+    "at": 1.42
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 37
+ },
+ {
+  "id": "B4-08",
+  "block": 4,
+  "t0": 261.4,
+  "t1": 265.9,
+  "base": {
+   "type": "photo",
+   "file": "adzhubei_jakobson_sakharov_1963.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Алексей Аджубей · зять Хрущёва · воспоминания",
+    "pos": "bl"
+   },
+   {
+    "type": "doc",
+    "text": "вряд ли Хрущёв мог такое предположить",
+    "highlight": "вряд ли",
+    "anim": "type",
+    "sub": "по воспоминаниям Аджубея"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 37
+ },
+ {
+  "id": "B4-09",
+  "block": 4,
+  "t0": 265.9,
+  "t1": 268.4,
+  "base": {
+   "type": "video",
+   "file": "nd54_novosti_dnya_31_1954.mp4",
+   "s": 3.0,
+   "e": 5.5,
+   "crop": "none",
+   "dim": 0.4,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "«Новости дня» №31, 1954"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "price",
+    "anim": "drop",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 38,
+  "silence": true
+ },
+ {
+  "id": "B4-10",
+  "block": 4,
+  "t0": 268.4,
+  "t1": 271.0,
+  "base": {
+   "type": "video",
+   "file": "nd54_novosti_dnya_31_1954.mp4",
+   "s": 3.0,
+   "e": 5.2000000000000455,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "«Новости дня» №31, 1954"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НИ ОДНОЙ",
+    "anim": "fall",
+    "at": 0.83
+   }
+  ],
+  "sfx": [],
+  "n": 38,
+  "silence": true
+ },
+ {
+  "id": "B4-11",
+  "block": 4,
+  "t0": 271.0,
+  "t1": 274.9,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 0.0,
+   "e": 3.6,
+   "crop": "none",
+   "dim": 0.3,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "1954 → 2022",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 39
+ },
+ {
+  "id": "B4-12",
+  "block": 4,
+  "t0": 274.9,
+  "t1": 277.9,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 177.2,
+   "e": 180.2,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Владимир Путин · обращение · 21 февраля 2022",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 40
+ },
+ {
+  "id": "B4-13",
+  "block": 4,
+  "t0": 277.9,
+  "t1": 280.4,
+  "base": {
+   "type": "video",
+   "file": "sevastopol_1958_EoJic1YKKcQ.mp4",
+   "s": 74.0,
+   "e": 76.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника, 1958"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "icon",
+    "name": "flag",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Севастополь · 1958",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 40
+ },
+ {
+  "id": "B4-14",
+  "block": 4,
+  "t0": 280.4,
+  "t1": 283.5,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 180.2,
+   "e": 183.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "ПОДАРИЛ",
+    "anim": "stamp",
+    "at": 1.11
+   }
+  ],
+  "sfx": [],
+  "n": 40
+ },
+ {
+  "id": "B4-15",
+  "block": 4,
+  "t0": 283.5,
+  "t1": 285.8,
+  "base": {
+   "type": "photo",
+   "file": "hrushchev_na_pensii_kon1960h.jpg",
+   "motion": "zoom_out"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Хрущёв на пенсии · конец 1960-х",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 41
+ },
+ {
+  "id": "B4-16",
+  "block": 4,
+  "t0": 285.8,
+  "t1": 289.9,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 1017.0,
+   "e": 1020.7,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "plane",
+    "anim": "arc",
+    "at": 0.0,
+    "from": "Москва",
+    "to": "Вашингтон"
+   },
+   {
+    "type": "caption",
+    "text": "визит Брежнева в США · июнь 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 41
+ },
+ {
+  "id": "B5-01",
+  "block": 5,
+  "t0": 289.9,
+  "t1": 293.0,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 1154.0,
+   "e": 1157.1,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Вашингтон",
+    "date": "июнь 1973",
+    "places": [
+     {
+      "name": "Вашингтон",
+      "lat": 38.9,
+      "lon": -77.04,
+      "pulse": true
+     }
+    ],
+    "anim": "ring"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 42
+ },
+ {
+  "id": "B5-02",
+  "block": 5,
+  "t0": 293.0,
+  "t1": 296.5,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 1250.0,
+   "e": 1253.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Брежнев и Никсон · Белый дом · 18 июня 1973",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 42
+ },
+ {
+  "id": "B5-03",
+  "block": 5,
+  "t0": 296.5,
+  "t1": 300.8,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 1253.5,
+   "e": 1257.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "nixon_hrushchev_sokolniki_1959.jpg",
+    "pos": "right"
+   }
+  ],
+  "sfx": [
+   "shutter"
+  ],
+  "n": 42
+ },
+ {
+  "id": "B5-04",
+  "block": 5,
+  "t0": 300.8,
+  "t1": 303.8,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2146.0,
+   "e": 2149.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Брежнев среди гостей · Белый дом · июнь 1973",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 43
+ },
+ {
+  "id": "B5-05",
+  "block": 5,
+  "t0": 303.8,
+  "t1": 307.8,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 3728.0,
+   "e": 3731.6,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "pen",
+    "anim": "bounce",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "подписание соглашения о предотвращении ядерной войны · 22 июня 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 43
+ },
+ {
+  "id": "B5-06",
+  "block": 5,
+  "t0": 307.8,
+  "t1": 311.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2312.0,
+   "e": 2315.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "19 июня 1973",
+    "anim": "stamp",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 44
+ },
+ {
+  "id": "B5-07",
+  "block": 5,
+  "t0": 311.3,
+  "t1": 314.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2337.0,
+   "e": 2340.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Брежнев — сенаторам · Блэр-хаус · звук не сохранился",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 44
+ },
+ {
+  "id": "B5-08",
+  "block": 5,
+  "t0": 314.3,
+  "t1": 318.6,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2340.0,
+   "e": 2343.9,
+   "crop": "bl",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "The cold war, as far as we are concerned, is over",
+    "highlight": "is over",
+    "anim": "lamp",
+    "sub": "Michigan Daily, 20 июня 1973 · перевод: холодная война, что касается нас, окончена"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 44
+ },
+ {
+  "id": "B5-09",
+  "block": 5,
+  "t0": 318.6,
+  "t1": 321.4,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2473.0,
+   "e": 2475.8,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "fulbright_portret_nach1970h.jpg",
+    "pos": "right"
+   },
+   {
+    "type": "plashka",
+    "text": "Уильям Фулбрайт · сенатор · воспоминания",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 45
+ },
+ {
+  "id": "B5-10",
+  "block": 5,
+  "t0": 321.4,
+  "t1": 324.6,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2475.8,
+   "e": 2478.6,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "pin",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "ПЛЁНКИ НЕТ",
+    "anim": "rise",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 45
+ },
+ {
+  "id": "B5-11",
+  "block": 5,
+  "t0": 324.6,
+  "t1": 327.6,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 3918.0,
+   "e": 3921.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "kissinger_01.jpg",
+    "pos": "left"
+   },
+   {
+    "type": "caption",
+    "text": "Сан-Клементе · 23 июня 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 46
+ },
+ {
+  "id": "B5-12",
+  "block": 5,
+  "t0": 327.6,
+  "t1": 331.0,
+  "base": {
+   "type": "video",
+   "file": "kitay_pervoe_ispytanie_1964_MLpq8iOs11s.mp4",
+   "s": 132.0,
+   "e": 135.4,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Китай и советская граница",
+    "date": "1973",
+    "places": [
+     {
+      "name": "Пекин",
+      "lat": 39.9,
+      "lon": 116.4,
+      "pulse": true
+     },
+     {
+      "name": "Лобнор",
+      "lat": 40.2,
+      "lon": 90.5,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "ядерное испытание · Китай · 1964",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 46
+ },
+ {
+  "id": "B5-13",
+  "block": 5,
+  "t0": 331.0,
+  "t1": 333.5,
+  "base": {
+   "type": "video",
+   "file": "kitay_yadernoe_ispytanie_1965_k1MargrrGzo.mp4",
+   "s": 91.0,
+   "e": 93.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "через 15 лет",
+    "anim": "grow",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Китай · 1965",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 46
+ },
+ {
+  "id": "B5-14",
+  "block": 5,
+  "t0": 333.5,
+  "t1": 336.4,
+  "base": {
+   "type": "video",
+   "file": "kitay_yadernoe_ispytanie_1965_k1MargrrGzo.mp4",
+   "s": 130.0,
+   "e": 132.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НЕТЕРПИМО",
+    "anim": "tremble",
+    "at": 2.16
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 46
+ },
+ {
+  "id": "B5-15",
+  "block": 5,
+  "t0": 336.4,
+  "t1": 339.6,
+  "base": {
+   "type": "photo",
+   "file": "kissinger_kitayskie_diplomaty_nach1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.4
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "запись беседы, 6 июля 1973 · Госдепартамент США",
+    "highlight": "пересказ",
+    "anim": "lamp",
+    "sub": "пересказ"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 47
+ },
+ {
+  "id": "B5-16",
+  "block": 5,
+  "t0": 339.6,
+  "t1": 343.4,
+  "base": {
+   "type": "photo",
+   "file": "kissinger_brzezinski_1998_washington.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Генри Киссинджер · госсекретарь · 1973",
+    "pos": "bl"
+   },
+   {
+    "type": "word",
+    "text": "НАПУГАТЬ",
+    "anim": "rise",
+    "at": 2.82
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 47
+ },
+ {
+  "id": "B5-17",
+  "block": 5,
+  "t0": 343.4,
+  "t1": 345.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 2213.0,
+   "e": 2215.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "МИР",
+    "anim": "crack",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 48
+ },
+ {
+  "id": "B5-18",
+  "block": 5,
+  "t0": 345.3,
+  "t1": 347.5,
+  "base": {
+   "type": "video",
+   "file": "kitay_yadernoe_ispytanie_1965_k1MargrrGzo.mp4",
+   "s": 234.0,
+   "e": 236.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "rocket",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Китай · 1965",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 48
+ },
+ {
+  "id": "B5-19",
+  "block": 5,
+  "t0": 347.5,
+  "t1": 352.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+   "s": 3960.0,
+   "e": 3964.4,
+   "crop": "bl",
+   "dim": 0.5,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "хроника США, июнь 1973"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "127",
+    "anim": "grow",
+    "at": 2.83
+   },
+   {
+    "type": "caption",
+    "text": "прощание · Сан-Клементе · июнь 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 49
+ },
+ {
+  "id": "B6-01",
+  "block": 6,
+  "t0": 352.3,
+  "t1": 355.3,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_2_4-q5byFSeBU.mp4",
+   "s": 30.0,
+   "e": 33.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Синай и Суэцкий канал",
+    "date": "октябрь 1973",
+    "places": [
+     {
+      "name": "Суэц",
+      "lat": 29.97,
+      "lon": 32.55,
+      "pulse": true
+     },
+     {
+      "name": "Синай",
+      "lat": 29.5,
+      "lon": 33.8,
+      "pulse": true
+     }
+    ],
+    "anim": "arrow"
+   },
+   {
+    "type": "caption",
+    "text": "AP · октябрь 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 50
+ },
+ {
+  "id": "B6-02",
+  "block": 6,
+  "t0": 355.3,
+  "t1": 358.7,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_4_jKj_sbOE_xg.mp4",
+   "s": 60.0,
+   "e": 63.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "tank",
+    "anim": "march",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "ВОЙНА",
+    "anim": "stamp",
+    "at": 2.62
+   },
+   {
+    "type": "caption",
+    "text": "AP · октябрь 1973 · без людей",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 50
+ },
+ {
+  "id": "B6-03",
+  "block": 6,
+  "t0": 358.7,
+  "t1": 361.5,
+  "base": {
+   "type": "photo",
+   "file": "belyy_dom_nochyu_1970e.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "clock",
+    "time": "22:00"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 51
+ },
+ {
+  "id": "B6-04",
+  "block": 6,
+  "t0": 361.5,
+  "t1": 364.5,
+  "base": {
+   "type": "photo",
+   "file": "belyy_dom_nochyu_1970e.jpg",
+   "motion": "zoom_in",
+   "dim": 0.3
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "envelope",
+    "anim": "drop",
+    "at": 0.0
+   },
+   {
+    "type": "plashka",
+    "text": "Белый дом · 24 октября 1973 · 22:00",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 51
+ },
+ {
+  "id": "B6-05",
+  "block": 6,
+  "t0": 364.5,
+  "t1": 371.0,
+  "base": {
+   "type": "photo",
+   "file": "brezhnev_1973_nara_cropped.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "Скажу прямо: если вы сочтёте невозможным действовать вместе с нами… мы окажемся перед необходимостью срочно рассмотреть вопрос о принятии соответствующих шагов в одностороннем порядке",
+    "highlight": "в одностороннем порядке",
+    "anim": "type",
+    "sub": "перевод с английского · FRUS 1969–76, т. XXV"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 52
+ },
+ {
+  "id": "B6-06",
+  "block": 6,
+  "t0": 371.0,
+  "t1": 378.4,
+  "base": {
+   "type": "photo",
+   "file": "nixon_ovalnyy_kabinet_1973.jpg",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "(текст по публикации, без скана)",
+    "highlight": "",
+    "anim": "fly"
+   },
+   {
+    "type": "plashka",
+    "text": "письмо Брежнева Никсону · 24 октября 1973 · перевод",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 52
+ },
+ {
+  "id": "B6-07",
+  "block": 6,
+  "t0": 378.4,
+  "t1": 380.9,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_1_hINAOU-nfMI.mp4",
+   "s": 20.0,
+   "e": 22.5,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ОДНОСТОРОННЕ",
+    "anim": "assemble",
+    "at": 0.7
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 53
+ },
+ {
+  "id": "B6-08",
+  "block": 6,
+  "t0": 380.9,
+  "t1": 384.2,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_1_hINAOU-nfMI.mp4",
+   "s": 22.5,
+   "e": 25.4,
+   "crop": "tr",
+   "dim": 0.5,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Москва — Каир · Вашингтон — Каир",
+    "date": "октябрь 1973",
+    "places": [
+     {
+      "name": "Москва",
+      "lat": 55.75,
+      "lon": 37.62,
+      "pulse": true
+     },
+     {
+      "name": "Каир",
+      "lat": 30.04,
+      "lon": 31.24,
+      "pulse": true
+     },
+     {
+      "name": "Вашингтон",
+      "lat": 38.9,
+      "lon": -77.04,
+      "pulse": true
+     }
+    ],
+    "anim": "arrow"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 53
+ },
+ {
+  "id": "B6-09",
+  "block": 6,
+  "t0": 384.2,
+  "t1": 387.4,
+  "base": {
+   "type": "video",
+   "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
+   "s": 10.0,
+   "e": 13.2,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "alarm",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США · другие годы",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 54
+ },
+ {
+  "id": "B6-10",
+  "block": 6,
+  "t0": 387.4,
+  "t1": 390.6,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 20.0,
+   "e": 22.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ГОТОВНОСТЬ",
+    "anim": "flash",
+    "at": 2.55
+   },
+   {
+    "type": "caption",
+    "text": "бомбардировщик B-52 · съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 54
+ },
+ {
+  "id": "B6-11",
+  "block": 6,
+  "t0": 390.6,
+  "t1": 394.8,
+  "base": {
+   "type": "photo",
+   "file": "kreml_nochyu_1970e.jpg",
+   "motion": "pan_l",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 3
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 55
+ },
+ {
+  "id": "B6-12",
+  "block": 6,
+  "t0": 394.8,
+  "t1": 398.9,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_2_4-q5byFSeBU.mp4",
+   "s": 50.0,
+   "e": 53.7,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map (та же карта Москва—Каир, стрелка гаснет) erase",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "AP · октябрь 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 56
+ },
+ {
+  "id": "B6-13",
+  "block": 6,
+  "t0": 398.9,
+  "t1": 402.0,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 512.0,
+   "e": 515.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Москва · Всемирный конгресс миролюбивых сил · 26 октября 1973",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 57
+ },
+ {
+  "id": "B6-14",
+  "block": 6,
+  "t0": 402.0,
+  "t1": 404.8,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 130.0,
+   "e": 132.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "после тревоги — меньше двух суток",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 57
+ },
+ {
+  "id": "B6-15",
+  "block": 6,
+  "t0": 404.8,
+  "t1": 407.4,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 0.0,
+   "e": 2.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ЧТО СКАЖЕТ?",
+    "anim": "rise",
+    "at": 1.39
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 57
+ },
+ {
+  "id": "B6-16",
+  "block": 6,
+  "t0": 407.4,
+  "t1": 408.1,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 1266.8,
+   "e": 1267.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "СЛУШАЙТЕ",
+    "anim": "rise",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "silence": true
+ },
+ {
+  "id": "B6-17",
+  "block": 6,
+  "t0": 408.1,
+  "t1": 412.1,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 1267.5,
+   "e": 1271.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Леонид Брежнев · подлинная запись · 26 октября 1973",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 58
+ },
+ {
+  "id": "B6-18",
+  "block": 6,
+  "t0": 412.1,
+  "t1": 415.1,
+  "base": {
+   "type": "video",
+   "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
+   "s": 40.0,
+   "e": 43.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "caption",
+    "text": "табло тревоги · съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 58
+ },
+ {
+  "id": "B6-19",
+  "block": 6,
+  "t0": 415.1,
+  "t1": 419.1,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 1274.5,
+   "e": 1278.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "ОПАСНОСТЬ",
+    "anim": "rise",
+    "at": 3.09
+   }
+  ],
+  "sfx": [],
+  "n": 58
+ },
+ {
+  "id": "B6-20",
+  "block": 6,
+  "t0": 419.1,
+  "t1": 422.1,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_4_jKj_sbOE_xg.mp4",
+   "s": 20.0,
+   "e": 23.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "caption",
+    "text": "AP · Ближний Восток · октябрь 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 58
+ },
+ {
+  "id": "B6-21",
+  "block": 6,
+  "t0": 422.1,
+  "t1": 424.1,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 130.0,
+   "e": 132.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "caption",
+    "text": "зал слушает",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 58
+ },
+ {
+  "id": "B6-22",
+  "block": 6,
+  "t0": 424.1,
+  "t1": 427.7,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 1283.5,
+   "e": 1286.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "СТАЛА УМЕНЬШАТЬСЯ",
+    "anim": "fall",
+    "at": 1.99
+   }
+  ],
+  "sfx": [],
+  "n": 58
+ },
+ {
+  "id": "B6-23",
+  "block": 6,
+  "t0": 427.7,
+  "t1": 430.3,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 2.0,
+   "e": 4.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "calendar",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 59
+ },
+ {
+  "id": "B6-24",
+  "block": 6,
+  "t0": 430.3,
+  "t1": 433.8,
+  "base": {
+   "type": "video",
+   "file": "radar_us_0R-UDQSZA8A.mp4",
+   "s": 1415.0,
+   "e": 1418.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ДВУХ СУТОК",
+    "anim": "tremble",
+    "at": 2.53
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США · 1960",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 59
+ },
+ {
+  "id": "B6-25",
+  "block": 6,
+  "t0": 433.8,
+  "t1": 436.6,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 82.0,
+   "e": 84.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "mic",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 60
+ },
+ {
+  "id": "B6-26",
+  "block": 6,
+  "t0": 436.6,
+  "t1": 440.6,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 3095.6,
+   "e": 3099.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Брежнев · о тревоге в Америке · та же речь",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 61
+ },
+ {
+  "id": "B6-27",
+  "block": 6,
+  "t0": 440.6,
+  "t1": 443.6,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_1_hINAOU-nfMI.mp4",
+   "s": 0.0,
+   "e": 3.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "caption",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 61
+ },
+ {
+  "id": "B6-28",
+  "block": 6,
+  "t0": 443.6,
+  "t1": 447.6,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 3102.6,
+   "e": 3106.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "icon",
+    "name": "envelope",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 61
+ },
+ {
+  "id": "B6-29",
+  "block": 6,
+  "t0": 447.6,
+  "t1": 449.6,
+  "base": {
+   "type": "video",
+   "file": "1973_oktyabr_3_VI9htp0uaIc.mp4",
+   "s": 10.0,
+   "e": 12.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "caption",
+    "text": "AP · октябрь 1973",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 61
+ },
+ {
+  "id": "B6-30",
+  "block": 6,
+  "t0": 449.6,
+  "t1": 451.2,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 3108.6,
+   "e": 3109.9,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "ДОМЫСЛОВ",
+    "anim": "flash",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 61
+ },
+ {
+  "id": "B6-31",
+  "block": 6,
+  "t0": 451.2,
+  "t1": 453.8,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 135.0,
+   "e": 137.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ДОМЫСЛЫ?",
+    "anim": "crack",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 62
+ },
+ {
+  "id": "B6-32",
+  "block": 6,
+  "t0": 453.8,
+  "t1": 457.5,
+  "base": {
+   "type": "photo",
+   "file": "belyy_dom_dnem_1973.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "вторые сутки",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "plashka",
+    "text": "письмо лежит · Белый дом · 25–26 октября 1973",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 62
+ },
+ {
+  "id": "B6-33",
+  "block": 6,
+  "t0": 457.5,
+  "t1": 460.5,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 85.0,
+   "e": 88.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "1973 → 1979",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 63
+ },
+ {
+  "id": "B6-34",
+  "block": 6,
+  "t0": 460.5,
+  "t1": 465.2,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 448.0,
+   "e": 452.0,
+   "crop": "none",
+   "dim": 0.4,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Афганистан у южной границы Союза",
+    "date": "1979",
+    "places": [
+     {
+      "name": "Кабул",
+      "lat": 34.5,
+      "lon": 69.2,
+      "pulse": true
+     },
+     {
+      "name": "Термез",
+      "lat": 37.22,
+      "lon": 67.28,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 63
+ },
+ {
+  "id": "B7-01",
+  "block": 7,
+  "t0": 465.2,
+  "t1": 468.2,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 118.0,
+   "e": 121.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Герат",
+    "date": "март 1979",
+    "places": [
+     {
+      "name": "Герат",
+      "lat": 34.35,
+      "lon": 62.2,
+      "pulse": true
+     }
+    ],
+    "anim": "ring"
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан · 1979–1980 · AP",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 64
+ },
+ {
+  "id": "B7-02",
+  "block": 7,
+  "t0": 468.2,
+  "t1": 472.0,
+  "base": {
+   "type": "photo",
+   "file": "taraki_1979_ussr_visit.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Нур Мухаммед Тараки · глава Афганистана · 1979",
+    "pos": "bl"
+   },
+   {
+    "type": "icon",
+    "name": "phone",
+    "anim": "arc",
+    "at": 0.0,
+    "from": "Кабул",
+    "to": "Москва"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 64
+ },
+ {
+  "id": "B7-03",
+  "block": 7,
+  "t0": 472.0,
+  "t1": 474.4,
+  "base": {
+   "type": "photo",
+   "file": "brezhnev_andropov_gromyko_ustinov_za_stolom_kon1970h.jpg",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Политбюро · 17–19 марта 1979",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 65
+ },
+ {
+  "id": "B7-04",
+  "block": 7,
+  "t0": 474.4,
+  "t1": 477.2,
+  "base": {
+   "type": "photo",
+   "file": "brezhnev_andropov_gromyko_ustinov_za_stolom_kon1970h.jpg",
+   "motion": "pan_l",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s1.png",
+    "highlight": "",
+    "anim": "unfold",
+    "sub": "рабочая запись, nsarchive.gwu.edu"
+   },
+   {
+    "type": "date_strip",
+    "items": [
+     "17",
+     "18",
+     "19 марта"
+    ]
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 65
+ },
+ {
+  "id": "B7-05",
+  "block": 7,
+  "t0": 477.2,
+  "t1": 480.2,
+  "base": {
+   "type": "photo",
+   "file": "andropov_1982_portrait.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Юрий Андропов · председатель КГБ · день первый",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 66
+ },
+ {
+  "id": "B7-06",
+  "block": 7,
+  "t0": 480.2,
+  "t1": 485.0,
+  "base": {
+   "type": "photo",
+   "file": "andropov_1982_portrait.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s9.png",
+    "highlight": "нельзя терять Афганистан",
+    "anim": "lamp",
+    "sub": "рабочая запись, с. 9"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 66
+ },
+ {
+  "id": "B7-07",
+  "block": 7,
+  "t0": 485.0,
+  "t1": 488.7,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 148.0,
+   "e": 151.3,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "date_strip",
+    "items": []
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 66
+ },
+ {
+  "id": "B7-08",
+  "block": 7,
+  "t0": 488.7,
+  "t1": 491.5,
+  "base": {
+   "type": "photo",
+   "file": "andropov_rian_kgb.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андропов · день второй",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 67
+ },
+ {
+  "id": "B7-09",
+  "block": 7,
+  "t0": 491.5,
+  "t1": 495.5,
+  "base": {
+   "type": "photo",
+   "file": "andropov_rian_kgb.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s15.png",
+    "highlight": "совершенно недопустимо",
+    "anim": "underline",
+    "sub": "рабочая запись, с. 15"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 67
+ },
+ {
+  "id": "B7-10",
+  "block": 7,
+  "t0": 495.5,
+  "t1": 498.8,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 283.0,
+   "e": 286.2,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "bayonet",
+    "anim": "strike",
+    "at": 0.0
+   },
+   {
+    "type": "date_strip",
+    "items": []
+   },
+   {
+    "type": "caption",
+    "text": "Кабул · AP",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 67
+ },
+ {
+  "id": "B7-11",
+  "block": 7,
+  "t0": 498.8,
+  "t1": 503.4,
+  "base": {
+   "type": "photo",
+   "file": "staraya_ploshchad_ck_1970e.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "chain",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "ПОЧЕМУ?",
+    "anim": "tremble",
+    "at": 1.89
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 68
+ },
+ {
+  "id": "B7-12",
+  "block": 7,
+  "t0": 503.4,
+  "t1": 509.0,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 103.0,
+   "e": 107.0,
+   "crop": "tr",
+   "dim": 0.7,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s24.png",
+    "highlight": "бороться · давить · стрелять",
+    "anim": "lamp",
+    "sub": "рабочая запись, с. 24"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 69
+ },
+ {
+  "id": "B7-13",
+  "block": 7,
+  "t0": 509.0,
+  "t1": 512.5,
+  "base": {
+   "type": "photo",
+   "file": "andropov_krupno_glaza_kon1970h.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "АГРЕССОРЫ",
+    "anim": "stamp",
+    "at": 4.91
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 69
+ },
+ {
+  "id": "B7-14",
+  "block": 7,
+  "t0": 512.5,
+  "t1": 516.2,
+  "base": {
+   "type": "photo",
+   "file": "andropov_krupno_glaza_kon1970h.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s24.png",
+    "highlight": "мы не можем допустить этого",
+    "anim": "lamp",
+    "sub": "рабочая запись, с. 24"
+   }
+  ],
+  "sfx": [],
+  "n": 69
+ },
+ {
+  "id": "B7-15",
+  "block": 7,
+  "t0": 516.2,
+  "t1": 517.1,
+  "base": {
+   "type": "photo",
+   "file": "andropov_krupno_glaza_kon1970h.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s24.png",
+    "highlight": "мы не можем допустить этого",
+    "anim": "lamp",
+    "sub": "рабочая запись, с. 24"
+   },
+   {
+    "type": "caption",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 69,
+  "silence": true
+ },
+ {
+  "id": "B7-16",
+  "block": 7,
+  "t0": 517.1,
+  "t1": 519.3,
+  "base": {
+   "type": "photo",
+   "file": "brezhnev_1979_carter_salt2.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Леонид Брежнев · Политбюро · 19 марта 1979",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 70
+ },
+ {
+  "id": "B7-17",
+  "block": 7,
+  "t0": 519.3,
+  "t1": 521.4,
+  "base": {
+   "type": "photo",
+   "file": "brezhnev_1979_carter_salt2.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s19.png",
+    "highlight": "не пристало втягиваться",
+    "anim": "underline",
+    "sub": "рабочая запись, с. 19"
+   },
+   {
+    "type": "date_strip",
+    "items": []
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 70
+ },
+ {
+  "id": "B7-18",
+  "block": 7,
+  "t0": 521.4,
+  "t1": 524.2,
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "photo",
+    "file": "brezhnev_1967_honecker_andropov.jpg",
+    "motion": "zoom_in"
+   },
+   "right": {
+    "type": "photo",
+    "file": "brezhnev_01_official_1972.jpg",
+    "motion": "zoom_in"
+   }
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ПРОТИВ",
+    "anim": "stamp",
+    "at": 2.23
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 71
+ },
+ {
+  "id": "B7-19",
+  "block": 7,
+  "t0": 524.2,
+  "t1": 526.2,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 173.0,
+   "e": 174.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "calendar",
+    "anim": "fall",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 72
+ },
+ {
+  "id": "B7-20",
+  "block": 7,
+  "t0": 526.2,
+  "t1": 529.0,
+  "base": {
+   "type": "photo",
+   "file": "andropov_za_stolom_1979.png",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андропов — Брежневу · личная записка · декабрь 1979",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 73
+ },
+ {
+  "id": "B7-21",
+  "block": 7,
+  "t0": 529.0,
+  "t1": 531.6,
+  "base": {
+   "type": "photo",
+   "file": "andropov_za_stolom_1979.png",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…военная помощь … войска у самой границы",
+    "highlight": "у самой границы",
+    "anim": "type",
+    "sub": "по публикации архива, digitalarchive.umd.edu"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 73
+ },
+ {
+  "id": "B7-22",
+  "block": 7,
+  "t0": 531.6,
+  "t1": 534.7,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 148.0,
+   "e": 150.7,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Термез · советско-афганская граница",
+    "date": "декабрь 1979",
+    "places": [
+     {
+      "name": "Термез",
+      "lat": 37.22,
+      "lon": 67.28,
+      "pulse": true
+     },
+     {
+      "name": "Кабул",
+      "lat": 34.5,
+      "lon": 69.2,
+      "pulse": true
+     }
+    ],
+    "anim": "arrow"
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 73
+ },
+ {
+  "id": "B7-23",
+  "block": 7,
+  "t0": 534.7,
+  "t1": 537.7,
+  "base": {
+   "type": "photo",
+   "file": "ogarkov_01.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Николай Огарков · начальник Генерального штаба · 1979",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 74
+ },
+ {
+  "id": "B7-24",
+  "block": 7,
+  "t0": 537.7,
+  "t1": 541.7,
+  "base": {
+   "type": "photo",
+   "file": "andropov_ustinov_kon1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "politbyuro_1979-03-17-19_RUS_s19.png",
+    "highlight": "",
+    "anim": "fly",
+    "sub": "рассказ из книги А. Ляховского"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 74
+ },
+ {
+  "id": "B7-25",
+  "block": 7,
+  "t0": 541.7,
+  "t1": 545.2,
+  "base": {
+   "type": "photo",
+   "file": "andropov_ustinov_kon1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ЗАНИМАЙТЕСЬ ВОЕННЫМ ДЕЛОМ!",
+    "anim": "type",
+    "at": 4.06
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 74
+ },
+ {
+  "id": "B7-26",
+  "block": 7,
+  "t0": 545.2,
+  "t1": 550.9,
+  "base": {
+   "type": "photo",
+   "file": "ustinov_og_wiki.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ДВЕ ВЕРСИИ",
+    "anim": "rise",
+    "at": 2.2
+   },
+   {
+    "type": "icon",
+    "name": "pin",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 74
+ },
+ {
+  "id": "B7-27",
+  "block": 7,
+  "t0": 550.9,
+  "t1": 554.0,
+  "base": {
+   "type": "photo",
+   "file": "kreml_sneg_dekabr.jpg",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "pen",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 75
+ },
+ {
+  "id": "B7-28",
+  "block": 7,
+  "t0": 554.0,
+  "t1": 559.5,
+  "base": {
+   "type": "photo",
+   "file": "kreml_sneg_dekabr.jpg",
+   "motion": "zoom_in",
+   "dim": 0.7
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "Утвердить соображения, изложенные тт. Андроповым Ю. В., Устиновым Д. Ф., Громыко А. А. … «А»",
+    "highlight": "Андроповым · Устиновым · Громыко",
+    "anim": "type",
+    "sub": "скана у нас нет, текст по публикации · П176/125"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 75
+ },
+ {
+  "id": "B7-29",
+  "block": 7,
+  "t0": 559.5,
+  "t1": 562.0,
+  "base": {
+   "type": "photo",
+   "file": "gromyko_og_wiki.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андрей Громыко · министр иностранных дел · 1979",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 75
+ },
+ {
+  "id": "B7-30",
+  "block": 7,
+  "t0": 562.0,
+  "t1": 564.6,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 323.0,
+   "e": 325.2,
+   "crop": "none",
+   "dim": 0.4,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "12 декабря 1979",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 75
+ },
+ {
+  "id": "B7-31",
+  "block": 7,
+  "t0": 564.6,
+  "t1": 568.8,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 88.0,
+   "e": 91.8,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "column",
+    "anim": "arc",
+    "at": 0.0
+   },
+   {
+    "type": "number",
+    "text": "13 дней",
+    "anim": "grow",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан · 1979–1980 · AP",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 76
+ },
+ {
+  "id": "B7-32",
+  "block": 7,
+  "t0": 568.8,
+  "t1": 573.8,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 208.0,
+   "e": 212.0,
+   "crop": "tr",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s24.png",
+    "highlight": "",
+    "anim": "fly",
+    "sub": "март 1979 · декабрь 1979"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 77
+ },
+ {
+  "id": "B7-33",
+  "block": 7,
+  "t0": 573.8,
+  "t1": 577.2,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 398.0,
+   "e": 401.4,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "15 051",
+    "anim": "cnt",
+    "at": 2.66
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 78
+ },
+ {
+  "id": "B7-34",
+  "block": 7,
+  "t0": 577.2,
+  "t1": 580.6,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 173.0,
+   "e": 176.6,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "от сотен тысяч до 2 000 000 · оценки",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 78
+ },
+ {
+  "id": "B7-35",
+  "block": 7,
+  "t0": 580.6,
+  "t1": 584.5,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 448.0,
+   "e": 451.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ЦЕНА",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 78
+ },
+ {
+  "id": "B7-36",
+  "block": 7,
+  "t0": 584.5,
+  "t1": 587.6,
+  "base": {
+   "type": "photo",
+   "file": "andropov_u_okna_1980.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "glasses",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 79
+ },
+ {
+  "id": "B7-37",
+  "block": 7,
+  "t0": 587.6,
+  "t1": 590.2,
+  "base": {
+   "type": "photo",
+   "file": "lubyanka_den_nach1980h.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Лубянка · КГБ СССР · 1980",
+    "pos": "bl"
+   },
+   {
+    "type": "word",
+    "text": "СИЛЬНЕЕ?",
+    "anim": "tremble",
+    "at": 1.83
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 79
+ },
+ {
+  "id": "B8-01",
+  "block": 8,
+  "t0": 590.2,
+  "t1": 593.0,
+  "base": {
+   "type": "photo",
+   "file": "lubyanka_vecher_nach1980h.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "речь на совещании КГБ · 25 марта 1981",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 80
+ },
+ {
+  "id": "B8-02",
+  "block": 8,
+  "t0": 593.0,
+  "t1": 597.0,
+  "base": {
+   "type": "photo",
+   "file": "lubyanka_vecher_nach1980h.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/doc1_andropov_kgb_1981_s1.png",
+    "highlight": "",
+    "anim": "fly",
+    "sub": "перевод, русского оригинала нет · nsarchive.gwu.edu"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 80
+ },
+ {
+  "id": "B8-03",
+  "block": 8,
+  "t0": 597.0,
+  "t1": 599.8,
+  "base": {
+   "type": "photo",
+   "file": "andropov_1982_60let_press.png",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "thermometer",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "ОСТРЫМ",
+    "anim": "rise",
+    "at": 4.61
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 80
+ },
+ {
+  "id": "B8-04",
+  "block": 8,
+  "t0": 599.8,
+  "t1": 602.6,
+  "base": {
+   "type": "video",
+   "file": "1983_boeing_2_9VA4W1wDMAk.mp4",
+   "s": 2.0,
+   "e": 4.4,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Рональд Рейган · Белый дом · 1983",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 80
+ },
+ {
+  "id": "B8-05",
+  "block": 8,
+  "t0": 602.6,
+  "t1": 605.0,
+  "base": {
+   "type": "video",
+   "file": "radar_us_0R-UDQSZA8A.mp4",
+   "s": 10.0,
+   "e": 12.4,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/doc1_andropov_kgb_1981_s11.png",
+    "highlight": "не пропустить подготовку ядерного удара",
+    "anim": "lamp",
+    "sub": "та же речь, с. 11"
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США · 1960",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 81
+ },
+ {
+  "id": "B8-06",
+  "block": 8,
+  "t0": 605.0,
+  "t1": 607.6,
+  "base": {
+   "type": "video",
+   "file": "radar_us_0R-UDQSZA8A.mp4",
+   "s": 1340.0,
+   "e": 1342.2,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "eye",
+    "anim": "open",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США · 1960",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 81
+ },
+ {
+  "id": "B8-07",
+  "block": 8,
+  "t0": 607.6,
+  "t1": 610.6,
+  "base": {
+   "type": "photo",
+   "file": "mielke_portret_nach1980h.webp",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андропов — Мильке · 11 июля 1981 · немецкая запись",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 82
+ },
+ {
+  "id": "B8-08",
+  "block": 8,
+  "t0": 610.6,
+  "t1": 615.6,
+  "base": {
+   "type": "video",
+   "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
+   "s": 5.0,
+   "e": 10.0,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "chess",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Мутланген · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 82
+ },
+ {
+  "id": "B8-09",
+  "block": 8,
+  "t0": 615.6,
+  "t1": 620.9,
+  "base": {
+   "type": "video",
+   "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
+   "s": 55.0,
+   "e": 60.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ШАХ",
+    "anim": "stamp",
+    "at": 2.17
+   },
+   {
+    "type": "word",
+    "text": "МАТ",
+    "anim": "stamp",
+    "at": 3.27
+   },
+   {
+    "type": "caption",
+    "text": "Мутланген · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 82
+ },
+ {
+  "id": "B8-10",
+  "block": 8,
+  "t0": 620.9,
+  "t1": 624.1,
+  "base": {
+   "type": "photo",
+   "file": "andropov_jaruzelski.jpeg",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/doc2_stasi_s6.png",
+    "highlight": "Vielleicht irre ich mich",
+    "anim": "lamp",
+    "sub": "запись беседы с Мильке · перевод: «Может быть, я ошибаюсь»"
+   }
+  ],
+  "sfx": [],
+  "n": 83,
+  "silence": true
+ },
+ {
+  "id": "B8-11",
+  "block": 8,
+  "t0": 624.1,
+  "t1": 625.0,
+  "base": {
+   "type": "photo",
+   "file": "andropov_jaruzelski.jpeg",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/doc2_stasi_s6.png",
+    "highlight": "Vielleicht irre ich mich",
+    "anim": "lamp",
+    "sub": "запись беседы с Мильке · перевод: «Может быть, я ошибаюсь»"
+   },
+   {
+    "type": "caption",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 83,
+  "silence": true
+ },
+ {
+  "id": "B8-12",
+  "block": 8,
+  "t0": 625.0,
+  "t1": 627.5,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 300.0,
+   "e": 302.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "cipher",
+    "anim": "arc",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 84
+ },
+ {
+  "id": "B8-13",
+  "block": 8,
+  "t0": 627.5,
+  "t1": 630.3,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 302.5,
+   "e": 304.9,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Европа · столицы Запада",
+    "date": "начало 1980-х",
+    "places": [
+     {
+      "name": "Лондон",
+      "lat": 51.5,
+      "lon": -0.12,
+      "pulse": true
+     },
+     {
+      "name": "Париж",
+      "lat": 48.86,
+      "lon": 2.35,
+      "pulse": true
+     },
+     {
+      "name": "Бонн",
+      "lat": 50.73,
+      "lon": 7.1,
+      "pulse": true
+     },
+     {
+      "name": "Рим",
+      "lat": 41.9,
+      "lon": 12.5,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 84
+ },
+ {
+  "id": "B8-14",
+  "block": 8,
+  "t0": 630.3,
+  "t1": 633.0,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 95.0,
+   "e": 97.70000000000005,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "ноябрь 1982",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "похороны Брежнева · Москва · ноябрь 1982",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 85
+ },
+ {
+  "id": "B8-15",
+  "block": 8,
+  "t0": 633.0,
+  "t1": 635.3,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_2_V5MdsYOYlbg.mp4",
+   "s": 0.0,
+   "e": 2.2999999999999545,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "andropov_01.jpg",
+    "pos": "center"
+   },
+   {
+    "type": "caption",
+    "text": "Красная площадь · ноябрь 1982",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 85
+ },
+ {
+  "id": "B8-16",
+  "block": 8,
+  "t0": 635.3,
+  "t1": 638.0,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_2_V5MdsYOYlbg.mp4",
+   "s": 0.0,
+   "e": 2.4,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Кремлёвский дворец съездов · 21 декабря 1982",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 85
+ },
+ {
+  "id": "B8-17",
+  "block": 8,
+  "t0": 638.0,
+  "t1": 641.0,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 2680.4,
+   "e": 2683.4,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Юрий Андропов · Кремлёвский дворец съездов · 21 декабря 1982",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 86
+ },
+ {
+  "id": "B8-18",
+  "block": 8,
+  "t0": 641.0,
+  "t1": 643.0,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_2_V5MdsYOYlbg.mp4",
+   "s": 55.0,
+   "e": 57.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "checklist",
+    "items": [
+     "малой · большой · ограниченной · тотальной"
+    ]
+   }
+  ],
+  "sfx": [],
+  "n": 86
+ },
+ {
+  "id": "B8-19",
+  "block": 8,
+  "t0": 643.0,
+  "t1": 646.9,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 2685.4,
+   "e": 2689.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "checklist",
+    "items": []
+   }
+  ],
+  "sfx": [],
+  "n": 86
+ },
+ {
+  "id": "B8-20",
+  "block": 8,
+  "t0": 646.9,
+  "t1": 649.4,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_2_V5MdsYOYlbg.mp4",
+   "s": 55.0,
+   "e": 57.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "safe",
+    "anim": "open",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 87
+ },
+ {
+  "id": "B8-21",
+  "block": 8,
+  "t0": 649.4,
+  "t1": 654.3,
+  "base": {
+   "type": "video",
+   "file": "rada_nezavisimost_1991_UePyV4s67iE.mp4",
+   "s": 0.0,
+   "e": 4.5,
+   "crop": "bl",
+   "dim": 0.5,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Украина",
+    "date": "1971",
+    "places": [
+     {
+      "name": "Киев",
+      "lat": 50.45,
+      "lon": 30.52,
+      "pulse": true
+     },
+     {
+      "name": "Львов",
+      "lat": 49.84,
+      "lon": 24.03,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "Киев · Верховный Совет · 1991",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 87
+ },
+ {
+  "id": "B9-01",
+  "block": 9,
+  "t0": 654.3,
+  "t1": 657.3,
+  "base": {
+   "type": "photo",
+   "file": "andropov_nachalo1970h.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андропов · председатель КГБ · декабрь 1971",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 88
+ },
+ {
+  "id": "B9-02",
+  "block": 9,
+  "t0": 657.3,
+  "t1": 662.5,
+  "base": {
+   "type": "photo",
+   "file": "andropov_nachalo1970h.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "№ 3156-А · 15 декабря 1971 · Секретно · ЦК КПСС",
+    "highlight": "3156-А",
+    "anim": "fly",
+    "sub": "текст по публикации, подлинник не выложен · «Литературная Россия», 2023"
+   },
+   {
+    "type": "number",
+    "text": "15 декабря 1971",
+    "anim": "stamp",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 88
+ },
+ {
+  "id": "B9-03",
+  "block": 9,
+  "t0": 662.5,
+  "t1": 664.5,
+  "base": {
+   "type": "photo",
+   "file": "kiev_kreshchatik_nach1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.4
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": null,
+    "pos": "left"
+   },
+   {
+    "type": "icon",
+    "name": "book",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 89
+ },
+ {
+  "id": "B9-04",
+  "block": 9,
+  "t0": 664.5,
+  "t1": 666.5,
+  "base": {
+   "type": "photo",
+   "file": "kiev_kreshchatik_nach1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.4
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": null,
+    "pos": "center"
+   },
+   {
+    "type": "icon",
+    "name": "book",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 89
+ },
+ {
+  "id": "B9-05",
+  "block": 9,
+  "t0": 666.5,
+  "t1": 668.5,
+  "base": {
+   "type": "photo",
+   "file": "kiev_kreshchatik_nach1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.4
+  },
+  "overlays": [
+   {
+    "type": "photo_print",
+    "file": "chernovol_portret_ok1970.jpg",
+    "pos": "right"
+   },
+   {
+    "type": "icon",
+    "name": "book",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 89
+ },
+ {
+  "id": "B9-06",
+  "block": 9,
+  "t0": 668.5,
+  "t1": 670.8,
+  "base": {
+   "type": "photo",
+   "file": "kiev_kreshchatik_nach1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.4
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "критик · поэт · журналист",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 89
+ },
+ {
+  "id": "B9-07",
+  "block": 9,
+  "t0": 670.8,
+  "t1": 675.5,
+  "base": {
+   "type": "photo",
+   "file": "kiev_dnepr_nach1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.7
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…встали на путь организованной антисоветской деятельности, направленной на отторжение Украины от Советского Союза",
+    "highlight": "отторжение Украины",
+    "anim": "lamp",
+    "sub": "записка № 3156-А · текст по публикации"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 90
+ },
+ {
+  "id": "B9-08",
+  "block": 9,
+  "t0": 675.5,
+  "t1": 679.5,
+  "base": {
+   "type": "photo",
+   "file": "kiev_dnepr_nach1970h.jpg",
+   "motion": "pan_r",
+   "dim": 0.7
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "litrossia_zapiska_3156a_1971.html",
+    "highlight": "",
+    "anim": "fly"
+   },
+   {
+    "type": "word",
+    "text": "ОТТОРЖЕНИЕ",
+    "anim": "rise",
+    "at": 1.79
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 90
+ },
+ {
+  "id": "B9-09",
+  "block": 9,
+  "t0": 679.5,
+  "t1": 682.5,
+  "base": {
+   "type": "photo",
+   "file": "lvov_ulitsa_nach1970h.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ОТТОРЖЕНИЕ",
+    "anim": "stamp",
+    "at": 6.22
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 91
+ },
+ {
+  "id": "B9-10",
+  "block": 9,
+  "t0": 682.5,
+  "t1": 686.9,
+  "base": {
+   "type": "photo",
+   "file": "lvov_ulitsa_nach1970h.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "язык обвинения · так писала госбезопасность",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 91
+ },
+ {
+  "id": "B9-11",
+  "block": 9,
+  "t0": 686.9,
+  "t1": 690.4,
+  "base": {
+   "type": "video",
+   "file": "rada_1991_arhiv_NmrsTTNzWN4.mp4",
+   "s": 71.0,
+   "e": 74.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991"
+  },
+  "overlays": [
+   {
+    "type": "date_strip",
+    "items": [
+     "15.12.1971 → 12–14.01.1972 → 18.04.1972"
+    ]
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 92
+ },
+ {
+  "id": "B9-12",
+  "block": 9,
+  "t0": 690.4,
+  "t1": 693.4,
+  "base": {
+   "type": "photo",
+   "file": "svetlichny_arrest_1972.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Иван Светличный · арест · январь 1972",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 92
+ },
+ {
+  "id": "B9-13",
+  "block": 9,
+  "t0": 693.4,
+  "t1": 696.0,
+  "base": {
+   "type": "photo",
+   "file": "dzyuba_arrest_1972.jpeg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Иван Дзюба · арест · апрель 1972",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 92
+ },
+ {
+  "id": "B9-14",
+  "block": 9,
+  "t0": 696.0,
+  "t1": 698.9,
+  "base": {
+   "type": "video",
+   "file": "rada_1991_arhiv_NmrsTTNzWN4.mp4",
+   "s": 71.0,
+   "e": 73.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ПОРЯДОК ДАТ",
+    "anim": "rise",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 92
+ },
+ {
+  "id": "B9-15",
+  "block": 9,
+  "t0": 698.9,
+  "t1": 701.4,
+  "base": {
+   "type": "video",
+   "file": "rada_1991_arhiv_NmrsTTNzWN4.mp4",
+   "s": 19.0,
+   "e": 21.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Киев",
+    "date": "август 1991",
+    "places": [
+     {
+      "name": "Киев",
+      "lat": 50.45,
+      "lon": 30.52,
+      "pulse": true
+     }
+    ],
+    "anim": "ring"
+   },
+   {
+    "type": "caption",
+    "text": "Верховная Рада · 24 августа 1991",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 93
+ },
+ {
+  "id": "B9-16",
+  "block": 9,
+  "t0": 701.4,
+  "t1": 705.9,
+  "base": {
+   "type": "video",
+   "file": "rada_1991_arhiv_NmrsTTNzWN4.mp4",
+   "s": 71.0,
+   "e": 75.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Киев · Верховная Рада · август 1991",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 93
+ },
+ {
+  "id": "B9-17",
+  "block": 9,
+  "t0": 705.9,
+  "t1": 709.3,
+  "base": {
+   "type": "video",
+   "file": "chernovol_rada_1_kpwKeVbaDhI.mp4",
+   "s": 30.0,
+   "e": 33.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991 (лицо не подтверждено)"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "Киев · Верховная Рада · август 1991",
+    "pos": "bottom"
+   },
+   {
+    "type": "word",
+    "text": "СРЕДИ НИХ",
+    "anim": "rise",
+    "at": 1.21
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 93
+ },
+ {
+  "id": "B9-18",
+  "block": 9,
+  "t0": 709.3,
+  "t1": 713.6,
+  "base": {
+   "type": "photo",
+   "file": "chernovol_referendum_1dec1991.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Вячеслав Черновол · Львов · 1 декабря 1991",
+    "pos": "bl"
+   },
+   {
+    "type": "icon",
+    "name": "ballot",
+    "anim": "drop",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 94
+ },
+ {
+  "id": "B9-19",
+  "block": 9,
+  "t0": 713.6,
+  "t1": 716.4,
+  "base": {
+   "type": "video",
+   "file": "rada_1991_arhiv_NmrsTTNzWN4.mp4",
+   "s": 117.0,
+   "e": 119.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map \"Советский Союз · пятнадцать республик\" 1991 crack (карта трескается по границам)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 95
+ },
+ {
+  "id": "B9-20",
+  "block": 9,
+  "t0": 716.4,
+  "t1": 719.3,
+  "base": {
+   "type": "video",
+   "file": "rada_nezavisimost_1991_UePyV4s67iE.mp4",
+   "s": 10.0,
+   "e": 12.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "архивная съёмка, 1991"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map (трещины достроены)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   },
+   {
+    "type": "word",
+    "text": "РАСПАЛСЯ",
+    "anim": "fall",
+    "at": 0.9
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 95
+ },
+ {
+  "id": "B9-21",
+  "block": 9,
+  "t0": 719.3,
+  "t1": 722.3,
+  "base": {
+   "type": "photo",
+   "file": "andropov_tihonov_chernenko_1983.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Аркадий Вольский · помощник Андропова · рассказ",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 96
+ },
+ {
+  "id": "B9-22",
+  "block": 9,
+  "t0": 722.3,
+  "t1": 727.0,
+  "base": {
+   "type": "photo",
+   "file": "andropov_tihonov_chernenko_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "eraser",
+    "anim": "erase",
+    "at": 0.0
+   },
+   {
+    "type": "doc",
+    "text": "Давайте кончать с национальным делением страны… Нарисуйте новую карту СССР",
+    "highlight": "новую карту",
+    "anim": "type",
+    "sub": "рассказ Вольского · «Коммерсантъ», 12.09.2006"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 96
+ },
+ {
+  "id": "B9-23",
+  "block": 9,
+  "t0": 727.0,
+  "t1": 732.8,
+  "base": {
+   "type": "photo",
+   "file": "andropov_tihonov_chernenko_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "«Коммерсантъ» · 12 сентября 2006 · «Четыре генсека»",
+    "highlight": "",
+    "anim": "fly",
+    "sub": "полоса по публикации"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 96
+ },
+ {
+  "id": "B9-24",
+  "block": 9,
+  "t0": 732.8,
+  "t1": 736.8,
+  "base": {
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 450.0,
+   "e": 454.0,
+   "crop": "tr",
+   "dim": 0.5,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map \"Советский Союз · условная сетка из 41 части\" \"рассказ · карта условная\" grid41 (сетка ложится и бледнеет)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   },
+   {
+    "type": "word",
+    "text": "РАССКАЗ",
+    "anim": "stamp",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 97
+ },
+ {
+  "id": "B9-25",
+  "block": 9,
+  "t0": 736.8,
+  "t1": 739.6,
+  "base": {
+   "type": "photo",
+   "file": "volskiy_2006.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "folder",
+    "anim": "open",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "ДОКУМЕНТА НЕТ",
+    "anim": "rise",
+    "at": 1.22
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 97
+ },
+ {
+  "id": "B9-26",
+  "block": 9,
+  "t0": 739.6,
+  "t1": 741.9,
+  "base": {
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 454.0,
+   "e": 455.9,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "напечатано в 2006",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 97
+ },
+ {
+  "id": "B9-27",
+  "block": 9,
+  "t0": 741.9,
+  "t1": 744.9,
+  "base": {
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 632.0,
+   "e": 635.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андропов · Пленум ЦК · июнь 1983",
+    "pos": "bl"
+   },
+   {
+    "type": "icon",
+    "name": "stopwatch",
+    "anim": "spin",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 98
+ },
+ {
+  "id": "B9-28",
+  "block": 9,
+  "t0": 744.9,
+  "t1": 748.2,
+  "base": {
+   "type": "video",
+   "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
+   "s": 136.0,
+   "e": 139.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "МИНУТАМИ",
+    "anim": "rise",
+    "at": 2.61
+   },
+   {
+    "type": "caption",
+    "text": "«Першинг-2» · армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 98
+ },
+ {
+  "id": "B10-01",
+  "block": 10,
+  "t0": 748.2,
+  "t1": 751.6,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 55.0,
+   "e": 58.1,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "bookmark",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 99
+ },
+ {
+  "id": "B10-02",
+  "block": 10,
+  "t0": 751.6,
+  "t1": 754.6,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 3251.4,
+   "e": 3254.4,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Андропов · тот же доклад · о ракетах в Европе",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 100
+ },
+ {
+  "id": "B10-03",
+  "block": 10,
+  "t0": 754.6,
+  "t1": 757.6,
+  "base": {
+   "type": "video",
+   "file": "pershing2_kolonna_nikXMg_g_Es.mp4",
+   "s": 4.0,
+   "e": 7.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "caption",
+    "text": "«Першинг-2» · армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 100
+ },
+ {
+  "id": "B10-04",
+  "block": 10,
+  "t0": 757.6,
+  "t1": 761.1,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 3257.4,
+   "e": 3260.9,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "map",
+    "title": "Западная Европа",
+    "date": "1982",
+    "places": [
+     {
+      "name": "ФРГ",
+      "lat": 51,
+      "lon": 10,
+      "pulse": true
+     },
+     {
+      "name": "Италия",
+      "lat": 42,
+      "lon": 12.5,
+      "pulse": true
+     },
+     {
+      "name": "Британия",
+      "lat": 54,
+      "lon": -2,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse"
+   }
+  ],
+  "sfx": [],
+  "n": 100
+ },
+ {
+  "id": "B10-05",
+  "block": 10,
+  "t0": 761.1,
+  "t1": 764.4,
+  "base": {
+   "type": "video",
+   "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+   "s": 3260.9,
+   "e": 3263.9,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "СОТЕН РАКЕТ",
+    "anim": "rise",
+    "at": 1.77
+   }
+  ],
+  "sfx": [],
+  "n": 100
+ },
+ {
+  "id": "B10-06",
+  "block": 10,
+  "t0": 764.4,
+  "t1": 767.4,
+  "base": {
+   "type": "video",
+   "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
+   "s": 204.0,
+   "e": 207.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ПЕРШИНГ-2",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 101
+ },
+ {
+  "id": "B10-07",
+  "block": 10,
+  "t0": 767.4,
+  "t1": 770.4,
+  "base": {
+   "type": "photo",
+   "file": "fogel_portret_1983.webp",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Ханс-Йохен Фогель · Москва · 11 января 1983",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 101
+ },
+ {
+  "id": "B10-08",
+  "block": 10,
+  "t0": 770.4,
+  "t1": 773.4,
+  "base": {
+   "type": "photo",
+   "file": "andropov_1962.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ГОСТЬ",
+    "anim": "rise",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 101
+ },
+ {
+  "id": "B10-09",
+  "block": 10,
+  "t0": 773.4,
+  "t1": 777.4,
+  "base": {
+   "type": "video",
+   "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
+   "s": 20.0,
+   "e": 24.0,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map \"ФРГ → граница Союза\" 1983 route:(Мутланген>Брест) arc (ракета ползёт по дуге, рядом бегут секунды 0→6:00)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "Мутланген · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 102
+ },
+ {
+  "id": "B10-10",
+  "block": 10,
+  "t0": 777.4,
+  "t1": 780.5,
+  "base": {
+   "type": "photo",
+   "file": "andropov_gosti_kreml_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "…такая ракета долетит до нашей территории почти за шесть минут",
+    "highlight": "шесть минут",
+    "anim": "type",
+    "sub": "по записи беседы, 11.01.1983 · перевод"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 102
+ },
+ {
+  "id": "B10-11a",
+  "block": 10,
+  "t0": 780.5,
+  "t1": 783.35,
+  "base": {
+   "type": "video",
+   "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
+   "s": 10.0,
+   "e": 14.0,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 4
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 103
+ },
+ {
+  "id": "B10-11b",
+  "block": 10,
+  "t0": 783.35,
+  "t1": 786.6,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 335.0,
+   "e": 336.7,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 4
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 103
+ },
+ {
+  "id": "B10-12",
+  "block": 10,
+  "t0": 786.6,
+  "t1": 789.6,
+  "base": {
+   "type": "video",
+   "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
+   "s": 40.0,
+   "e": 43.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "пьяный американский сержант или наркоман",
+    "highlight": "пьяный американский сержант",
+    "anim": "underline",
+    "sub": "та же запись беседы"
+   },
+   {
+    "type": "caption",
+    "text": "Мутланген · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 104
+ },
+ {
+  "id": "B10-13",
+  "block": 10,
+  "t0": 789.6,
+  "t1": 792.0,
+  "base": {
+   "type": "video",
+   "file": "pershing2_kolonna_nikXMg_g_Es.mp4",
+   "s": 15.0,
+   "e": 17.4,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "расчёт · армия США",
+    "pos": "bottom"
+   },
+   {
+    "type": "word",
+    "text": "СЕРЖАНТ",
+    "anim": "tremble",
+    "at": 3.15
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 104
+ },
+ {
+  "id": "B10-14",
+  "block": 10,
+  "t0": 792.0,
+  "t1": 794.5,
+  "base": {
+   "type": "video",
+   "file": "pershing2_kolonna_nikXMg_g_Es.mp4",
+   "s": 0.0,
+   "e": 2.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ИЛИ НАРКОМАН",
+    "anim": "fall",
+    "at": 1.75
+   },
+   {
+    "type": "caption",
+    "text": "армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 104
+ },
+ {
+  "id": "B10-15",
+  "block": 10,
+  "t0": 794.5,
+  "t1": 797.3,
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "video",
+    "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+    "s": 45.0,
+    "e": 47.4,
+    "crop": "br",
+    "dim": 0.0,
+    "motion": "zoom_in",
+    "frame": true,
+    "source_label": "хроника США (kitchen debate)"
+   },
+   "right": {
+    "type": "video",
+    "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+    "s": 470.0,
+    "e": 472.4,
+    "crop": "tr",
+    "dim": 0.0,
+    "motion": "zoom_in",
+    "frame": true,
+    "source_label": "советская хроника"
+   }
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "epaulet",
+    "anim": "arc",
+    "at": 0.0,
+    "series": "knopka"
+   },
+   {
+    "type": "word",
+    "text": "ПОГОНЫ",
+    "anim": "stamp",
+    "at": 2.28
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 105
+ },
+ {
+  "id": "B10-16",
+  "block": 10,
+  "t0": 797.3,
+  "t1": 800.3,
+  "base": {
+   "type": "photo",
+   "file": "harriman_1965_a.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Аверелл Гарриман · 91 год · Кремль · 2 июня 1983",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 106
+ },
+ {
+  "id": "B10-17",
+  "block": 10,
+  "t0": 800.3,
+  "t1": 805.3,
+  "base": {
+   "type": "photo",
+   "file": "andropov_iyun_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/doc4_harriman_eng_s03.png",
+    "highlight": "dangerous «red line»",
+    "anim": "lamp",
+    "sub": "американская запись беседы · перевод: «опасная красная линия»"
+   }
+  ],
+  "sfx": [],
+  "n": 106
+ },
+ {
+  "id": "B10-18",
+  "block": 10,
+  "t0": 805.3,
+  "t1": 809.1,
+  "base": {
+   "type": "photo",
+   "file": "andropov_iyun_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "pin",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "КРАСНАЯ ЛИНИЯ",
+    "anim": "crack",
+    "at": 2.9
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 106
+ },
+ {
+  "id": "B10-19",
+  "block": 10,
+  "t0": 809.1,
+  "t1": 811.6,
+  "base": {
+   "type": "video",
+   "file": "1983_boeing_2_9VA4W1wDMAk.mp4",
+   "s": 10.0,
+   "e": 12.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "pin",
+    "anim": "spin",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Рейган · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 107
+ },
+ {
+  "id": "B10-20",
+  "block": 10,
+  "t0": 811.6,
+  "t1": 813.6,
+  "base": {
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 478.0,
+   "e": 480.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ЧУЖОГО",
+    "anim": "rise",
+    "at": 0.66
+   },
+   {
+    "type": "caption",
+    "text": "Пленум ЦК · июнь 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 107
+ },
+ {
+  "id": "B10-21",
+  "block": 10,
+  "t0": 813.6,
+  "t1": 815.9,
+  "base": {
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 480.0,
+   "e": 481.9,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ДВАЖДЫ",
+    "anim": "stamp",
+    "at": 1.74
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 107
+ },
+ {
+  "id": "B10-22",
+  "block": 10,
+  "t0": 815.9,
+  "t1": 819.0,
+  "base": {
+   "type": "video",
+   "file": "1983_boeing_1_4ko2D0zkHKk.mp4",
+   "s": 5.0,
+   "e": 8.1,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map \"Сахалин · маршрут KAL 007\" \"1 сентября 1983\" route:(Анкоридж>Сеул) dashed (линия обрывается у Сахалина)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "пресса США · сентябрь 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 108
+ },
+ {
+  "id": "B10-23",
+  "block": 10,
+  "t0": 819.0,
+  "t1": 820.5,
+  "base": {
+   "type": "video",
+   "file": "1983_boeing_1_4ko2D0zkHKk.mp4",
+   "s": 20.0,
+   "e": 21.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "БОИНГ",
+    "anim": "stamp",
+    "at": 2.73
+   }
+  ],
+  "sfx": [
+   "whoosh"
+  ],
+  "n": 108
+ },
+ {
+  "id": "B10-24",
+  "block": 10,
+  "t0": 820.5,
+  "t1": 824.8,
+  "base": {
+   "type": "video",
+   "file": "1983_boeing_1_4ko2D0zkHKk.mp4",
+   "s": 40.0,
+   "e": 43.9,
+   "crop": "bl",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "269",
+    "anim": "grow",
+    "at": 2.16
+   },
+   {
+    "type": "caption",
+    "text": "студия новостей · США · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 108,
+  "silence": true
+ },
+ {
+  "id": "B10-25",
+  "block": 10,
+  "t0": 824.8,
+  "t1": 827.8,
+  "base": {
+   "type": "photo",
+   "file": "petrov_forma_1980e.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "clock",
+    "time": "00:15"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 109
+ },
+ {
+  "id": "B10-26",
+  "block": 10,
+  "t0": 827.8,
+  "t1": 830.6,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 335.0,
+   "e": 338.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "американский пульт · советской съёмки нет",
+    "pos": "bottom"
+   },
+   {
+    "type": "icon",
+    "name": "tv",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 109
+ },
+ {
+  "id": "B10-27",
+  "block": 10,
+  "t0": 830.6,
+  "t1": 833.5,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 65.0,
+   "e": 67.60000000000002,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Станислав Петров · дежурный · ночь на 26 сентября 1983",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 109
+ },
+ {
+  "id": "B10-28",
+  "block": 10,
+  "t0": 833.5,
+  "t1": 836.2,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 71.5,
+   "e": 73.9,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "icon",
+    "name": "pin",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 110
+ },
+ {
+  "id": "B10-29",
+  "block": 10,
+  "t0": 836.2,
+  "t1": 838.2,
+  "base": {
+   "type": "video",
+   "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
+   "s": 40.0,
+   "e": 42.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "button",
+    "anim": "flash",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 111
+ },
+ {
+  "id": "B10-30",
+  "block": 10,
+  "t0": 838.2,
+  "t1": 840.3,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 600.0,
+   "e": 601.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ЕЩЁ",
+    "anim": "flash",
+    "at": 1.75
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 111
+ },
+ {
+  "id": "B10-31",
+  "block": 10,
+  "t0": 840.3,
+  "t1": 844.3,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 132.7,
+   "e": 136.7,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Петров · подлинная запись · интервью",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 112
+ },
+ {
+  "id": "B10-32",
+  "block": 10,
+  "t0": 844.3,
+  "t1": 848.3,
+  "base": {
+   "type": "video",
+   "file": "radar_us_0R-UDQSZA8A.mp4",
+   "s": 1340.0,
+   "e": 1344.0,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "map",
+    "title": "map \"траектории через полюс\" \"26 сентября 1983\" route:(США>СССР) arc ×5 (пять дуг растут одна за другой)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   }
+  ],
+  "sfx": [],
+  "n": 112
+ },
+ {
+  "id": "B10-33",
+  "block": 10,
+  "t0": 848.3,
+  "t1": 851.7,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 140.6,
+   "e": 143.7,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "number",
+    "text": "5",
+    "anim": "grow",
+    "at": 1.18
+   }
+  ],
+  "sfx": [],
+  "n": 112
+ },
+ {
+  "id": "B10-34",
+  "block": 10,
+  "t0": 851.7,
+  "t1": 854.7,
+  "base": {
+   "type": "video",
+   "file": "radar_us_0R-UDQSZA8A.mp4",
+   "s": 1415.0,
+   "e": 1418.0,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 5
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 113
+ },
+ {
+  "id": "B10-35",
+  "block": 10,
+  "t0": 854.7,
+  "t1": 857.0,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 65.0,
+   "e": 67.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ПОЧЕМУ?",
+    "anim": "tremble",
+    "at": 1.81
+   },
+   {
+    "type": "caption",
+    "text": "Станислав Петров · интервью",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 113,
+  "silence": true
+ },
+ {
+  "id": "B10-36",
+  "block": 10,
+  "t0": 857.0,
+  "t1": 861.0,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 82.0,
+   "e": 86.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Петров · подлинная запись",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 114
+ },
+ {
+  "id": "B10-37",
+  "block": 10,
+  "t0": 861.0,
+  "t1": 864.0,
+  "base": {
+   "type": "video",
+   "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
+   "s": 40.0,
+   "e": 43.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   },
+   {
+    "type": "icon",
+    "name": "alarm",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 114
+ },
+ {
+  "id": "B10-38",
+  "block": 10,
+  "t0": 864.0,
+  "t1": 869.5,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 89.0,
+   "e": 94.1,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "НЕВОЗМОЖНО",
+    "anim": "flash",
+    "at": 3.94
+   }
+  ],
+  "sfx": [],
+  "n": 114
+ },
+ {
+  "id": "B10-39",
+  "block": 10,
+  "t0": 869.5,
+  "t1": 875.0,
+  "base": {
+   "type": "video",
+   "file": "radar_us_0R-UDQSZA8A.mp4",
+   "s": 110.0,
+   "e": 115.0,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "satellite",
+    "anim": "pulse",
+    "at": 0.0
+   },
+   {
+    "type": "word",
+    "text": "ОТБЛЕСК",
+    "anim": "rise",
+    "at": 3.74
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США · 1960",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 115
+ },
+ {
+  "id": "B10-40",
+  "block": 10,
+  "t0": 875.0,
+  "t1": 877.0,
+  "base": {
+   "type": "video",
+   "file": "pershing2_kolonna_nikXMg_g_Es.mp4",
+   "s": 15.0,
+   "e": 17.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "epaulet",
+    "anim": "fall",
+    "at": 0.0,
+    "series": "knopka"
+   },
+   {
+    "type": "caption",
+    "text": "расчёт · армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 116
+ },
+ {
+  "id": "B10-41",
+  "block": 10,
+  "t0": 877.0,
+  "t1": 880.0,
+  "base": {
+   "type": "video",
+   "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
+   "s": 10.0,
+   "e": 13.0,
+   "crop": "none",
+   "dim": 0.4,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "СВОЯ ТЕХНИКА",
+    "anim": "rise",
+    "at": 3.12
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 116
+ },
+ {
+  "id": "B10-42",
+  "block": 10,
+  "t0": 880.0,
+  "t1": 883.0,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 0.0,
+   "e": 3.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "офицер, который не поверил экрану",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 116
+ },
+ {
+  "id": "B10-43",
+  "block": 10,
+  "t0": 883.0,
+  "t1": 885.7,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 30.0,
+   "e": 32.3,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "chain",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 116
+ },
+ {
+  "id": "B10-44",
+  "block": 10,
+  "t0": 885.7,
+  "t1": 888.2,
+  "base": {
+   "type": "photo",
+   "file": "moskva_ulitsa_sent1983.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "newspaper",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 117,
+  "silence": true
+ },
+ {
+  "id": "B10-45",
+  "block": 10,
+  "t0": 888.2,
+  "t1": 891.2,
+  "base": {
+   "type": "video",
+   "file": "1983_boeing_2_9VA4W1wDMAk.mp4",
+   "s": 20.0,
+   "e": 23.0,
+   "crop": "bl",
+   "dim": 0.5,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/Pravda_1983-09-29_s1_300dpi.png",
+    "highlight": "",
+    "anim": "fly",
+    "sub": "«Правда», 29 сентября 1983, № 272"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 118
+ },
+ {
+  "id": "B10-46",
+  "block": 10,
+  "t0": 891.2,
+  "t1": 894.2,
+  "base": {
+   "type": "photo",
+   "file": "andropov_osen_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "Pravda_1983-09-29_s1_300dpi.png",
+    "highlight": "иллюзии",
+    "anim": "lamp"
+   },
+   {
+    "type": "word",
+    "text": "СВЯЗЬ НЕ ДОКАЗАНА",
+    "anim": "flash",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 118
+ },
+ {
+  "id": "B10-47",
+  "block": 10,
+  "t0": 894.2,
+  "t1": 901.5,
+  "base": {
+   "type": "photo",
+   "file": "andropov_osen_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.7
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "Pravda_1983-09-29_s1_300dpi.png",
+    "highlight": "",
+    "anim": "fly"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 118
+ },
+ {
+  "id": "B10-48",
+  "block": 10,
+  "t0": 901.5,
+  "t1": 906.1,
+  "base": {
+   "type": "video",
+   "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
+   "s": 5.0,
+   "e": 9.2,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Мутланген · протест у базы · 1983",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 118
+ },
+ {
+  "id": "B10-49",
+  "block": 10,
+  "t0": 906.1,
+  "t1": 909.1,
+  "base": {
+   "type": "video",
+   "file": "pershing2_kolonna_nikXMg_g_Es.mp4",
+   "s": 4.0,
+   "e": 7.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map \"Европа · районы учений\" \"ноябрь 1983\" zones:(ФРГ;Бенилюкс;Британия) pulse (зоны вспыхивают и гаснут)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   },
+   {
+    "type": "caption",
+    "text": "армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 119
+ },
+ {
+  "id": "B10-50",
+  "block": 10,
+  "t0": 909.1,
+  "t1": 912.8,
+  "base": {
+   "type": "photo",
+   "file": "rsd10_pusk_ustanovka_nach1980h.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "УДАРА НИКТО НЕ ГОТОВИЛ",
+    "anim": "rise",
+    "at": 2.93
+   }
+  ],
+  "sfx": [
+   "sweep_lo"
+  ],
+  "n": 119
+ },
+ {
+  "id": "B10-51",
+  "block": 10,
+  "t0": 912.8,
+  "t1": 918.9,
+  "base": {
+   "type": "photo",
+   "file": "andropov_odin_v_kabinete_1983.jpg",
+   "motion": "zoom_out",
+   "dim": 0.5
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/doc2_stasi_s6.png",
+    "highlight": "Vielleicht irre ich mich",
+    "anim": "strike",
+    "sub": "запись беседы с Мильке · перевод"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 120
+ },
+ {
+  "id": "B10-52",
+  "block": 10,
+  "t0": 918.9,
+  "t1": 922.0,
+  "base": {
+   "type": "photo",
+   "file": "kreml_pustaya_ploshchad_zima_1984.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "февраль 1984",
+    "anim": "stamp",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 121
+ },
+ {
+  "id": "B10-53",
+  "block": 10,
+  "t0": 922.0,
+  "t1": 924.4,
+  "base": {
+   "type": "video",
+   "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
+   "s": 238.0,
+   "e": 240.4,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "«Першинг-2» · армия США",
+    "pos": "bottom"
+   },
+   {
+    "type": "word",
+    "text": "СЧЁТ НА МИНУТЫ",
+    "anim": "rise",
+    "at": 3.54
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 121
+ },
+ {
+  "id": "B10-54",
+  "block": 10,
+  "t0": 924.4,
+  "t1": 927.1,
+  "base": {
+   "type": "video",
+   "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
+   "s": 240.4,
+   "e": 242.0,
+   "crop": "none",
+   "dim": 0.4,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "hourglass",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 121
+ },
+ {
+  "id": "B11-01",
+  "block": 11,
+  "t0": 927.1,
+  "t1": 930.1,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 0.0,
+   "e": 3.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "21.02.2022",
+    "anim": "grow",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 122
+ },
+ {
+  "id": "B11-02",
+  "block": 11,
+  "t0": 930.1,
+  "t1": 933.8,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 5.0,
+   "e": 8.3,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Кремль · обращение президента России · 21 февраля 2022",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 122
+ },
+ {
+  "id": "B11-03",
+  "block": 11,
+  "t0": 933.8,
+  "t1": 936.3,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 2830.0,
+   "e": 2832.5,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "В СЛУЧАЕ РАЗМЕЩЕНИЯ",
+    "anim": "underline",
+    "at": 7.29
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 123
+ },
+ {
+  "id": "B11-04",
+  "block": 11,
+  "t0": 936.3,
+  "t1": 941.9,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_2_GIfcWMzqgzQ.mp4",
+   "s": 0.0,
+   "e": 5.0,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "map \"Харьков — Москва\" 2022 route:(Харьков>Москва) dashed (пунктир, значков ракет НЕТ)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   },
+   {
+    "type": "word",
+    "text": "ИХ ТАМ НЕТ",
+    "anim": "rise",
+    "at": 2.19
+   },
+   {
+    "type": "caption",
+    "text": "Киев · 24 февраля 2022",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 123
+ },
+ {
+  "id": "B11-05",
+  "block": 11,
+  "t0": 941.9,
+  "t1": 945.9,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 2849.1,
+   "e": 2853.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Путин · о ракетах, которых нет · 21 февраля 2022",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 124
+ },
+ {
+  "id": "B11-06",
+  "block": 11,
+  "t0": 945.9,
+  "t1": 948.9,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_2_GIfcWMzqgzQ.mp4",
+   "s": 0.0,
+   "e": 3.0,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "map",
+    "title": "map (та же пунктирная карта, бегущие минуты «7–8» → «4–5»)",
+    "date": "",
+    "places": [],
+    "anim": "pulse"
+   }
+  ],
+  "sfx": [],
+  "n": 124
+ },
+ {
+  "id": "B11-07",
+  "block": 11,
+  "t0": 948.9,
+  "t1": 954.5,
+  "base": {
+   "type": "video",
+   "file": "putin_2022-02-21.webm",
+   "s": 2856.1,
+   "e": 2861.4,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "НОЖ К ГОРЛУ",
+    "anim": "flash",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 124
+ },
+ {
+  "id": "B11-08",
+  "block": 11,
+  "t0": 954.5,
+  "t1": 957.5,
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "video",
+    "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+    "s": 3251.4,
+    "e": 3254.4,
+    "crop": "bl",
+    "dim": 0.0,
+    "motion": "zoom_in",
+    "frame": true,
+    "source_label": "советская хроника"
+   },
+   "right": {
+    "type": "video",
+    "file": "putin_2022-02-21.webm",
+    "s": 2849.1,
+    "e": 2852.1,
+    "crop": "none",
+    "dim": 0.0,
+    "motion": "zoom_in",
+    "frame": true,
+    "source_label": "kremlin.ru"
+   }
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 6
+   },
+   {
+    "type": "number",
+    "text": "39 лет",
+    "anim": "grow",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 125
+ },
+ {
+  "id": "B11-09",
+  "block": 11,
+  "t0": 957.5,
+  "t1": 960.6,
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "video",
+    "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+    "s": 3251.4,
+    "e": 3254.4,
+    "crop": "bl",
+    "dim": 0.0,
+    "motion": "zoom_in",
+    "frame": true,
+    "source_label": "советская хроника"
+   },
+   "right": {
+    "type": "video",
+    "file": "putin_2022-02-21.webm",
+    "s": 2849.1,
+    "e": 2852.1,
+    "crop": "none",
+    "dim": 0.0,
+    "motion": "zoom_in",
+    "frame": true,
+    "source_label": "kremlin.ru"
+   }
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "6 · 4–5",
+    "anim": "type",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tick"
+  ],
+  "n": 125
+ },
+ {
+  "id": "B11-10",
+  "block": 11,
+  "t0": 960.6,
+  "t1": 965.0,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_1_YbHb05x2FdU.mp4",
+   "s": 0.0,
+   "e": 4.1,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "24.02.2022 · утро",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "plashka",
+    "text": "Киев · утро 24 февраля 2022",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 126
+ },
+ {
+  "id": "B11-11",
+  "block": 11,
+  "t0": 965.0,
+  "t1": 968.5,
+  "base": {
+   "type": "video",
+   "file": "putin_24022022_kremlin.mp4",
+   "s": 961.4,
+   "e": 964.9,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Путин · обращение · 24 февраля 2022",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 127
+ },
+ {
+  "id": "B11-12",
+  "block": 11,
+  "t0": 968.5,
+  "t1": 971.5,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_4_AunEX7VnPC4.mp4",
+   "s": 5.0,
+   "e": 8.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "icon",
+    "name": "tv",
+    "anim": "crack",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Киев · 24 февраля 2022",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [],
+  "n": 127
+ },
+ {
+  "id": "B11-13",
+  "block": 11,
+  "t0": 971.5,
+  "t1": 974.0,
+  "base": {
+   "type": "video",
+   "file": "putin_24022022_kremlin.mp4",
+   "s": 967.9,
+   "e": 970.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "kremlin.ru"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "word",
+    "text": "ПЕРЕШЛИ",
+    "anim": "stamp",
+    "at": 1.23
+   }
+  ],
+  "sfx": [],
+  "n": 127
+ },
+ {
+  "id": "B11-14",
+  "block": 11,
+  "t0": 974.0,
+  "t1": 979.0,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_3_zfdv8_bPe5Q.mp4",
+   "s": 2.0,
+   "e": 6.0,
+   "crop": "tr",
+   "dim": 0.6,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/doc4_harriman_eng_s03.png",
+    "highlight": "red line",
+    "anim": "lamp",
+    "pos": "left"
+   },
+   {
+    "type": "doc",
+    "text": "Это и есть та самая красная черта…",
+    "highlight": "красная черта",
+    "anim": "lamp",
+    "sub": "стенограмма kremlin.ru, 24.02.2022",
+    "pos": "right"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 128
+ },
+ {
+  "id": "B11-15",
+  "block": 11,
+  "t0": 979.0,
+  "t1": 982.5,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_3_zfdv8_bPe5Q.mp4",
+   "s": 2.0,
+   "e": 5.1,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ССЫЛОК НЕТ",
+    "anim": "rise",
+    "at": 0.75
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 128
+ },
+ {
+  "id": "B11-16",
+  "block": 11,
+  "t0": 982.5,
+  "t1": 984.5,
+  "base": {
+   "type": "video",
+   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
+   "s": 103.0,
+   "e": 105.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "number",
+    "text": "1979",
+    "anim": "stamp",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан · 1979–1980 · AP",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 129
+ },
+ {
+  "id": "B11-17",
+  "block": 11,
+  "t0": 984.5,
+  "t1": 989.0,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_2_GIfcWMzqgzQ.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "none",
+   "dim": 0.5,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "map",
+    "title": "Украина",
+    "date": "24 февраля 2022",
+    "places": [
+     {
+      "name": "Киев",
+      "lat": 50.45,
+      "lon": 30.52,
+      "pulse": true
+     },
+     {
+      "name": "Харьков",
+      "lat": 49.99,
+      "lon": 36.23,
+      "pulse": true
+     },
+     {
+      "name": "Херсон",
+      "lat": 46.63,
+      "lon": 32.6,
+      "pulse": true
+     }
+    ],
+    "anim": "arrow"
+   },
+   {
+    "type": "word",
+    "text": "СНОВА",
+    "anim": "rise",
+    "at": 2.44
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 129
+ },
+ {
+  "id": "B11-18",
+  "block": 11,
+  "t0": 989.0,
+  "t1": 992.0,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 48.0,
+   "e": 51.0,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "file": "scans/politbyuro_1979-03-17-19_RUS_s16.png",
+    "highlight": "Афганистан",
+    "anim": "underline",
+    "sub": "рабочая запись Политбюро · 1979"
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 130
+ },
+ {
+  "id": "B11-19",
+  "block": 11,
+  "t0": 992.0,
+  "t1": 995.1,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 51.0,
+   "e": 53.7,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "ОБ АФГАНИСТАНЕ",
+    "anim": "rise",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 130
+ },
+ {
+  "id": "B11-20",
+  "block": 11,
+  "t0": 995.1,
+  "t1": 997.6,
+  "base": {
+   "type": "windows3",
+   "items": [
+    {
+     "type": "video",
+     "file": "hruschev_oon_clean_HJAzdB5B9WE.mp4",
+     "s": 20.0,
+     "e": 22.1,
+     "crop": "bottom",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "кинохроника ООН"
+    },
+    {
+     "type": "video",
+     "file": "brezhnev_usa_visit_1973_elaJwVg05XY.mp4",
+     "s": 1290.0,
+     "e": 1292.1,
+     "crop": "bl",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "хроника США, июнь 1973"
+    },
+    {
+     "type": "video",
+     "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+     "s": 470.0,
+     "e": 472.1,
+     "crop": "tr",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "советская хроника"
+    }
+   ],
+   "stagger": 0.3
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "tv",
+    "anim": "spin",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 131
+ },
+ {
+  "id": "B12-01",
+  "block": 12,
+  "t0": 997.6,
+  "t1": 1001.6,
+  "base": {
+   "type": "video",
+   "file": "kiev_24feb2022_1_YbHb05x2FdU.mp4",
+   "s": 20.0,
+   "e": 24.0,
+   "crop": "tr",
+   "dim": 0.5,
+   "motion": "pan_r",
+   "frame": true,
+   "source_label": "хроника, 24 февраля 2022"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "reel",
+    "anim": "march",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 132
+ },
+ {
+  "id": "B12-02",
+  "block": 12,
+  "t0": 1001.6,
+  "t1": 1003.6,
+  "base": {
+   "type": "photo",
+   "file": "sobchak_kremlin_2020_kremlin_2020_01.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НИ ОДИН",
+    "anim": "stamp",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 132
+ },
+ {
+  "id": "B12-03",
+  "block": 12,
+  "t0": 1003.6,
+  "t1": 1005.9,
+  "base": {
+   "type": "photo",
+   "file": "sobchak_kremlin_2020_kremlin_2020_01.jpg",
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "reel",
+    "anim": "pulse",
+    "at": 0.0
+   }
+  ],
+  "sfx": [],
+  "n": 132
+ },
+ {
+  "id": "B12-04",
+  "block": 12,
+  "t0": 1005.9,
+  "t1": 1008.9,
+  "base": {
+   "type": "video",
+   "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+   "s": 1845.0,
+   "e": 1848.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "УМЕНЬШАТЬСЯ",
+    "anim": "crack",
+    "at": 3.99
+   },
+   {
+    "type": "plashka",
+    "text": "Брежнев · 26 октября 1973",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 133
+ },
+ {
+  "id": "B12-05",
+  "block": 12,
+  "t0": 1008.9,
+  "t1": 1011.0,
+  "base": {
+   "type": "video",
+   "file": "afgan_arhivnye_vstavki_hjs_TFvfdGY.mp4",
+   "s": 173.0,
+   "e": 175.1,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка"
+  },
+  "overlays": [
+   {
+    "type": "year",
+    "text": "1979",
+    "anim": "stamp"
+   },
+   {
+    "type": "caption",
+    "text": "Афганистан, годы войны",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 133
+ },
+ {
+  "id": "B12-06",
+  "block": 12,
+  "t0": 1011.0,
+  "t1": 1013.7,
+  "base": {
+   "type": "video",
+   "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
+   "s": 204.0,
+   "e": 206.3,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "year",
+    "text": "1983",
+    "anim": "stamp"
+   },
+   {
+    "type": "caption",
+    "text": "«Першинг-2» · армия США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 133
+ },
+ {
+  "id": "B12-07",
+  "block": 12,
+  "t0": 1013.7,
+  "t1": 1015.7,
+  "base": {
+   "type": "video",
+   "file": "hruschev_1959_usa_2_LARG1FSdQzo.mp4",
+   "s": 40.0,
+   "e": 42.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "AP"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Хрущёв · 1959",
+    "pos": "bl"
+   },
+   {
+    "type": "word",
+    "text": "ПОХОРОНАМИ",
+    "anim": "fall",
+    "at": 1.77
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 134
+ },
+ {
+  "id": "B12-08",
+  "block": 12,
+  "t0": 1015.7,
+  "t1": 1019.4,
+  "base": {
+   "type": "video",
+   "file": "sevastopol_1958_EoJic1YKKcQ.mp4",
+   "s": 44.0,
+   "e": 47.3,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника, 1958"
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "seal",
+    "anim": "drop",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Севастополь · 1958",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "knock"
+  ],
+  "n": 134
+ },
+ {
+  "id": "B12-09",
+  "block": 12,
+  "t0": 1019.4,
+  "t1": 1022.4,
+  "base": {
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 729.0,
+   "e": 732.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "советская хроника"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андропов · июнь 1983",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 135
+ },
+ {
+  "id": "B12-10",
+  "block": 12,
+  "t0": 1022.4,
+  "t1": 1027.4,
+  "base": {
+   "type": "photo",
+   "file": "andropov_krupno_posledniy_god_1983.jpg",
+   "motion": "zoom_in",
+   "dim": 0.6
+  },
+  "overlays": [
+   {
+    "type": "icon",
+    "name": "book",
+    "anim": "open",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "rustle"
+  ],
+  "n": 135
+ },
+ {
+  "id": "B12-11",
+  "block": 12,
+  "t0": 1027.4,
+  "t1": 1029.9,
+  "base": {
+   "type": "video",
+   "file": "1983_boeing_2_9VA4W1wDMAk.mp4",
+   "s": 24.0,
+   "e": 26.5,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "СТРАХ ≠ ПРОГНОЗ",
+    "anim": "rise",
+    "at": 3.95
+   },
+   {
+    "type": "caption",
+    "text": "Рейган · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 135
+ },
+ {
+  "id": "B12-12",
+  "block": 12,
+  "t0": 1029.9,
+  "t1": 1035.1,
+  "base": {
+   "type": "video",
+   "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
+   "s": 55.0,
+   "e": 59.8,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_out",
+   "frame": true,
+   "source_label": "хроника США, 1983"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НИКТО НЕ ГОТОВИЛ",
+    "anim": "fall",
+    "at": 4.53
+   },
+   {
+    "type": "caption",
+    "text": "Мутланген · 1983",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "sweep_hi"
+  ],
+  "n": 135
+ },
+ {
+  "id": "B12-13",
+  "block": 12,
+  "t0": 1035.1,
+  "t1": 1036.6,
+  "base": {
+   "type": "photo",
+   "file": "hrushchev_u_mikrofona_1962.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Хрущёв · 1962",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 136
+ },
+ {
+  "id": "B12-14",
+  "block": 12,
+  "t0": 1036.6,
+  "t1": 1038.1,
+  "base": {
+   "type": "photo",
+   "file": "andropov_u_mikrofona_1983.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Андропов · 1983",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 136
+ },
+ {
+  "id": "B12-15",
+  "block": 12,
+  "t0": 1038.1,
+  "t1": 1042.4,
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "photo",
+    "file": "andropov_u_mikrofona_1983.jpg",
+    "motion": "zoom_in"
+   },
+   "right": {
+    "type": "photo",
+    "file": "andropov_u_mikrofona_1983.jpg",
+    "motion": "zoom_in"
+   }
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "КТО НАЧНЁТ?",
+    "anim": "grow",
+    "at": 3.14
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 136
+ },
+ {
+  "id": "B12-16",
+  "block": 12,
+  "t0": 1042.4,
+  "t1": 1043.4,
+  "base": {
+   "type": "video",
+   "file": "pershing2_kolonna_nikXMg_g_Es.mp4",
+   "s": 15.0,
+   "e": 16.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "армия США"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "расчёт · армия США",
+    "pos": "bottom"
+   },
+   {
+    "type": "word",
+    "text": "СЕРЖАНТ",
+    "anim": "flash",
+    "at": 0.32
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 137
+ },
+ {
+  "id": "B12-17",
+  "block": 12,
+  "t0": 1043.4,
+  "t1": 1044.4,
+  "base": {
+   "type": "video",
+   "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
+   "s": 40.0,
+   "e": 41.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "съёмка ВВС США"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "СБОЙ",
+    "anim": "flash",
+    "at": 0.1
+   },
+   {
+    "type": "caption",
+    "text": "съёмка ВВС США",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 137
+ },
+ {
+  "id": "B12-18",
+  "block": 12,
+  "t0": 1044.4,
+  "t1": 1045.4,
+  "base": {
+   "type": "video",
+   "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
+   "s": 30.0,
+   "e": 31.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "телеинтервью"
+  },
+  "overlays": [
+   {
+    "type": "word",
+    "text": "НЕРВЫ",
+    "anim": "flash",
+    "at": 0.96
+   },
+   {
+    "type": "caption",
+    "text": "руки Петрова · интервью",
+    "pos": "bottom"
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 137
+ },
+ {
+  "id": "B12-19",
+  "block": 12,
+  "t0": 1045.4,
+  "t1": 1047.8,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 300.0,
+   "e": 302.4,
+   "crop": "br",
+   "dim": 0.4,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "knopka",
+    "state": 7
+   }
+  ],
+  "sfx": [],
+  "n": 137,
+  "silence": true
+ },
+ {
+  "id": "B12-20",
+  "block": 12,
+  "t0": 1047.8,
+  "t1": 1051.1,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 480.0,
+   "e": 483.0,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Хрущёв · 1959 · сейчас его слова целиком",
+    "pos": "bl"
+   }
+  ],
+  "sfx": [],
+  "n": 137,
+  "silence": true
+ },
+ {
+  "id": "B12-21",
+  "block": 12,
+  "t0": 1051.1,
+  "t1": 1059.0,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 153.4,
+   "e": 161.3,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "voice_diagram"
+   },
+   {
+    "type": "plashka",
+    "text": "Никита Хрущёв · 1959 · подлинная запись",
+    "pos": "bl"
+   },
+   {
+    "type": "knopka",
+    "state": 8
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "n": 138,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "B12-22",
+  "block": 12,
+  "t0": 1059.0,
+  "t1": 1060.5,
+  "base": {
+   "type": "video",
+   "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+   "s": 161.3,
+   "e": 161.4,
+   "crop": "br",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "хроника США (kitchen debate)"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text": "Никита Хрущёв · 1959 · подлинная запись",
+    "pos": "bl"
+   },
+   {
+    "type": "knopka",
+    "state": 8
+   }
+  ],
+  "sfx": [],
+  "silence": true
+ },
+ {
+  "id": "B12-23",
+  "block": 12,
+  "t0": 1060.5,
+  "t1": 1068.2,
+  "base": {
+   "type": "windows3",
+   "items": [
+    {
+     "type": "video",
+     "file": "hruschev_kitchen_debate_1_s_0yRag_5MQ.mp4",
+     "s": 660.0,
+     "e": 664.0,
+     "crop": "br",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "хроника США (kitchen debate)"
+    },
+    {
+     "type": "video",
+     "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
+     "s": 80.0,
+     "e": 84.0,
+     "crop": "none",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "советская хроника"
+    },
+    {
+     "type": "video",
+     "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
+     "s": 95.0,
+     "e": 99.0,
+     "crop": "bl)",
+     "dim": 0.0,
+     "motion": "zoom_in",
+     "frame": true,
+     "source_label": "советская хроника"
+    }
+   ],
+   "stagger": 0.3
+  },
+  "overlays": [
+   {
+    "type": "title",
+    "text": "Кто видел дальше? Напишите в комментариях · Подпишитесь на канал"
+   },
+   {
+    "type": "icon",
+    "name": "comment",
+    "anim": "bounce",
+    "at": 0.0
+   },
+   {
+    "type": "icon",
+    "name": "bell",
+    "anim": "bounce",
+    "at": 0.0
+   }
+  ],
+  "sfx": [
+   "tap"
+  ],
+  "n": 139
+ },
+ {
+  "id": "B12-24a",
+  "block": 12,
+  "t0": 1068.2,
+  "t1": 1072.7,
+  "base": {
+   "type": "video",
+   "file": "fleg_sssr_spusk_25dec1991_1.mkv",
+   "s": 10.0,
+   "e": 14.0,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "zoom_in",
+   "frame": true,
+   "source_label": "архивная съёмка, 25 декабря 1991"
+  },
+  "overlays": [
+   {
+    "type": "credits",
+    "text": "Записи: Н. С. Хрущёв и Р. Никсон на Американской выставке в Москве, 24 июля 1959 года; выступления Н. С. Хрущёва в ООН; хроника Карибского кризиса, Armed Forces Screen Magazine; обращение Дж. Кеннеди 22 октября 1962 года; фильм о визите Л. И. Брежнева в США, 1973; речь Л. И. Брежнева на Всемирном конгрессе миролюбивых сил, 26 октября 1973 года; доклад Ю. В. Андропова 21 декабря 1982 года и речь 16 июня 1983 года; интервью С. Е. Петрова; обращения президента России 21 и 24 февраля 2022 года, kremlin.ru; хроника Associated Press; съёмки ВВС и армии США; киножурналы «Новости дня» и «Радянська Україна». Документы: протокол № 60 Президиума ЦК КПСС, «Архивы Кремля», 2003; Foreign Relations of the United States; рабочая запись Политбюро ЦК КПСС, март 1979 года, и записи бесед Ю. В. Андропова — Архив национальной безопасности США; записка № 3156-А — «Литературная Россия», 2023, № 25; «Правда», 29 сентября 1983 года; «Коммерсантъ», 12 сентября 2006 года; Michigan Daily, 20 июня 1973 года; книга А. Ляховского."
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ]
+ },
+ {
+  "id": "B12-24b",
+  "block": 12,
+  "t0": 1072.7,
+  "t1": 1077.2,
+  "base": {
+   "type": "video",
+   "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
+   "s": 53.0,
+   "e": 57.0,
+   "crop": "bl",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "Armed Forces Screen Magazine"
+  },
+  "overlays": [
+   {
+    "type": "credits",
+    "text": "Записи: Н. С. Хрущёв и Р. Никсон на Американской выставке в Москве, 24 июля 1959 года; выступления Н. С. Хрущёва в ООН; хроника Карибского кризиса, Armed Forces Screen Magazine; обращение Дж. Кеннеди 22 октября 1962 года; фильм о визите Л. И. Брежнева в США, 1973; речь Л. И. Брежнева на Всемирном конгрессе миролюбивых сил, 26 октября 1973 года; доклад Ю. В. Андропова 21 декабря 1982 года и речь 16 июня 1983 года; интервью С. Е. Петрова; обращения президента России 21 и 24 февраля 2022 года, kremlin.ru; хроника Associated Press; съёмки ВВС и армии США; киножурналы «Новости дня» и «Радянська Україна». Документы: протокол № 60 Президиума ЦК КПСС, «Архивы Кремля», 2003; Foreign Relations of the United States; рабочая запись Политбюро ЦК КПСС, март 1979 года, и записи бесед Ю. В. Андропова — Архив национальной безопасности США; записка № 3156-А — «Литературная Россия», 2023, № 25; «Правда», 29 сентября 1983 года; «Коммерсантъ», 12 сентября 2006 года; Michigan Daily, 20 июня 1973 года; книга А. Ляховского."
+   }
+  ],
+  "sfx": [
+   "boom_lo"
+  ],
+  "fade_out": 1.0
+ }
+]
