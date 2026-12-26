@@ -1,25 +1,30 @@
 name: f011_planeta_check
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: "ключ файла f011/audio/<key>.mp3"
+        required: false
+        default: "planeta_check"
+      model:
+        required: false
+        default: "large-v3"
+      lang:
+        required: false
+        default: "ru"
 permissions:
   contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - key: planeta_check
-            model: large-v3
-            lang: ru
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -U openai-whisper
       - name: check audio file exists
         env:
-          KEY: ${{ matrix.key }}
+          KEY: ${{ inputs.key }}
         run: |
           f="f011/audio/${KEY}.mp3"
           [ -f "$f" ] || f="f011/audio/${KEY}.wav"
@@ -32,9 +37,9 @@ jobs:
           ls -lh "$f"
       - name: transcribe (word timestamps, language forced)
         env:
-          KEY: ${{ matrix.key }}
-          MODEL: ${{ matrix.model }}
-          LANG: ${{ matrix.lang }}
+          KEY: ${{ inputs.key }}
+          MODEL: ${{ inputs.model }}
+          LANG: ${{ inputs.lang }}
         run: |
           mkdir -p out
           python - <<'PYTHON_EOF'
@@ -63,7 +68,7 @@ jobs:
           PYTHON_EOF
       - name: commit result
         env:
-          KEY: ${{ matrix.key }}
+          KEY: ${{ inputs.key }}
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p f011/results
