@@ -7,8 +7,8 @@ K1	1	0:00	н	1.0	chasy_2331	bg=чёрный+зерно, без цифр	чёрн
 K1	2	1	н	2.0	golos_okno	n=1;kto=Борис Немцов;gde=«Эхо Москвы»;data=27 февраля 2015;foto=photo/dobor/nemtsov_2015_01.jpg	окно записи, фото с медленным наездом, красная диаграмма; ЕСЛИ добор дал видео эфира — заменить на кадр лица	—
 K1	3	1	+2.0	1.0	roll	video/dobor/hronika_moscownight_1_l9NfGTLRl3A.mkv 0:04–0:05;place=Москва · ночь · 27.02.2015	огни города, иконка микрофона в углу (ikon mic) — «звук идёт из студии»	tap
 K1	4	1	+3.0	1.0	golos_okno	n=1;foto=photo/dobor/nemtsov_2015_02.jpg;crop=глаза	тот же голос, крупно глаза (кроп фото, наезд)	—
-K1	5	2	н	1.5	roll	video/dobor/hronika_moscownight_1_l9NfGTLRl3A.mkv 0:00–0:01.5;place=Москва · 27.02.2015	поток машин; поверх печатается «27.02.2015» (counter/words, печать по знаку)	tap
-K1	6	2	сл:пятнадцатого	1.5	foto	photo/dobor/echo_studio_01.jpg	общий план студии, быстрый наезд; плашка «Студия „Эха Москвы“»	pop
+K1	5	2	н	1.5	roll	video/dobor/hronika_moscownight_1_l9NfGTLRl3A.mkv 0:16–0:17.5;place=Москва · 27.02.2015	поток машин; поверх печатается «27.02.2015» (counter/words, печать по знаку)	tap
+K1	6	2	сл:пятнадцатого	1.5	roll	video/dobor/n8zamena_setevizor_1_dfSrZU97ER4.mkv 2:45–2:46.5;place=«Эхо Москвы» · живой эфир	общий план студии, быстрый наезд; плашка «Студия „Эха Москвы“»	pop
 K1	7	3	н	1.5	foto	photo/dobor/echo_studio_02.jpg + ikon clock	иконка-циферблат, стрелки добегают до 20:07 поверх фото студии (проезд)	tick, knock×2
 K1	8	3	сл:девятого	1.5	roll	video/dobor/hronika_moscownight_1_l9NfGTLRl3A.mkv 0:08–0:09.5;place=Москва · ночь	Кремлёвская набережная (без моста), наезд	rustle
 K1	9	4	н	1.5	golos_okno	n=1;foto=photo/dobor/nemtsov_2015_02.jpg;mute	Немцов, окно записи без звука (диктор), жест/фото с наездом	—
@@ -16,18 +16,18 @@ K1	10	4	сл:власть	1.5	roll	video/dobor/hronika_moscownight_1_l9NfGTLRl3A
 K1	11	4	сл:вранье	1.5	foto	photo/dobor/nemtsov_2015_03.jpg;crop=глаза	крупно глаза, медленный наезд	—
 K1	12	5	н	1.5	counter	«2:37:00» обратный отсчёт поверх кадра 11 (тот же фон продолжается)	счётчик стартует и бежит	tick
 K1	13	5	сл:часов	0.5	chasy_2331	чёрный, без цифр	резкий срез в чёрное	boom_lo
-K1	14	5	к	1.0	roll	video/hronika_memorialmarch2015_2.mkv 2:20–2:21;place=Москва · 2015	цветы, свечи, наезд	—
-K1	15	6	н	2.0	calendar	февраль → январь 2015, листы назад; фон roll video/G11_q1uvWql_7J4.webm 0:00–0:02;place=«Дождь» · декабрь 2014	календарь перелистывается назад поверх входа Горбачёва в кадр	rustle
-K1	16	6	сл:страшнее	2.0	roll	video/G9_qYVsKoQXATY.webm 0:00–0:02;place=Би-би-си · 2019	Горбачёв крупно; плашка «Михаил Горбачёв»	knock
-K1	17	7	н	1.5	roll	video/G9_qYVsKoQXATY.webm 0:04–0:05.5;place=Би-би-си · 2019	лицо; надпись-имя «МИХАИЛ ГОРБАЧЁВ» (name)	—
+K1	14	5	к	1.0	roll	video/dobor/hronika_memorialmarch2015_3.mkv 0:08–0:09;place=Москва · 2015	цветы, свечи, наезд	—
+K1	15	6	н	2.0	calendar	февраль → январь 2015, листы назад; фон roll video/G11_q1uvWql_7J4.webm 9:36–9:38;place=«Дождь» · декабрь 2014	календарь перелистывается назад поверх входа Горбачёва в кадр	rustle
+K1	16	6	сл:страшнее	2.0	roll	video/G9_qYVsKoQXATY.webm 0:40–0:42;place=Би-би-си · 2019	Горбачёв крупно; плашка «Михаил Горбачёв»	knock
+K1	17	7	н	1.5	roll	video/G9_qYVsKoQXATY.webm 0:55–0:56.50;place=Би-би-си · 2019	лицо; надпись-имя «МИХАИЛ ГОРБАЧЁВ» (name)	—
 K1	18	7	сл:Немецкому	2.0	dokument	key=doc_shpigel_0115;place=«Шпигель»;date=январь 2015;light_line=1	обложка подлетает и раскрывается, строка загорается	sweep_hi
 K1	19	7	сл:Украины	1.5	roll	video/hronika_donetsk2014_3.mkv 0:09–0:10.5;place=Донецк · июль 2014	техника под маскировочной сетью	—
 K1	20	7	сл:война	1.5	roll	video/hronika_nucleardrills_1.mkv 0:24–0:25.5;place=учения · пуск	пуск ракеты	sweep_lo
-K1	21	7	сл:ядерной	1.5	roll	video/G9_qYVsKoQXATY.webm 0:06–0:07.5;place=Би-би-си · 2019	руки Горбачёва; удар на слове	boom_lo
+K1	21	7	сл:ядерной	1.5	roll	video/G9_qYVsKoQXATY.webm 1:10–1:11.50;place=Би-би-си · 2019	руки Горбачёва; удар на слове	boom_lo
 K1	22	8	н	1.5	roll	video/N4_tfDNXWT_aww_full.mkv 0:00–0:01.5;place=Москва · марш · 15.03.2014	Немцов на трибуне	tap
-K1	23	8	сл:Крыме	1.5	roll	video/G11_q1uvWql_7J4.webm 0:03–0:04.5;place=«Дождь» · декабрь 2014	Горбачёв в студии	tap
+K1	23	8	сл:Крыме	1.5	roll	video/G11_q1uvWql_7J4.webm 9:42–9:43.50;place=«Дождь» · декабрь 2014	Горбачёв в студии	tap
 K1	24	8	сл:противоположное	2.0	map	Крым светится и пульсирует; date=март 2014; подпись «карта условная»; фон roll hronika_crimea2014_1.mkv 0:00–0:02 притемнён	карта Крыма поверх хроники (НЕ karta_yug — другая проекция, крупный Крым)	pop
-K1	25	9	н	2.0	split2	left=foto nemtsov_2015_01 (окно записи без звука), right=roll G9 0:08–0:10; merge_at=+1.0	половины съезжаются, шов по центру	boom_lo
+K1	25	9	н	2.0	split2	left=foto nemtsov_2015_01 (окно записи без звука), right=roll G9 1:25–1:27; merge_at=+1.0	половины съезжаются, шов по центру	boom_lo
 K1	26	9	сл:услышали	2.0	roll	video/hronika_donetsk2014_2.mkv 0:00–0:02;place=Донецк · 7.08.2014	дым над домами; плашка «Донецк · 7 августа 2014»	—
 K1	27	10	н	1.5	roll	video/N5_WFii6wFqPC4.mkv 0:00–0:01.5;place=Радио Свобода · 3.09.2014	Немцов в студии	tap
 K1	28	10	сл:города	2.0	karta_yug	points=[(Запорожье,+0.3),(Херсон,+0.9)];open_names=False;date=сентябрь 2014;bg=roll hronika_mariupol2022_3.mkv 0:00–0:02	две точки загораются, названия закрыты плашками	tap, tap
@@ -39,8 +39,8 @@ K1	33	12	+0.5	0.5	roll	video/hronika_mariupol2022_2.mkv 0:00–0:00.5;place=Ма
 K1	34	12	+1.0	0.5	roll	video/hronika_kherson2022_1.mkv 0:00–0:00.5;place=Херсон · 2022	перебивка 3	tap
 K1	35	12	+1.5	0.5	roll	video/hronika_flag1991_1.mkv 0:00–0:00.5;place=Кремль · 25.12.1991	перебивка 4	tap
 K1	36	12	сл:ошиблись	2.0	stamps	годы «1991 · 2008 · 2014 · 2022» штампуются в углу поверх roll hronika_flag1991_1.mkv 0:01–0:03;place=Кремль · 1991	флаг идёт вниз, годы мелькают	tap×4
-K1	37	13	н	3.0	split2	left=foto nemtsov_2015_03 (наезд), right=roll G9 0:12–0:15; num=True	цифра «2» вырастает между половинами	boom_lo
-K1	38	14	н	1.5	roll	video/G9_qYVsKoQXATY.webm 0:16–0:17.5;place=Би-би-си · 2019	Горбачёв молчит, наезд	—
+K1	37	13	н	3.0	split2	left=foto nemtsov_2015_03 (наезд), right=roll G9 1:40–1:43; num=True	цифра «2» вырастает между половинами	boom_lo
+K1	38	14	н	1.5	roll	video/G9_qYVsKoQXATY.webm 1:55–1:56.50;place=Би-би-си · 2019	Горбачёв молчит, наезд	—
 K1	39	14	сл:страшнее	1.5	foto	photo/dobor/nemtsov_2015_04.jpg	Немцов смотрит в сторону, медленный наезд; тишина	—
 K2	40	15	н	2.0	roll	video/G_SlSsGym9-6Y.mkv 0:00–0:02;place=Кремль · 1991	Горбачёв в кабинете; крупно «1991» (counter) в углу	knock
 K2	41	15	сл:звонка	2.5	act	ikon phone: трубка поднимается, линия бежит по карте Москва → Вашингтон; фон кадр 40 притемнён	телефонная линия	гудок (sweep_hi)
@@ -136,7 +136,7 @@ K3	127	52	сл:эмиграция	3.0	foto	photo/nemtsov_2011_01.jpg	Немцо�
 K3	128	53	н	2.5	act	карта России трескается и собирается обратно (karta: треск+сбор); фон roll video/hronika_march2014_2.mkv 0:20–0:22.5;place=Москва · 2014 притемнён	«не развалилась»	knock
 K3	129	54	н	2.5	map	Украина проявляется контуром; «карта условная»; фон roll hronika_crimea2014_1.mkv 0:08–0:10.5 притемнён	6-я карта	pop
 K3	130	54	сл:шесть	2.0	counter	«2008 → 2014» поверх кадра 129	переход лет	tick
-K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 0:10–0:13; num=False	по разные стороны; удар	boom_lo
+K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 9:48–9:51; num=False	по разные стороны; удар	boom_lo
 K4	132	56	н	2.5	roll	video/hronika_crimea2014_1.mkv 0:18–0:20.5;place=Крым · конец февраля 2014	человек с флажком, техника; «2014» крупно	knock
 K4	133	56	сл:вооружённые	2.5	roll	video/hronika_crimea2014_2.mkv 0:03–0:05.5;place=Крым · 2014	люди в форме на крыше базы	—
 K4	134	57	н	2.5	roll	video/dobor/hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv 0:00–0:02.5;place=Совет Федерации · 1.03.2014	сюжет о согласии	tap
@@ -157,28 +157,28 @@ K4	148	63	н	3.0	golos_okno	n=63;src=N4_tfDNXWT_aww_full	«открытой ди
 K4	149	63	сл:концлагерям	3.0	roll	video/hronika_march2014_2.mkv 0:03–0:06;place=Москва · 2014	оцепление, автозаки	—
 K4	150	64	н	3.0	roll	video/hronika_march2014_3.mkv 0:36–0:39;place=Москва · 15.03.2014	баннер крупно/шлемы вдоль колонны	—
 K4	151	65	н	2.0	roll	video/G_SlSsGym9-6Y.mkv 0:03–0:05;place=Кремль · 1991	Горбачёв 1991	tap
-K4	152	65	сл:предупреждал	3.0	act	ожившее фото: кадр 1991 перетекает в кадр G11 0:20–0:22 (2014) — morph/вайп	1991 → 2014	sweep_hi
+K4	152	65	сл:предупреждал	3.0	act	ожившее фото: кадр 1991 перетекает в кадр G11 9:54–9:56 (2014) — morph/вайп	1991 → 2014	sweep_hi
 K4	153	66	н	3.0	roll	video/hronika_crimea2014_3.mkv 0:15–0:18;place=Севастополь · март 2014	флаг на здании	—
 K4	154	66	сл:говорит	3.5	dokument	key=doc_interfax_170314;place=«Интерфакс»;date=17.03.2014;light_line=«надо приветствовать»	строка загорается	tap
 K4	155	66	сл:санкции	3.0	foto	photo/gorbachev_2014_01.jpg	Горбачёв 2014, наезд	—
-K4	156	67	н	3.0	roll	video/G11_q1uvWql_7J4.webm 0:30–0:33;place=«Дождь» · декабрь 2014	студия, общий план; плашка «Телеканал „Дождь“ · декабрь 2014»	tap
+K4	156	67	н	3.0	roll	video/G11_q1uvWql_7J4.webm 10:13–10:16;place=«Дождь» · декабрь 2014	студия, общий план; плашка «Телеканал „Дождь“ · декабрь 2014»	tap
 K4	157	68	н	3.0	golos_okno	n=68;kto=Михаил Горбачёв;gde=«Дождь»;data=декабрь 2014;src=G11_q1uvWql_7J4	«правильное решение»	—
 K4	158	68	сл:правильное	3.0	roll	video/hronika_crimea2014_2.mkv 0:12–0:15;place=Крым · 2014	КПП, дорога	—
-K4	159	69	н	3.5	split2	left=roll N4_tfDNXWT_aww_full 2:30–2:33.5, right=roll G11 0:40–0:43.5; center=map Крым мини; num=False	лицом к лицу, карта Крыма по шву; удар	boom_lo
+K4	159	69	н	3.5	split2	left=roll N4_tfDNXWT_aww_full 2:30–2:33.5, right=roll G11 10:19–10:22.50; center=map Крым мини; num=False	лицом к лицу, карта Крыма по шву; удар	boom_lo
 K4	160	69	сл:исправленная	2.5	roll	video/hronika_crimea2014_1.mkv 0:12–0:14.5;place=Крым · 2014	колонна/люди	—
 K4	161	70	н	3.0	calendar	август 2014, выделены 30-е и 3-е (сентября); фон roll hronika_donetsk2014_2.mkv 0:09–0:12 притемнён	календарь (2-й и последний раз)	tap, tap
 K4	162	70	сл:записи	3.5	roll	video/hronika_donetsk2014_2.mkv 0:12–0:15.5;place=Донецк · 7.08.2014	дым столбом	sweep_lo
 K5	163	71	н	2.0	roll	video/hronika_donetsk2014_3.mkv 0:33–0:35;place=Донбасс · 30.08.2014	техника едет; «30 августа» (words) крупно	knock
 K5	164	71	сл:тяжёлые	2.5	roll	video/hronika_donetsk2014_2.mkv 0:57–0:59.5;place=Донецк · август 2014	дым рассеивается (без тел)	—
 K5	165	72	н	3.0	act	ikon радиоприёмник, волна бежит; фон foto photo/gorbachev_2014_02.jpg (наезд)	приёмник поверх фото Горбачёва	sweep_hi тихо
-K5	165a	72	сл:Записи	1.5	roll	video/G11_q1uvWql_7J4.webm 1:10–1:11.5;place=«Дождь» · 2014	живая перебивка (гейт: текст-на-текст)	tap
+K5	165a	72	сл:Записи	1.5	roll	video/G11_q1uvWql_7J4.webm 10:25–10:26.50;place=«Дождь» · 2014	живая перебивка (гейт: текст-на-текст)	tap
 K5	166	72	сл:агентств	3.5	dokument	key=doc_rsn_300814;place=лента агентства;date=30.08.2014;type=лента	лента агентства	tap
 K5	166a	73	н	1.5	roll	video/hronika_donetsk2014_2.mkv 1:05–1:06.5;place=Донецк · август 2014	живая перебивка (гейт: текст-на-текст)	tap
 K5	167	73	+1.5	5.0	dokument	key=doc_rsn_300814;lines=[«такой пожар может быть, что не потушим потом всем миром»];type=печать;light_word=пожар;bg=roll hronika_donetsk2014_2.mkv 1:00–1:05 затемнён	строка печатается, «пожар» загорается; пауза 0,5 после	треск огня (rustle)
 K5	168	74	н	3.0	map	карта Европы, от Донбасса расходятся кольца; date=август 2014; «карта условная»; фон roll hronika_donetsk2014_3.mkv 0:36–0:39 затемнён	8-я карта: кольца	sweep_lo
 K5	169	75	н	3.0	words	слово «ЕСЛИ» вырастает из пола (3D-подъём) поверх roll hronika_donetsk2014_2.mkv 0:20–0:23	слово из пола (1 раз в фильме)	boom_lo тихо
-K5	170	75	сл:Россия	2.5	roll	video/G11_q1uvWql_7J4.webm 0:45–0:47.5;place=«Дождь» · 2014	Горбачёв кивает	—
-K5	171	75	сл:хвалит	2.5	roll	video/G11_q1uvWql_7J4.webm 1:00–1:02.5;place=«Дождь» · 2014	Горбачёв	—
+K5	170	75	сл:Россия	2.5	roll	video/G11_q1uvWql_7J4.webm 10:40–10:42.50;place=«Дождь» · 2014	Горбачёв кивает	—
+K5	171	75	сл:хвалит	2.5	roll	video/G11_q1uvWql_7J4.webm 10:44–10:46.50;place=«Дождь» · 2014	Горбачёв	—
 K5	172	76	н	3.0	roll	video/dobor/hronika_zapadstat20140904_1_h_gtvoGElm8.mkv 0:00–0:03;place=саммит НАТО, Уэльс · 4.09.2014	Обама/заявления	tap
 K5	173	76	сл:войска	3.0	wall	стена заголовков 28–30.08.2014 (doc_zapad_zagolovki_280814) поверх roll hronika_donetsk2014_3.mkv 0:39–0:42 затемнён	стена карточек (1 раз)	tap серия
 K5	174	77	н	2.5	roll	video/hronika_donetsk2014_2.mkv 0:36–0:38.5 → НЕ повторять с кадром 50: взять 0:45–0:47.5;place=Донецк · 2014	дым над городом	—
@@ -245,11 +245,11 @@ K6	233a	105	сл:прежние	1.5	roll	video/dobor/hronika_inaug2024_1_yVvUk0J
 K6	234	105	сл:обнулились	2.0	counter	счётчик сроков сбрасывается «2 → 0» поверх кадра 233	обнуление	tick
 K6	235	105	сл:двадцать	2.5	roll	video/dobor/hronika_inaug2024_1_yVvUk0JmDMo.mkv 0:00–0:02.5;place=инаугурация · май 2024 · kremlin.ru	присяга	—
 K6	236	106	н	3.0	flip	три карточки «ГОРОДА · КОРИДОР · СРОК» переворачиваются по очереди поверх roll hronika_mariupol2022_1.mkv 0:08–0:11 притемнён	перещёлкиватель (1 раз)	tap×3
-K6	237	106	сл:Горбачёв	2.5	roll	video/G11_q1uvWql_7J4.webm 5:00–5:02.5;place=«Дождь» · декабрь 2014	Горбачёв, наезд; удар	boom_lo
-K7	238	107	н	2.0	roll	video/G11_q1uvWql_7J4.webm 9:30–9:32;place=«Дождь» · декабрь 2014	ведущий; «83» (counter мини: «Горбачёву 83»)	tap
-K7	239	107	сл:Ведущий	2.5	act	телевизор в комнате, на экране кадр G11 9:32–9:34	ТВ в комнате (2-й и последний раз)	tap
+K6	237	106	сл:Горбачёв	2.5	roll	video/G11_q1uvWql_7J4.webm 32:41–32:43.50;place=«Дождь» · декабрь 2014	Горбачёв, наезд; удар	boom_lo
+K7	238	107	н	2.0	roll	video/G11_q1uvWql_7J4.webm 32:45–32:47;place=«Дождь» · декабрь 2014	ведущий; «83» (counter мини: «Горбачёву 83»)	tap
+K7	239	107	сл:Ведущий	2.5	act	телевизор в комнате, на экране кадр G11 32:54–32:56	ТВ в комнате (2-й и последний раз)	tap
 K7	240	107	сл:ядерная	2.5	roll	video/hronika_nucleardrills_1.mkv 0:27–0:29.5;place=учения	пуск	sweep_lo
-K7	241	107	сл:если	1.5	roll	video/G11_q1uvWql_7J4.webm 9:34–9:35.5;place=«Дождь» · 2014	Горбачёв слушает	—
+K7	241	107	сл:если	1.5	roll	video/G11_q1uvWql_7J4.webm 33:00–33:01.50;place=«Дождь» · 2014	Горбачёв слушает	—
 K7	242	108	н	3.0	golos_okno	n=108;kto=Михаил Горбачёв;gde=«Дождь»;data=декабрь 2014;src=G11_q1uvWql_7J4	«опасный путь» — целиком, без склейки	—
 K7	243	108	сл:выбор	3.0	roll	video/hronika_nucleardrills_3.mkv 0:03–0:06;place=учения	ТЭЛ	—
 K7	244	108	сл:Не	3.0	golos_okno	n=108;src=G11_q1uvWql_7J4	«Не думаю»	—
@@ -258,19 +258,19 @@ K7	246	110	н	3.0	roll	video/G11_q1uvWql_7J4.webm 10:16.5–10:19.5;place=«До
 K7	247	111	н	3.0	golos_okno	n=111;src=G11_q1uvWql_7J4	«заболел болезнью»	—
 K7	248	111	сл:мне	2.5	foto	photo/gorbachev_1991_01.jpg	Горбачёв на трибуне (год не подписывать? — это 1991_01: год есть в реестре? если нет — без года)	—
 K7	249	111	сл:Зазнайство	2.5	golos_okno	n=111;src=G11_q1uvWql_7J4	«Зазнайство»	—
-K7	250	112	н	3.0	roll	video/G11_q1uvWql_7J4.webm 10:47–10:50;place=«Дождь» · 2014	ведущий спрашивает	—
+K7	250	112	н	3.0	roll	video/G11_q1uvWql_7J4.webm 33:06–33:09;place=«Дождь» · 2014	ведущий спрашивает	—
 K7	251	113	н	4.0	golos_okno	n=113;src=G11_q1uvWql_7J4	«Ей прощать не надо ничего»	—
 K7	252	114	н	2.5	roll	video/hronika_donetsk2014_2.mkv 0:00–0:02.5 → НЕ повторять с кадром 26: взять 0:27–0:29.5;place=Донбасс · декабрь 2014	разрушенные дома, без тел; «декабрь 2014» (words)	knock
 K7	253	114	сл:тысячи	2.5	roll	video/hronika_donetsk2014_3.mkv 0:24–0:26.5;place=Донбасс · 2014	руины/техника	—
 K7	254	115	н	2.5	foto	photo/gorbachev_2014_04.jpg;crop=глаза	наезд на глаза	—
 K7	255	115	сл:поджигателя	2.0	roll	video/hronika_donetsk2014_3.mkv 0:42–0:44;place=Донбасс · 2014	подсолнухи, солдаты	—
 K7	256	116	н	3.0	dokument	key=doc_shpigel_0115;type=страница перелистывается;date=январь 2015	обложка → страница	rustle
-K7	257	116	сл:произносит	3.0	roll	video/G9_qYVsKoQXATY.webm 0:20–0:23;place=Би-би-си · 2019	Горбачёв; «январь 2015» (words)	—
+K7	257	116	сл:произносит	3.0	roll	video/G9_qYVsKoQXATY.webm 2:10–2:13;place=Би-би-си · 2019	Горбачёв; «январь 2015» (words)	—
 K7	258	117	н	2.0	roll	video/hronika_nucleardrills_2.mkv 0:00–0:02;place=учения	пуск крупно; ТИШИНА 0,5 перед «ядерной»	—
 K7	259	117	сл:ядерной	3.0	words	слово «ЯДЕРНОЙ» собирается из букв поверх roll hronika_nucleardrills_2.mkv 0:02–0:05 затемнён	удар на сборке слова	boom_lo
-K7	260	118	н	2.5	roll	video/G9_qYVsKoQXATY.webm 0:02–0:04.5;place=Би-би-си · 2019	руки Горбачёва	—
+K7	260	118	н	2.5	roll	video/G9_qYVsKoQXATY.webm 2:25–2:27.50;place=Би-би-си · 2019	руки Горбачёва	—
 K7	261	118	сл:нервы	3.0	dokument	key=doc_shpigel_0115;light_line=«если сдадут нервы» (3-е и последнее появление «Шпигеля»)	строка загорается	tap
-K7	261a	119	н	1.5	roll	video/G9_qYVsKoQXATY.webm 0:28–0:29.5;place=Би-би-си · 2019	живая перебивка (гейт: текст-на-текст)	tap
+K7	261a	119	н	1.5	roll	video/G9_qYVsKoQXATY.webm 2:40–2:41.50;place=Би-би-си · 2019	живая перебивка (гейт: текст-на-текст)	tap
 K7	262	119	+1.5	3.0	dokument	key=doc_shpigel_0115 → НЕТ (лимит) → paper: лупа идёт по строке, слово «если» подчёркивается (вид paper/doc с лупой, фон — та же страница размыта)	лупа	sweep_hi тихо
 K7	263	119	сл:сдадут	2.0	roll	video/hronika_nucleardrills_3.mkv 0:12–0:14 → НЕ повторять с кадром 111: взять 0:15–0:17;place=учения	расчёт у пульта/колонна	—
 K7	264	120	н	2.5	foto	ДЫРА «Горбачёв и офицер с чемоданчиком» → если нет: photo/gorbachev_1991_02.jpg (без года) с ikon suitcase рядом	наезд на чемоданчик	—
@@ -324,14 +324,14 @@ K9	308	139	сл:повторяет	3.0	roll	video/G_vj1IIlqGeu8.mkv 0:15–0:18;
 K9	309	140	н	3.0	dokument	key=doc_time_260117;place=«Тайм»;date=26.01.2017;light_line=1	подлетает, строка загорается	sweep_hi
 K9	310	140	сл:войска	2.0	roll	video/dobor/hronika_zapad2017_1_jRE6xVt3NEY.mkv 0:00–0:02;place=учения «Запад-2017»	техника	sweep_lo
 K9	311	140	сл:упор	2.0	map	две линии войск сближаются; date=2017; «карта условная»; фон кадр 310 притемнён	9-я карта	tap
-K9	312	141	н	3.0	roll	video/G9_qYVsKoQXATY.webm 0:00–0:03 → НЕ повторять с кадром 16: взять 0:24–0:27;place=Би-би-си · 4.11.2019	начало интервью; «2019» · «88» (words)	tap
+K9	312	141	н	3.0	roll	video/G9_qYVsKoQXATY.webm 2:55–2:58 → НЕ повторять с кадром 16: взять 3:10–3:13;place=Би-би-си · 4.11.2019	начало интервью; «2019» · «88» (words)	tap
 K9	313	142	н	3.0	golos_okno	n=142;kto=Михаил Горбачёв;gde=Би-би-си;data=4 ноября 2019;src=G9_qYVsKoQXATY	«оружие массового уничтожения»	—
 K9	314	142	сл:ядерное	3.0	roll	video/hronika_nucleardrills_1.mkv 0:30–0:33;place=учения	пуск крупно	—
 K9	315	142	сл:колоссальная	3.0	golos_okno	n=142;src=G9_qYVsKoQXATY	говорит	—
 K9	316	142	сл:независимо	3.0	roll	video/hronika_nucleardrills_3.mkv 0:18–0:21;place=учения	пульт/расчёт	—
 K9	317	143	н	3.0	words	три слова «ПО ОШИБКЕ · ПО СБОЮ · ПО НЕРВАМ» вспыхивают по очереди поверх roll video/hronika_nucleardrills_2.mkv 0:10–0:13;place=учения	три коротких удара	knock×3
 K9	318	143	сл:нервам	2.0	roll	video/hronika_nucleardrills_2.mkv 0:13–0:15;place=учения	техника	—
-K9	319	144	н	2.5	roll	video/G9_qYVsKoQXATY.webm 3:30–3:32.5;place=Би-би-си · 2019	журналист	tap
+K9	319	144	н	2.5	roll	video/G9_qYVsKoQXATY.webm 3:45–3:47.50;place=Би-би-си · 2019	журналист	tap
 K9	320	145	н	3.0	golos_okno	n=145;src=G9_qYVsKoQXATY	«Охлаждённая… война» — надпись на экране повторяет ЗАПИСЬ (по golosa.tsv)	—
 K9	321	146	н	2.5	counter	счётчик месяцев ноябрь 2019 → февраль 2022 поверх roll hronika_summit2014_2.mkv 0:30–0:32.5 притемнён	месяцы бегут	tick
 K9	321a	146	сл:два	1.5	roll	video/dobor/hronika_zapad2017_1_jRE6xVt3NEY.mkv 0:04–0:05.5;place=учения · 2017	живая перебивка (гейт: текст-на-текст)	tap

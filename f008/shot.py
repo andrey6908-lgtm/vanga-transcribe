@@ -378,7 +378,10 @@ def sh_portrait(tt, d, t, key, who, what=None, bw=False, cx=0.5, cy=0.3, k_in=0.
 def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, route=None, label=None, sub="карта условная", zoom_c=None, zoom=0.14,
            word_=None, strike=(), date=None, fill=90, date_sub=None, step=0.3, zone_step=0.4, zone_names=False, icons=(), lift=46, bg=None, bg_dark=0.45):
     """карта: точки по одной, кольцо-пульс у ring, зона (имя страны из geojson или 'CRIMEA' или список), маршрут-стрелка; дата и подпись обязательны;
-    bg=(вид, параметры) — карта рисуется ПОВЕРХ живого кадра (хроники/фото), притемнённого (задание Г3: «карта поверх хроники»)"""
+    bg=(вид, параметры) — карта рисуется ПОВЕРХ живого кадра (хроники/фото), притемнённого (задание Г3: «карта поверх хроники»).
+    ГЕЙТ (правки листа №2 п.4): ни zone, ни points, ни route — карта не нарисована, только подпись «карта условная» — брак."""
+    if not (zone or points or route):
+        raise SystemExit("ГЕЙТ: map без zone/points/route — карта не нарисована (только подпись), правки листа №2 п.4")
     ok = OKNA[okno] if isinstance(okno, str) else okno
     if zoom_c is None and ring: x, y = ok.xy(*PT[ring]); zoom_c = (C.clamp(x / W, 0.2, 0.8), C.clamp(y / H, 0.2, 0.8))
     base = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else f5.map_base(ok, hot, lift=lift)
@@ -615,6 +618,23 @@ def _roll(name, src_start=0.0):
         real = f5._video_path(name)
         _rolls[key] = C.Vid(real, src_start=src_start)
     return _rolls[key]
+def crop_edges(im, top=0.0, bottom=0.0, left=0.0, right=0.0):
+    """его слово 27.12 (правки листа №2): срезать чужой логотип/таймкод/субтитры в углу кадра — вырезаем
+    полосу по краю и растягиваем остаток обратно на весь кадр (тот же эффект, что «кроп с увеличением»)"""
+    if not (top or bottom or left or right): return im
+    w, h = im.size
+    x0, x1 = int(w * left), w - int(w * right)
+    y0, y1 = int(h * top), h - int(h * bottom)
+    if x1 <= x0 or y1 <= y0: return im
+    return im.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS)
+# кроп под конкретный ролик (правки листа №2, разд. «ГЛОБАЛЬНО» п.1-3); всё остальное — общий кроп 6%
+CROP_RULES = {
+    "G9_qYVsKoQXATY.webm": {"bottom": 0.16},       # английские субтитры снизу
+    "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
+    "hronika_donetsk2014_2.mkv": {"bottom": 0.12},  # жёлтый таймкод агентства
+    "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
+}
+DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
 def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None):
     """b-roll из video/ или video/dobor/ (имя файла без пути, src_start — секунда внутри файла); гейт: d > 5,2 с — брак
     (задание «ПРАВИЛА»: чужое видео не длиннее 4–5 с)"""
@@ -623,6 +643,7 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
     if not v.ok:  # его слово 26.12: техзаглушка с именем файла в кадре запрещена ВСЕГДА — падать, не рисовать
         raise SystemExit("ГЕЙТ: видео не нашлось на диске при рендере (roll) — %s (искал в video/, video/dobor/)" % name)
     im = v.at(tt)
+    if hasattr(im, "size"): im = crop_edges(im, **CROP_RULES.get(name, DEFAULT_CROP))
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
     img = grade(img.convert("RGB"), 0.35)
     lays = [caption(place, date, C.seg(tt, 0.25, 0.7))] if place else []
@@ -660,7 +681,10 @@ SOUTH = K.Okno(lon=(30.0, 40.5), lat=(44.3, 49.2))
 PT_SOUTH = {"Крым": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Донецк": (37.80, 48.00), "Луганск": (39.31, 48.57),
             "Новоазовск": (38.09, 47.11), "Мариуполь": (37.55, 47.10), "Запорожье": (35.14, 47.84), "Херсон": (32.62, 46.64), "Керчь": (36.47, 45.35)}
 def sh_karta_yug(tt, d, t, points, open_names=True, date="карта условная", ring=None, route=None):
-    """points = [(имя, t_show), …] из PT_SOUTH; open_names=False — названия под плашками (первая минута, задание Г2)"""
+    """points = [(имя, t_show), …] из PT_SOUTH; open_names=False — названия под плашками (первая минута, задание Г2).
+    ГЕЙТ (правки листа №2 п.4): пустой points — ни точек, ни плашек, ни смысла — брак."""
+    if not points and not route:
+        raise SystemExit("ГЕЙТ: karta_yug без points/route — карта без точек и плашек, правки листа №2 п.4")
     base = f5.map_base(SOUTH, lift=46)
     lays = []
     if route:
@@ -708,8 +732,8 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     if not _doc_exists(disp_key):
         return sh_paper(tt, d, t, lines or ["(текст документа — по сценарию)"], head=place, seed=hash(disp_key or place) % 90 + 10,
                          caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")))
-    im = f5.foto(disp_key); iw, ih = im.size; ph_ = int(H * 0.8); pw = int(ph_ * iw / ih)
-    if pw > W * 0.52: pw = int(W * 0.52); ph_ = int(pw * ih / iw)
+    im = f5.foto(disp_key); iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
+    if pw > W * 0.62: pw = int(W * 0.62); ph_ = int(pw * ih / iw)  # правки листа №2: документ ≥60% кадра, не мелкий
     bg = C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     kin = C.out_back(C.seg(tt, 0.0, 0.5)); drop = (1 - C.clamp(kin)) * 140
     tile = C.kb(im, tt / max(d, 0.1), 0.1, 0.5, 0.3, (pw, ph_))

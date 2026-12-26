@@ -200,7 +200,7 @@ HOLE_RE = re.compile(r"ИЛИ\s+дыра\s*«([^»]+)»")
 ARROW_FALLBACK_RE = re.compile(r"→\s*(?:НЕ повторять[^→]*→\s*)?([^\s;→][^;→]*)$")
 
 
-def parse_roll(istochnik):
+def parse_roll(istochnik, deystvie=""):
     pre = istochnik.split(";", 1)[0]
     kv = parse_kv(istochnik[len(pre):])
     note = []
@@ -221,6 +221,10 @@ def parse_roll(istochnik):
     if "place" in kv: kwargs["place"] = kv["place"]
     if "date" in kv: kwargs["date"] = kv["date"]
     if "word_" in kv: kwargs["word_"] = kv["word_"]
+    if "word_" not in kwargs:
+        # правки листа №2 п.4: «печатается дата/слово поверх» в deystvie_podpis — раньше не рисовалось вовсе
+        m = QUOTE_RE.search(deystvie or "")
+        if m and ("печата" in deystvie or "поверх" in deystvie): kwargs["word_"] = m.group(1)
     return kwargs, "; ".join(note), needs_review, dur
 
 
@@ -336,6 +340,11 @@ def parse_split2(istochnik):
     return kwargs, "нужна ручная доводка left/right (вложенный SPEC) — см. render_kN.py", True
 
 
+# его слово 27.12 (правки листа №2 п.4): «карта Крыма» в тексте без zone= — сама карта не рисовалась,
+# только подпись; ищем знакомые регионы по словам (REGIONS/CRIMEA в shot.py) и включаем зону+подсветку
+MAP_ZONE_WORDS = ["Крым", "Чечня", "Приднестровье", "Абхазия", "Южная Осетия", "Карабах", "Калининград", "Нарва", "Аджария"]
+
+
 def parse_map(istochnik):
     """map у f005-видов часто описан свободным текстом (не key=value) — лучшее приближение + needs_review"""
     kwargs = {}
@@ -346,6 +355,8 @@ def parse_map(istochnik):
     bgm = re.search(r"(?:фон|поверх)\s+roll\s+(\S+)\s+" + TIME_RANGE_RE.pattern, istochnik)
     if bgm:
         kwargs["bg"] = ["roll", {"name": bn(bgm.group(1)), "src_start": round(mmss(bgm.group(2)), 2)}]
+    for zw in MAP_ZONE_WORDS:
+        if zw in istochnik: kwargs["zone"] = zw; kwargs["zone_names"] = True; break
     return kwargs, "описание свободным текстом — проверить вручную: " + istochnik[:140], True
 
 
@@ -419,7 +430,7 @@ def parse_generic(vid, istochnik, deystvie):
 
 def parse_istochnik(vid, istochnik, deystvie, log):
     if vid == "roll":
-        kw, note, nr, dur = parse_roll(istochnik); kw["_src_dur"] = dur; return kw, note, nr
+        kw, note, nr, dur = parse_roll(istochnik, deystvie); kw["_src_dur"] = dur; return kw, note, nr
     if vid == "foto": return parse_foto(istochnik)
     if vid == "dokument": return parse_dokument(istochnik, log)
     if vid == "golos_okno": return parse_golos_okno(istochnik)
