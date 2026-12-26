@@ -17,7 +17,7 @@ CROP.update({
     "Pathé": dict(zoom=0.16, cx=0.40, cy=0.60),
     "Первый": dict(zoom=0.18, cx=0.60, cy=0.38),
     "AlJazeera": dict(zoom=0.22, cx=0.60, cy=0.35),
-    "AP": dict(zoom=0.18, cx=0.40, cy=0.60),
+    "AP": dict(zoom=0.24, cx=0.38, cy=0.62),
     "ARAB_NEWS": dict(zoom=0.22, cx=0.36, cy=0.64),
 })
 def arab(): return crop("ARAB_NEWS")
