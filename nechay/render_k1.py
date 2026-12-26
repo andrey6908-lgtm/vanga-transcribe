@@ -87,19 +87,13 @@ SPEC += seq(8, [
     ("word", lambda w: W(w, 'где кончаются его слова и начинаются чужие', bg_v("carpathians_drone_cf4IBzeZO3g", 40), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 60, None, None), 2.0),
 ])
-
-# n9: порядок явно задан координатором в RASKADROVKA.tsv (его слово 26.12, круг 8) — plashki -> vid ->
-# pechat -> vid -> pechat -> okno; НЕ через seq()/altorder() (тот бы переставил иначе), прямое repl()
-W9 = repl(9, [3.2, 1.2, 1.6, 1.0, 1.4, 1.4])
-SPEC += [
-    PLASHKI(W9[0], bg_v("carpathians_drone_cf4IBzeZO3g", 40), ["В ЗАПИСИ", "ДОПИСАЛИ", "ПРОИЗОШЛО"]),
-    V(W9[1], "V001", 5990, None, None),
-    PECH(W9[2], bg_v("V001", 2520), "В ЗАПИСИ ЕСТЬ"),
-    V(W9[3], "verkhniy_yasenov_PJLunPfyVB8", 100, None, None),
-    PECH(W9[4], bg_v("V012", 12), "В ЗАПИСИ НЕТ"),
-    OKNO(W9[5], bg_v("V001", 5792), perevod=None, source=None),
-]
-LAST_KIND[0] = "okno"
-
+SPEC += seq(9, [
+    ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("carpathians_drone_cf4IBzeZO3g", 40), ['В ЗАПИСИ', 'ДОПИСАЛИ', 'ПРОИЗОШЛО']), 2.0),
+    ("vid", lambda w: V(w, "V001", 5817, None, None, move='in'), 1.4),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 2520), 'В ЗАПИСИ ЕСТЬ'), 1.8),
+    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 100, None, None), 1.2),
+    ("pechat", lambda w: PECH(w, bg_v("V012", 12), 'В ЗАПИСИ НЕТ'), 1.6),
+    ("okno", lambda w: OKNO(w, bg_v("V001", 5792), perevod=None, source=None), 1.6),
+])
 if __name__ == "__main__":
     run(1, SPEC, music="tense.mp3")
