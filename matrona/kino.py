@@ -313,7 +313,10 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
             dd = ImageDraw.Draw(lay); dd.rectangle([X0, Y0, X1, Y1], fill=(10, 10, 10, 255))
         return C.over(img, C.alpha(lay, C.clamp(k * 3))).convert("RGB")
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.5)
-    k_in = C.seg(tt, 0.0, 0.5); k_out = C.seg(tt, d - 0.45, d - 0.05)
+    # его слово 26.12 (K1 принят, последняя мелочь): влёт/выезд карточки документа был 0,5/0,45 с —
+    # на сетке листа (раз в 2-5 с) это давало почти пустой тёмный кадр чаще, чем хотелось бы;
+    # сократил до 0,3 с — меньше шанс поймать пробой кадр без картинки дольше 0,5 с
+    k_in = C.seg(tt, 0.0, 0.3); k_out = C.seg(tt, d - 0.3, d - 0.05)
     im = doc_img(page); w, h = im.size
     ph = int(H * scale * (1.0 + 0.5 * zoom_box * C.seg(tt, 0.6, 1.6))); pw = int(w * ph / h); page_im = im.resize((pw, ph), Image.LANCZOS)
     # окно просмотра страницы: при box — центр на строке
@@ -604,7 +607,9 @@ def sh_title(tt, d, t, bg, name, sub=None, px=190, typed=False, shake=None):
     # был у sh_shkala); убавлено до 0.12, чтобы фон оставался тем, что попросил вызывающий код
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.12)
     if typed:
-        k = C.seg(tt, 0.0, max(0.8, d - 0.2))
+        # его слово 26.12: печать всегда занимала d-0,2 — почти весь кадр, держать готовую строку
+        # было нечем (0,2 с); печать теперь максимум 2,0 с, остаток — читаемая пауза с готовым текстом
+        k = C.seg(tt, 0.0, min(max(0.8, d - 0.2), 2.0))
         lays = [typed_layer(name, k, SAFE_X + 40, H * 0.5, W - 2 * SAFE_X - 80, px=px, kind="head_r")]
     else:
         k = C.seg(tt, 0.0, 0.6); lays = [word_layer(name, k, H * 0.52, px, 0.14)]
