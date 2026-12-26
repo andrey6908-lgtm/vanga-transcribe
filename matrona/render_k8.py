@@ -127,7 +127,7 @@ SPEC += [
 t98 = repl(98, [1.2, 2.0, 3.8, None])
 SPEC += [
     N(t98[0], "0", "цифр нет", bg_v("video_2_pokrovskii", 1065, dark=0.75)),
-    V(t98[1], "golos__QO73MoSI3wQ", 2405, None, None, frame="Первый канал · 2012 · 40:02"),
+    V(t98[1], "golos__QO73MoSI3wQ", 2405, None, None, frame="Первый канал · 2012 · 40:02", vzoom=1.7, cy=0.42),
     V(t98[2], "video_2_pokrovskii", 1060, "Покровский монастырь", "наши дни"),
     V(t98[3], "video_2_pokrovskii", 1065, "Покровский монастырь", "очередь"),
 ]
