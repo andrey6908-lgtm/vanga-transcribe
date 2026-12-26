@@ -72,6 +72,7 @@ SOURCE_CROP = {
     "war_tech_column_Q9I0RlxaqhA": dict(vzoom=0.5, cx=0.6, cy=0.35),   # t.me/petrenko_IHS слева внизу (его слово 26.12)
     "V012": dict(vzoom=0.6, cx=0.68),                                  # TikTok-лого + ник «@lena_mgdev» слева
     "yanukovich_2010_JRFbBNnaalk": dict(vzoom=0.35, cx=0.4, cy=0.6),   # лого телеканала вверху справа
+    "floods_carpathians_2008_oqin4Sdef-8": dict(vzoom=0.9, cx=0.27, cy=0.5),  # справа в самом кадре ведущая студии «5 канал» (лист K8 ~75 с) — берём левую половину
 }
 def _source_crop(key):
     """key — полное имя нарезанного файла (clip(): "<vid_id>_<start>p<дробь>.mp4") ИЛИ сам vid_id без
