@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""F008 «Горбачёв и Немцов» — общий код для render_k1.py…render_k10.py: читает f008/kadry_kN.json (считает
+kadry.py из raskadrovka.tsv + voice/timeline.json + voice/timing.json), доводит kwargs каждого кадра до
+подписи нужной SHOT-функции (shot.py) и собирает S.AMBIENT/SPEC/sfx/музыку. render_kN.py остаётся тонким:
+f5.init(piece, *bounds(piece)); S.AMBIENT = ambient_for(piece); SPEC = spec_for(piece); f5.run(S.build(SPEC), sfx_for(piece), MUSIC[piece], extra=EXTRA.get(piece,0.0))."""
+import inspect, json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+import shot as S
+import zvuk_gen
+
+MUSIC = {"K1": "tense.mp3", "K2": "mystery.mp3", "K3": "topass.mp3", "K4": "tense.mp3", "K5": "mystery.mp3",
+         "K6": "inception.mp3", "K7": "calm.mp3", "K8": "mystery.mp3", "K9": "tense.mp3", "K10": "inception.mp3"}
+
+SND = {"sweep_lo": "sweep_lo.wav", "sweep_hi": "sweep_hi.wav", "shutter": "shutter.wav", "pop": "pop.wav",
+        "tap": "tap.wav", "boom_lo": "boom_lo.wav", "knock": "knock.wav", "rustle": "rustle.wav",
+        "tick": "tick.mp3", "click": "click.mp3", "swoosh": "swoosh.mp3", "whoosh": "whoosh.mp3",
+        "thud": "thud.mp3", "scribble": "scribble.mp3"}
+
+
+def load_kadry(piece):
+    return json.load(open(os.path.join(HERE, "kadry_%s.json" % piece.lower()), encoding="utf-8"))
+
+
+def bounds(piece):
+    """[t0, t1) для f5.init — БЕЗ хвоста «fin» (титры/призыв без голоса): тот лежит отдельно, в extra_for(),
+    иначе f5.run() резал бы voice.mp3 за пределы дорожки (f5.run: TOTAL = DUR + extra, extra — хвост)"""
+    rows = load_kadry(piece)
+    main = [r for r in rows if r["replika"] != "fin"]
+    t1 = main[-1]["t1"] if main else rows[-1]["t1"]
+    return rows[0]["t0"], t1
+
+
+def extra_for(piece):
+    rows = load_kadry(piece)
+    fin = [r for r in rows if r["replika"] == "fin"]
+    return round(sum(r["dur"] for r in fin), 3)
+
+
+# ───────────────────────── fallback-цепочки (ИЛИ/дыра/→): первый файл, который реально есть на диске
+def _video_path(name):
+    for d in (os.path.join(HERE, "video"), os.path.join(HERE, "video", "dobor")):
+        for ext in ("", ".mp4", ".mkv", ".webm", ".mov"):
+            p = os.path.join(d, name + ext) if ext else os.path.join(d, name)
+            if os.path.exists(p): return p
+    return None
+
+
+def _exists_roll(name):
+    return _video_path(name) is not None
+
+
+def _exists_foto(key):
+    if not key: return False
+    base = os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv")), "foto")
+    for cand in (base, base + "_sbor"):
+        if os.path.exists(os.path.join(cand, key)): return True
+    return False
+
+
+_RAW_TIME_RE = re.compile(r"(\d{1,2}(?::\d{1,2}){1,2}(?:[.,]\d+)?)\s*[–\-]\s*(\d{1,2}(?::\d{1,2}){1,2}(?:[.,]\d+)?)")
+
+
+def _mmss(s):
+    parts = [float(p.replace(",", ".")) for p in s.strip().split(":")]
+    if len(parts) == 1: return parts[0]
+    if len(parts) == 2: return parts[0] * 60 + parts[1]
+    return parts[0] * 3600 + parts[1] * 60 + parts[2]
+
+
+def _parse_raw_subspec(raw):
+    """разбор '__raw' внутри split2.left/right: 'NAME (desc)' | 'roll G9 0:12-0:15' | 'foto nemtsov_x.jpg (наезд)'"""
+    raw = raw.strip()
+    m = _RAW_TIME_RE.search(raw)
+    tok = raw.split()[0] if raw.split() else raw
+    if m:
+        return "roll", {"name": os.path.basename(tok), "src_start": round(_mmss(m.group(1)), 2)}
+    tok = re.sub(r"\s*\([^)]*\)", "", raw).strip()
+    return "foto", {"key": os.path.basename(tok)}
+
+
+def _fix_split2(kwargs):
+    for side in ("left", "right"):
+        v = kwargs.get(side)
+        if isinstance(v, list) and len(v) == 2 and isinstance(v[1], dict) and "__raw" in v[1]:
+            kind, sub = _parse_raw_subspec(v[1]["__raw"])
+            kwargs[side] = [kind, sub]
+        elif isinstance(v, list) and len(v) == 2:
+            kwargs[side] = [v[0], v[1]]
+    return kwargs
+
+
+def _fix_foto(kwargs):
+    crop = kwargs.pop("crop", None)
+    icon_ = kwargs.pop("icon_", None)
+    if crop in ("глаза", "eyes"):
+        kwargs.setdefault("cy", 0.22); kwargs.setdefault("zoom", 0.16)
+    if icon_:
+        kwargs["icons"] = list(kwargs.get("icons", ())) + [(icon_, S.W - S.SAFE_X - 120, S.SAFE_Y + 150, 0.3, 90)]
+    return kwargs
+
+
+def sanitize(kind, kwargs):
+    """страховка: убрать ключи, которых нет в сигнатуре SHOT-функции (не должно случаться после фиксов выше,
+    но если в raskadrovka встретится неучтённый параметр — лучше тихо отбросить и залогировать, чем упасть)"""
+    fn = S.SHOT[kind]
+    params = inspect.signature(fn).parameters
+    if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+        return dict(kwargs), {}  # **kwargs-функция (sh_titry_cta → sh_cta) — пропускаем всё как есть
+    allowed = set(params) - {"tt", "d", "t"}
+    extra = {k: v for k, v in kwargs.items() if k not in allowed}
+    clean = {k: v for k, v in kwargs.items() if k in allowed}
+    return clean, extra
+
+
+DROP_WARNINGS = []
+
+
+def spec_for(piece):
+    rows = load_kadry(piece)
+    t0_piece = rows[0]["t0"]
+    spec = []
+    for r in rows:
+        kind = r["vid"]; kwargs = dict(r["kwargs"])
+        if kind == "split2": kwargs = _fix_split2(kwargs)
+        if kind == "foto": kwargs = _fix_foto(kwargs)
+        if kind == "golos_okno" and "n" not in kwargs:
+            try: kwargs["n"] = int(r["replika"])
+            except ValueError: pass
+        clean, extra = sanitize(kind, kwargs)
+        if extra: DROP_WARNINGS.append("%s кадр %d: отброшены неизвестные параметры %s" % (piece, r["kadr"], extra))
+        spec.append((round(r["t0"] - t0_piece, 3), kind, clean))
+    return spec
+
+
+def ambient_for(piece, minimum=4):
+    """набор фото-подложек для текстовых кадров (S.AMBIENT, задание 23.12: пустой фон — брак): берём ключи
+    фото, которые реально встречаются в этом куске (foto/golos_okno.foto), без дублей"""
+    rows = load_kadry(piece)
+    keys = []
+    for r in rows:
+        if r["vid"] == "foto" and "key" in r["kwargs"] and r["kwargs"]["key"] not in keys:
+            keys.append(r["kwargs"]["key"])
+        if r["vid"] == "golos_okno" and r["kwargs"].get("foto") and r["kwargs"]["foto"] not in keys:
+            keys.append(r["kwargs"]["foto"])
+    if len(keys) < minimum:
+        DROP_WARNINGS.append("%s: фото-подложек только %d (< %d) — текстовых кадров с дефолтным фоном может не хватить, добавить фото в кусок" % (piece, len(keys), minimum))
+    return keys or ["echo_studio_01.jpg"]
+
+
+def sfx_for(piece):
+    """явный звук по столбцу zvuk (его слово — звук на каждой склейке) + автозвук по типу кадра как подложка"""
+    rows = load_kadry(piece)
+    t0_piece = rows[0]["t0"]
+    zvuk_gen.ensure()
+    ev = []
+    for r in rows:
+        z = (r.get("zvuk") or "").strip()
+        if not z or z in ("—", "-"): continue
+        toks = re.split(r"[,×x]+", z)
+        for i, tok in enumerate(toks):
+            name = re.sub(r"[^a-zа-я_]", "", tok.strip().lower())
+            if name in SND:
+                ev.append((zvuk_gen.path(SND[name]), max(0.02, r["t0"] - t0_piece + 0.02 + i * 0.25), S.SFX_VOL))
+    return S.sfx_auto(extra=ev)
+
+
+def check_assets(pieces=None):
+    """его слово (задание Г3/Д1): проверить, что ВСЕ файлы кадров есть, до рендера — список недостающих.
+    Технический путь в кадр не рисуем (гейт в shot.py/kadry.py) — только здесь, в логе."""
+    missing = []
+    for piece in pieces or sorted(MUSIC):
+        path = os.path.join(HERE, "kadry_%s.json" % piece.lower())
+        if not os.path.exists(path): continue
+        for r in load_kadry(piece):
+            kw = r["kwargs"]
+            if r["vid"] == "roll" and "name" in kw and not _exists_roll(kw["name"]):
+                missing.append("%s кадр %d: нет видео %s" % (piece, r["kadr"], kw["name"]))
+            if r["vid"] == "foto" and "key" in kw and not _exists_foto(kw["key"]):
+                missing.append("%s кадр %d: нет фото %s" % (piece, r["kadr"], kw["key"]))
+            if r["vid"] == "golos_okno" and kw.get("foto") and not _exists_foto(kw["foto"]):
+                missing.append("%s кадр %d: нет фото (golos_okno фолбэк) %s" % (piece, r["kadr"], kw["foto"]))
+            for side in ("left", "right"):
+                v = kw.get(side)
+                if isinstance(v, list) and len(v) == 2 and isinstance(v[1], dict):
+                    if v[0] == "roll" and "name" in v[1] and not _exists_roll(v[1]["name"]):
+                        missing.append("%s кадр %d: нет видео (split2.%s) %s" % (piece, r["kadr"], side, v[1]["name"]))
+                    if v[0] == "foto" and "key" in v[1] and not _exists_foto(v[1]["key"]):
+                        missing.append("%s кадр %d: нет фото (split2.%s) %s" % (piece, r["kadr"], side, v[1]["key"]))
+    return missing
+
+
+if __name__ == "__main__":
+    import sys
+    pieces = [a.upper() for a in sys.argv[1:]] or None  # без аргументов — проверка всех кусков
+    miss = check_assets(pieces)
+    for m in miss: print("НЕТ ФАЙЛА:", m)
+    for w in DROP_WARNINGS: print("ПРЕДУПРЕЖДЕНИЕ:", w)
+    if miss:
+        print("ИТОГО недостающих файлов: %d — рендер не стартует" % len(miss)); sys.exit(1)
+    print("все файлы на месте")

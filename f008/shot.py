@@ -228,11 +228,55 @@ def sh_title(tt, d, t, name, sub=None, num="", px=170):
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 36, C.GREY, W / 2, H * 0.55 + 96, "ms", 0.3, a=C.seg(tt, 0.3, 0.7)))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
 
-def sh_words(tt, d, t, text, sub=None, bg=None, px=150, color=C.WHITE, y=H * 0.56, seed=43, line=True):
-    """крупное слово; bg=(вид, параметры) — поверх другого кадра, притемнённого"""
+def word_floor(text, k, y, px=150, color=C.WHITE, track=0.1, x=W / 2, anchor="ms"):
+    """слово «встаёт из пола»: въезжает снизу издалека (от нижнего края кадра), чуть сплющено на старте"""
+    if k <= 0: return None
+    kk = C.out_cubic(k); lay = C.layer(); d = ImageDraw.Draw(lay)
+    sqz = 1.0 + 0.5 * (1 - kk)
+    f = C.font("head", int(px * (0.7 + 0.3 * kk) / sqz) * SS)
+    yy = y + (1 - kk) * (H - y) * 0.6
+    C.tracked(d, x * SS, yy * SS, text, f, color + (int(255 * C.smoother(k)),), track, anchor)
+    return C.done(lay)
+def word_assemble(text, k, y, px=150, color=C.WHITE, seed=0, track=0.1, x=W / 2, anchor="ms"):
+    """слово «собирается из букв»: каждая буква летит на своё место со своего случайного угла"""
+    if k <= 0: return None
+    rng = np.random.default_rng(seed); lay = C.layer(); d = ImageDraw.Draw(lay)
+    f = C.font("head", px * SS); dd = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    widths = [C.text_w(dd, ch, f, track) for ch in text]; total = sum(widths)
+    x0 = x * SS - total / 2 if anchor == "ms" else (x * SS - total if anchor == "rs" else x * SS)
+    cx = x0
+    for i, ch in enumerate(text):
+        ki = C.clamp(k * 1.5 - i * 0.04)
+        if ki > 0:
+            kk = C.out_back(ki); a = int(255 * C.smoother(ki))
+            dx = (1 - kk) * (120 * math.sin(i * 2.1 + seed)); dy = (1 - kk) * (260 * math.cos(i * 1.7 + seed))
+            d.text((cx + dx, y * SS + dy), ch, font=f, fill=color + (a,), anchor="ls")
+        cx += widths[i]
+    return C.done(lay)
+def word_burn(text, k, y, px=150, color=C.WHITE, track=0.1, x=W / 2, anchor="ms", maxw=None):
+    """слово «выжигается»: читается слева направо, кромка светится оранжевым (как тлеющий край бумаги)"""
+    if k <= 0: return None
+    lay = C.layer(); d = ImageDraw.Draw(lay); f = C.font("head", px * SS)
+    dd = ImageDraw.Draw(Image.new("RGBA", (4, 4))); total = C.text_w(dd, text, f, track)
+    x0 = x * SS - total / 2 if anchor == "ms" else (x * SS - total if anchor == "rs" else x * SS)
+    n = max(1, int(len(text) * C.clamp(k))); shown = text[:n]
+    C.tracked(d, x0, y * SS, shown, f, color + (255,), track)
+    edge_w = C.text_w(dd, shown, f, track)
+    if 0 < n < len(text):
+        ex = x0 + edge_w
+        for rr, aa in ((26, 70), (16, 140), (8, 220)):
+            d.ellipse([ex - rr * SS, y * SS - px * 0.45 * SS - rr * SS, ex + rr * SS, y * SS - px * 0.45 * SS + rr * SS], fill=(255, 140, 40, aa))
+    return C.done(lay)
+def sh_words(tt, d, t, text, sub=None, bg=None, px=150, color=C.WHITE, y=H * 0.56, seed=43, line=True, anim=None):
+    """крупное слово; bg=(вид, параметры) — поверх другого кадра, притемнённого; anim: None|floor|assemble|burn"""
     if bg: img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]), 0.5)
     else: img = lamp_bg(tt, d, seed)
-    lays = [word(text, C.seg(tt, 0.05, 0.5), y, px, 0.1, color)]
+    k = C.seg(tt, 0.05, 0.6 if anim else 0.5)
+    if anim == "floor": w_lay = word_floor(text, k, y, px, color)
+    elif anim == "assemble": w_lay = word_assemble(text, k, y, px, color, seed)
+    elif anim == "burn": w_lay = word_burn(text, k, y, px, color)
+    else: w_lay = word(text, k, y, px, 0.1, color)
+    lays = [w_lay]
     if line: lays.append(red_line(C.seg(tt, 0.35, 0.85), W / 2 - 200, W / 2 + 200, y + 28))
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 30, C.GREY, W / 2, y + 82, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
@@ -250,10 +294,34 @@ def sh_stamps(tt, d, t, items, bg=None, seed=47, step=0.6, px=92):
         lays.append(stamp(text, C.seg(tt, 0.05 + i * step, 0.4 + i * step), cx, cy, COL[col], (-8, 6, -4)[i % 3], pz))
     return C.over(img, *lays).convert("RGB")
 
-def sh_counter(tt, d, t, value, top=None, bottom=None, px=250, color=C.RED, seed=37, count_from=0, bg=None):
+def sh_counter(tt, d, t, value, top=None, bottom=None, px=250, color=C.RED, seed=37, count_from=0, bg=None, countdown=False, rate=1.0):
+    """countdown=True: value — «Ч:ММ:СС» или «ММ:СС», стартовая отметка обратного отсчёта; тикает вниз по rate с/с
+    (задание Г3/К1 р.5: «2:37:00» обратный отсчёт стартует и обрывается срезом в чёрное)"""
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]), 0.5) if bg else lamp_bg(tt, d, seed)
     k = C.seg(tt, 0.05, max(0.6, min(d - 0.3, 1.4)))
+    if countdown:
+        parts = [int(p) for p in value.split(":")]
+        base = parts[0] * 3600 + parts[1] * 60 + parts[2] if len(parts) == 3 else parts[0] * 60 + parts[1]
+        cur = max(0, base - tt * rate)
+        h, rem = divmod(int(cur), 3600); m, s = divmod(rem, 60)
+        shown = "%d:%02d:%02d" % (h, m, s) if len(parts) == 3 else "%d:%02d" % (m, s)
+        lays = [C.text_layer([shown], "head", px, color, W / 2, H * 0.48 + px * 0.36, "ms", 0.02, a=k)]
+        if top: lays.append(C.text_layer([top.upper()], "head_r", int(px * 0.17), C.GREY, W / 2, H * 0.48 - px * 0.62, "ms", 0.36, a=k))
+        if bottom: lays.append(C.text_layer([bottom], "serif_i", int(px * 0.16), C.GREY, W / 2, H * 0.48 + px * 0.78, "ms", 0.0, a=k))
+        return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.35)
     return flash(C.over(img, C.big_number(value, top, bottom, k, W / 2, H * 0.48, px, color, count_from=count_from)).convert("RGB"), tt, 0.08, 0.35)
+
+def sh_dates_merge(tt, d, t, date1, date2, merge_at=1.2, label=None, px=70, seed=113):
+    """две даты сходятся в одну строку (задание Г3, финал: 30.08.2014 и 30.08.2022 → одна строка, обе красные)"""
+    img = lamp_bg(tt, d, seed, zoom=0.03)
+    kmerge = C.out_cubic(C.seg(tt, merge_at, merge_at + 0.9))
+    y1 = H * 0.42 + (1 - kmerge) * -90; y2 = H * 0.58 + (1 - kmerge) * 90
+    color1 = C.WHITE if kmerge < 0.999 else C.RED; color2 = C.WHITE if kmerge < 0.999 else C.RED
+    lays = [C.text_layer([date1], "head", px, color1, W / 2, y1, "ms", 0.06, a=C.seg(tt, 0.05, 0.5)),
+            C.text_layer([date2], "head", px, color2, W / 2, y2, "ms", 0.06, a=C.seg(tt, 0.2, 0.65))]
+    if kmerge > 0.3: lays.append(red_line(C.clamp((kmerge - 0.3) / 0.7), W / 2 - 260, W / 2 + 260, H * 0.5 + 34))
+    if label: lays.append(C.text_layer([label.upper()], "head_l", 30, C.GREY, W / 2, H * 0.5 + 90, "ms", 0.3, a=C.seg(tt, merge_at + 0.6, merge_at + 1.1)))
+    return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
 
 def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None):
     """механический счётчик: значения перещёлкиваются (годы, месяцы)"""
@@ -263,7 +331,7 @@ def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 32, C.GREY, W / 2, H * 0.48 + 200, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
     return C.over(img, *lays).convert("RGB")
 
-def sh_foto(tt, d, t, key, place, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0, icons=()):
+def sh_foto(tt, d, t, key, place=None, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0, icons=()):
     """ожившее фото: наезд, скольжение света, виньетка; подпись честная"""
     im = f5.foto(key)
     if bw: im = im.convert("L").convert("RGB")
@@ -308,11 +376,12 @@ def sh_portrait(tt, d, t, key, who, what=None, bw=False, cx=0.5, cy=0.3, k_in=0.
     return flash(C.grain(C.over(bg, lay, cap, cap2).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, route=None, label=None, sub="карта условная", zoom_c=None, zoom=0.14,
-           word_=None, strike=(), date=None, fill=90, date_sub=None, step=0.3, zone_step=0.4, zone_names=False, icons=(), lift=46):
-    """карта: точки по одной, кольцо-пульс у ring, зона (имя страны из geojson или 'CRIMEA' или список), маршрут-стрелка; дата и подпись обязательны"""
+           word_=None, strike=(), date=None, fill=90, date_sub=None, step=0.3, zone_step=0.4, zone_names=False, icons=(), lift=46, bg=None, bg_dark=0.45):
+    """карта: точки по одной, кольцо-пульс у ring, зона (имя страны из geojson или 'CRIMEA' или список), маршрут-стрелка; дата и подпись обязательны;
+    bg=(вид, параметры) — карта рисуется ПОВЕРХ живого кадра (хроники/фото), притемнённого (задание Г3: «карта поверх хроники»)"""
     ok = OKNA[okno] if isinstance(okno, str) else okno
     if zoom_c is None and ring: x, y = ok.xy(*PT[ring]); zoom_c = (C.clamp(x / W, 0.2, 0.8), C.clamp(y / H, 0.2, 0.8))
-    base = f5.map_base(ok, hot, lift=lift)
+    base = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else f5.map_base(ok, hot, lift=lift)
     # масштаб меняется — координаты точек надо считать в том же кадре: рисуем слои на базе и наезжаем вместе
     lays = []
     for zi, z in enumerate([zone] if isinstance(zone, str) else (zone or [])):
@@ -492,6 +561,8 @@ def sh_quote(tt, d, t, text, tc, who, bg=None, seed=103, px=48):
     return C.over(img, f5.quote_card(tt, C.seg(tt, 0.0, max(1.0, d * 0.7)), text, tc, who, x=SAFE_X + 80, y=H * 0.34, maxw=W - 2 * SAFE_X - 200, px=px)).convert("RGB")
 
 # ── окно записи подлинного голоса: единственный кадр, где играет чужое видео; поверх окна ничего не кладём
+def _has_src(o):
+    return bool(o.get("src_file")) and os.path.exists(f5._video_path(o["src_file"]))
 def _pic_golos(t, n):
     o = next(x for x in f5.O if x["n"] == n); a0 = f5.rel(o["start"]); a1 = f5.rel(o["end"])
     playing = a0 <= t < a1
@@ -499,19 +570,37 @@ def _pic_golos(t, n):
     elif t < a0: pic = f5.still(n)
     else: pic = f5.still(n, last=True)
     return pic, playing, a0, a1
-def sh_golos_okno(tt, d, t, n, kto, gde, data, scale=1.0, small=False):
+def _crop_region(im, which):
+    if which in ("глаза", "eyes"): return im.crop((0, 0, im.size[0], int(im.size[1] * 0.62)))
+    return im
+def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=False, foto=None, crop=None, mute=False):
     """окно записи подлинного голоса (задание Г3): рамка, честная подпись «кто · где · дата»; красная диаграмма
-    голоса в своей полосе рисуется отдельно слоем voice_wave поверх всего кадра (build() её сам добавляет)"""
-    pic, playing, a0, a1 = _pic_golos(t, n)
-    pic = f5.tape(pic, t, 0.6)
+    голоса в своей полосе рисуется отдельно слоем voice_wave поверх всего кадра (build() её сам добавляет).
+    foto/crop/mute (добор 26.12, видео эфира найдено для n8): если у реплики n есть src_file на диске — играет
+    честное видео (как раньше); mute=True — всегда СТОП-КАДР (флэшбэк без звука, даже если видео есть), иначе
+    без src_file — фолбэк на foto (с кропом crop, если задан); kto/gde/data можно не повторять на повторных окнах."""
+    o = next(x for x in f5.O if x["n"] == n)
+    has_src = _has_src(o)
+    if mute or not has_src:
+        if has_src: pic = f5.still(n)
+        else:
+            im = f5.foto(foto) if foto else C.placeholder("Немцов · Эхо Москвы")
+            im = _crop_region(im, crop)
+            pic = C.cover(im, (f5.FW, f5.FH)) if hasattr(im, "size") else im
+        pic = f5.tape(pic.convert("RGB") if hasattr(pic, "convert") else pic, t, 0.45 if has_src else 0.2)
+        playing, a0, a1 = False, 0.0, 0.0
+    else:
+        pic, playing, a0, a1 = _pic_golos(t, n)
+        pic = f5.tape(pic, t, 0.6)
     img = lamp_bg(tt, d, 107, zoom=0.02, r=1700, dark=0.12, sway=40)
     kin = C.seg(tt, 0.0, 0.5)
     if small: sc = 0.42; pos = (W - SAFE_X - f5.FW * sc / 2, SAFE_Y + 60 + f5.FH * sc / 2)
     else: sc = scale * (1.0 + 0.025 * C.smoother(tt / max(d, 0.1))); pos = (f5.FX + f5.FW / 2, f5.FY + f5.FH / 2 - 10)
     dimk = 0.0 if (playing or t < a0) else 0.3
     lays = [f5.frame_window(pic, kin, sc, pos, dimk)]
-    cap_y = pos[1] + f5.FH * sc / 2 + 64
-    lays.append(C.caption(kto, gde + " · " + data, None, k=C.seg(tt, 0.3, 0.8), y=min(cap_y, CAP_Y), x=pos[0] - f5.FW * sc / 2))
+    if kto or gde or data:
+        cap_y = pos[1] + f5.FH * sc / 2 + 64
+        lays.append(C.caption(kto or "Борис Немцов", (gde or "") + ((" · " + data) if data else ""), None, k=C.seg(tt, 0.3, 0.8), y=min(cap_y, CAP_Y), x=pos[0] - f5.FW * sc / 2))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 # ── чужое архивное видео (b-roll), в рамке с честной подписью; поверх можно класть только дату/подпись
@@ -532,8 +621,9 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 # ── сквозной образ: две половины экрана + цифра «2» (задание Г2: открывает фильм, Крым в блоке 4, финал)
-def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОРБАЧЁВ", num=True, merge_at=None):
-    """left/right — (вид, параметры) полноразмерных кадров, сжатых в свою половину; num — цифра «2» по центру шва"""
+def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОРБАЧЁВ", num=True, merge_at=None, left_sub=None, right_sub=None):
+    """left/right — (вид, параметры) полноразмерных кадров, сжатых в свою половину; num — цифра «2» по центру шва;
+    left_sub/right_sub — вторая (длинная) подпись ПОД половиной (задание Г2 р.156: «власть на лжи рассыплется»/«война станет ядерной»)"""
     half = W // 2
     def half_img(spec, side):
         im = SHOT[spec[0]](tt, d, t, **spec[1]).convert("RGB")
@@ -547,6 +637,13 @@ def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОР�
     d_.rectangle([(half - 2) * SS, 0, (half + 2) * SS, H * SS], fill=C.RED + (200,))
     lays = [C.done(lay), C.text_layer([left_cap], "head_l", 28, C.GREY, half - 40, SAFE_Y + 40, "rs", 0.2), C.text_layer([right_cap], "head_l", 28, C.GREY, half + 40, SAFE_Y + 40, "ls", 0.2)]
     if num: lays.append(word("2", C.seg(tt, 0.1, 0.6), H * 0.5, 240, 0.0, C.WHITE, W / 2, "mm"))
+    ksub = C.seg(tt, 0.5, 1.0)
+    if left_sub:
+        for j, ln in enumerate(C.wrap(left_sub.upper(), "head_l", 30, half - 120)):
+            lays.append(C.text_layer([ln], "head_l", 30, C.WHITE, half - 60, CAP_Y - 40 - j * 38, "rs", 0.14, a=ksub))
+    if right_sub:
+        for j, ln in enumerate(C.wrap(right_sub.upper(), "head_l", 30, half - 120)):
+            lays.append(C.text_layer([ln], "head_l", 30, C.WHITE, half + 60, CAP_Y - 40 - j * 38, "ls", 0.14, a=ksub))
     return C.over(canvas, *lays).convert("RGB")
 
 # ── живая карта юга (задание Г2/Г3): точки загораются по мере называния, плашки закрыты/открыты флагом
@@ -579,11 +676,25 @@ def sh_karta_yug(tt, d, t, points, open_names=True, date="карта услов�
     top = [date_tag(date, C.seg(tt, 0.05, 0.5), sub="карта условная" if date != "карта условная" else None)]
     return flash(C.grain(C.over(img, *top).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
 
+import glob as _glob2
+def _doc_exists(key):
+    if not key: return False
+    base = os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv")), "foto")
+    return bool(_glob2.glob(os.path.join(base + "_sbor", key + ".*")) + _glob2.glob(os.path.join(base, key + ".*")))
+
 # ── документ, который действует: подлетает, раскрывается, строка загорается, слово вычёркивается
-def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0):
-    """key — скан/страница (f5.foto); lines — распечатанный текст рядом (если скана с читаемым текстом нет);
-    strike_word — слово вычёркивается красным на строке strike_line; light_line — какая строка «загорается» первой"""
-    im = f5.foto(key); iw, ih = im.size; ph_ = int(H * 0.8); pw = int(ph_ * iw / ih)
+def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None):
+    """key — скан/страница (f5.foto); None или файла нет на диске к моменту рендера — рисуем СТИЛИЗАЦИЮ
+    (заголовок издания/ведомства + дата + строки сценария, с подписью recon_note|«реконструкция», его слово
+    26.12: четыре дыры доком закрыты навсегда стилизацией, ещё три — если скан не подвезли к рендеру);
+    key2 — документ «раскрывается»: первая половина кадра — key (обложка), после — key2 (страница статьи,
+    задание Г3/кадр 18 «Шпигель»: обложка подлетает и раскрывается в страницу); lines — распечатанный текст
+    рядом; strike_word — слово вычёркивается красным на строке strike_line; light_line — какая строка «загорается» первой"""
+    disp_key = key if (key2 is None or tt < d * 0.45) else key2
+    if not _doc_exists(disp_key):
+        return sh_paper(tt, d, t, lines or ["(текст документа — по сценарию)"], head=place, seed=hash(disp_key or place) % 90 + 10,
+                         caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")))
+    im = f5.foto(disp_key); iw, ih = im.size; ph_ = int(H * 0.8); pw = int(ph_ * iw / ih)
     if pw > W * 0.52: pw = int(W * 0.52); ph_ = int(pw * ih / iw)
     bg = C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     kin = C.out_back(C.seg(tt, 0.0, 0.5)); drop = (1 - C.clamp(kin)) * 140
@@ -648,7 +759,8 @@ SHOT = {"title": sh_title, "name": sh_name, "doc": sh_doc, "credits": sh_credits
         "paper": sh_paper, "newspaper": sh_newspaper, "timeline": sh_timeline, "wall": sh_wall, "strip": sh_strip, "mosaic": sh_mosaic, "act": sh_act,
         "calendar": sh_calendar, "seats": sh_seats, "strike": sh_strike, "quote": sh_quote,
         # виды F008 (задание Г2/Г3, сверх общего набора f005):
-        "golos_okno": sh_golos_okno, "roll": sh_roll, "split2": sh_split2, "karta_yug": sh_karta_yug, "dokument": sh_dokument, "chasy_2331": sh_chasy_2331, "titry_cta": sh_titry_cta}
+        "golos_okno": sh_golos_okno, "roll": sh_roll, "split2": sh_split2, "karta_yug": sh_karta_yug, "dokument": sh_dokument, "chasy_2331": sh_chasy_2331, "titry_cta": sh_titry_cta,
+        "dates_merge": sh_dates_merge}
 
 # ───────────────────────── сборка куска из кадров
 def resolve(when):
@@ -668,7 +780,7 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     SHOT_TIMES[:] = [(x[0], x[1]) for x in lst]
     # F008 задание Г3: текст на текст; ДВА текстовых кадра подряд — брак (строже f005, там было три); статика >2 с — брак (ниже);
     # один вид вставки чаще 3 раз НА ЭТОТ КУСОК — брак (на весь фильм ≤2–3 раза проверяет Fable по «РАСКАДРОВКЕ» вручную, по всем кускам сразу)
-    TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "timeline", "title", "act", "paper", "dokument"}
+    TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats", "timeline", "title", "act", "paper", "dokument", "dates_merge"}
     if not AMBIENT: raise SystemExit("ГЕЙТ: не задан набор фото-подложек S.AMBIENT — текстовые кадры стояли бы на пустом фоне (его слово 23.12)")
     run_ = 0; j = 0; AMB_SLOT.clear(); AMB_PICK.clear(); used = {}; kind_count = {}
     for i, (t0, kind, args, tr) in enumerate(lst):

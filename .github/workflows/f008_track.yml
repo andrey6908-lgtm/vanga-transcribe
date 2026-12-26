@@ -20,7 +20,8 @@ jobs:
           test -f voice/src/golosa.tsv || { echo "нет voice/src/golosa.tsv — поток «А1 ГОЛОСА» ещё не готов"; exit 1; }
           gh release download f008-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
           mkdir -p video
-          (gh release download f008-video -R ${{ github.repository }} -p "video.tar*" --clobber && cat video.tar* > video_all.tar && tar xf video_all.tar -C video && rm -f video.tar* video_all.tar) || { echo "нет релиза f008-video"; exit 1; }
+          # его слово 26.12/Sonnet-Д1: в релизе f008-video лежат отдельные файлы (не video.tar*) — качаем все разом
+          gh release download f008-video -R ${{ github.repository }} -D video --clobber || { echo "нет релиза f008-video"; exit 1; }
           (gh release download f008-voice -R ${{ github.repository }} -p attempts_log.json -D voice/src --clobber) || echo "лога попыток ещё нет"
 
       - name: подлинные голоса — нарезка и выравнивание громкости (golos_cut.py)

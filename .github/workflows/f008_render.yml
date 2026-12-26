@@ -30,16 +30,24 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
 
-      - name: материал из релизов (фото f005-подобный тарбол, видео f008-video, дорожка f008-voice)
+      - name: материал из релизов (фото f008-foto — все тарболы разом, видео f008-video — отдельные файлы, дорожка f008-voice)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd f008
-          mkdir -p archiv video video/dobor voice
-          (gh release download f008-foto -R ${{ github.repository }} -p "f008_foto.tar" --clobber && mkdir -p archiv/foto_sbor && tar xf f008_foto.tar -C archiv/foto_sbor) || echo "фото ещё не собраны"
-          (gh release download f008-video -R ${{ github.repository }} -p "video.tar*" --clobber && cat video.tar* > video_all.tar 2>/dev/null && tar xf video_all.tar -C video && rm -f video.tar* video_all.tar) || echo "видео ещё не в релизе"
+          mkdir -p archiv archiv/foto_sbor video voice
+          # f008-foto: несколько тарболов (добор Яндексом, photo/dobor+docs) — у части вложенные папки по slug,
+          # распаковываем все и расплющиваем на один уровень (его слово 26.12/Sonnet-Д1: ph()/apath() ищут
+          # файл по basename прямо в archiv/foto_sbor, вложенность не ищут)
+          (gh release download f008-foto -R ${{ github.repository }} -p "*.tar" -D . --clobber && for t in *.tar; do tar xf "$t" -C archiv/foto_sbor; done && rm -f *.tar) || echo "фото ещё не собраны"
+          find archiv/foto_sbor -mindepth 2 -type f -exec mv -f {} archiv/foto_sbor/ \; 2>/dev/null
+          find archiv/foto_sbor -mindepth 1 -type d -empty -delete 2>/dev/null
+          # f008-video: отдельные файлы (НЕ video.tar* — такого ассета в релизе нет), качаем все разом
+          gh release download f008-video -R ${{ github.repository }} -D video --clobber || echo "видео ещё не в релизе"
           gh release download f008-voice -R ${{ github.repository }} -p "voice.mp3" -p "timeline.json" -p "timing.json" -D voice --clobber
           echo "фото: $(find archiv/foto_sbor -type f 2>/dev/null | wc -l), видео: $(find video -type f | wc -l)"
+          python3 kadry.py   # раскадровка → f008/kadry_kN.json (t0/t1/kwargs по voice/timeline.json+timing.json)
+          python3 build_common.py ${{ inputs.piece }}   # гейт: список недостающих файлов ЭТОГО куска — рендер не стартует, если список не пуст
 
       - name: пробы
         if: ${{ inputs.probe != '' }}

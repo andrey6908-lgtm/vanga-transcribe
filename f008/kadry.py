@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""F008 «Горбачёв и Немцов» — РАСКАДРОВКА → КАДРЫ (Sonnet, этап Д1).
+Читает sborka/raskadrovka.tsv (копия лежит рядом, f008/raskadrovka.tsv), voice/timeline.json (сегменты,
+считает voice_build.py) и voice/timing.json (пословный тайминг диктора, считает words.py) — оба файла
+появляются только после f008_track.yml; без них этот скрипт не запустить (так и задумано: дорожки ещё нет).
+Превращает якоря (н/к/+X/сл:<слово>) в абсолютные t0/t1, заполняет слот каждой реплики кадрами целиком,
+масштабирует dur пропорционально (мин 0,5 с, макс 4,0 с, первая минута — 2,0 с), при нехватке кадров на
+слот без статики >2 с — делит последний кадр на два (другой зум/направление, в лог). Разбирает столбец
+istochnik в параметры нужного SHOT-вида (ДВИЖОК.md разд. 2). Выход: f008/kadry_kN.json на каждый кусок K1..K10
+(список словарей {kadr, replika, t0, t1, dur, vid, kwargs, note, needs_review}) + f008/kadry_log.txt.
+Рендер не запускает (это render_kN.py); если voice/timeline.json ещё нет — печатает это и выходит кодом 1."""
+import csv, json, math, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TSV = os.path.join(HERE, "raskadrovka.tsv")
+V = os.path.join(HERE, "voice")
+LEAD = 0.30  # как в voice_build.py
+
+# зеркало shot.py:TEXT_KINDS — текстовые кадры нельзя клонировать при нехватке длины (два текстовых подряд —
+# гейт build() в shot.py), для них нехватку просто досиживаем (статика длиннее — предупреждение, не гейт)
+TEXT_KINDS = {"words", "stamps", "counter", "flip", "wall", "strike", "quote", "name", "calendar", "seats",
+               "timeline", "title", "act", "paper", "dokument", "dates_merge"}
+
+BOUNDARY_N = {"K1": 1, "K2": 15, "K3": 37, "K4": 56, "K5": 71, "K6": 80, "K7": 107, "K8": 124, "K9": 139, "K10": 147}
+
+# ── его правки 26.12 (добор): переименования сканов (сопоставление ключа raskadrovka → реального файла в photo/docs)
+DOC_NAME_MAP = {
+    "doc_belyydom_301191": "doc_bush_gorbachev_memcon_1991_11_30", "doc_dekabr91_kniga": "doc_dekabr91_kniga",
+    "doc_gaaga_240314": "doc_gaagskaya_deklaraciya_2014_03_24", "doc_vto_220812": "doc_vto_156_2012_08_22",
+    "doc_interfax_170314": "doc_interfax_2014_03_17", "doc_interfax_290115": "doc_interfax_2015_01_29",
+    "doc_popravki_2020": "doc_konstituciya_popravki_2020", "doc_echr_110723": "doc_echr_resolution_2023_07_11",
+    "doc_rozysk_muhudinov": "doc_mukhudinov_rozysk_2016_05_29", "doc_time_260117": "doc_time_obl_2017_01_30",
+    "doc_dailybeast_260911": "doc_daily_beast_2011_09_26",
+    "doc_shpigel_0115": "doc_spiegel_2015_01_10",  # статья-интервью (кадры 256/261); обложка — см. KWARGS_PATCH (кадр 18)
+}
+# навсегда без скана (дырa закрыта стилизацией «реконструкция»/«по сообщениям агентств», его слово 26.12)
+STYLIZE_DOCS = {"doc_rsn_300814": "по сообщениям агентств", "doc_zapad_zagolovki_280814": "по сообщениям агентств",
+                 "doc_genshtab_dec2026": "реконструкция", "doc_fond_260222": "реконструкция"}
+# финальный список photo/docs/ подтверждён 26.12 — все сканы на H:; "дата на странице" ≠ подпись в кадре
+DOC_DATE_OVERRIDE = {"doc_nemtsov_post_2015_01_31": "январь 2015"}  # на скане дата 27.01 — в подписи «январь 2015» (его слово)
+DOC_VERIFY_ON_PROBE = {"doc_nemtsov_post_2014_03_01": "ПРОВЕРИТЬ НА ПРОБЕ: если текста записи на скане нет — "
+                                                        "заменить стилизацией (recon_note=«реконструкция»)"}
+
+# ручные правки по номеру кадра (его слово 26.12, добор n8/доков):
+# — кадр 284 был «foto пустой коридор» — нашёлся хвост видео эфира (n8zamena_setevizor_2), меняем на roll;
+#   секунды ориентировочные (тег n8v_vlast в clips.json: фрагмент 2, 120–270 с от начала — берём конец этого окна)
+# — кадр 18 «Шпигель»: обложка (index) подлетает и раскрывается в страницу статьи — ключ cover+key2
+MANUAL_OVERRIDES = {
+    284: {"vid": "roll", "istochnik": "video/dobor/n8zamena_setevizor_2_dfSrZU97ER4.mkv 4:28–4:30.5;"
+                                        "place=«Эхо Москвы» · 27.02.2015",
+          "note": "хвост тега n8v_vlast (120–270 с фрагмента 2) — Fable сверит точный момент по листу"},
+}
+# патч kwargs ПОСЛЕ разбора istochnik (когда нужно добавить параметр, которого нет в самой таблице)
+KWARGS_PATCH_BY_KADR = {
+    18: {"key": "doc_spiegel_2015_01_10_index", "key2": "doc_spiegel_2015_01_10"},
+}
+
+
+def norm_word(w):
+    w = (w or "").lower().replace("ё", "е")
+    return re.sub(r"[^а-я0-9]", "", w)
+
+
+def mmss(s):
+    s = s.strip()
+    parts = [float(p.replace(",", ".")) for p in s.split(":")]
+    if len(parts) == 1: return parts[0]
+    if len(parts) == 2: return parts[0] * 60 + parts[1]
+    return parts[0] * 3600 + parts[1] * 60 + parts[2]
+
+
+def load_voice():
+    tp = os.path.join(V, "timeline.json")
+    if not os.path.exists(tp):
+        sys.exit("НЕТ voice/timeline.json — f008_track.yml ещё не запускали (нужен voice/src/golosa.tsv). "
+                  "kadry.py нечего считать; дорожки ещё нет.")
+    tl = json.load(open(tp, encoding="utf-8"))
+    wp = os.path.join(V, "timing.json")
+    words = json.load(open(wp, encoding="utf-8")) if os.path.exists(wp) else []
+    tl_by_n = {e["n"]: e for e in tl}
+    words_by_n = {}
+    for w in words: words_by_n.setdefault(w["n"], []).append(w)
+    for n in words_by_n: words_by_n[n].sort(key=lambda w: w["start"])
+    track_end = tl[-1]["end"] if tl else 0.0
+    return tl, tl_by_n, words_by_n, track_end
+
+
+def read_rows():
+    rows = []
+    with open(TSV, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip(): continue
+            if line.startswith("kusok\t"): continue
+            cells = line.rstrip("\n").split("\t")
+            if len(cells) < 9: continue
+            kusok, kadr, replika, yakor, dur, vid, istochnik, deystvie, zvuk = cells[:9]
+            kadr = int(kadr)
+            row = {"kusok": kusok, "kadr": kadr, "replika": replika, "yakor": yakor, "dur": float(dur),
+                   "vid": vid, "istochnik": istochnik, "deystvie_podpis": deystvie, "zvuk": zvuk}
+            if kadr in MANUAL_OVERRIDES:
+                ov = MANUAL_OVERRIDES[kadr]; row.update({k: v for k, v in ov.items() if k != "note"})
+                row["_manual_note"] = ov.get("note", "")
+            rows.append(row)
+    return rows
+
+
+def nominal_start(replika, tl_by_n, track_end, log):
+    if replika == "fin": return track_end
+    try:
+        n = int(replika)
+        if n not in tl_by_n:
+            log.append("ПРЕДУПРЕЖДЕНИЕ: реплика %s не найдена в timeline.json" % replika)
+            return track_end
+        return tl_by_n[n]["start"] - LEAD
+    except ValueError:
+        return mmss(replika)
+
+
+def resolve_anchor(row, tl_by_n, words_by_n, group_start, log):
+    """н/к/+X/сл:<слово> → абсолютное время (используется для QA/лога; итоговый t0 считает slot-fill ниже)"""
+    yakor = row["yakor"]; replika = row["replika"]
+    try:
+        n = int(replika)
+    except ValueError:
+        n = None
+    if yakor == "н": return group_start
+    if yakor == "к":
+        if n is not None and n in tl_by_n: return tl_by_n[n]["end"]
+        return group_start
+    if yakor.startswith("+"):
+        try: return group_start + float(yakor[1:])
+        except ValueError: return group_start
+    if yakor.startswith("сл:"):
+        target = yakor[3:].strip()
+        words = words_by_n.get(n, []) if n is not None else []
+        pref_len = min(5, max(4, len(norm_word(target))))
+        tgt = norm_word(target)[:pref_len]
+        for w in words:
+            nw = norm_word(w["word"])
+            if nw[:pref_len] == tgt or (len(tgt) >= 4 and nw.startswith(tgt[:4])):
+                return w["start"]
+        log.append("ПРЕДУПРЕЖДЕНИЕ: слово-якорь «%s» не найдено в timing.json для реплики %s (кадр %d) — "
+                    "взят старт реплики" % (target, replika, row["kadr"]))
+        return group_start
+    return group_start
+
+
+# ───────────────────────── разбор istochnik → kwargs нужного SHOT-вида
+def parse_kv(text):
+    """key=value;key2=value2 — но и key=value, key2=value2 (запятая вместо ; в split2 и т.п.): ключи находим
+    сами по шаблону «слово=», значение — до следующего найденного ключа (так запятые/точки с запятой ВНУТРИ
+    значения, например points=[(Запорожье,+0.3)], не режут его)."""
+    keys = re.findall(r"(?:^|[;,]\s*)([a-zA-Zа-яёА-ЯЁ_][a-zA-Z0-9_а-яёА-ЯЁ]*)\s*=", text)
+    keys = sorted(set(keys), key=len, reverse=True)
+    if not keys: return {}
+    alt = "|".join(re.escape(k) for k in keys)
+    pattern = re.compile(r"(" + alt + r")\s*=\s*(.*?)(?=(?:[;,]\s*(?:" + alt + r")\s*=)|$)", re.S)
+    out = {}
+    for m in pattern.finditer(text):
+        out[m.group(1)] = m.group(2).strip().rstrip(";, ").strip()
+    return out
+
+
+def bn(path):
+    """базовое имя файла без пути (f5.foto/apath ищут по basename в archiv/foto и т.п.)"""
+    return os.path.basename(path.strip())
+
+
+TIME_RANGE_RE = re.compile(r"(\d{1,2}(?::\d{1,2}){1,2}(?:[.,]\d+)?)\s*[–\-]\s*(\d{1,2}(?::\d{1,2}){1,2}(?:[.,]\d+)?)")
+OVERRIDE_RE = re.compile(r"взять\s+(\d{1,2}(?::\d{1,2}){1,2}(?:[.,]\d+)?)\s*[–\-]\s*(\d{1,2}(?::\d{1,2}){1,2}(?:[.,]\d+)?)")
+HOLE_RE = re.compile(r"ИЛИ\s+дыра\s*«([^»]+)»")
+ARROW_FALLBACK_RE = re.compile(r"→\s*(?:НЕ повторять[^→]*→\s*)?([^\s;→][^;→]*)$")
+
+
+def parse_roll(istochnik):
+    pre = istochnik.split(";", 1)[0]
+    kv = parse_kv(istochnik[len(pre):])
+    note = []
+    ov = OVERRIDE_RE.search(pre)
+    if ov:
+        t0, t1 = ov.group(1), ov.group(2); note.append("секунды переопределены (НЕ повторять): " + pre)
+    else:
+        m = TIME_RANGE_RE.search(pre)
+        t0, t1 = (m.group(1), m.group(2)) if m else ("0:00", "0:01")
+    hole = HOLE_RE.search(pre)
+    needs_review = False
+    file_tok = pre.split()[0] if pre.split() else ""
+    if hole or "ДЫРА" in pre.upper():
+        needs_review = True; note.append("ДЫРА/fallback в istochnik: " + pre)
+    name = bn(file_tok) if "/" in file_tok or "." in file_tok else file_tok  # bare id (video/<id>*) или путь
+    dur = max(0.1, mmss(t1) - mmss(t0))
+    kwargs = {"name": name, "src_start": round(mmss(t0), 2)}
+    if "place" in kv: kwargs["place"] = kv["place"]
+    if "date" in kv: kwargs["date"] = kv["date"]
+    if "word_" in kv: kwargs["word_"] = kv["word_"]
+    return kwargs, "; ".join(note), needs_review, dur
+
+
+def parse_foto(istochnik):
+    note = []; needs_review = False
+    text = istochnik
+    kv = {}
+    if ";" in text:
+        head, rest = text.split(";", 1); kv = parse_kv(rest)
+    else:
+        head = text
+    cands = [c.strip() for c in re.split(r"→|ИЛИ", head) if c.strip()]
+    main = None
+    for c in cands:
+        m = re.search(r"[\w/.\-]+\.(jpg|jpeg|png)", c, re.I)
+        if m: main = m.group(0); break
+    if main is None:
+        main = cands[0] if cands else head
+        needs_review = True; note.append("не найден явный путь к фото: " + head)
+    key = bn(main)
+    if len(cands) > 1: note.append("варианты (первый существующий берёт render): " + " | ".join(bn(c.split()[0]) if c.split() else c for c in cands))
+    kwargs = {"key": key}
+    if "crop" in kv: kwargs["crop"] = kv["crop"]
+    m_icon = re.search(r"\+\s*ikon\s+(\w+)", head)
+    if m_icon: kwargs["icon_"] = m_icon.group(1)
+    for k in ("place", "date", "word_"):
+        if k in kv: kwargs[k] = kv[k]
+    return kwargs, "; ".join(note), needs_review
+
+
+def apply_doc_map(key, log):
+    if key in DOC_NAME_MAP: return DOC_NAME_MAP[key], None
+    if key in STYLIZE_DOCS: return None, STYLIZE_DOCS[key]
+    return key, None  # как есть; MAYBE_MISSING_DOCS проверяются в shot.py по факту файла
+
+
+def parse_dokument(istochnik, log):
+    kv = parse_kv(istochnik)
+    key = kv.get("key")
+    recon = None
+    if key:
+        key, recon = apply_doc_map(key, log)
+    kwargs = {"key": key}
+    if recon: kwargs["recon_note"] = recon
+    for k in ("place", "date", "strike_word", "light_line", "strike_line"):
+        if k in kv: kwargs[k] = kv[k]
+    note = ("стилизация: " + recon) if recon else ""
+    needs_review = False
+    if key in DOC_DATE_OVERRIDE:
+        kwargs["date"] = DOC_DATE_OVERRIDE[key]
+        note = (note + " | " if note else "") + "дата подписи переопределена (его слово 26.12): " + DOC_DATE_OVERRIDE[key]
+    if key in DOC_VERIFY_ON_PROBE:
+        note = (note + " | " if note else "") + DOC_VERIFY_ON_PROBE[key]; needs_review = True
+    return kwargs, note, needs_review
+
+
+def parse_golos_okno(istochnik):
+    kv = parse_kv(istochnik)
+    kwargs = {}
+    if "n" in kv:
+        try: kwargs["n"] = int(kv["n"])
+        except ValueError: pass
+    for k in ("kto", "gde", "data"):
+        if k in kv: kwargs[k] = kv[k]
+    if "foto" in kv:
+        val = kv["foto"]
+        cands = [c.strip() for c in re.split(r"→|ИЛИ", val) if c.strip()]
+        main = cands[0]
+        m = re.search(r"[\w/.\-]+\.(jpg|jpeg|png)", main, re.I)
+        kwargs["foto"] = bn(m.group(0) if m else main)
+    if "crop" in kv: kwargs["crop"] = kv["crop"]
+    if "mute" in kv or ";mute" in istochnik or istochnik.strip().endswith("mute"): kwargs["mute"] = True
+    needs_review = "foto" not in kwargs and "n" not in kwargs
+    return kwargs, "", needs_review
+
+
+def parse_karta_yug(istochnik):
+    kv = parse_kv(istochnik)
+    kwargs = {}
+    if "points" in kv:
+        pts = []
+        for m in re.finditer(r"\(([^,]+),\s*([^)]+)\)", kv["points"]):
+            name = m.group(1).strip(); off = m.group(2).strip()
+            try: off = float(off.lstrip("+"))
+            except ValueError: off = 0.3
+            pts.append([name, off])
+        kwargs["points"] = pts
+    if "open_names" in kv: kwargs["open_names"] = kv["open_names"].strip().lower() not in ("false", "0", "нет")
+    if "date" in kv: kwargs["date"] = kv["date"]
+    if "ring" in kv: kwargs["ring"] = kv["ring"]
+    if "route" in kv: kwargs["route"] = [s.strip() for s in kv["route"].split(",")]
+    return kwargs, "", False
+
+
+def parse_split2(istochnik):
+    kv = parse_kv(istochnik)
+    kwargs = {}
+    for side in ("left", "right"):
+        if side in kv:
+            val = kv[side]
+            m = re.match(r"\s*(\w+)\s+(.*)", val)
+            kind = m.group(1) if m else "foto"
+            kwargs[side] = [kind, {"__raw": m.group(2) if m else val}]
+    if "num" in kv: kwargs["num"] = kv["num"].strip().lower() not in ("false", "0")
+    if "merge_at" in kv:
+        try: kwargs["merge_at"] = float(kv["merge_at"].lstrip("+"))
+        except ValueError: pass
+    for cap_key, out_key_short, out_key_long in (("left_cap", "left_cap", "left_sub"), ("right_cap", "right_cap", "right_sub")):
+        if cap_key in kv:
+            v = kv[cap_key].strip("«»")
+            if len(v) > 14: kwargs[out_key_long] = v
+            else: kwargs[out_key_short] = v
+    return kwargs, "нужна ручная доводка left/right (вложенный SPEC) — см. render_kN.py", True
+
+
+def parse_map(istochnik):
+    """map у f005-видов часто описан свободным текстом (не key=value) — лучшее приближение + needs_review"""
+    kwargs = {}
+    m = re.search(r"date\s*=\s*([^;]+?)(?:;|$)", istochnik)
+    if m: kwargs["date"] = m.group(1).strip()
+    m = re.search(r"«([^»]+)»", istochnik)
+    if m: kwargs["label"] = m.group(1)
+    bgm = re.search(r"(?:фон|поверх)\s+roll\s+(\S+)\s+" + TIME_RANGE_RE.pattern, istochnik)
+    if bgm:
+        kwargs["bg"] = ["roll", {"name": bn(bgm.group(1)), "src_start": round(mmss(bgm.group(2)), 2)}]
+    return kwargs, "описание свободным текстом — проверить вручную: " + istochnik[:140], True
+
+
+def parse_chasy_2331(istochnik):
+    kv = parse_kv(istochnik) if "=" in istochnik else {}
+    kwargs = {}
+    if "bg" in kv and re.fullmatch(r"[\w.\-]+", kv["bg"]):   # «чёрный+зерно, без цифр» и т.п. — не файл, игнорируем
+        kwargs["bg_key"] = bn(kv["bg"])
+    return kwargs, "", False
+
+
+def parse_titry_cta(istochnik):
+    kv = parse_kv(istochnik)
+    kwargs = {}
+    if "titles_dur" in kv:
+        try: kwargs["titles_dur"] = float(kv["titles_dur"])
+        except ValueError: pass
+    kwargs["credit_lines"] = "ИЗ РАЗДЕЛА СЦЕНАРИЯ «ТИТРЫ» — подставить вручную в render_k10.py"
+    if "bg" in kv: kwargs["bg_key"] = None  # bg — roll-комбо, собирается вручную в render_k10
+    for k in ("text1", "text2"):
+        if k in kv: kwargs[k] = kv[k]
+    return kwargs, "финал: подставить реальные титры источников вручную", True
+
+
+GENERIC_FALLBACK_KINDS = {"counter", "act", "words", "quote", "calendar", "stamps", "wall", "strike", "strip", "flip",
+                            "doc", "portrait", "name", "credits", "cta", "newspaper", "paper", "timeline", "seats", "mosaic", "title"}
+
+
+def parse_generic(istochnik, deystvie):
+    kv = parse_kv(istochnik) if "=" in istochnik else {}
+    kwargs = dict(kv)
+    note = "вид из общего набора f005 — свободный текст, нужна ручная доводка SPEC: " + istochnik[:160]
+    return kwargs, note, True
+
+
+def parse_istochnik(vid, istochnik, deystvie, log):
+    if vid == "roll":
+        kw, note, nr, dur = parse_roll(istochnik); return kw, note, nr
+    if vid == "foto": return parse_foto(istochnik)
+    if vid == "dokument": return parse_dokument(istochnik, log)
+    if vid == "golos_okno": return parse_golos_okno(istochnik)
+    if vid == "karta_yug": return parse_karta_yug(istochnik)
+    if vid == "split2": return parse_split2(istochnik)
+    if vid == "map": return parse_map(istochnik)
+    if vid == "chasy_2331": return parse_chasy_2331(istochnik)
+    if vid == "titry_cta": return parse_titry_cta(istochnik)
+    return parse_generic(istochnik, deystvie)
+
+
+# ───────────────────────── слот реплики → t0/t1 кадров (пропорциональное заполнение + деление при нехватке)
+def fill_slot(rows, slot_start, slot_end, log):
+    targets = [r["dur"] for r in rows]
+    total = sum(targets) or 1.0
+    avail = max(0.1, slot_end - slot_start)
+    scale = avail / total
+    max_dur = 2.0 if slot_start < 60.0 else 4.0
+    actual = [min(max_dur, max(0.5, t * scale)) for t in targets]
+    out = []; t = slot_start
+    for r, dd in zip(rows, actual):
+        out.append({"row": r, "t0": round(t, 3), "t1": round(t + dd, 3)}); t += dd
+    shortfall = slot_end - t
+    last_kind = out[-1]["row"]["vid"] if out else None
+    if shortfall > 0.05 and last_kind in TEXT_KINDS:
+        # текстовый кадр не клонируем (иначе два текстовых подряд — гейт build()): просто досиживаем слот
+        out[-1]["t1"] = round(out[-1]["t1"] + shortfall, 3)
+        log.append("СТАТИКА: кадр %d (текстовый, %s) досижен до конца слота реплики %s вместо деления (+%.1f с)"
+                    % (out[-1]["row"]["kadr"], last_kind, out[-1]["row"]["replika"], shortfall))
+        shortfall = 0.0
+    tries = 0
+    while shortfall > 0.05 and tries < 6:
+        last = out[-1]; r = last["row"]
+        extra = min(max_dur, shortfall)
+        clone = dict(r); clone["_split_echo"] = True
+        clone.setdefault("kwargs_patch", {})["cy"] = 0.42 if tries % 2 == 0 else 0.58  # другой наезд/направление
+        out.append({"row": clone, "t0": round(last["t1"], 3), "t1": round(last["t1"] + extra, 3)})
+        log.append("СТАТИКА: кадр %d разделён на два (не хватало кадров на слот реплики %s, +%.1f с, другой наезд)"
+                   % (r["kadr"], r["replika"], extra))
+        t += extra; shortfall = slot_end - t; tries += 1
+    if shortfall > 0.05:
+        log.append("ПЕРЕПОЛНЕНИЕ слота реплики %s: не уместилось %.1f с даже после деления" % (rows[0]["replika"], shortfall))
+    if shortfall < -0.3:
+        log.append("ПЕРЕБОР слота реплики %s: кадры не влезли, превышение %.1f с (даже на минимуме 0,5 с)" % (rows[0]["replika"], -shortfall))
+    return out
+
+
+def main():
+    tl, tl_by_n, words_by_n, track_end = load_voice()
+    rows = read_rows()
+    log = []
+    # группы по replika (в порядке файла), границы слота = начало следующей группы
+    groups = []
+    cur_key = None; cur = []
+    for r in rows:
+        if r["replika"] != cur_key:
+            if cur: groups.append((cur_key, cur))
+            cur_key = r["replika"]; cur = [r]
+        else:
+            cur.append(r)
+    if cur: groups.append((cur_key, cur))
+    starts = [nominal_start(k, tl_by_n, track_end, log) for k, _ in groups]
+    placed_all = []
+    for i, (key, grows) in enumerate(groups):
+        slot_start = starts[i]
+        if key == "fin":
+            slot_end = slot_start + sum(r["dur"] for r in grows)  # хвост без голоса — не масштабируем
+            t = slot_start; placed = []
+            for r in grows:
+                placed.append({"row": r, "t0": round(t, 3), "t1": round(t + r["dur"], 3)}); t += r["dur"]
+        else:
+            slot_end = starts[i + 1] if i + 1 < len(groups) else track_end
+            if slot_end <= slot_start:
+                log.append("ПРЕДУПРЕЖДЕНИЕ: слот реплики %s нулевой/отрицательный (%.2f) — пропускаю масштабирование" % (key, slot_end - slot_start))
+                slot_end = slot_start + sum(r["dur"] for r in grows)
+            placed = fill_slot(grows, slot_start, slot_end, log)
+        for p in placed:
+            # QA: сверить якорь первого кадра группы с реальным началом слота (лог, не блокирует)
+            anchor_abs = resolve_anchor(p["row"], tl_by_n, words_by_n, slot_start, log)
+            if abs(anchor_abs - p["t0"]) > 3.0 and p["row"]["yakor"] != "н":
+                log.append("ЗАМЕТКА: якорь «%s» кадра %d указывает на %.1f с, фактический t0 (после заполнения слота) %.1f с"
+                            % (p["row"]["yakor"], p["row"]["kadr"], anchor_abs, p["t0"]))
+            placed_all.append(p)
+
+    placed_all.sort(key=lambda p: p["row"]["kadr"] if not p["row"].get("_split_echo") else p["row"]["kadr"] + 0.5)
+    by_kusok = {}
+    for p in placed_all:
+        r = p["row"]; kusok = r["kusok"]
+        kwargs, note, needs_review = parse_istochnik(r["vid"], r["istochnik"], r["deystvie_podpis"], log)
+        if r.get("_manual_note"): note = (note + " | " if note else "") + r["_manual_note"]
+        if p.get("kwargs_patch"): kwargs.update(p["kwargs_patch"])
+        if r["kadr"] in KWARGS_PATCH_BY_KADR: kwargs.update(KWARGS_PATCH_BY_KADR[r["kadr"]])
+        entry = {"kadr": r["kadr"], "replika": r["replika"], "yakor": r["yakor"], "t0": p["t0"], "t1": p["t1"],
+                  "dur": round(p["t1"] - p["t0"], 3), "vid": r["vid"], "kwargs": kwargs,
+                  "deystvie_podpis": r["deystvie_podpis"], "zvuk": r["zvuk"], "note": note, "needs_review": needs_review,
+                  "split_echo": bool(r.get("_split_echo"))}
+        by_kusok.setdefault(kusok, []).append(entry)
+
+    for kusok, entries in sorted(by_kusok.items()):
+        entries.sort(key=lambda e: e["t0"])
+        for i in range(1, len(entries)):
+            if entries[i]["vid"] in TEXT_KINDS and entries[i - 1]["vid"] in TEXT_KINDS:
+                log.append("ГЕЙТ (раскадровка): два текстовых кадра подряд — кадры %d (%s) и %d (%s), нужна живая "
+                            "перебивка между ними (roll/foto) — правит Fable в raskadrovka.tsv"
+                            % (entries[i - 1]["kadr"], entries[i - 1]["vid"], entries[i]["kadr"], entries[i]["vid"]))
+        out_path = os.path.join(HERE, "kadry_%s.json" % kusok.lower())
+        json.dump(entries, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        nr = sum(1 for e in entries if e["needs_review"])
+        log.append("%s: %d кадров, из них требуют ручной доводки SPEC — %d" % (kusok, len(entries), nr))
+    open(os.path.join(HERE, "kadry_log.txt"), "w", encoding="utf-8").write("\n".join(log) + "\n")
+    print("\n".join(log))
+    print("готово: %d кусков, лог — f008/kadry_log.txt" % len(by_kusok))
+
+
+if __name__ == "__main__":
+    main()

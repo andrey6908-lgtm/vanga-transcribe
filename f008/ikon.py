@@ -75,10 +75,34 @@ def _suitcase():  # F008: чемоданчик («ядерный чемодан�
             ("lineR", [(0.1, 0.55), (0.9, 0.55)], 0.06), ("circleR", (0.5, 0.55), 0.045)]
 def _clock():  # F008: циферблат студии
     return [("ring", (0.5, 0.5), 0.4, 0.055), ("line", [(0.5, 0.5), (0.5, 0.22)], 0.05), ("line", [(0.5, 0.5), (0.72, 0.56)], 0.05), ("circleR", (0.5, 0.5), 0.05)]
+def _radio():  # F008: радиоприёмник с волной (антенна + волны — волны идут accent-цветом)
+    return [("poly", [(0.1, 0.45), (0.9, 0.45), (0.9, 0.9), (0.1, 0.9)]), ("circleD", (0.3, 0.68), 0.12), ("lineD", [(0.55, 0.6), (0.8, 0.6)], 0.03),
+            ("line", [(0.75, 0.45), (0.88, 0.15)], 0.035),
+            ("lineR", [(0.84, 0.3), (0.95, 0.26)], 0.02), ("lineR", [(0.86, 0.38), (0.98, 0.37)], 0.02), ("lineR", [(0.88, 0.46), (1.0, 0.48)], 0.02)]
+def _leaflet():  # F008: листовка, летящая (лист с загнутым углом + линии текста)
+    return [("poly", [(0.1, 0.05), (0.8, 0.05), (0.95, 0.2), (0.95, 0.95), (0.1, 0.95)]), ("polyD", [(0.8, 0.05), (0.8, 0.2), (0.95, 0.2)]),
+            ("lineD", [(0.22, 0.35), (0.78, 0.35)], 0.03), ("lineD", [(0.22, 0.48), (0.78, 0.48)], 0.03), ("lineD", [(0.22, 0.61), (0.6, 0.61)], 0.03)]
+def _bank():  # F008: банк с замком (фасад с колоннами + замок по центру)
+    return [("poly", [(0.05, 0.3), (0.95, 0.3), (0.95, 0.4), (0.05, 0.4)]), ("poly", [(0.1, 0.4), (0.9, 0.4), (0.9, 0.85), (0.1, 0.85)]), ("polyR", [(0.5, 0.05), (0.08, 0.3), (0.92, 0.3)]),
+            ("ring", (0.5, 0.58), 0.1, 0.035), ("polyR", [(0.4, 0.62), (0.6, 0.62), (0.6, 0.78), (0.4, 0.78)])]
+def _folder():  # F008: папка-дело (корешок + лист внутри)
+    return [("poly", [(0.05, 0.3), (0.4, 0.3), (0.48, 0.4), (0.95, 0.4), (0.95, 0.85), (0.05, 0.85)]), ("lineD", [(0.18, 0.55), (0.82, 0.55)], 0.03), ("lineD", [(0.18, 0.67), (0.6, 0.67)], 0.03)]
+def _chair():  # F008: кресло (с трещиной-«треском» — зигзаг линией по спинке)
+    return [("poly", [(0.2, 0.1), (0.8, 0.1), (0.8, 0.55), (0.2, 0.55)]), ("poly", [(0.12, 0.55), (0.88, 0.55), (0.88, 0.7), (0.12, 0.7)]),
+            ("poly", [(0.18, 0.7), (0.3, 0.7), (0.26, 0.95), (0.14, 0.95)]), ("poly", [(0.7, 0.7), (0.82, 0.7), (0.86, 0.95), (0.74, 0.95)]),
+            ("lineR", [(0.5, 0.12), (0.42, 0.3), (0.58, 0.4), (0.46, 0.53)], 0.03)]
+def _abacus():  # F008: счёты (рама + четыре спицы с костяшками)
+    return [("poly", [(0.08, 0.1), (0.92, 0.1), (0.92, 0.18), (0.08, 0.18)]), ("poly", [(0.08, 0.82), (0.92, 0.82), (0.92, 0.9), (0.08, 0.9)]),
+            ("line", [(0.2, 0.14), (0.2, 0.86)], 0.025), ("line", [(0.4, 0.14), (0.4, 0.86)], 0.025), ("line", [(0.6, 0.14), (0.6, 0.86)], 0.025), ("line", [(0.8, 0.14), (0.8, 0.86)], 0.025)] + \
+           [("circleR", (0.2, 0.3 + i * 0.08), 0.045) for i in range(3)] + [("circleR", (0.4, 0.5 + i * 0.08), 0.045) for i in range(2)] + \
+           [("circleR", (0.6, 0.35 + i * 0.08), 0.045) for i in range(3)] + [("circleR", (0.8, 0.6 + i * 0.08), 0.045) for i in range(2)]
+def _thermometer():  # F008: градусник (столбик accent-цветом, растёт/лопается)
+    return [("poly", [(0.42, 0.08), (0.58, 0.08), (0.58, 0.72), (0.42, 0.72)]), ("circle", (0.5, 0.82), 0.16), ("polyR", [(0.46, 0.3), (0.54, 0.3), (0.54, 0.74), (0.46, 0.74)]), ("circleR", (0.5, 0.82), 0.1)]
 ICONS = {"heli": _heli, "soldier": _soldier, "tank": _tank, "ship": _ship, "envelope": _envelope, "newspaper": _newspaper, "parliament": _parliament, "kremlin": _kremlin, "tv": _tv,
          "reel": _reel, "ballot": _ballot, "epaulet": _epaulet, "seal": _seal, "plane": _plane, "flag": _flag, "calendar": _calendar, "chain": _chain, "mic": _mic, "phone": _phone,
          "handshake": _handshake, "gavel": _gavel, "pin": _pin, "column": _column, "book": _book, "rocket": _rocket, "tower": _tower,
-         "hourglass": _hourglass, "suitcase": _suitcase, "clock": _clock}
+         "hourglass": _hourglass, "suitcase": _suitcase, "clock": _clock,
+         "radio": _radio, "leaflet": _leaflet, "bank": _bank, "folder": _folder, "chair": _chair, "abacus": _abacus, "thermometer": _thermometer}
 
 def _star(cx, cy, r, s):
     pts = []
@@ -152,3 +176,17 @@ def land(name, k, x, y, n=4, size=40, spread=90, color=C.WHITE, accent=C.RED):
         a = math.pi * (0.15 + 0.7 * i / max(1, n - 1)); px = x + math.cos(a) * spread * kk; py = y + 20 + math.sin(a) * spread * 0.5 * kk
         sp = sprite(name, size, color, accent); lay.alpha_composite(sp, (int(px - sp.size[0] / 2), int(py - sp.size[1] / 2)))
     return C.alpha(lay, C.clamp(k * 3))
+def flags_row(k, x0, y, n=8, gap=90, size=60, fall_idx=0, t_fall=0.6, color=C.WHITE, accent=C.RED):
+    """F008 задание Г3: восемь флажков встают в ряд, один (fall_idx) падает после t_fall — Милан, встреча G8"""
+    if k <= 0: return None
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for i in range(n):
+        ki = C.clamp(k * n - i * 0.4)
+        if ki <= 0: continue
+        if i == fall_idx and k > t_fall:
+            kf = C.clamp((k - t_fall) / 0.4); ang = 90 * C.out_cubic(kf); yy = y + 220 * C.out_cubic(kf) * kf; aa = C.clamp(1.4 - kf)
+        else:
+            ang = 0.0; yy = y; aa = 1.0
+        sp = sprite("flag", int(size * C.out_back(ki)), color, accent, ang)
+        lay.alpha_composite(C.alpha(sp, aa), (int(x0 + i * gap - sp.size[0] / 2), int(yy - sp.size[1] / 2)))
+    return lay
