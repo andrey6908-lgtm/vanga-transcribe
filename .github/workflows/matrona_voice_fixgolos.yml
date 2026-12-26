@@ -1,0 +1,46 @@
+name: matrona_voice_fixgolos
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy
+
+      - name: клипы диктора из релиза (докачка; звук диктора не трогаем)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona
+          gh release download matrona -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+          test -d voice/clips || { echo "нет voice/clips из релиза"; exit 1; }
+
+      - name: врезки подлинных голосов — перенарезка по исправленному vrezki.json
+        run: cd matrona && python3 golos_cut.py
+
+      - name: segments.json заново (текст врезок n=2/n=3 теперь верный)
+        run: cd matrona && python3 make_segments.py voice/src/tekst.txt voice/src
+
+      - name: дорожка (пересборка, озвучка диктора НЕ перезаписывается)
+        run: cd matrona && python3 voice_build.py && ffprobe -v error -show_entries format=duration -of csv=p=0 voice/voice.mp3
+
+      - name: выгрузка в релиз matrona
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd matrona
+          tar cf golos_clips.tar voice/golos
+          gh release upload matrona voice/voice.mp3 voice/timeline.json voice/golos/golos_report.json golos_clips.tar voice/src/segments.json voice/src/ozvuchka.txt -R ${{ github.repository }} --clobber
+
+      - name: коммит исправленных врезок (другие файлы не трогаем)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name matrona-voice && git config user.email matrona-voice@users.noreply.github.com
+          git add matrona/voice/timeline.json matrona/voice/src/vrezki.json matrona/voice/src/segments.json
+          git commit -qm "МАТРОНА: исправлена путаница врезок n=2/n=3 (свидетельница и Малахова поменяны местами)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
