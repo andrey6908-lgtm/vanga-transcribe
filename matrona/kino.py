@@ -316,7 +316,7 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
     # его слово 26.12 (K1 принят, последняя мелочь): влёт/выезд карточки документа был 0,5/0,45 с —
     # на сетке листа (раз в 2-5 с) это давало почти пустой тёмный кадр чаще, чем хотелось бы;
     # сократил до 0,3 с — меньше шанс поймать пробой кадр без картинки дольше 0,5 с
-    k_in = C.seg(tt, 0.0, 0.3); k_out = C.seg(tt, d - 0.3, d - 0.05)
+    k_in = C.seg(tt, 0.0, 0.1); k_out = C.seg(tt, d - 0.3, d - 0.05)
     im = doc_img(page); w, h = im.size
     ph = int(H * scale * (1.0 + 0.5 * zoom_box * C.seg(tt, 0.6, 1.6))); pw = int(w * ph / h); page_im = im.resize((pw, ph), Image.LANCZOS)
     # окно просмотра страницы: при box — центр на строке
@@ -342,7 +342,7 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
     if bar and bar_box and abs(ang) <= 0.05:   # полоса только пока карточка не повёрнута (щель вылета)
         s = ph / h; X0, Y0, X1, Y1 = _bar_rect(bar_box, s, x0, y0)
         if bar == "on":
-            kbar = C.seg(tt, 0.5, 0.62)
+            kbar = C.seg(tt, 0.1, 0.18)   # координатор 26.12: полоса видна с первого кадра
             bl = C.layer(); ImageDraw.Draw(bl).rectangle([X0 * SS, Y0 * SS, X1 * SS, Y1 * SS], fill=(8, 8, 8, int(255 * kbar)))
             lays.append(C.done(bl))
         elif bar == "reveal":
@@ -402,8 +402,11 @@ def sh_golos(tt, d, t, clip, bg, kto=None, god=None, foto_=None, win=6.0):
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); fr = ImageDraw.Draw(lay)
         fr.rectangle([(x0 - 4) * SS, (y0 - 4) * SS, (x0 + 424) * SS, (y0 + 424) * SS], outline=WHITE + (int(220 * k),), width=4 * SS)
         lay.paste(im.convert("RGBA"), (x0, y0)); lays.append(C.alpha(lay, k))
-        sub_ = " · ".join(x for x in (kto, god) if x)
-        if sub_: lays.append(C.text_layer([sub_.upper()], "head_l", 24, (225, 225, 228), x0, y0 + 448, "ls", 0.14, a=C.seg(tt, 0.3, 0.7)))
+    # плашка «кто · год» — координатор 26.12: нужна и БЕЗ фото (годного фото нет), в полосе над диаграммой
+    sub_ = " · ".join(x for x in (kto, god) if x)
+    if sub_:
+        yy = (H - SAFE_Y - 420 - 70 + 448) if foto_ else (H - SAFE_Y - 70)
+        lays.append(C.text_layer([sub_.upper()], "head_l", 24, (225, 225, 228), SAFE_X, yy, "ls", 0.14, a=C.seg(tt, 0.3, 0.7)))
     lays.append(FX.osc_strip(golos_wav(clip), 4000, tt, win=win))
     return C.over(img, *lays).convert("RGB")
 
