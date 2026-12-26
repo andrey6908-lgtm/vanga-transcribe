@@ -1,0 +1,46 @@
+name: nechay_voice
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "перезаписать реплики диктора (номера через запятую; пусто = только недостающие)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy
+      - name: реплики из текста + врезки -> segments.json
+        run: cd nechay && python3 make_segments.py
+      - name: клипы диктора из релиза (докачка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd nechay && (gh release download nechay-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar) || echo "клипов ещё нет"
+      - name: озвучка диктора по репликам (голос ПЛАНЕТА)
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: cd nechay && if [ -n "${{ inputs.redo }}" ]; then python3 voice_gen.py --redo "${{ inputs.redo }}"; else python3 voice_gen.py; fi
+      - name: исходники для врезок голосом Нечая
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p nechay/voice/raw
+          cd nechay/voice/raw
+          gh release download nechai-audio-v1 -R ${{ github.repository }} -p "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3" -p "V011_Mudrist_karpatskogo_molfara_film1_seriya5.audio.mp3" --clobber
+          gh release download nechay -R ${{ github.repository }} -p "moliar_1992_JmhCntzcJCA.mp4" --clobber
+      - name: дорожка (диктор + врезки голосом + паузы-титры) и выгрузка
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && python3 voice_build.py && ffprobe -v error -show_entries format=duration -of csv=p=0 voice/voice.mp3
+          tar cf voice_clips.tar voice/clips
+          gh release create nechay-voice -R ${{ github.repository }} --notes "НЕЧАЙ — дорожка голоса" || true
+          gh release upload nechay-voice voice_clips.tar voice/voice.mp3 voice/timeline.json voice/src/segments.json -R ${{ github.repository }} --clobber
+          cd .. && git config user.name nechay-voice && git config user.email nechay@users.noreply.github.com
+          git add nechay/voice/src nechay/voice/timeline.json && git commit -qm "НЕЧАЙ: дорожка голоса по репликам (timeline)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
