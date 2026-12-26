@@ -47,11 +47,12 @@ def sh_search(tt, d, t, bg, query, result="совпадений: 0", lines=None,
 def sh_phone(tt, d, t, bg, pages, **_):
     """pages — список имён файлов scan/*.png (реальные сканы сайтов), листаются вверх внутри экрана телефона."""
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.58)
-    pw, ph = 560, 1150
+    pw, ph = 420, 860   # экран телефона — должен помещаться в кадр 1920x1080 с запасом (не в размер скана!)
     bx0, by0 = (W - pw) // 2, int(H * 0.5 - ph * 0.5)
+    # слой фото/рамки — БЕЗ суперсэмплинга (SS), координаты в нативных пикселях кадра (как sh_doc с page_im)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
     sh, pad = C.shadow_box((pw, ph), 26, 170); lay.paste(sh, (bx0 - pad, by0 - pad))
-    dd.rounded_rectangle([(bx0 - 22) * SS, (by0 - 22) * SS, (bx0 + pw + 22) * SS, (by0 + ph + 22) * SS], radius=52 * SS, fill=(16, 16, 18, 255))
+    dd.rounded_rectangle([bx0 - 22, by0 - 22, bx0 + pw + 22, by0 + ph + 22], radius=52, fill=(16, 16, 18, 255))
     screen = Image.new("RGBA", (pw, ph), (8, 8, 9, 255))
     vy = (tt * 70.0) % max(1.0, ph * 0.9)
     y = -vy
@@ -66,8 +67,8 @@ def sh_phone(tt, d, t, bg, pages, **_):
         y += ih + 40
         if y > ph * 2.2: break
     lay.paste(screen, (bx0, by0), screen)
-    dd.rounded_rectangle([(bx0 - 22) * SS, (by0 - 22) * SS, (bx0 + pw + 22) * SS, (by0 + ph + 22) * SS], outline=(70, 70, 74, 255), width=10 * SS)
-    dd.ellipse([(bx0 + pw / 2 - 5) * SS, (by0 - 12) * SS, (bx0 + pw / 2 + 5) * SS, (by0 - 2) * SS], fill=(40, 40, 44, 255))
+    dd.rounded_rectangle([bx0 - 22, by0 - 22, bx0 + pw + 22, by0 + ph + 22], outline=(70, 70, 74, 255), width=10)
+    dd.ellipse([bx0 + pw / 2 - 5, by0 - 12, bx0 + pw / 2 + 5, by0 - 2], fill=(40, 40, 44, 255))
     k_in = C.seg(tt, 0.0, 0.35)
     lay2 = C.alpha(lay, C.smoother(k_in))
     return C.over(img, lay2).convert("RGB")
@@ -83,7 +84,10 @@ def sh_doclupa(tt, d, t, bg, page, boxes, cap=None, r=185, zoom=2.3, scale=0.80,
     sh, pad = C.shadow_box(card.size, 28, 160); lay.paste(sh, (x0 - pad, y0 - pad)); lay.paste(card, (x0, y0), card)
     lays = [C.alpha(lay, C.smoother(k_in))]
     s = ph / h
-    b0 = boxes[0]; b1 = boxes[1] if len(boxes) > 1 else boxes[0]
+
+    def _center(box):   # boxes приходят из box_px() как [x0,y0,x1,y1] (рект в пикселях страницы) — лупа едет по его центру
+        return ((box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0)
+    b0 = _center(boxes[0]); b1 = _center(boxes[1]) if len(boxes) > 1 else b0
     kk = C.out_cubic(C.clamp(C.seg(tt, d * 0.18, d * 0.82)))
     cxp = b0[0] + (b1[0] - b0[0]) * kk; cyp = b0[1] + (b1[1] - b0[1]) * kk
     sx, sy = x0 + cxp * s, y0 + cyp * s

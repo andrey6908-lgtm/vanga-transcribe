@@ -32,13 +32,13 @@ jobs:
           # голос-врезки и timeline.json всегда свежие из релиза в момент рендера, не из своего архива.
           gh release download matrona -R ${{ github.repository }} -p "golos_clips.tar" --clobber || echo "нет golos_clips.tar"
           gh release download matrona -R ${{ github.repository }} -p "cuts_*.tar" --clobber || true
-          for t in archiv_foto.tar archiv_doc.tar archiv_okno.tar; do [ -f "$t" ] && tar xf "$t" -C archiv; done
+          for t in archiv_foto.tar archiv_doc.tar archiv_okno.tar; do if [ -f "$t" ]; then tar xf "$t" -C archiv; fi; done
           if [ -f golos_clips.tar ]; then
             mkdir -p _golos_raw && tar xf golos_clips.tar -C _golos_raw
             find _golos_raw -name 'golos_*.mp3' -exec cp -f {} archiv/golos_clips/ \;
             rm -rf _golos_raw
           fi
-          for t in cuts_*.tar; do [ -f "$t" ] && tar xf "$t" && cp -n video_out/cut/*.mp4 archiv/video/ 2>/dev/null; done; rm -rf video_out
+          for t in cuts_*.tar; do if [ -f "$t" ]; then tar xf "$t" && cp -n video_out/cut/*.mp4 archiv/video/ 2>/dev/null; fi; done; rm -rf video_out
           mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
           echo "фото: $(ls archiv/foto | wc -l), видео: $(ls archiv/video | wc -l), документы: $(ls archiv/doc 2>/dev/null | wc -l), голос-врезки: $(ls archiv/golos_clips 2>/dev/null | wc -l)"
           python3 gate_ban.py || exit 1
