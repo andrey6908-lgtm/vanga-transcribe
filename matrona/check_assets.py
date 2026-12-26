@@ -59,6 +59,11 @@ def items_of(spec_item):
         out.append(("golos_clips", params.get("clip")))
         if params.get("foto_"):
             out.append(("foto", params.get("foto_")))
+    elif kind in ("doclupa", "doclupa2"):   # приём «лупа над сканом» (kino_extra.py, второй инженер 26.12)
+        out.append(("doc", params.get("page")))
+    elif kind in ("phone", "phone2"):   # приём «лента на телефоне» (kino_extra.py) — pages: список сканов
+        for p in params.get("pages") or []:
+            out.append(("doc", p))
     out += _bg_items(params.get("bg"))
     if params.get("thumb"):
         out.append(("foto", params.get("thumb")))
