@@ -1,0 +1,38 @@
+name: f011_gates
+on:
+  workflow_dispatch:
+    inputs:
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka.json"
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pillow
+      - name: материалы (без ffmpeg — только список файлов для гейта)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          mkdir -p archiv/clips archiv/foto archiv/scans voice
+          for i in 1 2 3; do gh release download f011-src -R ${{ github.repository }} -D archiv/clips --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download f011-foto -R ${{ github.repository }} -p f011_foto.tar.gz -D . --clobber && tar tzf f011_foto.tar.gz >/dev/null 2>&1 && break; sleep 15; done
+          tar xzf f011_foto.tar.gz; cp -n photo/* archiv/foto/ 2>/dev/null || true; cp -n scans/* archiv/scans/ 2>/dev/null || true
+          rm -f f011_foto.tar.gz; rm -rf photo scans
+          echo "клипов: $(ls archiv/clips | wc -l), фото: $(ls archiv/foto | wc -l), сканов: $(ls archiv/scans | wc -l)"
+      - name: гейты на всю раскадровку
+        env:
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd f011 && python3 gates.py --raskadrovka "$RASK" || true
+          cat out/gates_report.json | python3 -c "import json,sys; r=json.load(sys.stdin); print('bad:',len(r['bad'])); print('warn:',len(r['warn']))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f011-gates-report
+          path: f011/out/gates_report.json
