@@ -210,24 +210,34 @@ def pen_layer(text, k, x, y, maxw, px=44, color=WHITE):
     d.line([((px_ + s * 0.8) * SS, (py_ + s * 0.9) * SS), ((px_ + s * 1.25) * SS, (py_ + s * 1.35) * SS)], fill=color + (a,), width=int(2 * SS))
     return C.over(base, C.done(pen))
 def brush_layer(k_cover, k_reveal, w=W, h=H):
-    """приём «кисть закрашивает фигуру» (реплика 52 ENGINE_SPEC): тёмный мазок расширяется по области
-    (неровные пятна вдоль диагонали), затем три контурных силуэта-ангела проступают внутри закрашенной зоны."""
-    lay = C.layer(); d = ImageDraw.Draw(lay)
+    """приём «кисть закрашивает фигуру» (реплика 52 ENGINE_SPEC, его слово 26.12: было похоже на цензурные
+    кляксы — переделано): один мягкий мазок растёт ИЗ УГЛА клейма (не рассыпанные пятна), край размыт
+    гауссом; затем внутри закрашенной зоны проступают три светлых контурных силуэта с крыльями."""
     if k_cover > 0:
-        rng = random.Random(11); steps = 16; kk = C.out_cubic(k_cover)
-        for i in range(steps):
-            if i / steps > kk: break
-            cx_ = w * 0.18 + (w * 0.64) * (i / steps); cy_ = h * 0.30 + (h * 0.35) * (i / steps) + rng.uniform(-28, 28)
-            rr = rng.uniform(65, 125) * SS
-            d.ellipse([(cx_ * SS - rr), (cy_ * SS - rr), (cx_ * SS + rr), (cy_ * SS + rr)], fill=(8, 8, 8, 238))
+        cov = Image.new("L", (w * SS, h * SS), 0); dc = ImageDraw.Draw(cov)
+        k = C.out_cubic(k_cover); r = (0.15 + 0.78 * k) * max(w, h) * SS   # растёт из угла, с запасом перекрывает всю фигуру
+        ox, oy = int(w * 0.22 * SS), int(h * 0.30 * SS)                   # угол клейма, откуда идёт мазок
+        dc.ellipse([ox - r, oy - r, ox + r, oy + r], fill=255)
+        cov = cov.filter(ImageFilter.GaussianBlur(26 * SS))               # мягкий, размытый край — не клякса
+        dark = Image.new("RGBA", (w * SS, h * SS), (10, 9, 8, 235))
+        lay_cover = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0)); lay_cover.paste(dark, (0, 0), cov)
+    else:
+        lay_cover = None
+    lay_reveal = None
     if k_reveal > 0:
+        lay_reveal = C.layer(); d = ImageDraw.Draw(lay_reveal)
         a = int(255 * C.smoother(k_reveal))
         for cxp in (w * 0.33, w * 0.5, w * 0.67):
             cyp = h * 0.45
-            d.polygon([(cxp * SS, (cyp - 70) * SS), ((cxp - 38) * SS, (cyp + 58) * SS), ((cxp + 38) * SS, (cyp + 58) * SS)], outline=(235, 235, 238, a), width=3 * SS)
-            d.arc([(cxp - 92) * SS, (cyp - 42) * SS, cxp * SS, (cyp + 42) * SS], 200, 340, fill=(235, 235, 238, a), width=3 * SS)
-            d.arc([cxp * SS, (cyp - 42) * SS, (cxp + 92) * SS, (cyp + 42) * SS], 200, 340, fill=(235, 235, 238, a), width=3 * SS)
-    return C.done(lay)
+            d.polygon([(cxp * SS, (cyp - 74) * SS), ((cxp - 40) * SS, (cyp + 60) * SS), ((cxp + 40) * SS, (cyp + 60) * SS)],
+                       outline=(240, 240, 242, a), width=4 * SS)
+            d.arc([(cxp - 96) * SS, (cyp - 44) * SS, cxp * SS, (cyp + 44) * SS], 195, 345, fill=(240, 240, 242, a), width=4 * SS)
+            d.arc([cxp * SS, (cyp - 44) * SS, (cxp + 96) * SS, (cyp + 44) * SS], 195, 345, fill=(240, 240, 242, a), width=4 * SS)
+        lay_reveal = C.done(lay_reveal)
+    out = lay_cover.resize((w, h), Image.LANCZOS) if lay_cover is not None else None
+    if lay_reveal is not None:
+        out = C.over(out, lay_reveal) if out is not None else lay_reveal
+    return out
 def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move="in", bw_=None, word_=None, t_word=0.3, dark=0.0, light=True,
             pen_text=None, t_pen=0.2, brush=None):
     """фото всегда с движением; подпись: кто/что · год · источник. pen_text — приём «перо» (реплика 7);
@@ -403,7 +413,7 @@ def sh_shkala(tt, d, t, bg, points, active=None, gap=None, mark=None, title=None
     """points: [(год_или_дата, подпись[, когда_встаёт[, thumb]]), ...] — каждая веха встаёт со звуком
     (щелчок регистрируется в build(), см. EVENTS); gap=(a,b) — подсветить пустоту между вехами a,b
     (индексы); mark=индекс вехи со знаком вопроса; thumb=файл — миниатюра на веху. Поверх затемнённого bg."""
-    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.6)
+    img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.3)   # его слово 26.12: фон читался как чёрный
     n = len(points); x0, x1 = SAFE_X + 160, W - SAFE_X - 160; y = H * 0.52
     lay = C.layer(); dd = ImageDraw.Draw(lay); kl = C.out_cubic(C.seg(tt, 0.0, 0.8))
     dd.rectangle([x0 * SS, (y - 3) * SS, (x0 + (x1 - x0) * kl) * SS, (y + 3) * SS], fill=RED + (255,)); lays = [C.done(lay)]
@@ -425,7 +435,7 @@ def sh_shkala(tt, d, t, bg, points, active=None, gap=None, mark=None, title=None
             for j, ln in enumerate(C.wrap(lab, "head_l", 24, 320)[:2]):
                 lays.append(C.text_layer([ln.upper()], "head_l", 24, (200, 200, 204), x, y + 56 + j * 30, "ms", 0.2, a=k))
         if thumb and k > 0.3:   # выше года/подписи — не пересекается с ними (его слово «один угол — одна надпись» того же духа)
-            im = foto(thumb); s = 110 / im.size[1]; tw_ = int(im.size[0] * s); th_ = 110
+            im = foto(thumb); s = 120 / im.size[1]; tw_ = int(im.size[0] * s); th_ = 120   # его слово 26.12: крупнее
             im = im.resize((tw_, th_), Image.LANCZOS).convert("RGBA")
             lay3 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay3.paste(im, (int(x - tw_ / 2), int(y - 280)), im)
             lays.append(C.alpha(lay3, C.seg(tt, t0_ + 0.2, t0_ + 0.6)))
@@ -507,7 +517,7 @@ def sh_map(tt, d, t, ok=EU, wedges=(), donau=True, points=(), date="", sub="ка
         k = C.seg(tt, 0.2 + i * 0.12, 1.5 + i * 0.12); pts = line[:max(2, int(len(line) * C.out_cubic(k)))]
         if len(pts) < 2: continue
         xy = [(x * SS, y * SS) for x, y in ok.pts(pts)]
-        lay = C.layer(); ImageDraw.Draw(lay).line(xy, fill=(235, 235, 238, 210), width=3 * SS, joint="curve"); lays.append(C.done(lay))
+        lay = C.layer(); ImageDraw.Draw(lay).line(xy, fill=RED + (235,), width=6 * SS, joint="curve"); lays.append(C.done(lay))
     for it in arc:
         name = it[0] if isinstance(it, (list, tuple)) else it
         span = it[1] if isinstance(it, (list, tuple)) and len(it) > 1 else 270
