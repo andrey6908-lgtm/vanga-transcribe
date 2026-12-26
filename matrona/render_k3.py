@@ -84,7 +84,7 @@ SPEC += [
     V(t28[0], "1917_revolution_petrograd", 0, "плакат-растяжка", "Петроград · 1917"),
     F(t28[1], "katushka_magnitofon_02.jpg", "запись", "радио «Радонеж»", zoom=0.10, move="in"),
     V(t28[2], "1930_bells_demolition", 45, None, None, dark=0.2),
-    V(t28[3], "1930_bells_demolition", 48, None, None, dark=0.3),
+    V(t28[3], "1930_bells_demolition", 42, None, None, dark=0.3),
 ]
 
 if __name__ == "__main__":
