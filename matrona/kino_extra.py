@@ -54,18 +54,27 @@ def sh_phone(tt, d, t, bg, pages, **_):
     sh, pad = C.shadow_box((pw, ph), 26, 170); lay.paste(sh, (bx0 - pad, by0 - pad))
     dd.rounded_rectangle([bx0 - 22, by0 - 22, bx0 + pw + 22, by0 + ph + 22], radius=52, fill=(16, 16, 18, 255))
     screen = Image.new("RGBA", (pw, ph), (8, 8, 9, 255))
-    vy = (tt * 70.0) % max(1.0, ph * 0.9)
-    y = -vy
-    for name in pages:
+    valid = []
+    for n in pages:
         try:
-            src = doc_img(name)
+            valid.append((n, doc_img(n)))
         except SystemExit:
-            continue
-        s = pw / src.size[0]; iw, ih = pw, int(src.size[1] * s)
-        crop = src.resize((iw, ih), Image.LANCZOS).convert("RGBA")
-        screen.alpha_composite(crop, (0, int(y)))
-        y += ih + 40
-        if y > ph * 2.2: break
+            pass
+    if valid:
+        vy = (tt * 70.0) % max(1.0, ph * 0.9)
+        y = -vy; i = 0; guard = 0
+        while y < ph and guard < 20:   # лента листается — один скан тоже «заполняет» экран по кругу (зациклен)
+            guard += 1
+            name, src = valid[i % len(valid)]; i += 1
+            s = pw / src.size[0]; iw, ih = pw, int(src.size[1] * s)
+            crop = src.resize((iw, ih), Image.LANCZOS).convert("RGBA")
+            yi = int(y)
+            if yi < 0:   # верх полосы уже ушёл за экран — подрезаем источник, а не сдвигаем холст (dest должен быть неотрицательным)
+                if -yi < ih:
+                    screen.alpha_composite(crop.crop((0, -yi, iw, ih)), (0, 0))
+            elif yi < ph:
+                screen.alpha_composite(crop, (0, yi))
+            y += ih + 40
     lay.paste(screen, (bx0, by0), screen)
     dd.rounded_rectangle([bx0 - 22, by0 - 22, bx0 + pw + 22, by0 + ph + 22], outline=(70, 70, 74, 255), width=10)
     dd.ellipse([bx0 + pw / 2 - 5, by0 - 12, bx0 + pw / 2 + 5, by0 - 2], fill=(40, 40, 44, 255))
