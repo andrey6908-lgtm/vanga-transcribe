@@ -20,11 +20,18 @@ FADE = 0.05
 
 
 def find_video(name):
+    """golosa.tsv «file» на практике приходит то с расширением (N8_sgavVwQLRKc.mkv), то без — пробуем как есть
+    первым делом, затем перебор расширений, затем glob по основе без расширения (Sonnet-Д1, 26.12)"""
+    base, ext0 = os.path.splitext(name)
+    candidates = [name] if ext0 else []
     for d in VIDEO_DIRS:
-        for ext in (".mp4", ".mkv", ".webm", ".mov"):
-            p = os.path.join(d, name + ext)
+        for c in candidates:
+            p = os.path.join(d, c)
             if os.path.exists(p): return p
-        m = glob.glob(os.path.join(d, name + ".*"))
+        for ext in (".mp4", ".mkv", ".webm", ".mov"):
+            p = os.path.join(d, base + ext)
+            if os.path.exists(p): return p
+        m = glob.glob(os.path.join(d, base + ".*"))
         if m: return m[0]
     raise FileNotFoundError("нет видео для подлинного голоса: %s (искал в %s)" % (name, VIDEO_DIRS))
 
