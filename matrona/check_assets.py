@@ -66,7 +66,10 @@ def items_of(spec_item):
 
 
 def kuski():
-    """номера кусков K<n> — по файлам render_k*.py рядом (блоков у Матроны 1..11, не хардкод 1..12)."""
+    """номера кусков K<n> — по файлам render_k*.py рядом (блоков у Матроны 1..11, не хардкод 1..12).
+    MATRONA_PIECES="10,11" (необязательно, его слово 26.12 — четвёртый инженер, рендер по кускам не
+    должен падать из-за чужих недостающих ассетов) сужает список рендеру одного/нескольких кусков;
+    без переменной — поведение прежнее, все куски, ничего не меняется для остальных вызовов."""
     import glob
     import re
     ns = []
@@ -74,6 +77,10 @@ def kuski():
         m = re.search(r"render_k(\d+)\.py$", f)
         if m:
             ns.append(int(m.group(1)))
+    only = os.environ.get("MATRONA_PIECES")
+    if only:
+        want = {int(x) for x in only.split(",") if x.strip()}
+        ns = [n for n in ns if n in want]
     return sorted(ns) or list(range(1, 12))
 
 

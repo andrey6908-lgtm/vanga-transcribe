@@ -38,9 +38,15 @@ jobs:
             find _golos_raw -name 'golos_*.mp3' -exec cp -f {} archiv/golos_clips/ \;
             rm -rf _golos_raw
           fi
-          for t in cuts_*.tar; do if [ -f "$t" ]; then tar xf "$t" && cp -n video_out/cut/*.mp4 archiv/video/ 2>/dev/null; fi; done; rm -rf video_out
+          # tar у cuts_*.tar собран как `cd video_out && tar cf ../cuts_X.tar cut` (matrona_cut.yml) —
+          # внутри пути "cut/...", БЕЗ "video_out/" (его слово 26.12: ни один рендер не прошёл этот шаг,
+          # cp молча не находил файлы по несуществующему "video_out/cut/*.mp4" — найдено четвёртым инженером)
+          for t in cuts_*.tar; do if [ -f "$t" ]; then rm -rf cut; tar xf "$t" && cp -n cut/*.mp4 archiv/video/ 2>/dev/null; fi; done; rm -rf cut video_out
           mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
           echo "фото: $(ls archiv/foto | wc -l), видео: $(ls archiv/video | wc -l), документы: $(ls archiv/doc 2>/dev/null | wc -l), голос-врезки: $(ls archiv/golos_clips 2>/dev/null | wc -l)"
+          # гейты только по запрошенным кускам (его слово 26.12) — чужой недостающий ассет не должен
+          # блокировать рендер кусков, которые у себя уже полностью собраны (MATRONA_PIECES, опционально)
+          export MATRONA_PIECES=$(echo "${{ inputs.pieces }}" | tr 'A-Z,' 'a-z\n' | sed 's/^k//' | paste -sd,)
           python3 gate_ban.py || exit 1
           python3 check_assets.py || exit 1
       - name: рендер/пробы по каждому куску из списка

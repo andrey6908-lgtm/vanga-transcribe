@@ -61,12 +61,18 @@ def check_exact_or_range(code, start):
 
 def kuski():
     """номера кусков K<n> — по файлам render_k*.py, лежащим рядом (не хардкод 1..12, как у Авеля:
-    у Матроны блоков 1..11, но раскадровка может добавить/убрать куски)."""
+    у Матроны блоков 1..11, но раскадровка может добавить/убрать куски). MATRONA_PIECES="10,11"
+    (необязательно, его слово 26.12) сужает список рендеру одного/нескольких кусков — без неё
+    поведение прежнее (см. check_assets.kuski(), та же переменная)."""
     ns = []
     for f in glob.glob(os.path.join(HERE, "render_k*.py")):
         m = re.search(r"render_k(\d+)\.py$", f)
         if m:
             ns.append(int(m.group(1)))
+    only = os.environ.get("MATRONA_PIECES")
+    if only:
+        want = {int(x) for x in only.split(",") if x.strip()}
+        ns = [n for n in ns if n in want]
     return sorted(ns) or list(range(1, 12))
 
 
