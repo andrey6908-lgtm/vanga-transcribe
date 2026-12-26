@@ -101,6 +101,15 @@ def build_spec(Kn, ru_war):
     # 9. map arc (Тула) + badge на предсказании
     add("map", ok=ru_war, wedges=(), donau=False, arc=[("Тула",)], points=[("Тула", "r"), ("Себино", "b")],
         glow=["Себино"], date="1952", label="карта условная · приём 9: arc", badge="предание · 1993")
+    # 10. title typed=True + shake= (реплика 1 ENGINE_SPEC «Матрона»)
+    add("title", bg=bg_v, name="«Без войны все умрёте», жертв будет много", typed=True, px=44, shake=(1.0, 16.0))
+    # 11. foto pen_text= (реплика 7 «перо дописывает строку»)
+    add("foto", key="bg.jpg", place="тест пера", sub="перо", pen_text="…и назвала год", t_pen=0.2, zoom=0.1, move="in")
+    # 12. foto brush= (реплика 52 «кисть закрашивает фигуру»)
+    add("foto", key="bg.jpg", place="тест кисти", sub="кисть", brush=(0.5, 1.5, 1.8, 3.0), zoom=0.08, move="in")
+    # 13. map cracks= (реплика 56 «карта СССР, трещины»)
+    add("map", ok=ru_war, donau=False, cracks=[[(35.6, 53.1), (37.0, 54.5), (39.4, 56.3)]],
+        date="1991", label="карта условная · приём «трещины»")
     return spec
 
 
