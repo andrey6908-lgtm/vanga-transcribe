@@ -26,31 +26,44 @@ jobs:
           ffmpeg -y -i NTV_Zhivaya_Vanga_20231008.mp4 -ss 46:53 -to 46:58 -vn -ac 1 -ar 16000 clips/seg_4654.wav
           ffmpeg -y -i NTV_Zhivaya_Vanga_20231008.mp4 -ss 47:01 -to 47:08 -vn -ac 1 -ar 16000 clips/seg_4702_4707.wav
           ls -la clips/
-      - name: Сравнение (MFCC + косинусное сходство)
+      - name: Сравнение (MFCC косинус + основной тон F0)
         run: |
           python3 - <<'PYEOF'
           import librosa, numpy as np, json
 
-          def feat(path):
+          def mfcc_feat(path):
               y, sr = librosa.load(path, sr=16000, mono=True)
               mfcc = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=20)
               d1 = librosa.feature.delta(mfcc)
               vec = np.concatenate([mfcc.mean(axis=1), mfcc.std(axis=1), d1.mean(axis=1)])
               return vec / (np.linalg.norm(vec) + 1e-9)
 
+          def f0_stats(path):
+              y, sr = librosa.load(path, sr=16000, mono=True)
+              f0, voiced_flag, _ = librosa.pyin(y, fmin=60, fmax=400, sr=sr)
+              f0v = f0[voiced_flag == True]
+              f0v = f0v[~np.isnan(f0v)]
+              if len(f0v) == 0:
+                  return {'mean_hz': None, 'median_hz': None, 'n_voiced_frames': 0}
+              return {'mean_hz': float(np.mean(f0v)), 'median_hz': float(np.median(f0v)), 'n_voiced_frames': int(len(f0v))}
+
           def cos(a, b):
               return float(np.dot(a, b))
 
           names = ['her_ref', 'announcer_ref', 'seg_0257', 'seg_4610', 'seg_4654', 'seg_4702_4707']
-          feats = {n: feat(f'clips/{n}.wav') for n in names}
-          her = feats['her_ref']
-          ann = feats['announcer_ref']
+          mfeats = {n: mfcc_feat(f'clips/{n}.wav') for n in names}
+          f0feats = {n: f0_stats(f'clips/{n}.wav') for n in names}
+          her = mfeats['her_ref']
+          ann = mfeats['announcer_ref']
           baseline = cos(her, ann)
 
-          result = {'baseline_her_vs_announcer': baseline}
+          result = {
+              'baseline_her_vs_announcer_cos': baseline,
+              'f0': f0feats,
+          }
           for n in ['seg_0257', 'seg_4610', 'seg_4654', 'seg_4702_4707']:
-              v = feats[n]
-              result[n] = {'to_her': cos(v, her), 'to_announcer': cos(v, ann)}
+              v = mfeats[n]
+              result[n] = {'to_her_cos': cos(v, her), 'to_announcer_cos': cos(v, ann)}
 
           with open('voice_compare_result.json', 'w', encoding='utf-8') as f:
               json.dump(result, f, indent=2, ensure_ascii=False)
