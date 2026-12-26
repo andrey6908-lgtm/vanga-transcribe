@@ -92,7 +92,7 @@ def gate_margins(frames, bad):
     for f in frames:
         for ov in f.get("overlays", []):
             if ov["type"] not in ("plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title"): continue
-            x0, y0, x1, y1 = S.zone_rect(ov["type"], ov.get("pos"))
+            x0, y0, x1, y1 = S.measured_rect(ov, f)
             if x0 < S.SAFE_X - 40 or y0 < S.SAFE_Y - 40 or x1 > S.W - S.SAFE_X + 40 or y1 > S.H - S.SAFE_Y + 40:
                 bad.append("ПОЛЯ 96/54: кадр %s, наложение %s выходит за безопасную зону" % (f["id"], ov["type"]))
 
@@ -105,7 +105,7 @@ def gate_text_on_text(frames, bad):
         for ov in f.get("overlays", []):
             if ov["type"] not in TEXT_OVERLAY_TYPES and ov["type"] != "voice_diagram": continue
             at = t0 + float(ov.get("at", 0.0)); until = t0 + float(ov.get("until", f["t1"] - t0))
-            rect = S.zone_rect(ov["type"], ov.get("pos")) if ov["type"] != "voice_diagram" else (S.SAFE_X, S.VOICE_Y - 40, S.W - S.SAFE_X, S.VOICE_Y + 40)
+            rect = S.measured_rect(ov, f) if ov["type"] != "voice_diagram" else (S.SAFE_X, S.VOICE_Y - 40, S.W - S.SAFE_X, S.VOICE_Y + 40)
             active.append((at, until, rect, ov["type"]))
         for i in range(len(active)):
             for j in range(i + 1, len(active)):
@@ -126,25 +126,35 @@ def gate_runs(frames, bad):
             bad.append("ТРИ ВСТАВКИ ПОДРЯД (презентация): до кадра %s включительно" % f["id"])
 
 
+def _merge_adjacent(frames_sorted, ident_fn, eps=0.05):
+    """Считает ОДНИМ использованием соседние по времени кадры с одной и той же identity (непрерывное
+    продолжение — та же фраза держит тот же кадр) — его команда 26.12, п.3: «фото/документ»."""
+    from collections import Counter
+    cnt = Counter(); last_ident, last_t1 = None, None
+    for f in frames_sorted:
+        ident = ident_fn(f)
+        if ident is None:
+            last_ident, last_t1 = None, None
+            continue
+        contiguous = (ident == last_ident and last_t1 is not None and abs(float(f["t0"]) - last_t1) < eps)
+        if not contiguous: cnt[ident] += 1
+        last_ident, last_t1 = ident, float(f["t1"])
+    return cnt
+
+
 def gate_repeat(frames, bad):
-    """ПОВТОР ≤2 на весь фильм. Фото — ≤1 раз, но соседние кадры с одним и тем же фото (непрерывное
-    движение, t1 одного ≈ t0 следующего) считаются ОДНИМ использованием (его команда 26.12, п.5)."""
+    """ПОВТОР ≤2 на весь фильм. Фото и документ — соседние кадры с тем же файлом (непрерывное продолжение,
+    t1 одного ≈ t0 следующего) считаются ОДНИМ использованием (его команда 26.12, п.3). Иконка «кнопка»
+    (series=knopka, сквозной образ) — разрешена до 4 раз, остальные иконки — обычное правило ≤2."""
     from collections import Counter
     cnt = {}
     def bump(bucket, ident):
         cnt.setdefault(bucket, Counter())[ident] += 1
-    photo_cnt = Counter()
     frames_sorted = sorted(frames, key=lambda f: f["t0"])
-    last_file, last_t1 = None, None
-    for f in frames_sorted:
-        b = f["base"]
-        if b.get("type") == "photo":
-            fn = b["file"]
-            contiguous = (fn == last_file and last_t1 is not None and abs(float(f["t0"]) - last_t1) < 0.05)
-            if not contiguous: photo_cnt[fn] += 1
-            last_file, last_t1 = fn, float(f["t1"])
-        else:
-            last_file, last_t1 = None, None
+    photo_cnt = _merge_adjacent(frames_sorted, lambda f: f["base"]["file"] if f["base"].get("type") == "photo" else None)
+    doc_ident = lambda f: next(((ov.get("file"), ov.get("highlight")) for ov in f.get("overlays", []) if ov["type"] == "doc"), None)
+    doc_cnt = _merge_adjacent(frames_sorted, doc_ident)
+    knopka_icon_cnt = Counter()
     for f in frames:
         for ov in f.get("overlays", []):
             t = ov["type"]
@@ -153,14 +163,19 @@ def gate_repeat(frames, bad):
             elif t == "year": bump("year", ov.get("text"))
             elif t == "word": bump("word", ov.get("text"))
             elif t == "map": bump("map", ov.get("title"))
-            elif t == "doc": bump("doc", (ov.get("file"), ov.get("highlight")))
-            elif t == "icon": bump("icon", ov.get("name"))
+            elif t == "icon":
+                if ov.get("series") == "knopka": knopka_icon_cnt[ov.get("name")] += 1
+                else: bump("icon", ov.get("name"))
             elif t == "photo_print": photo_cnt[ov.get("file")] += 1
     for bucket, c in cnt.items():
         for ident, n in c.items():
             if ident and n > 2: bad.append("ПОВТОР ≤2 (%s): %r встречается %d раз" % (bucket, ident, n))
+    for ident, n in doc_cnt.items():
+        if ident and n > 2: bad.append("ПОВТОР ≤2 (doc): %r встречается %d раз (соседние кадры уже слиты)" % (ident, n))
     for fn, n in photo_cnt.items():
-        if fn and n > 1: bad.append("ФОТО ≤1 РАЗ: %r встречается %d раз" % (fn, n))
+        if fn and n > 1: bad.append("ФОТО ≤1 РАЗ: %r встречается %d раз (соседние кадры уже слиты)" % (fn, n))
+    for name, n in knopka_icon_cnt.items():
+        if n > 4: bad.append("ИКОНКА «КНОПКА» (series=knopka) >4 раз: %r — %d" % (name, n))
 
 
 def gate_voice_slots(frames, bad):

@@ -29,8 +29,8 @@ def _apath_f011(name):
 C.apath = _apath_f011
 
 SAFE_X, SAFE_Y = 96, 54
-CAP_Y = H - 150            # полоса подписи хроники/фото
-VOICE_Y = H - 70           # полоса диаграммы голоса — НИЖЕ подписи, не пересекается (ГЕЙТЫ п.4)
+CAP_Y = H - 230            # полоса подписи хроники/фото — выше полосы диаграммы с запасом (не пересекаются, ГЕЙТЫ п.4)
+VOICE_Y = H - 60           # полоса диаграммы голоса — отдельно, ниже подписи
 ARCHIV = os.environ["KINO_ARCHIV"]
 FPS = 25
 
@@ -105,8 +105,16 @@ def motion_img(im_or_fn, t, dur, motion, cx0, cy0):
     if callable(im_or_fn):
         if motion in ("pan_l", "pan_r"):
             return im_or_fn(t)
+        img = im_or_fn(t)
+        if motion == "shake":   # резкая ручная тряска (рекомендация НЕХВАТАЕТ-В-ДВИЖКЕ.md §4)
+            amp = 11; dx = int(amp * math.sin(t * 9.0) + amp * 0.5 * math.sin(t * 5.3 + 1))
+            dy = int(amp * math.cos(t * 7.0) + amp * 0.4 * math.sin(t * 6.1 + 2))
+            w, h = img.size; s = 1.045; nw, nh = int(w * s), int(h * s)
+            big = img.resize((nw, nh), Image.LANCZOS)
+            x0 = max(0, min(nw - w, (nw - w) // 2 + dx)); y0 = max(0, min(nh - h, (nh - h) // 2 + dy))
+            return big.crop((x0, y0, x0 + w, y0 + h))
         frac = t / dur if motion != "zoom_out" else (dur - t) / dur
-        img = im_or_fn(t); s = 1.0 + 0.05 * frac
+        s = 1.0 + 0.05 * frac
         if s > 1.001:
             w, h = img.size; nw, nh = int(w * s), int(h * s)
             img = img.resize((nw, nh), Image.LANCZOS)
@@ -118,6 +126,10 @@ def motion_img(im_or_fn, t, dur, motion, cx0, cy0):
         frac = C.clamp(t / dur)
         cx = (0.74 - 0.48 * frac) if motion == "pan_l" else (0.26 + 0.48 * frac)
         return C.kb(im, dur, zoom=0.20 / dur, cx=cx, cy=cy0)
+    if motion == "shake":
+        cx = cx0 + 0.016 * math.sin(t * 9.0) + 0.008 * math.sin(t * 5.3 + 1)
+        cy = cy0 + 0.016 * math.cos(t * 7.0) + 0.008 * math.sin(t * 6.1 + 2)
+        return C.kb(im, t, zoom=0.16 / dur, cx=C.clamp(cx, 0.15, 0.85), cy=C.clamp(cy, 0.15, 0.85))
     tt = (dur - t) if motion == "zoom_out" else t
     return C.kb(im, tt, zoom=rate / dur, cx=cx0, cy=cy0)
 
@@ -194,11 +206,56 @@ def pos_xy_safe(pos, w, h):
     y = min(max(y, SAFE_Y + h / 2), H - SAFE_Y - h / 2)
     return int(round(x)), int(round(y))
 
-def zone_rect(ov_type, pos="center"):
-    """приближённый прямоугольник, который занимает оверлей — для гейта «текст на текст» (ЗАДАЧА 2)"""
+DEFAULT_POS = {"doc": "right", "photo_print": "left", "date_strip": "left", "checklist": "left", "clock": "tr"}
+
+def zone_rect(ov_type, pos=None):
+    """приближённый прямоугольник, который занимает оверлей — для гейта «текст на текст» (ЗАДАЧА 2).
+    pos=None — берём тот же дефолт, что и сам рендерер (DEFAULT_POS), иначе гейт и картинка разойдутся."""
+    pos = pos or DEFAULT_POS.get(ov_type, "center")
     w, h = OV_SIZES.get(ov_type, (400, 140))
     x, y = pos_xy_safe(pos, w, h)
     return (x - w // 2, y - h // 2, x + w // 2, y + h // 2)
+
+def _text_width(text, kind, px, track):
+    d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    return C.text_w(d, text, C.font(kind, px * SS), track) / SS
+
+def measured_rect(ov, frame=None):
+    """прямоугольник оверлея по РЕАЛЬНОЙ ширине текста (шрифтом), не по таблице размеров — его команда
+    26.12, п.4. Структурные типы (doc/checklist/timeline/date_strip/scale) — остаются по zone_rect
+    (их геометрия не текстовая, а карточная/списочная, уже точная по факту)."""
+    t = ov["type"]
+    if t == "plashka":
+        x, y = SAFE_X + 10, H - SAFE_Y - 160
+        w = _text_width(ov.get("text", "").upper(), "head_r", 30, 0.12) + 24
+        return (x, y - 36, x + w + 20, y + 90)
+    if t == "caption":
+        x, y = SAFE_X + 10, _caption_y(ov, frame)
+        text = ov.get("text") or ""
+        parts = [p.strip() for p in text.split("·")]
+        place = parts[0] if parts else ""
+        w = _text_width(place.upper(), "head_r", 30, 0.12) + 24
+        h = 90 if len(parts) > 1 else 56
+        return (x, y - 36, x + w + 20, y + h)
+    if t == "year":
+        w = _text_width(ov.get("text", ""), "head", 150, 0.06)
+        return (W / 2 - w / 2 - 10, H * 0.4 - 120, W / 2 + w / 2 + 10, H * 0.42 + 60)
+    if t == "number":
+        text = ov.get("text", ""); parts = text.split(" ", 1)
+        short_counter = len(text) <= 14 and parts[0].replace(" ", "").isdigit()
+        if short_counter:
+            w = _text_width(text, "head", 260, 0.02) + 60
+            return (W / 2 - w / 2, H / 2 - 220, W / 2 + w / 2, H / 2 + 170)
+        px = 150 if len(text) > 26 else (190 if len(text) > 16 else 230)
+        return (SAFE_X + 40, H / 2 - px * 0.9, W - SAFE_X - 40, H / 2 + px * 0.9)  # text_layer сам ужимает по fit_lines — ширина гарантированно в поле
+    if t == "title":
+        # ov_title рисует через C.text_layer (fit_lines сам ужимает кегль/переносит по ширине) —
+        # по факту ширина всегда в безопасной зоне; меряем только высоту (может вырасти строками при переносе)
+        lines = [ln for ln in ov.get("text", "").split("\n") if ln][:2] or [""]
+        y0 = {"center": H * 0.40, "bottom": H - SAFE_Y - 240, "top": SAFE_Y + 100}.get(ov.get("pos", "center"), H * 0.40)
+        h = 100 * (max(1, len(lines)) + 1) + 40   # +1 строка запасом на перенос длинной фразы
+        return (SAFE_X + 20, y0 - 70, W - SAFE_X - 20, y0 + h)
+    return zone_rect(t, ov.get("pos"))
 
 # ───────────────────────────────────────── буквенные позиции (для word-анимаций)
 def _char_runs(text, fnt, track):
@@ -266,6 +323,10 @@ def ov_word(ov, t, dur, frame):
     elif anim == "rise":
         dy = (1 - C.out_cubic(k_in)) * 50
         C.tracked(d, x0 * SS, (y + dy) * SS, text, fnt, color + (int(255 * a),), track)
+    elif anim == "underline":
+        C.tracked(d, x0 * SS, y * SS, text, fnt, color + (int(255 * a),), track)
+        lw = (total / SS) * C.clamp(t / max(dur * 0.6, 0.2))
+        d.rectangle([x0 * SS, (y + 12) * SS, (x0 + lw) * SS, (y + 16) * SS], fill=C.RED + (int(255 * a),))
     else:  # flash
         C.tracked(d, x0 * SS, y * SS, text, fnt, color + (int(255 * a),), track)
     return C.done(im)
@@ -274,40 +335,73 @@ def ov_plashka(ov, t, dur, frame):
     k = min(C.clamp(t / 0.3), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
     return C.caption(ov["text"], k=k, y=H - SAFE_Y - 160, x=SAFE_X + 10)
 
+def _caption_y(ov, frame):
+    if ov.get("pos") == "top": return SAFE_Y + 140
+    has_plashka = any(o.get("type") == "plashka" for o in (frame.get("overlays", []) if frame else []))
+    return CAP_Y - 150 if has_plashka else CAP_Y   # выше полосы plashka, если оба на одном кадре (ГЕЙТЫ п.4)
+
 def ov_caption(ov, t, dur, frame):
     text = ov.get("text") or (auto_caption(frame["base"]["file"]) if frame["base"].get("type") == "photo" else "")
     parts = [p.strip() for p in text.split("·")]
     place = parts[0]; sub = " · ".join(parts[1:]) if len(parts) > 1 else None
     k = min(C.clamp(t / 0.3), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
-    return C.caption(place, source=sub, k=k, y=CAP_Y, x=SAFE_X + 10)
+    return C.caption(place, source=sub, k=k, y=_caption_y(ov, frame), x=SAFE_X + 10)
 
+_NUM_SAFE_W = None
 def ov_number(ov, t, dur, frame):
+    """«number» в раскадровке держит не только короткие счётчики («269»), но и целые даты/фразы
+    («от сотен тысяч до 2 000 000 · оценки») — безопасная ширина ОБЯЗАТЕЛЬНА для любого текста (ГЕЙТЫ
+    п.3): короткая «ЦИФРА + слово» идёт через C.big_number (бегущий счётчик, кольца), всё остальное —
+    через C.text_layer (fit_lines сам ужимает кегль/переносит строки — не вылезет за поля)."""
     anim = ov.get("anim", "count"); text = ov["text"]; cf = int(ov.get("from", 0))
-    if anim == "stamp":
-        return ov_word({"text": text.split(" ", 1)[0], "anim": "stamp", "px": 220, "y": H * 0.52}, min(t, 0.5), max(dur, 0.5), frame)
-    if anim == "typewriter":
-        return ov_word({"text": text, "anim": "typewriter", "px": 180, "y": H * 0.52}, t, dur, frame)
-    if anim == "grow":   # растёт во весь кадр
-        base = C.big_number(text, label_top=ov.get("label_top"), label_bottom=ov.get("label_bottom"), k=1.0, count_from=cf)
-        sc = 0.3 + 0.7 * C.out_back(C.clamp(t / max(0.7, dur * 0.6)))
-        if sc < 0.999:
-            nw, nh = max(1, int(W * sc)), max(1, int(H * sc))
-            small = base.resize((nw, nh), Image.LANCZOS)
-            base = Image.new("RGBA", (W, H), (0, 0, 0, 0)); base.alpha_composite(small, ((W - nw) // 2, (H - nh) // 2))
+    anim = {"type": "typewriter", "cnt": "count"}.get(anim, anim)
+    global _NUM_SAFE_W
+    if _NUM_SAFE_W is None: _NUM_SAFE_W = W - 2 * (SAFE_X + 60)
+    parts = text.split(" ", 1); short_counter = len(text) <= 14 and parts[0].replace(" ", "").isdigit()
+    k = min(C.clamp(t / 0.35), C.clamp((dur - t) / 0.3) if dur > 0.3 else 1.0)
+    if short_counter and anim in ("count", "grow"):
+        kk = C.clamp(t / max(0.55 * min(dur, 1.6), 0.25)) if anim == "count" else 1.0
+        base = C.big_number(text, label_top=ov.get("label_top"), label_bottom=ov.get("label_bottom"), k=min(kk, 1.0), count_from=cf)
+        if anim == "grow":
+            sc = 0.3 + 0.7 * C.out_back(C.clamp(t / max(0.7, dur * 0.6)))
+            if sc < 0.999:
+                nw, nh = max(1, int(W * sc)), max(1, int(H * sc))
+                small = base.resize((nw, nh), Image.LANCZOS)
+                big = Image.new("RGBA", (W, H), (0, 0, 0, 0)); big.alpha_composite(small, ((W - nw) // 2, (H - nh) // 2)); return big
         return base
-    k = C.clamp(t / max(0.55 * min(dur, 1.6), 0.25))   # count — плавный бегущий счётчик (по умолчанию)
-    return C.big_number(text, label_top=ov.get("label_top"), label_bottom=ov.get("label_bottom"), k=min(k, 1.0), count_from=cf)
+    px = 150 if len(text) > 26 else (190 if len(text) > 16 else 230)
+    y = H / 2 + px * 0.28
+    if anim == "typewriter":
+        n = max(1, int(len(text) * C.clamp(t / max(dur * 0.7, 0.3))))
+        return C.text_layer([text[:n]], "head", px, C.RED, W / 2, y, "ms", 0.02, a=k)
+    lay = C.text_layer([text], "head", px, C.RED, W / 2, y, "ms", 0.02, a=k if anim != "stamp" else C.clamp(t / 0.15))
+    if anim == "stamp":
+        ang = -4 * (1 - C.out_back(C.clamp(t / 0.25)))
+        return lay.rotate(ang, resample=Image.BICUBIC)
+    return lay
 
 def ov_year(ov, t, dur, frame):
+    anim = ov.get("anim", "fade")
     k = min(C.clamp(t / 0.3), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
-    im = C.layer(); d = ImageDraw.Draw(im); f = C.font("head", 150 * SS)
-    C.tracked(d, W / 2 * SS, H * 0.4 * SS, ov["text"], f, C.WHITE + (int(255 * k),), 0.06, "ms")
-    d.rectangle([(W / 2 - 60) * SS, (H * 0.42) * SS, (W / 2 + 60) * SS, (H * 0.42 + 3) * SS], fill=C.RED + (int(255 * k),))
+    im = C.layer(); d = ImageDraw.Draw(im)
+    px = 150
+    if anim == "grow": px = int(90 + 70 * C.out_back(C.clamp(t / 0.4)))
+    f = C.font("head", px * SS)
+    a = int(255 * (k if anim != "stamp" else C.clamp(t / 0.15)))
+    ang = -4 * (1 - C.out_back(C.clamp(t / 0.25))) if anim == "stamp" else 0.0
+    if abs(ang) > 0.05:
+        lay2 = Image.new("RGBA", (int(W * 0.5) * SS, int(H * 0.25) * SS), (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay2)
+        C.tracked(d2, lay2.size[0] / 2, lay2.size[1] * 0.6, ov["text"], f, C.WHITE + (a,), 0.06, "ms")
+        lay2 = lay2.rotate(ang, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(lay2, (int(W / 2 * SS - lay2.size[0] / 2), int(H * 0.4 * SS - lay2.size[1] / 2)))
+    else:
+        C.tracked(d, W / 2 * SS, H * 0.4 * SS, ov["text"], f, C.WHITE + (a,), 0.06, "ms")
+        d.rectangle([(W / 2 - 60) * SS, (H * 0.42) * SS, (W / 2 + 60) * SS, (H * 0.42 + 3) * SS], fill=C.RED + (a,))
     return C.done(im)
 
 def ov_date_strip(ov, t, dur, frame):
     items = ov["items"]; im = C.layer(); d = ImageDraw.Draw(im)
-    x0, y0 = pos_xy_safe(ov.get("pos", "right"), *OV_SIZES["date_strip"])
+    x0, y0 = pos_xy_safe(ov.get("pos", "left"), *OV_SIZES["date_strip"])   # left по умолчанию — doc по умолчанию справа, не пересекаются
     for i, it in enumerate(items):
         tt = t - i * 0.28
         if tt <= 0: continue
@@ -392,6 +486,7 @@ def ov_credits(ov, t, dur, frame):
 
 def ov_icon(ov, t, dur, frame):
     name = ov["name"]; anim = ov.get("anim", "drop"); x, y = pos_xy(ov.get("pos", "right")); size = int(ov.get("size", 110))
+    anim = {"flash": "bounce", "erase": "fall", "strike": "bounce"}.get(anim, anim)
     k = C.clamp(t / 0.5)
     if anim == "arc":
         p0 = pos_xy(ov.get("from", "left")); p1 = pos_xy(ov.get("to", "right"))
@@ -409,6 +504,7 @@ def ov_icon(ov, t, dur, frame):
 # ── документ (скан/цитата)
 def ov_doc(ov, t, dur, frame):
     im = C.layer(); anim = ov.get("anim", "fly_in")
+    anim = {"fly": "fly_in", "type": "underline", "lamp": "unfold"}.get(anim, anim)   # алиасы из раскадровки (НЕХВАТАЕТ-В-ДВИЖКЕ.md §1)
     k = C.clamp(t / 0.45); kk = C.out_cubic(k)
     cw, ch = 640, 440
     card = Image.new("RGB", (cw, ch), (225, 219, 203)); cd = ImageDraw.Draw(card)
