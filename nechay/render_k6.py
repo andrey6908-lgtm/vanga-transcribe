@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """НЕЧАЙ — K6: Вторая запись: темп ниже, крест с красной тканью (n61-80)
-Переведено из sborka/RASKADROVKA.tsv механиком-агентом 26.12.2026 (задание п.3). Порядок планов внутри
-каждой реплики передан через seq() — он сам переставляет виды кадров так, чтобы одинаковый вид не шёл
-подряд (гейт kino.build()), кроме vid (хроника — основа, два РАЗНЫХ клипа подряд разрешены). Слияния
-нескольких строк раскадровки в один вызов (narost-аккумулятор на лице, karta(versii), okna4, silhouette,
-figury3, plashki) сделаны явно по месту — список таких слияний и допущений (фон для абстрактных bg=,
-звук по эвристике) — в отчёте механика. ТАЙМЛАЙН ЧЕРНОВОЙ (озвучка ещё пересобирается) — секунды блоков
-пересчитаются сами через bounds()/repl(), править тут ничего не нужно при обновлении timeline.json."""
+Переведено из sborka/RASKADROVKA.tsv механиком-агентом 26.12.2026 (задание п.3, правки координатора по
+RASKADROVKA_check.txt — круг 2: разнесение повторов "лица у стены" с вариацией движения, doc() через
+_view/_full+box, третя/світова, CTA с текстом). Порядок внутри реплики — через seq()/altorder(). ТАЙМЛАЙН
+ЧЕРНОВОЙ (озвучка пересобирается) — секунды блоков пересчитаются сами через bounds()/repl()."""
 from plan import *
 init(6)
 
@@ -18,7 +15,7 @@ SPEC += seq(61, [
     ("vid", lambda w: V(w, "V014", 5, None, None), 2.6),
     ("word", lambda w: W(w, 'первые две минуты — текст, которого в фильме нет', bg_v("moliar_1992_JmhCntzcJCA", 4570), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 5890, None, None), 2.6),
-    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis.png", 'Проза.ру', 'перевод Карасёва · 29.08.2009', bg_v("moliar_1992_JmhCntzcJCA", 5890)), 3.0),
+    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', 'перевод Карасёва · 29.08.2009', bg_v("moliar_1992_JmhCntzcJCA", 5890), box=None), 3.0),
     ("pechat", lambda w: PECH(w, bg_v("moliar_1992_JmhCntzcJCA", 5890), 'НЕ ПОЗЖЕ АВГУСТА 2009'), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4575, None, None), 2.6),
     ("title", lambda w: T(w, 'Одна копия', 'не позднее августа 2009 · статус: вероятно', bg_v("moliar_1992_JmhCntzcJCA", 4578)), 3.0),
@@ -32,7 +29,7 @@ SPEC += seq(63, [
 SPEC += seq(64, [
     ("word", lambda w: W(w, 'Государства нет', bg_v("moliar_1992_JmhCntzcJCA", 4576), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("moliar_1992_JmhCntzcJCA", 4576), 'В ЗАПИСИ ЕСТЬ · одна копия'), 2.4),
-    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis.png", 'газета', '«лучшей Рады не будет»', bg_v("moliar_1992_JmhCntzcJCA", 4576)), 2.6),
+    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'газета', '«лучшей Рады не будет»', bg_v("moliar_1992_JmhCntzcJCA", 4576), box=None), 2.6),
 ])
 SPEC += seq(65, [
     ("okno", lambda w: OKNO(w, bg_v("moliar_1992_JmhCntzcJCA", 4596), perevod=None, source='голос спрашивающего подкладом'), 2.2),
@@ -53,7 +50,7 @@ SPEC += seq(69, [
     ("word", lambda w: W(w, 'Мы ещё не дошли до вершины беды', bg_v("moliar_1992_JmhCntzcJCA", 4610), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.0),
 ])
 SPEC += seq(70, [
-    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis.png", 'Проза.ру', '29.08.2009 · «будет в семь раз хуже»', bg_v("moliar_1992_JmhCntzcJCA", 4610)), 3.0),
+    ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', '29.08.2009 · «будет в семь раз хуже»', bg_v("moliar_1992_JmhCntzcJCA", 4610), box=None), 3.0),
     ("pechat", lambda w: PECH(w, bg_v("moliar_1992_JmhCntzcJCA", 4610), 'В ЗВУКЕ НЕ НАЙДЕНО'), 2.7),
 ])
 SPEC += seq(71, [
@@ -74,7 +71,7 @@ SPEC += seq(73, [
 SPEC += seq(74, [
     ("word", lambda w: W(w, 'Украина не будет настоящей', bg_v("moliar_1992_JmhCntzcJCA", 4648), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("pechat", lambda w: PECH(w, bg_v("moliar_1992_JmhCntzcJCA", 4648), 'В ЗАПИСИ ЕСТЬ · одна копия'), 2.6),
-    ("golos", lambda w: GD(w, bg_v("moliar_1992_JmhCntzcJCA", 4650), 726.23, 741.036, gap=(730.6718, 736.5942), title='неразборчиво'), 2.6),
+    ("golos", lambda w: GD(w, bg_v("moliar_1992_JmhCntzcJCA", 4650), 722.73, 737.536, gap=(727.1718, 733.0942), title='неразборчиво'), 2.6),
     ("word", lambda w: W(w, 'каждая религия, каждое государство — через кровь · войнами', bg_v("moliar_1992_JmhCntzcJCA", 4650), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "maidan_2014_OhWa4SW-prY", 120, '2014', None), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4655, None, None), 2.0),

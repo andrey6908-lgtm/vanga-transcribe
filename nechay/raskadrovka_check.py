@@ -206,7 +206,10 @@ def main():
                             sec = "%g" % clamped
                         r[3] = r[3].replace(old_tok, new_tok, 1)
                         raw[data_idx[i]] = "\t".join(r)
-                n_at_counter[(num, sec)] += 1
+                # okno (синхронно с голосом) и okna4/split2 (сравнение копий/сторон) — секунда обязана
+                # совпадать, его правило 26.12: считать повтор только для фоновых (не okno/okna4/split2)
+                if vid_ not in ("okno", "okna4", "split2"):
+                    n_at_counter[(num, sec)] += 1
 
         for m in REF_F.finditer(src_):
             num = "F%s" % m.group(1)
@@ -262,8 +265,16 @@ def main():
             continue
         line_no = data_idx[i] + 1
         n_, vid_, src_ = r[0], r[2], r[3]
-        if vid_ == "foto" and re.search(r"zoom\s*=\s*0(\.0+)?\b", src_):
-            add("строка %d (n=%s): фото с zoom=0 — без движения" % (line_no, n_))
+        if vid_ == "foto":
+            zm = re.search(r"zoom\s*=\s*([\d.]+)", src_)
+            if zm:
+                try:
+                    zval = float(zm.group(1))
+                except ValueError:
+                    zval = None
+                if zval is not None and zval < 0.08:
+                    add("строка %d (n=%s): фото zoom=%s — меньше 0.08, почти без движения" % (line_no, n_, zm.group(1)))
+            # без явного zoom= в тексте код всё равно ставит дефолт 0.1 (не статично) — предупреждать не о чем
         if vid_ == "foto" and re.search(r"move\s*=\s*(none|нет)", src_, re.I):
             add("строка %d (n=%s): фото move=none — без движения" % (line_no, n_))
 
@@ -347,10 +358,13 @@ def main():
         for c in FLAG_COLORS:
             if c in low:
                 add("строка %d (n=%s): упоминание цвета флага («%s») в тексте на экране" % (line_no, n_, c))
-        if "третя" in low:
+        # «третя світова» — цитата (Нечай про третью мировую), правило 8 её не касается (его слово 26.12);
+        # ругаемся только на «третя» САМО ПО СЕБЕ (не часть «третя світова»), если оно встретится повторно
+        bare_tretya = re.search(r"третя(?!\s*світова)", low)
+        if bare_tretya:
             tretya_seen += 1
             if tretya_seen > 1:
-                add("строка %d (n=%s): слово «третя» на экране повторно (правило 8: второе «третя» запрещено) — здесь: «%s»" % (line_no, n_, txt))
+                add("строка %d (n=%s): слово «третя» (не «третя світова») на экране повторно (правило 8) — здесь: «%s»" % (line_no, n_, txt))
         vid_here = r[2] if len(r) > 2 else ""
         if vid_here not in SKIP_UA_GATE_KINDS and re.search(r"[іїєґІЇЄҐ]", no_quotes):
             add("строка %d (n=%s): украинская буква вне «кавычек» в тексте на экране: «%s»" % (line_no, n_, txt))

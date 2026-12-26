@@ -113,7 +113,7 @@ def T(when, name, sub, bg, px=92): return (when, "title", dict(bg=bg, name=name,
 def W(when, text, bg, px=150, **p): return (when, "word", dict(bg=bg, text=text, px=px, **p))
 def N(when, value, top, bg, bottom=None, px=220, **p): return (when, "number", dict(bg=bg, value=value, top=top, bottom=bottom, px=px, **p))
 def CR(when, lines, bg, **p): return (when, "credits", dict(bg=bg, lines=lines, **p))
-def CTA(when, bg): return (when, "cta", dict(bg=bg))
+def CTA(when, bg, **p): return (when, "cta", dict(bg=bg, **p))
 
 # ───────────────────────── НОВЫЕ ВИДЫ (задание 26.12: сквозные ходы Нечая — печать/карта/лента/нарост/…).
 # Короткие обёртки в стиле V/F/P/D/M/T/W/N — звук (evt_sfx) ставится здесь по умолчанию, чтобы в раскадровке

@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """НЕЧАЙ — K2: Голос Нечая впервые полноценно; прижизненные интервью (n10-21)
-Переведено из sborka/RASKADROVKA.tsv механиком-агентом 26.12.2026 (задание п.3). Порядок планов внутри
-каждой реплики передан через seq() — он сам переставляет виды кадров так, чтобы одинаковый вид не шёл
-подряд (гейт kino.build()), кроме vid (хроника — основа, два РАЗНЫХ клипа подряд разрешены). Слияния
-нескольких строк раскадровки в один вызов (narost-аккумулятор на лице, karta(versii), okna4, silhouette,
-figury3, plashki) сделаны явно по месту — список таких слияний и допущений (фон для абстрактных bg=,
-звук по эвристике) — в отчёте механика. ТАЙМЛАЙН ЧЕРНОВОЙ (озвучка ещё пересобирается) — секунды блоков
-пересчитаются сами через bounds()/repl(), править тут ничего не нужно при обновлении timeline.json."""
+Переведено из sborka/RASKADROVKA.tsv механиком-агентом 26.12.2026 (задание п.3, правки координатора по
+RASKADROVKA_check.txt — круг 2: разнесение повторов "лица у стены" с вариацией движения, doc() через
+_view/_full+box, третя/світова, CTA с текстом). Порядок внутри реплики — через seq()/altorder(). ТАЙМЛАЙН
+ЧЕРНОВОЙ (озвучка пересобирается) — секунды блоков пересчитаются сами через bounds()/repl()."""
 from plan import *
 init(2)
 
@@ -19,11 +16,11 @@ SPEC += seq(10, [
     ("vid", lambda w: V(w, "V001", 5796, None, None), 1.8),
 ])
 SPEC += seq(11, [
-    ("vid", lambda w: V(w, "V001", 5798, None, None), 2.0),
-    ("golos", lambda w: GD(w, bg_v("V001", 5798), 136.909, 140.457, gap=None, title=None), 2.3),
+    ("vid", lambda w: V(w, "V001", 5970, None, None), 2.0),
+    ("golos", lambda w: GD(w, bg_v("V001", 5975), 136.909, 140.457, gap=None, title=None), 2.3),
 ])
 SPEC += seq(12, [
-    ("word", lambda w: W(w, '«ми йдемо вниз, генофонд вимирає»', bg_v("V001", 5798), px=72), None),
+    ("word", lambda w: W(w, '«ми йдемо вниз, генофонд вимирає»', bg_v("V001", 5980), px=72), None),
 ])
 SPEC += seq(13, [
     ("pechat", lambda w: PECH(w, bg_v("V001", 5799), 'В ЗАПИСИ ЕСТЬ'), 2.3),
@@ -34,14 +31,14 @@ SPEC += seq(14, [
 ])
 SPEC += seq(15, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5803), perevod=None, source=None), 2.4),
-    ("word", lambda w: W(w, '«і Україна»', bg_v("V001", 5802), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.6),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5802), 'В ЗАПИСИ ЕСТЬ'), 1.6),
+    ("word", lambda w: W(w, '«і Україна»', bg_v("V001", 5811, move='left'), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.6),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5814, move='right'), 'В ЗАПИСИ ЕСТЬ'), 1.6),
 ])
 SPEC += seq(16, [
-    ("doc", lambda w: D(w, "S001_unian_2008.png", 'УНИАН', '12.04.2008 · «парламент лучше не будет»', bg_v("V001", 5802)), 3.0),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5802.5), 'ВОЙНЫ НЕТ · РАЗДЕЛА НЕТ'), 2.5),
+    ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008 · «парламент лучше не будет»', bg_v("V001", 5817, move='in'), box=None), 3.0),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5820, move='out'), 'ВОЙНЫ НЕТ · РАЗДЕЛА НЕТ'), 2.5),
     ("vid", lambda w: V(w, "elections_2007_hf0QyqIjAoU", 40, '2007', None), 2.5),
-    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis.png", 'pravda.if.ua', 'запись ноября 2008 · «родова карма»', bg_v("elections_2007_hf0QyqIjAoU", 40)), 3.0),
+    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", 'pravda.if.ua', 'запись ноября 2008 · «родова карма»', bg_v("elections_2007_hf0QyqIjAoU", 40), box=None), 3.0),
     ("foto", lambda w: F(w, "molfar_nechay_03.png", None, None, zoom=0.12), 2.5),
     ("word", lambda w: W(w, 'со времён князя Владимира · виноват не власть, а народ', bg_f("molfar_nechay_03.png", zoom=0.12), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.5),
     ("vid", lambda w: V(w, "V001", 2450, None, None), 2.5),
@@ -52,19 +49,19 @@ SPEC += seq(17, [
     ("word", lambda w: W(w, '«ще не пора»', bg_v("V001", 3460), px=90), None),
 ])
 SPEC += seq(18, [
-    ("word", lambda w: W(w, 'Ещё не время', bg_v("V001", 3460), px=90), 1.1),
+    ("word", lambda w: W(w, 'Ещё не время', bg_v("V001", 5823, move='left'), px=90), 1.1),
 ])
 SPEC += seq(19, [
-    ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5793), ['ВОЙНА', 'РАЗДЕЛ', 'РОССИЯ-ВРАГ']), 3.0),
-    ("doc", lambda w: D(w, "S001_unian_2008.png", '', None, bg_v("V001", 3460)), 2.6),
+    ("plashki", lambda w: PLASHKI(w, bg_v("V001", 5826, move='right'), ['ВОЙНА', 'РАЗДЕЛ', 'РОССИЯ-ВРАГ']), 3.0),
+    ("doc", lambda w: D(w, "S001_unian_2008_view.png", '', None, bg_v("V001", 5829, move='in'), box=None), 2.6),
     ("vid", lambda w: V(w, "V001", 4212, None, None), 2.6),
     ("foto", lambda w: F(w, "gutsulshchyna_01.jpg", 'Гуцульщина', None, zoom=0.1), 2.6),
     ("vid", lambda w: V(w, "V001", 1175, None, None), 2.6),
 ])
 SPEC += seq(20, [
-    ("golos", lambda w: GD(w, bg_v("V001", 1175), 206.167, 227.524, gap=None, title=None), 3.0),
-    ("doc", lambda w: D(w, "S002_report_2010.png", '«Репортер»', '09.02.2010', bg_v("V001", 1175)), 2.6),
-    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis.png", '', None, bg_v("V001", 1175.5)), 2.6),
+    ("golos", lambda w: GD(w, bg_v("V001", 5832, move='out'), 206.167, 227.524, gap=None, title=None), 3.0),
+    ("doc", lambda w: D(w, "S002_report_2010_view.png", '«Репортер»', '09.02.2010', bg_v("V001", 5835, move='left'), box=None), 2.6),
+    ("doc", lambda w: D(w, "S003_pravdaif_2008zapis_view.png", '', None, bg_v("V001", 5838, move='right'), box=None), 2.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5840), perevod=None, source='голос Нечая подкладом'), 2.6),
     ("vid", lambda w: V(w, "V014", 10, 'вторая запись · 2009', None), 2.6),
     ("golos", lambda w: GD(w, bg_v("V001", 5845), 206.167, 227.524, gap=(212.5741, 221.1169), title='неразборчиво'), 2.6),
