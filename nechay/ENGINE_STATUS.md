@@ -455,3 +455,58 @@ n37, НО при включении давала каскадные регрес
 попадают именно туда. Тот же структурный класс, что принятые ранее K3/K5/K8/K10 «три вставки подряд»
 (см. круг 15/16) — не стал продолжать штурмовать в ущерб остальным девяти кускам, которые чисты.
 `gate_ban.py` — чисто; `Kn.build()`: 0 нарушений на K1,K3,K4,K5,K6,K7,K8,K9,K10.
+
+## КАК ПРОДОЛЖИТЬ РЕНДЕР ЧАНКАМИ (её слово 26.12 ~15:40 — на случай перезагрузки ПК/новой вкладки)
+
+Контекст: целые куски (K1-K10) на одном раннере ubuntu-latest не доезжают (K1/K2 старой волны
+умерли без завершения шага «рендер» — память/диск; K4 проскочил случайно). Решение: каждый кусок —
+3 чанка (отдельные прогоны, workers=2) + отдельный прогон-сборка чанков в целый NECHAY_Kn.mp4.
+Не больше ~6-7 прогонов одновременно (лимит GITHUB_TOKEN 1000 запр/час на скачивание релизов).
+
+### Репозиторий и ref
+Все команды: `-R andrey6908-lgtm/vanga-transcribe --ref master`
+
+### 1. Три чанка одного куска (nchunks=3, по одному чанку на прогон)
+```
+gh workflow run nechay_render.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f piece=kN -f chunks=3:0-0 -f workers=2
+gh workflow run nechay_render.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f piece=kN -f chunks=3:1-1 -f workers=2
+gh workflow run nechay_render.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f piece=kN -f chunks=3:2-2 -f workers=2
+```
+(kN = k1…k10; каждый чанк заливает NECHAY_<KN>_chunk_*.mp4 в релиз `nechay`)
+
+### 2. Сборка куска из его трёх чанков (когда все три в релизе)
+```
+gh workflow run nechay_render.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f piece=kN -f chunks=assemble -f workers=2
+```
+(склеивает NECHAY_KN.mp4 + лист NECHAY_KN_sheet.jpg в релиз `nechay`, лист — в results/nechay/ в репо)
+
+### 3. Проба K9 (probe=2, контактный лист каждые 2с, без полного рендера)
+```
+gh workflow run nechay_render.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f piece=k9 -f probe=2
+```
+
+### 4. Склейка целого фильма из готовых кусков (NECHAY_K1.mp4…NECHAY_K10.mp4 уже в релизе nechay)
+```
+gh workflow run nechay_concat.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f pieces="K1 K2 K3 K4 K5 K6 K7 K8 K9 K10" -f name=NECHAY_CELIKOM
+```
+
+### 5. Проверка целого (Whisper на слух + check_final.py)
+```
+gh workflow run nechay_check.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f name=NECHAY_CELIKOM
+```
+
+### 6. Гейты всех кусков разом (build() в облаке, без медиа — быстрая проверка)
+```
+gh workflow run nechay_gates.yml -R andrey6908-lgtm/vanga-transcribe --ref master -f pieces="k1 k2 k3 k4 k5 k6 k7 k8 k9 k10"
+```
+
+### Очередь партий (≤6-7 прогонов разом, следующая — когда предыдущая завершилась)
+Партия 1: K1×3 чанка + K2×3 чанка (ГОТОВО: оба собраны)
+Партия 2: K3×3 чанка + K4×3 чанка (чанки готовы; сборка K3 — проверить, K4 сборка запущена 51968745730)
+Партия 3: K5×3 чанка (готовы, сборка 51970004579) + K6×3 чанка (бегут: 51968762411/775198/792188)
+Партия 4: K7×3 чанка (запущены: 51970011816/015650/019414) + K8×3 чанка
+Партия 5: K9×3 чанка + K10×3 чанка
+Партия 6: K9 probe=2 (контроль) + сборки всех ещё не собранных кусков
+Затем: nechay_concat (целое) → nechay_check (Whisper) → при необходимости nechay_gates.
+Каждую партию запускать ТОЛЬКО когда предыдущая отчиталась success (слушать координатора/смотреть
+`gh run list -R andrey6908-lgtm/vanga-transcribe --workflow nechay_render.yml -L 20`).
