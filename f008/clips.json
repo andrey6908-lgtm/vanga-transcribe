@@ -143,6 +143,18 @@
       "source": "N_milan_chast1_qtw42CyNRJw.mkv",
       "start": 3005,
       "end": 3185
+    },
+    {
+      "tag": "n8v_vlast",
+      "source": "n8zamena_setevizor_2_dfSrZU97ER4.mkv",
+      "start": 120,
+      "end": 270
+    },
+    {
+      "tag": "n8v_start",
+      "source": "n8zamena_setevizor_1_dfSrZU97ER4.mkv",
+      "start": 160,
+      "end": 300
     }
   ]
 }
