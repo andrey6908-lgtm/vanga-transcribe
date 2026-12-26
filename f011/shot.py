@@ -167,13 +167,21 @@ def pos_xy(pos):
         "left": (SAFE_X + 260, H // 2), "right": (W - SAFE_X - 260, H // 2),
     }.get(pos or "center", (W // 2, H // 2))
 
+OV_SIZES = {"plashka": (900, 110), "caption": (820, 90), "year": (520, 220), "number": (560, 260),
+            "doc": (640, 440), "checklist": (560, 420), "timeline": (1400, 140), "date_strip": (420, 500),
+            "split_label": (300, 70), "clock": (260, 260), "scale": (560, 300), "photo_print": (420, 520)}
+
+def pos_xy_safe(pos, w, h):
+    """центр оверлея, зажатый внутрь полей 96/54 с учётом его реального размера (ГЕЙТЫ п.3)"""
+    x, y = pos_xy(pos)
+    x = min(max(x, SAFE_X + w / 2), W - SAFE_X - w / 2)
+    y = min(max(y, SAFE_Y + h / 2), H - SAFE_Y - h / 2)
+    return x, y
+
 def zone_rect(ov_type, pos="center"):
     """приближённый прямоугольник, который занимает оверлей — для гейта «текст на текст» (ЗАДАЧА 2)"""
-    x, y = pos_xy(pos)
-    sizes = {"plashka": (900, 110), "caption": (820, 90), "year": (520, 220), "number": (560, 260),
-              "doc": (760, 520), "checklist": (620, 420), "timeline": (1400, 140), "date_strip": (520, 500),
-              "split_label": (300, 70), "clock": (260, 260), "scale": (700, 300)}
-    w, h = sizes.get(ov_type, (400, 140))
+    w, h = OV_SIZES.get(ov_type, (400, 140))
+    x, y = pos_xy_safe(pos, w, h)
     return (x - w // 2, y - h // 2, x + w // 2, y + h // 2)
 
 # ───────────────────────────────────────── буквенные позиции (для word-анимаций)
@@ -251,7 +259,7 @@ def ov_year(ov, t, dur, frame):
 
 def ov_date_strip(ov, t, dur, frame):
     items = ov["items"]; im = C.layer(); d = ImageDraw.Draw(im)
-    x0, y0 = pos_xy(ov.get("pos", "right"))
+    x0, y0 = pos_xy_safe(ov.get("pos", "right"), *OV_SIZES["date_strip"])
     for i, it in enumerate(items):
         tt = t - i * 0.28
         if tt <= 0: continue
@@ -262,7 +270,7 @@ def ov_date_strip(ov, t, dur, frame):
     return C.done(im)
 
 def ov_checklist(ov, t, dur, frame):
-    items = ov["items"]; x0, y0 = pos_xy(ov.get("pos", "left"))
+    items = ov["items"]; x0, y0 = pos_xy_safe(ov.get("pos", "left"), *OV_SIZES["checklist"])
     return C.overlay_list(items, t, start=0.0, step=float(ov.get("step", 0.5)), x=x0, y=y0 - len(items) * 25, px=34)
 
 def ov_timeline(ov, t, dur, frame):
@@ -279,7 +287,7 @@ def ov_timeline(ov, t, dur, frame):
     return C.done(im)
 
 def ov_clock(ov, t, dur, frame):
-    im = C.layer(); d = ImageDraw.Draw(im); x, y = pos_xy(ov.get("pos", "tr")); r = 90
+    im = C.layer(); d = ImageDraw.Draw(im); x, y = pos_xy_safe(ov.get("pos", "tr"), *OV_SIZES["clock"]); r = 90
     d.ellipse([(x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS], outline=C.WHITE + (230,), width=3 * SS)
     ang = (t / max(dur, 1)) * 2 * math.pi * float(ov.get("turns", 1))
     d.line([(x * SS, y * SS), ((x + r * 0.75 * math.sin(ang)) * SS, (y - r * 0.75 * math.cos(ang)) * SS)], fill=C.RED + (255,), width=3 * SS)
@@ -287,7 +295,7 @@ def ov_clock(ov, t, dur, frame):
     return C.done(im)
 
 def ov_scale(ov, t, dur, frame):
-    im = C.layer(); d = ImageDraw.Draw(im); x0, y0 = pos_xy(ov.get("pos", "center"))
+    im = C.layer(); d = ImageDraw.Draw(im); x0, y0 = pos_xy_safe(ov.get("pos", "center"), *OV_SIZES["scale"])
     kk = C.out_cubic(C.clamp(t / 0.6))
     a, b = ov.get("from", "0"), ov.get("to", "0")
     try: va, vb = float(re.sub(r"[^0-9.]", "", str(a)) or 0), float(re.sub(r"[^0-9.]", "", str(b)) or 0)
@@ -342,7 +350,7 @@ def ov_doc(ov, t, dur, frame):
     if ov.get("sub"):
         cd.text((40, ch - 34), ov["sub"], font=C.font("serif_i", 18), fill=(90, 86, 78))
     shadow, pad = C.shadow_box((cw, ch), blur=24, a=170)
-    x0, y0 = pos_xy(ov.get("pos", "right")); x0 -= cw // 2; y0 -= ch // 2
+    x0, y0 = pos_xy_safe(ov.get("pos", "right"), cw, ch); x0 -= cw // 2; y0 -= ch // 2
     if anim == "fly_in": x0 += int((1 - kk) * (W if ov.get("pos") in ("left", "tl", "bl") else -W) * 0.4)
     if anim == "unfold":
         card = card.resize((cw, max(10, int(ch * kk))), Image.LANCZOS); y0 = y0 + (ch - card.size[1]) // 2
@@ -356,7 +364,7 @@ def ov_photo_print(ov, t, dur, frame):
     im = C.layer(); k = C.clamp(t / 0.4); kk = C.out_cubic(k)
     pw, ph = 420, 520; photo = C.foto(ov["file"]).resize((pw - 30, ph - 90), Image.LANCZOS)
     card = Image.new("RGB", (pw, ph), (244, 242, 236)); card.paste(photo, (15, 15))
-    x0, y0 = pos_xy(ov.get("pos", "left")); x0 -= pw // 2; y0 -= ph // 2
+    x0, y0 = pos_xy_safe(ov.get("pos", "left"), pw, ph); x0 -= pw // 2; y0 -= ph // 2
     anim = ov.get("anim", "slide_in")
     if anim == "slide_in": x0 += int((1 - kk) * (-W * 0.35 if ov.get("pos", "left") in ("left", "tl", "bl") else W * 0.35))
     shadow, pad = C.shadow_box((pw, ph), blur=20, a=150)
