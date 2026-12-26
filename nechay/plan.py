@@ -65,6 +65,27 @@ def repl(n, durs):
         # в раскадровке — ломало правило «кадр не длиннее 2/4 с»). Масштабируем пропорционально в ОБЕ
         # стороны, как и было для сжатия — так все кадры реплики получают честную долю остатка.
         k = total / fixed; durs = [d * k for d in durs]; fixed = total
+        # круг 14 (его слово 26.12): масштабирование в обе стороны может утянуть и без того короткий
+        # кадр раскадровки (напр. «=» на короткую реплику) ниже гейта «короче 0,6с» — особенно когда
+        # добавляются доп. кадры-разрядители и k падает. Чиним «робингудом»: короткие кадры поднимаем
+        # до пола 0.6, разницу забираем у кадров С ЗАПАСОМ (пропорционально их излишку над полом) —
+        # сумма сохраняется, бюджет реплики не меняется.
+        floor = 0.63   # запас над гейтом 0.6с (плавающая точка в редких случаях даёт 0.5999…)
+        for _ in range(4):
+            short_idx = [i for i, d in enumerate(durs) if d < floor]
+            if not short_idx:
+                break
+            deficit = sum(floor - durs[i] for i in short_idx)
+            donors = [i for i in range(len(durs)) if i not in short_idx and durs[i] > floor]
+            headroom = sum(durs[i] - floor for i in donors)
+            if headroom <= 0:
+                break
+            take = min(deficit, headroom)
+            for i in donors:
+                durs[i] -= take * (durs[i] - floor) / headroom
+            for i in short_idx:
+                durs[i] = floor
+        fixed = sum(durs)
     impl = max(0.0, total - fixed) / nimpl if nimpl else 0.0
     out = []; t = t0
     for d in durs: out.append(t); t += (d if d is not None else impl)
@@ -92,10 +113,22 @@ def altorder(items, last=None):
     def conflicts(a, b):
         if a == b: return True
         return a in texty and b in texty
+
+    def classkey(k):
+        # круг 14 (его слово 26.12): сортировка по «сырой» частоте конкретного вида (а не по размеру
+        # всей КОНФЛИКТНОЙ группы texty) давала досрочный расход нейтральных vid-распорок на пары
+        # нетекстовых видов, которые и так не конфликтуют друг с другом (karta/kalendar — разные виды,
+        # соседство безвредно) — а когда очередь доходила до двух последних texty-видов, распорки
+        # кончались и «текст на тексте» всё равно проскакивал. Теперь частота считается по группе
+        # конфликта (все texty — одна группа), вторым ключом — по конкретному виду (не копить
+        # одинаковые подряд внутри самой группы тоже).
+        return "\0TEXTY" if k in texty else k
     pool = list(items); out = []
     while pool:
-        cnt = Counter(it[0] for it in pool); prev = out[-1][0] if out else last
-        pool.sort(key=lambda it: -cnt[it[0]])
+        ccnt = Counter(classkey(it[0]) for it in pool)
+        lcnt = Counter(it[0] for it in pool)
+        prev = out[-1][0] if out else last
+        pool.sort(key=lambda it: (-ccnt[classkey(it[0])], -lcnt[it[0]]))
         pick = next((it for it in pool if not conflicts(it[0], prev)), pool[0])
         pool.remove(pick); out.append(pick)
     return out
@@ -158,5 +191,5 @@ def KAL(when, bg, years, stop=None, label=None, **p):
 def PLASHKI(when, bg, items, **p): return (when, "plashki_gasnut", dict(bg=bg, items=items, **p))
 def FIG3(when, items, bg=None, **p): return (when, "figury3", dict(items=items, bg=bg, **p))
 def SLOVO(when, bg, words, gap_index=None, **p): return (when, "slovo_nabor", dict(bg=bg, words=words, gap_index=gap_index, **p))
-def run(k, spec, music=None, extra=0.0, hush=()):
-    Kn.HUSH = list(hush); Kn.run(spec, "NECHAY_K%d" % k, music=music, extra=extra)
+def run(k, spec, music=None, extra=0.0, hush=(), max_insert_share=None):
+    Kn.HUSH = list(hush); Kn.run(spec, "NECHAY_K%d" % k, music=music, extra=extra, max_insert_share=max_insert_share)

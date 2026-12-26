@@ -209,8 +209,11 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
     y0 += int(H * 0.9 * (1 - C.out_cubic(k_in))) - int(H * 1.1 * C.in_out(k_out))
     ang = -5.0 * (1 - C.out_cubic(k_in))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); card = page_im.convert("RGBA")
+    # его слово 26.12 круг 12: снимок слегка полупрозрачный — живое видео чуть проступает под ним
+    # (не замазывает снимок, 90% непрозрачности достаточно, чтобы текст страницы оставался читаемым)
+    r_, g_, b_, a_ = card.split(); a_ = a_.point(lambda v: int(v * 0.9)); card = Image.merge("RGBA", (r_, g_, b_, a_))
     if abs(ang) > 0.05: card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
-    sh, pad = C.shadow_box(card.size, 30, 180); lay.paste(sh, (x0 - pad, y0 - pad)); lay.paste(card, (x0, y0), card)
+    sh, pad = C.shadow_box(card.size, 30, 180); lay.paste(sh, (x0 - pad, y0 - pad)); lay.alpha_composite(card, (x0, y0))
     lays = [lay]
     if box:
         kb_ = C.seg(tt, 1.0, 1.5)
@@ -669,16 +672,14 @@ def sh_plashki_gasnut(tt, d, t, bg, items):
     img = Image.blend(_bg_live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.4)
     lay = C.layer(); dd = ImageDraw.Draw(lay)
     n = len(items); y0 = H * 0.5 - n * 55; f = C.font("head_l", 44 * SS)
-    # его замечание 26.12 круг 9: в коротком кадре (после масштабирования seq()) плашки не успевали
-    # показаться по очереди — таймер был АБСОЛЮТНЫЙ (не зависел от d). Теперь доля времени на плашку —
-    # d/n, с фиксированной долей на появление/уход внутри своей доли — все N всегда видны по очереди.
-    step = max(0.35, d / max(n, 1)); seg_in = min(0.3, step * 0.3)
+    # его слово 26.12 круг 13: появляются по очереди за ~1,5 с и ОСТАЮТСЯ до конца кадра (не гаснут
+    # по одной — только общий срез на стыке со следующим кадром, его делает движок переходов)
+    stagger = min(0.5, 1.5 / max(n, 1))
     for i, txt in enumerate(items):
         y = y0 + i * 110
-        t0i = i * step
-        on = C.seg(tt, t0i, t0i + seg_in)
-        off = C.seg(tt, t0i + step - seg_in, t0i + step)
-        al = C.smoother(on) * (1 - off)
+        t0i = 0.1 + i * stagger
+        on = C.seg(tt, t0i, t0i + 0.3)
+        al = C.smoother(on)
         if al <= 0: continue
         # ширина по РЕАЛЬНОМУ тексту (его слово 26.12 круг 10: было «на глаз» по числу букв — не совпадало
         # с фактической шириной глифов на 44px, плашка выглядела то пустой, то обрезанной)
@@ -740,10 +741,13 @@ LONG_INSERT = {"okno", "doc", "map", "karta_ua", "lenta", "kalendar", "silhouett
 # характер графический (диаграмма/пиктограмма), не «смотрим видео». Правило «текст на тексте» (TEXTY) эта
 # классификация не трогает — оно по-прежнему про соседство word/number/title/pechat/plashki/slovo_nabor.
 _ALWAYS_LIVE_KIND = {"vid", "foto", "portrait", "okno", "okna4", "split2"}
-_ALWAYS_INSERT_KIND = {"doc", "map", "title", "cta", "credits", "karta_ua", "silhouette", "figury3", "lenta", "kalendar"}
-_DYNAMIC_KIND = {"pechat", "golos_dorozhka", "narost", "word", "number", "slovo_nabor", "plashki_gasnut"}
+_ALWAYS_INSERT_KIND = {"doc", "map", "title", "cta", "credits", "karta_ua", "silhouette", "figury3"}
+_DYNAMIC_KIND = {"pechat", "golos_dorozhka", "narost", "word", "number", "slovo_nabor", "plashki_gasnut", "lenta", "kalendar"}
 def _is_video_backed(params):
-    bg = params.get("bg")
+    # его слово 26.12 круг 12: «любой вид с видео-фоном = живая картинка» — довести до конца. narost
+    # хранит фон под ключом bg_face (не bg) — раньше это ломало проверку и narost всегда уходил во
+    # «вставку» несмотря на живое видео под заголовками; lenta/kalendar туда же (всегда с живым фоном).
+    bg = params.get("bg") or params.get("bg_face")
     return isinstance(bg, tuple) and len(bg) > 0 and bg[0] == "vid"
 def _is_insert(kind, params):
     """True — считать «вставкой» (гейты «три подряд» и «доля экрана»); False — «живая картинка»."""
@@ -802,7 +806,7 @@ def resolve(when):
     if isinstance(when, (int, float)): return float(when)
     if isinstance(when, tuple): return cue(when[0], after=when[1]) if len(when) > 1 else cue(when[0])
     return cue(when)
-def build(spec, first_minute=None, extra=0.0):
+def build(spec, first_minute=None, extra=0.0, max_insert_share=None):
     """раскладывает SPEC по секундам, ставит переходы и звуки склеек, проверяет гейты. Возвращает список кадров [(t0,t1,kind,params,trans,sfx)]."""
     global SHOTS
     fm = FIRST_MINUTE if first_minute is None else first_minute
@@ -842,7 +846,10 @@ def build(spec, first_minute=None, extra=0.0):
     live_s = sum(r[4] - r[0] for r in rows if not _is_insert(r[1], r[2])); ins_s = sum(r[4] - r[0] for r in rows if _is_insert(r[1], r[2])); longest = max(rows, key=lambda r: r[4] - r[0])
     print("КУСОК %s: %.1f с, кадров %d · живая картинка %.1f с (%.0f%%) · вставки %.1f с (%.0f%%) · самый долгий кадр %.2f с (%s @%.1f)" % (
         PIECE, DUR, len(rows), live_s, 100 * live_s / max(DUR, 1), ins_s, 100 * ins_s / max(DUR, 1), longest[4] - longest[0], longest[1], longest[0]))
-    if ins_s > DUR / 3 + 0.01: errs.append("вставки больше трети экранного времени (%.0f%%)" % (100 * ins_s / DUR))
+    # его слово 26.12 круг 12: K9 (лента публикаций со снимками экрана) по заданию — доля вставок выше
+    # обычного, порог поднимается параметром только для него, не меняя гейт для остальных кусков
+    share_lim = max_insert_share if max_insert_share is not None else (1.0 / 3)
+    if ins_s > DUR * share_lim + 0.01: errs.append("вставки больше %.0f%% экранного времени (%.0f%%)" % (100 * share_lim, 100 * ins_s / DUR))
     if errs:
         print("\n".join("ГЕЙТ: " + e for e in errs));
         if os.environ.get("KINO_GATES", "1") == "1": raise SystemExit("гейты не пройдены: %d" % len(errs))
@@ -899,13 +906,13 @@ def sheet(frames_dir, out_path, cols=4, w=480):
         im = Image.open(f).convert("RGB").resize((w, h), Image.LANCZOS); x, y = (i % cols) * w, (i // cols) * (h + 22); sh.paste(im, (x, y))
         d.text((x + 6, y + h + 4), os.path.basename(f)[:-4], fill=(255, 220, 0))
     sh.save(out_path, quality=86)
-def run(spec, name, music=None, extra=0.0):
+def run(spec, name, music=None, extra=0.0, max_insert_share=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--frames", default=""); ap.add_argument("--step", type=float, default=0.0); ap.add_argument("--out", default="out"); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--gates", action="store_true"); ap.add_argument("--nchunks", type=int, default=0); ap.add_argument("--chunks", default=""); ap.add_argument("--assemble", action="store_true")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     if a.gates:
-        os.environ["KINO_GATES"] = "0"; build(spec, extra=extra); return
+        os.environ["KINO_GATES"] = "0"; build(spec, extra=extra, max_insert_share=max_insert_share); return
     import zvuk_gen; zvuk_gen.ensure()
-    build(spec, extra=extra)
+    build(spec, extra=extra, max_insert_share=max_insert_share)
     if a.frames or a.step:
         ts = [float(x) for x in a.frames.split(",") if x] if a.frames else list(np.arange(0.5, DUR + extra, a.step))
         for t in ts: frame(t).save(os.path.join(a.out, "%s_%07.2f.png" % (name, t)))
