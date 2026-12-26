@@ -36,8 +36,14 @@ def cut(slug, start, dur):
     if os.path.exists(dst) and os.path.getsize(dst) > 20000:
         print("уже есть", dst, flush=True)
         return True
+    # точная перемотка (его слово 26.12, лист K1: кадры не совпадали с каталогом): один -ss ДО -i
+    # прыгает на ближайший опорный кадр, который у длинных роликов может быть на несколько секунд
+    # раньше запрошенной секунды — сначала грубый прыжок (pre, с запасом ≥10 с), затем точный
+    # покадровый -ss после -i на остаток (offset ≤10 с).
+    pre = max(0.0, start - 10.0)
+    offset = start - pre
     cmd = [
-        "ffmpeg", "-y", "-loglevel", "error", "-ss", str(start), "-i", src, "-t", str(dur),
+        "ffmpeg", "-y", "-loglevel", "error", "-ss", str(pre), "-i", src, "-ss", str(offset), "-t", str(dur),
         "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "160k", dst,
