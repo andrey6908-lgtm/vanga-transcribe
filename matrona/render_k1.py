@@ -14,8 +14,8 @@ SPEC += [
     T(t1[0], "«Войны не будет, без войны все умрёте». Жертв будет много. Мёртвые будут лежать на земле.",
       None, bg_v("1930_bells_demolition", 0, dark=1.0), typed=True, px=50, shake=(1.5, 18.0)),
     V(t1[1], "2020_moskva_pustaya_02", 0, "Москва", "весна 2020", move="in", **crop("AFP")),
-    V(t1[2], "2020_moskva_pustaya_02", 40, "Москва", "ночь", zoom=0.10, move="in"),
-    V(t1[3], "1930_bells_demolition", 0, "поле", "зима", word_="мёртвые будут лежать на земле", t_word=0.3),
+    V(t1[2], "2020_moskva_pustaya_02", 40, "Москва", None, zoom=0.10, move="in"),
+    V(t1[3], "video_5_live_51min", 190, "поле", "зима", word_="мёртвые будут лежать на земле", t_word=0.3, **crop("Первый")),
 ]
 
 # ── реплика 2 (4.2 с): прижизненное фото, строка проступает поверх того же кадра
@@ -76,7 +76,7 @@ SPEC += [
 t7 = repl(7, [1.5, 0.6, None])
 SPEC += [
     F(t7[0], "matrona_1940s_01.jpg", "Матрона", "прижизненный снимок", zoom=0.10, move="in"),
-    V(t7[1], "1930_bells_demolition", 0, "поле", "зима", dark=0.45),
+    V(t7[1], "starokonushennyy_lane", 210, "Москва", "наши дни", dark=0.45),
     P(t7[2], "matrona_1940s_01.jpg", None, None, dark=0.58, zoom=0.14, move="in", pen_text="…и назвала год", t_pen=0.15),
 ]
 
@@ -91,7 +91,7 @@ SPEC += [
     V(t8[1], "starokonushennyy_lane", 300, "Москва", "наши дни", dark=0.5),
     D(t8[2], "kniga1993_stranitsa.png", None, None, bg8, bar="on", bar_box=BOX_TOP, cx=0.5, cy=0.42),
     V(t8[3], "video_2_pokrovskii", 640, "вещи Матроны", None, dark=0.30),
-    V(t8[4], "1930s_communalka", 190, "Москва", "1930-е"),
+    V(t8[4], "video_2_pokrovskii", 645, "вещи Матроны", None, dark=0.2),
     T(t8[5], "", None, bg_v("1930_bells_demolition", 0, dark=1.0)),
 ]
 S("о ней самой", 0.5)
