@@ -21,9 +21,6 @@ PIECE = {"K": "♔", "Q": "♕", "R": "♖", "B": "♗", "N": "♘", "P": "♙",
 rng = random.Random(7)
 
 # ───────────────────────── тайминг реплик
-def load_timeline():
-    tl = json.load(open(os.path.join(VOICE, "timeline.json"), encoding="utf-8"))
-    return {s["n"]: s for s in tl}
 
 # ───────────────────────── базовые элементы бумажного мира
 _cache = {}
@@ -459,71 +456,12 @@ SFX = {S_cover: "swoosh.mp3", S_clock: "tick.mp3", S_board: "scribble.mp3", S_bo
        S_type: "whoosh.mp3", S_title: "thud.mp3", S_question_demo: "tick.mp3", S_elo_demo: "click.mp3", S_gavel: "thud.mp3", S_case_cover: "swoosh.mp3",
        S_question: "tick.mp3", S_verdict: "thud.mp3", S_rule: "scribble.mp3", S_scoresheet: "scribble.mp3", S_memo: "click.mp3", S_yard: "scribble.mp3"}
 
-def build_shots(tl):
-    """абсолютные кадры: [(t0, t1, fn, kw)]; пауза перед репликой 15 — вопрос с секундомером"""
-    P = plan(); shots = []; ns = sorted(tl); end = tl[ns[-1]]["end"] + 1.0
-    for i, n in enumerate(ns):
-        s = tl[n]; t0 = s["start"]; t1 = tl[ns[i + 1]]["start"] if i + 1 < len(ns) else end
-        if n == 14: t1 = tl[15]["start"] - 3.0          # вопрос идёт до начала паузы
-        if n == 15:                                     # пауза 3 с: секундомер, потом вердикт
-            shots.append((t0 - 3.0, t0, S_question, dict(timer_from=0.0), True))
-        parts = P.get(n, [(1.0, S_type, dict(lines=[s["text"][:40]]))]); total = sum(p[0] for p in parts); tt = t0
-        for frac, fn, kw in parts:
-            d = (t1 - t0) * frac / total; shots.append((tt, tt + d, fn, kw, False)); tt += d
-    return shots
-
-def render(out, smoke=False):
-    os.makedirs(out, exist_ok=True); tl = load_timeline(); shots = build_shots(tl)
-    total = shots[-1][1]; nfr = int(total * FPS); print("реплик", len(tl), "кадров-планов", len(shots), "длительность %.1f с, %d кадров" % (total, nfr))
-    for a, b, fn, kw, _ in shots:
-        if b - a > 5.2: print("ВНИМАНИЕ: план длиннее 5 с: %s %.1f–%.1f" % (fn.__name__, a, b))
-    if smoke:
-        tiles = []
-        for a, b, fn, kw, _ in shots:
-            t = a + min(0.9, (b - a) * 0.6); im = fn(t - a, b - a, t, **kw).convert("RGB"); tiles.append((t, im))
-        cols = 4; tw, th = 480, 270; rows = (len(tiles) + cols - 1) // cols; sh = Image.new("RGB", (cols * tw, rows * (th + 24)), (20, 20, 20)); d = ImageDraw.Draw(sh)
-        for i, (t, im) in enumerate(tiles):
-            sh.paste(im.resize((tw, th), Image.LANCZOS), ((i % cols) * tw, (i // cols) * (th + 24))); d.text(((i % cols) * tw + 6, (i // cols) * (th + 24) + th + 4), "%.1f с" % t, fill=(230, 230, 230))
-        sh.save(os.path.join(out, "smoke_b.jpg"), quality=85); print("smoke →", os.path.join(out, "smoke_b.jpg")); return
-    vpath = os.path.join(out, "delo1_b_video.mp4")
-    p = subprocess.Popen([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", vpath], stdin=subprocess.PIPE)
-    si = 0
-    for f in range(nfr):
-        t = f / FPS
-        while si + 1 < len(shots) and t >= shots[si][1]: si += 1
-        a, b, fn, kw, _ = shots[si]; im = fn(t - a, b - a, t, **kw).convert("RGB")
-        # склейка: короткий наплыв 4 кадра
-        if t - a < 4 / FPS and si > 0:
-            pa, pb, pfn, pkw, _ = shots[si - 1]; prev = pfn(pb - pa - 1 / FPS, pb - pa, t, **pkw).convert("RGB"); im = Image.blend(prev, im, (t - a) * FPS / 4 + 0.25)
-        im = C.grain(im, t, 0.03); p.stdin.write(np.asarray(im, np.uint8).tobytes())
-        if f % 300 == 0: print("кадр", f, "/", nfr, flush=True)
-    p.stdin.close(); p.wait()
-    # ── звук: голос + подложка + звук на каждой склейке
-    SR = 48000
-    def load(path, dur=None):
-        cmd = [C.ffmpeg(), "-v", "error", "-i", path] + (["-t", "%.3f" % dur] if dur else []) + ["-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]
-        return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32)
-    mix = np.zeros(int(total * SR) + SR, np.float32); v = load(os.path.join(VOICE, "voice.mp3")); mix[:len(v)] += v
-    try:
-        m = load(os.path.join(ZVUK, "mystery.mp3"))
-        if len(m) < len(mix): m = np.tile(m, int(len(mix) / len(m)) + 1)
-        m = m[:len(mix)].copy(); fade = np.linspace(1, 0, 2 * SR); m[-2 * SR:] *= fade; mix += m * 0.16
-    except Exception as e: print("подложка:", e)
-    last = {}
-    for a, b, fn, kw, _ in shots:
-        name = SFX.get(fn, "click.mp3")
-        try:
-            s = load(os.path.join(ZVUK, name), 1.6); i0 = int(a * SR); g = 0.42 if name in ("thud.mp3",) else 0.3
-            mix[i0:i0 + len(s)] += s[:len(mix) - i0] * g
-        except Exception as e: print("sfx", name, e)
-    pk = np.max(np.abs(mix)) or 1.0
-    if pk > 0.98: mix *= 0.98 / pk
-    wav = os.path.join(out, "mix.wav"); subprocess.run([C.ffmpeg(), "-y", "-v", "error", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-i", "-", wav], input=mix[:int(total * SR)].astype(np.float32).tobytes(), check=True)
-    final = os.path.join(out, "ДЕЛО-1 — концепция Б ПАПКА ДЕЛА.mp4")
-    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", vpath, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
-    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1,scale=384:-1,tile=5x%d" % (int(total) // 5 + 1), "-frames:v", "1", os.path.join(out, "sheet_b.jpg")], check=True)
-    print("готово:", final)
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out_b"); ap.add_argument("--smoke", action="store_true"); a = ap.parse_args()
+    import sudlib as L
+    tl = L.load_timeline(); shots = L.build_shots(tl, plan(), S_question, dict(timer_from=0.0), S_type)
+    if a.smoke: L.smoke(shots, a.out, "smoke_b.jpg"); return
+    L.encode(shots, a.out, "ДЕЛО-1 — концепция Б ПАПКА ДЕЛА.mp4", SFX, "mystery.mp3", 0.16, "sheet_b.jpg", post=lambda im, t: C.grain(im, t, 0.03))
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out_b"); ap.add_argument("--smoke", action="store_true"); a = ap.parse_args()
-    render(a.out, a.smoke)
+    main()
