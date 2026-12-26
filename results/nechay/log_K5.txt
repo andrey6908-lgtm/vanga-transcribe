@@ -5,5 +5,6 @@
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/elections_2007_hf0QyqIjAoU.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/yanukovich_2010_JRFbBNnaalk.mp4 (кэш ограничен 2)
-КУСОК K5: 118.6 с, кадров 44 · живая картинка 89.0 с (75%) · вставки 29.6 с (25%) · самый долгий кадр 5.05 с (okno @5.8)
+НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
+КУСОК K5: 118.6 с, кадров 45 · живая картинка 105.7 с (89%) · вставки 12.9 с (11%) · самый долгий кадр 5.05 с (okno @5.8)
 готово: out/NECHAY_K5.mp4
