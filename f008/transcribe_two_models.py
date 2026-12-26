@@ -81,25 +81,32 @@ def transcribe_clip(wav: Path, model, model_name: str, tag: str) -> dict:
         "segment_count": len(result["segments"])
     }
 
-def compare_transcripts(tag: str, r_medium: dict, r_large: dict) -> dict:
-    """Сравнивает две расшифровки и создаёт сводку с меткой расхождений"""
+def compare_transcripts(tag: str, r_medium: dict, r_large: dict, clip: dict) -> dict:
+    """Сравнивает две расшифровки и создаёт сводку с меткой расхождений.
+    words[*].start/end — СЕКУНДЫ ВНУТРИ ВЫРЕЗАННОГО КЛИПА (0 = clip_start_abs).
+    Абсолютное время в исходнике = clip_start_abs + start."""
     words_m = r_medium["words"]
     words_l = r_large["words"]
     text_m = r_medium["text"]
     text_l = r_large["text"]
-    
+
     # Простое сравнение текста
     diverged = text_m.lower() != text_l.lower()
-    
+
     return {
         "tag": tag,
+        "source": clip["source"],
+        "clip_start_abs": clip["start"],
+        "clip_end_abs": clip["end"],
         "medium": {
             "text": text_m,
-            "word_count": len(words_m)
+            "word_count": len(words_m),
+            "words": words_m
         },
         "large_v3": {
             "text": text_l,
-            "word_count": len(words_l)
+            "word_count": len(words_l),
+            "words": words_l
         },
         "diverged": diverged,
         "divergence_note": "МОДЕЛИ РАЗОШЛИСЬ" if diverged else "совпадают"
@@ -136,7 +143,7 @@ def main():
             cut_clip(source, start, end, wav_file)
             r_m = transcribe_clip(wav_file, model_medium, "medium", tag)
             r_l = transcribe_clip(wav_file, model_large, "large-v3", tag)
-            comp = compare_transcripts(tag, r_m, r_l)
+            comp = compare_transcripts(tag, r_m, r_l, clip)
             all_results.append(comp)
         except Exception as e:
             print(f"    ОШИБКА: {e}", file=sys.stderr)
