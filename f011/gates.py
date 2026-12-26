@@ -44,7 +44,7 @@ def gate_files(frames, bad):
     need_video, need_photo = set(), set()
     for f in frames:
         for fn in S.used_files(f):
-            if any(fn.endswith(ext) for ext in (".mp4", ".mov", ".webm")): need_video.add(fn)
+            if any(fn.endswith(ext) for ext in (".mp4", ".mov", ".webm", ".mkv", ".avi")): need_video.add(fn)
             elif fn: need_photo.add(fn)
     for fn in sorted(need_video):
         p = S.apath("clips", fn)
@@ -152,7 +152,7 @@ def gate_repeat(frames, bad):
         cnt.setdefault(bucket, Counter())[ident] += 1
     frames_sorted = sorted(frames, key=lambda f: f["t0"])
     photo_cnt = _merge_adjacent(frames_sorted, lambda f: f["base"]["file"] if f["base"].get("type") == "photo" else None)
-    doc_ident = lambda f: next(((ov.get("file"), ov.get("highlight")) for ov in f.get("overlays", []) if ov["type"] == "doc"), None)
+    doc_ident = lambda f: next(((ov.get("file"), ov.get("highlight") or ov.get("text", "")[:40]) for ov in f.get("overlays", []) if ov["type"] == "doc"), None)
     doc_cnt = _merge_adjacent(frames_sorted, doc_ident)
     knopka_icon_cnt = Counter()
     for f in frames:
