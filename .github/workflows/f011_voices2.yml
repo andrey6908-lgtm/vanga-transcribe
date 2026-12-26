@@ -19,6 +19,24 @@ jobs:
           - key: andropov_pohorony_brezhneva
             model: medium
             lang: ru
+          - key: hruschev_ne_letayte_seg
+            model: large-v3
+            lang: ru
+          - key: brezhnev_usa_visit_1973
+            model: medium
+            lang: ru
+          - key: brezhnev_xxv_syezd_1976_a
+            model: medium
+            lang: ru
+          - key: brezhnev_xxv_syezd_1976_b
+            model: medium
+            lang: ru
+          - key: brezhnev_helsinki_1975
+            model: medium
+            lang: ru
+          - key: brezhnev_dekabr_1972
+            model: medium
+            lang: ru
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
