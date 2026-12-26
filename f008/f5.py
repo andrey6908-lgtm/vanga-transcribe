@@ -70,11 +70,18 @@ FW, FH = 1120, 840
 FX, FY = 160, 112
 _vids = {}
 def _video_path(name):
+    """name приходит то с расширением (roll: «hronika_x.mkv», имя из raskadrovka), то без (golos: «file» из
+    golosa.tsv бывает и так, и так — см. golos_cut.find_video) — пробуем как есть первым делом, расширение
+    добавляем, только если его ещё нет (его слово 26.12: иначе hronika_x.mkv.mp4 не находится никогда)."""
+    base, ext0 = os.path.splitext(name)
     for d in (os.path.join(HERE, "video"), os.path.join(HERE, "video", "dobor")):
-        for ext in (".mp4", ".mkv", ".webm", ".mov"):
-            p = os.path.join(d, name + ext)
+        if ext0:
+            p = os.path.join(d, name)
             if os.path.exists(p): return p
-    return os.path.join(HERE, "video", name + ".mp4")  # путь для гейта «нет видео», даже если файла ещё нет
+        for ext in (".mp4", ".mkv", ".webm", ".mov"):
+            p = os.path.join(d, base + ext)
+            if os.path.exists(p): return p
+    return os.path.join(HERE, "video", (base or name) + ".mp4")  # путь для гейта «нет видео», даже если файла ещё нет
 def vid(n):
     """n — номер реплики (golos); видео первоисточника с секунды src_start из voice/timeline.json"""
     if n not in _vids:
@@ -153,7 +160,12 @@ def top_shade(img, h=260, k=0.7):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 _foto_cache = {}
 def foto(name, maxw=2100):
+    """его слово 26.12: техзаглушка «АРХИВ · ИМЯ» в кадре запрещена ВСЕГДА — если фото нет на диске,
+    падаем здесь, а не рисуем placeholder (C.foto молча рисует его же); вызывающие с намеренной
+    стилизацией (sh_dokument) сами проверяют наличие файла ДО вызова foto() и сюда не долетают."""
     if name not in _foto_cache:
+        if not os.path.exists(C.apath(name)):
+            raise SystemExit("ГЕЙТ: фото не нашлось на диске при рендере — %s (искал в archiv/, archiv/foto, archiv/foto_sbor)" % name)
         im = C.foto(name)
         if im.size[0] > maxw: im = im.resize((maxw, int(im.size[1] * maxw / im.size[0])), Image.LANCZOS)
         _foto_cache[name] = im
@@ -224,20 +236,23 @@ def map_base(ok, hot=None, lift=22):
         a += (lift * mask)[:, :, None]; a -= (8 * (1 - mask))[:, :, None]
         _mb[key] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
     return _mb[key].copy()
+MAP_GLOW = (224, 96, 32)   # оранжево-красное свечение точек (F008, стандарт п.9: карта светлая)
+MAP_LABEL = (56, 50, 42)   # тёмные подписи на светлой карте
 def map_points(t, ok, items, px=30):
     lay = C.layer(); d = ImageDraw.Draw(lay); f = C.font("head_r", px * SS)
     for lab, lon, lat, t0, side in items:
         k = C.seg(t, t0, t0 + 0.5)
         if k <= 0: continue
         x, y = ok.xy(lon, lat); x, y = x * SS, y * SS; a = int(255 * C.smoother(k))
-        r = 5 * SS * (0.6 + 0.4 * C.out_back(k))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=C.WHITE + (a,))
+        pulse_k = 0.75 + 0.25 * math.sin(t * 3.4 + lon)  # «пульсируют» — задание Г3 стандарт п.9
+        r = 5 * SS * (0.6 + 0.4 * C.out_back(k)) * pulse_k
+        d.ellipse([x - r, y - r, x + r, y + r], fill=MAP_GLOW + (a,))
         rr = r * (1.8 + 1.6 * (1 - C.out_cubic(k)))
-        d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=C.WHITE + (int(a * 0.4),), width=SS)
-        if side == "r": C.tracked(d, x + 14 * SS, y + px * 0.36 * SS, lab.upper(), f, C.WHITE + (a,), 0.14)
-        elif side == "l": C.tracked(d, x - 14 * SS, y + px * 0.36 * SS, lab.upper(), f, C.WHITE + (a,), 0.14, "rs")
-        elif side == "b": C.tracked(d, x, y + px * 1.3 * SS, lab.upper(), f, C.WHITE + (a,), 0.14, "ms")
-        else: C.tracked(d, x, y - 12 * SS, lab.upper(), f, C.WHITE + (a,), 0.14, "ms")
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=MAP_GLOW + (int(a * 0.5),), width=SS)
+        if side == "r": C.tracked(d, x + 14 * SS, y + px * 0.36 * SS, lab.upper(), f, MAP_LABEL + (a,), 0.14)
+        elif side == "l": C.tracked(d, x - 14 * SS, y + px * 0.36 * SS, lab.upper(), f, MAP_LABEL + (a,), 0.14, "rs")
+        elif side == "b": C.tracked(d, x, y + px * 1.3 * SS, lab.upper(), f, MAP_LABEL + (a,), 0.14, "ms")
+        else: C.tracked(d, x, y - 12 * SS, lab.upper(), f, MAP_LABEL + (a,), 0.14, "ms")
     return C.done(lay)
 def country_ring(name):
     best = None

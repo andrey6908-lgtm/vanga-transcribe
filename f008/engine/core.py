@@ -5,6 +5,7 @@
 Мир фильма: графит · бумага · белый; красный ТОЛЬКО для линии и чисел.
 Кадр 1920×1080, 30 к/с. Всё рисуется numpy + PIL, клипы считаются в облаке.
 """
+import glob
 import math
 import os
 import subprocess
@@ -405,11 +406,19 @@ def placeholder(label, size=(W, H)):
 
 
 def apath(name):
-    """файл архива: в корне папки архива или в подпапках foto/video/dokumenty"""
+    """файл архива: в корне папки архива или в подпапках foto/video/dokumenty; если точного имени нет —
+    пробуем по основе без расширения через glob (его слово 26.12: в raskadrovka расширение у фото иногда
+    не дописано — «nemtsov_2015_01» вместо «nemtsov_2015_01.jpg»; видео сюда приходит уже абсолютным путём
+    из f5._video_path и находится на первом же шаге, до glob дело не доходит)"""
     for sub in ("", "foto", "foto_sbor", "video", "dokumenty"):
         p = os.path.join(ARCHIV, sub, name)
         if os.path.exists(p):
             return p
+    stem = os.path.splitext(name)[0]
+    for sub in ("", "foto", "foto_sbor", "dokumenty"):
+        m = glob.glob(os.path.join(ARCHIV, sub, stem + ".*"))
+        if m:
+            return m[0]
     return os.path.join(ARCHIV, name)
 
 

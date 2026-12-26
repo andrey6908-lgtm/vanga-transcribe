@@ -152,7 +152,7 @@ def caption(place, date=None, k=1.0, y=CAP_Y, x=SAFE_X):
     return C.caption(place, date, None, k=k, y=y, x=x)
 def date_tag(text, k, sub="карта условная"):
     return K.date_tag(text, k, x=W - SAFE_X, y=SAFE_Y + 70, px=56, sub=sub)
-def pulse(ok, lon, lat, tt, color=C.RED, n=3, r1=70):
+def pulse(ok, lon, lat, tt, color=f5.MAP_GLOW, n=3, r1=70):
     lay = C.layer(); d = ImageDraw.Draw(lay); px, py = ok.xy(lon, lat); px, py = px * SS, py * SS
     for j in range(n):
         ph = (tt * 0.7 + j / n) % 1.0; r = (8 + r1 * ph) * SS
@@ -606,14 +606,23 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
 # ── чужое архивное видео (b-roll), в рамке с честной подписью; поверх можно класть только дату/подпись
 _rolls = {}
 def _roll(name, src_start=0.0):
+    """его слово 26.12 (брак листа К1): C.Vid(name) резолвит через apath()/KINO_ARCHIV — а хроника лежит
+    в f008/video/ и f008/video/dobor/ (f5._video_path, туда её кладёт f008_render.yml), не в archiv/video/;
+    поэтому каждый roll был плейсхолдером «АРХИВ · <ИМЯ>», даже когда файл реально на диске. Резолвим
+    абсолютный путь через f5._video_path (apath() с абсолютным путём просто вернёт его же, короткое замыкание)."""
     key = (name, round(src_start, 2))
-    if key not in _rolls: _rolls[key] = C.Vid(name, src_start=src_start)
+    if key not in _rolls:
+        real = f5._video_path(name)
+        _rolls[key] = C.Vid(real, src_start=src_start)
     return _rolls[key]
 def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None):
     """b-roll из video/ или video/dobor/ (имя файла без пути, src_start — секунда внутри файла); гейт: d > 5,2 с — брак
     (задание «ПРАВИЛА»: чужое видео не длиннее 4–5 с)"""
     if d > 5.2: raise SystemExit("ГЕЙТ: чужое видео дольше 5,2 с (%.1f с) — %s" % (d, name))
-    v = _roll(name, src_start); im = v.at(tt)
+    v = _roll(name, src_start)
+    if not v.ok:  # его слово 26.12: техзаглушка с именем файла в кадре запрещена ВСЕГДА — падать, не рисовать
+        raise SystemExit("ГЕЙТ: видео не нашлось на диске при рендере (roll) — %s (искал в video/, video/dobor/)" % name)
+    im = v.at(tt)
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
     img = grade(img.convert("RGB"), 0.35)
     lays = [caption(place, date, C.seg(tt, 0.25, 0.7))] if place else []
@@ -662,11 +671,11 @@ def sh_karta_yug(tt, d, t, points, open_names=True, date="карта услов�
         if k <= 0: continue
         x, y = SOUTH.xy(*PT_SOUTH[name]); a = int(255 * C.smoother(k))
         lay = C.layer(); dd = ImageDraw.Draw(lay)
-        r = 7 * SS * (0.6 + 0.4 * C.out_back(k)); ph = (tt * 0.8 + i * 0.2) % 1.0; rr = (10 + 60 * ph) * SS
-        dd.ellipse([x * SS - rr, y * SS - rr, x * SS + rr, y * SS + rr], outline=C.RED + (int(200 * (1 - ph)),), width=2 * SS)
-        dd.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=C.RED + (a,))
+        r = 7 * SS * (0.6 + 0.4 * C.out_back(k)) * (0.8 + 0.2 * math.sin(tt * 3.4 + i)); ph = (tt * 0.8 + i * 0.2) % 1.0; rr = (10 + 60 * ph) * SS
+        dd.ellipse([x * SS - rr, y * SS - rr, x * SS + rr, y * SS + rr], outline=f5.MAP_GLOW + (int(200 * (1 - ph)),), width=2 * SS)
+        dd.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=f5.MAP_GLOW + (a,))
         if open_names:
-            C.tracked(dd, x * SS, (y - 20) * SS, name.upper(), C.font("head_r", 30 * SS), C.WHITE + (a,), 0.14, "ms")
+            C.tracked(dd, x * SS, (y - 20) * SS, name.upper(), C.font("head_r", 30 * SS), f5.MAP_LABEL + (a,), 0.14, "ms")
         else:
             tw = C.text_w(dd, name.upper(), C.font("head_r", 30 * SS), 0.14) / SS
             dd.rectangle([(x - tw / 2 - 10) * SS, (y - 44) * SS, (x + tw / 2 + 10) * SS, (y - 12) * SS], fill=(40, 40, 44, a))
@@ -678,9 +687,14 @@ def sh_karta_yug(tt, d, t, points, open_names=True, date="карта услов�
 
 import glob as _glob2
 def _doc_exists(key):
+    """key бывает и с расширением (.png — реальное имя в photo/docs/), и без (старые короткие коды) —
+    пробуем точное имя первым делом, иначе glob по основе без расширения"""
     if not key: return False
     base = os.path.join(os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv")), "foto")
-    return bool(_glob2.glob(os.path.join(base + "_sbor", key + ".*")) + _glob2.glob(os.path.join(base, key + ".*")))
+    base2 = base + "_sbor"
+    if os.path.exists(os.path.join(base, key)) or os.path.exists(os.path.join(base2, key)): return True
+    stem = os.path.splitext(key)[0]
+    return bool(_glob2.glob(os.path.join(base2, stem + ".*")) + _glob2.glob(os.path.join(base, stem + ".*")))
 
 # ── документ, который действует: подлетает, раскрывается, строка загорается, слово вычёркивается
 def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None):
@@ -715,10 +729,14 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
 
 # ── 23:31, ночной Кремль, чёрный кадр (задание Г3: сцена убийства — ни моста с телом, ни камер)
-def sh_chasy_2331(tt, d, t, bg_key=None):
+def sh_chasy_2331(tt, d, t, bg_key=None, digits=True, flash_in=True):
+    """digits=False — кадр К1 №1: «чёрный+зерно, без цифр» (открывающая секунда фильма, до первого слова
+    диктора); flash_in=False — ту же открывающую секунду не засвечивать (это не склейка-удар, это старт
+    фильма из полной тишины и черноты, задание Г3)"""
     img = C.fade(grade(C.kb(f5.foto(bg_key), tt / max(d, 0.1), 0.05, 0.5, 0.4), 0.75), 0.3) if bg_key else Image.new("RGB", (W, H), (4, 4, 6))
-    lays = [word("23:31", C.seg(tt, 0.1, 0.6), H * 0.5, 220, 0.04, C.WHITE)]
-    return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.05), tt, 0.1, 0.6)
+    lays = [word("23:31", C.seg(tt, 0.1, 0.6), H * 0.5, 220, 0.04, C.WHITE)] if digits else []
+    out = C.grain(C.over(img, *lays).convert("RGB"), t, 0.05)
+    return flash(out, tt, 0.1, 0.6) if flash_in else out
 
 # ── финал: титры источников поверх хроники, затем призыв подписаться (одна вставка вместо двух спеков)
 def sh_titry_cta(tt, d, t, credit_lines, titles_dur=6.0, bg_key=None, **cta_kw):

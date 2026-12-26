@@ -26,20 +26,28 @@ BOUNDARY_N = {"K1": 1, "K2": 15, "K3": 37, "K4": 56, "K5": 71, "K6": 80, "K7": 1
 
 # ── его правки 26.12 (добор): переименования сканов (сопоставление ключа raskadrovka → реального файла в photo/docs)
 DOC_NAME_MAP = {
-    "doc_belyydom_301191": "doc_bush_gorbachev_memcon_1991_11_30", "doc_dekabr91_kniga": "doc_dekabr91_kniga",
-    "doc_gaaga_240314": "doc_gaagskaya_deklaraciya_2014_03_24", "doc_vto_220812": "doc_vto_156_2012_08_22",
-    "doc_interfax_170314": "doc_interfax_2014_03_17", "doc_interfax_290115": "doc_interfax_2015_01_29",
-    "doc_popravki_2020": "doc_konstituciya_popravki_2020", "doc_echr_110723": "doc_echr_resolution_2023_07_11",
-    "doc_rozysk_muhudinov": "doc_mukhudinov_rozysk_2016_05_29", "doc_time_260117": "doc_time_obl_2017_01_30",
-    "doc_dailybeast_260911": "doc_daily_beast_2011_09_26",
-    "doc_shpigel_0115": "doc_spiegel_2015_01_10",  # статья-интервью (кадры 256/261); обложка — см. KWARGS_PATCH (кадр 18)
+    # его слово 26.12: в photo/docs/ ВСЕ сканы — .png (проверено по факту на H:) — расширение обязательно,
+    # f5.foto()/C.apath() ищут точное имя файла, расширение не подбирают (в отличие от video/_video_path)
+    "doc_belyydom_301191": "doc_bush_gorbachev_memcon_1991_11_30.png", "doc_dekabr91_kniga": "doc_dekabr91_kniga.png",
+    "doc_gaaga_240314": "doc_gaagskaya_deklaraciya_2014_03_24.png", "doc_vto_220812": "doc_vto_156_2012_08_22.png",
+    "doc_interfax_170314": "doc_interfax_2014_03_17.png", "doc_interfax_290115": "doc_interfax_2015_01_29.png",
+    "doc_popravki_2020": "doc_konstituciya_popravki_2020.png", "doc_echr_110723": "doc_echr_resolution_2023_07_11.png",
+    "doc_rozysk_muhudinov": "doc_mukhudinov_rozysk_2016_05_29.png", "doc_time_260117": "doc_time_obl_2017_01_30.png",
+    "doc_dailybeast_260911": "doc_daily_beast_2011_09_26.png",
+    "doc_shpigel_0115": "doc_spiegel_2015_01_10.png",  # статья-интервью (кадры 256/261); обложка — см. KWARGS_PATCH (кадр 18)
+    # правки раскадровки №1 разд. C уже переименовали key= прямо в raskadrovka.tsv (кадр 136/271) —
+    # эти записи просто добавляют расширение .png к уже новым именам (само-отображение)
+    "doc_nemtsov_post_2014_03_01": "doc_nemtsov_post_2014_03_01.png",
+    "doc_nemtsov_post_2015_01_31": "doc_nemtsov_post_2015_01_31.png",
+    "doc_nemtsov_010314": "doc_nemtsov_post_2014_03_01.png",  # старый код — на случай, если где-то ещё остался
+    "doc_nemtsov_310115": "doc_nemtsov_post_2015_01_31.png",
 }
 # навсегда без скана (дырa закрыта стилизацией «реконструкция»/«по сообщениям агентств», его слово 26.12)
 STYLIZE_DOCS = {"doc_rsn_300814": "по сообщениям агентств", "doc_zapad_zagolovki_280814": "по сообщениям агентств",
                  "doc_genshtab_dec2026": "реконструкция", "doc_fond_260222": "реконструкция"}
 # финальный список photo/docs/ подтверждён 26.12 — все сканы на H:; "дата на странице" ≠ подпись в кадре
-DOC_DATE_OVERRIDE = {"doc_nemtsov_post_2015_01_31": "январь 2015"}  # на скане дата 27.01 — в подписи «январь 2015» (его слово)
-DOC_VERIFY_ON_PROBE = {"doc_nemtsov_post_2014_03_01": "ПРОВЕРИТЬ НА ПРОБЕ: если текста записи на скане нет — "
+DOC_DATE_OVERRIDE = {"doc_nemtsov_post_2015_01_31.png": "январь 2015"}  # на скане дата 27.01 — в подписи «январь 2015» (его слово)
+DOC_VERIFY_ON_PROBE = {"doc_nemtsov_post_2014_03_01.png": "ПРОВЕРИТЬ НА ПРОБЕ: если текста записи на скане нет — "
                                                         "заменить стилизацией (recon_note=«реконструкция»)"}
 
 # ручные правки по номеру кадра (его слово 26.12, добор n8/доков) — КЛЮЧИ СТРОКОЙ (кадры бывают «107a»):
@@ -53,7 +61,7 @@ MANUAL_OVERRIDES = {
 }
 # патч kwargs ПОСЛЕ разбора istochnik (когда нужно добавить параметр, которого нет в самой таблице)
 KWARGS_PATCH_BY_KADR = {
-    "18": {"key": "doc_spiegel_2015_01_10_index", "key2": "doc_spiegel_2015_01_10"},
+    "18": {"key": "doc_spiegel_2015_01_10_index.png", "key2": "doc_spiegel_2015_01_10.png"},
 }
 
 
@@ -346,6 +354,8 @@ def parse_chasy_2331(istochnik):
     kwargs = {}
     if "bg" in kv and re.fullmatch(r"[\w.\-]+", kv["bg"]):   # «чёрный+зерно, без цифр» и т.п. — не файл, игнорируем
         kwargs["bg_key"] = bn(kv["bg"])
+    if "без цифр" in istochnik:   # К1 кадр 1 — открывающая секунда фильма: чёрный, без «23:31», без засвета
+        kwargs["digits"] = False; kwargs["flash_in"] = False
     return kwargs, "", False
 
 
@@ -365,12 +375,46 @@ def parse_titry_cta(istochnik):
 GENERIC_FALLBACK_KINDS = {"counter", "act", "words", "quote", "calendar", "stamps", "wall", "strike", "strip", "flip",
                             "doc", "portrait", "name", "credits", "cta", "newspaper", "paper", "timeline", "seats", "mosaic", "title"}
 
+QUOTE_RE = re.compile(r"«([^»]+)»")
+BG_ROLL_RE = re.compile(r"(?:поверх|фон)\s+roll\s+(\S+)\s+" + TIME_RANGE_RE.pattern)
 
-def parse_generic(istochnik, deystvie):
+
+def _bg_from_text(text):
+    m = BG_ROLL_RE.search(text)
+    if not m: return None
+    kv_tail = parse_kv(text[m.end():])
+    sub = {"name": bn(m.group(1)), "src_start": round(mmss(m.group(2)), 2)}
+    if "place" in kv_tail: sub["place"] = kv_tail["place"]
+    return ["roll", sub]
+
+
+def parse_generic(vid, istochnik, deystvie):
+    """видов из общего набора f005 в raskadrovka описаны свободным текстом (не key=value) — его слово 26.12:
+    НА ЭКРАН — только то, что явно задано в кавычках «…» (слово/число/года) или ключами, НИКОГДА текст
+    deystvie_podpis целиком (это режиссёрская ремарка «счётчик стартует и бежит», не надпись)."""
     kv = parse_kv(istochnik) if "=" in istochnik else {}
     kwargs = dict(kv)
-    note = "вид из общего набора f005 — свободный текст, нужна ручная доводка SPEC: " + istochnik[:160]
-    return kwargs, note, True
+    quoted = QUOTE_RE.findall(istochnik) + QUOTE_RE.findall(deystvie or "")
+    bg = _bg_from_text(istochnik)
+    if bg: kwargs["bg"] = bg
+    if vid == "counter" and quoted and "value" not in kwargs:
+        kwargs["value"] = quoted[0]
+        if re.search(r"\d+:\d+", quoted[0]): kwargs["countdown"] = True
+    elif vid == "stamps" and quoted and "items" not in kwargs:
+        parts = [p.strip() for p in re.split(r"[·,]", quoted[0]) if p.strip()]
+        kwargs["items"] = [(p, "white") for p in parts]
+    elif vid == "words" and quoted and "text" not in kwargs:
+        kwargs["text"] = quoted[0]
+    elif vid == "quote" and quoted and "text" not in kwargs:
+        kwargs["text"] = quoted[0]
+    elif vid == "act" and quoted and "word_" not in kwargs:
+        kwargs["word_"] = quoted[0]
+    elif vid in ("name", "title") and quoted:
+        kwargs.setdefault("name", quoted[0])
+    filled = any(k in kwargs for k in ("value", "items", "text", "word_", "name"))
+    note = ("распознано по кавычкам: %s" % quoted[0] if filled and quoted else
+            "вид из общего набора f005 — свободный текст, нужна ручная доводка SPEC: " + istochnik[:160])
+    return kwargs, note, not filled
 
 
 def parse_istochnik(vid, istochnik, deystvie, log):
@@ -384,7 +428,7 @@ def parse_istochnik(vid, istochnik, deystvie, log):
     if vid == "map": return parse_map(istochnik)
     if vid == "chasy_2331": return parse_chasy_2331(istochnik)
     if vid == "titry_cta": return parse_titry_cta(istochnik)
-    return parse_generic(istochnik, deystvie)
+    return parse_generic(vid, istochnik, deystvie)
 
 
 # ───────────────────────── слот реплики → t0/t1 кадров (пропорциональное заполнение + деление при нехватке)

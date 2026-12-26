@@ -68,15 +68,26 @@ def _mmss(s):
     return parts[0] * 3600 + parts[1] * 60 + parts[2]
 
 
+# сокращения файлов хроники, которыми raskadrovka.tsv пользуется внутри split2 (left=/right=) — «G9 0:08-0:10»
+# вместо полного имени; расширение видео само f5._video_path не подбирает по префиксу (неоднозначно у N4),
+# поэтому раскрываем явным списком (его слово 26.12, брак листа К1)
+ROLL_ABBREV = {"G9": "G9_qYVsKoQXATY.webm", "G11": "G11_q1uvWql_7J4.webm", "G8": "G_fGa-C0Pgtfg.mkv",
+               "N1": "N1_I091dWVlDfo.mkv", "N4": "N4_tfDNXWT_aww_full.mkv", "N5": "N5_WFii6wFqPC4.mkv",
+               "N6": "N6_u15XaoJ8LpA.mkv", "N8": "N8_sgavVwQLRKc.mkv"}
+
+
 def _parse_raw_subspec(raw):
     """разбор '__raw' внутри split2.left/right: 'NAME (desc)' | 'roll G9 0:12-0:15' | 'foto nemtsov_x.jpg (наезд)'"""
     raw = raw.strip()
     m = _RAW_TIME_RE.search(raw)
     tok = raw.split()[0] if raw.split() else raw
     if m:
-        return "roll", {"name": os.path.basename(tok), "src_start": round(_mmss(m.group(1)), 2)}
+        name = ROLL_ABBREV.get(tok, os.path.basename(tok))
+        return "roll", {"name": name, "src_start": round(_mmss(m.group(1)), 2)}
     tok = re.sub(r"\s*\([^)]*\)", "", raw).strip()
-    return "foto", {"key": os.path.basename(tok)}
+    key = os.path.basename(tok)
+    if "." not in key: key += ".jpg"  # «nemtsov_2015_01» без расширения — это всегда фото
+    return "foto", {"key": key}
 
 
 def _fix_split2(kwargs):
@@ -115,33 +126,33 @@ def sanitize(kind, kwargs):
 
 DROP_WARNINGS = []
 MISSING_REQUIRED_DEFAULTS = []
-# подстановка по имени недостающего ОБЯЗАТЕЛЬНОГО параметра (без default в сигнатуре SHOT-функции) —
-# страховка от падений на «общих f005-видах» (needs_review=True, свободный текст без key=value): лучше
-# показать на пробе заглушку с текстом описания кадра, чем упасть (его слово: «технический путь — нельзя»,
-# но человеческий текст описания кадра — не технический путь, это ровно то, что потом правит Fable)
+# страховка от падений на «общих f005-видах» (needs_review=True, kadry.py не нашёл текст в кавычках «…»):
+# его слово 26.12 — НИКОГДА не выводить на экран текст deystvie_podpis/источника как есть (это режиссёрская
+# ремарка, не надпись); если настоящего текста нет — подставляем НЕЙТРАЛЬНУЮ заглушку («—»/пусто), а не
+# выдуманную фразу. Fable добивает такие кадры руками на этапе проб (needs_review уже в логе).
 _LIST_PARAMS = {"items", "lines", "cards", "points", "values", "keys", "head_lines"}
 _INT_PARAMS = {"year": 2015, "month": 1, "day": 1, "seed": 1, "total": 10, "num": "—"}
 # формы списков-из-кортежей у конкретных видов (sh_stamps/wall/strike/timeline/strip) — плоский список строк
 # им не подходит (распаковка (text, col) и т.п.), иначе падение на другом месте вместо нужного параметра
 _SPECIAL_LIST_DEFAULTS = {
-    ("stamps", "items"): lambda t: [(t[:30] or "—", "white")],
-    ("wall", "cards"): lambda t: [(t[:30] or "—", "")],
-    ("strike", "items"): lambda t: [(t[:30] or "—", 0.0, None)],
-    ("timeline", "points"): lambda t: [(2015, t[:20] or "—")],
-    ("strip", "items"): lambda t: [("", 2015, t[:20] or "—")],
+    ("stamps", "items"): lambda: [("—", "white")],
+    ("wall", "cards"): lambda: [("—", "")],
+    ("strike", "items"): lambda: [("—", 0.0, None)],
+    ("timeline", "points"): lambda: [(2015, "—")],
+    ("strip", "items"): lambda: [("", 2015, "—")],
 }
 
 
-def fill_required_defaults(piece, kadr, kind, kwargs, fallback_text):
+def fill_required_defaults(piece, kadr, kind, kwargs):
     fn = S.SHOT[kind]
     for pname, p in inspect.signature(fn).parameters.items():
         if pname in ("tt", "d", "t") or pname in kwargs: continue
         if p.default is not inspect.Parameter.empty or p.kind == inspect.Parameter.VAR_KEYWORD: continue
-        MISSING_REQUIRED_DEFAULTS.append("%s кадр %s (%s): нет обязательного параметра «%s» — подставлена заглушка из текста кадра" % (piece, kadr, kind, pname))
-        if (kind, pname) in _SPECIAL_LIST_DEFAULTS: kwargs[pname] = _SPECIAL_LIST_DEFAULTS[(kind, pname)](str(fallback_text))
-        elif pname in _LIST_PARAMS: kwargs[pname] = [str(fallback_text)[:70] or "—"]
+        MISSING_REQUIRED_DEFAULTS.append("%s кадр %s (%s): нет обязательного параметра «%s» (не нашлось текста в «кавычках») — нейтральная заглушка, нужна ручная доводка" % (piece, kadr, kind, pname))
+        if (kind, pname) in _SPECIAL_LIST_DEFAULTS: kwargs[pname] = _SPECIAL_LIST_DEFAULTS[(kind, pname)]()
+        elif pname in _LIST_PARAMS: kwargs[pname] = ["—"]
         elif pname in _INT_PARAMS: kwargs[pname] = _INT_PARAMS[pname]
-        else: kwargs[pname] = str(fallback_text)[:60] or "—"
+        else: kwargs[pname] = "—"
     return kwargs
 
 
@@ -158,7 +169,7 @@ def spec_for(piece):
             except ValueError: pass
         clean, extra = sanitize(kind, kwargs)
         if extra: DROP_WARNINGS.append("%s кадр %s: отброшены неизвестные параметры %s" % (piece, r["kadr"], extra))
-        clean = fill_required_defaults(piece, r["kadr"], kind, clean, r.get("deystvie_podpis", ""))
+        clean = fill_required_defaults(piece, r["kadr"], kind, clean)
         spec.append((round(r["t0"] - t0_piece, 3), kind, clean))
     return spec
 

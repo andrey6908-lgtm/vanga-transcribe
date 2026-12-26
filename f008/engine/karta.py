@@ -121,18 +121,26 @@ def _relief(w, h, seed=3):
 _base_cache = {}
 
 
+# F008 (его слово 26.12, стандарт п.9): светлая подложка, вода темнее суши — не тёмно-графитовая палитра f005
+MAP_WATER = (111, 127, 140)   # #6f7f8c
+MAP_LAND = (232, 226, 212)    # #e8e2d4
+MAP_LAND_HOT = (240, 221, 188)  # названное место — чуть теплее/светлее
+MAP_BORDER = (150, 138, 118)
+
+
 def base(okno=UA, hot="Ukraine", size=(W, H), relief=True):
-    """подложка: море, суша, Украина чуть светлее, границы, рельеф"""
+    """подложка: море, суша, Украина чуть светлее, границы, рельеф (светлая палитра, задание Г3 стандарт п.9:
+    вода темнее суши, никакого графита — это не f005)"""
     key = (okno.lon, okno.lat, size, hot)
     if key in _base_cache:
         return _base_cache[key].copy()
     w, h = size
     s = 2
-    im = Image.new("RGB", (w * s, h * s), (12, 12, 15))
+    im = Image.new("RGB", (w * s, h * s), MAP_WATER)
     d = ImageDraw.Draw(im)
     o = Okno(okno.lon, okno.lat, w, h)
     for ft in feats():
-        land = (40, 41, 45) if name_of(ft) == hot else (28, 29, 33)
+        land = MAP_LAND_HOT if name_of(ft) == hot else MAP_LAND
         for ring in rings(ft):
             pts = o.pts(ring, s)
             if len(pts) > 2:
@@ -141,16 +149,15 @@ def base(okno=UA, hot="Ukraine", size=(W, H), relief=True):
         for ring in rings(ft):
             pts = o.pts(ring, s)
             if len(pts) > 2:
-                d.line(pts + [pts[0]], fill=(66, 67, 72), width=2)
+                d.line(pts + [pts[0]], fill=MAP_BORDER, width=2)
     im = im.resize((w, h), Image.LANCZOS)
     if relief:
         a = np.asarray(im, np.float32)
-        # маска суши: всё, что не море
-        mask = (a[:, :, 0] > 20).astype(np.float32)
+        # маска суши: всё, что не море (вода темнее суши — порог по яркости между MAP_WATER и MAP_LAND)
+        mask = (a[:, :, 0] > 160).astype(np.float32)
         sh = _relief(w, h)
         a += (sh * mask)[:, :, None]
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
-    im = C.vignette(im, 0.35)
     _base_cache[key] = im
     return im.copy()
 
@@ -308,16 +315,16 @@ def _city_layer(names, k, okno, px, side, dot, color):
 
 
 def date_tag(text, k=1.0, x=W - 110, y=120, px=64, sub=None):
-    """подпись даты у карты: крупно, справа сверху, тонкая красная черта"""
+    """подпись даты у карты: крупно, справа сверху, тонкая красная черта (тёмные подписи — карта светлая, F008)"""
     im = C.layer()
     d = ImageDraw.Draw(im)
     a = int(255 * C.smoother(k))
     f = C.font("head", px * SS)
-    C.tracked(d, x * SS, y * SS, text, f, C.WHITE + (a,), 0.06, "rs")
+    C.tracked(d, x * SS, y * SS, text, f, C.INK + (a,), 0.06, "rs")
     d.rectangle([(x - 180) * SS, (y + 14) * SS, x * SS, (y + 17) * SS], fill=C.RED + (a,))
     if sub:
         f2 = C.font("head_l", px * 0.4 * SS)
-        C.tracked(d, x * SS, (y + 52) * SS, sub.upper(), f2, C.GREY + (a,), 0.3, "rs")
+        C.tracked(d, x * SS, (y + 52) * SS, sub.upper(), f2, (90, 84, 76) + (a,), 0.3, "rs")
     return C.done(im)
 
 
