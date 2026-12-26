@@ -26,7 +26,7 @@ SPEC += seq(111, [
     ("vid", lambda w: V(w, "V001", 5839, 'Нечай ещё жив', None), 2.2),
     ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', 'Карасёв · 29.08.2009', bg_v("V001", 5856, move='out'), box=None), 3.0),
     ("word", lambda w: W(w, '«Восточная и Центральная»', bg_v("V001", 5859, move='left'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp', 'vostok_yug', 'bukov'}, label='юг → центр'), 2.4),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'bukov', 'galich'}, label='юг → центр'), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5874, move='right'), 'В ЗАПИСИ НЕТ · 2009'), 2.4),
     ("narost", lambda w: NAROST(w, bg_v("V001", 5877, move='in'), ['Восточная и Центральная']), 2.5),
 ])
@@ -47,11 +47,11 @@ SPEC += seq(114, [
     ("doc", lambda w: D(w, "ugkc_2014_view.png", 'Архив УГКЦ', '30.01.2014', bg_v("verkhniy_yasenov_PJLunPfyVB8", 3, move='left'), box=None), 3.0),
     ("word", lambda w: W(w, 'Будзинский этого не писал', bg_v("verkhniy_yasenov_PJLunPfyVB8", 3), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("verkhniy_yasenov_PJLunPfyVB8", 12, move='right'), 'ДРУГАЯ ЛИНИЯ'), 2.4),
-    ("vid", lambda w: V(w, "maidan_2014_OhWa4SW-prY", 145, '2014', None), 2.4),
+    ("vid", lambda w: V(w, "maidan_2014_OhWa4SW-prY", 145, '2014', None, vzoom=0.8, cy=0.22), 2.4),
 ])
 SPEC += seq(115, [
     ("lenta", lambda w: LENTA(w, bg_v("V001", 5922, move='right'), [2005, 2006, 2008, 2009, 2010, 2011, 2012, 2014, 2018, 2019, 2020, 2022, 2023, 2025, 2026], 7), 2.0),
-    ("split2", lambda w: SPLIT2(w, bg_v("maidan_2014_OhWa4SW-prY", 150), bg_v("crimea_2014b_fmxPY5rUWBs", 60), place_l='эфир', place_r='эфир'), 2.2),
+    ("split2", lambda w: SPLIT2(w, bg_v("maidan_2014_OhWa4SW-prY", 150, vzoom=0.8, cy=0.22), bg_v("crimea_2014b_fmxPY5rUWBs", 60), place_l='эфир', place_r='эфир'), 2.2),
     ("word", lambda w: W(w, 'каждая сторона — по-своему', bg_v("verkhniy_yasenov_PJLunPfyVB8", 21, move='in'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.1),
 ])
 SPEC += seq(116, [
@@ -78,7 +78,7 @@ SPEC += seq(118, [
 ])
 SPEC += seq(119, [
     ("lenta", lambda w: LENTA(w, bg_v("V001", 5967, move='left'), [2005, 2006, 2008, 2009, 2010, 2011, 2012, 2014, 2018, 2019, 2020, 2022, 2023, 2025, 2026], 11), 2.0),
-    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 28, None, None, vzoom=0.3, cy=0.4), 2.2),
+    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 28, None, None, vzoom=0.6, cy=0.28), 2.2),
     ("doc", lambda w: D(w, "S007_fakty_ictv_2022_view.png", 'Факти ICTV', '16.03.2022', bg_v("verkhniy_yasenov_PJLunPfyVB8", 57, move='in'), box=None), 3.0),
     ("word", lambda w: W(w, 'слова жены — без указания, откуда', bg_v("verkhniy_yasenov_PJLunPfyVB8", 57), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.2),
     ("pechat", lambda w: PECH(w, bg_v("verkhniy_yasenov_PJLunPfyVB8", 66, move='out'), 'ПРЕДСКАЗАЛ ВОЙНУ'), 2.2),
@@ -108,8 +108,8 @@ SPEC += seq(122, [
     ("narost", lambda w: NAROST(w, bg_v("V001", 5997, move='in'), ['2007 год', 'Торонто', '2021', 'предсказал войну', 'Путин', 'империя', 'держава']), 1.8),
 ])
 SPEC += seq(123, [
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp', 'vostok_yug', 'bukov'}, label=None), 2.6),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp', 'vostok_yug', 'bukov'}, label=None), 2.4),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'bukov', 'galich'}, label=None), 2.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'bukov', 'galich'}, label=None), 2.4),
     ("word", lambda w: W(w, 'чем дальше от записи — тем больше подробностей', bg_v("V001", 6000, move='out'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.9),
     ("narost", lambda w: NAROST(w, bg_v("V001", 6003, move='left'), ['2007 год', 'Торонто', '2021', 'предсказал войну', 'Путин', 'империя', 'держава']), 2.6),
 ])
@@ -126,7 +126,7 @@ SPEC += seq(125, [
     ("word", lambda w: W(w, 'Польша · Венгрия · Румыния', bg_v("putin_july_2026_Zo5h2GkFr2g", 12), px=72), 2.6),
     ("pechat", lambda w: PECH(w, bg_v("putin_july_2026_Zo5h2GkFr2g", 14), 'СОВПАДЕНИЕ ПО МОТИВУ'), 2.6),
     ("word", lambda w: W(w, 'речь политика, а не событие', bg_v("verkhniy_yasenov_PJLunPfyVB8", 93, move='in'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp', 'vostok_yug', 'bukov'}, label='свою часть получает и Россия'), 2.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'bukov', 'galich'}, label='свою часть получает и Россия'), 2.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5818), perevod=None, source=None), 2.6),
     ("lenta", lambda w: LENTA(w, bg_v("V001", 6009, move='in'), [2005, 2006, 2008, 2009, 2010, 2011, 2012, 2014, 2018, 2019, 2020, 2022, 2023, 2025, 2026], 0), 2.0),
     ("narost", lambda w: NAROST(w, bg_v("V001", 6012, move='out'), ['2007 год', 'Торонто', '2021', 'предсказал войну', 'Путин', 'империя', 'держава'], mode="osypaetsya"), 2.4),

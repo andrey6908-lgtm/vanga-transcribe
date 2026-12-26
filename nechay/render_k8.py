@@ -42,7 +42,7 @@ SPEC += seq(105, [
     ("word", lambda w: W(w, 'раздел → временно', bg_v("carpathians_drone_cf4IBzeZO3g", 30), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("word", lambda w: W(w, 'катастрофа → третья часть', bg_v("carpathians_drone_cf4IBzeZO3g", 60), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("word", lambda w: W(w, 'беда → учит', bg_v("carpathians_drone_cf4IBzeZO3g", 90), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'zakarp', 'vostok_yug', 'bukov'}, label='страна отстроится'), 2.2),
+    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'zakarp', 'bukov', 'galich'}, label='страна отстроится'), 2.2),
     ("figury3", lambda w: FIG3(w, ["?", "?", "?"]), 2.2),
     ("vid", lambda w: V(w, "V001", 5912, None, None), 2.2),
 ])

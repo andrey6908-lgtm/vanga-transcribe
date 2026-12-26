@@ -74,7 +74,7 @@ SPEC += seq(74, [
     ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 206, move='left'), 'В ЗАПИСИ ЕСТЬ · одна копия'), 2.6),
     ("golos", lambda w: GD(w, bg_v("moliar_1992_JmhCntzcJCA", 4650), 722.73, 737.536, gap=(727.1718, 733.0942), title='неразборчиво'), 2.6),
     ("word", lambda w: W(w, 'каждая религия, каждое государство — через кровь · войнами', bg_v("carpathians_drone_cf4IBzeZO3g", 217, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("vid", lambda w: V(w, "maidan_2014_OhWa4SW-prY", 120, '2014', None), 2.6),
+    ("vid", lambda w: V(w, "maidan_2014_OhWa4SW-prY", 120, '2014', None, vzoom=0.8, cy=0.22), 2.6),
     ("vid", lambda w: V(w, "moliar_1992_JmhCntzcJCA", 4655, None, None), 2.0),
 ])
 SPEC += seq(75, [

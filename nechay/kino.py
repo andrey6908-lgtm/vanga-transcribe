@@ -374,8 +374,11 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
     sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
     ang = (5.5 if (hash(text) % 2 == 0) else -5.5) * C.out_back(min(1.0, k))
     # ширина штампа по тексту (его замечание 26.12 круг 9: длинный текст обрезался правым краем) — поля
-    # >=80 px от текста до рамки; минимум 660 px (короткое/одиночное «?» — тот же крупный штамп, не мельче)
-    f = C.font("head", int(86 * SS))
+    # >=80 px от текста до рамки; минимум 660 px (короткое/одиночное «?» — тот же крупный штамп, не мельче).
+    # Круг 10: короткий текст (<=2 знака) ещё и крупнее шрифтом — иначе одиночный «?» в большом пустом
+    # штампе визуально «теряется» на пейзаже, даже при той же ширине бокса.
+    px_text = 130 if len(text.strip()) <= 2 else 86
+    f = C.font("head", int(px_text * SS))
     _probe = Image.new("RGBA", (4, 4)); _pd = ImageDraw.Draw(_probe)
     text_w_px = C.text_w(_pd, text.upper(), f, 0.04) / SS
     sw_ = max(660, int(text_w_px) + 2 * 80 + 24); sh_ = 220
@@ -677,7 +680,10 @@ def sh_plashki_gasnut(tt, d, t, bg, items):
         off = C.seg(tt, t0i + step - seg_in, t0i + step)
         al = C.smoother(on) * (1 - off)
         if al <= 0: continue
-        w_ = min(W - 200, 40 + int(len(txt) * 26))
+        # ширина по РЕАЛЬНОМУ тексту (его слово 26.12 круг 10: было «на глаз» по числу букв — не совпадало
+        # с фактической шириной глифов на 44px, плашка выглядела то пустой, то обрезанной)
+        tw_ = C.text_w(dd, txt.upper(), f, 0.05) / SS
+        w_ = min(W - 160, int(tw_) + 80)
         dd.rectangle([(W / 2 - w_ / 2) * SS, (y - 48) * SS, (W / 2 + w_ / 2) * SS, (y + 30) * SS], fill=(22, 22, 24, int(al * 210)))
         C.tracked(dd, W / 2 * SS, y * SS, txt.upper(), f, WHITE + (int(al * 255),), 0.05, "ms")
     return C.over(img, C.done(lay)).convert("RGB")

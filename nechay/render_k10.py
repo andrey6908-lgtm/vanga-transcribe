@@ -20,11 +20,11 @@ SPEC += seq(127, [
 ])
 SPEC += seq(128, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5798), perevod=None, source=None), 1.6),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp', 'vostok_yug', 'bukov'}, label='страну поделят соседи'), 1.6),
-    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'zakarp', 'vostok_yug', 'bukov'}, label='временно · отстроится'), 1.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'bukov', 'galich'}, label='страну поделят соседи'), 1.6),
+    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'zakarp', 'bukov', 'galich'}, label='временно · отстроится'), 1.6),
     ("silhouette", lambda w: SILH(w, []), 1.6),
     ("vid", lambda w: V(w, "floods_carpathians_2008_oqin4Sdef-8", 150, 'катастрофа', None), 1.6),
-    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 30, 'большая война', None, vzoom=0.3, cy=0.4), 1.6),
+    ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 30, 'большая война', None, vzoom=0.6, cy=0.28), 1.6),
     ("figury3", lambda w: FIG3(w, ["?", "?", "?"]), 1.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5909), perevod=None, source=None), 1.6),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5796, move='in'), 'В ЗАПИСИ ЕСТЬ'), 1.5),
