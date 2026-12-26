@@ -134,7 +134,11 @@ def seq(n, items):
     return [b(W[i]) for i, (_, b, _) in enumerate(order)]
 def bg_v(vid_id, start, **p): return ("vid", clip(vid_id, start), 0.0, p)
 def bg_f(key, **p): return ("foto", key, p)
-def V(when, vid_id, start, place=None, sub=None, **p): return (when, "vid", dict(key=clip(vid_id, start), src=0.0, place=place, sub=sub, **p))
+def V(when, vid_id, start, place=None, sub=None, **p):
+    off = p.pop("off", 0.0)   # его слово 26.12: некоторые источники «плывут» по секундам даже после
+    # двухэтапного seek — режем кусок с запасом (start=якорь реза) и внутри него берём src=off (секунда
+    # внутри уже СКАЧАННОГО куска), чтобы попасть в нужный кадр без новой резки в облаке
+    return (when, "vid", dict(key=clip(vid_id, start), src=off, place=place, sub=sub, **p))
 def F(when, key, place=None, sub=None, **p): return (when, "foto", dict(key=key, place=place, sub=sub, **p))
 def P(when, key, who, sub=None, **p): p.setdefault("cy", 0.3); return (when, "portrait", dict(key=key, place=who, sub=sub, **p))
 def O(when, n_golos, n_okno, bg, source=None, hold=4.8, y=300, okna=None):
