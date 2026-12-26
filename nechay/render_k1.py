@@ -19,7 +19,7 @@ SPEC += seq(1, [
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 5, None, None), 1.4),
     ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 40, None, None), 1.4),
     ("vid", lambda w: V(w, "V001", 5793, None, None, move='in'), 1.4),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'zakarp', 'galich', 'bukov'}, label=None), 1.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'zakarp'}, label=None), 1.6),
     ("vid", lambda w: V(w, "V001", 5815, None, None), 1.4),
 ])
 SPEC += seq(2, [

@@ -23,7 +23,7 @@ SPEC += seq(38, [
     ("okna4", lambda w: OKNA4(w, [('V001', 5833.0), ('V004', 1836.0), ('V011', 210.0), ('V012', 22.0)]), 3.0),
     ("word", lambda w: W(w, 'по смыслу подходит «на карте» · доказать нельзя', bg_v("V001", 5901, move='in'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 3.0),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5904, move='out'), 'ТОЧНОЙ ЦИТАТЫ НЕТ'), 3.0),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'galich', 'bukov'}, label='страны в прежнем виде какое-то время не будет'), 3.4),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'galich', 'bukov', 'zakarp'}, label='страны в прежнем виде какое-то время не будет'), 3.4),
 ])
 SPEC += seq(39, [
     ("vid", lambda w: V(w, "V001", 5913, None, None, move='in'), None),
@@ -38,12 +38,12 @@ SPEC += seq(42, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5838), perevod='збудується', source=None), None),
 ])
 SPEC += seq(43, [
-    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'zakarp', 'galich', 'bukov'}, label='Отстроится'), 1.0),
+    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'galich', 'bukov', 'zakarp'}, label='Отстроится'), 1.0),
 ])
 SPEC += seq(44, [
     ("vid", lambda w: V(w, "V012", 30, None, None), 3.0),
     ("pechat", lambda w: PECH(w, bg_v("V012", 0), 'ПОЛОВИНА ФРАЗЫ ОТРЕЗАНА'), 2.6),
-    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'zakarp', 'galich', 'bukov'}, label='раздел — не конец'), 2.4),
+    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'galich', 'bukov', 'zakarp'}, label='раздел — не конец'), 2.4),
     ("word", lambda w: W(w, 'ни года · ни срока', bg_v("V012", 0), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("vid", lambda w: V(w, "V001", 5919, None, None, move='left'), 2.4),
 ])
@@ -71,7 +71,7 @@ SPEC += seq(47, [
     ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 118), 'В ЗАПИСИ НЕТ · 2026'), 2.6),
     ("word", lambda w: W(w, 'ни та, ни другая фраза в записи не звучит', bg_v("carpathians_drone_cf4IBzeZO3g", 129, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5833), perevod=None, source='голос подкладом'), 2.6),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'zakarp', 'galich', 'bukov'}, label='сказано о разделе'), 2.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'galich', 'bukov', 'zakarp'}, label='сказано о разделе'), 2.6),
 ])
 SPEC += seq(48, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5833), perevod='тимчасове явище', source=None), None),
