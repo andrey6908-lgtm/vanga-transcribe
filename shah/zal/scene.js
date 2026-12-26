@@ -26,6 +26,7 @@ const white = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.8 }
 const redMat = new THREE.MeshStandardMaterial({ color: 0x8a1c16, roughness: 0.6 });
 
 // ───────── зал
+function mk(m, x, y, z, cast = true) { m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; return m; }
 function box(w, h, d, mat, x, y, z, cast = true) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m; }
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.6, metalness: 0.08 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 // паркет: светлые полосы
@@ -36,9 +37,9 @@ for (let i = -7; i <= 7; i++) box(0.9, 4.2, 0.08, woodMid, i * 1.05, 2.3, -5.0, 
 box(16, 0.3, 0.4, woodLight, 0, 4.45, -5.0, false);
 // кафедра судьи
 const bench = new THREE.Group(); scene.add(bench); bench.position.set(0, 0, -3.2);
-bench.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.35, 1.1), woodMid), { castShadow: true, receiveShadow: true, position: new THREE.Vector3(0, 0.675, 0) }));
-bench.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.12, 1.3), woodLight), { castShadow: true, receiveShadow: true, position: new THREE.Vector3(0, 1.41, 0) }));
-bench.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.35, 0.06), woodDark), { position: new THREE.Vector3(0, 1.2, 0.56) }));
+bench.add(mk(new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.35, 1.1), woodMid), 0, 0.675, 0));
+bench.add(mk(new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.12, 1.3), woodLight), 0, 1.41, 0));
+bench.add(mk(new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.35, 0.06), woodDark), 0, 1.2, 0.56, false));
 // эмблема: латунный круг с ладьёй-пластиной
 const emblem = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 16, 64), brass); emblem.position.set(0, 2.9, -4.9); scene.add(emblem);
 const emblemDisk = new THREE.Mesh(new THREE.CircleGeometry(0.4, 48), new THREE.MeshStandardMaterial({ color: 0x5a3a1c, roughness: 0.5 })); emblemDisk.position.set(0, 2.9, -4.92); scene.add(emblemDisk);
@@ -53,9 +54,9 @@ for (const lx of [-1.7, 1.7]) {
 }
 // стол улик
 const table = new THREE.Group(); scene.add(table); table.position.set(0, 0, -0.2);
-table.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.07, 1.1), woodMid), { castShadow: true, receiveShadow: true, position: new THREE.Vector3(0, 0.76, 0) }));
+table.add(mk(new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.07, 1.1), woodMid), 0, 0.76, 0));
 table.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.004, 0.8), felt), { receiveShadow: true, position: new THREE.Vector3(0, 0.797, 0) }));
-for (const [x, z] of [[-0.85, -0.45], [0.85, -0.45], [-0.85, 0.45], [0.85, 0.45]]) table.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.73, 16), woodDark), { castShadow: true, position: new THREE.Vector3(x, 0.365, z) }));
+for (const [x, z] of [[-0.85, -0.45], [0.85, -0.45], [-0.85, 0.45], [0.85, 0.45]]) table.add(mk(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.73, 16), woodDark), x, 0.365, z));
 const TY = 0.8; // поверхность стола
 
 // ───────── доска
@@ -111,13 +112,13 @@ const ghosts = []; const ghostMat = new THREE.MeshStandardMaterial({ color: 0xff
 
 // ───────── коробка фигур (пустая ячейка ферзя)
 const boxG = new THREE.Group(); table.add(boxG); boxG.position.set(0.55, TY, -0.12);
-boxG.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, 0.22), woodMid), { castShadow: true, receiveShadow: true, position: new THREE.Vector3(0, 0.025, 0) }));
+boxG.add(mk(new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, 0.22), woodMid), 0, 0.025, 0));
 const slotMat = new THREE.MeshStandardMaterial({ color: 0x2a0f0a, roughness: 1 }); const emptySlot = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.012, 0.09), new THREE.MeshStandardMaterial({ color: 0x4a0d0a, emissive: 0xff2a1a, emissiveIntensity: 0.0, roughness: 1 }));
 for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.012, 0.09), slotMat); s.position.set((i - 2.5) * 0.056, 0.05, 0.05); boxG.add(s); if (i === 1) { emptySlot.position.copy(s.position); boxG.add(emptySlot); } else { const p = piece(['K', 'Q', 'R', 'B', 'N', 'P'][i], ebony); p.scale.setScalar(0.9); p.rotation.z = Math.PI / 2; p.position.set(s.position.x, 0.08, 0.05); boxG.add(p); } }
 
 // ───────── часы
 const clockG = new THREE.Group(); table.add(clockG); clockG.position.set(0.5, TY, 0.3);
-clockG.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.08), new THREE.MeshStandardMaterial({ color: 0xe8dcc0, roughness: 0.5 })), { castShadow: true, position: new THREE.Vector3(0, 0.05, 0) }));
+clockG.add(mk(new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.08), new THREE.MeshStandardMaterial({ color: 0xe8dcc0, roughness: 0.5 })), 0, 0.05, 0));
 function digitsTexture(txt, red) { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#121014'; g.fillRect(0, 0, 256, 128); g.fillStyle = red ? '#ff4a3a' : '#e8e8e0'; g.font = 'bold 96px DejaVu Sans, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 128, 70); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 const dispL = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.05), new THREE.MeshBasicMaterial({ map: digitsTexture('0:31', false) })); dispL.position.set(-0.062, 0.05, 0.041); clockG.add(dispL);
 const dispR = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.05), new THREE.MeshBasicMaterial({ map: digitsTexture('0:06', true) })); dispR.position.set(0.062, 0.05, 0.041); clockG.add(dispR);
