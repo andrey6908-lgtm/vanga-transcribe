@@ -91,6 +91,11 @@ def _parse_raw_subspec(raw):
 
 
 def _fix_split2(kwargs):
+    """его слово 27.12 (чек-лист К1 №4): половины — это КРОП готового полноэкранного кадра, а sh_foto/sh_roll
+    по умолчанию центрируют содержимое на cx=0.5 (центр ВСЕГО кадра) — после кропа половины в кадре остаётся
+    край композиции (фон/виньетка), а не герой. Сдвигаем центр внутрь своей половины: left → центр на 1/4
+    полного кадра (= центр левой половины после кропа), right → на 3/4."""
+    DEFAULT_CX = {"left": 0.25, "right": 0.75}
     for side in ("left", "right"):
         v = kwargs.get(side)
         if isinstance(v, list) and len(v) == 2 and isinstance(v[1], dict) and "__raw" in v[1]:
@@ -98,6 +103,9 @@ def _fix_split2(kwargs):
             kwargs[side] = [kind, sub]
         elif isinstance(v, list) and len(v) == 2:
             kwargs[side] = [v[0], v[1]]
+        v = kwargs.get(side)
+        if isinstance(v, list) and len(v) == 2 and isinstance(v[1], dict) and v[0] in ("foto", "roll"):
+            v[1].setdefault("cx", DEFAULT_CX[side])
     return kwargs
 
 
