@@ -1,11 +1,8 @@
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
-НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
-НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/hutsul_village_hERTTBfjrqA.mp4 (кэш ограничен 2)
-НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/elections_2007_hf0QyqIjAoU.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V001.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/V014.mp4 (кэш ограничен 2)
 НЕЧАЙ cut_cache: выселен старый исходник /home/runner/work/vanga-transcribe/vanga-transcribe/nechay/archiv/_src/carpathians_drone_cf4IBzeZO3g.mp4 (кэш ограничен 2)
-КУСОК K2: 120.4 с, кадров 49 · живая картинка 104.8 с (87%) · вставки 15.6 с (13%) · самый долгий кадр 3.51 с (foto @116.9)
+КУСОК K2: 120.4 с, кадров 48 · живая картинка 106.1 с (88%) · вставки 14.3 с (12%) · самый долгий кадр 3.89 с (vid @30.8)
 готово: out/NECHAY_K2.mp4
