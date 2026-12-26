@@ -460,23 +460,27 @@ def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
         lay.paste(card, (int(cx * SS - card.size[0] / 2), int(cy_ * SS - card.size[1] / 2)), card)
     return C.over(img, C.done(lay)).convert("RGB")
 
-def sh_okna4(tt, d, t, clips4, place=None, sub=None):
-    """четыре окна хроники съезжаются в одно: за первую половину кадра каждое окно смещается к центру и растёт
-    до полноэкранного (на стыке — звук щелчка, evt_sfx). clips4: 4×(vid_key, src_start)."""
-    k = C.out_cubic(C.seg(tt, 0.0, min(1.6, d * 0.6)))
+def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0):
+    """четыре окна хроники съезжаются в одно: первые ~1,6 с — 4 окна ФИКСИРОВАННОГО размера (W/2×H/2) скользят
+    от углов к центру (не растут — иначе при сходе в одну точку закрывают друг друга); на стыке звук щелчка
+    (evt_sfx) и дальше — один общий план (clips4[main]) на весь экран до конца кадра. clips4: 4×(vid_key, src_start)."""
+    conv = min(1.6, d * 0.6); qw, qh = W // 2, H // 2
+    if tt >= conv:
+        key, start = clips4[main]
+        fr = vid_at(key, start, tt, zoom=1.03)
+        img = C.kb(fr, C.seg(tt, conv, d), 0.05, 0.5, 0.5)
+        lays = []
+        if place: img = shade(img, bottom=220); lays.append(caption(place, sub, C.seg(tt, conv + 0.1, conv + 0.5)))
+        return C.over(img, *lays).convert("RGB")
+    k = C.out_cubic(C.seg(tt, 0.0, conv))
     quads = [(-1, -1), (1, -1), (-1, 1), (1, 1)]
     out = Image.new("RGB", (W, H), (0, 0, 0))
     for (key, start), (sx, sy) in zip(clips4, quads):
         fr = vid_at(key, start, tt)
-        half = C.kb(fr, 0.0, 0.02, 0.5 + sx * 0.22, 0.5 + sy * 0.22, size=(W // 2, H // 2))
-        s = 1.0 + k; qw, qh = max(1, int(W // 2 * s)), max(1, int(H // 2 * s))
-        half = half.resize((qw, qh), Image.LANCZOS)
+        half = C.kb(fr, 0.0, 0.02, 0.5 + sx * 0.22, 0.5 + sy * 0.22, size=(qw, qh))
         x0 = int(W / 2 + sx * (W / 4) * (1 - k) - qw / 2); y0 = int(H / 2 + sy * (H / 4) * (1 - k) - qh / 2)
-        cx0, cy0 = max(0, -x0), max(0, -y0); cx1, cy1 = min(qw, W - x0), min(qh, H - y0)
-        if cx1 > cx0 and cy1 > cy0: out.paste(half.crop((cx0, cy0, cx1, cy1)), (max(0, x0), max(0, y0)))
-    lays = []
-    if place: out = shade(out, bottom=220); lays.append(caption(place, sub, C.seg(tt, d - 1.2, d - 0.6)))
-    return C.over(out, *lays).convert("RGB")
+        out.paste(half, (x0, y0))
+    return C.over(out).convert("RGB")
 
 def sh_split2(tt, d, t, left, right, place_l=None, place_r=None):
     """экран пополам: два живых потока рядом (left/right — тот же формат, что у live(): ('vid',key,src,p) / ('foto',key,p)),
