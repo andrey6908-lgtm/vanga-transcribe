@@ -103,7 +103,7 @@ SPEC += [
     D(t95[8], "god2025_ria.png", "ria.ru", "2025", bg_v("2020_moskva_pustaya", 57, dark=0.6)),
     V(t95[9], "2020_moskva_pustaya", 58, None, None),
     V(t95[10], "2020_moskva_pustaya", 59, None, None),
-    V(t95[11], "2020_moskva_pustaya", 60, None, None),
+    V(t95[11], "2020_moskva_pustaya", 53, None, None),
 ]
 
 # ── 96 (2.6 с): «Одна фраза. Шесть разных лет.» — шесть лет в ряд (включая 2027)
