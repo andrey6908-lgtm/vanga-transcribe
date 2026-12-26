@@ -136,14 +136,42 @@ def sh_tvroom(tt, d, t, cap=None, **_):
         img = shade(img, bottom=220); lays.append(caption(cap, None, C.seg(tt, 0.2, 0.6)))
     return C.over(img, *lays).convert("RGB")
 
+# ───────────────────────── приём: G() + вспыхивающее число поверх (его слово по К8/87-89: «G() 88 с N 2017»)
+def sh_golosflash(tt, d, t, flash=None, flash_at=0.5, flash_dur=1.2, **p):
+    img = Kn.SHOT["golos"](tt, d, t, **p)
+    if flash:
+        k = C.seg(tt, flash_at, flash_at + flash_dur) * (1.0 - C.seg(tt, flash_at + flash_dur - 0.3, flash_at + flash_dur))
+        if k > 0:
+            lay = C.text_layer([str(flash)], "head", 220, RED, W / 2, H * 0.52, "ms", 0.04, a=C.smoother(C.clamp(k * 3)))
+            img = C.over(img.convert("RGBA"), lay).convert("RGB")
+    return img
+
+# ───────────────────────── приём: карта ЕС «звёзды рассыпаются» (реплика 101 К9, поверх готовой sh_map)
+def sh_mapstars(tt, d, t, **p):
+    img = Kn.SHOT["map"](tt, d, t, **p)
+    k = C.clamp(tt / max(d, 0.1))
+    cx, cy = W * 0.5, H * 0.46
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    n = 12
+    for i in range(n):
+        ang = i * 2 * math.pi / n
+        rad = 40 + 420 * C.out_cubic(k)
+        x = cx + rad * math.cos(ang); y = cy + rad * math.sin(ang) * 0.55
+        a = int(235 * (1.0 - 0.6 * k))
+        s = 13 * SS * (1.0 - 0.35 * k)
+        dd.ellipse([x * SS - s, y * SS - s, x * SS + s, y * SS + s], fill=(230, 196, 20, a))
+    return C.over(img.convert("RGBA"), C.done(lay)).convert("RGB")
+
 # ───────────────────────── регистрация в движке (дополняем словари/множества, файлы kino.py/plan.py не трогаем)
 Kn.SHOT.update({
     "search": sh_search, "search2": sh_search,
     "phone": sh_phone, "phone2": sh_phone,
     "doclupa": sh_doclupa, "doclupa2": sh_doclupa,
     "tvroom": sh_tvroom,
+    "golosflash": sh_golosflash,
+    "mapstars": sh_mapstars,
 })
-Kn.INSERT |= {"search", "search2", "phone", "phone2", "doclupa", "doclupa2", "tvroom"}
+Kn.INSERT |= {"search", "search2", "phone", "phone2", "doclupa", "doclupa2", "tvroom", "golosflash", "mapstars"}
 Kn.TEXTY |= {"search", "search2", "phone", "phone2"}
 
 # ───────────────────────── обёртки для SPEC (как V()/F()/D() в plan.py)
@@ -158,3 +186,10 @@ def LUPA(when, bg, page, boxes, cap=None, alt=False, **p):
 
 def TVROOM(when, cap=None, **p):
     return (when, "tvroom", dict(cap=cap, **p))
+
+def GOLOSFLASH(when, clip, bg, flash=None, flash_at=0.5, flash_dur=1.2, **p):
+    return (when, "golosflash", dict(clip=clip, bg=bg, flash=flash, flash_at=flash_at, flash_dur=flash_dur, **p))
+
+def MAPSTARS(when, **p):
+    p.setdefault("ok", Kn.EU); p.setdefault("donau", False)
+    return (when, "mapstars", p)
