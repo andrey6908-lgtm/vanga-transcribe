@@ -584,6 +584,8 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
     без src_file — фолбэк на foto (с кропом crop, если задан); kto/gde/data можно не повторять на повторных окнах."""
     o = next(x for x in f5.O if x["n"] == n)
     has_src = _has_src(o)
+    src_crop = CROP_RULES.get(o.get("src_file", ""), None)  # правки листа №3: кроп не доходил до golos_okno —
+    # только sh_roll его применял, а честное видео реплик рисует _pic_golos/f5.still напрямую, в обход sh_roll
     if mute or not has_src:
         if has_src: pic = f5.still(n)
         else:
@@ -595,6 +597,7 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
     else:
         pic, playing, a0, a1 = _pic_golos(t, n)
         pic = f5.tape(pic, t, 0.6)
+    if has_src and src_crop and hasattr(pic, "size"): pic = crop_edges(pic, **src_crop)
     img = lamp_bg(tt, d, 107, zoom=0.02, r=1700, dark=0.12, sway=40)
     kin = C.seg(tt, 0.0, 0.5)
     if small: sc = 0.42; pos = (W - SAFE_X - f5.FW * sc / 2, SAFE_Y + 60 + f5.FH * sc / 2)
@@ -629,10 +632,15 @@ def crop_edges(im, top=0.0, bottom=0.0, left=0.0, right=0.0):
     return im.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS)
 # кроп под конкретный ролик (правки листа №2, разд. «ГЛОБАЛЬНО» п.1-3); всё остальное — общий кроп 6%
 CROP_RULES = {
-    "G9_qYVsKoQXATY.webm": {"bottom": 0.16},       # английские субтитры снизу
+    "G9_qYVsKoQXATY.webm": {"bottom": 0.20},       # английские субтитры снизу (правки листа №3: 16%→20%)
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
-    "hronika_donetsk2014_2.mkv": {"bottom": 0.12},  # жёлтый таймкод агентства
+    "hronika_donetsk2014_2.mkv": {"bottom": 0.14},  # жёлтый таймкод агентства (правки листа №3: 12%→14%)
     "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
+    "hronika_kherson2022_3.mkv": {"top": 0.10},     # лого BBC вверху (правки листа №3: заменили _1 на _3, чистый кадр по katalog.tsv)
+    # Сетевизор — композит плеера (иконки/чат сверху, инфопанель справа) — кадрируем в панель камеры:
+    # левая половина, верхние 2/3 (правки листа №3 п.5)
+    "n8zamena_setevizor_1_dfSrZU97ER4.mkv": {"top": 0.16, "right": 0.34, "bottom": 0.04},
+    "n8zamena_setevizor_2_dfSrZU97ER4.mkv": {"top": 0.16, "right": 0.34, "bottom": 0.04},
 }
 DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
 def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None):

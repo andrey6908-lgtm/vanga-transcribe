@@ -200,21 +200,34 @@ HOLE_RE = re.compile(r"ИЛИ\s+дыра\s*«([^»]+)»")
 ARROW_FALLBACK_RE = re.compile(r"→\s*(?:НЕ повторять[^→]*→\s*)?([^\s;→][^;→]*)$")
 
 
+FALLBACK_RE = re.compile(r"если\s+нет\s*:?\s*(.+)$", re.I)
+
+
 def parse_roll(istochnik, deystvie=""):
     pre = istochnik.split(";", 1)[0]
     kv = parse_kv(istochnik[len(pre):])
     note = []
-    ov = OVERRIDE_RE.search(pre)
-    if ov:
-        t0, t1 = ov.group(1), ov.group(2); note.append("секунды переопределены (НЕ повторять): " + pre)
-    else:
-        m = TIME_RANGE_RE.search(pre)
-        t0, t1 = (m.group(1), m.group(2)) if m else ("0:00", "0:01")
-    hole = HOLE_RE.search(pre)
     needs_review = False
-    file_tok = pre.split()[0] if pre.split() else ""
-    if hole or "ДЫРА" in pre.upper():
+    hole = HOLE_RE.search(pre) or ("ДЫРА" in pre.upper())
+    # его слово 27.12 (К2 кадр 83): «ДЫРА «…» → если нет: <реальный файл>» — без этого file_tok брал первое
+    # слово строки («ДЫРА» буквально становилось именем файла); если основной кусок не похож на файл
+    # (нет расширения/пути) — берём РЕАЛЬНЫЙ файл после «если нет:», а не литерал «дыра»
+    fb = FALLBACK_RE.search(pre)
+    primary = pre if not fb else pre[:fb.start()]
+    looks_like_file = bool(re.search(r"[\w\-]+\.[a-zA-Z0-9]{2,4}(\s|$)", primary)) or bool(re.match(r"\s*video/", primary))
+    eff = pre
+    if hole and fb and not looks_like_file:
+        eff = fb.group(1)
+        needs_review = True; note.append("ДЫРА без материала — взят fallback «если нет»: " + eff)
+    elif hole:
         needs_review = True; note.append("ДЫРА/fallback в istochnik: " + pre)
+    ov = OVERRIDE_RE.search(eff)
+    if ov:
+        t0, t1 = ov.group(1), ov.group(2); note.append("секунды переопределены (НЕ повторять): " + eff)
+    else:
+        m = TIME_RANGE_RE.search(eff)
+        t0, t1 = (m.group(1), m.group(2)) if m else ("0:00", "0:01")
+    file_tok = eff.split()[0] if eff.split() else ""
     name = bn(file_tok) if "/" in file_tok or "." in file_tok else file_tok  # bare id (video/<id>*) или путь
     dur = max(0.1, mmss(t1) - mmss(t0))
     kwargs = {"name": name, "src_start": round(mmss(t0), 2)}
@@ -569,6 +582,11 @@ def main():
     fix_roll_overlaps(by_kusok, log)
 
     for kusok, entries in sorted(by_kusok.items()):
+        for e in entries:
+            if e["vid"] == "karta_yug" and not e["kwargs"].get("points") and not e["kwargs"].get("route"):
+                sys.exit("ГЕЙТ: karta_yug кадр %s — пустой points/route при непустом istochnik (правки листа №3 п.3): %s" % (e["kadr"], e["deystvie_podpis"]))
+            if e["vid"] == "map" and not (e["kwargs"].get("zone") or e["kwargs"].get("points") or e["kwargs"].get("route")):
+                sys.exit("ГЕЙТ: map кадр %s — нет zone/points/route, карта не нарисуется (правки листа №3 п.3): %s" % (e["kadr"], e["deystvie_podpis"]))
         for i in range(1, len(entries)):
             if entries[i]["vid"] in TEXT_KINDS and entries[i - 1]["vid"] in TEXT_KINDS:
                 log.append("ГЕЙТ (раскадровка): два текстовых кадра подряд — кадры %s (%s) и %s (%s), нужна живая "
