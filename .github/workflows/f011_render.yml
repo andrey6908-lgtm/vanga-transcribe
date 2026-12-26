@@ -7,9 +7,9 @@ on:
         required: true
         default: "0"
       probe:
-        description: "пробные кадры каждые N секунд (пусто = полный рендер блока)"
+        description: "пробные кадры каждые N секунд (пусто/не задано = полный рендер блока)"
         required: false
-        default: "1"
+        default: ""
       raskadrovka:
         description: "файл раскадровки"
         required: false
