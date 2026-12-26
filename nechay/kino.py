@@ -179,10 +179,35 @@ def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None):
     img = shade(live(bg, tt, d), bottom=300)
     lays = []
     if perevod:
+        # его слово 26.12 (К4): это ГЛАВНЫЕ слова фильма (прямая цитата Нечая) — не мелкая подпись
+        # сбоку, а крупно (≥44px), по центру нижней трети, на тёмной плашке, в кавычках «…»; если
+        # в строке есть перевод через " — " — он мельче второй строкой под цитатой.
         tp = t_perevod if t_perevod is not None else 0.3
         kp = C.seg(t, tp, tp + max(1.2, min(3.4, len(perevod) * 0.05)))
         if kp > 0:
-            lays.append(typed_layer("«" + perevod.strip("«»") + "»", kp, SAFE_X + 40, H - 210, W - 2 * SAFE_X - 80, px=50))
+            parts = perevod.strip("«»").split(" — ", 1)
+            quote_txt = "«" + parts[0].strip() + "»"
+            sub_txt = parts[1].strip() if len(parts) > 1 else None
+            maxw = W - 2 * SAFE_X - 160
+            q_lines = C.wrap(quote_txt, "serif_i", 48, maxw, 0.02)
+            line_h = 58
+            y0 = H - 230 - (len(q_lines) - 1) * line_h
+            pad = 36
+            plate_h = len(q_lines) * line_h + (56 if sub_txt else 0) + pad * 2
+            dpr = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+            fnt_q = C.font("serif_i", 48 * C.SS)
+            widths = [C.text_w(dpr, ln, fnt_q, 0.02) / C.SS for ln in q_lines]
+            plate_w = min(W - 2 * SAFE_X, int(max(widths) + 140) if widths else 600)
+            im = C.layer(); dd = ImageDraw.Draw(im); a = int(255 * C.smoother(kp))
+            px0, py0 = int(W / 2 - plate_w / 2), int(y0 - pad - 10)
+            dd.rounded_rectangle([px0 * C.SS, py0 * C.SS, (px0 + plate_w) * C.SS, (py0 + plate_h) * C.SS], radius=18 * C.SS, fill=(10, 10, 12, int(200 * C.smoother(kp))))
+            yy = y0
+            for ln in q_lines:
+                C.tracked(dd, (W / 2) * C.SS, yy * C.SS, ln, fnt_q, WHITE + (a,), 0.02, "ms")
+                yy += line_h
+            if sub_txt:
+                C.tracked(dd, (W / 2) * C.SS, (yy + 10) * C.SS, sub_txt, C.font("head_l", 30 * C.SS), (205, 205, 210, a), 0.08, "ms")
+            lays.append(C.done(im))
     if source:
         a_s = C.seg(tt, 0.2, 0.6)
         lays.append(C.text_layer([source.upper()], "head_l", 22, (205, 205, 210), SAFE_X + 40, H - 80, "ls", 0.1, a=a_s))
@@ -552,6 +577,14 @@ def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2):
     в углу КАЖДОГО окна; затем clips4[main] расширяется на весь экран, остальные три сжимаются к центру и гаснут
     (звук щелчка — evt_sfx, ставит plan.OKNA4). place: список из 4 подписей (или None). sub — общая подпись
     главного клипа после схода. clips4: 4×(vid_key, src_start)."""
+    # его слово 26.12 (K4, уже третий раз): предзагрузка первых кадров ВСЕХ четырёх клипов до
+    # начала кадра (не ждать, пока очередь дойдёт до окна при рендере) — и гейт: если после всех
+    # попыток (Vid.at уже переоткрывает до 4 раз) окно всё равно чёрное — падать, а не показывать
+    # чёрный квадрат молча.
+    for _ck, _cstart in clips4[:4]:
+        _frame0 = vid_at(_ck, _cstart, 0.01, zoom=1.0)
+        if C._is_dark(_frame0):
+            raise SystemExit("НЕЧАЙ: окно4 чёрное даже после перезагрузки — %s@%s (кусок %s)" % (_ck, _cstart, PIECE))
     GAP = 16; cw, ch = (W - 3 * GAP) // 2, (H - 3 * GAP) // 2
     rects = [(GAP, GAP), (GAP * 2 + cw, GAP), (GAP, GAP * 2 + ch), (GAP * 2 + cw, GAP * 2 + ch)]
     conv = min(1.6, max(0.6, d - hold - 0.2))

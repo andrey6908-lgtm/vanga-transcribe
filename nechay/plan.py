@@ -65,30 +65,41 @@ def repl(n, durs):
         # в раскадровке — ломало правило «кадр не длиннее 2/4 с»). Масштабируем пропорционально в ОБЕ
         # стороны, как и было для сжатия — так все кадры реплики получают честную долю остатка.
         k = total / fixed; durs = [d * k for d in durs]; fixed = total
-        # круг 14 (его слово 26.12): масштабирование в обе стороны может утянуть и без того короткий
-        # кадр раскадровки (напр. «=» на короткую реплику) ниже гейта «короче 0,6с» — особенно когда
-        # добавляются доп. кадры-разрядители и k падает. Чиним «робингудом»: короткие кадры поднимаем
-        # до пола 0.6, разницу забираем у кадров С ЗАПАСОМ (пропорционально их излишку над полом) —
-        # сумма сохраняется, бюджет реплики не меняется.
-        floor = 0.63   # запас над гейтом 0.6с (плавающая точка в редких случаях даёт 0.5999…)
-        for _ in range(4):
-            short_idx = [i for i, d in enumerate(durs) if d < floor]
-            if not short_idx:
-                break
-            deficit = sum(floor - durs[i] for i in short_idx)
-            donors = [i for i in range(len(durs)) if i not in short_idx and durs[i] > floor]
-            headroom = sum(durs[i] - floor for i in donors)
-            if headroom <= 0:
-                break
-            take = min(deficit, headroom)
-            for i in donors:
-                durs[i] -= take * (durs[i] - floor) / headroom
-            for i in short_idx:
-                durs[i] = floor
-        fixed = sum(durs)
+    elif nimpl >= 1 and fixed > total > 0:
+        # круг 15 (его слово 26.12): реплика с кадром-довеском dur=None (narost/plashki/silhouette/
+        # karta_ua с кэпом — круг 14, + новые vid-перебивки, добавленные генератором для гейтов
+        # «текст на тексте»/«три вставки подряд») не попадала в ветку выше (nimpl!=0) — остальные
+        # ФИКСИРОВАННЫЕ кадры реплики могли переполнить бюджет целиком (довеску ничего не оставалось,
+        # а лишние кадры утекали ЗА пределы реплики/куска). Сжимаем ТОЛЬКО ВНИЗ (никогда не растягиваем
+        # вверх — иначе снова растянули бы capped-кадр мимо его кэпа) все фиксированные кадры
+        # пропорционально, когда они одни уже превышают бюджет.
+        k = total / fixed; durs = [(d * k if d is not None else None) for d in durs]; fixed = total
     impl = max(0.0, total - fixed) / nimpl if nimpl else 0.0
+    resolved = [d if d is not None else impl for d in durs]
+    # круг 14/15 (его слово 26.12): и двунаправленное масштабирование, и кадр-довесок с dur=None
+    # (narost/plashki/silhouette/karta_ua и т.п. — круг 15, кэп держится довеском, который забирает
+    # ВЕСЬ остаток бюджета реплики) могут утянуть кадр ниже гейта «короче 0,6с», если остатка бюджета
+    # мало. Чиним «робингудом» НА ИТОГОВОМ списке (не только в ветке масштабирования выше — иначе
+    # довесок с dur=None, пройдя мимо этой ветки, оставался незащищён): короткие кадры поднимаем
+    # до пола 0.6(+запас), разницу забираем у кадров С ЗАПАСОМ пропорционально их излишку над полом —
+    # сумма реплики не меняется.
+    floor = 0.63   # запас над гейтом 0.6с (плавающая точка в редких случаях даёт 0.5999…)
+    for _ in range(4):
+        short_idx = [i for i, d in enumerate(resolved) if d < floor]
+        if not short_idx:
+            break
+        deficit = sum(floor - resolved[i] for i in short_idx)
+        donors = [i for i in range(len(resolved)) if i not in short_idx and resolved[i] > floor]
+        headroom = sum(resolved[i] - floor for i in donors)
+        if headroom <= 0:
+            break
+        take = min(deficit, headroom)
+        for i in donors:
+            resolved[i] -= take * (resolved[i] - floor) / headroom
+        for i in short_idx:
+            resolved[i] = floor
     out = []; t = t0
-    for d in durs: out.append(t); t += (d if d is not None else impl)
+    for d in resolved: out.append(t); t += d
     return out
 def box_px(frac, size):
     """box из DOC_LINES.tsv задан долями страницы (x0,y0,x1,y1 от 0 до 1) — переводит в пиксели по размеру PNG (w,h)."""
