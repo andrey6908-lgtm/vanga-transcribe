@@ -21,7 +21,7 @@ jobs:
           gh release upload f008-words results/summary.json results/report.txt -R ${{ github.repository }} --clobber
       - name: коммит результатов
         run: |
-          cd .. && git config user.name f008-words && git config user.email f008@users.noreply.github.com
+          git config user.name f008-words && git config user.email f008@users.noreply.github.com
           git add f008/results/ f008/clips.json
           git commit -qm "F008: двухмодельная расшифровка врезок (medium и large-v3)" || true
           for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
