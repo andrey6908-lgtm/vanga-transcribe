@@ -26,7 +26,7 @@ SPEC += [D(t70[0], PAGE, None, None, bg70, bar="on", bar_box=BOX_TOP, scale=0.85
 #    минимум движка 0,6 с)
 t71 = repl(71, [2.4, None])
 SPEC += [
-    V(t71[0], "video_2_pokrovskii", 470, "вещи Матроны", "музей"),
+    V(t71[0], "video_2_pokrovskii", 470, "Покровский монастырь", "окрестности"),
     D(t71[1], PAGE, "Рассказ Анны Выборновой", None, bg70, bar="on", bar_box=BOX_TOP, scale=0.85, cx=0.5, cy=0.42),
 ]
 
@@ -82,7 +82,7 @@ SPEC += [
 t78 = repl(78, [4.6, None])
 SPEC += [
     D(t78[0], PAGE, None, None, bg70, box=BOX_TOP, scale=0.75, cx=0.5, cy=0.42, word_="Утешение"),
-    V(t78[1], "video_2_pokrovskii", 485, "вещи Матроны", "музей", dark=0.2),
+    V(t78[1], "video_2_pokrovskii", 485, "Покровский монастырь", "окрестности", dark=0.2),
 ]
 
 # ── 79 (16.33 с): вторая строка Выборновой — «без войны война идёт»
@@ -122,7 +122,7 @@ SPEC += [
 #    пустая Москва-2020 (кроп ARAB NEWS) / соха (2-й показ)
 t82 = repl(82, [2.5, 2.5, 2.5, 3.5, None])
 SPEC += [
-    V(t82[0], "1931_christ_cathedral", 0, "закрытый храм", "1931", **crop("SOVA")),
+    V(t82[0], "1931_christ_cathedral", 0, "закрытый храм", "1931", zoom=0.26, cx=0.36, cy=0.38),
     F(t82[1], "chernobyl_1986_01.jpg", "Чернобыль", "1986", zoom=0.12, move="in"),
     V(t82[2], "2020_moskva_pustaya", 30, "Москва", "2020", zoom=0.16, cx=0.42, cy=0.58),
     V(t82[3], "zemlya_dovzhenko_1930", 1210, "кадр из фильма «Земля»", "1930"),
