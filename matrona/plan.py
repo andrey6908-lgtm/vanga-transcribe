@@ -62,6 +62,7 @@ CROP = {   # кроп логотипов/водяных знаков: vzoom= —
     "Первый": dict(vzoom=0.30, cx=0.38, cy=0.38),   # «Первый канал HD», нижний правый угол (video_5_live_51min и т.п.)
     "НижнийТК": dict(vzoom=0.35, cx=0.50, cy=0.30),   # перевёрнутый таймкод на всю нижнюю полосу (orthodox_service_1990)
     "CSPAN_TV": dict(vzoom=0.45, cx=0.50, cy=0.28),      # для рамки-«телевизора» K2-198 — уводит нижнюю полосу титров за край рамки
+    "RFE": dict(vzoom=0.30, cx=0.38, cy=0.38),   # «Courtesy Douglas Smith / RadioFreeEurope», правый нижний угол — на всех слайдах moscow_1950s_tram
 }
 def crop(name, **extra):
     d = dict(CROP.get(name, {})); d.update(extra); return d
@@ -132,12 +133,20 @@ def seq(n, items):
     order = altorder(items, last=LAST_KIND[0]); W = repl(n, [d for _, _, d in order])
     if order: LAST_KIND[0] = order[-1][0]
     return [b(W[i]) for i, (_, b, _) in enumerate(order)]
-def bg_v(vid_id, start, **p): return ("vid", clip(vid_id, start), 0.0, p)
+def _guard_rfe(vid_id, p):
+    """профилактика вместо аудита (его слово 26.12): moscow_1950s_tram несёт вшитый титр
+    «Courtesy Douglas Smith / RadioFreeEurope» справа внизу НА ВСЕХ слайдах — без crop("RFE")
+    план падает сразу, а не после пробы."""
+    if vid_id == "moscow_1950s_tram" and "vzoom" not in p:
+        raise SystemExit("moscow_1950s_tram без crop('RFE') — водяной знак в кадре")
+def bg_v(vid_id, start, **p):
+    _guard_rfe(vid_id, p); return ("vid", clip(vid_id, start), 0.0, p)
 def bg_f(key, **p): return ("foto", key, p)
 def V(when, vid_id, start, place=None, sub=None, **p):
     off = p.pop("off", 0.0)   # его слово 26.12: некоторые источники «плывут» по секундам даже после
     # двухэтапного seek — режем кусок с запасом (start=якорь реза) и внутри него берём src=off (секунда
     # внутри уже СКАЧАННОГО куска), чтобы попасть в нужный кадр без новой резки в облаке
+    _guard_rfe(vid_id, p)
     return (when, "vid", dict(key=clip(vid_id, start), src=off, place=place, sub=sub, **p))
 def F(when, key, place=None, sub=None, **p): return (when, "foto", dict(key=key, place=place, sub=sub, **p))
 def P(when, key, who, sub=None, **p): p.setdefault("cy", 0.3); return (when, "portrait", dict(key=key, place=who, sub=sub, **p))
