@@ -118,7 +118,9 @@ def main():
     import kino as Kn   # НЕ импортируем plan.py: оно читает настоящий matrona/voice/timeline.json
     Kn.PT.update({"Тула": (37.62, 54.19), "Себино": (38.75, 53.78)})   # точки для arc=/points= (обычно их даёт plan.py)
     RU_WAR = Kn.K.Okno(lon=(35.5, 39.5), lat=(53.0, 56.5))   # как в plan.py — иначе Тула/Себино не попадут в окно EU по умолчанию
-    Kn.init("SMOKE", 0.0, 40.0, first_minute=False)   # свой KINO_VOICE (см. выше) — заглушка на 3 реплики
+    Kn.init("SMOKE", 0.0, 60.0, first_minute=False)   # свой KINO_VOICE (см. выше) — заглушка на 3 реплики;
+    # граница куска должна покрывать ВСЕ add() (их число растёт — сейчас 14×4с=56с); иначе последний кадр
+    # получает отрицательную длительность (t1=DUR+extra< t0) и смоук тихо подсовывает ЧУЖОЙ кадр (поймано 25.12)
     spec = build_spec(Kn, RU_WAR)
     rows = Kn.build(spec, first_minute=False, extra=1.0)
     os.makedirs(os.path.join(WORK, "frames"), exist_ok=True)
