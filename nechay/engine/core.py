@@ -423,6 +423,15 @@ def foto(name, size=None):
     return im
 
 
+def _is_dark(im, thresh=10.0, sample=24):
+    """грубая проверка «почти чёрный кадр» — сэмплирует сетку sample×sample точек, не весь кадр (дёшево)."""
+    try:
+        small = im.convert("L").resize((sample, sample))
+        return (sum(small.getdata()) / float(sample * sample)) < thresh
+    except Exception:
+        return False
+
+
 class Vid:
     """Кадры архивного видео по времени сцены (ffmpeg → rgb24).
 
@@ -446,6 +455,7 @@ class Vid:
         self.last = None
         self.label = os.path.splitext(name)[0]
         self.dur = None
+        self._warmed = False  # первый кадр ещё не проверен на «чёрный провал» (см. _read_frame/at)
         if self.ok:
             try:
                 import re as _re
@@ -480,13 +490,7 @@ class Vid:
         self.i = -1
         self.eof = False
 
-    def at(self, t):
-        if not self.ok:
-            return placeholder(self.label, self.size)
-        want = int(round((t - (self.t_open or 0.0)) * self.fps)) if self.t_open is not None else 0
-        if self.p is None or want < self.i or want - self.i > self.fps * 3:
-            self._open(t)
-            want = 0
+    def _read_to(self, want):
         w, h = self.size
         while self.i < want and not getattr(self, "eof", False):
             raw = self.p.stdout.read(w * h * 3)
@@ -495,6 +499,27 @@ class Vid:
                 break
             self.last = Image.frombytes("RGB", (w, h), raw)
             self.i += 1
+
+    def at(self, t):
+        if not self.ok:
+            return placeholder(self.label, self.size)
+        want = int(round((t - (self.t_open or 0.0)) * self.fps)) if self.t_open is not None else 0
+        first_open = self.p is None
+        if self.p is None or want < self.i or want - self.i > self.fps * 3:
+            self._open(t)
+            want = 0
+            first_open = True
+        self._read_to(want)
+        if first_open and not self._warmed:
+            # его замечание 26.12 (проба 3, OKNA4): клип бывает «не прогрузился» — первый декодированный кадр
+            # почти чёрный (неудачный упор на ключевой кадр/чёрное интро источника у самого среза). Переоткрываем
+            # чуть дальше в этом же клипе, пока не найдём живой кадр — так ни одно окно не стоит чёрным первые секунды.
+            self._warmed = True
+            tries = 0
+            while tries < 4 and (self.last is None or _is_dark(self.last)):
+                tries += 1
+                self._open(t + 0.12 * tries)
+                self._read_to(0)
         return self.last if self.last is not None else placeholder(self.label, self.size)
 
 

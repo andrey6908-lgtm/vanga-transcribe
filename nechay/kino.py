@@ -169,26 +169,23 @@ def okno_img(name, maxw=1500):
         s = maxw / im.size[0]; im = im.resize((int(im.size[0] * s), int(im.size[1] * s)), Image.LANCZOS)   # строка всегда на ширину окна (сканы разного разрешения)
         _OK[name] = im
     return _OK[name]
-def sh_okno(tt, d, t, bg, line, source, perevod, t_perevod, hold=4.8, y=300):
-    """окно оригинала: строка из скана подлетает поверх живого кадра, под ней загорается красная черта, источник мелко;
-    перевод печатается под голос «Ольги» (t_perevod — секунда куска); строка висит не дольше hold с, перевод остаётся на живом кадре"""
-    img = shade(live(bg, tt, d), top=140, bottom=320); img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.25)
+def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None):
+    """НЕЧАЙ «окно оригинала» (его слово по заданию: «видео Нечая синхронно с его голосом») — переписано
+    под нашу раскадровку, БЕЗ сканов строк (в отличие от авель/ирль: у фильма нет сканированного текста,
+    Нечай говорит на камеру, звук — реальный его голос из врезки в дорожке). Живой план (bg — клип исходника
+    с нужной секунды) с лёгким нижним затемнением; если задан perevod — печатается крупно внизу живым почерком
+    (typed_layer, как у «Ольги»); source, если задан, — мелкая подпись чуть выше перевода (напр. «голос
+    корреспондента подкладом»). Без perevod — просто чистый живой план (вопрос/лицо ждёт ответа)."""
+    img = shade(live(bg, tt, d), bottom=300)
     lays = []
-    k_in = C.seg(tt, 0.0, 0.45); k_out = 1.0 - C.seg(tt, hold - 0.4, hold)
-    if k_in > 0 and k_out > 0:
-        im = okno_img(line); w, h = im.size; a = C.smoother(k_in) * C.smoother(k_out)
-        s = 0.86 + 0.14 * C.out_back(k_in); ww, hh = int(w * s), int(h * s); card = im.resize((ww, hh), Image.LANCZOS)
-        x0, y0 = (W - ww) // 2, int(y + 40 * (1 - C.out_cubic(k_in)) - 30 * (1 - k_out))
-        sh, pad = C.shadow_box((ww, hh), 28, 170); lay = C.layer(); lay.paste(sh, ((x0 - pad) * SS, (y0 - pad) * SS)) if False else None
-        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.paste(sh, (x0 - pad, y0 - pad)); lay.paste(card.convert("RGBA"), (x0, y0))
-        lay = C.alpha(lay, a); lays.append(lay)
-        ku = C.seg(tt, 0.5, 1.3)
-        if ku > 0:
-            ul = C.layer(); dd = ImageDraw.Draw(ul); x1 = x0 + int(ww * C.out_cubic(ku))
-            dd.line([(x0 * SS, (y0 + hh + 10) * SS), (x1 * SS, (y0 + hh + 10) * SS)], fill=RED + (int(255 * a),), width=5 * SS); lays.append(C.done(ul))
-        lays.append(C.text_layer([source.upper()], "head_l", 24, (225, 225, 228), W / 2, y0 + hh + 48, "ms", 0.14, a=a * C.seg(tt, 0.4, 0.9)))
-    kp = C.seg(t, t_perevod, t_perevod + max(1.5, min(4.0, len(perevod) * 0.055)))
-    if kp > 0: lays.append(typed_layer("«" + perevod + "»", kp, SAFE_X + 40, H - 230, W - 2 * SAFE_X - 80, px=50))
+    if perevod:
+        tp = t_perevod if t_perevod is not None else 0.3
+        kp = C.seg(t, tp, tp + max(1.2, min(3.4, len(perevod) * 0.05)))
+        if kp > 0:
+            lays.append(typed_layer("«" + perevod.strip("«»") + "»", kp, SAFE_X + 40, H - 210, W - 2 * SAFE_X - 80, px=50))
+    if source:
+        a_s = C.seg(tt, 0.2, 0.6)
+        lays.append(C.text_layer([source.upper()], "head_l", 22, (205, 205, 210), SAFE_X + 40, H - 80, "ls", 0.1, a=a_s))
     return C.over(img, *lays).convert("RGB")
 _DOC = {}
 def doc_img(name):
@@ -377,6 +374,8 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
     stamp = Image.new("RGBA", (sw_ * SS, sh_ * SS), (0, 0, 0, 0))
     dd = ImageDraw.Draw(stamp)
     a = int(235 * C.smoother(C.seg(tt, 0.0, 0.16)))
+    # тёмная подложка 40% под печатью — его замечание 26.12: на пёстрой одежде «В ЗАПИСИ ЕСТЬ» читалось с трудом
+    dd.rectangle([0, 0, stamp.size[0], stamp.size[1]], fill=(0, 0, 0, int(102 * (a / 235.0))))
     dd.rectangle([12 * SS, 12 * SS, stamp.size[0] - 12 * SS, stamp.size[1] - 12 * SS], outline=border_col + (a,), width=7 * SS)
     f = C.font("head", int(86 * SS)); C.tracked(dd, stamp.size[0] / 2, stamp.size[1] * 0.44, text.upper(), f, text_col + (a,), 0.04, "ms")
     if year:
@@ -422,7 +421,10 @@ def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp
     if gap and title:
         gt = C.clamp((gap[0] - t0) / max(0.01, t1 - t0)) * d; ge = C.clamp((gap[1] - t0) / max(0.01, t1 - t0)) * d
         a_ = C.seg(tt, gt, gt + 0.3) * (1 - C.seg(tt, ge + 0.6, ge + 1.1))
-        lays.append(C.text_layer([title.upper()], "head", 52, (232, 232, 235), W / 2, y - amp - 70, "ms", 0.08, a=a_))
+        # его замечание 26.12 по пробе 3: подпись на провале — строго «[неразборчиво]» в квадратных скобках
+        tt_ = title.strip().upper()
+        disp = tt_ if tt_.startswith("[") and tt_.endswith("]") else "[%s]" % tt_
+        lays.append(C.text_layer([disp], "head", 52, (232, 232, 235), W / 2, y - amp - 70, "ms", 0.08, a=a_))
     return C.over(img, *lays).convert("RGB")
 
 _UA1_POLYS = None
@@ -485,7 +487,19 @@ def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, vers
     if label: top.append(C.text_layer([label.upper()], "head_r", 28, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.12, a=C.seg(tt, 0.2, 0.7)))
     if mode == "versii":
         presets = versii or VERSII_DEFAULT; nseg = max(1, len(presets)); seg_d = d / nseg; idx_now = min(nseg - 1, int(tt / seg_d))
-        top.append(C.text_layer([("ВАРИАНТ: " + presets[idx_now][0]).upper()], "head_l", 32, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.1, a=C.seg(tt, idx_now * seg_d + 0.1, idx_now * seg_d + 0.5)))
+        a_lbl = C.seg(tt, idx_now * seg_d + 0.1, idx_now * seg_d + 0.5)
+        if a_lbl > 0.0:
+            # подпись варианта (его замечание 26.12 по пробе 3: была мелкая) — ≥36 px + тёмная подложка для контраста на карте
+            lbl_txt = ("ВАРИАНТ: " + presets[idx_now][0]).upper(); f_lbl = C.font("head_l", 38 * SS)
+            pad_x, pad_y = 22, 14
+            dmy = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+            tw = C.text_w(dmy, lbl_txt, f_lbl, 0.1) / SS
+            lay_lbl = C.layer(); dl = ImageDraw.Draw(lay_lbl)
+            bx0, by0 = SAFE_X - pad_x, H - SAFE_Y - 12 - 38 - pad_y
+            bx1, by1 = SAFE_X + tw + pad_x, H - SAFE_Y - 12 + pad_y
+            dl.rounded_rectangle([bx0 * SS, by0 * SS, bx1 * SS, by1 * SS], radius=10 * SS, fill=(16, 16, 18, int(190 * a_lbl)))
+            C.tracked(dl, SAFE_X * SS, (H - SAFE_Y - 12) * SS, lbl_txt, f_lbl, (255, 255, 255, int(255 * a_lbl)), 0.1, "ls")
+            top.append(C.done(lay_lbl))
     return C.over(img, *top).convert("RGB")
 
 def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
@@ -565,14 +579,21 @@ def sh_silhouette(tt, d, t, labels, bg=None):
     lay = C.layer(); dd = ImageDraw.Draw(lay)
     cx, cy, sw_, sh_ = W / 2, H * 0.54, 420, 620
     _person_icon(dd, cx * SS, cy * SS, sw_ * SS, sh_ * SS, (232, 232, 235, 255))
-    n = len(labels); step = max(1.9, d / max(n, 1)); f = C.font("head_l", 44 * SS); y_top = cy - 260
+    n = len(labels); step = max(1.9, d / max(n, 1)); f = C.font("head_l", 44 * SS)
+    # его замечание 26.12 по пробе 3: подпись ложилась на белую фигуру — держим подпись ПОД фигурой, на тёмном
+    # (ниже стоп фигуры cy+sh_*0.5, с запасом до нижнего поля SAFE_Y), плюс тёмная подложка для гарантии контраста
+    y_hold = min(H - SAFE_Y - 56, cy + sh_ * 0.5 + 118)
+    dmy = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
     for i, txt in enumerate(labels):
         t0i = i * step; fly_in = C.seg(tt, t0i, t0i + 0.3); hold_k = C.seg(tt, t0i + 0.3, t0i + 1.1); drop = C.seg(tt, t0i + 1.1, t0i + 1.7)
         if fly_in <= 0 and hold_k <= 0 and drop <= 0: continue
-        y_ = y_top - 150 * (1 - fly_in) if drop <= 0 else y_top + 760 * C.out_cubic(drop)
+        y_ = y_hold + 90 * (1 - fly_in) if drop <= 0 else y_hold + 220 * C.out_cubic(drop)
         al = C.smoother(max(fly_in, hold_k)) * (1 - drop)
         if al <= 0: continue
-        C.tracked(dd, cx * SS, y_ * SS, txt.upper(), f, WHITE + (int(255 * al),), 0.06, "ms")
+        up = txt.upper(); tw = C.text_w(dmy, up, f, 0.06) / SS
+        dd.rounded_rectangle([(cx - tw / 2 - 20) * SS, (y_ - 50) * SS, (cx + tw / 2 + 20) * SS, (y_ + 14) * SS],
+                              radius=10 * SS, fill=(10, 10, 12, int(170 * al)))
+        C.tracked(dd, cx * SS, y_ * SS, up, f, WHITE + (int(255 * al),), 0.06, "ms")
     return C.over(img, C.done(lay)).convert("RGB")
 
 def sh_lenta(tt, d, t, bg, dates, active, side="b"):
@@ -584,7 +605,7 @@ def sh_lenta(tt, d, t, bg, dates, active, side="b"):
     dd.rectangle([0, y0 * SS, W * SS, (y0 + band_h) * SS], fill=(10, 10, 13, 150))
     yline = y0 + band_h * 0.55; x0, x1 = W * 0.08, W * 0.92
     dd.line([(x0 * SS, yline * SS), (x1 * SS, yline * SS)], fill=(195, 195, 198, 210), width=3 * SS)
-    n = len(dates); f_act = C.font("head", 44 * SS); f_norm = C.font("head_l", 34 * SS)
+    n = len(dates); f_act = C.font("head", 48 * SS); f_norm = C.font("head_l", 36 * SS)  # его замечание 26.12: мелко — подняли
     for i, dt_ in enumerate(dates):
         x = x0 + (x1 - x0) * i / max(1, n - 1)
         t0i = 0.05 + i * (d - 0.3) / max(1, n); on = C.seg(tt, t0i, t0i + 0.3)
