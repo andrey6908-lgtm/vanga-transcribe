@@ -76,7 +76,7 @@ SPEC += seq(134, [
     ("vid", lambda w: V(w, "V001", 6005, None, None), 2.6),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 280, None, None), 2.6),
     ("word", lambda w: W(w, 'запись не доказывает и не опровергает', bg_v("carpathians_drone_cf4IBzeZO3g", 282), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("number", lambda w: N(w, '20 лет', 'несколько минут → двадцать лет → десятки пророчеств', bg_v("V001", 619, move='out'), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("number", lambda w: N(w, '20 лет', 'несколько минут · двадцать лет · десятки пророчеств', bg_v("V001", 619, move='out'), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "V001", 2640, None, None), 2.5),
 ])
 SPEC += seq(135, [

@@ -28,7 +28,7 @@ SPEC += seq(111, [
     ("doc", lambda w: D(w, "S043_proza_karasev_2009zapis_view.png", 'Проза.ру', 'Карасёв · 29.08.2009', bg_v("V001", 5859, move='left'), box=None), 2.779),
     ("vid", lambda w: V(w, "V001", 5861.0, None, None), None),
     ("word", lambda w: W(w, '«Восточная и Центральная»', bg_v("V001", 5874, move='right'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='юг → центр'), 2.4),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='юг · центр'), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5877, move='in'), 'В ЗАПИСИ НЕТ · 2009'), 2.4),
     ("narost", lambda w: NAROST(w, bg_v("V001", 5880, move='out'), ['Восточная и Центральная']), 2.5),
 ])
@@ -63,7 +63,7 @@ SPEC += seq(116, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("lviv_drone_ZPACtYooz0Q", 60), ['крупное агентство · апрель 2018 · «предсказание Нечая на 2018 год»']), 2.6),
     ("word", lambda w: W(w, 'раздел отнесён к записи 2007 года', bg_v("verkhniy_yasenov_PJLunPfyVB8", 51, move='right'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("pechat", lambda w: PECH(w, bg_v("verkhniy_yasenov_PJLunPfyVB8", 51), 'В ЗАПИСИ НЕТ · 2018'), 2.4),
-    ("kalendar", lambda w: KAL(w, bg_v("V001", 5934, move='right'), [2018, 2019, 2020, 2021, 2022, 2023], stop=None, label='→ 2023'), 1.5),
+    ("kalendar", lambda w: KAL(w, bg_v("V001", 5934, move='right'), [2018, 2019, 2020, 2021, 2022, 2023], stop=None, label='— 2023'), 1.5),
     ("narost", lambda w: NAROST(w, bg_v("V001", 5937, move='in'), ['2007 год']), 2.6),
 ])
 SPEC += seq(117, [

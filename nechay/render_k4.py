@@ -51,7 +51,7 @@ SPEC += seq(44, [
 SPEC += seq(45, [
     ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 8, None, None, vzoom=0.5, cx=0.6, cy=0.35), 2.6),
     ("word", lambda w: W(w, 'война продолжается', bg_v("war_tech_column_Q9I0RlxaqhA", 12, vzoom=0.5, cx=0.6, cy=0.35), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 250, None, None), 2.6),
+    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 200, None, None), 2.6),   # его слово 26.12 (лист K4): 250с — подозрение на логотип в конце ролика; 200с уже проверена (render_k3, подпись «Львов · сегодня») без логотипа
     ("word", lambda w: W(w, 'конец декабря 2026 · фронт стабилизирован', bg_v("carpathians_drone_cf4IBzeZO3g", 100), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 20, None, None), 2.6),
     ("word", lambda w: W(w, 'перемирия на Новый год и Рождество', bg_v("uzhhorod_drone_INYiFNM5BTQ", 22), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),

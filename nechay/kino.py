@@ -59,6 +59,30 @@ def apath(sub, name):
 def clip(vid_id, start):
     """имя нарезанного куска: <id>_<start>p<дробь>.mp4 (как режет video_hunt.py --cut)"""
     return "%s_%s.mp4" % (vid_id, str(float(start)).replace(".", "p"))
+
+# ───────────────────────── КРОП ПО ИСТОЧНИКУ (круг K4-K7, 26.12): водяные знаки/логотипы, зашитые в
+# саму хронику (не наши надписи) — раньше крадировались ТОЧЕЧНО, явным vzoom/cx/cy в каждом V()/bg_v()
+# по всему render_kN.py (и не доставали вообще туда, где у вида нет параметров под клип — okna4 всегда
+# брал zoom=1.0,cx=cy=0.5). Теперь это ОБЩЕЕ правило движка: override принудительно применяется в live()
+# (значит — во всех видах, что идут через live()/_bg_live(): vid/foto-вставки, split2, narost, title/word/
+# number/pechat/okno/karta_ua/lenta/kalendar/plashki_gasnut/figury3/slovo_nabor) и явным вызовом в sh_okna4
+# (единственный вид, что ходит в vid_at() в обход live()). Частичный override (только те ключи, что заданы)
+# — остальные параметры (move, cy там, где не задан, и т.п.) остаются как передал конкретный вызов.
+SOURCE_CROP = {
+    "war_tech_column_Q9I0RlxaqhA": dict(vzoom=0.5, cx=0.6, cy=0.35),   # t.me/petrenko_IHS слева внизу (его слово 26.12)
+    "V012": dict(vzoom=0.6, cx=0.68),                                  # TikTok-лого + ник «@lena_mgdev» слева
+    "yanukovich_2010_JRFbBNnaalk": dict(vzoom=0.35, cx=0.4, cy=0.6),   # лого телеканала вверху справа
+}
+def _source_crop(key):
+    """key — полное имя нарезанного файла (clip(): "<vid_id>_<start>p<дробь>.mp4") ИЛИ сам vid_id без
+    хвоста. Сопоставление по ПРЕФИКСУ (vid_id сам может содержать "_") — возвращает override-словарь
+    (возможно пустой)."""
+    base = str(key)
+    if base.lower().endswith(".mp4"): base = base[:-4]
+    for src, ov in SOURCE_CROP.items():
+        if base == src or base.startswith(src + "_"):
+            return ov
+    return {}
 def vid_at(key, src_start, t, zoom=1.0, cx=0.5, cy=0.5):
     k = (key, round(src_start, 2), zoom, cx, cy, os.getpid())
     if k not in _VID:
@@ -86,6 +110,8 @@ def bw(im, k=1.0):
 def live(spec, tt, d):
     """живой кадр: ("vid", key, src_start, {cx,cy,zoom,bw,move}) или ("foto", key, {cx,cy,zoom,move,bw}); в каждом кадре движение (наезд/отъезд/проезд)"""
     kind = spec[0]; p = spec[-1] if isinstance(spec[-1], dict) else {}
+    ov = _source_crop(spec[1]) if len(spec) > 1 and isinstance(spec[1], str) else {}
+    if ov: p = dict(p, **ov)   # правило по источнику — сильнее того, что передал конкретный вызов (см. SOURCE_CROP)
     k = tt / max(d, 0.1); move = p.get("move", "in"); z = p.get("zoom", 0.08); cx, cy = p.get("cx", 0.5), p.get("cy", 0.5)
     if move == "out": zz, cxx, cyy = z * (1 - k) + 0.01, cx, cy
     elif move == "left": zz, cxx, cyy = z * 0.5 + 0.02, cx + 0.12 * (0.5 - k), cy
@@ -111,15 +137,27 @@ def shade(img, top=0, bottom=0):
 
 # ───────────────────────── надписи (белые, в своих зонах, внутри полей 96/54)
 def caption(place, sub=None, k=1.0, y=H - 92, x=SAFE_X):
-    """подпись живого кадра: кто/что · год · источник — внизу слева, белым"""
+    """подпись живого кадра: кто/что · год · источник — внизу слева, белым. Его слово 26.12 (разбор
+    листов K6/K7): 1) caption() рисовал ТОЛЬКО ПЕРВУЮ строку из C.fit_lines() — длинная подпись, которую
+    fit_lines переносил на 2+ строки (кегль уже упёрся в min_scale), теряла весь текст после первой строки
+    молча («обрезана по правому краю»); теперь рисуются ВСЕ строки. 2) кегль place поднят 30→46 px (общий
+    минимум подписей ≥44 px, был мельче многих других надписей — «ВАТИКАН · СЕГОДНЯ» и т.п.)."""
     if k <= 0 or not place: return None
     im = C.layer(); d = ImageDraw.Draw(im); a = int(255 * C.smoother(k))
-    hh = int(46 * SS * C.smoother(k)); d.rectangle([x * SS, (y - 36) * SS, (x + 3) * SS, (y - 36) * SS + hh], fill=RED + (a,))
-    pl, p1 = C.fit_lines([place.upper()], "head_r", 30, x + 22, "ls", 0.12)
-    C.tracked(d, (x + 22) * SS, (y - 4) * SS, pl[0], C.font("head_r", p1 * SS), WHITE + (a,), 0.12)
+    pl, p1 = C.fit_lines([place.upper()], "head_r", 46, x + 22, "ls", 0.12)
+    lead1 = p1 * 1.18
+    hh = int((36 + lead1 * max(1, len(pl))) * SS * C.smoother(k))
+    d.rectangle([x * SS, (y - 36) * SS, (x + 3) * SS, (y - 36) * SS + hh], fill=RED + (a,))
+    yy = y - 4
+    for ln in pl:
+        C.tracked(d, (x + 22) * SS, yy * SS, ln, C.font("head_r", p1 * SS), WHITE + (a,), 0.12)
+        yy += lead1
     if sub:
-        sl, p2 = C.fit_lines([sub.upper()], "head_l", 23, x + 22, "ls", 0.14)
-        C.tracked(d, (x + 22) * SS, (y + 26) * SS, sl[0], C.font("head_l", p2 * SS), (215, 215, 218, a), 0.14)
+        sl, p2 = C.fit_lines([sub.upper()], "head_l", 32, x + 22, "ls", 0.14)
+        ysub = yy + 6
+        for ln in sl:
+            C.tracked(d, (x + 22) * SS, ysub * SS, ln, C.font("head_l", p2 * SS), (215, 215, 218, a), 0.14)
+            ysub += p2 * 1.2
     return C.done(im)
 def source_tag(text, k=1.0, x=W - SAFE_X, y=SAFE_Y + 40):
     """источник чужого видео — верхний правый угол (один угол — одна надпись)"""
@@ -564,7 +602,19 @@ def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, vers
     if mode == "pustaya": img = Image.blend(img, Image.new("RGB", (W, H), (120, 138, 156)), fade_out)
     top = []
     if date: top.append(C.text_layer([date.upper()], "head", 54, (28, 28, 32), W - SAFE_X, SAFE_Y + 60, "rs", 0.08, a=C.seg(tt, 0.05, 0.5)))
-    if label: top.append(C.text_layer([label.upper()], "head_r", 28, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.12, a=C.seg(tt, 0.2, 0.7)))
+    if label and len(label.strip()) <= 2:
+        # его слово 26.12 (разбор листа K4): одиночный знак («?» и т.п.) в pustaya раньше шёл через ту же
+        # мелкую (28px) подпись в углу, как обычная фраза-label, — в кадре был виден крошечным; крупный
+        # символ (220px) по центру области карты, с тёмной подложкой для контраста на голубовато-серой заливке.
+        lbl_txt = label.upper(); f_big = C.font("head", 220 * SS)
+        dmy = ImageDraw.Draw(Image.new("RGBA", (4, 4))); a_lbl = C.seg(tt, 0.2, 0.7)
+        tw = C.text_w(dmy, lbl_txt, f_big, 0.02) / SS
+        lay_q = C.layer(); dq = ImageDraw.Draw(lay_q)
+        bx0, by0 = W / 2 - tw / 2 - 40, H / 2 - 150; bx1, by1 = W / 2 + tw / 2 + 40, H / 2 + 150
+        dq.rounded_rectangle([bx0 * SS, by0 * SS, bx1 * SS, by1 * SS], radius=24 * SS, fill=(14, 14, 16, int(150 * a_lbl)))
+        C.tracked(dq, W / 2 * SS, (H / 2 + 76) * SS, lbl_txt, f_big, WHITE + (int(255 * a_lbl),), 0.02, "ms")
+        top.append(C.done(lay_q))
+    elif label: top.append(C.text_layer([label.upper()], "head_r", 28, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.12, a=C.seg(tt, 0.2, 0.7)))
     if mode == "versii":
         presets = versii or VERSII_DEFAULT; nseg = max(1, len(presets)); seg_d = d / nseg; idx_now = min(nseg - 1, int(tt / seg_d))
         a_lbl = C.seg(tt, idx_now * seg_d + 0.1, idx_now * seg_d + 0.5)
@@ -623,7 +673,8 @@ def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2):
     # попыток (Vid.at уже переоткрывает до 4 раз) окно всё равно чёрное — падать, а не показывать
     # чёрный квадрат молча.
     for _ck, _cstart in clips4[:4]:
-        _frame0 = vid_at(_ck, _cstart, 0.01, zoom=1.0)
+        _ov0 = _source_crop(_ck)
+        _frame0 = vid_at(_ck, _cstart, 0.01, zoom=1.0 + _ov0.get("vzoom", 0.0), cx=_ov0.get("cx", 0.5), cy=_ov0.get("cy", 0.5))
         if C._is_dark(_frame0):
             raise SystemExit("НЕЧАЙ: окно4 чёрное даже после перезагрузки — %s@%s (кусок %s)" % (_ck, _cstart, PIECE))
     GAP = 16; cw, ch = (W - 3 * GAP) // 2, (H - 3 * GAP) // 2
@@ -634,8 +685,8 @@ def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2):
     cxw, cyw = W / 2 - cw / 2, H / 2 - ch / 2
     order = sorted(range(min(4, len(clips4))), key=lambda i: 0 if i == main else 1)
     for i in order:
-        key, start = clips4[i]; rx, ry = rects[i]
-        fr = vid_at(key, start, tt, zoom=1.0)
+        key, start = clips4[i]; rx, ry = rects[i]; _ov = _source_crop(key)
+        fr = vid_at(key, start, tt, zoom=1.0 + _ov.get("vzoom", 0.0), cx=_ov.get("cx", 0.5), cy=_ov.get("cy", 0.5))
         if i == main:
             x0, y0 = rx * (1 - k), ry * (1 - k); w_, h_ = cw + (W - cw) * k, ch + (H - ch) * k; alpha_ = 1.0
         else:
@@ -842,7 +893,7 @@ _RU_TEXT_FIELDS = {
     "vid": ("place", "sub", "word_", "frame"), "foto": ("place", "sub", "word_"), "portrait": ("place", "sub", "word_"),
     "doc": ("place", "sub", "word_"), "map": ("date", "sub", "label", "word_"), "title": ("name", "sub"),
     "word": ("text",), "number": ("top", "bottom"), "cta": ("text1", "text2", "text3"),
-    "pechat": ("text",), "golos_dorozhka": ("title",), "karta_ua": ("date", "label"), "narost": ("items",),
+    "pechat": ("text",), "golos_dorozhka": ("title",), "karta_ua": ("date", "label", "versii"), "narost": ("items",),
     "okna4": ("place", "sub"), "split2": ("place_l", "place_r"), "silhouette": ("labels",), "lenta": ("dates",),
     "kalendar": ("label",), "plashki_gasnut": ("items",), "figury3": ("items",),
 }
@@ -863,8 +914,38 @@ def _check_ru_only(kind, params, errs, t0):
         bad = sorted(set(ch for ch in _strip_quoted(s) if ch in _UA_ONLY))
         if bad: errs.append("%6.2f %-7s украинская буква вне «кавычек» (%s): %r" % (t0, kind, "".join(bad), s[:48]))
 
+# ───────────────────────── ГЕЙТ ШРИФТА (его слово 26.12, разбор листа K8 п.14): стрелки (→/←) и прочие
+# математические символы — глифа в Oswald/PTSerif нет, вместо знака рисуется пустой квадрат (.notdef).
+# Белый список: буквы/цифры/пробел любого алфавита (\w\s) + пунктуация, которая в этих шрифтах реально
+# есть (используется по всему движку: «…», «—», «·», кавычки «»). Всё остальное — брак, чинится заменой
+# символа в раскадровке (на «·» или « — »), не шрифтом.
+_GLYPH_OK = re.compile(r"[\w\s.,:;!?%()«»„“”‘’\"'\-–—·…/@№#+=]", re.UNICODE)
+def _check_glyphs(kind, params, errs, t0):
+    texts = []
+    def add(x):
+        if isinstance(x, str): texts.append(x)
+        elif isinstance(x, (list, tuple)):
+            for y in x:
+                if isinstance(y, str): texts.append(y)
+                elif isinstance(y, (list, tuple)):
+                    for z in y:
+                        if isinstance(z, str): texts.append(z)
+    for f in _RU_TEXT_FIELDS.get(kind, ()):
+        if f in params and params[f] is not None: add(params[f])
+    for s in texts:
+        bad = sorted(set(ch for ch in s if not _GLYPH_OK.match(ch)))
+        if bad: errs.append("%6.2f %-7s символ вне шрифта (%s): %r" % (t0, kind, "".join(bad), s[:48]))
+
 # ───────────────────────── переходы и звук склеек
 TRANS = ["cut", "flash", "wipe", "dip", "cut", "wipe", "flash", "cut", "dip", "wipe"]
+def _has_caption_text(kind, params):
+    """True — у кадра есть СВОЙ текстовый слой (caption place/sub, либо сам вид текстовый TEXTY).
+    Его слово 26.12 (разбор листа K6, п.13): «wipe» открывает входящий кадр СЛЕВА НАПРАВО поверх
+    предыдущего — если у обоих соседей есть текст (разный, в разных углах/местах), на стыке на миг
+    виден огрызок чужой надписи («обрезанная буква у края»). Не гадать с конкретной буквой — убрать
+    класс: не ставить wipe на стык, где текст есть у любой из двух сторон."""
+    if kind in TEXTY: return True
+    return bool(params.get("place") or params.get("sub"))
 def transition(prev, cur, kind, k):
     if prev is None or k >= 1: return cur
     if kind == "flash": return Image.blend(cur, Image.new("RGB", (W, H), (255, 255, 255)), 0.6 * (1 - k) ** 2)
@@ -895,6 +976,8 @@ def build(spec, first_minute=None, extra=0.0, max_insert_share=None):
     for i, r in enumerate(rows):
         t0 = r[0]; t1 = rows[i + 1][0] if i + 1 < len(rows) else DUR + extra; d = t1 - t0; kind = r[1]
         tr = r[3] or TRANS[i % len(TRANS)]
+        if tr == "wipe" and r[3] is None and i >= 1 and (_has_caption_text(kind, r[2]) or _has_caption_text(rows[i - 1][1], rows[i - 1][2])):
+            tr = "cut"   # текст есть у соседа — не тащить его огрызок через стык (см. _has_caption_text)
         pool = [s for s in SFX_POOL if s not in last_sfx[-2:]]; sfx = rng.choice(pool); last_sfx.append(sfx)
         r += [t1, tr, sfx]
         lim_first = 2.6; lim = 4.5
@@ -908,6 +991,7 @@ def build(spec, first_minute=None, extra=0.0, max_insert_share=None):
         if kind in ("foto", "portrait") and r[2].get("zoom", 0.1) == 0.0 and r[2].get("move", "in") not in ("left", "right", "up"):
             errs.append("%6.2f %-7s фото без движения (zoom=0, без пана) — брак" % (t0, kind))
         _check_ru_only(kind, r[2], errs, t0)
+        _check_glyphs(kind, r[2], errs, t0)
         if i >= 2 and all(_is_insert(rows[j][1], rows[j][2]) for j in (i - 2, i - 1, i)): errs.append("%6.2f три вставки подряд (%s %s %s)" % (t0, rows[i - 2][1], rows[i - 1][1], kind))
         if i >= 1 and rows[i - 1][1] == kind and kind != "credits":
             if kind == "vid":   # его слово 25.12: хроника — основа; два vid подряд ОК, если это разные (код,секунда)

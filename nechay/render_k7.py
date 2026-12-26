@@ -44,16 +44,23 @@ SPEC += seq(89, [
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 252, None, None, move='out'), 0.7),
 ])
 SPEC += seq(90, [
-    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5884), bg_v("V001", 5958, move='right'), place_l=None, place_r=None), 2.5),
+    # его слово 26.12 (лист K7, п.9): split2 из ДВУХ одинаковых кадров лица Нечая у стены рядом —
+    # правая сторона заменена на другой источник (вторая запись, moliar_1992), не дубль того же плана
+    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5884), bg_v("moliar_1992_JmhCntzcJCA", 4590, move='right'), place_l=None, place_r=None), 2.5),
     ("word", lambda w: W(w, 'год называет корреспондент', bg_v("V001", 5961, move='in'), px=72, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.4),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5888), perevod=None, source=None), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5964, move='out'), 'ДАТУ САМ НЕ ПРОИЗНОСИЛ'), 2.0),
 ])
 SPEC += seq(91, [
-    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5964, move='out'), bg_v("V001", 5964, move='out'), place_l='сам называет год', place_r='кивает на чужой год'), 3.0),
+    # его слово 26.12 (п.9): то же самое — левая половина Нечай «сам называет год», правая была тем
+    # же кадром с другой подписью; теперь справа другой источник («кивает на чужой год» — вторая
+    # запись). Подписи ≥44 px — теперь общий минимум в caption() (см. kino.py)
+    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5964, move='out'), bg_v("moliar_1992_JmhCntzcJCA", 4600, move='out'), place_l='сам называет год', place_r='кивает на чужой год'), 3.0),
     ("vid", lambda w: V(w, "V012", 4.0, None, None), 3.0),
-    ("doc", lambda w: D(w, "S013_360ru_2025_full.png", '360.ru', '07.10.2025', bg_v("carpathians_drone_cf4IBzeZO3g", 260, move='right'), box=box_px((0, 370, 1090, 560), (1600, 5665))), 2.731),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 262.0, None, None), None),
+    # его слово 26.12 (п.8): carpathians_drone@260/262 — тёмный лес в тумане («360.RU 07.10.2025» на
+    # тёмном фоне плохо читается); заменено на свежие (не использованные в фильме) секунды
+    ("doc", lambda w: D(w, "S013_360ru_2025_full.png", '360.ru', '07.10.2025', bg_v("carpathians_drone_cf4IBzeZO3g", 168, move='right'), box=box_px((0, 370, 1090, 560), (1600, 5665))), 2.731),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 174.0, None, None), None),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5891), perevod=None, source=None), 2.9),
 ])
 SPEC += seq(92, [

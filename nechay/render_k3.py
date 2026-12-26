@@ -45,19 +45,19 @@ SPEC += seq(29, [
     ("okno", lambda w: OKNO(w, bg_v("V004", 1770), perevod='панування', source=None), None),
 ])
 SPEC += seq(30, [
-    ("karta", lambda w: KUA(w, mode="versii", versii=[("половина → треть", {"zakarp"}), ("юг → центр", {"vostok_yug"}), ("+ Киев к востоку", {"vostok_yug"}), ("Северная Буковина", {"bukov"})]), 4.8),
+    ("karta", lambda w: KUA(w, mode="versii", versii=[("половина · треть", {"zakarp"}), ("юг · центр", {"vostok_yug"}), ("+ Киев к востоку", {"vostok_yug"}), ("Северная Буковина", {"bukov"})]), 4.8),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 88, None, None, move='in'), None),
     ("vid", lambda w: V(w, "V004", 1774.0, None, None), None),
 ])
 SPEC += seq(31, [
-    ("karta", lambda w: KUA(w, mode="versii", versii=[('юг → центр', {'galich', 'bukov', 'vostok_yug', 'zakarp'}), ('+ Киев', {'galich', 'bukov', 'vostok_yug', 'zakarp'}), ('Северная Буковина', {'galich', 'bukov', 'vostok_yug', 'zakarp'})]), 2.784),
+    ("karta", lambda w: KUA(w, mode="versii", versii=[('юг · центр', {'galich', 'bukov', 'vostok_yug', 'zakarp'}), ('+ Киев', {'galich', 'bukov', 'vostok_yug', 'zakarp'}), ('Северная Буковина', {'galich', 'bukov', 'vostok_yug', 'zakarp'})]), 2.784),
     ("vid", lambda w: V(w, "V004", 1772.0, None, None), None),
     ("vid", lambda w: V(w, "V004", 1774.0, None, None), None),
     ("vid", lambda w: V(w, "V004", 1776.0, None, None), None),
     ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 96, move='left'), 'В ЗАПИСИ НЕТ'), 2.5),
 ])
 SPEC += seq(32, [
-    ("word", lambda w: W(w, 'Венгрия → мадярам · Чехия → чехам · Румыния → румынам', bg_v("V001", 5813), px=56), 2.6),
+    ("word", lambda w: W(w, 'Венгрия · мадярам · Чехия · чехам · Румыния · румынам', bg_v("V001", 5813), px=56), 2.6),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5814), perevod=None, source=None), 2.6),
     ("foto", lambda w: F(w, "map_czechoslovakia_1930_03.jpg", 'Подкарпатская Русь · карта 1920-х', None, zoom=0.12), 2.6),
     ("foto", lambda w: F(w, "map_poland_1930_07.jpg", 'атлас Ромера · 1934', None, zoom=0.12), 2.6),

@@ -42,9 +42,9 @@ SPEC += seq(104, [
     ("word", lambda w: W(w, 'Ничто так не учит человека, как беда', bg_v("V001", 5817, move='in'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.9),
 ])
 SPEC += seq(105, [
-    ("word", lambda w: W(w, 'раздел → временно', bg_v("carpathians_drone_cf4IBzeZO3g", 30), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("word", lambda w: W(w, 'катастрофа → третья часть', bg_v("carpathians_drone_cf4IBzeZO3g", 60), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("word", lambda w: W(w, 'беда → учит', bg_v("carpathians_drone_cf4IBzeZO3g", 90), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'раздел · временно', bg_v("carpathians_drone_cf4IBzeZO3g", 30), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'катастрофа · третья часть', bg_v("carpathians_drone_cf4IBzeZO3g", 60), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'беда · учит', bg_v("carpathians_drone_cf4IBzeZO3g", 90), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='страна отстроится'), 2.2),
     ("figury3", lambda w: FIG3(w, ["?", "?", "?"]), 2.2),
     ("vid", lambda w: V(w, "V001", 5912, None, None), 2.2),
@@ -57,9 +57,12 @@ SPEC += seq(106, [
     ("pechat", lambda w: PECH(w, bg_v("verkhniy_yasenov_PJLunPfyVB8", 3, move='right'), 'СТРАШНЫЙ ЗАГОЛОВОК РАСХОДИТСЯ ЛУЧШЕ'), 3.1),
 ])
 SPEC += seq(107, [
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 220, None, None), 4.0),
+    # его слово 26.12 (лист K8, п.15): carpathians_drone@220 — тёмный лес в тумане (часть «трёх почти
+    # чёрных кадров подряд»); заменено на свежую секунду. V004@0 — самое начало файла (частый тёмный
+    # интро-кадр у сырой хроники) — сдвинуто вглубь файла.
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 248, None, None), 4.0),
     ("word", lambda w: W(w, 'не прогноз с датой', bg_v("carpathians_drone_cf4IBzeZO3g", 224), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("vid", lambda w: V(w, "V004", 0, None, None), 2.3),
+    ("vid", lambda w: V(w, "V004", 20, None, None), 2.3),
 ])
 SPEC += seq(108, [
     ("vid", lambda w: V(w, "floods_carpathians_2008_oqin4Sdef-8", 60, 'паводок · Прикарпатье', None), 2.4),
