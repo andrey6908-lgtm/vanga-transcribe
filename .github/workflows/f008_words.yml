@@ -1,0 +1,27 @@
+name: f008_words
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q openai-whisper
+      - name: скачивание ассетов, расшифровка двумя моделями
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd f008 && python3 transcribe_two_models.py
+      - name: выгрузка результатов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f008 && gh release create f008-words --title "F008 two-model transcription" --notes "Расшифровка врезок (medium и large-v3)" -R ${{ github.repository }} || true
+          gh release upload f008-words results/summary.json results/report.txt -R ${{ github.repository }} --clobber
+      - name: коммит результатов
+        run: |
+          cd .. && git config user.name f008-words && git config user.email f008@users.noreply.github.com
+          git add f008/results/ f008/clips.json
+          git commit -qm "F008: двухмодельная расшифровка врезок (medium и large-v3)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done

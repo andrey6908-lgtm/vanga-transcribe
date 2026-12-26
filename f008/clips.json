@@ -1,0 +1,28 @@
+{
+  "clips": [
+    {"tag": "n5a", "source": "N5_WFii6wFqPC4.mkv", "start": 574, "end": 612},
+    {"tag": "n5b", "source": "N5_WFii6wFqPC4.mkv", "start": 939, "end": 968},
+    {"tag": "n5c", "source": "N5_WFii6wFqPC4.mkv", "start": 1862, "end": 1886},
+    {"tag": "n8_86", "source": "N8_sgavVwQLRKc.mkv", "start": 2725, "end": 2747},
+    {"tag": "n8_vlast", "source": "N8_sgavVwQLRKc.mkv", "start": 2807, "end": 2833},
+    {"tag": "g9a", "source": "G9_qYVsKoQXATY.webm", "start": 9, "end": 37},
+    {"tag": "g9b", "source": "G9_qYVsKoQXATY.webm", "start": 195, "end": 207},
+    {"tag": "g9c", "source": "G9_qYVsKoQXATY.webm", "start": 215, "end": 243},
+    {"tag": "n1", "source": "N1_I091dWVlDfo.mkv", "start": 0, "end": 49},
+    {"tag": "n4a", "source": "N4_tfDNXWT_aww.f136.mp4", "start": 52, "end": 74},
+    {"tag": "n4b", "source": "N4_tfDNXWT_aww.f136.mp4", "start": 90, "end": 113},
+    {"tag": "n4c", "source": "N4_tfDNXWT_aww.f136.mp4", "start": 132, "end": 157},
+    {"tag": "n4d", "source": "N4_tfDNXWT_aww.f136.mp4", "start": 187, "end": 215},
+    {"tag": "n6a", "source": "N6_u15XaoJ8LpA.mkv", "start": 692, "end": 733},
+    {"tag": "n6b", "source": "N6_u15XaoJ8LpA.mkv", "start": 71, "end": 90},
+    {"tag": "n6c", "source": "N6_u15XaoJ8LpA.mkv", "start": 139, "end": 154},
+    {"tag": "n6d", "source": "N6_u15XaoJ8LpA.mkv", "start": 449, "end": 461},
+    {"tag": "g11a", "source": "G11_q1uvWql_7J4.webm", "start": 575, "end": 614},
+    {"tag": "g11b", "source": "G11_q1uvWql_7J4.webm", "start": 613, "end": 647},
+    {"tag": "g11c", "source": "G11_q1uvWql_7J4.webm", "start": 1960, "end": 1975},
+    {"tag": "g11d", "source": "G11_q1uvWql_7J4.webm", "start": 1991, "end": 2019},
+    {"tag": "milan_novy", "source": "N_milan_qQUYUkjz9d8.mkv", "start": 0, "end": 177},
+    {"tag": "gorb_8dek", "source": "G_fGa-C0Pgtfg.mkv", "start": 0, "end": 122},
+    {"tag": "milan_polnaya", "source": "N_milan_chast1_qtw42CyNRJw.mkv", "start": 3005, "end": 3185}
+  ]
+}
