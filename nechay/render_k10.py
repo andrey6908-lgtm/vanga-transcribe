@@ -8,30 +8,23 @@
 релиз nechay-voice)."""
 from plan import *
 init(10)
+SHORT_MERGED.update(set())   # круг 16: реплики короче 0,6с — рисует предыдущая
 
 SPEC = []
 SPEC += seq(126, [
     ("narost", lambda w: NAROST(w, bg_v("V001", 5796, move='in'), [], mode="osypaetsya"), 3.687),
-    ("vid", lambda w: V(w, "V001", 766, None, None, move='in'), None),
-    ("vid", lambda w: V(w, "V001", 773, None, None, move='in'), None),
+    ("vid", lambda w: V(w, "V001", 749, None, None, move='right'), None),
+    ("vid", lambda w: V(w, "V001", 759, None, None, move='out'), None),
 ])
 SPEC += seq(127, [
     ("vid", lambda w: V(w, "V001", 2470, None, None), 2.4),
     ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 20, None, None), 2.3),
     ("vid", lambda w: V(w, "V001", 5799, None, None, move='in'), 2.3),
-    ("vid", lambda w: V(w, "V001", 780, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "V001", 787, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 5, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 13, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 21, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 29, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 37, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 45, None, None, move='in'), 0.7),
 ])
 SPEC += seq(128, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5798), perevod=None, source=None), 1.6),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'zakarp', 'vostok_yug'}, label='страну поделят соседи'), 1.6),
-    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'bukov', 'zakarp', 'vostok_yug'}, label='временно · отстроится'), 1.6),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'vostok_yug', 'galich', 'bukov', 'zakarp'}, label='страну поделят соседи'), 1.6),
+    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'vostok_yug', 'galich', 'bukov', 'zakarp'}, label='временно · отстроится'), 1.6),
     ("silhouette", lambda w: SILH(w, []), 1.6),
     ("vid", lambda w: V(w, "floods_carpathians_2008_oqin4Sdef-8", 150, 'катастрофа', None), 1.6),
     ("vid", lambda w: V(w, "war_tech_column_Q9I0RlxaqhA", 30, 'большая война', None, vzoom=0.5, cx=0.6, cy=0.35), 1.6),
@@ -48,15 +41,16 @@ SPEC += seq(130, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5805, move='in'), ['Торонто']), 2.2),
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5808, move='in'), ['2021']), 2.2),
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5817, move='in'), ['война с Россией']), 2.2),
-    ("word", lambda w: W(w, 'единственная дата — 2012 · и ту назвал не он', bg_v("lviv_drone_ZPACtYooz0Q", 53, move='in'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 61, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 69, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 77, None, None, move='in'), 0.7),
+    ("word", lambda w: W(w, 'единственная дата — 2012 · и ту назвал не он', bg_v("V001", 769, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("vid", lambda w: V(w, "V001", 779, None, None, move='out'), 0.7),
+    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 5, None, None, move='right'), 0.7),
+    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 15, None, None, move='out'), 0.7),
+    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 25, None, None, move='right'), 0.7),
 ])
 SPEC += seq(131, [
     ("karta", lambda w: KUA(w, mode='pustaya', parts=None, label='раздела нет'), 2.4),
     ("kalendar", lambda w: KAL(w, bg_v("V001", 5823, move='in'), [2011, 2012, 2013], stop=2012, label='рубеж прошёл без катастрофы'), 2.4),
-    ("word", lambda w: W(w, 'третьей мировой нет', bg_v("lviv_drone_ZPACtYooz0Q", 85, move='in'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'третьей мировой нет', bg_v("V001", 769), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5995, move="left"), ["2021", "короткая война"]), 3.6),
     ("vid", lambda w: V(w, "V001", 5995, None, None), None),
     ("vid", lambda w: V(w, "V001", 5826, None, None, move='in'), 2.4),
@@ -82,7 +76,7 @@ SPEC += seq(134, [
     ("vid", lambda w: V(w, "V001", 6005, None, None), 2.6),
     ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 280, None, None), 2.6),
     ("word", lambda w: W(w, 'запись не доказывает и не опровергает', bg_v("carpathians_drone_cf4IBzeZO3g", 282), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
-    ("number", lambda w: N(w, '20 лет', 'несколько минут → двадцать лет → десятки пророчеств', bg_v("lviv_drone_ZPACtYooz0Q", 93, move='in'), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
+    ("number", lambda w: N(w, '20 лет', 'несколько минут → двадцать лет → десятки пророчеств', bg_v("lviv_drone_ZPACtYooz0Q", 35, move='out'), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "V001", 2640, None, None), 2.5),
 ])
 SPEC += seq(135, [
@@ -90,8 +84,8 @@ SPEC += seq(135, [
     ("word", lambda w: W(w, 'или это сказали за него?', bg_v("V001", 5844, move='in'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5847, move='in'), '?'), 1.5),
     ("narost", lambda w: NAROST(w, bg_v("V001", 5853, move='in'), ['ЗАГОЛОВОК ПРО МОЛЬФАРА']), 4.025),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 109, None, None, move='in'), None),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 117, None, None, move='in'), None),
+    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 45, None, None, move='right'), None),
+    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 55, None, None, move='out'), None),
 ])
 SPEC += seq(136, [
     ("vid", lambda w: V(w, "V001", 5856, None, None, move='in'), 2.4),

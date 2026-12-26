@@ -8,6 +8,7 @@
 релиз nechay-voice)."""
 from plan import *
 init(7)
+SHORT_MERGED.update(set())   # круг 16: реплики короче 0,6с — рисует предыдущая
 
 SPEC = []
 SPEC += seq(81, [
@@ -40,7 +41,7 @@ SPEC += seq(88, [
 ])
 SPEC += seq(89, [
     ("word", lambda w: W(w, 'две вещи', bg_v("V001", 5961, move='in'), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.4),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 266, None, None, move='in'), 0.7),
+    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 43, None, None, move='out'), 0.7),
 ])
 SPEC += seq(90, [
     ("split2", lambda w: SPLIT2(w, bg_v("V001", 5884), bg_v("V001", 5961, move='in'), place_l=None, place_r=None), 2.5),
@@ -52,7 +53,7 @@ SPEC += seq(91, [
     ("split2", lambda w: SPLIT2(w, bg_v("V001", 5967, move='left'), bg_v("V001", 5967, move='left'), place_l='сам называет год', place_r='кивает на чужой год'), 3.0),
     ("vid", lambda w: V(w, "V012", 4.0, None, None), 3.0),
     ("doc", lambda w: D(w, "S013_360ru_2025_full.png", '360.ru', '07.10.2025', bg_v("V012", 4.0), box=box_px((0, 370, 1090, 560), (1600, 5665))), 2.731),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 272, None, None, move='in'), None),
+    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 51, None, None, move='right'), None),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5891), perevod=None, source=None), 2.9),
 ])
 SPEC += seq(92, [
@@ -60,7 +61,7 @@ SPEC += seq(92, [
     ("word", lambda w: W(w, 'всемирной катастрофы не было', bg_v("V001", 5976, move='out'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.2),
     ("word", lambda w: W(w, 'третьей мировой не было', bg_v("V001", 5979, move='left'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.2),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5982, move='right'), 'НЕ СБЫЛОСЬ В СРОК'), 2.1),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 278, None, None, move='in'), 0.7),
+    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 59, None, None, move='out'), 0.7),
 ])
 SPEC += seq(93, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5985, move='in'), ['2012']), 2.6),
@@ -80,17 +81,10 @@ SPEC += seq(94, [
     ("vid", lambda w: V(w, "vatican_UqpnEniMnOI", 40, 'Ватикан · сегодня', None), 2.5),
     ("vid", lambda w: V(w, "vatican_UqpnEniMnOI", 120, None, None), 2.5),
     ("vid", lambda w: V(w, "vatican_UqpnEniMnOI", 200, None, None), 2.5),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 284, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 3, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 9, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 15, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 21, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 27, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 33, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 39, None, None, move='in'), 0.7),
 ])
 SPEC += seq(95, [
     ("pechat", lambda w: PECH(w, bg_v("vatican_UqpnEniMnOI", 210), 'ВАТИКАН СТОИТ'), 1.2),
+    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 67, None, None, move='right'), 0.7),
 ])
 SPEC += seq(96, [
     ("vid", lambda w: V(w, "V001", 5950, None, None), 2.6),

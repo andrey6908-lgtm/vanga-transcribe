@@ -8,6 +8,7 @@
 релиз nechay-voice)."""
 from plan import *
 init(1)
+SHORT_MERGED.update(set())   # круг 16: реплики короче 0,6с — рисует предыдущая
 
 SPEC = []
 SPEC += seq(1, [
@@ -21,14 +22,6 @@ SPEC += seq(1, [
     ("vid", lambda w: V(w, "V001", 5793, None, None, move='in'), 1.4),
     ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'zakarp'}, label=None), 1.6),
     ("vid", lambda w: V(w, "V001", 5815, None, None), 1.4),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 20, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 32, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 44, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 56, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 68, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 80, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 92, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 104, None, None, move='in'), 0.7),
 ])
 SPEC += seq(2, [
     ("vid", lambda w: V(w, "V001", 2440, None, None), 1.6),
@@ -44,14 +37,6 @@ SPEC += seq(2, [
     ("number", lambda w: N(w, '2011', '2011 · убит во время приёма', bg_v("nechay_death_2011_e8b4vifVbKQ", 25), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 1.6),
     ("vid", lambda w: V(w, "nechay_death_2011_e8b4vifVbKQ", 60, None, None), 1.4),
     ("vid", lambda w: V(w, "nechay_death_2011_e8b4vifVbKQ", 100, None, None), 1.6),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 116, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 128, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 140, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 152, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 164, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 176, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 188, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 200, None, None, move='in'), 0.7),
 ])
 SPEC += seq(3, [
     ("vid", lambda w: V(w, "V001", 5860, None, None), 1.5),
@@ -76,7 +61,7 @@ SPEC += seq(5, [
     ("vid", lambda w: V(w, "V001", 540, None, None), 1.7),
     ("number", lambda w: N(w, '12', '12 тем · последняя — «Пророчество»', bg_v("V001", 3420), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
     ("vid", lambda w: V(w, "V001", 3870, None, None), 1.7),
-    ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("carpathians_drone_cf4IBzeZO3g", 212, move='left'), box=None), 1.7),
+    ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("carpathians_drone_cf4IBzeZO3g", 16, move='left'), box=None), 1.7),
     ("number", lambda w: N(w, 'март 2008', 'диск продавали · март 2008', bg_v("V001", 30), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.0),
     ("pechat", lambda w: PECH(w, bg_v("V001", 40), 'СНЯТО НЕ ПОЗЖЕ 2008'), 1.8),
     ("vid", lambda w: V(w, "V001", 5000, None, None), 1.8),
@@ -95,14 +80,6 @@ SPEC += seq(7, [
     ("word", lambda w: W(w, 'свидетель один: плёнка', bg_v("V001", 35), px=72, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.3),
     ("vid", lambda w: V(w, "V001", 36, None, None), 2.5),
     ("vid", lambda w: V(w, "V001", 5400, None, None), 2.5),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 224, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 236, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 248, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 260, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 272, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 284, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 3, None, None, move='right'), 0.7),
-    ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 15, None, None, move='out'), 0.7),
 ])
 SPEC += seq(8, [
     ("split2", lambda w: SPLIT2(w, bg_v("V001", 5990), bg_v("carpathians_drone_cf4IBzeZO3g", 50), place_l=None, place_r=None), 3.4),

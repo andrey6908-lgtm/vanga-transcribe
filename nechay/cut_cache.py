@@ -11,10 +11,32 @@ SRC = os.path.join(ARCHIV, "_src")
 REPO = os.environ.get("GH_REPO", "andrey6908-lgtm/vanga-transcribe")
 RELEASE = "nechay"
 DEFAULT_DUR = 10.0  # запас на любую длину вставки; длиннее кадра (гейт build() режет >5 с) с хвостом на движение
+SRC_CACHE_MAX = 2   # его слово 26.12 (круг 16, разбор упавших K1/K2 — память/диск раннера): не держать
+# больше 2 полных исходников archiv/_src одновременно — чанк всё равно режет из 1-2 разных файлов подряд,
+# остальные можно скачать заново при следующей надобности
 
 
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def _evict_old_src(keep_path):
+    """его слово 26.12 (круг 16): не копить полные исходники — память/диск раннера кончались на
+    целых кусках (K1/K2 умирали без завершения шага «рендер»). Держим не больше SRC_CACHE_MAX файлов
+    в archiv/_src, выселяя самые старые по времени модификации (кроме того, что только что скачали)."""
+    try:
+        files = [os.path.join(SRC, n) for n in os.listdir(SRC) if n != os.path.basename(keep_path)]
+        files = [f for f in files if os.path.isfile(f)]
+        files.sort(key=lambda f: os.path.getmtime(f))
+        while len(files) >= SRC_CACHE_MAX:
+            victim = files.pop(0)
+            try:
+                os.remove(victim)
+                print("НЕЧАЙ cut_cache: выселен старый исходник %s (кэш ограничен %d)" % (victim, SRC_CACHE_MAX), file=sys.stderr)
+            except OSError:
+                pass
+    except OSError:
+        pass
 
 
 def fetch_src(vid_id):
@@ -22,10 +44,12 @@ def fetch_src(vid_id):
     for ext in ("mp4", "mkv", "webm"):
         p = os.path.join(SRC, vid_id + "." + ext)
         if os.path.exists(p) and os.path.getsize(p) > 0:
+            os.utime(p, None)   # «использован сейчас» — не самый старый кандидат на выселение
             return p
     for ext in ("mp4", "mkv", "webm"):
         name = vid_id + "." + ext
         dst = os.path.join(SRC, name)
+        _evict_old_src(dst)
         run(["gh", "release", "download", RELEASE, "-R", REPO, "-p", name, "-O", dst, "--clobber"])
         if os.path.exists(dst) and os.path.getsize(dst) > 0:
             return dst

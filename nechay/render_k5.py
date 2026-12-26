@@ -8,6 +8,7 @@
 релиз nechay-voice)."""
 from plan import *
 init(5)
+SHORT_MERGED.update(set())   # круг 16: реплики короче 0,6с — рисует предыдущая
 
 SPEC = []
 SPEC += seq(50, [
@@ -44,12 +45,12 @@ SPEC += seq(56, [
     ("vid", lambda w: V(w, "V001", 100, None, None), 2.6),
 ])
 SPEC += seq(57, [
-    ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("lviv_drone_ZPACtYooz0Q", 229, move='out'), box=None), 2.21),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 229, None, None), None),
-    ("word", lambda w: W(w, 'когда две партии дерутся — третья лапу наложит', bg_v("lviv_drone_ZPACtYooz0Q", 237, move='left'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.8),
+    ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("carpathians_drone_cf4IBzeZO3g", 204, move='out'), box=None), 2.21),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 204, None, None), None),
+    ("word", lambda w: W(w, 'когда две партии дерутся — третья лапу наложит', bg_v("carpathians_drone_cf4IBzeZO3g", 212, move='right'), px=56, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.8),
     ("silhouette", lambda w: SILH(w, ["Россия", "Запад", "враги"]), 4.8),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 245, None, None, move='right'), None),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 237, None, None), None),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 220, None, None, move='out'), None),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 212, None, None), None),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5865), perevod=None, source=None), 3.0),
 ])
 SPEC += seq(58, [
@@ -57,7 +58,7 @@ SPEC += seq(58, [
     ("silhouette", lambda w: SILH(w, []), 2.4),
     ("pechat", lambda w: PECH(w, bg_v("V001", 5934, move='right'), 'В ЗАПИСИ НЕТ'), 2.2),
     ("silhouette", lambda w: SILH(w, []), 2.0),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 253, None, None, move='in'), 0.7),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 228, None, None, move='right'), 0.7),
 ])
 SPEC += seq(59, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5937, move='in'), ['Россия — противник', 'война']), 2.6),
@@ -66,7 +67,7 @@ SPEC += seq(59, [
     ("vid", lambda w: V(w, "V001", 5949, None, None, move='in'), 2.6),
     ("number", lambda w: N(w, '2008', '2008', bg_v("elections_2007_hf0QyqIjAoU", 10), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
     ("vid", lambda w: V(w, "elections_2007_hf0QyqIjAoU", 110, None, None), 2.6),
-    ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 261, None, None, move='out'), 0.7),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 236, None, None, move='out'), 0.7),
 ])
 SPEC += seq(60, [
     ("vid", lambda w: V(w, "elections_2007_hf0QyqIjAoU", 20, '2007', None), 2.6),
@@ -75,14 +76,6 @@ SPEC += seq(60, [
     ("okno", lambda w: OKNO(w, bg_v("V001", 5871), perevod=None, source=None), 2.6),
     ("silhouette", lambda w: SILH(w, []), 2.6),
     ("vid", lambda w: V(w, "V014", 2, None, None), 2.6),
-    ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 3, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 15, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 27, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 39, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 51, None, None, move='left'), 0.7),
-    ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 57, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 14, None, None, move='in'), 0.7),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 20, None, None, move='in'), 0.7),
 ])
 if __name__ == "__main__":
     run(5, SPEC, music="inception.mp3")

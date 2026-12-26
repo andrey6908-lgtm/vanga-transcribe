@@ -45,6 +45,18 @@ def bounds(k):
     return t0, t1
 def init(k, extra=0.0):
     t0, t1 = bounds(k); Kn.init("K%d" % k, t0, t1, first_minute=(k == 1)); return t0, t1
+SHORT_MERGED = set()   # его слово 26.12 (круг 16): реплики n короче 0,6с целиком — их рисует ПРЕДЫДУЩАЯ
+# реплика (генератор сливает строки n в items предыдущей, сюда просто помечает n, чтобы repl()
+# прежней реплики знал, что бюджет нужно брать ДО следующей НЕслитой n, не до самой n
+
+
+def _next_unmerged(n):
+    m = n + 1
+    while m in SHORT_MERGED:
+        m += 1
+    return m
+
+
 def repl(n, durs):
     """раскладывает несколько планов одной реплики n по секундам КУСКА: durs — список длительностей
     (число = как в раскадровке «(x с)», None = поделить остаток реплики поровну между всеми None).
@@ -53,7 +65,7 @@ def repl(n, durs):
     пропорционально сжимаются, чтобы уложиться ровно в [rep(n), rep_end(n)] (без этого следующая реплика
     может наехать по времени раньше своей фразы диктора)."""
     t0 = rep(n); cur = next(e for e in TL if e["n"] == n)
-    nxt = next((e for e in TL if e["n"] == n + 1), None)
+    nxt = next((e for e in TL if e["n"] == _next_unmerged(n)), None)
     same_block = nxt is not None and int(nxt["blok"]) == int(cur["blok"])
     t1 = (nxt["start"] - Kn.T0) if same_block else rep_end(n)   # до начала СЛЕДУЮЩЕЙ реплики ТОГО ЖЕ блока (не до конца своей — иначе
     total = t1 - t0                                             # пауза между репликами целиком достаётся тому плану, что оказался последним после seq())
@@ -122,7 +134,12 @@ def altorder(items, last=None):
     texty = Kn.TEXTY
 
     def conflicts(a, b):
-        if a == b: return True
+        # круг 16 (разбор K2/K6/K7): гейт kino.build() сам исключает "vid" из "два кадра одного вида
+        # подряд" (хроника — основа, два vid подряд ОК, если это разные клипы) — altorder() этого
+        # не знал и пытался развести vid от vid, добавляя бесполезные vid-распорки (которые САМИ ЖЕ
+        # "vid" и есть — конфликт никогда не решался, пока не исчерпывался предел итераций),
+        # раздувая реплику лишними кадрами и ломая пол 0.6с у соседних.
+        if a == b: return a != "vid"
         return a in texty and b in texty
 
     def classkey(k):
