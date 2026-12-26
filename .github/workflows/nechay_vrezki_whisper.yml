@@ -1,0 +1,32 @@
+name: nechay_vrezki_whisper
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "модель whisper (medium/large-v3)"
+        default: "medium"
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q openai-whisper
+      - name: исходники врезок из релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p nechay/voice/raw
+          cd nechay/voice/raw
+          gh release download nechai-audio-v1 -R ${{ github.repository }} -p "V001_Mudrist_karpatskogo_molfara_FULL_2007.audio.mp3" -p "V011_Mudrist_karpatskogo_molfara_film1_seriya5.audio.mp3" --clobber
+          gh release download nechay -R ${{ github.repository }} -p "moliar_1992_JmhCntzcJCA.mp4" --clobber
+      - name: пословный тайминг окон врезок (uk)
+        run: cd nechay && python3 vrezki_words.py "${{ inputs.model }}"
+      - name: выгрузка
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && gh release create nechay-voice -R ${{ github.repository }} --notes "НЕЧАЙ — дорожка голоса" || true
+          gh release upload nechay-voice results/vrezki_words.json -R ${{ github.repository }} --clobber
