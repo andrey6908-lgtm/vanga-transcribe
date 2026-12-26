@@ -1,0 +1,32 @@
+name: f011_sbor
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "файл плана в f011/"
+        required: false
+        default: "f011_plan_1.json"
+      tag:
+        description: "метка набора (имя тарбола sbor_<tag>.tar)"
+        required: false
+        default: "4"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: sbor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          export SBOR_ROOT=$PWD/foto_sbor_out; mkdir -p $SBOR_ROOT
+          python3 sbor.py ${{ inputs.plan }} 2>&1 | tee foto_sbor_out/sbor.log || true
+          python3 sbor.py ${{ inputs.plan }} --sheets || true
+          tar cf sbor_${{ inputs.tag }}.tar foto_sbor_out
+          tar cf sbor_${{ inputs.tag }}_sheets.tar foto_sbor_out/_sheets foto_sbor_out/sbor.log foto_sbor_out/sources.tsv || tar cf sbor_${{ inputs.tag }}_sheets.tar foto_sbor_out/sbor.log
+          gh release upload f011-foto sbor_${{ inputs.tag }}.tar sbor_${{ inputs.tag }}_sheets.tar -R ${{ github.repository }} --clobber
