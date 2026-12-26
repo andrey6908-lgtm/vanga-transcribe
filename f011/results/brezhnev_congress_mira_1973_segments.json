@@ -1,0 +1,170 @@
+[
+ {
+  "id": 0,
+  "seek": 12000,
+  "start": 126.97999999999999,
+  "end": 127.0,
+  "text": " th",
+  "tokens": [
+   50364,
+   258,
+   50714
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9039411130158798,
+  "compression_ratio": 1.5384615384615385,
+  "no_speech_prob": 0.9603407382965088,
+  "words": [
+   {
+    "word": " th",
+    "start": 126.97999999999999,
+    "end": 127.67999999999999,
+    "probability": 0.003540442092344165
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 12000,
+  "start": 129.0,
+  "end": 129.22,
+  "text": " th",
+  "tokens": [
+   50814,
+   258,
+   50964
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9039411130158798,
+  "compression_ratio": 1.5384615384615385,
+  "no_speech_prob": 0.9603407382965088,
+  "words": [
+   {
+    "word": " th",
+    "start": 128.52,
+    "end": 129.22,
+    "probability": 0.7633068561553955
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 12000,
+  "start": 134.64,
+  "end": 135.0,
+  "text": " th",
+  "tokens": [
+   50964,
+   258,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9039411130158798,
+  "compression_ratio": 1.5384615384615385,
+  "no_speech_prob": 0.9603407382965088,
+  "words": [
+   {
+    "word": " th",
+    "start": 134.64,
+    "end": 135.33999999999997,
+    "probability": 0.7577040791511536
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 12000,
+  "start": 136.04,
+  "end": 137.62,
+  "text": " th",
+  "tokens": [
+   51114,
+   258,
+   51264
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9039411130158798,
+  "compression_ratio": 1.5384615384615385,
+  "no_speech_prob": 0.9603407382965088,
+  "words": [
+   {
+    "word": " th",
+    "start": 136.04,
+    "end": 137.62,
+    "probability": 0.7814123630523682
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 12000,
+  "start": 137.62,
+  "end": 139.2,
+  "text": " th",
+  "tokens": [
+   51264,
+   258,
+   51414
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9039411130158798,
+  "compression_ratio": 1.5384615384615385,
+  "no_speech_prob": 0.9603407382965088,
+  "words": [
+   {
+    "word": " th",
+    "start": 137.62,
+    "end": 139.2,
+    "probability": 0.7988603711128235
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 12000,
+  "start": 139.2,
+  "end": 140.72,
+  "text": " th",
+  "tokens": [
+   51414,
+   258,
+   51564
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9039411130158798,
+  "compression_ratio": 1.5384615384615385,
+  "no_speech_prob": 0.9603407382965088,
+  "words": [
+   {
+    "word": " th",
+    "start": 139.2,
+    "end": 140.72,
+    "probability": 0.8124642372131348
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 12000,
+  "start": 140.72,
+  "end": 141.34,
+  "text": " th",
+  "tokens": [
+   51564,
+   258,
+   51714
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9039411130158798,
+  "compression_ratio": 1.5384615384615385,
+  "no_speech_prob": 0.9603407382965088,
+  "words": [
+   {
+    "word": " th",
+    "start": 140.72,
+    "end": 141.34,
+    "probability": 0.8221052885055542
+   }
+  ]
+ }
+]
