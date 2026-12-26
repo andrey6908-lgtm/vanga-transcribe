@@ -95,7 +95,7 @@ def vid_at(key, src_start, t, zoom=1.0, cx=0.5, cy=0.5):
             if vid_id: CUT.ensure_cut(vid_id, start)
             p = apath("video", key)
         if not os.path.exists(p):   # его слово 25.12 (Авель): движок не имеет права рисовать заглушку/путь в кадр — только падать
-            raise SystemExit("НЕЧАЙ: нет файла хроники archiv/video/%s (кусок %s)" % (key, PIECE))
+            raise RuntimeError("НЕЧАЙ: нет файла хроники archiv/video/%s (кусок %s)" % (key, PIECE))
         _VID[k] = C.Vid(key, src_start=src_start, zoom=zoom, cx=cx, cy=cy)   # имя, не путь — core.Vid сам резолвит apath()
     return _VID[k].at(t)
 _FOTO = {}
@@ -103,7 +103,7 @@ def foto(key, maxw=2400):
     if key not in _FOTO:
         p = apath("foto", key)
         if not os.path.exists(p):
-            raise SystemExit("НЕЧАЙ: нет файла фото archiv/foto/%s (кусок %s)" % (key, PIECE))
+            raise RuntimeError("НЕЧАЙ: нет файла фото archiv/foto/%s (кусок %s)" % (key, PIECE))
         im = Image.open(p).convert("RGB")
         if im.size[0] > maxw: im = im.resize((maxw, int(im.size[1] * maxw / im.size[0])), Image.LANCZOS)
         _FOTO[key] = im
@@ -216,7 +216,7 @@ _OK = {}
 def okno_img(name, maxw=1500):
     if name not in _OK:
         p = apath("okno", name)
-        if not os.path.exists(p): raise SystemExit("НЕЧАЙ: нет файла окна archiv/okno/%s (кусок %s)" % (name, PIECE))
+        if not os.path.exists(p): raise RuntimeError("НЕЧАЙ: нет файла окна archiv/okno/%s (кусок %s)" % (name, PIECE))
         im = Image.open(p).convert("RGB")
         s = maxw / im.size[0]; im = im.resize((int(im.size[0] * s), int(im.size[1] * s)), Image.LANCZOS)   # строка всегда на ширину окна (сканы разного разрешения)
         _OK[name] = im
@@ -268,7 +268,7 @@ _DOC = {}
 def doc_img(name):
     if name not in _DOC:
         p = apath("doc", name)
-        if not os.path.exists(p): raise SystemExit("НЕЧАЙ: нет файла документа archiv/doc/%s (кусок %s)" % (name, PIECE))
+        if not os.path.exists(p): raise RuntimeError("НЕЧАЙ: нет файла документа archiv/doc/%s (кусок %s)" % (name, PIECE))
         _DOC[name] = Image.open(p).convert("RGB")
     return _DOC[name]
 def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, cy=0.2, scale=0.9, word_=None,

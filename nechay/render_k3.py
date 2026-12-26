@@ -78,11 +78,11 @@ SPEC += seq(33, [
 SPEC += seq(34, [
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 10, 'Ужгород', None), 2.4),
     ("word", lambda w: W(w, 'язык · школы · культура', bg_v("uzhhorod_drone_INYiFNM5BTQ", 12), px=72), 2.4),
-    ("vid", lambda w: V(w, "peter_madar", 5, 'Ужгород · ноябрь 2026 · Петер Мадяр', None), 2.6),
-    ("vid", lambda w: V(w, "peter_madar", 30, None, None), 2.4),
-    ("number", lambda w: N(w, 'июнь · ноябрь 2026', 'договорённости с Киевом · июнь и ноябрь 2026', bg_v("peter_madar", 30), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.4),
-    ("vid", lambda w: V(w, "peter_madar", 70, None, None), 2.4),
-    ("pechat", lambda w: PECH(w, bg_v("peter_madar", 70), 'О ПЕРЕДАЧЕ ЗЕМЛИ РЕЧИ НЕТ'), 2.4),
+    ("vid", lambda w: V(w, "peter_madar_c6frD5mDH2w", 5, 'Ужгород · ноябрь 2026 · Петер Мадяр', None), 2.6),
+    ("vid", lambda w: V(w, "peter_madar_c6frD5mDH2w", 30, None, None), 2.4),
+    ("number", lambda w: N(w, 'июнь · ноябрь 2026', 'договорённости с Киевом · июнь и ноябрь 2026', bg_v("peter_madar_c6frD5mDH2w", 30), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.4),
+    ("vid", lambda w: V(w, "peter_madar_c6frD5mDH2w", 70, None, None), 2.4),
+    ("pechat", lambda w: PECH(w, bg_v("peter_madar_c6frD5mDH2w", 70), 'О ПЕРЕДАЧЕ ЗЕМЛИ РЕЧИ НЕТ'), 2.4),
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 50, None, None), 2.4),
 ])
 SPEC += seq(35, [
