@@ -88,7 +88,7 @@ bg8 = bg_v("1930_bells_demolition", 0, dark=0.78)
 SPEC += [
     D(t8[0], "kniga1993_stranitsa.png", "«Сказание о житии блаженной старицы Матроны»", "1993", bg8,
       box=BOX_TOP, zoom_box=0.1, cx=0.5, cy=0.42),
-    V(t8[1], "starokonushennyy_lane", 310, "Москва", "наши дни", dark=0.5),
+    V(t8[1], "starokonushennyy_lane", 300, "Москва", "наши дни", dark=0.5),
     D(t8[2], "kniga1993_stranitsa.png", None, None, bg8, bar="on", bar_box=BOX_TOP, cx=0.5, cy=0.42),
     V(t8[3], "video_2_pokrovskii", 640, "вещи Матроны", None, dark=0.30),
     V(t8[4], "1930s_communalka", 190, "Москва", "1930-е"),
