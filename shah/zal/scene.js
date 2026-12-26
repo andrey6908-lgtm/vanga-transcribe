@@ -108,7 +108,7 @@ const bQ = piece('Q', ebony); bQ.position.set(-0.05, 0.03, -0.46); bQ.rotation.z
 const cloth = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.05, 0.14), new THREE.MeshStandardMaterial({ color: 0x14121a, roughness: 1 })); cloth.position.set(-0.02, TY + 0.03, -0.66); cloth.castShadow = true; table.add(cloth);
 // призрачные варианты превращения над d1 (ферзь, ладья, слон, конь)
 const ghosts = []; const ghostMat = new THREE.MeshStandardMaterial({ color: 0xffe9b0, transparent: true, opacity: 0.0, emissive: 0xffc46a, emissiveIntensity: 0.6 });
-['Q', 'R', 'B', 'N'].forEach((k, i) => { const g = piece(k, ghostMat); g.position.copy(sqPos('d1')).add(new THREE.Vector3((i - 1.5) * 0.075, 0.12, -0.05)); g.visible = false; boardG.add(g); ghosts.push(g); });
+['Q', 'R', 'B', 'N'].forEach((k, i) => { const g = piece(k, ghostMat.clone()); g.position.copy(sqPos('d1')).add(new THREE.Vector3((i - 1.5) * 0.075, 0.12, -0.05)); g.visible = false; boardG.add(g); ghosts.push(g); });
 
 // ───────── коробка фигур (пустая ячейка ферзя)
 const boxG = new THREE.Group(); table.add(boxG); boxG.position.set(0.55, TY, -0.12);
@@ -250,8 +250,7 @@ function applyState(t) {
   // ферзь «в кулаке»: под тканью, в плане queenHidden ткань приподнимается
   cloth.position.y = TY + 0.03 + ((s.act === 'queenHidden') ? 0.03 * sm(tl / 0.8) : 0); cloth.rotation.z = (s.act === 'queenHidden') ? -0.25 * sm(tl / 0.8) : 0;
   // призраки превращения
-  ghosts.forEach((g, i) => { const on = s.act === 'ghostsIn' || s.act === 'ghostQueen'; g.visible = on; if (on) { const kk = sm((tl - i * 0.15) / 0.5); g.position.y = 0.06 + 0.08 * kk + Math.sin(t * 2 + i) * 0.006; g.rotation.y = t * 0.8 + i; g.material.opacity = (s.act === 'ghostQueen' && i !== 0) ? 0.18 : 0.55 * kk; } });
-  ghostMat.opacity = ghosts[0].visible ? ghosts[0].material.opacity : 0;
+  ghosts.forEach((g, i) => { const on = s.act === 'ghostsIn' || s.act === 'ghostQueen'; g.visible = on; if (on) { const kk = sm((tl - i * 0.15) / 0.5); g.position.y = 0.06 + 0.08 * kk + Math.sin(t * 2 + i) * 0.006; g.rotation.y = t * 0.8 + i; const op = (s.act === 'ghostQueen' && i !== 0) ? 0.18 : 0.55 * kk; g.traverse(o => { if (o.isMesh) o.material.opacity = op; }); } });
   // судья: прожектор включается, молоток
   const judgeOnT = (SHOTS.find(x => x.act === 'judgeOn') || { t0: 1e9 }).t0; judgeSpot.intensity = t < judgeOnT ? 0 : 60 * sm((t - judgeOnT) / 0.8); beam2.material.opacity = t < judgeOnT ? 0 : 0.03 * sm((t - judgeOnT) / 0.8);
   let gav = -1.1; // поднят
