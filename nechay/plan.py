@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""НЕЧАЙ — короткая запись раскадровки куска поверх kino.py (перенесено из irl/plan.py, только имена/пути).
+Кусок K<b> = блок сценария b (границы по timeline.json: от конца предыдущего блока +0,35 с до конца своего блока +0,35 с).
+Элементы (когда = секунда куска | первые слова фразы | ("фраза", после_секунды)):
+  V(когда, id, start, место, источник, **p)   — хроника (нарезанный кусок)      P(когда, файл, кто, подпись, **p) — портрет (фото лица)
+  F(когда, файл, что, подпись, **p)            — фото в движении                 O(когда, n_ольги, n_окна, bg, источник) — окно оригинала + перевод
+  D(когда, страница, место, подпись, bg, box=None, **p) — документ действует     M(когда, **p) — карта
+  T(когда, название, подзаголовок, bg) — титр;  W(когда, слово, bg, **p) — слово;  N(когда, число, подпись, bg, **p) — число
+  CR(когда, строки, bg) — титры источников;  CTA(когда, bg) — призыв к подписке
+  bg_v(id, start, **p) / bg_f(файл, **p) — живой фон под вставкой.   Переход третьим элементом не нужен — ставится автоматически.
+NB: функция VB() (кусок фильма Фогта/Берндта в рамке) из irl/plan.py не перенесена — это источник, специфичный для фильма про Ирльмайера;
+для Авеля заводите свой аналог (frame=<подпись источника> прямо в V(..., frame="...")), если понадобится чужое видео в рамке."""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import kino as Kn
+from kino import clip, rep, rep_end, cue
+# география фильма «Нечай» — вся карта в европейской части России (+Берлин/Харбин для K10, не на одной карте с остальными)
+Kn.PT.update({"Петербург": (30.31, 59.94), "Таганрог": (38.9, 47.2), "Шлиссельбург": (31.03, 59.95), "Неман": (23.9, 54.9),
+              "Бородино": (35.82, 55.52), "Москва": (37.62, 55.75), "Суздаль": (40.45, 56.42), "Соловки": (35.7, 65.0),
+              "Валаам": (30.95, 61.38), "Берлин": (13.4, 52.52), "Харбин": (126.6, 45.75)})
+RU = Kn.K.Okno(lon=(22.0, 42.0), lat=(44.0, 62.0))   # окно карты: вся европейская Россия (Петербург…Таганрог…Москва…Суздаль)
+TL = json.load(open(os.path.join(HERE, "voice", "timeline.json"), encoding="utf-8"))
+CREDITS_DUR = 25.0   # K12: хвост титров CR после конца голоса, затемнение (его слово 24.12: не на куски, целиком)
+def blocks():
+    """номера реплик (n из timeline.json) по блокам сценария — У АВЕЛЯ НЕТ voice/src/kadry.tsv (как у irl/):
+    блок читается прямо из поля «blok» в timeline.json (строка «1».."12"), которое готовит сборщик озвучки."""
+    b = {}
+    for e in TL: b.setdefault(int(e["blok"]), []).append(e["n"])
+    return b
+def bounds(k):
+    """границы куска K<k> в секундах дорожки: начало = start первой реплики блока k (K1 — 0.0),
+    конец = start первой реплики блока k+1 (для последнего блока — конец дорожки + CREDITS_DUR на титры+затемнение)."""
+    b = blocks(); maxk = max(b.keys())
+    starts = {i: next(e["start"] for e in TL if e["n"] == min(ns)) for i, ns in b.items()}
+    t0 = 0.0 if k == 1 else starts[k]
+    t1 = (max(e["end"] for e in TL) + CREDITS_DUR) if k == maxk else starts[k + 1]
+    return t0, t1
+def init(k, extra=0.0):
+    t0, t1 = bounds(k); Kn.init("K%d" % k, t0, t1, first_minute=(k == 1)); return t0, t1
+def repl(n, durs):
+    """раскладывает несколько планов одной реплики n по секундам КУСКА: durs — список длительностей
+    (число = как в раскадровке «(x с)», None = поделить остаток реплики поровну между всеми None).
+    Возвращает список чисел «когда» (секунда куска) — по одному на каждый элемент durs, в том же порядке.
+    Если сумма явных длительностей больше бюджета реплики (раскадровка даёт «на глаз») — длительности
+    пропорционально сжимаются, чтобы уложиться ровно в [rep(n), rep_end(n)] (без этого следующая реплика
+    может наехать по времени раньше своей фразы диктора)."""
+    t0 = rep(n); cur = next(e for e in TL if e["n"] == n)
+    nxt = next((e for e in TL if e["n"] == n + 1), None)
+    same_block = nxt is not None and int(nxt["blok"]) == int(cur["blok"])
+    t1 = (nxt["start"] - Kn.T0) if same_block else rep_end(n)   # до начала СЛЕДУЮЩЕЙ реплики ТОГО ЖЕ блока (не до конца своей — иначе
+    total = t1 - t0                                             # пауза между репликами целиком достаётся тому плану, что оказался последним после seq())
+    fixed = sum(d for d in durs if d is not None); nimpl = durs.count(None)
+    if nimpl == 0 and fixed > total > 0:
+        k = total / fixed; durs = [d * k for d in durs]; fixed = total
+    impl = max(0.0, total - fixed) / nimpl if nimpl else 0.0
+    out = []; t = t0
+    for d in durs: out.append(t); t += (d if d is not None else impl)
+    return out
+def box_px(frac, size):
+    """box из DOC_LINES.tsv задан долями страницы (x0,y0,x1,y1 от 0 до 1) — переводит в пиксели по размеру PNG (w,h)."""
+    x0, y0, x1, y1 = frac; w, h = size
+    return [x0 * w, y0 * h, x1 * w, y1 * h]
+LAST_KIND = [None]   # вид последнего показанного кадра — чтобы seq() не начинал тем же видом, каким закончилась ПРЕДЫДУЩАЯ реплика
+def altorder(items, last=None):
+    """items: [(kind, builder, dur_or_None), ...] — переставляет так, чтобы одинаковые kind не стояли рядом
+    (гейт kino.build(): «два кадра одного вида подряд» — проверено прогоном, держит ЛЮБОЙ одинаковый вид подряд,
+    не только портреты; порядок планов внутри одной реплики всё равно условный при монтаже коротких кадров,
+    смысл/текст не меняется, меняется только очередность показа). Жадный алгоритм (как reorganize-string):
+    на каждом шаге берётся самый частый из ОСТАВШИХСЯ вид, которым можно не повторить предыдущий; когда
+    выбора нет (один вид исчерпал «соседей») — одно соседство того же вида неизбежно, это не ошибка алгоритма,
+    а нехватка видов разного типа в этой реплике (см. список для режиссёра в отчёте). last — вид, которым
+    закончилась предыдущая реплика (чтобы не повторить его первым же кадром этой)."""
+    from collections import Counter
+    pool = list(items); out = []
+    while pool:
+        cnt = Counter(it[0] for it in pool); prev = out[-1][0] if out else last
+        pool.sort(key=lambda it: -cnt[it[0]])
+        pick = next((it for it in pool if it[0] != prev), pool[0])
+        pool.remove(pick); out.append(pick)
+    return out
+def seq(n, items):
+    """items: [(kind, builder, dur_or_None), ...] — builder(when) должен вернуть готовый элемент (результат
+    V()/F()/P()/D()/M()/W()/N()/O()). Переставляет через altorder() (учитывая, каким видом закончилась
+    предыдущая реплика — LAST_KIND), раскладывает по времени через repl(). Запоминает свой последний вид
+    для следующего вызова seq()."""
+    order = altorder(items, last=LAST_KIND[0]); W = repl(n, [d for _, _, d in order])
+    if order: LAST_KIND[0] = order[-1][0]
+    return [b(W[i]) for i, (_, b, _) in enumerate(order)]
+def bg_v(vid_id, start, **p): return ("vid", clip(vid_id, start), 0.0, p)
+def bg_f(key, **p): return ("foto", key, p)
+def V(when, vid_id, start, place=None, sub=None, **p): return (when, "vid", dict(key=clip(vid_id, start), src=0.0, place=place, sub=sub, **p))
+def F(when, key, place=None, sub=None, **p): return (when, "foto", dict(key=key, place=place, sub=sub, **p))
+def P(when, key, who, sub=None, **p): p.setdefault("cy", 0.3); return (when, "portrait", dict(key=key, place=who, sub=sub, **p))
+def O(when, n_golos, n_okno, bg, source=None, hold=4.8, y=300, okna=None):
+    """okna — словарь {n: {...}} из nechay/okna.json (своего списка окон, если фильму понадобится приём «окно оригинала»); без него source обязателен"""
+    e = next(x for x in TL if x["n"] == n_golos); o = (okna or {}).get(n_okno, {})
+    return (when, "okno", dict(bg=bg, line="okno_%02d.png" % n_okno, source=source or o.get("istochnik", ""), perevod=e["text"].strip("«»"), t_perevod=rep(n_golos), hold=hold, y=y))
+def D(when, page, place, sub, bg, box=None, **p): p.setdefault("cx", 0.5); p.setdefault("cy", 0.15); return (when, "doc", dict(bg=bg, page=page, place=place, sub=sub, box=box, **p))
+def M(when, **p):
+    """карта — у Авеля своя (RU, вся европейская Россия), не европейская EU и без Дуная по умолчанию (нет в сюжете)."""
+    p.setdefault("ok", RU); p.setdefault("donau", False); return (when, "map", p)
+def T(when, name, sub, bg, px=92): return (when, "title", dict(bg=bg, name=name, sub=sub, px=px))
+def W(when, text, bg, px=150, **p): return (when, "word", dict(bg=bg, text=text, px=px, **p))
+def N(when, value, top, bg, bottom=None, px=220): return (when, "number", dict(bg=bg, value=value, top=top, bottom=bottom, px=px))
+def CR(when, lines, bg, **p): return (when, "credits", dict(bg=bg, lines=lines, **p))
+def CTA(when, bg): return (when, "cta", dict(bg=bg))
+def run(k, spec, music=None, extra=0.0, hush=()):
+    Kn.HUSH = list(hush); Kn.run(spec, "NECHAY_K%d" % k, music=music, extra=extra)

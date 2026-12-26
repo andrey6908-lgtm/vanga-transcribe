@@ -1,0 +1,77 @@
+name: nechay_render
+on:
+  workflow_dispatch:
+    inputs:
+      piece:
+        description: "кусок (k1 … kN)"
+        required: true
+        default: "k1"
+      probe:
+        description: "пробы: шаг в секундах (например 2.5) или список секунд через запятую; пусто = полный рендер"
+        default: ""
+      chunks:
+        description: "рендер по частям: N:i0-i1 (например 8:0-3) — только эти чанки из N; assemble — собрать из чанков релиза"
+        default: ""
+      workers:
+        default: "4"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
+      - name: архив из релиза nechay (фото, снимки экрана, голос; хроника — ленивая нарезка cut_cache.py при рендере)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && mkdir -p archiv/video archiv/foto archiv/doc archiv/_src voice
+          for a in foto_ok.tar scans_ok.tar voice.mp3 timeline.json words.json; do gh release download nechay -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"; done
+          [ -f foto_ok.tar ] && tar xf foto_ok.tar -C archiv/foto
+          [ -f scans_ok.tar ] && tar xf scans_ok.tar -C archiv/doc
+          mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
+          echo "фото: $(ls archiv/foto | wc -l), документы: $(ls archiv/doc | wc -l) (хроника режется на лету из релиза cut_cache.py)"
+          python3 gate_ban.py || exit 1
+          python3 check_assets.py || exit 1
+      - name: пробы
+        if: ${{ inputs.probe != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE: ${{ inputs.probe }}
+        run: |
+          cd nechay && P=$(echo ${{ inputs.piece }} | tr a-z A-Z) && mkdir -p probe
+          case "$PROBE" in *,*) ARG="--frames $PROBE";; *) ARG="--step $PROBE";; esac
+          python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt || python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt
+          cp probe/NECHAY_${P}_probe.jpg NECHAY_${P}_probe.jpg && gh release upload nechay NECHAY_${P}_probe.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/nechay && cp NECHAY_${P}_probe.jpg probe/log_$P.txt ../results/nechay/
+          cd .. && git config user.name nechay && git config user.email nechay@users.noreply.github.com && git add results/nechay && git commit -qm "НЕЧАЙ $P: пробные кадры" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
+      - name: рендер
+        if: ${{ inputs.probe == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
+          CH="${{ inputs.chunks }}"
+          if [ -n "$CH" ] && [ "$CH" != "assemble" ]; then
+            N=${CH%%:*}; R=${CH#*:}
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --nchunks $N --chunks $R --out out 2>&1 | tee log_$P.txt
+            for f in out/chunk_*.mp4; do cp $f NECHAY_${P}_$(basename $f); done
+            gh release upload nechay NECHAY_${P}_chunk_*.mp4 -R ${{ github.repository }} --clobber
+            echo "чанки $R из $N выложены"; exit 0
+          fi
+          if [ "$CH" = "assemble" ]; then
+            N=$(gh release view nechay -R ${{ github.repository }} --json assets --jq "[.assets[] | select(.name|startswith(\"NECHAY_${P}_chunk_\"))] | length")
+            mkdir -p out && gh release download nechay -R ${{ github.repository }} -p "NECHAY_${P}_chunk_*.mp4" -D out --clobber
+            for f in out/NECHAY_${P}_chunk_*.mp4; do mv $f out/${f#out/NECHAY_${P}_}; done; ls out
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --nchunks $N --assemble --out out 2>&1 | tee log_$P.txt
+          else
+            python3 render_${{ inputs.piece }}.py --workers ${{ inputs.workers }} --out out 2>&1 | tee log_$P.txt
+          fi
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/NECHAY_$P.mp4
+          gh release upload nechay out/NECHAY_$P.mp4 out/NECHAY_${P}_sheet.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/nechay && cp out/NECHAY_${P}_sheet.jpg log_$P.txt ../results/nechay/
+          cd .. && git config user.name nechay && git config user.email nechay@users.noreply.github.com && git add results/nechay && git commit -qm "НЕЧАЙ $P: контактный лист" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
