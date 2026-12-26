@@ -151,22 +151,10 @@
       "end": 270
     },
     {
-      "tag": "n8v_start",
-      "source": "n8zamena_setevizor_1_dfSrZU97ER4.mkv",
-      "start": 160,
-      "end": 300
-    },
-    {
-      "tag": "n8v_full2",
+      "tag": "n8v_a",
       "source": "n8zamena_setevizor_2_dfSrZU97ER4.mkv",
-      "start": 0,
-      "end": 780
-    },
-    {
-      "tag": "n8v_full1",
-      "source": "n8zamena_setevizor_1_dfSrZU97ER4.mkv",
-      "start": 150,
-      "end": 300
+      "start": 180,
+      "end": 480
     }
   ]
 }

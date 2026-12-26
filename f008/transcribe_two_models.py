@@ -42,6 +42,26 @@ def download_sources():
                 check=True
             )
 
+def load_previous_summary() -> dict:
+    """Скачивает прежний results/summary.json из релиза f008-words (если есть) — уже расшифрованные теги
+    не считаем заново (его слово 26.12: длинные клипы двумя моделями не укладываются в таймаут за один прогон)."""
+    prev_path = RESULTS_DIR / "summary_prev.json"
+    try:
+        subprocess.run(
+            ["gh", "release", "download", "f008-words", "-p", "summary.json", "-O", str(prev_path), "--clobber"],
+            env={**os.environ, "GH_TOKEN": os.environ.get("GH_TOKEN", "")},
+            check=True, capture_output=True
+        )
+        with open(prev_path, encoding="utf-8") as f:
+            data = json.load(f)
+        by_tag = {item["tag"]: item for item in data if isinstance(item, dict) and "tag" in item}
+        print(f"  прежний summary.json найден: {len(by_tag)} тегов уже расшифровано")
+        return by_tag
+    except Exception as e:
+        print(f"  прежнего summary.json нет ({e}) — расшифровываю все теги с нуля")
+        return {}
+
+
 def cut_clip(source: str, start: float, end: float, out_wav: Path):
     """Режет фрагмент ffmpeg (-ss/-to), извлекает аудио моно 16кГц"""
     src_path = SRC_DIR / source
@@ -113,46 +133,58 @@ def compare_transcripts(tag: str, r_medium: dict, r_large: dict, clip: dict) -> 
     }
 
 def main():
-    # Шаг 1: скачивание источников
+    # Шаг 0: прежние результаты (пропускаем уже расшифрованные теги)
+    print(">>> Прежний summary.json...")
+    previous = load_previous_summary()
+
+    pending = [c for c in CLIPS if c["tag"] not in previous or "error" in previous[c["tag"]]]
+    print(f"  к расшифровке: {len(pending)}/{len(CLIPS)} (пропущено уже готовых: {len(CLIPS) - len(pending)})")
+
+    # Шаг 1: скачивание источников (только для тех, что реально нужны)
     download_sources()
 
-    # Шаг 2: загружаю обе модели один раз
-    try:
-        import whisper
-    except ImportError:
-        print("ERROR: openai-whisper не установлен", file=sys.stderr)
-        sys.exit(1)
-    print("\n>>> Загрузка моделей (medium, large-v3)...")
-    model_medium = whisper.load_model("medium", device="cpu")
-    model_large = whisper.load_model("large-v3", device="cpu")
-
-    # Шаг 3: режу клипы и расшифровываю
-    print("\n>>> Расшифровка клипов (medium и large-v3)...")
-    all_results = []
-
-    for i, clip in enumerate(CLIPS, 1):
-        tag = clip["tag"]
-        source = clip["source"]
-        start = clip["start"]
-        end = clip["end"]
-
-        wav_file = WAV_DIR / f"{tag}.wav"
-        print(f"  [{i}/{len(CLIPS)}] {tag} ({source} {start}-{end}s)")
-
+    # Шаг 2: загружаю обе модели один раз (если расшифровывать нечего — моделями не грузимся вообще)
+    all_results = [previous[c["tag"]] for c in CLIPS if c["tag"] in previous and "error" not in previous[c["tag"]]]
+    if not pending:
+        print("  все теги уже есть в прежнем summary.json — расшифровка не нужна")
+    else:
         try:
-            cut_clip(source, start, end, wav_file)
-            r_m = transcribe_clip(wav_file, model_medium, "medium", tag)
-            r_l = transcribe_clip(wav_file, model_large, "large-v3", tag)
-            comp = compare_transcripts(tag, r_m, r_l, clip)
-            all_results.append(comp)
-        except Exception as e:
-            print(f"    ОШИБКА: {e}", file=sys.stderr)
-            all_results.append({
-                "tag": tag,
-                "error": str(e)
-            })
-    
-    # Шаг 3: сохраняю результаты
+            import whisper
+        except ImportError:
+            print("ERROR: openai-whisper не установлен", file=sys.stderr)
+            sys.exit(1)
+        print("\n>>> Загрузка моделей (medium, large-v3)...")
+        model_medium = whisper.load_model("medium", device="cpu")
+        model_large = whisper.load_model("large-v3", device="cpu")
+
+        # Шаг 3: режу клипы и расшифровываю (только pending)
+        print("\n>>> Расшифровка клипов (medium и large-v3)...")
+
+        for i, clip in enumerate(pending, 1):
+            tag = clip["tag"]
+            source = clip["source"]
+            start = clip["start"]
+            end = clip["end"]
+
+            wav_file = WAV_DIR / f"{tag}.wav"
+            print(f"  [{i}/{len(pending)}] {tag} ({source} {start}-{end}s)")
+
+            try:
+                cut_clip(source, start, end, wav_file)
+                r_m = transcribe_clip(wav_file, model_medium, "medium", tag)
+                r_l = transcribe_clip(wav_file, model_large, "large-v3", tag)
+                comp = compare_transcripts(tag, r_m, r_l, clip)
+                all_results.append(comp)
+            except Exception as e:
+                print(f"    ОШИБКА: {e}", file=sys.stderr)
+                all_results.append({
+                    "tag": tag,
+                    "error": str(e)
+                })
+
+    # Шаг 4: сохраняю результаты (старые пропущенные теги + новые — порядок как в clips.json)
+    order = {c["tag"]: i for i, c in enumerate(CLIPS)}
+    all_results.sort(key=lambda r: order.get(r.get("tag"), 999))
     print("\n>>> Сохранение результатов...")
     
     # Сводная таблица со сравнением
