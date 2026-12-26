@@ -144,13 +144,24 @@ def typed_layer(text, k, x, y, maxw, px=44, kind="serif_i", color=WHITE):
     return C.text_layer(out, kind, px, color, x, y, "ls", 0.0, lead=1.25)
 
 # ───────────────────────── вставки поверх живого кадра
-def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.06, move="in", bw_=None, speed=1.0, frame=None, dark=0.0, word_=None, t_word=0.3, vzoom=0.0):
-    """живая хроника: кусок архива с движением; frame=«источник» — чужое видео в рамке с подписью (куски ≤5 с, не подряд)"""
+def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.06, move="in", bw_=None, speed=1.0, frame=None, dark=0.0, word_=None, t_word=0.3, vzoom=0.0,
+           stamp=None, stamp_at=0.6, stamp_year=None):
+    """живая хроника: кусок архива с движением; frame=«источник» — чужое видео в рамке с подписью (куски ≤5 с, не подряд).
+    stamp= (круг 17) — печать «В ЗАПИСИ ЕСТЬ/НЕТ» СЛОЕМ этого же живого кадра (не отдельным кадром)."""
     img = live(("vid", key, src, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, speed=speed, dark=dark, vzoom=vzoom)), tt, d)
     lays = []
     if place: img = shade(img, bottom=220); lays.append(caption(place, sub, C.seg(tt, 0.15, 0.6)))
     if frame: lays += [frame_box(C.seg(tt, 0.0, 0.3)), source_tag(frame, C.seg(tt, 0.1, 0.5))]
     if word_: lays.append(word_layer(word_, C.seg(tt, t_word, t_word + 0.6)))
+    if stamp:
+        # его слово 26.12 (круг 17, лист K1 123,5с): штамп в нижней трети сливался с чужими
+        # субтитрами (V012/V013) или с нашей же подписью места внизу (place) — там, где внизу
+        # уже что-то есть, штамп ставим в верхнюю треть.
+        key_root = key.split("_")[0]
+        pos_ = "top" if (place or key_root in ("V012", "V013")) else "niz"
+        st_lay = _stamp_layer(tt - stamp_at, stamp, stamp_year, pos_)
+        if st_lay is not None:
+            lays.append(st_lay)
     return C.over(img, *lays).convert("RGB")
 def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move="in", bw_=None, word_=None, t_word=0.3, dark=0.0, light=True):
     """фото всегда с движением; подпись: кто/что · год · источник"""
@@ -219,7 +230,8 @@ def doc_img(name):
         if not os.path.exists(p): raise SystemExit("НЕЧАЙ: нет файла документа archiv/doc/%s (кусок %s)" % (name, PIECE))
         _DOC[name] = Image.open(p).convert("RGB")
     return _DOC[name]
-def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, cy=0.2, scale=0.9, word_=None):
+def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, cy=0.2, scale=0.9, word_=None,
+           stamp=None, stamp_at=0.6, stamp_year=None):
     """документ действует: влетает снизу с лёгким поворотом, нужная строка (box) загорается красной рамкой, в конце уходит вверх. Не дольше 5 с. Поверх живого затемнённого кадра."""
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.5)
     k_in = C.seg(tt, 0.0, 0.5); k_out = C.seg(tt, d - 0.45, d - 0.05)
@@ -250,6 +262,17 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
             lays.append(C.done(hl))
     lays.append(caption(place, sub, C.seg(tt, 0.3, 0.8) * (1 - k_out)))
     if word_: lays.append(word_layer(word_, C.seg(tt, 1.2, 1.8) * (1 - k_out)))
+    # его слово 26.12 (круг 17): печать — СЛОЕМ ТОГО ЖЕ кадра doc (падает через stamp_at с момента
+    # появления снимка и остаётся до конца), а не отдельным кадром, который altorder() может
+    # разлучить со своим снимком — печать «уезжала» на чужой фон (n16: doc S001/pravda.if, печать
+    # на лице тремя кадрами позже).
+    if stamp:
+        bg_key = bg[1] if isinstance(bg, tuple) and len(bg) > 1 else ""
+        bg_key_root = str(bg_key).split("_")[0]
+        pos_ = "top" if (place or bg_key_root in ("V012", "V013")) else "niz"
+        st_lay = _stamp_layer(tt - stamp_at, stamp, stamp_year, pos_)
+        if st_lay is not None:
+            lays.append(st_lay)
     return C.over(img, *lays).convert("RGB")
 # карта: светлая подложка, вода темнее суши, три клина движутся, Дунай светится, дата и «карта условная»
 EU = K.Okno(lon=(-6.0, 34.0), lat=(38.5, 59.0))
@@ -388,15 +411,14 @@ def _neutral_bg():
     for y in range(H): g[y, 0] = (12 + int(16 * y / H), 12 + int(16 * y / H), 15 + int(20 * y / H))
     return Image.fromarray(g, "RGB").resize((W, H))
 
-def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
-    """штамп «В ЗАПИСИ ЕСТЬ/НЕТ» (+год строкой ниже): падает с ударом (масштаб 1.6→1.0 с перелётом, тряска кадра,
-    evt_sfx stamp.wav), наклон 4-7°. pos: niz (нижняя треть кадра, по умолчанию — НЕ на лицо) / levyi_ugol / pravyi_ugol.
-    «ЕСТЬ» — красная рамка и текст; «НЕТ» — тёмно-серая рамка, текст БЕЛЫМ (не серый по серому — его замечание:
-    на камне не видно). Фон живой (Ken Burns), не стоит статикой все 8-12 с (_bg_live)."""
-    k = C.seg(tt, 0.0, 0.25); shake = (1 - C.clamp(tt / 0.3)) * 9 if tt < 0.3 else 0.0
-    cxx = 0.5 + (shake / W) * math.sin(t * 55); cyy = 0.5 + (shake / H) * math.cos(t * 47)
-    bgimg = _bg_live(bg, tt, d)
-    img = bgimg if shake <= 0.01 else C.kb(bgimg, 0.0, 0.01, C.clamp(cxx), C.clamp(cyy))
+def _stamp_layer(tt_stamp, text, year=None, pos="niz"):
+    """штамп «В ЗАПИСИ ЕСТЬ/НЕТ» как ОТДЕЛЬНЫЙ слой (круг 17, его слово 26.12: печать должна лечь
+    НА ТОТ ЖЕ кадр doc/vid, а не отдельным кадром — altorder() вправе разлучить doc/vid и
+    следующую за ним pechat, и печать уезжает на другой фон). tt_stamp — время С МОМЕНТА падения
+    штампа (0 — момент удара); отрицательное — штамп ещё не упал, возвращает None (не рисуем)."""
+    if tt_stamp < 0:
+        return None
+    k = C.seg(tt_stamp, 0.0, 0.25)
     is_est = "ЕСТЬ" in text.upper()
     border_col = RED if is_est else (56, 56, 60); text_col = RED if is_est else WHITE
     sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
@@ -412,7 +434,7 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
     sw_ = max(660, int(text_w_px) + 2 * 80 + 24); sh_ = 220
     stamp = Image.new("RGBA", (sw_ * SS, sh_ * SS), (0, 0, 0, 0))
     dd = ImageDraw.Draw(stamp)
-    a = int(235 * C.smoother(C.seg(tt, 0.0, 0.16)))
+    a = int(235 * C.smoother(C.seg(tt_stamp, 0.0, 0.16)))
     # тёмная подложка 40% под печатью — его замечание 26.12: на пёстрой одежде «В ЗАПИСИ ЕСТЬ» читалось с трудом
     dd.rectangle([0, 0, stamp.size[0], stamp.size[1]], fill=(0, 0, 0, int(102 * (a / 235.0))))
     dd.rectangle([12 * SS, 12 * SS, stamp.size[0] - 12 * SS, stamp.size[1] - 12 * SS], outline=border_col + (a,), width=7 * SS)
@@ -423,7 +445,24 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
     cx_pos, cy_pos = {"niz": (W / 2, H * 0.78), "levyi_ugol": (W * 0.24, H * 0.24), "pravyi_ugol": (W * 0.76, H * 0.24)}.get(pos, (W / 2, H * 0.78))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     lay.paste(stamp, (int(cx_pos - stamp.size[0] / 2), int(cy_pos - stamp.size[1] / 2)), stamp)
-    return C.over(img, lay).convert("RGB")
+    return lay
+
+
+def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
+    """штамп «В ЗАПИСИ ЕСТЬ/НЕТ» (+год строкой ниже): падает с ударом (масштаб 1.6→1.0 с перелётом, тряска кадра,
+    evt_sfx stamp.wav), наклон 4-7°. pos: niz (нижняя треть кадра, по умолчанию — НЕ на лицо) / levyi_ugol / pravyi_ugol.
+    «ЕСТЬ» — красная рамка и текст; «НЕТ» — тёмно-серая рамка, текст БЕЛЫМ (не серый по серому — его замечание:
+    на камне не видно). Фон живой (Ken Burns), не стоит статикой все 8-12 с (_bg_live)."""
+    k = C.seg(tt, 0.0, 0.25); shake = (1 - C.clamp(tt / 0.3)) * 9 if tt < 0.3 else 0.0
+    cxx = 0.5 + (shake / W) * math.sin(t * 55); cyy = 0.5 + (shake / H) * math.cos(t * 47)
+    bgimg = _bg_live(bg, tt, d)
+    img = bgimg if shake <= 0.01 else C.kb(bgimg, 0.0, 0.01, C.clamp(cxx), C.clamp(cyy))
+    if pos == "niz":
+        bg_key = bg[1] if isinstance(bg, tuple) and len(bg) > 1 else ""
+        if str(bg_key).split("_")[0] in ("V012", "V013"):
+            pos = "top"   # его слово 26.12: чужие вшитые субтитры V012/V013 в нижней трети
+    lay = _stamp_layer(tt, text, year, pos)
+    return C.over(img, lay).convert("RGB") if lay is not None else img.convert("RGB")
 
 _VOICE_ENV = {}
 def _voice_env(t0, t1, n=160):
@@ -441,7 +480,9 @@ def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp
     НЕ секунды исходного ytid-видео!) — заметная полоса с заливкой внизу (высота 2·amp≈170 px), бегунок; на gap=(g0,g1)
     (те же абс. секунды дорожки) волна рассыпается в шум, титр «[неразборчиво]» крупно (≥48 px). Фон живой (_bg_live)."""
     img = shade(_bg_live(bg, tt, d), bottom=280); n = 160; env = _voice_env(t0, t1, n)
-    shown = max(2, int(n * C.clamp(tt / max(d, 0.1))))
+    # его слово 26.12 (круг 17): на коротком окне (d<1с) раскрытие волны по буквам не успевает —
+    # контактный лист ловит «красную закорючку в углу» вместо волны. Минимум 40% ширины сразу.
+    shown = max(2, int(n * max(0.4, C.clamp(tt / max(d, 0.1)))))
     lay = C.layer(); dd = ImageDraw.Draw(lay); rng = np.random.default_rng(int(tt * 29) + 1)
     xs = np.linspace(W * 0.08, W * 0.92, n)
     top_pts, bot_pts = [], []
@@ -704,7 +745,9 @@ def sh_plashki_gasnut(tt, d, t, bg, items):
     растянуто на бОльшую часть кадра (не все разом в последние 1-2 с, его замечание 26.12 — «ничего не меняется»)."""
     img = Image.blend(_bg_live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.4)
     lay = C.layer(); dd = ImageDraw.Draw(lay)
-    n = len(items); y0 = H * 0.5 - n * 55; f = C.font("head_l", 44 * SS)
+    # его слово 26.12 (круг 17, разбор K1): «кегль как будто не доходит» — поднят с 44 до 52px
+    # с запасом (код уже задавал 44px безусловно, тем не менее на листе выглядело мельче).
+    n = len(items); y0 = H * 0.5 - n * 55; f = C.font("head_l", 52 * SS)
     # его слово 26.12 круг 13: появляются по очереди за ~1,5 с и ОСТАЮТСЯ до конца кадра (не гаснут
     # по одной — только общий срез на стыке со следующим кадром, его делает движок переходов)
     stagger = min(0.5, 1.5 / max(n, 1))

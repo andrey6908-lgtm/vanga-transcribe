@@ -465,6 +465,24 @@ class Vid:
             except Exception:
                 self.dur = None
 
+    def _probe_frame(self, t):
+        """круг 17 (его слово 26.12): отдельный лёгкий кадр-проба (не трогает основной поток self.p,
+        который читается ПОСЛЕДОВАТЕЛЬНО из пайпа — заглянуть вперёд и вернуться назад там нельзя)."""
+        w, h = self.size
+        ss = self.src_start + t
+        if self.dur:
+            ss = min(ss, max(0.0, self.dur - 0.6))
+        try:
+            out = subprocess.run(
+                [ffmpeg(), "-nostdin", "-loglevel", "error", "-ss", "%.3f" % ss, "-i", self.path,
+                 "-vframes", "1", "-vf", "scale=%d:%d" % (w, h), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20).stdout
+            if len(out) >= w * h * 3:
+                return Image.frombytes("RGB", (w, h), out[:w * h * 3])
+        except Exception:
+            pass
+        return Image.new("RGB", (w, h), (0, 0, 0))   # не удалось — считаем чёрным (безопасная сторона)
+
     def _open(self, t):
         if self.p is not None:
             try:
@@ -511,15 +529,31 @@ class Vid:
             first_open = True
         self._read_to(want)
         if first_open and not self._warmed:
-            # его замечание 26.12 (проба 3, OKNA4): клип бывает «не прогрузился» — первый декодированный кадр
-            # почти чёрный (неудачный упор на ключевой кадр/чёрное интро источника у самого среза). Переоткрываем
-            # чуть дальше в этом же клипе, пока не найдём живой кадр — так ни одно окно не стоит чёрным первые секунды.
+            # его слово 26.12 (разбор листа K2, после OKNA4-пробы 3): «не прогрузился» клип — не
+            # только первый кадр почти чёрный (чёрное интро/неудачный ключевой кадр), но и ВЕСЬ
+            # отрезок может быть тёмным смазом (hutsul_village). Проверяем ОБА — первый кадр И
+            # средний кадр отрезка (t+1.5с, типичная длина вставки) — средняя яркость <14/255 у
+            # любого из двух считается «не прогрузился». Сдвигаем старт на целых +5с (не на 0.12с —
+            # смаз/чёрное интро не локальная секундная рябь, а протяжённый участок), до 3 попыток;
+            # если и тогда темно — падаем с именем файла (а не рисуем чёрный кадр молча).
             self._warmed = True
             tries = 0
-            while tries < 4 and (self.last is None or _is_dark(self.last)):
+            ok_frame = False
+            cur_t = t
+            while tries < 3:
+                first_dark = self.last is None or _is_dark(self.last, thresh=14.0)
+                mid_dark = _is_dark(self._probe_frame(cur_t + 1.5), thresh=14.0) if not first_dark else True
+                if not first_dark and not mid_dark:
+                    ok_frame = True
+                    break
                 tries += 1
-                self._open(t + 0.12 * tries)
+                cur_t = t + 5.0 * tries
+                self._open(cur_t)
                 self._read_to(0)
+            if not ok_frame:
+                first_dark = self.last is None or _is_dark(self.last, thresh=14.0)
+                if first_dark:
+                    raise SystemExit("НЕЧАЙ: клип не прогружается (чёрный/смаз после 3 попыток сдвига) — %s" % self.path)
         return self.last if self.last is not None else placeholder(self.label, self.size)
 
 

@@ -20,19 +20,19 @@ SPEC += seq(23, [
     ("karta", lambda w: KUA(w, mode='rezhem', parts={'zakarp'}, label='Закарпатье · половина'), 2.0),
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 30, 'Ужгород', None), 1.8),
     ("word", lambda w: W(w, '«мадярам і чехам»', bg_v("V001", 5812), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.8),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5859, move='left'), 'СЛОВА „ВЕНГРИЯ“ В ЗАПИСИ НЕТ'), 1.7),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5856, move='out'), 'СЛОВА „ВЕНГРИЯ“ В ЗАПИСИ НЕТ'), 1.7),
 ])
 SPEC += seq(24, [
     ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp'}, label='Галичина'), 1.0),
     ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 120, 'Львов', None), 0.9),
 ])
 SPEC += seq(25, [
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'zakarp', 'vostok_yug'}, label='Восток и юг'), 1.7),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'vostok_yug', 'zakarp'}, label='Восток и юг'), 1.7),
     ("vid", lambda w: V(w, "odesa_drone_LJjR50j1784", 100.0, 'Одесса', None), 1.7),
     ("word", lambda w: W(w, '«Східна і південна»', bg_v("V001", 5819), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
 ])
 SPEC += seq(26, [
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'zakarp', 'vostok_yug'}, label='Буковина'), 1.7),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='Буковина'), 1.7),
     ("foto", lambda w: F(w, "map_romania_1930_06.jpg", 'этническая карта Буковины · 1930', None, zoom=0.14), 1.7),
 ])
 SPEC += seq(27, [
@@ -46,15 +46,15 @@ SPEC += seq(29, [
 ])
 SPEC += seq(30, [
     ("karta", lambda w: KUA(w, mode="versii", versii=[("половина → треть", {"zakarp"}), ("юг → центр", {"vostok_yug"}), ("+ Киев к востоку", {"vostok_yug"}), ("Северная Буковина", {"bukov"})]), 4.8),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 88, None, None, move='in'), None),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 96, None, None, move='left'), None),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 104, None, None, move='in'), None),
+    ("vid", lambda w: V(w, "V004", 1774.0, None, None), None),
 ])
 SPEC += seq(31, [
-    ("karta", lambda w: KUA(w, mode="versii", versii=[('юг → центр', {'galich', 'bukov', 'zakarp', 'vostok_yug'}), ('+ Киев', {'galich', 'bukov', 'zakarp', 'vostok_yug'}), ('Северная Буковина', {'galich', 'bukov', 'zakarp', 'vostok_yug'})]), 2.784),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 104, None, None, move='in'), None),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 112, None, None, move='left'), None),
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 124, None, None, move='out'), None),
-    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 132, move='right'), 'В ЗАПИСИ НЕТ'), 2.5),
+    ("karta", lambda w: KUA(w, mode="versii", versii=[('юг → центр', {'galich', 'bukov', 'vostok_yug', 'zakarp'}), ('+ Киев', {'galich', 'bukov', 'vostok_yug', 'zakarp'}), ('Северная Буковина', {'galich', 'bukov', 'vostok_yug', 'zakarp'})]), 2.784),
+    ("vid", lambda w: V(w, "V004", 1772.0, None, None), None),
+    ("vid", lambda w: V(w, "V004", 1774.0, None, None), None),
+    ("vid", lambda w: V(w, "V004", 1776.0, None, None), None),
+    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 112, move='left'), 'В ЗАПИСИ НЕТ'), 2.5),
 ])
 SPEC += seq(32, [
     ("word", lambda w: W(w, 'Венгрия → мадярам · Чехия → чехам · Румыния → румынам', bg_v("V001", 5813), px=56), 2.6),
@@ -63,8 +63,8 @@ SPEC += seq(32, [
     ("foto", lambda w: F(w, "map_poland_1930_07.jpg", 'атлас Ромера · 1934', None, zoom=0.12), 2.6),
     ("foto", lambda w: F(w, "map_romania_1930_03.jpg", 'Румыния · 1930', None, zoom=0.12), 2.6),
     ("number", lambda w: N(w, '1930', 'родился в 1930 · другие границы', bg_f("map_poland_1930_05.png", zoom=0.1), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.6),
-    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'bukov', 'zakarp', 'vostok_yug'}, label='возврат к старой карте'), 2.6),
-    ("vid", lambda w: V(w, "V001", 5862, None, None, move='right'), 2.6),
+    ("karta", lambda w: KUA(w, mode='srastaetsya', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='возврат к старой карте'), 2.6),
+    ("vid", lambda w: V(w, "V001", 5859, None, None, move='left'), 2.6),
     ("vid", lambda w: V(w, "verkhniy_yasenov_PJLunPfyVB8", 40, None, None), 2.5),
 ])
 SPEC += seq(33, [
@@ -72,8 +72,8 @@ SPEC += seq(33, [
     ("vid", lambda w: V(w, "lviv_drone_ZPACtYooz0Q", 200, 'Львов · сегодня', None), 1.6),
     ("vid", lambda w: V(w, "odesa_drone_LJjR50j1784", 120, 'Одесса · сегодня', None), 1.6),
     ("number", lambda w: N(w, '20', 'почти 20 лет', bg_v("carpathians_drone_cf4IBzeZO3g", 200), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 1.6),
-    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 140, move='out'), 'РАЗДЕЛА НЕТ'), 2.4),
-    ("word", lambda w: W(w, 'ни Польша · ни Венгрия · ни Румыния', bg_v("carpathians_drone_cf4IBzeZO3g", 140), px=72), 2.3),
+    ("pechat", lambda w: PECH(w, bg_v("carpathians_drone_cf4IBzeZO3g", 124, move='out'), 'РАЗДЕЛА НЕТ'), 2.4),
+    ("word", lambda w: W(w, 'ни Польша · ни Венгрия · ни Румыния', bg_v("carpathians_drone_cf4IBzeZO3g", 124), px=72), 2.3),
 ])
 SPEC += seq(34, [
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 10, 'Ужгород', None), 2.4),
@@ -86,17 +86,17 @@ SPEC += seq(34, [
     ("vid", lambda w: V(w, "uzhhorod_drone_INYiFNM5BTQ", 50, None, None), 2.4),
 ])
 SPEC += seq(35, [
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'zakarp', 'vostok_yug'}, label='восток и юг'), 2.4),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='восток и юг'), 2.4),
     ("vid", lambda w: V(w, "crimea_2014b_fmxPY5rUWBs", 30, 'Крым · февраль 2014', None), 2.2),
     ("vid", lambda w: V(w, "crimea_2014b_fmxPY5rUWBs", 90, None, None), 2.2),
-    ("word", lambda w: W(w, 'в записи нет ни слова о войне', bg_v("carpathians_drone_cf4IBzeZO3g", 148, move='right'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("word", lambda w: W(w, 'дат нет', bg_v("carpathians_drone_cf4IBzeZO3g", 148), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
-    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'zakarp', 'vostok_yug'}, label='Польша · Россия · Румыния'), 2.4),
+    ("word", lambda w: W(w, 'в записи нет ни слова о войне', bg_v("carpathians_drone_cf4IBzeZO3g", 132, move='right'), px=72, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("word", lambda w: W(w, 'дат нет', bg_v("carpathians_drone_cf4IBzeZO3g", 132), px=90, evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 2.4),
+    ("karta", lambda w: KUA(w, mode='rezhem', parts={'galich', 'bukov', 'vostok_yug', 'zakarp'}, label='Польша · Россия · Румыния'), 2.4),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5818), perevod=None, source=None), 2.4),
-    ("pechat", lambda w: PECH(w, bg_v("V001", 5865, move='in'), 'В ЗАПИСИ: ОДНА ИЗ СТОРОН'), 2.4),
+    ("pechat", lambda w: PECH(w, bg_v("V001", 5862, move='right'), 'В ЗАПИСИ: ОДНА ИЗ СТОРОН'), 2.4),
 ])
 SPEC += seq(36, [
-    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5865, move='in'), bg_v("V001", 5865, move='in'), place_l='в записи', place_r='сегодня'), 2.3),
+    ("split2", lambda w: SPLIT2(w, bg_v("V001", 5862, move='right'), bg_v("V001", 5862, move='right'), place_l='в записи', place_r='сегодня'), 2.3),
     ("split2", lambda w: SPLIT2(w, bg_v("V001", 5820), bg_v("uzhhorod_drone_INYiFNM5BTQ", 55), place_l=None, place_r=None), 2.3),
     ("okno", lambda w: OKNO(w, bg_v("V001", 5831), perevod=None, source=None), 2.0),
 ])
