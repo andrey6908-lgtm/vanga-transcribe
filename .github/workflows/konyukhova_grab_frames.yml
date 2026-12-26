@@ -1,0 +1,53 @@
+name: konyukhova_grab_frames
+on:
+  workflow_dispatch:
+    inputs:
+      requests:
+        description: "Список VIDEO:SEC через запятую, напр. NTV_Zhivaya_Vanga_20231008:960,YT_P0lVzwv4L1c:245"
+        required: true
+permissions:
+  contents: write
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p konyukhova/stills
+      - name: Скачивание нужных видео
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          IFS=',' read -ra PAIRS <<< "${{ github.event.inputs.requests }}"
+          declare -A seen
+          for p in "${PAIRS[@]}"; do
+            v="${p%%:*}"
+            if [ -z "${seen[$v]}" ]; then
+              seen[$v]=1
+              gh release download konyukhova -R ${{ github.repository }} -p "${v}.mp4" --clobber
+            fi
+          done
+          ls -lh *.mp4
+      - name: Вытаскивание кадров
+        run: |
+          cd konyukhova
+          IFS=',' read -ra PAIRS <<< "${{ github.event.inputs.requests }}"
+          for p in "${PAIRS[@]}"; do
+            v="${p%%:*}"
+            s="${p##*:}"
+            echo "=== $v @ ${s}s ==="
+            ffmpeg -y -ss "$s" -i "${v}.mp4" -frames:v 1 -q:v 2 "stills/${v}_${s}s.jpg" 2>&1 | tail -3
+          done
+          ls -la stills/
+      - name: Загрузка кадров в релиз
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyukhova
+          if ls stills/*.jpg 2>/dev/null; then
+            gh release upload konyukhova stills/*.jpg -R ${{ github.repository }} --clobber
+          fi
