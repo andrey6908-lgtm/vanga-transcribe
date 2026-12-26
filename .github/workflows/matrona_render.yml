@@ -11,6 +11,12 @@ on:
         default: ""
       workers:
         default: "2"
+      kino_gates:
+        description: "1=гейты держат сборку (по умолчанию), 0=пропустить гейт для этого прогона (только с его прямого слова по конкретному куску)"
+        default: "1"
+      frames:
+        description: "точечная проверка кадров: секунды через запятую (напр. 33,34,35,36) — один кусок в pieces, probe игнорируется"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -52,12 +58,18 @@ jobs:
       - name: рендер/пробы по каждому куску из списка
         env:
           GH_TOKEN: ${{ github.token }}
+          KINO_GATES: ${{ inputs.kino_gates }}
         run: |
           cd matrona
           IFS=',' read -ra KS <<< "${{ inputs.pieces }}"
           for piece in "${KS[@]}"; do
             P=$(echo "$piece" | tr a-z A-Z); p=$(echo "$piece" | tr A-Z a-z)
-            if [ -n "${{ inputs.probe }}" ]; then
+            if [ -n "${{ inputs.frames }}" ]; then
+              rm -rf probe; mkdir -p probe
+              python3 render_${p}.py --frames "${{ inputs.frames }}" --out probe 2>&1 | tee probe/log_$P.txt
+              cp probe/MATRONA_${P}_probe.jpg MATRONA_${P}_probe_frames.jpg
+              gh release upload matrona MATRONA_${P}_probe_frames.jpg -R ${{ github.repository }} --clobber
+            elif [ -n "${{ inputs.probe }}" ]; then
               [ "$p" = "k1" ] && STEP=2 || STEP=5   # его слово ENGINE_SPEC: K1 раз в 2 с, остальные раз в 5 с
               rm -rf probe; mkdir -p probe   # kino.sheet() берёт ВСЕ *.png из --out — не чистить между
               # кусками, значит лист следующего куска склеивает кадры предыдущего (найдено 26.12, пробы

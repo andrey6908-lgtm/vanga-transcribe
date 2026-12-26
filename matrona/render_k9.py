@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """МАТРОНА — К9 «Восток» (блок 9 timeline.json): раскадровка RASKADROVKA_K8_K11.md, реплики 100-109.
 Правки координатора 26.12 (первый лист не принят): телефон — кроп ARAB NEWS на фоне; video_2_pokrovskii
-НЕ использовать на 1250-1261 (там дети); BRICS — только ОДИН план ≤3 с с кропом Al Jazeera и без вшитых
+НЕ использовать на 1250-1060 (там дети); BRICS — только ОДИН план ≤3 с с кропом Al Jazeera и без вшитых
 титров, остальное по раскадровке 101/104/105 (карта EURASIA, foto:poezd_vostok_amur теперь настоящее
 фото — отбор прошёл, карта ЕС «звёзды» через mapstars, SH «фев 2022»); K2-269 — другая секунда (780 у
 кого-то показывала не то), кроп «Первый» на всех кадрах башни; кроп AP на Еврокомиссии; бейдж на 101 —
@@ -17,7 +17,7 @@ CROP.update({
     "Pathé": dict(zoom=0.16, cx=0.40, cy=0.60),
     "Первый": dict(zoom=0.18, cx=0.60, cy=0.38),
     "AlJazeera": dict(zoom=0.22, cx=0.60, cy=0.35),
-    "AP": dict(zoom=0.18, cx=0.40, cy=0.60),
+    "AP": dict(zoom=0.24, cx=0.38, cy=0.62),
     "ARAB_NEWS": dict(zoom=0.22, cx=0.36, cy=0.64),
 })
 def arab(): return crop("ARAB_NEWS")
@@ -34,7 +34,7 @@ SPEC += [
 ]
 
 # ── 101 (11.8 с, ПРЕДСКАЗАНИЕ): карта EURASIA → Кремль 1960 → foto:poezd_vostok_amur (настоящее фото) → карта ЕС «звёзды»
-t101 = repl(101, [3.0, 2.2, 2.2, 2.2, None])
+t101 = repl(101, [2.1, 2.2, 2.2, 2.2, None])
 SPEC += [
     M(t101[0], ok=EURASIA, wedges=[(Kn.PT["Москва"], Kn.PT["Индия"]), (Kn.PT["Москва"], Kn.PT["Китай"]),
                                     (Kn.PT["Москва"], Kn.PT["Хабаровск"])],
@@ -48,23 +48,23 @@ SPEC += [
 # ── 102 (6.77 с): искали в книге 1993 / житии / расшифровках — ничего (безопасные секунды, без детей)
 t102 = repl(102, [2.3, 1.1, None])
 SPEC += [
-    SEARCH(t102[0], bg_v("video_2_pokrovskii", 1240, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
+    SEARCH(t102[0], bg_v("video_2_pokrovskii", 1061, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
            result="совпадений: 0", lines=["в книге 1993 года", "в житии", "в расшифровках записей"]),
-    V(t102[1], "video_2_pokrovskii", 1242, "монастырский двор", None),
-    SEARCH(t102[2], bg_v("video_2_pokrovskii", 1244, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
+    V(t102[1], "2020_moskva_pustaya", 42, "Москва", "2020", **arab()),
+    SEARCH(t102[2], bg_v("video_2_pokrovskii", 1063, dark=0.7), query="Восток · Индия · Китай · Евросоюз · лидер",
            result="совпадений: 0", lines=["в житии блаженной старицы", "в расшифровках записей"], alt=True),
 ]
 
 # ── 103 (13.5 с): у каждого слова — рассказчик с именем, пятое место пустует (безопасные секунды)
 t103 = repl(103, [1.0, 4.2, 4.0, 3.0, None])
 SPEC += [
-    V(t103[0], "video_2_pokrovskii", 1061, None, None),
+    V(t103[0], "2020_moskva_pustaya", 50, None, None, **arab()),
     NAMES(t103[1], ["Выборнова — «без войны»", "Жданова — «появится Михаил»", "Носкова — «Москву враг не тронет»",
                      "Малахова — «войны теперь не будет»"], bg_v("video_2_pokrovskii", 1061, dark=0.65),
           empty_last=True, start=0.2, step=0.9),
-    V(t103[2], "video_2_pokrovskii", 1063, "Покровский монастырь", None),
-    V(t103[3], "video_2_pokrovskii", 1246, None, None),
-    V(t103[4], "video_2_pokrovskii", 1248, None, None),
+    V(t103[2], "2020_moskva_pustaya", 44, "Москва", "2020", **arab()),
+    V(t103[3], "2020_moskva_pustaya", 24, None, None, **arab()),
+    V(t103[4], "2020_moskva_pustaya", 26, None, None, **arab()),
 ]
 
 # ── 104 (15.7 с, ПРЕДСКАЗАНИЕ): скан grimuar (лупа на адресной строке) → плашка riafan → шкала → ОДИН план БРИКС (≤3 с, кроп, без титров)
@@ -73,28 +73,28 @@ t104 = repl(104, [2.6, 2.6, 2.6, 3.0, 2.4, None])
 SPEC += [
     LUPA(t104[0], bg_v("video_2_pokrovskii", 1065, dark=0.6), "vostok_2019_grimuar.png", [BOX_ADDR2],
          cap="grimuar.ru · 25 января 2019 · страница не сохранилась", alt=True),
-    V(t104[1], "video_2_pokrovskii", 1067, None, None, word_="riafan.ru · 18 ноября 2021", t_word=0.3),
+    V(t104[1], "2020_moskva_pustaya", 28, None, None, word_="riafan.ru · 18 ноября 2021", t_word=0.3, **arab()),
     SH(t104[2], points=[("янв 2019", "сайт предсказаний"), ("ноя 2021", "новостное агентство")],
        bg=bg_v("video_2_pokrovskii", 1069, dark=0.7)),
     V(t104[3], "brics_summit_2024", 16, "саммит БРИКС", "2024", **crop("AlJazeera"), n=104, badge=BADGE),
-    V(t104[4], "video_2_pokrovskii", 1241, None, None),
-    V(t104[5], "video_2_pokrovskii", 1244, None, None),
+    V(t104[4], "2020_moskva_pustaya", 54, None, None, **arab()),
+    V(t104[5], "2020_moskva_pustaya", 32, None, None, **arab()),
 ]
 
 # ── 105 (9.4 с, ПРЕДСКАЗАНИЕ): третья дата краснеет (фев 2022)
 t105 = repl(105, [3.5, 2.5, None])
 SPEC += [
     SH(t105[0], points=[("янв 2019", "сайт предсказаний"), ("ноя 2021", "новостное агентство"), ("фев 2022", "события")],
-       mark=2, bg=bg_v("video_2_pokrovskii", 1243, dark=0.7), n=105, badge=BADGE),
-    V(t105[1], "video_2_pokrovskii", 1245, None, None),
-    V(t105[2], "video_2_pokrovskii", 1247, None, None),
+       mark=2, bg=bg_v("video_2_pokrovskii", 1068, dark=0.7), n=105, badge=BADGE),
+    V(t105[1], "2020_moskva_pustaya", 34, None, None, **arab()),
+    V(t105[2], "2020_moskva_pustaya", 36, None, None, **arab()),
 ]
 
 # ── 106 (5.6 с, ПРЕДСКАЗАНИЕ): «чей он, неизвестно» — штамп поверх того же затемнённого плана БРИКС (2-й и последний показ)
 t106 = repl(106, [3.0, None])
 SPEC += [
     V(t106[0], "brics_summit_2024", 16, None, None, dark=0.5, **crop("AlJazeera"), n=106, badge=BADGE),
-    V(t106[1], "video_2_pokrovskii", 1249, None, None),
+    V(t106[1], "2020_moskva_pustaya", 38, None, None, **arab()),
 ]
 
 # ── 107 (7.0 с, ПРЕДСКАЗАНИЕ): «новый духовный лидер» — плашка 78.ru, башня ночью (другая секунда, кроп «Первый» везде)
@@ -119,8 +119,8 @@ SPEC += [
 # ── 109: очередь к Матроне — темп замедляется, музыка теплеет (без икон в кадре, безопасный диапазон)
 t109 = repl(109, [2.4, None])
 SPEC += [
-    V(t109[0], "video_2_pokrovskii", 1065, "Покровский монастырь", "очередь к Матроне"),
-    V(t109[1], "video_2_pokrovskii", 1068, None, None),
+    V(t109[0], "video_2_pokrovskii", 1060, "Покровский монастырь", "очередь к Матроне"),
+    V(t109[1], "2020_moskva_pustaya", 40, None, None, **arab()),
 ]
 
 if __name__ == "__main__":

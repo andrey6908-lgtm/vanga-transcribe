@@ -8,6 +8,8 @@ RASKADROVKA_K2_K3_K4_K7.md + RASKADROVKA_DOPOLNENIE.md, реплики 29-41. П
 golos_02.mp3 = свидетельница 1941 года (НЕ Малахова)."""
 from plan import *
 init(4)
+RU_GRID = ([[(lo, 53.0), (lo, 56.5)] for lo in (36.0, 37.0, 38.0, 39.0)] +
+          [[(35.5, la), (39.5, la)] for la in (53.5, 54.5, 55.5, 56.0)])
 
 SPEC = []
 
@@ -23,25 +25,25 @@ t30 = repl(30, [0.8, 3.2, 4.3, None])
 SPEC += [
     T(t30[0], "Антонина Малахова", "1930-2014 · пришла к Матроне в 1952", bg_v("shodnya_station", 120, dark=0.6)),
     V(t30[1], "shodnya_station", 120, "станция Сходня", "наши дни"),
-    V(t30[2], "shodnya_station", 60, "электричка", None, dark=0.15),
-    V(t30[3], "shodnya_station", 65, "электричка", None, dark=0.1),
+    V(t30[2], "shodnya_station", 130, "станция Сходня", "наши дни", dark=0.15),
+    V(t30[3], "shodnya_station", 140, "станция Сходня", "наши дни", dark=0.1),
 ]
 
 # ── 31 ГОЛОС 1 (6.1 с): запись радио «Радонеж» — мирная довоенная Москва
 t31 = repl(31, [None])
 SPEC += [
     G(t31[0], "golos_01.mp3",
-      bg=[(0.0, bg_v("1930s_communalka", 200)), (3.5, bg_v("1930s_communalka", 190))],
+      bg=[(0.0, bg_v("1941_moskva_barrikady", 125)), (3.5, bg_v("1941_moskva_barrikady", 135))],
       kto="Антонина Малахова", god="запись радио «Радонеж»"),
 ]
 
 # ── 32 (6.99 с): в житии записано и продолжение
 t32 = repl(32, [3.3, 0.9, None])
 SPEC += [
-    V(t32[0], "golos__QO73MoSI3wQ", 1990, "призывники", "1941", **crop("SOVA")),
-    T(t32[1], "…победа будет за русскими", None, bg_v("golos__QO73MoSI3wQ", 1990, dark=0.6), typed=True,
+    V(t32[0], "1941_moskva_barrikady", 520, "очередь в ополчение", "1941", **crop("TRADITIONS")),
+    T(t32[1], "…победа будет за русскими", None, bg_v("1941_moskva_barrikady", 520, dark=0.6), typed=True,
       badge="житие · сказано в 1939-1940"),
-    V(t32[2], "golos__QO73MoSI3wQ", 1995, None, None, dark=0.3, **crop("SOVA")),
+    V(t32[2], "1941_moskva_barrikady", 525, None, None, dark=0.3, **crop("TRADITIONS")),
 ]
 
 # ── 33 (11.59 с): Ольга Носкова — «Москву враг не тронет»; живые кадры мирной Москвы вместо
@@ -65,9 +67,9 @@ t35 = repl(35, [2.5, 2.0, 2.0, 2.0, 2.0, None])
 SPEC += [
     V(t35[0], "1941_moskva_barrikady", 840, "Москва", "июль 1941 · первый налёт", **crop("TRADITIONS")),
     V(t35[1], "1941_moskva_barrikady", 850, "Москва", "июль 1941", **crop("TRADITIONS")),
-    M(t35[2], band=[(36.6, 56.2), (36.3, 55.4), (37.0, 54.6)], band_w=24, date="октябрь 1941"),
+    M(t35[2], points=["Москва"], band=[(36.6, 56.2), (36.3, 55.4), (37.0, 54.6)], band_w=55, cracks=RU_GRID, date="октябрь 1941"),
     V(t35[3], "1941_moskva_barrikady", 590, "эвакуация заводов", "октябрь 1941", **crop("TRADITIONS")),
-    V(t35[4], "1941_moskva_barrikady", 520, "люди с вещами", "1930-40-е", **crop("TRADITIONS")),
+    V(t35[4], "1941_moskva_barrikady", 530, "люди с вещами", "1930-40-е", **crop("TRADITIONS")),
     V(t35[5], "1941_moskva_barrikady", 495, "баррикады", "Москва · октябрь 1941", **crop("TRADITIONS")),
 ]
 
@@ -77,16 +79,16 @@ SPEC += [
     V(t36[0], "golos__mirHommAkz8", 495, "Москва", "осень 1941"),
     V(t36[1], "1941_moskva_barrikady", 2230, "обгоревшее здание", "Москва · 1941"),
     V(t36[2], "golos__mirHommAkz8", 500, None, None, dark=0.2),
-    M(t36[3], wedges=[(Kn.PT["Москва"], Kn.PT["Тула"])], date="осень 1941"),
+    M(t36[3], points=["Москва", "Тула"], wedges=[(Kn.PT["Москва"], Kn.PT["Тула"])], cracks=RU_GRID, date="осень 1941"),
 ]
 
 # ── 37 ГОЛОС 2 (16.83 с): «…никуда ты не уезжай из Москвы» — окно свидетельницы в рамке
 t37 = repl(37, [None])
 SPEC += [
     G(t37[0], "golos_02.mp3",
-      bg=[(0.0, bg_v("golos__mirHommAkz8", 510, frame="свидетельница · запись 2000-х")),
-          (4.5, bg_v("1941_moskva_barrikady", 2230, dark=0.2)),
-          (8.5, bg_v("golos__mirHommAkz8", 495, dark=0.2)),
+      bg=[(0.0, bg_v("1941_moskva_barrikady", 2230, dark=0.2)),
+          (4.0, bg_v("golos__mirHommAkz8", 495, dark=0.2)),
+          (8.0, bg_v("taifun_1941", 310, dark=0.2)),
           (12.0, bg_v("golos__mirHommAkz8", 600, frame="свидетельница · запись 2000-х"))],
       kto="свидетельница", god="в 1941 году ей было десять лет · запись 2000-х"),
 ]
@@ -95,15 +97,15 @@ SPEC += [
 t38 = repl(38, [2.0, 2.0, 3.0, None])
 SPEC += [
     V(t38[0], "taifun_1941", 310, "Тульская область", "1941", **crop("SOVA")),
-    M(t38[1], band=[(37.0, 53.5), (38.0, 53.35), (38.75, 53.78), (39.3, 53.6)], band_w=130, date="ноябрь 1941"),
+    M(t38[1], points=["Тула", ("Себино", "b")], band=[(37.0, 53.5), (38.0, 53.35), (38.75, 53.78), (39.3, 53.6)], band_w=150, cracks=RU_GRID, date="ноябрь 1941"),
     V(t38[2], "taifun_1941", 610, "Тульская область", "1941", **crop("SOVA")),
-    N(t38[3], "150 → 30", "домов в Себине", bg_v("taifun_1941", 610, dark=0.6)),
+    N(t38[3], "150 — 30", "домов в Себине", bg_v("taifun_1941", 610, dark=0.6)),
 ]
 
 # ── 39 (8.87 с): оборона Тулы — карта (дуга окружения)
 t39 = repl(39, [2.0, 3.2, None])
 SPEC += [
-    M(t39[0], arc=[("Тула", 270)], date="1941"),
+    M(t39[0], points=["Тула"], arc=[("Тула", 270, 315)], cracks=RU_GRID, date="1941"),
     V(t39[1], "1941_tula_defence_chronicle", 120, "оборона Тулы", "1941"),
     V(t39[2], "1941_tula_defence_chronicle", 170, "оборона Тулы", "1941", badge="воспоминание"),
 ]
