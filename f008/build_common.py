@@ -114,6 +114,35 @@ def sanitize(kind, kwargs):
 
 
 DROP_WARNINGS = []
+MISSING_REQUIRED_DEFAULTS = []
+# подстановка по имени недостающего ОБЯЗАТЕЛЬНОГО параметра (без default в сигнатуре SHOT-функции) —
+# страховка от падений на «общих f005-видах» (needs_review=True, свободный текст без key=value): лучше
+# показать на пробе заглушку с текстом описания кадра, чем упасть (его слово: «технический путь — нельзя»,
+# но человеческий текст описания кадра — не технический путь, это ровно то, что потом правит Fable)
+_LIST_PARAMS = {"items", "lines", "cards", "points", "values", "keys", "head_lines"}
+_INT_PARAMS = {"year": 2015, "month": 1, "day": 1, "seed": 1, "total": 10, "num": "—"}
+# формы списков-из-кортежей у конкретных видов (sh_stamps/wall/strike/timeline/strip) — плоский список строк
+# им не подходит (распаковка (text, col) и т.п.), иначе падение на другом месте вместо нужного параметра
+_SPECIAL_LIST_DEFAULTS = {
+    ("stamps", "items"): lambda t: [(t[:30] or "—", "white")],
+    ("wall", "cards"): lambda t: [(t[:30] or "—", "")],
+    ("strike", "items"): lambda t: [(t[:30] or "—", 0.0, None)],
+    ("timeline", "points"): lambda t: [(2015, t[:20] or "—")],
+    ("strip", "items"): lambda t: [("", 2015, t[:20] or "—")],
+}
+
+
+def fill_required_defaults(piece, kadr, kind, kwargs, fallback_text):
+    fn = S.SHOT[kind]
+    for pname, p in inspect.signature(fn).parameters.items():
+        if pname in ("tt", "d", "t") or pname in kwargs: continue
+        if p.default is not inspect.Parameter.empty or p.kind == inspect.Parameter.VAR_KEYWORD: continue
+        MISSING_REQUIRED_DEFAULTS.append("%s кадр %s (%s): нет обязательного параметра «%s» — подставлена заглушка из текста кадра" % (piece, kadr, kind, pname))
+        if (kind, pname) in _SPECIAL_LIST_DEFAULTS: kwargs[pname] = _SPECIAL_LIST_DEFAULTS[(kind, pname)](str(fallback_text))
+        elif pname in _LIST_PARAMS: kwargs[pname] = [str(fallback_text)[:70] or "—"]
+        elif pname in _INT_PARAMS: kwargs[pname] = _INT_PARAMS[pname]
+        else: kwargs[pname] = str(fallback_text)[:60] or "—"
+    return kwargs
 
 
 def spec_for(piece):
@@ -129,6 +158,7 @@ def spec_for(piece):
             except ValueError: pass
         clean, extra = sanitize(kind, kwargs)
         if extra: DROP_WARNINGS.append("%s кадр %s: отброшены неизвестные параметры %s" % (piece, r["kadr"], extra))
+        clean = fill_required_defaults(piece, r["kadr"], kind, clean, r.get("deystvie_podpis", ""))
         spec.append((round(r["t0"] - t0_piece, 3), kind, clean))
     return spec
 

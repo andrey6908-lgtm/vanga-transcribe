@@ -45,6 +45,10 @@ jobs:
           # f008-video: отдельные файлы (НЕ video.tar* — такого ассета в релизе нет), качаем все разом
           gh release download f008-video -R ${{ github.repository }} -D video --clobber || echo "видео ещё не в релизе"
           gh release download f008-voice -R ${{ github.repository }} -p "voice.mp3" -p "timeline.json" -p "timing.json" -D voice --clobber
+          # его слово 26.12: дорожка голосом начинается на 0,0 с, а фильм — с 1,0 с чёрного кадра с зерном;
+          # физический сдвиг voice.mp3 на +1,0 с делаем здесь ОДИН РАЗ при каждом скачивании (kadry.py/f5.py
+          # сдвигают timeline.json/timing.json на то же число у себя в памяти — координаты должны совпасть)
+          ffmpeg -y -loglevel error -i voice/voice.mp3 -af "adelay=1000:all=1" voice/voice_shift.mp3 && mv -f voice/voice_shift.mp3 voice/voice.mp3
           echo "фото: $(find archiv/foto_sbor -type f 2>/dev/null | wc -l), видео: $(find video -type f | wc -l)"
           python3 kadry.py   # раскадровка → f008/kadry_kN.json (t0/t1/kwargs по voice/timeline.json+timing.json)
           python3 build_common.py ${{ inputs.piece }}   # гейт: список недостающих файлов ЭТОГО куска — рендер не стартует, если список не пуст

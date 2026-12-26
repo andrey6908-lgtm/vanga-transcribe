@@ -21,13 +21,19 @@ SAFE_X, SAFE_Y = 96, 54
 ZVUK = os.path.join(HERE, "..", "f001", "zvuk")
 
 PIECE = None; T0 = 0.0; DUR = 0.0; P = []; O = []; ALL_TL = None; ALL_WORDS = None
+GLOBAL_SHIFT = 1.0  # его слово 26.12: дорожка голосом начинается на 0,0 с, а первая секунда фильма — чёрный
+# кадр с зерном (K1 кадр 1); тот же сдвиг применяет kadry.py к своей копии timeline.json/timing.json —
+# держим их в одной системе координат. Физический voice.mp3 получает 1,0 с тишины в начале отдельно
+# (f008_render.yml, adelay, один раз при скачивании), поэтому -ss T0 здесь совпадает с содержимым файла.
 def _load_all():
     global ALL_TL, ALL_WORDS
     if ALL_TL is None:
         ALL_TL = json.load(open(os.path.join(HERE, "voice", "timeline.json"), encoding="utf-8"))
+        for e in ALL_TL: e["start"] += GLOBAL_SHIFT; e["end"] += GLOBAL_SHIFT
     if ALL_WORDS is None:
         wp = os.path.join(HERE, "voice", "timing.json")
         ALL_WORDS = json.load(open(wp, encoding="utf-8")) if os.path.exists(wp) else []
+        for w in ALL_WORDS: w["start"] += GLOBAL_SHIFT; w["end"] += GLOBAL_SHIFT
     return ALL_TL, ALL_WORDS
 def init(piece, t0, t1):
     """piece — имя куска (К1…К10, для имени выходного файла); [t0, t1) — его границы в секундах по ОБЩЕЙ дорожке"""

@@ -57,6 +57,11 @@ KWARGS_PATCH_BY_KADR = {
 }
 
 
+def _is_int(s):
+    try: int(s); return True
+    except ValueError: return False
+
+
 def norm_word(w):
     w = (w or "").lower().replace("ё", "е")
     return re.sub(r"[^а-я0-9]", "", w)
@@ -70,6 +75,12 @@ def mmss(s):
     return parts[0] * 3600 + parts[1] * 60 + parts[2]
 
 
+GLOBAL_SHIFT = 1.0  # его слово 26.12: дорожка начинается голосом на 0,0 с, а по сценарию первая секунда —
+# чёрный кадр с зерном и удар (K1 кадр 1). Сдвигаем ВЕСЬ тайминг (timeline.json/timing.json) на +1,0 с при
+# чтении — ту же цифру f5.py прибавляет к себе отдельно (своя копия _load_all), а физический voice.mp3
+# получает 1,0 с тишины в начале ОДИН РАЗ при скачивании в f008_render.yml (adelay), чтобы «-ss T0» совпадало.
+
+
 def load_voice():
     tp = os.path.join(V, "timeline.json")
     if not os.path.exists(tp):
@@ -78,6 +89,8 @@ def load_voice():
     tl = json.load(open(tp, encoding="utf-8"))
     wp = os.path.join(V, "timing.json")
     words = json.load(open(wp, encoding="utf-8")) if os.path.exists(wp) else []
+    for e in tl: e["start"] += GLOBAL_SHIFT; e["end"] += GLOBAL_SHIFT
+    for w in words: w["start"] += GLOBAL_SHIFT; w["end"] += GLOBAL_SHIFT
     tl_by_n = {e["n"]: e for e in tl}
     words_by_n = {}
     for w in words: words_by_n.setdefault(w["n"], []).append(w)
@@ -106,15 +119,13 @@ def read_rows():
 
 
 def nominal_start(replika, tl_by_n, track_end, log):
-    if replika == "fin": return track_end
-    try:
-        n = int(replika)
-        if n not in tl_by_n:
-            log.append("ПРЕДУПРЕЖДЕНИЕ: реплика %s не найдена в timeline.json" % replika)
-            return track_end
-        return tl_by_n[n]["start"] - LEAD
-    except ValueError:
-        return mmss(replika)
+    """fin — хвост титров: конец дорожки (track_end, уже с GLOBAL_SHIFT) + 1,0 с тишины до титров."""
+    if replika == "fin": return track_end + 1.0
+    n = int(replika)
+    if n not in tl_by_n:
+        log.append("ПРЕДУПРЕЖДЕНИЕ: реплика %s не найдена в timeline.json" % replika)
+        return track_end
+    return tl_by_n[n]["start"] - LEAD
 
 
 def resolve_anchor(row, tl_by_n, words_by_n, group_start, log):
@@ -447,7 +458,22 @@ def main():
         else:
             cur.append(r)
     if cur: groups.append((cur_key, cur))
-    starts = [nominal_start(k, tl_by_n, track_end, log) for k, _ in groups]
+    # его слово 26.12: безголосые места-метки (0:00, 7:36, …) — НЕ время сценария; это разрыв между
+    # соседними репликами по факту дорожки: слева — конец предыдущей (числовой) реплики, справа — начало
+    # следующей (как обычно, через nominal_start); для самой первой группы в фильме — абсолютный 0.0
+    starts = [None] * len(groups)
+    for i, (key, _) in enumerate(groups):
+        if key == "fin" or _is_int(key):
+            starts[i] = nominal_start(key, tl_by_n, track_end, log)
+            continue
+        if i == 0:
+            starts[i] = 0.0
+            continue
+        prev_key = groups[i - 1][0]
+        if _is_int(prev_key) and int(prev_key) in tl_by_n:
+            starts[i] = tl_by_n[int(prev_key)]["end"]
+        else:
+            starts[i] = starts[i - 1]  # запасной вариант (двух меток-пауз подряд быть не должно)
     placed_all = []
     for i, (key, grows) in enumerate(groups):
         slot_start = starts[i]
