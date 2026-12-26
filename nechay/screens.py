@@ -32,6 +32,10 @@ SCANS_DATA = [
     ("putin_espreso_2026", "https://espreso.tv/poglyad-putin-sformulyuvav-doktrinu-likvidatsii-ukraini", "Еспресо, заголовок про промову Путіна", "26.07.2026"),
     ("putin_polskieradio_2026", "https://polskieradio24.pl/swiat/wladimir-putin-mowi-o-polsce-przedstawil-swoja-wizje-granic-ukrainy", "Polskie Radio, заголовок про промову Путіна", "26.07.2026"),
     ("ugkc_2014", "https://archives.ugcc.ua/ru/news/prorochestvo_grekokatolicheskogo_svyashchennika_o_maydane_i_yanukovicht_ne_imeet_nikakogo_otnosheniya_k_ierm_germanu_budzinskomu_69051.html", "Архів УГКЦ, офіційне спростування (отримувач — ієром. Герман Будзінський, в народі відоме як «о. Григорій»)", "30.01.2014"),
+    # ЗАПАС (26.12.2026): точных адресов Ukr-Life 29.11.2019 и Знай.ua 02.07.2020 не нашли; это
+    # БЛИЗКИЕ по теме живые статьи znaj.ua с Торонто/разделом Украины, своя дата — не те публикации из текста.
+    ("znaj_2019_11_29", "https://znaj.ua/society/229411-ostannye-peredbachennya-dlya-ukrajini-legendarnij-molfar-zalishiv-prorotstvo-yake-vzhe-pochalo-zbuvatisya", "znaj.ua, запас — не та публикация, что в тексте, дата своя", "28.04.2019 (факт.)"),
+    ("znaj_2019_03_30", "https://znaj.ua/popcorn/222611-karpatski-molfari-naprorokuvali-ukrajini-strashnu-dolyu-pislya-viboriv-rozpadetsya-na-dribni-chastinki", "znaj.ua, запас с Торонто — не та публикация, что в тексте, дата своя", "30.03.2019"),
 ]
 
 # Адреса не найдены напрямую (известны только «через S009» — Т020/Т024/Т025 в «Хронологии»):
