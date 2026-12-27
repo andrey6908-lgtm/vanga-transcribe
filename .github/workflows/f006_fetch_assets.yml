@@ -13,7 +13,7 @@ jobs:
         run: |
           mkdir -p fetched
           python - <<'PYTHON_EOF'
-          import json, os, subprocess, urllib.request, pathlib
+          import json, os, subprocess, time, urllib.request, urllib.error, pathlib
 
           manifest = json.load(open("f006/manifest.json", encoding="utf-8"))
           results = []
@@ -23,24 +23,34 @@ jobs:
               outdir = pathlib.Path("fetched") / category
               outdir.mkdir(parents=True, exist_ok=True)
               status = "failed"
-              try:
-                  if kind == "video":
-                      out_tmpl = str(outdir / f"{iid}.%(ext)s")
-                      r = subprocess.run(["yt-dlp", "-f", "bv*[height<=1080]+ba/best[height<=1080]",
-                                          "-o", out_tmpl, url], timeout=1800)
-                      status = "ok" if r.returncode == 0 else "failed"
-                  else:
-                      req = urllib.request.Request(url, headers=headers)
-                      data = urllib.request.urlopen(req, timeout=30).read()
-                      ext = url.split(".")[-1].split("?")[0][:5]
-                      if not ext.isalnum() or len(ext) > 4:
-                          ext = "jpg"
-                      (outdir / f"{iid}.{ext}").write_bytes(data)
-                      status = "ok"
-              except Exception as e:
-                  status = f"failed: {e}"[:200]
+              for attempt in range(4):
+                  try:
+                      if kind == "video":
+                          out_tmpl = str(outdir / f"{iid}.%(ext)s")
+                          r = subprocess.run(["yt-dlp", "-f", "bv*[height<=1080]+ba/best[height<=1080]",
+                                              "-o", out_tmpl, url], timeout=1800)
+                          status = "ok" if r.returncode == 0 else "failed"
+                      else:
+                          req = urllib.request.Request(url, headers=headers)
+                          data = urllib.request.urlopen(req, timeout=30).read()
+                          ext = url.split(".")[-1].split("?")[0][:5]
+                          if not ext.isalnum() or len(ext) > 4:
+                              ext = "jpg"
+                          (outdir / f"{iid}.{ext}").write_bytes(data)
+                          status = "ok"
+                      break
+                  except urllib.error.HTTPError as e:
+                      if e.code == 429 and attempt < 3:
+                          time.sleep(15 * (attempt + 1))
+                          continue
+                      status = f"failed: {e}"[:200]
+                      break
+                  except Exception as e:
+                      status = f"failed: {e}"[:200]
+                      break
               results.append({**item, "status": status})
               print(iid, status)
+              time.sleep(2)
           json.dump(results, open("fetched/_results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           PYTHON_EOF
       - name: upload to release
@@ -49,11 +59,12 @@ jobs:
         run: |
           gh release view f006-assets --repo ${{ github.repository }} >/dev/null 2>&1 || \
             gh release create f006-assets --repo ${{ github.repository }} --title "F006 fetched assets" --notes "auto"
-          find fetched -type f | while read -r f; do
+          mkdir -p /tmp/f006up
+          find fetched -type f ! -name "_results.json" | while read -r f; do
             name=$(echo "$f" | sed 's#fetched/##; s#/#__#g')
-            cp "$f" "/tmp/$name"
+            cp "$f" "/tmp/f006up/$name"
           done
-          gh release upload f006-assets /tmp/*.* --repo ${{ github.repository }} --clobber
+          gh release upload f006-assets /tmp/f006up/* --repo ${{ github.repository }} --clobber
       - name: commit results log
         env:
           GH_TOKEN: ${{ github.token }}
