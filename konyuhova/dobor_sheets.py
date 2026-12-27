@@ -104,6 +104,10 @@ def main():
     import json
     assets = json.loads(r.stdout)['assets']
     videos = [a['name'] for a in assets if a['name'].lower().endswith(('.mp4', '.mkv', '.webm'))]
+    only = os.environ.get('ONLY_FILES', '').strip()
+    if only:
+        wanted = [x.strip() for x in only.split(',') if x.strip()]
+        videos = [v for v in videos if v in wanted]
     print(f"Found {len(videos)} video assets in {release}: {videos}")
 
     with tempfile.TemporaryDirectory() as tmp:
