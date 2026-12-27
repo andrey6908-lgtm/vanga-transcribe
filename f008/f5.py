@@ -405,5 +405,5 @@ def run(frame_fn, sfx, music, music_start=0.0, music_vol=0.08, duck_vol=0.03, ex
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
     os.remove(voice_cut)
     # его слово 28.12: лист целого куска шагом 2,4с/384px мелкий для разбора — шаг 2с, плитка ≥480px
-    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/2.0,scale=480:-1,tile=8x%d" % max(1, math.ceil(TOTAL / 2.0 / 8)), "-frames:v", "1", "-update", "1", os.path.join(a.out, "F008_%s_sheet.jpg" % PIECE)], check=True)
+    subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", final, "-vf", "fps=1/2.0,scale=640:-1,tile=8x%d" % max(1, math.ceil(TOTAL / 2.0 / 8)), "-frames:v", "1", "-update", "1", os.path.join(a.out, "F008_%s_sheet.jpg" % PIECE)], check=True)
     print("done", final)
