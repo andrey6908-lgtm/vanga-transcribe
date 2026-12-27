@@ -62,6 +62,15 @@ MANUAL_OVERRIDES = {
 # патч kwargs ПОСЛЕ разбора istochnik (когда нужно добавить параметр, которого нет в самой таблице)
 KWARGS_PATCH_BY_KADR = {
     "18": {"key": "doc_spiegel_2015_01_10_index.png", "key2": "doc_spiegel_2015_01_10.png"},
+    # его слово 27.12 (разбор проб K2): dokument/karta_yug стояли на пустой тёмной подложке — «документ/карта
+    # поверх живого кадра» (как у map/act) не было реализовано в sh_dokument/sh_karta_yug вообще; добавил
+    # параметр bg туда (как у sh_map/sh_act) и развожу фон здесь же материалом по соседним кадрам/тексту листа.
+    "55": {"bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 25.0}]},   # «Декабрь-91» книга — фон Кремль·1991
+    "73": {"bg": ["foto", {"key": "photo/dobor/viskuli_01.jpg"}]},               # «фон кадр 72» по тексту листа
+    "74": {"bg": ["roll", {"name": "G_fGa-C0Pgtfg.mkv", "src_start": 8.0}]},     # «на экране кадр G_fGa-C0Pgtfg 0:08» по тексту листа
+    "84": {"bg": ["roll", {"name": "hronika_flag1991_1.mkv", "src_start": 30.0}]},
+    "87": {"bg": ["roll", {"name": "hronika_flag1991_1.mkv", "src_start": 45.0}]},
+    "88": {"bg": ["roll", {"name": "G_vj1IIlqGeu8.mkv", "src_start": 10.0}]},
 }
 
 

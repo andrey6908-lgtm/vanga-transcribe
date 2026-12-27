@@ -678,9 +678,9 @@ MASK_RULES = {
     # Сетевизор убран отсюда — там кроп в панель камеры (CROP_RULES), не замазка.
     "hronika_donetsk2014_2.mkv": [(0.0, 0.38, 1.0, 0.60)],  # жёлтый дата-штамп — середина кадра, не низ
 }
-def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None):
+def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None, grade_k=0.35):
     """b-roll из video/ или video/dobor/ (имя файла без пути, src_start — секунда внутри файла); гейт: d > 5,2 с — брак
-    (задание «ПРАВИЛА»: чужое видео не длиннее 4–5 с)"""
+    (задание «ПРАВИЛА»: чужое видео не длиннее 4–5 с); grade_k — сила затемнения (split2 просит светлее)"""
     if d > 5.2: raise SystemExit("ГЕЙТ: чужое видео дольше 5,2 с (%.1f с) — %s" % (d, name))
     v = _roll(name, src_start)
     if not v.ok:  # его слово 26.12: техзаглушка с именем файла в кадре запрещена ВСЕГДА — падать, не рисовать
@@ -692,7 +692,7 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
         else:
             im = crop_edges(im, **CROP_RULES.get(name, DEFAULT_CROP))
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
-    img = grade(img.convert("RGB"), 0.35)
+    img = grade(img.convert("RGB"), grade_k)
     lays = [caption(place, date, C.seg(tt, 0.25, 0.7))] if place else []
     if word_: lays.append(word(word_, C.seg(tt, 0.15, 0.6), H * 0.72, 140, 0.1))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
@@ -730,12 +730,13 @@ def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОР�
 SOUTH = K.Okno(lon=(30.0, 40.5), lat=(44.3, 49.2))
 PT_SOUTH = {"Крым": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Донецк": (37.80, 48.00), "Луганск": (39.31, 48.57),
             "Новоазовск": (38.09, 47.11), "Мариуполь": (37.55, 47.10), "Запорожье": (35.14, 47.84), "Херсон": (32.62, 46.64), "Керчь": (36.47, 45.35)}
-def sh_karta_yug(tt, d, t, points, open_names=True, date="карта условная", ring=None, route=None):
+def sh_karta_yug(tt, d, t, points, open_names=True, date="карта условная", ring=None, route=None, bg=None, bg_dark=0.45):
     """points = [(имя, t_show), …] из PT_SOUTH; open_names=False — названия под плашками (первая минута, задание Г2).
+    bg=(вид, параметры) — карта рисуется ПОВЕРХ живого кадра (как sh_map), притемнённого (задание Г3: «карта поверх хроники»).
     ГЕЙТ (правки листа №2 п.4): пустой points — ни точек, ни плашек, ни смысла — брак."""
     if not points and not route:
         raise SystemExit("ГЕЙТ: karta_yug без points/route — карта без точек и плашек, правки листа №2 п.4")
-    base = f5.map_base(SOUTH, lift=46)
+    base = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else f5.map_base(SOUTH, lift=46)
     lays = []
     if route:
         pts = [PT_SOUTH[p] for p in route]
@@ -771,13 +772,14 @@ def _doc_exists(key):
     return bool(_glob2.glob(os.path.join(base2, stem + ".*")) + _glob2.glob(os.path.join(base, stem + ".*")))
 
 # ── документ, который действует: подлетает, раскрывается, строка загорается, слово вычёркивается
-def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None):
+def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None, bg=None, bg_dark=0.55):
     """key — скан/страница (f5.foto); None или файла нет на диске к моменту рендера — рисуем СТИЛИЗАЦИЮ
     (заголовок издания/ведомства + дата + строки сценария, с подписью recon_note|«реконструкция», его слово
     26.12: четыре дыры доком закрыты навсегда стилизацией, ещё три — если скан не подвезли к рендеру);
     key2 — документ «раскрывается»: первая половина кадра — key (обложка), после — key2 (страница статьи,
     задание Г3/кадр 18 «Шпигель»: обложка подлетает и раскрывается в страницу); lines — распечатанный текст
-    рядом; strike_word — слово вычёркивается красным на строке strike_line; light_line — какая строка «загорается» первой"""
+    рядом; strike_word — слово вычёркивается красным на строке strike_line; light_line — какая строка «загорается» первой;
+    bg=(вид, параметры) — документ ложится ПОВЕРХ живого кадра вместо тёмной бумаги (задание Г3: «документ поверх хроники»)"""
     disp_key = key if (key2 is None or tt < d * 0.45) else key2
     exists = _doc_exists(disp_key)
     resolved = C.apath(disp_key) if disp_key else None
@@ -787,11 +789,11 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
                          caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")))
     im = f5.foto(disp_key); iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
     if pw > W * 0.62: pw = int(W * 0.62); ph_ = int(pw * ih / iw)  # правки листа №2: документ ≥60% кадра, не мелкий
-    bg = C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
+    bg_img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     kin = C.out_back(C.seg(tt, 0.0, 0.5)); drop = (1 - C.clamp(kin)) * 140
     tile = C.kb(im, tt / max(d, 0.1), 0.1, 0.5, 0.3, (pw, ph_))
     lay = card_layer(tile, W * 0.32, H / 2 - 10 + drop, 1.0, -1.0 + 0.6 * math.sin(tt * 0.4), C.clamp(kin * 2))
-    img = fx.lampa(C.over(bg, lay).convert("RGB"), W * 0.4, H * 0.3, r=1500, dark=0.2, cone=0.85)
+    img = fx.lampa(C.over(bg_img, lay).convert("RGB"), W * 0.4, H * 0.3, r=1500, dark=0.2, cone=0.85)
     lays = [caption(place, date, C.seg(tt, 0.3, 0.8))]
     tx = W * 0.32 + pw / 2 + 60
     for i, ln in enumerate(lines):

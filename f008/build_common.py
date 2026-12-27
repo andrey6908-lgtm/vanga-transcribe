@@ -106,6 +106,11 @@ def _fix_split2(kwargs):
         v = kwargs.get(side)
         if isinstance(v, list) and len(v) == 2 and isinstance(v[1], dict) and v[0] in ("foto", "roll"):
             v[1].setdefault("cx", DEFAULT_CX[side])
+            if v[0] == "foto":
+                v[1].setdefault("k_grade", 0.12)  # его слово 27.12: SPLIT2-DEBUG — файл резолвится верно,
+                v[1].setdefault("zoom", 0.16)      # дело в затемнении grade()/lampa(); светлее + крупнее лицо
+            else:
+                v[1].setdefault("grade_k", 0.12)
     return kwargs
 
 
