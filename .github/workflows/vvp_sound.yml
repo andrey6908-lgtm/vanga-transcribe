@@ -1,0 +1,35 @@
+name: vvp_sound
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy
+      - name: озвучка из релиза
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvp
+          gh release download vvp-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+          gh release download vvp-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+      - name: звук
+        run: cd vvp && time python3 sound.py
+      - name: проверка дорожки
+        run: |
+          cd vvp
+          ffprobe -v error -show_entries format=duration -show_entries stream=channels,sample_rate -of default=nw=1 out/mix.wav
+          ffmpeg -v error -i out/mix.wav -af "ebur128=framelog=quiet" -f null - 2>&1 | tail -12
+          ffmpeg -y -v error -i out/mix.wav -ss 0 -t 40 -c:a libmp3lame -b:a 160k out/proba_zvuk.mp3
+          ffmpeg -y -v error -i out/mix.wav -filter_complex "showwavespic=s=1600x400:colors=0x2DE2FF" -frames:v 1 out/volna.png
+      - name: в релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvp
+          gh release view vvp-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create vvp-out -R ${{ github.repository }} -t "ВВП куски" -n "куски"
+          gh release upload vvp-out out/proba_zvuk.mp3 out/volna.png -R ${{ github.repository }} --clobber
