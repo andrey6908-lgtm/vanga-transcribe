@@ -1,0 +1,38 @@
+name: kon_vrezki
+on:
+  workflow_dispatch:
+jobs:
+  words:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        src: [NTV, LTV, VNG]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q openai-whisper
+      - name: исходник из релиза konyukhova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p konyuhova/raw
+          cd konyuhova/raw
+          case "${{ matrix.src }}" in
+            NTV) f="NTV_Zhivaya_Vanga_20231008.mp4" ;;
+            LTV) f="YT_LhTTpdRV1YA.mp4" ;;
+            VNG) f="YT_VNgKJYxvVzU.mp4" ;;
+          esac
+          gh release download konyukhova -R ${{ github.repository }} -p "$f" --clobber
+      - name: пословный тайминг окон врезок (ru, large-v3)
+        run: cd konyuhova && python3 vrezki_words.py "${{ matrix.src }}"
+      - name: выгрузка
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          gh release create konyukhova-chunks -R ${{ github.repository }} --notes "Конюхова — аудио-куски для large-v3" || true
+          if ls results/words_*.json 2>/dev/null; then
+            gh release upload konyukhova-chunks results/words_${{ matrix.src }}.json -R ${{ github.repository }} --clobber
+          fi
