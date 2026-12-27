@@ -1,0 +1,530 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.54,
+  "word": "How's",
+  "p": 0.59
+ },
+ {
+  "start": 0.54,
+  "end": 2.0,
+  "word": "that?",
+  "p": 0.99
+ },
+ {
+  "start": 15.04,
+  "end": 15.76,
+  "word": "Morning.",
+  "p": 0.41
+ },
+ {
+  "start": 23.9,
+  "end": 24.54,
+  "word": "Here",
+  "p": 0.07
+ },
+ {
+  "start": 24.54,
+  "end": 24.6,
+  "word": "he",
+  "p": 0.5
+ },
+ {
+  "start": 24.6,
+  "end": 24.76,
+  "word": "is",
+  "p": 0.75
+ },
+ {
+  "start": 24.76,
+  "end": 24.94,
+  "word": "coming",
+  "p": 0.7
+ },
+ {
+  "start": 24.94,
+  "end": 25.12,
+  "word": "in.",
+  "p": 0.52
+ },
+ {
+  "start": 25.76,
+  "end": 26.1,
+  "word": "There",
+  "p": 0.84
+ },
+ {
+  "start": 26.1,
+  "end": 26.24,
+  "word": "he",
+  "p": 1.0
+ },
+ {
+  "start": 26.24,
+  "end": 27.26,
+  "word": "is.",
+  "p": 1.0
+ },
+ {
+  "start": 27.26,
+  "end": 27.72,
+  "word": "Good",
+  "p": 0.39
+ },
+ {
+  "start": 27.72,
+  "end": 27.94,
+  "word": "morning,",
+  "p": 0.99
+ },
+ {
+  "start": 28.04,
+  "end": 28.22,
+  "word": "Mr.",
+  "p": 0.91
+ },
+ {
+  "start": 28.44,
+  "end": 28.78,
+  "word": "President.",
+  "p": 0.99
+ },
+ {
+  "start": 57.26,
+  "end": 58.36,
+  "word": "We",
+  "p": 0.5
+ },
+ {
+  "start": 58.36,
+  "end": 59.14,
+  "word": "are",
+  "p": 0.74
+ },
+ {
+  "start": 59.14,
+  "end": 59.14,
+  "word": "concerned",
+  "p": 0.87
+ },
+ {
+  "start": 59.14,
+  "end": 59.36,
+  "word": "about",
+  "p": 0.48
+ },
+ {
+  "start": 59.36,
+  "end": 60.2,
+  "word": "the",
+  "p": 0.78
+ },
+ {
+  "start": 60.2,
+  "end": 60.26,
+  "word": "changes",
+  "p": 0.73
+ },
+ {
+  "start": 60.26,
+  "end": 61.08,
+  "word": "that",
+  "p": 0.39
+ },
+ {
+  "start": 61.08,
+  "end": 61.14,
+  "word": "are",
+  "p": 0.71
+ },
+ {
+  "start": 61.14,
+  "end": 61.14,
+  "word": "taking",
+  "p": 0.61
+ },
+ {
+  "start": 61.14,
+  "end": 61.14,
+  "word": "place",
+  "p": 1.0
+ },
+ {
+  "start": 61.14,
+  "end": 61.38,
+  "word": "in",
+  "p": 0.93
+ },
+ {
+  "start": 61.38,
+  "end": 61.78,
+  "word": "NATO.",
+  "p": 0.92
+ },
+ {
+  "start": 62.48,
+  "end": 63.16,
+  "word": "What",
+  "p": 0.95
+ },
+ {
+  "start": 63.16,
+  "end": 63.98,
+  "word": "will",
+  "p": 0.67
+ },
+ {
+  "start": 63.98,
+  "end": 64.82,
+  "word": "this",
+  "p": 0.42
+ },
+ {
+  "start": 64.82,
+  "end": 64.82,
+  "word": "mean",
+  "p": 0.99
+ },
+ {
+  "start": 64.82,
+  "end": 65.94,
+  "word": "for",
+  "p": 0.9
+ },
+ {
+  "start": 65.94,
+  "end": 66.96,
+  "word": "Russia?",
+  "p": 0.98
+ },
+ {
+  "start": 87.26,
+  "end": 87.36,
+  "word": "We",
+  "p": 0.78
+ },
+ {
+  "start": 87.36,
+  "end": 87.6,
+  "word": "are",
+  "p": 0.99
+ },
+ {
+  "start": 87.6,
+  "end": 87.82,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 87.82,
+  "end": 88.24,
+  "word": "willing",
+  "p": 0.98
+ },
+ {
+  "start": 88.24,
+  "end": 89.2,
+  "word": "to",
+  "p": 0.97
+ },
+ {
+  "start": 89.2,
+  "end": 89.72,
+  "word": "create,",
+  "p": 0.99
+ },
+ {
+  "start": 89.72,
+  "end": 90.18,
+  "word": "once",
+  "p": 1.0
+ },
+ {
+  "start": 90.18,
+  "end": 90.64,
+  "word": "again,",
+  "p": 1.0
+ },
+ {
+  "start": 91.12,
+  "end": 91.34,
+  "word": "two",
+  "p": 0.95
+ },
+ {
+  "start": 91.34,
+  "end": 91.74,
+  "word": "different",
+  "p": 1.0
+ },
+ {
+  "start": 91.74,
+  "end": 92.14,
+  "word": "zones",
+  "p": 1.0
+ },
+ {
+  "start": 92.14,
+  "end": 92.46,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 92.46,
+  "end": 92.8,
+  "word": "influence",
+  "p": 0.99
+ },
+ {
+  "start": 92.8,
+  "end": 92.96,
+  "word": "in",
+  "p": 0.99
+ },
+ {
+  "start": 92.96,
+  "end": 93.34,
+  "word": "Europe.",
+  "p": 1.0
+ },
+ {
+  "start": 93.9,
+  "end": 94.18,
+  "word": "We",
+  "p": 1.0
+ },
+ {
+  "start": 94.18,
+  "end": 94.38,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 94.38,
+  "end": 94.58,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 94.58,
+  "end": 94.9,
+  "word": "trying",
+  "p": 0.99
+ },
+ {
+  "start": 94.9,
+  "end": 95.8,
+  "word": "at",
+  "p": 0.88
+ },
+ {
+  "start": 95.8,
+  "end": 96.06,
+  "word": "all",
+  "p": 1.0
+ },
+ {
+  "start": 96.06,
+  "end": 96.6,
+  "word": "to",
+  "p": 0.98
+ },
+ {
+  "start": 96.6,
+  "end": 97.08,
+  "word": "isolate",
+  "p": 1.0
+ },
+ {
+  "start": 97.08,
+  "end": 97.58,
+  "word": "Russia.",
+  "p": 1.0
+ },
+ {
+  "start": 98.52,
+  "end": 98.72,
+  "word": "The",
+  "p": 0.85
+ },
+ {
+  "start": 98.72,
+  "end": 99.2,
+  "word": "presidents",
+  "p": 0.73
+ },
+ {
+  "start": 99.2,
+  "end": 99.48,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 99.48,
+  "end": 99.64,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 99.64,
+  "end": 99.92,
+  "word": "Russian",
+  "p": 0.99
+ },
+ {
+  "start": 99.92,
+  "end": 100.72,
+  "word": "Federation,",
+  "p": 0.94
+ },
+ {
+  "start": 102.1,
+  "end": 102.66,
+  "word": "Ukraine",
+  "p": 0.98
+ },
+ {
+  "start": 102.66,
+  "end": 103.8,
+  "word": "and",
+  "p": 0.52
+ },
+ {
+  "start": 103.8,
+  "end": 103.92,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 103.92,
+  "end": 104.24,
+  "word": "United",
+  "p": 0.99
+ },
+ {
+  "start": 104.24,
+  "end": 104.56,
+  "word": "States",
+  "p": 1.0
+ },
+ {
+  "start": 104.56,
+  "end": 104.72,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 104.72,
+  "end": 105.48,
+  "word": "America,",
+  "p": 1.0
+ },
+ {
+  "start": 105.94,
+  "end": 106.08,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 106.08,
+  "end": 106.2,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 106.2,
+  "end": 106.44,
+  "word": "Prime",
+  "p": 0.61
+ },
+ {
+  "start": 106.44,
+  "end": 106.94,
+  "word": "Minister",
+  "p": 0.99
+ },
+ {
+  "start": 106.94,
+  "end": 107.18,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 107.18,
+  "end": 107.3,
+  "word": "the",
+  "p": 0.98
+ },
+ {
+  "start": 107.3,
+  "end": 107.62,
+  "word": "United",
+  "p": 1.0
+ },
+ {
+  "start": 107.62,
+  "end": 108.16,
+  "word": "Kingdom",
+  "p": 1.0
+ },
+ {
+  "start": 108.16,
+  "end": 108.74,
+  "word": "will",
+  "p": 0.61
+ },
+ {
+  "start": 108.74,
+  "end": 109.0,
+  "word": "now",
+  "p": 0.99
+ },
+ {
+  "start": 109.0,
+  "end": 109.36,
+  "word": "sign",
+  "p": 1.0
+ },
+ {
+  "start": 109.36,
+  "end": 109.6,
+  "word": "the",
+  "p": 0.98
+ },
+ {
+  "start": 109.6,
+  "end": 109.98,
+  "word": "Memorandum",
+  "p": 0.91
+ },
+ {
+  "start": 109.98,
+  "end": 110.18,
+  "word": "on",
+  "p": 0.94
+ },
+ {
+  "start": 110.18,
+  "end": 110.56,
+  "word": "Security",
+  "p": 0.89
+ },
+ {
+  "start": 110.56,
+  "end": 111.3,
+  "word": "Assurances",
+  "p": 0.99
+ },
+ {
+  "start": 111.3,
+  "end": 111.8,
+  "word": "for",
+  "p": 0.99
+ },
+ {
+  "start": 111.8,
+  "end": 112.38,
+  "word": "Ukraine.",
+  "p": 1.0
+ }
+]

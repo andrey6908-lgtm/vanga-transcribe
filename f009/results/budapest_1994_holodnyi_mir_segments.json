@@ -1,0 +1,844 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 0.0,
+  "end": 2.0,
+  "text": " How's that?",
+  "tokens": [
+   50364,
+   1012,
+   311,
+   300,
+   30,
+   50464
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4922973926250751,
+  "compression_ratio": 1.0185185185185186,
+  "no_speech_prob": 0.4124898612499237,
+  "words": [
+   {
+    "word": " How's",
+    "start": 0.0,
+    "end": 0.54,
+    "probability": 0.5854578167200089
+   },
+   {
+    "word": " that?",
+    "start": 0.54,
+    "end": 2.0,
+    "probability": 0.9931313395500183
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 15.04,
+  "end": 15.76,
+  "text": " Morning.",
+  "tokens": [
+   51114,
+   17967,
+   13,
+   51214
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4922973926250751,
+  "compression_ratio": 1.0185185185185186,
+  "no_speech_prob": 0.4124898612499237,
+  "words": [
+   {
+    "word": " Morning.",
+    "start": 15.04,
+    "end": 15.76,
+    "probability": 0.41047245264053345
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 24.0,
+  "end": 25.12,
+  "text": " Here he is coming in.",
+  "tokens": [
+   51564,
+   1692,
+   415,
+   307,
+   1348,
+   294,
+   13,
+   51664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4922973926250751,
+  "compression_ratio": 1.0185185185185186,
+  "no_speech_prob": 0.4124898612499237,
+  "words": [
+   {
+    "word": " Here",
+    "start": 23.9,
+    "end": 24.54,
+    "probability": 0.06601846218109131
+   },
+   {
+    "word": " he",
+    "start": 24.54,
+    "end": 24.6,
+    "probability": 0.501625120639801
+   },
+   {
+    "word": " is",
+    "start": 24.6,
+    "end": 24.76,
+    "probability": 0.7545680999755859
+   },
+   {
+    "word": " coming",
+    "start": 24.76,
+    "end": 24.94,
+    "probability": 0.7017565369606018
+   },
+   {
+    "word": " in.",
+    "start": 24.94,
+    "end": 25.12,
+    "probability": 0.5241782069206238
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 25.76,
+  "end": 27.26,
+  "text": " There he is.",
+  "tokens": [
+   51664,
+   821,
+   415,
+   307,
+   13,
+   51764
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4922973926250751,
+  "compression_ratio": 1.0185185185185186,
+  "no_speech_prob": 0.4124898612499237,
+  "words": [
+   {
+    "word": " There",
+    "start": 25.76,
+    "end": 26.1,
+    "probability": 0.8436183929443359
+   },
+   {
+    "word": " he",
+    "start": 26.1,
+    "end": 26.24,
+    "probability": 0.9969832301139832
+   },
+   {
+    "word": " is.",
+    "start": 26.24,
+    "end": 27.26,
+    "probability": 0.9991403818130493
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 2726,
+  "start": 27.26,
+  "end": 28.78,
+  "text": " Good morning, Mr. President.",
+  "tokens": [
+   50364,
+   2205,
+   2446,
+   11,
+   2221,
+   13,
+   3117,
+   13,
+   50464
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.38150968551635744,
+  "compression_ratio": 0.7777777777777778,
+  "no_speech_prob": 0.24906668066978455,
+  "words": [
+   {
+    "word": " Good",
+    "start": 27.26,
+    "end": 27.72,
+    "probability": 0.39403387904167175
+   },
+   {
+    "word": " morning,",
+    "start": 27.72,
+    "end": 27.94,
+    "probability": 0.9875941872596741
+   },
+   {
+    "word": " Mr.",
+    "start": 28.04,
+    "end": 28.22,
+    "probability": 0.9147083163261414
+   },
+   {
+    "word": " President.",
+    "start": 28.44,
+    "end": 28.78,
+    "probability": 0.9887617230415344
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 5726,
+  "start": 57.26,
+  "end": 61.78,
+  "text": " We are concerned about the changes that are taking place in NATO.",
+  "tokens": [
+   50364,
+   492,
+   366,
+   5922,
+   466,
+   264,
+   2962,
+   300,
+   366,
+   1940,
+   1081,
+   294,
+   19419,
+   13,
+   50614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.36159175872802735,
+  "compression_ratio": 1.0777777777777777,
+  "no_speech_prob": 0.25339367985725403,
+  "words": [
+   {
+    "word": " We",
+    "start": 57.26,
+    "end": 58.36,
+    "probability": 0.501133143901825
+   },
+   {
+    "word": " are",
+    "start": 58.36,
+    "end": 59.14,
+    "probability": 0.7429258823394775
+   },
+   {
+    "word": " concerned",
+    "start": 59.14,
+    "end": 59.14,
+    "probability": 0.8746705055236816
+   },
+   {
+    "word": " about",
+    "start": 59.14,
+    "end": 59.36,
+    "probability": 0.48281237483024597
+   },
+   {
+    "word": " the",
+    "start": 59.36,
+    "end": 60.2,
+    "probability": 0.780977189540863
+   },
+   {
+    "word": " changes",
+    "start": 60.2,
+    "end": 60.26,
+    "probability": 0.731029748916626
+   },
+   {
+    "word": " that",
+    "start": 60.26,
+    "end": 61.08,
+    "probability": 0.39215001463890076
+   },
+   {
+    "word": " are",
+    "start": 61.08,
+    "end": 61.14,
+    "probability": 0.7085868716239929
+   },
+   {
+    "word": " taking",
+    "start": 61.14,
+    "end": 61.14,
+    "probability": 0.6147375106811523
+   },
+   {
+    "word": " place",
+    "start": 61.14,
+    "end": 61.14,
+    "probability": 0.9975643157958984
+   },
+   {
+    "word": " in",
+    "start": 61.14,
+    "end": 61.38,
+    "probability": 0.926400363445282
+   },
+   {
+    "word": " NATO.",
+    "start": 61.38,
+    "end": 61.78,
+    "probability": 0.9185969233512878
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 5726,
+  "start": 62.48,
+  "end": 66.96,
+  "text": " What will this mean for Russia?",
+  "tokens": [
+   50614,
+   708,
+   486,
+   341,
+   914,
+   337,
+   6797,
+   30,
+   50864
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.36159175872802735,
+  "compression_ratio": 1.0777777777777777,
+  "no_speech_prob": 0.25339367985725403,
+  "words": [
+   {
+    "word": " What",
+    "start": 62.48,
+    "end": 63.16,
+    "probability": 0.9499014019966125
+   },
+   {
+    "word": " will",
+    "start": 63.16,
+    "end": 63.98,
+    "probability": 0.6732693910598755
+   },
+   {
+    "word": " this",
+    "start": 63.98,
+    "end": 64.82,
+    "probability": 0.4173773229122162
+   },
+   {
+    "word": " mean",
+    "start": 64.82,
+    "end": 64.82,
+    "probability": 0.9880725145339966
+   },
+   {
+    "word": " for",
+    "start": 64.82,
+    "end": 65.94,
+    "probability": 0.8988859057426453
+   },
+   {
+    "word": " Russia?",
+    "start": 65.94,
+    "end": 66.96,
+    "probability": 0.9830907583236694
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 8726,
+  "start": 87.26,
+  "end": 93.34,
+  "text": " We are not willing to create, once again, two different zones of influence in Europe.",
+  "tokens": [
+   50364,
+   492,
+   366,
+   406,
+   4950,
+   281,
+   1884,
+   11,
+   1564,
+   797,
+   11,
+   732,
+   819,
+   16025,
+   295,
+   6503,
+   294,
+   3315,
+   13,
+   50704
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20497932916955103,
+  "compression_ratio": 1.5454545454545454,
+  "no_speech_prob": 0.3615102767944336,
+  "words": [
+   {
+    "word": " We",
+    "start": 87.26,
+    "end": 87.36,
+    "probability": 0.7775752544403076
+   },
+   {
+    "word": " are",
+    "start": 87.36,
+    "end": 87.6,
+    "probability": 0.9902854561805725
+   },
+   {
+    "word": " not",
+    "start": 87.6,
+    "end": 87.82,
+    "probability": 0.995274543762207
+   },
+   {
+    "word": " willing",
+    "start": 87.82,
+    "end": 88.24,
+    "probability": 0.9808035492897034
+   },
+   {
+    "word": " to",
+    "start": 88.24,
+    "end": 89.2,
+    "probability": 0.9677396416664124
+   },
+   {
+    "word": " create,",
+    "start": 89.2,
+    "end": 89.72,
+    "probability": 0.9948970675468445
+   },
+   {
+    "word": " once",
+    "start": 89.72,
+    "end": 90.18,
+    "probability": 0.9962998032569885
+   },
+   {
+    "word": " again,",
+    "start": 90.18,
+    "end": 90.64,
+    "probability": 0.9992431402206421
+   },
+   {
+    "word": " two",
+    "start": 91.12,
+    "end": 91.34,
+    "probability": 0.9522128105163574
+   },
+   {
+    "word": " different",
+    "start": 91.34,
+    "end": 91.74,
+    "probability": 0.9965965151786804
+   },
+   {
+    "word": " zones",
+    "start": 91.74,
+    "end": 92.14,
+    "probability": 0.996008038520813
+   },
+   {
+    "word": " of",
+    "start": 92.14,
+    "end": 92.46,
+    "probability": 0.994115948677063
+   },
+   {
+    "word": " influence",
+    "start": 92.46,
+    "end": 92.8,
+    "probability": 0.9923499226570129
+   },
+   {
+    "word": " in",
+    "start": 92.8,
+    "end": 92.96,
+    "probability": 0.9924317598342896
+   },
+   {
+    "word": " Europe.",
+    "start": 92.96,
+    "end": 93.34,
+    "probability": 0.9991893172264099
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 8726,
+  "start": 93.9,
+  "end": 97.58,
+  "text": " We are not trying at all to isolate Russia.",
+  "tokens": [
+   50704,
+   492,
+   366,
+   406,
+   1382,
+   412,
+   439,
+   281,
+   25660,
+   6797,
+   13,
+   50925
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20497932916955103,
+  "compression_ratio": 1.5454545454545454,
+  "no_speech_prob": 0.3615102767944336,
+  "words": [
+   {
+    "word": " We",
+    "start": 93.9,
+    "end": 94.18,
+    "probability": 0.9967821836471558
+   },
+   {
+    "word": " are",
+    "start": 94.18,
+    "end": 94.38,
+    "probability": 0.9967202544212341
+   },
+   {
+    "word": " not",
+    "start": 94.38,
+    "end": 94.58,
+    "probability": 0.997689962387085
+   },
+   {
+    "word": " trying",
+    "start": 94.58,
+    "end": 94.9,
+    "probability": 0.988232433795929
+   },
+   {
+    "word": " at",
+    "start": 94.9,
+    "end": 95.8,
+    "probability": 0.8817785382270813
+   },
+   {
+    "word": " all",
+    "start": 95.8,
+    "end": 96.06,
+    "probability": 0.9994483590126038
+   },
+   {
+    "word": " to",
+    "start": 96.06,
+    "end": 96.6,
+    "probability": 0.9812263250350952
+   },
+   {
+    "word": " isolate",
+    "start": 96.6,
+    "end": 97.08,
+    "probability": 0.9966827034950256
+   },
+   {
+    "word": " Russia.",
+    "start": 97.08,
+    "end": 97.58,
+    "probability": 0.9958328604698181
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 8726,
+  "start": 98.52,
+  "end": 105.48,
+  "text": " The presidents of the Russian Federation, Ukraine and the United States of America,",
+  "tokens": [
+   50925,
+   440,
+   27611,
+   295,
+   264,
+   7220,
+   27237,
+   11,
+   14081,
+   293,
+   264,
+   2824,
+   3040,
+   295,
+   3374,
+   11,
+   51300
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20497932916955103,
+  "compression_ratio": 1.5454545454545454,
+  "no_speech_prob": 0.3615102767944336,
+  "words": [
+   {
+    "word": " The",
+    "start": 98.52,
+    "end": 98.72,
+    "probability": 0.8480552434921265
+   },
+   {
+    "word": " presidents",
+    "start": 98.72,
+    "end": 99.2,
+    "probability": 0.7292578220367432
+   },
+   {
+    "word": " of",
+    "start": 99.2,
+    "end": 99.48,
+    "probability": 0.9987896084785461
+   },
+   {
+    "word": " the",
+    "start": 99.48,
+    "end": 99.64,
+    "probability": 0.9923015832901001
+   },
+   {
+    "word": " Russian",
+    "start": 99.64,
+    "end": 99.92,
+    "probability": 0.9907944798469543
+   },
+   {
+    "word": " Federation,",
+    "start": 99.92,
+    "end": 100.72,
+    "probability": 0.9374774098396301
+   },
+   {
+    "word": " Ukraine",
+    "start": 102.1,
+    "end": 102.66,
+    "probability": 0.9826450347900391
+   },
+   {
+    "word": " and",
+    "start": 102.66,
+    "end": 103.8,
+    "probability": 0.5194540619850159
+   },
+   {
+    "word": " the",
+    "start": 103.8,
+    "end": 103.92,
+    "probability": 0.9876986742019653
+   },
+   {
+    "word": " United",
+    "start": 103.92,
+    "end": 104.24,
+    "probability": 0.9855985045433044
+   },
+   {
+    "word": " States",
+    "start": 104.24,
+    "end": 104.56,
+    "probability": 0.9970281720161438
+   },
+   {
+    "word": " of",
+    "start": 104.56,
+    "end": 104.72,
+    "probability": 0.9958575367927551
+   },
+   {
+    "word": " America,",
+    "start": 104.72,
+    "end": 105.48,
+    "probability": 0.9987862706184387
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "seek": 8726,
+  "start": 105.94,
+  "end": 111.3,
+  "text": " and the Prime Minister of the United Kingdom will now sign the Memorandum on Security Assurances",
+  "tokens": [
+   51300,
+   293,
+   264,
+   9655,
+   6506,
+   295,
+   264,
+   2824,
+   11277,
+   486,
+   586,
+   1465,
+   264,
+   8731,
+   284,
+   474,
+   449,
+   322,
+   11164,
+   6281,
+   374,
+   2676,
+   51575
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20497932916955103,
+  "compression_ratio": 1.5454545454545454,
+  "no_speech_prob": 0.3615102767944336,
+  "words": [
+   {
+    "word": " and",
+    "start": 105.94,
+    "end": 106.08,
+    "probability": 0.9906718730926514
+   },
+   {
+    "word": " the",
+    "start": 106.08,
+    "end": 106.2,
+    "probability": 0.9937828183174133
+   },
+   {
+    "word": " Prime",
+    "start": 106.2,
+    "end": 106.44,
+    "probability": 0.6135074496269226
+   },
+   {
+    "word": " Minister",
+    "start": 106.44,
+    "end": 106.94,
+    "probability": 0.9890250563621521
+   },
+   {
+    "word": " of",
+    "start": 106.94,
+    "end": 107.18,
+    "probability": 0.9966894388198853
+   },
+   {
+    "word": " the",
+    "start": 107.18,
+    "end": 107.3,
+    "probability": 0.9842108488082886
+   },
+   {
+    "word": " United",
+    "start": 107.3,
+    "end": 107.62,
+    "probability": 0.9975383281707764
+   },
+   {
+    "word": " Kingdom",
+    "start": 107.62,
+    "end": 108.16,
+    "probability": 0.9977021813392639
+   },
+   {
+    "word": " will",
+    "start": 108.16,
+    "end": 108.74,
+    "probability": 0.6076342463493347
+   },
+   {
+    "word": " now",
+    "start": 108.74,
+    "end": 109.0,
+    "probability": 0.9913529753684998
+   },
+   {
+    "word": " sign",
+    "start": 109.0,
+    "end": 109.36,
+    "probability": 0.9957802295684814
+   },
+   {
+    "word": " the",
+    "start": 109.36,
+    "end": 109.6,
+    "probability": 0.9788269996643066
+   },
+   {
+    "word": " Memorandum",
+    "start": 109.6,
+    "end": 109.98,
+    "probability": 0.9069624692201614
+   },
+   {
+    "word": " on",
+    "start": 109.98,
+    "end": 110.18,
+    "probability": 0.9392330646514893
+   },
+   {
+    "word": " Security",
+    "start": 110.18,
+    "end": 110.56,
+    "probability": 0.8880313634872437
+   },
+   {
+    "word": " Assurances",
+    "start": 110.56,
+    "end": 111.3,
+    "probability": 0.9933145840962728
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 8726,
+  "start": 111.3,
+  "end": 112.38,
+  "text": " for Ukraine.",
+  "tokens": [
+   51575,
+   337,
+   14081,
+   13,
+   51725
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20497932916955103,
+  "compression_ratio": 1.5454545454545454,
+  "no_speech_prob": 0.3615102767944336,
+  "words": [
+   {
+    "word": " for",
+    "start": 111.3,
+    "end": 111.8,
+    "probability": 0.9891541600227356
+   },
+   {
+    "word": " Ukraine.",
+    "start": 111.8,
+    "end": 112.38,
+    "probability": 0.9977237582206726
+   }
+  ]
+ }
+]
