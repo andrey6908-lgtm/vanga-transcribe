@@ -678,6 +678,12 @@ def parse_generic(vid, istochnik, deystvie):
     deystvie_podpis целиком (это режиссёрская ремарка «счётчик стартует и бежит», не надпись)."""
     kv = parse_kv(istochnik) if "=" in istochnik else {}
     kwargs = dict(kv)
+    # его слово 28.12 (K10, kadr332 dates_merge): parse_kv всегда возвращает строки — merge_at=«1.2» падал
+    # бы на str+float внутри C.seg(). Числовые параметры общего набора — приводим к числу, где распознаётся.
+    for nk in ("merge_at", "seed", "px", "zoom", "scale"):
+        if nk in kwargs:
+            try: kwargs[nk] = float(kwargs[nk])
+            except ValueError: pass
     quoted = QUOTE_RE.findall(istochnik) + QUOTE_RE.findall(deystvie or "")
     bg = _bg_from_text(istochnik)
     if bg: kwargs["bg"] = bg
