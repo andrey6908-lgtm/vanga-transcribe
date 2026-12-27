@@ -93,9 +93,14 @@ def close_unused(keep_files):
                 if v.p is not None: v.p.kill()
             except Exception: pass
 
-CROP_BIAS = {   # угол/край с чужим логотипом/плашкой — куда сместить окно, чтобы его срезало (ГЕЙТЫ п.12)
-    "none": (0.5, 0.42, 1.08), "tl": (0.62, 0.58, 1.22), "tr": (0.38, 0.58, 1.22),
-    "bl": (0.62, 0.30, 1.22), "br": (0.38, 0.30, 1.22), "bottom": (0.5, 0.22, 1.16),
+CROP_BIAS = {   # угол/край с чужим логотипом — куда сместить окно и насколько увеличить, чтобы ЗОНА ЗНАКА
+    # физически не попадала в кадр (его команда 27.12: зона знака 24% ширины × 14% высоты у угла, зум ×1,4;
+    # «bottom» — отрезать нижние 11%, зум ×1,25). Расчёт: при зуме z видимая доля вдоль оси = 1/z, окно начинается
+    # с cx*(1-1/z) (по x) / cy*(1-1/z) (по y) — отсюда cx/cy, чтобы видимый диапазон не заходил в зону знака.
+    "none": (0.5, 0.42, 1.08),
+    "tl": (0.87, 0.52, 1.4), "tr": (0.13, 0.52, 1.4),
+    "bl": (0.87, 0.48, 1.4), "br": (0.13, 0.48, 1.4),
+    "bottom": (0.5, 0.42, 1.25),
 }
 
 def motion_img(im_or_fn, t, dur, motion, cx0, cy0):
@@ -133,12 +138,16 @@ def motion_img(im_or_fn, t, dur, motion, cx0, cy0):
     tt = (dur - t) if motion == "zoom_out" else t
     return C.kb(im, tt, zoom=rate / dur, cx=cx0, cy=cy0)
 
-def draw_frame_border(img, label=None):
-    """рамка с подписью источника для чужого видео (ГЕЙТЫ п.12)"""
+def draw_frame_border(img, label=None, frame=None):
+    """рамка с подписью источника для чужого видео (ГЕЙТЫ п.12) — 26px, один раз внизу слева; если на
+    кадре есть plashka (она тоже внизу слева), подпись уходит вправо-вниз, чтобы не наезжать (его
+    команда 27.12, п.6)."""
     im = img.convert("RGB").copy(); d = ImageDraw.Draw(im)
     d.rectangle([SAFE_X - 30, SAFE_Y - 20, W - SAFE_X + 30, H - SAFE_Y + 20], outline=(236, 236, 240), width=3)
     if label:
-        lay = C.text_layer([label.upper()], "head_l", 20, C.GREY, SAFE_X - 10, H - SAFE_Y + 6, "ls", 0.14, a=0.85)
+        has_plashka = any(o.get("type") == "plashka" for o in (frame.get("overlays", []) if frame else []))
+        x, anchor = (W - SAFE_X - 10, "rs") if has_plashka else (SAFE_X - 10, "ls")
+        lay = C.text_layer([label.upper()], "head_l", 26, C.GREY, x, H - SAFE_Y + 10, anchor, 0.14, a=0.9)
         im = C.over(im, lay).convert("RGB")
     return im
 
@@ -161,7 +170,7 @@ def render_base(base, t, dur, frame):
         img = motion_img(lambda tt: v.at(min(tt, e - s)), t, dur, base.get("motion", "still_zoom"), cx, cy)
         dim = float(base.get("dim", 0.0))
         if dim > 0: img = C.fade(img, 1 - dim)
-        if base.get("frame"): img = draw_frame_border(img, base.get("source_label", "чужая съёмка"))
+        if base.get("frame"): img = draw_frame_border(img, base.get("source_label", "чужая съёмка"), frame)
         return img
     if typ == "split":
         half = (W // 2, H)
@@ -195,8 +204,8 @@ def pos_xy(pos):
     }.get(pos or "center", (W // 2, H // 2))
 
 OV_SIZES = {"plashka": (900, 110), "caption": (820, 90), "year": (520, 220), "number": (560, 260),
-            "doc": (640, 440), "checklist": (560, 420), "timeline": (1400, 140), "date_strip": (420, 500),
-            "split_label": (300, 70), "clock": (260, 260), "scale": (560, 300), "photo_print": (420, 520),
+            "doc": (1075, 739), "checklist": (560, 420), "timeline": (1400, 140), "date_strip": (420, 500),
+            "split_label": (300, 70), "clock": (260, 260), "scale": (560, 300), "photo_print": (600, 740),
             "title": (1200, 220), "q": (260, 260)}
 
 def pos_xy_safe(pos, w, h):
@@ -226,16 +235,16 @@ def measured_rect(ov, frame=None):
     (их геометрия не текстовая, а карточная/списочная, уже точная по факту)."""
     t = ov["type"]
     if t == "plashka":
-        x, y = SAFE_X + 10, H - SAFE_Y - 160
-        w = _text_width(ov.get("text", "").upper(), "head_r", 30, 0.12) + 24
-        return (x, y - 36, x + w + 20, y + 90)
+        x, y0 = SAFE_X, H - SAFE_Y - 160
+        w = min(W - 2 * SAFE_X, _text_width(ov.get("text", "").upper(), "head_r", 44, 0.08) + 60)
+        return (x, y0, x + w, y0 + 90)
     if t == "caption":
         x, y = SAFE_X + 10, _caption_y(ov, frame)
         text = ov.get("text") or ""
         parts = [p.strip() for p in text.split("·")]
         place = parts[0] if parts else ""
-        w = _text_width(place.upper(), "head_r", 30, 0.12) + 24
-        h = 90 if len(parts) > 1 else 56
+        w = _text_width(place.upper(), "head_r", 28, 0.1) + 44
+        h = 50 + 24 * max(0, len(parts) - 1)
         return (x, y - 36, x + w + 20, y + h)
     if t == "year":
         w = _text_width(ov.get("text", ""), "head", 150, 0.06)
@@ -255,6 +264,14 @@ def measured_rect(ov, frame=None):
         y0 = {"center": H * 0.40, "bottom": H - SAFE_Y - 240, "top": SAFE_Y + 100}.get(ov.get("pos", "center"), H * 0.40)
         h = 100 * (max(1, len(lines)) + 1) + 40   # +1 строка запасом на перенос длинной фразы
         return (SAFE_X + 20, y0 - 70, W - SAFE_X - 20, y0 + h)
+    if t == "doc":
+        ovs_frame = frame.get("overlays", []) if frame else []
+        n_docs = sum(1 for o in ovs_frame if o.get("type") == "doc")
+        has_plashka = any(o.get("type") == "plashka" for o in ovs_frame)
+        cw = int(W * (0.56 if n_docs <= 1 else 0.38)); ch = int(cw * 440 / 640)
+        x, y = pos_xy_safe(ov.get("pos") or DEFAULT_POS["doc"], cw, ch)
+        y0 = (SAFE_Y + 40) if has_plashka else (y - ch // 2)
+        return (x - cw // 2, y0, x + cw // 2, y0 + ch)
     return zone_rect(t, ov.get("pos"))
 
 # ───────────────────────────────────────── буквенные позиции (для word-анимаций)
@@ -309,11 +326,13 @@ def ov_word(ov, t, dur, frame):
         C.tracked(dr, x0 * SS, (y + px * 0.9) * SS, text, fnt, color + (int(90 * a),), track)
         im.alpha_composite(refl.transpose(Image.FLIP_TOP_BOTTOM))
     elif anim == "crack":
-        C.tracked(d, x0 * SS, y * SS, text, fnt, color + (int(255 * a),), track)
-        split = C.clamp(t / max(dur, 0.1)) * 14
-        if split > 0.5:
-            bbox = d.textbbox((x0 * SS, y * SS), text, font=fnt)
-            d.line([(bbox[0], (y - 4) * SS), (bbox[2], (y - 4) * SS - split * SS)], fill=(236, 236, 240, int(200 * a)), width=2 * SS)
+        # красная черта реально прочерчивается через весь кадр (его команда 27.12, п.5), слово — над ней
+        C.tracked(d, x0 * SS, (y - 30) * SS, text, fnt, color + (int(255 * a),), track)
+        kk = C.out_cubic(C.clamp((t - 0.15) / max(dur * 0.5, 0.2)))
+        lx = W * C.clamp(kk)
+        d.line([(0, (y + 12) * SS), (lx * SS, (y + 12) * SS)], fill=C.RED + (int(255 * a),), width=6 * SS)
+        if kk > 0.03:
+            d.ellipse([(lx - 10) * SS, (y + 2) * SS, (lx + 10) * SS, (y + 22) * SS], fill=C.RED + (int(255 * a),))
     elif anim == "stamp":
         kk = C.out_back(k_in); ang = -6 * (1 - kk)
         layer2 = Image.new("RGBA", (int(total) + 40 * SS, (px + 60) * SS), (0, 0, 0, 0))
@@ -332,8 +351,19 @@ def ov_word(ov, t, dur, frame):
     return C.done(im)
 
 def ov_plashka(ov, t, dur, frame):
+    """нижняя треть: кегль 44, тёмная подложка 60%, высота ~90, ширина по тексту (его команда 27.12, п.2)"""
+    text = ov.get("text", "").upper()
     k = min(C.clamp(t / 0.3), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
-    return C.caption(ov["text"], k=k, y=H - SAFE_Y - 160, x=SAFE_X + 10)
+    pad_x, bh = 30, 90; x0 = SAFE_X; y0 = H - SAFE_Y - 160   # запас над полосой диаграммы голоса (ГЕЙТЫ п.4)
+    lines, px = C.fit_lines([text], "head_r", 44, x0 + pad_x, "ls", 0.08)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    tw = C.text_w(d0, lines[0], C.font("head_r", px * SS), 0.08) / SS
+    bw = min(W - 2 * SAFE_X, tw + 2 * pad_x)
+    im = C.layer(); d = ImageDraw.Draw(im)
+    d.rectangle([x0 * SS, y0 * SS, (x0 + bw) * SS, (y0 + bh) * SS], fill=(8, 8, 10, int(255 * 0.6 * k)))
+    d.rectangle([x0 * SS, y0 * SS, (x0 + 6) * SS, (y0 + bh) * SS], fill=C.RED + (int(255 * k),))
+    C.tracked(d, (x0 + pad_x) * SS, (y0 + bh * 0.66) * SS, lines[0], C.font("head_r", px * SS), C.WHITE + (int(255 * k),), 0.08)
+    return C.done(im)
 
 def _caption_y(ov, frame):
     if ov.get("pos") == "top": return SAFE_Y + 140
@@ -341,11 +371,27 @@ def _caption_y(ov, frame):
     return CAP_Y - 150 if has_plashka else CAP_Y   # выше полосы plashka, если оба на одном кадре (ГЕЙТЫ п.4)
 
 def ov_caption(ov, t, dur, frame):
+    """подпись хроники/фото: кегль 28, лёгкая тёмная подложка 45% (его команда 27.12, п.2)"""
     text = ov.get("text") or (auto_caption(frame["base"]["file"]) if frame["base"].get("type") == "photo" else "")
     parts = [p.strip() for p in text.split("·")]
-    place = parts[0]; sub = " · ".join(parts[1:]) if len(parts) > 1 else None
+    place = parts[0].upper(); sub = " · ".join(parts[1:]).upper() if len(parts) > 1 else None
     k = min(C.clamp(t / 0.3), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
-    return C.caption(place, source=sub, k=k, y=_caption_y(ov, frame), x=SAFE_X + 10)
+    x = SAFE_X + 10; y = _caption_y(ov, frame)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    lines, px = C.fit_lines([place], "head_r", 28, x + 24, "ls", 0.1)
+    tw = C.text_w(d0, lines[0], C.font("head_r", px * SS), 0.1) / SS
+    sub_lines, sub_px = ([], 20)
+    if sub: sub_lines, sub_px = C.fit_lines([sub], "head_l", 20, x + 24, "ls", 0.12)
+    sub_w = max([C.text_w(d0, sl, C.font("head_l", sub_px * SS), 0.12) / SS for sl in sub_lines], default=0)
+    bw = min(W - 2 * SAFE_X, max(tw, sub_w) + 44)
+    bh = 50 + (24 * len(sub_lines) if sub_lines else 0)
+    im = C.layer(); d = ImageDraw.Draw(im)
+    d.rectangle([x * SS, (y - 34) * SS, (x + bw) * SS, (y - 34 + bh) * SS], fill=(8, 8, 10, int(255 * 0.45 * k)))
+    d.rectangle([x * SS, (y - 34) * SS, (x + 4) * SS, (y - 34 + bh) * SS], fill=C.RED + (int(255 * k),))
+    C.tracked(d, (x + 24) * SS, (y - 4) * SS, lines[0], C.font("head_r", px * SS), C.WHITE + (int(255 * k),), 0.1)
+    for i, sl in enumerate(sub_lines):
+        C.tracked(d, (x + 24) * SS, (y + 22 + i * 24) * SS, sl, C.font("head_l", sub_px * SS), C.GREY + (int(220 * k),), 0.12)
+    return C.done(im)
 
 _NUM_SAFE_W = None
 def ov_number(ov, t, dur, frame):
@@ -402,8 +448,9 @@ def ov_year(ov, t, dur, frame):
 def ov_date_strip(ov, t, dur, frame):
     items = ov["items"]; im = C.layer(); d = ImageDraw.Draw(im)
     x0, y0 = pos_xy_safe(ov.get("pos", "left"), *OV_SIZES["date_strip"])   # left по умолчанию — doc по умолчанию справа, не пересекаются
+    n = max(1, len(items)); step = float(ov.get("stagger", min(0.28, max(0.08, dur / (n + 1)))))
     for i, it in enumerate(items):
-        tt = t - i * 0.28
+        tt = t - i * step
         if tt <= 0: continue
         kk = C.out_back(C.clamp(tt / 0.3)); a = int(255 * C.clamp(tt * 3))
         f = C.font("head_r", 36 * SS)
@@ -485,7 +532,7 @@ def ov_credits(ov, t, dur, frame):
     return C.done(im)
 
 def ov_icon(ov, t, dur, frame):
-    name = ov["name"]; anim = ov.get("anim", "drop"); x, y = pos_xy(ov.get("pos", "right")); size = int(ov.get("size", 110))
+    name = ov["name"]; anim = ov.get("anim", "drop"); x, y = pos_xy(ov.get("pos", "right")); size = int(ov.get("size", 220))   # ≥180px (его команда 27.12, п.2)
     anim = {"flash": "bounce", "erase": "fall", "strike": "bounce"}.get(anim, anim)
     k = C.clamp(t / 0.5)
     if anim == "arc":
@@ -503,25 +550,38 @@ def ov_icon(ov, t, dur, frame):
 
 # ── документ (скан/цитата)
 def ov_doc(ov, t, dur, frame):
+    """карточка-документ: ≥55% ширины кадра, строки 34–38px, подсвеченная строка — на жёлтом/красном
+    маркере, скан — читаемый кропнутый фрагмент, не вся страница мелко (его команда 27.12, п.2)"""
     im = C.layer(); anim = ov.get("anim", "fly_in")
     anim = {"fly": "fly_in", "type": "underline", "lamp": "unfold"}.get(anim, anim)   # алиасы из раскадровки (НЕХВАТАЕТ-В-ДВИЖКЕ.md §1)
     k = C.clamp(t / 0.45); kk = C.out_cubic(k)
-    cw, ch = 640, 440
+    n_docs = sum(1 for o in (frame.get("overlays", []) if frame else []) if o.get("type") == "doc")
+    cw = int(W * (0.56 if n_docs <= 1 else 0.38))   # два doc рядом (сверка оригинал/перевод) — уже, чтобы не наехали
+    ch = int(cw * 440 / 640)
     card = Image.new("RGB", (cw, ch), (225, 219, 203)); cd = ImageDraw.Draw(card)
     if ov.get("file"):
-        scan = C.foto(ov["file"]).resize((cw - 40, ch - 110), Image.LANCZOS); card.paste(scan, (20, 20))
+        full = C.foto(ov["file"])
+        scan = C.cover(full, (cw - 50, ch - 140), cx=0.5, cy=0.32)   # кроп верхней/читаемой части листа, не вся страница
+        card.paste(scan, (25, 25))
     else:
-        f = C.font("serif", 26); lines = C.wrap(ov.get("text", ""), "serif", 26, cw - 80)
-        for i, ln in enumerate(lines[:8]): cd.text((40, 30 + i * 34), ln, font=f, fill=(30, 28, 26))
+        f = C.font("serif", 36); lines = C.wrap(ov.get("text", ""), "serif", 36, cw - 90)
+        for i, ln in enumerate(lines[:7]): cd.text((45, 36 + i * 46), ln, font=f, fill=(30, 28, 26))
     hl = ov.get("highlight")
     if hl:
-        hf = C.font("serif_b", 24); cd.text((40, ch - 80), hl[:60], font=hf, fill=C.RED)
-        if anim == "underline": cd.line([(40, ch - 54), (40 + min(560, len(hl) * 14 * kk), ch - 54)], fill=C.RED, width=3)
-        if anim == "strike": cd.line([(40, ch - 68), (40 + min(560, len(hl) * 14) * kk, ch - 68)], fill=C.RED, width=3)
+        hf = C.font("serif_b", 34); hw = cd.textlength(hl[:60], font=hf)
+        mk_y0, mk_y1 = ch - 108, ch - 64
+        cd.rectangle([40, mk_y0, 50 + hw, mk_y1], fill=(255, 221, 64))   # жёлтый маркер под строкой
+        cd.text((46, ch - 100), hl[:60], font=hf, fill=(140, 20, 16))
+        if anim == "underline": cd.line([(46, ch - 60), (46 + min(cw - 90, len(hl) * 19 * kk), ch - 60)], fill=C.RED, width=4)
+        if anim == "strike": cd.line([(46, ch - 84), (46 + min(cw - 90, len(hl) * 19) * kk, ch - 84)], fill=C.RED, width=4)
     if ov.get("sub"):
-        cd.text((40, ch - 34), ov["sub"], font=C.font("serif_i", 18), fill=(90, 86, 78))
+        subf = C.font("serif_i", 24); sub_lines = C.wrap(ov["sub"], "serif_i", 24, cw - 90)
+        for i, sl in enumerate(sub_lines[:2]): cd.text((45, ch - 44 + i * 26), sl, font=subf, fill=(90, 86, 78))
     shadow, pad = C.shadow_box((cw, ch), blur=24, a=170)
-    x0, y0 = pos_xy_safe(ov.get("pos", "right"), cw, ch); x0 -= cw // 2; y0 -= ch // 2
+    has_plashka = any(o.get("type") == "plashka" for o in (frame.get("overlays", []) if frame else []))
+    x0, y0 = pos_xy_safe(ov.get("pos", "right"), cw, ch)
+    x0 -= cw // 2
+    y0 = (SAFE_Y + 40) if has_plashka else (y0 - ch // 2)   # не наезжать на plashka снизу (его команда 27.12, п.6)
     if anim == "fly_in": x0 += int((1 - kk) * (W if ov.get("pos") in ("left", "tl", "bl") else -W) * 0.4)
     if anim == "unfold":
         card = card.resize((cw, max(10, int(ch * kk))), Image.LANCZOS); y0 = y0 + (ch - card.size[1]) // 2
@@ -532,8 +592,9 @@ def ov_doc(ov, t, dur, frame):
     return C.done(im)
 
 def ov_photo_print(ov, t, dur, frame):
+    """отпечаток ≥30% ширины кадра — не «почтовая марка» (его команда 27.12, п.2)"""
     im = C.layer(); k = C.clamp(t / 0.4); kk = C.out_cubic(k)
-    pw, ph = 420, 520; photo = C.foto(ov["file"]).resize((pw - 30, ph - 90), Image.LANCZOS)
+    pw, ph = 600, 740; photo = C.foto(ov["file"]).resize((pw - 40, ph - 120), Image.LANCZOS)
     card = Image.new("RGB", (pw, ph), (244, 242, 236)); card.paste(photo, (15, 15))
     x0, y0 = pos_xy_safe(ov.get("pos", "left"), pw, ph); x0 -= pw // 2; y0 -= ph // 2
     anim = ov.get("anim", "slide_in")
@@ -693,8 +754,11 @@ def ov_map(ov, t, dur, frame):
 
 # ── сквозной образ «кнопка» (ОБРАЗ-КНОПКА.md) — правая треть кадра, поверх притемнённой хроники
 def ov_knopka(ov, t, dur, frame):
+    """сквозной образ целиком по ОБРАЗ-КНОПКА.md: стол+кромка, кнопка на цилиндре с бликом/пульсом,
+    стеклянный колпак с контуром/бликами, ПУСТОЙ СТУЛ слева (виден всегда), шкала состояния над колпаком.
+    Жирные контуры и крупные детали — читается даже мелко на листе (его команда 27.12, п.3)."""
     state = int(ov.get("state", 1))
-    x0, y0, x1, y1 = 1180.0, 180.0, 1824.0, 900.0
+    x0, y0, x1, y1 = 1180.0, 180.0, 1824.0, 900.0   # ≈644×720 — правая треть
     if state == 8:   # финал: образ уменьшен до 40% и сдвинут в угол (ОБРАЗ-КНОПКА.md, показ 8)
         cxr, cyr = (x0 + x1) / 2, (y0 + y1) / 2; sc = 0.4
         x0, x1 = cxr + (x0 - cxr) * sc, cxr + (x1 - cxr) * sc
@@ -702,34 +766,54 @@ def ov_knopka(ov, t, dur, frame):
         dx, dy = (W - SAFE_X - 40) - x1, (H - SAFE_Y - 40) - y1
         x0, x1, y0, y1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy
     im = C.layer(); d = ImageDraw.Draw(im)
-    cx, cy = (x0 + x1) / 2, y1 - 160
+    cx, cy = (x0 + x1) / 2, y1 - 170   # центр стола/кнопки
     def P(x, y): return (x * SS, y * SS)
-    d.rectangle([P(x0, cy + 40), P(x1, cy + 90)], fill=(46, 46, 50, 230))
-    d.line([P(x0, cy + 40), P(x1, cy + 40)], fill=(90, 90, 96, 255), width=3 * SS)
-    if state in (2, 4, 6):
-        d.rectangle([P(x0 + 40, cy - 70), P(x0 + 130, cy + 40)], outline=(150, 150, 156, 220), width=4 * SS)
-    d.ellipse([P(cx - 90, cy - 50), P(cx + 90, cy + 30)], fill=(60, 10, 10, 200))
-    d.ellipse([P(cx - 85, cy - 46), P(cx + 85, cy + 26)], fill=(204, 34, 30, 255))
-    d.ellipse([P(cx - 40, cy - 40), P(cx + 10, cy - 10)], fill=(255, 150, 140, 90))
-    dome_a = 60 if state < 7 else 20
-    dome_lift = 15 if state == 4 else (60 if state == 7 else 0)
-    d.ellipse([P(cx - 100, cy - 140 - dome_lift), P(cx + 100, cy + 10 - dome_lift)], outline=(240, 240, 244, int(255 * dome_a / 100)), width=3 * SS)
-    if state == 3: d.ellipse([P(cx - 60, cy - 110 - dome_lift), P(cx + 60, cy - 30 - dome_lift)], fill=(230, 240, 250, 90))
-    bar_x0, bar_x1 = x0 + 10, x1 - 10; bar_y = y0 + 60
-    labels = {2: "ДНИ", 3: "ОДНА НОЧЬ", 4: "6 МИНУТ", 6: "4–5 МИНУТ"}
+    # стол: тёмно-серая плоскость с бликом и светлой кромкой
+    d.rectangle([P(x0, cy + 50), P(x1, cy + 130)], fill=(40, 40, 46, 235))
+    d.line([P(x0, cy + 50), P(x1, cy + 50)], fill=(190, 190, 198, 255), width=6 * SS)
+    d.line([P(x0 + 20, cy + 70), P(x1 - 20, cy + 70)], fill=(80, 80, 88, 160), width=3 * SS)
+    # стул: простой силуэт — спинка, сиденье, ножки (виден ВСЕГДА, кроме уменьшенного финала)
+    if state != 8:
+        chx = x0 + 95; chy = cy + 40
+        d.rectangle([P(chx - 55, chy - 150), P(chx + 55, chy - 20)], outline=(170, 170, 178, 230), width=7 * SS)   # спинка
+        d.rectangle([P(chx - 60, chy - 20), P(chx + 60, chy + 20)], fill=(70, 70, 78, 230), outline=(170, 170, 178, 230), width=5 * SS)  # сиденье
+        for dx_ in (-48, 48):
+            d.line([P(chx + dx_, chy + 20), P(chx + dx_ * 1.15, chy + 95)], fill=(150, 150, 158, 220), width=6 * SS)
+    # кнопка: красный диск на чёрном цилиндре, пульсирующее свечение, блик
+    glow_r = 150 + 22 * math.sin(t * 2 * math.pi * 0.8)
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse([P(cx - glow_r, cy - glow_r * 0.7), P(cx + glow_r, cy + glow_r * 0.7)], fill=(204, 34, 30, 90))
+    glow = glow.filter(ImageFilter.GaussianBlur(18 * SS)); im.alpha_composite(glow)
+    d.ellipse([P(cx - 115, cy - 30), P(cx + 115, cy + 60)], fill=(25, 25, 28, 255))   # цилиндр-основание
+    d.ellipse([P(cx - 105, cy - 95), P(cx + 105, cy - 5)], fill=(70, 8, 8, 255), outline=(230, 60, 55, 255), width=4 * SS)
+    d.ellipse([P(cx - 100, cy - 90), P(cx + 100, cy - 10)], fill=(214, 40, 36, 255))
+    d.ellipse([P(cx - 55, cy - 80), P(cx + 10, cy - 45)], fill=(255, 170, 160, 130))   # блик
+    # колпак: стеклянный полусферический контур + два блика-дуги
+    dome_a = 230 if state < 7 else 90
+    dome_lift = 18 if state == 4 else (75 if state == 7 else 0)
+    dr0, dr1 = cx - 150, cx + 150
+    dtop, dbot = cy - 230 - dome_lift, cy - 10 - dome_lift
+    d.arc([P(dr0, dtop), P(dr1, dbot + (dbot - dtop))], 180, 360, fill=(240, 244, 248, dome_a), width=6 * SS)
+    d.arc([P(dr0 + 20, dtop + 15), P(dr1 - 70, dbot - 20)], 200, 260, fill=(255, 255, 255, int(dome_a * 0.6)), width=4 * SS)
+    if state == 3:
+        d.ellipse([P(cx - 90, dtop + 40), P(cx + 90, dbot - 10)], fill=(225, 238, 248, 70))  # запотевшее стекло
+    # шкала состояния над колпаком
+    bar_x0, bar_x1 = x0 + 40, x1 - 40; bar_y = y0 + 90
+    labels = {1: "", 2: "ДНИ", 3: "ОДНА НОЧЬ", 4: "6 МИНУТ", 5: "", 6: "4–5 МИНУТ", 7: "", 8: ""}
     lab = labels.get(state, "")
     shrink = {1: 1.0, 2: 1.0, 3: 0.6, 4: 0.28, 5: 0.28, 6: 0.14, 7: 0.0, 8: 0.0}.get(state, 1.0)
     bw = (bar_x1 - bar_x0) * max(0.05, shrink)
     blink = (state == 5 and int(t * 2) % 2 == 0)
-    d.rectangle([P(bar_x0, bar_y), (bar_x0 * SS + bw * SS, (bar_y + 14) * SS)], outline=(236, 236, 240, 255 if not blink else 120), width=2 * SS)
-    if lab: C.tracked(d, bar_x0 * SS, (bar_y - 14) * SS, lab, C.font("head_r", 40 * SS), C.WHITE + (255,), 0.1)
+    d.rectangle([P(bar_x0, bar_y), P(bar_x1, bar_y + 20)], outline=(130, 130, 138, 200), width=3 * SS)
+    d.rectangle([P(bar_x0, bar_y), (bar_x0 * SS + bw * SS, (bar_y + 20) * SS)], fill=(236, 236, 240, 255 if not blink else 120))
+    if lab: C.tracked(d, bar_x0 * SS, (bar_y - 20) * SS, lab, C.font("head", 52 * SS), C.WHITE + (255,), 0.1)
     if state == 5:
-        d.rectangle([P(x1 - 180, y0 + 10), P(x1 - 10, y0 + 70)], outline=(236, 236, 240, 255), width=2 * SS)
-        if blink: d.rectangle([P(x1 - 178, y0 + 12), P(x1 - 12, y0 + 68)], fill=(204, 34, 30, 180))
-        C.tracked(d, (x1 - 95) * SS, (y0 + 50) * SS, "ПУСК", C.font("head", 30 * SS), C.WHITE + (255,), 0.08, "ms")
+        d.rectangle([P(x1 - 230, y0 + 10), P(x1 - 10, y0 + 90)], outline=(236, 236, 240, 255), width=4 * SS)
+        if blink: d.rectangle([P(x1 - 226, y0 + 14), P(x1 - 14, y0 + 86)], fill=(204, 34, 30, 200))
+        C.tracked(d, (x1 - 120) * SS, (y0 + 62) * SS, "ПУСК", C.font("head", 44 * SS), C.WHITE + (255,), 0.08, "ms")
     out = C.done(im)
     if state == 4:   # погоны сержанта лежат на стуле (ОБРАЗ-КНОПКА.md, показ 4)
-        ep = I.ikon("epaulet", 1.0, x0 + 85, cy, size=70, t=t)
+        ep = I.ikon("epaulet", 1.0, x0 + 95, cy + 10, size=130, t=t)
         if ep is not None: out = C.over(out, ep)
     return out
 
