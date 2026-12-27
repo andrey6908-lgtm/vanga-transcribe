@@ -41,7 +41,7 @@ jobs:
                       break
                   except urllib.error.HTTPError as e:
                       if e.code == 429 and attempt < 3:
-                          time.sleep(15 * (attempt + 1))
+                          time.sleep(45 * (attempt + 1))
                           continue
                       status = f"failed: {e}"[:200]
                       break
@@ -50,7 +50,7 @@ jobs:
                       break
               results.append({**item, "status": status})
               print(iid, status)
-              time.sleep(2)
+              time.sleep(8)
           json.dump(results, open("fetched/_results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           PYTHON_EOF
       - name: upload to release
