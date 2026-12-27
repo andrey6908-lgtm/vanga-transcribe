@@ -304,15 +304,25 @@ def first_quote(text):
     return m.group(1) if m else None
 
 
+# общие операторские слова — исключаются из сравнения, иначе «общий план» одной сцены ложно
+# совпадает с «общий план» совсем другой (как было с «военная колонна» → Мариуполь по словам
+# «общий»/«план»)
+STOPWORDS = {"общий", "план", "второй", "третий", "крупно", "крупный", "вдали", "снимок", "кадр",
+             "другой", "план,", "первый", "четвёртый", "сзади", "спереди", "рядом"}
+
+
+def _kw_set(text):
+    return set(w for w in re.findall(r"[a-zA-Zа-яёА-ЯЁ0-9]+", (text or "").lower()) if len(w) > 2 and w not in STOPWORDS)
+
+
 def best_match(cands, descr_keywords, key=None):
     """пересечение ключевых слов описания с текстовым полем кандидата (who/chto) — чем больше общих
     слов, тем выше score; без порога уверенности (решение, подходить ли, принимает вызывающий код)"""
-    kws = set(w.lower() for w in re.findall(r"[a-zA-Zа-яёА-ЯЁ0-9]+", descr_keywords) if len(w) > 2)
+    kws = _kw_set(descr_keywords)
     best, best_score = None, 0
     for r in cands:
         text = r.get(key) if key else (r.get("who") or r.get("chto") or "")
-        cand_kws = set(w.lower() for w in re.findall(r"[a-zA-Zа-яёА-ЯЁ0-9]+", text or "") if len(w) > 2)
-        score = len(kws & cand_kws)
+        score = len(kws & _kw_set(text))
         if score > best_score:
             best, best_score = r, score
     return (best, best_score) if best else (None, 0)
@@ -439,7 +449,20 @@ class Builder:
             cat, descr = m.group(1), m.group(2)
             best, score = inp.find_category(cat, descr)
             if best and score > 0:
-                return {"type": "photo", "file": best["file"]}
+                fname = best["file"]
+                # «снимок N» / «фото N» — у одного человека в sources.tsv бывает несколько файлов с
+                # ОДИНАКОВЫМ текстом who (без различающих слов) — различать можно только по номеру
+                mnum = re.search(r"(?:снимок|фото)\s*(\d+)", descr)
+                if mnum:
+                    n_want = int(mnum.group(1))
+                    siblings = sorted(r["file"] for r in inp.sources
+                                       if r["file"].startswith(fname.rsplit("/", 1)[0] + "/"))
+                    if 1 <= n_want <= len(siblings):
+                        fname = siblings[n_want - 1]
+                    else:
+                        self.holes.append("%s: «снимок %d» — в папке только %d файлов, не могу выбрать"
+                                           % (frame_ref, n_want, len(siblings)))
+                return {"type": "photo", "file": fname}
             self.holes.append("%s: не нашёл в foto/sources.tsv категорию %s по описанию %r "
                                "(лучший кандидат score=%d)" % (frame_ref, cat, descr, score))
             return None
@@ -470,15 +493,29 @@ class Builder:
             self.holes.append("%s: ДОБРАТЬ-%s — в DOBOR.tsv нет такой группы" % (frame_ref, grp))
             return None
         best, score = best_match(rows, descr)
-        if not best:
-            self.holes.append("%s: ДОБРАТЬ-%s %r — нет совпадения в DOBOR.tsv" % (frame_ref, grp, descr))
+        # порог ≥2 общих значимых слов — одно случайное совпадение (как «план»/«общий» до фильтра
+        # стоп-слов) уже давало ложное попадание на совсем другую строку группы
+        if not best or score < 2:
+            self.holes.append("%s: ДОБРАТЬ-%s %r — нет уверенного совпадения в DOBOR.tsv (лучший score=%d)"
+                               % (frame_ref, grp, descr, score))
             return None
         status = best["status"].lower()
         if "брак" in status or "не найдено" in status or not best["file"] or best["file"] == "—":
             self.holes.append("%s: ДОБРАТЬ-%s %r — найденная строка DOBOR.tsv ПОМЕЧЕНА КАК БРАК/НЕ "
                                "НАЙДЕНО (%r), файла нет" % (frame_ref, grp, descr, best["status"]))
             return None
-        fname = os.path.basename(best["file"])
+        file_field = best["file"]
+        if "," in file_field:
+            # «комплект из N файлов» в одной ячейке DOBOR.tsv (например, Мариуполь-2022: _1/_2/_3.mkv) —
+            # схема движка допускает только ОДИН file на кадр; берём первый файл комплекта и
+            # фиксирую дыру, чтобы режиссёр/другой механик решил, нужен ли отдельный кадр на каждый
+            first = file_field.split(",")[0].strip()
+            fname = os.path.basename(first)
+            self.holes.append("%s: ДОБРАТЬ-%s %r — в DOBOR.tsv это «комплект из нескольких файлов» "
+                               "(%r), в одном кадре движок принимает только один file — взял первый "
+                               "(%s), остальные не использованы" % (frame_ref, grp, descr, file_field, fname))
+        else:
+            fname = os.path.basename(file_field)
         return {"type": "video", "file": fname, "s": 0.0, "e": None,  # e уточняется по длительности кадра выше
                 "_dobor_note": "требует просмотра перед нарезкой (группа %s, файл не проверен глазами "
                                 "по правилу «не считать локально») — точный тайм-код не определён" % grp}
