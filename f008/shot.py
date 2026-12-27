@@ -706,7 +706,7 @@ CROP_RULES = {
     # EurActiv/«Геофактор»-лого на summit2014_*, мелкое верх-право на nucleardrills_* — везде верх 14%
     "hronika_georgia2008_1.mkv": {"top": 0.14}, "hronika_georgia2008_2.mkv": {"top": 0.14}, "hronika_georgia2008_3.mkv": {"top": 0.14},
     "hronika_yugoslavia1991_1_jf3hV-meZIc.webm": {"top": 0.14, "right": 0.14},  # его слово 27.12 (K2 №6/8): лого на карте в начале файла
-    "hronika_summit2014_1.mkv": {"bottom": 0.10, "right": 0.10}, "hronika_summit2014_2.mkv": {"top": 0.14},  # его слово 27.12: EurActiv-плашка низ-право, не верх
+    "hronika_summit2014_1.mkv": {"bottom": 0.10, "right": 0.10, "top": 0.10}, "hronika_summit2014_2.mkv": {"top": 0.14},  # его слово 27.12/28.12: EurActiv низ-право; добавлен верх (п.4 K3 №7 — «DW» верх-лево)
     "hronika_nucleardrills_1.mkv": {"top": 0.14}, "hronika_nucleardrills_2.mkv": {"top": 0.14}, "hronika_nucleardrills_3.mkv": {"top": 0.14},
 }
 # его слово 27.12 (K3 №1): семейства файлов по префиксу — та же вставка (georgia2008_1/_2/_3 и т.п.) почти
@@ -976,7 +976,8 @@ def _poly_line(pts, k, color=C.RED, width=5, glow=True):
     return im
 
 def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=130, color=C.WHITE, accent=C.RED,
-                p0=(0.3, 0.5), p1=(0.7, 0.5), pos=(0.5, 0.52), count=8, fall=None, line=False, crack=False):
+                p0=(0.3, 0.5), p1=(0.7, 0.5), pos=(0.5, 0.52), count=8, fall=None, line=False, crack=False,
+                crack_w=0.22, crack_h=0.85):
     """его слово 27.12 (стандарт п.8 — ~25 кадров фильма с «иконками в движении»): общий вид для act-кадров,
     где раньше была пустая карточка num/word; icon — имя(имена) из ikon.ICONS; motion: fly (p0→p1 по дуге),
     drop (падает в pos), pulse (дышит в pos), stack (count иконок одна под другой), row (ряд count, fall —
@@ -1011,10 +1012,13 @@ def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=
         lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size, color=color, accent=accent, pulse=1.0, t=tt, drop=0))
     if line: lays.append(_poly_line([(x0, y0), (x1, y1)], k, color=accent))
     if crack:
-        n = 5; pts = [(px, py - size * 0.55)]
+        # crack_w/crack_h — доля size на половину-ширины/высоту зигзага (его слово 27.12 K3 №7: кадр 128
+        # «карта России» — трещина была мелкой, size по умолчанию 130; для крупной трещины ≥60% кадра
+        # нужен И больший size, И больший crack_w — иначе ширина растёт медленнее высоты)
+        n = 5; pts = [(px, py - size * crack_h / 2)]
         for i in range(1, n + 1):
-            sgn = 1 if i % 2 else -1; pts.append((px + sgn * size * 0.22, py - size * 0.55 + i * size * 0.85 / n))
-        lays.append(_poly_line(pts, k, color=accent, width=4))
+            sgn = 1 if i % 2 else -1; pts.append((px + sgn * size * crack_w, py - size * crack_h / 2 + i * size * crack_h / n))
+        lays.append(_poly_line(pts, k, color=accent, width=6))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 SHOT = {"title": sh_title, "name": sh_name, "doc": sh_dokument, "credits": sh_credits, "cta": sh_cta, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,

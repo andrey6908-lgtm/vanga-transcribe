@@ -45,7 +45,7 @@ K1	39	14	сл:страшнее	1.5	foto	photo/dobor/nemtsov_2015_04.jpg	Немц
 K2	40	15	н	2.0	roll	video/G_SlSsGym9-6Y.mkv 1:00–1:02;place=Кремль · 1991	Горбачёв в кабинете; крупно «1991» (counter) в углу	knock
 K2	41	15	сл:звонка	2.5	act	ikon phone: трубка поднимается, линия бежит по карте Москва → Вашингтон; фон кадр 40 притемнён	телефонная линия	гудок (sweep_hi)
 K2	42	16	н	2.0	foto	photo/bush_1991_01.jpg	Буш, наезд; плашка «Джордж Буш · 1991» (снимка вдвоём нет — честно: Буш отдельно)	—
-K2	43	16	сл:Украина	2.5	roll	video/hronika_referendum1991_2.mkv 0:36–0:38.5;place=Украина · референдум · 1.12.1991	участок, урны, очередь	tap
+K2	43	16	сл:Украина	2.5	roll	video/hronika_referendum1991_2.mkv 0:43–0:45.5;place=Украина · референдум · 1.12.1991	участок, урны, очередь	tap
 K2	44	16	сл:Вашингтоне	2.5	roll	video/hronika_referendum1991_2.mkv 0:03–0:05.5;place=Киев · декабрь 1991	рука опускает бюллетень; плашка «Вашингтон готов признать — Washington Post, 28.11.1991» (quote мини)	pop
 K2	45	17	н	3.0	doc	key=doc_bush_gorbachev_memcon_1991_11_30.png;place=запись Белого дома, перевод RTVI;date=30.11.1991;light_line=«двенадцать миллионов»	фонарь ведёт по строкам	rustle
 K2	46	17	сл:Двенадцать	2.5	roll	video/hronika_moscowshortage_2.mkv 0:00–0:02.5;place=Ленинград · 1989–1991	очередь; поверх счётчик «12 000 000» (counter)	tick
@@ -69,7 +69,7 @@ K2	63	25	сл:фразу	3.5	wall	газетные полосы 2014 (загол
 K2	64	26	н	3.0	map	граница Украины и Крым, линия между ними загорается; date=1991; «карта условная»; фон roll hronika_crimea2014_3.mkv 0:15–0:18 притемнён	4-я карта: линия-граница	boom_lo (после цитаты)
 K2	65	27	н	3.0	roll	video/G_SlSsGym9-6Y.mkv 1:10–1:12;place=Кремль · кабинет · 1991	пустой кабинет, стол, флаг	—
 K2	66	27	сл:кресло	3.0	roll	video/G_SlSsGym9-6Y.mkv 5:03–5:06;place=Кремль	иконка-действие	треск (knock)
-K2	67	27	сл:президент	2.5	roll	video/G_SlSsGym9-6Y.mkv 1:20–1:22.5;place=Кремль · 1991	Горбачёв за столом	—
+K2	67	27	сл:президент	2.5	roll	video/G_SlSsGym9-6Y.mkv 1:06–1:08.5;place=Кремль · 1991	Горбачёв за столом	—
 K2	68	28	н	1.0	roll	video/G_fGa-C0Pgtfg.mkv 0:03–0:04;place=Гостелерадиофонд · эфир 8.12.1991	титр передачи	tap
 K2	69	29	н	3.0	roll	video/G_fGa-C0Pgtfg.mkv 1:42–1:45;place=Эфир · 8.12.1991	говорит, крупно	—
 K2	70	29	+3.0	2.0	roll	video/hronika_moscowshortage_1.mkv 0:00–0:02 (пустые прилавки, t8LtQhIQ2AE);place=Москва · 1990–91	прилавки	—
@@ -109,7 +109,7 @@ K3	102	41	н	3.0	foto	photo/dobor/g8_summit_2006_spb_02.jpg;place=«Больша
 K3	103	41	сл:саммиты	2.5	roll	video/hronika_summit2014_2.mkv 0:50–0:52.5;place=саммит · 2014	общий план зала	—
 K3	104	42	н	1.5	roll	video/N_milan_chast1_qtw42CyNRJw.mkv 51:30–51:31.5;place=Милан · 2008	лицо	—
 K3	105	43	н	3.0	golos_okno	n=43;src=milan	«будут санкции»	—
-K3	106	44	н	2.5	roll	video/hronika_summit2014_1.mkv 0:12–0:14.5;place=Гаага · 24.03.2014	лидеры за столом	tap
+K3	106	44	н	2.5	roll	video/hronika_summit2014_1.mkv 0:27–0:29.5;place=Брюссель · G7 · 4.06.2014	лидеры за столом	tap
 K3	107	44	сл:Семь	2.0	act	восемь флажков, один падает (ikon flag, fall=8-й); фон кадр 106 продолжается	флажок падает	knock
 K3	107a	44	сл:решают	1.5	roll	video/hronika_summit2014_1.mkv 0:15–0:16.5;place=Гаага · 24.03.2014	живая перебивка (гейт: текст-на-текст)	tap
 K3	108	44	сл:Сочи	2.5	dokument	key=doc_gaaga_240314;place=Гаагская декларация;date=24.03.2014;light_line=1	строка загорается	tap
@@ -136,7 +136,7 @@ K3	127	52	сл:эмиграция	3.0	foto	photo/dobor/nemtsov_2011_04.jpg	Не�
 K3	128	53	н	2.5	act	карта России трескается и собирается обратно (karta: треск+сбор); фон roll video/hronika_march2014_2.mkv 0:20–0:22.5;place=Москва · 2014 притемнён	«не развалилась»	knock
 K3	129	54	н	2.5	map	Украина проявляется контуром; «карта условная»; фон roll hronika_crimea2014_1.mkv 0:08–0:10.5 притемнён	6-я карта	pop
 K3	130	54	сл:шесть	2.0	counter	«2008 · 2014»; фон roll hronika_crimea2014_1.mkv 0:08–0:10.5 притемнён	переход лет	tick
-K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 33:40–33:43; num=False	по разные стороны; удар	boom_lo
+K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 5:00–5:03; num=False	по разные стороны; удар	boom_lo
 K4	132	56	н	2.5	roll	video/hronika_crimea2014_1.mkv 0:18–0:20.5;place=Крым · конец февраля 2014	человек с флажком, техника; «2014» крупно	knock
 K4	133	56	сл:вооружённые	2.5	roll	video/hronika_crimea2014_2.mkv 0:03–0:05.5;place=Крым · 2014	люди в форме на крыше базы	—
 K4	134	57	н	2.5	roll	video/dobor/hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv 0:00–0:02.5;place=Совет Федерации · 1.03.2014	сюжет о согласии	tap
