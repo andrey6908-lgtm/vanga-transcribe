@@ -686,6 +686,9 @@ CROP_RULES = {
     "hronika_referendum1991_1.mkv": {"top": 0.14, "right": 0.10},   # укр. подпись «Відео: BBC News…» + лого BBC
     "hronika_referendum1991_2.mkv": {"top": 0.14, "right": 0.10},
     "hronika_donetsk2014_3.mkv": {"bottom": 0.14},                  # англ. нижний титр AFP/euronews
+    # его слово 27.12 (разбор листа K2 №6, «52с»): лого AP верх-право — раньше ТОЛЬКО сдвинул секунды bg
+    # (0:00→0:15 от заставки WSJ), саму обрезку логотипа забыл добавить — добавляю сейчас
+    "hronika_crimea2014_3.mkv": {"top": 0.14, "right": 0.14},
 }
 DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
 # штамп/композит СИДИТ БЛИЖЕ К СЕРЕДИНЕ кадра — кроп-от-края его физически не достаёт ни при каком % (лист
@@ -827,7 +830,7 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
         iw0, ih0 = im.size; y0, y1 = int(ih0 * crop[0]), int(ih0 * crop[1])
         if y1 > y0: im = im.crop((0, y0, iw0, y1))
     iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
-    if pw > W * 0.62: pw = int(W * 0.62); ph_ = int(pw * ih / iw)  # правки листа №2: документ ≥60% кадра, не мелкий
+    if pw > W * 0.74: pw = int(W * 0.74); ph_ = int(pw * ih / iw)  # его слово 27.12 (лист K2 №15, повтор): всё ещё мелко — 62%→74%
     bg_img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     kin = C.out_back(C.seg(tt, 0.0, 0.5)); drop = (1 - C.clamp(kin)) * 140
     tile = C.kb(im, tt / max(d, 0.1), 0.1, 0.5, 0.3, (pw, ph_))

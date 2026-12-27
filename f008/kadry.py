@@ -92,7 +92,6 @@ KWARGS_PATCH_BY_KADR = {
     # поверх живого кадра» (как у map/act) не было реализовано в sh_dokument/sh_karta_yug вообще; добавил
     # параметр bg туда (как у sh_map/sh_act) и развожу фон здесь же материалом по соседним кадрам/тексту листа.
     "55": {"bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 25.0}]},   # «Декабрь-91» книга — фон Кремль·1991
-    "73": {"bg": ["foto", {"key": "viskuli_02.jpg"}]},                            # «фон кадр 72» по тексту листа (viskuli_02 — подписание, не здание)
     "74": {"bg": ["roll", {"name": "G_fGa-C0Pgtfg.mkv", "src_start": 8.0}]},     # «на экране кадр G_fGa-C0Pgtfg 0:08» по тексту листа
     "78": {"zoom": 0.02},  # его слово 27.12 (лист K2 №14): Ken Burns слишком крупно — текстура неразличима, уменьшил наезд
     "84": {"bg": ["roll", {"name": "hronika_flag1991_1.mkv", "src_start": 30.0}], "stamp": "В архив"},  # его слово 27.12 (лист №17): штамп не рисовался — добавлен stamp= в sh_dokument
@@ -103,7 +102,10 @@ KWARGS_PATCH_BY_KADR = {
            "bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 0.0}]},  # «фон кадр 40» — тот же ролик/секунды
     "66": {"icon": "chair", "motion": "pulse", "crack": True,
            "bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 303.0}]},  # 5:03 = 303 с, тот же ролик, что и в листе
-    "73": {"icon": None, "crack": True},  # bg уже задан выше (viskuli_02) — трещина без фигурки (карты СССР-силуэта в ikon.py нет)
+    # его слово 27.12 (разбор листа K2 №5 ПРИШЛОСЬ ПОФИКСИТЬ): здесь выше БЫЛ второй "73" — дублирующийся
+    # ключ в том же словаре молча перекрывал bg=viskuli_02, кадр падал на lamp_bg/ambient (отсюда «Ельцин
+    # у Белого дома» вместо Вискулей на пробе) — слит в одну запись, дублей ключей в этом словаре больше нет.
+    "73": {"icon": None, "crack": True, "bg": ["foto", {"key": "viskuli_02.jpg"}]},
     # 102 НЕ переведён в ikon_act (честно, его слово 27.12): в K3 уже было бы 4 ikon_act (102/107/110/118) —
     # гейт «чаще 3 раз на кусок»; оставлен foto (fallback-цепочка), без иконки-флажков.
     "107": {"icon": "flag", "motion": "row", "count": 8, "fall": 7,
@@ -514,13 +516,19 @@ GENERIC_FALLBACK_KINDS = {"counter", "act", "words", "quote", "calendar", "stamp
 
 QUOTE_RE = re.compile(r"«([^»]+)»")
 BG_ROLL_RE = re.compile(r"(?:поверх|фон)\s+roll\s+(\S+)\s+" + TIME_RANGE_RE.pattern)
+# те же сокращения, что ROLL_ABBREV в build_common.py (его слово 27.12: K3 падал — «фон roll milan …» у
+# kadr93 резолвился в буквальное имя «milan» вместо настоящего файла; тот же класс, что и в split2/left-right)
+_BG_ROLL_ABBREV = {"G9": "G9_qYVsKoQXATY.webm", "G11": "G11_q1uvWql_7J4.webm", "G8": "G_fGa-C0Pgtfg.mkv",
+                    "N1": "N1_I091dWVlDfo.mkv", "N4": "N4_tfDNXWT_aww_full.mkv", "N5": "N5_WFii6wFqPC4.mkv",
+                    "N6": "N6_u15XaoJ8LpA.mkv", "N8": "N8_sgavVwQLRKc.mkv", "milan": "N_milan_chast1_qtw42CyNRJw.mkv"}
 
 
 def _bg_from_text(text):
     m = BG_ROLL_RE.search(text)
     if not m: return None
     kv_tail = parse_kv(text[m.end():])
-    sub = {"name": bn(m.group(1)), "src_start": round(mmss(m.group(2)), 2)}
+    tok = m.group(1)
+    sub = {"name": _BG_ROLL_ABBREV.get(tok, bn(tok)), "src_start": round(mmss(m.group(2)), 2)}
     if "place" in kv_tail: sub["place"] = kv_tail["place"]
     return ["roll", sub]
 

@@ -73,7 +73,8 @@ def _mmss(s):
 # поэтому раскрываем явным списком (его слово 26.12, брак листа К1)
 ROLL_ABBREV = {"G9": "G9_qYVsKoQXATY.webm", "G11": "G11_q1uvWql_7J4.webm", "G8": "G_fGa-C0Pgtfg.mkv",
                "N1": "N1_I091dWVlDfo.mkv", "N4": "N4_tfDNXWT_aww_full.mkv", "N5": "N5_WFii6wFqPC4.mkv",
-               "N6": "N6_u15XaoJ8LpA.mkv", "N8": "N8_sgavVwQLRKc.mkv"}
+               "N6": "N6_u15XaoJ8LpA.mkv", "N8": "N8_sgavVwQLRKc.mkv",
+               "milan": "N_milan_chast1_qtw42CyNRJw.mkv"}  # его слово 27.12: K3 падал — «milan» в тексте листа (kadr93/131) не было в сокращениях
 
 
 def _parse_raw_subspec(raw):
@@ -187,15 +188,20 @@ def spec_for(piece):
     return spec
 
 
+AMBIENT_EXCLUDE = {"antall_01.jpg"}  # его слово 27.12 (разбор листа K2): названный портрет («Йожеф Анталл»)
+# всплывал анонимным фоном в чужих кадрах — читается как «то же фото ещё раз», хотя формально ≤2 по гейту;
+# не кладём в ротацию подложек именованные одиночные портреты с подписью-именем.
+
+
 def ambient_for(piece, minimum=4):
     """набор фото-подложек для текстовых кадров (S.AMBIENT, задание 23.12: пустой фон — брак): берём ключи
     фото, которые реально встречаются в этом куске (foto/golos_okno.foto), без дублей"""
     rows = load_kadry(piece)
     keys = []
     for r in rows:
-        if r["vid"] == "foto" and "key" in r["kwargs"] and r["kwargs"]["key"] not in keys:
+        if r["vid"] == "foto" and "key" in r["kwargs"] and r["kwargs"]["key"] not in keys and r["kwargs"]["key"] not in AMBIENT_EXCLUDE:
             keys.append(r["kwargs"]["key"])
-        if r["vid"] == "golos_okno" and r["kwargs"].get("foto") and r["kwargs"]["foto"] not in keys:
+        if r["vid"] == "golos_okno" and r["kwargs"].get("foto") and r["kwargs"]["foto"] not in keys and r["kwargs"]["foto"] not in AMBIENT_EXCLUDE:
             keys.append(r["kwargs"]["foto"])
     if len(keys) < minimum:
         DROP_WARNINGS.append("%s: фото-подложек только %d (< %d) — текстовых кадров с дефолтным фоном может не хватить, добавить фото в кусок" % (piece, len(keys), minimum))
