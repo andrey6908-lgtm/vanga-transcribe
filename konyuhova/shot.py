@@ -1333,3 +1333,5 @@ def used_files(frame):
     for ov in frame.get("overlays", []):
         if ov.get("file"): out.append(ov["file"])
     return [f for f in out if f]
+
+import shot_extra  # noqa: F401 — второй механик (27.12.2026): 18 доп. наложений + flip/circle, OVERLAY мутируется там

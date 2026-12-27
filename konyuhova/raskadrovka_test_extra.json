@@ -1,0 +1,477 @@
+[
+ {
+  "id": "E1",
+  "block": 0,
+  "t0": 0.0,
+  "t1": 2.2,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "silhouettes",
+    "n": 6,
+    "mode": "fade",
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E2",
+  "block": 0,
+  "t0": 2.2,
+  "t1": 4.4,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 2.2,
+   "e": 4.7,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "dots",
+    "from_n": 15,
+    "to_text": "миллионы",
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E3",
+  "block": 0,
+  "t0": 4.4,
+  "t1": 6.6,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 4.4,
+   "e": 6.9,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "keys5",
+    "words": [
+     "ДОМ",
+     "ЮРТА",
+     "СТЕПЬ",
+     "ЛЁД",
+     "ХРАМ"
+    ],
+    "pos": "bottom",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E4",
+  "block": 0,
+  "t0": 6.6,
+  "t1": 8.8,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 6.6,
+   "e": 9.1,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "text_shrink",
+    "long": "она прошла пешком тысячи километров без денег и документов",
+    "short": [
+     "ПЕШКОМ",
+     "БЕЗ ДЕНЕГ"
+    ],
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E5",
+  "block": 0,
+  "t0": 8.8,
+  "t1": 11.0,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 8.8,
+   "e": 11.3,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "words_pair",
+    "keep": "ВЕРА",
+    "strike": "СТРАХ",
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E6",
+  "block": 0,
+  "t0": 11.0,
+  "t1": 13.2,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "frames4",
+    "labels": [
+     "ДЕТСТВО",
+     "СТРАННИЦА",
+     "МОНАСТЫРЬ",
+     "ЧУДО"
+    ],
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E7",
+  "block": 0,
+  "t0": 13.2,
+  "t1": 15.4,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 2.2,
+   "e": 4.7,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "ghost_outline",
+    "shape": "church",
+    "pos": "center",
+    "scale": 1.0,
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E8",
+  "block": 0,
+  "t0": 15.4,
+  "t1": 17.6,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 4.4,
+   "e": 6.9,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "horizon_dark",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E9",
+  "block": 0,
+  "t0": 17.6,
+  "t1": 19.8,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 6.6,
+   "e": 9.1,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "cross_row",
+    "n_filled": 5,
+    "n_empty": 3,
+    "pos": "bottom",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E10",
+  "block": 0,
+  "t0": 19.8,
+  "t1": 22.0,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 8.8,
+   "e": 11.3,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "text_rebuild",
+    "from_text": "ЧУДО",
+    "to_text": "ВЕРА",
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E11",
+  "block": 0,
+  "t0": 22.0,
+  "t1": 24.2,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 11.0,
+   "e": 13.5,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "haze",
+    "dir": "in",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E12",
+  "block": 0,
+  "t0": 24.2,
+  "t1": 26.4,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 2.2,
+   "e": 4.7,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "eye_dark",
+    "pos": "center",
+    "scale": 1.0,
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E13",
+  "block": 0,
+  "t0": 26.4,
+  "t1": 28.6,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 4.4,
+   "e": 6.9,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "tracks2",
+    "mode": "split",
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E14",
+  "block": 0,
+  "t0": 28.6,
+  "t1": 30.8,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 6.6,
+   "e": 9.1,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "card_wall",
+    "items": [
+     "1931",
+     "1945",
+     "1952",
+     "1963",
+     "1971",
+     "1988"
+    ],
+    "light": "1952",
+    "light_text": "ЗНАК",
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E15",
+  "block": 0,
+  "t0": 30.8,
+  "t1": 33.0,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 8.8,
+   "e": 11.3,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "film_frame",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E16",
+  "block": 0,
+  "t0": 33.0,
+  "t1": 35.2,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 11.0,
+   "e": 13.5,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "board",
+    "text": "ВОРОНЕЖ — КУРСК",
+    "pos": "top",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E17",
+  "block": 0,
+  "t0": 35.2,
+  "t1": 37.4,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 2.2,
+   "e": 4.7,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "rec_scale",
+    "dir": "fwd",
+    "label": "СЕЙЧАС",
+    "pos": "bottom",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E18",
+  "block": 0,
+  "t0": 37.4,
+  "t1": 39.6,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 4.4,
+   "e": 6.9,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "scheme",
+    "kind": "hand",
+    "labels": [
+     "РУКА",
+     "СТЕНКА",
+     "ПРОБА"
+    ],
+    "pos": "center",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E19",
+  "block": 0,
+  "t0": 39.6,
+  "t1": 41.8,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 6.6,
+   "e": 9.1,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "year",
+    "text": "1931",
+    "to": "1991",
+    "anim": "flip",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ },
+ {
+  "id": "E20",
+  "block": 0,
+  "t0": 41.8,
+  "t1": 44.0,
+  "base": {
+   "type": "video",
+   "file": "test_clip_01.mp4",
+   "s": 8.8,
+   "e": 11.3,
+   "motion": "still_zoom"
+  },
+  "overlays": [
+   {
+    "type": "doc",
+    "text": "Протокол осмотра.\nСвидетель показала, что видела воду в колодце.",
+    "highlight": "видела воду в колодце",
+    "circle_word": true,
+    "anim": "circle",
+    "pos": "right",
+    "at": 0.0,
+    "until": 2.2
+   }
+  ]
+ }
+]
