@@ -6990,9 +6990,10 @@
   "overlays": [
    {
     "type": "doc",
-    "file": "litrossia_zapiska_3156a_1971.html",
     "highlight": "",
-    "anim": "fly"
+    "anim": "fly",
+    "text": "Записка № 3156-А · ЦК КПСС · 1971",
+    "sub": "текст по публикации, подлинник не выложен · «Литературная Россия», 2023"
    },
    {
     "type": "word",

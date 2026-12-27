@@ -49,6 +49,8 @@ def gate_files(frames, bad):
         for fn in S.used_files(f):
             if any(fn.endswith(ext) for ext in (".mp4", ".mov", ".webm", ".mkv", ".avi")): need_video.add(fn)
             elif fn: need_photo.add(fn)
+            if fn and not any(fn.endswith(ext) for ext in (".mp4", ".mov", ".webm", ".mkv", ".avi", ".jpg", ".jpeg", ".png", ".webp")):
+                bad.append("НЕ КАРТИНКА/ВИДЕО по расширению: кадр %s, файл %r (PIL/ffmpeg не откроют)" % (f["id"], fn))
     for fn in sorted(need_video):
         p = S.apath("clips", fn)
         if not os.path.exists(p) or os.path.getsize(p) < 2000:
