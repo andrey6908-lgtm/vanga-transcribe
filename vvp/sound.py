@@ -71,6 +71,7 @@ def box(x, k):
 
 def lp(x, cut):
     """Однополюсный ФНЧ: рекурсия через scipy.lfilter (быстро), иначе — каскад скользящих средних."""
+    cut = float(np.mean(cut))
     a = float(np.exp(-2 * np.pi * cut / SR))
     try:
         from scipy.signal import lfilter
@@ -151,14 +152,18 @@ def impact(dur=1.4, low=52):
 
 
 def riser(dur=1.6):
+    """Подъём перед ударом: шум «раскрывается» вверх (смесь трёх полос) плюс восходящий тон.
+    Частоту фильтра менять по времени нельзя — поэтому смешиваем три фиксированные полосы."""
     n = int(dur * SR)
     t = np.arange(n, dtype=np.float32) / SR
     k = (t / dur) ** 1.7
     nz = np.random.default_rng(23).normal(0, 1, n).astype(np.float32)
-    x = hp(nz, 300 + 5200 * k) * k * 0.45
+    low, mid, high = hp(nz, 400), hp(nz, 1800), hp(nz, 5200)
+    band = low * (1 - k) + mid * np.clip(1 - np.abs(k - 0.5) * 2, 0, 1) + high * k
+    x = band * k * 0.45
     f = 180 * (1 + 3.2 * k)
     x += np.sin(2 * np.pi * np.cumsum(f) / SR).astype(np.float32) * k * 0.18
-    return x
+    return x.astype(np.float32)
 
 
 def tick(dur=0.07, f=2300):
