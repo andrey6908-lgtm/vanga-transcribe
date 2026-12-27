@@ -772,7 +772,7 @@ CROP_RULES = {
     "hronika_crimea2014_1.mkv": {"top": 0.16, "right": 0.16}, "hronika_crimea2014_2.mkv": {"top": 0.16, "right": 0.16},  # euronews верх-право (12% не срезал до конца — К4 №4)
     "hronika_march2014_1.mkv": {"top": 0.14},  # Nevex.TV верх-лево
     "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
-    "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.12},  # RTÉ News верх-лево
+    "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.18, "left": 0.10},  # RTÉ News верх-лево (12% top-only не убрал — K6 №3)
     "G_vj1IIlqGeu8.mkv": {"top": 0.12},  # BBC верх-лево
     "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх) — подтверждено листом, работает
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
@@ -987,7 +987,7 @@ def _doc_exists(key):
     return bool(_glob2.glob(os.path.join(base2, stem + ".*")) + _glob2.glob(os.path.join(base, stem + ".*")))
 
 # ── документ, который действует: подлетает, раскрывается, строка загорается, слово вычёркивается
-def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None, bg=None, bg_dark=0.55, crop=None, highlight=False, stamp=None):
+def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None, bg=None, bg_dark=0.4, crop=None, highlight=False, stamp=None):
     """key — скан/страница (f5.foto); None или файла нет на диске к моменту рендера — рисуем СТИЛИЗАЦИЮ
     (заголовок издания/ведомства + дата + строки сценария, с подписью recon_note|«реконструкция», его слово
     26.12: четыре дыры доком закрыты навсегда стилизацией, ещё три — если скан не подвезли к рендеру);
@@ -1223,6 +1223,15 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         kind_count[kind] = kind_count.get(kind, 0) + 1
         if kind == "roll" and not (args.get("place") or args.get("word_")):
             raise SystemExit("ГЕЙТ: голый клип без наложения у %.1f с (roll, %s) — нужна подпись или слово поверх (задание «ПРАВИЛА»)" % (t0, args.get("name", "")))
+        # его слово 28.12 (K4 №5, ГРАБЛИ п.1 повтор): place/подпись — только «кто/что · место · дата»,
+        # не служебный техкомментарий в кадре. Длиннее 60 знаков или с «не реализован/архитектура/TODO/
+        # fallback/не поддерживает» в тексте — брак, даже если по смыслу «честно», это всё равно читается
+        # зрителем как техзаглушка.
+        place_val = args.get("place")
+        if place_val and isinstance(place_val, str):
+            bad_words = ("не реализован", "архитектура", "todo", "fallback", "не поддерж", "(", ")")
+            if len(place_val) > 60 or any(w in place_val.lower() for w in bad_words):
+                raise SystemExit("ГЕЙТ: подпись места похожа на техкомментарий, не на «кто/что · место · дата» (кадр %.1f с, %s): %r" % (t0, kind, place_val))
         amb = args.pop("amb", None)
         if kind in AMBIENT_KINDS and not (args.get("bg") or args.get("bg_key")):
             if amb: AMB_PICK[i] = amb; used[amb] = used.get(amb, 0) + 1
