@@ -15,6 +15,11 @@ COINS = Particles(14, 23, "coin")
 
 
 # ───────────────────────── общие детали ─────────────────────────
+def trl(v, dec=0):
+    """ВВП России — сотни ТРИЛЛИОНОВ рублей. Показываем 201, а не 201 000 000."""
+    return (("%%.%df" % dec) % v).replace(".", ",") + " ТРЛН ₽"
+
+
 def panel(d, box, t=1.0, fill=(14, 23, 46, 232), edge=CYAN, r=18, ew=3):
     """Карточка с въездом снизу и светящейся кромкой слева."""
     p = spring(t)
@@ -151,7 +156,7 @@ def big_number(d, cy, value, t, size=190, color=GOLD, suffix="", label=None, gro
     txt = money(v) + suffix
     d.text((W / 2 * S, cy * S), txt, font=f, anchor="mm", fill=color + (int(255 * clamp(p * 1.3)),))
     if label:
-        d.text((W / 2 * S, (cy + sz * 0.52) * S), label, font=font(34, 700), anchor="mm",
+        d.text((W / 2 * S, (cy + sz * 0.70) * S), label, font=font(36, 700), anchor="mm",
                fill=GREY + (int(255 * seg(t, 0.3, 0.7)),))
 
 
@@ -182,12 +187,13 @@ def s01(d, t, D):
             x = 300 + i * 120
             f = font(44, 800)
             w = d.textlength(txt, font=f) / S + 44
-            rr(d, (x - w / 2, yy - 32, x + w / 2, yy + 32), 10, fill=(18, 30, 58, int(230 * p)))
+            rr(d, (x - w / 2, yy - 32, x + w / 2, yy + 32), 10, fill=(28, 46, 88, int(240 * p)))
+            rr(d, (x - w / 2, yy - 32, x - w / 2 + 6, yy + 32), 3, fill=CYAN + (int(255 * p),))
             d.text((x * S, yy * S), txt, font=f, anchor="mm", fill=WHITE + (int(255 * p),))
     # цифра
     if t > 1.9:
         tt = t - 1.9
-        big_number(d, 470, 201_000_000, tt, 168, GOLD, "", "ТРИЛЛИОНОВ РУБЛЕЙ ЗА ГОД")
+        big_number(d, 470, 201, tt, 210, GOLD, " ТРЛН ₽", "ВСЁ, ЧТО СТРАНА ПРОИЗВЕЛА ЗА ГОД")
         if tt > 1.2:
             d.text((W / 2 * S, 300 * S), "ВВП РОССИИ", font=font(40, 700), anchor="mm",
                    fill=CYAN + (int(255 * seg(tt, 1.2, 1.6)),))
@@ -266,11 +272,23 @@ def s03(d, t, D):
     fx = {"tone": (16, 12, 6), "energy": 0.7}
     floor = 880
     # прилавок
-    p0 = ease_out(seg(t, 0, 0.5))
+    p0 = ease_out(seg(t, 0, 0.32))
     if p0 > 0.02:
         rr(d, (520, floor - 10, 1400, floor + 26), 8, fill=(44, 60, 100, int(255 * p0)))
         rr(d, (560, floor + 26, 1360, 1010), 4, fill=(26, 38, 70, int(255 * p0)))
-        d.text((960 * S, (floor + 70) * S), "ПЕКАРНЯ", font=font(34, 800), anchor="mm", fill=GREY + (int(220 * p0),), )
+        d.text((960 * S, (floor + 70) * S), "ПЕКАРНЯ", font=font(34, 800), anchor="mm", fill=GREY + (int(220 * p0),))
+        # вывеска и полка с хлебом на заднем плане
+        pv = spring(seg(t, 0.25, 0.8))
+        if pv > 0.02:
+            rr(d, (760 - 180 * pv, 330, 760 + 180 * pv, 406), 12, fill=(32, 48, 88, int(240 * pv)))
+            if pv > 0.5:
+                d.text((760 * S, 368 * S), "СВЕЖИЙ ХЛЕБ", font=font(34, 800), anchor="mm", fill=GOLD + (255,))
+        ps = spring(seg(t, 0.45, 1.0))
+        if ps > 0.02:
+            for row in (0, 1):
+                rr(d, (560, 470 + row * 120, 980, 478 + row * 120), 4, fill=(50, 68, 112, int(255 * ps)))
+                for i in range(4):
+                    icon(d, "bread", 620 + i * 108, 440 + row * 120, 34 * ps, (196, 150, 70), int(230 * ps))
     human(d, 700, floor - 10, 230, (120, 150, 210), 255, arm=0.35 * pulse(t, 1.4), step=0)
     # печь
     rr(d, (1120, floor - 230, 1360, floor - 10), 10, fill=(40, 54, 92, 255))
@@ -296,7 +314,7 @@ def s03(d, t, D):
     # счётчик страны
     if t > 3.6:
         v = 100 * ease_out(seg(t, 3.7, 4.4), 2)
-        gdp_meter(d, 960, 240, v, 2600, t, 620, "ЧЕК СТРАНЫ ЗА ГОД")
+        gdp_meter(d, 960, 240, v, 2600, t, 620, "ЗАПИСЬ В ЧЕКЕ СТРАНЫ")
         if t > 4.2:
             badge(d, 960, 150, "+ 100 ₽ В ВВП", MINT, seg(t, 4.2, 4.7))
     if t > 5.1:
@@ -366,7 +384,7 @@ def s05(d, t, D):
                 icon(d, kinds[k % 14], x, y, 34 * p * (1 - shrink * 0.6), cols[k % 14], a)
     if t > 5.6:
         tt = t - 5.6
-        big_number(d, 520, 201_000_000, tt, 200, GOLD, "", "РАБОТА СТРАНЫ, ПРЕВРАЩЁННАЯ В ОДНУ ЦИФРУ")
+        big_number(d, 520, 201, tt, 230, GOLD, " ТРЛН ₽", "РАБОТА СТРАНЫ, ПРЕВРАЩЁННАЯ В ОДНУ ЦИФРУ")
         if tt > 1.4:
             badge(d, 660, 700, "ЭТО НЕ ДЕНЬГИ В БАНКЕ", RED, seg(tt, 1.4, 1.9))
             badge(d, 1270, 700, "ЭТО СДЕЛАННАЯ РАБОТА", MINT, seg(tt, 1.7, 2.2))
@@ -413,19 +431,19 @@ def s07(d, t, D):
         d.text((960 * S, 240 * S), "СЧИТАЕТСЯ ТОЛЬКО НОВОЕ", font=font(62, 800), anchor="mm",
                fill=WHITE + (int(255 * ease_out(seg(t, 0.5, 1.0))),))
     floor = 860
-    pn = spring(seg(t, 1.1, 1.7))
+    pn = spring(seg(t, 0.5, 1.1))
     if pn > 0.02:
         human(d, 430, floor, 220 * pn, (110, 140, 200), int(255 * pn))
         d.text((430 * S, (floor + 54) * S), "СОСЕД", font=font(32, 800), anchor="mm", fill=GREY + (int(255 * pn),))
-    pm = spring(seg(t, 1.5, 2.1))
+    pm = spring(seg(t, 0.8, 1.4))
     if pm > 0.02:
         human(d, 1490, floor, 220 * pm, (120, 170, 230), int(255 * pm))
         d.text((1490 * S, (floor + 54) * S), "ТЫ", font=font(32, 800), anchor="mm", fill=GREY + (int(255 * pm),))
     # велосипед едет от соседа к тебе
-    pb = ease_io(seg(t, 2.3, 3.6))
+    pb = ease_io(seg(t, 2.0, 3.4))
     bx = 640 + (1180 - 640) * pb
-    if t > 2.1:
-        a = int(255 * spring(seg(t, 2.1, 2.5)))
+    if t > 1.5:
+        a = int(255 * spring(seg(t, 1.5, 2.0)))
         for s in (-1, 1):
             circle(d, bx + s * 62, floor - 60, 58, outline=CYAN + (a,), width=8)
         line(d, (bx - 62, floor - 60), (bx + 10, floor - 150), CYAN + (a,), 7)
@@ -434,7 +452,7 @@ def s07(d, t, D):
         line(d, (bx - 20, floor - 150), (bx + 54, floor - 162), CYAN + (a,), 7)
         rr(d, (bx - 34, floor - 166, bx + 6, floor - 152), 6, fill=CYAN + (a,))
     if t > 2.4:
-        arrow(d, (560, floor - 250), (1340, floor - 250), GOLD, 7, 28, ease_out(seg(t, 2.4, 3.3)))
+        arrow(d, (560, floor - 250), (1340, floor - 250), GOLD, 7, 28, ease_out(seg(t, 2.2, 3.1)))
         if t > 3.0:
             p1 = seg(t, 3.0, 3.4)
             d.text((760 * S, (floor - 300) * S), "купил за 5 000 ₽", font=font(36, 700), anchor="mm", fill=GOLD + (int(255 * p1),))
@@ -458,14 +476,13 @@ def s08(d, t, D):
     arrow(d, (640, y + 120), (1380, y + 120), CYAN, 7, 28, pb)
     d.text((1010 * S, (y + 74) * S), "велосипед", font=font(34, 700), anchor="mm", fill=CYAN + (int(255 * pb),))
     # счётчик дрожит, но стоит
-    v = 201_000_000
     jitter = math.sin(t * 22) * 3 * max(0.0, 1 - seg(t, 3.4, 4.0))
-    f = font(136, 800, True)
-    d.text((960 * S, (640 + jitter) * S), money(v), font=f, anchor="mm", fill=GOLD + (255,))
+    f = font(150, 800, True)
+    d.text((960 * S, (640 + jitter) * S), trl(201), font=f, anchor="mm", fill=GOLD + (255,))
     d.text((960 * S, 730 * S), "ВВП СТРАНЫ", font=font(32, 700), anchor="mm", fill=GREY + (255,))
     if t > 2.6:
         p = seg(t, 2.6, 3.3)
-        d.text((960 * S, 540 * S), "БЫЛО 201 000 000   →   СТАЛО 201 000 000", font=font(38, 700), anchor="mm",
+        d.text((960 * S, 470 * S), "БЫЛО 201 ТРЛН   →   СТАЛО 201 ТРЛН", font=font(42, 700), anchor="mm",
                fill=WHITE + (int(220 * p),))
     if t > 3.6:
         cross(d, 960, 640, 150, RED, seg(t, 3.6, 4.5), 16)
@@ -486,7 +503,7 @@ def s09(d, t, D):
         d.text((960 * S, 236 * S), "СЧИТАЕТСЯ ТОЛЬКО ПРОДАННОЕ", font=font(58, 800), anchor="mm",
                fill=WHITE + (int(255 * ease_out(seg(t, 0.4, 0.95))),))
     floor = 870
-    p = spring(seg(t, 1.2, 1.9))
+    p = spring(seg(t, 0.5, 1.2))
     if p > 0.02:
         a = int(255 * p)
         house(d, 700, floor + 30, 520 * p, (40, 58, 98), a, True, (255, 197, 61))
@@ -495,9 +512,9 @@ def s09(d, t, D):
             human(d, x, floor, 120 * p, (120, 150, 210), a, step=0.2 * math.sin(t * 4 + i))
     # пирожки
     for i in range(5):
-        pp = spring(seg(t, 2.2 + i * 0.16, 2.6 + i * 0.16))
+        pp = spring(seg(t, 1.5 + i * 0.16, 1.95 + i * 0.16))
         if pp > 0.02:
-            icon(d, "bread", 1210 + (i % 3) * 110, 640 + (i // 3) * 110, 38 * pp, GOLD, int(255 * pp))
+            icon(d, "bread", 1230 + (i % 3) * 140, 640 + (i // 3) * 140, 56 * pp, GOLD, int(255 * pp))
     if t > 3.2:
         pz = spring(seg(t, 3.2, 3.8))
         rr(d, (1180 - 200 * pz, 300, 1180 + 200 * pz, 450), 16, fill=(14, 24, 48, int(240 * pz)))
@@ -523,7 +540,7 @@ def s10(d, t, D):
     for i in range(6):
         pp = spring(seg(t, 0.3 + i * 0.1, 0.75 + i * 0.1))
         if pp > 0.02:
-            icon(d, "bread", 640 + i * 136, floor - 92, 40 * pp, GOLD, int(255 * pp))
+            icon(d, "bread", 640 + i * 136, floor - 100, 54 * pp, GOLD, int(255 * pp))
     human(d, 500, floor + 10, 190 * p, (150, 170, 220), a, arm=0.25 * pulse(t, 1.0))
     for i, x in enumerate((1460, 1600)):
         pc = spring(seg(t, 0.8 + i * 0.2, 1.3 + i * 0.2))
@@ -622,14 +639,14 @@ def s12(d, t, D):
         line(d, (x, yy), (x + 240, yy + 18), (160, 190, 235, a), 3)
     # город: дома стоят, потом ломаются
     broke = seg(t, 2.1, 3.1)
-    for i, (x, w) in enumerate(((420, 210), (660, 260), (930, 230), (1200, 280), (1480, 220))):
-        p = spring(seg(t, 0.9 + i * 0.1, 1.4 + i * 0.1))
+    for i, (x, w) in enumerate(((400, 260), (680, 330), (960, 290), (1250, 350), (1540, 270))):
+        p = spring(seg(t, 0.25 + i * 0.09, 0.75 + i * 0.09))
         if p < 0.02:
             continue
         tilt = broke * (8 + i * 3) * (1 if i % 2 else -1)
-        hh = w * 0.62 * (1 - broke * (0.45 + 0.12 * (i % 3)))
+        hh = w * 1.05 * (1 - broke * (0.45 + 0.12 * (i % 3)))
         a = int(255 * p)
-        rr(d, (x - w / 2 + tilt, floor - hh, x + w / 2 + tilt, floor), 6, fill=(44, 52, 78, a))
+        rr(d, (x - w / 2 + tilt, floor - hh, x + w / 2 + tilt, floor), 6, fill=(66, 78, 116, a))
         if broke < 0.5:
             for j in (0, 1):
                 for k in (-1, 1):
@@ -658,12 +675,12 @@ def s13(d, t, D):
     if t < 1.1:
         d.text((960 * S, 480 * S), "А ТЕПЕРЬ СМОТРИ, ЧТО ДЕЛАЕТ ВВП", font=font(58, 800), anchor="mm",
                fill=WHITE + (int(255 * spring(seg(t, 0.05, 0.55))),))
-    words = [("БЕТОН", 2.0), ("КРАНЫ", 2.6), ("РАБОЧИЕ", 3.2), ("НОВЫЕ ДОМА", 3.8)]
+    words = [("БЕТОН", 2.0), ("КРАНЫ", 2.75), ("РАБОЧИЕ", 3.5), ("НОВЫЕ ДОМА", 4.25)]
     # краны и дома растут
     for i, x in enumerate((430, 1500)):
-        p = spring(seg(t, 1.3 + i * 0.25, 2.0 + i * 0.25))
+        p = spring(seg(t, 1.0 + i * 0.2, 1.7 + i * 0.2))
         if p > 0.02:
-            crane(d, x, floor, 360 * p, int(255 * p))
+            crane(d, x, floor, 430 * p, int(255 * p), (140, 172, 240))
     for i, (x, w) in enumerate(((700, 230), (960, 250), (1230, 240))):
         p = ease_out(seg(t, 2.2 + i * 0.35, 3.3 + i * 0.35), 2)
         if p > 0.02:
@@ -679,15 +696,15 @@ def s13(d, t, D):
         if p > 0.02:
             human(d, x, floor, 130 * p, (120, 200, 170), int(230 * p), arm=0.3 * pulse(t * 1.4, 0.7))
     for w, t0 in words:
-        p = spring(seg(t, t0, t0 + 0.35)) * (1 - ease_in(seg(t, t0 + 1.0, t0 + 1.3)))
+        p = spring(seg(t, t0, t0 + 0.3)) * (1 - ease_in(seg(t, t0 + 0.48, t0 + 0.72)))
         if p > 0.02:
             d.text((960 * S, 300 * S), w, font=font(int(70 * (0.7 + 0.3 * p)), 800), anchor="mm",
                    fill=MINT + (int(235 * clamp(p)),))
     if t > 4.6:
         graph(d, 1150, 760, 620, 330, [(i / 12.0, 0.15 + 0.78 * (i / 12.0) ** 1.5) for i in range(13)],
               seg(t, 4.6, 6.6), MINT, "ВВП", True)
-        v = 201_000_000 + 9_400_000 * ease_out(seg(t, 4.8, 6.6), 2)
-        d.text((400 * S, 420 * S), money(v), font=font(80, 800, True), anchor="mm", fill=GOLD + (255,))
+        v = 201.0 + 9.4 * ease_out(seg(t, 4.8, 6.6), 2)
+        d.text((400 * S, 420 * S), trl(v, 1), font=font(74, 800, True), anchor="mm", fill=GOLD + (255,))
         d.text((400 * S, 480 * S), "ВВП СТРАНЫ", font=font(28, 700), anchor="mm", fill=GREY + (255,))
         if t > 6.0:
             arrow(d, (400, 560), (400, 650), MINT, 8, 26, ease_out(seg(t, 6.0, 6.5)))
@@ -736,9 +753,9 @@ def s14(d, t, D):
 def s15(d, t, D):
     """Формула: ВВП делят на число людей."""
     fx = {"tone": (10, 18, 38), "energy": 1.0}
-    big = money(201_000_000)
+    big = trl(201)
     p = spring(seg(t, 0.05, 0.55))
-    d.text((960 * S, 320 * S), big, font=font(int(110 * (0.75 + 0.25 * p)), 800, True), anchor="mm",
+    d.text((960 * S, 320 * S), big, font=font(int(118 * (0.75 + 0.25 * p)), 800, True), anchor="mm",
            fill=GOLD + (int(255 * clamp(p)),))
     d.text((960 * S, 395 * S), "ВВП ВСЕЙ СТРАНЫ", font=font(30, 700), anchor="mm", fill=GREY + (int(255 * p),))
     if t > 0.9:
@@ -771,21 +788,22 @@ def s16(d, t, D):
         circle(d, cx, cy, r * 0.74 * p, fill=(236, 186, 92, int(250 * p)))
         d.text((cx * S, cy * S), "ВВП", font=font(int(64 * p), 800), anchor="mm", fill=(90, 58, 12, int(255 * p)))
     # режем на всё большее число кусков
-    stages = [(1.0, 8), (2.2, 40), (3.4, 160), (4.4, 420)]
+    stages = [(1.0, 8), (2.2, 36), (3.4, 90), (4.4, 150)]
     nn = 1
     for t0, n in stages:
         if t >= t0:
             nn = n
     if t > 1.0:
-        for i in range(min(nn, 420)):
+        for i in range(min(nn, 150)):
             ang = 2 * math.pi * i / nn + t * 0.05
-            line(d, (cx, cy), (cx + math.cos(ang) * r, cy + math.sin(ang) * r), (90, 58, 12, 210), 2 if nn > 40 else 4)
+            line(d, (cx, cy), (cx + math.cos(ang) * r, cy + math.sin(ang) * r), (110, 72, 16, 190), 2 if nn > 36 else 5)
+        d.text((cx * S, cy * S), "ВВП", font=font(62, 800), anchor="mm", fill=(70, 44, 8, 255))
     # счётчик едоков
     if t > 1.0:
         v = 0
         for t0, n in stages:
             if t >= t0:
-                v = {8: 8, 40: 1200, 160: 140_000_000, 420: 1_400_000_000}[n]
+                v = {8: 8, 36: 1200, 90: 140_000_000, 150: 1_400_000_000}[n]
         d.text((1420 * S, 430 * S), money(v), font=font(84, 800, True), anchor="mm", fill=CYAN + (255,))
         d.text((1420 * S, 500 * S), "ЕДОКОВ ЗА СТОЛОМ", font=font(30, 700), anchor="mm", fill=GREY + (255,))
         if t > 4.6:
@@ -804,9 +822,9 @@ def s17(d, t, D):
     """Китай и Люксембург: два разных рейтинга из одной цифры."""
     fx = {"tone": (12, 18, 36), "energy": 1.0}
     title_block(d, 150, "ОДНА ЦИФРА — ДВА РАЗНЫХ ОТВЕТА", None, min(1.0, t / 0.9), 50)
-    if t > 0.7:
+    if t > 0.3:
         bars(d, 180, 820, 700, 420,
-             [("КИТАЙ", 18.0, RED), ("ЛЮКСЕМБУРГ", 0.09, CYAN)], seg(t, 0.7, 3.4),
+             [("КИТАЙ", 18.0, RED), ("ЛЮКСЕМБУРГ", 0.09, CYAN)], seg(t, 0.3, 3.0),
              maxv=20.0, title="ВВП ВСЕЙ СТРАНЫ, ТРЛН $", fmt=lambda v: ("%.1f" % v).replace(".", ","))
     if t > 3.6:
         bars(d, 1040, 820, 700, 420,
@@ -843,10 +861,10 @@ def s18(d, t, D):
         p = ease_out(seg(tt, t0, t0 + 0.6), 2)
         if p > 0.02:
             x = 420 + i * 220
-            old = [60, 180, 9000, 800000, 40, 5000][i]
+            old = [60, 180, 900, 2400, 40, 5000][i]
             new = old * 1.3
             yy = 720 - 60 * p
-            rr(d, (x - 80, yy - 30, x + 80, yy + 30), 8, fill=(240, 246, 255, int(245 * p)))
+            rr(d, (x - 92, yy - 30, x + 92, yy + 30), 8, fill=(240, 246, 255, int(245 * p)))
             d.text((x * S, yy * S), money(old + (new - old) * p) + " ₽", font=font(28, 800), anchor="mm",
                    fill=(180, 40, 60, 255))
             arrow(d, (x, 760), (x, 700), RED, 5, 16, p)
@@ -927,6 +945,8 @@ def s20(d, t, D):
             col = CYAN if i < 20 else (RED if i > 26 else GOLD)
             line(d, (cx + math.cos(a) * r0, cy + math.sin(a) * r0),
                  (cx + math.cos(a) * r1, cy + math.sin(a) * r1), col + (int(255 * p),), 5 if i % 5 == 0 else 3)
+    if p > 0.5:
+        circle(d, cx - r * 0.3, cy - r * 0.42, r * 0.5, fill=(255, 255, 255, 8))
     # стрелка разгоняется
     if t > 0.7:
         sp = ease_out(seg(t, 0.7, 2.6), 2) * (0.72 + 0.06 * math.sin(t * 7))
@@ -983,7 +1003,7 @@ def s22(d, t, D):
     fx = {"tone": (8, 14, 32), "energy": 1.0}
     ticker(d, t, HEADLINES, 58)
     p = spring(seg(t, 0.05, 0.6))
-    d.text((960 * S, 290 * S), money(201_000_000), font=font(int(150 * (0.8 + 0.2 * p)), 800, True), anchor="mm",
+    d.text((960 * S, 290 * S), trl(201), font=font(int(158 * (0.8 + 0.2 * p)), 800, True), anchor="mm",
            fill=GOLD + (int(255 * clamp(p)),))
     labels = [("всё произведённое за год", 1.0, -520, 430, CYAN),
               ("только новое", 1.5, 520, 430, MINT),
@@ -1033,6 +1053,9 @@ def s23(d, t, D):
         pp = spring(seg(t, 1.9 + i * 0.18, 2.4 + i * 0.18))
         if pp > 0.02:
             icon(d, ["bread", "chip", "cart"][i], 700 + i * 260, 850, 46 * pp, [GOLD, CYAN, MINT][i], int(220 * pp))
+    if t > 2.4:
+        d.text((960 * S, 960 * S), "БЫЛО ПОНЯТНО? ПОСТАВЬ ЛАЙК — ЗНАЧИТ, ДЕЛАЕМ ДАЛЬШЕ", font=font(32, 700),
+               anchor="mm", fill=GREY + (int(255 * seg(t, 2.4, 2.9)),))
     COINS.draw(d, t * 0.6, 0.5)
     DUST.draw(d, t, 0.5)
     return fx
