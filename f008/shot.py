@@ -869,7 +869,7 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
         # маленьким ВСЕГДА, потолок 74% тут вообще не участвует; если авто-кроп не задан — обрежем верхнюю
         # часть скана (кроп по высоте), чтобы пропорция стала шире и pw реально вырос
         iw0, ih0 = im.size
-        if ih0 / iw0 > 1.25: im = im.crop((0, 0, iw0, int(ih0 * 0.55)))
+        if ih0 / iw0 >= 1.2: im = im.crop((0, 0, iw0, int(ih0 * 0.55)))  # его слово 27.12: doc_dekabr91_kniga ровно 1.25 — порог >1.25 его не ловил
     iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
     if pw > W * 0.74: pw = int(W * 0.74); ph_ = int(pw * ih / iw)  # его слово 27.12 (лист K2 №15, повтор): всё ещё мелко — 62%→74%
     print("DOC-SIZE-DEBUG: key=%r crop=%r src_size=%s final_pw=%d final_ph=%d W=%d (доля=%.0f%%)"
