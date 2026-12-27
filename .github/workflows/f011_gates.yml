@@ -32,7 +32,17 @@ jobs:
         run: |
           cd f011 && python3 gates.py --raskadrovka "$RASK" || true
           cat out/gates_report.json | python3 -c "import json,sys; r=json.load(sys.stdin); print('bad:',len(r['bad'])); print('warn:',len(r['warn']))"
+      - name: таблица всех иконок (его команда 27.12, п.3)
+        run: cd f011 && python3 make_ikon_table.py
+      - name: публикация таблицы иконок
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view f011-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f011-out -R ${{ github.repository }} -t "F011 — рендер" -n "Пробы, чанки и готовые куски «Три генсека»"
+          gh release upload f011-out f011/out/ikon_table.jpg -R ${{ github.repository }} --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: f011-gates-report
-          path: f011/out/gates_report.json
+          path: |
+            f011/out/gates_report.json
+            f011/out/ikon_table.jpg

@@ -204,7 +204,7 @@ def pos_xy(pos):
     }.get(pos or "center", (W // 2, H // 2))
 
 OV_SIZES = {"plashka": (900, 110), "caption": (820, 90), "year": (520, 220), "number": (560, 260),
-            "doc": (1075, 739), "checklist": (560, 420), "timeline": (1400, 140), "date_strip": (420, 500),
+            "doc": (1075, 739), "checklist": (560, 420), "timeline": (1400, 140), "date_strip": (1400, 160),
             "split_label": (300, 70), "clock": (260, 260), "scale": (560, 300), "photo_print": (600, 740),
             "title": (1200, 220), "q": (260, 260)}
 
@@ -215,7 +215,7 @@ def pos_xy_safe(pos, w, h):
     y = min(max(y, SAFE_Y + h / 2), H - SAFE_Y - h / 2)
     return int(round(x)), int(round(y))
 
-DEFAULT_POS = {"doc": "right", "photo_print": "left", "date_strip": "left", "checklist": "left", "clock": "tr"}
+DEFAULT_POS = {"doc": "right", "photo_print": "left", "date_strip": "center", "checklist": "left", "clock": "tr"}
 
 def zone_rect(ov_type, pos=None):
     """приближённый прямоугольник, который занимает оверлей — для гейта «текст на текст» (ЗАДАЧА 2).
@@ -272,6 +272,14 @@ def measured_rect(ov, frame=None):
         x, y = pos_xy_safe(ov.get("pos") or DEFAULT_POS["doc"], cw, ch)
         y0 = (SAFE_Y + 40) if has_plashka else (y - ch // 2)
         return (x - cw // 2, y0, x + cw // 2, y0 + ch)
+    if t == "date_strip":   # зеркалит геометрию ov_date_strip: ряд плиток 160×100, центр/лево/право
+        n = max(1, len(ov.get("items", [])))
+        total_w = n * 160 + (n - 1) * 14; pos = ov.get("pos", "center")
+        if pos == "left": x0 = SAFE_X + 20
+        elif pos == "right": x0 = max(SAFE_X + 20, W - SAFE_X - 20 - total_w)
+        else: x0 = max(SAFE_X + 20, (W - total_w) / 2)
+        y_mid = H * 0.42
+        return (x0, y_mid - 130, x0 + total_w, y_mid + 130)
     return zone_rect(t, ov.get("pos"))
 
 # ───────────────────────────────────────── буквенные позиции (для word-анимаций)
@@ -403,6 +411,14 @@ def ov_number(ov, t, dur, frame):
     anim = {"type": "typewriter", "cnt": "count"}.get(anim, anim)
     global _NUM_SAFE_W
     if _NUM_SAFE_W is None: _NUM_SAFE_W = W - 2 * (SAFE_X + 60)
+    rng = re.match(r"^\s*(-?\d+)\s*[\u2014\u2013-]\s*(-?\d+)\s*$", text)
+    if rng and anim == "count":
+        # «0 — 127» и т.п. — ЖИВОЙ счётчик от первого числа ко второму (его команда 27.12: «на 42,0с должно быть ≈44»)
+        v0, v1 = int(rng.group(1)), int(rng.group(2))
+        kk = C.out_expo(C.clamp(t / max(dur * 0.85, 0.3)))
+        cur = int(round(v0 + (v1 - v0) * kk))
+        a = min(C.clamp(t / 0.25), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
+        return C.text_layer([str(cur)], "head", 220, C.RED, W / 2, H / 2 + 70, "ms", 0.02, a=a)
     parts = text.split(" ", 1); short_counter = len(text) <= 14 and parts[0].replace(" ", "").isdigit()
     k = min(C.clamp(t / 0.35), C.clamp((dur - t) / 0.3) if dur > 0.3 else 1.0)
     if short_counter and anim in ("count", "grow"):
@@ -446,16 +462,32 @@ def ov_year(ov, t, dur, frame):
     return C.done(im)
 
 def ov_date_strip(ov, t, dur, frame):
-    items = ov["items"]; im = C.layer(); d = ImageDraw.Draw(im)
-    x0, y0 = pos_xy_safe(ov.get("pos", "left"), *OV_SIZES["date_strip"])   # left по умолчанию — doc по умолчанию справа, не пересекаются
-    n = max(1, len(items)); step = float(ov.get("stagger", min(0.28, max(0.08, dur / (n + 1)))))
+    """листки-карточки ≥120×80, кегль 30, срываются по одному, в РЯД (веером), не выше половины кадра
+    (его команда 27.12, доп.)"""
+    items = ov["items"]; n = max(1, len(items))
+    tile_w, tile_h, gap = 160, 100, 14
+    total_w = n * tile_w + (n - 1) * gap
+    pos = ov.get("pos", "center")
+    if pos == "left": x_start = SAFE_X + 20
+    elif pos == "right": x_start = max(SAFE_X + 20, W - SAFE_X - 20 - total_w)
+    else: x_start = max(SAFE_X + 20, (W - total_w) / 2)
+    y_mid = H * 0.42   # не ниже половины кадра
+    im = C.layer(); d = ImageDraw.Draw(im)
+    step = float(ov.get("stagger", min(0.22, max(0.06, dur / (n + 1)))))
     for i, it in enumerate(items):
         tt = t - i * step
         if tt <= 0: continue
-        kk = C.out_back(C.clamp(tt / 0.3)); a = int(255 * C.clamp(tt * 3))
-        f = C.font("head_r", 36 * SS)
+        kk = C.out_back(C.clamp(tt / 0.35)); a = int(255 * C.clamp(tt * 3))
+        drop = (1 - kk) * -220   # срывается сверху
+        rot = (1 - kk) * (-10 if i % 2 else 10)
+        x = x_start + i * (tile_w + gap); y = y_mid + drop
+        tile = Image.new("RGBA", (tile_w * SS, tile_h * SS), (0, 0, 0, 0)); td = ImageDraw.Draw(tile)
+        td.rectangle([2 * SS, 2 * SS, (tile_w - 2) * SS, (tile_h - 2) * SS], fill=(235, 230, 214, a), outline=(60, 55, 40, a), width=2 * SS)
         txt = it.upper() if isinstance(it, str) else it.get("text", "").upper()
-        C.tracked(d, x0 * SS, (y0 + i * 52 - (1 - kk) * 46) * SS, txt, f, C.WHITE + (a,), 0.1)
+        lines, px = C.fit_lines([txt], "head_r", 30, tile_w * SS // 2, "ms", 0.04)
+        C.tracked(td, tile_w * SS // 2, tile_h * SS // 2 + px * SS * 0.35, lines[0], C.font("head_r", px * SS), (30, 26, 18, a), 0.04, "ms")
+        tile = tile.rotate(rot, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(tile, (int(x * SS - tile.size[0] / 2), int(y * SS - tile.size[1] / 2)))
     return C.done(im)
 
 def ov_checklist(ov, t, dur, frame):
@@ -758,7 +790,7 @@ def ov_knopka(ov, t, dur, frame):
     стеклянный колпак с контуром/бликами, ПУСТОЙ СТУЛ слева (виден всегда), шкала состояния над колпаком.
     Жирные контуры и крупные детали — читается даже мелко на листе (его команда 27.12, п.3)."""
     state = int(ov.get("state", 1))
-    x0, y0, x1, y1 = 1180.0, 180.0, 1824.0, 900.0   # ≈644×720 — правая треть
+    x0, y0, x1, y1 = 1099.0, 90.0, 1905.0, 990.0   # ≈805×900 — ещё +25% (его команда 27.12, п.5)
     if state == 8:   # финал: образ уменьшен до 40% и сдвинут в угол (ОБРАЗ-КНОПКА.md, показ 8)
         cxr, cyr = (x0 + x1) / 2, (y0 + y1) / 2; sc = 0.4
         x0, x1 = cxr + (x0 - cxr) * sc, cxr + (x1 - cxr) * sc
