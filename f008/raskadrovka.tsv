@@ -50,7 +50,7 @@ K2	44	16	сл:Вашингтоне	2.5	roll	video/hronika_referendum1991_2.mkv 0
 K2	45	17	н	3.0	doc	key=doc_bush_gorbachev_memcon_1991_11_30.png;place=запись Белого дома, перевод RTVI;date=30.11.1991;light_line=«двенадцать миллионов»	фонарь ведёт по строкам	rustle
 K2	46	17	сл:Двенадцать	2.5	roll	video/hronika_moscowshortage_2.mkv 0:00–0:02.5;place=Ленинград · 1989–1991	очередь; поверх счётчик «12 000 000» (counter)	tick
 K2	47	17	сл:Крым	2.5	map	Крым загорается; date=1991; «карта условная»; фон roll G_SlSsGym9-6Y 0:10–0:12.5 притемнён	карта 1991 (контур СССР/УССР, другая палитра, чем 2014)	pop
-K2	48	18	н	3.0	roll	video/G_SlSsGym9-6Y.mkv 0:13–0:16;place=СССР · 1991	Донецк вспыхивает на слове; удар	boom_lo
+K2	48	18	н	3.0	roll	video/G9_qYVsKoQXATY.webm 6:09–6:12;place=СССР · 1991	Донецк вспыхивает на слове; удар	boom_lo
 K2	49	19	н	1.5	roll	video/hronika_crimea2014_1.mkv 0:04–0:05.5;place=Крым · март 2014	колонна БТР; слово «КРЫМ» (words, крупно)	tap
 K2	50	19	сл:Донецк	1.5	roll	video/hronika_donetsk2014_2.mkv 0:36–0:37.5;place=Донецк · август 2014	дым; слово «ДОНЕЦК»	tap
 K2	51	19	сл:Девяносто	2.5	counter	счётчик лет бежит 1991 → 2014 поверх roll hronika_donetsk2014_3.mkv 0:05–0:07.5	«23 года» итогом	tick
@@ -70,7 +70,7 @@ K2	64	26	н	3.0	map	граница Украины и Крым, линия меж
 K2	65	27	н	3.0	roll	video/G_SlSsGym9-6Y.mkv 5:00–5:03;place=Кремль · кабинет · 1991	пустой кабинет, стол, флаг	—
 K2	66	27	сл:кресло	3.0	roll	video/G_SlSsGym9-6Y.mkv 5:03–5:06;place=Кремль	иконка-действие	треск (knock)
 K2	67	27	сл:президент	2.5	roll	video/G_SlSsGym9-6Y.mkv 0:14–0:16.5;place=Кремль · 1991	Горбачёв за столом	—
-K2	68	28	н	3.0	roll	video/G_fGa-C0Pgtfg.mkv 0:00–0:03;place=Гостелерадиофонд · эфир 8.12.1991	титр передачи	tap
+K2	68	28	н	1.0	roll	video/G_fGa-C0Pgtfg.mkv 0:00–0:01;place=Гостелерадиофонд · эфир 8.12.1991	титр передачи	tap
 K2	69	29	н	3.0	roll	video/G_fGa-C0Pgtfg.mkv 1:42–1:45;place=Эфир · 8.12.1991	говорит, крупно	—
 K2	70	29	+3.0	2.0	roll	video/hronika_moscowshortage_1.mkv 0:00–0:02 (пустые прилавки, t8LtQhIQ2AE);place=Москва · 1990–91	прилавки	—
 K2	71	29	+5.0	2.0	golos_okno	n=29;src=G_fGa-C0Pgtfg	снова Горбачёв	—

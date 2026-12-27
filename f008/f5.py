@@ -119,16 +119,17 @@ def comp(lay, im, x, y):
     if (w, h) != im.size: im = im.crop((0, 0, w, h))
     lay.alpha_composite(im, (x, y))
 def frame_window(img_in, k, scale=1.0, pos=None, dimk=0.0):
+    """его слово 27.12 (golos_okno — пять раз на кусок, не телевизор): тонкая ПЛОСКАЯ рамка окна записи —
+    без бокса-тени (его давала shadow_box — читалась как корпус ТВ); только лёгкая узкая обводка"""
     if k <= 0: return None
     w, h = int(FW * scale), int(FH * scale)
     cx, cy = pos or (FX + FW / 2, FY + FH / 2)
     lay = C.layer(); d = ImageDraw.Draw(lay); kk = C.smoother(k)
     x0, y0 = int((cx - w / 2) * SS), int((cy - h / 2) * SS)
-    sh, pad = C.shadow_box((w * SS, h * SS), blur=24 * SS, a=int(170 * kk)); comp(lay, sh, x0 - pad, y0 - pad + 10 * SS)
     im = img_in.resize((w * SS, h * SS), Image.LANCZOS).convert("RGBA")
     if dimk > 0: im = Image.blend(im, Image.new("RGBA", im.size, (10, 10, 12, 255)), C.clamp(dimk))
     lay.alpha_composite(C.alpha(im, kk), (x0, y0))
-    d.rectangle([x0, y0, x0 + w * SS, y0 + h * SS], outline=C.GREY2 + (int(255 * kk),), width=2 * SS)
+    d.rectangle([x0, y0, x0 + w * SS, y0 + h * SS], outline=C.GREY2 + (int(220 * kk),), width=1 * SS)
     return C.done(lay)
 def tc_tag(text, k, x=FX + FW, y=FY - 16):
     if k <= 0: return None
@@ -203,12 +204,23 @@ def newspaper(t, k, head_lines, date_line, body_seed, quote=None, kq=0.0, sign=N
     if sign and ks > 0:
         C.tracked(d, (x0 + w - 60) * SS, (y0 + h - 50) * SS, sign, C.font("serif_i", 46 * SS), C.INK + (int(255 * C.smoother(ks)),), 0.0, "rs")
     return C.done(lay)
-def quote_card(t, k, text, tc, who, x=SAFE_X + 60, y=330, maxw=1100, px=50):
+def quote_card(t, k, text, tc, who, x=SAFE_X + 60, y=330, maxw=1100, px=56):
+    """его слово 27.12: карточка-цитата — НЕ тире-линия на голом фоне (читалось как «не карточка вовсе»,
+    из-за чего текст будто плавал над случайным фоном); полупрозрачная тёмная плашка ≤70% ширины кадра,
+    текст цитаты крупно (px≥52), источник/автор строкой ниже мельче — внутри той же плашки"""
     if k <= 0: return None
-    lay = C.layer(); d = ImageDraw.Draw(lay); kk = C.smoother(k)
-    d.rectangle([x * SS, (y - 60) * SS, (x + 4) * SS, (y - 60 + int(90 * kk) + len(C.wrap(text, "serif_i", px, maxw)) * px * 1.25) * SS], fill=C.RED + (255,))
-    layers = [C.done(lay), C.text_layer([tc + " · " + who.upper()], "head_l", 26, C.GREY, x + 28, y - 30, "ls", track=0.2, a=kk)]
-    layers.append(typed(text, k * 1.6, x + 28, y + 30, maxw, px=px))
+    kk = C.smoother(k); px = max(px, 52)
+    cardw = min(maxw + 56, int(W * 0.70)); innerw = cardw - 88
+    lines = C.wrap(text, "serif_i", px, innerw); line_h = int(px * 1.32)
+    text_h = len(lines) * line_h
+    cardh = 56 + text_h + 20 + 44 + 36
+    lay = C.layer(); d = ImageDraw.Draw(lay)
+    x0, y0 = x * SS, (y - 40) * SS
+    d.rounded_rectangle([x0, y0, x0 + cardw * SS, y0 + cardh * SS], radius=16 * SS, fill=(12, 12, 14, int(200 * kk)))
+    d.rectangle([x0, y0, x0 + 6 * SS, y0 + cardh * SS], fill=C.RED + (255,))
+    layers = [C.done(lay)]
+    layers.append(typed(text, k * 1.6, x + 44, y - 40 + 56 + px, innerw, px=px))
+    layers.append(C.text_layer([tc + " · " + who.upper()], "head_l", 26, C.GREY, x + 44, y - 40 + 56 + text_h + 46, "ls", track=0.2, a=kk))
     return C.over(C.layer().resize((W, H)), *layers)
 def label(lines, k, x, y, px=40, kind="head_l", color=C.GREY, anchor="ls", track=0.22, lead=1.3):
     if k <= 0: return None

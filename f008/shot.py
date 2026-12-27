@@ -548,9 +548,15 @@ def sh_mosaic(tt, d, t, keys, caps=(), seed=71):
     lays = [caption(c[0], c[1] if len(c) > 1 else None, C.seg(tt, 0.5, 1.0), y=CAP_Y) for c in caps[:1]]
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
 
-def sh_act(tt, d, t, num, word_, date, bg=None, bg_dark=0.5):
+def sh_act(tt, d, t, num, word_, date, bg=None, bg_dark=0.5, icon=None):
+    """icon (его слово 27.12): «ТВ в комнате» — только здесь и только явно заданной иконкой «tv»
+    (ikon.ICONS), 1 раз в К1-К7/К8-10 каждый — не путать с ikon_act (другой вид, другой счётчик гейта)."""
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 79, zoom=0.04)
-    return flash(C.over(img, f5.act_card(tt, C.seg(tt, 0.0, 0.6), num, word_, date)).convert("RGB"), tt, 0.1, 0.5)
+    lays = [f5.act_card(tt, C.seg(tt, 0.0, 0.6), num, word_, date)]
+    if icon:
+        import ikon as IK
+        lays.append(IK.ikon(icon, min(1.0, C.seg(tt, 0.1, 0.5) * 2), W / 2, H * 0.52, 140, pulse=1.0, t=tt))
+    return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
 
 def sh_calendar(tt, d, t, year, month, day, t_day=0.8, note=None, bg=None, bg_dark=0.5):
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 83, zoom=0.04, sway=50)
@@ -688,7 +694,7 @@ CROP_RULES = {
     "hronika_donetsk2014_3.mkv": {"bottom": 0.14},                  # англ. нижний титр AFP/euronews
     # его слово 27.12 (разбор листа K2 №6, «52с»): лого AP верх-право — раньше ТОЛЬКО сдвинул секунды bg
     # (0:00→0:15 от заставки WSJ), саму обрезку логотипа забыл добавить — добавляю сейчас
-    "hronika_crimea2014_3.mkv": {"top": 0.14, "right": 0.14},
+    "hronika_crimea2014_3.mkv": {"top": 0.20, "right": 0.22},  # 14%/14% прошлого коммита не убрало лого (лист K2 №6, повтор) — увеличил
 }
 DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
 # штамп/композит СИДИТ БЛИЖЕ К СЕРЕДИНЕ кадра — кроп-от-края его физически не достаёт ни при каком % (лист
