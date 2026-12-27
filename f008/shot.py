@@ -1203,7 +1203,12 @@ def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=
     elif motion == "spin":
         lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size, color=color, accent=accent, ang=(tt * 170) % 360, t=tt))
     elif motion == "fill":
-        lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size * (0.6 + 0.4 * C.clamp(k)), color=color, accent=accent, t=tt))
+        # его слово 28.12 (К7 №8 — градусник крошечный несмотря на size=240): ikon() САМ умножает size на
+        # (0.6+0.4*out_back(k)) как часть входной анимации — fill ЕЩЁ РАЗ умножал на (0.6+0.4*clamp(k)),
+        # двойное сжатие держало фактический размер в районе 0.3-0.6×size почти всю длительность кадра.
+        # size теперь передаётся напрямую, рост «заполнения» — через собственную анимацию ikon(), не через
+        # повторное сжатие размера.
+        lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size, color=color, accent=accent, t=tt))
     else:  # pulse (по умолчанию)
         lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size, color=color, accent=accent, pulse=1.0, t=tt, drop=0))
     if line: lays.append(_poly_line([(x0, y0), (x1, y1)], k, color=accent))
