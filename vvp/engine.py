@@ -122,19 +122,12 @@ def _gradient():
     return g
 
 
-def background(t, tone=None, energy=1.0):
-    """Живой фон: градиент + свечение + уезжающая перспективная сетка + дрейф частиц."""
-    g = _gradient().copy()
-    # перспективная сетка (горизонт на 0.62H)
+def _rays():
+    """Статичные лучи перспективы — считаются один раз на процесс, а не на каждый кадр."""
+    if "rays" in _bg_cache:
+        return _bg_cache["rays"]
     hor = int(H * 0.62)
     gy = np.zeros((H, W), dtype=np.float32)
-    phase = (t * 0.22) % 1.0
-    for i in range(14):
-        k = (i + phase) / 14.0
-        yy = hor + int((H - hor) * (k ** 2.4))
-        if hor < yy < H - 1:
-            w = 1 + int(2.6 * k)
-            gy[yy:yy + w, :] = max(gy[yy:yy + w, :].max() if gy[yy:yy + w].size else 0, 0.10 + 0.55 * k)
     for i in range(-11, 12):
         x0 = W // 2 + i * 26
         x1 = W // 2 + i * 300
@@ -142,7 +135,23 @@ def background(t, tone=None, energy=1.0):
             k = (yy - hor) / float(H - hor)
             xx = int(x0 + (x1 - x0) * k)
             if 1 < xx < W - 2:
-                gy[yy:yy + 3, xx - 1:xx + 2] = max(0.06 + 0.3 * k, 0.0)
+                gy[yy:yy + 3, xx - 1:xx + 2] = 0.06 + 0.3 * k
+    _bg_cache["rays"] = gy
+    return gy
+
+
+def background(t, tone=None, energy=1.0):
+    """Живой фон: градиент + свечение + уезжающая перспективная сетка."""
+    g = _gradient().copy()
+    hor = int(H * 0.62)
+    gy = _rays().copy()
+    phase = (t * 0.22) % 1.0
+    for i in range(14):
+        k = (i + phase) / 14.0
+        yy = hor + int((H - hor) * (k ** 2.4))
+        if hor < yy < H - 1:
+            w = 1 + int(2.6 * k)
+            gy[yy:yy + w, :] = 0.10 + 0.55 * k
     g += (gy * energy)[..., None] * np.array([18, 52, 92], dtype=np.float32)
     if tone is not None:
         g += np.array(tone, dtype=np.float32) * 0.055
@@ -188,14 +197,17 @@ def layer():
 
 
 def blur_glow(im, radius=26, strength=1.0):
-    """Свечение: размыть копию слоя и подложить под него."""
-    g = im.filter(ImageFilter.GaussianBlur(radius * S))
+    """Свечение: размытие считается на уменьшенной вчетверо копии и растягивается обратно.
+    Прямой GaussianBlur по кадру 3840x2160 — самая дорогая операция рендера (секунды на кадр),
+    а на глаз разницы нет: свечение и так мягкое."""
+    q = 4
+    small = im.resize((WS // q, HS // q), Image.BILINEAR).filter(ImageFilter.GaussianBlur(max(1, radius * S / q)))
+    g = small.resize((WS, HS), Image.BILINEAR)
     if strength != 1.0:
         a = np.asarray(g).astype(np.float32)
         a[:, :, 3] *= strength
         g = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
-    out = Image.alpha_composite(g, im)
-    return out
+    return Image.alpha_composite(g, im)
 
 
 # ─────────────────────────── текст ───────────────────────────
