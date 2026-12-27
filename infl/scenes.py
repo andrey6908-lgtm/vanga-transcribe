@@ -375,19 +375,25 @@ def s07(d, t, D):
 def s08(d, t, D):
     """Утром за ту же рыбу просят две монеты."""
     fx = {"tone": (24, 20, 10), "energy": 0.9}
-    fish(d, 700, 520, 90 * spring(seg(t, 0.05, 0.5)), 255)
+    floor = 760
+    p0 = ease_out(seg(t, 0, 0.35))
+    if p0 > 0.02:
+        rr(d, (420, floor, 1500, floor + 38), 8, fill=(48, 66, 108, int(255 * p0)))
+        rr(d, (470, floor + 38, 1450, 980), 4, fill=(28, 42, 76, int(255 * p0)))
+        human(d, 480, floor, 250 * p0, (150, 180, 230), int(255 * p0), arm=0.25 * pulse(t, 1.2))
+    fish(d, 760, floor - 120, 130 * spring(seg(t, 0.05, 0.5)), 255)
     if t > 0.6:
         pt = spring(seg(t, 0.6, 1.1))
         was = 1 + 1 * ease_out(seg(t, 1.6, 2.4), 2)
-        pricetag(d, 1250, 520, "%d" % round(was), 220, int(255 * pt), size=72)
+        pricetag(d, 1180, floor - 120, "%d" % round(was), 260, int(255 * pt), size=84)
         for i in range(int(round(was))):
-            coin(d, 1420 + i * 56, 520, 26, int(255 * pt))
+            coin(d, 1400 + i * 86, floor - 120, 40, int(255 * pt))
     if t > 2.6:
         big_line(d, 760, T["nobody_richer"], t - 2.6, 64, WHITE, RED)
     if t > 3.6:
         k = ease_io(seg(t, 3.6, 5.0))
-        coin(d, 700, 900, 70 * (1 - 0.5 * k), 255)
-        d.text((860 * S, 900 * S), "монета стала легче вдвое", font=font(32, 700), anchor="lm",
+        coin(d, 700, 1000, 60 * (1 - 0.5 * k), 255)
+        d.text((800 * S, 1000 * S), "монета стала легче вдвое", font=font(32, 700), anchor="lm",
                fill=GOLD + (int(255 * seg(t, 3.8, 4.3)),))
     fx["shake"] = 0.3 * max(0.0, 1 - abs(t - 1.7) / 0.15)
     return fx
@@ -571,17 +577,18 @@ def s15(d, t, D):
         d.text((870 * S, (floor + 56) * S), T["drawer"], font=font(32, 800), anchor="mm", fill=GREY + (a,))
     if t > 1.2:
         k = ease_io(seg(t, 1.4, 4.2))
-        n = 5
-        for i in range(n):
-            if i / float(n) > 1 - k * 0.8:
-                continue
-            banknote(d, 1420, 420 + i * 46 * (1 - 0.3 * k), 300 * (1 - 0.35 * k), 120 * (1 - 0.35 * k),
-                     255, (206, 188, 142), "₽" if i == 0 else "", small=i > 0, rot=(i - 2) * 0.03)
-        d.text((1420 * S, 760 * S), T["and_shrank"], font=font(38, 800), anchor="mm",
+        sc = 1 - 0.42 * k
+        for i in range(5):
+            banknote(d, 1420, 520 + i * 54 * sc, 420 * sc, 190 * sc, 255, (206, 188, 142),
+                     "₽" if i == 0 else "", small=i > 0, rot=(i - 2) * 0.035)
+        d.text((1420 * S, 790 * S), T["and_shrank"], font=font(40, 800), anchor="mm",
                fill=RED + (int(255 * seg(t, 2.4, 2.9)),))
         if t > 3.0:
-            d.text((1420 * S, 850 * S), "−%d %%" % int(38 * k), font=font(56, 800, True), anchor="mm",
-                   fill=RED + (255,))
+            w = 460
+            rr(d, (1420 - w / 2, 850, 1420 + w / 2, 892), 21, fill=(12, 20, 42, 235))
+            rr(d, (1420 - w / 2 + 5, 855, 1420 - w / 2 + 5 + (w - 10) * (1 - 0.38 * k), 887), 16, fill=RED + (230,))
+            d.text((1420 * S, 950 * S), "−%d %% покупательной способности" % int(38 * k),
+                   font=font(34, 800), anchor="mm", fill=RED + (255,))
     return fx
 
 
@@ -593,12 +600,20 @@ def s16(d, t, D):
     r = 190
     wdt = abs(math.cos(math.pi * k)) * r
     cx, cy = 960, 520
-    circle(d, cx, cy, r, fill=(0, 0, 0, 0))
-    d.ellipse([(cx - wdt) * S, (cy - r) * S, (cx + wdt) * S, (cy + r) * S],
-              fill=(GOLD if k < 0.5 else MINT) + (255,))
-    if wdt > 40:
-        f = font(int(70 * (wdt / r)), 800)
-        d.text((cx * S, cy * S), "−" if k < 0.5 else "+", font=f, anchor="mm", fill=(90, 60, 10, 255))
+    col = GOLD if k < 0.5 else MINT
+    d.ellipse([(cx - wdt) * S, (cy - r) * S, (cx + wdt) * S, (cy + r) * S], fill=col + (255,))
+    d.ellipse([(cx - wdt * 0.76) * S, (cy - r * 0.76) * S, (cx + wdt * 0.76) * S, (cy + r * 0.76) * S],
+              outline=(90, 62, 12, 180) if k < 0.5 else (14, 80, 56, 180), width=int(max(2, 8 * wdt / r) * S))
+    if wdt > 50:
+        f = font(int(96 * (wdt / r)), 800)
+        d.text((cx * S, cy * S), "−" if k < 0.5 else "+", font=f, anchor="mm",
+               fill=((90, 60, 10) if k < 0.5 else (12, 70, 48)) + (255,))
+    if k < 0.45:
+        d.text((cx * S, (cy + 260) * S), "ТЫ ТЕРЯЕШЬ", font=font(40, 800), anchor="mm",
+               fill=RED + (int(235 * (1 - k * 2)),))
+    if k > 0.6:
+        d.text((cx * S, (cy + 260) * S), "ТЫ ВЫИГРЫВАЕШЬ", font=font(40, 800), anchor="mm",
+               fill=MINT + (int(235 * seg(k, 0.6, 0.85)),))
     if t > 1.2:
         big_line(d, 840, T["other_side"], t - 1.2, 72, WHITE, MINT)
     DUST.draw(d, t, 0.4)
@@ -638,18 +653,21 @@ def s18(d, t, D):
     """Кто копит наличными — теряет; кто должен — выигрывает."""
     fx = {"tone": (16, 20, 38), "energy": 0.9}
     def left(x, y, p):
-        human(d, x, y + 120, 230 * p, (150, 170, 220), int(255 * p))
+        human(d, x, y + 210, 300 * p, (150, 170, 220), int(255 * p))
         for i in range(3):
-            banknote(d, x, y - 60 + i * 44, 200 * p, 86 * p, int(240 * p), (206, 188, 142), small=i > 0)
-        arrow(d, (x + 200, y - 40), (x + 200, y + 90), RED, 7, 24, ease_out(seg(p, 0.5, 1.0)))
+            banknote(d, x, y - 120 + i * 52, 260 * p, 112 * p, int(240 * p), (206, 188, 142),
+                     "₽" if i == 0 else "", small=i > 0)
+        arrow(d, (x + 250, y - 90), (x + 250, y + 60), RED, 8, 26, ease_out(seg(p, 0.5, 1.0)))
 
     def right(x, y, p):
-        human(d, x, y + 120, 230 * p, (140, 210, 180), int(255 * p))
-        rr(d, (x - 110 * p, y - 90, x + 110 * p, y - 10), 10, fill=(90, 110, 150, int(255 * p)))
-        d.text((x * S, (y - 50) * S), "ДОЛГ", font=font(30, 800), anchor="mm", fill=WHITE + (int(255 * p),))
-        arrow(d, (x + 200, y + 90), (x + 200, y - 40), MINT, 7, 24, ease_out(seg(p, 0.5, 1.0)))
+        human(d, x, y + 210, 300 * p, (140, 210, 180), int(255 * p))
+        rr(d, (x - 150 * p, y - 160, x + 150 * p, y - 40), 12, fill=(90, 110, 150, int(255 * p)))
+        d.ellipse([(x - 40 * p) * S, (y - 210 * p) * S, (x + 40 * p) * S, (y - 140 * p) * S],
+                  outline=(90, 110, 150, int(255 * p)), width=int(12 * S))
+        d.text((x * S, (y - 100) * S), "ДОЛГ", font=font(40, 800), anchor="mm", fill=WHITE + (int(255 * p),))
+        arrow(d, (x + 250, y + 60), (x + 250, y - 90), MINT, 8, 26, ease_out(seg(p, 0.5, 1.0)))
 
-    compare(d, t, T["saver"], T["debtor"], 560, T["saver_sub"], T["debtor_sub"], left, right, RED, MINT)
+    compare(d, t, T["saver"], T["debtor"], 520, T["saver_sub"], T["debtor_sub"], left, right, RED, MINT)
     if t > 2.6:
         badge(d, 960, 960, "ОДНА И ТА ЖЕ ИНФЛЯЦИЯ — ДВА РАЗНЫХ ИТОГА", GOLD, seg(t, 2.6, 3.1))
     return fx
@@ -774,9 +792,10 @@ def s23(d, t, D):
     p = spring(seg(t, 0.3, 0.9))
     if p > 0.02:
         # труба и вентиль
-        rr(d, (300, 540, 1620, 640), 12, fill=(44, 58, 94, int(255 * p)))
-        valve(d, 820, 480, 90 * p, int(255 * p), angle=ease_out(seg(t, 1.4, 2.6)) * 2.2)
-        rr(d, (790, 530, 850, 560), 6, fill=(150, 175, 220, int(255 * p)))
+        rr(d, (260, 500, 1660, 660), 16, fill=(44, 58, 94, int(255 * p)))
+        rr(d, (260, 500, 1660, 512), 6, fill=(66, 86, 134, int(255 * p)))
+        valve(d, 820, 400, 120 * p, int(255 * p), angle=ease_out(seg(t, 1.4, 2.6)) * 2.2)
+        rr(d, (786, 470, 854, 510), 8, fill=(150, 175, 220, int(255 * p)))
     # поток монет сужается
     k = ease_out(seg(t, 1.6, 3.2), 2)
     for i in range(14):
@@ -787,7 +806,7 @@ def s23(d, t, D):
         else:
             scale = 1.0
         if scale > 0.3:
-            coin(d, x, 590 + math.sin(ph * 6 + i) * 12, 22 * scale, 235)
+            coin(d, x, 580 + math.sin(ph * 6 + i) * 14, 34 * scale, 240)
     steps = [(T["rate_up"], 1.2), (T["credit_dear"], 2.2), (T["money_less"], 3.0), (T["prices_brake"], 3.9)]
     for i, (txt, t0) in enumerate(steps):
         pp = spring(seg(t, t0, t0 + 0.4))
@@ -801,8 +820,11 @@ def s23(d, t, D):
         if i < 3 and pp > 0.7:
             arrow(d, (x + 200, 805), (x + 240, 805), GREY, 4, 14, 1.0)
     if t > 5.0:
-        graph(d, 1180, 480, 420, 220, [(i / 10.0, 0.15 + 0.8 * min(1.0, (i / 10.0) * 1.6) - 0.35 * max(0.0, (i - 6) / 4.0)) for i in range(11)],
-              seg(t, 5.0, 6.4), MINT, None, True)
+        graph(d, 1240, 330, 380, 190,
+              [(i / 10.0, 0.12 + 0.78 * min(1.0, (i / 10.0) * 1.7) - 0.40 * max(0.0, (i - 6) / 4.0)) for i in range(11)],
+              seg(t, 5.0, 6.4), MINT, None, False)
+        d.text((1430 * S, 150 * S), T["prices_brake"], font=font(30, 800), anchor="mm",
+               fill=MINT + (int(255 * seg(t, 5.4, 5.9)),))
     return fx
 
 
@@ -833,12 +855,13 @@ def s24(d, t, D):
         banknote(d, 960, 650, 520 * p, 260 * p, 255, (206, 188, 142), "₽")
         if tt > 1.5:
             pa = seg(tt, 1.5, 2.0)
-            # рукопожатие поверх купюры
-            for s in (-1, 1):
-                poly(d, [(960 + s * 30, 650), (960 + s * 150, 610), (960 + s * 160, 660), (960 + s * 40, 690)],
-                     fill=(236, 196, 150, int(250 * pa)))
-            d.text((960 * S, 790 * S), "бумага + доверие", font=font(32, 700), anchor="mm",
-                   fill=GREY + (int(255 * pa),))
+            for sgn, lab in ((-1, "ТЫ СОГЛАСЕН"), (1, "ВСЕ СОГЛАСНЫ")):
+                x = 960 + sgn * 300
+                rr(d, (x - 150, 760, x + 150, 816), 28, fill=(14, 24, 48, int(235 * pa)))
+                d.text((x * S, 788 * S), lab, font=font(28, 800), anchor="mm", fill=CYAN + (int(255 * pa),))
+                line(d, (x, 760), (960 + sgn * 120, 700), (90, 120, 170, int(160 * pa)), 2)
+            d.text((960 * S, 880 * S), "бумага и доверие — больше ничего",
+                   font=font(34, 700), anchor="mm", fill=GREY + (int(255 * pa),))
     DUST.draw(d, t, 0.4)
     return fx
 
