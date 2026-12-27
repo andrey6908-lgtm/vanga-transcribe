@@ -1,0 +1,128 @@
+[
+ {
+  "id": "wiki_sarajevo_05",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sarajevo_siege_windows_destroyed.jpg",
+  "type": "image",
+  "category": "sarajevo_1992",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_vukovar_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Croatian_War_1991_Vukovar_destroyed.jpg",
+  "type": "image",
+  "category": "vukovar_1991",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_tymoshenko_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yulia_Tymoshenko_2014-03-06.jpg",
+  "type": "image",
+  "category": "timoshenko",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_tymoshenko_02",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yulia_Tymoshenko_at_YES_2014.JPG",
+  "type": "image",
+  "category": "timoshenko",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_eidman_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B3%D0%BE%D1%80%D1%8C_%D0%AD%D0%B9%D0%B4%D0%BC%D0%B0%D0%BD_(05-10-2024).jpg",
+  "type": "image",
+  "category": "eidman",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_doniy_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Oles_Doniy.jpg",
+  "type": "image",
+  "category": "doniy",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_doniy_02",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D0%B5%D1%81%D1%8C_%D0%94%D0%BE%D0%BD%D1%96%D0%B9.JPG",
+  "type": "image",
+  "category": "doniy",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_obama_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Air%20Force%20One%20Touches%20Down%20in%20Tokyo%20on%20April%2023%2C%202014.jpg",
+  "type": "image",
+  "category": "obama",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_obama_02",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/P012914PS-0434%20%2814084694215%29.jpg",
+  "type": "image",
+  "category": "obama",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_eidman_02",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%AD%D0%B9%D0%B4%D0%BC%D0%B0%D0%BD%20%2805-10-2024%29.jpg",
+  "type": "image",
+  "category": "eidman",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_azar_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%BB%D1%8C%D1%8F%20%D0%90%D0%B7%D0%B0%D1%80.png",
+  "type": "image",
+  "category": "azar",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_lugansk_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Luhansk%20collage.jpg",
+  "type": "image",
+  "category": "lugansk",
+  "status": "failed: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+ },
+ {
+  "id": "wiki_odesa_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Odesa-Montage-2016.png",
+  "type": "image",
+  "category": "odesa",
+  "status": "failed: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+ },
+ {
+  "id": "wiki_odesa_02",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Opera-Theater-aerial-2.jpg",
+  "type": "image",
+  "category": "odesa",
+  "status": "failed: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+ },
+ {
+  "id": "wiki_kherson_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kherson%20in%202016.jpg",
+  "type": "image",
+  "category": "kherson",
+  "status": "failed: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+ },
+ {
+  "id": "wiki_zaporizhzhia_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%B4%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%BF%D0%BE%D1%80%D1%96%D0%B6%D0%B6%D1%8F%20%D0%B7%20%D0%A5%D0%BE%D1%80%D1%82%D0%B8%D1%86%D1%96.jpg",
+  "type": "image",
+  "category": "zaporizhzhia",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_dnipro_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dnipro%20night%20view.%20Two%20towers.jpg",
+  "type": "image",
+  "category": "dnipro",
+  "status": "failed: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+ },
+ {
+  "id": "wiki_dnipro_02",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/PrydniproParkDniproCity.jpg",
+  "type": "image",
+  "category": "dnipro",
+  "status": "failed: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+ }
+]
