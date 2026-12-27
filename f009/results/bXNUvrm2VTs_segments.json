@@ -1,0 +1,4126 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 0.0,
+  "end": 5.58,
+  "text": " Vladimir Putin said today in his very lengthy press conference, in part saying that Russia",
+  "tokens": [
+   50364,
+   31669,
+   19818,
+   848,
+   965,
+   294,
+   702,
+   588,
+   35374,
+   1886,
+   7586,
+   11,
+   294,
+   644,
+   1566,
+   300,
+   6797,
+   50639
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1522552626473563,
+  "compression_ratio": 1.5677655677655677,
+  "no_speech_prob": 0.21444706618785858,
+  "words": [
+   {
+    "word": " Vladimir",
+    "start": 0.0,
+    "end": 0.38,
+    "probability": 0.5614205002784729
+   },
+   {
+    "word": " Putin",
+    "start": 0.38,
+    "end": 0.9,
+    "probability": 0.9993208646774292
+   },
+   {
+    "word": " said",
+    "start": 0.9,
+    "end": 1.18,
+    "probability": 0.8752259016036987
+   },
+   {
+    "word": " today",
+    "start": 1.18,
+    "end": 1.46,
+    "probability": 0.8784277439117432
+   },
+   {
+    "word": " in",
+    "start": 1.46,
+    "end": 1.56,
+    "probability": 0.7918004393577576
+   },
+   {
+    "word": " his",
+    "start": 1.56,
+    "end": 1.82,
+    "probability": 0.9038419723510742
+   },
+   {
+    "word": " very",
+    "start": 1.82,
+    "end": 2.18,
+    "probability": 0.9272335767745972
+   },
+   {
+    "word": " lengthy",
+    "start": 2.18,
+    "end": 2.6,
+    "probability": 0.9962445497512817
+   },
+   {
+    "word": " press",
+    "start": 2.6,
+    "end": 2.98,
+    "probability": 0.9922699928283691
+   },
+   {
+    "word": " conference,",
+    "start": 2.98,
+    "end": 3.7,
+    "probability": 0.9946925044059753
+   },
+   {
+    "word": " in",
+    "start": 4.06,
+    "end": 4.08,
+    "probability": 0.9761667847633362
+   },
+   {
+    "word": " part",
+    "start": 4.08,
+    "end": 4.38,
+    "probability": 0.9904296398162842
+   },
+   {
+    "word": " saying",
+    "start": 4.38,
+    "end": 4.82,
+    "probability": 0.8504526615142822
+   },
+   {
+    "word": " that",
+    "start": 4.82,
+    "end": 5.3,
+    "probability": 0.872828483581543
+   },
+   {
+    "word": " Russia",
+    "start": 5.3,
+    "end": 5.58,
+    "probability": 0.980631947517395
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 5.58,
+  "end": 10.36,
+  "text": " is on a humanitarian mission in Ukraine in response to a coup.",
+  "tokens": [
+   50639,
+   307,
+   322,
+   257,
+   25096,
+   4447,
+   294,
+   14081,
+   294,
+   4134,
+   281,
+   257,
+   8682,
+   13,
+   50905
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1522552626473563,
+  "compression_ratio": 1.5677655677655677,
+  "no_speech_prob": 0.21444706618785858,
+  "words": [
+   {
+    "word": " is",
+    "start": 5.58,
+    "end": 5.76,
+    "probability": 0.9777634143829346
+   },
+   {
+    "word": " on",
+    "start": 5.76,
+    "end": 5.9,
+    "probability": 0.9942132830619812
+   },
+   {
+    "word": " a",
+    "start": 5.9,
+    "end": 6.08,
+    "probability": 0.9842879772186279
+   },
+   {
+    "word": " humanitarian",
+    "start": 6.08,
+    "end": 6.8,
+    "probability": 0.9888713955879211
+   },
+   {
+    "word": " mission",
+    "start": 6.8,
+    "end": 7.28,
+    "probability": 0.9962112903594971
+   },
+   {
+    "word": " in",
+    "start": 7.28,
+    "end": 7.72,
+    "probability": 0.9827486872673035
+   },
+   {
+    "word": " Ukraine",
+    "start": 7.72,
+    "end": 8.2,
+    "probability": 0.9843950271606445
+   },
+   {
+    "word": " in",
+    "start": 8.2,
+    "end": 8.42,
+    "probability": 0.7698798179626465
+   },
+   {
+    "word": " response",
+    "start": 8.42,
+    "end": 8.88,
+    "probability": 0.9949912428855896
+   },
+   {
+    "word": " to",
+    "start": 8.88,
+    "end": 10.0,
+    "probability": 0.9972819089889526
+   },
+   {
+    "word": " a",
+    "start": 10.0,
+    "end": 10.2,
+    "probability": 0.9898630380630493
+   },
+   {
+    "word": " coup.",
+    "start": 10.2,
+    "end": 10.36,
+    "probability": 0.9947910308837891
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 10.8,
+  "end": 14.88,
+  "text": " And he also said that Russia isn't doing anything different than the U.S. has.",
+  "tokens": [
+   50905,
+   400,
+   415,
+   611,
+   848,
+   300,
+   6797,
+   1943,
+   380,
+   884,
+   1340,
+   819,
+   813,
+   264,
+   624,
+   13,
+   50,
+   13,
+   575,
+   13,
+   51112
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1522552626473563,
+  "compression_ratio": 1.5677655677655677,
+  "no_speech_prob": 0.21444706618785858,
+  "words": [
+   {
+    "word": " And",
+    "start": 10.8,
+    "end": 10.86,
+    "probability": 0.8491596579551697
+   },
+   {
+    "word": " he",
+    "start": 10.86,
+    "end": 11.0,
+    "probability": 0.9808940887451172
+   },
+   {
+    "word": " also",
+    "start": 11.0,
+    "end": 11.32,
+    "probability": 0.9921978116035461
+   },
+   {
+    "word": " said",
+    "start": 11.32,
+    "end": 11.48,
+    "probability": 0.9967960715293884
+   },
+   {
+    "word": " that",
+    "start": 11.48,
+    "end": 11.68,
+    "probability": 0.9434740543365479
+   },
+   {
+    "word": " Russia",
+    "start": 11.68,
+    "end": 11.94,
+    "probability": 0.9953012466430664
+   },
+   {
+    "word": " isn't",
+    "start": 11.94,
+    "end": 12.2,
+    "probability": 0.9738436639308929
+   },
+   {
+    "word": " doing",
+    "start": 12.2,
+    "end": 12.48,
+    "probability": 0.9978427886962891
+   },
+   {
+    "word": " anything",
+    "start": 12.48,
+    "end": 12.98,
+    "probability": 0.9973364472389221
+   },
+   {
+    "word": " different",
+    "start": 12.98,
+    "end": 13.54,
+    "probability": 0.9954174757003784
+   },
+   {
+    "word": " than",
+    "start": 13.54,
+    "end": 14.02,
+    "probability": 0.9652508497238159
+   },
+   {
+    "word": " the",
+    "start": 14.02,
+    "end": 14.26,
+    "probability": 0.9960673451423645
+   },
+   {
+    "word": " U",
+    "start": 14.26,
+    "end": 14.52,
+    "probability": 0.5186119079589844
+   },
+   {
+    "word": ".S.",
+    "start": 14.52,
+    "end": 14.6,
+    "probability": 0.997454047203064
+   },
+   {
+    "word": " has.",
+    "start": 14.74,
+    "end": 14.88,
+    "probability": 0.991297721862793
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 15.0,
+  "end": 19.06,
+  "text": " In the U.S. interventions in Iraq, Afghanistan, and Libya, he pointed.",
+  "tokens": [
+   51112,
+   682,
+   264,
+   624,
+   13,
+   50,
+   13,
+   20924,
+   294,
+   11818,
+   11,
+   13658,
+   11,
+   293,
+   36452,
+   11,
+   415,
+   10932,
+   13,
+   51331
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1522552626473563,
+  "compression_ratio": 1.5677655677655677,
+  "no_speech_prob": 0.21444706618785858,
+  "words": [
+   {
+    "word": " In",
+    "start": 15.0,
+    "end": 15.08,
+    "probability": 0.7230972051620483
+   },
+   {
+    "word": " the",
+    "start": 15.08,
+    "end": 15.26,
+    "probability": 0.972173810005188
+   },
+   {
+    "word": " U",
+    "start": 15.26,
+    "end": 15.38,
+    "probability": 0.9807060956954956
+   },
+   {
+    "word": ".S.",
+    "start": 15.38,
+    "end": 15.5,
+    "probability": 0.9995957612991333
+   },
+   {
+    "word": " interventions",
+    "start": 15.64,
+    "end": 16.08,
+    "probability": 0.9798946976661682
+   },
+   {
+    "word": " in",
+    "start": 16.08,
+    "end": 16.64,
+    "probability": 0.9403257966041565
+   },
+   {
+    "word": " Iraq,",
+    "start": 16.64,
+    "end": 17.08,
+    "probability": 0.9979135394096375
+   },
+   {
+    "word": " Afghanistan,",
+    "start": 17.22,
+    "end": 17.7,
+    "probability": 0.9952732920646667
+   },
+   {
+    "word": " and",
+    "start": 17.92,
+    "end": 18.06,
+    "probability": 0.5740715861320496
+   },
+   {
+    "word": " Libya,",
+    "start": 18.06,
+    "end": 18.38,
+    "probability": 0.9924140572547913
+   },
+   {
+    "word": " he",
+    "start": 18.64,
+    "end": 18.66,
+    "probability": 0.9980999827384949
+   },
+   {
+    "word": " pointed.",
+    "start": 18.66,
+    "end": 19.06,
+    "probability": 0.9962974190711975
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 0,
+  "start": 19.22,
+  "end": 19.86,
+  "text": " What do you say?",
+  "tokens": [
+   51331,
+   708,
+   360,
+   291,
+   584,
+   30,
+   51381
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1522552626473563,
+  "compression_ratio": 1.5677655677655677,
+  "no_speech_prob": 0.21444706618785858,
+  "words": [
+   {
+    "word": " What",
+    "start": 19.22,
+    "end": 19.38,
+    "probability": 0.9932569265365601
+   },
+   {
+    "word": " do",
+    "start": 19.38,
+    "end": 19.5,
+    "probability": 0.9961016178131104
+   },
+   {
+    "word": " you",
+    "start": 19.5,
+    "end": 19.62,
+    "probability": 0.9992056488990784
+   },
+   {
+    "word": " say?",
+    "start": 19.62,
+    "end": 19.86,
+    "probability": 0.9955039620399475
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 0,
+  "start": 20.38,
+  "end": 25.08,
+  "text": " Well, I agree with what Angela Merkel said after she spoke to him, is that he's living",
+  "tokens": [
+   51381,
+   1042,
+   11,
+   286,
+   3986,
+   365,
+   437,
+   20848,
+   38356,
+   848,
+   934,
+   750,
+   7179,
+   281,
+   796,
+   11,
+   307,
+   300,
+   415,
+   311,
+   2647,
+   51613
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1522552626473563,
+  "compression_ratio": 1.5677655677655677,
+  "no_speech_prob": 0.21444706618785858,
+  "words": [
+   {
+    "word": " Well,",
+    "start": 20.38,
+    "end": 20.68,
+    "probability": 0.837169885635376
+   },
+   {
+    "word": " I",
+    "start": 20.68,
+    "end": 21.18,
+    "probability": 0.9983356595039368
+   },
+   {
+    "word": " agree",
+    "start": 21.18,
+    "end": 21.42,
+    "probability": 0.9989051818847656
+   },
+   {
+    "word": " with",
+    "start": 21.42,
+    "end": 21.64,
+    "probability": 0.9952137470245361
+   },
+   {
+    "word": " what",
+    "start": 21.64,
+    "end": 21.9,
+    "probability": 0.9892674088478088
+   },
+   {
+    "word": " Angela",
+    "start": 21.9,
+    "end": 22.14,
+    "probability": 0.9984976053237915
+   },
+   {
+    "word": " Merkel",
+    "start": 22.14,
+    "end": 22.5,
+    "probability": 0.9976982474327087
+   },
+   {
+    "word": " said",
+    "start": 22.5,
+    "end": 22.92,
+    "probability": 0.9944082498550415
+   },
+   {
+    "word": " after",
+    "start": 22.92,
+    "end": 23.32,
+    "probability": 0.9534017443656921
+   },
+   {
+    "word": " she",
+    "start": 23.32,
+    "end": 23.6,
+    "probability": 0.9992330074310303
+   },
+   {
+    "word": " spoke",
+    "start": 23.6,
+    "end": 23.88,
+    "probability": 0.9975284934043884
+   },
+   {
+    "word": " to",
+    "start": 23.88,
+    "end": 24.04,
+    "probability": 0.9971534013748169
+   },
+   {
+    "word": " him,",
+    "start": 24.04,
+    "end": 24.3,
+    "probability": 0.9993025064468384
+   },
+   {
+    "word": " is",
+    "start": 24.32,
+    "end": 24.5,
+    "probability": 0.9150097370147705
+   },
+   {
+    "word": " that",
+    "start": 24.5,
+    "end": 24.6,
+    "probability": 0.9951090216636658
+   },
+   {
+    "word": " he's",
+    "start": 24.6,
+    "end": 24.78,
+    "probability": 0.9534012675285339
+   },
+   {
+    "word": " living",
+    "start": 24.78,
+    "end": 25.08,
+    "probability": 0.9970687031745911
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 0,
+  "start": 25.08,
+  "end": 26.22,
+  "text": " in some other world.",
+  "tokens": [
+   51613,
+   294,
+   512,
+   661,
+   1002,
+   13,
+   51709
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1522552626473563,
+  "compression_ratio": 1.5677655677655677,
+  "no_speech_prob": 0.21444706618785858,
+  "words": [
+   {
+    "word": " in",
+    "start": 25.08,
+    "end": 25.3,
+    "probability": 0.9987358450889587
+   },
+   {
+    "word": " some",
+    "start": 25.3,
+    "end": 25.48,
+    "probability": 0.9967959523200989
+   },
+   {
+    "word": " other",
+    "start": 25.48,
+    "end": 25.72,
+    "probability": 0.9980459213256836
+   },
+   {
+    "word": " world.",
+    "start": 25.72,
+    "end": 26.22,
+    "probability": 0.9969274401664734
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 2622,
+  "start": 26.22,
+  "end": 34.06,
+  "text": " I think that either he does not have the facts, he is being fed propaganda or his own propaganda,",
+  "tokens": [
+   50364,
+   286,
+   519,
+   300,
+   2139,
+   415,
+   775,
+   406,
+   362,
+   264,
+   9130,
+   11,
+   415,
+   307,
+   885,
+   4636,
+   22968,
+   420,
+   702,
+   1065,
+   22968,
+   11,
+   50776
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12322668802170526,
+  "compression_ratio": 1.6074766355140186,
+  "no_speech_prob": 0.0803748220205307,
+  "words": [
+   {
+    "word": " I",
+    "start": 26.22,
+    "end": 27.08,
+    "probability": 0.6067671775817871
+   },
+   {
+    "word": " think",
+    "start": 27.08,
+    "end": 27.56,
+    "probability": 0.9725697040557861
+   },
+   {
+    "word": " that",
+    "start": 27.56,
+    "end": 28.04,
+    "probability": 0.900326669216156
+   },
+   {
+    "word": " either",
+    "start": 28.04,
+    "end": 28.44,
+    "probability": 0.9643125534057617
+   },
+   {
+    "word": " he",
+    "start": 28.44,
+    "end": 28.68,
+    "probability": 0.9877404570579529
+   },
+   {
+    "word": " does",
+    "start": 28.68,
+    "end": 29.04,
+    "probability": 0.9770628213882446
+   },
+   {
+    "word": " not",
+    "start": 29.04,
+    "end": 29.38,
+    "probability": 0.998036801815033
+   },
+   {
+    "word": " have",
+    "start": 29.38,
+    "end": 29.6,
+    "probability": 0.9983828067779541
+   },
+   {
+    "word": " the",
+    "start": 29.6,
+    "end": 29.88,
+    "probability": 0.9967644214630127
+   },
+   {
+    "word": " facts,",
+    "start": 29.88,
+    "end": 30.16,
+    "probability": 0.966288685798645
+   },
+   {
+    "word": " he",
+    "start": 30.2,
+    "end": 30.36,
+    "probability": 0.963404655456543
+   },
+   {
+    "word": " is",
+    "start": 30.36,
+    "end": 30.62,
+    "probability": 0.9706793427467346
+   },
+   {
+    "word": " being",
+    "start": 30.62,
+    "end": 31.4,
+    "probability": 0.9882922768592834
+   },
+   {
+    "word": " fed",
+    "start": 31.4,
+    "end": 31.82,
+    "probability": 0.9713444113731384
+   },
+   {
+    "word": " propaganda",
+    "start": 31.82,
+    "end": 32.58,
+    "probability": 0.9873936176300049
+   },
+   {
+    "word": " or",
+    "start": 32.58,
+    "end": 32.92,
+    "probability": 0.7460060119628906
+   },
+   {
+    "word": " his",
+    "start": 32.92,
+    "end": 33.14,
+    "probability": 0.9891266226768494
+   },
+   {
+    "word": " own",
+    "start": 33.14,
+    "end": 33.44,
+    "probability": 0.9980131387710571
+   },
+   {
+    "word": " propaganda,",
+    "start": 33.44,
+    "end": 34.06,
+    "probability": 0.9956865906715393
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 2622,
+  "start": 34.4,
+  "end": 35.7,
+  "text": " it doesn't make any sense.",
+  "tokens": [
+   50776,
+   309,
+   1177,
+   380,
+   652,
+   604,
+   2020,
+   13,
+   50878
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12322668802170526,
+  "compression_ratio": 1.6074766355140186,
+  "no_speech_prob": 0.0803748220205307,
+  "words": [
+   {
+    "word": " it",
+    "start": 34.4,
+    "end": 34.54,
+    "probability": 0.9750155806541443
+   },
+   {
+    "word": " doesn't",
+    "start": 34.54,
+    "end": 34.8,
+    "probability": 0.9861896634101868
+   },
+   {
+    "word": " make",
+    "start": 34.8,
+    "end": 35.04,
+    "probability": 0.9982494115829468
+   },
+   {
+    "word": " any",
+    "start": 35.04,
+    "end": 35.3,
+    "probability": 0.9902804493904114
+   },
+   {
+    "word": " sense.",
+    "start": 35.3,
+    "end": 35.7,
+    "probability": 0.9981516003608704
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 2622,
+  "start": 36.32,
+  "end": 39.6,
+  "text": " There are no calls for assistance.",
+  "tokens": [
+   50878,
+   821,
+   366,
+   572,
+   5498,
+   337,
+   9683,
+   13,
+   51086
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12322668802170526,
+  "compression_ratio": 1.6074766355140186,
+  "no_speech_prob": 0.0803748220205307,
+  "words": [
+   {
+    "word": " There",
+    "start": 36.32,
+    "end": 36.62,
+    "probability": 0.9919791221618652
+   },
+   {
+    "word": " are",
+    "start": 36.62,
+    "end": 37.06,
+    "probability": 0.9982175230979919
+   },
+   {
+    "word": " no",
+    "start": 37.06,
+    "end": 37.48,
+    "probability": 0.9970876574516296
+   },
+   {
+    "word": " calls",
+    "start": 37.48,
+    "end": 38.02,
+    "probability": 0.9964403510093689
+   },
+   {
+    "word": " for",
+    "start": 38.02,
+    "end": 38.88,
+    "probability": 0.9991759657859802
+   },
+   {
+    "word": " assistance.",
+    "start": 38.88,
+    "end": 39.6,
+    "probability": 0.9954293966293335
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "seek": 2622,
+  "start": 40.54,
+  "end": 48.36,
+  "text": " This is not something, whereas Anderson just reported that in fact there is not this kind",
+  "tokens": [
+   51086,
+   639,
+   307,
+   406,
+   746,
+   11,
+   9735,
+   18768,
+   445,
+   7055,
+   300,
+   294,
+   1186,
+   456,
+   307,
+   406,
+   341,
+   733,
+   51468
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12322668802170526,
+  "compression_ratio": 1.6074766355140186,
+  "no_speech_prob": 0.0803748220205307,
+  "words": [
+   {
+    "word": " This",
+    "start": 40.54,
+    "end": 40.74,
+    "probability": 0.9921384453773499
+   },
+   {
+    "word": " is",
+    "start": 40.74,
+    "end": 41.06,
+    "probability": 0.9977957010269165
+   },
+   {
+    "word": " not",
+    "start": 41.06,
+    "end": 41.4,
+    "probability": 0.9956563711166382
+   },
+   {
+    "word": " something,",
+    "start": 41.4,
+    "end": 41.9,
+    "probability": 0.9961643218994141
+   },
+   {
+    "word": " whereas",
+    "start": 42.2,
+    "end": 42.44,
+    "probability": 0.8434376120567322
+   },
+   {
+    "word": " Anderson",
+    "start": 42.44,
+    "end": 42.8,
+    "probability": 0.9713526368141174
+   },
+   {
+    "word": " just",
+    "start": 42.8,
+    "end": 43.12,
+    "probability": 0.9791839122772217
+   },
+   {
+    "word": " reported",
+    "start": 43.12,
+    "end": 43.6,
+    "probability": 0.9954961538314819
+   },
+   {
+    "word": " that",
+    "start": 43.6,
+    "end": 44.24,
+    "probability": 0.5269750952720642
+   },
+   {
+    "word": " in",
+    "start": 44.24,
+    "end": 44.68,
+    "probability": 0.7589786052703857
+   },
+   {
+    "word": " fact",
+    "start": 44.68,
+    "end": 45.1,
+    "probability": 0.9625380635261536
+   },
+   {
+    "word": " there",
+    "start": 45.1,
+    "end": 46.86,
+    "probability": 0.7048704028129578
+   },
+   {
+    "word": " is",
+    "start": 46.86,
+    "end": 47.58,
+    "probability": 0.9956666231155396
+   },
+   {
+    "word": " not",
+    "start": 47.58,
+    "end": 47.92,
+    "probability": 0.9968264102935791
+   },
+   {
+    "word": " this",
+    "start": 47.92,
+    "end": 48.18,
+    "probability": 0.9803911447525024
+   },
+   {
+    "word": " kind",
+    "start": 48.18,
+    "end": 48.36,
+    "probability": 0.9897861480712891
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 2622,
+  "start": 48.36,
+  "end": 54.24,
+  "text": " of a crisis in terms of the way that the Russian speaking people are in some way being harmed.",
+  "tokens": [
+   51468,
+   295,
+   257,
+   5869,
+   294,
+   2115,
+   295,
+   264,
+   636,
+   300,
+   264,
+   7220,
+   4124,
+   561,
+   366,
+   294,
+   512,
+   636,
+   885,
+   41478,
+   13,
+   51778
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12322668802170526,
+  "compression_ratio": 1.6074766355140186,
+  "no_speech_prob": 0.0803748220205307,
+  "words": [
+   {
+    "word": " of",
+    "start": 48.36,
+    "end": 48.52,
+    "probability": 0.9992227554321289
+   },
+   {
+    "word": " a",
+    "start": 48.52,
+    "end": 48.72,
+    "probability": 0.9519987106323242
+   },
+   {
+    "word": " crisis",
+    "start": 48.72,
+    "end": 49.08,
+    "probability": 0.9974023103713989
+   },
+   {
+    "word": " in",
+    "start": 49.08,
+    "end": 49.28,
+    "probability": 0.9658694267272949
+   },
+   {
+    "word": " terms",
+    "start": 49.28,
+    "end": 49.54,
+    "probability": 0.9976580142974854
+   },
+   {
+    "word": " of",
+    "start": 49.54,
+    "end": 49.7,
+    "probability": 0.9958339929580688
+   },
+   {
+    "word": " the",
+    "start": 49.7,
+    "end": 49.8,
+    "probability": 0.9937394857406616
+   },
+   {
+    "word": " way",
+    "start": 49.8,
+    "end": 49.94,
+    "probability": 0.9972847700119019
+   },
+   {
+    "word": " that",
+    "start": 49.94,
+    "end": 50.14,
+    "probability": 0.9298922419548035
+   },
+   {
+    "word": " the",
+    "start": 50.14,
+    "end": 50.3,
+    "probability": 0.9877448678016663
+   },
+   {
+    "word": " Russian",
+    "start": 50.3,
+    "end": 50.62,
+    "probability": 0.9513698816299438
+   },
+   {
+    "word": " speaking",
+    "start": 50.62,
+    "end": 51.0,
+    "probability": 0.7263591885566711
+   },
+   {
+    "word": " people",
+    "start": 51.0,
+    "end": 51.4,
+    "probability": 0.9976391792297363
+   },
+   {
+    "word": " are",
+    "start": 51.4,
+    "end": 51.74,
+    "probability": 0.9953606724739075
+   },
+   {
+    "word": " in",
+    "start": 51.74,
+    "end": 51.9,
+    "probability": 0.9614537358283997
+   },
+   {
+    "word": " some",
+    "start": 51.9,
+    "end": 52.14,
+    "probability": 0.9981986880302429
+   },
+   {
+    "word": " way",
+    "start": 52.14,
+    "end": 52.88,
+    "probability": 0.9730710387229919
+   },
+   {
+    "word": " being",
+    "start": 52.88,
+    "end": 53.7,
+    "probability": 0.9880747199058533
+   },
+   {
+    "word": " harmed.",
+    "start": 53.7,
+    "end": 54.24,
+    "probability": 0.9986600875854492
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "seek": 5424,
+  "start": 54.24,
+  "end": 56.08,
+  "text": " And so this is all made up.",
+  "tokens": [
+   50364,
+   400,
+   370,
+   341,
+   307,
+   439,
+   1027,
+   493,
+   13,
+   50456
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " And",
+    "start": 54.24,
+    "end": 54.5,
+    "probability": 0.343351811170578
+   },
+   {
+    "word": " so",
+    "start": 54.5,
+    "end": 54.84,
+    "probability": 0.9285382032394409
+   },
+   {
+    "word": " this",
+    "start": 54.84,
+    "end": 55.04,
+    "probability": 0.8268782496452332
+   },
+   {
+    "word": " is",
+    "start": 55.04,
+    "end": 55.28,
+    "probability": 0.9889580011367798
+   },
+   {
+    "word": " all",
+    "start": 55.28,
+    "end": 55.44,
+    "probability": 0.9949122667312622
+   },
+   {
+    "word": " made",
+    "start": 55.44,
+    "end": 55.64,
+    "probability": 0.9964972138404846
+   },
+   {
+    "word": " up.",
+    "start": 55.64,
+    "end": 56.08,
+    "probability": 0.9943775534629822
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "seek": 5424,
+  "start": 56.36,
+  "end": 59.56,
+  "text": " And I think it's part of a much longer term plan",
+  "tokens": [
+   50456,
+   400,
+   286,
+   519,
+   309,
+   311,
+   644,
+   295,
+   257,
+   709,
+   2854,
+   1433,
+   1393,
+   50630
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " And",
+    "start": 56.36,
+    "end": 56.36,
+    "probability": 0.8935433030128479
+   },
+   {
+    "word": " I",
+    "start": 56.36,
+    "end": 56.46,
+    "probability": 0.9831835031509399
+   },
+   {
+    "word": " think",
+    "start": 56.46,
+    "end": 56.66,
+    "probability": 0.998835027217865
+   },
+   {
+    "word": " it's",
+    "start": 56.66,
+    "end": 56.9,
+    "probability": 0.9669150710105896
+   },
+   {
+    "word": " part",
+    "start": 56.9,
+    "end": 57.18,
+    "probability": 0.9917480945587158
+   },
+   {
+    "word": " of",
+    "start": 57.18,
+    "end": 57.32,
+    "probability": 0.9990072846412659
+   },
+   {
+    "word": " a",
+    "start": 57.32,
+    "end": 57.5,
+    "probability": 0.9943121671676636
+   },
+   {
+    "word": " much",
+    "start": 57.5,
+    "end": 57.8,
+    "probability": 0.9981915354728699
+   },
+   {
+    "word": " longer",
+    "start": 57.8,
+    "end": 58.2,
+    "probability": 0.9963263869285583
+   },
+   {
+    "word": " term",
+    "start": 58.2,
+    "end": 59.04,
+    "probability": 0.7622231245040894
+   },
+   {
+    "word": " plan",
+    "start": 59.04,
+    "end": 59.56,
+    "probability": 0.9904986023902893
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "seek": 5424,
+  "start": 59.56,
+  "end": 63.02,
+  "text": " that Putin has had, which is to try to recreate",
+  "tokens": [
+   50630,
+   300,
+   19818,
+   575,
+   632,
+   11,
+   597,
+   307,
+   281,
+   853,
+   281,
+   25833,
+   50810
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " that",
+    "start": 59.56,
+    "end": 59.92,
+    "probability": 0.989168643951416
+   },
+   {
+    "word": " Putin",
+    "start": 59.92,
+    "end": 60.16,
+    "probability": 0.9953711628913879
+   },
+   {
+    "word": " has",
+    "start": 60.16,
+    "end": 60.48,
+    "probability": 0.9944058656692505
+   },
+   {
+    "word": " had,",
+    "start": 60.48,
+    "end": 60.76,
+    "probability": 0.9980422258377075
+   },
+   {
+    "word": " which",
+    "start": 60.8,
+    "end": 61.02,
+    "probability": 0.9967958331108093
+   },
+   {
+    "word": " is",
+    "start": 61.02,
+    "end": 61.3,
+    "probability": 0.9946385025978088
+   },
+   {
+    "word": " to",
+    "start": 61.3,
+    "end": 61.54,
+    "probability": 0.9947296380996704
+   },
+   {
+    "word": " try",
+    "start": 61.54,
+    "end": 61.8,
+    "probability": 0.9988756775856018
+   },
+   {
+    "word": " to",
+    "start": 61.8,
+    "end": 62.26,
+    "probability": 0.997782289981842
+   },
+   {
+    "word": " recreate",
+    "start": 62.26,
+    "end": 63.02,
+    "probability": 0.9500995874404907
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "seek": 5424,
+  "start": 63.02,
+  "end": 68.62,
+  "text": " some form of relationship between Ukraine and Moscow.",
+  "tokens": [
+   50810,
+   512,
+   1254,
+   295,
+   2480,
+   1296,
+   14081,
+   293,
+   18298,
+   13,
+   51060
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " some",
+    "start": 63.02,
+    "end": 63.72,
+    "probability": 0.9977825284004211
+   },
+   {
+    "word": " form",
+    "start": 63.72,
+    "end": 64.22,
+    "probability": 0.9934772253036499
+   },
+   {
+    "word": " of",
+    "start": 64.22,
+    "end": 65.28,
+    "probability": 0.997902512550354
+   },
+   {
+    "word": " relationship",
+    "start": 65.28,
+    "end": 65.94,
+    "probability": 0.8422217965126038
+   },
+   {
+    "word": " between",
+    "start": 65.94,
+    "end": 66.44,
+    "probability": 0.998079776763916
+   },
+   {
+    "word": " Ukraine",
+    "start": 66.44,
+    "end": 67.04,
+    "probability": 0.9954376816749573
+   },
+   {
+    "word": " and",
+    "start": 67.04,
+    "end": 68.08,
+    "probability": 0.9987677335739136
+   },
+   {
+    "word": " Moscow.",
+    "start": 68.08,
+    "end": 68.62,
+    "probability": 0.9873114824295044
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "seek": 5424,
+  "start": 68.88,
+  "end": 70.92,
+  "text": " I think that is the tragedy that's going on.",
+  "tokens": [
+   51086,
+   286,
+   519,
+   300,
+   307,
+   264,
+   18563,
+   300,
+   311,
+   516,
+   322,
+   13,
+   51194
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " I",
+    "start": 68.88,
+    "end": 68.9,
+    "probability": 0.9915908575057983
+   },
+   {
+    "word": " think",
+    "start": 68.9,
+    "end": 69.08,
+    "probability": 0.9991874098777771
+   },
+   {
+    "word": " that",
+    "start": 69.08,
+    "end": 69.3,
+    "probability": 0.9981372356414795
+   },
+   {
+    "word": " is",
+    "start": 69.3,
+    "end": 69.54,
+    "probability": 0.9917569756507874
+   },
+   {
+    "word": " the",
+    "start": 69.54,
+    "end": 69.74,
+    "probability": 0.9974688291549683
+   },
+   {
+    "word": " tragedy",
+    "start": 69.74,
+    "end": 70.08,
+    "probability": 0.9989896416664124
+   },
+   {
+    "word": " that's",
+    "start": 70.08,
+    "end": 70.38,
+    "probability": 0.9705787003040314
+   },
+   {
+    "word": " going",
+    "start": 70.38,
+    "end": 70.64,
+    "probability": 0.9993482232093811
+   },
+   {
+    "word": " on.",
+    "start": 70.64,
+    "end": 70.92,
+    "probability": 0.9961010217666626
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "seek": 5424,
+  "start": 70.94,
+  "end": 74.72,
+  "text": " Putin is in many ways, I think, delusional about this.",
+  "tokens": [
+   51194,
+   19818,
+   307,
+   294,
+   867,
+   2098,
+   11,
+   286,
+   519,
+   11,
+   1103,
+   301,
+   1966,
+   466,
+   341,
+   13,
+   51402
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " Putin",
+    "start": 70.94,
+    "end": 71.32,
+    "probability": 0.9924551248550415
+   },
+   {
+    "word": " is",
+    "start": 71.32,
+    "end": 72.12,
+    "probability": 0.9894137382507324
+   },
+   {
+    "word": " in",
+    "start": 72.12,
+    "end": 72.56,
+    "probability": 0.5644959807395935
+   },
+   {
+    "word": " many",
+    "start": 72.56,
+    "end": 72.8,
+    "probability": 0.9978311657905579
+   },
+   {
+    "word": " ways,",
+    "start": 72.8,
+    "end": 73.08,
+    "probability": 0.9990609288215637
+   },
+   {
+    "word": " I",
+    "start": 73.08,
+    "end": 73.22,
+    "probability": 0.9943293929100037
+   },
+   {
+    "word": " think,",
+    "start": 73.22,
+    "end": 73.42,
+    "probability": 0.999510645866394
+   },
+   {
+    "word": " delusional",
+    "start": 73.62,
+    "end": 74.1,
+    "probability": 0.9986377557118734
+   },
+   {
+    "word": " about",
+    "start": 74.1,
+    "end": 74.4,
+    "probability": 0.9980996251106262
+   },
+   {
+    "word": " this.",
+    "start": 74.4,
+    "end": 74.72,
+    "probability": 0.9991543292999268
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "seek": 5424,
+  "start": 75.18,
+  "end": 76.78,
+  "text": " If Putin is delusional, as you say,",
+  "tokens": [
+   51402,
+   759,
+   19818,
+   307,
+   1103,
+   301,
+   1966,
+   11,
+   382,
+   291,
+   584,
+   11,
+   51490
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " If",
+    "start": 75.18,
+    "end": 75.34,
+    "probability": 0.7543230056762695
+   },
+   {
+    "word": " Putin",
+    "start": 75.34,
+    "end": 75.64,
+    "probability": 0.9931655526161194
+   },
+   {
+    "word": " is",
+    "start": 75.64,
+    "end": 75.92,
+    "probability": 0.997884213924408
+   },
+   {
+    "word": " delusional,",
+    "start": 75.92,
+    "end": 76.28,
+    "probability": 0.9992331862449646
+   },
+   {
+    "word": " as",
+    "start": 76.28,
+    "end": 76.42,
+    "probability": 0.9865763187408447
+   },
+   {
+    "word": " you",
+    "start": 76.42,
+    "end": 76.62,
+    "probability": 0.998934805393219
+   },
+   {
+    "word": " say,",
+    "start": 76.62,
+    "end": 76.78,
+    "probability": 0.9980323910713196
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "seek": 5424,
+  "start": 76.84,
+  "end": 79.62,
+  "text": " and if he is working not on this world,",
+  "tokens": [
+   51490,
+   293,
+   498,
+   415,
+   307,
+   1364,
+   406,
+   322,
+   341,
+   1002,
+   11,
+   51632
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " and",
+    "start": 76.84,
+    "end": 77.0,
+    "probability": 0.9914047718048096
+   },
+   {
+    "word": " if",
+    "start": 77.0,
+    "end": 77.12,
+    "probability": 0.9907732009887695
+   },
+   {
+    "word": " he",
+    "start": 77.12,
+    "end": 77.32,
+    "probability": 0.9977092742919922
+   },
+   {
+    "word": " is",
+    "start": 77.32,
+    "end": 77.44,
+    "probability": 0.9862052798271179
+   },
+   {
+    "word": " working",
+    "start": 77.44,
+    "end": 77.82,
+    "probability": 0.9606278538703918
+   },
+   {
+    "word": " not",
+    "start": 77.82,
+    "end": 78.54,
+    "probability": 0.9320175647735596
+   },
+   {
+    "word": " on",
+    "start": 78.54,
+    "end": 78.82,
+    "probability": 0.996727705001831
+   },
+   {
+    "word": " this",
+    "start": 78.82,
+    "end": 79.2,
+    "probability": 0.991990864276886
+   },
+   {
+    "word": " world,",
+    "start": 79.2,
+    "end": 79.62,
+    "probability": 0.9260338544845581
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "seek": 5424,
+  "start": 79.94,
+  "end": 82.16,
+  "text": " as some are saying and Angela Merkel had said,",
+  "tokens": [
+   51632,
+   382,
+   512,
+   366,
+   1566,
+   293,
+   20848,
+   38356,
+   632,
+   848,
+   11,
+   51772
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11840379340016943,
+  "compression_ratio": 1.636734693877551,
+  "no_speech_prob": 0.04739106819033623,
+  "words": [
+   {
+    "word": " as",
+    "start": 79.94,
+    "end": 80.32,
+    "probability": 0.9954203963279724
+   },
+   {
+    "word": " some",
+    "start": 80.32,
+    "end": 80.54,
+    "probability": 0.886794924736023
+   },
+   {
+    "word": " are",
+    "start": 80.54,
+    "end": 80.74,
+    "probability": 0.9874619841575623
+   },
+   {
+    "word": " saying",
+    "start": 80.74,
+    "end": 80.88,
+    "probability": 0.9992097616195679
+   },
+   {
+    "word": " and",
+    "start": 80.88,
+    "end": 81.1,
+    "probability": 0.5576160550117493
+   },
+   {
+    "word": " Angela",
+    "start": 81.1,
+    "end": 81.26,
+    "probability": 0.9952051639556885
+   },
+   {
+    "word": " Merkel",
+    "start": 81.26,
+    "end": 81.58,
+    "probability": 0.997406542301178
+   },
+   {
+    "word": " had",
+    "start": 81.58,
+    "end": 81.94,
+    "probability": 0.6751919984817505
+   },
+   {
+    "word": " said,",
+    "start": 81.94,
+    "end": 82.16,
+    "probability": 0.9992519021034241
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "seek": 8216,
+  "start": 82.16,
+  "end": 84.9,
+  "text": " That makes the question all the more important.",
+  "tokens": [
+   50364,
+   663,
+   1669,
+   264,
+   1168,
+   439,
+   264,
+   544,
+   1021,
+   13,
+   50522
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11825203201145802,
+  "compression_ratio": 1.6775510204081632,
+  "no_speech_prob": 0.10401882976293564,
+  "words": [
+   {
+    "word": " That",
+    "start": 82.16,
+    "end": 82.54,
+    "probability": 0.24400463700294495
+   },
+   {
+    "word": " makes",
+    "start": 82.54,
+    "end": 82.92,
+    "probability": 0.9312304854393005
+   },
+   {
+    "word": " the",
+    "start": 82.92,
+    "end": 83.22,
+    "probability": 0.9720029234886169
+   },
+   {
+    "word": " question",
+    "start": 83.22,
+    "end": 83.68,
+    "probability": 0.9918079972267151
+   },
+   {
+    "word": " all",
+    "start": 83.68,
+    "end": 84.0,
+    "probability": 0.9715539813041687
+   },
+   {
+    "word": " the",
+    "start": 84.0,
+    "end": 84.16,
+    "probability": 0.9962747097015381
+   },
+   {
+    "word": " more",
+    "start": 84.16,
+    "end": 84.34,
+    "probability": 0.9986100196838379
+   },
+   {
+    "word": " important.",
+    "start": 84.34,
+    "end": 84.9,
+    "probability": 0.9944602251052856
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "seek": 8216,
+  "start": 85.16,
+  "end": 86.7,
+  "text": " What can the U.S. do?",
+  "tokens": [
+   50522,
+   708,
+   393,
+   264,
+   624,
+   13,
+   50,
+   13,
+   360,
+   30,
+   50604
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11825203201145802,
+  "compression_ratio": 1.6775510204081632,
+  "no_speech_prob": 0.10401882976293564,
+  "words": [
+   {
+    "word": " What",
+    "start": 85.16,
+    "end": 85.36,
+    "probability": 0.986198902130127
+   },
+   {
+    "word": " can",
+    "start": 85.36,
+    "end": 85.78,
+    "probability": 0.9879332184791565
+   },
+   {
+    "word": " the",
+    "start": 85.78,
+    "end": 85.96,
+    "probability": 0.9827432632446289
+   },
+   {
+    "word": " U",
+    "start": 85.96,
+    "end": 86.26,
+    "probability": 0.7830352187156677
+   },
+   {
+    "word": ".S.",
+    "start": 86.26,
+    "end": 86.38,
+    "probability": 0.9958387911319733
+   },
+   {
+    "word": " do?",
+    "start": 86.56,
+    "end": 86.7,
+    "probability": 0.980614185333252
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "seek": 8216,
+  "start": 86.84,
+  "end": 92.98,
+  "text": " What can Secretary of State John Kerry do when he touches ground in Kiev to stop this?",
+  "tokens": [
+   50604,
+   708,
+   393,
+   9126,
+   295,
+   4533,
+   2619,
+   28528,
+   360,
+   562,
+   415,
+   17431,
+   2727,
+   294,
+   48559,
+   281,
+   1590,
+   341,
+   30,
+   50920
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11825203201145802,
+  "compression_ratio": 1.6775510204081632,
+  "no_speech_prob": 0.10401882976293564,
+  "words": [
+   {
+    "word": " What",
+    "start": 86.84,
+    "end": 87.04,
+    "probability": 0.9838453531265259
+   },
+   {
+    "word": " can",
+    "start": 87.04,
+    "end": 87.44,
+    "probability": 0.9959586262702942
+   },
+   {
+    "word": " Secretary",
+    "start": 87.44,
+    "end": 88.06,
+    "probability": 0.9390584230422974
+   },
+   {
+    "word": " of",
+    "start": 88.06,
+    "end": 88.14,
+    "probability": 0.9860543608665466
+   },
+   {
+    "word": " State",
+    "start": 88.14,
+    "end": 88.92,
+    "probability": 0.9980779886245728
+   },
+   {
+    "word": " John",
+    "start": 88.92,
+    "end": 89.4,
+    "probability": 0.965925931930542
+   },
+   {
+    "word": " Kerry",
+    "start": 89.4,
+    "end": 89.64,
+    "probability": 0.997143566608429
+   },
+   {
+    "word": " do",
+    "start": 89.64,
+    "end": 90.06,
+    "probability": 0.9929714798927307
+   },
+   {
+    "word": " when",
+    "start": 90.06,
+    "end": 90.32,
+    "probability": 0.947478175163269
+   },
+   {
+    "word": " he",
+    "start": 90.32,
+    "end": 90.68,
+    "probability": 0.9952164888381958
+   },
+   {
+    "word": " touches",
+    "start": 90.68,
+    "end": 91.1,
+    "probability": 0.9728888869285583
+   },
+   {
+    "word": " ground",
+    "start": 91.1,
+    "end": 91.42,
+    "probability": 0.9896522164344788
+   },
+   {
+    "word": " in",
+    "start": 91.42,
+    "end": 91.7,
+    "probability": 0.992434024810791
+   },
+   {
+    "word": " Kiev",
+    "start": 91.7,
+    "end": 91.98,
+    "probability": 0.8837414979934692
+   },
+   {
+    "word": " to",
+    "start": 91.98,
+    "end": 92.26,
+    "probability": 0.9028508067131042
+   },
+   {
+    "word": " stop",
+    "start": 92.26,
+    "end": 92.58,
+    "probability": 0.9993950128555298
+   },
+   {
+    "word": " this?",
+    "start": 92.58,
+    "end": 92.98,
+    "probability": 0.995528519153595
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "seek": 8216,
+  "start": 93.68,
+  "end": 96.78,
+  "text": " Well, President Obama asked Secretary Kerry to go.",
+  "tokens": [
+   50920,
+   1042,
+   11,
+   3117,
+   9560,
+   2351,
+   9126,
+   28528,
+   281,
+   352,
+   13,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11825203201145802,
+  "compression_ratio": 1.6775510204081632,
+  "no_speech_prob": 0.10401882976293564,
+  "words": [
+   {
+    "word": " Well,",
+    "start": 93.68,
+    "end": 93.96,
+    "probability": 0.7722955346107483
+   },
+   {
+    "word": " President",
+    "start": 94.38,
+    "end": 94.46,
+    "probability": 0.9756902456283569
+   },
+   {
+    "word": " Obama",
+    "start": 94.46,
+    "end": 94.92,
+    "probability": 0.9978563189506531
+   },
+   {
+    "word": " asked",
+    "start": 94.92,
+    "end": 95.4,
+    "probability": 0.9828253388404846
+   },
+   {
+    "word": " Secretary",
+    "start": 95.4,
+    "end": 96.02,
+    "probability": 0.9697906970977783
+   },
+   {
+    "word": " Kerry",
+    "start": 96.02,
+    "end": 96.32,
+    "probability": 0.9983264803886414
+   },
+   {
+    "word": " to",
+    "start": 96.32,
+    "end": 96.58,
+    "probability": 0.9977865219116211
+   },
+   {
+    "word": " go.",
+    "start": 96.58,
+    "end": 96.78,
+    "probability": 0.9987201690673828
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "seek": 8216,
+  "start": 96.94,
+  "end": 102.66,
+  "text": " President Obama is leading really the planning of how this has worked, which are the tools",
+  "tokens": [
+   51114,
+   3117,
+   9560,
+   307,
+   5775,
+   534,
+   264,
+   5038,
+   295,
+   577,
+   341,
+   575,
+   2732,
+   11,
+   597,
+   366,
+   264,
+   3873,
+   51387
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11825203201145802,
+  "compression_ratio": 1.6775510204081632,
+  "no_speech_prob": 0.10401882976293564,
+  "words": [
+   {
+    "word": " President",
+    "start": 96.94,
+    "end": 97.18,
+    "probability": 0.9888522624969482
+   },
+   {
+    "word": " Obama",
+    "start": 97.18,
+    "end": 97.6,
+    "probability": 0.999407172203064
+   },
+   {
+    "word": " is",
+    "start": 97.6,
+    "end": 97.86,
+    "probability": 0.995832622051239
+   },
+   {
+    "word": " leading",
+    "start": 97.86,
+    "end": 98.64,
+    "probability": 0.9884753227233887
+   },
+   {
+    "word": " really",
+    "start": 98.64,
+    "end": 99.64,
+    "probability": 0.47076475620269775
+   },
+   {
+    "word": " the",
+    "start": 99.64,
+    "end": 100.02,
+    "probability": 0.9828525185585022
+   },
+   {
+    "word": " planning",
+    "start": 100.02,
+    "end": 100.38,
+    "probability": 0.9984253644943237
+   },
+   {
+    "word": " of",
+    "start": 100.38,
+    "end": 100.62,
+    "probability": 0.9929327964782715
+   },
+   {
+    "word": " how",
+    "start": 100.62,
+    "end": 100.8,
+    "probability": 0.9985101819038391
+   },
+   {
+    "word": " this",
+    "start": 100.8,
+    "end": 101.04,
+    "probability": 0.9981539845466614
+   },
+   {
+    "word": " has",
+    "start": 101.04,
+    "end": 101.28,
+    "probability": 0.7789371609687805
+   },
+   {
+    "word": " worked,",
+    "start": 101.28,
+    "end": 101.48,
+    "probability": 0.9965678453445435
+   },
+   {
+    "word": " which",
+    "start": 101.54,
+    "end": 101.8,
+    "probability": 0.9933086633682251
+   },
+   {
+    "word": " are",
+    "start": 101.8,
+    "end": 102.1,
+    "probability": 0.9974913597106934
+   },
+   {
+    "word": " the",
+    "start": 102.1,
+    "end": 102.36,
+    "probability": 0.9976732134819031
+   },
+   {
+    "word": " tools",
+    "start": 102.36,
+    "end": 102.66,
+    "probability": 0.9990617632865906
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "seek": 8216,
+  "start": 102.66,
+  "end": 103.6,
+  "text": " that can be used.",
+  "tokens": [
+   51387,
+   300,
+   393,
+   312,
+   1143,
+   13,
+   51460
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11825203201145802,
+  "compression_ratio": 1.6775510204081632,
+  "no_speech_prob": 0.10401882976293564,
+  "words": [
+   {
+    "word": " that",
+    "start": 102.66,
+    "end": 102.84,
+    "probability": 0.9970644116401672
+   },
+   {
+    "word": " can",
+    "start": 102.84,
+    "end": 103.04,
+    "probability": 0.9952512979507446
+   },
+   {
+    "word": " be",
+    "start": 103.04,
+    "end": 103.3,
+    "probability": 0.9992851614952087
+   },
+   {
+    "word": " used.",
+    "start": 103.3,
+    "end": 103.6,
+    "probability": 0.9982720613479614
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "seek": 8216,
+  "start": 103.94,
+  "end": 110.8,
+  "text": " What Secretary Kerry is going to do is go and show American support for the people of Ukraine.",
+  "tokens": [
+   51460,
+   708,
+   9126,
+   28528,
+   307,
+   516,
+   281,
+   360,
+   307,
+   352,
+   293,
+   855,
+   2665,
+   1406,
+   337,
+   264,
+   561,
+   295,
+   14081,
+   13,
+   51803
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.11825203201145802,
+  "compression_ratio": 1.6775510204081632,
+  "no_speech_prob": 0.10401882976293564,
+  "words": [
+   {
+    "word": " What",
+    "start": 103.94,
+    "end": 104.2,
+    "probability": 0.9961557984352112
+   },
+   {
+    "word": " Secretary",
+    "start": 104.2,
+    "end": 104.68,
+    "probability": 0.9946795105934143
+   },
+   {
+    "word": " Kerry",
+    "start": 104.68,
+    "end": 104.98,
+    "probability": 0.9969876408576965
+   },
+   {
+    "word": " is",
+    "start": 104.98,
+    "end": 105.32,
+    "probability": 0.9985357522964478
+   },
+   {
+    "word": " going",
+    "start": 105.32,
+    "end": 105.46,
+    "probability": 0.9563684463500977
+   },
+   {
+    "word": " to",
+    "start": 105.46,
+    "end": 105.62,
+    "probability": 0.998230516910553
+   },
+   {
+    "word": " do",
+    "start": 105.62,
+    "end": 105.82,
+    "probability": 0.9935480952262878
+   },
+   {
+    "word": " is",
+    "start": 105.82,
+    "end": 106.04,
+    "probability": 0.9793739318847656
+   },
+   {
+    "word": " go",
+    "start": 106.04,
+    "end": 106.4,
+    "probability": 0.9767549633979797
+   },
+   {
+    "word": " and",
+    "start": 106.4,
+    "end": 106.94,
+    "probability": 0.9933843016624451
+   },
+   {
+    "word": " show",
+    "start": 106.94,
+    "end": 107.62,
+    "probability": 0.9993795156478882
+   },
+   {
+    "word": " American",
+    "start": 107.62,
+    "end": 108.44,
+    "probability": 0.9736454486846924
+   },
+   {
+    "word": " support",
+    "start": 108.44,
+    "end": 109.08,
+    "probability": 0.9959534406661987
+   },
+   {
+    "word": " for",
+    "start": 109.08,
+    "end": 109.58,
+    "probability": 0.9979469180107117
+   },
+   {
+    "word": " the",
+    "start": 109.58,
+    "end": 109.84,
+    "probability": 0.9994146823883057
+   },
+   {
+    "word": " people",
+    "start": 109.84,
+    "end": 110.12,
+    "probability": 0.9987743496894836
+   },
+   {
+    "word": " of",
+    "start": 110.12,
+    "end": 110.4,
+    "probability": 0.9991098046302795
+   },
+   {
+    "word": " Ukraine.",
+    "start": 110.4,
+    "end": 110.8,
+    "probability": 0.9937066435813904
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "seek": 11080,
+  "start": 110.8,
+  "end": 113.4,
+  "text": " This is all about what the people of Ukraine want.",
+  "tokens": [
+   50364,
+   639,
+   307,
+   439,
+   466,
+   437,
+   264,
+   561,
+   295,
+   14081,
+   528,
+   13,
+   50496
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13079531002888636,
+  "compression_ratio": 1.6559139784946237,
+  "no_speech_prob": 0.013207754120230675,
+  "words": [
+   {
+    "word": " This",
+    "start": 110.8,
+    "end": 111.04,
+    "probability": 0.13041386008262634
+   },
+   {
+    "word": " is",
+    "start": 111.04,
+    "end": 111.16,
+    "probability": 0.9599530100822449
+   },
+   {
+    "word": " all",
+    "start": 111.16,
+    "end": 111.42,
+    "probability": 0.7411016821861267
+   },
+   {
+    "word": " about",
+    "start": 111.42,
+    "end": 111.84,
+    "probability": 0.9901366233825684
+   },
+   {
+    "word": " what",
+    "start": 111.84,
+    "end": 112.06,
+    "probability": 0.9251754283905029
+   },
+   {
+    "word": " the",
+    "start": 112.06,
+    "end": 112.2,
+    "probability": 0.9730176329612732
+   },
+   {
+    "word": " people",
+    "start": 112.2,
+    "end": 112.46,
+    "probability": 0.992352306842804
+   },
+   {
+    "word": " of",
+    "start": 112.46,
+    "end": 112.66,
+    "probability": 0.9851089119911194
+   },
+   {
+    "word": " Ukraine",
+    "start": 112.66,
+    "end": 113.08,
+    "probability": 0.9576417207717896
+   },
+   {
+    "word": " want.",
+    "start": 113.08,
+    "end": 113.4,
+    "probability": 0.9931727051734924
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "seek": 11080,
+  "start": 113.44,
+  "end": 117.58,
+  "text": " They want to be able to make decisions about their own lives and live in their country",
+  "tokens": [
+   50496,
+   814,
+   528,
+   281,
+   312,
+   1075,
+   281,
+   652,
+   5327,
+   466,
+   641,
+   1065,
+   2909,
+   293,
+   1621,
+   294,
+   641,
+   1941,
+   50694
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13079531002888636,
+  "compression_ratio": 1.6559139784946237,
+  "no_speech_prob": 0.013207754120230675,
+  "words": [
+   {
+    "word": " They",
+    "start": 113.44,
+    "end": 113.68,
+    "probability": 0.9833206534385681
+   },
+   {
+    "word": " want",
+    "start": 113.68,
+    "end": 113.92,
+    "probability": 0.9915869235992432
+   },
+   {
+    "word": " to",
+    "start": 113.92,
+    "end": 114.02,
+    "probability": 0.9970821738243103
+   },
+   {
+    "word": " be",
+    "start": 114.02,
+    "end": 114.1,
+    "probability": 0.9200136661529541
+   },
+   {
+    "word": " able",
+    "start": 114.1,
+    "end": 114.28,
+    "probability": 0.9976003766059875
+   },
+   {
+    "word": " to",
+    "start": 114.28,
+    "end": 114.42,
+    "probability": 0.9978051781654358
+   },
+   {
+    "word": " make",
+    "start": 114.42,
+    "end": 114.56,
+    "probability": 0.994743824005127
+   },
+   {
+    "word": " decisions",
+    "start": 114.56,
+    "end": 115.08,
+    "probability": 0.9852241277694702
+   },
+   {
+    "word": " about",
+    "start": 115.08,
+    "end": 115.32,
+    "probability": 0.9915990829467773
+   },
+   {
+    "word": " their",
+    "start": 115.32,
+    "end": 115.58,
+    "probability": 0.9969026446342468
+   },
+   {
+    "word": " own",
+    "start": 115.58,
+    "end": 115.78,
+    "probability": 0.9744299054145813
+   },
+   {
+    "word": " lives",
+    "start": 115.78,
+    "end": 116.1,
+    "probability": 0.9964696168899536
+   },
+   {
+    "word": " and",
+    "start": 116.1,
+    "end": 116.54,
+    "probability": 0.8204429149627686
+   },
+   {
+    "word": " live",
+    "start": 116.54,
+    "end": 116.78,
+    "probability": 0.9833353757858276
+   },
+   {
+    "word": " in",
+    "start": 116.78,
+    "end": 116.88,
+    "probability": 0.9919595122337341
+   },
+   {
+    "word": " their",
+    "start": 116.88,
+    "end": 117.14,
+    "probability": 0.9955704808235168
+   },
+   {
+    "word": " country",
+    "start": 117.14,
+    "end": 117.58,
+    "probability": 0.9573538303375244
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "seek": 11080,
+  "start": 117.58,
+  "end": 121.84,
+  "text": " peacefully in a friendly way, both with Russia and the Europeans.",
+  "tokens": [
+   50694,
+   36485,
+   294,
+   257,
+   9208,
+   636,
+   11,
+   1293,
+   365,
+   6797,
+   293,
+   264,
+   29746,
+   13,
+   50924
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13079531002888636,
+  "compression_ratio": 1.6559139784946237,
+  "no_speech_prob": 0.013207754120230675,
+  "words": [
+   {
+    "word": " peacefully",
+    "start": 117.58,
+    "end": 118.3,
+    "probability": 0.976346492767334
+   },
+   {
+    "word": " in",
+    "start": 118.3,
+    "end": 119.04,
+    "probability": 0.3715006411075592
+   },
+   {
+    "word": " a",
+    "start": 119.04,
+    "end": 119.28,
+    "probability": 0.9973746538162231
+   },
+   {
+    "word": " friendly",
+    "start": 119.28,
+    "end": 119.6,
+    "probability": 0.9980177879333496
+   },
+   {
+    "word": " way,",
+    "start": 119.6,
+    "end": 119.92,
+    "probability": 0.9981538653373718
+   },
+   {
+    "word": " both",
+    "start": 120.24,
+    "end": 120.3,
+    "probability": 0.9952483773231506
+   },
+   {
+    "word": " with",
+    "start": 120.3,
+    "end": 120.62,
+    "probability": 0.9923263788223267
+   },
+   {
+    "word": " Russia",
+    "start": 120.62,
+    "end": 120.96,
+    "probability": 0.9911510348320007
+   },
+   {
+    "word": " and",
+    "start": 120.96,
+    "end": 121.2,
+    "probability": 0.997160792350769
+   },
+   {
+    "word": " the",
+    "start": 121.2,
+    "end": 121.36,
+    "probability": 0.9660963416099548
+   },
+   {
+    "word": " Europeans.",
+    "start": 121.36,
+    "end": 121.84,
+    "probability": 0.9970921277999878
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "seek": 11080,
+  "start": 122.8,
+  "end": 126.22,
+  "text": " And so Secretary Kerry is going to be supportive of the people.",
+  "tokens": [
+   50924,
+   400,
+   370,
+   9126,
+   28528,
+   307,
+   516,
+   281,
+   312,
+   14435,
+   295,
+   264,
+   561,
+   13,
+   51154
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13079531002888636,
+  "compression_ratio": 1.6559139784946237,
+  "no_speech_prob": 0.013207754120230675,
+  "words": [
+   {
+    "word": " And",
+    "start": 122.8,
+    "end": 122.8,
+    "probability": 0.4782034158706665
+   },
+   {
+    "word": " so",
+    "start": 122.8,
+    "end": 123.22,
+    "probability": 0.9879050254821777
+   },
+   {
+    "word": " Secretary",
+    "start": 123.22,
+    "end": 123.76,
+    "probability": 0.4266720414161682
+   },
+   {
+    "word": " Kerry",
+    "start": 123.76,
+    "end": 124.14,
+    "probability": 0.9964048862457275
+   },
+   {
+    "word": " is",
+    "start": 124.14,
+    "end": 124.4,
+    "probability": 0.9942611455917358
+   },
+   {
+    "word": " going",
+    "start": 124.4,
+    "end": 124.56,
+    "probability": 0.9991967082023621
+   },
+   {
+    "word": " to",
+    "start": 124.56,
+    "end": 124.74,
+    "probability": 0.9987545013427734
+   },
+   {
+    "word": " be",
+    "start": 124.74,
+    "end": 124.94,
+    "probability": 0.998058021068573
+   },
+   {
+    "word": " supportive",
+    "start": 124.94,
+    "end": 125.46,
+    "probability": 0.9958935976028442
+   },
+   {
+    "word": " of",
+    "start": 125.46,
+    "end": 125.68,
+    "probability": 0.997178316116333
+   },
+   {
+    "word": " the",
+    "start": 125.68,
+    "end": 125.88,
+    "probability": 0.9978432655334473
+   },
+   {
+    "word": " people.",
+    "start": 125.88,
+    "end": 126.22,
+    "probability": 0.9996144771575928
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "seek": 11080,
+  "start": 126.6,
+  "end": 131.38,
+  "text": " And then, as I understand it, he's going to meet with the leaders, talk to them about",
+  "tokens": [
+   51154,
+   400,
+   550,
+   11,
+   382,
+   286,
+   1223,
+   309,
+   11,
+   415,
+   311,
+   516,
+   281,
+   1677,
+   365,
+   264,
+   3523,
+   11,
+   751,
+   281,
+   552,
+   466,
+   51388
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13079531002888636,
+  "compression_ratio": 1.6559139784946237,
+  "no_speech_prob": 0.013207754120230675,
+  "words": [
+   {
+    "word": " And",
+    "start": 126.6,
+    "end": 126.7,
+    "probability": 0.9319160580635071
+   },
+   {
+    "word": " then,",
+    "start": 126.7,
+    "end": 127.14,
+    "probability": 0.9804067015647888
+   },
+   {
+    "word": " as",
+    "start": 127.16,
+    "end": 127.5,
+    "probability": 0.8069343566894531
+   },
+   {
+    "word": " I",
+    "start": 127.5,
+    "end": 127.72,
+    "probability": 0.9925590753555298
+   },
+   {
+    "word": " understand",
+    "start": 127.72,
+    "end": 128.1,
+    "probability": 0.9982621073722839
+   },
+   {
+    "word": " it,",
+    "start": 128.1,
+    "end": 128.2,
+    "probability": 0.9788594245910645
+   },
+   {
+    "word": " he's",
+    "start": 128.2,
+    "end": 128.36,
+    "probability": 0.9567048251628876
+   },
+   {
+    "word": " going",
+    "start": 128.36,
+    "end": 128.54,
+    "probability": 0.9867076873779297
+   },
+   {
+    "word": " to",
+    "start": 128.54,
+    "end": 128.62,
+    "probability": 0.9985114932060242
+   },
+   {
+    "word": " meet",
+    "start": 128.62,
+    "end": 128.9,
+    "probability": 0.9973133206367493
+   },
+   {
+    "word": " with",
+    "start": 128.9,
+    "end": 129.42,
+    "probability": 0.9981310963630676
+   },
+   {
+    "word": " the",
+    "start": 129.42,
+    "end": 129.62,
+    "probability": 0.9959337115287781
+   },
+   {
+    "word": " leaders,",
+    "start": 129.62,
+    "end": 130.08,
+    "probability": 0.9993886947631836
+   },
+   {
+    "word": " talk",
+    "start": 130.42,
+    "end": 130.72,
+    "probability": 0.9956780076026917
+   },
+   {
+    "word": " to",
+    "start": 130.72,
+    "end": 130.86,
+    "probability": 0.997850775718689
+   },
+   {
+    "word": " them",
+    "start": 130.86,
+    "end": 131.06,
+    "probability": 0.998930037021637
+   },
+   {
+    "word": " about",
+    "start": 131.06,
+    "end": 131.38,
+    "probability": 0.9991014003753662
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "seek": 11080,
+  "start": 131.38,
+  "end": 137.8,
+  "text": " a package of immediate assistance, which they need because their economy is in such a really",
+  "tokens": [
+   51388,
+   257,
+   7372,
+   295,
+   11629,
+   9683,
+   11,
+   597,
+   436,
+   643,
+   570,
+   641,
+   5010,
+   307,
+   294,
+   1270,
+   257,
+   534,
+   51696
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13079531002888636,
+  "compression_ratio": 1.6559139784946237,
+  "no_speech_prob": 0.013207754120230675,
+  "words": [
+   {
+    "word": " a",
+    "start": 131.38,
+    "end": 131.68,
+    "probability": 0.9976772665977478
+   },
+   {
+    "word": " package",
+    "start": 131.68,
+    "end": 132.12,
+    "probability": 0.9992930889129639
+   },
+   {
+    "word": " of",
+    "start": 132.12,
+    "end": 132.78,
+    "probability": 0.9985368251800537
+   },
+   {
+    "word": " immediate",
+    "start": 132.78,
+    "end": 133.22,
+    "probability": 0.997183620929718
+   },
+   {
+    "word": " assistance,",
+    "start": 133.22,
+    "end": 133.76,
+    "probability": 0.9991233944892883
+   },
+   {
+    "word": " which",
+    "start": 133.8,
+    "end": 133.98,
+    "probability": 0.9974539875984192
+   },
+   {
+    "word": " they",
+    "start": 133.98,
+    "end": 134.24,
+    "probability": 0.9988799691200256
+   },
+   {
+    "word": " need",
+    "start": 134.24,
+    "end": 134.48,
+    "probability": 0.9991387128829956
+   },
+   {
+    "word": " because",
+    "start": 134.48,
+    "end": 134.76,
+    "probability": 0.6901416182518005
+   },
+   {
+    "word": " their",
+    "start": 134.76,
+    "end": 135.06,
+    "probability": 0.9917085766792297
+   },
+   {
+    "word": " economy",
+    "start": 135.06,
+    "end": 135.66,
+    "probability": 0.9991631507873535
+   },
+   {
+    "word": " is",
+    "start": 135.66,
+    "end": 136.44,
+    "probability": 0.9970542192459106
+   },
+   {
+    "word": " in",
+    "start": 136.44,
+    "end": 136.64,
+    "probability": 0.996004045009613
+   },
+   {
+    "word": " such",
+    "start": 136.64,
+    "end": 136.88,
+    "probability": 0.9964759945869446
+   },
+   {
+    "word": " a",
+    "start": 136.88,
+    "end": 137.32,
+    "probability": 0.9950829744338989
+   },
+   {
+    "word": " really",
+    "start": 137.32,
+    "end": 137.8,
+    "probability": 0.9524732232093811
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "seek": 11080,
+  "start": 137.8,
+  "end": 139.04,
+  "text": " distraught way.",
+  "tokens": [
+   51696,
+   1483,
+   424,
+   1599,
+   636,
+   13,
+   51803
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13079531002888636,
+  "compression_ratio": 1.6559139784946237,
+  "no_speech_prob": 0.013207754120230675,
+  "words": [
+   {
+    "word": " distraught",
+    "start": 137.8,
+    "end": 138.5,
+    "probability": 0.9977240562438965
+   },
+   {
+    "word": " way.",
+    "start": 138.5,
+    "end": 139.04,
+    "probability": 0.9951272010803223
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "seek": 13904,
+  "start": 139.04,
+  "end": 142.52,
+  "text": " talk to them about how they can get ready for elections",
+  "tokens": [
+   50364,
+   751,
+   281,
+   552,
+   466,
+   577,
+   436,
+   393,
+   483,
+   1919,
+   337,
+   12870,
+   50542
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1639099854689378,
+  "compression_ratio": 1.6590909090909092,
+  "no_speech_prob": 0.13775432109832764,
+  "words": [
+   {
+    "word": " talk",
+    "start": 139.04,
+    "end": 139.7,
+    "probability": 0.13452991843223572
+   },
+   {
+    "word": " to",
+    "start": 139.7,
+    "end": 139.8,
+    "probability": 0.9578790068626404
+   },
+   {
+    "word": " them",
+    "start": 139.8,
+    "end": 140.04,
+    "probability": 0.979893684387207
+   },
+   {
+    "word": " about",
+    "start": 140.04,
+    "end": 140.4,
+    "probability": 0.9831604361534119
+   },
+   {
+    "word": " how",
+    "start": 140.4,
+    "end": 140.74,
+    "probability": 0.9877945184707642
+   },
+   {
+    "word": " they",
+    "start": 140.74,
+    "end": 140.96,
+    "probability": 0.9858707785606384
+   },
+   {
+    "word": " can",
+    "start": 140.96,
+    "end": 141.2,
+    "probability": 0.9826498031616211
+   },
+   {
+    "word": " get",
+    "start": 141.2,
+    "end": 141.4,
+    "probability": 0.9908837676048279
+   },
+   {
+    "word": " ready",
+    "start": 141.4,
+    "end": 141.66,
+    "probability": 0.9964641332626343
+   },
+   {
+    "word": " for",
+    "start": 141.66,
+    "end": 141.96,
+    "probability": 0.9959778189659119
+   },
+   {
+    "word": " elections",
+    "start": 141.96,
+    "end": 142.52,
+    "probability": 0.9763410687446594
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "seek": 13904,
+  "start": 142.52,
+  "end": 148.26,
+  "text": " and to be able to run the country in a way they were elected by the Parliament",
+  "tokens": [
+   50542,
+   293,
+   281,
+   312,
+   1075,
+   281,
+   1190,
+   264,
+   1941,
+   294,
+   257,
+   636,
+   436,
+   645,
+   11776,
+   538,
+   264,
+   15538,
+   50828
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1639099854689378,
+  "compression_ratio": 1.6590909090909092,
+  "no_speech_prob": 0.13775432109832764,
+  "words": [
+   {
+    "word": " and",
+    "start": 142.52,
+    "end": 143.58,
+    "probability": 0.737501859664917
+   },
+   {
+    "word": " to",
+    "start": 143.58,
+    "end": 143.78,
+    "probability": 0.8739105463027954
+   },
+   {
+    "word": " be",
+    "start": 143.78,
+    "end": 143.94,
+    "probability": 0.9832361340522766
+   },
+   {
+    "word": " able",
+    "start": 143.94,
+    "end": 144.16,
+    "probability": 0.9977478384971619
+   },
+   {
+    "word": " to",
+    "start": 144.16,
+    "end": 144.4,
+    "probability": 0.9978606104850769
+   },
+   {
+    "word": " run",
+    "start": 144.4,
+    "end": 144.6,
+    "probability": 0.9968501925468445
+   },
+   {
+    "word": " the",
+    "start": 144.6,
+    "end": 144.78,
+    "probability": 0.9938865303993225
+   },
+   {
+    "word": " country",
+    "start": 144.78,
+    "end": 145.3,
+    "probability": 0.9927543997764587
+   },
+   {
+    "word": " in",
+    "start": 145.3,
+    "end": 146.06,
+    "probability": 0.9157055020332336
+   },
+   {
+    "word": " a",
+    "start": 146.06,
+    "end": 146.2,
+    "probability": 0.9866942167282104
+   },
+   {
+    "word": " way",
+    "start": 146.2,
+    "end": 146.34,
+    "probability": 0.9979379773139954
+   },
+   {
+    "word": " they",
+    "start": 146.34,
+    "end": 146.52,
+    "probability": 0.7517980933189392
+   },
+   {
+    "word": " were",
+    "start": 146.52,
+    "end": 146.78,
+    "probability": 0.9915689826011658
+   },
+   {
+    "word": " elected",
+    "start": 146.78,
+    "end": 147.2,
+    "probability": 0.995319664478302
+   },
+   {
+    "word": " by",
+    "start": 147.2,
+    "end": 147.6,
+    "probability": 0.9905266761779785
+   },
+   {
+    "word": " the",
+    "start": 147.6,
+    "end": 147.82,
+    "probability": 0.9825659990310669
+   },
+   {
+    "word": " Parliament",
+    "start": 147.82,
+    "end": 148.26,
+    "probability": 0.4366864860057831
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "seek": 13904,
+  "start": 148.26,
+  "end": 152.88,
+  "text": " this leadership and so I think it's very important that secretary Kerry's there",
+  "tokens": [
+   50828,
+   341,
+   5848,
+   293,
+   370,
+   286,
+   519,
+   309,
+   311,
+   588,
+   1021,
+   300,
+   15691,
+   28528,
+   311,
+   456,
+   51058
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1639099854689378,
+  "compression_ratio": 1.6590909090909092,
+  "no_speech_prob": 0.13775432109832764,
+  "words": [
+   {
+    "word": " this",
+    "start": 148.26,
+    "end": 148.8,
+    "probability": 0.13240845501422882
+   },
+   {
+    "word": " leadership",
+    "start": 148.8,
+    "end": 149.36,
+    "probability": 0.9887190461158752
+   },
+   {
+    "word": " and",
+    "start": 149.36,
+    "end": 149.76,
+    "probability": 0.4049055874347687
+   },
+   {
+    "word": " so",
+    "start": 149.76,
+    "end": 150.1,
+    "probability": 0.9761046171188354
+   },
+   {
+    "word": " I",
+    "start": 150.1,
+    "end": 150.24,
+    "probability": 0.920041561126709
+   },
+   {
+    "word": " think",
+    "start": 150.24,
+    "end": 150.46,
+    "probability": 0.9971902966499329
+   },
+   {
+    "word": " it's",
+    "start": 150.46,
+    "end": 150.72,
+    "probability": 0.8615978956222534
+   },
+   {
+    "word": " very",
+    "start": 150.72,
+    "end": 151.02,
+    "probability": 0.9910536408424377
+   },
+   {
+    "word": " important",
+    "start": 151.02,
+    "end": 151.46,
+    "probability": 0.9955810904502869
+   },
+   {
+    "word": " that",
+    "start": 151.46,
+    "end": 151.7,
+    "probability": 0.9719787240028381
+   },
+   {
+    "word": " secretary",
+    "start": 151.7,
+    "end": 152.12,
+    "probability": 0.48664775490760803
+   },
+   {
+    "word": " Kerry's",
+    "start": 152.12,
+    "end": 152.62,
+    "probability": 0.6275849938392639
+   },
+   {
+    "word": " there",
+    "start": 152.62,
+    "end": 152.88,
+    "probability": 0.9942737221717834
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "seek": 13904,
+  "start": 152.88,
+  "end": 158.72,
+  "text": " I think also he is going to keep pushing on having this OSCE mission go in",
+  "tokens": [
+   51058,
+   286,
+   519,
+   611,
+   415,
+   307,
+   516,
+   281,
+   1066,
+   7380,
+   322,
+   1419,
+   341,
+   12731,
+   4969,
+   4447,
+   352,
+   294,
+   51344
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1639099854689378,
+  "compression_ratio": 1.6590909090909092,
+  "no_speech_prob": 0.13775432109832764,
+  "words": [
+   {
+    "word": " I",
+    "start": 152.88,
+    "end": 153.28,
+    "probability": 0.44218119978904724
+   },
+   {
+    "word": " think",
+    "start": 153.28,
+    "end": 153.52,
+    "probability": 0.9671149253845215
+   },
+   {
+    "word": " also",
+    "start": 153.52,
+    "end": 154.08,
+    "probability": 0.9686397314071655
+   },
+   {
+    "word": " he",
+    "start": 154.08,
+    "end": 154.3,
+    "probability": 0.9645733833312988
+   },
+   {
+    "word": " is",
+    "start": 154.3,
+    "end": 154.56,
+    "probability": 0.9935196042060852
+   },
+   {
+    "word": " going",
+    "start": 154.56,
+    "end": 154.72,
+    "probability": 0.9984859824180603
+   },
+   {
+    "word": " to",
+    "start": 154.72,
+    "end": 154.98,
+    "probability": 0.9991568326950073
+   },
+   {
+    "word": " keep",
+    "start": 154.98,
+    "end": 155.22,
+    "probability": 0.9977397918701172
+   },
+   {
+    "word": " pushing",
+    "start": 155.22,
+    "end": 155.76,
+    "probability": 0.9976377487182617
+   },
+   {
+    "word": " on",
+    "start": 155.76,
+    "end": 156.34,
+    "probability": 0.9845086336135864
+   },
+   {
+    "word": " having",
+    "start": 156.34,
+    "end": 156.6,
+    "probability": 0.9843459725379944
+   },
+   {
+    "word": " this",
+    "start": 156.6,
+    "end": 156.98,
+    "probability": 0.9915437698364258
+   },
+   {
+    "word": " OSCE",
+    "start": 156.98,
+    "end": 157.56,
+    "probability": 0.9664459526538849
+   },
+   {
+    "word": " mission",
+    "start": 157.56,
+    "end": 158.06,
+    "probability": 0.946648359298706
+   },
+   {
+    "word": " go",
+    "start": 158.06,
+    "end": 158.34,
+    "probability": 0.8932204842567444
+   },
+   {
+    "word": " in",
+    "start": 158.34,
+    "end": 158.72,
+    "probability": 0.9968736171722412
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "seek": 13904,
+  "start": 158.72,
+  "end": 162.56,
+  "text": " which could verify what in fact is going on to show",
+  "tokens": [
+   51344,
+   597,
+   727,
+   16888,
+   437,
+   294,
+   1186,
+   307,
+   516,
+   322,
+   281,
+   855,
+   51540
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1639099854689378,
+  "compression_ratio": 1.6590909090909092,
+  "no_speech_prob": 0.13775432109832764,
+  "words": [
+   {
+    "word": " which",
+    "start": 158.72,
+    "end": 159.04,
+    "probability": 0.9480023980140686
+   },
+   {
+    "word": " could",
+    "start": 159.04,
+    "end": 159.32,
+    "probability": 0.9950843453407288
+   },
+   {
+    "word": " verify",
+    "start": 159.32,
+    "end": 160.02,
+    "probability": 0.9669452905654907
+   },
+   {
+    "word": " what",
+    "start": 160.02,
+    "end": 160.46,
+    "probability": 0.8607655763626099
+   },
+   {
+    "word": " in",
+    "start": 160.46,
+    "end": 160.72,
+    "probability": 0.9675984978675842
+   },
+   {
+    "word": " fact",
+    "start": 160.72,
+    "end": 160.96,
+    "probability": 0.9989622831344604
+   },
+   {
+    "word": " is",
+    "start": 160.96,
+    "end": 161.34,
+    "probability": 0.991586446762085
+   },
+   {
+    "word": " going",
+    "start": 161.34,
+    "end": 161.66,
+    "probability": 0.9496275186538696
+   },
+   {
+    "word": " on",
+    "start": 161.66,
+    "end": 161.94,
+    "probability": 0.9948012828826904
+   },
+   {
+    "word": " to",
+    "start": 161.94,
+    "end": 162.22,
+    "probability": 0.9808175563812256
+   },
+   {
+    "word": " show",
+    "start": 162.22,
+    "end": 162.56,
+    "probability": 0.9980837106704712
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "seek": 13904,
+  "start": 162.56,
+  "end": 166.44,
+  "text": " again what Anderson has been saying is that there are no threats against",
+  "tokens": [
+   51540,
+   797,
+   437,
+   18768,
+   575,
+   668,
+   1566,
+   307,
+   300,
+   456,
+   366,
+   572,
+   14909,
+   1970,
+   51732
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1639099854689378,
+  "compression_ratio": 1.6590909090909092,
+  "no_speech_prob": 0.13775432109832764,
+  "words": [
+   {
+    "word": " again",
+    "start": 162.56,
+    "end": 163.06,
+    "probability": 0.8167651891708374
+   },
+   {
+    "word": " what",
+    "start": 163.06,
+    "end": 163.28,
+    "probability": 0.8683081865310669
+   },
+   {
+    "word": " Anderson",
+    "start": 163.28,
+    "end": 163.68,
+    "probability": 0.9868873953819275
+   },
+   {
+    "word": " has",
+    "start": 163.68,
+    "end": 163.84,
+    "probability": 0.9905750155448914
+   },
+   {
+    "word": " been",
+    "start": 163.84,
+    "end": 164.12,
+    "probability": 0.999143123626709
+   },
+   {
+    "word": " saying",
+    "start": 164.12,
+    "end": 164.44,
+    "probability": 0.9979447722434998
+   },
+   {
+    "word": " is",
+    "start": 164.44,
+    "end": 164.7,
+    "probability": 0.9584936499595642
+   },
+   {
+    "word": " that",
+    "start": 164.7,
+    "end": 164.86,
+    "probability": 0.9907326698303223
+   },
+   {
+    "word": " there",
+    "start": 164.86,
+    "end": 165.14,
+    "probability": 0.9943935871124268
+   },
+   {
+    "word": " are",
+    "start": 165.14,
+    "end": 165.48,
+    "probability": 0.9987999200820923
+   },
+   {
+    "word": " no",
+    "start": 165.48,
+    "end": 165.72,
+    "probability": 0.9965537786483765
+   },
+   {
+    "word": " threats",
+    "start": 165.72,
+    "end": 166.08,
+    "probability": 0.9968168139457703
+   },
+   {
+    "word": " against",
+    "start": 166.08,
+    "end": 166.44,
+    "probability": 0.9988330006599426
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "seek": 13904,
+  "start": 166.44,
+  "end": 167.78,
+  "text": " Russian-speaking people",
+  "tokens": [
+   51732,
+   7220,
+   12,
+   14579,
+   561,
+   51798
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1639099854689378,
+  "compression_ratio": 1.6590909090909092,
+  "no_speech_prob": 0.13775432109832764,
+  "words": [
+   {
+    "word": " Russian",
+    "start": 166.44,
+    "end": 166.8,
+    "probability": 0.7941552400588989
+   },
+   {
+    "word": "-speaking",
+    "start": 166.8,
+    "end": 167.22,
+    "probability": 0.8564208447933197
+   },
+   {
+    "word": " people",
+    "start": 167.22,
+    "end": 167.78,
+    "probability": 0.9975206255912781
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "seek": 16778,
+  "start": 167.78,
+  "end": 169.44,
+  "text": " anywhere much less in Crimea.",
+  "tokens": [
+   50364,
+   4992,
+   709,
+   1570,
+   294,
+   48495,
+   13,
+   50464
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.29982953601413304,
+  "compression_ratio": 0.7837837837837838,
+  "no_speech_prob": 0.06401904672384262,
+  "words": [
+   {
+    "word": " anywhere",
+    "start": 167.78,
+    "end": 168.36,
+    "probability": 0.7721315026283264
+   },
+   {
+    "word": " much",
+    "start": 168.36,
+    "end": 168.66,
+    "probability": 0.6891751289367676
+   },
+   {
+    "word": " less",
+    "start": 168.66,
+    "end": 168.92,
+    "probability": 0.9966824650764465
+   },
+   {
+    "word": " in",
+    "start": 168.92,
+    "end": 169.12,
+    "probability": 0.9562715291976929
+   },
+   {
+    "word": " Crimea.",
+    "start": 169.12,
+    "end": 169.44,
+    "probability": 0.9922376275062561
+   }
+  ]
+ }
+]
