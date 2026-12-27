@@ -49,7 +49,8 @@ def wave_k(t):
         a0 = f5.rel(o["start"]); a1 = f5.rel(o["end"])
         k = max(k, min(C.seg(t, a0 - 0.25, a0), 1 - C.seg(t, a1, a1 + 0.3)))
     return k
-def voice_wave(t, k=1.0, y=VOICE_Y, x0=SAFE_X, x1=W - SAFE_X, h=30, window=3.0, color=C.RED):
+def voice_wave(t, k=1.0, y=VOICE_Y, x0=SAFE_X, x1=W - SAFE_X, h=65, window=3.0, color=C.RED):
+    # его слово 27.12 (разбор листа K2 №12): h=30 в 1080p-кадре — почти незаметно на пробе; подняли высоту
     """осциллограмма речи персонажа: «сейчас» — по центру полосы (слева прошлое, справа ближайшее будущее), красная со свечением"""
     k = k * wave_k(t)
     if k <= 0: return None
@@ -338,11 +339,13 @@ def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 32, C.GREY, W / 2, H * 0.48 + 200, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
     return C.over(img, *lays).convert("RGB")
 
-def sh_foto(tt, d, t, key, place=None, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0, icons=()):
-    """ожившее фото: наезд, скольжение света, виньетка; подпись честная"""
+def sh_foto(tt, d, t, key, place=None, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0, icons=(), gain=1.0, gamma=1.0):
+    """ожившее фото: наезд, скольжение света, виньетка; подпись честная; gain/gamma — экспозиция тёмного
+    снимка (его слово 27.12, тот же приём, что у sh_roll — split2/крупные фото бывают темнее нормы)"""
     im = f5.foto(key)
     if bw: im = im.convert("L").convert("RGB")
     img = C.kb(im, tt / max(d, 0.1), zoom, cx + 0.02 * math.sin(tt * 0.6), cy + lift * tt / max(d, 0.1))
+    img = expose(img.convert("RGB"), gain, gamma)
     img = grade(img, k_grade)
     if light: img = fx.lampa(img, W * (0.3 + 0.4 * C.smoother(tt / max(d, 0.1))), H * 0.35, r=1500, dark=0.22, cone=0.8)
     img = f5.bottom_shade(img, 300, 0.7)
@@ -675,6 +678,10 @@ CROP_RULES = {
     # граница уточнена по кадру пробы «2s»/«4s»/«8s»)
     "n8zamena_setevizor_1_dfSrZU97ER4.mkv": {"right": 0.45, "bottom": 0.45},
     "n8zamena_setevizor_2_dfSrZU97ER4.mkv": {"right": 0.45, "bottom": 0.45},
+    # его слово 27.12 (разбор листа K2 №1/2): вшитая подпись/лого чужого канала — обрезаем всегда
+    "hronika_referendum1991_1.mkv": {"top": 0.14, "right": 0.10},   # укр. подпись «Відео: BBC News…» + лого BBC
+    "hronika_referendum1991_2.mkv": {"top": 0.14, "right": 0.10},
+    "hronika_donetsk2014_3.mkv": {"bottom": 0.14},                  # англ. нижний титр AFP/euronews
 }
 DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
 # штамп/композит СИДИТ БЛИЖЕ К СЕРЕДИНЕ кадра — кроп-от-края его физически не достаёт ни при каком % (лист
@@ -782,7 +789,7 @@ def _doc_exists(key):
     return bool(_glob2.glob(os.path.join(base2, stem + ".*")) + _glob2.glob(os.path.join(base, stem + ".*")))
 
 # ── документ, который действует: подлетает, раскрывается, строка загорается, слово вычёркивается
-def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None, bg=None, bg_dark=0.55, crop=None, highlight=False):
+def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None, bg=None, bg_dark=0.55, crop=None, highlight=False, stamp=None):
     """key — скан/страница (f5.foto); None или файла нет на диске к моменту рендера — рисуем СТИЛИЗАЦИЮ
     (заголовок издания/ведомства + дата + строки сценария, с подписью recon_note|«реконструкция», его слово
     26.12: четыре дыры доком закрыты навсегда стилизацией, ещё три — если скан не подвезли к рендеру);
@@ -811,6 +818,16 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     lay = card_layer(tile, W * 0.32, H / 2 - 10 + drop, 1.0, -1.0 + 0.6 * math.sin(tt * 0.4), C.clamp(kin * 2))
     img = fx.lampa(C.over(bg_img, lay).convert("RGB"), W * 0.4, H * 0.3, r=1500, dark=0.2, cone=0.85)
     lays = [caption(place, date, C.seg(tt, 0.3, 0.8))]
+    if stamp:
+        ks = C.out_back(C.seg(tt, 0.35, 0.65))
+        if ks > 0:
+            a = int(255 * C.clamp(ks)); bw, bh, sw = 420 * SS, 150 * SS, 6 * SS
+            simg = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); sd = ImageDraw.Draw(simg)
+            sd.rectangle([sw, sw, bw - sw, bh - sw], outline=C.RED + (a,), width=sw)
+            sd.text((bw / 2, bh / 2), stamp.upper(), font=C.font("head", 56 * SS), fill=C.RED + (a,), anchor="mm")
+            simg = simg.rotate(-14, expand=True, resample=Image.BICUBIC)
+            hlay = C.layer(); px_ = int((W * 0.32 + pw * 0.18) * SS - simg.width / 2); py_ = int((H / 2 - 10 + drop + ph_ * 0.2) * SS - simg.height / 2)
+            hlay.alpha_composite(simg, (px_, py_)); lays.append(C.done(hlay))
     if highlight:
         kh = C.seg(tt, 0.5, 0.9)
         if kh > 0:

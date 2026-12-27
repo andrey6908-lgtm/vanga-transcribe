@@ -264,11 +264,16 @@ def country_ring(name):
 
 # ── карточки общего назначения (без изменений от f005)
 def act_card(t, k, num, word, date):
+    """его слово 27.12 (разбор листа K2 №9): num/word «—» (нейтральная заглушка fill_required_defaults, когда
+    в тексте листа нет настоящего числа/слова) в 300px-шрифте со штрихом выглядит как сплошной белый
+    прямоугольник — не рисуем num вовсе, если это не настоящая цифра/слово, а заглушка"""
     if k <= 0: return None
     lay = C.layer(); d = ImageDraw.Draw(lay); a = int(255 * C.smoother(k))
-    fn = C.font("head", 300 * SS); tw = C.text_w(d, num, fn)
-    d.text((W / 2 * SS - tw / 2, (H / 2 + 20) * SS), num, font=fn, fill=(0, 0, 0, 0), stroke_width=3 * SS, stroke_fill=C.GREY + (a,), anchor="ls")
-    C.tracked(d, W / 2 * SS, (H / 2 + 110) * SS, word.upper(), C.font("head_l", 54 * SS), C.WHITE + (a,), 0.32, "ms")
+    if num and num != "—":
+        fn = C.font("head", 300 * SS); tw = C.text_w(d, num, fn)
+        d.text((W / 2 * SS - tw / 2, (H / 2 + 20) * SS), num, font=fn, fill=(0, 0, 0, 0), stroke_width=3 * SS, stroke_fill=C.GREY + (a,), anchor="ls")
+    if word and word != "—":
+        C.tracked(d, W / 2 * SS, (H / 2 + 110) * SS, word.upper(), C.font("head_l", 54 * SS), C.WHITE + (a,), 0.32, "ms")
     d.rectangle([(W / 2 - 40) * SS, (H / 2 + 150) * SS, (W / 2 + 40) * SS, (H / 2 + 153) * SS], fill=C.RED + (a,))
     C.tracked(d, W / 2 * SS, (H / 2 + 210) * SS, date.upper(), C.font("head_l", 34 * SS), C.GREY + (a,), 0.3, "ms")
     return C.done(lay)
