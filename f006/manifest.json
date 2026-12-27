@@ -1,20 +1,14 @@
 [
  {
-  "id": "map_slavonia_1991",
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Eastern%20slavonia%2091-92%20map%20-ru.jpg",
+  "id": "wiki_pawlikowski_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pawel_Pawlikowski_(cropped).jpg",
   "type": "image",
-  "category": "maps"
+  "category": "pawlikowski"
  },
  {
-  "id": "map_sarajevo_1992",
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Siege%20of%20Sarajevo.svg",
+  "id": "wiki_nazarbayev_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nursultan_Nazarbayev_1997.jpg",
   "type": "image",
-  "category": "maps"
- },
- {
-  "id": "map_ukraine_1991_2014",
-  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ukraine%20%281991-2014%29%20location%20map.svg",
-  "type": "image",
-  "category": "maps"
+  "category": "nazarbayev"
  }
 ]
