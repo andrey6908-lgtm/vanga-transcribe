@@ -22,6 +22,9 @@ jobs:
           cd konyuhova
           mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice
           for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          # распаковка тарболов фото: docs → scans, остальные → foto
+          if [ -f archiv/_raw/foto_docs.tar ]; then tar -xf archiv/_raw/foto_docs.tar -C archiv/scans/; rm archiv/_raw/foto_docs.tar; fi
+          for t in archiv/_raw/foto_*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/foto/; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
