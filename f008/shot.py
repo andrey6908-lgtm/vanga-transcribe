@@ -376,9 +376,11 @@ def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 32, C.GREY, W / 2, H * 0.48 + 200, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
     return C.over(img, *lays).convert("RGB")
 
-def sh_foto(tt, d, t, key, place=None, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0, icons=(), gain=1.0, gamma=1.0):
+def sh_foto(tt, d, t, key, place=None, date=None, cx=0.5, cy=0.38, zoom=0.10, bw=False, word_=None, k_grade=0.5, light=True, lift=0.0, icons=(), gain=1.0, gamma=1.0):
     """ожившее фото: наезд, скольжение света, виньетка; подпись честная; gain/gamma — экспозиция тёмного
-    снимка (его слово 27.12, тот же приём, что у sh_roll — split2/крупные фото бывают темнее нормы)"""
+    снимка (его слово 27.12, тот же приём, что у sh_roll — split2/крупные фото бывают темнее нормы).
+    его слово 28.12 (системный п.5): cy по умолчанию 0.5→0.38 — кадрирование по верхней трети (лицо), не
+    по центру кадра (портретные фото на crop-to-cover центрировались на груди/плечах, голова обрезалась)"""
     im = f5.foto(key)
     if bw: im = im.convert("L").convert("RGB")
     img = C.kb(im, tt / max(d, 0.1), zoom, cx + 0.02 * math.sin(tt * 0.6), cy + lift * tt / max(d, 0.1))
@@ -431,7 +433,19 @@ def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, ro
         raise SystemExit("ГЕЙТ: map без zone/points/route — карта не нарисована (только подпись), правки листа №2 п.4")
     ok = OKNA[okno] if isinstance(okno, str) else okno
     if zoom_c is None and ring: x, y = ok.xy(*PT[ring]); zoom_c = (C.clamp(x / W, 0.2, 0.8), C.clamp(y / H, 0.2, 0.8))
-    base = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else f5.map_base(ok, hot, lift=lift)
+    # его слово 28.12 (системный п.1/3 K4/K5: «карта не нарисована, только солдат/дым»): bg= и f5.map_base()
+    # были if/else — когда дан bg (живой фон), силуэт страны/региона не рисовался ВООБЩЕ, оставались только
+    # мелкие точки-маркеры (map_points, ~30px) поверх видео — на глаз «карты нет». Теперь bg + полупрозрачная
+    # карта-панель (K.base, без lift-хака — тот же баг, что чинили у karta_yug) всегда вместе.
+    if bg:
+        # ВАЖНО: zone/route/points ниже считают координаты через ok.xy() — тот же Okno, что и карта, иначе
+        # маркеры не совпадут с силуэтом. Рисуем карту В ТОЙ ЖЕ координатной сетке (полный кадр), просто
+        # полупрозрачно поверх притемнённого bg — не отдельной панелью меньшего размера.
+        backdrop = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark)
+        mp = K.base(ok, hot=hot, size=(W, H)).convert("RGB")
+        base = Image.blend(backdrop, mp, 0.55)
+    else:
+        base = f5.map_base(ok, hot, lift=lift)
     # масштаб меняется — координаты точек надо считать в том же кадре: рисуем слои на базе и наезжаем вместе
     lays = []
     for zi, z in enumerate([zone] if isinstance(zone, str) else (zone or [])):
@@ -585,15 +599,39 @@ def sh_mosaic(tt, d, t, keys, caps=(), seed=71):
     lays = [caption(c[0], c[1] if len(c) > 1 else None, C.seg(tt, 0.5, 1.0), y=CAP_Y) for c in caps[:1]]
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
 
-def sh_act(tt, d, t, num, word_, date, bg=None, bg_dark=0.5, icon=None):
+def sh_act(tt, d, t, num, word_, date, bg=None, bg_dark=0.5, icon=None, tv_screen=None):
     """icon (его слово 27.12): «ТВ в комнате» — только здесь и только явно заданной иконкой «tv»
-    (ikon.ICONS), 1 раз в К1-К7/К8-10 каждый — не путать с ikon_act (другой вид, другой счётчик гейта)."""
+    (ikon.ICONS), 1 раз в К1-К7/К8-10 каждый — не путать с ikon_act (другой вид, другой счётчик гейта).
+    tv_screen=(вид,параметры) — его слово 28.12 (K7 №2, kadr239): настоящий корпус ТВ (рамка+ножки) с
+    РЕАЛЬНЫМ видео в экране (а не просто маленькая иконка-силуэт телевизора)."""
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 79, zoom=0.04)
     lays = [f5.act_card(tt, C.seg(tt, 0.0, 0.6), num, word_, date)]
-    if icon:
+    if tv_screen:
+        screen = SHOT[tv_screen[0]](tt, d, t, **tv_screen[1]).convert("RGB")
+        lays.append(_tv_in_room(screen, C.seg(tt, 0.05, 0.5)))
+    elif icon:
         import ikon as IK
         lays.append(IK.ikon(icon, min(1.0, C.seg(tt, 0.1, 0.5) * 2), W / 2, H * 0.52, 140, pulse=1.0, t=tt))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
+
+def _tv_in_room(screen_img, k):
+    """корпус телевизора (рамка+подставка) с реальным кадром видео внутри экрана, k — появление"""
+    if k <= 0: return None
+    sw, sh = int(W * 0.46), int(H * 0.46)
+    scr = C.cover(screen_img, (sw, sh))
+    bez = 14; bx, by = sw + bez * 2, sh + bez * 2
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    kk = C.out_back(C.clamp(k)); cx, cy = W * 0.5, H * 0.46
+    x0, y0 = (cx - bx / 2) * SS, (cy - by / 2) * SS
+    d.rounded_rectangle([x0 - 6 * SS, y0 - 6 * SS, x0 + bx * SS + 6 * SS, y0 + by * SS + 6 * SS], radius=10 * SS, fill=(18, 16, 15, int(255 * C.clamp(kk))))
+    legx = (cx - bx * 0.22) * SS; legy = (cy + by / 2 + 6) * SS
+    d.polygon([(legx, legy), (legx - 30 * SS, legy + 46 * SS), (legx + 16 * SS, legy + 46 * SS)], fill=(18, 16, 15, int(255 * C.clamp(kk))))
+    legx2 = (cx + bx * 0.22) * SS
+    d.polygon([(legx2, legy), (legx2 - 16 * SS, legy + 46 * SS), (legx2 + 30 * SS, legy + 46 * SS)], fill=(18, 16, 15, int(255 * C.clamp(kk))))
+    out = C.done(lay)
+    sx, sy = int(cx - sw / 2), int(cy - sh / 2)
+    frame = Image.new("RGBA", (W, H), (0, 0, 0, 0)); frame.alpha_composite(scr.convert("RGBA"), (sx, sy))
+    return Image.alpha_composite(out.convert("RGBA"), C.alpha(frame, C.clamp(kk)))
 
 def sh_calendar(tt, d, t, year, month, day, t_day=0.8, note=None, bg=None, bg_dark=0.5):
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 83, zoom=0.04, sway=50)
@@ -731,7 +769,7 @@ CROP_RULES = {
     "hronika_donetsk2014_2.mkv": {"bottom": 0.30},
     # его слово 28.12 (системный п.4 — кропы по katalog, все разом):
     "hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv": {"top": 0.10, "bottom": 0.18},  # hromadske.tv лого+укр. нижняя плашка
-    "hronika_crimea2014_1.mkv": {"top": 0.12, "right": 0.12}, "hronika_crimea2014_2.mkv": {"top": 0.12, "right": 0.12},  # euronews верх-право
+    "hronika_crimea2014_1.mkv": {"top": 0.16, "right": 0.16}, "hronika_crimea2014_2.mkv": {"top": 0.16, "right": 0.16},  # euronews верх-право (12% не срезал до конца — К4 №4)
     "hronika_march2014_1.mkv": {"top": 0.14},  # Nevex.TV верх-лево
     "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
     "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.12},  # RTÉ News верх-лево

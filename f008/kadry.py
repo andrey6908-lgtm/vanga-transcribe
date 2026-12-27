@@ -94,7 +94,8 @@ KWARGS_PATCH_BY_KADR = {
     # параметр bg туда (как у sh_map/sh_act) и развожу фон здесь же материалом по соседним кадрам/тексту листа.
     "55": {"bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 25.0}]},   # «Декабрь-91» книга — фон Кремль·1991
     "74": {"bg": ["roll", {"name": "G_fGa-C0Pgtfg.mkv", "src_start": 8.0}], "icon": "tv"},  # его слово 27.12: «ТВ в комнате» — ОДНА явная иконка tv (1-й из 2 раз в фильме), не golos_okno-рамка
-    "239": {"icon": "tv"},  # его слово 27.12: «ТВ в комнате» 2-й и последний раз
+    "239": {"tv_screen": ["roll", {"name": "G11_q1uvWql_7J4.webm", "src_start": 572.0}]},  # его слово 28.12 (K7 №2):
+    # «ТВ в комнате» 2-й и последний раз — теперь настоящий корпус с видео на экране (G11 9:32), не иконка
     "78": {"zoom": 0.02},  # его слово 27.12 (лист K2 №14): Ken Burns слишком крупно — текстура неразличима, уменьшил наезд
     "84": {"bg": ["roll", {"name": "hronika_flag1991_1.mkv", "src_start": 30.0}], "stamp": "В архив"},  # его слово 27.12 (лист №17): штамп не рисовался — добавлен stamp= в sh_dokument
     "87": {"bg": ["roll", {"name": "hronika_flag1991_1.mkv", "src_start": 45.0}], "crop": [0.3, 0.75]},  # его слово 27.12 (лист №15): 3-е/4-е появление одного документа — разные фрагменты страницы, не одна миниатюра
@@ -129,7 +130,7 @@ KWARGS_PATCH_BY_KADR = {
     # его слово 28.12 (K5 №2): 9:46 тоже ведущий — ранний участок файла (9:30-11:00) плотно перебивается
     # чужими планами. kadr175 (36:40=2200.0, в большом неиспользуемом блоке 2002-2919) он подтвердил
     # закрытым — переставляю остальные G11-подборы туда же, с запасом друг от друга.
-    "165": {"icon": "radio", "motion": "pulse", "bg": ["roll", {"name": "G11_q1uvWql_7J4.webm", "src_start": 618.0}]},  # его слово 28.12 (точные окна): 10:18-10:21
+    "165": {"icon": "radio", "motion": "pulse", "bg": ["roll", {"name": "G11_q1uvWql_7J4.webm", "src_start": 1977.0}]},  # его слово 28.12 (К4 №4): строить из подтверждённых зон (32:57)
     "175": {"cx": 0.5, "cy": 0.32, "zoom": 0.16},  # «наезд на глаза»: верх кадра (лицо), заметный пуш-ин
     "214": {"icon": "hourglass", "motion": "pulse", "bg": ["roll", {"name": "N5_WFii6wFqPC4.mkv", "src_start": 592.0}]},  # 9:52
     "215": {"icon": ["bank", "lock"], "motion": "stack", "count": 2,
@@ -157,11 +158,14 @@ KWARGS_PATCH_BY_KADR = {
     # просил проверить снятие плашки «Запорожье» на слове — open_names=False (в TSV было True, без плашек
     # снимать нечего), t0 точек разведены, чтобы Запорожье и Херсон снимались не одновременно.
     "190": {"open_names": False, "points": [["Запорожье", 0.5], ["Херсон", 2.2]]},
+    # его слово 28.12 (K6, kadr236): flip требует values=, parse_generic не извлекает его для flip вообще —
+    # падало на заглушку values=["—"] (один дефис вместо трёх карточек).
+    "236": {"values": ["ГОРОДА", "КОРИДОР", "СРОК"]},
     # его слово 28.12 (системный п.2 — пустые kwargs {} как у 146/152 = падение): оба распарсены вручную.
     "146": {"items": [["Украина откажется от безъядерного статуса", 0.3, 1.3]],
             "bg": ["roll", {"name": "N4_tfDNXWT_aww_full.mkv", "src_start": 76.5}]},  # «фон кадр 145» — тот же ролик/файл, секунда дальше (1:16.5)
-    "152": {"num": "—", "word_": "1991–2014", "date": "2014",  # «→» не рисуем глифом (системный п.6 — только в counter/dates_merge есть рисованная стрелка)
-            "bg": ["roll", {"name": "G11_q1uvWql_7J4.webm", "src_start": 590.0}]},  # 9:50, внутри резервного окна 9:48-9:58
+    # 152 теперь plain roll (см. TSV) — без текста поверх лица, его замечание «слова легли на лицо» снято
+    "254": {"cx": 0.5, "cy": 0.32, "zoom": 0.16},  # «наезд на глаза», тот же приём, что у 175
     # его слово 27.12/28.12: strip (89, лента 1991→2008 flag1991_1→georgia2008_1→milan) НЕ реализуем
     # 4-миниатюрной лентой (время не позволяет) — принят его упрощённый вариант: flip «1991 → 2008»
     # поверх притемнённого roll flag1991_1 0:15–0:18 (НЕ фото echo_studio_02 как раньше).
@@ -399,11 +403,17 @@ def parse_dokument(istochnik, log):
     # его слово 28.12 (K5 упал на гейте «dokument без lines=»): «lines» никогда не попадал в kwargs —
     # для реальных сканов (exists=True) это было незаметно (там lines не нужны), но для стилизации без
     # скана (recon_note, doc_rsn_300814 и т.п.) это и есть причина пустышки вместо настоящего текста листа
-    for k in ("place", "date", "strike_word", "light_line", "strike_line", "lines", "light_word"):
+    for k in ("place", "date", "strike_word", "light_line", "strike_line", "lines", "light_word", "crop"):
         if k in kv: kwargs[k] = kv[k]
     if "lines" in kwargs:  # «текст» или «текст1»,«текст2» → список строк (sh_paper просит именно список)
         found = re.findall(r"«([^»]*)»", kwargs["lines"])
         kwargs["lines"] = found if found else [kwargs["lines"].strip("[] ")]
+    if "crop" in kwargs:  # «[0.42,1.0]» → (0.42, 1.0) — sh_dokument просит пару чисел, не строку
+        nums = re.findall(r"[\d.]+", kwargs["crop"])
+        kwargs["crop"] = tuple(float(x) for x in nums[:2]) if len(nums) >= 2 else None
+        if kwargs["crop"] is None: del kwargs["crop"]
+    bg = _bg_from_text(istochnik)  # тот же пропуск, что у calendar/karta_yug — dokument тоже не извлекал bg=
+    if bg: kwargs["bg"] = bg
     note = ("стилизация: " + recon) if recon else ""
     needs_review = False
     if key in DOC_DATE_OVERRIDE:
@@ -559,6 +569,14 @@ def parse_map(istochnik):
     bgm = re.search(r"(?:фон|поверх)\s+roll\s+(\S+)\s+" + TIME_RANGE_RE.pattern, istochnik)
     if bgm:
         kwargs["bg"] = ["roll", {"name": bn(bgm.group(1)), "src_start": round(mmss(bgm.group(2)), 2)}]
+    # его слово 28.12 (K9 №3, kadr311 — «2017·Донецк» вместо Прибалтики): parse_map никогда не читал явные
+    # okno=/route= (key=value) — всегда падал в фолбэк points=["Донецк"] в самом низу этой функции.
+    m = re.search(r"\bokno\s*=\s*([A-Z]+)", istochnik)
+    if m: kwargs["okno"] = m.group(1)
+    m = re.search(r"\broute\s*=\s*\[([^\]]+)\]", istochnik)
+    if m:
+        places = [p.strip() for p in re.split(r"→|,", m.group(1)) if p.strip()]
+        if places: kwargs["route"] = places
     for zw in MAP_ZONE_WORDS:
         if zw in istochnik: kwargs["zone"] = zw; kwargs["zone_names"] = True; break
     if "zone" not in kwargs and "Донбасс" in istochnik:
@@ -611,6 +629,16 @@ _BG_ROLL_ABBREV = {"G9": "G9_qYVsKoQXATY.webm", "G11": "G11_q1uvWql_7J4.webm", "
 
 
 def _bg_from_text(text):
+    # его слово 28.12 (K8 №4, kadr271 — серый кадр): часть записей листа пишет «bg=roll ИМЯ A-B притемнён»
+    # (key=value стиль) вместо «фон/поверх roll ...» — BG_ROLL_RE это не ловит, kv.get("bg") её ловит,
+    # но раньше нигде не парсилась. Проверяем kv-стиль первым.
+    kvb = parse_kv(text)
+    if "bg" in kvb:
+        mb = TIME_RANGE_RE.search(kvb["bg"])
+        tokm = re.match(r"\s*roll\s+(\S+)", kvb["bg"])
+        if mb and tokm:
+            tok = tokm.group(1)
+            return ["roll", {"name": _BG_ROLL_ABBREV.get(tok, bn(tok)), "src_start": round(mmss(mb.group(1)), 2)}]
     m = BG_ROLL_RE.search(text)
     if not m: return None
     kv_tail = parse_kv(text[m.end():])
