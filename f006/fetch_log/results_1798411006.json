@@ -1,0 +1,16 @@
+[
+ {
+  "id": "wiki_pawlikowski_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pawel_Pawlikowski_(cropped).jpg",
+  "type": "image",
+  "category": "pawlikowski",
+  "status": "ok"
+ },
+ {
+  "id": "wiki_nazarbayev_01",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nursultan_Nazarbayev_1997.jpg",
+  "type": "image",
+  "category": "nazarbayev",
+  "status": "ok"
+ }
+]
