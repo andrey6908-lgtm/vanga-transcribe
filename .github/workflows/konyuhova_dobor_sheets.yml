@@ -1,0 +1,48 @@
+name: Konyuhova Dobor Sheets
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release tag holding the dobor video assets'
+        required: false
+        default: 'konyuhova-src'
+
+permissions:
+  contents: write
+
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            konyuhova
+            .github/workflows
+
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pil python3-pip
+          pip3 install pillow --upgrade
+
+      - name: Generate dobor sheets
+        run: python3 konyuhova/dobor_sheets.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: andrey6908-lgtm/vanga-transcribe
+          RELEASE: ${{ github.event.inputs.release }}
+
+      - name: Pack and upload
+        if: always()
+        run: |
+          if [ -d sheets ] && [ -n "$(find sheets -name '*.jpg' 2>/dev/null)" ]; then
+            tar cf dobor_sheets_${{ github.run_id }}.tar sheets
+            gh release upload "${{ github.event.inputs.release }}" dobor_sheets_${{ github.run_id }}.tar \
+              --clobber --repo andrey6908-lgtm/vanga-transcribe
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
