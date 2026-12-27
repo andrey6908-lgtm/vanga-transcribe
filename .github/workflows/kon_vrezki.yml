@@ -1,6 +1,8 @@
 name: kon_vrezki
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   words:
     runs-on: ubuntu-latest
