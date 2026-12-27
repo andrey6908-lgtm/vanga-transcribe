@@ -650,7 +650,10 @@ def _tv_in_room(screen_img, k):
 
 def sh_calendar(tt, d, t, year, month, day, t_day=0.8, note=None, bg=None, bg_dark=0.5):
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 83, zoom=0.04, sway=50)
-    lays = [f5.calendar(tt, C.seg(tt, 0.0, 0.5), year, month, day, t_day, x=W / 2 - 330, y=H * 0.2, cell=94)]
+    # его слово 28.12 (разбор целого K1): календарь по центру кадра (x=W/2-330) ложился прямо на лицо
+    # в кадре (bg=roll — «вход Горбачёва»), лицо в типовой раскадровке по центру-верху; календарь — в
+    # угол (safe-зона), не на центр, лицо открыто
+    lays = [f5.calendar(tt, C.seg(tt, 0.0, 0.5), year, month, day, t_day, x=SAFE_X, y=SAFE_Y + 20, cell=94)]
     if note: lays.append(C.text_layer([note.upper()], "head_l", 32, C.GREY, W / 2, H * 0.9, "ms", 0.3, a=C.seg(tt, t_day + 0.3, t_day + 0.8)))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
 
@@ -820,6 +823,9 @@ CROP_RULES = {
     # katalog прямо называет файл «DW "Геофактор"» с лого на ВСЕХ трёх его строках (значит лого постоянное,
     # а не в одном окне — секундами не объехать, только кроп); top=0.14 не ловил — расширен верх и добавлен левый край
     "hronika_summit2014_2.mkv": {"top": 0.20, "left": 0.15},
+    # его слово 28.12 (K9 №11, третий прогон): ЧЁРНЫЙ СПИСОК СЕКУНД (не кроп — в кадре Путин, другой
+    # человек, не «учения» нейтрально) — nucleardrills_1 0:33–0:40, nucleardrills_3 0:15–0:25,
+    # nucleardrills_2 0:12–0:24 (katalog: «офицер у экранов с гербом» — и есть то самое «за столом»)
     "hronika_nucleardrills_1.mkv": {"top": 0.14}, "hronika_nucleardrills_2.mkv": {"top": 0.14},
     # его слово 28.12 (K9 №5): nucleardrills_3 был объявлен ДВАЖДЫ в этом словаре — поздний (только top)
     # молча перекрывал ранний (top+bottom, строка 788) — тот самый класс бага, что уже чинили в kadry.py
