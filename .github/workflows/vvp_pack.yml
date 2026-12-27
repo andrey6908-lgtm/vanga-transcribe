@@ -21,7 +21,8 @@ jobs:
       - name: склейка и пережатие в один файл для выгрузки
         run: |
           cd vvp
-          ls out/K*.mp4 | sort | sed "s|^|file '|; s|$|'|" > out/parts.txt
+          for f in $(ls out/K*.mp4 | sort); do echo "file '$PWD/$f'"; done > out/parts.txt
+          cat out/parts.txt
           ffmpeg -y -v error -f concat -safe 0 -i out/parts.txt -c copy out/body.mp4
           ffmpeg -y -v error -i out/body.mp4 -i out/mix.wav -map 0:v:0 -map 1:a:0 \
             -c:v libx264 -preset slow -crf 20 -maxrate 24M -bufsize 48M -pix_fmt yuv420p \
