@@ -286,10 +286,10 @@ def s04(d, t, D):
             badge(d, 960, 720, "9 ИЗ 10 НЕ ПОНИМАЮТ", RED, seg(t, 2.4, 2.9))
     if t > 3.4:
         pp = spring(seg(t, 3.4, 4.0))
-        magnifier(d, 1420, 880, 86 * pp, int(255 * pp))
-        d.text((960 * S, 900 * S), T["promise_small"], font=font(32, 600), anchor="mm",
+        magnifier(d, 1560, 900, 80 * pp, int(255 * pp))
+        d.text((960 * S, 840 * S), T["promise_small"], font=font(32, 600), anchor="mm",
                fill=GREY + (int(255 * seg(t, 3.6, 4.1)),))
-        badge(d, 470, 880, T["promise_badge"], GOLD, seg(t, 4.0, 4.5))
+        badge(d, 960, 960, T["promise_badge"], GOLD, seg(t, 4.0, 4.5))
     DUST.draw(d, t, 0.45)
     return fx
 
