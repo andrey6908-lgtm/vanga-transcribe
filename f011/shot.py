@@ -415,7 +415,7 @@ def ov_number(ov, t, dur, frame):
     if rng and anim == "count":
         # «0 — 127» и т.п. — ЖИВОЙ счётчик от первого числа ко второму (его команда 27.12: «на 42,0с должно быть ≈44»)
         v0, v1 = int(rng.group(1)), int(rng.group(2))
-        kk = C.out_expo(C.clamp(t / max(dur * 0.85, 0.3)))
+        kk = C.clamp(t / max(dur * 0.92, 0.3))   # линейно — реально «бежит» на глаз (его команда 27.12: «на 42,0с ≈44»)
         cur = int(round(v0 + (v1 - v0) * kk))
         a = min(C.clamp(t / 0.25), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
         return C.text_layer([str(cur)], "head", 220, C.RED, W / 2, H / 2 + 70, "ms", 0.02, a=a)
