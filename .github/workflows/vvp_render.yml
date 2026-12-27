@@ -59,4 +59,8 @@ jobs:
           cd vvp
           gh release view vvp-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create vvp-out -R ${{ github.repository }} -t "ВВП куски" -n "куски ролика и контактные листы"
           ls out/
-          for f in out/*.mp4 out/*.jpg; do [ -e "$f" ] && gh release upload vvp-out "$f" -R ${{ github.repository }} --clobber; done
+          for f in out/*.mp4 out/*.jpg; do
+            [ -e "$f" ] || continue
+            gh release upload vvp-out "$f" -R ${{ github.repository }} --clobber
+          done
+          echo "выгрузка завершена"
