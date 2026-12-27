@@ -10,6 +10,10 @@ on:
         description: "пробные кадры каждые N секунд (пусто/не задано = полный рендер блока)"
         required: false
         default: ""
+      probe_mode:
+        description: "per_shot — один кадр на КАЖДЫЙ кадр всей раскадровки (игнорирует block/probe) → out/shots_*.jpg"
+        required: false
+        default: ""
       raskadrovka:
         description: "файл раскадровки"
         required: false
@@ -44,10 +48,13 @@ jobs:
         env:
           BLOCK: ${{ inputs.block }}
           PROBE: ${{ inputs.probe }}
+          PROBE_MODE: ${{ inputs.probe_mode }}
           RASK: ${{ inputs.raskadrovka }}
         run: |
           cd f011
-          if [ -n "$PROBE" ]; then
+          if [ -n "$PROBE_MODE" ]; then
+            python3 render.py --probe-mode "$PROBE_MODE" --raskadrovka "$RASK"
+          elif [ -n "$PROBE" ]; then
             python3 render.py --block "$BLOCK" --probe "$PROBE" --raskadrovka "$RASK"
           else
             python3 render.py --block "$BLOCK" --raskadrovka "$RASK"

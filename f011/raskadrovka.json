@@ -835,7 +835,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 53.0,
    "e": 55.1,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_l",
    "frame": true,
@@ -1252,7 +1252,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 160.0,
    "e": 162.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_l",
    "frame": true,
@@ -1287,7 +1287,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 267.0,
    "e": 269.2,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -1315,7 +1315,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 310.0,
    "e": 311.5,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -1434,7 +1434,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 267.0,
    "e": 269.8,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.5,
    "motion": "pan_l",
    "frame": true,
@@ -1524,7 +1524,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 160.0,
    "e": 162.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -1772,7 +1772,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 53.0,
    "e": 55.6,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -1859,7 +1859,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 53.0,
    "e": 57.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.5,
    "motion": "pan_l",
    "frame": true,
@@ -1953,7 +1953,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 310.0,
    "e": 312.3,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -2009,7 +2009,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 310.0,
    "e": 314.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.7,
    "motion": "pan_l",
    "frame": true,
@@ -2039,7 +2039,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 53.0,
    "e": 55.5,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.7,
    "motion": "zoom_in",
    "frame": true,
@@ -2069,7 +2069,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 55.5,
    "e": 56.4,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.7,
    "motion": "zoom_in",
    "frame": true,
@@ -2158,7 +2158,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 267.0,
    "e": 271.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.6,
    "motion": "pan_l",
    "frame": true,
@@ -2195,7 +2195,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 160.0,
    "e": 164.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.6,
    "motion": "zoom_in",
    "frame": true,
@@ -2228,7 +2228,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 267.0,
    "e": 270.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.6,
    "motion": "zoom_in",
    "frame": true,
@@ -2255,7 +2255,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 53.0,
    "e": 56.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.7,
    "motion": "pan_l",
    "frame": true,
@@ -2285,7 +2285,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 267.0,
    "e": 270.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -2363,7 +2363,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 53.0,
    "e": 55.4,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -2392,7 +2392,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 267.0,
    "e": 270.5,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.5,
    "motion": "zoom_in",
    "frame": true,
@@ -2434,7 +2434,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 310.0,
    "e": 314.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -3796,7 +3796,7 @@
    "file": "kitay_yadernoe_ispytanie_1965_k1MargrrGzo.mp4",
    "s": 91.0,
    "e": 93.5,
-   "crop": "none",
+   "crop": "tr",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -3830,7 +3830,7 @@
    "file": "kitay_yadernoe_ispytanie_1965_k1MargrrGzo.mp4",
    "s": 130.0,
    "e": 132.5,
-   "crop": "none",
+   "crop": "tr",
    "dim": 0.0,
    "motion": "pan_l",
    "frame": true,
@@ -3941,7 +3941,7 @@
    "file": "kitay_yadernoe_ispytanie_1965_k1MargrrGzo.mp4",
    "s": 234.0,
    "e": 236.0,
-   "crop": "none",
+   "crop": "tr",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -5086,10 +5086,10 @@
   "t1": 468.2,
   "base": {
    "type": "video",
-   "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
-   "s": 118.0,
-   "e": 121.0,
-   "crop": "tr",
+   "file": "afgan_tanki_dec1979_bx3IdvO6q5Y.mp4",
+   "s": 148.0,
+   "e": 151.0,
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -5508,14 +5508,20 @@
   "t0": 517.1,
   "t1": 519.3,
   "base": {
-   "type": "photo",
-   "file": "brezhnev_1979_carter_salt2.jpg",
-   "motion": "zoom_in"
+   "type": "video",
+   "file": "brezhnev_xxv_syezd_1976_a_Esq5nBZfM7o.mp4",
+   "s": 75.0,
+   "e": 77.2,
+   "crop": "none",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
   },
   "overlays": [
    {
     "type": "plashka",
-    "text": "Леонид Брежнев · Политбюро · 19 марта 1979",
+    "text": "Леонид Брежнев · 1976",
     "pos": "bl"
    }
   ],
@@ -5528,10 +5534,15 @@
   "t0": 519.3,
   "t1": 521.4,
   "base": {
-   "type": "photo",
-   "file": "brezhnev_1979_carter_salt2.jpg",
-   "motion": "zoom_in",
-   "dim": 0.6
+   "type": "video",
+   "file": "brezhnev_xxv_syezd_1976_a_Esq5nBZfM7o.mp4",
+   "s": 77.2,
+   "e": 79.3,
+   "crop": "none",
+   "dim": 0.6,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
   },
   "overlays": [
    {
@@ -5788,7 +5799,7 @@
   "t1": 550.9,
   "base": {
    "type": "photo",
-   "file": "ustinov_og_wiki.jpg",
+   "file": "ogarkov_ustinov_zapad81.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -5803,6 +5814,11 @@
     "name": "pin",
     "anim": "pulse",
     "at": 0.0
+   },
+   {
+    "type": "caption",
+    "text": "Устинов и Огарков · учения «Запад-81» · 1981",
+    "pos": "bottom"
    }
   ],
   "sfx": [],
@@ -6213,8 +6229,8 @@
   "base": {
    "type": "video",
    "file": "1983_boeing_2_9VA4W1wDMAk.mp4",
-   "s": 2.0,
-   "e": 4.4,
+   "s": 12.0,
+   "e": 14.4,
    "crop": "bl",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -6330,8 +6346,8 @@
   "base": {
    "type": "video",
    "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
-   "s": 5.0,
-   "e": 10.0,
+   "s": 20.0,
+   "e": 25.0,
    "crop": "none",
    "dim": 0.5,
    "motion": "pan_r",
@@ -6347,7 +6363,7 @@
    },
    {
     "type": "caption",
-    "text": "Мутланген · 1983",
+    "text": "Генрих Бёлль, протест у базы · Мутланген, 1983",
     "pos": "bottom"
    }
   ],
@@ -6546,7 +6562,7 @@
    "type": "video",
    "file": "andropov_1982_60let_1_X7KrGXL31Sk.mp4",
    "s": 95.0,
-   "e": 97.70000000000005,
+   "e": 97.7,
    "crop": "bl",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -6556,13 +6572,13 @@
   "overlays": [
    {
     "type": "number",
-    "text": "ноябрь 1982",
+    "text": "декабрь 1982",
     "anim": "stamp",
     "at": 0.0
    },
    {
     "type": "caption",
-    "text": "похороны Брежнева · Москва · ноябрь 1982",
+    "text": "Москва · 60-летие СССР, торжественное заседание · декабрь 1982",
     "pos": "bottom"
    }
   ],
@@ -6579,8 +6595,8 @@
   "base": {
    "type": "video",
    "file": "andropov_1982_60let_2_V5MdsYOYlbg.mp4",
-   "s": 0.0,
-   "e": 2.2999999999999545,
+   "s": 100.0,
+   "e": 102.3,
    "crop": "bl",
    "dim": 0.0,
    "motion": "pan_l",
@@ -6595,7 +6611,7 @@
    },
    {
     "type": "caption",
-    "text": "Красная площадь · ноябрь 1982",
+    "text": "декабрь 1982",
     "pos": "bottom"
    }
   ],
@@ -8961,7 +8977,7 @@
    },
    {
     "type": "caption",
-    "text": "расчёт · армия США",
+    "text": "пуск · армия США",
     "pos": "bottom"
    }
   ],
@@ -9012,8 +9028,8 @@
   "base": {
    "type": "video",
    "file": "petrov_intervyu_Zwy-kshuvIo.mp4",
-   "s": 0.0,
-   "e": 3.0,
+   "s": 5.0,
+   "e": 8.0,
    "crop": "bl",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -9175,8 +9191,8 @@
   "base": {
    "type": "video",
    "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
-   "s": 5.0,
-   "e": 9.2,
+   "s": 40.0,
+   "e": 45.0,
    "crop": "none",
    "dim": 0.0,
    "motion": "pan_r",
@@ -9186,7 +9202,7 @@
   "overlays": [
    {
     "type": "plashka",
-    "text": "Мутланген · протест у базы · 1983",
+    "text": "Мутланген · Оскар Лафонтен среди протестующих · 1983",
     "pos": "bl"
    }
   ],
@@ -9453,8 +9469,8 @@
   "base": {
    "type": "video",
    "file": "putin_2022-02-21.webm",
-   "s": 0.0,
-   "e": 3.0,
+   "s": 10.0,
+   "e": 13.0,
    "crop": "none",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -9785,8 +9801,8 @@
   "base": {
    "type": "video",
    "file": "kiev_24feb2022_1_YbHb05x2FdU.mp4",
-   "s": 0.0,
-   "e": 4.1,
+   "s": 12.0,
+   "e": 16.0,
    "crop": "tr",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -10335,8 +10351,8 @@
   "base": {
    "type": "video",
    "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
-   "s": 204.0,
-   "e": 206.3,
+   "s": 136.0,
+   "e": 138.3,
    "crop": "none",
    "dim": 0.0,
    "motion": "pan_l",
@@ -10367,10 +10383,10 @@
   "t1": 1015.7,
   "base": {
    "type": "video",
-   "file": "hruschev_1959_usa_2_LARG1FSdQzo.mp4",
-   "s": 40.0,
-   "e": 42.0,
-   "crop": "tr",
+   "file": "hruschev_1959_usa_1_ZDh_vLULCuM.mp4",
+   "s": 10.0,
+   "e": 12.0,
+   "crop": "none",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -10379,7 +10395,7 @@
   "overlays": [
    {
     "type": "plashka",
-    "text": "Хрущёв · 1959",
+    "text": "Хрущёв · США · 1959",
     "pos": "bl"
    },
    {
@@ -10601,7 +10617,7 @@
    "type": "split",
    "left": {
     "type": "photo",
-    "file": "andropov_u_mikrofona_1983.jpg",
+    "file": "hrushchev_u_mikrofona_1962.jpg",
     "motion": "zoom_in"
    },
    "right": {
@@ -10947,7 +10963,7 @@
    "file": "karibskiy_krizis_1962_newsreel_archive.mp4",
    "s": 53.0,
    "e": 57.0,
-   "crop": "bl",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_l",
    "frame": true,
@@ -10956,7 +10972,8 @@
   "overlays": [
    {
     "type": "credits",
-    "text": "Записи: Н. С. Хрущёв и Р. Никсон на Американской выставке в Москве, 24 июля 1959 года; выступления Н. С. Хрущёва в ООН; хроника Карибского кризиса, Armed Forces Screen Magazine; обращение Дж. Кеннеди 22 октября 1962 года; фильм о визите Л. И. Брежнева в США, 1973; речь Л. И. Брежнева на Всемирном конгрессе миролюбивых сил, 26 октября 1973 года; доклад Ю. В. Андропова 21 декабря 1982 года и речь 16 июня 1983 года; интервью С. Е. Петрова; обращения президента России 21 и 24 февраля 2022 года, kremlin.ru; хроника Associated Press; съёмки ВВС и армии США; киножурналы «Новости дня» и «Радянська Україна». Документы: протокол № 60 Президиума ЦК КПСС, «Архивы Кремля», 2003; Foreign Relations of the United States; рабочая запись Политбюро ЦК КПСС, март 1979 года, и записи бесед Ю. В. Андропова — Архив национальной безопасности США; записка № 3156-А — «Литературная Россия», 2023, № 25; «Правда», 29 сентября 1983 года; «Коммерсантъ», 12 сентября 2006 года; Michigan Daily, 20 июня 1973 года; книга А. Ляховского."
+    "text": "Записи: Н. С. Хрущёв и Р. Никсон на Американской выставке в Москве, 24 июля 1959 года; выступления Н. С. Хрущёва в ООН; хроника Карибского кризиса, Armed Forces Screen Magazine; обращение Дж. Кеннеди 22 октября 1962 года; фильм о визите Л. И. Брежнева в США, 1973; речь Л. И. Брежнева на Всемирном конгрессе миролюбивых сил, 26 октября 1973 года; доклад Ю. В. Андропова 21 декабря 1982 года и речь 16 июня 1983 года; интервью С. Е. Петрова; обращения президента России 21 и 24 февраля 2022 года, kremlin.ru; хроника Associated Press; съёмки ВВС и армии США; киножурналы «Новости дня» и «Радянська Україна». Документы: протокол № 60 Президиума ЦК КПСС, «Архивы Кремля», 2003; Foreign Relations of the United States; рабочая запись Политбюро ЦК КПСС, март 1979 года, и записи бесед Ю. В. Андропова — Архив национальной безопасности США; записка № 3156-А — «Литературная Россия», 2023, № 25; «Правда», 29 сентября 1983 года; «Коммерсантъ», 12 сентября 2006 года; Michigan Daily, 20 июня 1973 года; книга А. Ляховского.",
+    "final": true
    }
   ],
   "sfx": [

@@ -68,14 +68,39 @@ def frame_at(frames, t):
 def do_probe(frames, block, step):
     if not frames: raise SystemExit("ПРОБА: в блоке %s нет кадров" % block)
     t0, t1 = frames[0]["t0"], frames[-1]["t1"]
-    imgs = []; t = t0
+    imgs = []; t = t0; dark_hits = []
     while t < t1 - 1e-6:
-        im = S.compose(frame_at(frames, t), t)
+        fr = frame_at(frames, t)
+        im = S.compose(fr, t)
+        if fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
+            dark_hits.append((fr["id"], t))
         imgs.append((im, "%.1fс" % t)); t += step
     os.makedirs(OUT, exist_ok=True)
     out_path = os.path.join(OUT, "probe_b%s.jpg" % block)
     paths = sheet_from_frames(imgs, out_path)
     print("ПРОБА: %d кадров, лист(ы): %s" % (len(imgs), ", ".join(paths)))
+    if dark_hits:
+        print("ГЕЙТ (предупреждение на пробе): почти чёрные кадры вне DARK — %s" % dark_hits)
+    return paths
+
+
+def do_probe_per_shot(frames_all, out_dir):
+    """ПРОВЕРОЧНЫЙ ЛИСТ «один кадр на каждый из N кадров раскадровки» (t0+0,6с), плитка с ID и секундой,
+    6×4 на картинку, 1920px (его задание 27.12, финальный пункт)."""
+    imgs = []; dark_hits = []
+    for f in sorted(frames_all, key=lambda x: x["t0"]):
+        t0, t1 = float(f["t0"]), float(f["t1"])
+        t = min(t0 + 0.6, max(t0, t1 - 0.05))
+        im = S.compose(f, t)
+        if f["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
+            dark_hits.append((f["id"], round(t, 2)))
+        imgs.append((im, "%s %.0fс" % (f["id"], t0)))
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "shots.jpg")
+    paths = sheet_from_frames(imgs, out_path, cols=6, rows_per_sheet=4, tile_w=320, tile_h=180)
+    print("ПРОВЕРОЧНЫЙ ЛИСТ: %d кадров (по одному на каждый кадр раскадровки), лист(ы): %s" % (len(imgs), ", ".join(paths)))
+    if dark_hits:
+        print("ГЕЙТ (предупреждение): почти чёрные кадры вне DARK на проверочном листе — %s" % dark_hits)
     return paths
 
 
@@ -149,7 +174,10 @@ def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
         mf += "[mus]"
         filters.append(mf); labels.append("[mus]"); idx += 1
     mix_in = "[b0]" + "".join(labels)
-    filters.append("%samix=inputs=%d:duration=first:dropout_transition=0,volume=1.6[mix]" % (mix_in, 1 + len(labels)))
+    mix_f = "%samix=inputs=%d:duration=first:dropout_transition=0,volume=1.6" % (mix_in, 1 + len(labels))
+    if block == 12:   # последний блок — звук плавно уходит на самом конце (его команда 27.12, п.1077,2)
+        mix_f += ",afade=t=out:st=%.3f:d=0.8" % max(0.0, dur - 0.8)
+    filters.append(mix_f + "[mix]")
     fc = ";".join(filters)
     cmd = [ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "[mix]", "-ar", "48000", "-ac", "1", out_wav]
     subprocess.run(cmd, check=True)
@@ -162,11 +190,20 @@ def render_video_only(frames, t0, t1, raw_path):
                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", raw_path],
                              stdin=subprocess.PIPE)
     n_frames = int(round((t1 - t0) * S.FPS)); used_now = set()
+    dark_streak = 0.0   # ГЕЙТЫ п.10 / его команда 27.12 п.14: почти чёрный кадр >0,5с вне type=dark — стоп
     for i in range(n_frames):
         t = t0 + i / S.FPS
         fr = frame_at(frames, t)
         used_now |= set(S.used_files(fr))
         img = S.compose(fr, t)
+        if fr["base"].get("type") != "dark":
+            if S.frame_brightness(img) < 0.08:
+                dark_streak += 1.0 / S.FPS
+                if dark_streak > 0.5:
+                    proc.stdin.close(); proc.kill()
+                    raise SystemExit("ГЕЙТ: ПОЧТИ ЧЁРНЫЙ КАДР дольше 0,5с вне DARK — кадр %s, t=%.2f (яркость < 8%%)" % (fr["id"], t))
+            else:
+                dark_streak = 0.0
         proc.stdin.write(img.convert("RGB").tobytes())
         if i % (S.FPS * 10) == 0:
             S.close_unused(used_now); used_now = set()
@@ -221,13 +258,20 @@ def do_render(frames, block, voice_wav, out_dir, chunks=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--block", required=True)
+    ap.add_argument("--block", required=False, default=None)
     ap.add_argument("--probe", type=float, default=None)
+    ap.add_argument("--probe-mode", default=None, choices=["per_shot"], help="per_shot — один кадр (t0+0,6с) на КАЖДЫЙ кадр всей раскадровки, игнорирует --block")
     ap.add_argument("--raskadrovka", default=None)
     ap.add_argument("--voice", default=None)
     ap.add_argument("--chunks", default=None, help="N:i (рендер чанка i из N, без звука) или N:assemble (склейка + звук)")
     a = ap.parse_args()
     path = a.raskadrovka or os.path.join(HERE, "raskadrovka.json")
+    if a.probe_mode == "per_shot":
+        gates.run(path, block=None)
+        frames_all = S.load(path)
+        do_probe_per_shot(frames_all, OUT)
+        return
+    if a.block is None: raise SystemExit("--block обязателен (кроме --probe-mode per_shot)")
     block = int(a.block)
     gates.run(path, block=block)
     frames_all = S.load(path)

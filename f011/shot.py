@@ -160,7 +160,8 @@ def render_base(base, t, dur, frame):
         return Image.blend(im, g.convert("RGB"), 0.025)
     if typ == "photo":
         im = C.foto(base["file"])
-        img = motion_img(im, t, dur, base.get("motion", "zoom_in"), 0.5, 0.42)
+        # cy=0.33 (не 0.5) — приоритет верхней трети кадра, лица не обрезаются наездом (его команда 27.12, п.7)
+        img = motion_img(im, t, dur, base.get("motion", "zoom_in"), 0.5, float(base.get("cy", 0.33)))
         dim = float(base.get("dim", 0.0))
         return C.fade(img, 1 - dim) if dim > 0 else img
     if typ == "video":
@@ -431,16 +432,25 @@ def ov_number(ov, t, dur, frame):
                 small = base.resize((nw, nh), Image.LANCZOS)
                 big = Image.new("RGBA", (W, H), (0, 0, 0, 0)); big.alpha_composite(small, ((W - nw) // 2, (H - nh) // 2)); return big
         return base
+    # фраза/дата (не короткий счётчик) — БЕЛЫЙ текст на тёмной подложке 50%, не красный (его команда
+    # 27.12, п.6: красный только для чисел на нейтральном фоне, иначе на любом фоне — белый+подложка)
     px = 150 if len(text) > 26 else (190 if len(text) > 16 else 230)
     y = H / 2 + px * 0.28
-    if anim == "typewriter":
-        n = max(1, int(len(text) * C.clamp(t / max(dur * 0.7, 0.3))))
-        return C.text_layer([text[:n]], "head", px, C.RED, W / 2, y, "ms", 0.02, a=k)
-    lay = C.text_layer([text], "head", px, C.RED, W / 2, y, "ms", 0.02, a=k if anim != "stamp" else C.clamp(t / 0.15))
+    shown = text[:max(1, int(len(text) * C.clamp(t / max(dur * 0.7, 0.3))))] if anim == "typewriter" else text
+    a = k if anim not in ("stamp",) else C.clamp(t / 0.15)
+    lines, px2 = C.fit_lines([shown], "head", px, W / 2, "ms", 0.02)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    widest = max((C.text_w(d0, ln, C.font("head", px2 * SS), 0.02) / SS for ln in lines), default=0)
+    bg = C.layer(); bd = ImageDraw.Draw(bg)
+    bw = widest + 70; bh = (px2 * 1.25) * max(1, len(lines)) + 30
+    bd.rounded_rectangle([(W / 2 - bw / 2) * SS, (y - px2 * 0.85) * SS, (W / 2 + bw / 2) * SS, (y - px2 * 0.85 + bh) * SS],
+                          radius=14 * SS, fill=(8, 8, 10, int(255 * 0.5 * a)))
+    lay = C.text_layer(lines, "head", px2, C.WHITE, W / 2, y, "ms", 0.02, a=a)
+    out = C.over(C.done(bg), lay)
     if anim == "stamp":
         ang = -4 * (1 - C.out_back(C.clamp(t / 0.25)))
-        return lay.rotate(ang, resample=Image.BICUBIC)
-    return lay
+        return out.rotate(ang, resample=Image.BICUBIC)
+    return out
 
 def ov_year(ov, t, dur, frame):
     anim = ov.get("anim", "fade")
@@ -552,20 +562,38 @@ def ov_q(ov, t, dur, frame):
     return C.done(im)
 
 def ov_credits(ov, t, dur, frame):
-    """титры источников бегут снизу вверх поверх живого кадра, читаемый кегль"""
+    """титры источников бегут снизу вверх поверх живого кадра, 30px, ДВЕ колонки, за ~9с проходят весь
+    список; на последней секунде — затемнение (его команда 27.12, п.10)"""
     items = ov.get("items") or [ln for ln in ov.get("text", "").split("\n") if ln.strip()]
-    im = C.layer(); d = ImageDraw.Draw(im); f = C.font("head_r", 32 * SS)
-    step = 64.0; total = len(items) * step
-    y = (H + 40) - C.clamp(t / max(dur, 0.1)) * (total + H + 80)
-    for i, ln in enumerate(items):
-        yy = y + i * step
-        if -step < yy < H + step:
-            C.tracked(d, W / 2 * SS, yy * SS, ln, f, C.WHITE + (230,), 0.04, "ms")
-    return C.done(im)
+    im = C.layer(); d = ImageDraw.Draw(im); f = C.font("head_r", 30 * SS)
+    half = (len(items) + 1) // 2
+    col_l, col_r = items[:half], items[half:]
+    step = 58.0; total = max(len(col_l), len(col_r)) * step
+    frac = C.clamp(t / max(dur, 0.1))
+    y = (H + 40) - frac * (total + H + 80)
+    cx_l, cx_r = W * 0.30, W * 0.70
+    for cx, col in ((cx_l, col_l), (cx_r, col_r)):
+        for i, ln in enumerate(col):
+            yy = y + i * step
+            if -step < yy < H + step:
+                C.tracked(d, cx * SS, yy * SS, ln, f, C.WHITE + (220,), 0.04, "ms")
+    out = C.done(im)
+    if ov.get("final") and dur > 1.0 and t > dur - 1.0:   # затемнение на последней секунде — ТОЛЬКО на самом финальном кадре (flag "final")
+        kdark = C.clamp((t - (dur - 1.0)) / 1.0)
+        black = Image.new("RGBA", (W, H), (0, 0, 0, int(255 * kdark)))
+        out = C.over(out.convert("RGBA"), black)
+    return out
+
+STATIC_ICON_ANIMS = {"spin", "pulse", "bounce", "open", "fall"}
 
 def ov_icon(ov, t, dur, frame):
-    name = ov["name"]; anim = ov.get("anim", "drop"); x, y = pos_xy(ov.get("pos", "right")); size = int(ov.get("size", 220))   # ≥180px (его команда 27.12, п.2)
+    name = ov["name"]; anim = ov.get("anim", "drop"); size = int(ov.get("size", 220))   # ≥180px (его команда 27.12, п.2)
     anim = {"flash": "bounce", "erase": "fall", "strike": "bounce"}.get(anim, anim)
+    pos = ov.get("pos", "br")
+    if anim in STATIC_ICON_ANIMS and pos not in ("tl", "tr", "bl", "br"):
+        # свободная зона: НИКОГДА центр/верх-центр поверх лица — угол (его команда 27.12, п.2)
+        pos = "br" if pos in (None, "center", "left", "bottom") else "tr"
+    x, y = pos_xy_safe(pos, size, size)
     k = C.clamp(t / 0.5)
     if anim == "arc":
         p0 = pos_xy(ov.get("from", "left")); p1 = pos_xy(ov.get("to", "right"))
@@ -593,7 +621,11 @@ def ov_doc(ov, t, dur, frame):
     card = Image.new("RGB", (cw, ch), (225, 219, 203)); cd = ImageDraw.Draw(card)
     if ov.get("file"):
         full = C.foto(ov["file"])
-        scan = C.cover(full, (cw - 50, ch - 140), cx=0.5, cy=0.32)   # кроп верхней/читаемой части листа, не вся страница
+        hl_y = ov.get("hl_y")   # доля высоты страницы, где подсвеченная строка — её команда 27.12, п.1
+        if hl_y is not None:
+            scan = C.kb(full, 1.0, 0.8, 0.5, float(hl_y), (cw - 50, ch - 140))   # увеличенный фрагмент нужной строки
+        else:
+            scan = C.cover(full, (cw - 50, ch - 140), cx=0.5, cy=0.32)   # без известной строки — верх листа, не вся страница
         card.paste(scan, (25, 25))
     else:
         f = C.font("serif", 36); lines = C.wrap(ov.get("text", ""), "serif", 36, cw - 90)
@@ -607,8 +639,8 @@ def ov_doc(ov, t, dur, frame):
         if anim == "underline": cd.line([(46, ch - 60), (46 + min(cw - 90, len(hl) * 19 * kk), ch - 60)], fill=C.RED, width=4)
         if anim == "strike": cd.line([(46, ch - 84), (46 + min(cw - 90, len(hl) * 19) * kk, ch - 84)], fill=C.RED, width=4)
     if ov.get("sub"):
-        subf = C.font("serif_i", 24); sub_lines = C.wrap(ov["sub"], "serif_i", 24, cw - 90)
-        for i, sl in enumerate(sub_lines[:2]): cd.text((45, ch - 44 + i * 26), sl, font=subf, fill=(90, 86, 78))
+        subf = C.font("serif_i", 26); sub_lines = C.wrap(ov["sub"], "serif_i", 26, cw - 90)   # подпись sub 26px (его команда 27.12, п.1)
+        for i, sl in enumerate(sub_lines[:2]): cd.text((45, ch - 44 + i * 28), sl, font=subf, fill=(90, 86, 78))
     shadow, pad = C.shadow_box((cw, ch), blur=24, a=170)
     has_plashka = any(o.get("type") == "plashka" for o in (frame.get("overlays", []) if frame else []))
     x0, y0 = pos_xy_safe(ov.get("pos", "right"), cw, ch)
@@ -621,6 +653,13 @@ def ov_doc(ov, t, dur, frame):
     im.alpha_composite(shadow.convert("RGBA"), (x0 - pad, y0 - pad))
     cardc = card.convert("RGBA"); cardc.putalpha(int(255 * C.clamp(k * 3)))
     im.alpha_composite(cardc, (x0, y0))
+    if hl and anim == "unfold" and t > 0.5:   # лупа реально ДВИЖЕТСЯ по подсвеченной строке (его команда 27.12, п.1)
+        sweep = C.clamp((t - 0.5) / max(dur - 0.5, 0.3))
+        hx0, hx1 = x0 + 40, x0 + 50 + min(cw - 90, hw if hl else 0)
+        lx = hx0 + (hx1 - hx0) * (0.5 - 0.5 * math.cos(sweep * math.pi * 2.4))
+        ly = y0 + ch - 86
+        mag = I.ikon("magnifier", 1.0, lx, ly, size=120, t=t)
+        if mag is not None: im = C.over(im, mag)
     return C.done(im)
 
 def ov_photo_print(ov, t, dur, frame):
@@ -670,27 +709,39 @@ def ov_voice_diagram(ov, t, dur, frame):
         d.rectangle([(px - 1.4) * SS, (y - hh) * SS, (px + 1.4) * SS, (y + hh) * SS], fill=C.RED + (int(220 * k_edge * fade),))
     return C.done(im)
 
-# ── канат (образ 1962, Р24–Р25)
+# ── канат (образ 1962, Р24–Р25) — толстый (≈60px), через весь кадр, узел в центре, тень, волокна дрожат,
+# рвётся по одному при tighten (его команда 27.12, п.9)
 def ov_kanat(ov, t, dur, frame):
     im = C.layer(); d = ImageDraw.Draw(im); y = H * 0.5; anim = ov.get("anim", "stretch")
-    kk = C.clamp(t / max(dur, 0.1)); wig = 3 * math.sin(t * 14)
-    d.line([(0, (y + wig) * 1), (W, (y - wig) * 1)], fill=(70, 55, 35, 255), width=22)
-    for i in range(0, W, 26):
-        d.line([(i, y + 10 * math.sin(i * 0.3 + t * 2)), (i + 13, y - 10 * math.sin(i * 0.3 + t * 2))], fill=(40, 30, 18, 180), width=4)
+    kk = C.clamp(t / max(dur, 0.1)); wig = 5 * math.sin(t * 11)
+    ROPE_W = 60
+    # тень под канатом (чуть ниже и темнее, смещена)
+    d.line([(0 * SS, (y + wig + 10) * SS), (W * SS, (y - wig + 10) * SS)], fill=(0, 0, 0, 140), width=int(ROPE_W * 1.1 * SS))
+    d.line([(0 * SS, (y + wig) * SS), (W * SS, (y - wig) * SS)], fill=(92, 72, 44, 255), width=ROPE_W * SS)
+    # витые пряди — дрожат заметнее
+    for i in range(0, W, 22):
+        jx = 5 * math.sin(i * 0.25 + t * 9) + (0 if anim != "tighten" else 3 * math.sin(t * 30 + i))
+        yy = y + 22 * math.sin(i * 0.3 + t * 2.2) + jx
+        d.line([(i * SS, (yy - ROPE_W * 0.32) * SS), ((i + 11) * SS, (yy + ROPE_W * 0.32) * SS)], fill=(58, 42, 22, 210), width=int(10 * SS))
     cx = W / 2
     if anim == "tighten":
-        r = 46 * (1 - 0.3 * kk)
-        d.ellipse([cx - r, y - r, cx + r, y + r], outline=(30, 22, 12, 255), width=10)
-        if kk > 0.6:
-            nfr = int((kk - 0.6) * 20)
-            for i in range(nfr): d.line([(cx - 60 + i * 12, y - 60 + (i % 3) * 20), (cx - 50 + i * 12, y - 40 + (i % 3) * 20)], fill=(20, 15, 8, 230), width=3)
+        r = 70 * (1 - 0.3 * kk)
+        d.ellipse([(cx - r) * SS, (y - r) * SS, (cx + r) * SS, (y + r) * SS], outline=(26, 18, 10, 255), width=int(ROPE_W * 0.4 * SS))
+        if kk > 0.55:   # лопаются по одному
+            n_broken = int((kk - 0.55) / 0.45 * 9)
+            rng = np.random.default_rng(7)
+            for i in range(n_broken):
+                ang = rng.uniform(0, 2 * math.pi); L = rng.uniform(40, 130)
+                bx, by = cx + math.cos(ang) * r * 0.9, y + math.sin(ang) * r * 0.5
+                d.line([(bx * SS, by * SS), ((bx + math.cos(ang) * L) * SS, (by + math.sin(ang) * L) * SS)],
+                       fill=(30, 20, 10, 235), width=int(5 * SS))
     else:
-        r = 30 + 10 * kk
-        d.ellipse([cx - r, y - r, cx + r, y + r], outline=(30, 22, 12, 255), width=9)
+        r = 46 + 16 * kk
+        d.ellipse([(cx - r) * SS, (y - r) * SS, (cx + r) * SS, (y + r) * SS], outline=(26, 18, 10, 255), width=int(ROPE_W * 0.35 * SS))
     return C.done(im)
 
 # ── карта (светлая подложка, вода темнее суши — в отличие от f005/графита; ГЕЙТЫ: «карты живые»)
-LAND = (214, 206, 182); SEA = (46, 66, 92); COAST = (140, 128, 100)
+LAND = (214, 206, 182); SEA = (46, 66, 92); COAST = (96, 82, 58)   # граница темнее — иначе не видна после супер-сэмплинга
 def _okno_for(places, pad=6.0):
     lons = [p["lon"] for p in places] or [20, 40]; lats = [p["lat"] for p in places] or [40, 60]
     return K.Okno(lon=(min(lons) - pad, max(lons) + pad), lat=(min(lats) - pad * 0.6, max(lats) + pad * 0.6))
@@ -706,14 +757,23 @@ def ov_map(ov, t, dur, frame):
     crack·erase·grid41·pulse."""
     places = ov.get("places", []); routes = ov.get("routes", []); zones = ov.get("zones", [])
     anim = ov.get("anim", "ring"); side = ov.get("pos", "right")
-    pw, ph = int(W * 0.52), H - 2 * (SAFE_Y + 50)
-    okno = K.Okno(lon=_okno_for(places).lon, lat=_okno_for(places).lat, w=pw, h=ph)
+    pw, ph = int(W * 0.58), H - 2 * (SAFE_Y + 50)   # 55–60% ширины (его команда 27.12, п.3)
+    _ok = _okno_for(places)
+    okno = K.Okno(lon=_ok.lon, lat=_ok.lat, w=pw, h=ph)
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
     kk = C.clamp(t / 0.6)
+    lon_pad, lat_pad = (_ok.lon[1] - _ok.lon[0]) * 0.6, (_ok.lat[1] - _ok.lat[0]) * 0.6
     for ft in K.feats():
         for ring in K.rings(ft):
+            if not ring: continue
+            rlons = [p[0] for p in ring]; rlats = [p[1] for p in ring]
+            if max(rlons) < _ok.lon[0] - lon_pad or min(rlons) > _ok.lon[1] + lon_pad: continue
+            if max(rlats) < _ok.lat[0] - lat_pad or min(rlats) > _ok.lat[1] + lat_pad: continue
             pts = okno.pts(ring)
-            if pts: d.polygon(pts, fill=LAND, outline=COAST)
+            if not pts: continue
+            d.polygon(pts, fill=LAND)   # границы — отдельной толстой линией (polygon outline=1px пропадает после даунсемпла)
+            for i in range(len(pts)):
+                d.line([pts[i], pts[(i + 1) % len(pts)]], fill=COAST, width=3)
     panel = panel.filter(ImageFilter.GaussianBlur(0.5))
     lay = Image.new("RGBA", (pw * SS, ph * SS), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
     if anim == "grid41":   # сетка ложится на панель и бледнеет (ссылка на «41 штат», ГЕЙТЫ)
@@ -767,11 +827,11 @@ def ov_map(ov, t, dur, frame):
                 rr = ((t * 60 + i * 40) % 140)
                 dl.ellipse([(x - rr) * SS, (y - rr) * SS, (x + rr) * SS, (y + rr) * SS], outline=C.RED + (int(max(0, 160 - rr)),), width=2 * SS)
         dl.ellipse([(x - 5) * SS, (y - 5) * SS, (x + 5) * SS, (y + 5) * SS], fill=C.WHITE + (int(255 * kk),))
-        C.tracked(dl, (x + 16) * SS, (y - 10) * SS, p.get("name", "").upper(), C.font("head_l", 24 * SS), C.WHITE + (int(230 * kk),), 0.1)
+        C.tracked(dl, (x + 16) * SS, (y - 10) * SS, p.get("name", "").upper(), C.font("head_l", 30 * SS), C.WHITE + (int(230 * kk),), 0.1)
     title = ov.get("title"); date = ov.get("date")
     if title: C.tracked(dl, 20 * SS, 40 * SS, title.upper(), C.font("head_r", 30 * SS), C.WHITE + (int(230 * kk),), 0.1)
     sub = " · ".join(v for v in (date, "карта условная") if v)
-    C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", 20 * SS), C.GREY + (int(210 * kk),), 0.1, "rs")
+    C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", 24 * SS), C.GREY + (int(210 * kk),), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
     r = 26; mask = _rounded_mask(pw, ph, r); panel_rgba.putalpha(mask)
     kin = C.clamp(t / 0.35)
@@ -857,7 +917,9 @@ OVERLAY = {
     "title": ov_title, "q": ov_q, "credits": ov_credits,
 }
 
-DIM_BY_TYPE = {"knopka": 0.6, "map": 0.3}  # панели поверх живого кадра темнят его, но не гасят (его команда 26.12)
+DIM_BY_TYPE = {"knopka": 0.5, "map": 0.3}  # панели поверх живого кадра темнят его, но не гасят (его команда 26.12);
+# потолок 0.5 — его команда 27.12 п.4 («dim не выше 0.5», кадр почти чёрным быть не должен)
+MAX_BASE_DIM = 0.5   # жёсткий потолок на ЛЮБОЙ dim базы (в т.ч. заданный вручную в raskadrovka.json)
 
 def overlay_dim(frame):
     dims = [DIM_BY_TYPE[ov["type"]] for ov in frame.get("overlays", []) if ov.get("type") in DIM_BY_TYPE]
@@ -868,6 +930,8 @@ def compose(frame, t_abs):
     base = dict(frame["base"])
     dk = overlay_dim(frame)
     if dk is not None and base.get("type") in ("video", "photo"): base["dim"] = max(base.get("dim", 0.0), dk)
+    if base.get("type") in ("video", "photo") and "dim" in base:   # потолок 0.5 — его команда 27.12, п.4
+        base["dim"] = min(float(base["dim"]), MAX_BASE_DIM)
     img = render_base(base, t, dur, frame)
     for ov in frame.get("overlays", []):
         at = float(ov.get("at", 0.0)); until = float(ov.get("until", dur))
@@ -877,6 +941,10 @@ def compose(frame, t_abs):
         lay = fn(ov, max(0.0, t - at), max(0.05, until - at), frame)
         if lay is not None: img = C.over(img, lay).convert("RGB")
     return C.grain(img, t_abs, 0.03)
+
+def frame_brightness(img):
+    """средняя яркость кадра 0..1 — для гейта «чёрный/почти чёрный кадр» (ГЕЙТЫ п.10, его команда 27.12 п.14)"""
+    return float(np.asarray(img.convert("L"), dtype=np.float32).mean()) / 255.0
 
 def used_files(frame):
     out = []
