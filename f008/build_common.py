@@ -147,7 +147,7 @@ _SPECIAL_LIST_DEFAULTS = {
     ("wall", "cards"): lambda: [("—", "")],
     ("strike", "items"): lambda: [("—", 0.0, None)],
     ("timeline", "points"): lambda: [(2015, "—")],
-    ("strip", "items"): lambda: [("", 2015, "—")],
+    ("strip", "items"): lambda: [("echo_studio_02.jpg", 2015, "—")],  # пустой key рушил apath() на /archiv/ (IsADirectoryError)
 }
 
 

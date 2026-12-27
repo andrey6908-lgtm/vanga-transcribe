@@ -410,13 +410,14 @@ def apath(name):
     пробуем по основе без расширения через glob (его слово 26.12: в raskadrovka расширение у фото иногда
     не дописано — «nemtsov_2015_01» вместо «nemtsov_2015_01.jpg»; видео сюда приходит уже абсолютным путём
     из f5._video_path и находится на первом же шаге, до glob дело не доходит)"""
+    if not name: return os.path.join(ARCHIV, "__empty_name__")  # пустой/битый ключ — гарантированно не файл и не папка
     for sub in ("", "foto", "foto_sbor", "video", "dokumenty"):
         p = os.path.join(ARCHIV, sub, name)
-        if os.path.exists(p):
+        if os.path.isfile(p):  # не isdir — пустое/короткое имя не должно резолвиться в саму папку archiv/
             return p
     stem = os.path.splitext(name)[0]
     for sub in ("", "foto", "foto_sbor", "dokumenty"):
-        m = glob.glob(os.path.join(ARCHIV, sub, stem + ".*"))
+        m = [x for x in glob.glob(os.path.join(ARCHIV, sub, stem + ".*")) if os.path.isfile(x)]
         if m:
             return m[0]
     return os.path.join(ARCHIV, name)
@@ -425,7 +426,7 @@ def apath(name):
 def foto(name, size=None):
     """архивное фото по имени файла (без пути) — или заглушка"""
     p = apath(name)
-    if os.path.exists(p):
+    if os.path.isfile(p):
         im = Image.open(p).convert("RGB")
     else:
         im = placeholder(os.path.splitext(name)[0], size or (W, H))

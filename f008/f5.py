@@ -164,7 +164,7 @@ def foto(name, maxw=2100):
     падаем здесь, а не рисуем placeholder (C.foto молча рисует его же); вызывающие с намеренной
     стилизацией (sh_dokument) сами проверяют наличие файла ДО вызова foto() и сюда не долетают."""
     if name not in _foto_cache:
-        if not os.path.exists(C.apath(name)):
+        if not os.path.isfile(C.apath(name)):
             raise SystemExit("ГЕЙТ: фото не нашлось на диске при рендере — %s (искал в archiv/, archiv/foto, archiv/foto_sbor)" % name)
         im = C.foto(name)
         if im.size[0] > maxw: im = im.resize((maxw, int(im.size[1] * maxw / im.size[0])), Image.LANCZOS)

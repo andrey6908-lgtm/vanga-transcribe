@@ -323,9 +323,9 @@ def sh_dates_merge(tt, d, t, date1, date2, merge_at=1.2, label=None, px=70, seed
     if label: lays.append(C.text_layer([label.upper()], "head_l", 30, C.GREY, W / 2, H * 0.5 + 90, "ms", 0.3, a=C.seg(tt, merge_at + 0.6, merge_at + 1.1)))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
 
-def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None):
-    """механический счётчик: значения перещёлкиваются (годы, месяцы)"""
-    img = lamp_bg(tt, d, seed)
+def sh_flip(tt, d, t, values, label=None, color=C.RED, px=260, seed=57, sub=None, bg=None, bg_dark=0.5):
+    """механический счётчик: значения перещёлкиваются (годы, месяцы); bg — композит поверх живого кадра (стандарт: текстовые виды не на пустом фоне)"""
+    img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, seed)
     lays = [fx.flip_number(values, C.seg(tt, 0.0, max(0.5, min(d - 0.2, 1.6))), W / 2, H * 0.48, px, color)]
     if label: lays.append(C.text_layer([label.upper()], "head_l", 44, C.GREY, W / 2, H * 0.48 - 190, "ms", 0.4, a=C.seg(tt, 0.0, 0.5)))
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 32, C.GREY, W / 2, H * 0.48 + 200, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
@@ -534,12 +534,12 @@ def sh_mosaic(tt, d, t, keys, caps=(), seed=71):
     lays = [caption(c[0], c[1] if len(c) > 1 else None, C.seg(tt, 0.5, 1.0), y=CAP_Y) for c in caps[:1]]
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
 
-def sh_act(tt, d, t, num, word_, date):
-    img = lamp_bg(tt, d, 79, zoom=0.04)
+def sh_act(tt, d, t, num, word_, date, bg=None, bg_dark=0.5):
+    img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 79, zoom=0.04)
     return flash(C.over(img, f5.act_card(tt, C.seg(tt, 0.0, 0.6), num, word_, date)).convert("RGB"), tt, 0.1, 0.5)
 
-def sh_calendar(tt, d, t, year, month, day, t_day=0.8, note=None):
-    img = lamp_bg(tt, d, 83, zoom=0.04, sway=50)
+def sh_calendar(tt, d, t, year, month, day, t_day=0.8, note=None, bg=None, bg_dark=0.5):
+    img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 83, zoom=0.04, sway=50)
     lays = [f5.calendar(tt, C.seg(tt, 0.0, 0.5), year, month, day, t_day, x=W / 2 - 330, y=H * 0.2, cell=94)]
     if note: lays.append(C.text_layer([note.upper()], "head_l", 32, C.GREY, W / 2, H * 0.9, "ms", 0.3, a=C.seg(tt, t_day + 0.3, t_day + 0.8)))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
@@ -779,7 +779,10 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     задание Г3/кадр 18 «Шпигель»: обложка подлетает и раскрывается в страницу); lines — распечатанный текст
     рядом; strike_word — слово вычёркивается красным на строке strike_line; light_line — какая строка «загорается» первой"""
     disp_key = key if (key2 is None or tt < d * 0.45) else key2
-    if not _doc_exists(disp_key):
+    exists = _doc_exists(disp_key)
+    resolved = C.apath(disp_key) if disp_key else None
+    print("DOC-DEBUG: key=%r key2=%r disp_key=%r exists=%s resolved_path=%s" % (key, key2, disp_key, exists, resolved), flush=True)
+    if not exists:
         return sh_paper(tt, d, t, lines or ["(текст документа — по сценарию)"], head=place, seed=hash(disp_key or place) % 90 + 10,
                          caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")))
     im = f5.foto(disp_key); iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
