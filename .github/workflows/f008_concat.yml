@@ -6,17 +6,22 @@ on:
         description: "куски по порядку через запятую"
         default: "K1,K2,K3,K4,K5,K6,K7,K8,K9,K10"
       check:
-        description: "true — не выгружать, только проверить длительность/листы"
+        description: "true — не выгружать, только проверить длительность/листы/расшифровку"
         default: "false"
+      expected_dur:
+        description: "ожидаемая длительность целого, с (для сверки; 0 = не проверять)"
+        default: "1044"
 permissions:
   contents: write
 jobs:
   c:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper
       - name: куски из релиза f008-video-out
         env:
           GH_TOKEN: ${{ github.token }}
@@ -26,23 +31,109 @@ jobs:
           for p in "${P[@]}"; do
             gh release download f008-video-out -R ${{ github.repository }} -p "F008_${p}.mp4" -D out --clobber
           done
-          : > out/list.txt
-          for p in "${P[@]}"; do echo "file '$(pwd)/out/F008_${p}.mp4'" >> out/list.txt; done
-          cat out/list.txt
-      - name: склейка
+          echo "${{ inputs.pieces }}" > out/pieces.txt
+
+      - name: склейка — видео встык (без fade), аудио кроссфейд 0,3 с
         run: |
           cd f008
-          ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -c copy out/F008_ЦЕЛИКОМ.mp4
-          ffprobe -v error -show_entries format=duration -of csv=p=0 out/F008_ЦЕЛИКОМ.mp4
-          ffmpeg -y -loglevel error -i out/F008_ЦЕЛИКОМ.mp4 -vf "fps=1/4,scale=384:-1,tile=8x20" -frames:v 1 -update 1 out/F008_ЦЕЛИКОМ_sheet.jpg
-      - name: выгрузка целого в релиз f008-video-out
+          python3 - <<'PYEOF'
+          import subprocess, json, os
+          pieces = open("out/pieces.txt").read().strip().split(",")
+          files = ["out/F008_%s.mp4" % p for p in pieces]
+          def dur(f):
+              o = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f],
+                                  capture_output=True, text=True).stdout.strip()
+              return float(o)
+          durs = [dur(f) for f in files]
+          print("длительности кусков:", list(zip(pieces, durs)))
+          n = len(files)
+          XF = 0.3  # аудио-кроссфейд между кусками, его слово 28.12: видео — встык, без fade
+          inputs_args = []
+          for f in files: inputs_args += ["-i", f]
+          vlabels = "".join("[%d:v]" % i for i in range(n))
+          video_concat = "%sconcat=n=%d:v=1:a=0[vout]" % (vlabels, n)
+          # аудио — цепочка acrossfade (хард-кат видео не трогаем, только звук)
+          audio_chain = []
+          cur = "[0:a]"
+          for i in range(1, n):
+              nxt = "[%d:a]" % i
+              out_lbl = "[a%d]" % i if i < n - 1 else "[aXF]"
+              audio_chain.append("%s%sacrossfade=d=%.1f:c1=tri:c2=tri%s" % (cur, nxt, XF, out_lbl))
+              cur = out_lbl
+          # кроссфейд суммарно короче аудио на XF*(n-1) относительно видео (у видео честный хард-кат,
+          # сумма длительностей не меняется) — досыпаем тишину в хвост, чтобы звук не кончался раньше
+          # картинки (его слово 28.12, разбор риска рассинхрона)
+          total_video_dur = sum(durs)
+          audio_pad = "[aXF]apad=whole_dur=%.3f[aout]" % total_video_dur
+          filter_complex = video_concat + ";" + ";".join(audio_chain) + ";" + audio_pad
+          cmd = ["ffmpeg", "-y", "-loglevel", "error"] + inputs_args + [
+              "-filter_complex", filter_complex,
+              "-map", "[vout]", "-map", "[aout]",
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+              "-c:a", "aac", "-b:a", "192k",
+              "out/F008_CELIKOM.mp4",
+          ]
+          print(" ".join(cmd))
+          subprocess.run(cmd, check=True)
+          final_dur = dur("out/F008_CELIKOM.mp4")
+          print("итоговая длительность: %.2f с (ожидалось ~%.2f с суммой кусков)" % (final_dur, total_video_dur))
+          exp = float("${{ inputs.expected_dur }}")
+          if exp > 0 and abs(final_dur - exp) > 3.0:
+              raise SystemExit("ГЕЙТ: длительность целого %.1f с далеко от ожидаемой %.1f с (>3с расхождение)" % (final_dur, exp))
+          PYEOF
+          ffmpeg -y -loglevel error -i out/F008_CELIKOM.mp4 -vf "fps=1/4,scale=480:-1,tile=8x40" -frames:v 1 -update 1 out/F008_CELIKOM_sheet.jpg
+
+      - name: обратная расшифровка (whisper) — сверка с текстом реплик
+        run: |
+          cd f008
+          python3 - <<'PYEOF'
+          import json, re, subprocess
+          from faster_whisper import WhisperModel
+          subprocess.run(["ffmpeg","-y","-loglevel","error","-i","out/F008_CELIKOM.mp4","-vn","-ar","16000","-ac","1","out/CELIKOM_audio.wav"], check=True)
+          model = WhisperModel("base", device="cpu", compute_type="int8")
+          segments, info = model.transcribe("out/CELIKOM_audio.wav", language="ru", vad_filter=True)
+          got_words = []
+          with open("out/CELIKOM_whisper.txt", "w", encoding="utf-8") as fh:
+              for seg in segments:
+                  fh.write("[%.1f-%.1f] %s\n" % (seg.start, seg.end, seg.text))
+                  got_words += re.findall(r"[а-яёa-z]+", seg.text.lower())
+          # опорный текст — реплики из golosa.tsv (reznik/text колонка), по всем кускам разом
+          ref_words = []
+          try:
+              with open("golosa.tsv", encoding="utf-8") as fh:
+                  header = fh.readline().strip().split("\t")
+                  for line in fh:
+                      cols = line.rstrip("\n").split("\t")
+                      row = dict(zip(header, cols))
+                      txt = row.get("text") or row.get("reznik") or ""
+                      ref_words += re.findall(r"[а-яёa-z]+", txt.lower())
+          except FileNotFoundError:
+              print("golosa.tsv не найден — сверка только по длине расшифровки")
+          print("распознано слов: %d, опорных слов: %d" % (len(got_words), len(ref_words)))
+          if ref_words:
+              gs, rs = set(got_words), set(ref_words)
+              overlap = len(gs & rs) / max(1, len(rs))
+              print("пересечение словаря опора/распознанное: %.0f%%" % (overlap * 100))
+              if overlap < 0.35:
+                  print("ПРЕДУПРЕЖДЕНИЕ: низкое пересечение — проверить расшифровку глазами (out/CELIKOM_whisper.txt)")
+          PYEOF
+
+      - name: выгрузка целого в релиз f008-final (части, если >2 ГБ)
         if: ${{ inputs.check == 'false' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd f008
-          gh release upload f008-video-out out/F008_ЦЕЛИКОМ.mp4 out/F008_ЦЕЛИКОМ_sheet.jpg -R ${{ github.repository }} --clobber
-          mkdir -p ../results/f008 && install -m 644 out/F008_ЦЕЛИКОМ_sheet.jpg ../results/f008/F008_CELIKOM_sheet.jpg
+          gh release create f008-final -R ${{ github.repository }} -t "F008 — финал" -n "ГОРБАЧЁВ И НЕМЦОВ — целиком" 2>/dev/null || true
+          SIZE=$(stat -c%s out/F008_CELIKOM.mp4)
+          if [ "$SIZE" -gt 1900000000 ]; then
+            split -b 1900m -d out/F008_CELIKOM.mp4 out/F008_CELIKOM.part
+            gh release upload f008-final out/F008_CELIKOM.part* -R ${{ github.repository }} --clobber
+          else
+            gh release upload f008-final out/F008_CELIKOM.mp4 -R ${{ github.repository }} --clobber
+          fi
+          gh release upload f008-final out/F008_CELIKOM_sheet.jpg out/CELIKOM_whisper.txt -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f008 && install -m 644 out/F008_CELIKOM_sheet.jpg ../results/f008/F008_CELIKOM_sheet.jpg
           cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
-          git add results/f008 && git commit -m "F008: целое — лист целого" || echo nothing
+          git add results/f008 && git commit -m "F008: целое — лист целого (f008-final)" || echo nothing
           for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
