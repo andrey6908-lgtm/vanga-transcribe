@@ -492,25 +492,39 @@ def sh_map(tt, d, t, okno="BLACK", hot=None, points=(), ring=None, zone=None, ro
     if word_: top.append(word(word_, C.seg(tt, 0.15, 0.6), H * 0.78, 140, 0.12))
     return flash(C.grain(C.over(img, *top).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
 
-def sh_paper(tt, d, t, lines, head=None, mark=None, caption_=None, seed=41, quote=None, fonar=True, px=44, sign=None):
-    """лист под лампой/фонарём: заголовок, строки по одной, одна отчёркнута красным; quote — цитата курсивом внизу"""
-    p = C.paper(W, H, seed=seed, tone=C.PAPER, dark=0.08) if ("pp", seed) not in f5._paper else f5._paper[("pp", seed)]; f5._paper[("pp", seed)] = p
-    img = C.kb(p, tt / max(d, 0.1), 0.07, 0.5, 0.42)
-    lx = W * 0.42 + 90 * math.sin(tt * 1.3)
-    img = fx.fonar(img, lx, H * 0.40, rx=980, ry=620, dark=0.22, t=tt, flicker=0.04) if fonar else fx.lampa(img, lx, H * 0.40, r=1150, dark=0.16, cone=0.85)
+def sh_paper(tt, d, t, lines, head=None, mark=None, caption_=None, seed=41, quote=None, fonar=True, px=44, sign=None, bg_img=None):
+    """лист под лампой/фонарём: заголовок, строки по одной, одна отчёркнута красным; quote — цитата курсивом внизу.
+    bg_img — его слово 28.12 (K5 №6): «лента/стилизация без скана» игнорировала bg= документа ПОЛНОСТЬЮ
+    (всегда рисовала бежевую бумагу) — теперь, если дан живой притемнённый кадр, текст ложится прямо на него,
+    тёмная плашка-подложка под строками для читаемости (вместо бумаги)."""
+    if bg_img is not None:
+        img = bg_img
+    else:
+        p = C.paper(W, H, seed=seed, tone=C.PAPER, dark=0.08) if ("pp", seed) not in f5._paper else f5._paper[("pp", seed)]; f5._paper[("pp", seed)] = p
+        img = C.kb(p, tt / max(d, 0.1), 0.07, 0.5, 0.42)
+        lx = W * 0.42 + 90 * math.sin(tt * 1.3)
+        img = fx.fonar(img, lx, H * 0.40, rx=980, ry=620, dark=0.22, t=tt, flicker=0.04) if fonar else fx.lampa(img, lx, H * 0.40, r=1150, dark=0.16, cone=0.85)
+    ink = C.WHITE if bg_img is not None else C.INK
     lays = []; y = H * 0.24; x = SAFE_X + 80
-    if head: lays.append(C.text_layer([head], "head", 68, C.INK, x, y, "ls", 0.02, a=C.seg(tt, 0.05, 0.4))); y += 96
+    if bg_img is not None:
+        # тёмная плашка-подложка под всем блоком текста, иначе белый текст прямо на видео нечитаем
+        ph = 96 * (1 if head else 0) + len(lines) * px * 1.35 + (60 if quote else 0) + 60
+        lay0 = C.layer(); d0 = ImageDraw.Draw(lay0)
+        d0.rectangle([(x - 30) * SS, (y - 70) * SS, (W - SAFE_X + 30) * SS, (y - 70 + ph) * SS], fill=(10, 10, 12, 190))
+        lays.append(C.done(lay0))
+    if head: lays.append(C.text_layer([head], "head", 68, ink, x, y, "ls", 0.02, a=C.seg(tt, 0.05, 0.4))); y += 96
     for i, ln in enumerate(lines):
         k = C.seg(tt, 0.2 + i * 0.26, 0.55 + i * 0.26)
-        lays.append(C.text_layer([ln], "serif", px, C.INK, x, y, "ls", 0.0, a=k))
+        lays.append(C.text_layer([ln], "serif", px, ink, x, y, "ls", 0.0, a=k))
         if mark == i:
             dd = ImageDraw.Draw(Image.new("RGBA", (4, 4))); tw = C.text_w(dd, ln, C.font("serif", px * SS)) / SS
             lays.append(red_line(C.seg(tt, 0.7 + i * 0.26, 1.2 + i * 0.26), x, x + tw, y + 12, 6))
         y += px * 1.35
     if quote:
+        qcol = C.GREY if bg_img is not None else (70, 60, 52)
         for j, ln in enumerate(C.wrap(quote, "serif_i", 40, W - 2 * SAFE_X - 160)):
-            lays.append(C.text_layer([ln], "serif_i", 40, (70, 60, 52), x, y + 30 + j * 52, "ls", 0.0, a=C.seg(tt, 0.9 + j * 0.25, 1.3 + j * 0.25)))
-    if sign: lays.append(C.text_layer([sign], "serif_i", 46, C.INK, W - SAFE_X - 80, H * 0.82, "rs", 0.0, a=C.seg(tt, max(0.3, d - 1.2), max(0.8, d - 0.7))))
+            lays.append(C.text_layer([ln], "serif_i", 40, qcol, x, y + 30 + j * 52, "ls", 0.0, a=C.seg(tt, 0.9 + j * 0.25, 1.3 + j * 0.25)))
+    if sign: lays.append(C.text_layer([sign], "serif_i", 46, ink, W - SAFE_X - 80, H * 0.82, "rs", 0.0, a=C.seg(tt, max(0.3, d - 1.2), max(0.8, d - 0.7))))
     if caption_: lays.append(caption(*caption_, C.seg(tt, 0.3, 0.8)) if isinstance(caption_, (list, tuple)) else caption(caption_, None, C.seg(tt, 0.3, 0.8)))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
 
@@ -773,7 +787,7 @@ CROP_RULES = {
     "hronika_march2014_1.mkv": {"top": 0.14},  # Nevex.TV верх-лево
     "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
     "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.18, "left": 0.10},  # RTÉ News верх-лево (12% top-only не убрал — K6 №3)
-    "G_vj1IIlqGeu8.mkv": {"top": 0.12},  # BBC верх-лево
+    "G_vj1IIlqGeu8.mkv": {"top": 0.12, "bottom": 0.16},  # BBC верх-лево + англ. субтитр «Now aged 85…»/NEWS низ (K9 №5)
     "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх) — подтверждено листом, работает
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
     "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
@@ -799,7 +813,10 @@ CROP_RULES = {
     # katalog прямо называет файл «DW "Геофактор"» с лого на ВСЕХ трёх его строках (значит лого постоянное,
     # а не в одном окне — секундами не объехать, только кроп); top=0.14 не ловил — расширен верх и добавлен левый край
     "hronika_summit2014_2.mkv": {"top": 0.20, "left": 0.15},
-    "hronika_nucleardrills_1.mkv": {"top": 0.14}, "hronika_nucleardrills_2.mkv": {"top": 0.14}, "hronika_nucleardrills_3.mkv": {"top": 0.14},
+    "hronika_nucleardrills_1.mkv": {"top": 0.14}, "hronika_nucleardrills_2.mkv": {"top": 0.14},
+    # его слово 28.12 (K9 №5): nucleardrills_3 был объявлен ДВАЖДЫ в этом словаре — поздний (только top)
+    # молча перекрывал ранний (top+bottom, строка 788) — тот самый класс бага, что уже чинили в kadry.py
+    # (дубль ключа "73"). cbctv.az низ-право из-за этого не резался. Дубль убран, остаётся только одна запись.
 }
 # его слово 27.12 (K3 №1): семейства файлов по префиксу — та же вставка (georgia2008_1/_2/_3 и т.п.) почти
 # всегда несёт одно и то же лого в одном месте по katalog.tsv; если конкретного файла нет в CROP_RULES
@@ -1008,8 +1025,9 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
         if not lines or any(any(m in ln for m in bad_markers) for ln in lines):
             raise SystemExit("ГЕЙТ: dokument-стилизация без реальных строк сценария (key=%r) — нет скана И нет "
                               "настоящих lines=, заглушка-плейсхолдер в кадре запрещена (ГРАБЛИ п.1)" % key)
+        bg_img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else None
         return sh_paper(tt, d, t, lines, head=place, seed=hash(disp_key or place) % 90 + 10,
-                         caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")))
+                         caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")), bg_img=bg_img)
     im = f5.foto(disp_key)
     if crop:
         iw0, ih0 = im.size; y0, y1 = int(ih0 * crop[0]), int(ih0 * crop[1])

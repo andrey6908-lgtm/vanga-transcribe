@@ -144,7 +144,8 @@ KWARGS_PATCH_BY_KADR = {
             "bg": ["foto", {"key": "nemtsov_2015_03.jpg"}]},  # его слово 28.12 (K8 №1): «_06» не существует на диске
             # (в f008-foto есть только _01/_02(webp)/_03/_04/_05) — гейт сработал как задумано, правим материал
     "298": {"icon": "folder", "motion": "pulse", "bg": ["foto", {"key": "mukhudinov_01.jpg"}]},  # «фон кадр 297»
-    "322": {"icon": "thermometer", "motion": "fill"},  # без bg по тексту листа — лампа-фон по умолчанию
+    "322": {"icon": "thermometer", "motion": "fill", "size": 180,  # его слово 28.12 (K9 №5): ≥140px, явный bg, не над Кремлём
+            "bg": ["roll", {"name": "hronika_nucleardrills_2.mkv", "src_start": 15.0}]},
     # его слово 27.12 (стандарт п.8): karta_yug сам по себе остаётся (это настоящая карта), просто добавлена
     # колонна-иконка к точке — добавлен icons= в sh_karta_yug (как у sh_map.icons)
     "180": {"icons": [["column", "column", "Новоазовск", 0.3, 1.8, 60]]},  # ikon.ICONS["column"] — силуэт колонны фигурок, как в тексте листа
@@ -577,6 +578,8 @@ def parse_map(istochnik):
     # okno=/route= (key=value) — всегда падал в фолбэк points=["Донецк"] в самом низу этой функции.
     m = re.search(r"\bokno\s*=\s*([A-Z]+)", istochnik)
     if m: kwargs["okno"] = m.group(1)
+    m = re.search(r"\bring\s*=\s*([^\s;]+)", istochnik)
+    if m: kwargs["ring"] = m.group(1)
     m = re.search(r"\broute\s*=\s*\[([^\]]+)\]", istochnik)
     if m:
         places = [p.strip() for p in re.split(r"→|,", m.group(1)) if p.strip()]
