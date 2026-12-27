@@ -663,11 +663,16 @@ def crop_edges(im, top=0.0, bottom=0.0, left=0.0, right=0.0):
     y0, y1 = int(h * top), h - int(h * bottom)
     if x1 <= x0 or y1 <= y0: return im
     return im.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS)
-def mask_rect(im, x0f=0.0, y0f=0.0, x1f=1.0, y1f=1.0, radius=36):
-    """его слово 27.12 (лист №5 — debug доказал, что crop_edges честно режет и тянет обратно, но штамп у
-    donetsk2014_2/Сетевизора сидит НЕ у края, а ближе к середине кадра — обрезка края его не трогает, а
-    обрезка до середины «кадр теряет смысл» (прямой запрет). Вместо кроп+растяжение — точечная замазка:
-    смазываем ПРЯМОУГОЛЬНУЮ область на месте (без обрезки и без растяжения остального кадра)."""
+def mask_rect(im, x0f=0.0, y0f=0.0, x1f=1.0, y1f=1.0, radius=14):
+    """его слово 27.12/28.12 (лист №5, затем K5/K8/K7 общий п. «а»): штамп у donetsk2014_2 сидит НЕ у края —
+    обрезка края его не трогает, обрезка до середины «кадр теряет смысл» (прямой запрет). Пробовал сплошную
+    заливку (усреднённый цвет соседней полосы) — на этом кадре полоса идёт ЧЕРЕЗ дома и читается хуже блюра
+    (ровный прямоугольник режет силуэт зданий). Проверил кадр напрямую (frame_t4.png из f008-video): сам
+    штамп занимает тонкую полосу ~2% высоты (0.47–0.53), а не весь прежний блок 0.38–0.60 — старый прямоугольник
+    маскировал в 10 раз больше площади, чем нужно (отсюда «блюр-полоса», а не аккуратная точечная замазка).
+    Радиус блюра и сама область уменьшены под реальный размер штампа — если и после этого видно как полосу,
+    единственный честный выход без блюра вообще — замена файла на donetsk2014_3 (другой сюжет, танки/поле,
+    не дым над городом) либо на donetsk2014_1 (в бан-листе, нельзя)."""
     w, h = im.size
     x0, x1 = int(w * x0f), int(w * x1f); y0, y1 = int(h * y0f), int(h * y1f)
     if x1 <= x0 or y1 <= y0: return im
@@ -733,7 +738,8 @@ MASK_RULES = {
     # его слово 27.12 (лист №6): замазка — брак почти как таймкод; оставляем только там, где СЕКУНДЫ заменить
     # нечем (donetsk2014_2 — «дым над домами» крупным планом, в _1/_3 такого кадра нет, _1 к тому же в бан-листе).
     # Сетевизор убран отсюда — там кроп в панель камеры (CROP_RULES), не замазка.
-    "hronika_donetsk2014_2.mkv": [(0.0, 0.38, 1.0, 0.60)],  # жёлтый дата-штамп — середина кадра, не низ
+    "hronika_donetsk2014_2.mkv": [(0.20, 0.46, 0.65, 0.53)],  # его слово 28.12: было 0.38-0.60 на ВСЮ ширину
+    # (в 10 раз больше реального штампа) — проверено по кадру напрямую, штамп узкий, координаты сузены
 }
 def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None, grade_k=0.35, gain=1.0, gamma=1.0):
     """b-roll из video/ или video/dobor/ (имя файла без пути, src_start — секунда внутри файла); гейт: d > 5,2 с — брак
@@ -793,47 +799,91 @@ def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОР�
 SOUTH = K.Okno(lon=(30.0, 40.5), lat=(44.3, 49.2))
 PT_SOUTH = {"Крым": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Донецк": (37.80, 48.00), "Луганск": (39.31, 48.57),
             "Новоазовск": (38.09, 47.11), "Мариуполь": (37.55, 47.10), "Запорожье": (35.14, 47.84), "Херсон": (32.62, 46.64), "Керчь": (36.47, 45.35)}
-def sh_karta_yug(tt, d, t, points=(), open_names=True, date="карта условная", ring=None, route=None, bg=None, bg_dark=0.45, icons=()):
-    """points = [(имя, t_show), …] из PT_SOUTH; open_names=False — названия под плашками (первая минута, задание Г2).
-    bg=(вид, параметры) — карта рисуется ПОВЕРХ живого кадра (как sh_map), притемнённого (задание Г3: «карта поверх хроники»).
-    icons — (его слово 27.12, стандарт п.8): [("column", "Новоазовск", t0, t1, size), …] — колонна идёт к точке
-    (как у sh_map.icons), [("fly", name, A, B, t0, t1, size)] — тоже поддержано (A/B — имена точек PT_SOUTH или (x,y)).
+MAP_W, MAP_H = 0.68, 0.72  # его слово 28.12 (K6 №1, приоритет №1): карта — панель ~70% кадра, не весь экран
+def _thick_glow_line(dd_layer, pts_px, k, color, width=6, glow=18):
+    """толстая светящаяся линия, растущая по доле k вдоль ломаной pts_px (уже в пикселях экрана)"""
+    if k <= 0 or len(pts_px) < 2: return
+    segs = []
+    for i in range(len(pts_px) - 1): segs.append((pts_px[i], pts_px[i + 1]))
+    total = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs) or 1.0
+    want = total * C.clamp(k); cur = []; acc = 0.0
+    for a, b in segs:
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        if acc + L <= want: cur.append(a); cur.append(b); acc += L; continue
+        u = max(0.0, (want - acc) / max(L, 1e-6)); cur.append(a); cur.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)); break
+    if len(cur) < 2: return
+    glow_lay = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow_lay)
+    gd.line([(x * SS, y * SS) for x, y in cur], fill=color + (220,), width=int((width + glow) * SS), joint="curve")
+    dd_layer.append(C.alpha(glow_lay.filter(ImageFilter.GaussianBlur(10 * SS)), 0.55))
+    lay = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d2 = ImageDraw.Draw(lay)
+    d2.line([(x * SS, y * SS) for x, y in cur], fill=color + (255,), width=int(width * SS), joint="curve")
+    hx, hy = cur[-1]; d2.ellipse([(hx - width * 1.3) * SS, (hy - width * 1.3) * SS, (hx + width * 1.3) * SS, (hy + width * 1.3) * SS], fill=color + (255,))
+    dd_layer.append(lay)
+def sh_karta_yug(tt, d, t, points=(), open_names=True, date="карта условная", ring=None, route=None, bg=None, bg_dark=0.55, icons=()):
+    """его слово 28.12 (K6 №1 — приоритет №1 всего фильма): переписано целиком. Притемнённый живой roll фоном
+    на весь кадр (или лампа, если bg совсем нет); сама карта — светлая суша/тёмная вода панель ~70% кадра
+    (K.base напрямую, без f5.map_base — его lift=46 засвечивал сушу в чистый белый, отсюда «вода светлее»);
+    города — светящиеся точки (радиус ~16px) с кольцом, подпись 40px на тёмной плашке; open_names=False —
+    СПЛОШНАЯ чёрная плашка-заглушка видна С НАЧАЛА кадра (не только после t0), снимается рывком на слове;
+    маршрут — толстая (6px) светящаяся линия, растущая по времени.
+    icons — [("column", имя, точка-назначение, t0, t1, size)] / [("fly", имя, A, B, t0, t1, size)].
     ГЕЙТ (правки листа №2 п.4): пустой points — ни точек, ни плашек, ни смысла — брак."""
     if not points and not route:
         raise SystemExit("ГЕЙТ: karta_yug без points/route — карта без точек и плашек, правки листа №2 п.4")
-    base = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else f5.map_base(SOUTH, lift=46)
+    backdrop = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 71, zoom=0.03)
+    cw, ch = int(W * MAP_W), int(H * MAP_H)
+    PANEL = K.Okno(lon=SOUTH.lon, lat=SOUTH.lat, w=cw, h=ch)
+    ox, oy = int(W / 2 - cw / 2), int(H * 0.54 - ch / 2)
+    def px(name_or_xy):
+        lon, lat = PT_SOUTH[name_or_xy] if isinstance(name_or_xy, str) else name_or_xy
+        x, y = PANEL.xy(lon, lat); return ox + x, oy + y
+    mp = K.base(PANEL, hot=None, size=(cw, ch)).convert("RGBA")
+    kin = C.clamp(tt / 0.35)
+    panel_layer = card_layer(mp, ox + cw / 2, oy + ch / 2, 1.0, 0.0, C.clamp(kin * 2))
+    img = C.over(backdrop, panel_layer).convert("RGB")
     lays = []
     if route:
-        pts = [PT_SOUTH[p] for p in route]
-        lays.append(K.line_layer(pts, C.seg(tt, 0.2, max(1.0, d * 0.7)), okno=SOUTH, color=C.RED, width=5, dash=(14, 10), glow=True, head=True))
+        pts_px = [px(p) for p in route]
+        _thick_glow_line(lays, pts_px, C.seg(tt, 0.2, max(1.0, d * 0.7)), C.RED, width=6, glow=18)
     for i, (name, t0) in enumerate(points):
-        k = C.seg(tt, t0, t0 + 0.5)
-        if k <= 0: continue
-        x, y = SOUTH.xy(*PT_SOUTH[name]); a = int(255 * C.smoother(k))
+        x, y = px(name)
+        krev = C.out_back(C.clamp((tt - t0) / 0.35))  # 0 до слова (плашка глухая), 1 после (точка горит)
+        a = int(255 * C.clamp(krev))
         lay = C.layer(); dd = ImageDraw.Draw(lay)
-        r = 7 * SS * (0.6 + 0.4 * C.out_back(k)) * (0.8 + 0.2 * math.sin(tt * 3.4 + i)); ph = (tt * 0.8 + i * 0.2) % 1.0; rr = (10 + 60 * ph) * SS
-        dd.ellipse([x * SS - rr, y * SS - rr, x * SS + rr, y * SS + rr], outline=f5.MAP_GLOW + (int(200 * (1 - ph)),), width=2 * SS)
-        dd.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=f5.MAP_GLOW + (a,))
-        if open_names:
-            C.tracked(dd, x * SS, (y - 20) * SS, name.upper(), C.font("head_r", 30 * SS), f5.MAP_LABEL + (a,), 0.14, "ms")
-        else:
-            tw = C.text_w(dd, name.upper(), C.font("head_r", 30 * SS), 0.14) / SS
-            dd.rectangle([(x - tw / 2 - 10) * SS, (y - 44) * SS, (x + tw / 2 + 10) * SS, (y - 12) * SS], fill=(40, 40, 44, a))
+        ph = (tt * 0.8 + i * 0.2) % 1.0
+        r = 16 * SS * (0.7 + 0.3 * krev) * (0.85 + 0.15 * math.sin(tt * 3.4 + i)); rr = (18 + 50 * ph) * SS
+        if a > 2:
+            dd.ellipse([x * SS - rr, y * SS - rr, x * SS + rr, y * SS + rr], outline=f5.MAP_GLOW + (int(a * (1 - ph)),), width=3 * SS)
+            dd.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=f5.MAP_GLOW + (a,))
+        tw = C.text_w(dd, name.upper(), C.font("head_r", 40 * SS), 0.12) / SS
+        bx0, by0, bx1, by1 = (x - tw / 2 - 14) * SS, (y - 56) * SS, (x + tw / 2 + 14) * SS, (y - 12) * SS
+        if not open_names:
+            # плашка-заглушка: ПОЛНАЯ непрозрачность до t0, рывком пропадает за 0.35с — видна с начала кадра
+            kcover = 1.0 - C.clamp((tt - t0) / 0.35)
+            if kcover > 0.01: dd.rectangle([bx0, by0, bx1, by1], fill=(18, 18, 20, int(255 * kcover)))
+        if a > 2:
+            dd.rectangle([bx0, by0, bx1, by1], fill=(30, 28, 26, int(a * 0.82)))
+            C.tracked(dd, x * SS, (y - 20) * SS, name.upper(), C.font("head_r", 40 * SS), C.WHITE + (a,), 0.12, "ms")
         lays.append(C.done(lay))
-    if ring: lays.append(pulse(SOUTH, *PT_SOUTH[ring], tt))
+    if ring:
+        rx, ry = px(ring); lay = C.layer(); dd = ImageDraw.Draw(lay)
+        for j in range(3):
+            ph = (tt * 0.7 + j / 3) % 1.0; r = (8 + 70 * ph) * SS
+            dd.ellipse([rx * SS - r, ry * SS - r, rx * SS + r, ry * SS + r], outline=f5.MAP_GLOW + (int(220 * (1 - ph)),), width=2 * SS)
+        dd.ellipse([rx * SS - 6 * SS, ry * SS - 6 * SS, rx * SS + 6 * SS, ry * SS + 6 * SS], fill=C.WHITE + (255,))
+        lays.append(C.done(lay))
     if icons:
         import ikon as IK
         for ic in icons:
             if ic[0] == "column":
-                _, name, dest, t0_, t1_, sz = ic[:6]; pb = SOUTH.xy(*PT_SOUTH[dest]); pa = (pb[0] - 160, pb[1] - 110)
+                _, name, dest, t0_, t1_, sz = ic[:6]; pb = px(dest); pa = (pb[0] - 160, pb[1] - 110)
                 lays.append(IK.column(name, C.seg(tt, t0_, t1_), pa, pb, n=4, size=sz))
             elif ic[0] == "fly":
-                _, name, A2, B2, t0_, t1_, sz = ic[:7]
-                pa = SOUTH.xy(*PT_SOUTH[A2]) if isinstance(A2, str) else A2; pb = SOUTH.xy(*PT_SOUTH[B2]) if isinstance(B2, str) else B2
+                _, name, A2, B2, t0_, t1_, sz = ic[:7]; pa = px(A2); pb = px(B2)
                 lays.append(IK.fly(name, C.seg(tt, t0_, t1_), pa, pb, sz, trail=True))
-    full = C.over(base, *lays).convert("RGB"); img = C.kb(full, tt / max(d, 0.1), 0.1, 0.5, 0.5)
+    full = C.over(img, *lays).convert("RGB")
     top = [date_tag(date, C.seg(tt, 0.05, 0.5), sub="карта условная" if date != "карта условная" else None)]
-    return flash(C.grain(C.over(img, *top).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
+    return flash(C.grain(C.over(full, *top).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
 
 import glob as _glob2
 def _doc_exists(key):
