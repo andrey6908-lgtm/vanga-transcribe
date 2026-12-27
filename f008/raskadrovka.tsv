@@ -69,7 +69,7 @@ K2	63	25	сл:фразу	3.5	wall	газетные полосы 2014 (загол
 K2	64	26	н	3.0	map	граница Украины и Крым, линия между ними загорается; date=1991; «карта условная»; фон roll hronika_crimea2014_3.mkv 0:15–0:18 притемнён	4-я карта: линия-граница	boom_lo (после цитаты)
 K2	65	27	н	3.0	roll	video/G_SlSsGym9-6Y.mkv 1:10–1:12;place=Кремль · кабинет · 1991	пустой кабинет, стол, флаг	—
 K2	66	27	сл:кресло	3.0	roll	video/G_SlSsGym9-6Y.mkv 5:03–5:06;place=Кремль	иконка-действие	треск (knock)
-K2	67	27	сл:президент	2.5	roll	video/G_SlSsGym9-6Y.mkv 1:20–1:22.5;place=Кремль · 1991	Горбачёв за столом	—
+K2	67	27	сл:президент	2.5	roll	video/G_SlSsGym9-6Y.mkv 1:40–1:42.5;place=Кремль · 1991	Горбачёв за столом	—
 K2	68	28	н	1.0	roll	video/G_fGa-C0Pgtfg.mkv 0:03–0:04;place=Гостелерадиофонд · эфир 8.12.1991	титр передачи	tap
 K2	69	29	н	3.0	roll	video/G_fGa-C0Pgtfg.mkv 1:42–1:45;place=Эфир · 8.12.1991	говорит, крупно	—
 K2	70	29	+3.0	2.0	roll	video/hronika_moscowshortage_1.mkv 0:00–0:02 (пустые прилавки, t8LtQhIQ2AE);place=Москва · 1990–91	прилавки	—
@@ -136,7 +136,7 @@ K3	127	52	сл:эмиграция	3.0	foto	photo/dobor/nemtsov_2011_04.jpg	Не�
 K3	128	53	н	2.5	act	карта России трескается и собирается обратно (karta: треск+сбор); фон roll video/hronika_march2014_2.mkv 0:20–0:22.5;place=Москва · 2014 притемнён	«не развалилась»	knock
 K3	129	54	н	2.5	map	Украина проявляется контуром; «карта условная»; фон roll hronika_crimea2014_1.mkv 0:08–0:10.5 притемнён	6-я карта	pop
 K3	130	54	сл:шесть	2.0	counter	«2008 · 2014»; фон roll hronika_crimea2014_1.mkv 0:08–0:10.5 притемнён	переход лет	tick
-K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 9:35–9:38; num=False	по разные стороны; удар	boom_lo
+K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 33:40–33:43; num=False	по разные стороны; удар	boom_lo
 K4	132	56	н	2.5	roll	video/hronika_crimea2014_1.mkv 0:18–0:20.5;place=Крым · конец февраля 2014	человек с флажком, техника; «2014» крупно	knock
 K4	133	56	сл:вооружённые	2.5	roll	video/hronika_crimea2014_2.mkv 0:03–0:05.5;place=Крым · 2014	люди в форме на крыше базы	—
 K4	134	57	н	2.5	roll	video/dobor/hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv 0:00–0:02.5;place=Совет Федерации · 1.03.2014	сюжет о согласии	tap

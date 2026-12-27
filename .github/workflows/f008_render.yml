@@ -51,6 +51,9 @@ jobs:
           # f008-video: отдельные файлы (НЕ video.tar* — такого ассета в релизе нет), качаем все разом
           gh release download f008-video -R ${{ github.repository }} -D video --clobber || echo "видео ещё не в релизе"
           gh release download f008-voice -R ${{ github.repository }} -p "voice.mp3" -p "timeline.json" -p "timing.json" -D voice --clobber
+          # его слово 27.12: shot.py voice_env() читает voice/golos/golos_NNN.mp3 (подлинные голоса для
+          # красной диаграммы) — этот тарбол никогда не скачивался, поэтому n_bars всегда был 0
+          gh release download f008-voice -R ${{ github.repository }} -p "golos_clips.tar" -D . --clobber && tar xf golos_clips.tar && rm -f golos_clips.tar
           # его слово 26.12: дорожка голосом начинается на 0,0 с, а фильм — с 1,0 с чёрного кадра с зерном;
           # физический сдвиг voice.mp3 на +1,0 с делаем здесь ОДИН РАЗ при каждом скачивании (kadry.py/f5.py
           # сдвигают timeline.json/timing.json на то же число у себя в памяти — координаты должны совпасть)

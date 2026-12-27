@@ -584,7 +584,7 @@ def sh_strike(tt, d, t, items, bg=None, seed=101, x=SAFE_X + 80, y0=300, px=56, 
 
 def sh_quote(tt, d, t, text, tc, who, bg=None, seed=103, px=48):
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]), 0.6) if bg else lamp_bg(tt, d, seed, zoom=0.03)
-    return C.over(img, f5.quote_card(tt, C.seg(tt, 0.0, max(1.0, d * 0.7)), text, tc, who, x=SAFE_X + 80, y=H * 0.34, maxw=W - 2 * SAFE_X - 200, px=px)).convert("RGB")
+    return C.over(img, f5.quote_card(tt, C.seg(tt, 0.0, max(1.0, d * 0.7)), text, tc, who, x=SAFE_X + 80, y=H * 0.42, maxw=W - 2 * SAFE_X - 200, px=px)).convert("RGB")
 
 # ── окно записи подлинного голоса: единственный кадр, где играет чужое видео; поверх окна ничего не кладём
 def _has_src(o):
@@ -998,7 +998,9 @@ def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=
             if ki <= 0: continue
             lays.append(IK.ikon(names[i % len(names)], min(1.0, ki), px, py - i * size * 0.55, size=max(120, int(size * 0.9)), color=color, accent=accent, t=tt))
     elif motion == "row":
-        lays.append(IK.flags_row(k, px - (count - 1) * 45, py, n=count, fall_idx=(fall if fall is not None else count - 1), color=color, accent=accent))
+        # его слово 27.12 (K3 №5 п.6): flags_row не получал size вообще — свой дефолт 60px, отсюда «крошки»
+        gap = max(90, int(size * 0.9))
+        lays.append(IK.flags_row(k, px - (count - 1) * gap / 2, py, n=count, gap=gap, size=size, fall_idx=(fall if fall is not None else count - 1), color=color, accent=accent))
     elif motion == "shake":
         lays.append(IK.ikon(names[0], min(1.0, k * 2), px + 6 * math.sin(tt * 18), py, size=size, color=color, accent=accent, t=tt))
     elif motion == "spin":
@@ -1015,7 +1017,7 @@ def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=
         lays.append(_poly_line(pts, k, color=accent, width=4))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
-SHOT = {"title": sh_title, "name": sh_name, "doc": sh_doc, "credits": sh_credits, "cta": sh_cta, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
+SHOT = {"title": sh_title, "name": sh_name, "doc": sh_dokument, "credits": sh_credits, "cta": sh_cta, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
         "paper": sh_paper, "newspaper": sh_newspaper, "timeline": sh_timeline, "wall": sh_wall, "strip": sh_strip, "mosaic": sh_mosaic, "act": sh_act,
         "calendar": sh_calendar, "seats": sh_seats, "strike": sh_strike, "quote": sh_quote,
         # виды F008 (задание Г2/Г3, сверх общего набора f005):
@@ -1083,8 +1085,8 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         # его слово 27.12 (диагностика по его прямому требованию, не правка): печатаем на КАЖДЫЙ кадр
         # реально вызванную shot-функцию, её модуль/id и ключевые kwargs — проверить, что это НЕ старый код
         fn = SHOT[kind]
-        print("FRAME-DEBUG: t=%.2f kind=%s fn=%s.%s@%s bg=%r key=%r crop=%r wave_k=%.2f"
-              % (t, kind, getattr(fn, "__module__", "?"), getattr(fn, "__name__", "?"), hex(id(fn)),
+        print("FRAME-DEBUG: t=%.2f kind=%s fn=%s.%s@%s name=%r bg=%r key=%r crop=%r wave_k=%.2f"
+              % (t, kind, getattr(fn, "__module__", "?"), getattr(fn, "__name__", "?"), hex(id(fn)), args.get("name"),
                  args.get("bg"), args.get("key"), args.get("crop"), wave_k(t)), flush=True)
         img = SHOT[kind](tt, dd, t, **args)
         if kind != "golos_okno": img = zoom_at(img, 1.0 + 0.035 * C.clamp(tt / max(dd, 0.1)) + 0.004 * tt, W / 2, H * 0.5)

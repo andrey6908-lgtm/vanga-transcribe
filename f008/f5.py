@@ -220,6 +220,8 @@ def quote_card(t, k, text, tc, who, x=SAFE_X + 60, y=330, maxw=1100, px=56):
     lines = C.wrap(text, "serif_i", px, innerw); line_h = int(px * 1.32)
     text_h = len(lines) * line_h
     cardh = 56 + text_h + 20 + 44 + 36
+    x = int(W / 2 - cardw / 2)  # его слово 27.12 (повтор): плашка ПО ЦЕНТРУ кадра, не у левого края
+    print("QUOTE-DEBUG: px=%d cardw=%d (W=%d, доля=%.0f%%) x=%d y=%d" % (px, cardw, W, 100.0 * cardw / W, x, y), flush=True)
     lay = C.layer(); d = ImageDraw.Draw(lay)
     x0, y0 = x * SS, (y - 40) * SS
     d.rounded_rectangle([x0, y0, x0 + cardw * SS, y0 + cardh * SS], radius=16 * SS, fill=(12, 12, 14, int(200 * kk)))
