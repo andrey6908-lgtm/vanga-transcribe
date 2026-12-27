@@ -4483,8 +4483,8 @@
   "base": {
    "type": "video",
    "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
-   "s": 0.0,
-   "e": 2.6,
+   "s": 1.0,
+   "e": 3.6,
    "crop": "none",
    "dim": 0.0,
    "motion": "zoom_in",
