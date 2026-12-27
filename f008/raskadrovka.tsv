@@ -49,7 +49,7 @@ K2	43	16	сл:Украина	2.5	roll	video/hronika_referendum1991_2.mkv 0:43–
 K2	44	16	сл:Вашингтоне	2.5	roll	video/hronika_referendum1991_2.mkv 0:03–0:05.5;place=Киев · декабрь 1991	рука опускает бюллетень; плашка «Вашингтон готов признать — Washington Post, 28.11.1991» (quote мини)	pop
 K2	45	17	н	3.0	doc	key=doc_bush_gorbachev_memcon_1991_11_30.png;place=запись Белого дома, перевод RTVI;date=30.11.1991;light_line=«двенадцать миллионов»	фонарь ведёт по строкам	rustle
 K2	46	17	сл:Двенадцать	2.5	roll	video/hronika_moscowshortage_2.mkv 0:00–0:02.5;place=Ленинград · 1989–1991	очередь; поверх счётчик «12 000 000» (counter)	tick
-K2	47	17	сл:Крым	2.5	map	Крым загорается; date=1991; «карта условная»; фон roll G_SlSsGym9-6Y 0:10–0:12.5 притемнён	карта 1991 (контур СССР/УССР, другая палитра, чем 2014)	pop
+K2	47	17	сл:Крым	2.5	map	Крым загорается; date=1991; «карта условная»; фон roll G_SlSsGym9-6Y.mkv 0:10–0:12.5 притемнён (его слово 28.12: без .mkv резолвился в буквальное несуществующее имя)	карта 1991 (контур СССР/УССР, другая палитра, чем 2014)	pop
 K2	48	18	н	3.0	roll	video/G_SlSsGym9-6Y.mkv 2:00–2:03;place=СССР · 1991	Донецк вспыхивает на слове; удар	boom_lo
 K2	49	19	н	1.5	roll	video/hronika_crimea2014_1.mkv 0:04–0:05.5;place=Крым · март 2014	колонна БТР; слово «КРЫМ» (words, крупно)	tap
 K2	50	19	сл:Донецк	1.5	roll	video/hronika_donetsk2014_2.mkv 0:36–0:37.5;place=Донецк · август 2014	дым; слово «ДОНЕЦК»	tap
@@ -220,7 +220,7 @@ K6	208	93	н	3.0	roll	video/dobor/hronika_zaporozhye202612_1_PZgGuldzngQ.webm 0:
 K6	209	93	сл:Генштаб	3.5	dokument	key=doc_genshtab_dec2026;date=декабрь 2026;lines=[«Генштаб РФ: наступление продолжается»],[«Генштаб Украины: атаки отбиты»]	две карточки-заголовка (его слово 28.12: без lines= гейт стилизации падал — скана нет, текст нужен настоящий)	tap, tap
 K6	210	93	сл:отбиты	3.0	karta_yug	линия фронта у Запорожья, дата «декабрь 2026» на карте; фон roll video/dobor/hronika_zaporozhye202612_1_PZgGuldzngQ.webm 0:35–0:38 притемнён	фронт	sweep_lo
 K6	211	94	н	2.5	roll	video/dobor/hronika_zaporozhye202612_1_PZgGuldzngQ.webm 0:30–0:32.5;place=Запорожье · 2026	мосты через Днепр	—
-K6	212	94	сл:двенадцать	2.5	counter	«12 лет» поверх roll zaporozhye 0:33–0:35.5	число	tick
+K6	212	94	сл:двенадцать	2.5	counter	«12 лет» поверх roll hronika_zaporozhye202612_1_PZgGuldzngQ.webm 0:33–0:35.5	число (его слово 28.12: «zaporozhye» без полного имени резолвился в буквальный несуществующий файл)	tick
 K6	213	95	н	2.0	roll	video/N5_WFii6wFqPC4.mkv 9:50–9:52;place=Радио Свобода · 2014	Немцов	—
 K6	214	95	сл:денег	3.5	act	ikon hourglass: песочные часы переворачиваются, песок не кончается; фон roll N5 9:52–9:55.5 притемнён	иконка	rustle
 K6	216	96	н	2.0	roll	video/N5_WFii6wFqPC4.mkv 9:55–9:57;place=Радио Свобода · 2014	Немцов	—
