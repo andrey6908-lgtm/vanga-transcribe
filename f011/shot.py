@@ -579,7 +579,8 @@ def ov_credits(ov, t, dur, frame):
     half = (len(items) + 1) // 2
     col_l, col_r = items[:half], items[half:]
     step = 58.0; total = max(len(col_l), len(col_r)) * step
-    frac = C.clamp(t / max(dur, 0.1))
+    seq_t0 = ov.get("seq_t0")   # сквозной прогон через несколько кадров-плиток (24a+24b), не рестарт с 0
+    frac = C.clamp((frame["t0"] + t - seq_t0) / float(ov.get("seq_dur", dur))) if seq_t0 is not None else C.clamp(t / max(dur, 0.1))
     y = (H + 40) - frac * (total + H + 80)
     cx_l, cx_r = W * 0.30, W * 0.70
     for cx, col in ((cx_l, col_l), (cx_r, col_r)):
@@ -660,9 +661,14 @@ def ov_doc(ov, t, dur, frame):
     if anim == "unfold":
         card = card.resize((cw, max(10, int(ch * kk))), Image.LANCZOS); y0 = y0 + (ch - card.size[1]) // 2
         shadow, pad = C.shadow_box(card.size, blur=24, a=170)
-    im.alpha_composite(shadow.convert("RGBA"), (x0 - pad, y0 - pad))
-    cardc = card.convert("RGBA"); cardc.putalpha(int(255 * C.clamp(k * 3)))
-    im.alpha_composite(cardc, (x0, y0))
+    # im — холст C.layer() размером W*SS×H*SS; card/shadow построены в НАТИВНОМ масштабе (cw×ch) —
+    # без апскейла на SS карточка после финального C.done() ужималась в SS раз (56% ширины JSON
+    # оборачивались ~28% на экране — его слово 27.12: «доведи до 55-60%», баг был именно здесь)
+    shadow_ss = shadow.resize((shadow.size[0] * SS, shadow.size[1] * SS), Image.LANCZOS)
+    im.alpha_composite(shadow_ss.convert("RGBA"), ((x0 - pad) * SS, (y0 - pad) * SS))
+    cardc = card.resize((card.size[0] * SS, card.size[1] * SS), Image.LANCZOS).convert("RGBA")
+    cardc.putalpha(int(255 * C.clamp(k * 3)))
+    im.alpha_composite(cardc, (x0 * SS, y0 * SS))
     if hl and anim == "unfold" and t > 0.5:   # лупа реально ДВИЖЕТСЯ по подсвеченной строке (его команда 27.12, п.1)
         sweep = C.clamp((t - 0.5) / max(dur - 0.5, 0.3))
         hx0, hx1 = x0 + 40, x0 + 50 + min(cw - 90, hw if hl else 0)
@@ -681,9 +687,14 @@ def ov_photo_print(ov, t, dur, frame):
     anim = ov.get("anim", "slide_in")
     if anim == "slide_in": x0 += int((1 - kk) * (-W * 0.35 if ov.get("pos", "left") in ("left", "tl", "bl") else W * 0.35))
     shadow, pad = C.shadow_box((pw, ph), blur=20, a=150)
-    im.alpha_composite(shadow.convert("RGBA"), (x0 - pad, y0 - pad))
-    cardc = card.rotate(-3, expand=True, fillcolor=(0, 0, 0)).convert("RGBA"); cardc.putalpha(int(255 * C.clamp(k * 3)))
-    im.alpha_composite(cardc, (x0 - (cardc.size[0] - pw) // 2, y0 - (cardc.size[1] - ph) // 2))
+    # та же правка SS, что и в ov_doc — иначе отпечаток был вдвое мельче заданных 600px (его слово 27.12,
+    # «по-прежнему марка 8%»)
+    shadow_ss = shadow.resize((shadow.size[0] * SS, shadow.size[1] * SS), Image.LANCZOS)
+    im.alpha_composite(shadow_ss.convert("RGBA"), ((x0 - pad) * SS, (y0 - pad) * SS))
+    cardc = card.rotate(-3, expand=True, fillcolor=(0, 0, 0))
+    cardc = cardc.resize((cardc.size[0] * SS, cardc.size[1] * SS), Image.LANCZOS).convert("RGBA")
+    cardc.putalpha(int(255 * C.clamp(k * 3)))
+    im.alpha_composite(cardc, ((x0 - (cardc.size[0] // SS - pw) // 2) * SS, (y0 - (cardc.size[1] // SS - ph) // 2) * SS))
     return C.done(im)
 
 # ── диаграмма подлинного голоса — своя полоса внизу, только на слотах
