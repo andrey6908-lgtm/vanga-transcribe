@@ -5,12 +5,22 @@
 берётся из подлинной записи отдельно в voice_build.py.
 Вход konyuhova/voice/src/segments.json, выход konyuhova/voice/clips/seg_NNN.mp3 (+ .srt).
 Повторный запуск докачивает недостающие. --redo 5,17 перезаписывает указанные номера (не больше
-3 попыток на реплику по правилу -- redo считает сам оператор/отчёт, не этот скрипт)."""
+3 попыток на реплику по правилу -- redo считает сам оператор/отчёт, не этот скрипт).
+
+TTS_OVERRIDE -- точечная подсказка движку озвучки ТОЛЬКО для отправки в TTS (на слог/с
+дефисом-паузой), когда обычный текст движок читает плохо (проверено обратной расшифровкой,
+см. words.py): text.json и seg["text"] в segments.json/timing.json (титры, сверка) НЕ
+меняются ни одной буквой -- подменяется только то, что уходит в API запрос на синтез."""
 import json, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, "voice", "src"); CLIPS = os.path.join(HERE, "voice", "clips")
 URL = os.environ.get("VOICEGEN_API_URL", "https://api.qw1voicegencore.pro").rstrip("/"); KEY = os.environ.get("VOICEGEN_API_KEY", "")
 TEMPLATE = {"planeta": "ПЛАНЕТА"}
+TTS_OVERRIDE = {
+    43: "Она уезжает. В Пиль-ши-чи, к колодцу, который сама выкопала в сорок пятом.",
+    93: "Восемнадцатилетняя Федора вернулась на пепелище. В сорок пятом вместе с матерью она нашла здесь род-ник и выкопала колодец.",
+    66: "Собака с глазами чернее чёрного. Федора решила: быть беде.",
+}
 def req(method, path, body=None, raw=False, timeout=180):
     url = path if path.startswith("http") else URL + path
     data = json.dumps(body).encode("utf-8") if body is not None else None
@@ -48,7 +58,7 @@ def main():
     segs = json.load(open(os.path.join(SRC, "segments.json"), encoding="utf-8"))
     tpls = {t["name"]: t["id"] for t in req("GET", "/api/v1/client/templates")}
     print("шаблоны:", sorted(tpls))
-    jobs = [(s["n"], s["text"], tpls[TEMPLATE[s["type"]]], s["n"] in redo) for s in segs if s["type"] in TEMPLATE and (not redo or s["n"] in redo)]
+    jobs = [(s["n"], TTS_OVERRIDE.get(s["n"], s["text"]), tpls[TEMPLATE[s["type"]]], s["n"] in redo) for s in segs if s["type"] in TEMPLATE and (not redo or s["n"] in redo)]
     print("реплик: %d, знаков: %d" % (len(jobs), sum(len(j[1]) for j in jobs)))
     bad = 0
     with ThreadPoolExecutor(3) as ex:

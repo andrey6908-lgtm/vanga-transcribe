@@ -6,11 +6,13 @@
 этот скрипт НЕ запускать (make_segments.py напечатает, каких номеров не хватает; см.
 voice_preview_build.py для чернового прогона только по 100 репликам планеты, для Б5).
 
-Порядок на дорожке строго 1..120: 0.5 с тишины в начале (START_SILENCE), затем реплики/
-врезки по номерам (спец-паузы перед 73 и после 119 уже заложены в segments[].pre
-через make_segments.py), реплика 120 -- голосом ПЛАНЕТА (призыв), дальше без звука (титры).
-Два голоса одновременно НЕ звучат -- дорожка одноканальная последовательная, но на всякий
-случай intervals проверяются явно (assert_no_overlap) и сборка падает при пересечении.
+Порядок на дорожке строго 1..120: 0.5 с тишины в начале, затем реплики/врезки по номерам
+(пауз РОВНО ЧЕТЫРЕ: 0.5 перед 1, 0.5 перед 73, 0.3 перед 58, 2.5 после 119 -- уже заложены
+в segments[].pre через make_segments.py; для всех остальных номеров запас перед первым
+словом -- LEAD, 27.12 поднят до 0.5 с). Реплика 120 -- голосом ПЛАНЕТА (призыв), дальше
+без звука (титры). Два голоса одновременно НЕ звучат -- дорожка одноканальная
+последовательная, но на всякий случай intervals проверяются явно (assert_no_overlap)
+и сборка падает при пересечении.
 
 Выход: konyuhova/voice/voice.mp3 (48кГц) + konyuhova/voice/timing.json
 [{n,type,text,file,src_start,src_end,start,end,dur}] -- пословный тайминг добавляется
@@ -19,7 +21,7 @@ voice_preview_build.py для чернового прогона только п�
 import json, os, subprocess, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(HERE, "voice"); SR = 48000
 RAW = os.path.join(V, "raw")
-START_SILENCE = 0.5; LEAD = 0.30; GAP = 0.45; TAIL = 0.05; END_SILENCE = 1.0
+LEAD = 0.5; TAIL = 0.05; END_SILENCE = 0.2  # его слово 27.12: запас 0.5с перед словом, хвост <=0.2с, пауз больше нет
 PAD = 0.15; FADE = 0.03  # запас и фейды для врезок подлинного голоса
 MIN_DUR = 0.3; MIN_RMS_DB = -55.0  # его правило: короче/тише -- клип не озвучился, в --redo
 
@@ -87,10 +89,10 @@ def main():
     segs = json.load(open(os.path.join(V, "src", "segments.json"), encoding="utf-8"))
     if len(segs) != 120:
         raise SystemExit("segments.json неполный (%d/120) -- нужен vrezki.json со всеми 20 врезками, не запускаю финальную сборку" % len(segs))
-    out = [np.zeros(int(START_SILENCE * SR), np.float32)]; t = START_SILENCE; tl = []
+    out = []; t = 0.0; tl = []
     vrezka_cache = {}; planeta_rms = []
     for s in segs:
-        pre = float(s.get("pre", 0.0)) + (GAP if out else 0.0) + LEAD
+        pre = s.get("pre") or LEAD  # спец-пауза (0.5/0.5/0.3/2.5) или стандартный запас 0.5с
         out.append(np.zeros(int(pre * SR), np.float32)); t += pre
         src_start = src_end = afile = ""
         if s["type"] == "planeta":

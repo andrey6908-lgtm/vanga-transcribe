@@ -12,9 +12,14 @@
 Пока vrezki.json нет/неполный: выводит ТОЛЬКО 100 реплик планеты (это ожидаемо на шаге Б1-Б3,
 чтобы озвучить диктора не дожидаясь точек реза) и печатает, каких номеров 1..120 не хватает.
 
-Спец-паузы по его заданию (применяются, когда номер присутствует в итоговой раскладке):
-  - доп. 0.5 с перед врезкой 73 (поверх обычного LEAD/GAP из voice_build.py);
-  - доп. 2.5 с тишины ПОСЛЕ врезки 119, перед репликой 120 (финальный призыв).
+Паузы РОВНО ЧЕТЫРЕ (его слово 27.12, другой пауз нет -- стандартный запас перед каждой
+репликой/врезкой задаёт LEAD в voice_build.py, сейчас 0.5 с, см. там):
+  - 0.5 с тишины в начале (перед сегментом 1);
+  - 0.5 с перед врезкой 73;
+  - 0.3 с перед репликой 58 (после штампа «ВИДЕНИЕ» -- меньше обычного запаса);
+  - 2.5 с тишины ПОСЛЕ врезки 119, перед репликой 120 (финальный призыв).
+Значение в seg["pre"] -- это ПОЛНЫЙ желаемый отступ для данного номера (не добавка к LEAD);
+для всех остальных номеров поле "pre" не выставляется, и voice_build.py берёт свой LEAD.
 """
 import json
 import os
@@ -23,8 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "voice", "src")
 TOTAL_N = 120
-EXTRA_PRE = {73: 0.5}
-EXTRA_PRE_AFTER = {119: 2.5}  # добавляется как "pre" следующего сегмента (120)
+SPECIAL_PRE = {1: 0.5, 58: 0.3, 73: 0.5, 120: 2.5}  # n -> полный отступ ПЕРЕД этим номером
 
 
 def main():
@@ -43,12 +47,17 @@ def main():
     segs = []
     missing = []
     for n in range(1, TOTAL_N + 1):
-        pre = EXTRA_PRE.get(n, 0.0) + EXTRA_PRE_AFTER.get(n - 1, 0.0)
+        pre = SPECIAL_PRE.get(n)  # None -> voice_build.py подставит свой LEAD по умолчанию
         if n in text:
-            segs.append({"n": n, "type": "planeta", "text": text[n], "pre": round(pre, 2)})
+            seg = {"n": n, "type": "planeta", "text": text[n]}
+            if pre is not None:
+                seg["pre"] = pre
+            segs.append(seg)
         elif n in vre:
             v = vre[n]
-            seg = {"n": n, "type": v["type"], "text": v.get("titr", ""), "pre": round(pre, 2)}
+            seg = {"n": n, "type": v["type"], "text": v.get("titr", "")}
+            if pre is not None:
+                seg["pre"] = pre
             if v["type"] == "vrezka":
                 seg.update({"src": v.get("src", ""), "file": v["file"], "start": v["start"], "end": v["end"]})
             else:  # pause

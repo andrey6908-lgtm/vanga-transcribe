@@ -1,0 +1,49 @@
+name: kon_voice_final
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "перезаписать реплики диктора перед финальной сборкой (номера через запятую)"
+        default: "43,66,93"
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy
+      - name: клипы диктора из релиза (100 реплик, докачка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd konyuhova && gh release download konyukhova-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+      - name: исходники для врезок подлинного голоса
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p konyuhova/voice/raw
+          cd konyuhova/voice/raw
+          gh release download konyukhova -R ${{ github.repository }} -p "NTV_Zhivaya_Vanga_20231008.mp4" -p "YT_LhTTpdRV1YA.mp4" -p "YT_VNgKJYxvVzU.mp4" --clobber
+      - name: text.json + vrezki.json -> segments.json (все 120)
+        run: cd konyuhova && python3 make_segments.py
+      - name: переозвучка проблемных реплик (голос ПЛАНЕТА)
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: cd konyuhova && if [ -n "${{ inputs.redo }}" ]; then python3 voice_gen.py --redo "${{ inputs.redo }}"; fi
+      - name: итоговая дорожка (диктор + 20 врезок + 4 паузы)
+        run: cd konyuhova && python3 voice_build.py
+      - name: whisper-сверка итоговой дорожки (Б5)
+        run: cd konyuhova && pip install -q openai-whisper && python3 words.py voice
+      - name: выгрузка в релиз и коммит
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          tar cf voice_clips.tar voice/clips
+          gh release upload konyukhova-voice voice_clips.tar voice/voice.mp3 voice/timing.json voice/src/segments.json voice/words_voice.json voice/words_check_voice.txt -R ${{ github.repository }} --clobber
+          cd .. && git config user.name konyukhova-voice && git config user.email konyukhova@users.noreply.github.com
+          git add konyuhova/vrezki.json konyuhova/voice/src/segments.json
+          git commit -qm "КОНЮХОВА: итоговая дорожка Б4+Б6 (120 номеров, врезки+паузы по точкам реза)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
