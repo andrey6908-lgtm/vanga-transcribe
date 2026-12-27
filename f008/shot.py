@@ -794,7 +794,10 @@ CROP_RULES = {
     "hronika_donetsk2014_2.mkv": {"bottom": 0.30},
     # его слово 28.12 (системный п.4 — кропы по katalog, все разом):
     "hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv": {"top": 0.10, "bottom": 0.18},  # hromadske.tv лого+укр. нижняя плашка
-    "hronika_crimea2014_1.mkv": {"top": 0.16, "right": 0.16}, "hronika_crimea2014_2.mkv": {"top": 0.16, "right": 0.16},  # euronews верх-право (12% не срезал до конца — К4 №4)
+    "hronika_crimea2014_1.mkv": {"top": 0.16, "right": 0.16}, "hronika_crimea2014_2.mkv": {"top": 0.16, "right": 0.16, "bottom": 0.18},  # euronews верх-право (12% не срезал до конца — К4 №4); его слово 28.12 (K4 полный): вшитый англ. титр внизу — bottom
+    "hronika_crimea2014_3.mkv": {"bottom": 0.16, "left": 0.20},  # его слово 28.12 (K4 полный, визуально на листе):
+    # «Anton Troianovski, WSJ Reporter in Simferopol» держится на экране несколько секунд подряд (low-third,
+    # не только 0:08) — защитный кроп для оставшихся dimmed-map-bg использований (K2 58/64)
     "hronika_trial2017_2.mkv": {"top": 0.12, "left": 0.12},  # euronews верх-лево (K8 №10)
     "hronika_farewellgorbachev2022_1.mkv": {"top": 0.10, "bottom": 0.10, "left": 0.10, "right": 0.10},  # его
     # слово 28.12 (K10 №8): кроп углов 10% — на случай мелких служебных тегов канала-источника
