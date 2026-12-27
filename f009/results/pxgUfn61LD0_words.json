@@ -1,0 +1,2024 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.48,
+  "word": "Good",
+  "p": 0.03
+ },
+ {
+  "start": 0.48,
+  "end": 0.74,
+  "word": "to",
+  "p": 0.98
+ },
+ {
+  "start": 0.74,
+  "end": 0.78,
+  "word": "see",
+  "p": 1.0
+ },
+ {
+  "start": 0.78,
+  "end": 0.96,
+  "word": "you.",
+  "p": 0.9
+ },
+ {
+  "start": 1.0,
+  "end": 1.12,
+  "word": "I'll",
+  "p": 0.94
+ },
+ {
+  "start": 1.12,
+  "end": 1.28,
+  "word": "see",
+  "p": 1.0
+ },
+ {
+  "start": 1.28,
+  "end": 1.42,
+  "word": "you",
+  "p": 0.99
+ },
+ {
+  "start": 1.42,
+  "end": 1.8,
+  "word": "later.",
+  "p": 0.81
+ },
+ {
+  "start": 3.54,
+  "end": 3.72,
+  "word": "Hi,",
+  "p": 0.23
+ },
+ {
+  "start": 3.8,
+  "end": 3.94,
+  "word": "I",
+  "p": 0.4
+ },
+ {
+  "start": 3.94,
+  "end": 4.12,
+  "word": "don't",
+  "p": 0.93
+ },
+ {
+  "start": 4.12,
+  "end": 4.26,
+  "word": "want",
+  "p": 0.69
+ },
+ {
+  "start": 4.26,
+  "end": 4.4,
+  "word": "to.",
+  "p": 0.47
+ },
+ {
+  "start": 4.96,
+  "end": 5.16,
+  "word": "What",
+  "p": 0.09
+ },
+ {
+  "start": 5.16,
+  "end": 5.32,
+  "word": "are",
+  "p": 0.55
+ },
+ {
+  "start": 5.32,
+  "end": 5.48,
+  "word": "you",
+  "p": 0.92
+ },
+ {
+  "start": 5.48,
+  "end": 5.7,
+  "word": "doing?",
+  "p": 0.95
+ },
+ {
+  "start": 5.96,
+  "end": 6.32,
+  "word": "This",
+  "p": 0.45
+ },
+ {
+  "start": 6.32,
+  "end": 6.34,
+  "word": "way,",
+  "p": 0.27
+ },
+ {
+  "start": 6.54,
+  "end": 6.6,
+  "word": "no",
+  "p": 0.07
+ },
+ {
+  "start": 6.6,
+  "end": 6.7,
+  "word": "worries.",
+  "p": 0.29
+ },
+ {
+  "start": 7.04,
+  "end": 7.26,
+  "word": "No,",
+  "p": 0.47
+ },
+ {
+  "start": 7.38,
+  "end": 7.48,
+  "word": "no,",
+  "p": 0.42
+ },
+ {
+  "start": 7.62,
+  "end": 7.74,
+  "word": "no.",
+  "p": 0.83
+ },
+ {
+  "start": 10.06,
+  "end": 10.42,
+  "word": "Oh,",
+  "p": 0.41
+ },
+ {
+  "start": 11.46,
+  "end": 11.56,
+  "word": "yeah.",
+  "p": 0.97
+ },
+ {
+  "start": 12.62,
+  "end": 12.98,
+  "word": "Yeah,",
+  "p": 0.07
+ },
+ {
+  "start": 13.44,
+  "end": 13.64,
+  "word": "man.",
+  "p": 0.33
+ },
+ {
+  "start": 13.9,
+  "end": 14.26,
+  "word": "Like",
+  "p": 0.39
+ },
+ {
+  "start": 14.26,
+  "end": 14.46,
+  "word": "we're",
+  "p": 0.91
+ },
+ {
+  "start": 14.46,
+  "end": 14.58,
+  "word": "all",
+  "p": 0.95
+ },
+ {
+  "start": 14.58,
+  "end": 15.22,
+  "word": "making...",
+  "p": 0.5
+ },
+ {
+  "start": 25.08,
+  "end": 25.44,
+  "word": "I",
+  "p": 0.09
+ },
+ {
+  "start": 25.44,
+  "end": 25.8,
+  "word": "can't?",
+  "p": 0.81
+ },
+ {
+  "start": 25.94,
+  "end": 26.12,
+  "word": "That's",
+  "p": 0.87
+ },
+ {
+  "start": 26.12,
+  "end": 26.68,
+  "word": "alright.",
+  "p": 0.1
+ },
+ {
+  "start": 39.16,
+  "end": 39.78,
+  "word": "The",
+  "p": 0.11
+ },
+ {
+  "start": 39.78,
+  "end": 40.0,
+  "word": "matter",
+  "p": 0.25
+ },
+ {
+  "start": 40.0,
+  "end": 40.14,
+  "word": "will",
+  "p": 0.98
+ },
+ {
+  "start": 40.14,
+  "end": 40.4,
+  "word": "come",
+  "p": 0.99
+ },
+ {
+  "start": 40.4,
+  "end": 40.64,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 40.64,
+  "end": 41.1,
+  "word": "order.",
+  "p": 0.97
+ },
+ {
+  "start": 42.22,
+  "end": 42.74,
+  "word": "I",
+  "p": 0.78
+ },
+ {
+  "start": 42.74,
+  "end": 43.08,
+  "word": "ask",
+  "p": 0.97
+ },
+ {
+  "start": 43.08,
+  "end": 43.36,
+  "word": "you",
+  "p": 1.0
+ },
+ {
+  "start": 43.36,
+  "end": 43.56,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 43.56,
+  "end": 43.98,
+  "word": "consider",
+  "p": 1.0
+ },
+ {
+  "start": 43.98,
+  "end": 44.48,
+  "word": "this.",
+  "p": 1.0
+ },
+ {
+  "start": 45.0,
+  "end": 45.2,
+  "word": "On",
+  "p": 0.98
+ },
+ {
+  "start": 45.2,
+  "end": 45.46,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 45.46,
+  "end": 45.7,
+  "word": "issues",
+  "p": 0.99
+ },
+ {
+  "start": 45.7,
+  "end": 46.04,
+  "word": "that",
+  "p": 1.0
+ },
+ {
+  "start": 46.04,
+  "end": 46.42,
+  "word": "matter,",
+  "p": 1.0
+ },
+ {
+  "start": 46.76,
+  "end": 47.0,
+  "word": "from",
+  "p": 0.99
+ },
+ {
+  "start": 47.0,
+  "end": 48.14,
+  "word": "nonproliferation",
+  "p": 0.87
+ },
+ {
+  "start": 48.14,
+  "end": 48.42,
+  "word": "to",
+  "p": 0.87
+ },
+ {
+  "start": 48.42,
+  "end": 48.76,
+  "word": "human",
+  "p": 0.98
+ },
+ {
+  "start": 48.76,
+  "end": 49.12,
+  "word": "rights",
+  "p": 1.0
+ },
+ {
+  "start": 49.12,
+  "end": 49.34,
+  "word": "to",
+  "p": 0.95
+ },
+ {
+  "start": 49.34,
+  "end": 49.64,
+  "word": "UN",
+  "p": 0.74
+ },
+ {
+  "start": 49.64,
+  "end": 50.26,
+  "word": "reform,",
+  "p": 0.97
+ },
+ {
+  "start": 50.86,
+  "end": 51.0,
+  "word": "here",
+  "p": 0.98
+ },
+ {
+  "start": 51.0,
+  "end": 51.38,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 51.38,
+  "end": 51.66,
+  "word": "three",
+  "p": 0.92
+ },
+ {
+  "start": 51.66,
+  "end": 52.24,
+  "word": "nations",
+  "p": 0.99
+ },
+ {
+  "start": 52.24,
+  "end": 52.68,
+  "word": "we",
+  "p": 0.96
+ },
+ {
+  "start": 52.68,
+  "end": 52.84,
+  "word": "have",
+  "p": 0.99
+ },
+ {
+  "start": 52.84,
+  "end": 53.04,
+  "word": "been",
+  "p": 1.0
+ },
+ {
+  "start": 53.04,
+  "end": 53.28,
+  "word": "able",
+  "p": 1.0
+ },
+ {
+  "start": 53.28,
+  "end": 53.52,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 53.52,
+  "end": 53.72,
+  "word": "count",
+  "p": 1.0
+ },
+ {
+  "start": 53.72,
+  "end": 54.12,
+  "word": "on",
+  "p": 1.0
+ },
+ {
+  "start": 54.12,
+  "end": 54.52,
+  "word": "and",
+  "p": 0.76
+ },
+ {
+  "start": 54.52,
+  "end": 54.78,
+  "word": "will",
+  "p": 0.92
+ },
+ {
+  "start": 54.78,
+  "end": 55.04,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 55.04,
+  "end": 55.36,
+  "word": "able",
+  "p": 1.0
+ },
+ {
+  "start": 55.36,
+  "end": 55.64,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 55.64,
+  "end": 55.86,
+  "word": "count",
+  "p": 1.0
+ },
+ {
+  "start": 55.86,
+  "end": 56.18,
+  "word": "on.",
+  "p": 1.0
+ },
+ {
+  "start": 56.18,
+  "end": 57.04,
+  "word": "I",
+  "p": 0.55
+ },
+ {
+  "start": 57.04,
+  "end": 57.44,
+  "word": "thank",
+  "p": 0.96
+ },
+ {
+  "start": 57.44,
+  "end": 57.72,
+  "word": "you",
+  "p": 1.0
+ },
+ {
+  "start": 57.72,
+  "end": 57.96,
+  "word": "for",
+  "p": 0.99
+ },
+ {
+  "start": 57.96,
+  "end": 58.22,
+  "word": "your",
+  "p": 1.0
+ },
+ {
+  "start": 58.22,
+  "end": 58.72,
+  "word": "decision",
+  "p": 1.0
+ },
+ {
+  "start": 58.72,
+  "end": 58.96,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 58.96,
+  "end": 59.24,
+  "word": "hold",
+  "p": 1.0
+ },
+ {
+  "start": 59.24,
+  "end": 59.58,
+  "word": "these",
+  "p": 0.99
+ },
+ {
+  "start": 59.58,
+  "end": 59.92,
+  "word": "hearings",
+  "p": 0.99
+ },
+ {
+  "start": 59.92,
+  "end": 60.52,
+  "word": "early,",
+  "p": 1.0
+ },
+ {
+  "start": 60.96,
+  "end": 61.02,
+  "word": "for",
+  "p": 0.98
+ },
+ {
+  "start": 61.02,
+  "end": 61.22,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 61.22,
+  "end": 61.94,
+  "word": "bipartisan",
+  "p": 0.95
+ },
+ {
+  "start": 61.94,
+  "end": 62.38,
+  "word": "manner",
+  "p": 0.99
+ },
+ {
+  "start": 62.38,
+  "end": 62.54,
+  "word": "in",
+  "p": 0.99
+ },
+ {
+  "start": 62.54,
+  "end": 62.78,
+  "word": "which",
+  "p": 1.0
+ },
+ {
+  "start": 62.78,
+  "end": 63.06,
+  "word": "you",
+  "p": 1.0
+ },
+ {
+  "start": 63.06,
+  "end": 63.22,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 63.22,
+  "end": 63.6,
+  "word": "Senator",
+  "p": 0.97
+ },
+ {
+  "start": 63.6,
+  "end": 64.04,
+  "word": "Biden",
+  "p": 1.0
+ },
+ {
+  "start": 64.04,
+  "end": 64.4,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 64.4,
+  "end": 64.88,
+  "word": "conducting",
+  "p": 1.0
+ },
+ {
+  "start": 64.88,
+  "end": 65.32,
+  "word": "them,",
+  "p": 1.0
+ },
+ {
+  "start": 65.32,
+  "end": 65.78,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 65.78,
+  "end": 66.06,
+  "word": "for",
+  "p": 1.0
+ },
+ {
+  "start": 66.06,
+  "end": 66.3,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 66.3,
+  "end": 66.68,
+  "word": "serious",
+  "p": 1.0
+ },
+ {
+  "start": 66.68,
+  "end": 66.98,
+  "word": "way",
+  "p": 1.0
+ },
+ {
+  "start": 66.98,
+  "end": 67.14,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 67.14,
+  "end": 67.3,
+  "word": "which",
+  "p": 1.0
+ },
+ {
+  "start": 67.3,
+  "end": 67.46,
+  "word": "you",
+  "p": 1.0
+ },
+ {
+  "start": 67.46,
+  "end": 67.72,
+  "word": "have",
+  "p": 0.99
+ },
+ {
+  "start": 67.72,
+  "end": 67.94,
+  "word": "framed",
+  "p": 1.0
+ },
+ {
+  "start": 67.94,
+  "end": 68.18,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 68.18,
+  "end": 68.7,
+  "word": "discussion.",
+  "p": 0.98
+ },
+ {
+  "start": 68.76,
+  "end": 68.76,
+  "word": "I",
+  "p": 0.09
+ },
+ {
+  "start": 68.76,
+  "end": 68.84,
+  "word": "want",
+  "p": 0.13
+ },
+ {
+  "start": 68.84,
+  "end": 68.94,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 68.94,
+  "end": 68.94,
+  "word": "say",
+  "p": 0.59
+ },
+ {
+  "start": 68.94,
+  "end": 68.94,
+  "word": "good",
+  "p": 0.46
+ },
+ {
+  "start": 68.94,
+  "end": 69.58,
+  "word": "-bye",
+  "p": 0.9
+ },
+ {
+  "start": 69.58,
+  "end": 69.64,
+  "word": "to",
+  "p": 0.93
+ },
+ {
+  "start": 69.64,
+  "end": 70.06,
+  "word": "those",
+  "p": 0.99
+ },
+ {
+  "start": 70.06,
+  "end": 70.74,
+  "word": "entrusted",
+  "p": 0.95
+ },
+ {
+  "start": 70.74,
+  "end": 71.2,
+  "word": "with",
+  "p": 0.99
+ },
+ {
+  "start": 71.2,
+  "end": 71.7,
+  "word": "leadership",
+  "p": 0.99
+ },
+ {
+  "start": 71.7,
+  "end": 71.98,
+  "word": "at",
+  "p": 0.86
+ },
+ {
+  "start": 71.98,
+  "end": 72.06,
+  "word": "that",
+  "p": 0.97
+ },
+ {
+  "start": 72.06,
+  "end": 72.3,
+  "word": "time.",
+  "p": 0.99
+ },
+ {
+  "start": 72.5,
+  "end": 73.14,
+  "word": "NATO's",
+  "p": 0.87
+ },
+ {
+  "start": 73.14,
+  "end": 73.54,
+  "word": "relations",
+  "p": 0.97
+ },
+ {
+  "start": 73.54,
+  "end": 73.78,
+  "word": "with",
+  "p": 1.0
+ },
+ {
+  "start": 73.78,
+  "end": 74.18,
+  "word": "Russia",
+  "p": 1.0
+ },
+ {
+  "start": 74.18,
+  "end": 74.52,
+  "word": "must",
+  "p": 1.0
+ },
+ {
+  "start": 74.52,
+  "end": 74.8,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 74.8,
+  "end": 75.24,
+  "word": "restrained",
+  "p": 1.0
+ },
+ {
+  "start": 75.24,
+  "end": 75.48,
+  "word": "by",
+  "p": 1.0
+ },
+ {
+  "start": 75.48,
+  "end": 75.7,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 75.7,
+  "end": 76.1,
+  "word": "reality",
+  "p": 1.0
+ },
+ {
+  "start": 76.1,
+  "end": 76.44,
+  "word": "that",
+  "p": 1.0
+ },
+ {
+  "start": 76.44,
+  "end": 77.08,
+  "word": "Russia's",
+  "p": 1.0
+ },
+ {
+  "start": 77.08,
+  "end": 77.4,
+  "word": "future",
+  "p": 1.0
+ },
+ {
+  "start": 77.4,
+  "end": 77.86,
+  "word": "commitment",
+  "p": 1.0
+ },
+ {
+  "start": 77.86,
+  "end": 78.08,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 78.08,
+  "end": 78.42,
+  "word": "peace",
+  "p": 1.0
+ },
+ {
+  "start": 78.42,
+  "end": 78.62,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 78.62,
+  "end": 79.2,
+  "word": "democracy",
+  "p": 1.0
+ },
+ {
+  "start": 79.2,
+  "end": 79.92,
+  "word": "as",
+  "p": 0.65
+ },
+ {
+  "start": 79.92,
+  "end": 80.12,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 80.12,
+  "end": 80.4,
+  "word": "this",
+  "p": 0.99
+ },
+ {
+  "start": 80.4,
+  "end": 80.76,
+  "word": "day",
+  "p": 0.94
+ },
+ {
+  "start": 80.76,
+  "end": 81.44,
+  "word": "is",
+  "p": 0.94
+ },
+ {
+  "start": 81.44,
+  "end": 81.74,
+  "word": "far",
+  "p": 1.0
+ },
+ {
+  "start": 81.74,
+  "end": 82.06,
+  "word": "from",
+  "p": 1.0
+ },
+ {
+  "start": 82.06,
+  "end": 82.38,
+  "word": "certain.",
+  "p": 1.0
+ },
+ {
+  "start": 82.38,
+  "end": 83.4,
+  "word": "In",
+  "p": 0.8
+ },
+ {
+  "start": 83.4,
+  "end": 83.7,
+  "word": "fact,",
+  "p": 0.99
+ },
+ {
+  "start": 83.88,
+  "end": 83.96,
+  "word": "I",
+  "p": 1.0
+ },
+ {
+  "start": 83.96,
+  "end": 84.34,
+  "word": "confess",
+  "p": 0.99
+ },
+ {
+  "start": 84.34,
+  "end": 84.56,
+  "word": "the",
+  "p": 0.81
+ },
+ {
+  "start": 84.56,
+  "end": 84.74,
+  "word": "fear",
+  "p": 0.99
+ },
+ {
+  "start": 84.74,
+  "end": 84.94,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 84.94,
+  "end": 85.08,
+  "word": "the",
+  "p": 0.98
+ },
+ {
+  "start": 85.08,
+  "end": 85.36,
+  "word": "United",
+  "p": 0.96
+ },
+ {
+  "start": 85.36,
+  "end": 85.74,
+  "word": "States",
+  "p": 0.99
+ },
+ {
+  "start": 85.74,
+  "end": 86.3,
+  "word": "overture",
+  "p": 0.79
+ },
+ {
+  "start": 86.3,
+  "end": 86.62,
+  "word": "toward",
+  "p": 0.88
+ },
+ {
+  "start": 86.62,
+  "end": 87.0,
+  "word": "Russia",
+  "p": 1.0
+ },
+ {
+  "start": 87.0,
+  "end": 87.34,
+  "word": "may",
+  "p": 0.99
+ },
+ {
+  "start": 87.34,
+  "end": 88.12,
+  "word": "already",
+  "p": 0.95
+ },
+ {
+  "start": 88.78,
+  "end": 89.12,
+  "word": "have",
+  "p": 0.99
+ },
+ {
+  "start": 89.12,
+  "end": 89.7,
+  "word": "gone",
+  "p": 0.99
+ },
+ {
+  "start": 89.7,
+  "end": 90.06,
+  "word": "a",
+  "p": 0.99
+ },
+ {
+  "start": 90.06,
+  "end": 90.26,
+  "word": "bit",
+  "p": 1.0
+ },
+ {
+  "start": 90.26,
+  "end": 90.74,
+  "word": "far.",
+  "p": 0.96
+ },
+ {
+  "start": 92.2,
+  "end": 92.2,
+  "word": "In",
+  "p": 0.74
+ },
+ {
+  "start": 92.2,
+  "end": 92.58,
+  "word": "short,",
+  "p": 1.0
+ },
+ {
+  "start": 93.06,
+  "end": 93.16,
+  "word": "a",
+  "p": 0.99
+ },
+ {
+  "start": 93.16,
+  "end": 93.5,
+  "word": "larger",
+  "p": 1.0
+ },
+ {
+  "start": 93.5,
+  "end": 93.84,
+  "word": "NATO",
+  "p": 0.99
+ },
+ {
+  "start": 93.84,
+  "end": 94.12,
+  "word": "will",
+  "p": 0.99
+ },
+ {
+  "start": 94.12,
+  "end": 94.38,
+  "word": "make",
+  "p": 1.0
+ },
+ {
+  "start": 94.38,
+  "end": 94.9,
+  "word": "America",
+  "p": 0.99
+ },
+ {
+  "start": 94.9,
+  "end": 95.5,
+  "word": "safer,",
+  "p": 0.99
+ },
+ {
+  "start": 96.18,
+  "end": 96.4,
+  "word": "NATO",
+  "p": 1.0
+ },
+ {
+  "start": 96.4,
+  "end": 97.08,
+  "word": "stronger,",
+  "p": 0.98
+ },
+ {
+  "start": 97.5,
+  "end": 97.68,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 97.68,
+  "end": 97.98,
+  "word": "Europe",
+  "p": 0.99
+ },
+ {
+  "start": 97.98,
+  "end": 98.36,
+  "word": "more",
+  "p": 0.99
+ },
+ {
+  "start": 98.36,
+  "end": 98.8,
+  "word": "peaceful",
+  "p": 1.0
+ },
+ {
+  "start": 98.8,
+  "end": 99.08,
+  "word": "and",
+  "p": 0.98
+ },
+ {
+  "start": 99.08,
+  "end": 99.52,
+  "word": "united.",
+  "p": 0.99
+ },
+ {
+  "start": 99.86,
+  "end": 100.02,
+  "word": "You",
+  "p": 0.99
+ },
+ {
+  "start": 100.02,
+  "end": 100.28,
+  "word": "have",
+  "p": 0.99
+ },
+ {
+  "start": 100.28,
+  "end": 100.6,
+  "word": "asked",
+  "p": 1.0
+ },
+ {
+  "start": 100.6,
+  "end": 100.84,
+  "word": "me",
+  "p": 0.99
+ },
+ {
+  "start": 100.84,
+  "end": 101.0,
+  "word": "for",
+  "p": 1.0
+ },
+ {
+  "start": 101.0,
+  "end": 101.22,
+  "word": "an",
+  "p": 1.0
+ },
+ {
+  "start": 101.22,
+  "end": 101.8,
+  "word": "affirmation,",
+  "p": 1.0
+ },
+ {
+  "start": 101.82,
+  "end": 102.14,
+  "word": "Mr.",
+  "p": 0.99
+ },
+ {
+  "start": 102.14,
+  "end": 102.56,
+  "word": "Chairman,",
+  "p": 0.98
+ },
+ {
+  "start": 102.76,
+  "end": 103.1,
+  "word": "that",
+  "p": 1.0
+ },
+ {
+  "start": 103.1,
+  "end": 103.34,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 103.34,
+  "end": 103.52,
+  "word": "North",
+  "p": 1.0
+ },
+ {
+  "start": 103.52,
+  "end": 103.94,
+  "word": "Atlantic",
+  "p": 1.0
+ },
+ {
+  "start": 103.94,
+  "end": 104.42,
+  "word": "Council",
+  "p": 0.98
+ },
+ {
+  "start": 104.42,
+  "end": 105.02,
+  "word": "remains",
+  "p": 0.98
+ },
+ {
+  "start": 105.02,
+  "end": 106.04,
+  "word": "NATO's",
+  "p": 0.99
+ },
+ {
+  "start": 106.04,
+  "end": 106.56,
+  "word": "supreme",
+  "p": 0.99
+ },
+ {
+  "start": 106.56,
+  "end": 107.08,
+  "word": "decision",
+  "p": 0.99
+ },
+ {
+  "start": 107.08,
+  "end": 107.42,
+  "word": "-making",
+  "p": 0.94
+ },
+ {
+  "start": 107.42,
+  "end": 107.84,
+  "word": "body.",
+  "p": 1.0
+ },
+ {
+  "start": 108.36,
+  "end": 108.56,
+  "word": "Let",
+  "p": 1.0
+ },
+ {
+  "start": 108.56,
+  "end": 108.8,
+  "word": "me",
+  "p": 1.0
+ },
+ {
+  "start": 108.8,
+  "end": 108.96,
+  "word": "say",
+  "p": 1.0
+ },
+ {
+  "start": 108.96,
+  "end": 109.26,
+  "word": "it",
+  "p": 0.99
+ },
+ {
+  "start": 109.26,
+  "end": 109.6,
+  "word": "clearly.",
+  "p": 1.0
+ },
+ {
+  "start": 109.88,
+  "end": 110.14,
+  "word": "It",
+  "p": 1.0
+ },
+ {
+  "start": 110.14,
+  "end": 110.68,
+  "word": "does",
+  "p": 1.0
+ },
+ {
+  "start": 110.68,
+  "end": 110.96,
+  "word": "and",
+  "p": 0.61
+ },
+ {
+  "start": 110.96,
+  "end": 111.22,
+  "word": "it",
+  "p": 1.0
+ },
+ {
+  "start": 111.22,
+  "end": 111.52,
+  "word": "will.",
+  "p": 1.0
+ },
+ {
+  "start": 111.52,
+  "end": 112.28,
+  "word": "The",
+  "p": 0.64
+ },
+ {
+  "start": 112.28,
+  "end": 112.76,
+  "word": "NATO",
+  "p": 0.96
+ },
+ {
+  "start": 112.76,
+  "end": 113.2,
+  "word": "-Russia",
+  "p": 0.95
+ },
+ {
+  "start": 113.2,
+  "end": 113.72,
+  "word": "Founding",
+  "p": 0.94
+ },
+ {
+  "start": 113.72,
+  "end": 114.06,
+  "word": "Act",
+  "p": 1.0
+ },
+ {
+  "start": 114.06,
+  "end": 114.36,
+  "word": "gives",
+  "p": 0.99
+ },
+ {
+  "start": 114.36,
+  "end": 114.8,
+  "word": "Russia",
+  "p": 1.0
+ },
+ {
+  "start": 114.8,
+  "end": 115.16,
+  "word": "no",
+  "p": 0.99
+ },
+ {
+  "start": 115.16,
+  "end": 115.94,
+  "word": "opportunity",
+  "p": 1.0
+ },
+ {
+  "start": 115.94,
+  "end": 116.3,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 116.3,
+  "end": 116.84,
+  "word": "dilute,",
+  "p": 0.99
+ },
+ {
+  "start": 117.14,
+  "end": 117.44,
+  "word": "delay,",
+  "p": 1.0
+ },
+ {
+  "start": 117.7,
+  "end": 117.88,
+  "word": "or",
+  "p": 1.0
+ },
+ {
+  "start": 117.88,
+  "end": 118.34,
+  "word": "block",
+  "p": 1.0
+ },
+ {
+  "start": 118.34,
+  "end": 118.72,
+  "word": "NATO",
+  "p": 0.99
+ },
+ {
+  "start": 118.72,
+  "end": 119.4,
+  "word": "decisions.",
+  "p": 0.99
+ },
+ {
+  "start": 119.5,
+  "end": 119.68,
+  "word": "But",
+  "p": 0.97
+ },
+ {
+  "start": 119.68,
+  "end": 120.06,
+  "word": "then",
+  "p": 0.97
+ },
+ {
+  "start": 120.06,
+  "end": 120.32,
+  "word": "so",
+  "p": 0.77
+ },
+ {
+  "start": 120.32,
+  "end": 120.52,
+  "word": "would",
+  "p": 0.88
+ },
+ {
+  "start": 120.52,
+  "end": 120.74,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 120.74,
+  "end": 121.02,
+  "word": "cost",
+  "p": 0.99
+ },
+ {
+  "start": 121.02,
+  "end": 121.26,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 121.26,
+  "end": 121.54,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 121.54,
+  "end": 121.94,
+  "word": "entire",
+  "p": 1.0
+ },
+ {
+  "start": 121.94,
+  "end": 122.42,
+  "word": "defense",
+  "p": 0.93
+ },
+ {
+  "start": 122.42,
+  "end": 122.84,
+  "word": "budget.",
+  "p": 1.0
+ },
+ {
+  "start": 123.34,
+  "end": 123.44,
+  "word": "In",
+  "p": 0.98
+ },
+ {
+  "start": 123.44,
+  "end": 123.78,
+  "word": "any",
+  "p": 1.0
+ },
+ {
+  "start": 123.78,
+  "end": 124.52,
+  "word": "case...",
+  "p": 0.66
+ },
+ {
+  "start": 125.38,
+  "end": 125.68,
+  "word": "And",
+  "p": 0.53
+ },
+ {
+  "start": 125.68,
+  "end": 126.36,
+  "word": "I",
+  "p": 0.83
+ },
+ {
+  "start": 126.36,
+  "end": 126.6,
+  "word": "hope",
+  "p": 1.0
+ },
+ {
+  "start": 126.6,
+  "end": 127.68,
+  "word": "that",
+  "p": 0.98
+ },
+ {
+  "start": 127.68,
+  "end": 128.52,
+  "word": "the...",
+  "p": 0.45
+ },
+ {
+  "start": 128.52,
+  "end": 128.88,
+  "word": "Just",
+  "p": 0.8
+ },
+ {
+  "start": 128.88,
+  "end": 129.22,
+  "word": "last",
+  "p": 1.0
+ },
+ {
+  "start": 129.22,
+  "end": 129.46,
+  "word": "week,",
+  "p": 1.0
+ },
+ {
+  "start": 129.66,
+  "end": 129.86,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 129.86,
+  "end": 130.16,
+  "word": "allies",
+  "p": 0.97
+ },
+ {
+  "start": 130.16,
+  "end": 130.52,
+  "word": "made",
+  "p": 1.0
+ },
+ {
+  "start": 130.52,
+  "end": 130.8,
+  "word": "clear",
+  "p": 0.96
+ },
+ {
+  "start": 130.8,
+  "end": 130.98,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 130.98,
+  "end": 131.22,
+  "word": "us",
+  "p": 1.0
+ },
+ {
+  "start": 131.22,
+  "end": 131.42,
+  "word": "that",
+  "p": 0.97
+ },
+ {
+  "start": 131.42,
+  "end": 132.02,
+  "word": "they",
+  "p": 1.0
+ },
+ {
+  "start": 132.02,
+  "end": 132.46,
+  "word": "expect",
+  "p": 0.98
+ },
+ {
+  "start": 132.46,
+  "end": 132.84,
+  "word": "you,",
+  "p": 0.51
+ },
+ {
+  "start": 133.3,
+  "end": 133.32,
+  "word": "the",
+  "p": 0.69
+ },
+ {
+  "start": 133.32,
+  "end": 133.56,
+  "word": "United",
+  "p": 1.0
+ },
+ {
+  "start": 133.56,
+  "end": 133.88,
+  "word": "States,",
+  "p": 1.0
+ },
+ {
+  "start": 134.0,
+  "end": 134.32,
+  "word": "meaning",
+  "p": 0.99
+ },
+ {
+  "start": 134.32,
+  "end": 135.04,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 135.04,
+  "end": 135.44,
+  "word": "American",
+  "p": 0.99
+ },
+ {
+  "start": 135.44,
+  "end": 136.04,
+  "word": "taxpayers,",
+  "p": 0.98
+ },
+ {
+  "start": 136.92,
+  "end": 137.1,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 137.1,
+  "end": 137.28,
+  "word": "pay",
+  "p": 1.0
+ },
+ {
+  "start": 137.28,
+  "end": 137.56,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 137.56,
+  "end": 138.0,
+  "word": "last",
+  "p": 0.16
+ },
+ {
+  "start": 138.0,
+  "end": 138.66,
+  "word": "share",
+  "p": 0.99
+ },
+ {
+  "start": 138.66,
+  "end": 138.9,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 138.9,
+  "end": 139.14,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 139.14,
+  "end": 139.48,
+  "word": "cost",
+  "p": 0.99
+ },
+ {
+  "start": 139.48,
+  "end": 139.76,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 139.76,
+  "end": 140.2,
+  "word": "expansion.",
+  "p": 0.99
+ },
+ {
+  "start": 140.2,
+  "end": 141.34,
+  "word": "Now,",
+  "p": 0.76
+ },
+ {
+  "start": 141.66,
+  "end": 141.7,
+  "word": "Madam",
+  "p": 0.77
+ },
+ {
+  "start": 141.7,
+  "end": 142.28,
+  "word": "Secretary,",
+  "p": 1.0
+ },
+ {
+  "start": 142.36,
+  "end": 143.08,
+  "word": "ratification",
+  "p": 0.98
+ },
+ {
+  "start": 143.08,
+  "end": 143.32,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 143.32,
+  "end": 143.66,
+  "word": "NATO",
+  "p": 0.99
+ },
+ {
+  "start": 143.66,
+  "end": 144.2,
+  "word": "expansion",
+  "p": 0.99
+ },
+ {
+  "start": 144.2,
+  "end": 144.54,
+  "word": "by",
+  "p": 0.99
+ },
+ {
+  "start": 144.54,
+  "end": 144.7,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 144.7,
+  "end": 145.0,
+  "word": "United",
+  "p": 0.97
+ },
+ {
+  "start": 145.0,
+  "end": 145.3,
+  "word": "States",
+  "p": 1.0
+ },
+ {
+  "start": 145.3,
+  "end": 145.6,
+  "word": "Senate",
+  "p": 0.99
+ },
+ {
+  "start": 145.6,
+  "end": 145.96,
+  "word": "may",
+  "p": 0.99
+ },
+ {
+  "start": 145.96,
+  "end": 146.64,
+  "word": "very",
+  "p": 1.0
+ },
+ {
+  "start": 146.64,
+  "end": 147.08,
+  "word": "well",
+  "p": 1.0
+ },
+ {
+  "start": 147.08,
+  "end": 147.64,
+  "word": "succeed",
+  "p": 1.0
+ },
+ {
+  "start": 147.64,
+  "end": 148.22,
+  "word": "or",
+  "p": 0.94
+ },
+ {
+  "start": 148.22,
+  "end": 148.68,
+  "word": "fail",
+  "p": 1.0
+ },
+ {
+  "start": 148.68,
+  "end": 149.7,
+  "word": "on",
+  "p": 0.91
+ },
+ {
+  "start": 149.7,
+  "end": 149.88,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 149.88,
+  "end": 150.2,
+  "word": "question",
+  "p": 1.0
+ },
+ {
+  "start": 150.2,
+  "end": 150.48,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 150.48,
+  "end": 150.8,
+  "word": "whether",
+  "p": 1.0
+ },
+ {
+  "start": 150.8,
+  "end": 151.76,
+  "word": "you",
+  "p": 0.99
+ },
+ {
+  "start": 151.76,
+  "end": 152.22,
+  "word": "can",
+  "p": 0.98
+ },
+ {
+  "start": 152.22,
+  "end": 153.08,
+  "word": "dissuade",
+  "p": 1.0
+ },
+ {
+  "start": 153.08,
+  "end": 153.44,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 153.44,
+  "end": 153.88,
+  "word": "allies",
+  "p": 0.91
+ },
+ {
+  "start": 153.88,
+  "end": 154.14,
+  "word": "of",
+  "p": 0.98
+ },
+ {
+  "start": 154.14,
+  "end": 154.38,
+  "word": "that",
+  "p": 1.0
+ },
+ {
+  "start": 154.38,
+  "end": 154.74,
+  "word": "notion.",
+  "p": 0.98
+ },
+ {
+  "start": 156.42,
+  "end": 156.76,
+  "word": "Further,",
+  "p": 0.84
+ },
+ {
+  "start": 157.18,
+  "end": 157.28,
+  "word": "we",
+  "p": 1.0
+ },
+ {
+  "start": 157.28,
+  "end": 157.5,
+  "word": "must",
+  "p": 1.0
+ },
+ {
+  "start": 157.5,
+  "end": 157.96,
+  "word": "resist",
+  "p": 1.0
+ },
+ {
+  "start": 157.96,
+  "end": 158.22,
+  "word": "any",
+  "p": 1.0
+ },
+ {
+  "start": 158.22,
+  "end": 158.72,
+  "word": "temptation",
+  "p": 1.0
+ },
+ {
+  "start": 158.72,
+  "end": 158.98,
+  "word": "by",
+  "p": 0.99
+ },
+ {
+  "start": 158.98,
+  "end": 159.2,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 159.2,
+  "end": 159.62,
+  "word": "leadership",
+  "p": 1.0
+ },
+ {
+  "start": 159.62,
+  "end": 159.86,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 159.86,
+  "end": 160.08,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 160.08,
+  "end": 160.32,
+  "word": "country",
+  "p": 0.99
+ },
+ {
+  "start": 160.32,
+  "end": 160.54,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 160.54,
+  "end": 160.86,
+  "word": "rush",
+  "p": 0.99
+ },
+ {
+  "start": 160.86,
+  "end": 161.22,
+  "word": "forward",
+  "p": 0.99
+ },
+ {
+  "start": 161.22,
+  "end": 161.6,
+  "word": "into",
+  "p": 0.88
+ },
+ {
+  "start": 161.6,
+  "end": 161.74,
+  "word": "a",
+  "p": 0.62
+ },
+ {
+  "start": 161.74,
+  "end": 161.76,
+  "word": "new",
+  "p": 0.1
+ },
+ {
+  "start": 161.76,
+  "end": 161.76,
+  "word": "era.",
+  "p": 0.04
+ }
+]
