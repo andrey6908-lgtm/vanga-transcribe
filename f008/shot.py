@@ -285,6 +285,13 @@ def sh_words(tt, d, t, text, sub=None, bg=None, px=150, color=C.WHITE, y=H * 0.5
     """крупное слово; bg=(вид, параметры) — поверх другого кадра, притемнённого; anim: None|floor|assemble|burn"""
     if bg: img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]), 0.5)
     else: img = lamp_bg(tt, d, seed)
+    # его слово 28.12 (системный п.3 — гейт ширины на все текстовые виды): sh_words никогда не проверял,
+    # влезает ли «text» в safe-зону на заданном px («ПО ОШИБКЕ · ПО СБОЮ · ПО НЕРВАМ» шире экрана) — меряем
+    # и уменьшаем кегль пропорционально (не переносим по словам — слово по определению одно/короткая фраза)
+    _probe = C.layer(); _d = ImageDraw.Draw(_probe)
+    safe_w = (W - 2 * SAFE_X) * SS
+    tw = C.text_w(_d, text, C.font("head", px * SS), 0.1)
+    if tw > safe_w: px = max(40, int(px * safe_w / tw))
     k = C.seg(tt, 0.05, 0.6 if anim else 0.5)
     if anim == "floor": w_lay = word_floor(text, k, y, px, color)
     elif anim == "assemble": w_lay = word_assemble(text, k, y, px, color, seed)
@@ -323,7 +330,31 @@ def sh_counter(tt, d, t, value, top=None, bottom=None, px=250, color=C.RED, seed
         if top: lays.append(C.text_layer([top.upper()], "head_r", int(px * 0.17), C.GREY, W / 2, H * 0.48 - px * 0.62, "ms", 0.36, a=k))
         if bottom: lays.append(C.text_layer([bottom], "serif_i", int(px * 0.16), C.GREY, W / 2, H * 0.48 + px * 0.78, "ms", 0.0, a=k))
         return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.35)
+    if "→" in value:
+        # его слово 28.12 (системный п.6): глиф «→» у этого шрифта не рисуется («2 □ 0») — своя рисованная
+        # стрелка (линия+треугольник) вместо символа, везде, где counter возит «A → B»
+        a0, a1 = [p.strip() for p in value.split("→", 1)]
+        lays = [_arrow_pair(a0, a1, k, W / 2, H * 0.48, px, color, top, bottom)]
+        return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.35)
     return flash(C.over(img, C.big_number(value, top, bottom, k, W / 2, H * 0.48, px, color, count_from=count_from)).convert("RGB"), tt, 0.08, 0.35)
+
+def _arrow_pair(a0, a1, k, cx, cy, px, color, top=None, bottom=None):
+    """«A → B» — текст, рисованная стрелка (линия+треугольник, не глиф шрифта), текст"""
+    kk = C.smoother(k); a = int(255 * C.clamp(k * 3))
+    lay = C.layer(); d = ImageDraw.Draw(lay)
+    f = C.font("head", int(px * 0.7 * SS))
+    w0 = C.text_w(d, a0, f, 0.02); w1 = C.text_w(d, a1, f, 0.02)
+    arrow_w = px * 1.1 * SS
+    total = w0 + arrow_w + w1; x0 = cx * SS - total / 2
+    C.tracked(d, x0 + w0 / 2, cy * SS, a0, f, color + (a,), 0.02, "mm")
+    ax0, ax1 = x0 + w0 + px * 0.15 * SS, x0 + w0 + arrow_w - px * 0.15 * SS
+    ay = cy * SS
+    d.line([ax0, ay, ax1 - px * 0.22 * SS, ay], fill=color + (a,), width=max(2, int(px * 0.05 * SS)))
+    d.polygon([(ax1, ay), (ax1 - px * 0.28 * SS, ay - px * 0.16 * SS), (ax1 - px * 0.28 * SS, ay + px * 0.16 * SS)], fill=color + (a,))
+    C.tracked(d, x0 + w0 + arrow_w + w1 / 2, cy * SS, a1, f, color + (a,), 0.02, "mm")
+    if top: C.tracked(d, cx * SS, (cy - px * 0.62) * SS, top.upper(), C.font("head_r", int(px * 0.17 * SS)), C.GREY + (a,), 0.36, "ms")
+    if bottom: C.tracked(d, cx * SS, (cy + px * 0.78) * SS, bottom, C.font("serif_i", int(px * 0.16 * SS)), C.GREY + (a,), 0.0, "ms")
+    return C.done(lay)
 
 def sh_dates_merge(tt, d, t, date1, date2, merge_at=1.2, label=None, px=70, seed=113):
     """две даты сходятся в одну строку (задание Г3, финал: 30.08.2014 и 30.08.2022 → одна строка, обе красные)"""
@@ -698,6 +729,13 @@ CROP_RULES = {
     # «почти как таймкод», задание), кроп снизу 30% убирает её (MASK_RULES для этого же файла — отдельный
     # жёлтый штамп в середине, оба применяются вместе, см. sh_roll)
     "hronika_donetsk2014_2.mkv": {"bottom": 0.30},
+    # его слово 28.12 (системный п.4 — кропы по katalog, все разом):
+    "hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv": {"top": 0.10, "bottom": 0.18},  # hromadske.tv лого+укр. нижняя плашка
+    "hronika_crimea2014_1.mkv": {"top": 0.12, "right": 0.12}, "hronika_crimea2014_2.mkv": {"top": 0.12, "right": 0.12},  # euronews верх-право
+    "hronika_march2014_1.mkv": {"top": 0.14},  # Nevex.TV верх-лево
+    "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
+    "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.12},  # RTÉ News верх-лево
+    "G_vj1IIlqGeu8.mkv": {"top": 0.12},  # BBC верх-лево
     "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх) — подтверждено листом, работает
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
     "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
