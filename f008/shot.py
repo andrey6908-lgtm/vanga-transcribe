@@ -806,7 +806,7 @@ CROP_RULES = {
     "hronika_march2014_1.mkv": {"top": 0.16, "left": 0.12, "bottom": 0.10, "right": 0.10},  # его слово 28.12
     # (K8, 2:27 «Немцов с мегафоном» — лого видно в ДРУГОМ месте кадра, не только верх-лево): крупный план
     # на этом отрезке иначе скомпонован, добавлены bottom/right на случай другой позиции тега
-    "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.16, "right": 0.14},  # его слово 28.12
+    "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.22, "right": 0.20},  # его слово 28.12
     # (K10 №8, повтор): bottom-only не добрал нижний-правый угол (cbctv.az) — усилен bottom, добавлен right
     "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.18, "left": 0.10, "bottom": 0.12, "right": 0.10},  # его слово
     # 28.12 (K6 №8, повтор на 164с): top+left всё ещё не убрало RTÉ — добавлены bottom/right на случай

@@ -106,7 +106,7 @@ K3	99	40	сл:Гонка	3.0	roll	video/N_milan_chast1_qtw42CyNRJw.mkv 50:16–5
 K3	100	40	сл:изоляция	3.0	foto	photo/dobor/g8_summit_2006_spb_01.jpg;place=«Большая восьмёрка» · Санкт-Петербург · 2006	лидеры за столом, наезд; счётчик «2»	tap
 K3	101	40	к	2.0	roll	video/N_milan_chast1_qtw42CyNRJw.mkv 50:19–50:21;place=Милан · 2008	заканчивает	—
 K3	102	41	н	3.0	foto	photo/dobor/g8_summit_2006_spb_02.jpg;place=«Большая восьмёрка» · Санкт-Петербург · 2006	саммит	pop×8 (tap)
-K3	103	41	сл:саммиты	2.5	roll	video/hronika_summit2014_2.mkv 0:50–0:52.5;place=саммит · 2014	общий план зала	—
+K3	103	41	сл:саммиты	2.5	roll	video/hronika_summit2014_1.mkv 0:10–0:12.5;place=саммит · 2014	общий план зала (его слово 28.12: summit2014_2 запрещён целиком — DW «Геофактор» плашка; заменён файл)	—
 K3	104	42	н	1.5	roll	video/N_milan_chast1_qtw42CyNRJw.mkv 51:30–51:31.5;place=Милан · 2008	лицо	—
 K3	105	43	н	3.0	golos_okno	n=43;src=milan	«будут санкции»	—
 K3	106	44	н	2.5	roll	video/hronika_summit2014_1.mkv 0:27–0:29.5;place=Брюссель · G7 · 4.06.2014	лидеры за столом	tap
@@ -328,14 +328,14 @@ K9	310	140	сл:войска	2.0	roll	video/dobor/hronika_zapad2017_1_jRE6xVt3NE
 K9	311	140	сл:упор	2.0	map	okno=BALT;route=[Калининград→Минск];date=2017	9-я карта: Прибалтика/Белоруссия, линия сближения (полностью «две линии навстречу» не успел — одна линия вместо двух)	tap
 K9	312	141	н	3.0	roll	video/G9_qYVsKoQXATY.webm 2:55–2:58 → НЕ повторять с кадром 16: взять 3:10–3:13;place=Би-би-си · 4.11.2019	начало интервью; «2019» · «88» (words)	tap
 K9	313	142	н	3.0	golos_okno	n=142;kto=Михаил Горбачёв;gde=Би-би-си;data=4 ноября 2019;src=G9_qYVsKoQXATY	«оружие массового уничтожения»	—
-K9	314	142	сл:ядерное	3.0	roll	video/hronika_nucleardrills_1.mkv 0:40–0:43;place=учения	пуск крупно	—
+K9	314	142	сл:ядерное	3.0	roll	video/hronika_nucleardrills_1.mkv 0:30–0:33;place=учения	пуск крупно (его слово 28.12: 0:40 — пересвеченное белое небо на вспышке; взято 0:30, тот же katalog-блок 24-45)	—
 K9	315	142	сл:колоссальная	3.0	golos_okno	n=142;src=G9_qYVsKoQXATY	говорит	—
 K9	316	142	сл:независимо	3.0	roll	video/hronika_nucleardrills_2.mkv 0:41–0:44;place=учения	пульт/расчёт (его слово 28.12: полная переразбивка секунд nucleardrills_1/2/3 по безопасным katalog-окнам, без авто-сдвигов в чёрный список)	—
 K9	317	143	н	3.0	stamps	три слова «ПО ОШИБКЕ · ПО СБОЮ · ПО НЕРВАМ» вспыхивают по очереди поверх roll video/hronika_nucleardrills_2.mkv 0:05–0:08;place=учения	три коротких удара	knock×3
 K9	318	143	сл:нервам	2.0	roll	video/hronika_nucleardrills_2.mkv 0:36–0:38;place=учения	техника	—
 K9	319	144	н	2.5	roll	video/G9_qYVsKoQXATY.webm 3:45–3:47.50;place=Би-би-си · 2019	журналист	tap
 K9	320	145	н	3.0	golos_okno	n=145;src=G9_qYVsKoQXATY	«Охлаждённая… война» — надпись на экране повторяет ЗАПИСЬ (по golosa.tsv)	—
-K9	321	146	н	2.5	counter	счётчик месяцев ноябрь 2019 → февраль 2022 поверх roll hronika_summit2014_2.mkv 0:30–0:32.5 притемнён	месяцы бегут	tick
+K9	321	146	н	2.5	counter	счётчик месяцев ноябрь 2019 → февраль 2022 поверх roll G9_qYVsKoQXATY.webm 3:25–3:27.5 притемнён	месяцы бегут (его слово 28.12: summit2014_2 — забытый банный файл DW, Обама-Порошенко за столом; заменён на G9)	tick
 K9	321a	146	сл:два	1.5	roll	video/dobor/hronika_zapad2017_1_jRE6xVt3NEY.mkv 0:04–0:05.5;place=учения · 2017	живая перебивка (гейт: текст-на-текст)	tap
 K9	322	146	сл:месяца	2.0	act	ikon градусник лопается (2-й и последний градусник); нарастание → обрыв	лопается	sweep_lo → обрыв
 K10	323	147	н	2.5	roll	video/dobor/hronika_utro24022022_1_ANzWp1yvco8.webm 0:00–0:02.5;place=24.02.2022	утро 24 февраля; «24.02.2022» (words)	knock
