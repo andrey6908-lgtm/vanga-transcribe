@@ -348,14 +348,14 @@ K10	330	151	н	2.5	roll	video/hronika_farewellgorbachev2022_1.mkv 0:24–0:26.5;
 K10	331	151	сл:восемь	2.5	roll	video/hronika_farewellgorbachev2022_2.mkv 2:00–2:02.5;place=Москва · 3.09.2022	очередь (чужую графику кропом)	—
 K10	332	151	сл:пожаре	3.0	dates_merge	фон roll hronika_farewellgorbachev2022_2.mkv 2:03–2:05.5 притемнён;date1=30.08.2014;date2=30.08.2022;merge_at=1.2	даты сходятся (был вид «counter» вместо «dates_merge» — видна только первая дата)	boom_lo тихо
 K10	333	152	н	3.0	split2	left=foto photo/nemtsov_march_2014_03.jpg (наезд), right=roll G9 6:00–6:03; num=False	возвращение образа; удар	boom_lo
-K10	334	153	н	3.5	map	Крым и Донецк (карта 1991 в палитре финала) поверх roll hronika_crimea2014_3.mkv 0:08–0:11.5 притемнён	итог первого предупреждения	pop, pop
-K10	335	154	н	0.6	roll	video/hronika_summit2014_2.mkv 0:39–0:39.6;place=Порошенко–Обама · Брюссель · 2014	перебивка 1 (была подпись «восьмёрка» — это другая встреча, DW «Геофактор»)	tap
+K10	334	153	н	3.5	map	Крым и Донецк (карта 1991 в палитре финала) поверх roll hronika_crimea2014_1.mkv 0:22–0:25.5 притемнён	итог первого предупреждения (crimea2014_3/0:08 — вшит титр WSJ-репортёра, заменено)	pop, pop
+K10	335	154	н	0.6	roll	video/hronika_summit2014_1.mkv 0:27–0:27.6;place=«Большая восьмёрка»	перебивка 1 (summit2014_2/0:39 — Порошенко-Обама, не восьмёрка; заменено на реальный G8-план)	tap
 K10	336	154	+0.6	0.6	roll	video/hronika_mariupol2022_1.mkv 0:14–0:14.6;place=Мариуполь	перебивка 2	tap
 K10	337	154	+1.2	0.6	roll	video/hronika_kherson2022_1.mkv 0:48–0:48.6;place=Херсон	перебивка 3	tap
 K10	338	154	сл:Хроника	2.0	karta_yug	коридор целиком, последний раз	итог	pop
 K10	339	155	н	2.5	roll	video/dobor/hronika_zaporozhye202612_1_PZgGuldzngQ.webm 1:00–1:02.5;place=Запорожье · декабрь 2026	сегодня	knock
 K10	340	156	н	3.0	split2	left=foto photo/nemtsov_march_2014_02.jpg, right=roll G9 6:10–6:13; num=True; left_cap=«власть на лжи рассыплется»; right_cap=«война станет ядерной»	цифра «2» снова; пауза 0,5	boom_lo
-K10	341	157	н	3.0	golos_okno	n=157;mute;foto=photo/nemtsov_march_2014_02.jpg → НЕ повторять → photo/dobor/nemtsov_2015_07.jpg;kto=Борис Немцов;gde=«Эхо Москвы»;data=27.02.2015	окно записи без звука, последний «кадр эфира»; если видео эфира есть — последний кадр	—
+K10	341	157	н	3.0	roll	video/dobor/n8zamena_setevizor_2_dfSrZU97ER4.mkv 4:35–4:37;place=«Эхо Москвы» · 27.02.2015	последний «кадр эфира», живой Немцов (был фото с плакатом «ДОЛОЙ» ×3 — его слово 28.12)	—
 K10	342	157	сл:Срока	2.0	roll	video/hronika_memorialmarch2015_1.mkv 1:10–1:12;place=Москва · 2015	люди	—
 K10	343	158	н	2.5	roll	video/G9_qYVsKoQXATY.webm 6:30–6:32.5;place=Би-би-си · 2019	Горбачёв	—
 K10	344	158	сл:ядерной	2.5	roll	video/hronika_nucleardrills_3.mkv 0:28–0:30.5;place=учения	установки	sweep_lo
