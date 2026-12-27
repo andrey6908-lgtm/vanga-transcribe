@@ -328,5 +328,11 @@
   "url": "https://imo10.labirint.ru/books/670129/cover.jpg/242-0",
   "type": "image",
   "category": "book_covers"
+ },
+ {
+  "id": "vid_1997_otv_pervaya_stolica",
+  "url": "https://ok.ru/video/12245078903468",
+  "type": "video",
+  "category": "novoe_video_harkov"
  }
 ]
