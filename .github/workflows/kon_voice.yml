@@ -1,0 +1,58 @@
+name: kon_voice
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "перезаписать реплики диктора (номера через запятую; пусто = только недостающие)"
+        default: ""
+      run_words_check:
+        description: "прогнать whisper-сверку черновой дорожки (Б5)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy
+      - name: клипы диктора из релиза (докачка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd konyuhova && (gh release download konyukhova-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar) || echo "клипов ещё нет"
+      - name: text.json(+vrezki.json) -> segments.json
+        run: cd konyuhova && python3 make_segments.py
+      - name: озвучка диктора по репликам (голос ПЛАНЕТА)
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: cd konyuhova && if [ -n "${{ inputs.redo }}" ]; then python3 voice_gen.py --redo "${{ inputs.redo }}"; else python3 voice_gen.py; fi
+      - name: проба «эн-тэ-вэ»/«НТВ» и «ка-гэ-бэ»/«КГБ»
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: cd konyuhova && python3 probe_abbrev.py
+      - name: черновая дорожка из 100 реплик (без врезок, для Б5)
+        run: cd konyuhova && python3 voice_preview_build.py
+      - name: whisper-сверка черновой дорожки (Б5) + проба сокращений
+        if: ${{ inputs.run_words_check != 'false' }}
+        run: |
+          cd konyuhova && pip install -q openai-whisper
+          python3 words.py voice_preview
+          python3 probe_transcribe.py
+      - name: выгрузка в релиз и коммит
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          tar cf voice_clips.tar voice/clips
+          gh release create konyukhova-voice -R ${{ github.repository }} --notes "КОНЮХОВА — озвучка диктора (этап Б)" || true
+          gh release upload konyukhova-voice voice_clips.tar voice/voice_preview.mp3 voice/timing_preview.json voice/src/segments.json -R ${{ github.repository }} --clobber
+          [ -f voice/words_voice_preview.json ] && gh release upload konyukhova-voice voice/words_voice_preview.json voice/words_check_voice_preview.txt -R ${{ github.repository }} --clobber || true
+          [ -d voice/probe ] && tar cf probe.tar voice/probe && gh release upload konyukhova-voice probe.tar -R ${{ github.repository }} --clobber || true
+          cd .. && git config user.name konyukhova-voice && git config user.email konyukhova@users.noreply.github.com
+          git add konyuhova/voice/src/segments.json || true
+          git commit -qm "КОНЮХОВА: сегменты и черновая дорожка диктора (Б1-Б5)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
