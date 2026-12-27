@@ -1064,15 +1064,38 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         if kind in AMBIENT_KINDS and not (args.get("bg") or args.get("bg_key")):
             if amb: AMB_PICK[i] = amb; used[amb] = used.get(amb, 0) + 1
             else: AMB_SLOT[i] = j; j += 1
-    over_kind = sorted((k, n) for k, n in kind_count.items() if n > 3 and k not in ("roll", "foto"))
+    # его слово 28.12: гейт «чаще 3 раз» — для ВСТАВОК-приёмов, не для сквозных видов. golos_okno (каждый
+    # подлинный голос — окно, так задание), roll/foto (и так были исключены), karta_yug (заявленный сквозной
+    # образ куска — «карта рисуется на глазах», в K6 её и должно быть много), split2, ikon_act — не считаем.
+    # dokument — тоже не в общий счётчик «чаще 3 раз» (у него СВОЙ гейт ниже, по разным ключам)
+    THROUGH_KINDS = {"roll", "foto", "golos_okno", "karta_yug", "split2", "ikon_act", "dokument"}
+    over_kind = sorted((k, n) for k, n in kind_count.items() if n > 3 and k not in THROUGH_KINDS)
     if over_kind: raise SystemExit("ГЕЙТ: вид вставки чаще 3 раз в куске (задание Г3): %s" % over_kind)
+    # dokument — считаем по РАЗНЫМ ключам: один и тот же документ больше двух раз в куске — брак
+    # (разные документы подряд — не вид-вставка, обычное повествование, сюда не относится)
+    doc_keys = {}
+    for t0, kind, args, tr in lst:
+        if kind == "dokument" and args.get("key"):
+            doc_keys[args["key"]] = doc_keys.get(args["key"], 0) + 1
+    over_doc = sorted((k, n) for k, n in doc_keys.items() if n > 2)
+    if over_doc: raise SystemExit("ГЕЙТ: один и тот же документ (dokument.key) чаще 2 раз в куске (его слово 28.12): %s" % over_doc)
     if j > 2 * len(AMBIENT): raise SystemExit("ГЕЙТ: планов на подложке по кругу %d, подложек %d — один снимок пошёл бы чаще двух раз (его слово 23.12); нужно ≥ %d подложек" % (j, len(AMBIENT), (j + 1) // 2))
     if len(set(AMBIENT)) < len(AMBIENT): raise SystemExit("ГЕЙТ: в S.AMBIENT повторяется файл: %s" % sorted(k for k in set(AMBIENT) if AMBIENT.count(k) > 1))
     for k, v in AMB_SLOT.items(): kk = AMBIENT[v % len(AMBIENT)]; used[kk] = used.get(kk, 0) + 1
+    golos_run_t0 = None
     for i, (t0, kind, args, tr) in enumerate(lst):   # отчёт: планы длиннее 8 с (стандарт 23.12: кадр каждые 2–4 с) — смотреть в логе
         t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR + EXTRA
         if t1 - t0 > 8.0: print("ДОЛГИЙ ПЛАН: %.1f–%.1f с (%.1f с) %s %s" % (t0, t1, t1 - t0, kind, str(args.get("key", args.get("text", args.get("name", ""))))[:60]))
         if kind in TEXT_KINDS and t1 - t0 > 2.0 and kind != "dokument": print("СТАТИКА ДОЛЬШЕ 2 С: %.1f–%.1f с (%s) — проверить движение" % (t0, t1, kind))
+        # его слово 28.12: golos_okno подряд (без перебивки) дольше 5 с — не брак, но предупреждение в лог
+        if kind == "golos_okno":
+            if golos_run_t0 is None: golos_run_t0 = t0
+            elif t1 - golos_run_t0 > 5.0:
+                print("ПРЕДУПРЕЖДЕНИЕ: golos_okno подряд без перебивки %.1f с (%.1f–%.1f с) — проверить, не слишком ли долго одно окно"
+                      % (t1 - golos_run_t0, golos_run_t0, t1))
+                golos_run_t0 = t0  # не повторять предупреждение на каждом следующем кадре того же забега
+        else:
+            golos_run_t0 = None
     for k, n in PH_USED.items(): used[k] = used.get(k, 0) + n
     for k in list(AMBIENT) + list(AMB_PICK.values()): used[k] = used.get(k, 0) - 1   # сам вызов ph() в списке/в amb= уже посчитан в PH_USED
     over = sorted((k, n) for k, n in used.items() if n > 2)
