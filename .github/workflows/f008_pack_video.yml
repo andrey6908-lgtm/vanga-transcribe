@@ -1,0 +1,49 @@
+name: f008_pack_video
+# его слово 28.12: f008-video — 83 отдельных файла (6,64 ГБ), каждый прогон f008_render.yml скачивал их
+# ПО ОДНОМУ (gh release download без -p) — при нескольких параллельных прогонах это упирается в лимит
+# install-токена (HTTP 403 API rate limit exceeded for installation). Разовая упаковка в несколько
+# тарболов (≤2 ГБ каждый) — после этого f008_render.yml скачивает 4 файла вместо 83.
+on:
+  workflow_dispatch:
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: скачать все отдельные файлы видео (один раз, один прогон — не параллельно)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p video
+          gh release download f008-video -R ${{ github.repository }} -D video --clobber
+          echo "скачано файлов: $(find video -maxdepth 1 -type f | wc -l)"
+          du -sh video
+
+      - name: разложить по 4 тарболам (round-robin по файлам, под 2 ГБ каждый)
+        run: |
+          cd video
+          mkdir -p ../parts/1 ../parts/2 ../parts/3 ../parts/4
+          i=0
+          for f in *; do
+            [ -f "$f" ] || continue
+            d=$(( (i % 4) + 1 ))
+            mv "$f" "../parts/$d/"
+            i=$((i+1))
+          done
+          cd ..
+          for d in 1 2 3 4; do
+            echo "=== part $d ==="; du -sh "parts/$d" 2>/dev/null || echo "(пусто)"
+            if [ -n "$(ls -A parts/$d 2>/dev/null)" ]; then
+              tar -cf "f008_video_all_$d.tar" -C "parts/$d" .
+              ls -la "f008_video_all_$d.tar"
+            fi
+          done
+
+      - name: загрузить тарболы в релиз f008-video (старые отдельные файлы НЕ трогаем)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload f008-video f008_video_all_*.tar -R ${{ github.repository }} --clobber
+          echo "готово: $(ls f008_video_all_*.tar)"

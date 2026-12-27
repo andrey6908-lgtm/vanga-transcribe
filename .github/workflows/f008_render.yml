@@ -48,8 +48,18 @@ jobs:
           (gh release download f008-foto -R ${{ github.repository }} -p "*.tar" -D . --clobber && for t in *.tar; do tar xf "$t" -C archiv/foto_sbor; done && rm -f *.tar) || echo "добор ещё не собран"
           find archiv/foto_sbor -mindepth 2 -type f -exec mv -n {} archiv/foto_sbor/ \; 2>/dev/null
           find archiv/foto_sbor -mindepth 1 -type d -empty -delete 2>/dev/null
-          # f008-video: отдельные файлы (НЕ video.tar* — такого ассета в релизе нет), качаем все разом
-          gh release download f008-video -R ${{ github.repository }} -D video --clobber || echo "видео ещё не в релизе"
+          # f008-video: его слово 28.12 — 83 отдельных файла (6,64 ГБ) упирались в лимит install-токена
+          # при нескольких параллельных прогонах (HTTP 403 rate limit exceeded for installation). Теперь
+          # ТОЛЬКО тарболы (f008_pack_video.yml собрал f008_video_all_1..4.tar, ≤2 ГБ каждый) — 4 запроса
+          # вместо 83. Если тарболов ещё нет (f008_pack_video.yml не запускали) — фоллбэк на старый путь.
+          if gh release download f008-video -R ${{ github.repository }} -p "f008_video_all_*.tar" -D . --clobber 2>/dev/null; then
+            for t in f008_video_all_*.tar; do tar xf "$t" -C video; done
+            rm -f f008_video_all_*.tar
+            echo "видео из тарболов: $(find video -maxdepth 1 -type f | wc -l)"
+          else
+            echo "тарболов ещё нет — качаем по одному (старый путь, медленнее)"
+            gh release download f008-video -R ${{ github.repository }} -D video --clobber || echo "видео ещё не в релизе"
+          fi
           gh release download f008-voice -R ${{ github.repository }} -p "voice.mp3" -p "timeline.json" -p "timing.json" -D voice --clobber
           # его слово 27.12: shot.py voice_env() читает voice/golos/golos_NNN.mp3 (подлинные голоса для
           # красной диаграммы) — этот тарбол никогда не скачивался, поэтому n_bars всегда был 0
