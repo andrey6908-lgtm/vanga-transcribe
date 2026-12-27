@@ -7343,7 +7343,8 @@
       "pulse": true
      }
     ],
-    "anim": "crack"
+    "anim": "crack",
+    "scale": "union"
    }
   ],
   "sfx": [
@@ -7380,7 +7381,8 @@
       "pulse": true
      }
     ],
-    "anim": "pulse"
+    "anim": "pulse",
+    "scale": "union"
    },
    {
     "type": "word",
@@ -7499,7 +7501,8 @@
       "pulse": true
      }
     ],
-    "anim": "grid41"
+    "anim": "grid41",
+    "scale": "union"
    },
    {
     "type": "word",
@@ -10199,7 +10202,7 @@
      "source_label": "советская хроника"
     }
    ],
-   "stagger": 0.3
+   "stagger": 0.15
   },
   "overlays": [
    {

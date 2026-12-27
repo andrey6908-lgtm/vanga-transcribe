@@ -765,7 +765,13 @@ def ov_kanat(ov, t, dur, frame):
 LAND = (214, 206, 182); SEA = (46, 66, 92); COAST = (96, 82, 58)   # граница темнее — иначе не видна после супер-сэмплинга
 # моря по имени — подписываются 30px, только если видны внутри окна (его команда 27.12, п.5)
 NAMED_SEAS = [("ЧЁРНОЕ МОРЕ", 34.5, 43.0), ("КАСПИЙСКОЕ МОРЕ", 50.5, 42.0),
-              ("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5), ("СЕВЕРНЫЙ ЛЕДОВИТЫЙ ОКЕАН", 90.0, 78.5)]
+              ("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5), ("БАРЕНЦЕВО МОРЕ", 40.0, 73.0),
+              ("СЕВЕРНЫЙ ЛЕДОВИТЫЙ ОКЕАН", 90.0, 78.5)]
+# «вся страна»-масштаб (title содержит «Советский Союз») — окно подогнано РУКАМИ под реальную форму
+# бывшего СССР (Балтика—Чукотка, Кавказ—Таймыр), а не авто-центрируется на одной точке «СССР» в центре
+# Сибири: там, где бы мы её ни поставили, window вокруг одной точки почти всегда остаётся сплошной
+# Россией с границей-«расчёской» в углу — его слово 27.12/28.12, «разберись по-настоящему».
+UNION_OKNO = K.Okno(lon=(19.0, 180.0), lat=(34.0, 78.0))
 
 def _window_countries(okno):
     """множество ADMIN-имён admin_0-полигонов, у которых РЕАЛЬНЫЕ точки контура (не просто bbox —
@@ -819,7 +825,7 @@ def ov_map(ov, t, dur, frame):
     places = ov.get("places", []); routes = ov.get("routes", []); zones = ov.get("zones", [])
     anim = ov.get("anim", "ring"); side = ov.get("pos", "right")
     pw, ph = int(W * 0.58), H - 2 * (SAFE_Y + 50)   # 55–60% ширины (его команда 27.12, п.3)
-    _ok = _okno_for(places)
+    _ok = UNION_OKNO if ov.get("scale") == "union" else _okno_for(places)
     okno = K.Okno(lon=_ok.lon, lat=_ok.lat, w=pw, h=ph)
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
     kk = C.clamp(t / 0.6)
@@ -845,13 +851,20 @@ def ov_map(ov, t, dur, frame):
     panel = panel.filter(ImageFilter.GaussianBlur(0.5))
     geo_labels = []   # (x, y, text) — рисуются в dl ниже вместе с остальными подписями панели
     if wide_scale:
+        cand = []
         for name, pts in feat_pts.items():
             xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-            bw = max(xs) - min(xs)
-            if bw < pw * 0.1 or not name: continue   # мелкий обрезок на краю окна — не подписываем, чтобы не мельтешило
+            bw, bh = max(xs) - min(xs), max(ys) - min(ys)
+            # на «вся страна» окне (union) далёкие мелкие обрезки (Иран, Португалия, край Канады по
+            # широте) иначе облепляют края — подписываем только заметные куски и не больше 9 штук
+            # (его слово 27.12/28.12: подписи налезали друг на друга)
+            if bw < pw * 0.1 or bh < ph * 0.1 or not name: continue   # тонкий обрезок у КРАЯ окна — min(), не and()
             cx_l, cy_l = sum(xs) / len(xs), sum(ys) / len(ys)
-            cx_l = min(max(cx_l, 40), pw - 40); cy_l = min(max(cy_l, 40), ph - 40)
-            geo_labels.append((cx_l, cy_l, name.upper()))
+            cx_l = min(max(cx_l, 60), pw - 60); cy_l = min(max(cy_l, 40), ph - 40)
+            cand.append((bw * bh, cx_l, cy_l, name.upper()))
+        cand.sort(key=lambda c: -c[0])
+        for _, cx_l, cy_l, nm in cand[:9]:
+            geo_labels.append((cx_l, cy_l, nm))
         for sname, slon, slat in NAMED_SEAS:
             if _ok.lon[0] <= slon <= _ok.lon[1] and _ok.lat[0] <= slat <= _ok.lat[1]:
                 sx, sy = okno.xy(slon, slat)
