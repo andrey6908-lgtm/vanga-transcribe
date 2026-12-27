@@ -1,0 +1,63 @@
+name: f011_celikom_check
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "whisper model"
+        required: false
+        default: "large-v3"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            f011
+            .github/workflows
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: скачать и собрать целое, вырезать звук
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011 && mkdir -p out
+          for p in part00 part01 part02; do
+            gh release download f011-out -R ${{ github.repository }} -p "TRI_GENSEKA_CELIKOM.${p}" -D out --clobber || true
+          done
+          ls -la out
+          cat out/TRI_GENSEKA_CELIKOM.part* > out/TRI_GENSEKA_CELIKOM.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/TRI_GENSEKA_CELIKOM.mp4
+          ffmpeg -y -loglevel error -i out/TRI_GENSEKA_CELIKOM.mp4 -vn -ar 16000 -ac 1 -b:a 96k out/celikom_audio.mp3
+          rm -f out/TRI_GENSEKA_CELIKOM.part* out/TRI_GENSEKA_CELIKOM.mp4
+          ls -lh out/celikom_audio.mp3
+          gh release upload f011-out out/celikom_audio.mp3 -R ${{ github.repository }} --clobber
+      - name: расшифровка (whisper, word timestamps)
+        env:
+          MODEL: ${{ inputs.model }}
+        run: |
+          cd f011
+          python - <<'PYTHON_EOF'
+          import os, json, whisper
+          model_name = os.environ["MODEL"]
+          m = whisper.load_model(model_name, device="cpu")
+          r = whisper.transcribe(m, "out/celikom_audio.mp3", language="ru", word_timestamps=True,
+                                  condition_on_previous_text=False, fp16=False, verbose=False)
+          json.dump(r["segments"], open("out/celikom_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mm:02d}:{s:06.3f}"
+          with open("out/celikom_text.txt", "w", encoding="utf-8") as o:
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print("done, segments:", len(r["segments"]))
+          PYTHON_EOF
+      - name: публикация расшифровки (сверка с ТЕКСТ-озвучка.txt — локально, файл только на диске H:, не в репо)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f011
+          gh release upload f011-out out/celikom_segments.json out/celikom_text.txt -R ${{ github.repository }} --clobber
