@@ -2879,7 +2879,7 @@
    "s": 0.0,
    "e": 3.1,
    "crop": "none",
-   "dim": 0.3,
+   "dim": 0.0,
    "motion": "zoom_out",
    "frame": true,
    "source_label": "архивная съёмка, 25 декабря 1991"
@@ -9454,7 +9454,7 @@
    "s": 240.4,
    "e": 242.0,
    "crop": "none",
-   "dim": 0.4,
+   "dim": 0.1,
    "motion": "pan_l",
    "frame": true,
    "source_label": "армия США"
