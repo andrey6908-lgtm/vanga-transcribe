@@ -621,6 +621,11 @@ def parse_chasy_2331(istochnik):
     kwargs = {}
     if "bg" in kv and re.fullmatch(r"[\w.\-]+", kv["bg"]):   # «чёрный+зерно, без цифр» и т.п. — не файл, игнорируем
         kwargs["bg_key"] = bn(kv["bg"])
+    # его слово 28.12 (K8 полный, kadr285): «bg=roll video/... (комментарий) притемнён» — свободный текст
+    # с «roll», re.fullmatch выше его не ловит вообще (не голый токен) — _bg_from_text ловит такой текст
+    if "bg" not in kwargs:
+        bg = _bg_from_text(istochnik)
+        if bg: kwargs["bg"] = bg
     if "без цифр" in istochnik:   # К1 кадр 1 — открывающая секунда фильма: чёрный, без «23:31», без засвета
         kwargs["digits"] = False; kwargs["flash_in"] = False
     return kwargs, "", False

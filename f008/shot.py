@@ -1136,11 +1136,15 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
 
 # ── 23:31, ночной Кремль, чёрный кадр (задание Г3: сцена убийства — ни моста с телом, ни камер)
-def sh_chasy_2331(tt, d, t, bg_key=None, digits=True, flash_in=True):
+def sh_chasy_2331(tt, d, t, bg_key=None, bg=None, digits=True, flash_in=True):
     """digits=False — кадр К1 №1: «чёрный+зерно, без цифр» (открывающая секунда фильма, до первого слова
     диктора); flash_in=False — ту же открывающую секунду не засвечивать (это не склейка-удар, это старт
-    фильма из полной тишины и черноты, задание Г3)"""
-    img = C.fade(grade(C.kb(f5.foto(bg_key), tt / max(d, 0.1), 0.05, 0.5, 0.4), 0.75), 0.3) if bg_key else Image.new("RGB", (W, H), (4, 4, 6))
+    фильма из полной тишины и черноты, задание Г3). bg=(roll,...) — его слово 28.12 (K8 полный): «23:31»
+    на ТРЁХ плитках подряд читался как ≈6с подряд чёрного — kadr285 должен был идти на притемнённых
+    башнях Кремля (роль), а parse_chasy_2331 это вообще не принимал (только bg_key=фото простым токеном)"""
+    if bg: img = C.fade(grade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), 0.75), 0.3)
+    elif bg_key: img = C.fade(grade(C.kb(f5.foto(bg_key), tt / max(d, 0.1), 0.05, 0.5, 0.4), 0.75), 0.3)
+    else: img = Image.new("RGB", (W, H), (4, 4, 6))
     lays = [word("23:31", C.seg(tt, 0.1, 0.6), H * 0.5, 220, 0.04, C.WHITE)] if digits else []
     out = C.grain(C.over(img, *lays).convert("RGB"), t, 0.05)
     return flash(out, tt, 0.1, 0.6) if flash_in else out
