@@ -248,14 +248,14 @@ def s02(d, t, D):
             d.text((x0 * S, (y0 + 62 + dy) * S), "ЧЕК СТРАНЫ", font=font(42, 800), anchor="mm", fill=(14, 22, 44, a))
             d.text((x0 * S, (y0 + 108 + dy) * S), "за один год", font=font(28, 600), anchor="mm", fill=(90, 104, 134, a))
             line(d, (x0 - wq / 2 + 30, y0 + 142 + dy), (x0 + wq / 2 - 30, y0 + 142 + dy), (150, 162, 190, a), 2)
-            rows = [("хлеб, сталь, машины", "товары"), ("стрижки, лечение, код", "услуги"),
-                    ("дороги, школы, armia".replace("armia", "армия"), "государство"), ("всё, что продано", "за год")]
+            rows = [("хлеб и сталь", "товары"), ("стрижка, врач", "услуги"),
+                    ("дороги, школы", "бюджет"), ("всё, что продано", "за год")]
             for j, (a1, a2) in enumerate(rows):
                 pr = seg(tt, 0.55 + j * 0.16, 0.95 + j * 0.16)
                 if pr > 0.02:
                     yy = y0 + 196 + j * 62 + dy
-                    d.text(((x0 - wq / 2 + 32) * S, yy * S), a1, font=font(26, 600), anchor="lm", fill=(40, 52, 80, int(255 * pr)))
-                    d.text(((x0 + wq / 2 - 32) * S, yy * S), a2, font=font(24, 700), anchor="rm", fill=(150, 120, 20, int(255 * pr)))
+                    d.text(((x0 - wq / 2 + 30) * S, yy * S), a1, font=font(25, 600), anchor="lm", fill=(40, 52, 80, int(255 * pr)))
+                    d.text(((x0 + wq / 2 - 30) * S, yy * S), a2, font=font(23, 700), anchor="rm", fill=(150, 120, 20, int(255 * pr)))
             if tt > 1.9:
                 pt = seg(tt, 1.9, 2.4)
                 line(d, (x0 - wq / 2 + 30, y0 + 452 + dy), (x0 + wq / 2 - 30, y0 + 452 + dy), (150, 162, 190, 255), 2)
@@ -595,14 +595,14 @@ def s11(d, t, D):
         d.text((800 * S, (floor - 226) * S), "зарплата", font=font(30, 700), anchor="mm",
                fill=GOLD + (int(255 * seg(tt, 0.9, 1.3)),))
         if tt > 1.3:
-            badge(d, 800, floor - 300, "ЭТО ВВП", MINT, seg(tt, 1.3, 1.8))
+            badge(d, 1180, floor - 180, "ЭТО ВВП", MINT, seg(tt, 1.3, 1.8))
     # свадьба: стрелка исчезает
     if tt > 2.6:
         pw = spring(seg(tt, 2.6, 3.2))
-        for s in (-1, 1):
-            circle(d, 800 + s * 26, floor - 400, 34 * pw, outline=GOLD + (int(255 * pw),), width=7)
+        for sgn in (-1, 1):
+            circle(d, 800 + sgn * 26, floor - 390, 34 * pw, outline=GOLD + (int(255 * pw),), width=7)
         if tt > 3.2:
-            d.text((800 * S, (floor - 330) * S), "СВАДЬБА", font=font(34, 800), anchor="mm",
+            d.text((800 * S, (floor - 460) * S), "СВАДЬБА", font=font(36, 800), anchor="mm",
                    fill=GOLD + (int(255 * seg(tt, 3.2, 3.6)),))
     if tt > 3.9:
         pf = seg(tt, 3.9, 4.5)
