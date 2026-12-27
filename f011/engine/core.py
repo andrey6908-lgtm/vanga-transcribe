@@ -305,6 +305,16 @@ def fade(img, k):
     return Image.fromarray(a.astype(np.uint8), "RGB")
 
 
+def brighten(img, factor=1.0):
+    """подлинная тёмная ночная съёмка (напр. спуск флага 25.12.1991) — гейт «почти чёрный кадр» падает
+    даже без доп. dim; factor>1 поднимает яркость линейно (без клиппинга верхов, т.к. в таких кадрах их
+    нет) вместо попытки убрать затемнение, которого и так не было (его слово 27/28.12)."""
+    if factor == 1.0:
+        return img
+    a = np.asarray(img.convert("RGB"), np.float32) * factor
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+
+
 def in_out_fade(img, t, dur, fi=0.6, fo=0.8):
     k = 1.0
     if fi > 0:

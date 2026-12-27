@@ -2882,7 +2882,8 @@
    "dim": 0.0,
    "motion": "zoom_out",
    "frame": true,
-   "source_label": "архивная съёмка, 25 декабря 1991"
+   "source_label": "архивная съёмка, 25 декабря 1991",
+   "brighten": 2.6
   },
   "overlays": [
    {
@@ -10957,7 +10958,8 @@
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
-   "source_label": "архивная съёмка, 25 декабря 1991"
+   "source_label": "архивная съёмка, 25 декабря 1991",
+   "brighten": 2.6
   },
   "overlays": [
    {

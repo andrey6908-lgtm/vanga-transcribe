@@ -166,7 +166,10 @@ def render_base(base, t, dur, frame):
         # cy=0.33 (не 0.5) — приоритет верхней трети кадра, лица не обрезаются наездом (его команда 27.12, п.7)
         img = motion_img(im, t, dur, base.get("motion", "zoom_in"), 0.5, float(base.get("cy", 0.33)))
         dim = float(base.get("dim", 0.0))
-        return C.fade(img, 1 - dim) if dim > 0 else img
+        if dim > 0: img = C.fade(img, 1 - dim)
+        br = float(base.get("brighten", 1.0))
+        if br != 1.0: img = C.brighten(img, br)
+        return img
     if typ == "video":
         s, e = float(base["s"]), float(base["e"])
         cx, cy, zb = CROP_BIAS.get(base.get("crop", "none"), CROP_BIAS["none"])
@@ -174,6 +177,8 @@ def render_base(base, t, dur, frame):
         img = motion_img(lambda tt: v.at(min(tt, e - s)), t, dur, base.get("motion", "still_zoom"), cx, cy)
         dim = float(base.get("dim", 0.0))
         if dim > 0: img = C.fade(img, 1 - dim)
+        br = float(base.get("brighten", 1.0))   # подлинная тёмная съёмка — поднять яркость, не трогая dim (ГЕЙТ «чёрный кадр»)
+        if br != 1.0: img = C.brighten(img, br)
         if base.get("frame"): img = draw_frame_border(img, base.get("source_label", "чужая съёмка"), frame)
         return img
     if typ == "split":
