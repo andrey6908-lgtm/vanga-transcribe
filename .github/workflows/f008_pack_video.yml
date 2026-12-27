@@ -21,24 +21,34 @@ jobs:
           echo "скачано файлов: $(find video -maxdepth 1 -type f | wc -l)"
           du -sh video
 
-      - name: разложить по 4 тарболам (round-robin по файлам, под 2 ГБ каждый)
+      - name: разложить по тарболам (упаковка по РАЗМЕРУ — round-robin по счёту дал один тарбол >2 ГБ, файлы разные по весу)
         run: |
-          cd video
-          mkdir -p ../parts/1 ../parts/2 ../parts/3 ../parts/4
-          i=0
-          for f in *; do
-            [ -f "$f" ] || continue
-            d=$(( (i % 4) + 1 ))
-            mv "$f" "../parts/$d/"
-            i=$((i+1))
-          done
-          cd ..
-          for d in 1 2 3 4; do
-            echo "=== part $d ==="; du -sh "parts/$d" 2>/dev/null || echo "(пусто)"
-            if [ -n "$(ls -A parts/$d 2>/dev/null)" ]; then
-              tar -cf "f008_video_all_$d.tar" -C "parts/$d" .
-              ls -la "f008_video_all_$d.tar"
-            fi
+          python3 - <<'PY'
+          import os, shutil, subprocess
+          src = "video"
+          files = [(os.path.getsize(os.path.join(src, f)), f) for f in os.listdir(src) if os.path.isfile(os.path.join(src, f))]
+          files.sort(reverse=True)  # крупные сначала — жадная упаковка в наименьший по текущей загрузке бин
+          LIMIT = 1_800_000_000  # 1.8 ГБ запас под 2 ГБ лимит ассета
+          bins = []  # каждый: [сумма_байт, [имена]]
+          for size, name in files:
+              # в бин, где после добавления размер останется <= LIMIT, иначе в наименее загруженный новый/старый бин
+              placed = False
+              bins.sort(key=lambda b: b[0])
+              for b in bins:
+                  if b[0] + size <= LIMIT:
+                      b[0] += size; b[1].append(name); placed = True; break
+              if not placed:
+                  bins.append([size, [name]])
+          print("бинов:", len(bins))
+          for i, (total, names) in enumerate(bins, 1):
+              d = f"parts/{i}"; os.makedirs(d, exist_ok=True)
+              for n in names: shutil.move(os.path.join(src, n), os.path.join(d, n))
+              print("part", i, "~%.2f GB" % (total / 1e9), len(names), "файлов")
+          PY
+          for d in parts/*/; do
+            i=$(basename "$d")
+            tar -cf "f008_video_all_$i.tar" -C "$d" .
+            ls -la "f008_video_all_$i.tar"
           done
 
       - name: загрузить тарболы в релиз f008-video (старые отдельные файлы НЕ трогаем)
