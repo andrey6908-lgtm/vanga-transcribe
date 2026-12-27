@@ -55,7 +55,7 @@ K2	49	19	н	1.5	roll	video/hronika_crimea2014_1.mkv 0:04–0:05.5;place=Крым
 K2	50	19	сл:Донецк	1.5	roll	video/hronika_donetsk2014_2.mkv 0:36–0:37.5;place=Донецк · август 2014	дым; слово «ДОНЕЦК»	tap
 K2	51	19	сл:Девяносто	2.5	counter	счётчик лет бежит 1991 → 2014 поверх roll hronika_donetsk2014_3.mkv 0:05–0:07.5	«23 года» итогом	tick
 K2	52	20	н	2.5	roll	video/hronika_referendum1991_2.mkv 3:03–3:05.5;place=Украина · 1.12.1991	подсчёт бюллетеней	—
-K2	53	20	сл:девяноста	2.5	counter	«90 %» вырастает из нижней кромки поверх roll hronika_referendum1991_2.mkv 0:12–0:14.5;place=Киев · итоги	штамп	shutter
+K2	53	20	сл:девяноста	2.5	counter	«90 %» вырастает из нижней кромки поверх roll hronika_referendum1991_2.mkv 0:38.5–0:41;place=Киев · итоги	штамп	shutter
 K2	54	21	н	3.0	roll	video/G_SlSsGym9-6Y.mkv 2:10–2:12;place=Би-би-си · декабрь 1991	Горбачёв, зал депутатов	—
 K2	55	21	сл:прямо	4.0	dokument	key=doc_dekabr91_kniga;place=М. Горбачёв, «Декабрь-91. Моя позиция»;lines=[«Распад чреват… даже войнами»];light_word=войнами	строка печатается, слово загорается	печатная машинка (tap серия)
 K2	56	21	к	2.0	roll	video/G_SlSsGym9-6Y.mkv 2:20–2:22;place=декабрь 1991	Горбачёв говорит	—
@@ -69,7 +69,7 @@ K2	63	25	сл:фразу	3.5	wall	газетные полосы 2014 (загол
 K2	64	26	н	3.0	map	граница Украины и Крым, линия между ними загорается; date=1991; «карта условная»; фон roll hronika_crimea2014_3.mkv 0:15–0:18 притемнён	4-я карта: линия-граница	boom_lo (после цитаты)
 K2	65	27	н	3.0	roll	video/G_SlSsGym9-6Y.mkv 1:10–1:12;place=Кремль · кабинет · 1991	пустой кабинет, стол, флаг	—
 K2	66	27	сл:кресло	3.0	roll	video/G_SlSsGym9-6Y.mkv 5:03–5:06;place=Кремль	иконка-действие	треск (knock)
-K2	67	27	сл:президент	2.5	roll	video/G_SlSsGym9-6Y.mkv 1:40–1:42.5;place=Кремль · 1991	Горбачёв за столом	—
+K2	67	27	сл:президент	2.5	roll	video/G_SlSsGym9-6Y.mkv 1:20–1:22.5;place=Кремль · 1991	Горбачёв за столом	—
 K2	68	28	н	1.0	roll	video/G_fGa-C0Pgtfg.mkv 0:03–0:04;place=Гостелерадиофонд · эфир 8.12.1991	титр передачи	tap
 K2	69	29	н	3.0	roll	video/G_fGa-C0Pgtfg.mkv 1:42–1:45;place=Эфир · 8.12.1991	говорит, крупно	—
 K2	70	29	+3.0	2.0	roll	video/hronika_moscowshortage_1.mkv 0:00–0:02 (пустые прилавки, t8LtQhIQ2AE);place=Москва · 1990–91	прилавки	—
@@ -83,7 +83,7 @@ K2	76	32	+3.0	2.5	roll	video/hronika_moscowshortage_4.mkv 0:00–0:02.5;place=М
 K2	77	32	+5.5	3.0	golos_okno	n=32;src=G_fGa-C0Pgtfg	«Мы у черты» — музыка обрывается	—
 K2	78	32	+8.5	2.5	roll	video/hronika_moscowshortage_2.mkv 1:30–1:32.5;place=Ленинград · 1991	очередь	—
 K2	79	32	+11.0	2.5	roll	video/G_fGa-C0Pgtfg.mkv 0:50–0:52.5;place=Эфир · 8.12.1991	«они пусть слышат»	—
-K2	80	32	+13.5	2.5	roll	video/hronika_referendum1991_2.mkv 0:12–0:14.5;place=Киев · декабрь 1991	графика итогов/улица	—
+K2	80	32	+13.5	2.5	roll	video/hronika_referendum1991_2.mkv 3:05.5–3:08;place=Киев · декабрь 1991	графика итогов/улица	—
 K2	81	33	н	3.0	roll	video/G_otstavka_polnaya_K0EBM_YEKB4.mp4 0:00–0:03;place=Кремль · 25.12.1991	Горбачёв закрывает папку	—
 K2	82	33	сл:флаг	3.0	roll	video/hronika_flag1991_2.mkv 0:00–0:03;place=Кремль · 25.12.1991	флаг идёт вниз, смена на триколор	ветер (sweep_lo)
 K2	83	34	н	2.5	roll	video/dobor/vesti_dek1991_zamena_1_dpvQDlTjcj8.mkv 0:03–0:05.5;place=«Вести» · декабрь 1991	реакция/город	—
@@ -92,7 +92,7 @@ K2	85	35	н	2.5	roll	video/G_vj1IIlqGeu8.mkv 0:00–0:02.5;place=Би-би-си 
 K2	86	35	сл:Спорить	3.0	roll	video/hronika_flag1991_1.mkv 0:06.5–0:09.5;place=Москва · 1991	толпа/город; надпись-слово «РАЗВАЛИЛ» не ставим; плашка «для миллионов — тот, кто развалил Союз» (quote мини, 1 раз)	—
 K2	87	35	сл:запись	2.5	dokument	key=doc_bush_gorbachev_memcon_1991_11_30.png;light_line=[«Крым»,«Донецк»]	две строки загораются (3-е и последнее появление документа)	tap
 K2	88	35	сл:он	2.0	karta_yug	points=[(Крым,+0.1),(Донецк,+0.4)];open_names=True;date=1991	Крым и Донецк	pop
-K2	89	36	н	3.0	strip	лента хроники с годами 1991 → 2008 (perematka): кадры flag1991_1 → georgia2008_1 → milan; фон живой	перемотка плёнки	перемотка (sweep_hi)
+K2	89	36	н	3.0	flip	года «1991 → 2008» перещёлкиваются поверх притемнённого roll hronika_flag1991_1.mkv 0:15–0:18 (не фото); values=[1991,2008]	перемотка лет	перемотка (sweep_hi)
 K2	90	36	сл:человек	2.0	roll	video/N_milan_chast1_qtw42CyNRJw.mkv 50:00–50:02;place=Милан · 2008	Немцов входит/у микрофона	tap
 K3	91	37	н	2.5	roll	video/hronika_georgia2008_1.mkv 0:02–0:04.5;place=Грузия · август 2008	колонна техники; «2008» крупно	knock
 K3	92	37	сл:война	2.5	roll	video/hronika_georgia2008_2.mkv 0:03–0:05.5;place=Гори · август 2008	дым, колонна у КПП	—

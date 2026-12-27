@@ -215,8 +215,8 @@ def quote_card(t, k, text, tc, who, x=SAFE_X + 60, y=330, maxw=1100, px=56):
     из-за чего текст будто плавал над случайным фоном); полупрозрачная тёмная плашка ≤70% ширины кадра,
     текст цитаты крупно (px≥52), источник/автор строкой ниже мельче — внутри той же плашки"""
     if k <= 0: return None
-    kk = C.smoother(k); px = max(px, 52)
-    cardw = min(maxw + 56, int(W * 0.70)); innerw = cardw - 88
+    kk = C.smoother(k); px = max(px, 64)  # его слово 27.12 (повтор): 52→64
+    cardw = max(int(W * 0.60), min(maxw + 56, int(W * 0.70))); innerw = cardw - 88
     lines = C.wrap(text, "serif_i", px, innerw); line_h = int(px * 1.32)
     text_h = len(lines) * line_h
     cardh = 56 + text_h + 20 + 44 + 36
