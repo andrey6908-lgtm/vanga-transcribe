@@ -757,7 +757,9 @@ NAMED_SEAS = [("ЧЁРНОЕ МОРЕ", 34.5, 43.0), ("КАСПИЙСКОЕ МО
               ("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5), ("СЕВЕРНЫЙ ЛЕДОВИТЫЙ ОКЕАН", 90.0, 78.5)]
 
 def _window_countries(okno):
-    """множество ADMIN-имён admin_0-полигонов, хотя бы частично попадающих в окно"""
+    """множество ADMIN-имён admin_0-полигонов, у которых РЕАЛЬНЫЕ точки контура (не просто bbox —
+    у огромных стран типа Китая bbox пересекается почти со всем, а сам контур внутри окна не
+    показывается ни одним пикселем) лежат внутри окна, и таких точек не одна-две на краю."""
     names = set()
     for ft in K.feats():
         for ring in K.rings(ft):
@@ -765,7 +767,9 @@ def _window_countries(okno):
             rlons = [p[0] for p in ring]; rlats = [p[1] for p in ring]
             if max(rlons) < okno.lon[0] or min(rlons) > okno.lon[1]: continue
             if max(rlats) < okno.lat[0] or min(rlats) > okno.lat[1]: continue
-            names.add(K.name_of(ft))
+            inside = sum(1 for lo, la in ring if okno.lon[0] <= lo <= okno.lon[1] and okno.lat[0] <= la <= okno.lat[1])
+            if inside >= 3:
+                names.add(K.name_of(ft))
     return names
 
 def _window_has_context(okno):
