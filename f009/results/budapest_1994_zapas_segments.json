@@ -1,0 +1,1726 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 0.8399999999999972,
+  "end": 4.56,
+  "text": " The international atmosphere is as bad as it has been for years.",
+  "tokens": [
+   50364,
+   440,
+   5058,
+   8018,
+   307,
+   382,
+   1578,
+   382,
+   309,
+   575,
+   668,
+   337,
+   924,
+   13,
+   50594
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15932466565948172,
+  "compression_ratio": 1.595330739299611,
+  "no_speech_prob": 0.37938201427459717,
+  "words": [
+   {
+    "word": " The",
+    "start": 0.8399999999999972,
+    "end": 1.4399999999999986,
+    "probability": 0.49288928508758545
+   },
+   {
+    "word": " international",
+    "start": 1.4399999999999986,
+    "end": 2.04,
+    "probability": 0.9811325669288635
+   },
+   {
+    "word": " atmosphere",
+    "start": 2.04,
+    "end": 2.7,
+    "probability": 0.9950577020645142
+   },
+   {
+    "word": " is",
+    "start": 2.7,
+    "end": 3.0,
+    "probability": 0.9888005256652832
+   },
+   {
+    "word": " as",
+    "start": 3.0,
+    "end": 3.24,
+    "probability": 0.9853277802467346
+   },
+   {
+    "word": " bad",
+    "start": 3.24,
+    "end": 3.38,
+    "probability": 0.9973813891410828
+   },
+   {
+    "word": " as",
+    "start": 3.38,
+    "end": 3.5,
+    "probability": 0.9926376342773438
+   },
+   {
+    "word": " it",
+    "start": 3.5,
+    "end": 3.66,
+    "probability": 0.9946514964103699
+   },
+   {
+    "word": " has",
+    "start": 3.66,
+    "end": 3.82,
+    "probability": 0.9269578456878662
+   },
+   {
+    "word": " been",
+    "start": 3.82,
+    "end": 3.94,
+    "probability": 0.997928261756897
+   },
+   {
+    "word": " for",
+    "start": 3.94,
+    "end": 4.16,
+    "probability": 0.9617413282394409
+   },
+   {
+    "word": " years.",
+    "start": 4.16,
+    "end": 4.56,
+    "probability": 0.9859139919281006
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 5.06,
+  "end": 8.82,
+  "text": " For a week the Americans and Europeans have been trying to conceal their differences over",
+  "tokens": [
+   50594,
+   1171,
+   257,
+   1243,
+   264,
+   6280,
+   293,
+   29746,
+   362,
+   668,
+   1382,
+   281,
+   40170,
+   641,
+   7300,
+   670,
+   50804
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15932466565948172,
+  "compression_ratio": 1.595330739299611,
+  "no_speech_prob": 0.37938201427459717,
+  "words": [
+   {
+    "word": " For",
+    "start": 5.06,
+    "end": 5.12,
+    "probability": 0.9906688332557678
+   },
+   {
+    "word": " a",
+    "start": 5.12,
+    "end": 5.28,
+    "probability": 0.9920744895935059
+   },
+   {
+    "word": " week",
+    "start": 5.28,
+    "end": 5.44,
+    "probability": 0.9978442192077637
+   },
+   {
+    "word": " the",
+    "start": 5.44,
+    "end": 5.64,
+    "probability": 0.5063648819923401
+   },
+   {
+    "word": " Americans",
+    "start": 5.64,
+    "end": 6.04,
+    "probability": 0.9662656188011169
+   },
+   {
+    "word": " and",
+    "start": 6.04,
+    "end": 6.34,
+    "probability": 0.9916561841964722
+   },
+   {
+    "word": " Europeans",
+    "start": 6.34,
+    "end": 6.74,
+    "probability": 0.982149064540863
+   },
+   {
+    "word": " have",
+    "start": 6.74,
+    "end": 6.94,
+    "probability": 0.9797689318656921
+   },
+   {
+    "word": " been",
+    "start": 6.94,
+    "end": 7.14,
+    "probability": 0.9936819076538086
+   },
+   {
+    "word": " trying",
+    "start": 7.14,
+    "end": 7.32,
+    "probability": 0.9979159235954285
+   },
+   {
+    "word": " to",
+    "start": 7.32,
+    "end": 7.56,
+    "probability": 0.9966654181480408
+   },
+   {
+    "word": " conceal",
+    "start": 7.56,
+    "end": 7.86,
+    "probability": 0.9901812672615051
+   },
+   {
+    "word": " their",
+    "start": 7.86,
+    "end": 8.2,
+    "probability": 0.9947426319122314
+   },
+   {
+    "word": " differences",
+    "start": 8.2,
+    "end": 8.56,
+    "probability": 0.9976297616958618
+   },
+   {
+    "word": " over",
+    "start": 8.56,
+    "end": 8.82,
+    "probability": 0.987196683883667
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 8.82,
+  "end": 9.4,
+  "text": " Bosnia.",
+  "tokens": [
+   50804,
+   22264,
+   12679,
+   13,
+   50854
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15932466565948172,
+  "compression_ratio": 1.595330739299611,
+  "no_speech_prob": 0.37938201427459717,
+  "words": [
+   {
+    "word": " Bosnia.",
+    "start": 8.82,
+    "end": 9.4,
+    "probability": 0.9942963421344757
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 9.78,
+  "end": 14.06,
+  "text": " Now the Americans and the Russians are in a very public row over the future of NATO.",
+  "tokens": [
+   50854,
+   823,
+   264,
+   6280,
+   293,
+   264,
+   20605,
+   366,
+   294,
+   257,
+   588,
+   1908,
+   5386,
+   670,
+   264,
+   2027,
+   295,
+   19419,
+   13,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15932466565948172,
+  "compression_ratio": 1.595330739299611,
+  "no_speech_prob": 0.37938201427459717,
+  "words": [
+   {
+    "word": " Now",
+    "start": 9.78,
+    "end": 9.98,
+    "probability": 0.9907379746437073
+   },
+   {
+    "word": " the",
+    "start": 9.98,
+    "end": 10.16,
+    "probability": 0.9384275674819946
+   },
+   {
+    "word": " Americans",
+    "start": 10.16,
+    "end": 10.54,
+    "probability": 0.9858508706092834
+   },
+   {
+    "word": " and",
+    "start": 10.54,
+    "end": 10.72,
+    "probability": 0.9939805269241333
+   },
+   {
+    "word": " the",
+    "start": 10.72,
+    "end": 10.88,
+    "probability": 0.9699431657791138
+   },
+   {
+    "word": " Russians",
+    "start": 10.88,
+    "end": 11.2,
+    "probability": 0.9904764890670776
+   },
+   {
+    "word": " are",
+    "start": 11.2,
+    "end": 11.5,
+    "probability": 0.9956148862838745
+   },
+   {
+    "word": " in",
+    "start": 11.5,
+    "end": 11.6,
+    "probability": 0.9954901337623596
+   },
+   {
+    "word": " a",
+    "start": 11.6,
+    "end": 11.64,
+    "probability": 0.995380163192749
+   },
+   {
+    "word": " very",
+    "start": 11.64,
+    "end": 12.02,
+    "probability": 0.992801308631897
+   },
+   {
+    "word": " public",
+    "start": 12.02,
+    "end": 12.38,
+    "probability": 0.9961638450622559
+   },
+   {
+    "word": " row",
+    "start": 12.38,
+    "end": 12.7,
+    "probability": 0.9560706615447998
+   },
+   {
+    "word": " over",
+    "start": 12.7,
+    "end": 13.12,
+    "probability": 0.9856939911842346
+   },
+   {
+    "word": " the",
+    "start": 13.12,
+    "end": 13.3,
+    "probability": 0.9991713762283325
+   },
+   {
+    "word": " future",
+    "start": 13.3,
+    "end": 13.52,
+    "probability": 0.9984803795814514
+   },
+   {
+    "word": " of",
+    "start": 13.52,
+    "end": 13.74,
+    "probability": 0.997978150844574
+   },
+   {
+    "word": " NATO.",
+    "start": 13.74,
+    "end": 14.06,
+    "probability": 0.9917055368423462
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 0,
+  "start": 14.82,
+  "end": 19.92,
+  "text": " President Yeltsin declared in stronger terms than ever before his opposition to expanding",
+  "tokens": [
+   51114,
+   3117,
+   398,
+   338,
+   1373,
+   259,
+   15489,
+   294,
+   7249,
+   2115,
+   813,
+   1562,
+   949,
+   702,
+   13504,
+   281,
+   14702,
+   51358
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15932466565948172,
+  "compression_ratio": 1.595330739299611,
+  "no_speech_prob": 0.37938201427459717,
+  "words": [
+   {
+    "word": " President",
+    "start": 14.82,
+    "end": 15.06,
+    "probability": 0.9726691246032715
+   },
+   {
+    "word": " Yeltsin",
+    "start": 15.06,
+    "end": 15.46,
+    "probability": 0.9320764243602753
+   },
+   {
+    "word": " declared",
+    "start": 15.46,
+    "end": 15.96,
+    "probability": 0.9915852546691895
+   },
+   {
+    "word": " in",
+    "start": 15.96,
+    "end": 16.38,
+    "probability": 0.6841360330581665
+   },
+   {
+    "word": " stronger",
+    "start": 16.38,
+    "end": 16.74,
+    "probability": 0.9934709072113037
+   },
+   {
+    "word": " terms",
+    "start": 16.74,
+    "end": 17.12,
+    "probability": 0.9989029169082642
+   },
+   {
+    "word": " than",
+    "start": 17.12,
+    "end": 17.38,
+    "probability": 0.985039234161377
+   },
+   {
+    "word": " ever",
+    "start": 17.38,
+    "end": 17.74,
+    "probability": 0.9980347752571106
+   },
+   {
+    "word": " before",
+    "start": 17.74,
+    "end": 18.1,
+    "probability": 0.9983834028244019
+   },
+   {
+    "word": " his",
+    "start": 18.1,
+    "end": 18.6,
+    "probability": 0.8771806359291077
+   },
+   {
+    "word": " opposition",
+    "start": 18.6,
+    "end": 19.1,
+    "probability": 0.9968438148498535
+   },
+   {
+    "word": " to",
+    "start": 19.1,
+    "end": 19.52,
+    "probability": 0.9975549578666687
+   },
+   {
+    "word": " expanding",
+    "start": 19.52,
+    "end": 19.92,
+    "probability": 0.9976843595504761
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 0,
+  "start": 19.92,
+  "end": 21.22,
+  "text": " NATO into Eastern Europe.",
+  "tokens": [
+   51358,
+   19419,
+   666,
+   12901,
+   3315,
+   13,
+   51445
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15932466565948172,
+  "compression_ratio": 1.595330739299611,
+  "no_speech_prob": 0.37938201427459717,
+  "words": [
+   {
+    "word": " NATO",
+    "start": 19.92,
+    "end": 20.28,
+    "probability": 0.9983493089675903
+   },
+   {
+    "word": " into",
+    "start": 20.28,
+    "end": 20.6,
+    "probability": 0.992759108543396
+   },
+   {
+    "word": " Eastern",
+    "start": 20.6,
+    "end": 20.88,
+    "probability": 0.8712644577026367
+   },
+   {
+    "word": " Europe.",
+    "start": 20.88,
+    "end": 21.22,
+    "probability": 0.9974623918533325
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 0,
+  "start": 21.58,
+  "end": 24.36,
+  "text": " He does not want the alliance on his doorstep.",
+  "tokens": [
+   51445,
+   634,
+   775,
+   406,
+   528,
+   264,
+   20995,
+   322,
+   702,
+   2853,
+   16792,
+   13,
+   51668
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15932466565948172,
+  "compression_ratio": 1.595330739299611,
+  "no_speech_prob": 0.37938201427459717,
+  "words": [
+   {
+    "word": " He",
+    "start": 21.58,
+    "end": 21.68,
+    "probability": 0.9933938384056091
+   },
+   {
+    "word": " does",
+    "start": 21.68,
+    "end": 21.94,
+    "probability": 0.9974034428596497
+   },
+   {
+    "word": " not",
+    "start": 21.94,
+    "end": 22.18,
+    "probability": 0.9984671473503113
+   },
+   {
+    "word": " want",
+    "start": 22.18,
+    "end": 22.36,
+    "probability": 0.9985768795013428
+   },
+   {
+    "word": " the",
+    "start": 22.36,
+    "end": 22.62,
+    "probability": 0.9918422698974609
+   },
+   {
+    "word": " alliance",
+    "start": 22.62,
+    "end": 22.92,
+    "probability": 0.6771939396858215
+   },
+   {
+    "word": " on",
+    "start": 22.92,
+    "end": 23.16,
+    "probability": 0.9976918697357178
+   },
+   {
+    "word": " his",
+    "start": 23.16,
+    "end": 23.46,
+    "probability": 0.9986861348152161
+   },
+   {
+    "word": " doorstep.",
+    "start": 23.46,
+    "end": 24.36,
+    "probability": 0.9937274158000946
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 2436,
+  "start": 24.36,
+  "end": 29.92,
+  "text": " We are concerned about the changes that are taking place in NATO.",
+  "tokens": [
+   50364,
+   492,
+   366,
+   5922,
+   466,
+   264,
+   2962,
+   300,
+   366,
+   1940,
+   1081,
+   294,
+   19419,
+   13,
+   50714
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1345077626845416,
+  "compression_ratio": 1.546218487394958,
+  "no_speech_prob": 0.14888904988765717,
+  "words": [
+   {
+    "word": " We",
+    "start": 24.36,
+    "end": 25.16,
+    "probability": 0.4935358464717865
+   },
+   {
+    "word": " are",
+    "start": 25.16,
+    "end": 26.42,
+    "probability": 0.979799211025238
+   },
+   {
+    "word": " concerned",
+    "start": 26.42,
+    "end": 27.26,
+    "probability": 0.993920087814331
+   },
+   {
+    "word": " about",
+    "start": 27.26,
+    "end": 28.24,
+    "probability": 0.9815961718559265
+   },
+   {
+    "word": " the",
+    "start": 28.24,
+    "end": 28.42,
+    "probability": 0.9871419668197632
+   },
+   {
+    "word": " changes",
+    "start": 28.42,
+    "end": 28.64,
+    "probability": 0.993574321269989
+   },
+   {
+    "word": " that",
+    "start": 28.64,
+    "end": 28.82,
+    "probability": 0.9243808388710022
+   },
+   {
+    "word": " are",
+    "start": 28.82,
+    "end": 28.9,
+    "probability": 0.9881709814071655
+   },
+   {
+    "word": " taking",
+    "start": 28.9,
+    "end": 29.1,
+    "probability": 0.9970781803131104
+   },
+   {
+    "word": " place",
+    "start": 29.1,
+    "end": 29.36,
+    "probability": 0.9976194500923157
+   },
+   {
+    "word": " in",
+    "start": 29.36,
+    "end": 29.6,
+    "probability": 0.9934275150299072
+   },
+   {
+    "word": " NATO.",
+    "start": 29.6,
+    "end": 29.92,
+    "probability": 0.9825798869132996
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 2436,
+  "start": 31.2,
+  "end": 33.58,
+  "text": " What is this going to mean for Russia?",
+  "tokens": [
+   50714,
+   708,
+   307,
+   341,
+   516,
+   281,
+   914,
+   337,
+   6797,
+   30,
+   50894
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1345077626845416,
+  "compression_ratio": 1.546218487394958,
+  "no_speech_prob": 0.14888904988765717,
+  "words": [
+   {
+    "word": " What",
+    "start": 31.2,
+    "end": 31.4,
+    "probability": 0.990748941898346
+   },
+   {
+    "word": " is",
+    "start": 31.4,
+    "end": 31.58,
+    "probability": 0.9890419840812683
+   },
+   {
+    "word": " this",
+    "start": 31.58,
+    "end": 31.82,
+    "probability": 0.988401472568512
+   },
+   {
+    "word": " going",
+    "start": 31.82,
+    "end": 31.96,
+    "probability": 0.9975489974021912
+   },
+   {
+    "word": " to",
+    "start": 31.96,
+    "end": 32.2,
+    "probability": 0.9981688261032104
+   },
+   {
+    "word": " mean",
+    "start": 32.2,
+    "end": 32.64,
+    "probability": 0.9989073276519775
+   },
+   {
+    "word": " for",
+    "start": 32.64,
+    "end": 33.22,
+    "probability": 0.9911307096481323
+   },
+   {
+    "word": " Russia?",
+    "start": 33.22,
+    "end": 33.58,
+    "probability": 0.9978359341621399
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 2436,
+  "start": 34.86,
+  "end": 39.44,
+  "text": " Europe not yet having freed itself from the heritage of the Cold War is in danger of plunging",
+  "tokens": [
+   50894,
+   3315,
+   406,
+   1939,
+   1419,
+   21796,
+   2564,
+   490,
+   264,
+   16040,
+   295,
+   264,
+   16918,
+   3630,
+   307,
+   294,
+   4330,
+   295,
+   37663,
+   278,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1345077626845416,
+  "compression_ratio": 1.546218487394958,
+  "no_speech_prob": 0.14888904988765717,
+  "words": [
+   {
+    "word": " Europe",
+    "start": 34.86,
+    "end": 35.0,
+    "probability": 0.9954767823219299
+   },
+   {
+    "word": " not",
+    "start": 35.0,
+    "end": 35.24,
+    "probability": 0.558174192905426
+   },
+   {
+    "word": " yet",
+    "start": 35.24,
+    "end": 35.46,
+    "probability": 0.9841845035552979
+   },
+   {
+    "word": " having",
+    "start": 35.46,
+    "end": 35.78,
+    "probability": 0.7318481802940369
+   },
+   {
+    "word": " freed",
+    "start": 35.78,
+    "end": 36.02,
+    "probability": 0.9924076795578003
+   },
+   {
+    "word": " itself",
+    "start": 36.02,
+    "end": 36.4,
+    "probability": 0.9951962828636169
+   },
+   {
+    "word": " from",
+    "start": 36.4,
+    "end": 36.6,
+    "probability": 0.983041524887085
+   },
+   {
+    "word": " the",
+    "start": 36.6,
+    "end": 36.78,
+    "probability": 0.9976910352706909
+   },
+   {
+    "word": " heritage",
+    "start": 36.78,
+    "end": 37.06,
+    "probability": 0.9901564121246338
+   },
+   {
+    "word": " of",
+    "start": 37.06,
+    "end": 37.22,
+    "probability": 0.9972913861274719
+   },
+   {
+    "word": " the",
+    "start": 37.22,
+    "end": 37.36,
+    "probability": 0.9850633144378662
+   },
+   {
+    "word": " Cold",
+    "start": 37.36,
+    "end": 37.66,
+    "probability": 0.9236518740653992
+   },
+   {
+    "word": " War",
+    "start": 37.66,
+    "end": 37.98,
+    "probability": 0.9969093203544617
+   },
+   {
+    "word": " is",
+    "start": 37.98,
+    "end": 38.42,
+    "probability": 0.7914456725120544
+   },
+   {
+    "word": " in",
+    "start": 38.42,
+    "end": 38.58,
+    "probability": 0.9954179525375366
+   },
+   {
+    "word": " danger",
+    "start": 38.58,
+    "end": 38.86,
+    "probability": 0.9966063499450684
+   },
+   {
+    "word": " of",
+    "start": 38.86,
+    "end": 39.14,
+    "probability": 0.9962726831436157
+   },
+   {
+    "word": " plunging",
+    "start": 39.14,
+    "end": 39.44,
+    "probability": 0.9986603856086731
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "seek": 2436,
+  "start": 39.44,
+  "end": 40.98,
+  "text": " into a cold peace.",
+  "tokens": [
+   51114,
+   666,
+   257,
+   3554,
+   4336,
+   13,
+   51243
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1345077626845416,
+  "compression_ratio": 1.546218487394958,
+  "no_speech_prob": 0.14888904988765717,
+  "words": [
+   {
+    "word": " into",
+    "start": 39.44,
+    "end": 39.62,
+    "probability": 0.9949823021888733
+   },
+   {
+    "word": " a",
+    "start": 39.62,
+    "end": 39.94,
+    "probability": 0.9970159530639648
+   },
+   {
+    "word": " cold",
+    "start": 39.94,
+    "end": 40.22,
+    "probability": 0.8261157274246216
+   },
+   {
+    "word": " peace.",
+    "start": 40.22,
+    "end": 40.98,
+    "probability": 0.9463256597518921
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 2436,
+  "start": 41.98,
+  "end": 46.42,
+  "text": " But President Clinton insisted that no country could block the expansion of the alliance.",
+  "tokens": [
+   51243,
+   583,
+   3117,
+   15445,
+   28456,
+   300,
+   572,
+   1941,
+   727,
+   3461,
+   264,
+   11260,
+   295,
+   264,
+   20995,
+   13,
+   51524
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1345077626845416,
+  "compression_ratio": 1.546218487394958,
+  "no_speech_prob": 0.14888904988765717,
+  "words": [
+   {
+    "word": " But",
+    "start": 41.98,
+    "end": 42.08,
+    "probability": 0.9282501935958862
+   },
+   {
+    "word": " President",
+    "start": 42.08,
+    "end": 42.46,
+    "probability": 0.8675414323806763
+   },
+   {
+    "word": " Clinton",
+    "start": 42.46,
+    "end": 42.76,
+    "probability": 0.9967621564865112
+   },
+   {
+    "word": " insisted",
+    "start": 42.76,
+    "end": 43.3,
+    "probability": 0.9969459176063538
+   },
+   {
+    "word": " that",
+    "start": 43.3,
+    "end": 43.62,
+    "probability": 0.9905019998550415
+   },
+   {
+    "word": " no",
+    "start": 43.62,
+    "end": 43.9,
+    "probability": 0.9922090768814087
+   },
+   {
+    "word": " country",
+    "start": 43.9,
+    "end": 44.38,
+    "probability": 0.9986555576324463
+   },
+   {
+    "word": " could",
+    "start": 44.38,
+    "end": 44.66,
+    "probability": 0.9925699830055237
+   },
+   {
+    "word": " block",
+    "start": 44.66,
+    "end": 44.94,
+    "probability": 0.9971480965614319
+   },
+   {
+    "word": " the",
+    "start": 44.94,
+    "end": 45.32,
+    "probability": 0.997208297252655
+   },
+   {
+    "word": " expansion",
+    "start": 45.32,
+    "end": 45.6,
+    "probability": 0.9987505674362183
+   },
+   {
+    "word": " of",
+    "start": 45.6,
+    "end": 45.88,
+    "probability": 0.9983941912651062
+   },
+   {
+    "word": " the",
+    "start": 45.88,
+    "end": 45.98,
+    "probability": 0.99614018201828
+   },
+   {
+    "word": " alliance.",
+    "start": 45.98,
+    "end": 46.42,
+    "probability": 0.68150395154953
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "seek": 2436,
+  "start": 47.5,
+  "end": 50.8,
+  "text": " NATO will not automatically exclude any nation from joining.",
+  "tokens": [
+   51524,
+   19419,
+   486,
+   406,
+   6772,
+   33536,
+   604,
+   4790,
+   490,
+   5549,
+   13,
+   51732
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1345077626845416,
+  "compression_ratio": 1.546218487394958,
+  "no_speech_prob": 0.14888904988765717,
+  "words": [
+   {
+    "word": " NATO",
+    "start": 47.5,
+    "end": 47.68,
+    "probability": 0.9381095170974731
+   },
+   {
+    "word": " will",
+    "start": 47.68,
+    "end": 47.94,
+    "probability": 0.9935913681983948
+   },
+   {
+    "word": " not",
+    "start": 47.94,
+    "end": 48.16,
+    "probability": 0.9969080090522766
+   },
+   {
+    "word": " automatically",
+    "start": 48.16,
+    "end": 48.82,
+    "probability": 0.9982103109359741
+   },
+   {
+    "word": " exclude",
+    "start": 48.82,
+    "end": 49.34,
+    "probability": 0.9976150989532471
+   },
+   {
+    "word": " any",
+    "start": 49.34,
+    "end": 49.74,
+    "probability": 0.9985690116882324
+   },
+   {
+    "word": " nation",
+    "start": 49.74,
+    "end": 50.12,
+    "probability": 0.9681742191314697
+   },
+   {
+    "word": " from",
+    "start": 50.12,
+    "end": 50.4,
+    "probability": 0.9968841671943665
+   },
+   {
+    "word": " joining.",
+    "start": 50.4,
+    "end": 50.8,
+    "probability": 0.9972398281097412
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "seek": 5080,
+  "start": 50.8,
+  "end": 56.02,
+  "text": " At the same time, no country outside will be allowed to veto expansion.",
+  "tokens": [
+   50364,
+   1711,
+   264,
+   912,
+   565,
+   11,
+   572,
+   1941,
+   2380,
+   486,
+   312,
+   4350,
+   281,
+   42910,
+   11260,
+   13,
+   50614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.156919469004092,
+  "compression_ratio": 1.5241935483870968,
+  "no_speech_prob": 0.37699034810066223,
+  "words": [
+   {
+    "word": " At",
+    "start": 50.8,
+    "end": 51.74,
+    "probability": 0.6256719827651978
+   },
+   {
+    "word": " the",
+    "start": 51.74,
+    "end": 52.0,
+    "probability": 0.9982661604881287
+   },
+   {
+    "word": " same",
+    "start": 52.0,
+    "end": 52.24,
+    "probability": 0.9993314743041992
+   },
+   {
+    "word": " time,",
+    "start": 52.24,
+    "end": 52.48,
+    "probability": 0.9945335388183594
+   },
+   {
+    "word": " no",
+    "start": 52.64,
+    "end": 52.7,
+    "probability": 0.9939481019973755
+   },
+   {
+    "word": " country",
+    "start": 52.7,
+    "end": 53.08,
+    "probability": 0.9886144399642944
+   },
+   {
+    "word": " outside",
+    "start": 53.08,
+    "end": 53.88,
+    "probability": 0.9798623919487
+   },
+   {
+    "word": " will",
+    "start": 53.88,
+    "end": 54.34,
+    "probability": 0.9727184176445007
+   },
+   {
+    "word": " be",
+    "start": 54.34,
+    "end": 54.54,
+    "probability": 0.9988788962364197
+   },
+   {
+    "word": " allowed",
+    "start": 54.54,
+    "end": 54.84,
+    "probability": 0.9963846206665039
+   },
+   {
+    "word": " to",
+    "start": 54.84,
+    "end": 55.14,
+    "probability": 0.9934727549552917
+   },
+   {
+    "word": " veto",
+    "start": 55.14,
+    "end": 55.46,
+    "probability": 0.9942933320999146
+   },
+   {
+    "word": " expansion.",
+    "start": 55.46,
+    "end": 56.02,
+    "probability": 0.9490137696266174
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "seek": 5080,
+  "start": 57.34,
+  "end": 65.76,
+  "text": " But for all the talk of expanding NATO, the Americans are aware the alliance is under threat as never before, principally because of disagreements over Bosnia.",
+  "tokens": [
+   50614,
+   583,
+   337,
+   439,
+   264,
+   751,
+   295,
+   14702,
+   19419,
+   11,
+   264,
+   6280,
+   366,
+   3650,
+   264,
+   20995,
+   307,
+   833,
+   4734,
+   382,
+   1128,
+   949,
+   11,
+   6959,
+   379,
+   570,
+   295,
+   23926,
+   6400,
+   670,
+   22264,
+   12679,
+   13,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.156919469004092,
+  "compression_ratio": 1.5241935483870968,
+  "no_speech_prob": 0.37699034810066223,
+  "words": [
+   {
+    "word": " But",
+    "start": 57.34,
+    "end": 57.42,
+    "probability": 0.9127577543258667
+   },
+   {
+    "word": " for",
+    "start": 57.42,
+    "end": 57.68,
+    "probability": 0.9346760511398315
+   },
+   {
+    "word": " all",
+    "start": 57.68,
+    "end": 57.86,
+    "probability": 0.9936028122901917
+   },
+   {
+    "word": " the",
+    "start": 57.86,
+    "end": 58.08,
+    "probability": 0.985775351524353
+   },
+   {
+    "word": " talk",
+    "start": 58.08,
+    "end": 58.26,
+    "probability": 0.9987332224845886
+   },
+   {
+    "word": " of",
+    "start": 58.26,
+    "end": 58.58,
+    "probability": 0.993350088596344
+   },
+   {
+    "word": " expanding",
+    "start": 58.58,
+    "end": 59.04,
+    "probability": 0.9896106719970703
+   },
+   {
+    "word": " NATO,",
+    "start": 59.04,
+    "end": 59.44,
+    "probability": 0.9955652356147766
+   },
+   {
+    "word": " the",
+    "start": 59.68,
+    "end": 59.82,
+    "probability": 0.9881537556648254
+   },
+   {
+    "word": " Americans",
+    "start": 59.82,
+    "end": 60.16,
+    "probability": 0.9925835132598877
+   },
+   {
+    "word": " are",
+    "start": 60.16,
+    "end": 60.46,
+    "probability": 0.9970954656600952
+   },
+   {
+    "word": " aware",
+    "start": 60.46,
+    "end": 60.62,
+    "probability": 0.9987033605575562
+   },
+   {
+    "word": " the",
+    "start": 60.62,
+    "end": 60.86,
+    "probability": 0.9572023153305054
+   },
+   {
+    "word": " alliance",
+    "start": 60.86,
+    "end": 61.26,
+    "probability": 0.7976135611534119
+   },
+   {
+    "word": " is",
+    "start": 61.26,
+    "end": 61.56,
+    "probability": 0.996742308139801
+   },
+   {
+    "word": " under",
+    "start": 61.56,
+    "end": 61.84,
+    "probability": 0.9892589449882507
+   },
+   {
+    "word": " threat",
+    "start": 61.84,
+    "end": 62.08,
+    "probability": 0.9972946047782898
+   },
+   {
+    "word": " as",
+    "start": 62.08,
+    "end": 62.32,
+    "probability": 0.9208111763000488
+   },
+   {
+    "word": " never",
+    "start": 62.32,
+    "end": 62.5,
+    "probability": 0.9979332685470581
+   },
+   {
+    "word": " before,",
+    "start": 62.5,
+    "end": 63.28,
+    "probability": 0.9987152814865112
+   },
+   {
+    "word": " principally",
+    "start": 63.58,
+    "end": 63.92,
+    "probability": 0.9961237907409668
+   },
+   {
+    "word": " because",
+    "start": 63.92,
+    "end": 64.28,
+    "probability": 0.967420220375061
+   },
+   {
+    "word": " of",
+    "start": 64.28,
+    "end": 64.54,
+    "probability": 0.9975047707557678
+   },
+   {
+    "word": " disagreements",
+    "start": 64.54,
+    "end": 64.96,
+    "probability": 0.9926524758338928
+   },
+   {
+    "word": " over",
+    "start": 64.96,
+    "end": 65.22,
+    "probability": 0.9961852431297302
+   },
+   {
+    "word": " Bosnia.",
+    "start": 65.22,
+    "end": 65.76,
+    "probability": 0.9983559548854828
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "seek": 5080,
+  "start": 66.42,
+  "end": 73.16,
+  "text": " Officials in Washington are reported to have admitted they are in danger of losing not only Bosnia, but NATO as well.",
+  "tokens": [
+   51114,
+   11511,
+   12356,
+   294,
+   6149,
+   366,
+   7055,
+   281,
+   362,
+   14920,
+   436,
+   366,
+   294,
+   4330,
+   295,
+   7027,
+   406,
+   787,
+   22264,
+   12679,
+   11,
+   457,
+   19419,
+   382,
+   731,
+   13,
+   51464
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.156919469004092,
+  "compression_ratio": 1.5241935483870968,
+  "no_speech_prob": 0.37699034810066223,
+  "words": [
+   {
+    "word": " Officials",
+    "start": 66.42,
+    "end": 66.74,
+    "probability": 0.991217315196991
+   },
+   {
+    "word": " in",
+    "start": 66.74,
+    "end": 66.9,
+    "probability": 0.994652509689331
+   },
+   {
+    "word": " Washington",
+    "start": 66.9,
+    "end": 67.32,
+    "probability": 0.9988428354263306
+   },
+   {
+    "word": " are",
+    "start": 67.32,
+    "end": 67.66,
+    "probability": 0.9839991927146912
+   },
+   {
+    "word": " reported",
+    "start": 67.66,
+    "end": 67.92,
+    "probability": 0.9929723739624023
+   },
+   {
+    "word": " to",
+    "start": 67.92,
+    "end": 68.14,
+    "probability": 0.9983659386634827
+   },
+   {
+    "word": " have",
+    "start": 68.14,
+    "end": 68.32,
+    "probability": 0.995926022529602
+   },
+   {
+    "word": " admitted",
+    "start": 68.32,
+    "end": 68.58,
+    "probability": 0.9932700991630554
+   },
+   {
+    "word": " they",
+    "start": 68.58,
+    "end": 68.82,
+    "probability": 0.9631937146186829
+   },
+   {
+    "word": " are",
+    "start": 68.82,
+    "end": 69.1,
+    "probability": 0.9901014566421509
+   },
+   {
+    "word": " in",
+    "start": 69.1,
+    "end": 69.28,
+    "probability": 0.9902798533439636
+   },
+   {
+    "word": " danger",
+    "start": 69.28,
+    "end": 69.76,
+    "probability": 0.9980928301811218
+   },
+   {
+    "word": " of",
+    "start": 69.76,
+    "end": 70.08,
+    "probability": 0.9912340044975281
+   },
+   {
+    "word": " losing",
+    "start": 70.08,
+    "end": 70.44,
+    "probability": 0.9897542595863342
+   },
+   {
+    "word": " not",
+    "start": 70.44,
+    "end": 70.8,
+    "probability": 0.8370067477226257
+   },
+   {
+    "word": " only",
+    "start": 70.8,
+    "end": 71.08,
+    "probability": 0.9990678429603577
+   },
+   {
+    "word": " Bosnia,",
+    "start": 71.08,
+    "end": 71.56,
+    "probability": 0.9976045787334442
+   },
+   {
+    "word": " but",
+    "start": 72.06,
+    "end": 72.18,
+    "probability": 0.9986355900764465
+   },
+   {
+    "word": " NATO",
+    "start": 72.18,
+    "end": 72.52,
+    "probability": 0.996161699295044
+   },
+   {
+    "word": " as",
+    "start": 72.52,
+    "end": 72.8,
+    "probability": 0.9657763838768005
+   },
+   {
+    "word": " well.",
+    "start": 72.8,
+    "end": 73.16,
+    "probability": 0.9991747736930847
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "seek": 5080,
+  "start": 74.0,
+  "end": 75.86,
+  "text": " James Maite's ITN, Budapest.",
+  "tokens": [
+   51464,
+   5678,
+   4042,
+   642,
+   311,
+   6783,
+   45,
+   11,
+   6384,
+   569,
+   377,
+   13,
+   51614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.156919469004092,
+  "compression_ratio": 1.5241935483870968,
+  "no_speech_prob": 0.37699034810066223,
+  "words": [
+   {
+    "word": " James",
+    "start": 74.0,
+    "end": 74.24,
+    "probability": 0.9270299673080444
+   },
+   {
+    "word": " Maite's",
+    "start": 74.24,
+    "end": 74.62,
+    "probability": 0.41851020852724713
+   },
+   {
+    "word": " ITN,",
+    "start": 74.62,
+    "end": 75.2,
+    "probability": 0.9313012659549713
+   },
+   {
+    "word": " Budapest.",
+    "start": 75.32,
+    "end": 75.86,
+    "probability": 0.9991205135981241
+   }
+  ]
+ }
+]

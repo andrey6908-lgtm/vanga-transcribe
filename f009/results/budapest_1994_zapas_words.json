@@ -1,0 +1,1202 @@
+[
+ {
+  "start": 0.84,
+  "end": 1.44,
+  "word": "The",
+  "p": 0.49
+ },
+ {
+  "start": 1.44,
+  "end": 2.04,
+  "word": "international",
+  "p": 0.98
+ },
+ {
+  "start": 2.04,
+  "end": 2.7,
+  "word": "atmosphere",
+  "p": 1.0
+ },
+ {
+  "start": 2.7,
+  "end": 3.0,
+  "word": "is",
+  "p": 0.99
+ },
+ {
+  "start": 3.0,
+  "end": 3.24,
+  "word": "as",
+  "p": 0.99
+ },
+ {
+  "start": 3.24,
+  "end": 3.38,
+  "word": "bad",
+  "p": 1.0
+ },
+ {
+  "start": 3.38,
+  "end": 3.5,
+  "word": "as",
+  "p": 0.99
+ },
+ {
+  "start": 3.5,
+  "end": 3.66,
+  "word": "it",
+  "p": 0.99
+ },
+ {
+  "start": 3.66,
+  "end": 3.82,
+  "word": "has",
+  "p": 0.93
+ },
+ {
+  "start": 3.82,
+  "end": 3.94,
+  "word": "been",
+  "p": 1.0
+ },
+ {
+  "start": 3.94,
+  "end": 4.16,
+  "word": "for",
+  "p": 0.96
+ },
+ {
+  "start": 4.16,
+  "end": 4.56,
+  "word": "years.",
+  "p": 0.99
+ },
+ {
+  "start": 5.06,
+  "end": 5.12,
+  "word": "For",
+  "p": 0.99
+ },
+ {
+  "start": 5.12,
+  "end": 5.28,
+  "word": "a",
+  "p": 0.99
+ },
+ {
+  "start": 5.28,
+  "end": 5.44,
+  "word": "week",
+  "p": 1.0
+ },
+ {
+  "start": 5.44,
+  "end": 5.64,
+  "word": "the",
+  "p": 0.51
+ },
+ {
+  "start": 5.64,
+  "end": 6.04,
+  "word": "Americans",
+  "p": 0.97
+ },
+ {
+  "start": 6.04,
+  "end": 6.34,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 6.34,
+  "end": 6.74,
+  "word": "Europeans",
+  "p": 0.98
+ },
+ {
+  "start": 6.74,
+  "end": 6.94,
+  "word": "have",
+  "p": 0.98
+ },
+ {
+  "start": 6.94,
+  "end": 7.14,
+  "word": "been",
+  "p": 0.99
+ },
+ {
+  "start": 7.14,
+  "end": 7.32,
+  "word": "trying",
+  "p": 1.0
+ },
+ {
+  "start": 7.32,
+  "end": 7.56,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 7.56,
+  "end": 7.86,
+  "word": "conceal",
+  "p": 0.99
+ },
+ {
+  "start": 7.86,
+  "end": 8.2,
+  "word": "their",
+  "p": 0.99
+ },
+ {
+  "start": 8.2,
+  "end": 8.56,
+  "word": "differences",
+  "p": 1.0
+ },
+ {
+  "start": 8.56,
+  "end": 8.82,
+  "word": "over",
+  "p": 0.99
+ },
+ {
+  "start": 8.82,
+  "end": 9.4,
+  "word": "Bosnia.",
+  "p": 0.99
+ },
+ {
+  "start": 9.78,
+  "end": 9.98,
+  "word": "Now",
+  "p": 0.99
+ },
+ {
+  "start": 9.98,
+  "end": 10.16,
+  "word": "the",
+  "p": 0.94
+ },
+ {
+  "start": 10.16,
+  "end": 10.54,
+  "word": "Americans",
+  "p": 0.99
+ },
+ {
+  "start": 10.54,
+  "end": 10.72,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 10.72,
+  "end": 10.88,
+  "word": "the",
+  "p": 0.97
+ },
+ {
+  "start": 10.88,
+  "end": 11.2,
+  "word": "Russians",
+  "p": 0.99
+ },
+ {
+  "start": 11.2,
+  "end": 11.5,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 11.5,
+  "end": 11.6,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 11.6,
+  "end": 11.64,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 11.64,
+  "end": 12.02,
+  "word": "very",
+  "p": 0.99
+ },
+ {
+  "start": 12.02,
+  "end": 12.38,
+  "word": "public",
+  "p": 1.0
+ },
+ {
+  "start": 12.38,
+  "end": 12.7,
+  "word": "row",
+  "p": 0.96
+ },
+ {
+  "start": 12.7,
+  "end": 13.12,
+  "word": "over",
+  "p": 0.99
+ },
+ {
+  "start": 13.12,
+  "end": 13.3,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 13.3,
+  "end": 13.52,
+  "word": "future",
+  "p": 1.0
+ },
+ {
+  "start": 13.52,
+  "end": 13.74,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 13.74,
+  "end": 14.06,
+  "word": "NATO.",
+  "p": 0.99
+ },
+ {
+  "start": 14.82,
+  "end": 15.06,
+  "word": "President",
+  "p": 0.97
+ },
+ {
+  "start": 15.06,
+  "end": 15.46,
+  "word": "Yeltsin",
+  "p": 0.93
+ },
+ {
+  "start": 15.46,
+  "end": 15.96,
+  "word": "declared",
+  "p": 0.99
+ },
+ {
+  "start": 15.96,
+  "end": 16.38,
+  "word": "in",
+  "p": 0.68
+ },
+ {
+  "start": 16.38,
+  "end": 16.74,
+  "word": "stronger",
+  "p": 0.99
+ },
+ {
+  "start": 16.74,
+  "end": 17.12,
+  "word": "terms",
+  "p": 1.0
+ },
+ {
+  "start": 17.12,
+  "end": 17.38,
+  "word": "than",
+  "p": 0.99
+ },
+ {
+  "start": 17.38,
+  "end": 17.74,
+  "word": "ever",
+  "p": 1.0
+ },
+ {
+  "start": 17.74,
+  "end": 18.1,
+  "word": "before",
+  "p": 1.0
+ },
+ {
+  "start": 18.1,
+  "end": 18.6,
+  "word": "his",
+  "p": 0.88
+ },
+ {
+  "start": 18.6,
+  "end": 19.1,
+  "word": "opposition",
+  "p": 1.0
+ },
+ {
+  "start": 19.1,
+  "end": 19.52,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 19.52,
+  "end": 19.92,
+  "word": "expanding",
+  "p": 1.0
+ },
+ {
+  "start": 19.92,
+  "end": 20.28,
+  "word": "NATO",
+  "p": 1.0
+ },
+ {
+  "start": 20.28,
+  "end": 20.6,
+  "word": "into",
+  "p": 0.99
+ },
+ {
+  "start": 20.6,
+  "end": 20.88,
+  "word": "Eastern",
+  "p": 0.87
+ },
+ {
+  "start": 20.88,
+  "end": 21.22,
+  "word": "Europe.",
+  "p": 1.0
+ },
+ {
+  "start": 21.58,
+  "end": 21.68,
+  "word": "He",
+  "p": 0.99
+ },
+ {
+  "start": 21.68,
+  "end": 21.94,
+  "word": "does",
+  "p": 1.0
+ },
+ {
+  "start": 21.94,
+  "end": 22.18,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 22.18,
+  "end": 22.36,
+  "word": "want",
+  "p": 1.0
+ },
+ {
+  "start": 22.36,
+  "end": 22.62,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 22.62,
+  "end": 22.92,
+  "word": "alliance",
+  "p": 0.68
+ },
+ {
+  "start": 22.92,
+  "end": 23.16,
+  "word": "on",
+  "p": 1.0
+ },
+ {
+  "start": 23.16,
+  "end": 23.46,
+  "word": "his",
+  "p": 1.0
+ },
+ {
+  "start": 23.46,
+  "end": 24.36,
+  "word": "doorstep.",
+  "p": 0.99
+ },
+ {
+  "start": 24.36,
+  "end": 25.16,
+  "word": "We",
+  "p": 0.49
+ },
+ {
+  "start": 25.16,
+  "end": 26.42,
+  "word": "are",
+  "p": 0.98
+ },
+ {
+  "start": 26.42,
+  "end": 27.26,
+  "word": "concerned",
+  "p": 0.99
+ },
+ {
+  "start": 27.26,
+  "end": 28.24,
+  "word": "about",
+  "p": 0.98
+ },
+ {
+  "start": 28.24,
+  "end": 28.42,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 28.42,
+  "end": 28.64,
+  "word": "changes",
+  "p": 0.99
+ },
+ {
+  "start": 28.64,
+  "end": 28.82,
+  "word": "that",
+  "p": 0.92
+ },
+ {
+  "start": 28.82,
+  "end": 28.9,
+  "word": "are",
+  "p": 0.99
+ },
+ {
+  "start": 28.9,
+  "end": 29.1,
+  "word": "taking",
+  "p": 1.0
+ },
+ {
+  "start": 29.1,
+  "end": 29.36,
+  "word": "place",
+  "p": 1.0
+ },
+ {
+  "start": 29.36,
+  "end": 29.6,
+  "word": "in",
+  "p": 0.99
+ },
+ {
+  "start": 29.6,
+  "end": 29.92,
+  "word": "NATO.",
+  "p": 0.98
+ },
+ {
+  "start": 31.2,
+  "end": 31.4,
+  "word": "What",
+  "p": 0.99
+ },
+ {
+  "start": 31.4,
+  "end": 31.58,
+  "word": "is",
+  "p": 0.99
+ },
+ {
+  "start": 31.58,
+  "end": 31.82,
+  "word": "this",
+  "p": 0.99
+ },
+ {
+  "start": 31.82,
+  "end": 31.96,
+  "word": "going",
+  "p": 1.0
+ },
+ {
+  "start": 31.96,
+  "end": 32.2,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 32.2,
+  "end": 32.64,
+  "word": "mean",
+  "p": 1.0
+ },
+ {
+  "start": 32.64,
+  "end": 33.22,
+  "word": "for",
+  "p": 0.99
+ },
+ {
+  "start": 33.22,
+  "end": 33.58,
+  "word": "Russia?",
+  "p": 1.0
+ },
+ {
+  "start": 34.86,
+  "end": 35.0,
+  "word": "Europe",
+  "p": 1.0
+ },
+ {
+  "start": 35.0,
+  "end": 35.24,
+  "word": "not",
+  "p": 0.56
+ },
+ {
+  "start": 35.24,
+  "end": 35.46,
+  "word": "yet",
+  "p": 0.98
+ },
+ {
+  "start": 35.46,
+  "end": 35.78,
+  "word": "having",
+  "p": 0.73
+ },
+ {
+  "start": 35.78,
+  "end": 36.02,
+  "word": "freed",
+  "p": 0.99
+ },
+ {
+  "start": 36.02,
+  "end": 36.4,
+  "word": "itself",
+  "p": 1.0
+ },
+ {
+  "start": 36.4,
+  "end": 36.6,
+  "word": "from",
+  "p": 0.98
+ },
+ {
+  "start": 36.6,
+  "end": 36.78,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 36.78,
+  "end": 37.06,
+  "word": "heritage",
+  "p": 0.99
+ },
+ {
+  "start": 37.06,
+  "end": 37.22,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 37.22,
+  "end": 37.36,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 37.36,
+  "end": 37.66,
+  "word": "Cold",
+  "p": 0.92
+ },
+ {
+  "start": 37.66,
+  "end": 37.98,
+  "word": "War",
+  "p": 1.0
+ },
+ {
+  "start": 37.98,
+  "end": 38.42,
+  "word": "is",
+  "p": 0.79
+ },
+ {
+  "start": 38.42,
+  "end": 38.58,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 38.58,
+  "end": 38.86,
+  "word": "danger",
+  "p": 1.0
+ },
+ {
+  "start": 38.86,
+  "end": 39.14,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 39.14,
+  "end": 39.44,
+  "word": "plunging",
+  "p": 1.0
+ },
+ {
+  "start": 39.44,
+  "end": 39.62,
+  "word": "into",
+  "p": 0.99
+ },
+ {
+  "start": 39.62,
+  "end": 39.94,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 39.94,
+  "end": 40.22,
+  "word": "cold",
+  "p": 0.83
+ },
+ {
+  "start": 40.22,
+  "end": 40.98,
+  "word": "peace.",
+  "p": 0.95
+ },
+ {
+  "start": 41.98,
+  "end": 42.08,
+  "word": "But",
+  "p": 0.93
+ },
+ {
+  "start": 42.08,
+  "end": 42.46,
+  "word": "President",
+  "p": 0.87
+ },
+ {
+  "start": 42.46,
+  "end": 42.76,
+  "word": "Clinton",
+  "p": 1.0
+ },
+ {
+  "start": 42.76,
+  "end": 43.3,
+  "word": "insisted",
+  "p": 1.0
+ },
+ {
+  "start": 43.3,
+  "end": 43.62,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 43.62,
+  "end": 43.9,
+  "word": "no",
+  "p": 0.99
+ },
+ {
+  "start": 43.9,
+  "end": 44.38,
+  "word": "country",
+  "p": 1.0
+ },
+ {
+  "start": 44.38,
+  "end": 44.66,
+  "word": "could",
+  "p": 0.99
+ },
+ {
+  "start": 44.66,
+  "end": 44.94,
+  "word": "block",
+  "p": 1.0
+ },
+ {
+  "start": 44.94,
+  "end": 45.32,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 45.32,
+  "end": 45.6,
+  "word": "expansion",
+  "p": 1.0
+ },
+ {
+  "start": 45.6,
+  "end": 45.88,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 45.88,
+  "end": 45.98,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 45.98,
+  "end": 46.42,
+  "word": "alliance.",
+  "p": 0.68
+ },
+ {
+  "start": 47.5,
+  "end": 47.68,
+  "word": "NATO",
+  "p": 0.94
+ },
+ {
+  "start": 47.68,
+  "end": 47.94,
+  "word": "will",
+  "p": 0.99
+ },
+ {
+  "start": 47.94,
+  "end": 48.16,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 48.16,
+  "end": 48.82,
+  "word": "automatically",
+  "p": 1.0
+ },
+ {
+  "start": 48.82,
+  "end": 49.34,
+  "word": "exclude",
+  "p": 1.0
+ },
+ {
+  "start": 49.34,
+  "end": 49.74,
+  "word": "any",
+  "p": 1.0
+ },
+ {
+  "start": 49.74,
+  "end": 50.12,
+  "word": "nation",
+  "p": 0.97
+ },
+ {
+  "start": 50.12,
+  "end": 50.4,
+  "word": "from",
+  "p": 1.0
+ },
+ {
+  "start": 50.4,
+  "end": 50.8,
+  "word": "joining.",
+  "p": 1.0
+ },
+ {
+  "start": 50.8,
+  "end": 51.74,
+  "word": "At",
+  "p": 0.63
+ },
+ {
+  "start": 51.74,
+  "end": 52.0,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 52.0,
+  "end": 52.24,
+  "word": "same",
+  "p": 1.0
+ },
+ {
+  "start": 52.24,
+  "end": 52.48,
+  "word": "time,",
+  "p": 0.99
+ },
+ {
+  "start": 52.64,
+  "end": 52.7,
+  "word": "no",
+  "p": 0.99
+ },
+ {
+  "start": 52.7,
+  "end": 53.08,
+  "word": "country",
+  "p": 0.99
+ },
+ {
+  "start": 53.08,
+  "end": 53.88,
+  "word": "outside",
+  "p": 0.98
+ },
+ {
+  "start": 53.88,
+  "end": 54.34,
+  "word": "will",
+  "p": 0.97
+ },
+ {
+  "start": 54.34,
+  "end": 54.54,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 54.54,
+  "end": 54.84,
+  "word": "allowed",
+  "p": 1.0
+ },
+ {
+  "start": 54.84,
+  "end": 55.14,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 55.14,
+  "end": 55.46,
+  "word": "veto",
+  "p": 0.99
+ },
+ {
+  "start": 55.46,
+  "end": 56.02,
+  "word": "expansion.",
+  "p": 0.95
+ },
+ {
+  "start": 57.34,
+  "end": 57.42,
+  "word": "But",
+  "p": 0.91
+ },
+ {
+  "start": 57.42,
+  "end": 57.68,
+  "word": "for",
+  "p": 0.93
+ },
+ {
+  "start": 57.68,
+  "end": 57.86,
+  "word": "all",
+  "p": 0.99
+ },
+ {
+  "start": 57.86,
+  "end": 58.08,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 58.08,
+  "end": 58.26,
+  "word": "talk",
+  "p": 1.0
+ },
+ {
+  "start": 58.26,
+  "end": 58.58,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 58.58,
+  "end": 59.04,
+  "word": "expanding",
+  "p": 0.99
+ },
+ {
+  "start": 59.04,
+  "end": 59.44,
+  "word": "NATO,",
+  "p": 1.0
+ },
+ {
+  "start": 59.68,
+  "end": 59.82,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 59.82,
+  "end": 60.16,
+  "word": "Americans",
+  "p": 0.99
+ },
+ {
+  "start": 60.16,
+  "end": 60.46,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 60.46,
+  "end": 60.62,
+  "word": "aware",
+  "p": 1.0
+ },
+ {
+  "start": 60.62,
+  "end": 60.86,
+  "word": "the",
+  "p": 0.96
+ },
+ {
+  "start": 60.86,
+  "end": 61.26,
+  "word": "alliance",
+  "p": 0.8
+ },
+ {
+  "start": 61.26,
+  "end": 61.56,
+  "word": "is",
+  "p": 1.0
+ },
+ {
+  "start": 61.56,
+  "end": 61.84,
+  "word": "under",
+  "p": 0.99
+ },
+ {
+  "start": 61.84,
+  "end": 62.08,
+  "word": "threat",
+  "p": 1.0
+ },
+ {
+  "start": 62.08,
+  "end": 62.32,
+  "word": "as",
+  "p": 0.92
+ },
+ {
+  "start": 62.32,
+  "end": 62.5,
+  "word": "never",
+  "p": 1.0
+ },
+ {
+  "start": 62.5,
+  "end": 63.28,
+  "word": "before,",
+  "p": 1.0
+ },
+ {
+  "start": 63.58,
+  "end": 63.92,
+  "word": "principally",
+  "p": 1.0
+ },
+ {
+  "start": 63.92,
+  "end": 64.28,
+  "word": "because",
+  "p": 0.97
+ },
+ {
+  "start": 64.28,
+  "end": 64.54,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 64.54,
+  "end": 64.96,
+  "word": "disagreements",
+  "p": 0.99
+ },
+ {
+  "start": 64.96,
+  "end": 65.22,
+  "word": "over",
+  "p": 1.0
+ },
+ {
+  "start": 65.22,
+  "end": 65.76,
+  "word": "Bosnia.",
+  "p": 1.0
+ },
+ {
+  "start": 66.42,
+  "end": 66.74,
+  "word": "Officials",
+  "p": 0.99
+ },
+ {
+  "start": 66.74,
+  "end": 66.9,
+  "word": "in",
+  "p": 0.99
+ },
+ {
+  "start": 66.9,
+  "end": 67.32,
+  "word": "Washington",
+  "p": 1.0
+ },
+ {
+  "start": 67.32,
+  "end": 67.66,
+  "word": "are",
+  "p": 0.98
+ },
+ {
+  "start": 67.66,
+  "end": 67.92,
+  "word": "reported",
+  "p": 0.99
+ },
+ {
+  "start": 67.92,
+  "end": 68.14,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 68.14,
+  "end": 68.32,
+  "word": "have",
+  "p": 1.0
+ },
+ {
+  "start": 68.32,
+  "end": 68.58,
+  "word": "admitted",
+  "p": 0.99
+ },
+ {
+  "start": 68.58,
+  "end": 68.82,
+  "word": "they",
+  "p": 0.96
+ },
+ {
+  "start": 68.82,
+  "end": 69.1,
+  "word": "are",
+  "p": 0.99
+ },
+ {
+  "start": 69.1,
+  "end": 69.28,
+  "word": "in",
+  "p": 0.99
+ },
+ {
+  "start": 69.28,
+  "end": 69.76,
+  "word": "danger",
+  "p": 1.0
+ },
+ {
+  "start": 69.76,
+  "end": 70.08,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 70.08,
+  "end": 70.44,
+  "word": "losing",
+  "p": 0.99
+ },
+ {
+  "start": 70.44,
+  "end": 70.8,
+  "word": "not",
+  "p": 0.84
+ },
+ {
+  "start": 70.8,
+  "end": 71.08,
+  "word": "only",
+  "p": 1.0
+ },
+ {
+  "start": 71.08,
+  "end": 71.56,
+  "word": "Bosnia,",
+  "p": 1.0
+ },
+ {
+  "start": 72.06,
+  "end": 72.18,
+  "word": "but",
+  "p": 1.0
+ },
+ {
+  "start": 72.18,
+  "end": 72.52,
+  "word": "NATO",
+  "p": 1.0
+ },
+ {
+  "start": 72.52,
+  "end": 72.8,
+  "word": "as",
+  "p": 0.97
+ },
+ {
+  "start": 72.8,
+  "end": 73.16,
+  "word": "well.",
+  "p": 1.0
+ },
+ {
+  "start": 74.0,
+  "end": 74.24,
+  "word": "James",
+  "p": 0.93
+ },
+ {
+  "start": 74.24,
+  "end": 74.62,
+  "word": "Maite's",
+  "p": 0.42
+ },
+ {
+  "start": 74.62,
+  "end": 75.2,
+  "word": "ITN,",
+  "p": 0.93
+ },
+ {
+  "start": 75.32,
+  "end": 75.86,
+  "word": "Budapest.",
+  "p": 1.0
+ }
+]
