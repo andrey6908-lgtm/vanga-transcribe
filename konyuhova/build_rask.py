@@ -1,0 +1,1172 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""КОНЮХОВА — сборщик raskadrovka.json из режиссёрской таблицы RASKADROVKA_LOGIKA.tsv.
+Чистый Python по текстовым файлам (TSV/JSON) — НИКАКИХ тяжёлых операций (PIL/numpy/ffmpeg)
+и НИКАКОГО импорта shot.py/engine — рендер и гейты только в GitHub Actions.
+
+Вход (папка --src, по умолчанию текущая директория konyuhova/ с таблицами Андрея):
+  RASKADROVKA_LOGIKA.tsv, maps.json, ikonki.json, ELEMENTY.tsv (справочно), DOBOR.tsv,
+  foto/sources.tsv, foto/ (листинг файлов для "foto <name>"), voice/timing.json (если уже
+  собран финальный тайминг), golosa.tsv (если агент А1 уже сдал).
+
+Выход (папка --out):
+  raskadrovka.json, istochniki.tsv (отчёт по разрешённым источникам), golosa.json (если
+  golosa.tsv есть), holes.json / holes.txt (список дыр), report.txt (сводка для доклада).
+
+Содержание таблицы не меняется — скрипт только переводит её в формат движка. Всё, что не
+удалось разрешить однозначно, идёт в список дыр, а не подставляется молча."""
+import os, sys, re, csv, json, argparse, unicodedata
+from collections import defaultdict, Counter
+
+# ─────────────────────────────────────────────────────────────── блоки по репликам (задание)
+BLOCKS = [
+    (1, 1, 10), (2, 11, 24), (3, 25, 44), (4, 45, 62), (5, 63, 87),
+    (6, 88, 95), (7, 96, 108), (8, 109, 120),
+]
+
+YT_IDS = {
+    "VNgKJYxvVzU": "YT_VNgKJYxvVzU.mp4", "LhTTpdRV1YA": "YT_LhTTpdRV1YA.mp4",
+    "4C0b5tzLysw": "YT_4C0b5tzLysw.mp4", "fRZy0HM6Nyw": "YT_fRZy0HM6Nyw.mp4",
+    "P0lVzwv4L1c": "YT_P0lVzwv4L1c.mp4", "VI3v_s2lwro": "YT_VI3v_s2lwro.mp4",
+}
+NTV_FILE = "NTV_Zhivaya_Vanga_20231008.mp4"
+
+# текст титров источников — ровно в этом порядке и в этом виде (координатор, 27.12)
+CREDITS_ITEMS = [
+    "Голос Фёдоры Конюховой: НТВ, «Новые русские сенсации. Живая Ванга», 8 октября 2023",
+    "фильм о ней, канал Arshynski, выложен 11 февраля 2012",
+    "беседа с гостями, канал «Шум-Гора», выложена 22 октября 2024",
+    "Архив: «Народные целители», Центрнаучфильм, 1990",
+    "«Войны чёрной и белой магии», режиссёр Виктор Олендер, 1990",
+    "net-film.ru · archive.org",
+    "Печать: «СБ. Беларусь сегодня» (2011, 2019, 2021)",
+    "Onliner и «Хартия-97» (2014)",
+    "ntv.ru · РИА Новости · «Блокнот» · belnovosti.by · fedpress.ru",
+    "Затмение 14 октября 2023 года: NASA",
+    "Хроника — по подписям в кадре",
+    "Сличение голосов и сверка записей выполнены авторами фильма",
+]
+# надпись призыва — стоит неподвижно на кадрах 120/1,2,3, картинка под ней меняется (координатор, 27.12)
+TITLE_PRIZYV = "Что вы думаете? Напишите в комментариях · Подпишитесь на канал"
+
+GOLOSA_FILE_MAP = {"NTV": NTV_FILE, "VNG": "YT_VNgKJYxvVzU.mp4", "LTV": "YT_LhTTpdRV1YA.mp4"}
+
+MOTIONS = {"zoom_in", "zoom_out", "still_zoom", "push", "pan_l", "pan_r", "shake"}
+
+# ─────────────────────────────────────────────────────────────── таблица fx:/scheme:/rec_scale → shot_extra
+# ТОЛЬКО уверенные соответствия по смыслу описания. shot_extra.py ЕЩЁ НЕТ В РЕПО (проверено 27.12) —
+# поля ниже предварительные; при появлении файла надо свериться с реальными именами параметров.
+FX_MAP = {
+    "FRAME-FILM": "film_frame",
+    "FX-SILHOUETTES": "silhouettes",
+    "FX-EIGHT-SILHOUETTES": "silhouettes",
+    "FX-DOTS-SPREAD": "dots",
+    "FX-FIVE-KEYS": "keys5",
+    "FX-FOUR-FRAMES": "frames4",
+    "FX-TEXT-SHRINK": "text_shrink",
+    "FX-HAZE": "haze",
+    "FX-HORIZON-DARK": "horizon_dark",
+    "FX-CROSS-ROW": "cross_row",
+    "FX-TEXT-REBUILD": "text_rebuild",
+    "FX-EYE-DARKEN": "eye_dark",
+    "FX-TRACKS-SPLIT": "tracks2",
+    "FX-CHURCH-GHOST": "ghost_outline",
+    "FX-TWO-LINES": "words_pair",
+    "FX-WORDS-CROSSOUT": "words_pair",
+}
+# FX-SPLIT-FRAME («шов белый») и FX-THREE-WINDOWS — это БАЗЫ (split_freeze/windows3 рисуют белый
+# шов и слияние окон по умолчанию), отдельного наложения не требуют — подтверждено координатором 27.12.
+NO_OVERLAY_NEEDED = {"FX-SPLIT-FRAME", "FX-THREE-WINDOWS"}
+SCHEME_PREFIX = "SCHEME-"
+
+# ─────────────────────────────────────────────────── ТОЧНОЕ соответствие (координатор, 27.12, после
+# проверки реального shot_extra.py в облаке) — берём значения КАК ЕСТЬ, не угадываем сверх этого.
+ID_FIXED = {
+    "FX-SILHOUETTES": {"type": "silhouettes", "n": 6, "mode": "fade"},
+    "FX-EIGHT-SILHOUETTES": {"type": "silhouettes", "n": 8, "mode": "light", "light_n": 3},
+    "FX-DOTS-SPREAD": {"type": "dots", "from_n": 15, "to_text": "миллионы"},
+    "FX-WORDS-CROSSOUT": {"type": "words_pair", "keep": "Я ДУМАЮ", "strike": "я вижу"},
+    "FX-FOUR-FRAMES": {"type": "frames4", "labels": ["Зеленский", "Байден", "Путин", "Лукашенко"]},
+    "FX-CHURCH-GHOST": {"type": "ghost_outline", "shape": "church"},
+    "FX-HORIZON-DARK": {"type": "horizon_dark"},
+    "FX-CROSS-ROW": {"type": "cross_row", "n_filled": 5, "n_empty": 3},
+    "FX-TEXT-REBUILD": {"type": "text_rebuild", "from_text": "30 лет молчания", "to_text": "октябрь 2023 · 48 минут"},
+    "FX-EYE-DARKEN": {"type": "eye_dark"},
+    "FX-CARD-WALL": {"type": "card_wall", "items": ["2012", "2021", "2023", "2024"], "light": 2, "light_text": "осенью"},
+    "FRAME-FILM": {"type": "film_frame"},
+    "BOARD-DEPARTURE": {"type": "board", "text": "Москва — Алма-Ата"},
+    "SCALE-REC": {"type": "rec_scale", "dir": "fwd", "label": "запись"},
+    "SCALE-NODIV": {"type": "rec_scale", "dir": "fwd", "label": "сколько ещё?"},
+    "SCHEME-HAND": {"type": "scheme", "kind": "hand", "labels": ["ладонь", "металл", "проба"]},
+    "SCHEME-CIRCLE": {"type": "scheme", "kind": "circle", "labels": ["исчезло", "началось"]},
+    "SCHEME-CHAIN": {"type": "scheme", "kind": "chain", "labels": ["РИА", "Блокнот", "belnovosti", "Городские легенды"]},
+    "FX-ROUTE-BREAK": {"type": "scheme", "kind": "chain", "labels": ["Москва", "в пути", "Алма-Ата"]},
+    "FX-YEAR-FLIP": {"type": "year", "text": "2025", "anim": "flip", "to": "2026"},
+    "FX-CALENDAR": {"type": "date_strip"},   # items — из описания строки (см. _guess_date_strip_items)
+    "FX-REDLINE": {"type": "words_run", "color": "red"},
+    "FX-BLUELINE": {"type": "words_run", "color": "blue"},
+    "FX-SPLICE-MARK": {"type": "splice_mark", "at": 0.02, "text": "СКЛЕЙКА"},
+    "SCALE-SIMILARITY": {"type": "similarity", "series": "similarity",
+                          "rows": [{"label": "диктор", "fill": 0.8, "color": "blue"},
+                                   {"label": "Федора", "fill": 0.03, "color": "red"}]},
+    "FX-THREE-SEGMENTS": {"type": "segments",
+                           "items": [{"color": "red", "w": 0.42}, {"color": "blue", "w": 0.16}, {"color": "red", "w": 0.42}],
+                           "merge_at": 0.55},
+    "FX-TWO-LINES": {"type": "checklist", "items": ["имён нет", "срок один"]},
+    "FX-EMPTY-FOLDER": {"type": "icon", "name": "empty_folder", "anim": "open"},
+    "FX-PAGES-FAN": {"type": "icon", "name": "papers_fan"},
+    "FX-STAMP-SECRET": {"type": "word", "text": "СЕКРЕТНО", "anim": "stamp"},
+    "FX-REWIND": {"type": "timer", "from": "47:32", "to": "46:58"},
+    "FX-FOUR-WORDS": {"type": "word", "series": "four_words"},   # text/pos — из «...»/pos= самой строки
+}
+# точечные переопределения по конкретному кадру (реплика.кадр) — один и тот же FX-ID даёт РАЗНЫЕ
+# параметры в разных местах (координатор дал обе явно)
+ID_BY_POS = {
+    "9.2": {"type": "tracks2", "mode": "split"},
+    "9.3": {"type": "tracks2", "mode": "blink"},
+    "54.1": {"type": "haze", "dir": "in"},
+    "58.1": {"type": "haze", "dir": "out"},
+}
+# эти fx:-идентификаторы координатор описал словами типа «слова/заголовки из описания», но само
+# ОПИСАНИЕ строки в таблице не называет их буквально (не три конкретных слова и т.п.) — не
+# подставляю, это остаётся дырой на содержание, а не на схему движка.
+CONTENT_HOLE_IDS = {"FX-FIVE-KEYS", "FX-CIRCLE-WORD", "FX-HEADLINE-STACK"}
+
+
+def norm(s):
+    return unicodedata.normalize("NFKC", s or "").strip()
+
+
+# ─────────────────────────────────────────────────────────────── парсинг времени источника
+def _hms_to_sec(s):
+    """'47:14' -> 2834.0 ; '47:14.7' -> 2834.7 ; '06:23' -> 383.0 ; просто число секунд -> float"""
+    s = s.strip()
+    if ":" in s:
+        parts = s.split(":")
+        parts = [float(p) for p in parts]
+        sec = 0.0
+        for p in parts:
+            sec = sec * 60 + p
+        return sec
+    return float(s)
+
+
+def parse_time_range(token):
+    """'47:14-47:16' / '47:04.7-47:09.3' / '360-363' / '8:17-8:20' -> (start_sec, end_sec)"""
+    m = re.match(r"^\s*([0-9:.]+)\s*-\s*([0-9:.]+)\s*$", token)
+    if not m:
+        return None
+    return _hms_to_sec(m.group(1)), _hms_to_sec(m.group(2))
+
+
+# ─────────────────────────────────────────────────────────────── справочники входа
+class Inputs:
+    def __init__(self, src):
+        self.src = src
+        self.maps = json.load(open(os.path.join(src, "maps.json"), encoding="utf-8"))
+        self.ikonki = json.load(open(os.path.join(src, "ikonki.json"), encoding="utf-8"))
+        self.sources = self._load_sources()
+        self.dobor = self._load_dobor()
+        self.foto_root_files = self._list_foto_root()
+        self.golosa_tsv_path = os.path.join(src, "golosa.tsv")
+        self.timing_path = os.path.join(src, "voice", "timing.json")
+        if not os.path.exists(self.timing_path):
+            self.timing_path = os.path.join(src, "timing.json")
+
+    def _load_sources(self):
+        p = os.path.join(self.src, "foto", "sources.tsv")
+        rows = []
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                rd = csv.reader(f, delimiter="\t")
+                header = next(rd, None)
+                for c in rd:
+                    if len(c) < 2:
+                        continue
+                    rows.append({
+                        "file": c[0].strip(),
+                        "who": c[1].strip() if len(c) > 1 else "",
+                        "year": c[2].strip() if len(c) > 2 else "",
+                        "site": c[3].strip() if len(c) > 3 else "",
+                        "url": c[4].strip() if len(c) > 4 else "",
+                    })
+        return rows
+
+    def _load_dobor(self):
+        p = os.path.join(self.src, "DOBOR.tsv")
+        groups = defaultdict(list)
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                rd = csv.reader(f, delimiter="\t")
+                header = next(rd, None)
+                for c in rd:
+                    if len(c) < 8:
+                        c = c + [""] * (8 - len(c))
+                    groups[c[0].strip()].append({
+                        "chto": c[1].strip(), "file": c[2].strip(), "dur": c[3].strip(),
+                        "god": c[4].strip(), "istochnik": c[5].strip(), "chuzhoy": c[6].strip(),
+                        "status": c[7].strip(),
+                    })
+        return groups
+
+    def _list_foto_root(self):
+        p = os.path.join(self.src, "foto")
+        out = {}
+        if os.path.isdir(p):
+            for fn in os.listdir(p):
+                full = os.path.join(p, fn)
+                if os.path.isfile(full):
+                    stem = os.path.splitext(fn)[0]
+                    out[stem] = fn
+        return out
+
+    def load_timing(self):
+        if not os.path.exists(self.timing_path):
+            return None, self.timing_path
+        d = json.load(open(self.timing_path, encoding="utf-8"))
+        entries = d["entries"] if isinstance(d, dict) else d
+        return {int(e["n"]): e for e in entries}, self.timing_path
+
+    def load_golosa_tsv(self):
+        if not os.path.exists(self.golosa_tsv_path):
+            return None
+        rows = []
+        with open(self.golosa_tsv_path, encoding="utf-8") as f:
+            rd = csv.reader(f, delimiter="\t")
+            header = next(rd, None)
+            for c in rd:
+                rows.append(c)
+        return rows
+
+    def find_category(self, category, descr_keywords):
+        """people/places/docs/stills X — поиск по пересечению слов описания с полем who"""
+        cands = [r for r in self.sources if r["file"].startswith(category + "/")]
+        return best_match(cands, descr_keywords)
+
+    def find_stills_ntv(self, seconds_token):
+        """'stills NTV 965s' -> foto/stills/NTV_Zhivaya_Vanga_20231008_965s.jpg"""
+        name = "NTV_Zhivaya_Vanga_20231008_%ss" % seconds_token
+        d = os.path.join(self.src, "foto", "stills")
+        if os.path.isdir(d):
+            for fn in os.listdir(d):
+                if os.path.splitext(fn)[0] == name:
+                    return "stills/" + fn
+        return None
+
+    def find_foto_root(self, stem):
+        fn = self.foto_root_files.get(stem)
+        return ("foto/" + fn) if fn else None
+
+    def find_doc_subfolder(self, folder_name):
+        d = os.path.join(self.src, "foto", "docs", folder_name)
+        if os.path.isdir(d):
+            files = sorted(os.listdir(d))
+            if files:
+                return "docs/%s/%s" % (folder_name, files[0])
+        return None
+
+    def find_doc_file(self, stem):
+        d = os.path.join(self.src, "foto", "docs")
+        if os.path.isdir(d):
+            for fn in os.listdir(d):
+                if os.path.isfile(os.path.join(d, fn)) and os.path.splitext(fn)[0] == stem:
+                    return "docs/" + fn
+        return None
+
+
+# ─────────────────────────────────────────────────────────────── разбор оверлеев
+QUOTE_RE = re.compile(r"«([^»]*)»")
+KV_RE = re.compile(r"(\w[\w-]*)=(«[^»]*»|\S+)")
+
+
+# чисто описательные хвосты без параметров — уже реализованы самим рендером базы (rewind рисует
+# полосы перемотки сам; затемнение в конце TITR/3 делает ov_credits через flag "final") — не наложения
+IGNORE_PHRASES = {"полосы перемотки", "затемнение в конце"}
+
+
+def split_overlay_parts(ov_text):
+    # делим по ';' верхнего уровня — внутри « » точек с запятой не бывает в этой таблице
+    return [p.strip() for p in ov_text.split(";") if p.strip() and p.strip() != "-" and p.strip() not in IGNORE_PHRASES]
+
+
+def parse_kv(text):
+    out = {}
+    for m in KV_RE.finditer(text):
+        k, v = m.group(1), m.group(2)
+        if v.startswith("«") and v.endswith("»"):
+            v = v[1:-1]
+        out[k] = v
+    return out
+
+
+def first_quote(text):
+    m = QUOTE_RE.search(text)
+    return m.group(1) if m else None
+
+
+def best_match(cands, descr_keywords, key=None):
+    """пересечение ключевых слов описания с текстовым полем кандидата (who/chto) — чем больше общих
+    слов, тем выше score; без порога уверенности (решение, подходить ли, принимает вызывающий код)"""
+    kws = set(w.lower() for w in re.findall(r"[a-zA-Zа-яёА-ЯЁ0-9]+", descr_keywords) if len(w) > 2)
+    best, best_score = None, 0
+    for r in cands:
+        text = r.get(key) if key else (r.get("who") or r.get("chto") or "")
+        cand_kws = set(w.lower() for w in re.findall(r"[a-zA-Zа-яёА-ЯЁ0-9]+", text or "") if len(w) > 2)
+        score = len(kws & cand_kws)
+        if score > best_score:
+            best, best_score = r, score
+    return (best, best_score) if best else (None, 0)
+
+
+class Builder:
+    def __init__(self, inp, holes):
+        self.inp = inp
+        self.holes = holes
+
+    # ---------- источники ("база" колонка -> base dict, без t0/t1/motion — те навешиваются выше)
+    def resolve_source(self, frame_ref, base_kind, src_text, motion):
+        inp = self.inp
+        src_text = norm(src_text)
+        base = {}
+
+        if base_kind == "dark":
+            return {"type": "dark"}
+
+        if base_kind == "split":
+            m = re.match(r"^split:\s*(.+?)\s*\|\s*(.+)$", src_text)
+            if not m:
+                self.holes.append("%s: не разобрал split: %r" % (frame_ref, src_text))
+                return None
+            left = self._resolve_photo_or_video_text(frame_ref, m.group(1))
+            right = self._resolve_photo_or_video_text(frame_ref, m.group(2))
+            if left is None or right is None:
+                return None
+            return {"type": "split", "left": left, "right": right}
+
+        if base_kind == "rewind":
+            m = re.match(r"^(NTV|[A-Za-z0-9_-]{6,})\s+([0-9:.]+)-([0-9:.]+)", src_text)
+            speed_m = re.search(r"speed=(\d+(?:\.\d+)?)", src_text)
+            if not m:
+                self.holes.append("%s: не разобрал rewind: %r" % (frame_ref, src_text))
+                return None
+            file_ = NTV_FILE if m.group(1) == "NTV" else YT_IDS.get(m.group(1))
+            if not file_:
+                self.holes.append("%s: неизвестный источник rewind %r" % (frame_ref, m.group(1)))
+                return None
+            s, e = _hms_to_sec(m.group(2)), _hms_to_sec(m.group(3))
+            return {"type": "rewind", "file": file_, "s": min(s, e), "e": max(s, e),
+                    "speed": float(speed_m.group(1)) if speed_m else 6}
+
+        if base_kind == "split_freeze":
+            m = re.match(r"^(NTV|[A-Za-z0-9_-]{6,})\s+t_left=([0-9:.]+)\s+t_right=([0-9:.]+)", src_text)
+            if m:
+                file_ = NTV_FILE if m.group(1) == "NTV" else YT_IDS.get(m.group(1))
+                return {"type": "split_freeze", "file": file_,
+                        "t_left": _hms_to_sec(m.group(2)), "t_right": _hms_to_sec(m.group(3))}
+            # вариант "ДОБРАТЬ-13 дно озера / NTV 24:22 полная вода" — две РАЗНЫЕ половины из разных
+            # источников; движок ov_base split_freeze поддерживает только ОДИН file + t_left/t_right
+            # одного ролика — здесь нужны разные файлы слева/справа, схемой не предусмотрено
+            self.holes.append("%s: split_freeze из двух РАЗНЫХ источников (%r) — схема движка "
+                               "(один file + t_left/t_right) этого не поддерживает, нужна доработка "
+                               "движка или другая раскадровка" % (frame_ref, src_text))
+            return None
+
+        if base_kind == "windows3":
+            parts = [p.strip() for p in src_text.split("/")]
+            items = []
+            for p in parts:
+                item = self._resolve_photo_or_video_text(frame_ref, p)
+                if item is None:
+                    return None
+                items.append(item)
+            return {"type": "windows3", "items": items}
+
+        if base_kind in ("video", "photo"):
+            return self._resolve_photo_or_video_text(frame_ref, src_text, want_type=base_kind)
+
+        self.holes.append("%s: неизвестный тип базы %r" % (frame_ref, base_kind))
+        return None
+
+    def _resolve_photo_or_video_text(self, frame_ref, text, want_type=None):
+        text = norm(text)
+        inp = self.inp
+
+        # NTV mm:ss(.d)-mm:ss(.d) описание
+        m = re.match(r"^NTV\s+([0-9:.]+-[0-9:.]+)\s*(.*)$", text)
+        if m:
+            rng = parse_time_range(m.group(1))
+            if not rng:
+                self.holes.append("%s: не разобрал диапазон NTV %r" % (frame_ref, text))
+                return None
+            return {"type": "video", "file": NTV_FILE, "s": rng[0], "e": rng[1]}
+
+        # YT_ID mm:ss-mm:ss / сек-сек описание
+        for yid, fname in YT_IDS.items():
+            m = re.match(r"^%s\s+([0-9:.]+-[0-9:.]+)\s*(.*)$" % re.escape(yid), text)
+            if m:
+                rng = parse_time_range(m.group(1))
+                if not rng:
+                    self.holes.append("%s: не разобрал диапазон %s %r" % (frame_ref, yid, text))
+                    return None
+                return {"type": "video", "file": fname, "s": rng[0], "e": rng[1]}
+
+        # NTV/YT_ID с ОДНОЙ точкой времени (без диапазона "начало-конец") — встречается в базе windows3
+        # (кадр 107/1: "4C0b5tzLysw 1308 / NTV 18:34 / LhTTpdRV1YA 23:10"), таблица не даёт длину окна —
+        # ДОПУЩЕНИЕ: беру 1-секундное окно от этой точки (помечаю в дырах как допущение, не блокер)
+        m = re.match(r"^NTV\s+([0-9:.]+)\s*(.*)$", text)
+        if m and "-" not in m.group(1):
+            t0 = _hms_to_sec(m.group(1))
+            self.holes.append("ДОПУЩЕНИЕ %s: единственная точка времени NTV %s (без диапазона) — беру "
+                               "окно 1,0 с от неё, нужна проверка" % (frame_ref, m.group(1)))
+            return {"type": "video", "file": NTV_FILE, "s": t0, "e": t0 + 1.0}
+        for yid, fname in YT_IDS.items():
+            m = re.match(r"^%s\s+([0-9:.]+)\s*(.*)$" % re.escape(yid), text)
+            if m and "-" not in m.group(1):
+                t0 = _hms_to_sec(m.group(1))
+                self.holes.append("ДОПУЩЕНИЕ %s: единственная точка времени %s %s (без диапазона) — "
+                                   "беру окно 1,0 с от неё, нужна проверка" % (frame_ref, yid, m.group(1)))
+                return {"type": "video", "file": fname, "s": t0, "e": t0 + 1.0}
+
+        # ДОБРАТЬ-N описание
+        m = re.match(r"^ДОБРАТЬ-(\d+)\s+(.*)$", text)
+        if m:
+            grp, descr = m.group(1), m.group(2)
+            return self._resolve_dobor(frame_ref, grp, descr)
+
+        # people/places/docs/stills X
+        m = re.match(r"^(people|places|docs)\s+(.*)$", text)
+        if m:
+            cat, descr = m.group(1), m.group(2)
+            best, score = inp.find_category(cat, descr)
+            if best and score > 0:
+                return {"type": "photo", "file": best["file"]}
+            self.holes.append("%s: не нашёл в foto/sources.tsv категорию %s по описанию %r "
+                               "(лучший кандидат score=%d)" % (frame_ref, cat, descr, score))
+            return None
+
+        m = re.match(r"^stills\s+NTV\s+(\d+)s\s*(.*)$", text)
+        if m:
+            f = inp.find_stills_ntv(m.group(1))
+            if f:
+                return {"type": "photo", "file": f}
+            self.holes.append("%s: нет файла в foto/stills для %r" % (frame_ref, text))
+            return None
+
+        m = re.match(r"^foto\s+(\S+)\s*(.*)$", text)
+        if m:
+            f = inp.find_foto_root(m.group(1))
+            if f:
+                return {"type": "photo", "file": f}
+            self.holes.append("%s: нет файла foto/%s.*" % (frame_ref, m.group(1)))
+            return None
+
+        self.holes.append("%s: не разобрал источник %r (тип базы=%s)" % (frame_ref, text, want_type))
+        return None
+
+    def _resolve_dobor(self, frame_ref, grp, descr):
+        inp = self.inp
+        rows = inp.dobor.get(grp, [])
+        if not rows:
+            self.holes.append("%s: ДОБРАТЬ-%s — в DOBOR.tsv нет такой группы" % (frame_ref, grp))
+            return None
+        best, score = best_match(rows, descr)
+        if not best:
+            self.holes.append("%s: ДОБРАТЬ-%s %r — нет совпадения в DOBOR.tsv" % (frame_ref, grp, descr))
+            return None
+        status = best["status"].lower()
+        if "брак" in status or "не найдено" in status or not best["file"] or best["file"] == "—":
+            self.holes.append("%s: ДОБРАТЬ-%s %r — найденная строка DOBOR.tsv ПОМЕЧЕНА КАК БРАК/НЕ "
+                               "НАЙДЕНО (%r), файла нет" % (frame_ref, grp, descr, best["status"]))
+            return None
+        fname = os.path.basename(best["file"])
+        return {"type": "video", "file": fname, "s": 0.0, "e": None,  # e уточняется по длительности кадра выше
+                "_dobor_note": "требует просмотра перед нарезкой (группа %s, файл не проверен глазами "
+                                "по правилу «не считать локально») — точный тайм-код не определён" % grp}
+
+    # ---------- наложения
+    def build_overlay(self, frame_ref, part, replika_text_entries=None):
+        inp = self.inp
+        kv = parse_kv(part)
+        q = first_quote(part)
+
+        m = re.match(r"^(\w[\w+-]*)(?::(\S+))?\s*(.*)$", part)
+        if not m:
+            self.holes.append("%s: не разобрал наложение %r" % (frame_ref, part))
+            return None
+        kw, ident, rest = m.group(1), m.group(2), m.group(3)
+
+        # ── точное соответствие по координатору (27.12) — приоритет НАД общей разборкой по keyword
+        if ident in CONTENT_HOLE_IDS:
+            self.holes.append("%s: %s:%s (%r) — координатор подтвердил тип движка, но само содержание "
+                               "(конкретные слова/заголовки) в тексте таблицы не названо буквально, не "
+                               "выдумываю" % (frame_ref, kw, ident, rest))
+            return None
+        if frame_ref in ID_BY_POS:
+            ov = dict(ID_BY_POS[frame_ref])
+            return ("overlay", ov)
+        if ident in ID_FIXED:
+            ov = dict(ID_FIXED[ident])
+            if ov["type"] == "word" and ov.get("series") == "four_words":
+                if q is None:
+                    self.holes.append("%s: FX-FOUR-WORDS без текста в кавычках: %r" % (frame_ref, part))
+                    return None
+                ov["text"] = q
+                if kv.get("pos"):
+                    ov["pos"] = kv["pos"]
+            if ov["type"] == "board" and q:
+                ov["text"] = q
+            if ov["type"] == "timer" and kv.get("pos"):
+                ov["pos"] = kv["pos"]
+            if ov["type"] == "segments" and kv.get("sub"):
+                ov["sub"] = kv["sub"]
+            if ov["type"] == "date_strip":
+                items = self._guess_date_strip_items(rest)
+                if items is None:
+                    self.holes.append("%s: FX-CALENDAR (%r) — в описании нет явного перечня месяцев, "
+                                       "не домысливаю" % (frame_ref, rest))
+                    return None
+                ov["items"] = items
+            if ov["type"] == "words_run":
+                self.holes.append("%s: %s:%s — цвет строки подтверждён (%s), но список слов с "
+                                   "таймингом берётся из пословного тайминга врезки, которого в "
+                                   "GOLOSA.tsv/timing.json нет (там только границы фразы целиком) — "
+                                   "оверлей не строю" % (frame_ref, kw, ident, ov["color"]))
+                return None
+            return ("overlay", ov)
+        if kw == "fx" and ident == "FX-TEXT-SHRINK":
+            return ("overlay", {"type": "text_shrink", "long": rest, "short": ["собака", "чёрные глаза", "война"]})
+        if kw == "fx" and ident == "FX-TWO-FACES":
+            return None   # уже две отдельных photo_print в той же строке — не отдельное наложение
+        if kw == "fx" and ident in ("FX-SPLIT-FRAME", "FX-THREE-WINDOWS"):
+            return None   # реализовано базой (split_freeze/windows3), не наложение
+
+        if kw == "crop":
+            return ("base", "crop", kv.get("crop") or (part.split("=", 1)[1] if "=" in part else None))
+
+        if kw.startswith("frame+source_label"):
+            label = q
+            return ("base", "frame_label", label)
+
+        if kw == "silence":
+            return ("flag", "silence", True)
+        if kw == "no_music":
+            return ("flag", "no_music", True)
+
+        if kw == "voice_diagram":
+            color = ident or "red"
+            ov = {"type": "voice_diagram", "color": color}
+            if kv.get("label"):
+                ov["label"] = kv["label"]
+            return ("overlay", ov)
+
+        if kw == "word":
+            if q is None:
+                self.holes.append("%s: word без текста в кавычках: %r" % (frame_ref, part))
+                return None
+            ov = {"type": "word", "text": q}
+            if kv.get("anim"):
+                ov["anim"] = kv["anim"]
+            if kv.get("pos"):
+                ov["pos"] = kv["pos"]
+            if kv.get("series"):
+                ov["series"] = kv["series"]
+            return ("overlay", ov)
+
+        if kw == "number":
+            if q is None:
+                self.holes.append("%s: number без текста в кавычках: %r" % (frame_ref, part))
+                return None
+            ov = {"type": "number", "text": q}
+            if kv.get("anim"):
+                ov["anim"] = kv["anim"]
+            if kv.get("label_bottom"):
+                ov["label_bottom"] = kv["label_bottom"]
+            if kv.get("label_top"):
+                ov["label_top"] = kv["label_top"]
+            return ("overlay", ov)
+
+        if kw == "year":
+            if q is None:
+                self.holes.append("%s: year без текста в кавычках: %r" % (frame_ref, part))
+                return None
+            ov = {"type": "year", "text": q}
+            if kv.get("anim"):
+                ov["anim"] = kv["anim"]
+            return ("overlay", ov)
+
+        if kw == "plashka":
+            if q is None:
+                self.holes.append("%s: plashka без текста в кавычках: %r" % (frame_ref, part))
+                return None
+            return ("overlay", {"type": "plashka", "text": q})
+
+        if kw == "caption":
+            ov = {"type": "caption"}
+            if q is not None:
+                ov["text"] = q
+            if kv.get("pos"):
+                ov["pos"] = kv["pos"]
+            return ("overlay", ov)
+
+        if kw == "map":
+            if not ident or ident not in inp.maps:
+                self.holes.append("%s: map без известного MAP-ID: %r" % (frame_ref, part))
+                return None
+            return ("overlay", dict(inp.maps[ident]))
+
+        if kw == "icon":
+            if not ident:
+                self.holes.append("%s: icon без ICON-ID: %r" % (frame_ref, part))
+                return None
+            name = inp.ikonki.get(ident)
+            if not name:
+                self.holes.append("%s: %s отсутствует в ikonki.json" % (frame_ref, ident))
+                return None
+            ov = {"type": "icon", "name": name}
+            for k in ("anim", "pos", "from", "to", "n", "size"):
+                if kv.get(k):
+                    ov[k] = kv[k]
+            if kv.get("series"):
+                ov["series"] = kv["series"]
+            return ("overlay", ov)
+
+        if kw == "doc":
+            ov = {"type": "doc"}
+            f = self._resolve_doc_file(frame_ref, ident, rest)
+            if f:
+                ov["file"] = f
+            else:
+                self.holes.append("%s: doc:%s — не нашёл файл скана/скриншота (описание: %r)" % (frame_ref, ident, rest))
+            if kv.get("highlight"):
+                ov["highlight"] = kv["highlight"]
+            if kv.get("sub"):
+                ov["sub"] = kv["sub"]
+            if kv.get("anim"):
+                ov["anim"] = kv["anim"]
+            if kv.get("pos"):
+                ov["pos"] = kv["pos"]
+            return ("overlay", ov)
+
+        if kw == "photo_print" and "официальных портрета" in rest:
+            # "четыре официальных портрета по очереди, по 0,7 с, pos=center" — четыре разных файла по
+            # очереди в ОДНОМ кадре; порядок имён — из примечания строки «Зеленский · Байден · Путин ·
+            # Лукашенко» (кадр 85/1); портретные фото уже есть в foto/sources.tsv (people/*_portrait)
+            ORDER = ["Зеленский", "Байден", "Путин", "Лукашенко"]
+            PFILES = {"Зеленский": "people/zelensky_portrait/zelensky_portrait_01.jpg",
+                      "Байден": "people/biden_portrait/biden_portrait_01.webp",
+                      "Путин": "people/putin_portrait/putin_portrait_01.jpg",
+                      "Лукашенко": "people/lukashenko_portrait/lukashenko_portrait_01.jpg"}
+            m_step = re.search(r"по\s+([0-9.,]+)\s*с", rest)
+            step = float(m_step.group(1).replace(",", ".")) if m_step else 0.7
+            ovs = []
+            for i, name in enumerate(ORDER):
+                ovs.append({"type": "photo_print", "file": PFILES[name], "pos": kv.get("pos", "center"),
+                            "anim": "slide_in", "at": round(i * step, 2), "until": round((i + 1) * step, 2)})
+            return ("overlays", ovs)
+
+        if kw == "photo_print":
+            # "photo_print ДОБРАТЬ Ванга 1980-е pos=left" / "photo_print stills NTV 965s pos=right" /
+            # "photo_print foto tereshkova_1965_congress pos=tr anim=slide_in" / "photo_print people X pos=tr"
+            src_part = re.sub(r"\s+pos=\S+|\s+anim=\S+", "", rest).strip()
+            # "ДОБРАТЬ <описание>" БЕЗ номера группы (не "ДОБРАТЬ-N") — это не ссылка на DOBOR.tsv
+            # (видео), а короткая форма «найти фото по описанию» — ищем по всем категориям sources.tsv
+            base = None
+            if src_part.startswith("ДОБРАТЬ "):
+                descr = src_part[len("ДОБРАТЬ "):]
+                best, score = best_match(self.inp.sources, descr)
+                if best and score > 0:
+                    base = {"type": "photo", "file": best["file"]}
+                else:
+                    self.holes.append("%s: photo_print «ДОБРАТЬ %s» — не нашёл подходящее фото ни в "
+                                       "одной категории foto/sources.tsv" % (frame_ref, descr))
+            else:
+                base = self._resolve_photo_or_video_text(frame_ref, src_part)
+            ov = {"type": "photo_print"}
+            if base and base.get("type") == "photo":
+                ov["file"] = base["file"]
+            elif base and base.get("type") == "video":
+                self.holes.append("%s: photo_print ссылается на видео-кадр (%r) — ov_photo_print "
+                                   "принимает только фото-файл" % (frame_ref, src_part))
+            else:
+                return None
+            if kv.get("pos"):
+                ov["pos"] = kv["pos"]
+            if kv.get("anim"):
+                ov["anim"] = kv["anim"]
+            return ("overlay", ov)
+
+        if kw == "kolodec":
+            if not ident or not ident.isdigit():
+                self.holes.append("%s: kolodec без номера состояния: %r" % (frame_ref, part))
+                return None
+            return ("overlay", {"type": "kolodec", "state": int(ident), "series": "kolodec"})
+
+        if kw == "scale":
+            ov = {"type": "scale"}
+            if kv.get("pos"):
+                ov["pos"] = kv["pos"]
+            self.holes.append("%s: scale:%s — в таблице нет числовых from/to (нужны для ov_scale); "
+                               "по смыслу описания («шкала записи с бегущей отметкой», «без делений») "
+                               "больше похоже на rec_scale (shot_extra) — прошу подтвердить, не "
+                               "подставляю значения наугад" % (frame_ref, ident))
+            return None
+
+        if kw == "title":
+            if q is None:
+                self.holes.append("%s: title без текста в кавычках: %r" % (frame_ref, part))
+                return None
+            return ("overlay", {"type": "title", "text": q})
+
+        if kw == "q":
+            return ("overlay", {"type": "q"})
+
+        if kw == "clock":
+            ov = {"type": "clock"}
+            if kv.get("turns"):
+                ov["turns"] = int(kv["turns"])
+            if kv.get("pos"):
+                ov["pos"] = kv["pos"]
+            if q:
+                ov["time"] = q
+            return ("overlay", ov)
+
+        if kw == "date_strip":
+            # нужен список items — берём ТОЛЬКО если месяцы/значения прямо названы в описании,
+            # иначе это дыра (не выдумываем количество/подписи плиток)
+            items = self._guess_date_strip_items(rest)
+            if items is None:
+                self.holes.append("%s: date_strip:%s — в описании (%r) нет явного перечня подписей "
+                                   "для плиток, не домысливаю" % (frame_ref, ident, rest))
+                return None
+            return ("overlay", {"type": "date_strip", "items": items})
+
+        if kw == "timeline":
+            marks = self._guess_timeline_marks(part)
+            if not marks:
+                self.holes.append("%s: timeline:%s — не разобрал список вех: %r" % (frame_ref, ident, rest))
+                return None
+            return ("overlay", {"type": "timeline", "marks": marks})
+
+        if kw == "checklist":
+            self.holes.append("%s: checklist:%s (%r) — по описанию это «стена карточек», а не список "
+                               "с галочками (ov_checklist); похоже на card_wall из shot_extra.py, "
+                               "которого ещё нет в репо — не подставляю" % (frame_ref, ident, rest))
+            return None
+
+        if kw == "segments":
+            self.holes.append("%s: segments:%s (%r) — нужен список items[{color,w}], в тексте нет "
+                               "точных долей/цветов по порядку, не домысливаю" % (frame_ref, ident, rest))
+            return None
+
+        if kw == "splice_mark":
+            at = kv.get("at")
+            try:
+                at_f = float(at)
+            except (TypeError, ValueError):
+                self.holes.append("%s: splice_mark at=%r — не число (ожидается доля 0..1 длительности "
+                                   "кадра), не подставляю" % (frame_ref, at))
+                return None
+            return ("overlay", {"type": "splice_mark", "text": q or "СКЛЕЙКА", "at": at_f})
+
+        if kw == "timer":
+            self.holes.append("%s: timer:%s (%r) — нужны числовые from/to (таймкоды), в тексте только "
+                               "описание направления, не домысливаю точные значения" % (frame_ref, ident, rest))
+            return None
+
+        if kw == "split_label":
+            left, right = kv.get("left"), kv.get("right")
+            if not left or not right:
+                self.holes.append("%s: split_label без left/right: %r" % (frame_ref, part))
+                return None
+            return ("overlay", {"type": "split_label", "left": left, "right": right})
+
+        if kw == "credits":
+            # полный текст титров (координатор, 27.12) — одинаковый список на все три кадра TITR,
+            # сквозной прогон достраивается постобработкой в main() (seq_t0/seq_dur/final)
+            return ("overlay", {"type": "credits", "series": kv.get("series", "credits"), "items": list(CREDITS_ITEMS)})
+
+        if kw == "similarity":
+            self.holes.append("%s: similarity:%s — нужен список rows[{label,fill,color}], таблица "
+                               "описывает их словами, не числами; series=%s проставлен бы для гейта "
+                               "повторов, но сам оверлей не строю без точных значений fill" %
+                               (frame_ref, ident, kv.get("series")))
+            return None
+
+        if kw == "words_run":
+            self.holes.append("%s: words_run:%s — список слов с таймингом берётся из golosa.json "
+                               "(пословный тайминг врезки), golosa.tsv ещё не сдан агентом А1 — жду" %
+                               (frame_ref, ident))
+            return None
+
+        if kw == "rec_scale":
+            ov = {"type": "rec_scale"}
+            if kv.get("dir"):
+                ov["dir"] = kv["dir"]
+            if kv.get("label"):
+                ov["label"] = kv["label"]
+            return ("overlay", ov)
+
+        if kw == "fx" or kw == "scheme":
+            fxid = ident or ""
+            if fxid in NO_OVERLAY_NEEDED:
+                return None  # уже реализовано базой, не дыра — просто не создаём оверлей
+            mapped = FX_MAP.get(fxid)
+            if not mapped and fxid.startswith(SCHEME_PREFIX):
+                mapped = "scheme"
+            if not mapped:
+                self.holes.append("%s: %s:%s (%r) — нет уверенного соответствия в списке shot_extra "
+                                   "(shot_extra.py ещё не в репо на 27.12), не подставляю" % (frame_ref, kw, fxid, rest))
+                return None
+            ov = {"type": mapped, "note": rest}
+            for k in ("anim", "pos"):
+                if kv.get(k):
+                    ov[k] = kv[k]
+            if q:
+                ov["text"] = q
+            return ("overlay", ov)
+
+        self.holes.append("%s: неизвестное ключевое слово наложения %r (часть: %r)" % (frame_ref, kw, part))
+        return None
+
+    def _resolve_doc_file(self, frame_ref, ident, rest):
+        inp = self.inp
+        known = {
+            "DOC-RIA-2705": "doc_ria_20250527_fedora", "DOC-FEDPRESS": "doc_fedpress_3342876",
+            "DOC-NTV-2793652": "doc_ntv_2793652", "DOC-NASA": "doc_nasa_eclipse_2023oct14",
+            "DOC-SBBY": "doc_sb_by_belorusy_chishche", "DOC-BELNOVOSTI": "doc_belnovosti_24_05_2025",
+            "DOC-BLOKNOT": "doc_bloknot_molchala_30_let", "DOC-RIA-2604": "doc_ria_20260422_yasnovidyaschaya",
+            "DOC-RIA-1601": "doc_ria_20260116_tselitelnitsa", "DOC-TVPROGRAM": "doc_ntv_program_zhivaya_vanga",
+        }
+        known_sub = {
+            "DOC-TICKET": "obrazets_aviabilet_1970", "DOC-SCHEDULE": "obrazets_raspisanie_zd",
+            "DOC-LETOPIS": "obrazets_letopis",
+        }
+        if ident in known:
+            f = inp.find_doc_file(known[ident])
+            if f:
+                return f
+        if ident in known_sub:
+            f = inp.find_doc_subfolder(known_sub[ident])
+            if f:
+                return f
+        if ident == "DOC-ONLINER":
+            # используется для ДВУХ разных публикаций (Onliner 13.02.2014 и перепечатка «Хартии-97») —
+            # файл в foto/docs есть только для Onliner; для «Хартии-97» отдельного скана нет (дыра
+            # регистрируется отдельно в build_overlay через отсутствие file)
+            f = inp.find_doc_file("doc_onliner_belorusskaya_celitelnica")
+            if "хартии" in rest.lower() or "хартия" in rest.lower():
+                return None
+            return f
+        return None
+
+    def _guess_date_strip_items(self, text):
+        months = {"январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август",
+                  "сентябрь", "октябрь", "ноябрь", "декабрь"}
+        low = text.lower()
+        found = [w for w in re.findall(r"[а-яё]+", low) if w in months]
+        return found or None
+
+    def _guess_timeline_marks(self, part):
+        quotes = QUOTE_RE.findall(part)
+        if quotes:
+            marks = [{"text": q} for q in quotes]
+            if marks:
+                marks[-1]["active"] = True
+            return marks
+        years = re.findall(r"\b(19|20)\d{2}\b", part)
+        # ищем полные 4-значные года отдельно (предыдущий regex захватывает только префикс)
+        years = re.findall(r"\b((?:19|20)\d{2})\b", part)
+        if years:
+            marks = [{"text": y} for y in years]
+            if "горит первая" in part:
+                marks[0]["active"] = True
+            return marks
+        return None
+
+
+# ─────────────────────────────────────────────────────────────── основной проход по таблице
+def load_tsv(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for ln in f:
+            ln = ln.rstrip("\n")
+            if not ln.strip():
+                continue
+            c = ln.split("\t")
+            while len(c) < 8:
+                c.append("")
+            rows.append(c)
+    return rows
+
+
+def block_for(n):
+    if n in ("0",):
+        return 1
+    if n == "PAUSE":
+        return 8
+    if n == "TITR":
+        return 8
+    try:
+        ni = int(n)
+    except ValueError:
+        return None
+    for blk, lo, hi in BLOCKS:
+        if lo <= ni <= hi:
+            return blk
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=".")
+    ap.add_argument("--out", default="out_build")
+    a = ap.parse_args()
+    src, out = a.src, a.out
+    os.makedirs(out, exist_ok=True)
+
+    inp = Inputs(src)
+    holes = []
+    b = Builder(inp, holes)
+
+    tsv_rows = load_tsv(os.path.join(src, "RASKADROVKA_LOGIKA.tsv"))
+
+    timing, timing_path = inp.load_timing()
+    timing_is_final = timing is not None and "preview" not in os.path.basename(timing_path).lower()
+    if timing is None:
+        holes.append("ТАЙМИНГ: voice/timing.json не найден (%s) — абсолютное время не считаю, "
+                      "кадры идут с относительным временем внутри своей реплики (0..сумма_нар.)" % timing_path)
+    elif not timing_is_final:
+        holes.append("ТАЙМИНГ: найден только %s — по словам координатора, это ПРЕДВАРИТЕЛЬНЫЙ файл "
+                      "БЕЗ врезок подлинного голоса, абсолютное время по нему считать нельзя. "
+                      "Жду финальный timing.json." % timing_path)
+
+    golosa_tsv = inp.load_golosa_tsv()
+    if golosa_tsv is None:
+        holes.append("GOLOSA: golosa.tsv от агента А1 ещё не сдан — golosa.json не собираю, "
+                      "кадры с voice_diagram/words_run не будут проходить гейт gate_voice_slots")
+
+    # группировка строк по реплике, в порядке файла
+    groups = []
+    cur_n, cur_rows = None, []
+    for r in tsv_rows:
+        n = r[0].strip()
+        if n != cur_n:
+            if cur_rows:
+                groups.append((cur_n, cur_rows))
+            cur_n, cur_rows = n, [r]
+        else:
+            cur_rows.append(r)
+    if cur_rows:
+        groups.append((cur_n, cur_rows))
+
+    frames = []
+    long_frames = []  # дольше 5с после масштабирования (или номинально, если тайминга нет)
+    frame_counter = 0
+
+    for n, rows in groups:
+        blk = block_for(n)
+        nominal_durs = [float(r[2]) for r in rows]
+        total_nominal = sum(nominal_durs)
+
+        # абсолютные границы реплики
+        if n == "0":
+            t0_abs, t1_abs = 0.0, 0.5
+            scale = 1.0
+        elif n == "PAUSE":
+            # ставим после конца реплики 119 — считается ниже, после обработки по порядку (поток
+            # кадров уже отсортирован по файлу, 119 идёт непосредственно перед PAUSE)
+            prev_end = frames[-1]["t1"] if frames else 0.0
+            t0_abs = prev_end
+            t1_abs = t0_abs + total_nominal  # 2,5 с тишины — ровно как задано в таблице
+            scale = 1.0
+        elif n == "TITR":
+            prev_end = frames[-1]["t1"] if frames else 0.0
+            t0_abs = prev_end
+            t1_abs = t0_abs + total_nominal  # три кадра по 6с — фиксированная длительность, не масштабируем
+            scale = 1.0
+        else:
+            ni = int(n)
+            g = timing.get(ni) if timing else None
+            if g is None:
+                prev_end = frames[-1]["t1"] if frames else 0.0
+                t0_abs, t1_abs = prev_end, prev_end + total_nominal
+                scale = 1.0
+                if timing is not None:
+                    holes.append("ТАЙМИНГ: реплики %s нет в timing.json — беру номинальную длину "
+                                  "кадров подряд от конца предыдущей реплики" % n)
+            else:
+                t0_abs, t1_abs = float(g["start"]), float(g["end"])
+                scale = (t1_abs - t0_abs) / total_nominal if total_nominal > 0 else 1.0
+
+        t_cursor = t0_abs
+        for i, r in enumerate(rows):
+            kadr_no, dur_nom, base_kind, src_text, motion, ov_text = r[1], float(r[2]), r[3], r[4], r[5], r[6]
+            note = r[7] if len(r) > 7 else ""
+            frame_ref = "%s.%s" % (n, kadr_no)
+            if n in ("0", "PAUSE", "TITR") or timing is None or timing.get(int(n)) is None:
+                dur = dur_nom
+            else:
+                dur = dur_nom * scale
+            t0, t1 = t_cursor, t_cursor + dur
+            t_cursor = t1
+
+            frame_counter += 1
+            fid = "F%03d" % frame_counter
+
+            base = b.resolve_source(frame_ref, base_kind, src_text, motion)
+            if base is None:
+                base = {"type": base_kind, "_unresolved": True}
+            if base.get("type") in ("video",) and motion in MOTIONS:
+                base["motion"] = motion
+            elif base.get("type") == "video" and motion not in MOTIONS and motion != "-":
+                holes.append("%s: неизвестное движение %r" % (frame_ref, motion))
+            # если источник ДОБРАТЬ дал e=None — подставляем длительность кадра + 1с запаса, обрезая
+            # по заявленной в DOBOR.tsv длительности ролика (если это удалось распарсить)
+            if base.get("type") == "video" and "s" in base and base.get("e") is None:
+                base["e"] = base["s"] + dur + 1.0
+
+            frame = {"id": fid, "block": blk, "t0": round(t0, 3), "t1": round(t1, 3), "base": base}
+
+            crop = None
+            frame_label = None
+            overlays = []
+            for part in split_overlay_parts(ov_text):
+                res = b.build_overlay(frame_ref, part)
+                if res is None:
+                    continue
+                kind = res[0]
+                if kind == "base" and res[1] == "crop":
+                    crop = res[2]
+                elif kind == "base" and res[1] == "frame_label":
+                    frame_label = res[2]
+                elif kind == "flag":
+                    frame[res[1]] = res[2]
+                elif kind == "overlay":
+                    overlays.append(res[1])
+                elif kind == "overlays":
+                    overlays.extend(res[1])
+
+            if crop:
+                frame["base"]["crop"] = crop
+            if frame_label:
+                frame["base"]["frame"] = True
+                frame["base"]["source_label"] = frame_label
+            if "silence" in note.lower() or "тишин" in note.lower():
+                frame.setdefault("silence", True)
+            if "музыки нет" in note.lower() or "музыка уходит" in note.lower():
+                frame.setdefault("no_music", True)
+            if overlays:
+                frame["overlays"] = overlays
+            if any(ov.get("type") == "voice_diagram" for ov in overlays):
+                frame["n"] = ni if n not in ("0", "PAUSE", "TITR") else None
+                if frame["n"] is None:
+                    holes.append("%s: voice_diagram на служебном кадре (%s) — нет номера реплики для n" % (frame_ref, n))
+
+            frames.append(frame)
+
+            hard_limit = 8.0  # как в gates.py MAX_DUR_HARD
+            if dur > 5.0 and n not in ("77",) and n != "TITR":
+                long_frames.append((fid, frame_ref, round(dur, 2)))
+
+    # ---------- постобработка TITR: сквозной прогон титров через три кадра + затемнение на последнем
+    titr_frames = [fr for fr in frames if fr.get("overlays") and
+                   any(ov.get("type") == "credits" for ov in fr["overlays"])]
+    if titr_frames:
+        seq_t0 = titr_frames[0]["t0"]
+        seq_dur = titr_frames[-1]["t1"] - seq_t0
+        for i, fr in enumerate(titr_frames):
+            for ov in fr["overlays"]:
+                if ov.get("type") == "credits":
+                    ov["seq_t0"] = seq_t0
+                    ov["seq_dur"] = seq_dur
+                    if i == len(titr_frames) - 1:
+                        ov["final"] = True   # «затемнение в конце» (координатор, 27.12)
+
+    # ---------- самопроверка на «голый план» (как gate_bare в gates.py) — чтобы не ждать облако
+    bare = [fr["id"] for fr in frames if fr["base"].get("type") in ("video", "photo") and not fr.get("overlays")]
+    if bare:
+        holes.append("ГОЛЫЕ ПЛАНЫ без наложения (из-за нерешённых дыр выше, самопроверка как gate_bare): %s"
+                      % ", ".join(bare))
+
+    # ---------- golosa.json из GOLOSA.tsv (подлинные врезки голоса — только фраза целиком, без
+    # пословного тайминга; words_run всё равно остаётся дырой выше, этого файла достаточно для
+    # voice_diagram и для гейта gate_voice_slots)
+    golosa_path = None
+    if golosa_tsv is not None:
+        entries = []
+        bad_golosa = []
+        for row in golosa_tsv:
+            if not row or not row[0].strip() or not row[0].strip().isdigit():
+                continue  # пропускаем строку "ИТОГО" и пустые
+            try:
+                replika = int(row[0])
+                fileabbr = row[1].strip()
+                video = GOLOSA_FILE_MAP.get(fileabbr)
+                if not video:
+                    bad_golosa.append("GOLOSA.tsv: реплика %s — неизвестный файл %r" % (row[0], fileabbr))
+                    continue
+                start = _hms_to_sec(row[2].strip())
+                end = _hms_to_sec(row[3].strip())
+                dur = float(row[4].strip())
+                text = row[6].strip() if len(row) > 6 else ""
+                note = "; ".join(x.strip() for x in (row[5] if len(row) > 5 else "", row[7] if len(row) > 7 else "") if x.strip())
+            except (ValueError, IndexError) as e:
+                bad_golosa.append("GOLOSA.tsv: не разобрал строку реплики %r (%s)" % (row[0] if row else "?", e))
+                continue
+            entries.append({"replika": replika, "time": _fmt_mmss(start), "video": video,
+                             "start": round(start, 2), "end": round(end, 2), "dur": round(dur, 2),
+                             "text": text, "match": "да", "note": note, "words": []})
+        holes.extend(bad_golosa)
+        golosa_path = os.path.join(out, "golosa.json")
+        json.dump(entries, open(golosa_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        # сверка: у каждого кадра с voice_diagram должен быть n, присутствующий среди entries
+        gol_ns = set(e["replika"] for e in entries)
+        for fr in frames:
+            if fr.get("overlays") and any(ov.get("type") == "voice_diagram" for ov in fr["overlays"]):
+                if fr.get("n") not in gol_ns:
+                    holes.append("%s: voice_diagram без соответствующей реплики в GOLOSA.tsv (n=%r)" % (fr["id"], fr.get("n")))
+        holes.append("GOLOSA: words (пословный тайминг врезки) не заполнены — в GOLOSA.tsv есть только "
+                      "границы фразы целиком, не по словам; words_run (FX-REDLINE/FX-BLUELINE) поэтому "
+                      "остаётся дырой выше")
+
+    # ---------- запись выхода
+    raskadrovka_path = os.path.join(out, "raskadrovka.json")
+    json.dump(frames, open(raskadrovka_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    istochniki_path = os.path.join(out, "istochniki.tsv")
+    with open(istochniki_path, "w", encoding="utf-8") as f:
+        f.write("id\tt0\tt1\tbase_type\tfile\ts\te\tnote\n")
+        for fr in frames:
+            b_ = fr["base"]
+            f.write("%s\t%.3f\t%.3f\t%s\t%s\t%s\t%s\t%s\n" % (
+                fr["id"], fr["t0"], fr["t1"], b_.get("type", ""), b_.get("file", ""),
+                b_.get("s", ""), b_.get("e", ""), b_.get("_dobor_note", "")))
+
+    holes_path = os.path.join(out, "holes.txt")
+    with open(holes_path, "w", encoding="utf-8") as f:
+        for h in holes:
+            f.write(h + "\n")
+    json.dump(holes, open(os.path.join(out, "holes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    total_dur = frames[-1]["t1"] if frames else 0.0
+    report = []
+    report.append("кадров в json: %d" % len(frames))
+    report.append("суммарная длительность: %.1f с (%s)" % (total_dur, _fmt_mmss(total_dur)))
+    report.append("тайминг: %s (%s)" % (timing_path, "ФИНАЛЬНЫЙ" if timing_is_final else "нет/предварительный"))
+    report.append("дыр: %d" % len(holes))
+    report.append("кадров длиннее 5с (без вреки 77 и TITR): %d" % len(long_frames))
+    for fid, ref, d in long_frames:
+        report.append("  - %s (реплика %s): %.2f с" % (fid, ref, d))
+    with open(os.path.join(out, "report.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(report) + "\n")
+    print("\n".join(report))
+
+
+def _fmt_mmss(sec):
+    m = int(sec // 60)
+    s = sec - m * 60
+    return "%d:%05.2f" % (m, s)
+
+
+if __name__ == "__main__":
+    main()
