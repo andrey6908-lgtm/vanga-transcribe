@@ -1,0 +1,129 @@
+name: konyukhova_a3_sheets
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Подготовка
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-pil >/dev/null
+          mkdir -p work/stills work/sheets
+      - name: Скачивание НТВ-видео
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work
+          gh release download konyukhova -R ${{ github.repository }} -p "NTV_Zhivaya_Vanga_20231008.mp4" --clobber
+          ls -lh *.mp4
+      - name: Вытаскивание кадров
+        run: |
+          cd work
+          python3 - <<'PYEOF'
+main_ts = ["00:00","05:40","06:23","06:27","06:31","06:35","08:21","08:24","08:27",
+"10:39","11:04","11:24","14:21","15:10","16:50","18:16","18:34","23:58","24:19","24:22",
+"25:21","25:50","25:53","26:01","26:05","27:16","27:20","27:36","28:38","28:45","28:52",
+"29:17","29:20","29:24","29:28","29:32","29:40","33:45","34:09","34:38","34:50","35:43",
+"36:03","36:29","38:12","38:26","39:10","39:23","39:27","39:30","42:06","42:38","42:55",
+"43:03","43:11","43:52","44:03","44:26","44:36","44:40","44:42","44:46","44:56","45:10",
+"45:37","45:48","46:16","46:28","46:58","47:00","47:04","47:06","47:09","47:14","47:21",
+"47:24","47:28","47:55","47:58"]
+
+def mmss_to_sec(t):
+    m,s = t.split(":")
+    return int(m)*60+int(s)
+
+points = []  # (seconds_float, label, group)
+for t in main_ts:
+    points.append((float(mmss_to_sec(t)), t, "main"))
+
+# fine window 47:04.0-47:10.0 step 0.2
+base = mmss_to_sec("47:04")
+sec = base
+while sec <= base + 6.0 + 1e-6:
+    label = f"47:{sec-2820:04.1f}"  # 2820 = 47:00
+    points.append((round(sec,1), f"47:{(sec-2820):05.1f}", "fine"))
+    sec = round(sec+0.2, 1)
+
+with open("points.txt","w") as f:
+    for sv, label, grp in points:
+        f.write(f"{sv}|{label}|{grp}\n")
+print(f"total points: {len(points)}")
+PYEOF
+          cat points.txt | wc -l
+          mkdir -p stills
+          while IFS='|' read -r sv label grp; do
+            safe=$(echo "$label" | tr ':' '-')
+            ffmpeg -y -ss "$sv" -i NTV_Zhivaya_Vanga_20231008.mp4 -frames:v 1 -s 1280x720 -q:v 2 "stills/${grp}_${safe}.jpg" 2>&1 | tail -1
+          done < points.txt
+          ls stills/ | wc -l
+      - name: Контактные листы по 12 плиток
+        run: |
+          cd work
+          python3 - <<'PYEOF'
+import os, glob
+from PIL import Image, ImageDraw, ImageFont
+
+def load_points():
+    pts = []
+    for line in open("points.txt"):
+        sv, label, grp = line.strip().split("|")
+        safe = label.replace(":", "-")
+        fname = f"stills/{grp}_{safe}.jpg"
+        pts.append((fname, label, grp))
+    return pts
+
+pts = load_points()
+main_pts = [p for p in pts if p[2] == "main"]
+fine_pts = [p for p in pts if p[2] == "fine"]
+
+def make_sheets(pts, prefix, per_sheet=12, cols=4):
+    rows = (per_sheet + cols - 1) // cols
+    tile_w, tile_h = 320, 180
+    label_h = 30
+    sheet_w = cols * tile_w
+    sheet_h = rows * (tile_h + label_h)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
+    except Exception:
+        font = ImageFont.load_default()
+    n_sheets = (len(pts) + per_sheet - 1) // per_sheet
+    out_files = []
+    for si in range(n_sheets):
+        chunk = pts[si*per_sheet:(si+1)*per_sheet]
+        sheet = Image.new("RGB", (sheet_w, sheet_h), (20, 20, 20))
+        draw = ImageDraw.Draw(sheet)
+        for i, (fname, label, grp) in enumerate(chunk):
+            r, c = divmod(i, cols)
+            x = c * tile_w
+            y = r * (tile_h + label_h)
+            if os.path.exists(fname):
+                img = Image.open(fname).convert("RGB").resize((tile_w, tile_h))
+            else:
+                img = Image.new("RGB", (tile_w, tile_h), (255, 0, 0))
+            sheet.paste(img, (x, y))
+            draw.rectangle([x, y+tile_h, x+tile_w, y+tile_h+label_h], fill=(0,0,0))
+            draw.text((x+8, y+tile_h+5), label, fill=(255,255,0), font=font)
+        outname = f"sheets/{prefix}_{si+1:02d}.jpg"
+        sheet.save(outname, quality=90)
+        out_files.append(outname)
+    return out_files
+
+main_out = make_sheets(main_pts, "list_main")
+fine_out = make_sheets(fine_pts, "list_fine")
+print("main sheets:", main_out)
+print("fine sheets:", fine_out)
+PYEOF
+          ls -la sheets/
+      - name: Загрузка листов в релиз
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work
+          if ls sheets/*.jpg 2>/dev/null; then
+            gh release upload konyukhova sheets/*.jpg -R ${{ github.repository }} --clobber
+          fi
