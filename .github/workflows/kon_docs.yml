@@ -1,0 +1,34 @@
+name: kon_docs
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в konyuhova/"
+        default: "kon_docs_plan.json"
+      tag:
+        description: "метка тарбола"
+        default: "docs1"
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/konyuhova/sbor_out_docs_${{ inputs.tag }}
+        run: |
+          cd konyuhova
+          python3 kon_sbor_docs.py ${{ inputs.plan }}
+      - run: |
+          cd konyuhova
+          tar cf kon_docs_${{ inputs.tag }}.tar sbor_out_docs_${{ inputs.tag }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          gh release view kon-docs -R ${{ github.repository }} || gh release create kon-docs -R ${{ github.repository }} --title kon-docs --notes "КОНЮХОВА — сканы документов"
+          gh release upload kon-docs kon_docs_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
