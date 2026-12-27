@@ -1,8 +1,20 @@
 #!/bin/bash
 set -e
 D="$(dirname "$0")/fonts"; mkdir -p "$D"
-curl -sfL -o "$D/Montserrat.ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
-curl -sfL -o "$D/Oswald.ttf"     "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
+get() {  # имя → пробуем несколько зеркал по нескольку раз: сеть в облаке иногда отказывает
+  local name="$1" path="$2"
+  for try in 1 2 3 4 5; do
+    for base in "https://raw.githubusercontent.com/google/fonts/main" "https://cdn.jsdelivr.net/gh/google/fonts@main"; do
+      if curl -sfL --max-time 60 -o "$D/$name.ttf" "$base/$path" && [ "$(stat -c%s "$D/$name.ttf")" -gt 100000 ]; then
+        return 0
+      fi
+    done
+    sleep $((try * 4))
+  done
+  return 1
+}
+get Montserrat "ofl/montserrat/Montserrat%5Bwght%5D.ttf" || exit 1
+get Oswald     "ofl/oswald/Oswald%5Bwght%5D.ttf"         || exit 1
 for f in Montserrat Oswald; do
   sz=$(stat -c%s "$D/$f.ttf"); echo "$f.ttf: $sz байт"
   [ "$sz" -gt 100000 ] || { echo "шрифт $f не скачался"; exit 1; }
