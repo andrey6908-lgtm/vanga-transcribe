@@ -1,6 +1,11 @@
 name: kon_vrezki
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "ретрай: note одного блока (пусто = пересчитать всё)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -26,8 +31,16 @@ jobs:
             VNG) f="YT_VNgKJYxvVzU.mp4" ;;
           esac
           gh release download konyukhova -R ${{ github.repository }} -p "$f" --clobber
+      - name: при ретрае -- забрать прежний words_<src>.json на merge
+        if: github.event.inputs.only != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p konyuhova/results
+          cd konyuhova/results
+          gh release download konyukhova-chunks -R ${{ github.repository }} -p "words_${{ matrix.src }}.json" --clobber || true
       - name: пословный тайминг окон врезок (ru, large-v3)
-        run: cd konyuhova && python3 vrezki_words.py "${{ matrix.src }}"
+        run: cd konyuhova && python3 vrezki_words.py "${{ matrix.src }}" "${{ github.event.inputs.only }}"
       - name: выгрузка
         if: always()
         env:
