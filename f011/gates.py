@@ -43,6 +43,9 @@ def gate_tech_text(frames, bad):
 def gate_files(frames, bad):
     need_video, need_photo = set(), set()
     for f in frames:
+        for ov in f.get("overlays", []):
+            if ov["type"] in ("photo_print", "doc") and "file" in ov and not ov.get("file"):
+                bad.append("ПУСТОЕ ПОЛЕ file: кадр %s, оверлей %s (file=null — убрать оверлей или заполнить)" % (f["id"], ov["type"]))
         for fn in S.used_files(f):
             if any(fn.endswith(ext) for ext in (".mp4", ".mov", ".webm", ".mkv", ".avi")): need_video.add(fn)
             elif fn: need_photo.add(fn)
