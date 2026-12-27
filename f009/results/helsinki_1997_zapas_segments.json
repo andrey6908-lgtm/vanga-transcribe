@@ -1,0 +1,3782 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 3.4600000000000053,
+  "end": 5.32,
+  "text": " Please sit down, everyone.",
+  "tokens": [
+   50364,
+   2555,
+   1394,
+   760,
+   11,
+   1518,
+   13,
+   50614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.26305954673073506,
+  "compression_ratio": 1.3375796178343948,
+  "no_speech_prob": 0.24456049501895905,
+  "words": [
+   {
+    "word": " Please",
+    "start": 3.4600000000000053,
+    "end": 4.06,
+    "probability": 0.27906733751296997
+   },
+   {
+    "word": " sit",
+    "start": 4.06,
+    "end": 4.28,
+    "probability": 0.927667498588562
+   },
+   {
+    "word": " down,",
+    "start": 4.28,
+    "end": 4.4,
+    "probability": 0.9976531863212585
+   },
+   {
+    "word": " everyone.",
+    "start": 4.54,
+    "end": 5.32,
+    "probability": 0.9837859272956848
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 7.02,
+  "end": 8.18,
+  "text": " Don't make me all alone.",
+  "tokens": [
+   50614,
+   1468,
+   380,
+   652,
+   385,
+   439,
+   3312,
+   13,
+   50864
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.26305954673073506,
+  "compression_ratio": 1.3375796178343948,
+  "no_speech_prob": 0.24456049501895905,
+  "words": [
+   {
+    "word": " Don't",
+    "start": 7.02,
+    "end": 7.28,
+    "probability": 0.9632807970046997
+   },
+   {
+    "word": " make",
+    "start": 7.28,
+    "end": 7.44,
+    "probability": 0.9973174929618835
+   },
+   {
+    "word": " me",
+    "start": 7.44,
+    "end": 7.64,
+    "probability": 0.9977903366088867
+   },
+   {
+    "word": " all",
+    "start": 7.64,
+    "end": 7.92,
+    "probability": 0.9856858849525452
+   },
+   {
+    "word": " alone.",
+    "start": 7.92,
+    "end": 8.18,
+    "probability": 0.9390255212783813
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 18.640000000000004,
+  "end": 22.74,
+  "text": " Here in Helsinki, we have addressed three fundamental challenges.",
+  "tokens": [
+   50864,
+   1692,
+   294,
+   45429,
+   41917,
+   11,
+   321,
+   362,
+   13847,
+   1045,
+   8088,
+   4759,
+   13,
+   51514
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.26305954673073506,
+  "compression_ratio": 1.3375796178343948,
+  "no_speech_prob": 0.24456049501895905,
+  "words": [
+   {
+    "word": " Here",
+    "start": 18.640000000000004,
+    "end": 19.24,
+    "probability": 0.8157786130905151
+   },
+   {
+    "word": " in",
+    "start": 19.24,
+    "end": 19.44,
+    "probability": 0.7386329770088196
+   },
+   {
+    "word": " Helsinki,",
+    "start": 19.44,
+    "end": 19.84,
+    "probability": 0.9973528385162354
+   },
+   {
+    "word": " we",
+    "start": 19.88,
+    "end": 20.02,
+    "probability": 0.9976513981819153
+   },
+   {
+    "word": " have",
+    "start": 20.02,
+    "end": 20.24,
+    "probability": 0.9966468214988708
+   },
+   {
+    "word": " addressed",
+    "start": 20.24,
+    "end": 20.62,
+    "probability": 0.9939540028572083
+   },
+   {
+    "word": " three",
+    "start": 20.62,
+    "end": 21.44,
+    "probability": 0.9841912984848022
+   },
+   {
+    "word": " fundamental",
+    "start": 21.44,
+    "end": 22.1,
+    "probability": 0.9987242817878723
+   },
+   {
+    "word": " challenges.",
+    "start": 22.1,
+    "end": 22.74,
+    "probability": 0.9975455403327942
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 23.580000000000005,
+  "end": 29.22,
+  "text": " First, building an undivided, democratic, and peaceful Europe for the first time in history.",
+  "tokens": [
+   51514,
+   2386,
+   11,
+   2390,
+   364,
+   674,
+   1843,
+   292,
+   11,
+   15337,
+   11,
+   293,
+   13962,
+   3315,
+   337,
+   264,
+   700,
+   565,
+   294,
+   2503,
+   13,
+   51814
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.26305954673073506,
+  "compression_ratio": 1.3375796178343948,
+  "no_speech_prob": 0.24456049501895905,
+  "words": [
+   {
+    "word": " First,",
+    "start": 23.580000000000005,
+    "end": 24.18,
+    "probability": 0.9917542934417725
+   },
+   {
+    "word": " building",
+    "start": 24.52,
+    "end": 24.9,
+    "probability": 0.9900972843170166
+   },
+   {
+    "word": " an",
+    "start": 24.9,
+    "end": 25.1,
+    "probability": 0.9651433229446411
+   },
+   {
+    "word": " undivided,",
+    "start": 25.1,
+    "end": 25.64,
+    "probability": 0.9976949493090311
+   },
+   {
+    "word": " democratic,",
+    "start": 25.66,
+    "end": 26.16,
+    "probability": 0.9939073920249939
+   },
+   {
+    "word": " and",
+    "start": 26.28,
+    "end": 26.42,
+    "probability": 0.9892770051956177
+   },
+   {
+    "word": " peaceful",
+    "start": 26.42,
+    "end": 26.72,
+    "probability": 0.9982176423072815
+   },
+   {
+    "word": " Europe",
+    "start": 26.72,
+    "end": 27.38,
+    "probability": 0.9984437823295593
+   },
+   {
+    "word": " for",
+    "start": 27.38,
+    "end": 27.96,
+    "probability": 0.8945333361625671
+   },
+   {
+    "word": " the",
+    "start": 27.96,
+    "end": 28.08,
+    "probability": 0.9993734955787659
+   },
+   {
+    "word": " first",
+    "start": 28.08,
+    "end": 28.3,
+    "probability": 0.9993959665298462
+   },
+   {
+    "word": " time",
+    "start": 28.3,
+    "end": 28.48,
+    "probability": 0.9991369843482971
+   },
+   {
+    "word": " in",
+    "start": 28.48,
+    "end": 28.68,
+    "probability": 0.9989689588546753
+   },
+   {
+    "word": " history.",
+    "start": 28.68,
+    "end": 29.22,
+    "probability": 0.9982869029045105
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 2922,
+  "start": 29.22,
+  "end": 35.38,
+  "text": " Second, continuing to lead the world away from the nuclear threat.",
+  "tokens": [
+   50364,
+   5736,
+   11,
+   9289,
+   281,
+   1477,
+   264,
+   1002,
+   1314,
+   490,
+   264,
+   8179,
+   4734,
+   13,
+   50726
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.10499894959586008,
+  "compression_ratio": 1.5265700483091786,
+  "no_speech_prob": 0.16824646294116974,
+  "words": [
+   {
+    "word": " Second,",
+    "start": 29.22,
+    "end": 30.42,
+    "probability": 0.35632744431495667
+   },
+   {
+    "word": " continuing",
+    "start": 31.3,
+    "end": 31.82,
+    "probability": 0.9893158674240112
+   },
+   {
+    "word": " to",
+    "start": 31.82,
+    "end": 32.54,
+    "probability": 0.9956939220428467
+   },
+   {
+    "word": " lead",
+    "start": 32.54,
+    "end": 32.78,
+    "probability": 0.9924988150596619
+   },
+   {
+    "word": " the",
+    "start": 32.78,
+    "end": 32.98,
+    "probability": 0.9975475668907166
+   },
+   {
+    "word": " world",
+    "start": 32.98,
+    "end": 33.36,
+    "probability": 0.9980720281600952
+   },
+   {
+    "word": " away",
+    "start": 33.36,
+    "end": 34.02,
+    "probability": 0.993939995765686
+   },
+   {
+    "word": " from",
+    "start": 34.02,
+    "end": 34.36,
+    "probability": 0.997051477432251
+   },
+   {
+    "word": " the",
+    "start": 34.36,
+    "end": 34.52,
+    "probability": 0.963600218296051
+   },
+   {
+    "word": " nuclear",
+    "start": 34.52,
+    "end": 34.88,
+    "probability": 0.995157778263092
+   },
+   {
+    "word": " threat.",
+    "start": 34.88,
+    "end": 35.38,
+    "probability": 0.9975155591964722
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 2922,
+  "start": 36.16,
+  "end": 43.14,
+  "text": " And third, forging new ties of trade and investment that will help Russia to complete its remarkable",
+  "tokens": [
+   50726,
+   400,
+   2636,
+   11,
+   337,
+   3249,
+   777,
+   14039,
+   295,
+   4923,
+   293,
+   6078,
+   300,
+   486,
+   854,
+   6797,
+   281,
+   3566,
+   1080,
+   12802,
+   51052
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.10499894959586008,
+  "compression_ratio": 1.5265700483091786,
+  "no_speech_prob": 0.16824646294116974,
+  "words": [
+   {
+    "word": " And",
+    "start": 36.16,
+    "end": 36.62,
+    "probability": 0.9576423764228821
+   },
+   {
+    "word": " third,",
+    "start": 36.62,
+    "end": 37.16,
+    "probability": 0.9371072053909302
+   },
+   {
+    "word": " forging",
+    "start": 37.78,
+    "end": 38.1,
+    "probability": 0.9904009103775024
+   },
+   {
+    "word": " new",
+    "start": 38.1,
+    "end": 38.4,
+    "probability": 0.997305154800415
+   },
+   {
+    "word": " ties",
+    "start": 38.4,
+    "end": 38.78,
+    "probability": 0.9946448802947998
+   },
+   {
+    "word": " of",
+    "start": 38.78,
+    "end": 39.16,
+    "probability": 0.9954752326011658
+   },
+   {
+    "word": " trade",
+    "start": 39.16,
+    "end": 39.4,
+    "probability": 0.9988507032394409
+   },
+   {
+    "word": " and",
+    "start": 39.4,
+    "end": 39.68,
+    "probability": 0.9960583448410034
+   },
+   {
+    "word": " investment",
+    "start": 39.68,
+    "end": 40.16,
+    "probability": 0.9976867437362671
+   },
+   {
+    "word": " that",
+    "start": 40.16,
+    "end": 40.92,
+    "probability": 0.9593273997306824
+   },
+   {
+    "word": " will",
+    "start": 40.92,
+    "end": 41.14,
+    "probability": 0.9967748522758484
+   },
+   {
+    "word": " help",
+    "start": 41.14,
+    "end": 41.32,
+    "probability": 0.9981933236122131
+   },
+   {
+    "word": " Russia",
+    "start": 41.32,
+    "end": 41.6,
+    "probability": 0.997452437877655
+   },
+   {
+    "word": " to",
+    "start": 41.6,
+    "end": 42.0,
+    "probability": 0.9643616676330566
+   },
+   {
+    "word": " complete",
+    "start": 42.0,
+    "end": 42.18,
+    "probability": 0.9966076612472534
+   },
+   {
+    "word": " its",
+    "start": 42.18,
+    "end": 42.46,
+    "probability": 0.9759223461151123
+   },
+   {
+    "word": " remarkable",
+    "start": 42.46,
+    "end": 43.14,
+    "probability": 0.9946298599243164
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 2922,
+  "start": 43.14,
+  "end": 49.36,
+  "text": " transformation to a market economy and will bring greater prosperity to both our peoples.",
+  "tokens": [
+   51052,
+   9887,
+   281,
+   257,
+   2142,
+   5010,
+   293,
+   486,
+   1565,
+   5044,
+   22434,
+   281,
+   1293,
+   527,
+   16915,
+   13,
+   51448
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.10499894959586008,
+  "compression_ratio": 1.5265700483091786,
+  "no_speech_prob": 0.16824646294116974,
+  "words": [
+   {
+    "word": " transformation",
+    "start": 43.14,
+    "end": 43.9,
+    "probability": 0.9938741326332092
+   },
+   {
+    "word": " to",
+    "start": 43.9,
+    "end": 44.74,
+    "probability": 0.9676728844642639
+   },
+   {
+    "word": " a",
+    "start": 44.74,
+    "end": 44.96,
+    "probability": 0.9920529127120972
+   },
+   {
+    "word": " market",
+    "start": 44.96,
+    "end": 45.16,
+    "probability": 0.9816537499427795
+   },
+   {
+    "word": " economy",
+    "start": 45.16,
+    "end": 45.76,
+    "probability": 0.9933100938796997
+   },
+   {
+    "word": " and",
+    "start": 45.76,
+    "end": 46.52,
+    "probability": 0.5177236199378967
+   },
+   {
+    "word": " will",
+    "start": 46.52,
+    "end": 46.76,
+    "probability": 0.9719751477241516
+   },
+   {
+    "word": " bring",
+    "start": 46.76,
+    "end": 46.86,
+    "probability": 0.9985559582710266
+   },
+   {
+    "word": " greater",
+    "start": 46.86,
+    "end": 47.2,
+    "probability": 0.9936248064041138
+   },
+   {
+    "word": " prosperity",
+    "start": 47.2,
+    "end": 47.9,
+    "probability": 0.9983217120170593
+   },
+   {
+    "word": " to",
+    "start": 47.9,
+    "end": 48.5,
+    "probability": 0.9903166890144348
+   },
+   {
+    "word": " both",
+    "start": 48.5,
+    "end": 48.72,
+    "probability": 0.9918975830078125
+   },
+   {
+    "word": " our",
+    "start": 48.72,
+    "end": 48.98,
+    "probability": 0.9892709255218506
+   },
+   {
+    "word": " peoples.",
+    "start": 48.98,
+    "end": 49.36,
+    "probability": 0.9893772602081299
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 2922,
+  "start": 50.98,
+  "end": 54.28,
+  "text": " A Europe undivided and democratic must be a secure Europe.",
+  "tokens": [
+   51448,
+   316,
+   3315,
+   674,
+   1843,
+   292,
+   293,
+   15337,
+   1633,
+   312,
+   257,
+   7144,
+   3315,
+   13,
+   51664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.10499894959586008,
+  "compression_ratio": 1.5265700483091786,
+  "no_speech_prob": 0.16824646294116974,
+  "words": [
+   {
+    "word": " A",
+    "start": 50.98,
+    "end": 51.18,
+    "probability": 0.9755825400352478
+   },
+   {
+    "word": " Europe",
+    "start": 51.18,
+    "end": 51.4,
+    "probability": 0.9950945377349854
+   },
+   {
+    "word": " undivided",
+    "start": 51.4,
+    "end": 51.96,
+    "probability": 0.9793933431307474
+   },
+   {
+    "word": " and",
+    "start": 51.96,
+    "end": 52.12,
+    "probability": 0.9963364601135254
+   },
+   {
+    "word": " democratic",
+    "start": 52.12,
+    "end": 52.72,
+    "probability": 0.9838231205940247
+   },
+   {
+    "word": " must",
+    "start": 52.72,
+    "end": 53.16,
+    "probability": 0.9878644347190857
+   },
+   {
+    "word": " be",
+    "start": 53.16,
+    "end": 53.36,
+    "probability": 0.9987888932228088
+   },
+   {
+    "word": " a",
+    "start": 53.36,
+    "end": 53.52,
+    "probability": 0.9978271126747131
+   },
+   {
+    "word": " secure",
+    "start": 53.52,
+    "end": 53.8,
+    "probability": 0.9920159578323364
+   },
+   {
+    "word": " Europe.",
+    "start": 53.8,
+    "end": 54.28,
+    "probability": 0.9947088956832886
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 5428,
+  "start": 55.04000000000001,
+  "end": 61.2,
+  "text": " NATO is the bedrock of Europe's security and the tie that binds the United States to that",
+  "tokens": [
+   50364,
+   19419,
+   307,
+   264,
+   2901,
+   17799,
+   295,
+   3315,
+   311,
+   3825,
+   293,
+   264,
+   7582,
+   300,
+   41515,
+   264,
+   2824,
+   3040,
+   281,
+   300,
+   50701
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15519041238829148,
+  "compression_ratio": 1.688073394495413,
+  "no_speech_prob": 0.36731618642807007,
+  "words": [
+   {
+    "word": " NATO",
+    "start": 55.04000000000001,
+    "end": 55.64000000000001,
+    "probability": 0.6871798634529114
+   },
+   {
+    "word": " is",
+    "start": 55.64000000000001,
+    "end": 56.24,
+    "probability": 0.9870632290840149
+   },
+   {
+    "word": " the",
+    "start": 56.24,
+    "end": 56.42,
+    "probability": 0.4644840359687805
+   },
+   {
+    "word": " bedrock",
+    "start": 56.42,
+    "end": 56.78,
+    "probability": 0.997380405664444
+   },
+   {
+    "word": " of",
+    "start": 56.78,
+    "end": 57.02,
+    "probability": 0.9846254587173462
+   },
+   {
+    "word": " Europe's",
+    "start": 57.02,
+    "end": 57.36,
+    "probability": 0.9132817983627319
+   },
+   {
+    "word": " security",
+    "start": 57.36,
+    "end": 57.8,
+    "probability": 0.9979150891304016
+   },
+   {
+    "word": " and",
+    "start": 57.8,
+    "end": 58.2,
+    "probability": 0.7834904193878174
+   },
+   {
+    "word": " the",
+    "start": 58.2,
+    "end": 58.42,
+    "probability": 0.9850581288337708
+   },
+   {
+    "word": " tie",
+    "start": 58.42,
+    "end": 58.62,
+    "probability": 0.9800224304199219
+   },
+   {
+    "word": " that",
+    "start": 58.62,
+    "end": 58.84,
+    "probability": 0.9936949610710144
+   },
+   {
+    "word": " binds",
+    "start": 58.84,
+    "end": 59.0,
+    "probability": 0.9921980500221252
+   },
+   {
+    "word": " the",
+    "start": 59.0,
+    "end": 59.22,
+    "probability": 0.9966633915901184
+   },
+   {
+    "word": " United",
+    "start": 59.22,
+    "end": 59.5,
+    "probability": 0.9891782999038696
+   },
+   {
+    "word": " States",
+    "start": 59.5,
+    "end": 60.22,
+    "probability": 0.9980631470680237
+   },
+   {
+    "word": " to",
+    "start": 60.22,
+    "end": 60.92,
+    "probability": 0.9954705238342285
+   },
+   {
+    "word": " that",
+    "start": 60.92,
+    "end": 61.2,
+    "probability": 0.9956432580947876
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 5428,
+  "start": 61.2,
+  "end": 61.7,
+  "text": " security.",
+  "tokens": [
+   50701,
+   3825,
+   13,
+   50790
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15519041238829148,
+  "compression_ratio": 1.688073394495413,
+  "no_speech_prob": 0.36731618642807007,
+  "words": [
+   {
+    "word": " security.",
+    "start": 61.2,
+    "end": 61.7,
+    "probability": 0.9950089454650879
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "seek": 5428,
+  "start": 62.78,
+  "end": 68.2,
+  "text": " That is why the United States has led the way in adapting NATO to new missions, in opening",
+  "tokens": [
+   50790,
+   663,
+   307,
+   983,
+   264,
+   2824,
+   3040,
+   575,
+   4684,
+   264,
+   636,
+   294,
+   34942,
+   19419,
+   281,
+   777,
+   13744,
+   11,
+   294,
+   5193,
+   51057
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15519041238829148,
+  "compression_ratio": 1.688073394495413,
+  "no_speech_prob": 0.36731618642807007,
+  "words": [
+   {
+    "word": " That",
+    "start": 62.78,
+    "end": 62.84,
+    "probability": 0.9886021018028259
+   },
+   {
+    "word": " is",
+    "start": 62.84,
+    "end": 63.0,
+    "probability": 0.9882043600082397
+   },
+   {
+    "word": " why",
+    "start": 63.0,
+    "end": 63.14,
+    "probability": 0.9984226226806641
+   },
+   {
+    "word": " the",
+    "start": 63.14,
+    "end": 63.32,
+    "probability": 0.9966676831245422
+   },
+   {
+    "word": " United",
+    "start": 63.32,
+    "end": 63.58,
+    "probability": 0.995879054069519
+   },
+   {
+    "word": " States",
+    "start": 63.58,
+    "end": 63.92,
+    "probability": 0.9985053539276123
+   },
+   {
+    "word": " has",
+    "start": 63.92,
+    "end": 64.16,
+    "probability": 0.9836581349372864
+   },
+   {
+    "word": " led",
+    "start": 64.16,
+    "end": 64.28,
+    "probability": 0.9480975866317749
+   },
+   {
+    "word": " the",
+    "start": 64.28,
+    "end": 64.52,
+    "probability": 0.997989296913147
+   },
+   {
+    "word": " way",
+    "start": 64.52,
+    "end": 65.2,
+    "probability": 0.9995177984237671
+   },
+   {
+    "word": " in",
+    "start": 65.2,
+    "end": 65.66,
+    "probability": 0.9721121788024902
+   },
+   {
+    "word": " adapting",
+    "start": 65.66,
+    "end": 65.98,
+    "probability": 0.9868329167366028
+   },
+   {
+    "word": " NATO",
+    "start": 65.98,
+    "end": 66.36,
+    "probability": 0.9962271451950073
+   },
+   {
+    "word": " to",
+    "start": 66.36,
+    "end": 66.52,
+    "probability": 0.9889748096466064
+   },
+   {
+    "word": " new",
+    "start": 66.52,
+    "end": 66.72,
+    "probability": 0.9798506498336792
+   },
+   {
+    "word": " missions,",
+    "start": 66.72,
+    "end": 67.24,
+    "probability": 0.9969040751457214
+   },
+   {
+    "word": " in",
+    "start": 67.78,
+    "end": 67.92,
+    "probability": 0.9234083294868469
+   },
+   {
+    "word": " opening",
+    "start": 67.92,
+    "end": 68.2,
+    "probability": 0.9990758895874023
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 5428,
+  "start": 68.2,
+  "end": 72.76,
+  "text": " its doors to new members, in strengthening its ties to nonmembers through the Partnership",
+  "tokens": [
+   51057,
+   1080,
+   8077,
+   281,
+   777,
+   2679,
+   11,
+   294,
+   28224,
+   1080,
+   14039,
+   281,
+   2107,
+   17886,
+   1616,
+   807,
+   264,
+   49589,
+   51286
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15519041238829148,
+  "compression_ratio": 1.688073394495413,
+  "no_speech_prob": 0.36731618642807007,
+  "words": [
+   {
+    "word": " its",
+    "start": 68.2,
+    "end": 68.48,
+    "probability": 0.9143105149269104
+   },
+   {
+    "word": " doors",
+    "start": 68.48,
+    "end": 68.66,
+    "probability": 0.9943861961364746
+   },
+   {
+    "word": " to",
+    "start": 68.66,
+    "end": 68.8,
+    "probability": 0.9844436645507812
+   },
+   {
+    "word": " new",
+    "start": 68.8,
+    "end": 68.96,
+    "probability": 0.9793750643730164
+   },
+   {
+    "word": " members,",
+    "start": 68.96,
+    "end": 69.36,
+    "probability": 0.9950013756752014
+   },
+   {
+    "word": " in",
+    "start": 70.12,
+    "end": 70.38,
+    "probability": 0.9574252963066101
+   },
+   {
+    "word": " strengthening",
+    "start": 70.38,
+    "end": 70.68,
+    "probability": 0.9991089701652527
+   },
+   {
+    "word": " its",
+    "start": 70.68,
+    "end": 71.04,
+    "probability": 0.9975683093070984
+   },
+   {
+    "word": " ties",
+    "start": 71.04,
+    "end": 71.24,
+    "probability": 0.9991305470466614
+   },
+   {
+    "word": " to",
+    "start": 71.24,
+    "end": 71.48,
+    "probability": 0.9706079363822937
+   },
+   {
+    "word": " nonmembers",
+    "start": 71.48,
+    "end": 72.0,
+    "probability": 0.82620041569074
+   },
+   {
+    "word": " through",
+    "start": 72.0,
+    "end": 72.2,
+    "probability": 0.5596853494644165
+   },
+   {
+    "word": " the",
+    "start": 72.2,
+    "end": 72.36,
+    "probability": 0.9931983351707458
+   },
+   {
+    "word": " Partnership",
+    "start": 72.36,
+    "end": 72.76,
+    "probability": 0.9483936429023743
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "seek": 5428,
+  "start": 72.76,
+  "end": 79.84,
+  "text": " for Peace, in seeking to forge a strong, practical partnership between NATO and Russia.",
+  "tokens": [
+   51286,
+   337,
+   13204,
+   11,
+   294,
+   11670,
+   281,
+   38741,
+   257,
+   2068,
+   11,
+   8496,
+   9982,
+   1296,
+   19419,
+   293,
+   6797,
+   13,
+   51725
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15519041238829148,
+  "compression_ratio": 1.688073394495413,
+  "no_speech_prob": 0.36731618642807007,
+  "words": [
+   {
+    "word": " for",
+    "start": 72.76,
+    "end": 72.98,
+    "probability": 0.9703823328018188
+   },
+   {
+    "word": " Peace,",
+    "start": 72.98,
+    "end": 73.46,
+    "probability": 0.9949309229850769
+   },
+   {
+    "word": " in",
+    "start": 74.0,
+    "end": 74.2,
+    "probability": 0.6416620016098022
+   },
+   {
+    "word": " seeking",
+    "start": 74.2,
+    "end": 74.5,
+    "probability": 0.9992668032646179
+   },
+   {
+    "word": " to",
+    "start": 74.5,
+    "end": 74.8,
+    "probability": 0.9966669678688049
+   },
+   {
+    "word": " forge",
+    "start": 74.8,
+    "end": 74.96,
+    "probability": 0.997752845287323
+   },
+   {
+    "word": " a",
+    "start": 74.96,
+    "end": 75.16,
+    "probability": 0.9980829954147339
+   },
+   {
+    "word": " strong,",
+    "start": 75.16,
+    "end": 75.8,
+    "probability": 0.9975360631942749
+   },
+   {
+    "word": " practical",
+    "start": 75.8,
+    "end": 76.44,
+    "probability": 0.9692285060882568
+   },
+   {
+    "word": " partnership",
+    "start": 76.44,
+    "end": 77.3,
+    "probability": 0.9938023090362549
+   },
+   {
+    "word": " between",
+    "start": 77.3,
+    "end": 78.26,
+    "probability": 0.9952700734138489
+   },
+   {
+    "word": " NATO",
+    "start": 78.26,
+    "end": 78.82,
+    "probability": 0.9991937279701233
+   },
+   {
+    "word": " and",
+    "start": 78.82,
+    "end": 79.38,
+    "probability": 0.9994708895683289
+   },
+   {
+    "word": " Russia.",
+    "start": 79.38,
+    "end": 79.84,
+    "probability": 0.9993564486503601
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "seek": 7984,
+  "start": 80.98,
+  "end": 86.1,
+  "text": " We are building a new NATO just as the Russian people are building a new Russia.",
+  "tokens": [
+   50364,
+   492,
+   366,
+   2390,
+   257,
+   777,
+   19419,
+   445,
+   382,
+   264,
+   7220,
+   561,
+   366,
+   2390,
+   257,
+   777,
+   6797,
+   13,
+   50710
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19535749098833868,
+  "compression_ratio": 1.5972222222222223,
+  "no_speech_prob": 0.49400773644447327,
+  "words": [
+   {
+    "word": " We",
+    "start": 80.98,
+    "end": 81.5,
+    "probability": 0.5279139280319214
+   },
+   {
+    "word": " are",
+    "start": 81.5,
+    "end": 81.68,
+    "probability": 0.9621727466583252
+   },
+   {
+    "word": " building",
+    "start": 81.68,
+    "end": 81.96,
+    "probability": 0.9948915243148804
+   },
+   {
+    "word": " a",
+    "start": 81.96,
+    "end": 82.14,
+    "probability": 0.987083911895752
+   },
+   {
+    "word": " new",
+    "start": 82.14,
+    "end": 82.26,
+    "probability": 0.993626594543457
+   },
+   {
+    "word": " NATO",
+    "start": 82.26,
+    "end": 82.64,
+    "probability": 0.9840197563171387
+   },
+   {
+    "word": " just",
+    "start": 82.64,
+    "end": 83.02,
+    "probability": 0.5634121894836426
+   },
+   {
+    "word": " as",
+    "start": 83.02,
+    "end": 83.24,
+    "probability": 0.995853066444397
+   },
+   {
+    "word": " the",
+    "start": 83.24,
+    "end": 83.38,
+    "probability": 0.9866905212402344
+   },
+   {
+    "word": " Russian",
+    "start": 83.38,
+    "end": 83.6,
+    "probability": 0.9743492007255554
+   },
+   {
+    "word": " people",
+    "start": 83.6,
+    "end": 84.16,
+    "probability": 0.9951114058494568
+   },
+   {
+    "word": " are",
+    "start": 84.16,
+    "end": 85.04,
+    "probability": 0.9714880585670471
+   },
+   {
+    "word": " building",
+    "start": 85.04,
+    "end": 85.3,
+    "probability": 0.9963871240615845
+   },
+   {
+    "word": " a",
+    "start": 85.3,
+    "end": 85.48,
+    "probability": 0.9911283254623413
+   },
+   {
+    "word": " new",
+    "start": 85.48,
+    "end": 85.66,
+    "probability": 0.9955819249153137
+   },
+   {
+    "word": " Russia.",
+    "start": 85.66,
+    "end": 86.1,
+    "probability": 0.6862910985946655
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "seek": 7984,
+  "start": 86.86,
+  "end": 92.08,
+  "text": " I am determined that Russia will become a respected partner with NATO in making the",
+  "tokens": [
+   50710,
+   286,
+   669,
+   9540,
+   300,
+   6797,
+   486,
+   1813,
+   257,
+   20020,
+   4975,
+   365,
+   19419,
+   294,
+   1455,
+   264,
+   50967
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19535749098833868,
+  "compression_ratio": 1.5972222222222223,
+  "no_speech_prob": 0.49400773644447327,
+  "words": [
+   {
+    "word": " I",
+    "start": 86.86,
+    "end": 87.06,
+    "probability": 0.9836310148239136
+   },
+   {
+    "word": " am",
+    "start": 87.06,
+    "end": 87.24,
+    "probability": 0.9222030639648438
+   },
+   {
+    "word": " determined",
+    "start": 87.24,
+    "end": 87.54,
+    "probability": 0.9980826377868652
+   },
+   {
+    "word": " that",
+    "start": 87.54,
+    "end": 87.76,
+    "probability": 0.987006664276123
+   },
+   {
+    "word": " Russia",
+    "start": 87.76,
+    "end": 88.02,
+    "probability": 0.9958099126815796
+   },
+   {
+    "word": " will",
+    "start": 88.02,
+    "end": 88.6,
+    "probability": 0.9872614145278931
+   },
+   {
+    "word": " become",
+    "start": 88.6,
+    "end": 89.0,
+    "probability": 0.9863533973693848
+   },
+   {
+    "word": " a",
+    "start": 89.0,
+    "end": 89.18,
+    "probability": 0.9743005633354187
+   },
+   {
+    "word": " respected",
+    "start": 89.18,
+    "end": 89.64,
+    "probability": 0.9500238299369812
+   },
+   {
+    "word": " partner",
+    "start": 89.64,
+    "end": 90.04,
+    "probability": 0.9984229803085327
+   },
+   {
+    "word": " with",
+    "start": 90.04,
+    "end": 90.28,
+    "probability": 0.9949294328689575
+   },
+   {
+    "word": " NATO",
+    "start": 90.28,
+    "end": 90.76,
+    "probability": 0.9974910020828247
+   },
+   {
+    "word": " in",
+    "start": 90.76,
+    "end": 91.56,
+    "probability": 0.9549510478973389
+   },
+   {
+    "word": " making",
+    "start": 91.56,
+    "end": 91.86,
+    "probability": 0.9991419315338135
+   },
+   {
+    "word": " the",
+    "start": 91.86,
+    "end": 92.08,
+    "probability": 0.9971815347671509
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "seek": 7984,
+  "start": 92.08,
+  "end": 95.56,
+  "text": " future for all of Europe peaceful and secure.",
+  "tokens": [
+   50967,
+   2027,
+   337,
+   439,
+   295,
+   3315,
+   13962,
+   293,
+   7144,
+   13,
+   51218
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19535749098833868,
+  "compression_ratio": 1.5972222222222223,
+  "no_speech_prob": 0.49400773644447327,
+  "words": [
+   {
+    "word": " future",
+    "start": 92.08,
+    "end": 92.3,
+    "probability": 0.9995915293693542
+   },
+   {
+    "word": " for",
+    "start": 92.3,
+    "end": 92.54,
+    "probability": 0.9928283095359802
+   },
+   {
+    "word": " all",
+    "start": 92.54,
+    "end": 92.84,
+    "probability": 0.9991880059242249
+   },
+   {
+    "word": " of",
+    "start": 92.84,
+    "end": 93.04,
+    "probability": 0.9970874190330505
+   },
+   {
+    "word": " Europe",
+    "start": 93.04,
+    "end": 93.44,
+    "probability": 0.989538848400116
+   },
+   {
+    "word": " peaceful",
+    "start": 93.44,
+    "end": 94.6,
+    "probability": 0.9884295463562012
+   },
+   {
+    "word": " and",
+    "start": 94.6,
+    "end": 95.22,
+    "probability": 0.9971626400947571
+   },
+   {
+    "word": " secure.",
+    "start": 95.22,
+    "end": 95.56,
+    "probability": 0.9914353489875793
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "seek": 7984,
+  "start": 96.96,
+  "end": 100.16,
+  "text": " I reaffirm the NATO enlargement and the Madrid summit will proceed.",
+  "tokens": [
+   51218,
+   286,
+   319,
+   2518,
+   3692,
+   264,
+   19419,
+   31976,
+   48122,
+   293,
+   264,
+   22091,
+   21564,
+   486,
+   8991,
+   13,
+   51398
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19535749098833868,
+  "compression_ratio": 1.5972222222222223,
+  "no_speech_prob": 0.49400773644447327,
+  "words": [
+   {
+    "word": " I",
+    "start": 96.96,
+    "end": 97.18,
+    "probability": 0.9907466173171997
+   },
+   {
+    "word": " reaffirm",
+    "start": 97.18,
+    "end": 97.56,
+    "probability": 0.8564855853716532
+   },
+   {
+    "word": " the",
+    "start": 97.56,
+    "end": 97.74,
+    "probability": 0.6762530207633972
+   },
+   {
+    "word": " NATO",
+    "start": 97.74,
+    "end": 98.0,
+    "probability": 0.9965023994445801
+   },
+   {
+    "word": " enlargement",
+    "start": 98.0,
+    "end": 98.46,
+    "probability": 0.990744560956955
+   },
+   {
+    "word": " and",
+    "start": 98.46,
+    "end": 98.64,
+    "probability": 0.5363630056381226
+   },
+   {
+    "word": " the",
+    "start": 98.64,
+    "end": 98.76,
+    "probability": 0.9761155247688293
+   },
+   {
+    "word": " Madrid",
+    "start": 98.76,
+    "end": 99.02,
+    "probability": 0.9932438731193542
+   },
+   {
+    "word": " summit",
+    "start": 99.02,
+    "end": 99.36,
+    "probability": 0.5817201137542725
+   },
+   {
+    "word": " will",
+    "start": 99.36,
+    "end": 99.6,
+    "probability": 0.9868083596229553
+   },
+   {
+    "word": " proceed.",
+    "start": 99.6,
+    "end": 100.16,
+    "probability": 0.9905681014060974
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "seek": 7984,
+  "start": 101.06,
+  "end": 103.84,
+  "text": " And President Yeltsin made it clear that he thinks it's a mistake.",
+  "tokens": [
+   51398,
+   400,
+   3117,
+   398,
+   338,
+   1373,
+   259,
+   1027,
+   309,
+   1850,
+   300,
+   415,
+   7309,
+   309,
+   311,
+   257,
+   6146,
+   13,
+   51736
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19535749098833868,
+  "compression_ratio": 1.5972222222222223,
+  "no_speech_prob": 0.49400773644447327,
+  "words": [
+   {
+    "word": " And",
+    "start": 101.06,
+    "end": 101.2,
+    "probability": 0.3762643337249756
+   },
+   {
+    "word": " President",
+    "start": 101.2,
+    "end": 101.5,
+    "probability": 0.8876137733459473
+   },
+   {
+    "word": " Yeltsin",
+    "start": 101.5,
+    "end": 101.84,
+    "probability": 0.9546211063861847
+   },
+   {
+    "word": " made",
+    "start": 101.84,
+    "end": 102.06,
+    "probability": 0.9852993488311768
+   },
+   {
+    "word": " it",
+    "start": 102.06,
+    "end": 102.28,
+    "probability": 0.9966078996658325
+   },
+   {
+    "word": " clear",
+    "start": 102.28,
+    "end": 102.42,
+    "probability": 0.9993112087249756
+   },
+   {
+    "word": " that",
+    "start": 102.42,
+    "end": 102.72,
+    "probability": 0.9890524744987488
+   },
+   {
+    "word": " he",
+    "start": 102.72,
+    "end": 102.92,
+    "probability": 0.9966821074485779
+   },
+   {
+    "word": " thinks",
+    "start": 102.92,
+    "end": 103.16,
+    "probability": 0.9962708950042725
+   },
+   {
+    "word": " it's",
+    "start": 103.16,
+    "end": 103.38,
+    "probability": 0.9756929278373718
+   },
+   {
+    "word": " a",
+    "start": 103.38,
+    "end": 103.52,
+    "probability": 0.9956780076026917
+   },
+   {
+    "word": " mistake.",
+    "start": 103.52,
+    "end": 103.84,
+    "probability": 0.9990779161453247
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "seek": 10384,
+  "start": 106.76,
+  "end": 110.18,
+  "text": " Here in Helsinki, we approve once again...",
+  "tokens": [
+   50364,
+   1692,
+   294,
+   45429,
+   41917,
+   11,
+   321,
+   18827,
+   1564,
+   797,
+   485,
+   50704
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.18872453901502823,
+  "compression_ratio": 1.502183406113537,
+  "no_speech_prob": 0.5644951462745667,
+  "words": [
+   {
+    "word": " Here",
+    "start": 106.76,
+    "end": 107.28,
+    "probability": 0.07966025173664093
+   },
+   {
+    "word": " in",
+    "start": 107.28,
+    "end": 107.54,
+    "probability": 0.9048374891281128
+   },
+   {
+    "word": " Helsinki,",
+    "start": 107.54,
+    "end": 108.16,
+    "probability": 0.6364021301269531
+   },
+   {
+    "word": " we",
+    "start": 108.62,
+    "end": 109.0,
+    "probability": 0.9180585741996765
+   },
+   {
+    "word": " approve",
+    "start": 109.0,
+    "end": 109.28,
+    "probability": 0.48630332946777344
+   },
+   {
+    "word": " once",
+    "start": 109.28,
+    "end": 109.6,
+    "probability": 0.8068835139274597
+   },
+   {
+    "word": " again...",
+    "start": 109.6,
+    "end": 110.18,
+    "probability": 0.611517921090126
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "seek": 10384,
+  "start": 110.18,
+  "end": 116.26,
+  "text": " Let me say one word about the bombing today in Tel Aviv, which we have both been discussing",
+  "tokens": [
+   50704,
+   961,
+   385,
+   584,
+   472,
+   1349,
+   466,
+   264,
+   31292,
+   965,
+   294,
+   27729,
+   11667,
+   592,
+   11,
+   597,
+   321,
+   362,
+   1293,
+   668,
+   10850,
+   50985
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.18872453901502823,
+  "compression_ratio": 1.502183406113537,
+  "no_speech_prob": 0.5644951462745667,
+  "words": [
+   {
+    "word": " Let",
+    "start": 110.18,
+    "end": 110.68,
+    "probability": 0.6789739727973938
+   },
+   {
+    "word": " me",
+    "start": 110.68,
+    "end": 110.9,
+    "probability": 0.9990478157997131
+   },
+   {
+    "word": " say",
+    "start": 110.9,
+    "end": 111.12,
+    "probability": 0.997715950012207
+   },
+   {
+    "word": " one",
+    "start": 111.12,
+    "end": 111.38,
+    "probability": 0.9941545128822327
+   },
+   {
+    "word": " word",
+    "start": 111.38,
+    "end": 111.7,
+    "probability": 0.9965575933456421
+   },
+   {
+    "word": " about",
+    "start": 111.7,
+    "end": 111.94,
+    "probability": 0.9946140646934509
+   },
+   {
+    "word": " the",
+    "start": 111.94,
+    "end": 112.16,
+    "probability": 0.9857089519500732
+   },
+   {
+    "word": " bombing",
+    "start": 112.16,
+    "end": 112.36,
+    "probability": 0.9941883087158203
+   },
+   {
+    "word": " today",
+    "start": 112.36,
+    "end": 112.7,
+    "probability": 0.9793797731399536
+   },
+   {
+    "word": " in",
+    "start": 112.7,
+    "end": 112.86,
+    "probability": 0.9898015856742859
+   },
+   {
+    "word": " Tel",
+    "start": 112.86,
+    "end": 113.12,
+    "probability": 0.9982942938804626
+   },
+   {
+    "word": " Aviv,",
+    "start": 113.12,
+    "end": 113.38,
+    "probability": 0.9710279107093811
+   },
+   {
+    "word": " which",
+    "start": 113.52,
+    "end": 113.64,
+    "probability": 0.992464542388916
+   },
+   {
+    "word": " we",
+    "start": 113.64,
+    "end": 113.82,
+    "probability": 0.9970210194587708
+   },
+   {
+    "word": " have",
+    "start": 113.82,
+    "end": 114.84,
+    "probability": 0.9707981944084167
+   },
+   {
+    "word": " both",
+    "start": 114.84,
+    "end": 115.36,
+    "probability": 0.9709944128990173
+   },
+   {
+    "word": " been",
+    "start": 115.36,
+    "end": 115.8,
+    "probability": 0.9870281219482422
+   },
+   {
+    "word": " discussing",
+    "start": 115.8,
+    "end": 116.26,
+    "probability": 0.9976244568824768
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "seek": 10384,
+  "start": 116.26,
+  "end": 117.44,
+  "text": " in the last few minutes.",
+  "tokens": [
+   50985,
+   294,
+   264,
+   1036,
+   1326,
+   2077,
+   13,
+   51101
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.18872453901502823,
+  "compression_ratio": 1.502183406113537,
+  "no_speech_prob": 0.5644951462745667,
+  "words": [
+   {
+    "word": " in",
+    "start": 116.26,
+    "end": 116.48,
+    "probability": 0.9884971380233765
+   },
+   {
+    "word": " the",
+    "start": 116.48,
+    "end": 116.56,
+    "probability": 0.9984915256500244
+   },
+   {
+    "word": " last",
+    "start": 116.56,
+    "end": 116.74,
+    "probability": 0.9978224039077759
+   },
+   {
+    "word": " few",
+    "start": 116.74,
+    "end": 116.92,
+    "probability": 0.9974583983421326
+   },
+   {
+    "word": " minutes.",
+    "start": 116.92,
+    "end": 117.44,
+    "probability": 0.9983249306678772
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "seek": 10384,
+  "start": 118.4,
+  "end": 121.98,
+  "text": " Once again, an act of terror has brought death and injury to the people of Israel.",
+  "tokens": [
+   51101,
+   3443,
+   797,
+   11,
+   364,
+   605,
+   295,
+   8127,
+   575,
+   3038,
+   2966,
+   293,
+   10454,
+   281,
+   264,
+   561,
+   295,
+   5674,
+   13,
+   51317
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.18872453901502823,
+  "compression_ratio": 1.502183406113537,
+  "no_speech_prob": 0.5644951462745667,
+  "words": [
+   {
+    "word": " Once",
+    "start": 118.4,
+    "end": 118.66,
+    "probability": 0.9936513304710388
+   },
+   {
+    "word": " again,",
+    "start": 118.66,
+    "end": 118.96,
+    "probability": 0.9988617897033691
+   },
+   {
+    "word": " an",
+    "start": 119.04,
+    "end": 119.16,
+    "probability": 0.9943956136703491
+   },
+   {
+    "word": " act",
+    "start": 119.16,
+    "end": 119.34,
+    "probability": 0.9954280853271484
+   },
+   {
+    "word": " of",
+    "start": 119.34,
+    "end": 119.48,
+    "probability": 0.9994943141937256
+   },
+   {
+    "word": " terror",
+    "start": 119.48,
+    "end": 119.8,
+    "probability": 0.9983342289924622
+   },
+   {
+    "word": " has",
+    "start": 119.8,
+    "end": 120.06,
+    "probability": 0.994144856929779
+   },
+   {
+    "word": " brought",
+    "start": 120.06,
+    "end": 120.24,
+    "probability": 0.9426938891410828
+   },
+   {
+    "word": " death",
+    "start": 120.24,
+    "end": 120.54,
+    "probability": 0.9930649399757385
+   },
+   {
+    "word": " and",
+    "start": 120.54,
+    "end": 120.78,
+    "probability": 0.9971380233764648
+   },
+   {
+    "word": " injury",
+    "start": 120.78,
+    "end": 121.0,
+    "probability": 0.9976608753204346
+   },
+   {
+    "word": " to",
+    "start": 121.0,
+    "end": 121.18,
+    "probability": 0.997817873954773
+   },
+   {
+    "word": " the",
+    "start": 121.18,
+    "end": 121.32,
+    "probability": 0.9983950257301331
+   },
+   {
+    "word": " people",
+    "start": 121.32,
+    "end": 121.5,
+    "probability": 0.9960825443267822
+   },
+   {
+    "word": " of",
+    "start": 121.5,
+    "end": 121.68,
+    "probability": 0.9989381432533264
+   },
+   {
+    "word": " Israel.",
+    "start": 121.68,
+    "end": 121.98,
+    "probability": 0.9962671399116516
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "seek": 10384,
+  "start": 122.96,
+  "end": 128.2,
+  "text": " I condemn it, and I extend my deepest sympathies to the families of those who were killed or",
+  "tokens": [
+   51317,
+   286,
+   30733,
+   309,
+   11,
+   293,
+   286,
+   10101,
+   452,
+   28288,
+   22276,
+   530,
+   281,
+   264,
+   4466,
+   295,
+   729,
+   567,
+   645,
+   4652,
+   420,
+   51587
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.18872453901502823,
+  "compression_ratio": 1.502183406113537,
+  "no_speech_prob": 0.5644951462745667,
+  "words": [
+   {
+    "word": " I",
+    "start": 122.96,
+    "end": 123.14,
+    "probability": 0.9983685612678528
+   },
+   {
+    "word": " condemn",
+    "start": 123.14,
+    "end": 123.46,
+    "probability": 0.9968242645263672
+   },
+   {
+    "word": " it,",
+    "start": 123.46,
+    "end": 123.84,
+    "probability": 0.9987990856170654
+   },
+   {
+    "word": " and",
+    "start": 123.9,
+    "end": 124.18,
+    "probability": 0.9987253546714783
+   },
+   {
+    "word": " I",
+    "start": 124.18,
+    "end": 124.4,
+    "probability": 0.9884661436080933
+   },
+   {
+    "word": " extend",
+    "start": 124.4,
+    "end": 124.58,
+    "probability": 0.9986781477928162
+   },
+   {
+    "word": " my",
+    "start": 124.58,
+    "end": 124.9,
+    "probability": 0.997796893119812
+   },
+   {
+    "word": " deepest",
+    "start": 124.9,
+    "end": 125.26,
+    "probability": 0.9990022778511047
+   },
+   {
+    "word": " sympathies",
+    "start": 125.26,
+    "end": 126.14,
+    "probability": 0.998677521944046
+   },
+   {
+    "word": " to",
+    "start": 126.14,
+    "end": 126.52,
+    "probability": 0.9929303526878357
+   },
+   {
+    "word": " the",
+    "start": 126.52,
+    "end": 126.74,
+    "probability": 0.997927188873291
+   },
+   {
+    "word": " families",
+    "start": 126.74,
+    "end": 127.02,
+    "probability": 0.999406099319458
+   },
+   {
+    "word": " of",
+    "start": 127.02,
+    "end": 127.22,
+    "probability": 0.9959314465522766
+   },
+   {
+    "word": " those",
+    "start": 127.22,
+    "end": 127.38,
+    "probability": 0.9986104965209961
+   },
+   {
+    "word": " who",
+    "start": 127.38,
+    "end": 127.48,
+    "probability": 0.9769659638404846
+   },
+   {
+    "word": " were",
+    "start": 127.48,
+    "end": 127.72,
+    "probability": 0.9794578552246094
+   },
+   {
+    "word": " killed",
+    "start": 127.72,
+    "end": 127.94,
+    "probability": 0.9995644688606262
+   },
+   {
+    "word": " or",
+    "start": 127.94,
+    "end": 128.2,
+    "probability": 0.9920511841773987
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "seek": 10384,
+  "start": 128.2,
+  "end": 128.58,
+  "text": " injured.",
+  "tokens": [
+   51587,
+   13408,
+   13,
+   51647
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.18872453901502823,
+  "compression_ratio": 1.502183406113537,
+  "no_speech_prob": 0.5644951462745667,
+  "words": [
+   {
+    "word": " injured.",
+    "start": 128.2,
+    "end": 128.58,
+    "probability": 0.9984855055809021
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "seek": 12858,
+  "start": 128.58,
+  "end": 134.2,
+  "text": " There is no place for such acts of terror and violence in the peace process.",
+  "tokens": [
+   50364,
+   821,
+   307,
+   572,
+   1081,
+   337,
+   1270,
+   10672,
+   295,
+   8127,
+   293,
+   6270,
+   294,
+   264,
+   4336,
+   1399,
+   13,
+   50676
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13913598656654358,
+  "compression_ratio": 1.7457627118644068,
+  "no_speech_prob": 0.1414031833410263,
+  "words": [
+   {
+    "word": " There",
+    "start": 128.58,
+    "end": 129.48,
+    "probability": 0.6273974180221558
+   },
+   {
+    "word": " is",
+    "start": 129.48,
+    "end": 129.72,
+    "probability": 0.9820151329040527
+   },
+   {
+    "word": " no",
+    "start": 129.72,
+    "end": 129.94,
+    "probability": 0.9958639144897461
+   },
+   {
+    "word": " place",
+    "start": 129.94,
+    "end": 130.24,
+    "probability": 0.9974598288536072
+   },
+   {
+    "word": " for",
+    "start": 130.24,
+    "end": 130.54,
+    "probability": 0.9968187808990479
+   },
+   {
+    "word": " such",
+    "start": 130.54,
+    "end": 130.76,
+    "probability": 0.9970864653587341
+   },
+   {
+    "word": " acts",
+    "start": 130.76,
+    "end": 131.02,
+    "probability": 0.9978553652763367
+   },
+   {
+    "word": " of",
+    "start": 131.02,
+    "end": 131.16,
+    "probability": 0.9969227910041809
+   },
+   {
+    "word": " terror",
+    "start": 131.16,
+    "end": 131.6,
+    "probability": 0.9824057817459106
+   },
+   {
+    "word": " and",
+    "start": 131.6,
+    "end": 131.9,
+    "probability": 0.9915047287940979
+   },
+   {
+    "word": " violence",
+    "start": 131.9,
+    "end": 132.44,
+    "probability": 0.9972022771835327
+   },
+   {
+    "word": " in",
+    "start": 132.44,
+    "end": 133.24,
+    "probability": 0.7122395634651184
+   },
+   {
+    "word": " the",
+    "start": 133.24,
+    "end": 133.4,
+    "probability": 0.9975347518920898
+   },
+   {
+    "word": " peace",
+    "start": 133.4,
+    "end": 133.58,
+    "probability": 0.9951836466789246
+   },
+   {
+    "word": " process.",
+    "start": 133.58,
+    "end": 134.2,
+    "probability": 0.9985968470573425
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "seek": 12858,
+  "start": 134.78,
+  "end": 139.56,
+  "text": " There must be absolutely no doubt in the minds of the friends or of the enemies of peace",
+  "tokens": [
+   50676,
+   821,
+   1633,
+   312,
+   3122,
+   572,
+   6385,
+   294,
+   264,
+   9634,
+   295,
+   264,
+   1855,
+   420,
+   295,
+   264,
+   7805,
+   295,
+   4336,
+   50978
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13913598656654358,
+  "compression_ratio": 1.7457627118644068,
+  "no_speech_prob": 0.1414031833410263,
+  "words": [
+   {
+    "word": " There",
+    "start": 134.78,
+    "end": 134.88,
+    "probability": 0.9903349876403809
+   },
+   {
+    "word": " must",
+    "start": 134.88,
+    "end": 135.14,
+    "probability": 0.9971821308135986
+   },
+   {
+    "word": " be",
+    "start": 135.14,
+    "end": 135.48,
+    "probability": 0.9963585734367371
+   },
+   {
+    "word": " absolutely",
+    "start": 135.48,
+    "end": 136.04,
+    "probability": 0.9861429333686829
+   },
+   {
+    "word": " no",
+    "start": 136.04,
+    "end": 136.38,
+    "probability": 0.9937812685966492
+   },
+   {
+    "word": " doubt",
+    "start": 136.38,
+    "end": 136.62,
+    "probability": 0.9977413415908813
+   },
+   {
+    "word": " in",
+    "start": 136.62,
+    "end": 136.82,
+    "probability": 0.9790883660316467
+   },
+   {
+    "word": " the",
+    "start": 136.82,
+    "end": 137.0,
+    "probability": 0.999198853969574
+   },
+   {
+    "word": " minds",
+    "start": 137.0,
+    "end": 137.16,
+    "probability": 0.994086742401123
+   },
+   {
+    "word": " of",
+    "start": 137.16,
+    "end": 137.34,
+    "probability": 0.9936782717704773
+   },
+   {
+    "word": " the",
+    "start": 137.34,
+    "end": 137.56,
+    "probability": 0.9770819544792175
+   },
+   {
+    "word": " friends",
+    "start": 137.56,
+    "end": 137.76,
+    "probability": 0.8877597451210022
+   },
+   {
+    "word": " or",
+    "start": 137.76,
+    "end": 138.12,
+    "probability": 0.8570926189422607
+   },
+   {
+    "word": " of",
+    "start": 138.12,
+    "end": 138.32,
+    "probability": 0.806934654712677
+   },
+   {
+    "word": " the",
+    "start": 138.32,
+    "end": 138.52,
+    "probability": 0.9944465160369873
+   },
+   {
+    "word": " enemies",
+    "start": 138.52,
+    "end": 138.76,
+    "probability": 0.9963135123252869
+   },
+   {
+    "word": " of",
+    "start": 138.76,
+    "end": 139.06,
+    "probability": 0.997154951095581
+   },
+   {
+    "word": " peace",
+    "start": 139.06,
+    "end": 139.56,
+    "probability": 0.9934539794921875
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "seek": 12858,
+  "start": 140.86,
+  "end": 147.14,
+  "text": " that the Palestinian Authority is unalterably opposed to terror and unalterably committed",
+  "tokens": [
+   50978,
+   300,
+   264,
+   28202,
+   29824,
+   307,
+   517,
+   43420,
+   1188,
+   8851,
+   281,
+   8127,
+   293,
+   517,
+   43420,
+   1188,
+   7784,
+   51307
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13913598656654358,
+  "compression_ratio": 1.7457627118644068,
+  "no_speech_prob": 0.1414031833410263,
+  "words": [
+   {
+    "word": " that",
+    "start": 140.6,
+    "end": 140.9,
+    "probability": 0.8519524931907654
+   },
+   {
+    "word": " the",
+    "start": 140.9,
+    "end": 141.2,
+    "probability": 0.9961552023887634
+   },
+   {
+    "word": " Palestinian",
+    "start": 141.2,
+    "end": 141.68,
+    "probability": 0.9812259078025818
+   },
+   {
+    "word": " Authority",
+    "start": 141.68,
+    "end": 142.28,
+    "probability": 0.740552544593811
+   },
+   {
+    "word": " is",
+    "start": 142.28,
+    "end": 142.84,
+    "probability": 0.9975666999816895
+   },
+   {
+    "word": " unalterably",
+    "start": 142.84,
+    "end": 143.54,
+    "probability": 0.9835724433263143
+   },
+   {
+    "word": " opposed",
+    "start": 143.54,
+    "end": 144.32,
+    "probability": 0.998141884803772
+   },
+   {
+    "word": " to",
+    "start": 144.32,
+    "end": 145.0,
+    "probability": 0.9985108971595764
+   },
+   {
+    "word": " terror",
+    "start": 145.0,
+    "end": 145.36,
+    "probability": 0.9966122508049011
+   },
+   {
+    "word": " and",
+    "start": 145.36,
+    "end": 145.7,
+    "probability": 0.8283866047859192
+   },
+   {
+    "word": " unalterably",
+    "start": 145.7,
+    "end": 146.44,
+    "probability": 0.993618925412496
+   },
+   {
+    "word": " committed",
+    "start": 146.44,
+    "end": 147.14,
+    "probability": 0.9972285628318787
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "seek": 12858,
+  "start": 147.14,
+  "end": 149.7,
+  "text": " to preempting and preventing such acts.",
+  "tokens": [
+   51307,
+   281,
+   659,
+   4543,
+   278,
+   293,
+   19965,
+   1270,
+   10672,
+   13,
+   51456
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13913598656654358,
+  "compression_ratio": 1.7457627118644068,
+  "no_speech_prob": 0.1414031833410263,
+  "words": [
+   {
+    "word": " to",
+    "start": 147.14,
+    "end": 147.78,
+    "probability": 0.9985004663467407
+   },
+   {
+    "word": " preempting",
+    "start": 147.78,
+    "end": 148.32,
+    "probability": 0.9519916375478109
+   },
+   {
+    "word": " and",
+    "start": 148.32,
+    "end": 148.56,
+    "probability": 0.9967753291130066
+   },
+   {
+    "word": " preventing",
+    "start": 148.56,
+    "end": 148.92,
+    "probability": 0.9969900846481323
+   },
+   {
+    "word": " such",
+    "start": 148.92,
+    "end": 149.3,
+    "probability": 0.9991839528083801
+   },
+   {
+    "word": " acts.",
+    "start": 149.3,
+    "end": 149.7,
+    "probability": 0.9974431991577148
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "seek": 12858,
+  "start": 150.26,
+  "end": 153.46,
+  "text": " This is essential to negotiating a meaningful and lasting peace.",
+  "tokens": [
+   51456,
+   639,
+   307,
+   7115,
+   281,
+   30396,
+   257,
+   10995,
+   293,
+   20714,
+   4336,
+   13,
+   51636
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13913598656654358,
+  "compression_ratio": 1.7457627118644068,
+  "no_speech_prob": 0.1414031833410263,
+  "words": [
+   {
+    "word": " This",
+    "start": 150.26,
+    "end": 150.44,
+    "probability": 0.994602620601654
+   },
+   {
+    "word": " is",
+    "start": 150.44,
+    "end": 150.66,
+    "probability": 0.999196469783783
+   },
+   {
+    "word": " essential",
+    "start": 150.66,
+    "end": 151.06,
+    "probability": 0.9974979758262634
+   },
+   {
+    "word": " to",
+    "start": 151.06,
+    "end": 151.32,
+    "probability": 0.9305700659751892
+   },
+   {
+    "word": " negotiating",
+    "start": 151.32,
+    "end": 151.82,
+    "probability": 0.9866292476654053
+   },
+   {
+    "word": " a",
+    "start": 151.82,
+    "end": 152.06,
+    "probability": 0.9822092056274414
+   },
+   {
+    "word": " meaningful",
+    "start": 152.06,
+    "end": 152.4,
+    "probability": 0.9966070652008057
+   },
+   {
+    "word": " and",
+    "start": 152.4,
+    "end": 152.68,
+    "probability": 0.9972943663597107
+   },
+   {
+    "word": " lasting",
+    "start": 152.68,
+    "end": 152.98,
+    "probability": 0.9994353652000427
+   },
+   {
+    "word": " peace.",
+    "start": 152.98,
+    "end": 153.46,
+    "probability": 0.996469259262085
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "seek": 12858,
+  "start": 153.78,
+  "end": 156.7,
+  "text": " And I will do what I can to achieve that objective.",
+  "tokens": [
+   51636,
+   400,
+   286,
+   486,
+   360,
+   437,
+   286,
+   393,
+   281,
+   4584,
+   300,
+   10024,
+   13,
+   51760
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.13913598656654358,
+  "compression_ratio": 1.7457627118644068,
+  "no_speech_prob": 0.1414031833410263,
+  "words": [
+   {
+    "word": " And",
+    "start": 153.78,
+    "end": 154.08,
+    "probability": 0.9268777370452881
+   },
+   {
+    "word": " I",
+    "start": 154.08,
+    "end": 154.22,
+    "probability": 0.9836204051971436
+   },
+   {
+    "word": " will",
+    "start": 154.22,
+    "end": 154.34,
+    "probability": 0.9954530000686646
+   },
+   {
+    "word": " do",
+    "start": 154.34,
+    "end": 154.46,
+    "probability": 0.998706579208374
+   },
+   {
+    "word": " what",
+    "start": 154.46,
+    "end": 154.64,
+    "probability": 0.9982194304466248
+   },
+   {
+    "word": " I",
+    "start": 154.64,
+    "end": 154.88,
+    "probability": 0.9969977140426636
+   },
+   {
+    "word": " can",
+    "start": 154.88,
+    "end": 155.14,
+    "probability": 0.9995782971382141
+   },
+   {
+    "word": " to",
+    "start": 155.14,
+    "end": 155.36,
+    "probability": 0.9955570101737976
+   },
+   {
+    "word": " achieve",
+    "start": 155.36,
+    "end": 155.66,
+    "probability": 0.9989240765571594
+   },
+   {
+    "word": " that",
+    "start": 155.66,
+    "end": 156.14,
+    "probability": 0.9987452030181885
+   },
+   {
+    "word": " objective.",
+    "start": 156.14,
+    "end": 156.7,
+    "probability": 0.9940634369850159
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "seek": 15670,
+  "start": 156.7,
+  "end": 158.4,
+  "text": " Mr. President.",
+  "tokens": [
+   50364,
+   2221,
+   13,
+   3117,
+   13,
+   50464
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.6476314408438546,
+  "compression_ratio": 0.6363636363636364,
+  "no_speech_prob": 0.4543917179107666,
+  "words": [
+   {
+    "word": " Mr.",
+    "start": 156.7,
+    "end": 157.82,
+    "probability": 0.8585830330848694
+   },
+   {
+    "word": " President.",
+    "start": 158.04,
+    "end": 158.4,
+    "probability": 0.9866522550582886
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "seek": 18670,
+  "start": 186.7,
+  "end": 194.82,
+  "text": " I fully agree with the statement made by the President of the United States, Bill Clinton.",
+  "tokens": [
+   50364,
+   286,
+   4498,
+   3986,
+   365,
+   264,
+   5629,
+   1027,
+   538,
+   264,
+   3117,
+   295,
+   264,
+   2824,
+   3040,
+   11,
+   5477,
+   15445,
+   13,
+   50764
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4039535204569499,
+  "compression_ratio": 1.4715909090909092,
+  "no_speech_prob": 0.7377926111221313,
+  "words": [
+   {
+    "word": " I",
+    "start": 186.7,
+    "end": 187.72,
+    "probability": 0.025178028270602226
+   },
+   {
+    "word": " fully",
+    "start": 187.72,
+    "end": 188.54,
+    "probability": 0.11490462720394135
+   },
+   {
+    "word": " agree",
+    "start": 188.54,
+    "end": 189.12,
+    "probability": 0.8502237200737
+   },
+   {
+    "word": " with",
+    "start": 189.12,
+    "end": 189.2,
+    "probability": 0.9155800938606262
+   },
+   {
+    "word": " the",
+    "start": 189.2,
+    "end": 189.28,
+    "probability": 0.6331107020378113
+   },
+   {
+    "word": " statement",
+    "start": 189.28,
+    "end": 189.82,
+    "probability": 0.5265505909919739
+   },
+   {
+    "word": " made",
+    "start": 189.82,
+    "end": 191.74,
+    "probability": 0.32221338152885437
+   },
+   {
+    "word": " by",
+    "start": 191.74,
+    "end": 192.42,
+    "probability": 0.8800103664398193
+   },
+   {
+    "word": " the",
+    "start": 192.42,
+    "end": 192.58,
+    "probability": 0.563141405582428
+   },
+   {
+    "word": " President",
+    "start": 192.58,
+    "end": 193.0,
+    "probability": 0.32837021350860596
+   },
+   {
+    "word": " of",
+    "start": 193.0,
+    "end": 193.0,
+    "probability": 0.8726063370704651
+   },
+   {
+    "word": " the",
+    "start": 193.0,
+    "end": 193.08,
+    "probability": 0.9029972553253174
+   },
+   {
+    "word": " United",
+    "start": 193.08,
+    "end": 193.42,
+    "probability": 0.8276192545890808
+   },
+   {
+    "word": " States,",
+    "start": 193.42,
+    "end": 193.88,
+    "probability": 0.9945693612098694
+   },
+   {
+    "word": " Bill",
+    "start": 193.92,
+    "end": 194.18,
+    "probability": 0.976296067237854
+   },
+   {
+    "word": " Clinton.",
+    "start": 194.18,
+    "end": 194.82,
+    "probability": 0.9935845732688904
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "seek": 18670,
+  "start": 195.74,
+  "end": 200.0,
+  "text": " A new stage of Russian-American relations has been opened.",
+  "tokens": [
+   50764,
+   316,
+   777,
+   3233,
+   295,
+   7220,
+   12,
+   14604,
+   2299,
+   575,
+   668,
+   5625,
+   13,
+   51014
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4039535204569499,
+  "compression_ratio": 1.4715909090909092,
+  "no_speech_prob": 0.7377926111221313,
+  "words": [
+   {
+    "word": " A",
+    "start": 195.74,
+    "end": 196.34,
+    "probability": 0.2899864614009857
+   },
+   {
+    "word": " new",
+    "start": 196.34,
+    "end": 196.92,
+    "probability": 0.9620401263237
+   },
+   {
+    "word": " stage",
+    "start": 196.92,
+    "end": 197.46,
+    "probability": 0.5484070777893066
+   },
+   {
+    "word": " of",
+    "start": 197.46,
+    "end": 197.52,
+    "probability": 0.8737402558326721
+   },
+   {
+    "word": " Russian",
+    "start": 197.52,
+    "end": 198.24,
+    "probability": 0.5243690609931946
+   },
+   {
+    "word": "-American",
+    "start": 198.24,
+    "end": 199.1,
+    "probability": 0.8771654069423676
+   },
+   {
+    "word": " relations",
+    "start": 199.1,
+    "end": 200.0,
+    "probability": 0.9471851587295532
+   },
+   {
+    "word": " has",
+    "start": 200.0,
+    "end": 200.0,
+    "probability": 0.5120183229446411
+   },
+   {
+    "word": " been",
+    "start": 200.0,
+    "end": 200.0,
+    "probability": 0.7876021265983582
+   },
+   {
+    "word": " opened.",
+    "start": 200.0,
+    "end": 200.0,
+    "probability": 0.4988829493522644
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "seek": 18670,
+  "start": 200.92,
+  "end": 210.42,
+  "text": " We have discussed in detail the entire complex of Russian-American partnerships, and it is quite large-scale.",
+  "tokens": [
+   51014,
+   492,
+   362,
+   7152,
+   294,
+   2607,
+   264,
+   2302,
+   3997,
+   295,
+   7220,
+   12,
+   14604,
+   18245,
+   11,
+   293,
+   309,
+   307,
+   1596,
+   2416,
+   12,
+   20033,
+   13,
+   51514
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4039535204569499,
+  "compression_ratio": 1.4715909090909092,
+  "no_speech_prob": 0.7377926111221313,
+  "words": [
+   {
+    "word": " We",
+    "start": 200.92,
+    "end": 201.3,
+    "probability": 0.9213528633117676
+   },
+   {
+    "word": " have",
+    "start": 201.3,
+    "end": 202.2,
+    "probability": 0.68644779920578
+   },
+   {
+    "word": " discussed",
+    "start": 202.2,
+    "end": 202.2,
+    "probability": 0.5123478770256042
+   },
+   {
+    "word": " in",
+    "start": 202.2,
+    "end": 202.3,
+    "probability": 0.360451340675354
+   },
+   {
+    "word": " detail",
+    "start": 202.3,
+    "end": 202.3,
+    "probability": 0.8560200929641724
+   },
+   {
+    "word": " the",
+    "start": 202.3,
+    "end": 202.68,
+    "probability": 0.8403785228729248
+   },
+   {
+    "word": " entire",
+    "start": 202.68,
+    "end": 202.76,
+    "probability": 0.488298624753952
+   },
+   {
+    "word": " complex",
+    "start": 202.76,
+    "end": 203.68,
+    "probability": 0.5052897334098816
+   },
+   {
+    "word": " of",
+    "start": 203.68,
+    "end": 204.42,
+    "probability": 0.9728279709815979
+   },
+   {
+    "word": " Russian",
+    "start": 204.42,
+    "end": 204.94,
+    "probability": 0.48747849464416504
+   },
+   {
+    "word": "-American",
+    "start": 204.94,
+    "end": 206.0,
+    "probability": 0.9867847263813019
+   },
+   {
+    "word": " partnerships,",
+    "start": 206.0,
+    "end": 206.78,
+    "probability": 0.5297529101371765
+   },
+   {
+    "word": " and",
+    "start": 207.12,
+    "end": 207.8,
+    "probability": 0.7379549145698547
+   },
+   {
+    "word": " it",
+    "start": 207.8,
+    "end": 208.06,
+    "probability": 0.6127680540084839
+   },
+   {
+    "word": " is",
+    "start": 208.06,
+    "end": 208.74,
+    "probability": 0.7115978002548218
+   },
+   {
+    "word": " quite",
+    "start": 208.74,
+    "end": 209.66,
+    "probability": 0.33905643224716187
+   },
+   {
+    "word": " large",
+    "start": 209.66,
+    "end": 210.32,
+    "probability": 0.6459852457046509
+   },
+   {
+    "word": "-scale.",
+    "start": 210.32,
+    "end": 210.42,
+    "probability": 0.9192785918712616
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "seek": 21042,
+  "start": 210.42,
+  "end": 221.56,
+  "text": " Our countries are in such a position in the world that the subject of their discussion is global issues.",
+  "tokens": [
+   50364,
+   2621,
+   3517,
+   366,
+   294,
+   1270,
+   257,
+   2535,
+   294,
+   264,
+   1002,
+   300,
+   264,
+   3983,
+   295,
+   641,
+   5017,
+   307,
+   4338,
+   2663,
+   13,
+   50914
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.3856765812840955,
+  "compression_ratio": 1.5170454545454546,
+  "no_speech_prob": 0.23811160027980804,
+  "words": [
+   {
+    "word": " Our",
+    "start": 210.42,
+    "end": 211.68,
+    "probability": 0.16065575182437897
+   },
+   {
+    "word": " countries",
+    "start": 211.68,
+    "end": 212.42,
+    "probability": 0.6234690546989441
+   },
+   {
+    "word": " are",
+    "start": 212.42,
+    "end": 213.22,
+    "probability": 0.3165126144886017
+   },
+   {
+    "word": " in",
+    "start": 213.22,
+    "end": 213.66,
+    "probability": 0.2810457944869995
+   },
+   {
+    "word": " such",
+    "start": 213.66,
+    "end": 213.66,
+    "probability": 0.5073496699333191
+   },
+   {
+    "word": " a",
+    "start": 213.66,
+    "end": 214.46,
+    "probability": 0.869181752204895
+   },
+   {
+    "word": " position",
+    "start": 214.46,
+    "end": 214.56,
+    "probability": 0.4807840585708618
+   },
+   {
+    "word": " in",
+    "start": 214.56,
+    "end": 215.2,
+    "probability": 0.7271915078163147
+   },
+   {
+    "word": " the",
+    "start": 215.2,
+    "end": 215.2,
+    "probability": 0.9808308482170105
+   },
+   {
+    "word": " world",
+    "start": 215.2,
+    "end": 215.82,
+    "probability": 0.9784249067306519
+   },
+   {
+    "word": " that",
+    "start": 215.82,
+    "end": 216.54,
+    "probability": 0.7138324975967407
+   },
+   {
+    "word": " the",
+    "start": 216.54,
+    "end": 216.6,
+    "probability": 0.40813490748405457
+   },
+   {
+    "word": " subject",
+    "start": 216.6,
+    "end": 217.1,
+    "probability": 0.8483069539070129
+   },
+   {
+    "word": " of",
+    "start": 217.1,
+    "end": 217.58,
+    "probability": 0.9448025226593018
+   },
+   {
+    "word": " their",
+    "start": 217.58,
+    "end": 217.68,
+    "probability": 0.8421974778175354
+   },
+   {
+    "word": " discussion",
+    "start": 217.68,
+    "end": 218.52,
+    "probability": 0.8002784848213196
+   },
+   {
+    "word": " is",
+    "start": 218.52,
+    "end": 219.84,
+    "probability": 0.7129642367362976
+   },
+   {
+    "word": " global",
+    "start": 219.84,
+    "end": 220.62,
+    "probability": 0.8643025159835815
+   },
+   {
+    "word": " issues.",
+    "start": 220.62,
+    "end": 221.56,
+    "probability": 0.768774688243866
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "seek": 21042,
+  "start": 222.22,
+  "end": 228.6,
+  "text": " Both sides defended their national interests and both sides did not back down from them.",
+  "tokens": [
+   50914,
+   6767,
+   4881,
+   34135,
+   641,
+   4048,
+   8847,
+   293,
+   1293,
+   4881,
+   630,
+   406,
+   646,
+   760,
+   490,
+   552,
+   13,
+   51264
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.3856765812840955,
+  "compression_ratio": 1.5170454545454546,
+  "no_speech_prob": 0.23811160027980804,
+  "words": [
+   {
+    "word": " Both",
+    "start": 222.22,
+    "end": 222.46,
+    "probability": 0.9475156664848328
+   },
+   {
+    "word": " sides",
+    "start": 222.46,
+    "end": 222.92,
+    "probability": 0.8661316633224487
+   },
+   {
+    "word": " defended",
+    "start": 222.92,
+    "end": 223.6,
+    "probability": 0.6304253935813904
+   },
+   {
+    "word": " their",
+    "start": 223.6,
+    "end": 224.04,
+    "probability": 0.9646027684211731
+   },
+   {
+    "word": " national",
+    "start": 224.04,
+    "end": 224.7,
+    "probability": 0.9159281849861145
+   },
+   {
+    "word": " interests",
+    "start": 224.7,
+    "end": 225.42,
+    "probability": 0.9907172322273254
+   },
+   {
+    "word": " and",
+    "start": 225.42,
+    "end": 226.34,
+    "probability": 0.5151050090789795
+   },
+   {
+    "word": " both",
+    "start": 226.34,
+    "end": 226.54,
+    "probability": 0.6785497069358826
+   },
+   {
+    "word": " sides",
+    "start": 226.54,
+    "end": 227.02,
+    "probability": 0.877488911151886
+   },
+   {
+    "word": " did",
+    "start": 227.02,
+    "end": 227.72,
+    "probability": 0.6760688424110413
+   },
+   {
+    "word": " not",
+    "start": 227.72,
+    "end": 227.72,
+    "probability": 0.9965366125106812
+   },
+   {
+    "word": " back",
+    "start": 227.72,
+    "end": 227.72,
+    "probability": 0.2023736536502838
+   },
+   {
+    "word": " down",
+    "start": 227.72,
+    "end": 227.84,
+    "probability": 0.8164511919021606
+   },
+   {
+    "word": " from",
+    "start": 227.84,
+    "end": 227.96,
+    "probability": 0.6336868405342102
+   },
+   {
+    "word": " them.",
+    "start": 227.96,
+    "end": 228.6,
+    "probability": 0.957412600517273
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "seek": 21042,
+  "start": 228.94,
+  "end": 236.32,
+  "text": " However, our two great powers have a large field of coinciding interests.",
+  "tokens": [
+   51264,
+   2908,
+   11,
+   527,
+   732,
+   869,
+   8674,
+   362,
+   257,
+   2416,
+   2519,
+   295,
+   13001,
+   2819,
+   8847,
+   13,
+   51664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.3856765812840955,
+  "compression_ratio": 1.5170454545454546,
+  "no_speech_prob": 0.23811160027980804,
+  "words": [
+   {
+    "word": " However,",
+    "start": 228.94,
+    "end": 229.36,
+    "probability": 0.8684131503105164
+   },
+   {
+    "word": " our",
+    "start": 229.52,
+    "end": 230.18,
+    "probability": 0.7411431074142456
+   },
+   {
+    "word": " two",
+    "start": 230.18,
+    "end": 230.82,
+    "probability": 0.9426498413085938
+   },
+   {
+    "word": " great",
+    "start": 230.82,
+    "end": 231.3,
+    "probability": 0.948612630367279
+   },
+   {
+    "word": " powers",
+    "start": 231.3,
+    "end": 231.86,
+    "probability": 0.8279030323028564
+   },
+   {
+    "word": " have",
+    "start": 231.86,
+    "end": 232.62,
+    "probability": 0.918834388256073
+   },
+   {
+    "word": " a",
+    "start": 232.62,
+    "end": 232.66,
+    "probability": 0.6817234754562378
+   },
+   {
+    "word": " large",
+    "start": 232.66,
+    "end": 233.5,
+    "probability": 0.23183609545230865
+   },
+   {
+    "word": " field",
+    "start": 233.5,
+    "end": 234.36,
+    "probability": 0.8897725939750671
+   },
+   {
+    "word": " of",
+    "start": 234.36,
+    "end": 234.88,
+    "probability": 0.9907277822494507
+   },
+   {
+    "word": " coinciding",
+    "start": 234.88,
+    "end": 235.62,
+    "probability": 0.34240013360977173
+   },
+   {
+    "word": " interests.",
+    "start": 235.62,
+    "end": 236.32,
+    "probability": 0.9845253825187683
+   }
+  ]
+ }
+]
