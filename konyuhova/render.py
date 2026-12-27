@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F011 «Три генсека» — рендер по раскадровке. Запуск из f011/:
+"""КОНЮХОВА (движок по образцу F011) — рендер по раскадровке. Запуск из f011/:
   python3 render.py --block 1 --probe 2          # контактный лист пробных кадров каждые 2с
   python3 render.py --block 1                    # полный рендер блока → out/K1.mp4 (+ out/K1_sheet.jpg)
   python3 render.py --block 1 --chunks 3:0        # рендер только видео-чанка 0 из 3 (без звука) → out/K1_chunk_00.mp4
@@ -19,16 +19,24 @@ import core as C  # уже на sys.path (его подключил shot.py)
 OUT = os.path.join(HERE, "out")
 MUSIC_DIR = os.path.join(HERE, "music")
 
-# ── музыка по блокам (треки f001/zvuk — та же медиатека, что у f005/f001; его команда 26.12, п.2)
-BLOCK_MUSIC = {0: "tense.mp3",  # 0 — тестовая раскадровка (ЗАДАЧА 5), чтобы проверить звуковой тракт
-               1: "tense.mp3", 2: "tense.mp3", 3: "mystery.mp3", 4: "calm.mp3", 5: "mystery.mp3",
-               6: "tense.mp3", 7: "tense.mp3", 8: "inception.mp3", 9: "mystery.mp3", 10: "tense.mp3",
-               11: "eyes.mp3", 12: "topass.mp3"}
-# тишины по КАРТА-УДЕРЖАНИЯ.md — секунды ДОРОЖКИ (абсолютные); музыка и звуки склеек там не звучат
-SILENCE_WINDOWS = [(72.3, 76.3), (151.2, 151.7), (189.0, 189.5), (234.9, 235.2), (270.6, 271.0),
-                   (347.1, 347.5), (407.4, 408.1), (516.2, 517.1), (584.0, 584.3), (624.1, 625.0),
-                   (713.0, 713.3), (820.0, 822.0), (856.7, 857.0), (869.5, 869.9), (973.7, 974.0),
-                   (1050.8, 1051.1), (1059.0, 1060.5)]
+# ── музыка по блокам (КОНЮХОВА — 8 блоков, расчищено 27.12 от «Трёх генсеков»; те же треки/приёмы
+# движка, своих не придумываем; соседние блоки — близкие по настроению треки, чтобы на стыке не рвало)
+BLOCK_MUSIC = {0: "tense.mp3",  # 0 — тестовая раскадровка (проверка звукового тракта)
+               1: "tense.mp3", 2: "tense.mp3", 3: "mystery.mp3", 4: "calm.mp3",
+               5: "mystery.mp3", 6: "calm.mp3", 7: "tense.mp3", 8: "inception.mp3"}
+# тишины — читаются из САМОЙ раскадровки (поле "silence": true у кадра), не зашиты здесь (его заказ
+# 27.12); ровно 4 на фильм, их расставляет раскадровка. SILENCE_WINDOWS/NO_MUSIC_WINDOWS заполняются
+# в main() ДО рендера/пробы — collect_sfx_events и mix_audio читают их как модульные глобали.
+SILENCE_WINDOWS = []
+NO_MUSIC_WINDOWS = []   # поле "no_music": true у кадра — музыки на нём нет совсем (ровно 2 места в фильме)
+
+
+def silence_windows_from(frames_all):
+    return [(float(f["t0"]), float(f["t1"])) for f in frames_all if f.get("silence")]
+
+
+def no_music_windows_from(frames_all):
+    return [(float(f["t0"]), float(f["t1"])) for f in frames_all if f.get("no_music")]
 
 
 def music_cut_at():
@@ -163,8 +171,8 @@ def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
     if BLOCK_MUSIC.get(block) and os.path.exists(mpath):
         inputs += ["-stream_loop", "-1", "-t", "%.3f" % dur, "-i", mpath]
         duck_terms = ["between(t,%.3f,%.3f)" % (max(0.0, v["at"] - 0.1), min(dur, v["end"] + 0.1)) for v in voice_ev]
-        gate_terms = []
-        for a0, a1 in SILENCE_WINDOWS:
+        gate_terms = []   # тишина (SILENCE_WINDOWS) + "no_music": true (NO_MUSIC_WINDOWS) — музыки нет совсем
+        for a0, a1 in SILENCE_WINDOWS + NO_MUSIC_WINDOWS:
             if a1 <= block_t0 or a0 >= block_t1: continue
             gate_terms.append("between(t,%.3f,%.3f)" % (max(0.0, a0 - block_t0), min(dur, a1 - block_t0)))
         cut = music_cut_at(); cut_rel = (cut - block_t0) if cut is not None else None
@@ -268,15 +276,17 @@ def main():
     ap.add_argument("--chunks", default=None, help="N:i (рендер чанка i из N, без звука) или N:assemble (склейка + звук)")
     a = ap.parse_args()
     path = a.raskadrovka or os.path.join(HERE, "raskadrovka.json")
+    global SILENCE_WINDOWS, NO_MUSIC_WINDOWS
+    frames_all = S.load(path)
+    SILENCE_WINDOWS = silence_windows_from(frames_all)      # поле "silence": true — тишина (ровно 4 на фильм)
+    NO_MUSIC_WINDOWS = no_music_windows_from(frames_all)     # поле "no_music": true — без музыки (ровно 2 на фильм)
     if a.probe_mode == "per_shot":
         gates.run(path, block=None)
-        frames_all = S.load(path)
         do_probe_per_shot(frames_all, OUT)
         return
     if a.block is None: raise SystemExit("--block обязателен (кроме --probe-mode per_shot)")
     block = int(a.block)
     gates.run(path, block=block)
-    frames_all = S.load(path)
     frames = S.block_frames(frames_all, block)
     if a.probe:
         do_probe(frames, block, a.probe)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F011 «Три генсека» — ГЕЙТЫ СБОРКИ (26.12.2026, см. sborka/ГЕЙТЫ.md).
+"""КОНЮХОВА (движок по образцу F011) — ГЕЙТЫ СБОРКИ (26.12.2026, см. sborka/ГЕЙТЫ.md).
 Запускается из render.py ДО рендера каждого блока (--block N — быстрые проверки блока + все
 проверки «на весь фильм» по полной раскадровке) и из concat.py (без --block — весь фильм).
 Падает (exit 1) с понятным текстом, пишет konyuhova/out/gates_report.json. Ничего не рендерит."""
@@ -9,9 +9,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import shot as S
 
-FORBIDDEN_FILES = {"O-kMo3AudC0", "5CJmqFJRS8w", "M2onqtED-oU", "afgan_1979_1", "afgan_1979_2", "F3YCyjdxJVE",
-                    "1ZyDTIt3xE4", "andropov_dokumenty_russkiy_tekst.txt"}
-FORBIDDEN_NAMES = ["Пригожин", "Гиркин", "Солженицын", "Новодворская", "Горбачёв"]
+FORBIDDEN_FILES = set()   # расчищено под «Конюхову» 27.12 — список «Трёх генсеков» сюда не относился
+FORBIDDEN_NAMES = ["АллатРа", "Аллатра", "allatra", "АЛЛАТРА"]
+# общий запрет на слова в ЛЮБОМ тексте наложения — блокер при любом совпадении (его команда 27.12)
+FORBIDDEN_WORDS = ["умерла", "скончалась", "жива", "вылечил", "вылечилась", "исцелил", "излечение",
+                    "подделка", "обман", "фейк"]
+# правителей НЕ запрещаем — но имя должно звучать ровно один раз на весь фильм (его добавка 27.12)
+RULER_NAMES = ["Зеленский", "Байден", "Путин", "Лукашенко"]
+# честные обязательные подписи — не считаются повтором, даже если стоят на каждом кадре своего типа
+EXEMPT_REPEAT_TEXTS = {"карта условная", "образец", "текст по публикации"}
 TECH_RE = re.compile(r"(Traceback|/[a-zA-Z0-9_\-./]+\.(py|mp4|jpg|jpeg|png|json|txt|wav)\b|File \"|konyuhova/|archiv/|\bNone\b.*Error|KINO_ARCHIV)")
 INSERT_TYPES = {"map", "doc", "number"}
 TEXT_OVERLAY_TYPES = {"plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title"}
@@ -72,6 +78,21 @@ def gate_forbidden(frames, bad):
         for fid, typ, txt in all_texts(f):
             for name in FORBIDDEN_NAMES:
                 if name in txt: bad.append("ЗАПРЕЩЁННОЕ ИМЯ «%s»: кадр %s (%s): %r" % (name, fid, typ, txt[:60]))
+            low = txt.lower()
+            for word in FORBIDDEN_WORDS:
+                if word in low: bad.append("ЗАПРЕЩЁННОЕ СЛОВО «%s»: кадр %s (%s): %r" % (word, fid, typ, txt[:60]))
+
+
+def gate_ruler_names(frames, bad):
+    """имена правителей не запрещены, но звучат ровно один раз на весь фильм (его добавка 27.12)"""
+    from collections import Counter
+    cnt = Counter()
+    for f in frames:
+        for fid, typ, txt in all_texts(f):
+            for name in RULER_NAMES:
+                if name in txt: cnt[name] += 1
+    for name, n in cnt.items():
+        if n > 1: bad.append("ИМЯ ПРАВИТЕЛЯ «%s» встречается %d раз (разрешено ровно 1 на фильм)" % (name, n))
 
 
 def gate_duration(frames, bad, warn):
@@ -147,13 +168,22 @@ def _merge_adjacent(frames_sorted, ident_fn, eps=0.05):
     return cnt
 
 
+def _is_exempt_text(text):
+    """честные обязательные подписи («карта условная», «образец», «текст по публикации») — не повтор,
+    даже если стоят на каждом кадре своего типа (его добавка 27.12)"""
+    norm = str(text or "").strip().lower()
+    return any(norm == e or norm.startswith(e) for e in EXEMPT_REPEAT_TEXTS)
+
+
 def gate_repeat(frames, bad):
     """ПОВТОР ≤2 на весь фильм. Фото и документ — соседние кадры с тем же файлом (непрерывное продолжение,
     t1 одного ≈ t0 следующего) считаются ОДНИМ использованием (его команда 26.12, п.3). Иконка «кнопка»
-    (series=knopka, сквозной образ) — разрешена до 4 раз, остальные иконки — обычное правило ≤2."""
+    (series=knopka, сквозной образ) — разрешена до 4 раз, остальные иконки — обычное правило ≤2. Честные
+    обязательные подписи (EXEMPT_REPEAT_TEXTS) в счёт не идут."""
     from collections import Counter
     cnt = {}
     def bump(bucket, ident):
+        if ident and _is_exempt_text(ident): return
         cnt.setdefault(bucket, Counter())[ident] += 1
     frames_sorted = sorted(frames, key=lambda f: f["t0"])
     photo_cnt = _merge_adjacent(frames_sorted, lambda f: f["base"]["file"] if f["base"].get("type") == "photo" else None)
@@ -183,6 +213,28 @@ def gate_repeat(frames, bad):
         if n > 4: bad.append("ИКОНКА «КНОПКА» (series=knopka) >4 раз: %r — %d" % (name, n))
 
 
+SERIES_LIMITS = {"kolodec": 6}   # единственная серия с правом больше ≤2 (его заказ 27.12); прочие — по умолчанию
+DEFAULT_SERIES_LIMIT = 2
+
+def gate_series_repeat(frames, bad):
+    """любое наложение с полем series (four_words/credits/kolodec/…, КРОМЕ series=knopka — у него своя
+    проверка выше) — соседние по времени кадры с тем же series считаются ОДНИМ показом (его добавка
+    27.12); kolodec разрешён до 6 показов, остальные серии — обычные ≤2."""
+    frames_sorted = sorted(frames, key=lambda f: f["t0"])
+    by_series = {}
+    for f in frames_sorted:
+        for ov in f.get("overlays", []):
+            s = ov.get("series")
+            if not s or s == "knopka": continue
+            by_series.setdefault(s, []).append(f)
+    for series, flist in by_series.items():
+        cnt = _merge_adjacent(flist, lambda f: series)
+        n = cnt.get(series, 0)
+        limit = SERIES_LIMITS.get(series, DEFAULT_SERIES_LIMIT)
+        if n > limit:
+            bad.append("СЕРИЯ «%s» (соседние кадры слиты в один показ) — %d раз, разрешено ≤%d" % (series, n, limit))
+
+
 def gate_voice_slots(frames, bad):
     gol = S.golosa()
     for f in frames:
@@ -204,6 +256,8 @@ def run(path, block=None):
     gate_text_on_text(frames, bad)
     gate_runs(frames, bad)
     gate_repeat(frames_all, bad)      # повтор элементов — по всему фильму всегда
+    gate_series_repeat(frames_all, bad)   # повтор по series (four_words/credits/kolodec) — по всему фильму
+    gate_ruler_names(frames_all, bad)     # имена правителей — не больше 1 раза на фильм
     gate_voice_slots(frames_all, bad)
     report = {"block": block, "frames_checked": len(frames), "frames_total": len(frames_all), "bad": bad, "warn": warn}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)

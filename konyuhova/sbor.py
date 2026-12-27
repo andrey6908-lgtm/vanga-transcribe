@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F011 «Три генсека»: сбор картинок через Яндекс.Картинки (копия f005/sbor.py без изменений по сути) → photo/сбор/<slug>/ + sources.tsv."""
+"""КОНЮХОВА (движок по образцу F011): сбор картинок через Яндекс.Картинки (копия f005/sbor.py без изменений по сути) → photo/сбор/<slug>/ + sources.tsv."""
 import sys, os, re, html, json, time, hashlib, struct, urllib.parse, urllib.request, ssl
 ROOT = os.environ.get("SBOR_ROOT", "/mnt/h/YouTube/ФИЛЬМЫ/ПРЕДСКАЗАНИЯ ПОЛИТИКОВ/F011/photo/сбор")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "ru,en;q=0.8"}

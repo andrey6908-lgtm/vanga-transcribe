@@ -1,0 +1,166 @@
+name: konyuhova_render
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "номер блока (1…8; 0 — тестовая раскадровка)"
+        required: true
+        default: "0"
+      probe:
+        description: "пробные кадры каждые N секунд (пусто = полный рендер блока, в ДВА потока)"
+        required: false
+        default: ""
+      probe_mode:
+        description: "per_shot — один кадр на КАЖДЫЙ кадр всей раскадровки (игнорирует block/probe)"
+        required: false
+        default: ""
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka_test.json"
+permissions:
+  contents: write
+jobs:
+  probe:
+    if: ${{ inputs.probe != '' || inputs.probe_mode != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы — konyuhova-src (хроника+фото), konyuhova-voice (дорожка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice
+          gh release view konyuhova-src -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyuhova-src -R ${{ github.repository }} -t "Конюхова — исходники" -n "Хроника и фото (archiv/)"
+          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          cd archiv/_raw
+          for f in *; do
+            case "$f" in
+              *.mp4|*.mov|*.webm|*.mkv|*.avi) cp -n "$f" ../clips/ ;;
+              *.jpg|*.jpeg|*.png|*.webp) cp -n "$f" ../foto/; cp -n "$f" ../scans/ ;;
+            esac
+          done
+          cd ../.. && rm -rf archiv/_raw
+          if [ -z "$(ls -A archiv/clips 2>/dev/null)" ]; then
+            echo "архива пока нет — синтезируем тестовый клип ТОЛЬКО для пробы движка (не реальная хроника)"
+            ffmpeg -y -f lavfi -i "testsrc=size=640x360:rate=25:duration=14" -f lavfi -i "sine=frequency=220:duration=14" -shortest archiv/clips/test_clip_01.mp4
+            gh release upload konyuhova-src archiv/clips/test_clip_01.mp4 -R ${{ github.repository }} --clobber
+          fi
+          for i in 1 2 3; do gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
+          echo "клипов: $(ls archiv/clips | wc -l), фото: $(ls archiv/foto | wc -l), сканов: $(ls archiv/scans | wc -l)"
+      - name: гейты + проба
+        env:
+          BLOCK: ${{ inputs.block }}
+          PROBE: ${{ inputs.probe }}
+          PROBE_MODE: ${{ inputs.probe_mode }}
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd konyuhova
+          if [ -n "$PROBE_MODE" ]; then
+            python3 render.py --probe-mode "$PROBE_MODE" --raskadrovka "$RASK"
+          else
+            python3 render.py --block "$BLOCK" --probe "$PROBE" --raskadrovka "$RASK"
+          fi
+          ls -la out
+      - name: публикация проб
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCK: ${{ inputs.block }}
+        run: |
+          cd konyuhova
+          gh release view konyuhova-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyuhova-out -R ${{ github.repository }} -t "Конюхова — рендер" -n "Пробы, чанки и готовые куски"
+          FILES=$(ls out/*.jpg 2>/dev/null || true)
+          [ -n "$FILES" ] && gh release upload konyuhova-out $FILES -R ${{ github.repository }} --clobber
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: konyuhova-probe-${{ inputs.block }}
+          path: |
+            konyuhova/out/*.jpg
+            konyuhova/out/gates_report.json
+          if-no-files-found: ignore
+
+  chunk:
+    if: ${{ inputs.probe == '' && inputs.probe_mode == '' }}
+    strategy:
+      max-parallel: 2
+      matrix:
+        i: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice
+          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          cd archiv/_raw
+          for f in *; do
+            case "$f" in
+              *.mp4|*.mov|*.webm|*.mkv|*.avi) cp -n "$f" ../clips/ ;;
+              *.jpg|*.jpeg|*.png|*.webp) cp -n "$f" ../foto/; cp -n "$f" ../scans/ ;;
+            esac
+          done
+          cd ../.. && rm -rf archiv/_raw
+          for i in 1 2 3; do gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
+      - name: гейты + чанк ${{ matrix.i }} из 2 (ДВА потока — его заказ 27.12)
+        env:
+          BLOCK: ${{ inputs.block }}
+          RASK: ${{ inputs.raskadrovka }}
+          I: ${{ matrix.i }}
+        run: |
+          cd konyuhova && python3 render.py --block "$BLOCK" --raskadrovka "$RASK" --chunks "2:${I}"
+      - name: публикация чанка (заберёт assemble)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          gh release view konyuhova-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyuhova-out -R ${{ github.repository }} -t "Конюхова — рендер" -n "Пробы, чанки и готовые куски"
+          gh release upload konyuhova-out out/*_chunk_*.mp4 -R ${{ github.repository }} --clobber
+
+  assemble:
+    needs: chunk
+    if: ${{ inputs.probe == '' && inputs.probe_mode == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы (archiv/clips для подлинных голосов, voice.wav для дорожки)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          mkdir -p archiv/clips archiv/_raw voice out
+          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          cd archiv/_raw; for f in *.mp4 *.mov *.webm *.mkv *.avi; do [ -e "$f" ] && cp -n "$f" ../clips/; done; cd ../.. ; rm -rf archiv/_raw
+          for i in 1 2 3; do gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
+          for i in 0 1; do gh release download konyuhova-out -R ${{ github.repository }} -p "K${{ inputs.block }}_chunk_0${i}.mp4" -D out --clobber; done
+      - name: склейка чанков + звук
+        env:
+          BLOCK: ${{ inputs.block }}
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd konyuhova && python3 render.py --block "$BLOCK" --raskadrovka "$RASK" --chunks "2:assemble"
+      - name: публикация
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCK: ${{ inputs.block }}
+        run: |
+          cd konyuhova
+          gh release upload konyuhova-out out/K${BLOCK}.mp4 out/K${BLOCK}_sheet.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/konyuhova && cp out/K${BLOCK}_sheet.jpg ../results/konyuhova/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/konyuhova && git commit -m "Конюхова: K${BLOCK} — контактный лист" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done

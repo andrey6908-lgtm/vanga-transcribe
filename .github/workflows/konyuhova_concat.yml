@@ -1,0 +1,57 @@
+name: konyuhova_concat
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку"
+        default: "K1,K2,K3,K4,K5,K6,K7,K8"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: скачать куски + voice.wav + архив (гейтам всей раскадровки нужен archiv/ для file-existence)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          cd konyuhova && mkdir -p out voice archiv/clips archiv/foto archiv/scans archiv/_raw
+          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download konyuhova-out -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
+          gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber
+          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          cd archiv/_raw
+          for f in *; do
+            case "$f" in
+              *.mp4|*.mov|*.webm|*.mkv|*.avi) cp -n "$f" ../clips/ ;;
+              *.jpg|*.jpeg|*.png|*.webp) cp -n "$f" ../foto/; cp -n "$f" ../scans/ ;;
+            esac
+          done
+          cd ../.. && rm -rf archiv/_raw
+          echo "клипов: $(ls archiv/clips | wc -l), фото: $(ls archiv/foto | wc -l), сканов: $(ls archiv/scans | wc -l)"
+      - name: склейка
+        env:
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          cd konyuhova && python3 concat.py --pieces "$PIECES"
+      - name: публикация (файл релиза ≤2ГБ — целое может быть больше, делим на части)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          SIZE=$(stat -c%s out/KONYUHOVA_CELIKOM.mp4)
+          echo "размер целого: $SIZE байт"
+          if [ "$SIZE" -gt 1900000000 ]; then
+            split -b 1900m -d -a 2 out/KONYUHOVA_CELIKOM.mp4 out/KONYUHOVA_CELIKOM.part
+            gh release upload konyuhova-out out/KONYUHOVA_CELIKOM.part* out/KONYUHOVA_sheet.jpg -R ${{ github.repository }} --clobber
+          else
+            gh release upload konyuhova-out out/KONYUHOVA_CELIKOM.mp4 out/KONYUHOVA_sheet.jpg -R ${{ github.repository }} --clobber
+          fi
+          mkdir -p ../results/konyuhova && cp out/KONYUHOVA_sheet.jpg ../results/konyuhova/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/konyuhova && git commit -m "Конюхова: целое — контактный лист" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F011 «Три генсека» — ГЕНЕРИК-ДВИЖОК раскадровки (26.12.2026).
+"""КОНЮХОВА (движок по образцу F011) — ГЕНЕРИК-ДВИЖОК раскадровки (26.12.2026).
 Читает f011/raskadrovka.json: список кадров {id, block, n, t0, t1, base, overlays, sfx, note} —
 секунды ОТНОСИТЕЛЬНО дорожки voice.wav. Каждый кадр = база (видео/фото/сплит/три окна/тёмный) +
 список наложений со своим at/until. Низкоуровневые кирпичи — из общей библиотеки engine/ (core.py,
@@ -29,6 +29,7 @@ def _apath_f011(name):
 C.apath = _apath_f011
 
 SAFE_X, SAFE_Y = 96, 54
+BLUE = (58, 118, 196)   # голос НТВ (ov_voice_diagram color="blue") — больше нигде не красить этим
 CAP_Y = H - 230            # полоса подписи хроники/фото — выше полосы диаграммы с запасом (не пересекаются, ГЕЙТЫ п.4)
 VOICE_Y = H - 60           # полоса диаграммы голоса — отдельно, ниже подписи
 ARCHIV = os.environ["KINO_ARCHIV"]
@@ -84,14 +85,22 @@ def vid(file, src_start=0.0, cx=0.5, cy=0.5, zoom=1.08):
     if key not in _VIDS:
         _VIDS[key] = C.Vid(file, src_start=src_start, size=(W, H), fps=FPS, cx=cx, cy=cy, zoom=zoom)
     return _VIDS[key]
+_REWIND = {}     # (file, s, e, crop) -> список декодированных кадров (base "rewind")
+_FREEZE = {}     # (file, round(t,2), crop) -> один стоп-кадр (base "split_freeze")
+
 def close_unused(keep_files):
-    """закрыть декодеры кусков, которые больше не нужны (его грабли: раннер падает без этого)"""
+    """закрыть декодеры кусков, которые больше не нужны (его грабли: раннер падает без этого) —
+    и отпустить буферы rewind/split_freeze того же файла (иначе декодированные кадры копятся в памяти)"""
     for key in list(_VIDS.keys()):
         if key[0] not in keep_files:
             v = _VIDS.pop(key)
             try:
                 if v.p is not None: v.p.kill()
             except Exception: pass
+    for key in list(_REWIND.keys()):
+        if key[0] not in keep_files: _REWIND.pop(key, None)
+    for key in list(_FREEZE.keys()):
+        if key[0] not in keep_files: _FREEZE.pop(key, None)
 
 CROP_BIAS = {   # угол/край с чужим логотипом — куда сместить окно и насколько увеличить, чтобы ЗОНА ЗНАКА
     # физически не попадала в кадр (его команда 27.12: зона знака 24% ширины × 14% высоты у угла, зум ×1,4;
@@ -154,6 +163,35 @@ def draw_frame_border(img, label=None, frame=None):
         im = C.over(im, lay).convert("RGB")
     return im
 
+
+def _rewind_frames(file, s, e, crop):
+    """декодирует [s,e] файла ОДИН раз по порядку (прямо), отдаёт список PIL-кадров (RGB) — перестановка
+    задом наперёд и ускорение делает render_base по времени кадра (base "rewind")"""
+    key = (file, round(float(s), 2), round(float(e), 2), crop)
+    if key in _REWIND: return _REWIND[key]
+    cx, cy, zb = CROP_BIAS.get(crop, CROP_BIAS["none"])
+    v = C.Vid(file, src_start=s, size=(W, H), fps=FPS, cx=cx, cy=cy, zoom=zb)
+    n = max(1, int(round((e - s) * FPS)))
+    frames = [v.at(i / FPS).convert("RGB") for i in range(n)]
+    try:
+        if v.p is not None: v.p.kill()
+    except Exception: pass
+    _REWIND[key] = frames
+    return frames
+
+def _freeze_frame(file, tt, crop):
+    """один стоп-кадр файла на секунде tt (base "split_freeze" — две половины одного источника)"""
+    key = (file, round(float(tt), 2), crop)
+    if key in _FREEZE: return _FREEZE[key]
+    cx, cy, zb = CROP_BIAS.get(crop, CROP_BIAS["none"])
+    v = C.Vid(file, src_start=tt, size=(W, H), fps=FPS, cx=cx, cy=cy, zoom=zb)
+    img = v.at(0.0).convert("RGB")
+    try:
+        if v.p is not None: v.p.kill()
+    except Exception: pass
+    _FREEZE[key] = img
+    return img
+
 # ───────────────────────────────────────── БАЗА
 def render_base(base, t, dur, frame):
     typ = base.get("type")
@@ -187,6 +225,52 @@ def render_base(base, t, dur, frame):
         R = render_base(base["right"], t, dur, frame).resize(half, Image.LANCZOS)
         im = Image.new("RGB", (W, H), (10, 10, 12)); im.paste(L, (0, 0)); im.paste(R, (W // 2, 0))
         ImageDraw.Draw(im).rectangle([W // 2 - 2, 0, W // 2 + 2, H], fill=(230, 230, 234))
+        return im
+    if typ == "rewind":
+        """обратный ход куска хроники: проигрывается ОТ e К s с ускорением speed× (его заказ 27.12),
+        поверх — горизонтальные полосы перемотки (сдвинутые полоски кадра) и дрожание по вертикали 2-3px"""
+        s, e = float(base["s"]), float(base["e"])
+        crop = base.get("crop", "none"); speed = float(base.get("speed", 6))
+        frames = _rewind_frames(base["file"], s, e, crop)
+        n = len(frames); span = max(0.05, e - s)
+        pos = max(0.0, span - speed * t)
+        idx = min(n - 1, max(0, int(pos * FPS)))
+        img = frames[idx].copy()
+        jy = int(round(2.5 * math.sin(t * 37.0) + 0.6 * math.sin(t * 71.0)))   # дрожание 2-3px
+        if jy:
+            shifted = Image.new("RGB", img.size, (4, 4, 5)); shifted.paste(img, (0, jy)); img = shifted
+        rngb = np.random.default_rng(int(t * 13) % 997)
+        for _ in range(int(rngb.integers(2, 4))):   # полосы перемотки — сдвинутая горизонтальная полоска
+            y0 = int(rngb.uniform(0, H - 20)); bh = int(rngb.uniform(4, 16)); xo = int(rngb.uniform(-50, 50))
+            strip = img.crop((0, y0, W, y0 + bh)); canvas = Image.new("RGB", strip.size, (6, 6, 7))
+            canvas.paste(strip, (xo, 0)); img.paste(canvas, (0, y0))
+        d = ImageDraw.Draw(img)
+        for _ in range(int(rngb.integers(3, 7))):
+            yy = int(rngb.uniform(0, H)); d.line([(0, yy), (W, yy)], fill=(230, 230, 236), width=1)
+        dim = float(base.get("dim", 0.0))
+        if dim > 0: img = C.fade(img, 1 - dim)
+        return img
+    if typ == "split_freeze":
+        """деление ОДНОГО источника пополам по вертикали — стоп-кадры t_left/t_right, белый шов, в
+        начале половины схлопываются к шву за 0,3с, дальше лёгкий наезд в разные стороны (его заказ 27.12)"""
+        half_w = W // 2; seam = int(base.get("seam", 2)); crop = base.get("crop", "none")
+        L0 = _freeze_frame(base["file"], float(base["t_left"]), crop)
+        R0 = _freeze_frame(base["file"], float(base["t_right"]), crop)
+        k = C.out_cubic(C.clamp(t / 0.3))
+        zk = C.clamp((t - 0.3) / max(dur - 0.3, 0.1)) if dur > 0.3 else 0.0
+        def _half(img, cx_bias):
+            z = 1.0 + 0.05 * zk; w0, h0 = img.size
+            nw, nh = int(w0 * z), int(h0 * z); big = img.resize((nw, nh), Image.LANCZOS)
+            x0 = int((nw - w0) * cx_bias); y0 = (nh - h0) // 2
+            return big.crop((x0, y0, x0 + w0, y0 + h0))
+        Lz = _half(L0, 0.62).resize((half_w, H), Image.LANCZOS)   # наезд вправо
+        Rz = _half(R0, 0.38).resize((half_w, H), Image.LANCZOS)   # наезд влево — в разные стороны
+        im = Image.new("RGB", (W, H), (10, 10, 12))
+        off = int((1 - k) * half_w * 0.5)
+        im.paste(Lz, (-off, 0)); im.paste(Rz, (half_w + off, 0))
+        ImageDraw.Draw(im).rectangle([W // 2 - seam // 2 - 1, 0, W // 2 + seam // 2, H], fill=(245, 245, 248))
+        dim = float(base.get("dim", 0.0))
+        if dim > 0: im = C.fade(im, 1 - dim)
         return im
     if typ == "windows3":
         items = base["items"]; stagger = float(base.get("stagger", 0.3))
@@ -720,20 +804,197 @@ def _decode_env(path, start, dur):
     return env
 
 def ov_voice_diagram(ov, t, dur, frame):
+    """полоса подлинного голоса: красная — Фёдора (по умолчанию), синяя — color="blue" (напр. диктор НТВ);
+    label — мелкая подпись слева от полосы (его заказ 27.12). Больше в функции ничего не меняли."""
     n = frame.get("n"); g = golosa().get(n)
     if not g: return None
     env = _decode_env(apath("clips", g["video"]), g["start"], g["dur"])
+    col = BLUE if ov.get("color") == "blue" else C.RED
     im = C.layer(); d = ImageDraw.Draw(im)
     x0, x1 = SAFE_X + 40, W - SAFE_X - 40; y = VOICE_Y; h = 26
     i = int(C.clamp(t / max(dur, 0.1)) * len(env))
     k_edge = min(C.clamp(t / 0.25), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
-    d.line([(x0 * SS, y * SS), (x1 * SS, y * SS)], fill=C.RED + (int(90 * k_edge),), width=1 * SS)
+    if ov.get("label"):
+        C.tracked(d, (x0 - 18) * SS, (y + 8) * SS, ov["label"].upper(), C.font("head_l", 22 * SS), C.WHITE + (int(200 * k_edge),), 0.08, "rs")
+    d.line([(x0 * SS, y * SS), (x1 * SS, y * SS)], fill=col + (int(90 * k_edge),), width=1 * SS)
     step = max(1, len(env) // 160)
     for j in range(0, len(env), step):
         v = float(env[j]); px = x0 + (x1 - x0) * j / max(1, len(env) - 1)
         hh = max(1.5, (0.15 + 0.85 * v) * h); fade = 1.0 if j <= i else 0.25
-        d.rectangle([(px - 1.4) * SS, (y - hh) * SS, (px + 1.4) * SS, (y + hh) * SS], fill=C.RED + (int(220 * k_edge * fade),))
+        d.rectangle([(px - 1.4) * SS, (y - hh) * SS, (px + 1.4) * SS, (y + hh) * SS], fill=col + (int(220 * k_edge * fade),))
     return C.done(im)
+
+# ── бегущая строка слов по пословному таймингу (его заказ 27.12). words[].t0/t1 — секунды ЛОКАЛЬНО
+# от начала самого наложения (at), как и у t/dur остальных оверлеев этого движка.
+RUN_PPS = 230.0   # пикселей в секунду хода строки
+
+def ov_words_run(ov, t, dur, frame):
+    words = ov.get("words") or []
+    if not words: return None
+    col = BLUE if ov.get("color") == "blue" else C.RED
+    px = int(ov.get("px", 36))
+    pos = ov.get("pos")
+    y = pos_xy(pos)[1] if pos else (VOICE_Y - 86)   # по умолчанию — над полосой диаграммы, не пересекается с ней
+    k_edge = min(C.clamp(t / 0.25), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
+    im = C.layer(); d = ImageDraw.Draw(im)
+    for w in words:
+        w0, w1 = float(w["t0"]), float(w["t1"]); mid = (w0 + w1) / 2.0
+        x = W / 2 + (mid - t) * RUN_PPS
+        current = w0 - 0.02 <= t <= w1 + 0.02
+        kind, wpx = ("head", int(px * 1.18)) if current else ("head_r", px)
+        tw = _text_width(w["w"], kind, wpx, 0.03)
+        if x - tw / 2 < SAFE_X or x + tw / 2 > W - SAFE_X: continue   # поля 96/54 — слово целиком или не рисуем
+        a = (1.0 if current else (0.45 if t > w1 else 0.60)) * k_edge
+        fill = col if current else C.WHITE
+        C.tracked(d, x * SS, y * SS, w["w"], C.font(kind, wpx * SS), fill + (int(255 * a),), 0.03, "ms")
+    return C.done(im)
+
+# ── таймер обратного отсчёта (его заказ 27.12). Моношрифта в движке нет — каждый символ своей ячейкой
+# фиксированной ширины, чтобы цифры не «прыгали»; десятые — случайная цифра каждый раз (мелькают).
+def _parse_timer(v):
+    if isinstance(v, (int, float)): return float(v)
+    s = str(v)
+    if ":" in s:
+        m, s2 = s.split(":"); return float(m) * 60 + float(s2)
+    return float(s)
+
+def _fmt_timer(total):
+    neg = total < 0; total = abs(total); m = int(total // 60); s = int(total % 60)
+    return "%s%02d:%02d" % ("-" if neg else "", m, s)
+
+def ov_timer(ov, t, dur, frame):
+    v0, v1 = _parse_timer(ov.get("from", "0:00")), _parse_timer(ov.get("to", "0:00"))
+    frac = C.clamp(t / max(dur, 0.1)); cur = v0 + (v1 - v0) * frac
+    rng = np.random.default_rng(int(t * 24) % 97 + (abs(hash(frame.get("id", ""))) % 991))
+    full = _fmt_timer(cur) + "." + str(int(rng.integers(0, 10)))
+    px = int(ov.get("px", 56))
+    cellw = max(_text_width(ch, "head", px, 0.0) for ch in "0123456789:.-") + 4
+    box_w, box_h = cellw * 8, px * 1.3
+    cx, cy = pos_xy_safe(ov.get("pos", "tr"), box_w, box_h)
+    k = min(C.clamp(t / 0.25), C.clamp((dur - t) / 0.2) if dur > 0.2 else 1.0)
+    im = C.layer(); d = ImageDraw.Draw(im); f = C.font("head", px * SS)
+    x = cx - cellw * len(full) / 2
+    for ch in full:
+        C.tracked(d, (x + cellw / 2) * SS, cy * SS, ch, f, C.WHITE + (int(255 * k),), 0.0, "ms")
+        x += cellw
+    return C.done(im)
+
+# ── две шкалы сходства без единой цифры на экране (его заказ 27.12)
+def ov_similarity(ov, t, dur, frame):
+    rows = (ov.get("rows") or [])[:2]
+    bw, bh, gap_row = 320, 30, 56
+    cx, cy = pos_xy_safe(ov.get("pos", "center"), bw + 220, gap_row * 2)
+    k = C.out_cubic(C.clamp(t / 0.6))
+    im = C.layer(); d = ImageDraw.Draw(im)
+    top_y = cy - gap_row / 2
+    for i, row in enumerate(rows):
+        yy = top_y + i * gap_row
+        col = {"red": C.RED, "blue": BLUE, "grey": C.GREY2}.get(row.get("color", "red"), C.RED)
+        fill = C.clamp(float(row.get("fill", 0.0)))
+        bx0, bx1 = cx - bw / 2, cx + bw / 2
+        C.tracked(d, (bx0 - 20) * SS, (yy + 8) * SS, str(row.get("label", "")).upper(), C.font("head_l", 24 * SS), C.WHITE + (230,), 0.08, "rs")
+        d.rounded_rectangle([bx0 * SS, (yy - bh / 2) * SS, bx1 * SS, (yy + bh / 2) * SS], radius=int(bh / 2 * SS), outline=C.GREY2 + (220,), width=2 * SS)
+        fw = bw * fill * k
+        if fw > 2:
+            d.rounded_rectangle([bx0 * SS, (yy - bh / 2) * SS, (bx0 + fw) * SS, (yy + bh / 2) * SS], radius=int(bh / 2 * SS), fill=col + (230,))
+    return C.done(im)
+
+# ── полоса записи из цветных отрезков, срастающихся в сплошную белую (его заказ 27.12)
+def ov_segments(ov, t, dur, frame):
+    items = ov.get("items") or []
+    if not items: return None
+    merge_at = float(ov.get("merge_at", 0.6))
+    bw, bh = 760, 22
+    cx, cy = pos_xy_safe(ov.get("pos", "bottom"), bw + 40, bh + 60)
+    bx0 = cx - bw / 2
+    total_w = sum(max(0.02, it.get("w", 0.1)) for it in items) or 1.0
+    k_merge = C.clamp((t - dur * merge_at) / max(0.3, dur * (1 - merge_at))) if merge_at < 0.999 else 0.0
+    im = C.layer(); d = ImageDraw.Draw(im)
+    if k_merge >= 0.999:
+        d.rounded_rectangle([bx0 * SS, (cy - bh / 2) * SS, (bx0 + bw) * SS, (cy + bh / 2) * SS], radius=int(bh / 2 * SS), fill=C.WHITE + (240,))
+    else:
+        gap = 10.0 * (1 - k_merge); n = len(items); avail = bw - gap * max(0, n - 1); x = bx0
+        for it in items:
+            frac = max(0.02, it.get("w", 0.1)) / total_w; seg_w = avail * frac
+            col = {"red": C.RED, "white": C.WHITE, "grey": C.GREY2, "blue": BLUE}.get(it.get("color", "grey"), C.GREY2)
+            d.rounded_rectangle([x * SS, (cy - bh / 2) * SS, (x + seg_w) * SS, (cy + bh / 2) * SS], radius=int(bh * 0.3 * SS), fill=col + (235,))
+            x += seg_w + gap
+    if ov.get("sub"):
+        C.tracked(d, cx * SS, (cy + bh / 2 + 30) * SS, ov["sub"].upper(), C.font("head_l", 24 * SS), C.GREY + (220,), 0.1, "ms")
+    return C.done(im)
+
+# ── метка склейки: белая вспышка на 2 кадра + крупная надпись, уходит вверх и гаснет (его заказ 27.12)
+def ov_splice_mark(ov, t, dur, frame):
+    at_t = dur * float(ov.get("at", 0.5)); text = ov.get("text", "СКЛЕЙКА"); hold = 0.6
+    flash_dur = 2.0 / FPS
+    im = C.layer()
+    if at_t <= t <= at_t + flash_dur:
+        im = Image.new("RGBA", im.size, C.WHITE + (255,))
+    if at_t <= t <= at_t + hold:
+        kk = C.clamp((t - at_t) / hold); dy = -kk * 140
+        a = C.clamp(1.0 - max(0.0, kk - 0.55) / 0.45)
+        d = ImageDraw.Draw(im)
+        C.tracked(d, W / 2 * SS, (H / 2 + dy) * SS, text.upper(), C.font("head", 90 * SS), C.WHITE + (int(255 * a),), 0.04, "ms")
+    return C.done(im)
+
+# ── колодец и живая вода — сквозной образ фильма (его заказ 27.12), по образцу ov_kanat/ov_knopka.
+# Всегда поверх живого кадра, полупрозрачно, не больше половины площади; гейт повторов — до 6 показов.
+KOLODEC_BOX = (640, 640)
+def _log_square(d, cx, cy, half, rows, seed=0):
+    for r in range(max(1, rows)):
+        yy = cy - (r + 0.5) * (2 * half * 1.1 / 8)
+        th = (2 * half * 1.1 / 8) * 0.82
+        d.rectangle([(cx - half) * SS, (yy - th / 2) * SS, (cx + half) * SS, (yy + th / 2) * SS], fill=(120, 86, 46, 255), outline=(70, 48, 24, 255), width=2 * SS)
+
+def ov_kolodec(ov, t, dur, frame):
+    state = int(ov.get("state", 1))
+    bw, bh = KOLODEC_BOX
+    cx, cy = pos_xy_safe(ov.get("pos", "right"), bw, bh)
+    a_edge = min(C.clamp(t / 0.4), C.clamp((dur - t) / 0.4) if dur > 0.4 else 1.0)
+    half = bw * 0.30; base_y = cy + bh * 0.22; top = base_y - half * 1.1
+    im = C.layer(); d = ImageDraw.Draw(im)
+    if state == 1:   # тёмная вода в срубе, круги от одной капли
+        d.rectangle([(cx - half) * SS, top * SS, (cx + half) * SS, base_y * SS], fill=(8, 14, 16, 235))
+        _log_square(d, cx, base_y, half, 4, seed=1)
+        for i in range(3):
+            rr = (t * 55 + i * 45) % 160
+            d.ellipse([(cx - rr) * SS, (base_y - half * 0.55 - rr * 0.4) * SS, (cx + rr) * SS, (base_y - half * 0.55 + rr * 0.4) * SS],
+                      outline=(150, 180, 200, int(max(0, 150 - rr))), width=2 * SS)
+    elif state == 2:   # вода поднимается к краю
+        lvl = C.clamp(t / max(dur, 0.1)); wy0 = top + (base_y - top) * (1 - lvl)
+        d.rectangle([(cx - half) * SS, wy0 * SS, (cx + half) * SS, base_y * SS], fill=(10, 18, 22, 235))
+        _log_square(d, cx, base_y, half, 4, seed=2)
+    elif state == 3:   # сруб растёт венец за венцом
+        rows = 1 + int(C.clamp(t / max(dur, 0.1)) * 7)
+        d.rectangle([(cx - half) * SS, top * SS, (cx + half) * SS, base_y * SS], fill=(8, 14, 16, 200))
+        _log_square(d, cx, base_y, half, rows, seed=3)
+    elif state == 4:   # один сруб → рядом ещё → зарастают травой → тропинки снова
+        ph = C.clamp(t / max(dur, 0.1))
+        for i in range(5):
+            if ph < 0.4 and i > int(ph / 0.4 * 4): continue
+            ang = -0.7 + i * 0.35; ex = cx + math.cos(ang) * half * 2.1 * (i / 4.0); ey = base_y - 30 - 20 * i
+            hh = half * (1.0 if i == 0 else 0.5)
+            _log_square(d, ex, ey, hh, 4, seed=10 + i)
+            d.rectangle([(ex - hh) * SS, (ey - hh * 1.1) * SS, (ex + hh) * SS, ey * SS], outline=(160, 140, 100, 220), width=2 * SS)
+            if ph >= 0.55:
+                grow = C.clamp((ph - 0.55) / 0.25)
+                for gx in range(int(-hh), int(hh), 14):
+                    d.line([(ex + gx) * SS, (ey + 3) * SS, (ex + gx + 4) * SS, (ey + 3 - 20 * grow) * SS], fill=(60, 130, 50, int(220 * grow)), width=3 * SS)
+            if ph >= 0.8 and i:
+                tr = C.clamp((ph - 0.8) / 0.2)
+                d.line([(cx) * SS, (base_y + half * 0.2) * SS, (ex) * SS, (ey + hh * 0.5) * SS], fill=(150, 130, 96, int(200 * tr)), width=int(6 * SS))
+    elif state == 5:   # гладь воды, отражение неба, одна капля идёт по отражению
+        sky = Image.new("RGBA", (int(bw * SS), int(bh * 0.7 * SS)), (0, 0, 0, 0)); skyd = ImageDraw.Draw(sky)
+        for yy in range(0, sky.size[1], 4):
+            fr = yy / sky.size[1]; skyd.line([(0, yy), (sky.size[0], yy)], fill=(int(60 + 70 * fr), int(90 + 90 * fr), int(120 + 100 * fr), 230))
+        im.alpha_composite(sky, (int((cx - half) * SS), int(top * SS)))
+        d = ImageDraw.Draw(im); rr = (t * 70) % 200
+        d.ellipse([(cx - rr) * SS, (base_y - half * 0.4 - rr * 0.3) * SS, (cx + rr) * SS, (base_y - half * 0.4 + rr * 0.3) * SS],
+                  outline=(230, 235, 240, int(max(0, 170 - rr))), width=2 * SS)
+    if state != 5:
+        d.rectangle([(cx - half) * SS, top * SS, (cx + half) * SS, base_y * SS], outline=(160, 140, 100, 220), width=3 * SS)
+    out = C.done(im)
+    return C.alpha(out, 0.82 * a_edge)
 
 # ── канат (образ 1962, Р24–Р25) — толстый (≈60px), через весь кадр, узел в центре, тень, волокна дрожат,
 # рвётся по одному при tighten (его команда 27.12, п.9)
@@ -1028,6 +1289,8 @@ OVERLAY = {
     "knopka": ov_knopka, "kanat": ov_kanat, "voice_diagram": ov_voice_diagram, "split_label": ov_split_label,
     "checklist": ov_checklist, "timeline": ov_timeline, "clock": ov_clock, "scale": ov_scale,
     "title": ov_title, "q": ov_q, "credits": ov_credits,
+    "words_run": ov_words_run, "timer": ov_timer, "similarity": ov_similarity, "segments": ov_segments,
+    "splice_mark": ov_splice_mark, "kolodec": ov_kolodec,
 }
 
 DIM_BY_TYPE = {"knopka": 0.5, "map": 0.3}  # панели поверх живого кадра темнят его, но не гасят (его команда 26.12);
@@ -1063,7 +1326,7 @@ def frame_brightness(img):
 def used_files(frame):
     out = []
     b = frame["base"]
-    if b.get("type") in ("video", "photo"): out.append(b["file"])
+    if b.get("type") in ("video", "photo", "rewind", "split_freeze"): out.append(b.get("file"))
     for side in ("left", "right"):
         if b.get(side): out.append(b[side].get("file"))
     for it in b.get("items", []) or []: out.append(it.get("file"))

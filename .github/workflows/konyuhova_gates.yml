@@ -1,0 +1,45 @@
+name: konyuhova_gates
+on:
+  workflow_dispatch:
+    inputs:
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka.json"
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pillow
+      - name: материалы (без ffmpeg — только список файлов для гейта)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice
+          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          cd archiv/_raw
+          for f in *; do
+            case "$f" in
+              *.mp4|*.mov|*.webm|*.mkv|*.avi) cp -n "$f" ../clips/ ;;
+              *.jpg|*.jpeg|*.png|*.webp) cp -n "$f" ../foto/; cp -n "$f" ../scans/ ;;
+            esac
+          done
+          cd ../.. && rm -rf archiv/_raw
+          echo "клипов: $(ls archiv/clips | wc -l), фото: $(ls archiv/foto | wc -l), сканов: $(ls archiv/scans | wc -l)"
+      - name: гейты на всю раскадровку
+        env:
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd konyuhova && python3 gates.py --raskadrovka "$RASK" || true
+          cat out/gates_report.json | python3 -c "import json,sys; r=json.load(sys.stdin); print('bad:',len(r['bad'])); print('warn:',len(r['warn']))"
+      - name: гейт наложений (обёртка над gates.py)
+        run: cd konyuhova && python3 gate_overlays.py --raskadrovka "${{ inputs.raskadrovka }}" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: konyuhova-gates-report
+          path: konyuhova/out/gates_report.json
