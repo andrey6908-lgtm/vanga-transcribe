@@ -584,8 +584,10 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
     без src_file — фолбэк на foto (с кропом crop, если задан); kto/gde/data можно не повторять на повторных окнах."""
     o = next(x for x in f5.O if x["n"] == n)
     has_src = _has_src(o)
-    src_crop = CROP_RULES.get(o.get("src_file", ""), None)  # правки листа №3: кроп не доходил до golos_okno —
-    # только sh_roll его применял, а честное видео реплик рисует _pic_golos/f5.still напрямую, в обход sh_roll
+    src_file = o.get("src_file", "")
+    src_mask = MASK_RULES.get(src_file)
+    src_crop = None if src_mask else CROP_RULES.get(src_file, None)  # правки листа №3: кроп не доходил до
+    # golos_okno — только sh_roll его применял, а честное видео реплик рисует _pic_golos/f5.still напрямую, в обход sh_roll
     if mute or not has_src:
         if has_src: pic = f5.still(n)
         else:
@@ -598,8 +600,10 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
         pic, playing, a0, a1 = _pic_golos(t, n)
         pic = f5.tape(pic, t, 0.6)
     if has_src and hasattr(pic, "size"):
-        print("CROP-DEBUG golos_okno: n=%s src_file=%r src_crop=%s size=%s" % (n, o.get("src_file"), src_crop, pic.size), flush=True)
-        if src_crop: pic = crop_edges(pic, **src_crop)
+        if src_mask:
+            for rect in src_mask: pic = mask_rect(pic, *rect)
+        elif src_crop:
+            pic = crop_edges(pic, **src_crop)
     img = lamp_bg(tt, d, 107, zoom=0.02, r=1700, dark=0.12, sway=40)
     kin = C.seg(tt, 0.0, 0.5)
     if small: sc = 0.42; pos = (W - SAFE_X - f5.FW * sc / 2, SAFE_Y + 60 + f5.FH * sc / 2)
@@ -632,19 +636,42 @@ def crop_edges(im, top=0.0, bottom=0.0, left=0.0, right=0.0):
     y0, y1 = int(h * top), h - int(h * bottom)
     if x1 <= x0 or y1 <= y0: return im
     return im.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS)
+def mask_rect(im, x0f=0.0, y0f=0.0, x1f=1.0, y1f=1.0, radius=36):
+    """его слово 27.12 (лист №5 — debug доказал, что crop_edges честно режет и тянет обратно, но штамп у
+    donetsk2014_2/Сетевизора сидит НЕ у края, а ближе к середине кадра — обрезка края его не трогает, а
+    обрезка до середины «кадр теряет смысл» (прямой запрет). Вместо кроп+растяжение — точечная замазка:
+    смазываем ПРЯМОУГОЛЬНУЮ область на месте (без обрезки и без растяжения остального кадра)."""
+    w, h = im.size
+    x0, x1 = int(w * x0f), int(w * x1f); y0, y1 = int(h * y0f), int(h * y1f)
+    if x1 <= x0 or y1 <= y0: return im
+    band = im.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(radius))
+    im2 = im.copy(); im2.paste(band, (x0, y0)); return im2
+
+
+def crop_edges(im, top=0.0, bottom=0.0, left=0.0, right=0.0):
+    """его слово 27.12 (правки листа №2): срезать чужой логотип/таймкод/субтитры в углу кадра — вырезаем
+    полосу по краю и растягиваем остаток обратно на весь кадр (тот же эффект, что «кроп с увеличением»)"""
+    if not (top or bottom or left or right): return im
+    w, h = im.size
+    x0, x1 = int(w * left), w - int(w * right)
+    y0, y1 = int(h * top), h - int(h * bottom)
+    if x1 <= x0 or y1 <= y0: return im
+    return im.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS)
 # кроп под конкретный ролик (правки листа №2, разд. «ГЛОБАЛЬНО» п.1-3); всё остальное — общий кроп 6%
 CROP_RULES = {
-    "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх)
+    "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх) — подтверждено листом, работает
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
-    "hronika_donetsk2014_2.mkv": {"bottom": 0.40},  # 14→22→40% — прежние попытки визуально не меняли ничего, подозреваю штамп ниже, чем казалось
     "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
     "hronika_kherson2022_3.mkv": {"top": 0.10},     # лого BBC вверху (правки листа №3: заменили _1 на _3, чистый кадр по katalog.tsv)
-    # Сетевизор — композит плеера (кольцевой логотип-«пластинка» справа, значки сверху) — кадрируем плотнее
-    # в студийную камеру (лист №4: прежний кроп не убрал логотип/значки)
-    "n8zamena_setevizor_1_dfSrZU97ER4.mkv": {"top": 0.30, "right": 0.55, "bottom": 0.05, "left": 0.05},
-    "n8zamena_setevizor_2_dfSrZU97ER4.mkv": {"top": 0.30, "right": 0.55, "bottom": 0.05, "left": 0.05},
 }
 DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
+# штамп/композит СИДИТ БЛИЖЕ К СЕРЕДИНЕ кадра — кроп-от-края его физически не достаёт ни при каком % (лист
+# №5, debug-лог это доказал); точечная замазка прямоугольника вместо кроп+растяжение всего кадра
+MASK_RULES = {
+    "hronika_donetsk2014_2.mkv": [(0.0, 0.38, 1.0, 0.60)],  # жёлтый дата-штамп — середина кадра, не низ
+    "n8zamena_setevizor_1_dfSrZU97ER4.mkv": [(0.0, 0.0, 1.0, 0.30), (0.55, 0.30, 1.0, 1.0)],  # верхняя врезка + лого-«пластинка» справа
+    "n8zamena_setevizor_2_dfSrZU97ER4.mkv": [(0.0, 0.0, 1.0, 0.30), (0.55, 0.30, 1.0, 1.0)],
+}
 def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None):
     """b-roll из video/ или video/dobor/ (имя файла без пути, src_start — секунда внутри файла); гейт: d > 5,2 с — брак
     (задание «ПРАВИЛА»: чужое видео не длиннее 4–5 с)"""
@@ -654,11 +681,10 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
         raise SystemExit("ГЕЙТ: видео не нашлось на диске при рендере (roll) — %s (искал в video/, video/dobor/)" % name)
     im = v.at(tt)
     if hasattr(im, "size"):
-        crop = CROP_RULES.get(name, DEFAULT_CROP)
-        size0 = im.size
-        im = crop_edges(im, **crop)
-        print("CROP-DEBUG: name=%r resolved_path=%s src_start=%.2f size_before=%s crop=%s size_after=%s" %
-              (name, v.path, src_start, size0, crop, im.size), flush=True)
+        if name in MASK_RULES:
+            for rect in MASK_RULES[name]: im = mask_rect(im, *rect)
+        else:
+            im = crop_edges(im, **CROP_RULES.get(name, DEFAULT_CROP))
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
     img = grade(img.convert("RGB"), 0.35)
     lays = [caption(place, date, C.seg(tt, 0.25, 0.7))] if place else []
