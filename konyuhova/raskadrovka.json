@@ -733,10 +733,7 @@
   "t1": 65.0,
   "base": {
    "type": "video",
-   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_r"
   },
   "overlays": [
@@ -874,10 +871,7 @@
   "t1": 83.5,
   "base": {
    "type": "video",
-   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 0.0,
-   "e": 3.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "push"
   },
   "overlays": [
@@ -935,10 +929,7 @@
   "t1": 87.5,
   "base": {
    "type": "video",
-   "file": "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 8, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -1052,10 +1043,7 @@
   "t1": 99.5,
   "base": {
    "type": "video",
-   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "push"
   },
   "overlays": [
@@ -1105,10 +1093,7 @@
   "t1": 106.0,
   "base": {
    "type": "video",
-   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1274,10 +1259,7 @@
   "t1": 124.5,
   "base": {
    "type": "video",
-   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 0.0,
-   "e": 4.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -1705,10 +1687,7 @@
   "t1": 174.5,
   "base": {
    "type": "video",
-   "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
-   "s": 0.0,
-   "e": 3.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 4, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_l"
   },
   "overlays": [
@@ -1925,10 +1904,7 @@
   "t1": 198.0,
   "base": {
    "type": "video",
-   "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
-   "s": 0.0,
-   "e": 3.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 4, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_r"
   },
   "overlays": [
@@ -2328,10 +2304,7 @@
   "t1": 239.5,
   "base": {
    "type": "video",
-   "file": "rupite_vanga_aerial1_yt_vg0YXSxO8LY.mp4",
-   "s": 0.0,
-   "e": 3.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 9, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_r"
   },
   "overlays": [
@@ -2369,10 +2342,7 @@
   "t1": 244.5,
   "base": {
    "type": "video",
-   "file": "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 8, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -2891,7 +2861,7 @@
    "type": "split",
    "left": {
     "type": "photo",
-    "file": "people/frolov_semen/frolov_semen_01.jpg"
+    "file": "people/frolov_semen/frolov_semen_02.jpg"
    },
    "right": {
     "type": "photo",
@@ -2933,7 +2903,7 @@
   "t1": 308.5,
   "base": {
    "type": "photo",
-   "file": "people/frolov_semen/frolov_semen_01.jpg"
+   "file": "people/frolov_semen/frolov_semen_03.jpg"
   },
   "overlays": [
    {
@@ -3127,10 +3097,7 @@
   "t1": 335.5,
   "base": {
    "type": "video",
-   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 0.0,
-   "e": 3.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -3280,10 +3247,7 @@
   "t1": 359.0,
   "base": {
    "type": "video",
-   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -3766,10 +3730,7 @@
   "t1": 417.0,
   "base": {
    "type": "video",
-   "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
-   "s": 0.0,
-   "e": 2.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -3889,10 +3850,7 @@
   "t1": 436.5,
   "base": {
    "type": "video",
-   "file": "vojna_hronika_mariupol2022_1.mkv, _2.mkv, _3.mkv",
-   "s": 0.0,
-   "e": 5.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_r"
   },
   "overlays": [
@@ -3917,10 +3875,7 @@
   "t1": 439.5,
   "base": {
    "type": "video",
-   "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 0.0,
-   "e": 4.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -3941,10 +3896,7 @@
   "t1": 441.5,
   "base": {
    "type": "video",
-   "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_r"
   },
   "overlays": [
@@ -4005,10 +3957,7 @@
   "t1": 451.0,
   "base": {
    "type": "video",
-   "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -4026,10 +3975,7 @@
   "t1": 453.0,
   "base": {
    "type": "video",
-   "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -4221,10 +4167,7 @@
   "t1": 477.0,
   "base": {
    "type": "video",
-   "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
-   "s": 0.0,
-   "e": 3.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 7, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -4309,10 +4252,7 @@
   "t1": 489.0,
   "base": {
    "type": "video",
-   "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 0.0,
-   "e": 4.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_l"
   },
   "overlays": [
@@ -4897,10 +4837,7 @@
   "t1": 565.2,
   "base": {
    "type": "video",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
-   "s": 0.0,
-   "e": 5.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "push"
   },
   "overlays": [
@@ -4918,10 +4855,7 @@
   "t1": 567.2,
   "base": {
    "type": "video",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_r"
   },
   "overlays": [
@@ -5818,10 +5752,7 @@
   "t1": 683.0,
   "base": {
    "type": "video",
-   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 0.0,
-   "e": 4.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -5866,10 +5797,7 @@
   "t1": 689.5,
   "base": {
    "type": "video",
-   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 0.0,
-   "e": 4.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -6000,10 +5928,7 @@
   "t1": 710.5,
   "base": {
    "type": "video",
-   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 0.0,
-   "e": 3.0,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -6622,10 +6547,7 @@
   "t1": 797.0,
   "base": {
    "type": "video",
-   "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
-   "s": 0.0,
-   "e": 3.5,
-   "_dobor_note": "требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён",
+   "_unresolved": true,
    "motion": "pan_l"
   },
   "overlays": [
