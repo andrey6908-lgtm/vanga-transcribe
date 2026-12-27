@@ -159,11 +159,14 @@ def s01(d, t, D):
     pb = spring(seg(t, 0.4, 1.0))
     if pb > 0.02:
         cx, cy = 640, 560
-        poly(d, [(cx - 170 * pb, cy + 70), (cx - 140 * pb, cy - 60), (cx + 140 * pb, cy - 80),
-                 (cx + 175 * pb, cy + 60), (cx + 90 * pb, cy + 95), (cx - 100 * pb, cy + 95)],
-             fill=(214, 166, 92, int(255 * pb)))
-        for i in (-1, 0, 1):
-            line(d, (cx + i * 62 - 16, cy - 46), (cx + i * 62 + 10, cy + 40), (150, 104, 44, int(220 * pb)), 7)
+        w, h = 230 * pb, 115 * pb
+        d.ellipse([(cx - w) * S, (cy - h) * S, (cx + w) * S, (cy + h) * S], fill=(196, 146, 76, int(255 * pb)))
+        d.ellipse([(cx - w) * S, (cy - h) * S, (cx + w) * S, (cy + h * 0.45) * S], fill=(224, 180, 104, int(255 * pb)))
+        d.ellipse([(cx - w * 0.82) * S, (cy - h * 0.86) * S, (cx + w * 0.82) * S, (cy + h * 0.1) * S],
+                  fill=(238, 200, 130, int(255 * pb)))
+        for i in (-2, -1, 0, 1, 2):
+            x0 = cx + i * w * 0.3
+            line(d, (x0 - 22 * pb, cy - h * 0.5), (x0 + 16 * pb, cy + h * 0.12), (158, 110, 48, int(230 * pb)), 8)
         d.text((cx * S, (cy + 160) * S), T["hook_bread"], font=font(34, 800), anchor="mm",
                fill=GREY + (int(255 * pb),))
     # два ценника: утро и вечер
@@ -194,14 +197,20 @@ def s02(d, t, D):
     pf = spring(seg(t, 0.05, 0.55))
     if pf > 0.02:
         a = int(255 * pf)
-        rr(d, (300, floor - 300 * pf, 620, floor), 12, fill=(58, 52, 62, a))
+        rr(d, (260, floor - 430 * pf, 700, floor), 16, fill=(62, 56, 68, a))
+        rr(d, (260, floor - 430 * pf, 700, floor - 400 * pf), 8, fill=(84, 76, 92, a))
         glow = 0.5 + 0.5 * pulse(t, 0.5)
-        rr(d, (340, floor - 230, 580, floor - 60), 8, fill=(int(90 + 160 * glow), int(50 + 80 * glow), 20, a))
-        for i in range(7):
-            ph = ((t * 0.9 + i * 0.3) % 1.0)
-            banknote(d, 420 + i * 24 - ph * 60, floor - 120 - ph * 180, 70 * (1 - ph * 0.4), 36,
-                     int(200 * (1 - ph)), (220, 190, 130), small=True, rot=ph * 1.6)
-        d.text((460 * S, (floor + 56) * S), T["burn"], font=font(30, 800), anchor="mm", fill=GOLD + (a,))
+        rr(d, (310, floor - 330, 650, floor - 70), 12, fill=(int(110 + 145 * glow), int(56 + 80 * glow), 18, a))
+        for i in range(9):
+            ph = ((t * 0.75 + i * 0.22) % 1.0)
+            fh = 90 + 70 * glow
+            poly(d, [(350 + i * 36, floor - 90), (364 + i * 36, floor - 90 - fh * (0.5 + 0.5 * ph)),
+                     (378 + i * 36, floor - 90)], fill=(255, int(150 + 80 * ph), 40, int(190 * (1 - ph * 0.5))))
+        for i in range(6):
+            ph = ((t * 0.8 + i * 0.33) % 1.0)
+            banknote(d, 420 + i * 42 - ph * 70, floor - 180 - ph * 240, 110 * (1 - ph * 0.35), 56,
+                     int(235 * (1 - ph)), (230, 200, 140), small=True, rot=ph * 1.8)
+        d.text((480 * S, (floor + 56) * S), T["burn"], font=font(32, 800), anchor="mm", fill=GOLD + (a,))
     # стена из купюр
     if t > 1.6:
         pw = seg(t, 1.6, 2.6)
@@ -216,10 +225,10 @@ def s02(d, t, D):
     # ребёнок с пачками
     if t > 3.2:
         pc = spring(seg(t, 3.2, 3.8))
-        human(d, 1560, floor, 150 * pc, (150, 170, 220), int(255 * pc), arm=0.4 * pulse(t * 1.3, 0.8))
-        for i in range(4):
-            banknote(d, 1500 + (i % 2) * 120, floor - 40 - (i // 2) * 44, 96, 50, int(240 * pc),
-                     (206, 188, 142), small=True, rot=(i - 1.5) * 0.2)
+        human(d, 1580, floor, 250 * pc, (150, 170, 220), int(255 * pc), arm=0.4 * pulse(t * 1.3, 0.8))
+        for i in range(5):
+            banknote(d, 1460 + (i % 3) * 110, floor - 60 - (i // 3) * 64, 130, 66, int(245 * pc),
+                     (214, 194, 146), small=True, rot=(i - 2) * 0.22)
         d.text((1560 * S, (floor + 56) * S), T["toys"], font=font(30, 800), anchor="mm",
                fill=GOLD + (int(255 * pc),))
     return fx
@@ -237,7 +246,12 @@ def s03(d, t, D):
     tt = t - 1.5
     pw = spring(seg(tt, 0, 0.5))
     if pw > 0.02:
-        wallet(d, 700, 620, 360 * pw, int(255 * pw))
+        wallet(d, 660, 640, 520 * pw, int(255 * pw))
+        d.text((660 * S, 840 * S), "ТВОЙ КОШЕЛЁК", font=font(36, 800), anchor="mm",
+               fill=GREY + (int(255 * pw),))
+        for i in range(3):
+            banknote(d, 660, 560 - i * 26, 300 * pw, 130 * pw, int(230 * pw), (206, 188, 142),
+                     "₽" if i == 0 else "", small=i > 0)
     # купюра усыхает
     if tt > 0.6:
         k = ease_io(seg(tt, 0.8, 3.2))
@@ -688,15 +702,24 @@ def s19(d, t, D):
     # мышеловка
     p = spring(seg(tt, 0, 0.55))
     if p > 0.02:
-        cx, cy = 960, 640
-        rr(d, (cx - 280 * p, cy, cx + 280 * p, cy + 70 * p), 10, fill=(118, 80, 48, int(255 * p)))
-        ang = -1.25 + 1.25 * ease_in(seg(tt, 0.9, 1.25), 3)
-        x2 = cx - 240 * math.cos(ang) * p
-        y2 = cy - 240 * math.sin(ang) * p
-        line(d, (cx - 240 * p, cy), (x2, y2), (190, 200, 220, int(255 * p)), 12)
-        circle(d, cx + 120 * p, cy - 10, 30 * p, fill=MINT + (int(255 * p),))
-        d.text(((cx + 120) * S, (cy - 10) * S), "0", font=font(int(36 * p), 800), anchor="mm",
-               fill=(10, 20, 36, int(255 * p)))
+        cx, cy = 960, 700
+        rr(d, (cx - 340 * p, cy, cx + 340 * p, cy + 90 * p), 12, fill=(124, 84, 50, int(255 * p)))
+        rr(d, (cx - 340 * p, cy, cx + 340 * p, cy + 14 * p), 6, fill=(150, 104, 62, int(255 * p)))
+        # скоба: дуга от левого края, падает к правому
+        k = ease_in(seg(tt, 0.9, 1.25), 3)
+        steps = 16
+        R = 300 * p
+        arc = []
+        for i in range(steps + 1):
+            ang = math.pi - (math.pi * (i / steps)) * 1.0
+            x = cx - 340 * p + R * (1 - math.cos(ang)) * 1.13
+            y = cy - R * math.sin(ang) * (1 - k)
+            arc.append((x * S, y * S))
+        d.line(arc, fill=(198, 208, 228, int(255 * p)), width=int(14 * S), joint="curve")
+        circle(d, cx - 340 * p, cy, 18 * p, fill=(150, 165, 195, int(255 * p)))
+        circle(d, cx + 150 * p, cy - 16, 44 * p, fill=MINT + (int(255 * p),))
+        d.text(((cx + 150) * S, (cy - 16) * S), "0 %", font=font(int(40 * p), 800), anchor="mm",
+               fill=(10, 30, 24, int(255 * p)))
     if tt > 1.3:
         big_line(d, 320, T["trap"], tt - 1.3, 96, RED)
     fx["shake"] = 0.5 * max(0.0, 1 - abs(tt - 1.26) / 0.1)
@@ -751,15 +774,17 @@ def s21(d, t, D):
             r = 300 - i * 1.02
             if r < 10:
                 break
-            pts.append(((960 + math.cos(a) * r) * S, (640 + math.sin(a) * r * 0.62) * S))
+            pts.append(((1340 + math.cos(a) * r) * S, (660 + math.sin(a) * r * 0.62) * S))
         if len(pts) > 2:
-            d.line(pts, fill=RED + (235,), width=int(5 * S), joint="curve")
-            circle(d, pts[-1][0] / S, pts[-1][1] / S, 12, fill=WHITE + (255,))
+            d.line(pts, fill=RED + (235,), width=int(6 * S), joint="curve")
+            circle(d, pts[-1][0] / S, pts[-1][1] / S, 13, fill=WHITE + (255,))
     for i, (txt, t0) in enumerate(((T["wait"], 1.0), (T["factory_stops"], 1.8), (T["layoffs"], 2.6))):
         pp = spring(seg(t, t0, t0 + 0.4)) * (1 - ease_in(seg(t, t0 + 1.4, t0 + 1.8)))
         if pp > 0.02:
-            d.text((960 * S, (420 + i * 90) * S), txt, font=font(36, 700), anchor="mm",
-                   fill=GREY + (int(220 * clamp(pp)),))
+            f = fit_font(d, txt, 640, 36, 800)
+            d.text((560 * S, (520 + i * 96) * S), txt, font=f, anchor="mm",
+                   fill=(GREY if i < 2 else RED) + (int(235 * clamp(pp)),))
+            arrow(d, (560, 560 + i * 96), (560, 596 + i * 96), RED, 4, 14, clamp(pp))
     if t > 4.0:
         d.text((960 * S, 1000 * S), T["deflation_sub"], font=font(36, 700), anchor="mm",
                fill=WHITE + (int(255 * seg(t, 4.0, 4.5)),))
