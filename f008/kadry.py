@@ -65,7 +65,8 @@ MANUAL_OVERRIDES = {
     "66": {"vid": "ikon_act", "istochnik": "ikon_act: chair+crack"},
     "73": {"vid": "ikon_act", "istochnik": "ikon_act: crack (раскол СССР)"},
     "107": {"vid": "ikon_act", "istochnik": "ikon_act: flags row x8, fall=8"},
-    "110": {"vid": "ikon_act", "istochnik": "ikon_act: envelopes stack + counter"},
+    # 110 временно НЕ в ikon_act (честно): в K3 уже 3 (107/118/128) — гейт «чаще 3 раз»; конверты назад на plain act
+    "128": {"vid": "ikon_act", "istochnik": "ikon_act: crack поверх карты РФ, без флагов/текста"},
     "118": {"vid": "ikon_act", "istochnik": "ikon_act: abacus"},
     "165": {"vid": "ikon_act", "istochnik": "ikon_act: radio pulse"},
     "214": {"vid": "ikon_act", "istochnik": "ikon_act: hourglass"},
@@ -100,7 +101,7 @@ KWARGS_PATCH_BY_KADR = {
     "88": {"bg": ["roll", {"name": "G_vj1IIlqGeu8.mkv", "src_start": 10.0}]},
     # его слово 27.12 (стандарт п.8, ikon_act) — параметры по тексту листа:
     "41": {"icon": "phone", "motion": "pulse", "line": True, "p0": [0.22, 0.42], "p1": [0.82, 0.68],
-           "bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 0.0}]},  # «фон кадр 40» — тот же ролик/секунды
+           "bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 63.5}]},  # его слово 27.12: <1:00 этого файла — заставка/совр. ведущая, не брать; 1:03-1:05.5
     "66": {"icon": "chair", "motion": "pulse", "crack": True,
            "bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 303.0}]},  # 5:03 = 303 с, тот же ролик, что и в листе
     # его слово 27.12 (разбор листа K2 №5 ПРИШЛОСЬ ПОФИКСИТЬ): здесь выше БЫЛ второй "73" — дублирующийся
@@ -111,10 +112,10 @@ KWARGS_PATCH_BY_KADR = {
     # гейт «чаще 3 раз на кусок»; оставлен foto (fallback-цепочка), без иконки-флажков.
     "107": {"icon": "flag", "motion": "row", "count": 8, "fall": 7,
             "bg": ["roll", {"name": "hronika_summit2014_1.mkv", "src_start": 15.0}]},  # «фон кадр 106 продолжается» — тот же ролик, секунды дальше
-    "110": {"icon": ["envelope", "counter"], "motion": "stack", "count": 4,
-            "bg": ["roll", {"name": "hronika_nucleardrills_2.mkv", "src_start": 16.0}]},
     "118": {"icon": "abacus", "motion": "shake",
             "bg": ["roll", {"name": "N_milan_chast1_qtw42CyNRJw.mkv", "src_start": 3153.0}]},  # 52:33 = 3153 с, тот же ролик
+    "128": {"icon": None, "crack": True,
+            "bg": ["roll", {"name": "hronika_kremlnight_1_OKkWI2NTmd0.webm", "src_start": 5.0}]},  # его слово 27.12: без укр. флагов/без текста «не развалилась»
     "165": {"icon": "radio", "motion": "pulse", "bg": ["foto", {"key": "gorbachev_2014_02.jpg"}]},
     "214": {"icon": "hourglass", "motion": "pulse", "bg": ["roll", {"name": "N5_WFii6wFqPC4.mkv", "src_start": 592.0}]},  # 9:52
     "215": {"icon": ["bank", "lock"], "motion": "stack", "count": 2,

@@ -49,25 +49,28 @@ def wave_k(t):
         a0 = f5.rel(o["start"]); a1 = f5.rel(o["end"])
         k = max(k, min(C.seg(t, a0 - 0.25, a0), 1 - C.seg(t, a1, a1 + 0.3)))
     return k
-def voice_wave(t, k=1.0, y=VOICE_Y, x0=SAFE_X, x1=W - SAFE_X, h=65, window=3.0, color=C.RED):
+def voice_wave(t, k=1.0, y=VOICE_Y, x0=SAFE_X, x1=W - SAFE_X, h=65, window=3.0, color=(220, 40, 40)):
     # его слово 27.12 (разбор листа K2 №12): h=30 в 1080p-кадре — почти незаметно на пробе; подняли высоту
     """осциллограмма речи персонажа: «сейчас» — по центру полосы (слева прошлое, справа ближайшее будущее), красная со свечением"""
-    k = k * wave_k(t)
+    kraw = wave_k(t); k = k * kraw
     if k <= 0: return None
     env = voice_env(); s = SS; bw, bh = (x1 - x0) * s, (2 * h + 36) * s
     band = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(band); cy = bh // 2
     pps = (x1 - x0) / window; step = 4; xm = (x1 - x0) / 2
     d.line([(0, cy), (bw, cy)], fill=color + (int(90 * k),), width=1 * s)
-    x = 0
+    x = 0; n_bars = 0
     while x < (x1 - x0):
         tm = t + (x - xm) / pps; v = 0.0
         if tm >= 0:
             i = int(tm * ESR)
             if i < len(env): v = float(env[i])
         if v > 0.02:
+            n_bars += 1
             hh = max(1.5, (0.15 + 0.85 * v) * h); fade = 1 - 0.75 * abs(x - xm) / xm
             d.rectangle([(x - 1.4) * s, cy - hh * s, (x + 1.4) * s, cy + hh * s], fill=color + (int(255 * k * fade),))
         x += step
+    print("WAVE-DEBUG: t=%.2f wave_k=%.2f k=%.2f n_bars=%d env_len=%d h=%d y=%d x0=%d x1=%d"
+          % (t, kraw, k, n_bars, len(env), h, y, x0, x1), flush=True)
     d.line([(xm * s, (cy - (h + 12) * s)), (xm * s, cy + (h + 12) * s)], fill=C.WHITE + (int(200 * k),), width=2 * s)
     glow = C.alpha(band.filter(ImageFilter.GaussianBlur(7 * s)), 0.8)
     core = band.resize((x1 - x0, 2 * h + 36), Image.LANCZOS); glow = glow.resize(core.size, Image.LANCZOS)
@@ -702,7 +705,8 @@ CROP_RULES = {
     # его слово 27.12 (разбор листа K3 №1, «ВСЕ куски»): по katalog.tsv (vodyanoy_znak) — AP на georgia2008_*,
     # EurActiv/«Геофактор»-лого на summit2014_*, мелкое верх-право на nucleardrills_* — везде верх 14%
     "hronika_georgia2008_1.mkv": {"top": 0.14}, "hronika_georgia2008_2.mkv": {"top": 0.14}, "hronika_georgia2008_3.mkv": {"top": 0.14},
-    "hronika_summit2014_1.mkv": {"top": 0.14}, "hronika_summit2014_2.mkv": {"top": 0.14},
+    "hronika_yugoslavia1991_1_jf3hV-meZIc.webm": {"top": 0.14, "right": 0.14},  # его слово 27.12 (K2 №6/8): лого на карте в начале файла
+    "hronika_summit2014_1.mkv": {"bottom": 0.10, "right": 0.10}, "hronika_summit2014_2.mkv": {"top": 0.14},  # его слово 27.12: EurActiv-плашка низ-право, не верх
     "hronika_nucleardrills_1.mkv": {"top": 0.14}, "hronika_nucleardrills_2.mkv": {"top": 0.14}, "hronika_nucleardrills_3.mkv": {"top": 0.14},
 }
 # его слово 27.12 (K3 №1): семейства файлов по префиксу — та же вставка (georgia2008_1/_2/_3 и т.п.) почти
@@ -859,8 +863,17 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     if crop:
         iw0, ih0 = im.size; y0, y1 = int(ih0 * crop[0]), int(ih0 * crop[1])
         if y1 > y0: im = im.crop((0, y0, iw0, y1))
+    else:
+        # его слово 27.12 (лист K2, разбор per-frame): ширина НЕ доходила до доковых фикс — скрин-доки
+        # узкие/портретные (iw/ih маленькое), ph_=H*0.86 фиксирован ⇒ pw считается из пропорции и остаётся
+        # маленьким ВСЕГДА, потолок 74% тут вообще не участвует; если авто-кроп не задан — обрежем верхнюю
+        # часть скана (кроп по высоте), чтобы пропорция стала шире и pw реально вырос
+        iw0, ih0 = im.size
+        if ih0 / iw0 > 1.25: im = im.crop((0, 0, iw0, int(ih0 * 0.55)))
     iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
     if pw > W * 0.74: pw = int(W * 0.74); ph_ = int(pw * ih / iw)  # его слово 27.12 (лист K2 №15, повтор): всё ещё мелко — 62%→74%
+    print("DOC-SIZE-DEBUG: key=%r crop=%r src_size=%s final_pw=%d final_ph=%d W=%d (доля=%.0f%%)"
+          % (key, crop, im.size, pw, ph_, W, 100.0 * pw / W), flush=True)
     bg_img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     kin = C.out_back(C.seg(tt, 0.0, 0.5)); drop = (1 - C.clamp(kin)) * 140
     tile = C.kb(im, tt / max(d, 0.1), 0.1, 0.5, 0.3, (pw, ph_))
@@ -962,7 +975,7 @@ def _poly_line(pts, k, color=C.RED, width=5, glow=True):
         im = Image.alpha_composite(gl.convert("RGBA"), im.convert("RGBA"))
     return im
 
-def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=100, color=C.WHITE, accent=C.RED,
+def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=130, color=C.WHITE, accent=C.RED,
                 p0=(0.3, 0.5), p1=(0.7, 0.5), pos=(0.5, 0.52), count=8, fall=None, line=False, crack=False):
     """его слово 27.12 (стандарт п.8 — ~25 кадров фильма с «иконками в движении»): общий вид для act-кадров,
     где раньше была пустая карточка num/word; icon — имя(имена) из ikon.ICONS; motion: fly (p0→p1 по дуге),
@@ -983,7 +996,7 @@ def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=
         for i in range(count):
             ki = C.clamp(k * count - i)
             if ki <= 0: continue
-            lays.append(IK.ikon(names[i % len(names)], min(1.0, ki), px, py - i * size * 0.5, size=size * 0.8, color=color, accent=accent, t=tt))
+            lays.append(IK.ikon(names[i % len(names)], min(1.0, ki), px, py - i * size * 0.55, size=max(120, int(size * 0.9)), color=color, accent=accent, t=tt))
     elif motion == "row":
         lays.append(IK.flags_row(k, px - (count - 1) * 45, py, n=count, fall_idx=(fall if fall is not None else count - 1), color=color, accent=accent))
     elif motion == "shake":
