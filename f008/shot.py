@@ -1025,7 +1025,7 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
         if not lines or any(any(m in ln for m in bad_markers) for ln in lines):
             raise SystemExit("ГЕЙТ: dokument-стилизация без реальных строк сценария (key=%r) — нет скана И нет "
                               "настоящих lines=, заглушка-плейсхолдер в кадре запрещена (ГРАБЛИ п.1)" % key)
-        bg_img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else None
+        bg_img = C.fade(SHOT[bg[0]](tt, min(d, 5.0) if bg[0] == "roll" else d, t, **bg[1]).convert("RGB"), bg_dark) if bg else None
         return sh_paper(tt, d, t, lines, head=place, seed=hash(disp_key or place) % 90 + 10,
                          caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")), bg_img=bg_img)
     im = f5.foto(disp_key)
@@ -1043,7 +1043,7 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     if pw > W * 0.74: pw = int(W * 0.74); ph_ = int(pw * ih / iw)  # его слово 27.12 (лист K2 №15, повтор): всё ещё мелко — 62%→74%
     print("DOC-SIZE-DEBUG: key=%r crop=%r src_size=%s final_pw=%d final_ph=%d W=%d (доля=%.0f%%)"
           % (key, crop, im.size, pw, ph_, W, 100.0 * pw / W), flush=True)
-    bg_img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
+    bg_img = C.fade(SHOT[bg[0]](tt, min(d, 5.0) if bg[0] == "roll" else d, t, **bg[1]).convert("RGB"), bg_dark) if bg else C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     kin = C.out_back(C.seg(tt, 0.0, 0.5)); drop = (1 - C.clamp(kin)) * 140
     tile = C.kb(im, tt / max(d, 0.1), 0.1, 0.5, 0.3, (pw, ph_))
     lay = card_layer(tile, W * 0.32, H / 2 - 10 + drop, 1.0, -1.0 + 0.6 * math.sin(tt * 0.4), C.clamp(kin * 2))
