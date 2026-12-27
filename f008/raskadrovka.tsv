@@ -284,7 +284,7 @@ K7	269	123	н	1.5	roll	video/N6_u15XaoJ8LpA.mkv 2:30–2:31.5;place=Радио �
 K7	270	123	сл:Москве	1.5	roll	video/dobor/hronika_moscownight_1_l9NfGTLRl3A.mkv 0:20–0:21.5;place=Москва · зима 2015	Москва зимой/ночь	—
 K8	271	124	н	3.0	dokument	key=doc_nemtsov_post_2015_01_31;place=запись Б. Немцова;date=31.01.2015;type=печать строк;bg=roll hronika_donetsk2014_3.mkv 0:27–0:30 притемнён	строки печатаются; «31 января» (words) в углу	клавиши (tap серия)
 K8	272	124	сл:кризис	2.0	roll	video/hronika_donetsk2014_3.mkv 0:30–0:32;place=Донбасс · зима 2015	техника	—
-K8	273	125	н	2.5	foto	photo/dobor/nemtsov_2015_04.jpg → уже в К1 (кадр 39) → взять photo/dobor/nemtsov_2015_06.jpg	Немцов с листовками, наезд	—
+K8	273	125	н	2.5	foto	photo/dobor/nemtsov_2015_03.jpg	Немцов с листовками, наезд	—
 K8	274	125	сл:марш	2.5	act	ikon листовка летит, на ней «1 марта»; фон кадр 273	листовка	rustle
 K8	275	126	н	3.0	golos_okno	n=126;mute;foto=photo/dobor/nemtsov_2015_05.jpg;kto=Борис Немцов;gde=«Эхо Москвы»;data=27 февраля 2015	окно записи без звука (диктор); ЕСЛИ есть видео эфира — кадр «садится, надевает наушники»	tap
 K8	276	126	сл:Пять	3.0	foto	photo/dobor/echo_studio_03.png + ikon clock 20:05	циферблат 20:05 поверх фото студии (проезд)	tick

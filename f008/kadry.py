@@ -132,7 +132,8 @@ KWARGS_PATCH_BY_KADR = {
     "265": {"icon": ["suitcase", "lock"], "motion": "stack", "count": 2, "bg": ["foto", {"key": "gorbachev_1991_02.jpg"}]},  # «фон кадр 264»
     "267": {"icon": "thermometer", "motion": "fill", "bg": ["roll", {"name": "hronika_summit2014_1.mkv", "src_start": 30.0}]},
     "274": {"icon": "leaflet", "motion": "fly", "p0": [0.8, 0.2], "p1": [0.3, 0.75],
-            "bg": ["foto", {"key": "nemtsov_2015_06.jpg"}]},  # «фон кадр 273»
+            "bg": ["foto", {"key": "nemtsov_2015_03.jpg"}]},  # его слово 28.12 (K8 №1): «_06» не существует на диске
+            # (в f008-foto есть только _01/_02(webp)/_03/_04/_05) — гейт сработал как задумано, правим материал
     "298": {"icon": "folder", "motion": "pulse", "bg": ["foto", {"key": "mukhudinov_01.jpg"}]},  # «фон кадр 297»
     "322": {"icon": "thermometer", "motion": "fill"},  # без bg по тексту листа — лампа-фон по умолчанию
     # его слово 27.12 (стандарт п.8): karta_yug сам по себе остаётся (это настоящая карта), просто добавлена
@@ -152,7 +153,10 @@ KWARGS_PATCH_BY_KADR = {
     # bg=, ни в items= (fill_required_defaults молча подставляла пустышки «—»/(—,0.0,None) и кадр уходил в
     # AMBIENT_KINDS-ротацию фото — отсюда «чужое фото» без единой строки в логе о причине). Правит по данным:
     # bg — тот же документ, что в кадре 115 (ВТО-доступ), items — настоящее слово.
-    "116": {"items": [["НИКОГДА", 0.2, 1.1]], "bg": ["dokument", {"key": "doc_vto_220812", "place": "новость"}]},
+    # его слово 28.12: KWARGS_PATCH_BY_KADR идёт МИМО обычного парсинга «key=» из TSV — DOC_NAME_MAP
+    # (алиас «doc_vto_220812» -> «doc_vto_156_2012_08_22.png») там НЕ применяется, поэтому падало по-настоящему
+    # (гейт сработал правильно — файла с именем алиаса на диске нет; чиним код, не гейт)
+    "116": {"items": [["НИКОГДА", 0.2, 1.1]], "bg": ["dokument", {"key": "doc_vto_156_2012_08_22.png", "place": "новость"}]},
 }
 
 
@@ -373,8 +377,14 @@ def parse_dokument(istochnik, log):
         key, recon = apply_doc_map(key, log)
     kwargs = {"key": key}
     if recon: kwargs["recon_note"] = recon
-    for k in ("place", "date", "strike_word", "light_line", "strike_line"):
+    # его слово 28.12 (K5 упал на гейте «dokument без lines=»): «lines» никогда не попадал в kwargs —
+    # для реальных сканов (exists=True) это было незаметно (там lines не нужны), но для стилизации без
+    # скана (recon_note, doc_rsn_300814 и т.п.) это и есть причина пустышки вместо настоящего текста листа
+    for k in ("place", "date", "strike_word", "light_line", "strike_line", "lines", "light_word"):
         if k in kv: kwargs[k] = kv[k]
+    if "lines" in kwargs:  # «текст» или «текст1»,«текст2» → список строк (sh_paper просит именно список)
+        found = re.findall(r"«([^»]*)»", kwargs["lines"])
+        kwargs["lines"] = found if found else [kwargs["lines"].strip("[] ")]
     note = ("стилизация: " + recon) if recon else ""
     needs_review = False
     if key in DOC_DATE_OVERRIDE:
