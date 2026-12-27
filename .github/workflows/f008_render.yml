@@ -81,10 +81,8 @@ jobs:
           PY
           gh release view f008-proby -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f008-proby -R ${{ github.repository }} -t "F008 proby" -n "пробные кадры и листы «Горбачёв и Немцов»"
           gh release upload f008-proby "probe/F008_${P}_probe.jpg" -R ${{ github.repository }} --clobber
-          mkdir -p ../results/f008 && install -m 644 "probe/F008_${P}_probe.jpg" ../results/f008/
-          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
-          git add results/f008 && git commit -m "F008 ${P}: пробные кадры" || echo nothing
-          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
+          # его слово 27.12: пробы — ТОЛЬКО в релиз f008-proby, не в git (раздували репозиторий, в нём и
+          # другие проекты; плюс риск смотреть устаревший закэшированный git-blob вместо свежего ассета)
 
       - name: рендер (чанками, если nchunks>0 и задан диапазон chunks)
         if: ${{ inputs.probe == '' && inputs.assemble == 'false' && inputs.nchunks != '0' && inputs.chunks != '' }}
@@ -117,7 +115,4 @@ jobs:
           ffprobe -v error -show_entries format=duration -of csv=p=0 out/F008_${P}.mp4
           gh release view f008-video-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f008-video-out -R ${{ github.repository }} -t "F008 render" -n "готовые куски «Горбачёв и Немцов»"
           gh release upload f008-video-out out/F008_${P}.mp4 out/F008_${P}_sheet.jpg -R ${{ github.repository }} --clobber
-          mkdir -p ../results/f008 && install -m 644 out/F008_${P}_sheet.jpg ../results/f008/
-          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
-          git add results/f008 && git commit -m "F008 ${P}: контактный лист" || echo nothing
-          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
+          # его слово 27.12: контактный лист — тоже только в релиз, не в git (см. комментарий у шага «пробы»)

@@ -118,15 +118,21 @@ def comp(lay, im, x, y):
     if w <= 0 or h <= 0: return
     if (w, h) != im.size: im = im.crop((0, 0, w, h))
     lay.alpha_composite(im, (x, y))
-def frame_window(img_in, k, scale=1.0, pos=None, dimk=0.0):
+def frame_window(img_in, k, scale=1.0, pos=None, dimk=0.0, full=False):
     """его слово 27.12 (golos_okno — пять раз на кусок, не телевизор): тонкая ПЛОСКАЯ рамка окна записи —
-    без бокса-тени (его давала shadow_box — читалась как корпус ТВ); только лёгкая узкая обводка"""
+    без бокса-тени (его давала shadow_box — читалась как корпус ТВ); только лёгкая узкая обводка.
+    full=True (его прямое слово, повтор-разбор): видео НА ВЕСЬ КАДР (минус safe-зона), кроп-покрытие
+    (C.cover), никакого отдельного фото-фона/ambient вокруг — рамка идёт прямо по safe-зоне."""
     if k <= 0: return None
-    w, h = int(FW * scale), int(FH * scale)
-    cx, cy = pos or (FX + FW / 2, FY + FH / 2)
-    lay = C.layer(); d = ImageDraw.Draw(lay); kk = C.smoother(k)
+    kk = C.smoother(k)
+    if full:
+        w, h = W - 2 * SAFE_X, H - 2 * SAFE_Y; cx, cy = W / 2, H / 2
+        im = C.cover(img_in.convert("RGB"), (w, h)).convert("RGBA").resize((w * SS, h * SS), Image.LANCZOS)
+    else:
+        w, h = int(FW * scale), int(FH * scale); cx, cy = pos or (FX + FW / 2, FY + FH / 2)
+        im = img_in.resize((w * SS, h * SS), Image.LANCZOS).convert("RGBA")
+    lay = C.layer(); d = ImageDraw.Draw(lay)
     x0, y0 = int((cx - w / 2) * SS), int((cy - h / 2) * SS)
-    im = img_in.resize((w * SS, h * SS), Image.LANCZOS).convert("RGBA")
     if dimk > 0: im = Image.blend(im, Image.new("RGBA", im.size, (10, 10, 12, 255)), C.clamp(dimk))
     lay.alpha_composite(C.alpha(im, kk), (x0, y0))
     d.rectangle([x0, y0, x0 + w * SS, y0 + h * SS], outline=C.GREY2 + (int(220 * kk),), width=1 * SS)

@@ -356,13 +356,13 @@ def sh_foto(tt, d, t, key, place=None, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=
 def sh_doc(tt, d, t, key, place, date=None, cx=0.5, cy=0.25, zoom=0.14, word_=None, icon=None):
     """реальный документ/полоса газеты: лист на тёмном столе под лампой, наезд к фрагменту (cx, cy); подпись — источник"""
     im = f5.foto(key); iw, ih = im.size
-    ph_ = int(H * 0.86); pw = int(ph_ * iw / ih); wmax = W * (0.5 if word_ else 0.78)
+    ph_ = int(H * 0.86); pw = int(ph_ * iw / ih); wmax = W * (0.5 if word_ else 0.82)  # его слово 27.12: крупнее (повтор жалобы «мелко»)
     if pw > wmax: pw = int(wmax); ph_ = int(pw * ih / iw)
-    bg = C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
+    bg = C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.8)  # было 0.9 — чуть светлее подложка
     k = C.out_cubic(C.seg(tt, 0.0, 0.5)); sc = 1.0 + zoom * C.smoother(tt / max(d, 0.1))
     tile = C.kb(im, tt / max(d, 0.1), zoom, cx, cy, (pw, ph_))
     lay = card_layer(tile, (W * 0.34 if word_ else W / 2 - 80), H / 2 - 20 + (1 - k) * 60, 1.0, -1.5 + 1.0 * math.sin(tt * 0.4), C.clamp(k * 2))
-    img = fx.lampa(C.over(bg, lay).convert("RGB"), W * 0.45 + 120 * math.sin(tt * 0.7), H * 0.25, r=1500, dark=0.2, cone=0.85)
+    img = fx.lampa(C.over(bg, lay).convert("RGB"), W * 0.45 + 120 * math.sin(tt * 0.7), H * 0.25, r=1500, dark=0.12, cone=0.85)  # было dark=0.2 — светлее
     lays = [caption(place, date, C.seg(tt, 0.3, 0.8))]
     if word_:
         for j, ln in enumerate(C.wrap(word_, "head", 96, W * 0.36, 0.1)): lays.append(word(ln, C.seg(tt, 0.2 + j * 0.15, 0.7 + j * 0.15), H * 0.5 + j * 110, 96, 0.1, C.WHITE, W - SAFE_X - 40, "rs"))
@@ -624,15 +624,19 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
             for rect in src_mask: pic = mask_rect(pic, *rect)
         elif src_crop:
             pic = crop_edges(pic, **src_crop)
-    img = lamp_bg(tt, d, 107, zoom=0.02, r=1700, dark=0.12, sway=40)
+    # его слово 27.12 (разбор листа K2 №7 — повтор по месту): golos_okno — видео НА ВЕСЬ КАДР, никакого
+    # фото/ambient-фона вокруг (читалось как «окно+комната» = ТВ); ровный тёмный фон под safe-зоной (там,
+    # где видео не дотягивает по пропорции) вместо lamp_bg/ambient_bg
+    img = Image.new("RGB", (W, H), C.BG)
     kin = C.seg(tt, 0.0, 0.5)
     if small: sc = 0.42; pos = (W - SAFE_X - f5.FW * sc / 2, SAFE_Y + 60 + f5.FH * sc / 2)
     else: sc = scale * (1.0 + 0.025 * C.smoother(tt / max(d, 0.1))); pos = (f5.FX + f5.FW / 2, f5.FY + f5.FH / 2 - 10)
     dimk = 0.0 if (playing or t < a0) else 0.3
-    lays = [f5.frame_window(pic, kin, sc, pos, dimk)]
+    lays = [f5.frame_window(pic, kin, sc, pos, dimk, full=not small)]
     if kto or gde or data:
-        cap_y = pos[1] + f5.FH * sc / 2 + 64
-        lays.append(C.caption(kto or "Борис Немцов", (gde or "") + ((" · " + data) if data else ""), None, k=C.seg(tt, 0.3, 0.8), y=min(cap_y, CAP_Y), x=pos[0] - f5.FW * sc / 2))
+        cap_y = (H - SAFE_Y + 30) if not small else pos[1] + f5.FH * sc / 2 + 64
+        cap_x = SAFE_X if not small else pos[0] - f5.FW * sc / 2
+        lays.append(C.caption(kto or "Борис Немцов", (gde or "") + ((" · " + data) if data else ""), None, k=C.seg(tt, 0.3, 0.8), y=min(cap_y, CAP_Y), x=cap_x))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
 
 # ── чужое архивное видео (b-roll), в рамке с честной подписью; поверх можно класть только дату/подпись
@@ -695,7 +699,21 @@ CROP_RULES = {
     # его слово 27.12 (разбор листа K2 №6, «52с»): лого AP верх-право — раньше ТОЛЬКО сдвинул секунды bg
     # (0:00→0:15 от заставки WSJ), саму обрезку логотипа забыл добавить — добавляю сейчас
     "hronika_crimea2014_3.mkv": {"top": 0.20, "right": 0.22},  # 14%/14% прошлого коммита не убрало лого (лист K2 №6, повтор) — увеличил
+    # его слово 27.12 (разбор листа K3 №1, «ВСЕ куски»): по katalog.tsv (vodyanoy_znak) — AP на georgia2008_*,
+    # EurActiv/«Геофактор»-лого на summit2014_*, мелкое верх-право на nucleardrills_* — везде верх 14%
+    "hronika_georgia2008_1.mkv": {"top": 0.14}, "hronika_georgia2008_2.mkv": {"top": 0.14}, "hronika_georgia2008_3.mkv": {"top": 0.14},
+    "hronika_summit2014_1.mkv": {"top": 0.14}, "hronika_summit2014_2.mkv": {"top": 0.14},
+    "hronika_nucleardrills_1.mkv": {"top": 0.14}, "hronika_nucleardrills_2.mkv": {"top": 0.14}, "hronika_nucleardrills_3.mkv": {"top": 0.14},
 }
+# его слово 27.12 (K3 №1): семейства файлов по префиксу — та же вставка (georgia2008_1/_2/_3 и т.п.) почти
+# всегда несёт одно и то же лого в одном месте по katalog.tsv; если конкретного файла нет в CROP_RULES
+# (новый номер той же серии добавится позже), подставляем кроп семейства, а не голый DEFAULT_CROP
+CROP_PREFIX_RULES = [("hronika_georgia2008_", {"top": 0.14}), ("hronika_summit2014_", {"top": 0.14}), ("hronika_nucleardrills_", {"top": 0.14})]
+def crop_for(name):
+    if name in CROP_RULES: return CROP_RULES[name]
+    for pref, rule in CROP_PREFIX_RULES:
+        if name.startswith(pref): return rule
+    return DEFAULT_CROP
 DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
 # штамп/композит СИДИТ БЛИЖЕ К СЕРЕДИНЕ кадра — кроп-от-края его физически не достаёт ни при каком % (лист
 # №5, debug-лог это доказал); точечная замазка прямоугольника вместо кроп+растяжение всего кадра
@@ -719,7 +737,7 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
         if name in MASK_RULES:
             for rect in MASK_RULES[name]: im = mask_rect(im, *rect)
         else:
-            im = crop_edges(im, **CROP_RULES.get(name, DEFAULT_CROP))
+            im = crop_edges(im, **crop_for(name))
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
     img = expose(img.convert("RGB"), gain, gamma)
     img = grade(img, grade_k)
@@ -829,7 +847,13 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     resolved = C.apath(disp_key) if disp_key else None
     print("DOC-DEBUG: key=%r key2=%r disp_key=%r exists=%s resolved_path=%s" % (key, key2, disp_key, exists, resolved), flush=True)
     if not exists:
-        return sh_paper(tt, d, t, lines or ["(текст документа — по сценарию)"], head=place, seed=hash(disp_key or place) % 90 + 10,
+        # его слово 27.12 (лист K3 №2, ГРАБЛИ п.1): техзаглушка-плейсхолдер «(текст документа — по сценарию)»
+        # в кадре — брак; реальная стилизация обязана нести настоящие строки сценария (lines=), не плейсхолдер
+        bad_markers = ("(текст", "по сценарию", "TODO")
+        if not lines or any(any(m in ln for m in bad_markers) for ln in lines):
+            raise SystemExit("ГЕЙТ: dokument-стилизация без реальных строк сценария (key=%r) — нет скана И нет "
+                              "настоящих lines=, заглушка-плейсхолдер в кадре запрещена (ГРАБЛИ п.1)" % key)
+        return sh_paper(tt, d, t, lines, head=place, seed=hash(disp_key or place) % 90 + 10,
                          caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")))
     im = f5.foto(disp_key)
     if crop:
@@ -999,6 +1023,8 @@ def wipe(prev, cur, k):
 EXTRA = 0.0   # хвост без голоса (титры, призыв) — задаёт render_kN.py
 def build(spec, tail_fade=0.5, wave=True, hud=None):
     """spec → frame(t); каждый кадр: (когда, вид, параметры[, переход]); переход 'wipe' — вайп от предыдущего (иначе засвет внутри кадра)"""
+    print("BUILD-DEBUG: shot.py=%s ikon.py=%s quote_card=%s frame_window=%s" % (
+        __file__, __import__("ikon").__file__, f5.quote_card.__code__.co_firstlineno, f5.frame_window.__code__.co_firstlineno), flush=True)
     lst = sorted([(resolve(s[0]), s[1], s[2], (s[3] if len(s) > 3 else None)) for s in spec], key=lambda x: x[0])
     SHOT_TIMES[:] = [(x[0], x[1]) for x in lst]
     # F008 задание Г3: текст на текст; ДВА текстовых кадра подряд — брак (строже f005, там было три); статика >2 с — брак (ниже);
@@ -1040,7 +1066,14 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     def frame(t):
         global CUR
         i, t0, dd = pick(t); t0_, kind, args, tr = lst[i]; tt = max(0.0, t - t0)
-        CUR = i; img = SHOT[kind](tt, dd, t, **args)
+        CUR = i
+        # его слово 27.12 (диагностика по его прямому требованию, не правка): печатаем на КАЖДЫЙ кадр
+        # реально вызванную shot-функцию, её модуль/id и ключевые kwargs — проверить, что это НЕ старый код
+        fn = SHOT[kind]
+        print("FRAME-DEBUG: t=%.2f kind=%s fn=%s.%s@%s bg=%r key=%r crop=%r wave_k=%.2f"
+              % (t, kind, getattr(fn, "__module__", "?"), getattr(fn, "__name__", "?"), hex(id(fn)),
+                 args.get("bg"), args.get("key"), args.get("crop"), wave_k(t)), flush=True)
+        img = SHOT[kind](tt, dd, t, **args)
         if kind != "golos_okno": img = zoom_at(img, 1.0 + 0.035 * C.clamp(tt / max(dd, 0.1)) + 0.004 * tt, W / 2, H * 0.5)
         if tr == "wipe" and i > 0 and tt < 0.45:
             p0, pk, pa, _ = lst[i - 1]; CUR = i - 1; prev = SHOT[pk](t0 - p0, max(0.3, t0 - p0), t0 - 0.01, **pa); CUR = i; img = wipe(prev, img, tt / 0.45)
