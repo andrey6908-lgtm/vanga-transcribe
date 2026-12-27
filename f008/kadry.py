@@ -113,17 +113,21 @@ KWARGS_PATCH_BY_KADR = {
     "107": {"icon": "flag", "motion": "row", "count": 8, "fall": 7,
             "bg": ["roll", {"name": "hronika_summit2014_1.mkv", "src_start": 29.5}]},  # его слово 27.12/28.12 (K3 №7 п.4): кадр 106 переехал на 0:27-29.5
             # (верно подписанный Брюссель·G7 вместо ошибочной «Гаага·24.03.2014») — «фон кадр 106 продолжается» теперь отсюда
-    "118": {"icon": "abacus", "motion": "shake", "size": 150,  # его слово 27.12/28.12 (K3 №7 п.5): по коду shake уже передавал size=130 (>=120px) —
+    "118": {"icon": "abacus", "motion": "shake", "size": 260,  # его слово 27.12/28.12/K3 №9 (п.4 повтор): 130/150 всё равно «крошки» на глаз —
             # на всякий случай поднято до 150, с явным запасом над планкой
             "bg": ["roll", {"name": "N_milan_chast1_qtw42CyNRJw.mkv", "src_start": 3153.0}]},  # 52:33 = 3153 с, тот же ролик
-    # его слово 27.12/28.12 (K3 №7): «≥60% кадра + крупная трещина» — честно: карты России (контур страны)
-    # у нас в F008 нет НИ ОДНОГО окна шире региональных (Кавказ/Крым/запад РФ) — рисовать контур с нуля не
-    # успеваем в этот коммит, это отдельная задача. Что сделано по данным: size/crack_w подняты так, чтобы
-    # сама трещина занимала ~60×60% кадра (было size=130 по умолчанию — реально мелкая). Если он всё равно
-    # ждёт именно силуэт РФ — нужно отдельное ТЗ на новое OKNA-окно, не правка одного кадра.
-    "128": {"icon": None, "crack": True, "size": 760, "crack_w": 0.76, "crack_h": 0.85,
+    # его слово 27.12/28.12 (K3 №9 п.1): нашёлся engine/geo/ne50.geojson (через engine/karta.py — его
+    # feats()/name_of()/base()) с настоящим контуром «Russia» — не нужно рисовать полигон с нуля. sh_ikon_act
+    # получил map_lon/map_lat/map_hot: K.base(Okno(lon,lat), hot="Russia") как подложка-карточка ≥60% кадра
+    # (lon/lat — европейская Россия+Кавказ, тот же охват, что у готового RUW в shot.py, но числами — JSON
+    # объект Okno не унесёт). Трещина теперь рисуется поверх этой карты, а не в воздухе над roll.
+    "128": {"icon": None, "crack": True, "size": 760, "crack_w": 0.45, "crack_h": 0.85,
+            "map_lon": [18.0, 62.0], "map_lat": [38.5, 62.5], "map_hot": "Russia",
             "bg": ["roll", {"name": "hronika_kremlnight_1_OKkWI2NTmd0.webm", "src_start": 5.0}]},  # его слово 27.12: без укр. флагов/без текста «не развалилась»
-    "165": {"icon": "radio", "motion": "pulse", "bg": ["foto", {"key": "gorbachev_2014_02.jpg"}]},
+    # его слово 28.12 (K5 №1 п.2): gorbachev_2014_02.jpg = Рейган в гольф-каре (1990-е), не 2014 — заменено
+    # на живой G11 (тот же файл, что и golos_okno Горбачёва-2014 в фильме), секунды вне окон golosa.tsv
+    "165": {"icon": "radio", "motion": "pulse", "bg": ["roll", {"name": "G11_q1uvWql_7J4.webm", "src_start": 586.0}]},  # 9:46 — свободная щель между 9:41.5 (К1) и 9:50 (К4), вне golosa (108=600.82, 111=628.90)
+    "175": {"cx": 0.5, "cy": 0.32, "zoom": 0.16},  # «наезд на глаза»: верх кадра (лицо), заметный пуш-ин
     "214": {"icon": "hourglass", "motion": "pulse", "bg": ["roll", {"name": "N5_WFii6wFqPC4.mkv", "src_start": 592.0}]},  # 9:52
     "215": {"icon": ["bank", "lock"], "motion": "stack", "count": 2,
             "bg": ["roll", {"name": "hronika_summit2014_2.mkv", "src_start": 20.0}]},
@@ -143,6 +147,9 @@ KWARGS_PATCH_BY_KADR = {
     # пробе показывал промежуточное «1988» (анимация 0→2008 почти доехала, не финальное число);
     # count_from=target — без отсчёта, сразу стабильная цифра
     "130": {"count_from": 2008},
+    # его слово 28.12 (K5 №1 п.5): kadr176 — автор листа сам решил «НЕ календарь (лимит)», values= для
+    # flip не парсится из текста общим parse_generic (нет ветки «flip» с quoted-текстом) — явно.
+    "176": {"values": ["30 августа", "3 сентября"]},
     # его слово 27.12/28.12: strip (89, лента 1991→2008 flag1991_1→georgia2008_1→milan) НЕ реализуем
     # 4-миниатюрной лентой (время не позволяет) — принят его упрощённый вариант: flip «1991 → 2008»
     # поверх притемнённого roll flag1991_1 0:15–0:18 (НЕ фото echo_studio_02 как раньше).
@@ -395,6 +402,31 @@ def parse_dokument(istochnik, log):
     return kwargs, note, needs_review
 
 
+_MONTHS_RU = {"январ": 1, "феврал": 2, "март": 3, "апрел": 4, "ма": 5, "июн": 6, "июл": 7, "август": 8,
+              "сентябр": 9, "октябр": 10, "ноябр": 11, "декабр": 12}
+
+
+def parse_calendar(istochnik):
+    """его слово 28.12 (K4 №1 п.2, он же в K5 48с): sh_calendar требует year/month/day, а calendar-кадры
+    никогда не парсились (шли в parse_generic) — падали на _INT_PARAMS-заглушку (2015/январь/1-е) ВСЕГДА,
+    отсюда «ЯНВАРЬ 2015» на любом calendar-кадре независимо от текста листа. Разбираем месяц (по-русски),
+    год (4 цифры) и ПЕРВОЕ выделенное число («выделены 30-е и...», «30-е») как day — sh_calendar поддерживает
+    только один highlighted день, второй — в note текстом."""
+    low = istochnik.lower()
+    kwargs = {}
+    for stem, num in _MONTHS_RU.items():
+        if stem in low: kwargs["month"] = num; break
+    m = re.search(r"(19|20)\d{2}", istochnik)
+    if m: kwargs["year"] = int(m.group(0))
+    m = re.search(r"(\d{1,2})-?(?:е|го)\b", istochnik)
+    if m: kwargs["day"] = int(m.group(1))
+    bg = _bg_from_text(istochnik)  # «calendar» не шёл через parse_generic — своя копия извлечения bg=
+    if bg: kwargs["bg"] = bg
+    ok = all(k in kwargs for k in ("year", "month", "day"))
+    note = "" if ok else "calendar: не разобрались месяц/год/число из текста — " + istochnik[:100]
+    return kwargs, note, not ok
+
+
 def parse_golos_okno(istochnik):
     kv = parse_kv(istochnik)
     kwargs = {}
@@ -443,7 +475,11 @@ def parse_karta_yug(istochnik):
             pts.append([name, off])
         kwargs["points"] = pts
     if "open_names" in kv: kwargs["open_names"] = kv["open_names"].strip().lower().startswith(("true", "1"))
-    if "date" in kv: kwargs["date"] = kv["date"]
+    # его слово 28.12 (K5 №1 п.7): если после последнего key= в тексте идёт ЕЩЁ один «;свободный_текст» без
+    # своего «=» — parse_kv() не видит границы (некого ключа в lookahead) и утекает хвостом в последнее
+    # найденное значение (пример: date=сентябрь 2014;proявление → kv["date"]="сентябрь 2014;proявление").
+    # Дата/подпись не должна содержать «;» — отрезаем всё после первого «;» как шум, не часть значения.
+    if "date" in kv: kwargs["date"] = kv["date"].split(";")[0].strip()
     if "ring" in kv: kwargs["ring"] = kv["ring"]
     if "route" in kv:
         places = _extract_places(kv["route"])
@@ -603,6 +639,7 @@ def parse_istochnik(vid, istochnik, deystvie, log):
     if vid == "dokument": return parse_dokument(istochnik, log)
     if vid == "golos_okno": return parse_golos_okno(istochnik)
     if vid == "karta_yug": return parse_karta_yug(istochnik)
+    if vid == "calendar": return parse_calendar(istochnik)
     if vid == "split2": return parse_split2(istochnik)
     if vid == "map": return parse_map(istochnik)
     if vid == "chasy_2331": return parse_chasy_2331(istochnik)

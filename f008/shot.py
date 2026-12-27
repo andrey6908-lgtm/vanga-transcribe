@@ -686,6 +686,10 @@ def crop_edges(im, top=0.0, bottom=0.0, left=0.0, right=0.0):
     return im.crop((x0, y0, x1, y1)).resize((w, h), Image.LANCZOS)
 # кроп под конкретный ролик (правки листа №2, разд. «ГЛОБАЛЬНО» п.1-3); всё остальное — общий кроп 6%
 CROP_RULES = {
+    # его слово 28.12 (K5/K8 общий п. «а»): размытая полоса поперёк кадра на ~75% высоты — запрещена (блюр
+    # «почти как таймкод», задание), кроп снизу 30% убирает её (MASK_RULES для этого же файла — отдельный
+    # жёлтый штамп в середине, оба применяются вместе, см. sh_roll)
+    "hronika_donetsk2014_2.mkv": {"bottom": 0.30},
     "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх) — подтверждено листом, работает
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
     "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
@@ -706,7 +710,11 @@ CROP_RULES = {
     # EurActiv/«Геофактор»-лого на summit2014_*, мелкое верх-право на nucleardrills_* — везде верх 14%
     "hronika_georgia2008_1.mkv": {"top": 0.14}, "hronika_georgia2008_2.mkv": {"top": 0.14}, "hronika_georgia2008_3.mkv": {"top": 0.14},
     "hronika_yugoslavia1991_1_jf3hV-meZIc.webm": {"top": 0.14, "right": 0.14},  # его слово 27.12 (K2 №6/8): лого на карте в начале файла
-    "hronika_summit2014_1.mkv": {"bottom": 0.10, "right": 0.10, "top": 0.10}, "hronika_summit2014_2.mkv": {"top": 0.14},  # его слово 27.12/28.12: EurActiv низ-право; добавлен верх (п.4 K3 №7 — «DW» верх-лево)
+    "hronika_summit2014_1.mkv": {"bottom": 0.10, "right": 0.10, "top": 0.10},
+    # его слово 28.12 (K3 №9): «DW» — это НЕ summit2014_1 (там EurActiv, крест уже на месте), а summit2014_2 —
+    # katalog прямо называет файл «DW "Геофактор"» с лого на ВСЕХ трёх его строках (значит лого постоянное,
+    # а не в одном окне — секундами не объехать, только кроп); top=0.14 не ловил — расширен верх и добавлен левый край
+    "hronika_summit2014_2.mkv": {"top": 0.20, "left": 0.15},
     "hronika_nucleardrills_1.mkv": {"top": 0.14}, "hronika_nucleardrills_2.mkv": {"top": 0.14}, "hronika_nucleardrills_3.mkv": {"top": 0.14},
 }
 # его слово 27.12 (K3 №1): семейства файлов по префиксу — та же вставка (georgia2008_1/_2/_3 и т.п.) почти
@@ -738,9 +746,12 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
         raise SystemExit("ГЕЙТ: видео не нашлось на диске при рендере (roll) — %s (искал в video/, video/dobor/)" % name)
     im = v.at(tt)
     if hasattr(im, "size"):
+        # его слово 28.12 (K5/K8 общий п. «а»): были if/elif — маска И кроп взаимно исключали друг друга,
+        # а на donetsk2014_2 ДВА разных дефекта разом (жёлтый штамп в середине — маска, И размытая полоса
+        # внизу кадра, которую маска не трогает). Теперь оба способа применяются независимо, если заданы оба.
         if name in MASK_RULES:
             for rect in MASK_RULES[name]: im = mask_rect(im, *rect)
-        else:
+        if name in CROP_RULES or name not in MASK_RULES:
             im = crop_edges(im, **crop_for(name))
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
     img = expose(img.convert("RGB"), gain, gamma)
@@ -782,7 +793,7 @@ def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОР�
 SOUTH = K.Okno(lon=(30.0, 40.5), lat=(44.3, 49.2))
 PT_SOUTH = {"Крым": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Донецк": (37.80, 48.00), "Луганск": (39.31, 48.57),
             "Новоазовск": (38.09, 47.11), "Мариуполь": (37.55, 47.10), "Запорожье": (35.14, 47.84), "Херсон": (32.62, 46.64), "Керчь": (36.47, 45.35)}
-def sh_karta_yug(tt, d, t, points, open_names=True, date="карта условная", ring=None, route=None, bg=None, bg_dark=0.45, icons=()):
+def sh_karta_yug(tt, d, t, points=(), open_names=True, date="карта условная", ring=None, route=None, bg=None, bg_dark=0.45, icons=()):
     """points = [(имя, t_show), …] из PT_SOUTH; open_names=False — названия под плашками (первая минута, задание Г2).
     bg=(вид, параметры) — карта рисуется ПОВЕРХ живого кадра (как sh_map), притемнённого (задание Г3: «карта поверх хроники»).
     icons — (его слово 27.12, стандарт п.8): [("column", "Новоазовск", t0, t1, size), …] — колонна идёт к точке
@@ -977,17 +988,29 @@ def _poly_line(pts, k, color=C.RED, width=5, glow=True):
 
 def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=130, color=C.WHITE, accent=C.RED,
                 p0=(0.3, 0.5), p1=(0.7, 0.5), pos=(0.5, 0.52), count=8, fall=None, line=False, crack=False,
-                crack_w=0.22, crack_h=0.85):
+                crack_w=0.22, crack_h=0.85, map_lon=None, map_lat=None, map_hot=None, map_w=0.70, map_h=0.66):
     """его слово 27.12 (стандарт п.8 — ~25 кадров фильма с «иконками в движении»): общий вид для act-кадров,
     где раньше была пустая карточка num/word; icon — имя(имена) из ikon.ICONS; motion: fly (p0→p1 по дуге),
     drop (падает в pos), pulse (дышит в pos), stack (count иконок одна под другой), row (ряд count, fall —
     индекс падающего, флажки), shake (трясётся), spin (вращается), fill (растёт по месту); bg=(вид,параметры)
-    как у sh_map/sh_act — живой фон; line/crack — растущая ломаная (телефонная линия/трещина), поверх всего."""
+    как у sh_map/sh_act — живой фон; line/crack — растущая ломаная (телефонная линия/трещина), поверх всего.
+    map_okno/map_hot — его слово 28.12 (K3 №9 п.1): настоящий контур страны (engine/geo/ne50.geojson через
+    engine.karta.base()) карточкой ≥60% кадра поверх притемнённого bg — для «карты России» (map_okno=shot.RUW,
+    map_hot="Russia") вместо голой трещины в воздухе."""
     import ikon as IK
+    import karta as K2
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 61, zoom=0.04)
     k = C.clamp(tt / max(0.6, d * 0.65)); names = [n for n in (icon if isinstance(icon, (list, tuple)) else [icon]) if n]
     x0, y0 = p0[0] * W, p0[1] * H; x1, y1 = p1[0] * W, p1[1] * H; px, py = pos[0] * W, pos[1] * H
     lays = []
+    if map_lon and map_lat:
+        # его слово 28.12 (K3 №9 п.1): карта — настоящий контур страны (K2.base, engine/geo/ne50.geojson)
+        # ≥60% кадра поверх притемнённого bg, трещина (ниже) рисуется поверх этой же карты, а не в воздухе.
+        # map_lon/map_lat — пары чисел (не объект Okno — kadry.py пишет kwargs в JSON, объект туда не влезет)
+        cw, ch = int(W * map_w), int(H * map_h)
+        mp = K2.base(K2.Okno(lon=tuple(map_lon), lat=tuple(map_lat)), hot=map_hot, size=(cw, ch)).convert("RGBA")
+        kin = C.out_back(C.clamp(tt / 0.6))
+        img = C.over(img, card_layer(mp, W / 2, H / 2, 0.9 + 0.1 * kin, 0.0, C.clamp(kin * 2))).convert("RGB")
     if not names: pass  # только line/crack, без иконки (напр. трещина по карте без фигурки)
     elif motion == "fly":
         lays.append(IK.fly(names[0], k, (x0, y0), (x1, y1), size=size, color=color, accent=accent, trail=True))
