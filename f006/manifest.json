@@ -1,14 +1,20 @@
 [
  {
-  "id": "vid_1997_otv_pervaya_stolica",
-  "url": "https://ok.ru/video/12245078903468",
-  "type": "video",
-  "category": "novoe_video_harkov"
+  "id": "map_slavonia_1991",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Eastern%20slavonia%2091-92%20map%20-ru.jpg",
+  "type": "image",
+  "category": "maps"
  },
  {
-  "id": "vid_1994_klub_zemlyakov",
-  "url": "https://delovidenie.com/shedevry-sssr-harkov-gorod-detstva-druzhby-i-pervoj-lyubvi-gde-to-est-gorod-klub-zemlyakov-1994-sovetskoe-televidenie-gosteleradiofond-rossii/",
-  "type": "video",
-  "category": "novoe_video_harkov"
+  "id": "map_sarajevo_1992",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Siege%20of%20Sarajevo.svg",
+  "type": "image",
+  "category": "maps"
+ },
+ {
+  "id": "map_ukraine_1991_2014",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ukraine%20%281991-2014%29%20location%20map.svg",
+  "type": "image",
+  "category": "maps"
  }
 ]
