@@ -69,6 +69,11 @@ def gate_files(frames, bad):
         if not found: bad.append("НЕТ ФАЙЛА (фото/скан): %s" % fn)
 
 
+# по целым словам (границы \b), а не по вхождению подстроки — иначе «жива» ловит «Живая Ванга»
+# (название передачи в титрах) как запрещённое слово (его поручение через координатора 27.12)
+_FORBIDDEN_WORD_RE = [(w, re.compile(r"\b%s\b" % re.escape(w), re.IGNORECASE | re.UNICODE)) for w in FORBIDDEN_WORDS]
+
+
 def gate_forbidden(frames, bad):
     for f in frames:
         for fn in S.used_files(f):
@@ -78,9 +83,8 @@ def gate_forbidden(frames, bad):
         for fid, typ, txt in all_texts(f):
             for name in FORBIDDEN_NAMES:
                 if name in txt: bad.append("ЗАПРЕЩЁННОЕ ИМЯ «%s»: кадр %s (%s): %r" % (name, fid, typ, txt[:60]))
-            low = txt.lower()
-            for word in FORBIDDEN_WORDS:
-                if word in low: bad.append("ЗАПРЕЩЁННОЕ СЛОВО «%s»: кадр %s (%s): %r" % (word, fid, typ, txt[:60]))
+            for word, rx in _FORBIDDEN_WORD_RE:
+                if rx.search(txt): bad.append("ЗАПРЕЩЁННОЕ СЛОВО «%s»: кадр %s (%s): %r" % (word, fid, typ, txt[:60]))
 
 
 def gate_ruler_names(frames, bad):
