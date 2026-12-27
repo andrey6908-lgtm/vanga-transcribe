@@ -1369,14 +1369,19 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         img = C.over(img, *lays).convert("RGB") if lays else img
         img = C.grain(img, t, 0.02)
         total = f5.DUR + EXTRA
-        img = C.fade(img, 1 - C.seg(t, total - tail_fade, total))
-        # его слово 28.12 (К1 «чёрный хвост» — гейт на чёрные кадры нужен для всех кусков): яркость по
-        # уменьшенной копии (дёшево), накопительный «тёмный забег» — если держится >0,5с вне chasy_2331
-        # и вне самого финального tail_fade (там чёрное — замысел), это падение, не сценарий
+        # его слово 28.12 (K4 №10): fade-out в конце КАЖДОГО куска — брак для склейки (чёрные провалы
+        # между блоками). Правило: fade-in только у K1 (из чёрного старта, уже в сценарии кадром chasy_2331,
+        # кода не требует), fade-out только у K10 (после призыва/титров) — у остальных кусков конец встык,
+        # без затемнения
+        tail_fade_here = tail_fade if f5.PIECE == "K10" else 0.0
+        if tail_fade_here: img = C.fade(img, 1 - C.seg(t, total - tail_fade_here, total))
+        # гейт на чёрные кадры нужен для всех кусков: яркость по уменьшенной копии (дёшево), накопительный
+        # «тёмный забег» — если держится >0,5с вне chasy_2331 и вне самого финального tail_fade (там
+        # чёрное — замысел, только у K10), это падение, не сценарий
         small = np.asarray(img.convert("L").resize((32, 18)), np.float32)
         bright = float(small.mean()) / 255.0
         if t > total - 6.0: print("TAIL-DEBUG: t=%.2f i=%d kind=%s fn=%s brightness=%.1f%%" % (t, i, kind, fn.__name__, bright * 100), flush=True)
-        in_tail_fade = t >= total - tail_fade
+        in_tail_fade = tail_fade_here > 0 and t >= total - tail_fade_here
         if bright < 0.08 and kind not in BLACK_OK_KINDS and not in_tail_fade:
             if _dark["start"] is None or _dark["i"] != i: _dark["start"] = t; _dark["i"] = i
             elif t - _dark["start"] > 0.5:
