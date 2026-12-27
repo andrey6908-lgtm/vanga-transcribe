@@ -17,4 +17,8 @@ jobs:
       - run: cd vvpen && python3 cover.py
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: cd vvpen && gh release upload vvpen-out out/oblozhka_A.jpg out/oblozhka_B.jpg out/oblozhka_C.jpg -R ${{ github.repository }} --clobber
+        run: |
+          cd vvpen
+          gh release view vvpen-out -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create vvpen-out -R ${{ github.repository }} -t "GDP-EN куски" -n "куски и обложки английской версии"
+          gh release upload vvpen-out out/oblozhka_A.jpg out/oblozhka_B.jpg out/oblozhka_C.jpg -R ${{ github.repository }} --clobber
