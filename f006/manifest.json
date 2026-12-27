@@ -316,5 +316,17 @@
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Balkans%20War%201991%2C%20Vukovar%20destroyed%20-%20Flickr%20-%20Peter%20Denton%20%E4%B9%95%E7%89%B9%20._%20%E5%A4%A9%E7%99%BB%20%281%29.jpg",
   "type": "image",
   "category": "vukovar_1991"
+ },
+ {
+  "id": "book_anatomiya_geroya_1998",
+  "url": "https://globusbooks.cdn.bibliopolis.com/pictures/2735.jpg?auto=webp&v=1601063413",
+  "type": "image",
+  "category": "book_covers"
+ },
+ {
+  "id": "book_lekcii_o_buduschem_2019",
+  "url": "https://imo10.labirint.ru/books/670129/cover.jpg/242-0",
+  "type": "image",
+  "category": "book_covers"
  }
 ]
