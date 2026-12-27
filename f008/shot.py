@@ -691,9 +691,13 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
     foto/crop/mute (добор 26.12, видео эфира найдено для n8): если у реплики n есть src_file на диске — играет
     честное видео (как раньше); mute=True — всегда СТОП-КАДР (флэшбэк без звука, даже если видео есть), иначе
     без src_file — фолбэк на foto (с кропом crop, если задан); kto/gde/data можно не повторять на повторных окнах."""
-    o = next(x for x in f5.O if x["n"] == n)
-    has_src = _has_src(o)
-    src_file = o.get("src_file", "")
+    # его слово 28.12 (K10, падал ТРЕТИЙ раз): o = next(...) падал StopIteration, если n не числится
+    # настоящей golos-репликой в f5.O (а не ошибка парсинга — n=157 парсился верно, реплики 157 просто
+    # нет среди подлинных голосов). При mute=True/foto= замысел — честный стоп-кадр БЕЗ реального o, это
+    # штатный случай (как «без src_file»), не падение.
+    o = next((x for x in f5.O if x["n"] == n), None)
+    has_src = bool(o) and _has_src(o)
+    src_file = o.get("src_file", "") if o else ""
     src_mask = MASK_RULES.get(src_file)
     src_crop = None if src_mask else CROP_RULES.get(src_file, None)  # правки листа №3: кроп не доходил до
     # golos_okno — только sh_roll его применял, а честное видео реплик рисует _pic_golos/f5.still напрямую, в обход sh_roll
