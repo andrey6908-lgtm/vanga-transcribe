@@ -248,7 +248,7 @@ K6	235	105	сл:двадцать	2.5	roll	video/dobor/hronika_inaug2024_1_yVvUk0
 K6	236	106	н	3.0	flip	три карточки «ГОРОДА · КОРИДОР · СРОК» переворачиваются по очереди поверх roll hronika_mariupol2022_1.mkv 0:08–0:11 притемнён	перещёлкиватель (1 раз)	tap×3
 K6	237	106	сл:Горбачёв	2.5	roll	video/G11_q1uvWql_7J4.webm 36:44.5–36:47.5;place=«Дождь» · декабрь 2014	Горбачёв, наезд; удар	boom_lo
 K7	238	107	н	2.0	roll	video/G11_q1uvWql_7J4.webm 10:43–10:45;place=«Дождь» · декабрь 2014	ведущий; «83» (counter мини: «Горбачёву 83»)	tap
-K7	239	107	сл:Ведущий	2.5	act	телевизор в комнате, на экране кадр G11 10:45–10:47	ТВ в комнате (2-й и последний раз)	tap
+K7	239	107	сл:Ведущий	2.5	roll	video/G11_q1uvWql_7J4.webm 9:32–9:34.5;place=Телеканал «Дождь» · декабрь 2014	ТВ-корпус не удался дважды (коллаж) — его слово 28.12: просто roll с плашкой вместо корпуса	tap
 K7	240	107	сл:ядерная	2.5	roll	video/hronika_nucleardrills_1.mkv 0:27–0:29.5;place=учения	пуск	sweep_lo
 K7	241	107	сл:если	1.5	roll	video/G11_q1uvWql_7J4.webm 32:41–32:42.50;place=«Дождь» · 2014	Горбачёв слушает	—
 K7	242	108	н	3.0	golos_okno	n=108;kto=Михаил Горбачёв;gde=«Дождь»;data=декабрь 2014;src=G11_q1uvWql_7J4	«опасный путь» — целиком, без склейки	—
@@ -264,7 +264,7 @@ K7	251	113	н	4.0	golos_okno	n=113;src=G11_q1uvWql_7J4	«Ей прощать н�
 K7	252	114	н	2.5	roll	video/hronika_donetsk2014_2.mkv 0:00–0:02.5 → НЕ повторять с кадром 26: взять 0:27–0:29.5;place=Донбасс · декабрь 2014	разрушенные дома, без тел; «декабрь 2014» (words)	knock
 K7	253	114	сл:тысячи	2.5	roll	video/hronika_donetsk2014_3.mkv 0:24–0:26.5;place=Донбасс · 2014	руины/техника	—
 K7	254	115	н	2.5	roll	video/G11_q1uvWql_7J4.webm 33:03–33:05.5;place=«Дождь» · декабрь 2014	наезд на глаза (gorbachev_2015_01/2014_04 — проверить год; взят подтверждённый живой G11)	—
-K7	255	115	сл:поджигателя	2.0	roll	video/hronika_donetsk2014_3.mkv 0:42–0:44;place=Донбасс · 2014	подсолнухи, солдаты	—
+K7	255	115	сл:поджигателя	2.0	roll	video/hronika_donetsk2014_3.mkv 0:50–0:52;place=Донбасс · 2014	подсолнухи, солдаты (0:42 показывал балаклаву — заменено по его слову)	—
 K7	256	116	н	3.0	dokument	key=doc_shpigel_0115;crop=[0.0,0.34];date=январь 2015	обложка → страница	rustle
 K7	257	116	сл:произносит	3.0	roll	video/G9_qYVsKoQXATY.webm 2:10–2:13;place=Би-би-си · 2019	Горбачёв; «январь 2015» (words)	—
 K7	258	117	н	2.0	roll	video/hronika_nucleardrills_2.mkv 0:00–0:02;place=учения	пуск крупно; ТИШИНА 0,5 перед «ядерной»	—
@@ -287,7 +287,7 @@ K8	271	124	н	3.0	dokument	key=doc_nemtsov_post_2015_01_31;place=запись Б
 K8	272	124	сл:кризис	2.0	roll	video/hronika_donetsk2014_3.mkv 0:30–0:32;place=Донбасс · зима 2015	техника	—
 K8	273	125	н	2.5	foto	photo/dobor/nemtsov_2015_03.jpg	Немцов с листовками, наезд	—
 K8	274	125	сл:марш	2.5	act	ikon листовка летит, на ней «1 марта»; фон кадр 273	листовка	rustle
-K8	275	126	н	3.0	golos_okno	n=126;mute;foto=photo/dobor/nemtsov_2015_05.jpg;kto=Борис Немцов;gde=«Эхо Москвы»;data=27 февраля 2015	окно записи без звука (диктор); ЕСЛИ есть видео эфира — кадр «садится, надевает наушники»	tap
+K8	275	126	н	3.0	roll	video/dobor/n8zamena_setevizor_1_dfSrZU97ER4.mkv 2:40–2:43;place=«Эхо Москвы» · 27 февраля 2015	живой Немцов садится, надевает наушники (вместо фото-окна — его слово 28.12)	tap
 K8	276	126	сл:Пять	3.0	foto	photo/dobor/echo_studio_03.png + ikon clock 20:05	циферблат 20:05 поверх фото студии (проезд)	tick
 K8	277	127	н	2.5	foto	photo/dobor/echo_studio_04.jpg → оставить для кадра 284 → здесь roll video/dobor/hronika_moscownight_1 0:24–0:26.5;place=Москва · 27.02.2015	город ночью	—
 K8	278	127	сл:рейтинге	2.5	counter	«86 %» поверх foto photo/nemtsov_march_2014_01.jpg (наезд)	число	tick
@@ -301,11 +301,11 @@ K8	285	130	н	2.5	chasy_2331	bg=roll video/dobor/hronika_moscownight_1_l9NfGTLRl
 K8	286	130	сл:Кремлёвская	2.0	roll	video/dobor/hronika_moscownight_1_l9NfGTLRl3A.mkv 0:32.5–0:34.5;place=Москва · ночь	стена, башни	—
 K8	287	130	сл:Выстрелы	1.0	chasy_2331	bg=чёрный, цифры «23:31» гаснут	удар — и чёрный	boom_lo
 K8	288	130	к	1.0	chasy_2331	чёрный кадр, ТИШИНА 1 с	тишина	—
-K8	289	131	н	2.5	roll	video/hronika_trial2017_2.mkv 0:00–0:02.5;place=суд · июль 2017	зал суда; «2017» (words)	tap
+K8	289	131	н	2.5	roll	video/hronika_trial2017_3.mkv 0:18–0:21;place=суд · июль 2017	зал суда; «2017» (words)	tap
 K8	290	131	сл:Присяжные	3.0	roll	video/hronika_trial2017_3.mkv 0:06–0:09;place=суд · 2017	конвой/присяжные	—
-K8	291	132	н	3.0	roll	video/hronika_trial2017_1.mkv 0:03–0:06;place=суд · 2017	подсудимые в боксе	—
+K8	291	132	н	3.0	roll	video/hronika_trial2017_2.mkv 0:00–0:03;place=суд · 2017	подсудимые в боксе	—
 K8	292	132	сл:Заур	2.0	foto	photo/dadaev_court2017_01.jpg	Дадаев, наезд; плашка «Заур Дадаев»; «20» (counter)	tick
-K8	293	132	сл:четверо	2.5	counter	«11–19» поверх roll hronika_trial2017_1.mkv 0:06–0:08.5	числа сроков	tick
+K8	293	132	сл:четверо	2.5	counter	«11–19» поверх roll hronika_trial2017_2.mkv 0:03–0:05.5	числа сроков	tick
 K8	294	133	н	2.0	roll	video/hronika_trial2017_2.mkv 0:12–0:14;place=суд · 2017	прокурор/приговор	—
 K8	295	133	сл:Кто	2.0	quote	пустая карточка со знаком «?» поверх кадра 294 притемнён; удар	«Кто?»	boom_lo
 K8	295a	134	н	1.5	roll	video/hronika_trial2017_3.mkv 0:12–0:13.5;place=суд · 2017	живая перебивка (гейт: текст-на-текст)	tap

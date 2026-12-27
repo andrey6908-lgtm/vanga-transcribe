@@ -788,10 +788,11 @@ CROP_RULES = {
     # его слово 28.12 (системный п.4 — кропы по katalog, все разом):
     "hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv": {"top": 0.10, "bottom": 0.18},  # hromadske.tv лого+укр. нижняя плашка
     "hronika_crimea2014_1.mkv": {"top": 0.16, "right": 0.16}, "hronika_crimea2014_2.mkv": {"top": 0.16, "right": 0.16},  # euronews верх-право (12% не срезал до конца — К4 №4)
+    "hronika_trial2017_2.mkv": {"top": 0.12, "left": 0.12},  # euronews верх-лево (K8 №10)
     "hronika_march2014_1.mkv": {"top": 0.14},  # Nevex.TV верх-лево
     "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
     "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.18, "left": 0.10},  # RTÉ News верх-лево (12% top-only не убрал — K6 №3)
-    "G_vj1IIlqGeu8.mkv": {"top": 0.12, "bottom": 0.18, "left": 0.10},  # его слово 28.12 (K7 №5): постоянные англ.
+    "G_vj1IIlqGeu8.mkv": {"top": 0.12, "bottom": 0.24, "left": 0.10},  # его слово 28.12 (K7 №7, повтор): 18% не убрал — поднял
     # субтитры/NEWS-бug у этого файла — не одно окно, кроп навсегда шире (было bottom=0.16, без left)
     "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх) — подтверждено листом, работает
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
