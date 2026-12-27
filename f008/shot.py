@@ -705,6 +705,9 @@ def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОР�
     def half_img(spec, side):
         im = SHOT[spec[0]](tt, d, t, **spec[1]).convert("RGB")
         crop = im.crop((0, 0, half, H)) if side == "l" else im.crop((half, 0, W, H))
+        mean = int(np.asarray(crop, np.float32).mean())
+        print("SPLIT2-DEBUG: side=%s kind=%s key/name=%r mean_brightness=%d" %
+              (side, spec[0], spec[1].get("key") or spec[1].get("name"), mean), flush=True)
         return crop
     kmerge = C.seg(tt, merge_at, merge_at + 0.6) if merge_at is not None else 0.0
     shift = int(half * 0.5 * (1 - C.out_cubic(kmerge))) if merge_at is not None else 0
