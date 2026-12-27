@@ -97,7 +97,7 @@ AMBIENT_USED = {}
 CUR = 0            # номер текущего плана (ставит build.frame) — по нему подложка выбирается по кругу, а не по seed (его слово 23.12: один снимок ≤ 2 раз на фильм)
 AMB_SLOT = {}      # номер плана → порядковый номер среди планов на подложке (считает build)
 AMB_PICK = {}      # номер плана → ключ подложки по смыслу фразы (задаёт render_kN через amb=...), приоритетнее круга (его слово 23.12: Севастополь под Севастополь)
-AMBIENT_KINDS = {"act", "calendar", "counter", "credits", "cta", "flip", "name", "newspaper", "quote", "seats", "stamps", "strike", "strip", "timeline", "title", "wall", "words", "titry_cta"}
+AMBIENT_KINDS = {"act", "calendar", "counter", "credits", "cta", "flip", "name", "newspaper", "quote", "seats", "stamps", "strike", "strip", "timeline", "title", "wall", "words", "titry_cta", "ikon_act"}
 def ambient_bg(tt, d, seed=31, dark=0.58, zoom=0.08):
     """живая подложка: фото из набора куска, притемнено, наезд, ходящий свет; снимок — по смыслу (AMB_PICK) или по кругу по номеру плана"""
     if not AMBIENT: return None
@@ -498,8 +498,12 @@ def sh_timeline(tt, d, t, points, active=None, title=None, note=None, seed=53):
     return C.over(img, *lays).convert("RGB")
 
 def sh_wall(tt, d, t, cards, seed=61, step=0.35, bg=None):
-    """стена карточек: карточки (текст, подпись) прилетают по одной с наклоном, свет лампы ходит"""
+    """стена карточек: карточки (текст, подпись) прилетают по одной с наклоном, свет лампы ходит;
+    его слово 27.12 (разбор листа K2 №9): заглушка «—» без текста рисовалась как сплошной белый
+    прямоугольник — такие карточки не рисуем вовсе (нет текста — нет карточки, не пустой блок)"""
+    cards = [c for c in cards if (c[0] or "").strip() and c[0] != "—"]
     img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]), 0.55) if bg else lamp_bg(tt, d, seed, zoom=0.03)
+    if not cards: return img.convert("RGB")
     n = len(cards); cols = 2 if n <= 4 else 3; rows = math.ceil(n / cols); cw, ch = 560, 220; lays = []
     rng = np.random.default_rng(seed)
     for i, (text, sub) in enumerate(cards):
@@ -747,9 +751,11 @@ def sh_split2(tt, d, t, left, right, left_cap="НЕМЦОВ", right_cap="ГОР�
 SOUTH = K.Okno(lon=(30.0, 40.5), lat=(44.3, 49.2))
 PT_SOUTH = {"Крым": (34.10, 44.95), "Севастополь": (33.52, 44.60), "Донецк": (37.80, 48.00), "Луганск": (39.31, 48.57),
             "Новоазовск": (38.09, 47.11), "Мариуполь": (37.55, 47.10), "Запорожье": (35.14, 47.84), "Херсон": (32.62, 46.64), "Керчь": (36.47, 45.35)}
-def sh_karta_yug(tt, d, t, points, open_names=True, date="карта условная", ring=None, route=None, bg=None, bg_dark=0.45):
+def sh_karta_yug(tt, d, t, points, open_names=True, date="карта условная", ring=None, route=None, bg=None, bg_dark=0.45, icons=()):
     """points = [(имя, t_show), …] из PT_SOUTH; open_names=False — названия под плашками (первая минута, задание Г2).
     bg=(вид, параметры) — карта рисуется ПОВЕРХ живого кадра (как sh_map), притемнённого (задание Г3: «карта поверх хроники»).
+    icons — (его слово 27.12, стандарт п.8): [("column", "Новоазовск", t0, t1, size), …] — колонна идёт к точке
+    (как у sh_map.icons), [("fly", name, A, B, t0, t1, size)] — тоже поддержано (A/B — имена точек PT_SOUTH или (x,y)).
     ГЕЙТ (правки листа №2 п.4): пустой points — ни точек, ни плашек, ни смысла — брак."""
     if not points and not route:
         raise SystemExit("ГЕЙТ: karta_yug без points/route — карта без точек и плашек, правки листа №2 п.4")
@@ -773,6 +779,16 @@ def sh_karta_yug(tt, d, t, points, open_names=True, date="карта услов�
             dd.rectangle([(x - tw / 2 - 10) * SS, (y - 44) * SS, (x + tw / 2 + 10) * SS, (y - 12) * SS], fill=(40, 40, 44, a))
         lays.append(C.done(lay))
     if ring: lays.append(pulse(SOUTH, *PT_SOUTH[ring], tt))
+    if icons:
+        import ikon as IK
+        for ic in icons:
+            if ic[0] == "column":
+                _, name, dest, t0_, t1_, sz = ic[:6]; pb = SOUTH.xy(*PT_SOUTH[dest]); pa = (pb[0] - 160, pb[1] - 110)
+                lays.append(IK.column(name, C.seg(tt, t0_, t1_), pa, pb, n=4, size=sz))
+            elif ic[0] == "fly":
+                _, name, A2, B2, t0_, t1_, sz = ic[:7]
+                pa = SOUTH.xy(*PT_SOUTH[A2]) if isinstance(A2, str) else A2; pb = SOUTH.xy(*PT_SOUTH[B2]) if isinstance(B2, str) else B2
+                lays.append(IK.fly(name, C.seg(tt, t0_, t1_), pa, pb, sz, trail=True))
     full = C.over(base, *lays).convert("RGB"); img = C.kb(full, tt / max(d, 0.1), 0.1, 0.5, 0.5)
     top = [date_tag(date, C.seg(tt, 0.05, 0.5), sub="карта условная" if date != "карта условная" else None)]
     return flash(C.grain(C.over(img, *top).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
@@ -893,12 +909,72 @@ def sh_cta(tt, d, t, text1="ЧТО ВЫ ДУМАЕТЕ?", text2="напишит�
             IK.ikon("flag", C.seg(tt, 1.8, 2.3), W * 0.2, H * 0.68, 120, pulse=1.0, t=tt), IK.ikon("pin", C.seg(tt, 1.9, 2.4), W * 0.8, H * 0.68, 120, pulse=1.0, t=tt)]
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
 
+def _poly_line(pts, k, color=C.RED, width=5, glow=True):
+    """его слово 27.12 (иконки «в движении»): ломаная, растущая от 0 до k доли длины — телефонная линия
+    Москва→Вашингтон, трещина по карте/спинке кресла и т.п."""
+    if k <= 0 or len(pts) < 2: return None
+    segs = list(zip(pts, pts[1:])); lens = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs]
+    total = sum(lens) or 1.0; want = total * C.clamp(k)
+    out = [pts[0]]; acc = 0.0
+    for (a, b), L in zip(segs, lens):
+        if acc + L <= want: out.append(b); acc += L; continue
+        u = (want - acc) / max(L, 1e-6); out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)); break
+    if len(out) < 2: return None
+    lay = C.layer(); d = ImageDraw.Draw(lay)
+    d.line([(x * SS, y * SS) for x, y in out], fill=color + (255,), width=max(1, int(width * SS)), joint="curve")
+    for x, y in (out[0], out[-1]): d.ellipse([(x - 6) * SS, (y - 6) * SS, (x + 6) * SS, (y + 6) * SS], fill=color + (255,))
+    im = C.done(lay)
+    if glow:
+        gl = C.alpha(im.filter(ImageFilter.GaussianBlur(9)), 0.6)
+        im = Image.alpha_composite(gl.convert("RGBA"), im.convert("RGBA"))
+    return im
+
+def sh_ikon_act(tt, d, t, icon=None, motion="pulse", bg=None, bg_dark=0.5, size=100, color=C.WHITE, accent=C.RED,
+                p0=(0.3, 0.5), p1=(0.7, 0.5), pos=(0.5, 0.52), count=8, fall=None, line=False, crack=False):
+    """его слово 27.12 (стандарт п.8 — ~25 кадров фильма с «иконками в движении»): общий вид для act-кадров,
+    где раньше была пустая карточка num/word; icon — имя(имена) из ikon.ICONS; motion: fly (p0→p1 по дуге),
+    drop (падает в pos), pulse (дышит в pos), stack (count иконок одна под другой), row (ряд count, fall —
+    индекс падающего, флажки), shake (трясётся), spin (вращается), fill (растёт по месту); bg=(вид,параметры)
+    как у sh_map/sh_act — живой фон; line/crack — растущая ломаная (телефонная линия/трещина), поверх всего."""
+    import ikon as IK
+    img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, 61, zoom=0.04)
+    k = C.clamp(tt / max(0.6, d * 0.65)); names = [n for n in (icon if isinstance(icon, (list, tuple)) else [icon]) if n]
+    x0, y0 = p0[0] * W, p0[1] * H; x1, y1 = p1[0] * W, p1[1] * H; px, py = pos[0] * W, pos[1] * H
+    lays = []
+    if not names: pass  # только line/crack, без иконки (напр. трещина по карте без фигурки)
+    elif motion == "fly":
+        lays.append(IK.fly(names[0], k, (x0, y0), (x1, y1), size=size, color=color, accent=accent, trail=True))
+    elif motion == "drop":
+        lays.append(IK.ikon(names[0], k, px, py, size=size, color=color, accent=accent, t=tt))
+    elif motion == "stack":
+        for i in range(count):
+            ki = C.clamp(k * count - i)
+            if ki <= 0: continue
+            lays.append(IK.ikon(names[i % len(names)], min(1.0, ki), px, py - i * size * 0.5, size=size * 0.8, color=color, accent=accent, t=tt))
+    elif motion == "row":
+        lays.append(IK.flags_row(k, px - (count - 1) * 45, py, n=count, fall_idx=(fall if fall is not None else count - 1), color=color, accent=accent))
+    elif motion == "shake":
+        lays.append(IK.ikon(names[0], min(1.0, k * 2), px + 6 * math.sin(tt * 18), py, size=size, color=color, accent=accent, t=tt))
+    elif motion == "spin":
+        lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size, color=color, accent=accent, ang=(tt * 170) % 360, t=tt))
+    elif motion == "fill":
+        lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size * (0.6 + 0.4 * C.clamp(k)), color=color, accent=accent, t=tt))
+    else:  # pulse (по умолчанию)
+        lays.append(IK.ikon(names[0], min(1.0, k * 2), px, py, size=size, color=color, accent=accent, pulse=1.0, t=tt, drop=0))
+    if line: lays.append(_poly_line([(x0, y0), (x1, y1)], k, color=accent))
+    if crack:
+        n = 5; pts = [(px, py - size * 0.55)]
+        for i in range(1, n + 1):
+            sgn = 1 if i % 2 else -1; pts.append((px + sgn * size * 0.22, py - size * 0.55 + i * size * 0.85 / n))
+        lays.append(_poly_line(pts, k, color=accent, width=4))
+    return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
+
 SHOT = {"title": sh_title, "name": sh_name, "doc": sh_doc, "credits": sh_credits, "cta": sh_cta, "words": sh_words, "stamps": sh_stamps, "counter": sh_counter, "flip": sh_flip, "foto": sh_foto, "portrait": sh_portrait, "map": sh_map,
         "paper": sh_paper, "newspaper": sh_newspaper, "timeline": sh_timeline, "wall": sh_wall, "strip": sh_strip, "mosaic": sh_mosaic, "act": sh_act,
         "calendar": sh_calendar, "seats": sh_seats, "strike": sh_strike, "quote": sh_quote,
         # виды F008 (задание Г2/Г3, сверх общего набора f005):
         "golos_okno": sh_golos_okno, "roll": sh_roll, "split2": sh_split2, "karta_yug": sh_karta_yug, "dokument": sh_dokument, "chasy_2331": sh_chasy_2331, "titry_cta": sh_titry_cta,
-        "dates_merge": sh_dates_merge}
+        "dates_merge": sh_dates_merge, "ikon_act": sh_ikon_act}
 
 # ───────────────────────── сборка куска из кадров
 def resolve(when):
@@ -922,7 +998,10 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
     if not AMBIENT: raise SystemExit("ГЕЙТ: не задан набор фото-подложек S.AMBIENT — текстовые кадры стояли бы на пустом фоне (его слово 23.12)")
     run_ = 0; j = 0; AMB_SLOT.clear(); AMB_PICK.clear(); used = {}; kind_count = {}
     for i, (t0, kind, args, tr) in enumerate(lst):
-        run_ = run_ + 1 if kind in TEXT_KINDS else 0
+        # его слово 27.12 (стандарт п.8): ikon_act — «живой», если bg=roll (как у roll самого): тогда в счёт
+        # «текст на текст» не идёт; без живого bg — обычный текстовый вид (как act, которым он и заменяет)
+        is_text = kind in TEXT_KINDS or (kind == "ikon_act" and not (args.get("bg") and args["bg"][0] == "roll"))
+        run_ = run_ + 1 if is_text else 0
         if run_ >= 2: raise SystemExit("ГЕЙТ: два текстовых кадра подряд у %.1f с (%s) — текст сменяет текст (задание Г3)" % (t0, kind))
         kind_count[kind] = kind_count.get(kind, 0) + 1
         if kind == "roll" and not (args.get("place") or args.get("word_")):

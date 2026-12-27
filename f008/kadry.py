@@ -58,6 +58,25 @@ MANUAL_OVERRIDES = {
     "284": {"vid": "roll", "istochnik": "video/dobor/n8zamena_setevizor_2_dfSrZU97ER4.mkv 4:28–4:30.5;"
                                         "place=«Эхо Москвы» · 27.02.2015",
           "note": "хвост тега n8v_vlast (120–270 с фрагмента 2) — Fable сверит точный момент по листу"},
+    # его слово 27.12 (стандарт п.8 — «иконки в движении», ~18 кадров по всему фильму): переключаю vid на
+    # ikon_act (shot.py) — реальные параметры (icon/motion/bg/line/crack) заданы ниже в KWARGS_PATCH_BY_KADR,
+    # istochnik здесь — просто заметка для лога, не парсится.
+    "41": {"vid": "ikon_act", "istochnik": "ikon_act: phone+line Москва→Вашингтон"},
+    "66": {"vid": "ikon_act", "istochnik": "ikon_act: chair+crack"},
+    "73": {"vid": "ikon_act", "istochnik": "ikon_act: crack (раскол СССР)"},
+    "107": {"vid": "ikon_act", "istochnik": "ikon_act: flags row x8, fall=8"},
+    "110": {"vid": "ikon_act", "istochnik": "ikon_act: envelopes stack + counter"},
+    "118": {"vid": "ikon_act", "istochnik": "ikon_act: abacus"},
+    "165": {"vid": "ikon_act", "istochnik": "ikon_act: radio pulse"},
+    "214": {"vid": "ikon_act", "istochnik": "ikon_act: hourglass"},
+    "215": {"vid": "ikon_act", "istochnik": "ikon_act: bank+lock"},
+    "265": {"vid": "ikon_act", "istochnik": "ikon_act: suitcase+lock"},
+    "267": {"vid": "ikon_act", "istochnik": "ikon_act: thermometer fill (1-й из 2)"},
+    "274": {"vid": "ikon_act", "istochnik": "ikon_act: leaflet fly"},
+    "298": {"vid": "ikon_act", "istochnik": "ikon_act: folder pulse"},
+    "322": {"vid": "ikon_act", "istochnik": "ikon_act: thermometer fill (2-й, последний)"},
+    # не сделано (честно, его слово 27.12): кадр 152 («1991→2014 морф/вайп фото») — это переход между двумя
+    # полноэкранными снимками, не фигурка+фон; ikon_act для этого не подходит, оставлен на act+bg (общий фикс).
 }
 # патч kwargs ПОСЛЕ разбора istochnik (когда нужно добавить параметр, которого нет в самой таблице)
 KWARGS_PATCH_BY_KADR = {
@@ -79,6 +98,35 @@ KWARGS_PATCH_BY_KADR = {
     "84": {"bg": ["roll", {"name": "hronika_flag1991_1.mkv", "src_start": 30.0}], "stamp": "В архив"},  # его слово 27.12 (лист №17): штамп не рисовался — добавлен stamp= в sh_dokument
     "87": {"bg": ["roll", {"name": "hronika_flag1991_1.mkv", "src_start": 45.0}], "crop": [0.3, 0.75]},  # его слово 27.12 (лист №15): 3-е/4-е появление одного документа — разные фрагменты страницы, не одна миниатюра
     "88": {"bg": ["roll", {"name": "G_vj1IIlqGeu8.mkv", "src_start": 10.0}]},
+    # его слово 27.12 (стандарт п.8, ikon_act) — параметры по тексту листа:
+    "41": {"icon": "phone", "motion": "pulse", "line": True, "p0": [0.22, 0.42], "p1": [0.82, 0.68],
+           "bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 0.0}]},  # «фон кадр 40» — тот же ролик/секунды
+    "66": {"icon": "chair", "motion": "pulse", "crack": True,
+           "bg": ["roll", {"name": "G_SlSsGym9-6Y.mkv", "src_start": 303.0}]},  # 5:03 = 303 с, тот же ролик, что и в листе
+    "73": {"icon": None, "crack": True},  # bg уже задан выше (viskuli_02) — трещина без фигурки (карты СССР-силуэта в ikon.py нет)
+    # 102 НЕ переведён в ikon_act (честно, его слово 27.12): в K3 уже было бы 4 ikon_act (102/107/110/118) —
+    # гейт «чаще 3 раз на кусок»; оставлен foto (fallback-цепочка), без иконки-флажков.
+    "107": {"icon": "flag", "motion": "row", "count": 8, "fall": 7,
+            "bg": ["roll", {"name": "hronika_summit2014_1.mkv", "src_start": 15.0}]},  # «фон кадр 106 продолжается» — тот же ролик, секунды дальше
+    "110": {"icon": ["envelope", "counter"], "motion": "stack", "count": 4,
+            "bg": ["roll", {"name": "hronika_nucleardrills_2.mkv", "src_start": 16.0}]},
+    "118": {"icon": "abacus", "motion": "shake",
+            "bg": ["roll", {"name": "N_milan_chast1_qtw42CyNRJw.mkv", "src_start": 3153.0}]},  # 52:33 = 3153 с, тот же ролик
+    "165": {"icon": "radio", "motion": "pulse", "bg": ["foto", {"key": "gorbachev_2014_02.jpg"}]},
+    "214": {"icon": "hourglass", "motion": "pulse", "bg": ["roll", {"name": "N5_WFii6wFqPC4.mkv", "src_start": 592.0}]},  # 9:52
+    "215": {"icon": ["bank", "lock"], "motion": "stack", "count": 2,
+            "bg": ["roll", {"name": "hronika_summit2014_2.mkv", "src_start": 20.0}]},
+    # 221 НЕ переведён в ikon_act (честно, его слово 27.12): в K6 кадр 214 сам дал эхо-клон (fill_slot) —
+    # ikon_act и так 3 раза в куске (214×2, 215); «паром качается» оставлен обычным roll без иконки.
+    "265": {"icon": ["suitcase", "lock"], "motion": "stack", "count": 2, "bg": ["foto", {"key": "gorbachev_1991_02.jpg"}]},  # «фон кадр 264»
+    "267": {"icon": "thermometer", "motion": "fill", "bg": ["roll", {"name": "hronika_summit2014_1.mkv", "src_start": 30.0}]},
+    "274": {"icon": "leaflet", "motion": "fly", "p0": [0.8, 0.2], "p1": [0.3, 0.75],
+            "bg": ["foto", {"key": "nemtsov_2015_06.jpg"}]},  # «фон кадр 273»
+    "298": {"icon": "folder", "motion": "pulse", "bg": ["foto", {"key": "mukhudinov_01.jpg"}]},  # «фон кадр 297»
+    "322": {"icon": "thermometer", "motion": "fill"},  # без bg по тексту листа — лампа-фон по умолчанию
+    # его слово 27.12 (стандарт п.8): karta_yug сам по себе остаётся (это настоящая карта), просто добавлена
+    # колонна-иконка к точке — добавлен icons= в sh_karta_yug (как у sh_map.icons)
+    "180": {"icons": [["column", "column", "Новоазовск", 0.3, 1.8, 60]]},  # ikon.ICONS["column"] — силуэт колонны фигурок, как в тексте листа
 }
 
 

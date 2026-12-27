@@ -98,11 +98,16 @@ def _abacus():  # F008: счёты (рама + четыре спицы с кос
            [("circleR", (0.6, 0.35 + i * 0.08), 0.045) for i in range(3)] + [("circleR", (0.8, 0.6 + i * 0.08), 0.045) for i in range(2)]
 def _thermometer():  # F008: градусник (столбик accent-цветом, растёт/лопается)
     return [("poly", [(0.42, 0.08), (0.58, 0.08), (0.58, 0.72), (0.42, 0.72)]), ("circle", (0.5, 0.82), 0.16), ("polyR", [(0.46, 0.3), (0.54, 0.3), (0.54, 0.74), (0.46, 0.74)]), ("circleR", (0.5, 0.82), 0.1)]
+def _lock():  # F008: замок (дужка + корпус с замочной скважиной)
+    return [("ring", (0.5, 0.32), 0.22, 0.09), ("poly", [(0.18, 0.4), (0.82, 0.4), (0.82, 0.9), (0.18, 0.9)]), ("circleR", (0.5, 0.58), 0.1), ("polyR", [(0.46, 0.6), (0.54, 0.6), (0.57, 0.78), (0.43, 0.78)])]
+def _counter():  # F008: счётчик (циферблат со стрелкой, акцент — красная зона)
+    return [("ring", (0.5, 0.55), 0.38, 0.045), ("lineR", [(0.26, 0.76), (0.74, 0.76)], 0.05), ("line", [(0.5, 0.55), (0.5, 0.25)], 0.05), ("line", [(0.5, 0.55), (0.68, 0.4)], 0.05), ("circle", (0.5, 0.55), 0.05)]
 ICONS = {"heli": _heli, "soldier": _soldier, "tank": _tank, "ship": _ship, "envelope": _envelope, "newspaper": _newspaper, "parliament": _parliament, "kremlin": _kremlin, "tv": _tv,
          "reel": _reel, "ballot": _ballot, "epaulet": _epaulet, "seal": _seal, "plane": _plane, "flag": _flag, "calendar": _calendar, "chain": _chain, "mic": _mic, "phone": _phone,
          "handshake": _handshake, "gavel": _gavel, "pin": _pin, "column": _column, "book": _book, "rocket": _rocket, "tower": _tower,
          "hourglass": _hourglass, "suitcase": _suitcase, "clock": _clock,
-         "radio": _radio, "leaflet": _leaflet, "bank": _bank, "folder": _folder, "chair": _chair, "abacus": _abacus, "thermometer": _thermometer}
+         "radio": _radio, "leaflet": _leaflet, "bank": _bank, "folder": _folder, "chair": _chair, "abacus": _abacus, "thermometer": _thermometer,
+         "lock": _lock, "counter": _counter}
 
 def _star(cx, cy, r, s):
     pts = []
