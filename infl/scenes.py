@@ -225,10 +225,10 @@ def s02(d, t, D):
     # ребёнок с пачками
     if t > 3.2:
         pc = spring(seg(t, 3.2, 3.8))
-        human(d, 1580, floor, 250 * pc, (150, 170, 220), int(255 * pc), arm=0.4 * pulse(t * 1.3, 0.8))
-        for i in range(5):
-            banknote(d, 1460 + (i % 3) * 110, floor - 60 - (i // 3) * 64, 130, 66, int(245 * pc),
-                     (214, 194, 146), small=True, rot=(i - 2) * 0.22)
+        human(d, 1470, floor, 260 * pc, (150, 170, 220), int(255 * pc), arm=0.45 * pulse(t * 1.3, 0.8))
+        for i in range(6):
+            banknote(d, 1610 + (i % 2) * 96, floor - 30 - (i // 2) * 58, 120, 62, int(245 * pc),
+                     (214, 194, 146), small=True, rot=(i - 2.5) * 0.18)
         d.text((1560 * S, (floor + 56) * S), T["toys"], font=font(30, 800), anchor="mm",
                fill=GOLD + (int(255 * pc),))
     return fx
