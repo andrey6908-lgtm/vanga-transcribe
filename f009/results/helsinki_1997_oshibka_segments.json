@@ -1,0 +1,2455 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 8.519999999999998,
+  "end": 10.46,
+  "text": " Please sit down, everyone.",
+  "tokens": [
+   50364,
+   2555,
+   1394,
+   760,
+   11,
+   1518,
+   13,
+   50964
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20676638529850885,
+  "compression_ratio": 1.4125874125874125,
+  "no_speech_prob": 0.3821412920951843,
+  "words": [
+   {
+    "word": " Please",
+    "start": 8.519999999999998,
+    "end": 9.12,
+    "probability": 0.2619858980178833
+   },
+   {
+    "word": " sit",
+    "start": 9.12,
+    "end": 9.32,
+    "probability": 0.8698870539665222
+   },
+   {
+    "word": " down,",
+    "start": 9.32,
+    "end": 9.46,
+    "probability": 0.9985129237174988
+   },
+   {
+    "word": " everyone.",
+    "start": 10.46,
+    "end": 10.46,
+    "probability": 0.9921636581420898
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 12.02,
+  "end": 13.4,
+  "text": " Don't make me all alone.",
+  "tokens": [
+   50964,
+   1468,
+   380,
+   652,
+   385,
+   439,
+   3312,
+   13,
+   51264
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20676638529850885,
+  "compression_ratio": 1.4125874125874125,
+  "no_speech_prob": 0.3821412920951843,
+  "words": [
+   {
+    "word": " Don't",
+    "start": 12.02,
+    "end": 12.32,
+    "probability": 0.9761927723884583
+   },
+   {
+    "word": " make",
+    "start": 12.32,
+    "end": 12.48,
+    "probability": 0.9970952272415161
+   },
+   {
+    "word": " me",
+    "start": 12.48,
+    "end": 12.66,
+    "probability": 0.9984521865844727
+   },
+   {
+    "word": " all",
+    "start": 12.66,
+    "end": 12.94,
+    "probability": 0.9907893538475037
+   },
+   {
+    "word": " alone.",
+    "start": 12.94,
+    "end": 13.4,
+    "probability": 0.9874935746192932
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 18.04,
+  "end": 23.14,
+  "text": " We are building a new NATO just as the Russian people are building a new Russia.",
+  "tokens": [
+   51264,
+   492,
+   366,
+   2390,
+   257,
+   777,
+   19419,
+   445,
+   382,
+   264,
+   7220,
+   561,
+   366,
+   2390,
+   257,
+   777,
+   6797,
+   13,
+   51564
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20676638529850885,
+  "compression_ratio": 1.4125874125874125,
+  "no_speech_prob": 0.3821412920951843,
+  "words": [
+   {
+    "word": " We",
+    "start": 18.04,
+    "end": 18.64,
+    "probability": 0.38757410645484924
+   },
+   {
+    "word": " are",
+    "start": 18.64,
+    "end": 18.82,
+    "probability": 0.9846833348274231
+   },
+   {
+    "word": " building",
+    "start": 18.82,
+    "end": 19.1,
+    "probability": 0.9970495700836182
+   },
+   {
+    "word": " a",
+    "start": 19.1,
+    "end": 19.24,
+    "probability": 0.9970452189445496
+   },
+   {
+    "word": " new",
+    "start": 19.24,
+    "end": 19.38,
+    "probability": 0.9954824447631836
+   },
+   {
+    "word": " NATO",
+    "start": 19.38,
+    "end": 19.78,
+    "probability": 0.9949793219566345
+   },
+   {
+    "word": " just",
+    "start": 19.78,
+    "end": 20.16,
+    "probability": 0.548557460308075
+   },
+   {
+    "word": " as",
+    "start": 20.16,
+    "end": 20.38,
+    "probability": 0.9981598258018494
+   },
+   {
+    "word": " the",
+    "start": 20.38,
+    "end": 20.48,
+    "probability": 0.9919781684875488
+   },
+   {
+    "word": " Russian",
+    "start": 20.48,
+    "end": 20.72,
+    "probability": 0.9915634393692017
+   },
+   {
+    "word": " people",
+    "start": 20.72,
+    "end": 21.26,
+    "probability": 0.9983495473861694
+   },
+   {
+    "word": " are",
+    "start": 21.26,
+    "end": 22.14,
+    "probability": 0.9957082271575928
+   },
+   {
+    "word": " building",
+    "start": 22.14,
+    "end": 22.44,
+    "probability": 0.9987338185310364
+   },
+   {
+    "word": " a",
+    "start": 22.44,
+    "end": 22.6,
+    "probability": 0.9981856942176819
+   },
+   {
+    "word": " new",
+    "start": 22.6,
+    "end": 22.76,
+    "probability": 0.9964029788970947
+   },
+   {
+    "word": " Russia.",
+    "start": 22.76,
+    "end": 23.14,
+    "probability": 0.9993883371353149
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 23.88,
+  "end": 27.94,
+  "text": " I am determined that Russia will become a respected partner with NATO",
+  "tokens": [
+   51564,
+   286,
+   669,
+   9540,
+   300,
+   6797,
+   486,
+   1813,
+   257,
+   20020,
+   4975,
+   365,
+   19419,
+   51764
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.20676638529850885,
+  "compression_ratio": 1.4125874125874125,
+  "no_speech_prob": 0.3821412920951843,
+  "words": [
+   {
+    "word": " I",
+    "start": 23.88,
+    "end": 24.18,
+    "probability": 0.9963182210922241
+   },
+   {
+    "word": " am",
+    "start": 24.18,
+    "end": 24.34,
+    "probability": 0.9590808153152466
+   },
+   {
+    "word": " determined",
+    "start": 24.34,
+    "end": 24.68,
+    "probability": 0.9985368251800537
+   },
+   {
+    "word": " that",
+    "start": 24.68,
+    "end": 24.84,
+    "probability": 0.9956889748573303
+   },
+   {
+    "word": " Russia",
+    "start": 24.84,
+    "end": 25.16,
+    "probability": 0.9988799691200256
+   },
+   {
+    "word": " will",
+    "start": 25.16,
+    "end": 25.76,
+    "probability": 0.9941738247871399
+   },
+   {
+    "word": " become",
+    "start": 25.76,
+    "end": 26.12,
+    "probability": 0.9888246655464172
+   },
+   {
+    "word": " a",
+    "start": 26.12,
+    "end": 26.28,
+    "probability": 0.985752284526825
+   },
+   {
+    "word": " respected",
+    "start": 26.28,
+    "end": 26.76,
+    "probability": 0.994299054145813
+   },
+   {
+    "word": " partner",
+    "start": 26.76,
+    "end": 27.16,
+    "probability": 0.9990731477737427
+   },
+   {
+    "word": " with",
+    "start": 27.16,
+    "end": 27.4,
+    "probability": 0.9962725639343262
+   },
+   {
+    "word": " NATO",
+    "start": 27.4,
+    "end": 27.94,
+    "probability": 0.9977992177009583
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 2794,
+  "start": 27.94,
+  "end": 32.74,
+  "text": " in making the future for all of Europe peaceful and secure.",
+  "tokens": [
+   50364,
+   294,
+   1455,
+   264,
+   2027,
+   337,
+   439,
+   295,
+   3315,
+   13962,
+   293,
+   7144,
+   13,
+   50614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17200250210969345,
+  "compression_ratio": 1.446236559139785,
+  "no_speech_prob": 0.23015078902244568,
+  "words": [
+   {
+    "word": " in",
+    "start": 27.94,
+    "end": 28.62,
+    "probability": 0.47465670108795166
+   },
+   {
+    "word": " making",
+    "start": 28.62,
+    "end": 28.96,
+    "probability": 0.9834051132202148
+   },
+   {
+    "word": " the",
+    "start": 28.96,
+    "end": 29.2,
+    "probability": 0.995938777923584
+   },
+   {
+    "word": " future",
+    "start": 29.2,
+    "end": 29.42,
+    "probability": 0.9991481304168701
+   },
+   {
+    "word": " for",
+    "start": 29.42,
+    "end": 29.68,
+    "probability": 0.9788128137588501
+   },
+   {
+    "word": " all",
+    "start": 29.68,
+    "end": 29.96,
+    "probability": 0.9982715845108032
+   },
+   {
+    "word": " of",
+    "start": 29.96,
+    "end": 30.16,
+    "probability": 0.9909528493881226
+   },
+   {
+    "word": " Europe",
+    "start": 30.16,
+    "end": 30.58,
+    "probability": 0.9976147413253784
+   },
+   {
+    "word": " peaceful",
+    "start": 30.58,
+    "end": 31.74,
+    "probability": 0.9724845290184021
+   },
+   {
+    "word": " and",
+    "start": 31.74,
+    "end": 32.38,
+    "probability": 0.9970024228096008
+   },
+   {
+    "word": " secure.",
+    "start": 32.38,
+    "end": 32.74,
+    "probability": 0.9977060556411743
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 2794,
+  "start": 34.16,
+  "end": 37.36,
+  "text": " I reaffirmed that NATO enlargement and the Madrid Summit will proceed,",
+  "tokens": [
+   50614,
+   286,
+   319,
+   2518,
+   347,
+   1912,
+   300,
+   19419,
+   31976,
+   48122,
+   293,
+   264,
+   22091,
+   28726,
+   486,
+   8991,
+   11,
+   50814
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17200250210969345,
+  "compression_ratio": 1.446236559139785,
+  "no_speech_prob": 0.23015078902244568,
+  "words": [
+   {
+    "word": " I",
+    "start": 34.16,
+    "end": 34.26,
+    "probability": 0.9791704416275024
+   },
+   {
+    "word": " reaffirmed",
+    "start": 34.26,
+    "end": 34.68,
+    "probability": 0.8971515595912933
+   },
+   {
+    "word": " that",
+    "start": 34.68,
+    "end": 34.9,
+    "probability": 0.48998400568962097
+   },
+   {
+    "word": " NATO",
+    "start": 34.9,
+    "end": 35.12,
+    "probability": 0.9875351190567017
+   },
+   {
+    "word": " enlargement",
+    "start": 35.12,
+    "end": 35.58,
+    "probability": 0.9850154519081116
+   },
+   {
+    "word": " and",
+    "start": 35.58,
+    "end": 35.76,
+    "probability": 0.44336962699890137
+   },
+   {
+    "word": " the",
+    "start": 35.76,
+    "end": 35.86,
+    "probability": 0.9854125380516052
+   },
+   {
+    "word": " Madrid",
+    "start": 35.86,
+    "end": 36.14,
+    "probability": 0.9909991025924683
+   },
+   {
+    "word": " Summit",
+    "start": 36.14,
+    "end": 36.48,
+    "probability": 0.5001940131187439
+   },
+   {
+    "word": " will",
+    "start": 36.48,
+    "end": 36.7,
+    "probability": 0.9958599209785461
+   },
+   {
+    "word": " proceed,",
+    "start": 36.7,
+    "end": 37.36,
+    "probability": 0.9863207936286926
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 2794,
+  "start": 38.28,
+  "end": 41.16,
+  "text": " and President Yeltsin made it clear that he thinks it's a mistake.",
+  "tokens": [
+   50814,
+   293,
+   3117,
+   398,
+   338,
+   1373,
+   259,
+   1027,
+   309,
+   1850,
+   300,
+   415,
+   7309,
+   309,
+   311,
+   257,
+   6146,
+   13,
+   51364
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17200250210969345,
+  "compression_ratio": 1.446236559139785,
+  "no_speech_prob": 0.23015078902244568,
+  "words": [
+   {
+    "word": " and",
+    "start": 38.28,
+    "end": 38.28,
+    "probability": 0.9951000809669495
+   },
+   {
+    "word": " President",
+    "start": 38.28,
+    "end": 38.64,
+    "probability": 0.9782441854476929
+   },
+   {
+    "word": " Yeltsin",
+    "start": 38.64,
+    "end": 38.96,
+    "probability": 0.9025335758924484
+   },
+   {
+    "word": " made",
+    "start": 38.96,
+    "end": 39.18,
+    "probability": 0.9939252734184265
+   },
+   {
+    "word": " it",
+    "start": 39.18,
+    "end": 39.42,
+    "probability": 0.9959560036659241
+   },
+   {
+    "word": " clear",
+    "start": 39.42,
+    "end": 39.56,
+    "probability": 0.9991791844367981
+   },
+   {
+    "word": " that",
+    "start": 39.56,
+    "end": 39.88,
+    "probability": 0.9864554405212402
+   },
+   {
+    "word": " he",
+    "start": 39.88,
+    "end": 40.06,
+    "probability": 0.9973556995391846
+   },
+   {
+    "word": " thinks",
+    "start": 40.06,
+    "end": 40.3,
+    "probability": 0.9950674772262573
+   },
+   {
+    "word": " it's",
+    "start": 40.3,
+    "end": 40.5,
+    "probability": 0.9709216058254242
+   },
+   {
+    "word": " a",
+    "start": 40.5,
+    "end": 40.64,
+    "probability": 0.9966322779655457
+   },
+   {
+    "word": " mistake.",
+    "start": 40.64,
+    "end": 41.16,
+    "probability": 0.9991531372070312
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 2794,
+  "start": 48.0,
+  "end": 51.42,
+  "text": " President Yeltsin and I agreed on guidelines for START III negotiations",
+  "tokens": [
+   51364,
+   3117,
+   398,
+   338,
+   1373,
+   259,
+   293,
+   286,
+   9166,
+   322,
+   12470,
+   337,
+   49326,
+   16317,
+   20476,
+   51514
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17200250210969345,
+  "compression_ratio": 1.446236559139785,
+  "no_speech_prob": 0.23015078902244568,
+  "words": [
+   {
+    "word": " President",
+    "start": 48.0,
+    "end": 48.28,
+    "probability": 0.9225320816040039
+   },
+   {
+    "word": " Yeltsin",
+    "start": 48.28,
+    "end": 48.66,
+    "probability": 0.9977546632289886
+   },
+   {
+    "word": " and",
+    "start": 48.66,
+    "end": 48.86,
+    "probability": 0.9981410503387451
+   },
+   {
+    "word": " I",
+    "start": 48.86,
+    "end": 49.02,
+    "probability": 0.9986703395843506
+   },
+   {
+    "word": " agreed",
+    "start": 49.02,
+    "end": 49.18,
+    "probability": 0.9940333962440491
+   },
+   {
+    "word": " on",
+    "start": 49.18,
+    "end": 49.48,
+    "probability": 0.9989894032478333
+   },
+   {
+    "word": " guidelines",
+    "start": 49.48,
+    "end": 49.94,
+    "probability": 0.989279568195343
+   },
+   {
+    "word": " for",
+    "start": 49.94,
+    "end": 50.22,
+    "probability": 0.9969396591186523
+   },
+   {
+    "word": " START",
+    "start": 50.22,
+    "end": 50.42,
+    "probability": 0.6753869652748108
+   },
+   {
+    "word": " III",
+    "start": 50.42,
+    "end": 50.64,
+    "probability": 0.8561808466911316
+   },
+   {
+    "word": " negotiations",
+    "start": 50.64,
+    "end": 51.42,
+    "probability": 0.9930906295776367
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 5142,
+  "start": 51.42,
+  "end": 59.54,
+  "text": " that will cap at 2,000 to 2,500 the number of strategic nuclear warheads each of our countries would retain,",
+  "tokens": [
+   50364,
+   300,
+   486,
+   1410,
+   412,
+   568,
+   11,
+   1360,
+   281,
+   568,
+   11,
+   7526,
+   264,
+   1230,
+   295,
+   10924,
+   8179,
+   1516,
+   29481,
+   1184,
+   295,
+   527,
+   3517,
+   576,
+   18340,
+   11,
+   50764
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17828523609000194,
+  "compression_ratio": 1.4973262032085561,
+  "no_speech_prob": 0.24168789386749268,
+  "words": [
+   {
+    "word": " that",
+    "start": 51.42,
+    "end": 52.04,
+    "probability": 0.7636169791221619
+   },
+   {
+    "word": " will",
+    "start": 52.04,
+    "end": 52.42,
+    "probability": 0.9775646328926086
+   },
+   {
+    "word": " cap",
+    "start": 52.42,
+    "end": 52.86,
+    "probability": 0.9941343665122986
+   },
+   {
+    "word": " at",
+    "start": 52.86,
+    "end": 53.42,
+    "probability": 0.7186934947967529
+   },
+   {
+    "word": " 2",
+    "start": 53.42,
+    "end": 53.68,
+    "probability": 0.41530653834342957
+   },
+   {
+    "word": ",000",
+    "start": 53.68,
+    "end": 54.06,
+    "probability": 0.9932136833667755
+   },
+   {
+    "word": " to",
+    "start": 54.06,
+    "end": 54.28,
+    "probability": 0.9658587574958801
+   },
+   {
+    "word": " 2",
+    "start": 54.28,
+    "end": 54.48,
+    "probability": 0.9908005595207214
+   },
+   {
+    "word": ",500",
+    "start": 54.48,
+    "end": 54.94,
+    "probability": 0.9986137449741364
+   },
+   {
+    "word": " the",
+    "start": 54.94,
+    "end": 55.76,
+    "probability": 0.9329442977905273
+   },
+   {
+    "word": " number",
+    "start": 55.76,
+    "end": 56.08,
+    "probability": 0.9976033568382263
+   },
+   {
+    "word": " of",
+    "start": 56.08,
+    "end": 56.38,
+    "probability": 0.9993396401405334
+   },
+   {
+    "word": " strategic",
+    "start": 56.38,
+    "end": 56.86,
+    "probability": 0.962847888469696
+   },
+   {
+    "word": " nuclear",
+    "start": 56.86,
+    "end": 57.44,
+    "probability": 0.9965441823005676
+   },
+   {
+    "word": " warheads",
+    "start": 57.44,
+    "end": 57.88,
+    "probability": 0.9977915585041046
+   },
+   {
+    "word": " each",
+    "start": 57.88,
+    "end": 58.2,
+    "probability": 0.9904610514640808
+   },
+   {
+    "word": " of",
+    "start": 58.2,
+    "end": 58.36,
+    "probability": 0.9989639520645142
+   },
+   {
+    "word": " our",
+    "start": 58.36,
+    "end": 58.54,
+    "probability": 0.998725950717926
+   },
+   {
+    "word": " countries",
+    "start": 58.54,
+    "end": 58.82,
+    "probability": 0.9940581321716309
+   },
+   {
+    "word": " would",
+    "start": 58.82,
+    "end": 59.1,
+    "probability": 0.9763810634613037
+   },
+   {
+    "word": " retain,",
+    "start": 59.1,
+    "end": 59.54,
+    "probability": 0.9979153275489807
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 5142,
+  "start": 60.02,
+  "end": 65.38,
+  "text": " and to finish the reductions of Star III by the year 2007.",
+  "tokens": [
+   50764,
+   293,
+   281,
+   2413,
+   264,
+   40296,
+   295,
+   5705,
+   16317,
+   538,
+   264,
+   1064,
+   12656,
+   13,
+   51064
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17828523609000194,
+  "compression_ratio": 1.4973262032085561,
+  "no_speech_prob": 0.24168789386749268,
+  "words": [
+   {
+    "word": " and",
+    "start": 60.02,
+    "end": 60.44,
+    "probability": 0.9979665279388428
+   },
+   {
+    "word": " to",
+    "start": 60.44,
+    "end": 60.76,
+    "probability": 0.996982753276825
+   },
+   {
+    "word": " finish",
+    "start": 60.76,
+    "end": 61.14,
+    "probability": 0.9956188797950745
+   },
+   {
+    "word": " the",
+    "start": 61.14,
+    "end": 61.5,
+    "probability": 0.9985594153404236
+   },
+   {
+    "word": " reductions",
+    "start": 61.5,
+    "end": 62.04,
+    "probability": 0.9886075854301453
+   },
+   {
+    "word": " of",
+    "start": 62.04,
+    "end": 62.58,
+    "probability": 0.9969050288200378
+   },
+   {
+    "word": " Star",
+    "start": 62.58,
+    "end": 62.8,
+    "probability": 0.3890787661075592
+   },
+   {
+    "word": " III",
+    "start": 62.8,
+    "end": 63.2,
+    "probability": 0.7209533452987671
+   },
+   {
+    "word": " by",
+    "start": 63.2,
+    "end": 63.98,
+    "probability": 0.9942722320556641
+   },
+   {
+    "word": " the",
+    "start": 63.98,
+    "end": 64.14,
+    "probability": 0.9906580448150635
+   },
+   {
+    "word": " year",
+    "start": 64.14,
+    "end": 64.42,
+    "probability": 0.9985783100128174
+   },
+   {
+    "word": " 2007.",
+    "start": 64.42,
+    "end": 65.38,
+    "probability": 0.9924730062484741
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "seek": 5142,
+  "start": 66.5,
+  "end": 67.42,
+  "text": " Now think about it.",
+  "tokens": [
+   51064,
+   823,
+   519,
+   466,
+   309,
+   13,
+   51164
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17828523609000194,
+  "compression_ratio": 1.4973262032085561,
+  "no_speech_prob": 0.24168789386749268,
+  "words": [
+   {
+    "word": " Now",
+    "start": 66.5,
+    "end": 66.8,
+    "probability": 0.9950858950614929
+   },
+   {
+    "word": " think",
+    "start": 66.8,
+    "end": 67.04,
+    "probability": 0.614408552646637
+   },
+   {
+    "word": " about",
+    "start": 67.04,
+    "end": 67.32,
+    "probability": 0.999424934387207
+   },
+   {
+    "word": " it.",
+    "start": 67.32,
+    "end": 67.69999999999999,
+    "probability": 0.9946765899658203
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 5142,
+  "start": 68.48,
+  "end": 75.42,
+  "text": " This means that within a decade, we will have reduced both sides' strategic nuclear arsenals",
+  "tokens": [
+   51164,
+   639,
+   1355,
+   300,
+   1951,
+   257,
+   10378,
+   11,
+   321,
+   486,
+   362,
+   9212,
+   1293,
+   4881,
+   6,
+   10924,
+   8179,
+   28636,
+   1124,
+   51514
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.17828523609000194,
+  "compression_ratio": 1.4973262032085561,
+  "no_speech_prob": 0.24168789386749268,
+  "words": [
+   {
+    "word": " This",
+    "start": 68.48,
+    "end": 68.8,
+    "probability": 0.9978845715522766
+   },
+   {
+    "word": " means",
+    "start": 68.8,
+    "end": 69.16,
+    "probability": 0.9994774460792542
+   },
+   {
+    "word": " that",
+    "start": 69.16,
+    "end": 69.5,
+    "probability": 0.996095597743988
+   },
+   {
+    "word": " within",
+    "start": 69.5,
+    "end": 69.82,
+    "probability": 0.9097546935081482
+   },
+   {
+    "word": " a",
+    "start": 69.82,
+    "end": 70.06,
+    "probability": 0.9984481334686279
+   },
+   {
+    "word": " decade,",
+    "start": 70.06,
+    "end": 70.54,
+    "probability": 0.999727189540863
+   },
+   {
+    "word": " we",
+    "start": 71.26,
+    "end": 71.42,
+    "probability": 0.9978103041648865
+   },
+   {
+    "word": " will",
+    "start": 71.42,
+    "end": 71.64,
+    "probability": 0.9974172115325928
+   },
+   {
+    "word": " have",
+    "start": 71.64,
+    "end": 71.82,
+    "probability": 0.9990744590759277
+   },
+   {
+    "word": " reduced",
+    "start": 71.82,
+    "end": 72.24,
+    "probability": 0.9944831728935242
+   },
+   {
+    "word": " both",
+    "start": 72.24,
+    "end": 72.72,
+    "probability": 0.985813319683075
+   },
+   {
+    "word": " sides'",
+    "start": 72.72,
+    "end": 73.18,
+    "probability": 0.9796247482299805
+   },
+   {
+    "word": " strategic",
+    "start": 73.82,
+    "end": 73.94,
+    "probability": 0.9915614724159241
+   },
+   {
+    "word": " nuclear",
+    "start": 73.94,
+    "end": 74.44,
+    "probability": 0.998238205909729
+   },
+   {
+    "word": " arsenals",
+    "start": 74.44,
+    "end": 75.42,
+    "probability": 0.9943578839302063
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "seek": 7542,
+  "start": 75.42,
+  "end": 82.22,
+  "text": " by 80 percent below their Cold War peak of just five years ago.",
+  "tokens": [
+   50364,
+   538,
+   4688,
+   3043,
+   2507,
+   641,
+   16918,
+   3630,
+   10651,
+   295,
+   445,
+   1732,
+   924,
+   2057,
+   13,
+   51059
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1196048951918079,
+  "compression_ratio": 1.3675675675675676,
+  "no_speech_prob": 0.22809894382953644,
+  "words": [
+   {
+    "word": " by",
+    "start": 75.42,
+    "end": 75.92,
+    "probability": 0.8985938429832458
+   },
+   {
+    "word": " 80",
+    "start": 75.92,
+    "end": 76.5,
+    "probability": 0.9370435476303101
+   },
+   {
+    "word": " percent",
+    "start": 76.5,
+    "end": 77.28,
+    "probability": 0.5238615274429321
+   },
+   {
+    "word": " below",
+    "start": 77.28,
+    "end": 77.68,
+    "probability": 0.97249436378479
+   },
+   {
+    "word": " their",
+    "start": 77.68,
+    "end": 77.96,
+    "probability": 0.9911523461341858
+   },
+   {
+    "word": " Cold",
+    "start": 77.96,
+    "end": 78.34,
+    "probability": 0.8962012529373169
+   },
+   {
+    "word": " War",
+    "start": 78.34,
+    "end": 78.52,
+    "probability": 0.9929310083389282
+   },
+   {
+    "word": " peak",
+    "start": 78.52,
+    "end": 78.96,
+    "probability": 0.993945300579071
+   },
+   {
+    "word": " of",
+    "start": 78.96,
+    "end": 79.84,
+    "probability": 0.9233261942863464
+   },
+   {
+    "word": " just",
+    "start": 79.84,
+    "end": 80.22,
+    "probability": 0.9958838820457458
+   },
+   {
+    "word": " five",
+    "start": 80.22,
+    "end": 80.84,
+    "probability": 0.9197350144386292
+   },
+   {
+    "word": " years",
+    "start": 80.84,
+    "end": 81.58,
+    "probability": 0.9988440275192261
+   },
+   {
+    "word": " ago.",
+    "start": 81.58,
+    "end": 82.22,
+    "probability": 0.9978531002998352
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "seek": 7542,
+  "start": 89.08,
+  "end": 95.7,
+  "text": " And I am pleased to announce, with the approval of the other G7 nations, that we will substantially",
+  "tokens": [
+   51059,
+   400,
+   286,
+   669,
+   10587,
+   281,
+   7478,
+   11,
+   365,
+   264,
+   13317,
+   295,
+   264,
+   661,
+   460,
+   22,
+   11035,
+   11,
+   300,
+   321,
+   486,
+   30797,
+   51375
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1196048951918079,
+  "compression_ratio": 1.3675675675675676,
+  "no_speech_prob": 0.22809894382953644,
+  "words": [
+   {
+    "word": " And",
+    "start": 89.08,
+    "end": 89.38,
+    "probability": 0.8077588677406311
+   },
+   {
+    "word": " I",
+    "start": 89.38,
+    "end": 89.54,
+    "probability": 0.9661172032356262
+   },
+   {
+    "word": " am",
+    "start": 89.54,
+    "end": 89.82,
+    "probability": 0.9794747829437256
+   },
+   {
+    "word": " pleased",
+    "start": 89.82,
+    "end": 90.1,
+    "probability": 0.9947273135185242
+   },
+   {
+    "word": " to",
+    "start": 90.1,
+    "end": 90.42,
+    "probability": 0.9989776611328125
+   },
+   {
+    "word": " announce,",
+    "start": 90.42,
+    "end": 91.04,
+    "probability": 0.9978780746459961
+   },
+   {
+    "word": " with",
+    "start": 91.42,
+    "end": 91.64,
+    "probability": 0.9974657297134399
+   },
+   {
+    "word": " the",
+    "start": 91.64,
+    "end": 91.92,
+    "probability": 0.9983022212982178
+   },
+   {
+    "word": " approval",
+    "start": 91.92,
+    "end": 92.18,
+    "probability": 0.9988436698913574
+   },
+   {
+    "word": " of",
+    "start": 92.18,
+    "end": 92.42,
+    "probability": 0.9980096220970154
+   },
+   {
+    "word": " the",
+    "start": 92.42,
+    "end": 92.56,
+    "probability": 0.9903016686439514
+   },
+   {
+    "word": " other",
+    "start": 92.56,
+    "end": 92.76,
+    "probability": 0.9982895255088806
+   },
+   {
+    "word": " G7",
+    "start": 92.76,
+    "end": 93.28,
+    "probability": 0.9725435078144073
+   },
+   {
+    "word": " nations,",
+    "start": 93.28,
+    "end": 93.82,
+    "probability": 0.9514084458351135
+   },
+   {
+    "word": " that",
+    "start": 94.44,
+    "end": 94.56,
+    "probability": 0.9962548017501831
+   },
+   {
+    "word": " we",
+    "start": 94.56,
+    "end": 94.76,
+    "probability": 0.9975854158401489
+   },
+   {
+    "word": " will",
+    "start": 94.76,
+    "end": 94.98,
+    "probability": 0.998205304145813
+   },
+   {
+    "word": " substantially",
+    "start": 94.98,
+    "end": 95.7,
+    "probability": 0.993779718875885
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "seek": 7542,
+  "start": 95.7,
+  "end": 101.96,
+  "text": " increase Russia's role in our annual meeting, now to be called the Summit of the Eight in",
+  "tokens": [
+   51375,
+   3488,
+   6797,
+   311,
+   3090,
+   294,
+   527,
+   9784,
+   3440,
+   11,
+   586,
+   281,
+   312,
+   1219,
+   264,
+   28726,
+   295,
+   264,
+   17708,
+   294,
+   51685
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1196048951918079,
+  "compression_ratio": 1.3675675675675676,
+  "no_speech_prob": 0.22809894382953644,
+  "words": [
+   {
+    "word": " increase",
+    "start": 95.7,
+    "end": 96.18,
+    "probability": 0.9972522854804993
+   },
+   {
+    "word": " Russia's",
+    "start": 96.18,
+    "end": 96.74,
+    "probability": 0.997829407453537
+   },
+   {
+    "word": " role",
+    "start": 96.74,
+    "end": 97.08,
+    "probability": 0.9737889766693115
+   },
+   {
+    "word": " in",
+    "start": 97.08,
+    "end": 97.54,
+    "probability": 0.9974673986434937
+   },
+   {
+    "word": " our",
+    "start": 97.54,
+    "end": 97.78,
+    "probability": 0.9987875819206238
+   },
+   {
+    "word": " annual",
+    "start": 97.78,
+    "end": 98.1,
+    "probability": 0.9459712505340576
+   },
+   {
+    "word": " meeting,",
+    "start": 98.1,
+    "end": 98.66,
+    "probability": 0.9958199262619019
+   },
+   {
+    "word": " now",
+    "start": 98.98,
+    "end": 99.28,
+    "probability": 0.9948564767837524
+   },
+   {
+    "word": " to",
+    "start": 99.28,
+    "end": 99.46,
+    "probability": 0.9970601201057434
+   },
+   {
+    "word": " be",
+    "start": 99.46,
+    "end": 99.72,
+    "probability": 0.9982097148895264
+   },
+   {
+    "word": " called",
+    "start": 99.72,
+    "end": 100.0,
+    "probability": 0.9985488057136536
+   },
+   {
+    "word": " the",
+    "start": 100.0,
+    "end": 100.26,
+    "probability": 0.8830652832984924
+   },
+   {
+    "word": " Summit",
+    "start": 100.26,
+    "end": 100.54,
+    "probability": 0.5170114040374756
+   },
+   {
+    "word": " of",
+    "start": 100.54,
+    "end": 100.74,
+    "probability": 0.9943159222602844
+   },
+   {
+    "word": " the",
+    "start": 100.74,
+    "end": 100.94,
+    "probability": 0.9928942322731018
+   },
+   {
+    "word": " Eight",
+    "start": 100.94,
+    "end": 101.44,
+    "probability": 0.9758684635162354
+   },
+   {
+    "word": " in",
+    "start": 101.44,
+    "end": 101.96,
+    "probability": 0.8443034887313843
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "seek": 10196,
+  "start": 101.96,
+  "end": 103.66,
+  "text": " Denver this June.",
+  "tokens": [
+   50364,
+   26270,
+   341,
+   6928,
+   13,
+   50464
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.6879846709115165,
+  "compression_ratio": 0.68,
+  "no_speech_prob": 0.7492179274559021,
+  "words": [
+   {
+    "word": " Denver",
+    "start": 101.96,
+    "end": 102.56,
+    "probability": 0.8333718776702881
+   },
+   {
+    "word": " this",
+    "start": 102.56,
+    "end": 103.2,
+    "probability": 0.9180742502212524
+   },
+   {
+    "word": " June.",
+    "start": 103.2,
+    "end": 103.66,
+    "probability": 0.9941114783287048
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "seek": 13196,
+  "start": 131.96,
+  "end": 135.62,
+  "text": " who have not yet found their solutions.",
+  "tokens": [
+   50364,
+   567,
+   362,
+   406,
+   1939,
+   1352,
+   641,
+   6547,
+   13,
+   50564
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.38785895522759883,
+  "compression_ratio": 1.346938775510204,
+  "no_speech_prob": 0.14177678525447845,
+  "words": [
+   {
+    "word": " who",
+    "start": 131.96,
+    "end": 132.5,
+    "probability": 0.0049282643012702465
+   },
+   {
+    "word": " have",
+    "start": 132.5,
+    "end": 133.52,
+    "probability": 0.5442270636558533
+   },
+   {
+    "word": " not",
+    "start": 133.52,
+    "end": 133.62,
+    "probability": 0.6539604663848877
+   },
+   {
+    "word": " yet",
+    "start": 133.62,
+    "end": 133.62,
+    "probability": 0.7287670969963074
+   },
+   {
+    "word": " found",
+    "start": 133.62,
+    "end": 134.2,
+    "probability": 0.6597468256950378
+   },
+   {
+    "word": " their",
+    "start": 134.2,
+    "end": 134.74,
+    "probability": 0.8197810649871826
+   },
+   {
+    "word": " solutions.",
+    "start": 134.74,
+    "end": 135.62,
+    "probability": 0.5314195156097412
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "seek": 13196,
+  "start": 139.1,
+  "end": 143.8,
+  "text": " We believe that expanding NATO to the East is a mistake.",
+  "tokens": [
+   50714,
+   492,
+   1697,
+   300,
+   14702,
+   19419,
+   281,
+   264,
+   6747,
+   307,
+   257,
+   6146,
+   13,
+   50964
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.38785895522759883,
+  "compression_ratio": 1.346938775510204,
+  "no_speech_prob": 0.14177678525447845,
+  "words": [
+   {
+    "word": " We",
+    "start": 139.1,
+    "end": 139.3,
+    "probability": 0.8196383118629456
+   },
+   {
+    "word": " believe",
+    "start": 139.3,
+    "end": 140.02,
+    "probability": 0.7158762216567993
+   },
+   {
+    "word": " that",
+    "start": 140.02,
+    "end": 140.36,
+    "probability": 0.8446460962295532
+   },
+   {
+    "word": " expanding",
+    "start": 140.36,
+    "end": 140.96,
+    "probability": 0.4577014148235321
+   },
+   {
+    "word": " NATO",
+    "start": 140.96,
+    "end": 141.36,
+    "probability": 0.9894459843635559
+   },
+   {
+    "word": " to",
+    "start": 141.36,
+    "end": 141.66,
+    "probability": 0.6381126046180725
+   },
+   {
+    "word": " the",
+    "start": 141.66,
+    "end": 141.98,
+    "probability": 0.9846928119659424
+   },
+   {
+    "word": " East",
+    "start": 141.98,
+    "end": 142.0,
+    "probability": 0.5324916243553162
+   },
+   {
+    "word": " is",
+    "start": 142.0,
+    "end": 142.92,
+    "probability": 0.9117809534072876
+   },
+   {
+    "word": " a",
+    "start": 142.92,
+    "end": 143.2,
+    "probability": 0.8417895436286926
+   },
+   {
+    "word": " mistake.",
+    "start": 143.2,
+    "end": 143.8,
+    "probability": 0.9650360941886902
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "seek": 13196,
+  "start": 144.62,
+  "end": 147.0,
+  "text": " And it is a serious mistake.",
+  "tokens": [
+   50964,
+   400,
+   309,
+   307,
+   257,
+   3156,
+   6146,
+   13,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.38785895522759883,
+  "compression_ratio": 1.346938775510204,
+  "no_speech_prob": 0.14177678525447845,
+  "words": [
+   {
+    "word": " And",
+    "start": 144.62,
+    "end": 145.2,
+    "probability": 0.5309178233146667
+   },
+   {
+    "word": " it",
+    "start": 145.2,
+    "end": 145.56,
+    "probability": 0.6035146117210388
+   },
+   {
+    "word": " is",
+    "start": 145.56,
+    "end": 145.76,
+    "probability": 0.6214785575866699
+   },
+   {
+    "word": " a",
+    "start": 145.76,
+    "end": 145.76,
+    "probability": 0.9506592750549316
+   },
+   {
+    "word": " serious",
+    "start": 145.76,
+    "end": 146.32,
+    "probability": 0.9268072247505188
+   },
+   {
+    "word": " mistake.",
+    "start": 146.32,
+    "end": 147.0,
+    "probability": 0.9153278470039368
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "seek": 13196,
+  "start": 147.56,
+  "end": 156.18,
+  "text": " Nevertheless, in order to minimize the negative consequences for Russia,",
+  "tokens": [
+   51114,
+   26554,
+   11,
+   294,
+   1668,
+   281,
+   17522,
+   264,
+   3671,
+   10098,
+   337,
+   6797,
+   11,
+   51564
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.38785895522759883,
+  "compression_ratio": 1.346938775510204,
+  "no_speech_prob": 0.14177678525447845,
+  "words": [
+   {
+    "word": " Nevertheless,",
+    "start": 147.56,
+    "end": 148.3,
+    "probability": 0.697461724281311
+   },
+   {
+    "word": " in",
+    "start": 150.26,
+    "end": 150.26,
+    "probability": 0.5413534045219421
+   },
+   {
+    "word": " order",
+    "start": 150.26,
+    "end": 150.26,
+    "probability": 0.9985159039497375
+   },
+   {
+    "word": " to",
+    "start": 150.26,
+    "end": 152.4,
+    "probability": 0.9968674778938293
+   },
+   {
+    "word": " minimize",
+    "start": 152.4,
+    "end": 152.4,
+    "probability": 0.8263585567474365
+   },
+   {
+    "word": " the",
+    "start": 152.4,
+    "end": 152.84,
+    "probability": 0.7944895625114441
+   },
+   {
+    "word": " negative",
+    "start": 152.84,
+    "end": 153.7,
+    "probability": 0.9513108730316162
+   },
+   {
+    "word": " consequences",
+    "start": 153.7,
+    "end": 154.94,
+    "probability": 0.8820553421974182
+   },
+   {
+    "word": " for",
+    "start": 154.94,
+    "end": 155.34,
+    "probability": 0.9504086375236511
+   },
+   {
+    "word": " Russia,",
+    "start": 155.34,
+    "end": 156.18,
+    "probability": 0.9891149997711182
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "seek": 15618,
+  "start": 156.18,
+  "end": 164.4,
+  "text": " We went to sign a NATO-Russia-NATO treaty.",
+  "tokens": [
+   50364,
+   492,
+   1437,
+   281,
+   1465,
+   257,
+   19419,
+   12,
+   49,
+   39942,
+   12,
+   45,
+   2218,
+   46,
+   24772,
+   13,
+   50764
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.45441609759663426,
+  "compression_ratio": 1.232,
+  "no_speech_prob": 0.33501136302948,
+  "words": [
+   {
+    "word": " We",
+    "start": 156.18,
+    "end": 156.26,
+    "probability": 0.012248707003891468
+   },
+   {
+    "word": " went",
+    "start": 156.26,
+    "end": 158.22,
+    "probability": 0.14165183901786804
+   },
+   {
+    "word": " to",
+    "start": 158.22,
+    "end": 159.06,
+    "probability": 0.7812811136245728
+   },
+   {
+    "word": " sign",
+    "start": 159.06,
+    "end": 160.4,
+    "probability": 0.7147592902183533
+   },
+   {
+    "word": " a",
+    "start": 160.4,
+    "end": 161.16,
+    "probability": 0.6204611659049988
+   },
+   {
+    "word": " NATO",
+    "start": 161.16,
+    "end": 161.98,
+    "probability": 0.4015743136405945
+   },
+   {
+    "word": "-Russia",
+    "start": 161.98,
+    "end": 163.68,
+    "probability": 0.7036627332369486
+   },
+   {
+    "word": "-NATO",
+    "start": 163.68,
+    "end": 164.4,
+    "probability": 0.9633810520172119
+   },
+   {
+    "word": " treaty.",
+    "start": 164.4,
+    "end": 164.4,
+    "probability": 0.353136271238327
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "seek": 15618,
+  "start": 164.88,
+  "end": 166.82,
+  "text": " And this is the fundamental question.",
+  "tokens": [
+   50764,
+   400,
+   341,
+   307,
+   264,
+   8088,
+   1168,
+   13,
+   50914
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.45441609759663426,
+  "compression_ratio": 1.232,
+  "no_speech_prob": 0.33501136302948,
+  "words": [
+   {
+    "word": " And",
+    "start": 164.88,
+    "end": 165.02,
+    "probability": 0.3979648947715759
+   },
+   {
+    "word": " this",
+    "start": 165.02,
+    "end": 165.34,
+    "probability": 0.340894877910614
+   },
+   {
+    "word": " is",
+    "start": 165.34,
+    "end": 165.4,
+    "probability": 0.7993763089179993
+   },
+   {
+    "word": " the",
+    "start": 165.4,
+    "end": 166.08,
+    "probability": 0.6397104859352112
+   },
+   {
+    "word": " fundamental",
+    "start": 166.08,
+    "end": 166.24,
+    "probability": 0.2648231089115143
+   },
+   {
+    "word": " question.",
+    "start": 166.24,
+    "end": 166.82,
+    "probability": 0.6488019824028015
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "seek": 15618,
+  "start": 167.92,
+  "end": 174.64,
+  "text": " We agreed on the parameters of this document with President Bill Clinton.",
+  "tokens": [
+   50914,
+   492,
+   9166,
+   322,
+   264,
+   9834,
+   295,
+   341,
+   4166,
+   365,
+   3117,
+   5477,
+   15445,
+   13,
+   51314
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.45441609759663426,
+  "compression_ratio": 1.232,
+  "no_speech_prob": 0.33501136302948,
+  "words": [
+   {
+    "word": " We",
+    "start": 167.92,
+    "end": 168.3,
+    "probability": 0.9682981371879578
+   },
+   {
+    "word": " agreed",
+    "start": 168.3,
+    "end": 169.1,
+    "probability": 0.49456489086151123
+   },
+   {
+    "word": " on",
+    "start": 169.1,
+    "end": 169.32,
+    "probability": 0.8626679182052612
+   },
+   {
+    "word": " the",
+    "start": 169.32,
+    "end": 170.0,
+    "probability": 0.8995139598846436
+   },
+   {
+    "word": " parameters",
+    "start": 170.0,
+    "end": 170.0,
+    "probability": 0.8476904034614563
+   },
+   {
+    "word": " of",
+    "start": 170.0,
+    "end": 170.08,
+    "probability": 0.9577215313911438
+   },
+   {
+    "word": " this",
+    "start": 170.08,
+    "end": 170.44,
+    "probability": 0.8558714985847473
+   },
+   {
+    "word": " document",
+    "start": 170.44,
+    "end": 171.1,
+    "probability": 0.8554588556289673
+   },
+   {
+    "word": " with",
+    "start": 171.1,
+    "end": 171.7,
+    "probability": 0.8097427487373352
+   },
+   {
+    "word": " President",
+    "start": 171.7,
+    "end": 172.92,
+    "probability": 0.8212289214134216
+   },
+   {
+    "word": " Bill",
+    "start": 172.92,
+    "end": 173.66,
+    "probability": 0.985819935798645
+   },
+   {
+    "word": " Clinton.",
+    "start": 173.66,
+    "end": 174.64,
+    "probability": 0.9972941279411316
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "seek": 17464,
+  "start": 176.22,
+  "end": 178.64,
+  "text": " President, Mr. President, for the last seven days...",
+  "tokens": [
+   50364,
+   3117,
+   11,
+   2221,
+   13,
+   3117,
+   11,
+   337,
+   264,
+   1036,
+   3407,
+   1708,
+   485,
+   50564
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.9152778625488281,
+  "compression_ratio": 1.0196078431372548,
+  "no_speech_prob": 0.5540187954902649,
+  "words": [
+   {
+    "word": " President,",
+    "start": 176.22,
+    "end": 176.7,
+    "probability": 0.07484400272369385
+   },
+   {
+    "word": " Mr.",
+    "start": 176.72,
+    "end": 177.0,
+    "probability": 0.3657756745815277
+   },
+   {
+    "word": " President,",
+    "start": 177.04,
+    "end": 177.44,
+    "probability": 0.977656900882721
+   },
+   {
+    "word": " for",
+    "start": 177.58,
+    "end": 177.8,
+    "probability": 0.2564273178577423
+   },
+   {
+    "word": " the",
+    "start": 177.8,
+    "end": 177.96,
+    "probability": 0.8714088797569275
+   },
+   {
+    "word": " last",
+    "start": 177.96,
+    "end": 178.2,
+    "probability": 0.7001720666885376
+   },
+   {
+    "word": " seven",
+    "start": 178.2,
+    "end": 178.56,
+    "probability": 0.12334331125020981
+   },
+   {
+    "word": " days...",
+    "start": 178.56,
+    "end": 178.8,
+    "probability": 0.2626720443367958
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "seek": 20464,
+  "start": 204.64,
+  "end": 209.64,
+  "text": " for NATO, for Russia, for all the states,",
+  "tokens": [
+   50364,
+   337,
+   19419,
+   11,
+   337,
+   6797,
+   11,
+   337,
+   439,
+   264,
+   4368,
+   11,
+   50614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4394949844905308,
+  "compression_ratio": 1.0714285714285714,
+  "no_speech_prob": 0.45950984954833984,
+  "words": [
+   {
+    "word": " for",
+    "start": 204.64,
+    "end": 205.4,
+    "probability": 0.09933684766292572
+   },
+   {
+    "word": " NATO,",
+    "start": 205.4,
+    "end": 205.88,
+    "probability": 0.6635080575942993
+   },
+   {
+    "word": " for",
+    "start": 206.4,
+    "end": 206.46,
+    "probability": 0.8695333003997803
+   },
+   {
+    "word": " Russia,",
+    "start": 206.46,
+    "end": 207.26,
+    "probability": 0.9922930002212524
+   },
+   {
+    "word": " for",
+    "start": 207.92,
+    "end": 207.92,
+    "probability": 0.8423374891281128
+   },
+   {
+    "word": " all",
+    "start": 207.92,
+    "end": 208.78,
+    "probability": 0.965884804725647
+   },
+   {
+    "word": " the",
+    "start": 208.78,
+    "end": 209.3,
+    "probability": 0.7185383439064026
+   },
+   {
+    "word": " states,",
+    "start": 209.3,
+    "end": 209.64,
+    "probability": 0.3643516004085541
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "seek": 20464,
+  "start": 209.9,
+  "end": 212.9,
+  "text": " the leaders who signed this document.",
+  "tokens": [
+   50614,
+   264,
+   3523,
+   567,
+   8175,
+   341,
+   4166,
+   13,
+   50814
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4394949844905308,
+  "compression_ratio": 1.0714285714285714,
+  "no_speech_prob": 0.45950984954833984,
+  "words": [
+   {
+    "word": " the",
+    "start": 209.9,
+    "end": 210.04,
+    "probability": 0.227517232298851
+   },
+   {
+    "word": " leaders",
+    "start": 210.04,
+    "end": 210.28,
+    "probability": 0.9903672933578491
+   },
+   {
+    "word": " who",
+    "start": 210.28,
+    "end": 210.76,
+    "probability": 0.4819818139076233
+   },
+   {
+    "word": " signed",
+    "start": 210.76,
+    "end": 211.36,
+    "probability": 0.8516875505447388
+   },
+   {
+    "word": " this",
+    "start": 211.36,
+    "end": 212.26,
+    "probability": 0.8424680233001709
+   },
+   {
+    "word": " document.",
+    "start": 212.26,
+    "end": 212.9,
+    "probability": 0.9391458034515381
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "seek": 20464,
+  "start": 214.18,
+  "end": 215.06,
+  "text": " Thank you.",
+  "tokens": [
+   50814,
+   1044,
+   291,
+   13,
+   50914
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.4394949844905308,
+  "compression_ratio": 1.0714285714285714,
+  "no_speech_prob": 0.45950984954833984,
+  "words": [
+   {
+    "word": " Thank",
+    "start": 214.18,
+    "end": 214.78,
+    "probability": 0.9203986525535583
+   },
+   {
+    "word": " you.",
+    "start": 214.78,
+    "end": 215.06,
+    "probability": 0.9949777722358704
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "seek": 23464,
+  "start": 239.12,
+  "end": 240.92,
+  "text": " Okay, shall we go?",
+  "tokens": [
+   50364,
+   1033,
+   11,
+   4393,
+   321,
+   352,
+   30,
+   50664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.600523312886556,
+  "compression_ratio": 0.6923076923076923,
+  "no_speech_prob": 0.2660316228866577,
+  "words": [
+   {
+    "word": " Okay,",
+    "start": 239.12,
+    "end": 239.9,
+    "probability": 0.39015838503837585
+   },
+   {
+    "word": " shall",
+    "start": 240.26,
+    "end": 240.34,
+    "probability": 0.5391820669174194
+   },
+   {
+    "word": " we",
+    "start": 240.34,
+    "end": 240.5,
+    "probability": 0.9989247918128967
+   },
+   {
+    "word": " go?",
+    "start": 240.5,
+    "end": 240.92,
+    "probability": 0.9991577863693237
+   }
+  ]
+ }
+]
