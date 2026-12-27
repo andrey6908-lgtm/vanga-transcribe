@@ -134,14 +134,8 @@ ID_BY_POS = {
 CONTENT_HOLE_IDS = set()
 
 # точечные правки по содержанию (координатор, 27.12) — не угадано, продиктовано дословно
-CALENDAR_BLANK_12 = {"type": "date_strip", "items": [""] * 12}   # кадр 61/1: 12 пустых листков
-HEADLINE_STACK_EXTRA = [   # кадр 8/3: ДВА дополнительных doc к уже существующему doc:DOC-NTV-2793652
-    {"type": "doc", "file": "docs/doc_ria_20250527_fedora.png", "pos": "tl", "anim": "fly_in",
-     "sub": "РИА, 27.05.2025", "highlight": "Вода дороже золота, огонь с неба", "at": 0.0},
-    {"type": "doc", "file": "docs/doc_bloknot_molchala_30_let.png", "pos": "tr", "anim": "fly_in",
-     "sub": "«Блокнот»", "highlight": "Она молчала 30 лет", "at": 0.3},
-]
-CIRCLE_WORD_OVERLAY = {"type": "doc", "file": "docs/doc_ntv_2793652.png", "anim": "circle", "circle_word": "разгром"}
+CALENDAR_BLANK_6 = {"type": "date_strip", "items": [""] * 6}   # кадр 61/1: 6 пустых листков (координатор 27.12, было 12)
+CIRCLE_WORD_OVERLAY = {"type": "doc", "file": "doc_ntv_2793652.png", "anim": "circle", "circle_word": "разгром"}
 ONLINER_103_HIGHLIGHT = "рождается на своей земле несчитанное число раз"
 
 
@@ -239,6 +233,15 @@ class Inputs:
         entries = d["entries"] if isinstance(d, dict) else d
         return {int(e["n"]): e for e in entries}, self.timing_path
 
+    def load_words_voice(self):
+        """words_voice.json из релиза konyukhova-voice: плоский список {word,start,end,p} по ВСЕЙ
+        дорожке (абсолютное время, та же шкала, что t0/t1 кадров) — для words_run (пословная бегущая
+        строка на врезках 77/78)."""
+        p = os.path.join(self.src, "words_voice.json")
+        if not os.path.exists(p):
+            return None
+        return json.load(open(p, encoding="utf-8"))
+
     def load_golosa_tsv(self):
         if not os.path.exists(self.golosa_tsv_path):
             return None
@@ -256,25 +259,25 @@ class Inputs:
         return best_match(cands, descr_keywords)
 
     def find_stills_ntv(self, seconds_token):
-        """'stills NTV 965s' -> foto/stills/NTV_Zhivaya_Vanga_20231008_965s.jpg"""
+        """'stills NTV 965s' -> NTV_Zhivaya_Vanga_20231008_965s.jpg (имя БЕЗ подпапки — релиз
+        konyukhova-src раскладывает foto_*.tar плоско, без вложенных папок, координатор 27.12)"""
         name = "NTV_Zhivaya_Vanga_20231008_%ss" % seconds_token
         d = os.path.join(self.src, "foto", "stills")
         if os.path.isdir(d):
             for fn in os.listdir(d):
                 if os.path.splitext(fn)[0] == name:
-                    return "stills/" + fn
+                    return fn
         return None
 
     def find_foto_root(self, stem):
-        fn = self.foto_root_files.get(stem)
-        return ("foto/" + fn) if fn else None
+        return self.foto_root_files.get(stem)
 
     def find_doc_subfolder(self, folder_name):
         d = os.path.join(self.src, "foto", "docs", folder_name)
         if os.path.isdir(d):
             files = sorted(os.listdir(d))
             if files:
-                return "docs/%s/%s" % (folder_name, files[0])
+                return files[0]   # имя файла БЕЗ подпапки — плоский тарбол в релизе
         return None
 
     def find_doc_file(self, stem):
@@ -282,7 +285,7 @@ class Inputs:
         if os.path.isdir(d):
             for fn in os.listdir(d):
                 if os.path.isfile(os.path.join(d, fn)) and os.path.splitext(fn)[0] == stem:
-                    return "docs/" + fn
+                    return fn   # имя файла БЕЗ подпапки
         return None
 
 
@@ -333,7 +336,12 @@ def best_match(cands, descr_keywords, key=None):
     kws = _kw_set(descr_keywords)
     best, best_score = None, 0
     for r in cands:
-        text = r.get(key) if key else (r.get("who") or r.get("chto") or "")
+        if key:
+            text = r.get(key)
+        else:
+            # who/chto + year — дата часто единственное, что различает несколько файлов с
+            # одинаковым текстом who (разные публикации РИА и т.п.)
+            text = (r.get("who") or r.get("chto") or "") + " " + (r.get("year") or "")
         score = len(kws & _kw_set(text))
         if score > best_score:
             best, best_score = r, score
@@ -355,7 +363,10 @@ class Builder:
             return {"type": "dark"}
 
         if base_kind == "split":
-            m = re.match(r"^split:\s*(.+?)\s*\|\s*(.+)$", src_text)
+            # два формата встречаются: "split: A | B" (старый) и "left=A | right=B" (кадр 101/2,
+            # координатор 27.12) — префикс "split:"/"left="/"right=" необязателен, снимаем, если есть
+            body = re.sub(r"^split:\s*", "", src_text)
+            m = re.match(r"^(?:left=)?\s*(.+?)\s*\|\s*(?:right=)?\s*(.+)$", body)
             if not m:
                 self.holes.append("%s: не разобрал split: %r" % (frame_ref, src_text))
                 return None
@@ -500,7 +511,9 @@ class Builder:
                     else:
                         self.holes.append("%s: «снимок %d» — в папке только %d файлов, не могу выбрать"
                                            % (frame_ref, n_want, len(siblings)))
-                return {"type": "photo", "file": fname}
+                # имя файла БЕЗ подпапки — релиз konyukhova-src раскладывает foto_*.tar плоско
+                # (координатор 27.12)
+                return {"type": "photo", "file": os.path.basename(fname)}
             self.holes.append("%s: не нашёл в foto/sources.tsv категорию %s по описанию %r "
                                "(лучший кандидат score=%d)" % (frame_ref, cat, descr, score))
             return None
@@ -604,7 +617,7 @@ class Builder:
                 ov["sub"] = kv["sub"]
             if ov["type"] == "date_strip":
                 if frame_ref == "61.1":
-                    ov = dict(CALENDAR_BLANK_12)   # координатор 27.12: 12 ПУСТЫХ листков — «ни года, ни месяца»
+                    ov = dict(CALENDAR_BLANK_6)   # координатор 27.12: 6 ПУСТЫХ листков — «ни года, ни месяца»
                 else:
                     items = self._guess_date_strip_items(rest)
                     if items is None:
@@ -613,16 +626,16 @@ class Builder:
                         return None
                     ov["items"] = items
             if ov["type"] == "words_run":
-                # координатор 27.12: пословный тайминг появится в финальном timing.json — ставим
-                # оверлей с пустым words и оставляем ПОМЕТКУ (не блокер), не дырой на содержание
-                self.holes.append("ОЖИДАНИЕ %s: %s:%s (color=%s) — words пуст до финального "
-                                   "voice/timing.json с пословным таймингом; заполнить при пересчёте"
-                                   % (frame_ref, kw, ident, ov["color"]))
+                # words заполняется постобработкой в main() из words_voice.json (нужны финальные
+                # абсолютные t0/t1 кадра, которых на этапе разбора наложений ещё нет) — здесь только
+                # помечаем кадр, чтобы постобработка его нашла
+                ov["_fill_words"] = True
             return ("overlay", ov)
         if kw == "fx" and ident == "FX-HEADLINE-STACK":
-            # кадр 8/3: к уже существующему doc:DOC-NTV-2793652 в той же строке добавляем ещё ДВА —
-            # РИА и «Блокнот» (координатор дал весь текст дословно 27.12)
-            return ("overlays", [dict(o) for o in HEADLINE_STACK_EXTRA])
+            # кадр 8/3 теперь сам несёт ОБА doc (DOC-BLOKNOT pos=tl, DOC-NTV-2793652 pos=br) прямо в
+            # строке — fx:FX-HEADLINE-STACK здесь только описывает анимацию складывания, отдельного
+            # наложения не требует (координатор 27.12: «осталось два заголовка вместо трёх»)
+            return None
         if kw == "fx" and ident == "FX-CIRCLE-WORD":
             return ("overlay", dict(CIRCLE_WORD_OVERLAY))   # кадр 82/2: обводим слово «разгром» (координатор 27.12)
         if kw == "fx" and ident == "FX-TEXT-SHRINK":
@@ -739,12 +752,9 @@ class Builder:
                 ov["pos"] = kv["pos"]
             if frame_ref == "103.1" and ident == "DOC-ONLINER":
                 ov["highlight"] = ONLINER_103_HIGHLIGHT   # координатор 27.12: другая строка, тот же скан
-            if frame_ref == "113.1" and ident == "DOC-RIA-2604":
-                ov["pos"] = "bl"   # координатор 27.12: не наезжать на year (pos=tr) — но см. дыру ниже:
-                # ov_year рисует ВСЕГДА по центру кадра (жёстко в shot.py), поле "pos" у year движок
-                # не читает — разнести эту пару полностью смене позиции doc не удаётся, это к владельцу shot.py
-            if frame_ref == "8.3" and ident == "DOC-NTV-2793652":
-                ov["pos"] = "bl"   # разводим три doc кадра 8/3 по углам (tl/tr из FX-HEADLINE-STACK + bl)
+            # 113/1 и 8/3: pos теперь задаётся прямо в строке таблицы (doc:...pos=bl/tl/br) — точечные
+            # переопределения здесь больше не нужны (координатор развёл doc и year по разным кадрам,
+            # а doc'и 8/3 сам дал разные pos)
             return ("overlay", ov)
 
         if kw == "photo_print" and "официальных портрета" in rest:
@@ -752,10 +762,8 @@ class Builder:
             # очереди в ОДНОМ кадре; порядок имён — из примечания строки «Зеленский · Байден · Путин ·
             # Лукашенко» (кадр 85/1); портретные фото уже есть в foto/sources.tsv (people/*_portrait)
             ORDER = ["Зеленский", "Байден", "Путин", "Лукашенко"]
-            PFILES = {"Зеленский": "people/zelensky_portrait/zelensky_portrait_01.jpg",
-                      "Байден": "people/biden_portrait/biden_portrait_01.webp",
-                      "Путин": "people/putin_portrait/putin_portrait_01.jpg",
-                      "Лукашенко": "people/lukashenko_portrait/lukashenko_portrait_01.jpg"}
+            PFILES = {"Зеленский": "zelensky_portrait_01.jpg", "Байден": "biden_portrait_01.webp",
+                      "Путин": "putin_portrait_01.jpg", "Лукашенко": "lukashenko_portrait_01.jpg"}
             m_step = re.search(r"по\s+([0-9.,]+)\s*с", rest)
             step = float(m_step.group(1).replace(",", ".")) if m_step else 0.7
             ovs = []
@@ -775,7 +783,7 @@ class Builder:
                 descr = src_part[len("ДОБРАТЬ "):]
                 best, score = best_match(self.inp.sources, descr)
                 if best and score > 0:
-                    base = {"type": "photo", "file": best["file"]}
+                    base = {"type": "photo", "file": os.path.basename(best["file"])}
                 else:
                     self.holes.append("%s: photo_print «ДОБРАТЬ %s» — не нашёл подходящее фото ни в "
                                        "одной категории foto/sources.tsv" % (frame_ref, descr))
@@ -1045,6 +1053,11 @@ def main():
         holes.append("GOLOSA: golosa.tsv от агента А1 ещё не сдан — golosa.json не собираю, "
                       "кадры с voice_diagram/words_run не будут проходить гейт gate_voice_slots")
 
+    words_voice = inp.load_words_voice()
+    if words_voice is None:
+        holes.append("WORDS_RUN: words_voice.json не найден — words_run (кадры 77/1, 77/2, 78/1) "
+                      "останется без words")
+
     # группировка строк по реплике, в порядке файла
     groups = []
     cur_n, cur_rows = None, []
@@ -1168,6 +1181,31 @@ def main():
             if dur > 5.0 and n not in ("77",) and n != "TITR":
                 long_frames.append((fid, frame_ref, round(dur, 2)))
 
+    # ---------- постобработка words_run: пословный тайминг из words_voice.json по финальным
+    # абсолютным t0/t1 кадра (их не было на этапе разбора наложений выше)
+    if words_voice is not None:
+        for fr in frames:
+            for ov in fr.get("overlays", []):
+                if not ov.pop("_fill_words", False):
+                    continue
+                t0, t1 = fr["t0"], fr["t1"]
+                words = []
+                for w in words_voice:
+                    ws, we = float(w["start"]), float(w["end"])
+                    mid = (ws + we) / 2.0   # по середине слова — иначе слово на стыке кадров 77/1→77/2
+                    if mid < t0 or mid >= t1:   # попадает в оба соседних кадра сразу
+                        continue
+                    words.append({"w": w["word"], "t0": round(max(0.0, ws - t0), 3),
+                                  "t1": round(min(t1 - t0, we - t0), 3)})
+                ov["words"] = words
+                if not words:
+                    holes.append("%s: words_run (color=%s) — в words_voice.json нет слов в окне "
+                                  "%.2f–%.2f, words пуст" % (fr["id"], ov.get("color"), t0, t1))
+    else:
+        for fr in frames:
+            for ov in fr.get("overlays", []):
+                ov.pop("_fill_words", None)
+
     # ---------- постобработка TITR: сквозной прогон титров через три кадра + затемнение на последнем
     titr_frames = [fr for fr in frames if fr.get("overlays") and
                    any(ov.get("type") == "credits" for ov in fr["overlays"])]
@@ -1225,10 +1263,6 @@ def main():
             if fr.get("overlays") and any(ov.get("type") == "voice_diagram" for ov in fr["overlays"]):
                 if fr.get("n") not in gol_ns:
                     holes.append("%s: voice_diagram без соответствующей реплики в GOLOSA.tsv (n=%r)" % (fr["id"], fr.get("n")))
-        holes.append("GOLOSA: words (пословный тайминг врезки) не заполнены — в GOLOSA.tsv есть только "
-                      "границы фразы целиком, не по словам; words_run (FX-REDLINE/FX-BLUELINE) поэтому "
-                      "остаётся дырой выше")
-
     # ---------- запись выхода
     raskadrovka_path = os.path.join(out, "raskadrovka.json")
     json.dump(frames, open(raskadrovka_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
