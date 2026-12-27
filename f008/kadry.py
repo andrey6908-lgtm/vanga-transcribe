@@ -417,9 +417,9 @@ def parse_dokument(istochnik, log):
     if "lines" in kwargs:  # «текст» или «текст1»,«текст2» → список строк (sh_paper просит именно список)
         found = re.findall(r"«([^»]*)»", kwargs["lines"])
         kwargs["lines"] = found if found else [kwargs["lines"].strip("[] ")]
-    if "crop" in kwargs:  # «[0.42,1.0]» → (0.42, 1.0) — sh_dokument просит пару чисел, не строку
+    if "crop" in kwargs:  # «[0.42,1.0]» → (0.42, 1.0); «[0.10,0.32,0.35,0.59]» → 4 числа — прямоугольник x0,y0,x1,y1
         nums = re.findall(r"[\d.]+", kwargs["crop"])
-        kwargs["crop"] = tuple(float(x) for x in nums[:2]) if len(nums) >= 2 else None
+        kwargs["crop"] = tuple(float(x) for x in nums[:4]) if len(nums) >= 2 else None
         if kwargs["crop"] is None: del kwargs["crop"]
     bg = _bg_from_text(istochnik)  # тот же пропуск, что у calendar/karta_yug — dokument тоже не извлекал bg=
     if bg: kwargs["bg"] = bg

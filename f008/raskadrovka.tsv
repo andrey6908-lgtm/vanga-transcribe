@@ -322,14 +322,14 @@ K8	305	137	сл:памяти	2.5	roll	video/hronika_memorialmarch2015_3.mkv 0:15
 K8	306	138	н	3.0	roll	video/G9_qYVsKoQXATY.webm 6:40–6:43;place=Би-би-си · 2019	Горбачёв один, медленный наезд; один удар; пауза 0,5	boom_lo
 K9	307	139	н	3.0	roll	video/G9_qYVsKoQXATY.webm 3:09–3:12;place=Би-би-си · 4.11.2019	Горбачёв (подтверждённая секунда кадра 312 минус 1с; gorbachev_2017_01/G_vj1IIlqGeu8 0:20 с субтитром — убраны)	—
 K9	308	139	сл:повторяет	3.0	roll	video/G_vj1IIlqGeu8.mkv 0:15–0:18;place=Би-би-си · 2016	коридор, дверь	tap
-K9	309	140	н	3.0	dokument	key=doc_time_260117;place=«Тайм»;date=26.01.2017;light_line=1;crop=[0.44,0.58]	подлетает, строка загорается (узкая полоса под cookie-баннером — только обложка, без рекламы/оглавления ниже)	sweep_hi
+K9	309	140	н	3.0	dokument	key=doc_time_260117;place=«Тайм»;date=26.01.2017;light_line=1;crop=[0.10,0.325,0.349,0.591]	подлетает, строка загорается (прямоугольник обложки по красной рамке (пиксели сайта vault), без интерфейса)	sweep_hi
 K9	310	140	сл:войска	2.0	roll	video/dobor/hronika_zapad2017_1_jRE6xVt3NEY.mkv 0:00–0:02;place=учения «Запад-2017»	техника	sweep_lo
 K9	311	140	сл:упор	2.0	map	okno=BALT;route=[Калининград→Минск];date=2017	9-я карта: Прибалтика/Белоруссия, линия сближения (полностью «две линии навстречу» не успел — одна линия вместо двух)	tap
 K9	312	141	н	3.0	roll	video/G9_qYVsKoQXATY.webm 2:55–2:58 → НЕ повторять с кадром 16: взять 3:10–3:13;place=Би-би-си · 4.11.2019	начало интервью; «2019» · «88» (words)	tap
 K9	313	142	н	3.0	golos_okno	n=142;kto=Михаил Горбачёв;gde=Би-би-си;data=4 ноября 2019;src=G9_qYVsKoQXATY	«оружие массового уничтожения»	—
 K9	314	142	сл:ядерное	3.0	roll	video/hronika_nucleardrills_1.mkv 0:30–0:33;place=учения	пуск крупно	—
 K9	315	142	сл:колоссальная	3.0	golos_okno	n=142;src=G9_qYVsKoQXATY	говорит	—
-K9	316	142	сл:независимо	3.0	roll	video/hronika_nucleardrills_1.mkv 0:33–0:36;place=учения	пульт/расчёт (0:18 nucleardrills_3 — Путин за столом, заменено)	—
+K9	316	142	сл:независимо	3.0	roll	video/hronika_nucleardrills_2.mkv 0:16–0:19;place=учения	пульт/расчёт (его слово 28.12: nucleardrills_1 0:33 ещё держал «Путин за столом» — не та секунда; взято nucleardrills_2 0:16)	—
 K9	317	143	н	3.0	stamps	три слова «ПО ОШИБКЕ · ПО СБОЮ · ПО НЕРВАМ» вспыхивают по очереди поверх roll video/hronika_nucleardrills_2.mkv 0:10–0:13;place=учения	три коротких удара	knock×3
 K9	318	143	сл:нервам	2.0	roll	video/hronika_nucleardrills_2.mkv 0:13–0:15;place=учения	техника	—
 K9	319	144	н	2.5	roll	video/G9_qYVsKoQXATY.webm 3:45–3:47.50;place=Би-би-си · 2019	журналист	tap

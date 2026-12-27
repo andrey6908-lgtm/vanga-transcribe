@@ -790,7 +790,7 @@ CROP_RULES = {
     "hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv": {"top": 0.10, "bottom": 0.18},  # hromadske.tv лого+укр. нижняя плашка
     "hronika_crimea2014_1.mkv": {"top": 0.16, "right": 0.16}, "hronika_crimea2014_2.mkv": {"top": 0.16, "right": 0.16},  # euronews верх-право (12% не срезал до конца — К4 №4)
     "hronika_trial2017_2.mkv": {"top": 0.12, "left": 0.12},  # euronews верх-лево (K8 №10)
-    "hronika_march2014_1.mkv": {"top": 0.14},  # Nevex.TV верх-лево
+    "hronika_march2014_1.mkv": {"top": 0.16, "left": 0.12},  # его слово 28.12 (K8, 36 с): top-only край лого всё ещё виден — лого у самого левого края, добавлен left
     "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
     "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.18, "left": 0.10},  # RTÉ News верх-лево (12% top-only не убрал — K6 №3)
     "G_vj1IIlqGeu8.mkv": {"top": 0.12, "bottom": 0.24, "left": 0.10},  # его слово 28.12 (K7 №7, повтор): 18% не убрал — поднял
@@ -1037,8 +1037,17 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
                          caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")), bg_img=bg_img)
     im = f5.foto(disp_key)
     if crop:
-        iw0, ih0 = im.size; y0, y1 = int(ih0 * crop[0]), int(ih0 * crop[1])
-        if y1 > y0: im = im.crop((0, y0, iw0, y1))
+        # его слово 28.12 (K9 №10, «Тайм»): crop=(y0,y1) кропает только по высоте, ширина всегда 0..iw0 —
+        # на широком скриншоте сайта обложка (красная рамка) занимает лишь часть ширины, после вертикального
+        # кропа в кадр всё равно лезла правая колонка интерфейса (категории/пустая полоса). crop=(x0,y0,x1,y1)
+        # (4 числа) — прямоугольник по пикселям скана (доли ширины/высоты), найден по красной рамке обложки
+        iw0, ih0 = im.size
+        if len(crop) == 4:
+            x0, y0, x1, y1 = (int(iw0 * crop[0]), int(ih0 * crop[1]), int(iw0 * crop[2]), int(ih0 * crop[3]))
+            if x1 > x0 and y1 > y0: im = im.crop((x0, y0, x1, y1))
+        else:
+            y0, y1 = int(ih0 * crop[0]), int(ih0 * crop[1])
+            if y1 > y0: im = im.crop((0, y0, iw0, y1))
     else:
         # его слово 27.12 (лист K2, разбор per-frame): ширина НЕ доходила до доковых фикс — скрин-доки
         # узкие/портретные (iw/ih маленькое), ph_=H*0.86 фиксирован ⇒ pw считается из пропорции и остаётся
@@ -1078,7 +1087,9 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     # его слово 28.12 (K2 №13): подсветка/строка рисовалась ФИКСИРОВАННЫМ px=50 без проверки ширины —
     # у длинной lines=[...] строка уезжает за правый край кадра (safe-зоны). Меряем и уменьшаем кегль.
     maxw_lines = W - SAFE_X - tx
-    _probe2 = C.layer(); _d2 = ImageDraw.Draw(_probe2)
+    # его слово 28.12 (замедление полного K1 13->46 мин): C.layer() тут гонял полный суперсэмпл-холст
+    # 3840x2160 КАЖДЫЙ кадр только ради textlength() — текст меряется и без холста, хватает заглушки 4x4
+    _d2 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
     px_lines = 50
     for ln in lines:
         tw_ = C.text_w(_d2, ln, C.font("head", px_lines * SS), 0.08)
