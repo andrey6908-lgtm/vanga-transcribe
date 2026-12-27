@@ -7,6 +7,10 @@ on:
         description: 'Release tag holding the dobor video assets'
         required: false
         default: 'konyuhova-src'
+      only_files:
+        description: 'Comma-separated asset filenames to process (empty = all videos in release)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -35,6 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: andrey6908-lgtm/vanga-transcribe
           RELEASE: ${{ github.event.inputs.release }}
+          ONLY_FILES: ${{ github.event.inputs.only_files }}
 
       - name: Pack and upload
         if: always()
