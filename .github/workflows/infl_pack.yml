@@ -31,4 +31,8 @@ jobs:
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=nw=1 out/INFL_YT.mp4
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: cd infl && gh release upload infl-final out/INFL_YT.mp4 -R ${{ github.repository }} --clobber
+        run: |
+          cd infl
+          gh release view infl-final -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create infl-final -R ${{ github.repository }} -t "ИНФЛЯЦИЯ — целиком" -n "готовый ролик «Что такое инфляция простыми словами»"
+          gh release upload infl-final out/INFL_YT.mp4 -R ${{ github.repository }} --clobber
