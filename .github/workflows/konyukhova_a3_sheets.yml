@@ -1,6 +1,11 @@
 name: konyukhova_a3_sheets
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      extra:
+        description: "Доп. секунды mm:ss через запятую (если пусто — основной+тонкий список)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -20,9 +25,13 @@ jobs:
           gh release download konyukhova -R ${{ github.repository }} -p "NTV_Zhivaya_Vanga_20231008.mp4" --clobber
           ls -lh *.mp4
       - name: Вытаскивание кадров
+        env:
+          EXTRA_RAW: ${{ github.event.inputs.extra }}
         run: |
           cd work
           python3 - <<'PYEOF'
+          import os
+          EXTRA_RAW = os.environ.get("EXTRA_RAW", "").strip()
           main_ts = ["00:00","05:40","06:23","06:27","06:31","06:35","08:21","08:24","08:27",
           "10:39","11:04","11:24","14:21","15:10","16:50","18:16","18:34","23:58","24:19","24:22",
           "25:21","25:50","25:53","26:01","26:05","27:16","27:20","27:36","28:38","28:45","28:52",
@@ -37,15 +46,21 @@ jobs:
               return int(m)*60+int(s)
 
           points = []
-          for t in main_ts:
-              points.append((float(mmss_to_sec(t)), t, "main"))
+          if EXTRA_RAW:
+              for t in EXTRA_RAW.split(","):
+                  t = t.strip()
+                  if t:
+                      points.append((float(mmss_to_sec(t)), t, "extra"))
+          else:
+              for t in main_ts:
+                  points.append((float(mmss_to_sec(t)), t, "main"))
 
-          base = mmss_to_sec("47:04")
-          sec = base
-          while sec <= base + 6.0 + 1e-6:
-              label = f"47:{(sec-2820):05.1f}"
-              points.append((round(sec,1), label, "fine"))
-              sec = round(sec+0.2, 1)
+              base = mmss_to_sec("47:04")
+              sec = base
+              while sec <= base + 6.0 + 1e-6:
+                  label = f"47:{(sec-2820):05.1f}"
+                  points.append((round(sec,1), label, "fine"))
+                  sec = round(sec+0.2, 1)
 
           with open("points.txt","w") as f:
               for sv, label, grp in points:
@@ -79,6 +94,7 @@ jobs:
           pts = load_points()
           main_pts = [p for p in pts if p[2] == "main"]
           fine_pts = [p for p in pts if p[2] == "fine"]
+          extra_pts = [p for p in pts if p[2] == "extra"]
 
           def make_sheets(pts, prefix, per_sheet=12, cols=4):
               rows = (per_sheet + cols - 1) // cols
@@ -112,10 +128,12 @@ jobs:
                   out_files.append(outname)
               return out_files
 
-          main_out = make_sheets(main_pts, "list_main")
-          fine_out = make_sheets(fine_pts, "list_fine")
+          main_out = make_sheets(main_pts, "list_main") if main_pts else []
+          fine_out = make_sheets(fine_pts, "list_fine") if fine_pts else []
+          extra_out = make_sheets(extra_pts, "list_extra") if extra_pts else []
           print("main sheets:", main_out)
           print("fine sheets:", fine_out)
+          print("extra sheets:", extra_out)
           PYEOF
           ls -la sheets/
       - name: Загрузка листов в релиз
