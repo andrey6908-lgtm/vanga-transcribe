@@ -118,6 +118,13 @@ def grade(fr, k=0.7):
     a = np.asarray(fr.convert("RGB"), np.float32) / 255.0; lum = a.mean(axis=2, keepdims=True)
     a = a * (1 - 0.40 * k) + lum * 0.40 * k; a = np.clip((a - 0.05 * k) * (1 + 0.16 * k), 0, 1) ** (1 + 0.20 * k)
     return Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8), "RGB")
+def expose(fr, gain=1.0, gamma=1.0):
+    """его слово 27.12: тёмные исходники (roll) — не красить сильнее (grade() почти не меняет яркость,
+    это десатурация), а поднять экспозицию: gain — множитель перед гамма-кривой, gamma<1 светлее тени"""
+    if gain == 1.0 and gamma == 1.0: return fr
+    a = np.asarray(fr.convert("RGB"), np.float32) / 255.0
+    a = np.clip(a * gain, 0, 1) ** gamma
+    return Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8), "RGB")
 def soft_bg(im, cx=0.5, cy=0.5, dark=0.4, blur=14):
     return C.fade(C.cover(im, (W, H), cx, cy).filter(ImageFilter.GaussianBlur(blur)), dark)
 def zoom_at(img, z, cx, cy):
@@ -678,9 +685,11 @@ MASK_RULES = {
     # Сетевизор убран отсюда — там кроп в панель камеры (CROP_RULES), не замазка.
     "hronika_donetsk2014_2.mkv": [(0.0, 0.38, 1.0, 0.60)],  # жёлтый дата-штамп — середина кадра, не низ
 }
-def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None, grade_k=0.35):
+def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None, grade_k=0.35, gain=1.0, gamma=1.0):
     """b-roll из video/ или video/dobor/ (имя файла без пути, src_start — секунда внутри файла); гейт: d > 5,2 с — брак
-    (задание «ПРАВИЛА»: чужое видео не длиннее 4–5 с); grade_k — сила затемнения (split2 просит светлее)"""
+    (задание «ПРАВИЛА»: чужое видео не длиннее 4–5 с); grade_k — сила затемнения (split2 просит светлее);
+    gain/gamma — экспозиция тёмного исходника (его слово 27.12: окно G9 0:58-1:01 темнее остальных — не
+    искать другую секунду, поднять экспозицию: gain=1.5, gamma=0.85 и т.п. — переиспользуемо для любого тёмного ролика)"""
     if d > 5.2: raise SystemExit("ГЕЙТ: чужое видео дольше 5,2 с (%.1f с) — %s" % (d, name))
     v = _roll(name, src_start)
     if not v.ok:  # его слово 26.12: техзаглушка с именем файла в кадре запрещена ВСЕГДА — падать, не рисовать
@@ -692,7 +701,8 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
         else:
             im = crop_edges(im, **CROP_RULES.get(name, DEFAULT_CROP))
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
-    img = grade(img.convert("RGB"), grade_k)
+    img = expose(img.convert("RGB"), gain, gamma)
+    img = grade(img, grade_k)
     lays = [caption(place, date, C.seg(tt, 0.25, 0.7))] if place else []
     if word_: lays.append(word(word_, C.seg(tt, 0.15, 0.6), H * 0.72, 140, 0.1))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.4)
@@ -772,14 +782,16 @@ def _doc_exists(key):
     return bool(_glob2.glob(os.path.join(base2, stem + ".*")) + _glob2.glob(os.path.join(base, stem + ".*")))
 
 # ── документ, который действует: подлетает, раскрывается, строка загорается, слово вычёркивается
-def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None, bg=None, bg_dark=0.55):
+def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, strike_line=-1, light_line=0, recon_note=None, key2=None, bg=None, bg_dark=0.55, crop=None, highlight=False):
     """key — скан/страница (f5.foto); None или файла нет на диске к моменту рендера — рисуем СТИЛИЗАЦИЮ
     (заголовок издания/ведомства + дата + строки сценария, с подписью recon_note|«реконструкция», его слово
     26.12: четыре дыры доком закрыты навсегда стилизацией, ещё три — если скан не подвезли к рендеру);
-    key2 — документ «раскрывается»: первая половина кадра — key (обложка), после — key2 (страница статьи,
-    задание Г3/кадр 18 «Шпигель»: обложка подлетает и раскрывается в страницу); lines — распечатанный текст
-    рядом; strike_word — слово вычёркивается красным на строке strike_line; light_line — какая строка «загорается» первой;
-    bg=(вид, параметры) — документ ложится ПОВЕРХ живого кадра вместо тёмной бумаги (задание Г3: «документ поверх хроники»)"""
+    key2 — документ «раскрывается»: первая половина кадра — key (обложка), после — key2 (страница статьи);
+    lines — распечатанный текст рядом; strike_word — слово вычёркивается красным на строке strike_line;
+    light_line — какая строка «загорается» первой; bg=(вид, параметры) — документ ложится ПОВЕРХ живого кадра
+    вместо тёмной бумаги (задание Г3: «документ поверх хроники»); crop=(y0,y1) — доля скана по высоте, 0..1
+    (его слово 27.12/кадр 18 «Шпигель»: не вся страница, а верхняя треть — заголовок+фото, крупно);
+    highlight — декоративная подсветка-плашка у верха кропа (имитирует «строка загорается» без OCR)"""
     disp_key = key if (key2 is None or tt < d * 0.45) else key2
     exists = _doc_exists(disp_key)
     resolved = C.apath(disp_key) if disp_key else None
@@ -787,7 +799,11 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     if not exists:
         return sh_paper(tt, d, t, lines or ["(текст документа — по сценарию)"], head=place, seed=hash(disp_key or place) % 90 + 10,
                          caption_=(place, (recon_note or "реконструкция") + (", " + date if date else "")))
-    im = f5.foto(disp_key); iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
+    im = f5.foto(disp_key)
+    if crop:
+        iw0, ih0 = im.size; y0, y1 = int(ih0 * crop[0]), int(ih0 * crop[1])
+        if y1 > y0: im = im.crop((0, y0, iw0, y1))
+    iw, ih = im.size; ph_ = int(H * 0.86); pw = int(ph_ * iw / ih)
     if pw > W * 0.62: pw = int(W * 0.62); ph_ = int(pw * ih / iw)  # правки листа №2: документ ≥60% кадра, не мелкий
     bg_img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else C.fade(C.kb(dark_paper(53), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.9)
     kin = C.out_back(C.seg(tt, 0.0, 0.5)); drop = (1 - C.clamp(kin)) * 140
@@ -795,6 +811,14 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
     lay = card_layer(tile, W * 0.32, H / 2 - 10 + drop, 1.0, -1.0 + 0.6 * math.sin(tt * 0.4), C.clamp(kin * 2))
     img = fx.lampa(C.over(bg_img, lay).convert("RGB"), W * 0.4, H * 0.3, r=1500, dark=0.2, cone=0.85)
     lays = [caption(place, date, C.seg(tt, 0.3, 0.8))]
+    if highlight:
+        kh = C.seg(tt, 0.5, 0.9)
+        if kh > 0:
+            cx0 = W * 0.32 - pw / 2; cy0 = H / 2 - 10 + drop - ph_ / 2
+            hlay = C.layer(); hd = ImageDraw.Draw(hlay); hw = pw * 0.82 * C.clamp(kh); hx = cx0 + pw * 0.09
+            hy = cy0 + ph_ * 0.16
+            hd.rectangle([hx * SS, (hy - 22) * SS, (hx + hw) * SS, (hy + 22) * SS], fill=(255, 214, 51, int(130 * C.clamp(kh))))
+            lays.append(C.done(hlay))
     tx = W * 0.32 + pw / 2 + 60
     for i, ln in enumerate(lines):
         k = C.seg(tt, 0.4 + i * 0.25, 0.75 + i * 0.25)
