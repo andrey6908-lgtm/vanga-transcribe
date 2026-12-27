@@ -220,7 +220,7 @@ def s02(d, t, D):
     """Расшифровка: три буквы → три слова → «чек страны за год»."""
     fx = {"tone": (8, 14, 34), "energy": 1.0}
     words = [("G", "Gross", "the whole thing, nothing deducted"),
-             ("G", "Domestic", "made inside the country only"),
+             ("D", "Domestic", "made inside the country only"),
              ("P", "Product", "goods and services")]
     for i, (L, word, sub) in enumerate(words):
         a0 = 0.1 + i * 0.42
