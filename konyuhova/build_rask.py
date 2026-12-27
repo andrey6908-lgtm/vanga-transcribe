@@ -136,9 +136,9 @@ CONTENT_HOLE_IDS = set()
 # точечные правки по содержанию (координатор, 27.12) — не угадано, продиктовано дословно
 CALENDAR_BLANK_12 = {"type": "date_strip", "items": [""] * 12}   # кадр 61/1: 12 пустых листков
 HEADLINE_STACK_EXTRA = [   # кадр 8/3: ДВА дополнительных doc к уже существующему doc:DOC-NTV-2793652
-    {"type": "doc", "file": "docs/doc_ria_20250527_fedora.png", "pos": "tr", "anim": "fly_in",
+    {"type": "doc", "file": "docs/doc_ria_20250527_fedora.png", "pos": "tl", "anim": "fly_in",
      "sub": "РИА, 27.05.2025", "highlight": "Вода дороже золота, огонь с неба", "at": 0.0},
-    {"type": "doc", "file": "docs/doc_bloknot_molchala_30_let.png", "pos": "bl", "anim": "fly_in",
+    {"type": "doc", "file": "docs/doc_bloknot_molchala_30_let.png", "pos": "tr", "anim": "fly_in",
      "sub": "«Блокнот»", "highlight": "Она молчала 30 лет", "at": 0.3},
 ]
 CIRCLE_WORD_OVERLAY = {"type": "doc", "file": "docs/doc_ntv_2793652.png", "anim": "circle", "circle_word": "разгром"}
@@ -740,7 +740,11 @@ class Builder:
             if frame_ref == "103.1" and ident == "DOC-ONLINER":
                 ov["highlight"] = ONLINER_103_HIGHLIGHT   # координатор 27.12: другая строка, тот же скан
             if frame_ref == "113.1" and ident == "DOC-RIA-2604":
-                ov["pos"] = "bl"   # координатор 27.12: не наезжать на year (pos=tr)
+                ov["pos"] = "bl"   # координатор 27.12: не наезжать на year (pos=tr) — но см. дыру ниже:
+                # ov_year рисует ВСЕГДА по центру кадра (жёстко в shot.py), поле "pos" у year движок
+                # не читает — разнести эту пару полностью смене позиции doc не удаётся, это к владельцу shot.py
+            if frame_ref == "8.3" and ident == "DOC-NTV-2793652":
+                ov["pos"] = "bl"   # разводим три doc кадра 8/3 по углам (tl/tr из FX-HEADLINE-STACK + bl)
             return ("overlay", ov)
 
         if kw == "photo_print" and "официальных портрета" in rest:
