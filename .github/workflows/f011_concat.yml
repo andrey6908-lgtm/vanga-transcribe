@@ -15,14 +15,19 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install numpy pillow
-      - name: скачать куски + voice.wav + гейты всей раскадровки
+      - name: скачать куски + voice.wav + архив (для гейтов всей раскадровки — file-existence нужен archiv/)
         env:
           GH_TOKEN: ${{ github.token }}
           PIECES: ${{ inputs.pieces }}
         run: |
-          cd f011 && mkdir -p out voice
+          cd f011 && mkdir -p out voice archiv/clips archiv/foto archiv/scans
           for p in $(echo "$PIECES" | tr ',' ' '); do gh release download f011-out -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
           gh release download f011-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber
+          for i in 1 2 3; do gh release download f011-src -R ${{ github.repository }} -D archiv/clips --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download f011-foto -R ${{ github.repository }} -p f011_foto.tar.gz -D . --clobber && tar tzf f011_foto.tar.gz >/dev/null 2>&1 && break; sleep 15; done
+          tar xzf f011_foto.tar.gz; cp -n photo/* archiv/foto/ 2>/dev/null || true; cp -n scans/* archiv/scans/ 2>/dev/null || true
+          rm -f f011_foto.tar.gz; rm -rf photo scans
+          echo "клипов: $(ls archiv/clips | wc -l), фото: $(ls archiv/foto | wc -l), сканов: $(ls archiv/scans | wc -l)"
       - name: склейка
         env:
           PIECES: ${{ inputs.pieces }}
