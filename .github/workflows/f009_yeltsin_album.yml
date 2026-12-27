@@ -1,0 +1,65 @@
+name: f009_yeltsin_album
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: grab album images
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          from playwright.sync_api import sync_playwright
+          import urllib.request, re, os
+
+          hdrs = {"User-Agent": "Mozilla/5.0"}
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width":1400,"height":2000})
+              page.goto("https://yeltsin.ru/archive/album/437/", timeout=30000, wait_until="networkidle")
+              page.wait_for_timeout(2500)
+              imgs = page.eval_on_selector_all("img", "els => els.map(e => e.src)")
+              browser.close()
+
+          seen = set()
+          n = 0
+          for src in imgs:
+              if "uploads/upload" not in src:
+                  continue
+              # normalize scheme
+              if src.startswith("//"):
+                  src = "https:" + src
+              # rewrite size prefix to large
+              big = re.sub(r"/imageurl/c\d+x\d+/", "/imageurl/c1920x1080/", src)
+              if big in seen:
+                  continue
+              seen.add(big)
+              n += 1
+              fn = f"out/sept1995_album_{n:02d}.jpg"
+              try:
+                  req = urllib.request.Request(big, headers=hdrs)
+                  data = urllib.request.urlopen(req, timeout=20).read()
+                  with open(fn, "wb") as f:
+                      f.write(data)
+                  print("OK", big, "->", fn, len(data), "bytes")
+              except Exception as e:
+                  print("FAIL", big, e)
+          print("TOTAL UNIQUE:", len(seen))
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f009/photo_dobor
+          cp out/*.jpg f009/photo_dobor/ 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f009/photo_dobor/
+          git commit -m "F009: фото альбома Ельцин-центра 8.09.1995" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
