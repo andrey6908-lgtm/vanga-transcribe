@@ -1,0 +1,48 @@
+name: vvpen_concat
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy
+      - name: куски и озвучка из релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvpen && mkdir -p out
+          gh release download vvpen-out -R ${{ github.repository }} -p "K*.mp4" -D out --clobber
+          gh release download vvpen-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+          gh release download vvpen-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+          ls -la out voice/clips | head -40
+      - name: звук своим кодом (музыка + эффекты + голос)
+        run: cd vvpen && python3 sound.py
+      - name: склейка
+        run: cd vvpen && python3 concat.py
+      - name: проверка целого
+        run: |
+          cd vvpen
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=nw=1 out/GDPEN_FULL.mp4
+          ffmpeg -v error -i out/GDPEN_FULL.mp4 -af astats=metadata=1 -f null - 2>&1 | tail -5 || true
+      - name: лист целого (12 кадров)
+        run: |
+          cd vvpen
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/GDPEN_FULL.mp4)
+          ffmpeg -v error -i out/GDPEN_FULL.mp4 -vf "fps=12/$D,scale=480:270,tile=4x3" -frames:v 1 out/list_celikom.jpg
+      - name: в релиз vvpen-final (частями по 1,8 ГБ)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvpen
+          gh release view vvpen-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create vvpen-final -R ${{ github.repository }} -t "GDP-EN — целиком" -n "готовый ролик «Что такое ВВП простыми словами»"
+          SZ=$(stat -c%s out/GDPEN_FULL.mp4)
+          if [ "$SZ" -lt 1800000000 ]; then
+            gh release upload vvpen-final out/GDPEN_FULL.mp4 out/list_celikom.jpg -R ${{ github.repository }} --clobber
+          else
+            split -b 1800M -d out/GDPEN_FULL.mp4 out/GDPEN_FULL.part
+            gh release upload vvpen-final out/GDPEN_FULL.part* out/list_celikom.jpg -R ${{ github.repository }} --clobber
+          fi
