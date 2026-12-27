@@ -101,6 +101,9 @@ CUR = 0            # номер текущего плана (ставит build.
 AMB_SLOT = {}      # номер плана → порядковый номер среди планов на подложке (считает build)
 AMB_PICK = {}      # номер плана → ключ подложки по смыслу фразы (задаёт render_kN через amb=...), приоритетнее круга (его слово 23.12: Севастополь под Севастополь)
 AMBIENT_KINDS = {"act", "calendar", "counter", "credits", "cta", "flip", "name", "newspaper", "quote", "seats", "stamps", "strike", "strip", "timeline", "title", "wall", "words", "titry_cta", "ikon_act"}
+# karta_yug НЕ в AMBIENT_KINDS (его слово 28.12, K6 №2): пробовал — ломает гейт «фото чаще 2 раз» (K6 только
+# 3 фото-подложки на 17 слотов, а он и просил не фото, а видео-хронику по смыслу реплики — нужны явные bg=
+# roll на каждый karta_yug-кадр, не фото-ротация; сделано частично, см. чек-лист.
 def ambient_bg(tt, d, seed=31, dark=0.58, zoom=0.08):
     """живая подложка: фото из набора куска, притемнено, наезд, ходящий свет; снимок — по смыслу (AMB_PICK) или по кругу по номеру плана"""
     if not AMBIENT: return None
@@ -882,7 +885,18 @@ def sh_karta_yug(tt, d, t, points=(), open_names=True, date="карта усло
                 _, name, A2, B2, t0_, t1_, sz = ic[:7]; pa = px(A2); pb = px(B2)
                 lays.append(IK.fly(name, C.seg(tt, t0_, t1_), pa, pb, sz, trail=True))
     full = C.over(img, *lays).convert("RGB")
-    top = [date_tag(date, C.seg(tt, 0.05, 0.5), sub="карта условная" if date != "карта условная" else None)]
+    # его слово 28.12 (K6 карта, п.2): K.date_tag красит подпись C.INK (тёмным) — она была рассчитана на
+    # светлую карту под собой (как у sh_map), а у karta_yug в этом месте тёмный фон-хроника — тёмное на
+    # тёмном, нечитаемо. Белым на тёмной плашке, крупнее (36px), своя мини-вёрстка вместо K.date_tag.
+    k = C.smoother(C.seg(tt, 0.05, 0.5)); a = int(255 * k)
+    dlay = C.layer(); dd = ImageDraw.Draw(dlay)
+    dx, dy = W - SAFE_X - 20, 90
+    tw = C.text_w(dd, date.upper(), C.font("head", 36 * SS), 0.08) / SS
+    dd.rectangle([(dx - tw - 24) * SS, (dy - 30) * SS, (dx + 10) * SS, (dy + 14) * SS], fill=(22, 22, 24, int(a * 0.82)))
+    C.tracked(dd, dx * SS, dy * SS, date.upper(), C.font("head", 36 * SS), C.WHITE + (a,), 0.08, "rs")
+    if date != "карта условная":
+        C.tracked(dd, dx * SS, (dy + 32) * SS, "КАРТА УСЛОВНАЯ", C.font("head_l", 20 * SS), (190, 185, 178) + (a,), 0.3, "rs")
+    top = [C.done(dlay)]
     return flash(C.grain(C.over(full, *top).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
 
 import glob as _glob2
