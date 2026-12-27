@@ -33,12 +33,20 @@ jobs:
           PIECES: ${{ inputs.pieces }}
         run: |
           cd f011 && python3 concat.py --pieces "$PIECES"
-      - name: публикация
+      - name: публикация (файл релиза ≤2ГБ — целое обычно больше, делим на части)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd f011
-          gh release upload f011-out out/TRI_GENSEKA_CELIKOM.mp4 out/TRI_GENSEKA_sheet.jpg -R ${{ github.repository }} --clobber
+          SIZE=$(stat -c%s out/TRI_GENSEKA_CELIKOM.mp4)
+          echo "размер целого: $SIZE байт"
+          if [ "$SIZE" -gt 1900000000 ]; then
+            split -b 1900m -d -a 2 out/TRI_GENSEKA_CELIKOM.mp4 out/TRI_GENSEKA_CELIKOM.part
+            ls -la out/TRI_GENSEKA_CELIKOM.part*
+            gh release upload f011-out out/TRI_GENSEKA_CELIKOM.part* out/TRI_GENSEKA_sheet.jpg -R ${{ github.repository }} --clobber
+          else
+            gh release upload f011-out out/TRI_GENSEKA_CELIKOM.mp4 out/TRI_GENSEKA_sheet.jpg -R ${{ github.repository }} --clobber
+          fi
           mkdir -p ../results/f011 && cp out/TRI_GENSEKA_sheet.jpg ../results/f011/
           cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
           git add results/f011 && git commit -m "F011: целое — контактный лист" || echo nothing
