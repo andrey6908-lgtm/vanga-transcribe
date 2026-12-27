@@ -1,0 +1,48 @@
+name: f009_web_scans
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: screenshot pages
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          from playwright.sync_api import sync_playwright
+          pages = {
+            "nyt_kennan_1997": "https://web.archive.org/web/2023/https://www.nytimes.com/1997/02/05/opinion/a-fateful-error.html",
+            "nyt_albright_2022": "https://web.archive.org/web/2022/https://www.nytimes.com/2022/02/23/opinion/putin-ukraine-russia.html",
+            "un_press_2025": "https://press.un.org/en/2025/ga12675.doc.htm",
+            "state_kyiv_1998": "https://1997-2001.state.gov/statements/1998/980306.html",
+            "theins_sibir": "https://theins.ru/antifake/242066",
+          }
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for key, url in pages.items():
+                  try:
+                      page = browser.new_page(viewport={"width":1280,"height":2400})
+                      page.goto(url, timeout=25000, wait_until="load")
+                      page.screenshot(path=f"out/{key}.png", full_page=False)
+                      print("OK", key)
+                  except Exception as e:
+                      print("FAIL", key, e)
+              browser.close()
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f009/scans_web
+          cp out/*.png f009/scans_web/ 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f009/scans_web/
+          git commit -m "F009: скриншоты веб-страниц (газеты, ООН, Госдеп, The Insider)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
