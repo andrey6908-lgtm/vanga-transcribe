@@ -21,9 +21,10 @@ jobs:
           PIECES: ${{ inputs.pieces }}
         run: |
           cd konyuhova && mkdir -p out voice archiv/clips archiv/foto archiv/scans archiv/_raw
-          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download konyuhova-out -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
-          gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber
-          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download konyukhova-out -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
+          gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -D voice --clobber
+          ffmpeg -i voice/voice.mp3 voice/voice.wav
+          for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
@@ -47,9 +48,9 @@ jobs:
           echo "размер целого: $SIZE байт"
           if [ "$SIZE" -gt 1900000000 ]; then
             split -b 1900m -d -a 2 out/KONYUHOVA_CELIKOM.mp4 out/KONYUHOVA_CELIKOM.part
-            gh release upload konyuhova-out out/KONYUHOVA_CELIKOM.part* out/KONYUHOVA_sheet.jpg -R ${{ github.repository }} --clobber
+            gh release upload konyukhova-out out/KONYUHOVA_CELIKOM.part* out/KONYUHOVA_sheet.jpg -R ${{ github.repository }} --clobber
           else
-            gh release upload konyuhova-out out/KONYUHOVA_CELIKOM.mp4 out/KONYUHOVA_sheet.jpg -R ${{ github.repository }} --clobber
+            gh release upload konyukhova-out out/KONYUHOVA_CELIKOM.mp4 out/KONYUHOVA_sheet.jpg -R ${{ github.repository }} --clobber
           fi
           mkdir -p ../results/konyuhova && cp out/KONYUHOVA_sheet.jpg ../results/konyuhova/
           cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"

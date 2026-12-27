@@ -9,7 +9,7 @@ on:
       release:
         description: 'Release tag holding the source video'
         required: false
-        default: 'konyuhova-src'
+        default: 'konyukhova-src'
       step:
         description: 'Frame step seconds (0 = auto by duration)'
         required: false

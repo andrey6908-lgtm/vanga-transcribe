@@ -29,14 +29,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install numpy pillow
-      - name: материалы — konyuhova-src (хроника+фото), konyuhova-voice (дорожка)
+      - name: материалы — konyukhova-src (хроника+фото), konyukhova-voice (дорожка)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd konyuhova
           mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice
-          gh release view konyuhova-src -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyuhova-src -R ${{ github.repository }} -t "Конюхова — исходники" -n "Хроника и фото (archiv/)"
-          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          gh release view konyukhova-src -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyukhova-src -R ${{ github.repository }} -t "Конюхова — исходники" -n "Хроника и фото (archiv/)"
+          for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
@@ -48,9 +48,10 @@ jobs:
           if [ -z "$(ls -A archiv/clips 2>/dev/null)" ]; then
             echo "архива пока нет — синтезируем тестовый клип ТОЛЬКО для пробы движка (не реальная хроника)"
             ffmpeg -y -f lavfi -i "testsrc=size=640x360:rate=25:duration=14" -f lavfi -i "sine=frequency=220:duration=14" -shortest archiv/clips/test_clip_01.mp4
-            gh release upload konyuhova-src archiv/clips/test_clip_01.mp4 -R ${{ github.repository }} --clobber
+            gh release upload konyukhova-src archiv/clips/test_clip_01.mp4 -R ${{ github.repository }} --clobber
           fi
-          for i in 1 2 3; do gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -D voice --clobber && break; sleep 15; done
+          ffmpeg -i voice/voice.mp3 voice/voice.wav
           echo "клипов: $(ls archiv/clips | wc -l), фото: $(ls archiv/foto | wc -l), сканов: $(ls archiv/scans | wc -l)"
       - name: гейты + проба
         env:
@@ -73,9 +74,9 @@ jobs:
           BLOCK: ${{ inputs.block }}
         run: |
           cd konyuhova
-          gh release view konyuhova-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyuhova-out -R ${{ github.repository }} -t "Конюхова — рендер" -n "Пробы, чанки и готовые куски"
+          gh release view konyukhova-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyukhova-out -R ${{ github.repository }} -t "Конюхова — рендер" -n "Пробы, чанки и готовые куски"
           FILES=$(ls out/*.jpg 2>/dev/null || true)
-          [ -n "$FILES" ] && gh release upload konyuhova-out $FILES -R ${{ github.repository }} --clobber
+          [ -n "$FILES" ] && gh release upload konyukhova-out $FILES -R ${{ github.repository }} --clobber
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -103,7 +104,7 @@ jobs:
         run: |
           cd konyuhova
           mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice
-          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
@@ -112,7 +113,8 @@ jobs:
             esac
           done
           cd ../.. && rm -rf archiv/_raw
-          for i in 1 2 3; do gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -D voice --clobber && break; sleep 15; done
+          ffmpeg -i voice/voice.mp3 voice/voice.wav
       - name: гейты + чанк ${{ matrix.i }} из 2 (ДВА потока — его заказ 27.12)
         env:
           BLOCK: ${{ inputs.block }}
@@ -125,8 +127,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd konyuhova
-          gh release view konyuhova-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyuhova-out -R ${{ github.repository }} -t "Конюхова — рендер" -n "Пробы, чанки и готовые куски"
-          gh release upload konyuhova-out out/*_chunk_*.mp4 -R ${{ github.repository }} --clobber
+          gh release view konyukhova-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyukhova-out -R ${{ github.repository }} -t "Конюхова — рендер" -n "Пробы, чанки и готовые куски"
+          gh release upload konyukhova-out out/*_chunk_*.mp4 -R ${{ github.repository }} --clobber
 
   assemble:
     needs: chunk
@@ -143,10 +145,11 @@ jobs:
         run: |
           cd konyuhova
           mkdir -p archiv/clips archiv/_raw voice out
-          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
           cd archiv/_raw; for f in *.mp4 *.mov *.webm *.mkv *.avi; do [ -e "$f" ] && cp -n "$f" ../clips/; done; cd ../.. ; rm -rf archiv/_raw
-          for i in 1 2 3; do gh release download konyuhova-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber && break; sleep 15; done
-          for i in 0 1; do gh release download konyuhova-out -R ${{ github.repository }} -p "K${{ inputs.block }}_chunk_0${i}.mp4" -D out --clobber; done
+          for i in 1 2 3; do gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -D voice --clobber && break; sleep 15; done
+          ffmpeg -i voice/voice.mp3 voice/voice.wav
+          for i in 0 1; do gh release download konyukhova-out -R ${{ github.repository }} -p "K${{ inputs.block }}_chunk_0${i}.mp4" -D out --clobber; done
       - name: склейка чанков + звук
         env:
           BLOCK: ${{ inputs.block }}
@@ -159,7 +162,7 @@ jobs:
           BLOCK: ${{ inputs.block }}
         run: |
           cd konyuhova
-          gh release upload konyuhova-out out/K${BLOCK}.mp4 out/K${BLOCK}_sheet.jpg -R ${{ github.repository }} --clobber
+          gh release upload konyukhova-out out/K${BLOCK}.mp4 out/K${BLOCK}_sheet.jpg -R ${{ github.repository }} --clobber
           mkdir -p ../results/konyuhova && cp out/K${BLOCK}_sheet.jpg ../results/konyuhova/
           cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
           git add results/konyuhova && git commit -m "Конюхова: K${BLOCK} — контактный лист" || echo nothing

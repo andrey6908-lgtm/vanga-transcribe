@@ -21,7 +21,7 @@ jobs:
         run: |
           cd konyuhova
           mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice
-          for i in 1 2 3; do gh release download konyuhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
