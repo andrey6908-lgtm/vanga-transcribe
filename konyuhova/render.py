@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""F011 «Три генсека» — рендер по раскадровке. Запуск из f011/:
+  python3 render.py --block 1 --probe 2          # контактный лист пробных кадров каждые 2с
+  python3 render.py --block 1                    # полный рендер блока → out/K1.mp4 (+ out/K1_sheet.jpg)
+  python3 render.py --block 1 --chunks 3:0        # рендер только видео-чанка 0 из 3 (без звука) → out/K1_chunk_00.mp4
+  python3 render.py --block 1 --chunks 3:assemble # склейка 3 чанков + звук (музыка/голоса/sfx) + лист → out/K1.mp4
+  python3 render.py --block 0 --raskadrovka raskadrovka_test.json --probe 1   # проба движка (ЗАДАЧА 5)
+До рендера ВСЕГДА прогоняются гейты (gates.py)."""
+import os, sys, math, json, argparse, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from PIL import Image, ImageDraw
+import shot as S
+import gates
+import zvuk
+import core as C  # уже на sys.path (его подключил shot.py)
+
+OUT = os.path.join(HERE, "out")
+MUSIC_DIR = os.path.join(HERE, "music")
+
+# ── музыка по блокам (треки f001/zvuk — та же медиатека, что у f005/f001; его команда 26.12, п.2)
+BLOCK_MUSIC = {0: "tense.mp3",  # 0 — тестовая раскадровка (ЗАДАЧА 5), чтобы проверить звуковой тракт
+               1: "tense.mp3", 2: "tense.mp3", 3: "mystery.mp3", 4: "calm.mp3", 5: "mystery.mp3",
+               6: "tense.mp3", 7: "tense.mp3", 8: "inception.mp3", 9: "mystery.mp3", 10: "tense.mp3",
+               11: "eyes.mp3", 12: "topass.mp3"}
+# тишины по КАРТА-УДЕРЖАНИЯ.md — секунды ДОРОЖКИ (абсолютные); музыка и звуки склеек там не звучат
+SILENCE_WINDOWS = [(72.3, 76.3), (151.2, 151.7), (189.0, 189.5), (234.9, 235.2), (270.6, 271.0),
+                   (347.1, 347.5), (407.4, 408.1), (516.2, 517.1), (584.0, 584.3), (624.1, 625.0),
+                   (713.0, 713.3), (820.0, 822.0), (856.7, 857.0), (869.5, 869.9), (973.7, 974.0),
+                   (1050.8, 1051.1), (1059.0, 1060.5)]
+
+
+def music_cut_at():
+    """музыка обрывается на слове «войны» в слоте 138 (его команда 26.12, п.2) — абсолютная секунда дорожки"""
+    gol = S.golosa().get(138)
+    e = next((x for x in S.timing_entries() if x["n"] == 138), None)
+    if not gol or not e: return None
+    w = next((w for w in gol.get("words", []) if "войн" in w["w"].lower()), None)
+    return (e["start"] + (w["s"] - gol["start"])) if w else None
+
+
+def in_any(t_abs, windows):
+    return any(a <= t_abs <= b for a, b in windows)
+
+
+def sheet_from_frames(images_with_tc, out_path, cols=6, rows_per_sheet=4, tile_w=320, tile_h=180):
+    n = len(images_with_tc)
+    per_sheet = cols * rows_per_sheet
+    paths = []
+    for s0 in range(0, n, per_sheet):
+        chunk = images_with_tc[s0:s0 + per_sheet]
+        rows = math.ceil(len(chunk) / cols)
+        sheet = Image.new("RGB", (cols * tile_w, rows * tile_h), (10, 10, 12))
+        for i, (im, tc) in enumerate(chunk):
+            t = im.resize((tile_w, tile_h), Image.LANCZOS).copy()
+            ImageDraw.Draw(t).text((6, 4), tc, fill=(255, 230, 40))
+            sheet.paste(t, ((i % cols) * tile_w, (i // cols) * tile_h))
+        p = out_path if n <= per_sheet else out_path.replace(".jpg", "_%d.jpg" % (s0 // per_sheet + 1))
+        sheet.save(p, quality=88); paths.append(p)
+    return paths
+
+
+def frame_at(frames, t):
+    return next((f for f in frames if f["t0"] - 1e-6 <= t < f["t1"]), frames[-1])
+
+
+def do_probe(frames, block, step):
+    if not frames: raise SystemExit("ПРОБА: в блоке %s нет кадров" % block)
+    t0, t1 = frames[0]["t0"], frames[-1]["t1"]
+    imgs = []; t = t0; dark_hits = []
+    while t < t1 - 1e-6:
+        fr = frame_at(frames, t)
+        im = S.compose(fr, t)
+        if fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
+            dark_hits.append((fr["id"], t))
+        imgs.append((im, "%.1fс" % t)); t += step
+    os.makedirs(OUT, exist_ok=True)
+    out_path = os.path.join(OUT, "probe_b%s.jpg" % block)
+    paths = sheet_from_frames(imgs, out_path)
+    print("ПРОБА: %d кадров, лист(ы): %s" % (len(imgs), ", ".join(paths)))
+    if dark_hits:
+        print("ГЕЙТ (предупреждение на пробе): почти чёрные кадры вне DARK — %s" % dark_hits)
+    return paths
+
+
+def do_probe_per_shot(frames_all, out_dir):
+    """ПРОВЕРОЧНЫЙ ЛИСТ «один кадр на каждый из N кадров раскадровки» (t0+0,6с), плитка с ID и секундой,
+    6×4 на картинку, 1920px (его задание 27.12, финальный пункт)."""
+    imgs = []; dark_hits = []
+    for i, f in enumerate(sorted(frames_all, key=lambda x: x["t0"])):
+        t0, t1 = float(f["t0"]), float(f["t1"])
+        t = min(t0 + 0.6, max(t0, t1 - 0.05))
+        im = S.compose(f, t)
+        if f["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
+            dark_hits.append((f["id"], round(t, 2)))
+        imgs.append((im, "%s %.0fс" % (f["id"], t0)))
+        S.close_unused(set())   # 349 разных кадров video — ffmpeg-декодер каждого держать нельзя (копились зомби-процессы)
+        if i % 20 == 0: print("…%d/%d" % (i, len(frames_all)), flush=True)
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "shots.jpg")
+    paths = sheet_from_frames(imgs, out_path, cols=6, rows_per_sheet=4, tile_w=320, tile_h=180)
+    print("ПРОВЕРОЧНЫЙ ЛИСТ: %d кадров (по одному на каждый кадр раскадровки), лист(ы): %s" % (len(imgs), ", ".join(paths)))
+    if dark_hits:
+        print("ГЕЙТ (предупреждение): почти чёрные кадры вне DARK на проверочном листе — %s" % dark_hits)
+    return paths
+
+
+def collect_sfx_events(frames, block_t0):
+    """звук на каждой склейке (40%, 8–10 разных, не раньше чем через два других); пропускаем тишины"""
+    ev = []; last = []; names = zvuk.NAMES
+    for i, f in enumerate(frames):
+        at_abs = f["t0"]
+        if in_any(at_abs, SILENCE_WINDOWS): continue
+        pool = [n for n in names if n not in last[-2:]] or names
+        n = pool[i % len(pool)]; last.append(n)
+        ev.append((zvuk.path(n), max(0.0, f["t0"] - block_t0 + 0.02), 0.40))
+    return ev
+
+
+def collect_voice_events(frames, block_t0, block_t1, timing):
+    """подлинные голоса в своих слотах: аудио из клипа-источника (golosa.json) в момент диктор-дорожки n"""
+    ev = []; gol = S.golosa(); by_n = {e["n"]: e for e in timing}; seen_n = set()
+    for f in frames:
+        n = f.get("n")
+        if n is None or n in seen_n or n not in gol: continue
+        e = by_n.get(n)
+        if not e or not (block_t0 - 0.01 <= e["start"] < block_t1): continue
+        g = gol[n]; seen_n.add(n)
+        ev.append({"file": S.apath("clips", g["video"]), "src_start": g["start"], "dur": g["dur"],
+                   "at": e["start"] - block_t0, "end": e["end"] - block_t0})
+    return ev
+
+
+def ffmpeg():
+    return C.ffmpeg()
+
+
+def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
+    dur = block_t1 - block_t0
+    inputs = ["-ss", "%.3f" % block_t0, "-t", "%.3f" % dur, "-i", base_wav]
+    filters = ["[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono[b0]"]; labels = []; idx = 1
+    for v in voice_ev:
+        if not os.path.exists(v["file"]): continue
+        inputs += ["-ss", "%.3f" % v["src_start"], "-t", "%.3f" % v["dur"], "-i", v["file"]]
+        d_ms = max(0, int(v["at"] * 1000))
+        filters.append("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,"
+                        "afade=t=in:st=0:d=0.06,afade=t=out:st=%.3f:d=0.06,adelay=%d|%d,volume=1.15[v%d]" %
+                        (idx, max(0.0, v["dur"] - 0.06), d_ms, d_ms, idx))
+        labels.append("[v%d]" % idx); idx += 1
+    for path, at, vol in sfx_ev:
+        if not os.path.exists(path): continue
+        inputs += ["-i", path]
+        d_ms = max(0, int(at * 1000))
+        filters.append("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,adelay=%d|%d,volume=%.2f[s%d]" %
+                        (idx, d_ms, d_ms, vol, idx))
+        labels.append("[s%d]" % idx); idx += 1
+    # музыка по блоку: фейд 1с на входе/выходе блока (его команда 26.12 — «кроссфейд на стыках» без
+    # заимствования времени у соседних блоков, т.к. длина каждого блока жёстко задана дорожкой голоса);
+    # тише на -8дБ (×0.40) под слотами подлинных голосов; тишина в окнах КАРТА-УДЕРЖАНИЯ.md; обрыв на
+    # слове «войны» (слот 138) — дальше музыки нет вообще, включая титры.
+    mpath = os.path.join(MUSIC_DIR, BLOCK_MUSIC.get(block, ""))
+    if BLOCK_MUSIC.get(block) and os.path.exists(mpath):
+        inputs += ["-stream_loop", "-1", "-t", "%.3f" % dur, "-i", mpath]
+        duck_terms = ["between(t,%.3f,%.3f)" % (max(0.0, v["at"] - 0.1), min(dur, v["end"] + 0.1)) for v in voice_ev]
+        gate_terms = []
+        for a0, a1 in SILENCE_WINDOWS:
+            if a1 <= block_t0 or a0 >= block_t1: continue
+            gate_terms.append("between(t,%.3f,%.3f)" % (max(0.0, a0 - block_t0), min(dur, a1 - block_t0)))
+        cut = music_cut_at(); cut_rel = (cut - block_t0) if cut is not None else None
+        mf = ("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,"
+              "afade=t=in:st=0:d=1.0,afade=t=out:st=%.3f:d=1.0,volume=0.11" % (idx, max(0.0, dur - 1.0)))
+        if duck_terms: mf += ",volume=0.40:enable='%s'" % "+".join(duck_terms)
+        if gate_terms: mf += ",volume=0:enable='%s'" % "+".join(gate_terms)
+        if cut_rel is not None and 0.0 <= cut_rel <= dur: mf += ",volume=0:enable='gte(t,%.3f)'" % cut_rel
+        mf += "[mus]"
+        filters.append(mf); labels.append("[mus]"); idx += 1
+    mix_in = "[b0]" + "".join(labels)
+    mix_f = "%samix=inputs=%d:duration=first:dropout_transition=0,volume=1.6" % (mix_in, 1 + len(labels))
+    if block == 12:   # последний блок — звук плавно уходит на самом конце (его команда 27.12, п.1077,2)
+        mix_f += ",afade=t=out:st=%.3f:d=0.8" % max(0.0, dur - 0.8)
+    filters.append(mix_f + "[mix]")
+    fc = ";".join(filters)
+    cmd = [ffmpeg(), "-y", "-loglevel", "error"] + inputs + ["-filter_complex", fc, "-map", "[mix]", "-ar", "48000", "-ac", "1", out_wav]
+    subprocess.run(cmd, check=True)
+
+
+def render_video_only(frames, t0, t1, raw_path):
+    """рисует кадры [t0,t1) и кодирует в raw_path (видео без звука, libx264)"""
+    proc = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                              "-s", "%dx%d" % (S.W, S.H), "-r", str(S.FPS), "-i", "-", "-an",
+                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", raw_path],
+                             stdin=subprocess.PIPE)
+    n_frames = int(round((t1 - t0) * S.FPS)); used_now = set()
+    dark_streak = 0.0   # ГЕЙТЫ п.10 / его команда 27.12 п.14: почти чёрный кадр >0,5с вне type=dark — стоп
+    for i in range(n_frames):
+        t = t0 + i / S.FPS
+        fr = frame_at(frames, t)
+        used_now |= set(S.used_files(fr))
+        img = S.compose(fr, t)
+        if fr["base"].get("type") != "dark":
+            if S.frame_brightness(img) < 0.08:
+                dark_streak += 1.0 / S.FPS
+                if dark_streak > 0.5:
+                    proc.stdin.close(); proc.kill()
+                    raise SystemExit("ГЕЙТ: ПОЧТИ ЧЁРНЫЙ КАДР дольше 0,5с вне DARK — кадр %s, t=%.2f (яркость < 8%%)" % (fr["id"], t))
+            else:
+                dark_streak = 0.0
+        proc.stdin.write(img.convert("RGB").tobytes())
+        if i % (S.FPS * 10) == 0:
+            S.close_unused(used_now); used_now = set()
+    proc.stdin.close(); proc.wait()
+    if proc.returncode: raise SystemExit("РЕНДЕР: ffmpeg упал на %s" % raw_path)
+
+
+def finish_block(frames, block, t0, t1, raw, voice_wav, out_dir):
+    """звук (голоса+музыка+sfx) + мукс + лист — общий хвост и для обычного, и для «assemble» чанков"""
+    sfx_ev = collect_sfx_events(frames, t0)
+    voice_ev = collect_voice_events(frames, t0, t1, S.timing_entries())
+    wav_out = os.path.join(out_dir, "K%s_audio.wav" % block)
+    mix_audio(block, t0, t1, sfx_ev, voice_ev, voice_wav, wav_out)
+    mp4 = os.path.join(out_dir, "K%s.mp4" % block)
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", raw, "-i", wav_out,
+                     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], check=True)
+    os.remove(raw); os.remove(wav_out)
+    sheet_imgs = []; t = t0
+    while t < t1 - 1e-6:
+        sheet_imgs.append((S.compose(frame_at(frames, t), t), "%.0fс" % t)); t += 10.0
+    sheet_from_frames(sheet_imgs, os.path.join(out_dir, "K%s_sheet.jpg" % block), rows_per_sheet=100)
+    print("РЕНДЕР K%s: %s (%.1f с)" % (block, mp4, t1 - t0))
+
+
+def do_render(frames, block, voice_wav, out_dir, chunks=None):
+    t0, t1 = frames[0]["t0"], frames[-1]["t1"]
+    os.makedirs(out_dir, exist_ok=True)
+    if chunks:
+        n, part = chunks
+        if part == "assemble":
+            parts = [os.path.join(out_dir, "K%s_chunk_%02d.mp4" % (block, i)) for i in range(n)]
+            for p in parts:
+                if not os.path.exists(p): raise SystemExit("ЧАНК не готов (нет файла): %s — запустить --chunks %d:%d" % (p, n, parts.index(p)))
+            lst = os.path.join(out_dir, "K%s_chunks.txt" % block)
+            open(lst, "w", encoding="utf-8").write("\n".join("file '%s'" % os.path.abspath(p) for p in parts))
+            raw = os.path.join(out_dir, "K%s_raw.mp4" % block)
+            subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", raw], check=True)
+            for p in parts: os.remove(p)
+            os.remove(lst)
+            finish_block(frames, block, t0, t1, raw, voice_wav, out_dir)
+            return
+        i = part
+        c0 = t0 + (t1 - t0) * i / n; c1 = t0 + (t1 - t0) * (i + 1) / n
+        raw = os.path.join(out_dir, "K%s_chunk_%02d.mp4" % (block, i))
+        render_video_only(frames, c0, c1, raw)
+        print("ЧАНК %d/%d готов: %s (%.1f–%.1f с)" % (i, n, raw, c0, c1))
+        return
+    raw = os.path.join(out_dir, "K%s_raw.mp4" % block)
+    render_video_only(frames, t0, t1, raw)
+    finish_block(frames, block, t0, t1, raw, voice_wav, out_dir)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--block", required=False, default=None)
+    ap.add_argument("--probe", type=float, default=None)
+    ap.add_argument("--probe-mode", default=None, choices=["per_shot"], help="per_shot — один кадр (t0+0,6с) на КАЖДЫЙ кадр всей раскадровки, игнорирует --block")
+    ap.add_argument("--raskadrovka", default=None)
+    ap.add_argument("--voice", default=None)
+    ap.add_argument("--chunks", default=None, help="N:i (рендер чанка i из N, без звука) или N:assemble (склейка + звук)")
+    a = ap.parse_args()
+    path = a.raskadrovka or os.path.join(HERE, "raskadrovka.json")
+    if a.probe_mode == "per_shot":
+        gates.run(path, block=None)
+        frames_all = S.load(path)
+        do_probe_per_shot(frames_all, OUT)
+        return
+    if a.block is None: raise SystemExit("--block обязателен (кроме --probe-mode per_shot)")
+    block = int(a.block)
+    gates.run(path, block=block)
+    frames_all = S.load(path)
+    frames = S.block_frames(frames_all, block)
+    if a.probe:
+        do_probe(frames, block, a.probe)
+        return
+    chunks = None
+    if a.chunks:
+        n_s, part_s = a.chunks.split(":")
+        chunks = (int(n_s), "assemble" if part_s == "assemble" else int(part_s))
+    voice_wav = a.voice or os.path.join(HERE, "voice", "voice.wav")
+    do_render(frames, block, voice_wav, OUT, chunks=chunks)
+
+
+if __name__ == "__main__":
+    main()
