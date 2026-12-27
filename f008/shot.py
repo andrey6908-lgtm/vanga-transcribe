@@ -1347,7 +1347,10 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
             t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR + EXTRA
             if t < t1 or i == len(lst) - 1: return i, t0, max(0.3, t1 - t0)
         return 0, lst[0][0], 1.0
-    BLACK_OK_KINDS = {"chasy_2331"}  # его слово 28.12: единственный вид, где чёрный кадр — замысел (К1 1/13)
+    # его слово 28.12 (K10 №7): titry_cta (бегущие титры источников) — ambient_bg(dark=0.62) на обычном
+    # фото ушёл ниже 8% средней яркости (t=88, 6.1%) — это НЕ брак, титры-на-тёмном стандартны для
+    # финальных титров любого фильма; добавлен в исключение наравне с chasy_2331
+    BLACK_OK_KINDS = {"chasy_2331", "titry_cta"}
     _dark = {"start": None, "i": None}
     def frame(t):
         global CUR
