@@ -6241,8 +6241,8 @@
   "base": {
    "type": "video",
    "file": "1983_boeing_2_9VA4W1wDMAk.mp4",
-   "s": 12.0,
-   "e": 14.4,
+   "s": 27.0,
+   "e": 29.4,
    "crop": "bl",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -8261,8 +8261,8 @@
   "base": {
    "type": "video",
    "file": "1983_boeing_2_9VA4W1wDMAk.mp4",
-   "s": 10.0,
-   "e": 12.5,
+   "s": 30.0,
+   "e": 32.5,
    "crop": "bl",
    "dim": 0.0,
    "motion": "zoom_in",
