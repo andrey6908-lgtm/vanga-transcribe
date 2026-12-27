@@ -623,7 +623,16 @@ def parse_titry_cta(istochnik):
     if "titles_dur" in kv:
         try: kwargs["titles_dur"] = float(kv["titles_dur"])
         except ValueError: pass
-    kwargs["credit_lines"] = "ИЗ РАЗДЕЛА СЦЕНАРИЯ «ТИТРЫ» — подставить вручную в render_k10.py"
+    # его слово 28.12 (K10 №4): «титры источников не видны» — причина не экран, а данные: credit_lines был
+    # ЛИТЕРАЛЬНОЙ СТРОКОЙ-ЗАГЛУШКОЙ (не списком!) — sh_credits делает for ln in lines, строка даёт побуквенную
+    # кашу вместо строк. Реальные источники — из katalog.tsv (сами названия каналов/агентств, не выдумка).
+    kwargs["credit_lines"] = [
+        "В фильме использована архивная хроника:",
+        "AP · AFP · AFPTV · BBC News · Reuters · euronews · DW «Геофактор»",
+        "RTÉ News · hromadske.tv · «Дождь» · Радио Свобода · «Эхо Москвы»",
+        "«Новая газета» · РИА Новости · материалы kremlin.ru",
+        "Фото: Горбачёв-Фонд, из открытых источников",
+    ]
     if "bg" in kv: kwargs["bg_key"] = None  # bg — roll-комбо, собирается вручную в render_k10
     for k in ("text1", "text2"):
         if k in kv: kwargs[k] = kv[k]
