@@ -1,0 +1,320 @@
+id	t0	t1	base_type	file	s	e	note
+F001	0.000	0.500	dark				
+F002	0.500	2.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2834.0	2836.0	
+F003	2.500	4.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2836.0	2838.0	
+F004	4.500	6.000	video	YT_P0lVzwv4L1c.mp4	245.0	247.0	
+F005	6.000	7.500	video	YT_VNgKJYxvVzU.mp4	1180.0	1182.0	
+F006	7.500	9.000	video	NTV_Zhivaya_Vanga_20231008.mp4	383.0	385.0	
+F007	9.000	10.500	video	NTV_Zhivaya_Vanga_20231008.mp4	387.0	389.0	
+F008	10.500	12.000	video	NTV_Zhivaya_Vanga_20231008.mp4	520.0	522.0	
+F009	12.000	14.000	video	NTV_Zhivaya_Vanga_20231008.mp4	516.0	518.0	
+F010	14.000	17.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1462.0	1465.0	
+F011	17.000	19.000	video	moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 10, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F012	19.000	21.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1553.0	1556.0	
+F013	21.000	22.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2363.0	2365.0	
+F014	22.500	24.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2365.0	2367.0	
+F015	24.500	26.000	video	YT_VNgKJYxvVzU.mp4	10.0	12.0	
+F016	26.000	27.500	video	YT_VNgKJYxvVzU.mp4	690.0	692.0	
+F017	27.500	30.500	video	YT_VNgKJYxvVzU.mp4	736.0	739.0	
+F018	30.500	33.500	video	NTV_Zhivaya_Vanga_20231008.mp4	391.0	394.0	
+F019	33.500	35.500	video	YT_fRZy0HM6Nyw.mp4	160.0	162.0	
+F020	35.500	37.500	video	YT_VI3v_s2lwro.mp4	80.0	82.0	
+F021	37.500	39.500	video	zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 3, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F022	39.500	41.500	video	newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 8, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F023	41.500	44.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1718.0	1721.0	
+F024	44.500	46.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1438.0	1440.0	
+F025	46.000	47.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1459.0	1461.0	
+F026	47.500	49.500	video				
+F027	49.500	51.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2820.0	2822.0	
+F028	51.500	53.500	video	YT_VNgKJYxvVzU.mp4	250.0	252.0	
+F029	53.500	56.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2370.0	2373.0	
+F030	56.500	58.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1114.0	1116.0	
+F031	58.000	60.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1757.0	1759.0	
+F032	60.000	63.000	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F033	63.000	65.000	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F034	65.000	67.500	video	NTV_Zhivaya_Vanga_20231008.mp4	340.0	342.0	
+F035	67.500	70.500	video	russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F036	70.500	73.500	video				
+F037	73.500	77.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1114.0	1116.0	
+F038	77.000	79.000	video				
+F039	79.000	81.000	video				
+F040	81.000	83.500	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F041	83.500	85.500	video				
+F042	85.500	87.500	video	newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 8, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F043	87.500	89.000	video	YT_VNgKJYxvVzU.mp4	750.0	752.0	
+F044	89.000	92.000	video	YT_LhTTpdRV1YA.mp4	497.0	500.0	
+F045	92.000	95.000	video				
+F046	95.000	97.500	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F047	97.500	99.500	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F048	99.500	101.500	video				
+F049	101.500	104.000	video				
+F050	104.000	106.000	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F051	106.000	107.500	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	2.5	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F052	107.500	109.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1410.0	1412.0	
+F053	109.500	112.500	video	almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 2, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F054	112.500	114.500	video	almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 2, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F055	114.500	117.500	video	YT_LhTTpdRV1YA.mp4	559.0	562.0	
+F056	117.500	121.500	video				
+F057	121.500	124.500	video	poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 1, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F058	124.500	127.000	video				
+F059	127.000	129.500	video				
+F060	129.500	131.500	video	YT_VNgKJYxvVzU.mp4	40.0	42.0	
+F061	131.500	134.000	video				
+F062	134.000	136.500	video	YT_LhTTpdRV1YA.mp4	620.0	622.0	
+F063	136.500	140.500	video				
+F064	140.500	142.500	video				
+F065	142.500	145.000	video	YT_4C0b5tzLysw.mp4	1300.0	1302.0	
+F066	145.000	147.500	video	YT_fRZy0HM6Nyw.mp4	150.0	152.0	
+F067	147.500	150.000	video	YT_fRZy0HM6Nyw.mp4	200.0	202.0	
+F068	150.000	152.000	video	YT_VNgKJYxvVzU.mp4	360.0	363.0	
+F069	152.000	154.000	photo	people/inyushin_viktor/inyushin_viktor_01.jpg			
+F070	154.000	156.500	video	YT_VNgKJYxvVzU.mp4	360.0	363.0	
+F071	156.500	159.000	video	zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 3, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F072	159.000	161.500	photo	foto/beregovoy_cosmonaut.jpg			
+F073	161.500	163.500	video				
+F074	163.500	165.000	photo	foto/tereshkova_air_force.jpg			
+F075	165.000	166.500	photo	people/nikolaev_andriyan/nikolaev_andriyan_01.jpg			
+F076	166.500	169.500	video	zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 3, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F077	169.500	172.000	photo	people/spirkin_aleksandr/spirkin_aleksandr_01.png			
+F078	172.000	174.500	video	moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 4, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F079	174.500	177.500	video	YT_VNgKJYxvVzU.mp4	480.0	483.0	
+F080	177.500	179.500	video	NTV_Zhivaya_Vanga_20231008.mp4	639.0	641.0	
+F081	179.500	181.000	photo	people/kulagina_ninel/kulagina_ninel_01.jpg			
+F082	181.000	182.500	photo	people/dzhuna/dzhuna_01.jpg			
+F083	182.500	185.000	video	YT_4C0b5tzLysw.mp4	1305.0	1307.0	
+F084	185.000	187.000	video	lubyanka_snos_pamyatnika_1991_yt_WkK4Dqc4fEY.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 4, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F085	187.000	190.000	video	NTV_Zhivaya_Vanga_20231008.mp4	664.0	667.0	
+F086	190.000	192.000	video	NTV_Zhivaya_Vanga_20231008.mp4	684.0	687.0	
+F087	192.000	195.500	video	NTV_Zhivaya_Vanga_20231008.mp4	688.0	691.0	
+F088	195.500	198.000	video	moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 4, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F089	198.000	200.000	video	NTV_Zhivaya_Vanga_20231008.mp4	680.0	683.0	
+F090	200.000	202.500	video	YT_fRZy0HM6Nyw.mp4	50.0	52.0	
+F091	202.500	204.500	video	YT_fRZy0HM6Nyw.mp4	163.0	165.0	
+F092	204.500	206.500	video	YT_fRZy0HM6Nyw.mp4	90.0	92.0	
+F093	206.500	209.500	video	YT_fRZy0HM6Nyw.mp4	240.0	243.0	
+F094	209.500	212.000	video	YT_fRZy0HM6Nyw.mp4	170.0	172.0	
+F095	212.000	214.000	video	YT_fRZy0HM6Nyw.mp4	246.0	248.0	
+F096	214.000	217.500	video	YT_fRZy0HM6Nyw.mp4	210.0	213.0	
+F097	217.500	219.500	video	YT_fRZy0HM6Nyw.mp4	216.0	218.0	
+F098	219.500	221.500	video	YT_fRZy0HM6Nyw.mp4	222.0	224.0	
+F099	221.500	223.500	video	YT_fRZy0HM6Nyw.mp4	10.0	12.0	
+F100	223.500	226.000	video	YT_VNgKJYxvVzU.mp4	540.0	542.0	
+F101	226.000	228.500	video				
+F102	228.500	231.000	video	NTV_Zhivaya_Vanga_20231008.mp4	910.0	913.0	
+F103	231.000	234.000	video				
+F104	234.000	237.000	video	rupite_vanga_aerial1_yt_vg0YXSxO8LY.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 9, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F105	237.000	239.500	video	rupite_vanga_aerial1_yt_vg0YXSxO8LY.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 9, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F106	239.500	242.500	video	tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 8, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F107	242.500	244.500	video	newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 8, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F108	244.500	247.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2643.0	2646.0	
+F109	247.500	250.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1010.0	1013.0	
+F110	250.500	252.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2666.0	2669.0	
+F111	252.500	254.500	video	NTV_Zhivaya_Vanga_20231008.mp4	520.0	522.0	
+F112	254.500	256.500	video	YT_VI3v_s2lwro.mp4	40.0	42.0	
+F113	256.500	258.500	video	YT_VNgKJYxvVzU.mp4	610.0	612.0	
+F114	258.500	260.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1550.0	1552.0	
+F115	260.000	263.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1725.0	1728.0	
+F116	263.000	266.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1650.0	1653.0	
+F117	266.500	269.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1725.0	1728.0	
+F118	269.500	271.500	video				
+F119	271.500	274.000	video	YT_VNgKJYxvVzU.mp4	695.0	698.0	
+F120	274.000	276.000	video	NTV_Zhivaya_Vanga_20231008.mp4	513.0	515.0	
+F121	276.000	278.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2575.0	2578.0	
+F122	278.500	281.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1490.0	1493.0	
+F123	281.500	283.500	video	YT_VNgKJYxvVzU.mp4	335.0	338.0	
+F124	283.500	286.000	video	YT_VNgKJYxvVzU.mp4	335.0	338.0	
+F125	286.000	289.000	video				
+F126	289.000	292.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2180.0	2183.0	
+F127	292.000	296.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2189.0	2192.0	
+F128	296.000	298.000	video	NTV_Zhivaya_Vanga_20231008.mp4	525.0	527.0	
+F129	298.000	300.500	photo	people/frolov_semen/frolov_semen_01.jpg			
+F130	300.500	304.000	split				
+F131	304.000	306.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2180.0	2183.0	
+F132	306.500	308.500	photo	people/frolov_semen/frolov_semen_01.jpg			
+F133	308.500	311.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2526.0	2529.0	
+F134	311.000	314.000	video				
+F135	314.000	317.000	video				
+F136	317.000	319.000	video				
+F137	319.000	322.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2632.0	2635.0	
+F138	322.500	324.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2575.0	2577.0	
+F139	324.500	327.000	video	moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 10, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F140	327.000	330.000	video	nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F141	330.000	333.000	video	nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F142	333.000	335.500	video	aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F143	335.500	339.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2676.0	2679.0	
+F144	339.500	343.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2583.0	2587.0	
+F145	343.500	346.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2598.0	2601.0	
+F146	346.500	350.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2680.0	2683.0	
+F147	350.500	354.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1665.0	1668.0	
+F148	354.000	357.000	video				
+F149	357.000	359.000	video	aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F150	359.000	362.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2682.0	2685.0	
+F151	362.000	363.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2643.0	2645.0	
+F152	363.500	367.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2686.0	2689.0	
+F153	367.500	372.000	video				
+F154	372.000	375.500	video				
+F155	375.500	379.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2776.0	2779.0	
+F156	379.500	383.500	video				
+F157	383.500	387.000	video				
+F158	387.000	389.000	video				
+F159	389.000	391.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2788.0	2790.0	
+F160	391.500	393.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2793.0	2795.0	
+F161	393.500	396.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2796.0	2798.0	
+F162	396.500	399.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2367.0	2369.0	
+F163	399.000	402.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1780.0	1783.0	
+F164	402.500	404.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1768.0	1770.0	
+F165	404.000	408.000	video	vojna_hronika_donetsk2014_3.mkv	0.0	5.0	требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F166	408.000	409.500	video				
+F167	409.500	412.500	video	kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 7, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F168	412.500	415.500	video				
+F169	415.500	417.000	video	russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4	0.0	2.5	требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F170	417.000	421.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2776.0	2779.0	
+F171	421.000	424.500	video				
+F172	424.500	428.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2793.0	2796.0	
+F173	428.500	430.500	video				
+F174	430.500	432.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2788.0	2790.0	
+F175	432.500	436.500	video	vojna_hronika_mariupol2022_1.mkv, _2.mkv, _3.mkv	0.0	5.0	требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F176	436.500	439.500	video	vojna_hronika_donetsk2014_3.mkv	0.0	4.0	требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F177	439.500	441.500	video	vojna_hronika_donetsk2014_3.mkv	0.0	3.0	требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F178	441.500	445.500	video				
+F179	445.500	449.000	video	NTV_Zhivaya_Vanga_20231008.mp4	391.0	394.0	
+F180	449.000	451.000	video	russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F181	451.000	453.000	video	russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F182	453.000	454.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2820.0	2822.0	
+F183	454.500	458.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2834.0	2837.0	
+F184	458.500	462.500	video	pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4	0.0	5.0	требует просмотра перед нарезкой (группа 7, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F185	462.500	465.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2841.0	2844.0	
+F186	465.500	468.500	video	pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 7, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F187	468.500	472.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2834.0	2837.0	
+F188	472.000	474.500	video	pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 7, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F189	474.500	477.000	video	pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 7, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F190	477.000	480.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2822.0	2824.0	
+F191	480.000	482.000	video				
+F192	482.000	486.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2838.0	2840.0	
+F193	486.000	489.000	video	vojna_hronika_donetsk2014_3.mkv	0.0	4.0	требует просмотра перед нарезкой (группа 12, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F194	489.000	492.000	video				
+F195	492.000	495.500	video	YT_VNgKJYxvVzU.mp4	280.0	283.0	
+F196	495.500	498.000	video	YT_VNgKJYxvVzU.mp4	286.0	289.0	
+F197	498.000	502.000	rewind	NTV_Zhivaya_Vanga_20231008.mp4	2818.0	2840.0	
+F198	502.000	504.000	rewind	NTV_Zhivaya_Vanga_20231008.mp4	2829.0	2840.0	
+F199	504.000	505.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2818.0	2820.0	
+F200	505.500	510.100	video	NTV_Zhivaya_Vanga_20231008.mp4	2820.0	2824.6	
+F201	510.100	514.700	video	NTV_Zhivaya_Vanga_20231008.mp4	2824.7	2829.3	
+F202	514.700	519.700	split_freeze	NTV_Zhivaya_Vanga_20231008.mp4			
+F203	519.700	521.700	video	NTV_Zhivaya_Vanga_20231008.mp4	2827.5	2829.5	
+F204	521.700	523.700	video	NTV_Zhivaya_Vanga_20231008.mp4	2825.5	2826.5	
+F205	523.700	528.700	video	NTV_Zhivaya_Vanga_20231008.mp4	2827.4	2829.9	
+F206	528.700	532.200	video	YT_VNgKJYxvVzU.mp4	300.0	303.0	
+F207	532.200	535.700	video	YT_VNgKJYxvVzU.mp4	304.0	307.0	
+F208	535.700	538.200	video	YT_VNgKJYxvVzU.mp4	308.0	311.0	
+F209	538.200	541.200	video				
+F210	541.200	544.200	video				
+F211	544.200	547.200	video	NTV_Zhivaya_Vanga_20231008.mp4	2306.0	2309.0	
+F212	547.200	550.200	video	NTV_Zhivaya_Vanga_20231008.mp4	2292.0	2295.0	
+F213	550.200	553.200	video	NTV_Zhivaya_Vanga_20231008.mp4	2696.0	2699.0	
+F214	553.200	556.200	video	nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F215	556.200	559.200	video	nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F216	559.200	561.200	video	nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F217	561.200	565.200	video	nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4	0.0	5.0	требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F218	565.200	567.200	video	nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 6, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F219	567.200	570.000	video	YT_VNgKJYxvVzU.mp4	1145.0	1148.0	
+F220	570.000	574.000	video	YT_VNgKJYxvVzU.mp4	1150.0	1153.0	
+F221	574.000	576.000	video	YT_VNgKJYxvVzU.mp4	1155.0	1158.0	
+F222	576.000	579.000	video	NTV_Zhivaya_Vanga_20231008.mp4	680.0	683.0	
+F223	579.000	581.500	video	NTV_Zhivaya_Vanga_20231008.mp4	395.0	398.0	
+F224	581.500	584.000	video	YT_VNgKJYxvVzU.mp4	755.0	758.0	
+F225	584.000	587.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2682.0	2685.0	
+F226	587.500	590.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2686.0	2689.0	
+F227	590.500	593.500	photo	docs/ikona_sergiy_radonezhsky/ikona_sergiy_radonezhsky_01.webp			
+F228	593.500	595.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2796.0	2798.0	
+F229	595.500	599.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1625.0	1628.0	
+F230	599.500	601.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1630.0	1632.0	
+F231	601.000	604.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1640.0	1643.0	
+F232	604.000	607.500	photo	places/derevyannaya_cerkov_mogilev/derevyannaya_cerkov_mogilev_01.jpg			
+F233	607.500	611.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1656.0	1659.0	
+F234	611.000	613.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1620.0	1623.0	
+F235	613.500	616.500	video				
+F236	616.500	620.000	video				
+F237	620.000	622.500	video				
+F238	622.500	624.500	video				
+F239	624.500	627.500	video				
+F240	627.500	630.000	video	YT_4C0b5tzLysw.mp4	1262.0	1265.0	
+F241	630.000	633.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1760.0	1763.0	
+F242	633.000	635.500	video	YT_VNgKJYxvVzU.mp4	700.0	703.0	
+F243	635.500	639.000	video				
+F244	639.000	641.000	video				
+F245	641.000	644.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1565.0	1568.0	
+F246	644.000	646.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1561.0	1564.0	
+F247	646.500	649.500	video	YT_4C0b5tzLysw.mp4	90.0	93.0	
+F248	649.500	651.500	video				
+F249	651.500	655.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2632.0	2635.0	
+F250	655.500	658.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2768.0	2771.0	
+F251	658.500	661.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2643.0	2646.0	
+F252	661.500	665.500	video	YT_4C0b5tzLysw.mp4	0.0	5.0	
+F253	665.500	667.000	video				
+F254	667.000	669.000	video	YT_LhTTpdRV1YA.mp4	1370.0	1372.0	
+F255	669.000	671.500	video				
+F256	671.500	675.500	video	YT_LhTTpdRV1YA.mp4	1380.0	1384.0	
+F257	675.500	680.000	video				
+F258	680.000	683.000	video	aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F259	683.000	686.500	video	YT_4C0b5tzLysw.mp4	85.0	89.0	
+F260	686.500	689.500	video	aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F261	689.500	692.500	split_freeze				
+F262	692.500	696.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1636.0	1639.0	
+F263	696.500	699.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1660.0	1663.0	
+F264	699.500	701.500	video				
+F265	701.500	705.500	video				
+F266	705.500	708.500	video				
+F267	708.500	710.500	video	aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4	0.0	3.0	требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F268	710.500	713.500	video	YT_VNgKJYxvVzU.mp4	255.0	258.0	
+F269	713.500	717.000	video	YT_VNgKJYxvVzU.mp4	262.0	265.0	
+F270	717.000	720.000	video	moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4	0.0	4.0	требует просмотра перед нарезкой (группа 10, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F271	720.000	722.500	video	YT_VNgKJYxvVzU.mp4	268.0	271.0	
+F272	722.500	726.500	video	YT_VNgKJYxvVzU.mp4	736.0	740.0	
+F273	726.500	730.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1764.0	1767.0	
+F274	730.000	733.500	video				
+F275	733.500	736.500	video	YT_VNgKJYxvVzU.mp4	340.0	343.0	
+F276	736.500	739.500	video	YT_VNgKJYxvVzU.mp4	750.0	753.0	
+F277	739.500	743.500	video	YT_4C0b5tzLysw.mp4	1268.0	1272.0	
+F278	743.500	746.500	video				
+F279	746.500	748.500	video	YT_4C0b5tzLysw.mp4	1275.0	1278.0	
+F280	748.500	751.500	windows3				
+F281	751.500	753.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1521.0	1523.0	
+F282	753.500	756.000	video	meteor_lyrids_earth_night_nasa_archiveorg.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 13, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F283	756.000	758.500	video				
+F284	758.500	761.500	video				
+F285	761.500	764.500	video				
+F286	764.500	768.000	video				
+F287	768.000	770.500	video				
+F288	770.500	774.500	video	YT_VNgKJYxvVzU.mp4	20.0	23.0	
+F289	774.500	778.000	video	YT_VNgKJYxvVzU.mp4	26.0	29.0	
+F290	778.000	780.500	video	YT_VNgKJYxvVzU.mp4	30.0	33.0	
+F291	780.500	783.500	video	NTV_Zhivaya_Vanga_20231008.mp4	0.0	3.0	
+F292	783.500	786.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2370.0	2373.0	
+F293	786.000	788.000	video	NTV_Zhivaya_Vanga_20231008.mp4	4.0	6.0	
+F294	788.000	791.500	video				
+F295	791.500	794.500	video				
+F296	794.500	797.000	video	russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4	0.0	3.5	требует просмотра перед нарезкой (группа 14, файл не проверен глазами по правилу «не считать локально») — точный тайм-код не определён
+F297	797.000	800.500	video				
+F298	800.500	803.000	video				
+F299	803.000	805.000	video				
+F300	805.000	809.000	video	NTV_Zhivaya_Vanga_20231008.mp4	340.0	343.0	
+F301	809.000	810.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1480.0	1482.0	
+F302	810.500	812.000	video	YT_4C0b5tzLysw.mp4	1308.0	1310.0	
+F303	812.000	813.500	video	YT_fRZy0HM6Nyw.mp4	250.0	252.0	
+F304	813.500	815.000	video	YT_VNgKJYxvVzU.mp4	60.0	62.0	
+F305	815.000	816.500	video	NTV_Zhivaya_Vanga_20231008.mp4	1410.0	1412.0	
+F306	816.500	818.500	photo	stills/NTV_Zhivaya_Vanga_20231008_1120s.jpg			
+F307	818.500	821.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2841.0	2844.0	
+F308	821.500	823.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2831.0	2833.0	
+F309	823.000	826.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1772.0	1775.0	
+F310	826.000	829.000	video	NTV_Zhivaya_Vanga_20231008.mp4	2844.0	2847.0	
+F311	829.000	832.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1732.0	1735.0	
+F312	832.000	834.500	video	NTV_Zhivaya_Vanga_20231008.mp4	2831.0	2833.0	
+F313	834.500	837.000	video	NTV_Zhivaya_Vanga_20231008.mp4	1768.0	1771.0	
+F314	837.000	841.000	video				
+F315	841.000	845.000	video				
+F316	845.000	847.500	video				
+F317	847.500	853.500	video	YT_VNgKJYxvVzU.mp4	1180.0	1186.0	
+F318	853.500	859.500	video	NTV_Zhivaya_Vanga_20231008.mp4	387.0	393.0	
+F319	859.500	865.500	video	YT_VNgKJYxvVzU.mp4	760.0	766.0	
