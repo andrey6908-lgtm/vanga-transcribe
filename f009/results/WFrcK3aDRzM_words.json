@@ -1,0 +1,1370 @@
+[
+ {
+  "start": 0.0,
+  "end": 1.14,
+  "word": "How",
+  "p": 0.03
+ },
+ {
+  "start": 1.14,
+  "end": 5.4,
+  "word": "does",
+  "p": 0.69
+ },
+ {
+  "start": 5.4,
+  "end": 5.4,
+  "word": "that",
+  "p": 0.48
+ },
+ {
+  "start": 5.4,
+  "end": 5.68,
+  "word": "fit",
+  "p": 0.98
+ },
+ {
+  "start": 5.68,
+  "end": 6.22,
+  "word": "together?",
+  "p": 0.99
+ },
+ {
+  "start": 6.52,
+  "end": 6.76,
+  "word": "Will",
+  "p": 0.76
+ },
+ {
+  "start": 6.76,
+  "end": 7.0,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 7.0,
+  "end": 7.24,
+  "word": "be",
+  "p": 0.87
+ },
+ {
+  "start": 7.24,
+  "end": 7.74,
+  "word": "forthcoming?",
+  "p": 0.7
+ },
+ {
+  "start": 7.9,
+  "end": 8.46,
+  "word": "Washington,",
+  "p": 0.31
+ },
+ {
+  "start": 9.28,
+  "end": 9.36,
+  "word": "I",
+  "p": 0.99
+ },
+ {
+  "start": 9.36,
+  "end": 9.66,
+  "word": "know",
+  "p": 0.99
+ },
+ {
+  "start": 9.66,
+  "end": 9.86,
+  "word": "that",
+  "p": 0.98
+ },
+ {
+  "start": 9.86,
+  "end": 10.04,
+  "word": "you're",
+  "p": 0.94
+ },
+ {
+  "start": 10.04,
+  "end": 10.38,
+  "word": "holding",
+  "p": 1.0
+ },
+ {
+  "start": 10.38,
+  "end": 10.86,
+  "word": "separate",
+  "p": 0.99
+ },
+ {
+  "start": 10.86,
+  "end": 11.28,
+  "word": "hearings.",
+  "p": 0.99
+ },
+ {
+  "start": 11.4,
+  "end": 11.4,
+  "word": "I",
+  "p": 0.97
+ },
+ {
+  "start": 11.4,
+  "end": 11.58,
+  "word": "will",
+  "p": 0.93
+ },
+ {
+  "start": 11.58,
+  "end": 11.84,
+  "word": "say",
+  "p": 1.0
+ },
+ {
+  "start": 11.84,
+  "end": 12.32,
+  "word": "this.",
+  "p": 1.0
+ },
+ {
+  "start": 13.32,
+  "end": 13.5,
+  "word": "I",
+  "p": 1.0
+ },
+ {
+  "start": 13.5,
+  "end": 13.76,
+  "word": "am",
+  "p": 0.99
+ },
+ {
+  "start": 13.76,
+  "end": 14.3,
+  "word": "convinced",
+  "p": 1.0
+ },
+ {
+  "start": 14.3,
+  "end": 14.82,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 14.82,
+  "end": 15.04,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 15.04,
+  "end": 15.34,
+  "word": "cost",
+  "p": 1.0
+ },
+ {
+  "start": 15.34,
+  "end": 15.68,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 15.68,
+  "end": 16.04,
+  "word": "expansion",
+  "p": 1.0
+ },
+ {
+  "start": 16.04,
+  "end": 16.52,
+  "word": "is",
+  "p": 1.0
+ },
+ {
+  "start": 16.52,
+  "end": 16.94,
+  "word": "real",
+  "p": 1.0
+ },
+ {
+  "start": 16.94,
+  "end": 17.4,
+  "word": "but",
+  "p": 0.64
+ },
+ {
+  "start": 17.4,
+  "end": 17.9,
+  "word": "affordable.",
+  "p": 1.0
+ },
+ {
+  "start": 18.6,
+  "end": 18.7,
+  "word": "I",
+  "p": 1.0
+ },
+ {
+  "start": 18.7,
+  "end": 19.04,
+  "word": "am",
+  "p": 0.99
+ },
+ {
+  "start": 19.04,
+  "end": 19.28,
+  "word": "certain",
+  "p": 1.0
+ },
+ {
+  "start": 19.28,
+  "end": 19.58,
+  "word": "our",
+  "p": 0.98
+ },
+ {
+  "start": 19.58,
+  "end": 20.14,
+  "word": "prospective",
+  "p": 0.86
+ },
+ {
+  "start": 20.14,
+  "end": 20.62,
+  "word": "allies",
+  "p": 0.94
+ },
+ {
+  "start": 20.62,
+  "end": 20.98,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 20.98,
+  "end": 21.28,
+  "word": "willing",
+  "p": 1.0
+ },
+ {
+  "start": 21.28,
+  "end": 21.6,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 21.6,
+  "end": 21.92,
+  "word": "able",
+  "p": 1.0
+ },
+ {
+  "start": 21.92,
+  "end": 22.2,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 22.2,
+  "end": 22.4,
+  "word": "pay",
+  "p": 1.0
+ },
+ {
+  "start": 22.4,
+  "end": 22.78,
+  "word": "their",
+  "p": 1.0
+ },
+ {
+  "start": 22.78,
+  "end": 23.1,
+  "word": "share",
+  "p": 1.0
+ },
+ {
+  "start": 23.1,
+  "end": 23.72,
+  "word": "because",
+  "p": 0.63
+ },
+ {
+  "start": 23.72,
+  "end": 24.0,
+  "word": "in",
+  "p": 0.91
+ },
+ {
+  "start": 24.0,
+  "end": 24.2,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 24.2,
+  "end": 24.5,
+  "word": "long",
+  "p": 1.0
+ },
+ {
+  "start": 24.5,
+  "end": 24.72,
+  "word": "run",
+  "p": 0.98
+ },
+ {
+  "start": 24.72,
+  "end": 24.86,
+  "word": "it",
+  "p": 0.66
+ },
+ {
+  "start": 24.86,
+  "end": 25.08,
+  "word": "will",
+  "p": 1.0
+ },
+ {
+  "start": 25.08,
+  "end": 25.36,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 25.36,
+  "end": 25.68,
+  "word": "cheaper",
+  "p": 1.0
+ },
+ {
+  "start": 25.68,
+  "end": 25.94,
+  "word": "for",
+  "p": 1.0
+ },
+ {
+  "start": 25.94,
+  "end": 26.18,
+  "word": "them",
+  "p": 1.0
+ },
+ {
+  "start": 26.18,
+  "end": 26.46,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 26.46,
+  "end": 26.86,
+  "word": "upgrade",
+  "p": 1.0
+ },
+ {
+  "start": 26.86,
+  "end": 27.18,
+  "word": "their",
+  "p": 1.0
+ },
+ {
+  "start": 27.18,
+  "end": 27.56,
+  "word": "forces",
+  "p": 1.0
+ },
+ {
+  "start": 27.56,
+  "end": 27.9,
+  "word": "within",
+  "p": 0.75
+ },
+ {
+  "start": 27.9,
+  "end": 28.18,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 28.18,
+  "end": 28.64,
+  "word": "alliance",
+  "p": 0.74
+ },
+ {
+  "start": 28.64,
+  "end": 29.14,
+  "word": "than",
+  "p": 0.44
+ },
+ {
+  "start": 29.14,
+  "end": 29.6,
+  "word": "outside",
+  "p": 1.0
+ },
+ {
+  "start": 29.6,
+  "end": 29.9,
+  "word": "it.",
+  "p": 0.99
+ },
+ {
+  "start": 30.2,
+  "end": 30.48,
+  "word": "I",
+  "p": 0.99
+ },
+ {
+  "start": 30.48,
+  "end": 30.74,
+  "word": "will",
+  "p": 1.0
+ },
+ {
+  "start": 30.74,
+  "end": 31.4,
+  "word": "insist",
+  "p": 1.0
+ },
+ {
+  "start": 31.4,
+  "end": 31.8,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 31.8,
+  "end": 32.1,
+  "word": "our",
+  "p": 1.0
+ },
+ {
+  "start": 32.1,
+  "end": 32.4,
+  "word": "old",
+  "p": 0.99
+ },
+ {
+  "start": 32.4,
+  "end": 32.92,
+  "word": "allies",
+  "p": 0.98
+ },
+ {
+  "start": 32.92,
+  "end": 33.46,
+  "word": "share",
+  "p": 1.0
+ },
+ {
+  "start": 33.46,
+  "end": 33.82,
+  "word": "this",
+  "p": 1.0
+ },
+ {
+  "start": 33.82,
+  "end": 34.22,
+  "word": "burden",
+  "p": 1.0
+ },
+ {
+  "start": 34.22,
+  "end": 34.7,
+  "word": "fairly.",
+  "p": 1.0
+ },
+ {
+  "start": 35.16,
+  "end": 35.52,
+  "word": "That",
+  "p": 1.0
+ },
+ {
+  "start": 35.52,
+  "end": 35.78,
+  "word": "is",
+  "p": 1.0
+ },
+ {
+  "start": 35.78,
+  "end": 36.02,
+  "word": "what",
+  "p": 1.0
+ },
+ {
+  "start": 36.02,
+  "end": 36.36,
+  "word": "NATO",
+  "p": 0.99
+ },
+ {
+  "start": 36.36,
+  "end": 36.64,
+  "word": "is",
+  "p": 1.0
+ },
+ {
+  "start": 36.64,
+  "end": 36.86,
+  "word": "all",
+  "p": 1.0
+ },
+ {
+  "start": 36.86,
+  "end": 37.24,
+  "word": "about.",
+  "p": 1.0
+ },
+ {
+  "start": 37.96,
+  "end": 38.12,
+  "word": "I",
+  "p": 0.97
+ },
+ {
+  "start": 38.12,
+  "end": 38.44,
+  "word": "know",
+  "p": 1.0
+ },
+ {
+  "start": 38.44,
+  "end": 38.66,
+  "word": "there",
+  "p": 0.95
+ },
+ {
+  "start": 38.66,
+  "end": 38.82,
+  "word": "are",
+  "p": 0.94
+ },
+ {
+  "start": 38.82,
+  "end": 39.12,
+  "word": "serious",
+  "p": 1.0
+ },
+ {
+  "start": 39.12,
+  "end": 39.48,
+  "word": "people",
+  "p": 1.0
+ },
+ {
+  "start": 39.48,
+  "end": 39.76,
+  "word": "who",
+  "p": 0.99
+ },
+ {
+  "start": 39.76,
+  "end": 40.2,
+  "word": "estimate",
+  "p": 1.0
+ },
+ {
+  "start": 40.2,
+  "end": 40.42,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 40.42,
+  "end": 40.56,
+  "word": "a",
+  "p": 0.99
+ },
+ {
+  "start": 40.56,
+  "end": 40.86,
+  "word": "larger",
+  "p": 1.0
+ },
+ {
+  "start": 40.86,
+  "end": 41.32,
+  "word": "NATO",
+  "p": 1.0
+ },
+ {
+  "start": 41.32,
+  "end": 42.12,
+  "word": "involve",
+  "p": 0.66
+ },
+ {
+  "start": 42.12,
+  "end": 43.38,
+  "word": "people",
+  "p": 0.94
+ },
+ {
+  "start": 43.38,
+  "end": 43.8,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 43.8,
+  "end": 44.0,
+  "word": "we",
+  "p": 0.99
+ },
+ {
+  "start": 44.0,
+  "end": 44.16,
+  "word": "are",
+  "p": 0.99
+ },
+ {
+  "start": 44.16,
+  "end": 44.54,
+  "word": "very",
+  "p": 0.99
+ },
+ {
+  "start": 44.54,
+  "end": 44.94,
+  "word": "closely",
+  "p": 1.0
+ },
+ {
+  "start": 44.94,
+  "end": 45.36,
+  "word": "related",
+  "p": 1.0
+ },
+ {
+  "start": 45.36,
+  "end": 45.7,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 45.7,
+  "end": 45.86,
+  "word": "when",
+  "p": 0.63
+ },
+ {
+  "start": 45.86,
+  "end": 46.16,
+  "word": "it",
+  "p": 1.0
+ },
+ {
+  "start": 46.16,
+  "end": 46.46,
+  "word": "involves",
+  "p": 1.0
+ },
+ {
+  "start": 46.46,
+  "end": 46.82,
+  "word": "our",
+  "p": 0.96
+ },
+ {
+  "start": 46.82,
+  "end": 47.64,
+  "word": "economic",
+  "p": 1.0
+ },
+ {
+  "start": 47.64,
+  "end": 48.0,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 48.0,
+  "end": 48.5,
+  "word": "strategic",
+  "p": 1.0
+ },
+ {
+  "start": 48.5,
+  "end": 49.0,
+  "word": "interests.",
+  "p": 0.91
+ },
+ {
+  "start": 49.56,
+  "end": 49.92,
+  "word": "Now,",
+  "p": 0.98
+ },
+ {
+  "start": 49.92,
+  "end": 50.12,
+  "word": "we",
+  "p": 1.0
+ },
+ {
+  "start": 50.12,
+  "end": 50.42,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 50.42,
+  "end": 50.7,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 50.7,
+  "end": 51.04,
+  "word": "an",
+  "p": 0.98
+ },
+ {
+  "start": 51.04,
+  "end": 51.54,
+  "word": "occupying",
+  "p": 1.0
+ },
+ {
+  "start": 51.54,
+  "end": 51.92,
+  "word": "power",
+  "p": 1.0
+ },
+ {
+  "start": 51.92,
+  "end": 52.2,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 52.2,
+  "end": 52.36,
+  "word": "Europe.",
+  "p": 1.0
+ },
+ {
+  "start": 52.46,
+  "end": 52.6,
+  "word": "We",
+  "p": 1.0
+ },
+ {
+  "start": 52.6,
+  "end": 52.9,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 52.9,
+  "end": 53.18,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 53.18,
+  "end": 53.56,
+  "word": "partner.",
+  "p": 1.0
+ },
+ {
+  "start": 53.56,
+  "end": 54.3,
+  "word": "And",
+  "p": 0.76
+ },
+ {
+  "start": 54.3,
+  "end": 54.54,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 54.54,
+  "end": 54.86,
+  "word": "point",
+  "p": 1.0
+ },
+ {
+  "start": 54.86,
+  "end": 55.1,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 55.1,
+  "end": 55.52,
+  "word": "this",
+  "p": 1.0
+ },
+ {
+  "start": 55.52,
+  "end": 55.96,
+  "word": "is",
+  "p": 0.99
+ },
+ {
+  "start": 55.96,
+  "end": 56.66,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 56.66,
+  "end": 57.16,
+  "word": "NATO",
+  "p": 0.98
+ },
+ {
+  "start": 57.16,
+  "end": 57.78,
+  "word": "does",
+  "p": 0.99
+ },
+ {
+  "start": 57.78,
+  "end": 59.12,
+  "word": "in",
+  "p": 0.55
+ },
+ {
+  "start": 59.12,
+  "end": 59.12,
+  "word": "fact",
+  "p": 1.0
+ },
+ {
+  "start": 59.12,
+  "end": 59.74,
+  "word": "bind",
+  "p": 0.9
+ },
+ {
+  "start": 59.74,
+  "end": 60.22,
+  "word": "us",
+  "p": 1.0
+ },
+ {
+  "start": 60.22,
+  "end": 60.6,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 60.6,
+  "end": 61.02,
+  "word": "Europe",
+  "p": 1.0
+ },
+ {
+  "start": 61.02,
+  "end": 61.28,
+  "word": "in",
+  "p": 0.99
+ },
+ {
+  "start": 61.28,
+  "end": 61.44,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 61.44,
+  "end": 61.68,
+  "word": "way",
+  "p": 1.0
+ },
+ {
+  "start": 61.68,
+  "end": 61.96,
+  "word": "that",
+  "p": 1.0
+ },
+ {
+  "start": 61.96,
+  "end": 62.24,
+  "word": "keeps",
+  "p": 1.0
+ },
+ {
+  "start": 62.24,
+  "end": 62.5,
+  "word": "us",
+  "p": 1.0
+ },
+ {
+  "start": 62.5,
+  "end": 62.78,
+  "word": "there",
+  "p": 1.0
+ },
+ {
+  "start": 62.78,
+  "end": 63.02,
+  "word": "as",
+  "p": 0.99
+ },
+ {
+  "start": 63.02,
+  "end": 63.36,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 63.36,
+  "end": 63.74,
+  "word": "partner",
+  "p": 1.0
+ },
+ {
+  "start": 63.74,
+  "end": 64.02,
+  "word": "and",
+  "p": 0.72
+ },
+ {
+  "start": 64.02,
+  "end": 64.36,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 64.36,
+  "end": 64.6,
+  "word": "as",
+  "p": 0.99
+ },
+ {
+  "start": 64.6,
+  "end": 64.84,
+  "word": "an",
+  "p": 0.99
+ },
+ {
+  "start": 64.84,
+  "end": 65.38,
+  "word": "occupying",
+  "p": 1.0
+ },
+ {
+  "start": 65.38,
+  "end": 65.7,
+  "word": "power,",
+  "p": 1.0
+ },
+ {
+  "start": 65.76,
+  "end": 65.9,
+  "word": "but",
+  "p": 1.0
+ },
+ {
+  "start": 65.9,
+  "end": 66.12,
+  "word": "as",
+  "p": 0.99
+ },
+ {
+  "start": 66.12,
+  "end": 66.42,
+  "word": "an",
+  "p": 1.0
+ },
+ {
+  "start": 66.42,
+  "end": 67.0,
+  "word": "invited",
+  "p": 1.0
+ },
+ {
+  "start": 67.0,
+  "end": 67.94,
+  "word": "partner.",
+  "p": 1.0
+ },
+ {
+  "start": 68.38,
+  "end": 68.9,
+  "word": "And",
+  "p": 0.98
+ },
+ {
+  "start": 68.9,
+  "end": 69.22,
+  "word": "I",
+  "p": 1.0
+ },
+ {
+  "start": 69.22,
+  "end": 69.68,
+  "word": "believe",
+  "p": 1.0
+ },
+ {
+  "start": 69.68,
+  "end": 70.22,
+  "word": "that",
+  "p": 0.99
+ },
+ {
+  "start": 70.22,
+  "end": 70.78,
+  "word": "if",
+  "p": 0.98
+ },
+ {
+  "start": 70.78,
+  "end": 71.04,
+  "word": "we",
+  "p": 1.0
+ },
+ {
+  "start": 71.04,
+  "end": 71.34,
+  "word": "do",
+  "p": 1.0
+ },
+ {
+  "start": 71.34,
+  "end": 72.06,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 72.06,
+  "end": 72.5,
+  "word": "stay",
+  "p": 1.0
+ },
+ {
+  "start": 72.5,
+  "end": 72.8,
+  "word": "there",
+  "p": 1.0
+ },
+ {
+  "start": 72.8,
+  "end": 73.18,
+  "word": "now",
+  "p": 1.0
+ },
+ {
+  "start": 73.18,
+  "end": 74.48,
+  "word": "and",
+  "p": 0.83
+ },
+ {
+  "start": 74.48,
+  "end": 74.96,
+  "word": "say,",
+  "p": 0.9
+ },
+ {
+  "start": 75.14,
+  "end": 75.16,
+  "word": "let",
+  "p": 0.5
+ },
+ {
+  "start": 75.16,
+  "end": 75.44,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 75.44,
+  "end": 75.88,
+  "word": "Europeans",
+  "p": 1.0
+ },
+ {
+  "start": 75.88,
+  "end": 76.18,
+  "word": "do",
+  "p": 1.0
+ },
+ {
+  "start": 76.18,
+  "end": 76.5,
+  "word": "it,",
+  "p": 1.0
+ },
+ {
+  "start": 76.66,
+  "end": 77.06,
+  "word": "history",
+  "p": 1.0
+ },
+ {
+  "start": 77.06,
+  "end": 77.34,
+  "word": "will",
+  "p": 1.0
+ },
+ {
+  "start": 77.34,
+  "end": 77.5,
+  "word": "show",
+  "p": 1.0
+ },
+ {
+  "start": 77.5,
+  "end": 77.72,
+  "word": "us",
+  "p": 1.0
+ },
+ {
+  "start": 77.72,
+  "end": 77.92,
+  "word": "that",
+  "p": 1.0
+ },
+ {
+  "start": 77.92,
+  "end": 78.12,
+  "word": "we",
+  "p": 1.0
+ },
+ {
+  "start": 78.12,
+  "end": 78.28,
+  "word": "will",
+  "p": 1.0
+ },
+ {
+  "start": 78.28,
+  "end": 78.54,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 78.54,
+  "end": 78.92,
+  "word": "back,",
+  "p": 1.0
+ },
+ {
+  "start": 78.92,
+  "end": 79.66,
+  "word": "and",
+  "p": 1.0
+ },
+ {
+  "start": 79.66,
+  "end": 79.84,
+  "word": "we",
+  "p": 1.0
+ },
+ {
+  "start": 79.84,
+  "end": 80.04,
+  "word": "will",
+  "p": 1.0
+ },
+ {
+  "start": 80.04,
+  "end": 80.3,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 80.3,
+  "end": 80.64,
+  "word": "back",
+  "p": 1.0
+ },
+ {
+  "start": 80.64,
+  "end": 80.84,
+  "word": "at",
+  "p": 1.0
+ },
+ {
+  "start": 80.84,
+  "end": 81.12,
+  "word": "much",
+  "p": 0.98
+ },
+ {
+  "start": 81.12,
+  "end": 81.5,
+  "word": "greater",
+  "p": 1.0
+ },
+ {
+  "start": 81.5,
+  "end": 82.08,
+  "word": "cost",
+  "p": 0.99
+ },
+ {
+  "start": 82.08,
+  "end": 82.46,
+  "word": "than",
+  "p": 0.95
+ },
+ {
+  "start": 82.46,
+  "end": 82.64,
+  "word": "if",
+  "p": 1.0
+ },
+ {
+  "start": 82.64,
+  "end": 82.88,
+  "word": "were",
+  "p": 0.3
+ },
+ {
+  "start": 82.88,
+  "end": 83.06,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 83.06,
+  "end": 83.24,
+  "word": "do",
+  "p": 1.0
+ },
+ {
+  "start": 83.24,
+  "end": 83.44,
+  "word": "it",
+  "p": 0.99
+ },
+ {
+  "start": 83.44,
+  "end": 83.92,
+  "word": "now",
+  "p": 1.0
+ },
+ {
+  "start": 83.92,
+  "end": 84.26,
+  "word": "at",
+  "p": 0.9
+ },
+ {
+  "start": 84.26,
+  "end": 84.48,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 84.48,
+  "end": 84.76,
+  "word": "lesser",
+  "p": 1.0
+ },
+ {
+  "start": 84.76,
+  "end": 85.26,
+  "word": "cost",
+  "p": 1.0
+ },
+ {
+  "start": 85.26,
+  "end": 85.78,
+  "word": "as",
+  "p": 0.86
+ },
+ {
+  "start": 85.78,
+  "end": 86.1,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 86.1,
+  "end": 86.4,
+  "word": "partner",
+  "p": 1.0
+ },
+ {
+  "start": 86.4,
+  "end": 86.8,
+  "word": "and",
+  "p": 0.89
+ },
+ {
+  "start": 86.8,
+  "end": 87.1,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 87.1,
+  "end": 87.4,
+  "word": "as",
+  "p": 0.99
+ },
+ {
+  "start": 87.4,
+  "end": 87.66,
+  "word": "someone",
+  "p": 1.0
+ },
+ {
+  "start": 87.66,
+  "end": 87.86,
+  "word": "that",
+  "p": 0.95
+ },
+ {
+  "start": 87.86,
+  "end": 88.08,
+  "word": "has",
+  "p": 1.0
+ },
+ {
+  "start": 88.08,
+  "end": 88.26,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 88.26,
+  "end": 88.46,
+  "word": "go",
+  "p": 0.99
+ },
+ {
+  "start": 88.46,
+  "end": 88.66,
+  "word": "dig",
+  "p": 0.99
+ },
+ {
+  "start": 88.66,
+  "end": 88.84,
+  "word": "them",
+  "p": 0.95
+ },
+ {
+  "start": 88.84,
+  "end": 89.14,
+  "word": "out",
+  "p": 1.0
+ },
+ {
+  "start": 89.14,
+  "end": 89.4,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 89.4,
+  "end": 89.54,
+  "word": "a",
+  "p": 0.96
+ },
+ {
+  "start": 89.54,
+  "end": 89.9,
+  "word": "mess.",
+  "p": 1.0
+ }
+]
