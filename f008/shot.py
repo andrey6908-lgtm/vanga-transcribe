@@ -796,12 +796,15 @@ CROP_RULES = {
     "hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv": {"top": 0.10, "bottom": 0.18},  # hromadske.tv лого+укр. нижняя плашка
     "hronika_crimea2014_1.mkv": {"top": 0.16, "right": 0.16}, "hronika_crimea2014_2.mkv": {"top": 0.16, "right": 0.16},  # euronews верх-право (12% не срезал до конца — К4 №4)
     "hronika_trial2017_2.mkv": {"top": 0.12, "left": 0.12},  # euronews верх-лево (K8 №10)
+    "hronika_farewellgorbachev2022_1.mkv": {"top": 0.10, "bottom": 0.10, "left": 0.10, "right": 0.10},  # его
+    # слово 28.12 (K10 №8): кроп углов 10% — на случай мелких служебных тегов канала-источника
     "hronika_trial2017_3.mkv": {"top": 0.12, "left": 0.12},  # его слово 28.12 (K8 №12): «маленькое» в katalog —
     # тот же euronews-класс логотипа, что у _2, крops не было вообще (ни одной записи в словаре)
     "hronika_march2014_1.mkv": {"top": 0.16, "left": 0.12, "bottom": 0.10, "right": 0.10},  # его слово 28.12
     # (K8, 2:27 «Немцов с мегафоном» — лого видно в ДРУГОМ месте кадра, не только верх-лево): крупный план
     # на этом отрезке иначе скомпонован, добавлены bottom/right на случай другой позиции тега
-    "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
+    "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.16, "right": 0.14},  # его слово 28.12
+    # (K10 №8, повтор): bottom-only не добрал нижний-правый угол (cbctv.az) — усилен bottom, добавлен right
     "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.18, "left": 0.10, "bottom": 0.12, "right": 0.10},  # его слово
     # 28.12 (K6 №8, повтор на 164с): top+left всё ещё не убрало RTÉ — добавлены bottom/right на случай
     # нижней трети/правого тега (ключ проверен байт-в-байт, совпадает с kwargs['name'])
@@ -851,6 +854,9 @@ CROP_RULES = {
 # (новый номер той же серии добавится позже), подставляем кроп семейства, а не голый DEFAULT_CROP
 CROP_PREFIX_RULES = [("hronika_georgia2008_", {"top": 0.14}), ("hronika_summit2014_", {"top": 0.14}), ("hronika_nucleardrills_", {"top": 0.14})]
 def crop_for(name):
+    # его слово 28.12 (K10 №8): «CROP_RULES должны матчиться по basename» — защитный normalize на случай,
+    # если где-то в вызов попадёт имя с путём (video/..., video/dobor/...) вместо голого basename
+    name = os.path.basename(name)
     if name in CROP_RULES: return CROP_RULES[name]
     for pref, rule in CROP_PREFIX_RULES:
         if name.startswith(pref): return rule
@@ -1137,8 +1143,8 @@ def sh_chasy_2331(tt, d, t, bg_key=None, digits=True, flash_in=True):
     return flash(out, tt, 0.1, 0.6) if flash_in else out
 
 # ── финал: титры источников поверх хроники, затем призыв подписаться (одна вставка вместо двух спеков)
-def sh_titry_cta(tt, d, t, credit_lines, titles_dur=6.0, bg_key=None, **cta_kw):
-    if tt < titles_dur: return sh_credits(tt, titles_dur, t, credit_lines, bg_key=bg_key)
+def sh_titry_cta(tt, d, t, credit_lines, titles_dur=6.0, bg_key=None, bg=None, **cta_kw):
+    if tt < titles_dur: return sh_credits(tt, titles_dur, t, credit_lines, bg_key=bg_key, bg=bg)
     return sh_cta(tt - titles_dur, d - titles_dur, t, **cta_kw)
 
 def sh_name(tt, d, t, name, role, seed=109, stamp_=None):
@@ -1147,9 +1153,13 @@ def sh_name(tt, d, t, name, role, seed=109, stamp_=None):
     if stamp_: lays.append(stamp(stamp_, C.seg(tt, 0.7, 1.1), W * 0.68, H * 0.62, C.GREY, -6, 60))
     return flash(C.over(img, *lays).convert("RGB"), tt, 0.08, 0.4)
 
-def sh_credits(tt, d, t, lines, speed=64.0, bg_key=None):
+def sh_credits(tt, d, t, lines, speed=64.0, bg_key=None, bg=None):
     """бегущие титры источников поверх живой картинки (его слово 23.12: в конце — титры источников)"""
-    img = ambient_bg(tt, d, 5, dark=0.62) if not bg_key else C.fade(grade(C.kb(f5.foto(bg_key), tt / max(d, 0.1), 0.08, 0.5, 0.4), 0.6), 0.38)
+    # его слово 28.12 (K10 №8): «поверх живого roll, не поверх фото студии» — bg=(roll,...) никогда не
+    # доходил сюда (parse_titry_cta его выбрасывал начисто), добавлен реальный путь
+    if bg: img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), 0.55)
+    elif bg_key: img = C.fade(grade(C.kb(f5.foto(bg_key), tt / max(d, 0.1), 0.08, 0.5, 0.4), 0.6), 0.38)
+    else: img = ambient_bg(tt, d, 5, dark=0.62)
     if img is None: img = lamp_bg(tt, d, 99)
     lay = C.layer(); dd = ImageDraw.Draw(lay); f1 = C.font("head_r", 44 * SS); f2 = C.font("head_l", 30 * SS)
     y0 = H + 40 - speed * tt
