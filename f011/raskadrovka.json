@@ -3148,7 +3148,8 @@
   "base": {
    "type": "photo",
    "file": "adzhubei_jakobson_sakharov_1963.jpg",
-   "motion": "pan_r"
+   "motion": "pan_r",
+   "cy": 0.15
   },
   "overlays": [
    {
