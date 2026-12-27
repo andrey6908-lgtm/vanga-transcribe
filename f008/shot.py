@@ -634,13 +634,13 @@ def crop_edges(im, top=0.0, bottom=0.0, left=0.0, right=0.0):
 CROP_RULES = {
     "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх)
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
-    "hronika_donetsk2014_2.mkv": {"bottom": 0.22},  # жёлтый таймкод агентства (лист №4: 14%→22%, всё ещё виден)
+    "hronika_donetsk2014_2.mkv": {"bottom": 0.40},  # 14→22→40% — прежние попытки визуально не меняли ничего, подозреваю штамп ниже, чем казалось
     "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
     "hronika_kherson2022_3.mkv": {"top": 0.10},     # лого BBC вверху (правки листа №3: заменили _1 на _3, чистый кадр по katalog.tsv)
     # Сетевизор — композит плеера (кольцевой логотип-«пластинка» справа, значки сверху) — кадрируем плотнее
     # в студийную камеру (лист №4: прежний кроп не убрал логотип/значки)
-    "n8zamena_setevizor_1_dfSrZU97ER4.mkv": {"top": 0.22, "right": 0.45, "bottom": 0.03, "left": 0.03},
-    "n8zamena_setevizor_2_dfSrZU97ER4.mkv": {"top": 0.22, "right": 0.45, "bottom": 0.03, "left": 0.03},
+    "n8zamena_setevizor_1_dfSrZU97ER4.mkv": {"top": 0.30, "right": 0.55, "bottom": 0.05, "left": 0.05},
+    "n8zamena_setevizor_2_dfSrZU97ER4.mkv": {"top": 0.30, "right": 0.55, "bottom": 0.05, "left": 0.05},
 }
 DEFAULT_CROP = {"top": 0.03, "bottom": 0.03, "left": 0.03, "right": 0.03}  # общий кроп 6% (мелкие лого по углам)
 def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5, zoom=0.04, word_=None):
