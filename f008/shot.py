@@ -787,7 +787,8 @@ CROP_RULES = {
     "hronika_march2014_1.mkv": {"top": 0.14},  # Nevex.TV верх-лево
     "hronika_nucleardrills_3.mkv": {"top": 0.14, "bottom": 0.14},  # cbctv низ-право (поверх общего top=0.14 у nucleardrills_)
     "hronika_inaug2024_1_yVvUk0JmDMo.mkv": {"top": 0.18, "left": 0.10},  # RTÉ News верх-лево (12% top-only не убрал — K6 №3)
-    "G_vj1IIlqGeu8.mkv": {"top": 0.12, "bottom": 0.16},  # BBC верх-лево + англ. субтитр «Now aged 85…»/NEWS низ (K9 №5)
+    "G_vj1IIlqGeu8.mkv": {"top": 0.12, "bottom": 0.18, "left": 0.10},  # его слово 28.12 (K7 №5): постоянные англ.
+    # субтитры/NEWS-бug у этого файла — не одно окно, кроп навсегда шире (было bottom=0.16, без left)
     "G9_qYVsKoQXATY.webm": {"top": 0.12, "bottom": 0.28},  # лого BBC сверху-слева + субтитры снизу (лист №4: 20%→28%, + верх) — подтверждено листом, работает
     "G11_q1uvWql_7J4.webm": {"bottom": 0.08, "right": 0.08},  # лого «Дождь» внизу-справа
     "hronika_kherson2022_1.mkv": {"top": 0.10},     # лого «Sun» вверху-справа
@@ -1068,14 +1069,22 @@ def sh_dokument(tt, d, t, key, place, date=None, lines=(), strike_word=None, str
             hd.rectangle([hx * SS, (hy - 22) * SS, (hx + hw) * SS, (hy + 22) * SS], fill=(255, 214, 51, int(130 * C.clamp(kh))))
             lays.append(C.done(hlay))
     tx = W * 0.32 + pw / 2 + 60
+    # его слово 28.12 (K2 №13): подсветка/строка рисовалась ФИКСИРОВАННЫМ px=50 без проверки ширины —
+    # у длинной lines=[...] строка уезжает за правый край кадра (safe-зоны). Меряем и уменьшаем кегль.
+    maxw_lines = W - SAFE_X - tx
+    _probe2 = C.layer(); _d2 = ImageDraw.Draw(_probe2)
+    px_lines = 50
+    for ln in lines:
+        tw_ = C.text_w(_d2, ln, C.font("head", px_lines * SS), 0.08)
+        if tw_ > maxw_lines * SS: px_lines = max(28, int(px_lines * maxw_lines * SS / tw_))
     for i, ln in enumerate(lines):
         k = C.seg(tt, 0.4 + i * 0.25, 0.75 + i * 0.25)
         col = C.RED if i == light_line else C.WHITE
-        lays.append(word(ln, k, H * 0.4 + i * 70, 50, 0.08, col, tx, "ls"))
+        lays.append(word(ln, k, H * 0.4 + i * 70, px_lines, 0.08, col, tx, "ls"))
         if strike_word and i == strike_line:
             ks = C.seg(tt, 0.9 + i * 0.25, 1.3 + i * 0.25)
             if ks > 0:
-                dd = ImageDraw.Draw(Image.new("RGBA", (4, 4))); tw2 = C.text_w(dd, ln, C.font("head", 50 * SS), 0.08) / SS
+                dd = ImageDraw.Draw(Image.new("RGBA", (4, 4))); tw2 = C.text_w(dd, ln, C.font("head", px_lines * SS), 0.08) / SS
                 lays.append(red_line(ks, tx, tx + tw2, H * 0.4 + i * 70 + 10, 5))
     return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.45)
 

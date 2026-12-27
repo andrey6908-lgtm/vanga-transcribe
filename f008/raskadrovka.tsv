@@ -17,7 +17,7 @@ K1	11	4	сл:вранье	1.5	foto	photo/dobor/nemtsov_2015_03.jpg;crop=глаз
 K1	12	5	н	1.5	counter	«2:37:00» обратный отсчёт поверх кадра 11 (тот же фон продолжается)	счётчик стартует и бежит	tick
 K1	13	5	сл:часов	0.5	chasy_2331	чёрный, без цифр	резкий срез в чёрное	boom_lo
 K1	14	5	к	1.0	roll	video/dobor/hronika_memorialmarch2015_3.mkv 0:08–0:09;place=Москва · 2015	цветы, свечи, наезд	—
-K1	15	6	н	2.0	calendar	февраль → январь 2015, листы назад; фон roll video/G11_q1uvWql_7J4.webm 9:36–9:38;place=«Дождь» · декабрь 2014	календарь перелистывается назад поверх входа Горбачёва в кадр	rustle
+K1	15	6	н	2.0	calendar	февраль → январь 2015, листы назад; фон roll video/G11_q1uvWql_7J4.webm 10:22–10:24;place=«Дождь» · декабрь 2014	календарь перелистывается назад поверх входа Горбачёва в кадр	rustle
 K1	16	6	сл:страшнее	2.0	roll	video/G9_qYVsKoQXATY.webm 0:40–0:42;place=Би-би-си · 2019	Горбачёв крупно; плашка «Михаил Горбачёв»	knock
 K1	17	7	н	1.5	roll	video/G9_qYVsKoQXATY.webm 0:55–0:56.50;place=Би-би-си · 2019	лицо; надпись-имя «МИХАИЛ ГОРБАЧЁВ» (name)	—
 K1	18	7	сл:Немецкому	2.0	dokument	key=doc_shpigel_0115;place=«Шпигель»;date=январь 2015;light_line=1	обложка подлетает и раскрывается, строка загорается	sweep_hi
@@ -27,9 +27,9 @@ K1	21	7	сл:ядерной	1.5	roll	video/G9_qYVsKoQXATY.webm 1:10–1:11.50;pl
 K1	22	8	н	1.5	roll	video/N4_tfDNXWT_aww_full.mkv 0:00–0:01.5;place=Москва · марш · 15.03.2014	Немцов на трибуне	tap
 K1	23	8	сл:Крыме	1.5	roll	video/G11_q1uvWql_7J4.webm 9:40–9:41.50;place=«Дождь» · декабрь 2014	Горбачёв в студии	tap
 K1	24	8	сл:противоположное	2.0	map	Крым светится и пульсирует; date=март 2014; подпись «карта условная»; фон roll hronika_crimea2014_1.mkv 0:00–0:02 притемнён	карта Крыма поверх хроники (НЕ karta_yug — другая проекция, крупный Крым)	pop
-K1	25	9	н	2.0	split2	left=foto nemtsov_2015_04 (окно записи без звука), right=roll G9 0:43–0:45; merge_at=+1.0	половины съезжаются, шов по центру	boom_lo
-K1	26	9	сл:услышали	2.0	roll	video/hronika_donetsk2014_3.mkv 0:44–0:46;place=Донецк · 2014	дым над домами; плашка «Донецк · 7 августа 2014»	—
-K1	27	10	н	1.5	roll	video/N5_WFii6wFqPC4.mkv 0:15–0:16.5;place=Радио Свобода · 3.09.2014	Немцов в студии	tap
+K1	25	9	н	2.0	split2	left=foto nemtsov_2015_04 (окно записи без звука), right=roll G9 0:43–0:45; merge_at=+1.0;num=False	половины съезжаются, шов по центру	boom_lo
+K1	26	9	сл:услышали	2.0	roll	video/hronika_donetsk2014_2.mkv 0:00–0:02;place=Донецк · 2014	дым над домами; плашка «Донецк · 7 августа 2014»	—
+K1	27	10	н	1.5	roll	video/N5_WFii6wFqPC4.mkv 9:30–9:31.5;place=Радио Свобода · 3.09.2014	Немцов в студии	tap
 K1	28	10	сл:города	2.0	karta_yug	points=[(Запорожье,+0.3),(Херсон,+0.9)];open_names=False;date=сентябрь 2014;bg=roll hronika_mariupol2022_3.mkv 0:00–0:02	две точки загораются, названия закрыты плашками	tap, tap
 K1	29	10	сл:сводок	2.0	roll	video/hronika_mariupol2022_3.mkv 0:04–0:06;place=Мариуполь · 2022	съёмка с воздуха; в углу бегут цифры «2014 → 2022» (counter мини)	—
 K1	30	11	н	2.0	roll	video/hronika_nucleardrills_3.mkv 0:00–0:02;place=учения	ТЭЛ выезжает из ангара	sweep_lo
@@ -136,7 +136,7 @@ K3	127	52	сл:эмиграция	3.0	foto	photo/dobor/nemtsov_2011_04.jpg	Не�
 K3	128	53	н	2.5	act	карта России трескается и собирается обратно (karta: треск+сбор); фон roll video/hronika_march2014_2.mkv 0:20–0:22.5;place=Москва · 2014 притемнён	«не развалилась»	knock
 K3	129	54	н	2.5	map	Украина проявляется контуром; «карта условная»; фон roll hronika_crimea2014_1.mkv 0:08–0:10.5 притемнён	6-я карта	pop
 K3	130	54	сл:шесть	2.0	counter	«2008 · 2014»; фон roll hronika_crimea2014_1.mkv 0:08–0:10.5 притемнён	переход лет	tick
-K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 9:53–9:56; num=False	по разные стороны; удар	boom_lo
+K3	131	55	н	3.0	split2	left=roll milan 53:00–53:03, right=roll G11 10:23–10:26; num=False	по разные стороны; удар (src_start = кадр 165 622.0 + 1.0 = 623.0, как просил)	boom_lo
 K4	132	56	н	2.5	roll	video/hronika_crimea2014_1.mkv 0:18–0:20.5;place=Крым · конец февраля 2014	человек с флажком, техника; «2014» крупно	knock
 K4	133	56	сл:вооружённые	2.5	roll	video/hronika_crimea2014_2.mkv 0:03–0:05.5;place=Крым · 2014	люди в форме на крыше базы	—
 K4	134	57	н	2.5	roll	video/dobor/hronika_sovfed20140301_1_Xp26xDYBQ1M.mkv 0:00–0:02.5;place=Совет Федерации · 1.03.2014	сюжет о согласии	tap

@@ -461,8 +461,12 @@ def parse_golos_okno(istochnik):
     kv = parse_kv(istochnik)
     kwargs = {}
     if "n" in kv:
-        try: kwargs["n"] = int(kv["n"])
-        except ValueError: pass
+        # его слово 28.12 (K10 №2, падал): «n=157;mute;foto=...» — голый флаг «mute» без «=» не виден
+        # parse_kv как граница ключа, lookahead пропускает его и ловит хвост в value «n» целиком
+        # («157;mute») — int() падал молча (except ValueError: pass), n никогда не ставился → StopIteration
+        # в sh_golos_okno. Берём только ведущие цифры, не всё значение целиком.
+        m = re.match(r"\s*(\d+)", kv["n"])
+        if m: kwargs["n"] = int(m.group(1))
     for k in ("kto", "gde", "data"):
         if k in kv: kwargs[k] = kv[k]
     if "foto" in kv:
