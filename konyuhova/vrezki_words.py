@@ -59,19 +59,28 @@ def cut(path, ws, we, out):
 
 def main():
     src = sys.argv[1]
+    # опционально 3-й аргумент -- список note через запятую, чтобы пересчитать только их
+    # (ретрай после пустого/галлюцинированного результата на тихом/музыкальном куске)
+    only = set(sys.argv[2].split(",")) if len(sys.argv) > 2 and sys.argv[2] else None
     cfg = SOURCES[src]
     os.makedirs(OUT, exist_ok=True)
     m = whisper.load_model("large-v3", device="cpu")
-    all_words = []
+    out_json = os.path.join(OUT, "words_%s.json" % src)
+    all_words = json.load(open(out_json)) if (only and os.path.exists(out_json)) else []
     path = os.path.join(RAW, cfg["file"])
     for i, b in enumerate(cfg["blocks"]):
+        if only and b["note"] not in only:
+            continue
         clip = os.path.join(OUT, "blk_%s_%d.wav" % (src, i))
         cut(path, b["ws"], b["we"], clip)
-        r = m.transcribe(clip, language="ru", word_timestamps=True,
-                          condition_on_previous_text=False, initial_prompt=PROMPT)
+        # без initial_prompt и с condition_on_previous_text по умолчанию (True) --
+        # первая попытка с жёстким prompt+condition=False на тихих/музыкальных кусках
+        # (в42, в6+в105) давала галлюцинацию "Субтитры создавал DimaTorzok" вместо речи.
+        r = m.transcribe(clip, language="ru", word_timestamps=True)
         text = " ".join(seg["text"].strip() for seg in r["segments"])
         print("=== %s %s (%s) окно %.1f-%.1f ===" % (src, cfg["file"], b["note"], b["ws"], b["we"]))
         print(text)
+        all_words = [w for w in all_words if w["block"] != b["note"]]
         for seg in r["segments"]:
             for wd in seg.get("words", []):
                 all_words.append({"src": src, "block": b["note"], "file": cfg["file"],
@@ -79,7 +88,6 @@ def main():
                                    "start": round(b["ws"] + wd["start"], 2),
                                    "end": round(b["ws"] + wd["end"], 2),
                                    "p": round(wd.get("probability", 0), 2)})
-    out_json = os.path.join(OUT, "words_%s.json" % src)
     json.dump(all_words, open(out_json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("слов всего (%s):" % src, len(all_words))
 
