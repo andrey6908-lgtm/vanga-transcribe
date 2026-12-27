@@ -12,12 +12,12 @@
   "src": "NTV",
   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
   "start": "43:05.3",
-  "end": "43:12.7",
+  "end": "43:12.5",
   "titr": ""
  },
  "6": {
   "type": "vrezka",
-  "src": "VNgKJYxvVzU",
+  "src": "VNG",
   "file": "YT_VNgKJYxvVzU.mp4",
   "start": "12:16.6",
   "end": "12:20.6",
@@ -25,7 +25,7 @@
  },
  "16": {
   "type": "vrezka",
-  "src": "LhTTpdRV1YA",
+  "src": "LTV",
   "file": "YT_LhTTpdRV1YA.mp4",
   "start": "8:27.6",
   "end": "8:37.6",
@@ -33,9 +33,9 @@
  },
  "20": {
   "type": "vrezka",
-  "src": "LhTTpdRV1YA",
+  "src": "LTV",
   "file": "YT_LhTTpdRV1YA.mp4",
-  "start": "9:27.0",
+  "start": "9:27.3",
   "end": "9:35.6",
   "titr": ""
  },
@@ -44,7 +44,7 @@
   "src": "NTV",
   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
   "start": "45:22.1",
-  "end": "45:30.1",
+  "end": "45:30.4",
   "titr": ""
  },
  "42": {
@@ -59,8 +59,8 @@
   "type": "vrezka",
   "src": "NTV",
   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-  "start": "43:14.5",
-  "end": "43:27.5",
+  "start": "43:14.7",
+  "end": "43:27.3",
   "titr": ""
  },
  "55": {
@@ -68,14 +68,14 @@
   "src": "NTV",
   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
   "start": "44:03.8",
-  "end": "44:16.8",
+  "end": "44:18.2",
   "titr": ""
  },
  "59": {
   "type": "vrezka",
   "src": "NTV",
   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-  "start": "44:40.2",
+  "start": "44:40.4",
   "end": "44:42.4",
   "titr": ""
  },
@@ -84,7 +84,7 @@
   "src": "NTV",
   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
   "start": "46:16.0",
-  "end": "46:27.0",
+  "end": "46:28.0",
   "titr": ""
  },
  "70": {
@@ -100,7 +100,7 @@
   "src": "NTV",
   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
   "start": "47:28.2",
-  "end": "47:32.2",
+  "end": "47:32.4",
   "titr": ""
  },
  "77": {
@@ -137,15 +137,15 @@
  },
  "100": {
   "type": "vrezka",
-  "src": "LhTTpdRV1YA",
+  "src": "LTV",
   "file": "YT_LhTTpdRV1YA.mp4",
   "start": "23:12.3",
-  "end": "23:24.3",
+  "end": "23:24.7",
   "titr": ""
  },
  "105": {
   "type": "vrezka",
-  "src": "VNgKJYxvVzU",
+  "src": "VNG",
   "file": "YT_VNgKJYxvVzU.mp4",
   "start": "12:14.6",
   "end": "12:23.6",
