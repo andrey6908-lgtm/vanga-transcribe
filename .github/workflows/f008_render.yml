@@ -39,8 +39,14 @@ jobs:
           # f008-foto: несколько тарболов (добор Яндексом, photo/dobor+docs) — у части вложенные папки по slug,
           # распаковываем все и расплющиваем на один уровень (его слово 26.12/Sonnet-Д1: ph()/apath() ищут
           # файл по basename прямо в archiv/foto_sbor, вложенность не ищут)
-          (gh release download f008-foto -R ${{ github.repository }} -p "*.tar" -D . --clobber && for t in *.tar; do tar xf "$t" -C archiv/foto_sbor; done && rm -f *.tar) || echo "фото ещё не собраны"
-          find archiv/foto_sbor -mindepth 2 -type f -exec mv -f {} archiv/foto_sbor/ \; 2>/dev/null
+          # его слово 27.12 (разбор K1): f008_photo_all.tar и добор-тарболы (dobor1/dobor2) нумеруют свои
+          # фото НЕЗАВИСИМО («nemtsov_2015_04.jpg» в обоих — РАЗНЫЕ снимки) — f008_photo_all.tar качаем и
+          # расплющиваем ПЕРВЫМ (канон, совпадает с H:), добор-тарболы следом, но mv БЕЗ -f (-n, no-clobber):
+          # если basename уже есть — не трогаем, кто первый принёс файл, тот и остаётся (а не кто последний)
+          (gh release download f008-foto -R ${{ github.repository }} -p "f008_photo_all.tar" -D . --clobber && tar xf f008_photo_all.tar -C archiv/foto_sbor && rm -f f008_photo_all.tar) || echo "photo_all ещё не собран"
+          find archiv/foto_sbor -mindepth 2 -type f -exec mv -n {} archiv/foto_sbor/ \; 2>/dev/null
+          (gh release download f008-foto -R ${{ github.repository }} -p "*.tar" -D . --clobber && for t in *.tar; do tar xf "$t" -C archiv/foto_sbor; done && rm -f *.tar) || echo "добор ещё не собран"
+          find archiv/foto_sbor -mindepth 2 -type f -exec mv -n {} archiv/foto_sbor/ \; 2>/dev/null
           find archiv/foto_sbor -mindepth 1 -type d -empty -delete 2>/dev/null
           # f008-video: отдельные файлы (НЕ video.tar* — такого ассета в релизе нет), качаем все разом
           gh release download f008-video -R ${{ github.repository }} -D video --clobber || echo "видео ещё не в релизе"
