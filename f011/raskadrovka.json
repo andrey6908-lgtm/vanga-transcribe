@@ -326,7 +326,7 @@
   "overlays": [
    {
     "type": "number",
-    "text": "1959 → 1983",
+    "text": "1959 — 1983",
     "anim": "type",
     "at": 0.0
    }
@@ -660,7 +660,7 @@
   "overlays": [
    {
     "type": "number",
-    "text": "0 → 127",
+    "text": "0 — 127",
     "anim": "count",
     "at": 0.0
    }
@@ -869,7 +869,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 88.0,
    "e": 90.0,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -903,7 +903,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 208.0,
    "e": 210.0,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -965,7 +965,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 193.0,
    "e": 194.6,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -1565,7 +1565,7 @@
    },
    {
     "type": "number",
-    "text": "1962 → 1959",
+    "text": "1962 — 1959",
     "anim": "type",
     "at": 0.0
    }
@@ -3225,7 +3225,7 @@
   "overlays": [
    {
     "type": "number",
-    "text": "1954 → 2022",
+    "text": "1954 — 2022",
     "anim": "type",
     "at": 0.0
    }
@@ -4369,10 +4369,35 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map (та же карта Москва—Каир, стрелка гаснет) erase",
-    "date": "",
-    "places": [],
-    "anim": "pulse"
+    "title": "Москва — Каир",
+    "date": "1970-е",
+    "places": [
+     {
+      "name": "Москва",
+      "lat": 55.75,
+      "lon": 37.62,
+      "pulse": true
+     },
+     {
+      "name": "Каир",
+      "lat": 30.04,
+      "lon": 31.24,
+      "pulse": true
+     }
+    ],
+    "anim": "erase",
+    "routes": [
+     [
+      [
+       37.62,
+       55.75
+      ],
+      [
+       31.24,
+       30.04
+      ]
+     ]
+    ]
    },
    {
     "type": "caption",
@@ -4988,7 +5013,7 @@
   "overlays": [
    {
     "type": "number",
-    "text": "1973 → 1979",
+    "text": "1973 — 1979",
     "anim": "type",
     "at": 0.0
    }
@@ -5056,7 +5081,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 118.0,
    "e": 121.0,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -5309,7 +5334,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 283.0,
    "e": 286.2,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -5376,7 +5401,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 103.0,
    "e": 107.0,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.7,
    "motion": "zoom_in",
    "frame": true,
@@ -5888,7 +5913,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 88.0,
    "e": 91.8,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -5928,7 +5953,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 208.0,
    "e": 212.0,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.6,
    "motion": "zoom_in",
    "frame": true,
@@ -7046,7 +7071,7 @@
    {
     "type": "date_strip",
     "items": [
-     "15.12.1971 → 12–14.01.1972 → 18.04.1972"
+     "15.12.1971 — 12–14.01.1972 — 18.04.1972"
     ]
    }
   ],
@@ -7279,10 +7304,17 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map \"Советский Союз · пятнадцать республик\" 1991 crack (карта трескается по границам)",
+    "title": "Советский Союз · пятнадцать республик",
     "date": "",
-    "places": [],
-    "anim": "pulse"
+    "places": [
+     {
+      "name": "СССР",
+      "lat": 61.0,
+      "lon": 90.0,
+      "pulse": true
+     }
+    ],
+    "anim": "crack"
    }
   ],
   "sfx": [
@@ -7309,9 +7341,16 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map (трещины достроены)",
+    "title": "Советский Союз · пятнадцать республик",
     "date": "",
-    "places": [],
+    "places": [
+     {
+      "name": "СССР",
+      "lat": 61.0,
+      "lon": 90.0,
+      "pulse": true
+     }
+    ],
     "anim": "pulse"
    },
    {
@@ -7421,10 +7460,17 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map \"Советский Союз · условная сетка из 41 части\" \"рассказ · карта условная\" grid41 (сетка ложится и бледнеет)",
+    "title": "Советский Союз · условная сетка из 41 части",
     "date": "",
-    "places": [],
-    "anim": "pulse"
+    "places": [
+     {
+      "name": "СССР",
+      "lat": 61.0,
+      "lon": 90.0,
+      "pulse": true
+     }
+    ],
+    "anim": "grid41"
    },
    {
     "type": "word",
@@ -7823,10 +7869,35 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map \"ФРГ → граница Союза\" 1983 route:(Мутланген>Брест) arc (ракета ползёт по дуге, рядом бегут секунды 0→6:00)",
-    "date": "",
-    "places": [],
-    "anim": "pulse"
+    "title": "ФРГ — граница Союза",
+    "date": "1983",
+    "places": [
+     {
+      "name": "Мутланген",
+      "lat": 48.83,
+      "lon": 9.73,
+      "pulse": true
+     },
+     {
+      "name": "Брест",
+      "lat": 52.1,
+      "lon": 23.7,
+      "pulse": true
+     }
+    ],
+    "anim": "arc",
+    "routes": [
+     [
+      [
+       9.73,
+       48.83
+      ],
+      [
+       23.7,
+       52.1
+      ]
+     ]
+    ]
    },
    {
     "type": "caption",
@@ -8270,10 +8341,35 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map \"Сахалин · маршрут KAL 007\" \"1 сентября 1983\" route:(Анкоридж>Сеул) dashed (линия обрывается у Сахалина)",
-    "date": "",
-    "places": [],
-    "anim": "pulse"
+    "title": "Сахалин · маршрут KAL 007",
+    "date": "1 сентября 1983",
+    "places": [
+     {
+      "name": "Анкоридж",
+      "lat": 61.22,
+      "lon": -149.9,
+      "pulse": true
+     },
+     {
+      "name": "Сеул",
+      "lat": 37.57,
+      "lon": 126.98,
+      "pulse": true
+     }
+    ],
+    "anim": "dashed",
+    "routes": [
+     [
+      [
+       -149.9,
+       61.22
+      ],
+      [
+       126.98,
+       37.57
+      ]
+     ]
+    ]
    },
    {
     "type": "caption",
@@ -8580,10 +8676,35 @@
    },
    {
     "type": "map",
-    "title": "map \"траектории через полюс\" \"26 сентября 1983\" route:(США>СССР) arc ×5 (пять дуг растут одна за другой)",
-    "date": "",
-    "places": [],
-    "anim": "pulse"
+    "title": "траектории через полюс",
+    "date": "26 сентября 1983",
+    "places": [
+     {
+      "name": "США",
+      "lat": 38.9,
+      "lon": -77.04,
+      "pulse": true
+     },
+     {
+      "name": "СССР",
+      "lat": 61.0,
+      "lon": 90.0,
+      "pulse": true
+     }
+    ],
+    "anim": "arc",
+    "routes": [
+     [
+      [
+       -77.04,
+       38.9
+      ],
+      [
+       90.0,
+       61.0
+      ]
+     ]
+    ]
    }
   ],
   "sfx": [],
@@ -9092,10 +9213,91 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map \"Европа · районы учений\" \"ноябрь 1983\" zones:(ФРГ;Бенилюкс;Британия) pulse (зоны вспыхивают и гаснут)",
-    "date": "",
-    "places": [],
-    "anim": "pulse"
+    "title": "Европа · районы учений",
+    "date": "ноябрь 1983",
+    "places": [
+     {
+      "name": "ФРГ",
+      "lat": 50.74,
+      "lon": 7.1,
+      "pulse": true
+     },
+     {
+      "name": "Бенилюкс",
+      "lat": 50.85,
+      "lon": 4.35,
+      "pulse": true
+     },
+     {
+      "name": "Британия",
+      "lat": 51.51,
+      "lon": -0.13,
+      "pulse": true
+     }
+    ],
+    "anim": "pulse",
+    "zones": [
+     {
+      "coords": [
+       [
+        5.1,
+        48.74
+       ],
+       [
+        9.1,
+        48.74
+       ],
+       [
+        9.1,
+        52.74
+       ],
+       [
+        5.1,
+        52.74
+       ]
+      ]
+     },
+     {
+      "coords": [
+       [
+        2.3499999999999996,
+        48.85
+       ],
+       [
+        6.35,
+        48.85
+       ],
+       [
+        6.35,
+        52.85
+       ],
+       [
+        2.3499999999999996,
+        52.85
+       ]
+      ]
+     },
+     {
+      "coords": [
+       [
+        -2.13,
+        49.51
+       ],
+       [
+        1.87,
+        49.51
+       ],
+       [
+        1.87,
+        53.51
+       ],
+       [
+        -2.13,
+        53.51
+       ]
+      ]
+     }
+    ]
    },
    {
     "type": "caption",
@@ -9347,10 +9549,35 @@
   "overlays": [
    {
     "type": "map",
-    "title": "map \"Харьков — Москва\" 2022 route:(Харьков>Москва) dashed (пунктир, значков ракет НЕТ)",
+    "title": "Харьков — Москва",
     "date": "",
-    "places": [],
-    "anim": "pulse"
+    "places": [
+     {
+      "name": "Харьков",
+      "lat": 49.99,
+      "lon": 36.23,
+      "pulse": true
+     },
+     {
+      "name": "Москва",
+      "lat": 55.75,
+      "lon": 37.62,
+      "pulse": true
+     }
+    ],
+    "anim": "dashed",
+    "routes": [
+     [
+      [
+       36.23,
+       49.99
+      ],
+      [
+       37.62,
+       55.75
+      ]
+     ]
+    ]
    },
    {
     "type": "word",
@@ -9420,8 +9647,8 @@
    },
    {
     "type": "map",
-    "title": "map (та же пунктирная карта, бегущие минуты «7–8» → «4–5»)",
-    "date": "",
+    "title": "Подлётное время · 7—8 — 4—5 минут",
+    "date": "1983 · 2022",
     "places": [],
     "anim": "pulse"
    }
@@ -9754,7 +9981,7 @@
    "file": "afgan_ap_31dec1979_oKtSfxHPdXs.mp4",
    "s": 103.0,
    "e": 105.0,
-   "crop": "tr",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
