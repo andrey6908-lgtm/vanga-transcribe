@@ -1304,6 +1304,8 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
             t1 = lst[i + 1][0] if i + 1 < len(lst) else f5.DUR + EXTRA
             if t < t1 or i == len(lst) - 1: return i, t0, max(0.3, t1 - t0)
         return 0, lst[0][0], 1.0
+    BLACK_OK_KINDS = {"chasy_2331"}  # его слово 28.12: единственный вид, где чёрный кадр — замысел (К1 1/13)
+    _dark = {"start": None, "i": None}
     def frame(t):
         global CUR
         i, t0, dd = pick(t); t0_, kind, args, tr = lst[i]; tt = max(0.0, t - t0)
@@ -1323,7 +1325,22 @@ def build(spec, tail_fade=0.5, wave=True, hud=None):
         if hud: lays.append(hud(t))
         img = C.over(img, *lays).convert("RGB") if lays else img
         img = C.grain(img, t, 0.02)
-        return C.fade(img, 1 - C.seg(t, f5.DUR + EXTRA - tail_fade, f5.DUR + EXTRA))
+        total = f5.DUR + EXTRA
+        img = C.fade(img, 1 - C.seg(t, total - tail_fade, total))
+        # его слово 28.12 (К1 «чёрный хвост» — гейт на чёрные кадры нужен для всех кусков): яркость по
+        # уменьшенной копии (дёшево), накопительный «тёмный забег» — если держится >0,5с вне chasy_2331
+        # и вне самого финального tail_fade (там чёрное — замысел), это падение, не сценарий
+        small = np.asarray(img.convert("L").resize((32, 18)), np.float32)
+        bright = float(small.mean()) / 255.0
+        if t > total - 6.0: print("TAIL-DEBUG: t=%.2f i=%d kind=%s fn=%s brightness=%.1f%%" % (t, i, kind, fn.__name__, bright * 100), flush=True)
+        in_tail_fade = t >= total - tail_fade
+        if bright < 0.08 and kind not in BLACK_OK_KINDS and not in_tail_fade:
+            if _dark["start"] is None or _dark["i"] != i: _dark["start"] = t; _dark["i"] = i
+            elif t - _dark["start"] > 0.5:
+                raise SystemExit("ГЕЙТ: незапланированный чёрный кадр держится >0,5с (t=%.2f, план %d, %s, яркость %.1f%%) — не chasy_2331 и не хвост с затемнением" % (t, i, kind, bright * 100))
+        else:
+            _dark["start"] = None; _dark["i"] = None
+        return img
     return frame
 SFX_VOL = 0.12   # его слово 23.12: «если сейчас 100 %, делай 40 %»
 SFX_SETS = {"map": ["whoosh.mp3", "sweep_lo.wav", "sweep_hi.wav"], "foto": ["click.mp3", "shutter.wav", "pop.wav"], "text": ["swoosh.mp3", "tick.mp3", "tap.wav", "pop.wav"],
