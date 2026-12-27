@@ -357,9 +357,12 @@ def _arrow_pair(a0, a1, k, cx, cy, px, color, top=None, bottom=None):
     if bottom: C.tracked(d, cx * SS, (cy + px * 0.78) * SS, bottom, C.font("serif_i", int(px * 0.16 * SS)), C.GREY + (a,), 0.0, "ms")
     return C.done(lay)
 
-def sh_dates_merge(tt, d, t, date1, date2, merge_at=1.2, label=None, px=70, seed=113):
+def sh_dates_merge(tt, d, t, date1, date2, merge_at=1.2, label=None, px=70, seed=113, bg=None, bg_dark=0.5):
     """две даты сходятся в одну строку (задание Г3, финал: 30.08.2014 и 30.08.2022 → одна строка, обе красные)"""
-    img = lamp_bg(tt, d, seed, zoom=0.03)
+    # его слово 28.12 (K10 №5): bg= у dates_merge нигде не принимался (не было параметра) — sanitize()
+    # в build_common тихо выбрасывал его как «лишний ключ», kadr332 всегда шёл на lamp_bg вместо
+    # заданного в листе roll farewellgorbachev2022_2 — добавлен параметр, как у sh_flip
+    img = C.fade(SHOT[bg[0]](tt, d, t, **bg[1]).convert("RGB"), bg_dark) if bg else lamp_bg(tt, d, seed, zoom=0.03)
     kmerge = C.out_cubic(C.seg(tt, merge_at, merge_at + 0.9))
     y1 = H * 0.42 + (1 - kmerge) * -90; y2 = H * 0.58 + (1 - kmerge) * 90
     color1 = C.WHITE if kmerge < 0.999 else C.RED; color2 = C.WHITE if kmerge < 0.999 else C.RED

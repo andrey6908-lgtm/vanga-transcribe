@@ -109,7 +109,10 @@ def _fix_split2(kwargs):
             v[1].setdefault("cx", DEFAULT_CX[side])
             if v[0] == "foto":
                 v[1].setdefault("k_grade", 0.12)  # его слово 27.12: SPLIT2-DEBUG — файл резолвится верно,
-                v[1].setdefault("zoom", 0.16)      # дело в затемнении grade()/lampa(); светлее + крупнее лицо
+                v[1].setdefault("zoom", 0.12)      # дело в затемнении grade()/lampa(); светлее + крупнее лицо
+                # его слово 28.12 (K10 №5, повтор K2/K10): zoom=0.16 с общим cy=0.38 слишком близко — верх
+                # головы уезжал за край половины кадра. Меньше zoom + выше cy (больше запаса сверху)
+                v[1].setdefault("cy", 0.30)
             else:
                 v[1].setdefault("grade_k", 0.12)
     return kwargs
@@ -188,7 +191,11 @@ def spec_for(piece):
     return spec
 
 
-AMBIENT_EXCLUDE = {"antall_01.jpg", "yeltsin_1991_01.jpg", "viskuli_02.jpg", "nemtsov_1997_1998_01.jpg"}  # его слово 27.12 (разбор листа K2/K3): названные
+AMBIENT_EXCLUDE = {"antall_01.jpg", "yeltsin_1991_01.jpg", "viskuli_02.jpg", "nemtsov_1997_1998_01.jpg",
+                   "venediktov_gorbachev_01.jpg", "gorbachev_2020_2022_01.jpg", "gorbachev_2020_2022_02.jpg"}
+# его слово 27.12 (разбор листа K2/K3) + 28.12 (K10 №5): названные/узнаваемые фото — если уже показаны ПРЯМО
+# в куске (foto/golos_okno), нельзя, чтобы та же карточка ВСПЛЫЛА ВТОРОЙ раз как случайная подложка титров
+# (titry_cta в AMBIENT_KINDS) — ровно это давало «Венедиктов×4» на K10
 # портреты («Йожеф Анталл», Ельцин у Белого дома) всплывали анонимным фоном в чужих кадрах (56/108/152с) —
 # читается как «то же фото ещё раз», хотя формально ≤2 по гейту; не кладём в ротацию подложек такие фото.
 
@@ -205,7 +212,10 @@ def ambient_for(piece, minimum=4):
             keys.append(r["kwargs"]["foto"])
     if len(keys) < minimum:
         DROP_WARNINGS.append("%s: фото-подложек только %d (< %d) — текстовых кадров с дефолтным фоном может не хватить, добавить фото в кусок" % (piece, len(keys), minimum))
-    return keys or ["echo_studio_01.jpg"]
+    # его слово 28.12 (K10, после расширения AMBIENT_EXCLUDE венедиктовым/горбачёвским фото): запасной
+    # список должен сам по себе содержать ≥2 позиции — один-единственный фолбэк не проходит гейт
+    # «≥ минимума подложек» (j > 2*len(AMBIENT))
+    return keys or ["echo_studio_01.jpg", "echo_studio_02.jpg"]
 
 
 def sfx_for(piece):

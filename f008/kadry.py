@@ -686,7 +686,12 @@ def parse_generic(vid, istochnik, deystvie):
             except ValueError: pass
     quoted = QUOTE_RE.findall(istochnik) + QUOTE_RE.findall(deystvie or "")
     bg = _bg_from_text(istochnik)
-    if bg: kwargs["bg"] = bg
+    if bg:
+        kwargs["bg"] = bg
+        # его слово 28.12 (K6 №227, предупреждение «отброшены неизвестные параметры place»): общий
+        # parse_kv() в начале функции уже забрал «place=» как ТОП-УРОВНЕВЫЙ ключ, а sh_words/stamps/etc.
+        # такого параметра не принимают (он уже вложен в bg[1] через _bg_from_text) — дубль, снять
+        if "place" in kwargs and bg[1].get("place") == kwargs["place"]: del kwargs["place"]
     if vid == "counter" and quoted and "value" not in kwargs:
         kwargs["value"] = quoted[0]
         if re.search(r"\d+:\d+", quoted[0]): kwargs["countdown"] = True
