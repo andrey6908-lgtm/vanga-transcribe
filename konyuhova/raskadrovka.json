@@ -593,12 +593,13 @@
   "overlays": [
    {
     "type": "doc",
-    "file": "docs/doc_ntv_2793652.png"
+    "file": "docs/doc_ntv_2793652.png",
+    "pos": "bl"
    },
    {
     "type": "doc",
     "file": "docs/doc_ria_20250527_fedora.png",
-    "pos": "tr",
+    "pos": "tl",
     "anim": "fly_in",
     "sub": "РИА, 27.05.2025",
     "highlight": "Вода дороже золота, огонь с неба",
@@ -607,7 +608,7 @@
    {
     "type": "doc",
     "file": "docs/doc_bloknot_molchala_30_let.png",
-    "pos": "bl",
+    "pos": "tr",
     "anim": "fly_in",
     "sub": "«Блокнот»",
     "highlight": "Она молчала 30 лет",
