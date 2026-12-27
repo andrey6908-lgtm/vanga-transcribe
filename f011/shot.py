@@ -809,6 +809,10 @@ def ov_map(ov, t, dur, frame):
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
     kk = C.clamp(t / 0.6)
     lon_pad, lat_pad = (_ok.lon[1] - _ok.lon[0]) * 0.6, (_ok.lat[1] - _ok.lat[0]) * 0.6
+    wide_scale = len(_window_countries(_ok)) >= 2   # окно раздвинулось на несколько стран (п.5)
+    # на «вся суша» масштабе граница между похожими по цвету странами иначе пропадает после сжатия
+    # панели в превью-плитку контактного листа (его слово 27.12 — лист, не полный кадр, был пустым)
+    border_w, border_col = (9, (46, 38, 28)) if wide_scale else (3, COAST)
     feat_pts = {}   # имя страны → все видимые точки (для подписи, если панель оказалась «вся суша»)
     for ft in K.feats():
         name = K.name_of(ft)
@@ -821,10 +825,9 @@ def ov_map(ov, t, dur, frame):
             if not pts: continue
             d.polygon(pts, fill=LAND)   # границы — отдельной толстой линией (polygon outline=1px пропадает после даунсемпла)
             for i in range(len(pts)):
-                d.line([pts[i], pts[(i + 1) % len(pts)]], fill=COAST, width=3)
+                d.line([pts[i], pts[(i + 1) % len(pts)]], fill=border_col, width=border_w)
             feat_pts.setdefault(name, []).extend(pts)
     panel = panel.filter(ImageFilter.GaussianBlur(0.5))
-    wide_scale = len(feat_pts) >= 2   # окно раздвинулось на несколько стран — подписываем их и моря (п.5)
     geo_labels = []   # (x, y, text) — рисуются в dl ниже вместе с остальными подписями панели
     if wide_scale:
         for name, pts in feat_pts.items():
@@ -839,10 +842,12 @@ def ov_map(ov, t, dur, frame):
                 sx, sy = okno.xy(slon, slat)
                 geo_labels.append((sx, sy, sname))
     lay = Image.new("RGBA", (pw * SS, ph * SS), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-    if geo_labels:   # названия стран/морей на «вся суша» окне — 30px (его команда 27.12, п.5)
-        gf = C.font("head_l", 30 * SS); ga = int(200 * kk)
+    if geo_labels:   # названия стран/морей на «вся суша» окне — 30px, с тёмной обводкой под цвет суши
+        gf = C.font("head_l", 30 * SS); ga = int(230 * kk)
         for gx, gy, gtext in geo_labels:
-            C.tracked(dl, gx * SS, gy * SS, gtext, gf, C.GREY + (ga,), 0.08, "ms")
+            for ox, oy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+                C.tracked(dl, gx * SS + ox * SS, gy * SS + oy * SS, gtext, gf, (46, 38, 28, ga), 0.08, "ms")
+            C.tracked(dl, gx * SS, gy * SS, gtext, gf, C.WHITE + (ga,), 0.08, "ms")
     if anim == "grid41":   # сетка ложится на панель и бледнеет (ссылка на «41 штат», ГЕЙТЫ)
         ga = int(160 * (1 - C.clamp((t - 1.0) / max(dur - 1.0, 0.3))) * C.clamp(t / 0.4))
         cols, rows = 7, 6
