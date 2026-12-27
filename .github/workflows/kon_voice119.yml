@@ -1,0 +1,31 @@
+name: kon_voice119
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: НТВ из релиза konyukhova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download konyukhova -R ${{ github.repository }} -p "NTV_Zhivaya_Vanga_20231008.mp4" --clobber
+      - name: Нарезка клипов для сличения голоса (16kHz mono wav)
+        run: |
+          mkdir -p clips
+          f=NTV_Zhivaya_Vanga_20231008.mp4
+          # врезка 119 (спорный фрагмент) -- 47:58-48:01 с небольшим запасом
+          ffmpeg -y -v error -ss 47:57.5 -to 48:01.5 -i "$f" -vn -ar 16000 -ac 1 clips/v119_exact.wav
+          # её голос -- два новых образца
+          ffmpeg -y -v error -ss 43:13 -to 43:25 -i "$f" -vn -ar 16000 -ac 1 clips/her1b_exact.wav
+          ffmpeg -y -v error -ss 47:28 -to 47:37 -i "$f" -vn -ar 16000 -ac 1 clips/her2b_exact.wav
+          # голос диктора -- два новых образца
+          ffmpeg -y -v error -ss 39:07 -to 39:23 -i "$f" -vn -ar 16000 -ac 1 clips/diktor1b_exact.wav
+          ffmpeg -y -v error -ss 47:44 -to 47:55 -i "$f" -vn -ar 16000 -ac 1 clips/diktor2b_exact.wav
+          ls -la clips/
+      - name: Выгрузка в konyukhova-chunks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload konyukhova-chunks clips/*.wav -R ${{ github.repository }} --clobber
