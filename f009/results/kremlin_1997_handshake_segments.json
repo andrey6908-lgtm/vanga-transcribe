@@ -1,0 +1,1781 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 0.9999999999999978,
+  "end": 6.94,
+  "text": " Boris Yeltsin extended a warm welcome to Madeleine Albright, who said he appeared totally engaged and sharp.",
+  "tokens": [
+   50364,
+   27158,
+   398,
+   338,
+   1373,
+   259,
+   10913,
+   257,
+   4561,
+   2928,
+   281,
+   18330,
+   306,
+   533,
+   967,
+   21553,
+   11,
+   567,
+   848,
+   415,
+   8516,
+   3879,
+   8237,
+   293,
+   8199,
+   13,
+   50714
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.0865150307709316,
+  "compression_ratio": 1.506993006993007,
+  "no_speech_prob": 0.5114986300468445,
+  "words": [
+   {
+    "word": " Boris",
+    "start": 0.9999999999999978,
+    "end": 1.56,
+    "probability": 0.1194043979048729
+   },
+   {
+    "word": " Yeltsin",
+    "start": 1.56,
+    "end": 2.0,
+    "probability": 0.9926050007343292
+   },
+   {
+    "word": " extended",
+    "start": 2.0,
+    "end": 2.34,
+    "probability": 0.865994930267334
+   },
+   {
+    "word": " a",
+    "start": 2.34,
+    "end": 2.56,
+    "probability": 0.9955885410308838
+   },
+   {
+    "word": " warm",
+    "start": 2.56,
+    "end": 2.76,
+    "probability": 0.9965500831604004
+   },
+   {
+    "word": " welcome",
+    "start": 2.76,
+    "end": 3.2,
+    "probability": 0.993672251701355
+   },
+   {
+    "word": " to",
+    "start": 3.2,
+    "end": 3.44,
+    "probability": 0.9919060468673706
+   },
+   {
+    "word": " Madeleine",
+    "start": 3.44,
+    "end": 3.84,
+    "probability": 0.9380188981691996
+   },
+   {
+    "word": " Albright,",
+    "start": 3.84,
+    "end": 4.12,
+    "probability": 0.9830147624015808
+   },
+   {
+    "word": " who",
+    "start": 4.6,
+    "end": 4.74,
+    "probability": 0.9854074120521545
+   },
+   {
+    "word": " said",
+    "start": 4.74,
+    "end": 4.86,
+    "probability": 0.9974812865257263
+   },
+   {
+    "word": " he",
+    "start": 4.86,
+    "end": 5.04,
+    "probability": 0.9743562340736389
+   },
+   {
+    "word": " appeared",
+    "start": 5.04,
+    "end": 5.28,
+    "probability": 0.973962664604187
+   },
+   {
+    "word": " totally",
+    "start": 5.28,
+    "end": 5.68,
+    "probability": 0.8032441735267639
+   },
+   {
+    "word": " engaged",
+    "start": 5.68,
+    "end": 6.24,
+    "probability": 0.9921147227287292
+   },
+   {
+    "word": " and",
+    "start": 6.24,
+    "end": 6.62,
+    "probability": 0.96770179271698
+   },
+   {
+    "word": " sharp.",
+    "start": 6.62,
+    "end": 6.94,
+    "probability": 0.9564799070358276
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 7.68,
+  "end": 14.72,
+  "text": " The main purpose of Albright's mission to Moscow was to pave the way for NATO expansion into former Soviet bloc nations in Eastern Europe.",
+  "tokens": [
+   50714,
+   440,
+   2135,
+   4334,
+   295,
+   967,
+   21553,
+   311,
+   4447,
+   281,
+   18298,
+   390,
+   281,
+   28870,
+   264,
+   636,
+   337,
+   19419,
+   11260,
+   666,
+   5819,
+   11348,
+   1749,
+   66,
+   11035,
+   294,
+   12901,
+   3315,
+   13,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.0865150307709316,
+  "compression_ratio": 1.506993006993007,
+  "no_speech_prob": 0.5114986300468445,
+  "words": [
+   {
+    "word": " The",
+    "start": 7.68,
+    "end": 7.74,
+    "probability": 0.9731674194335938
+   },
+   {
+    "word": " main",
+    "start": 7.74,
+    "end": 7.94,
+    "probability": 0.9965291619300842
+   },
+   {
+    "word": " purpose",
+    "start": 7.94,
+    "end": 8.2,
+    "probability": 0.9981253743171692
+   },
+   {
+    "word": " of",
+    "start": 8.2,
+    "end": 8.38,
+    "probability": 0.9948234558105469
+   },
+   {
+    "word": " Albright's",
+    "start": 8.38,
+    "end": 8.72,
+    "probability": 0.9881578485171
+   },
+   {
+    "word": " mission",
+    "start": 8.72,
+    "end": 8.96,
+    "probability": 0.9908792972564697
+   },
+   {
+    "word": " to",
+    "start": 8.96,
+    "end": 9.18,
+    "probability": 0.992170512676239
+   },
+   {
+    "word": " Moscow",
+    "start": 9.18,
+    "end": 9.54,
+    "probability": 0.9829877614974976
+   },
+   {
+    "word": " was",
+    "start": 9.54,
+    "end": 9.88,
+    "probability": 0.9803745150566101
+   },
+   {
+    "word": " to",
+    "start": 9.88,
+    "end": 10.16,
+    "probability": 0.993300199508667
+   },
+   {
+    "word": " pave",
+    "start": 10.16,
+    "end": 10.34,
+    "probability": 0.9796525239944458
+   },
+   {
+    "word": " the",
+    "start": 10.34,
+    "end": 10.54,
+    "probability": 0.9981922507286072
+   },
+   {
+    "word": " way",
+    "start": 10.54,
+    "end": 10.76,
+    "probability": 0.9988621473312378
+   },
+   {
+    "word": " for",
+    "start": 10.76,
+    "end": 11.04,
+    "probability": 0.9955741167068481
+   },
+   {
+    "word": " NATO",
+    "start": 11.04,
+    "end": 11.28,
+    "probability": 0.9897871017456055
+   },
+   {
+    "word": " expansion",
+    "start": 11.28,
+    "end": 11.9,
+    "probability": 0.9939129948616028
+   },
+   {
+    "word": " into",
+    "start": 11.9,
+    "end": 12.52,
+    "probability": 0.9750387072563171
+   },
+   {
+    "word": " former",
+    "start": 12.52,
+    "end": 12.82,
+    "probability": 0.988163411617279
+   },
+   {
+    "word": " Soviet",
+    "start": 12.82,
+    "end": 13.24,
+    "probability": 0.9832062125205994
+   },
+   {
+    "word": " bloc",
+    "start": 13.24,
+    "end": 13.52,
+    "probability": 0.6731506735086441
+   },
+   {
+    "word": " nations",
+    "start": 13.52,
+    "end": 13.86,
+    "probability": 0.9896239638328552
+   },
+   {
+    "word": " in",
+    "start": 13.86,
+    "end": 14.06,
+    "probability": 0.9941622614860535
+   },
+   {
+    "word": " Eastern",
+    "start": 14.06,
+    "end": 14.32,
+    "probability": 0.8283916115760803
+   },
+   {
+    "word": " Europe.",
+    "start": 14.32,
+    "end": 14.72,
+    "probability": 0.9979391694068909
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 15.36,
+  "end": 19.0,
+  "text": " But these proposals met with a distinctly cool reception at the Kremlin.",
+  "tokens": [
+   51114,
+   583,
+   613,
+   20198,
+   1131,
+   365,
+   257,
+   10644,
+   356,
+   1627,
+   21682,
+   412,
+   264,
+   591,
+   47154,
+   13,
+   51314
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.0865150307709316,
+  "compression_ratio": 1.506993006993007,
+  "no_speech_prob": 0.5114986300468445,
+  "words": [
+   {
+    "word": " But",
+    "start": 15.36,
+    "end": 15.92,
+    "probability": 0.9246999621391296
+   },
+   {
+    "word": " these",
+    "start": 15.92,
+    "end": 16.14,
+    "probability": 0.9839287996292114
+   },
+   {
+    "word": " proposals",
+    "start": 16.14,
+    "end": 16.56,
+    "probability": 0.9919623732566833
+   },
+   {
+    "word": " met",
+    "start": 16.56,
+    "end": 16.78,
+    "probability": 0.98887038230896
+   },
+   {
+    "word": " with",
+    "start": 16.78,
+    "end": 17.06,
+    "probability": 0.9965560436248779
+   },
+   {
+    "word": " a",
+    "start": 17.06,
+    "end": 17.18,
+    "probability": 0.9810341596603394
+   },
+   {
+    "word": " distinctly",
+    "start": 17.18,
+    "end": 17.7,
+    "probability": 0.9926106631755829
+   },
+   {
+    "word": " cool",
+    "start": 17.7,
+    "end": 17.9,
+    "probability": 0.9944379329681396
+   },
+   {
+    "word": " reception",
+    "start": 17.9,
+    "end": 18.32,
+    "probability": 0.99826979637146
+   },
+   {
+    "word": " at",
+    "start": 18.32,
+    "end": 18.52,
+    "probability": 0.9936500191688538
+   },
+   {
+    "word": " the",
+    "start": 18.52,
+    "end": 18.68,
+    "probability": 0.9954843521118164
+   },
+   {
+    "word": " Kremlin.",
+    "start": 18.68,
+    "end": 19.0,
+    "probability": 0.9985224008560181
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 20.26,
+  "end": 25.86,
+  "text": " Albright also met Foreign Minister Yevgeny Primakov to discuss the forthcoming Russia-U.S. summit in Helsinki.",
+  "tokens": [
+   51314,
+   967,
+   21553,
+   611,
+   1131,
+   20430,
+   6506,
+   835,
+   85,
+   1766,
+   88,
+   19671,
+   39879,
+   281,
+   2248,
+   264,
+   5220,
+   6590,
+   6797,
+   12,
+   52,
+   13,
+   50,
+   13,
+   21564,
+   294,
+   45429,
+   41917,
+   13,
+   51664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.0865150307709316,
+  "compression_ratio": 1.506993006993007,
+  "no_speech_prob": 0.5114986300468445,
+  "words": [
+   {
+    "word": " Albright",
+    "start": 20.26,
+    "end": 20.58,
+    "probability": 0.9917897284030914
+   },
+   {
+    "word": " also",
+    "start": 20.58,
+    "end": 20.9,
+    "probability": 0.9967966675758362
+   },
+   {
+    "word": " met",
+    "start": 20.9,
+    "end": 21.08,
+    "probability": 0.9968444108963013
+   },
+   {
+    "word": " Foreign",
+    "start": 21.08,
+    "end": 21.4,
+    "probability": 0.9415809512138367
+   },
+   {
+    "word": " Minister",
+    "start": 21.4,
+    "end": 21.74,
+    "probability": 0.9949295520782471
+   },
+   {
+    "word": " Yevgeny",
+    "start": 21.74,
+    "end": 22.26,
+    "probability": 0.7873132526874542
+   },
+   {
+    "word": " Primakov",
+    "start": 22.26,
+    "end": 22.86,
+    "probability": 0.9090723991394043
+   },
+   {
+    "word": " to",
+    "start": 22.86,
+    "end": 23.14,
+    "probability": 0.9589800238609314
+   },
+   {
+    "word": " discuss",
+    "start": 23.14,
+    "end": 23.42,
+    "probability": 0.998584508895874
+   },
+   {
+    "word": " the",
+    "start": 23.42,
+    "end": 23.62,
+    "probability": 0.9977994561195374
+   },
+   {
+    "word": " forthcoming",
+    "start": 23.62,
+    "end": 24.04,
+    "probability": 0.9964395463466644
+   },
+   {
+    "word": " Russia",
+    "start": 24.04,
+    "end": 24.42,
+    "probability": 0.9200464487075806
+   },
+   {
+    "word": "-U",
+    "start": 24.42,
+    "end": 24.62,
+    "probability": 0.7327134907245636
+   },
+   {
+    "word": ".S.",
+    "start": 24.62,
+    "end": 24.72,
+    "probability": 0.998522013425827
+   },
+   {
+    "word": " summit",
+    "start": 24.84,
+    "end": 25.06,
+    "probability": 0.5800419449806213
+   },
+   {
+    "word": " in",
+    "start": 25.06,
+    "end": 25.3,
+    "probability": 0.9958816766738892
+   },
+   {
+    "word": " Helsinki.",
+    "start": 25.3,
+    "end": 25.86,
+    "probability": 0.9992892444133759
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 2586,
+  "start": 26.499999999999996,
+  "end": 31.68,
+  "text": " Regarding NATO expansion, she said she'd had a serious and constructive exchange with Primakov.",
+  "tokens": [
+   50364,
+   35523,
+   19419,
+   11260,
+   11,
+   750,
+   848,
+   750,
+   1116,
+   632,
+   257,
+   3156,
+   293,
+   30223,
+   7742,
+   365,
+   19671,
+   39879,
+   13,
+   50664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12285790076622596,
+  "compression_ratio": 1.5574468085106383,
+  "no_speech_prob": 0.3785857856273651,
+  "words": [
+   {
+    "word": " Regarding",
+    "start": 26.499999999999996,
+    "end": 27.06,
+    "probability": 0.6143978834152222
+   },
+   {
+    "word": " NATO",
+    "start": 27.06,
+    "end": 27.42,
+    "probability": 0.974712073802948
+   },
+   {
+    "word": " expansion,",
+    "start": 27.42,
+    "end": 28.0,
+    "probability": 0.9739970564842224
+   },
+   {
+    "word": " she",
+    "start": 28.3,
+    "end": 28.34,
+    "probability": 0.9886322617530823
+   },
+   {
+    "word": " said",
+    "start": 28.34,
+    "end": 28.54,
+    "probability": 0.9715211391448975
+   },
+   {
+    "word": " she'd",
+    "start": 28.54,
+    "end": 28.82,
+    "probability": 0.8719746470451355
+   },
+   {
+    "word": " had",
+    "start": 28.82,
+    "end": 28.96,
+    "probability": 0.9534679055213928
+   },
+   {
+    "word": " a",
+    "start": 28.96,
+    "end": 29.14,
+    "probability": 0.9787034392356873
+   },
+   {
+    "word": " serious",
+    "start": 29.14,
+    "end": 29.44,
+    "probability": 0.9134085178375244
+   },
+   {
+    "word": " and",
+    "start": 29.44,
+    "end": 29.68,
+    "probability": 0.9838283061981201
+   },
+   {
+    "word": " constructive",
+    "start": 29.68,
+    "end": 30.16,
+    "probability": 0.9935927987098694
+   },
+   {
+    "word": " exchange",
+    "start": 30.16,
+    "end": 30.7,
+    "probability": 0.9957767128944397
+   },
+   {
+    "word": " with",
+    "start": 30.7,
+    "end": 30.9,
+    "probability": 0.9943698048591614
+   },
+   {
+    "word": " Primakov.",
+    "start": 30.9,
+    "end": 31.68,
+    "probability": 0.6623411476612091
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 2586,
+  "start": 32.16,
+  "end": 37.64,
+  "text": " The issues obviously are complex and will require a lot of hard work,",
+  "tokens": [
+   50664,
+   440,
+   2663,
+   2745,
+   366,
+   3997,
+   293,
+   486,
+   3651,
+   257,
+   688,
+   295,
+   1152,
+   589,
+   11,
+   50914
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12285790076622596,
+  "compression_ratio": 1.5574468085106383,
+  "no_speech_prob": 0.3785857856273651,
+  "words": [
+   {
+    "word": " The",
+    "start": 32.16,
+    "end": 32.32,
+    "probability": 0.800147294998169
+   },
+   {
+    "word": " issues",
+    "start": 32.32,
+    "end": 32.62,
+    "probability": 0.9947561025619507
+   },
+   {
+    "word": " obviously",
+    "start": 32.62,
+    "end": 33.22,
+    "probability": 0.7944771647453308
+   },
+   {
+    "word": " are",
+    "start": 33.22,
+    "end": 33.62,
+    "probability": 0.9955446124076843
+   },
+   {
+    "word": " complex",
+    "start": 33.62,
+    "end": 34.38,
+    "probability": 0.9993023872375488
+   },
+   {
+    "word": " and",
+    "start": 34.38,
+    "end": 35.7,
+    "probability": 0.8277838826179504
+   },
+   {
+    "word": " will",
+    "start": 35.7,
+    "end": 35.98,
+    "probability": 0.9826105237007141
+   },
+   {
+    "word": " require",
+    "start": 35.98,
+    "end": 36.4,
+    "probability": 0.9982567429542542
+   },
+   {
+    "word": " a",
+    "start": 36.4,
+    "end": 36.52,
+    "probability": 0.9974790215492249
+   },
+   {
+    "word": " lot",
+    "start": 36.52,
+    "end": 36.72,
+    "probability": 0.9996188879013062
+   },
+   {
+    "word": " of",
+    "start": 36.72,
+    "end": 37.02,
+    "probability": 0.9978517293930054
+   },
+   {
+    "word": " hard",
+    "start": 37.02,
+    "end": 37.28,
+    "probability": 0.99696284532547
+   },
+   {
+    "word": " work,",
+    "start": 37.28,
+    "end": 37.64,
+    "probability": 0.9979315996170044
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 2586,
+  "start": 37.78,
+  "end": 44.62,
+  "text": " and we have established a work plan to try to get as much of this accomplished as quickly as possible.",
+  "tokens": [
+   50914,
+   293,
+   321,
+   362,
+   7545,
+   257,
+   589,
+   1393,
+   281,
+   853,
+   281,
+   483,
+   382,
+   709,
+   295,
+   341,
+   15419,
+   382,
+   2661,
+   382,
+   1944,
+   13,
+   51264
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12285790076622596,
+  "compression_ratio": 1.5574468085106383,
+  "no_speech_prob": 0.3785857856273651,
+  "words": [
+   {
+    "word": " and",
+    "start": 37.78,
+    "end": 38.18,
+    "probability": 0.9920061230659485
+   },
+   {
+    "word": " we",
+    "start": 38.18,
+    "end": 38.52,
+    "probability": 0.9984550476074219
+   },
+   {
+    "word": " have",
+    "start": 38.52,
+    "end": 38.84,
+    "probability": 0.9966398477554321
+   },
+   {
+    "word": " established",
+    "start": 38.84,
+    "end": 39.32,
+    "probability": 0.9969598054885864
+   },
+   {
+    "word": " a",
+    "start": 39.32,
+    "end": 39.66,
+    "probability": 0.9984251260757446
+   },
+   {
+    "word": " work",
+    "start": 39.66,
+    "end": 39.92,
+    "probability": 0.9926084876060486
+   },
+   {
+    "word": " plan",
+    "start": 39.92,
+    "end": 40.32,
+    "probability": 0.9830088019371033
+   },
+   {
+    "word": " to",
+    "start": 40.32,
+    "end": 41.2,
+    "probability": 0.9785333275794983
+   },
+   {
+    "word": " try",
+    "start": 41.2,
+    "end": 41.46,
+    "probability": 0.9977368116378784
+   },
+   {
+    "word": " to",
+    "start": 41.46,
+    "end": 41.68,
+    "probability": 0.984539806842804
+   },
+   {
+    "word": " get",
+    "start": 41.68,
+    "end": 41.84,
+    "probability": 0.9984886646270752
+   },
+   {
+    "word": " as",
+    "start": 41.84,
+    "end": 42.22,
+    "probability": 0.9919579029083252
+   },
+   {
+    "word": " much",
+    "start": 42.22,
+    "end": 42.4,
+    "probability": 0.9979721903800964
+   },
+   {
+    "word": " of",
+    "start": 42.4,
+    "end": 42.52,
+    "probability": 0.9867584109306335
+   },
+   {
+    "word": " this",
+    "start": 42.52,
+    "end": 42.74,
+    "probability": 0.9972798824310303
+   },
+   {
+    "word": " accomplished",
+    "start": 42.74,
+    "end": 43.26,
+    "probability": 0.9956706762313843
+   },
+   {
+    "word": " as",
+    "start": 43.26,
+    "end": 43.62,
+    "probability": 0.995278000831604
+   },
+   {
+    "word": " quickly",
+    "start": 43.62,
+    "end": 43.9,
+    "probability": 0.9974948167800903
+   },
+   {
+    "word": " as",
+    "start": 43.9,
+    "end": 44.22,
+    "probability": 0.9987731575965881
+   },
+   {
+    "word": " possible.",
+    "start": 44.22,
+    "end": 44.62,
+    "probability": 0.9994781613349915
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 2586,
+  "start": 44.86,
+  "end": 51.64,
+  "text": " It is on a, if I might use the word, on a fast track. We will try to get as many of these issues.",
+  "tokens": [
+   51264,
+   467,
+   307,
+   322,
+   257,
+   11,
+   498,
+   286,
+   1062,
+   764,
+   264,
+   1349,
+   11,
+   322,
+   257,
+   2370,
+   2837,
+   13,
+   492,
+   486,
+   853,
+   281,
+   483,
+   382,
+   867,
+   295,
+   613,
+   2663,
+   13,
+   51664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.12285790076622596,
+  "compression_ratio": 1.5574468085106383,
+  "no_speech_prob": 0.3785857856273651,
+  "words": [
+   {
+    "word": " It",
+    "start": 44.86,
+    "end": 44.86,
+    "probability": 0.8195309042930603
+   },
+   {
+    "word": " is",
+    "start": 44.86,
+    "end": 45.22,
+    "probability": 0.9917182922363281
+   },
+   {
+    "word": " on",
+    "start": 45.22,
+    "end": 45.5,
+    "probability": 0.875657856464386
+   },
+   {
+    "word": " a,",
+    "start": 45.5,
+    "end": 46.22,
+    "probability": 0.9001807570457458
+   },
+   {
+    "word": " if",
+    "start": 46.44,
+    "end": 46.84,
+    "probability": 0.7695372700691223
+   },
+   {
+    "word": " I",
+    "start": 46.84,
+    "end": 47.0,
+    "probability": 0.9884077906608582
+   },
+   {
+    "word": " might",
+    "start": 47.0,
+    "end": 47.18,
+    "probability": 0.984944760799408
+   },
+   {
+    "word": " use",
+    "start": 47.18,
+    "end": 47.44,
+    "probability": 0.9959335923194885
+   },
+   {
+    "word": " the",
+    "start": 47.44,
+    "end": 47.58,
+    "probability": 0.9958764314651489
+   },
+   {
+    "word": " word,",
+    "start": 47.58,
+    "end": 47.76,
+    "probability": 0.9934576153755188
+   },
+   {
+    "word": " on",
+    "start": 47.84,
+    "end": 48.08,
+    "probability": 0.9117914438247681
+   },
+   {
+    "word": " a",
+    "start": 48.08,
+    "end": 48.18,
+    "probability": 0.9953332543373108
+   },
+   {
+    "word": " fast",
+    "start": 48.18,
+    "end": 48.48,
+    "probability": 0.9762322902679443
+   },
+   {
+    "word": " track.",
+    "start": 48.48,
+    "end": 48.76,
+    "probability": 0.967442512512207
+   },
+   {
+    "word": " We",
+    "start": 48.92,
+    "end": 49.0,
+    "probability": 0.9938037395477295
+   },
+   {
+    "word": " will",
+    "start": 49.0,
+    "end": 49.28,
+    "probability": 0.9937187433242798
+   },
+   {
+    "word": " try",
+    "start": 49.28,
+    "end": 49.62,
+    "probability": 0.9993384480476379
+   },
+   {
+    "word": " to",
+    "start": 49.62,
+    "end": 50.1,
+    "probability": 0.998162567615509
+   },
+   {
+    "word": " get",
+    "start": 50.1,
+    "end": 50.42,
+    "probability": 0.9983357787132263
+   },
+   {
+    "word": " as",
+    "start": 50.42,
+    "end": 50.68,
+    "probability": 0.9969511032104492
+   },
+   {
+    "word": " many",
+    "start": 50.68,
+    "end": 50.9,
+    "probability": 0.9988943934440613
+   },
+   {
+    "word": " of",
+    "start": 50.9,
+    "end": 51.04,
+    "probability": 0.9896048307418823
+   },
+   {
+    "word": " these",
+    "start": 51.04,
+    "end": 51.28,
+    "probability": 0.9985615611076355
+   },
+   {
+    "word": " issues.",
+    "start": 51.28,
+    "end": 51.64,
+    "probability": 0.9987816214561462
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 5164,
+  "start": 51.64,
+  "end": 56.54,
+  "text": " But the Russian leadership was negatively disposed of Krimakov.",
+  "tokens": [
+   50364,
+   583,
+   264,
+   7220,
+   5848,
+   390,
+   29519,
+   4920,
+   1744,
+   295,
+   591,
+   5565,
+   39879,
+   13,
+   50614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1286659068889446,
+  "compression_ratio": 1.563573883161512,
+  "no_speech_prob": 0.2653757333755493,
+  "words": [
+   {
+    "word": " But",
+    "start": 51.64,
+    "end": 52.86,
+    "probability": 0.5156015753746033
+   },
+   {
+    "word": " the",
+    "start": 52.86,
+    "end": 53.12,
+    "probability": 0.9590507745742798
+   },
+   {
+    "word": " Russian",
+    "start": 53.12,
+    "end": 53.4,
+    "probability": 0.9742242097854614
+   },
+   {
+    "word": " leadership",
+    "start": 53.4,
+    "end": 53.9,
+    "probability": 0.9907392263412476
+   },
+   {
+    "word": " was",
+    "start": 53.9,
+    "end": 54.4,
+    "probability": 0.9903981685638428
+   },
+   {
+    "word": " negatively",
+    "start": 54.4,
+    "end": 54.98,
+    "probability": 0.957039475440979
+   },
+   {
+    "word": " disposed",
+    "start": 54.98,
+    "end": 55.7,
+    "probability": 0.9854399263858795
+   },
+   {
+    "word": " of",
+    "start": 55.7,
+    "end": 55.94,
+    "probability": 0.7293042540550232
+   },
+   {
+    "word": " Krimakov.",
+    "start": 55.94,
+    "end": 56.54,
+    "probability": 0.34223688145478565
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 5164,
+  "start": 56.62,
+  "end": 62.6,
+  "text": " He's insisting that any proposed charter linking Russia to the alliance be legally binding on both sides.",
+  "tokens": [
+   50614,
+   634,
+   311,
+   13466,
+   278,
+   300,
+   604,
+   10348,
+   27472,
+   25775,
+   6797,
+   281,
+   264,
+   20995,
+   312,
+   21106,
+   17359,
+   322,
+   1293,
+   4881,
+   13,
+   50914
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1286659068889446,
+  "compression_ratio": 1.563573883161512,
+  "no_speech_prob": 0.2653757333755493,
+  "words": [
+   {
+    "word": " He's",
+    "start": 56.62,
+    "end": 57.3,
+    "probability": 0.8593210577964783
+   },
+   {
+    "word": " insisting",
+    "start": 57.3,
+    "end": 57.72,
+    "probability": 0.9933930933475494
+   },
+   {
+    "word": " that",
+    "start": 57.72,
+    "end": 57.92,
+    "probability": 0.9784890413284302
+   },
+   {
+    "word": " any",
+    "start": 57.92,
+    "end": 58.26,
+    "probability": 0.9941229224205017
+   },
+   {
+    "word": " proposed",
+    "start": 58.26,
+    "end": 58.6,
+    "probability": 0.9884210824966431
+   },
+   {
+    "word": " charter",
+    "start": 58.6,
+    "end": 58.92,
+    "probability": 0.907627284526825
+   },
+   {
+    "word": " linking",
+    "start": 58.92,
+    "end": 59.26,
+    "probability": 0.9795101284980774
+   },
+   {
+    "word": " Russia",
+    "start": 59.26,
+    "end": 59.62,
+    "probability": 0.9949861764907837
+   },
+   {
+    "word": " to",
+    "start": 59.62,
+    "end": 59.88,
+    "probability": 0.990288257598877
+   },
+   {
+    "word": " the",
+    "start": 59.88,
+    "end": 60.0,
+    "probability": 0.9940894842147827
+   },
+   {
+    "word": " alliance",
+    "start": 60.0,
+    "end": 60.42,
+    "probability": 0.7047435641288757
+   },
+   {
+    "word": " be",
+    "start": 60.42,
+    "end": 60.92,
+    "probability": 0.8790143728256226
+   },
+   {
+    "word": " legally",
+    "start": 60.92,
+    "end": 61.32,
+    "probability": 0.9980564713478088
+   },
+   {
+    "word": " binding",
+    "start": 61.32,
+    "end": 61.62,
+    "probability": 0.9968380928039551
+   },
+   {
+    "word": " on",
+    "start": 61.62,
+    "end": 61.88,
+    "probability": 0.9957927465438843
+   },
+   {
+    "word": " both",
+    "start": 61.88,
+    "end": 62.1,
+    "probability": 0.9849494695663452
+   },
+   {
+    "word": " sides.",
+    "start": 62.1,
+    "end": 62.6,
+    "probability": 0.9972872734069824
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "seek": 5164,
+  "start": 63.46,
+  "end": 65.86,
+  "text": " Before embarking on a sightseeing tour of the Kremlin,",
+  "tokens": [
+   50914,
+   4546,
+   29832,
+   278,
+   322,
+   257,
+   7860,
+   405,
+   14667,
+   3512,
+   295,
+   264,
+   591,
+   47154,
+   11,
+   51064
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1286659068889446,
+  "compression_ratio": 1.563573883161512,
+  "no_speech_prob": 0.2653757333755493,
+  "words": [
+   {
+    "word": " Before",
+    "start": 63.46,
+    "end": 63.62,
+    "probability": 0.9901933073997498
+   },
+   {
+    "word": " embarking",
+    "start": 63.62,
+    "end": 64.08,
+    "probability": 0.9969218075275421
+   },
+   {
+    "word": " on",
+    "start": 64.08,
+    "end": 64.3,
+    "probability": 0.9954869151115417
+   },
+   {
+    "word": " a",
+    "start": 64.3,
+    "end": 64.44,
+    "probability": 0.9671937823295593
+   },
+   {
+    "word": " sightseeing",
+    "start": 64.44,
+    "end": 64.86,
+    "probability": 0.9647207061449686
+   },
+   {
+    "word": " tour",
+    "start": 64.86,
+    "end": 65.12,
+    "probability": 0.9938139915466309
+   },
+   {
+    "word": " of",
+    "start": 65.12,
+    "end": 65.28,
+    "probability": 0.7928420901298523
+   },
+   {
+    "word": " the",
+    "start": 65.28,
+    "end": 65.4,
+    "probability": 0.988907516002655
+   },
+   {
+    "word": " Kremlin,",
+    "start": 65.4,
+    "end": 65.86,
+    "probability": 0.9970134198665619
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 5164,
+  "start": 66.24,
+  "end": 70.8,
+  "text": " Albright said Presidents Clinton and Yeltsin would provide personal assurances on the charter,",
+  "tokens": [
+   51064,
+   967,
+   21553,
+   848,
+   2718,
+   6026,
+   15445,
+   293,
+   398,
+   338,
+   1373,
+   259,
+   576,
+   2893,
+   2973,
+   1256,
+   374,
+   2676,
+   322,
+   264,
+   27472,
+   11,
+   51314
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1286659068889446,
+  "compression_ratio": 1.563573883161512,
+  "no_speech_prob": 0.2653757333755493,
+  "words": [
+   {
+    "word": " Albright",
+    "start": 66.24,
+    "end": 66.4,
+    "probability": 0.8704253137111664
+   },
+   {
+    "word": " said",
+    "start": 66.4,
+    "end": 66.64,
+    "probability": 0.9819234013557434
+   },
+   {
+    "word": " Presidents",
+    "start": 66.64,
+    "end": 67.16,
+    "probability": 0.7972358167171478
+   },
+   {
+    "word": " Clinton",
+    "start": 67.16,
+    "end": 67.46,
+    "probability": 0.9892321825027466
+   },
+   {
+    "word": " and",
+    "start": 67.46,
+    "end": 67.66,
+    "probability": 0.9937191009521484
+   },
+   {
+    "word": " Yeltsin",
+    "start": 67.66,
+    "end": 68.1,
+    "probability": 0.995296835899353
+   },
+   {
+    "word": " would",
+    "start": 68.1,
+    "end": 68.54,
+    "probability": 0.9822691679000854
+   },
+   {
+    "word": " provide",
+    "start": 68.54,
+    "end": 69.0,
+    "probability": 0.9964325428009033
+   },
+   {
+    "word": " personal",
+    "start": 69.0,
+    "end": 69.48,
+    "probability": 0.9884846806526184
+   },
+   {
+    "word": " assurances",
+    "start": 69.48,
+    "end": 70.02,
+    "probability": 0.9977145989735922
+   },
+   {
+    "word": " on",
+    "start": 70.02,
+    "end": 70.36,
+    "probability": 0.9961661100387573
+   },
+   {
+    "word": " the",
+    "start": 70.36,
+    "end": 70.56,
+    "probability": 0.9989640712738037
+   },
+   {
+    "word": " charter,",
+    "start": 70.56,
+    "end": 70.8,
+    "probability": 0.9552144408226013
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "seek": 5164,
+  "start": 71.32,
+  "end": 74.82,
+  "text": " which would then be ratified by the U.S. Congress and Russia's parliament,",
+  "tokens": [
+   51314,
+   597,
+   576,
+   550,
+   312,
+   5937,
+   2587,
+   538,
+   264,
+   624,
+   13,
+   50,
+   13,
+   6426,
+   293,
+   6797,
+   311,
+   19520,
+   11,
+   51514
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1286659068889446,
+  "compression_ratio": 1.563573883161512,
+  "no_speech_prob": 0.2653757333755493,
+  "words": [
+   {
+    "word": " which",
+    "start": 71.32,
+    "end": 71.4,
+    "probability": 0.9950249791145325
+   },
+   {
+    "word": " would",
+    "start": 71.4,
+    "end": 71.58,
+    "probability": 0.9826091527938843
+   },
+   {
+    "word": " then",
+    "start": 71.58,
+    "end": 71.74,
+    "probability": 0.9834387898445129
+   },
+   {
+    "word": " be",
+    "start": 71.74,
+    "end": 71.96,
+    "probability": 0.9969627261161804
+   },
+   {
+    "word": " ratified",
+    "start": 71.96,
+    "end": 72.42,
+    "probability": 0.9977623820304871
+   },
+   {
+    "word": " by",
+    "start": 72.42,
+    "end": 72.64,
+    "probability": 0.9986090064048767
+   },
+   {
+    "word": " the",
+    "start": 72.64,
+    "end": 72.82,
+    "probability": 0.9938328266143799
+   },
+   {
+    "word": " U",
+    "start": 72.82,
+    "end": 72.92,
+    "probability": 0.5527737140655518
+   },
+   {
+    "word": ".S.",
+    "start": 72.92,
+    "end": 73.08,
+    "probability": 0.995485782623291
+   },
+   {
+    "word": " Congress",
+    "start": 73.44,
+    "end": 73.44,
+    "probability": 0.9670282006263733
+   },
+   {
+    "word": " and",
+    "start": 73.44,
+    "end": 74.04,
+    "probability": 0.9753695130348206
+   },
+   {
+    "word": " Russia's",
+    "start": 74.04,
+    "end": 74.58,
+    "probability": 0.9932363629341125
+   },
+   {
+    "word": " parliament,",
+    "start": 74.58,
+    "end": 74.82,
+    "probability": 0.5270768404006958
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "seek": 5164,
+  "start": 75.3,
+  "end": 78.7,
+  "text": " paving the way for NATO expansion with Moscow's cooperation.",
+  "tokens": [
+   51514,
+   280,
+   6152,
+   264,
+   636,
+   337,
+   19419,
+   11260,
+   365,
+   18298,
+   311,
+   14968,
+   13,
+   51764
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1286659068889446,
+  "compression_ratio": 1.563573883161512,
+  "no_speech_prob": 0.2653757333755493,
+  "words": [
+   {
+    "word": " paving",
+    "start": 75.3,
+    "end": 75.48,
+    "probability": 0.9980027973651886
+   },
+   {
+    "word": " the",
+    "start": 75.48,
+    "end": 75.7,
+    "probability": 0.9980100989341736
+   },
+   {
+    "word": " way",
+    "start": 75.7,
+    "end": 75.92,
+    "probability": 0.9991582632064819
+   },
+   {
+    "word": " for",
+    "start": 75.92,
+    "end": 76.2,
+    "probability": 0.9984028935432434
+   },
+   {
+    "word": " NATO",
+    "start": 76.2,
+    "end": 76.42,
+    "probability": 0.9907910823822021
+   },
+   {
+    "word": " expansion",
+    "start": 76.42,
+    "end": 77.04,
+    "probability": 0.9933131337165833
+   },
+   {
+    "word": " with",
+    "start": 77.04,
+    "end": 77.46,
+    "probability": 0.9648974537849426
+   },
+   {
+    "word": " Moscow's",
+    "start": 77.46,
+    "end": 78.14,
+    "probability": 0.9908089935779572
+   },
+   {
+    "word": " cooperation.",
+    "start": 78.14,
+    "end": 78.7,
+    "probability": 0.9822157621383667
+   }
+  ]
+ }
+]

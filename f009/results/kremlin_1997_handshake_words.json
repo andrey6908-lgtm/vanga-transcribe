@@ -1,0 +1,1268 @@
+[
+ {
+  "start": 1.0,
+  "end": 1.56,
+  "word": "Boris",
+  "p": 0.12
+ },
+ {
+  "start": 1.56,
+  "end": 2.0,
+  "word": "Yeltsin",
+  "p": 0.99
+ },
+ {
+  "start": 2.0,
+  "end": 2.34,
+  "word": "extended",
+  "p": 0.87
+ },
+ {
+  "start": 2.34,
+  "end": 2.56,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 2.56,
+  "end": 2.76,
+  "word": "warm",
+  "p": 1.0
+ },
+ {
+  "start": 2.76,
+  "end": 3.2,
+  "word": "welcome",
+  "p": 0.99
+ },
+ {
+  "start": 3.2,
+  "end": 3.44,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 3.44,
+  "end": 3.84,
+  "word": "Madeleine",
+  "p": 0.94
+ },
+ {
+  "start": 3.84,
+  "end": 4.12,
+  "word": "Albright,",
+  "p": 0.98
+ },
+ {
+  "start": 4.6,
+  "end": 4.74,
+  "word": "who",
+  "p": 0.99
+ },
+ {
+  "start": 4.74,
+  "end": 4.86,
+  "word": "said",
+  "p": 1.0
+ },
+ {
+  "start": 4.86,
+  "end": 5.04,
+  "word": "he",
+  "p": 0.97
+ },
+ {
+  "start": 5.04,
+  "end": 5.28,
+  "word": "appeared",
+  "p": 0.97
+ },
+ {
+  "start": 5.28,
+  "end": 5.68,
+  "word": "totally",
+  "p": 0.8
+ },
+ {
+  "start": 5.68,
+  "end": 6.24,
+  "word": "engaged",
+  "p": 0.99
+ },
+ {
+  "start": 6.24,
+  "end": 6.62,
+  "word": "and",
+  "p": 0.97
+ },
+ {
+  "start": 6.62,
+  "end": 6.94,
+  "word": "sharp.",
+  "p": 0.96
+ },
+ {
+  "start": 7.68,
+  "end": 7.74,
+  "word": "The",
+  "p": 0.97
+ },
+ {
+  "start": 7.74,
+  "end": 7.94,
+  "word": "main",
+  "p": 1.0
+ },
+ {
+  "start": 7.94,
+  "end": 8.2,
+  "word": "purpose",
+  "p": 1.0
+ },
+ {
+  "start": 8.2,
+  "end": 8.38,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 8.38,
+  "end": 8.72,
+  "word": "Albright's",
+  "p": 0.99
+ },
+ {
+  "start": 8.72,
+  "end": 8.96,
+  "word": "mission",
+  "p": 0.99
+ },
+ {
+  "start": 8.96,
+  "end": 9.18,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 9.18,
+  "end": 9.54,
+  "word": "Moscow",
+  "p": 0.98
+ },
+ {
+  "start": 9.54,
+  "end": 9.88,
+  "word": "was",
+  "p": 0.98
+ },
+ {
+  "start": 9.88,
+  "end": 10.16,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 10.16,
+  "end": 10.34,
+  "word": "pave",
+  "p": 0.98
+ },
+ {
+  "start": 10.34,
+  "end": 10.54,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 10.54,
+  "end": 10.76,
+  "word": "way",
+  "p": 1.0
+ },
+ {
+  "start": 10.76,
+  "end": 11.04,
+  "word": "for",
+  "p": 1.0
+ },
+ {
+  "start": 11.04,
+  "end": 11.28,
+  "word": "NATO",
+  "p": 0.99
+ },
+ {
+  "start": 11.28,
+  "end": 11.9,
+  "word": "expansion",
+  "p": 0.99
+ },
+ {
+  "start": 11.9,
+  "end": 12.52,
+  "word": "into",
+  "p": 0.98
+ },
+ {
+  "start": 12.52,
+  "end": 12.82,
+  "word": "former",
+  "p": 0.99
+ },
+ {
+  "start": 12.82,
+  "end": 13.24,
+  "word": "Soviet",
+  "p": 0.98
+ },
+ {
+  "start": 13.24,
+  "end": 13.52,
+  "word": "bloc",
+  "p": 0.67
+ },
+ {
+  "start": 13.52,
+  "end": 13.86,
+  "word": "nations",
+  "p": 0.99
+ },
+ {
+  "start": 13.86,
+  "end": 14.06,
+  "word": "in",
+  "p": 0.99
+ },
+ {
+  "start": 14.06,
+  "end": 14.32,
+  "word": "Eastern",
+  "p": 0.83
+ },
+ {
+  "start": 14.32,
+  "end": 14.72,
+  "word": "Europe.",
+  "p": 1.0
+ },
+ {
+  "start": 15.36,
+  "end": 15.92,
+  "word": "But",
+  "p": 0.92
+ },
+ {
+  "start": 15.92,
+  "end": 16.14,
+  "word": "these",
+  "p": 0.98
+ },
+ {
+  "start": 16.14,
+  "end": 16.56,
+  "word": "proposals",
+  "p": 0.99
+ },
+ {
+  "start": 16.56,
+  "end": 16.78,
+  "word": "met",
+  "p": 0.99
+ },
+ {
+  "start": 16.78,
+  "end": 17.06,
+  "word": "with",
+  "p": 1.0
+ },
+ {
+  "start": 17.06,
+  "end": 17.18,
+  "word": "a",
+  "p": 0.98
+ },
+ {
+  "start": 17.18,
+  "end": 17.7,
+  "word": "distinctly",
+  "p": 0.99
+ },
+ {
+  "start": 17.7,
+  "end": 17.9,
+  "word": "cool",
+  "p": 0.99
+ },
+ {
+  "start": 17.9,
+  "end": 18.32,
+  "word": "reception",
+  "p": 1.0
+ },
+ {
+  "start": 18.32,
+  "end": 18.52,
+  "word": "at",
+  "p": 0.99
+ },
+ {
+  "start": 18.52,
+  "end": 18.68,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 18.68,
+  "end": 19.0,
+  "word": "Kremlin.",
+  "p": 1.0
+ },
+ {
+  "start": 20.26,
+  "end": 20.58,
+  "word": "Albright",
+  "p": 0.99
+ },
+ {
+  "start": 20.58,
+  "end": 20.9,
+  "word": "also",
+  "p": 1.0
+ },
+ {
+  "start": 20.9,
+  "end": 21.08,
+  "word": "met",
+  "p": 1.0
+ },
+ {
+  "start": 21.08,
+  "end": 21.4,
+  "word": "Foreign",
+  "p": 0.94
+ },
+ {
+  "start": 21.4,
+  "end": 21.74,
+  "word": "Minister",
+  "p": 0.99
+ },
+ {
+  "start": 21.74,
+  "end": 22.26,
+  "word": "Yevgeny",
+  "p": 0.79
+ },
+ {
+  "start": 22.26,
+  "end": 22.86,
+  "word": "Primakov",
+  "p": 0.91
+ },
+ {
+  "start": 22.86,
+  "end": 23.14,
+  "word": "to",
+  "p": 0.96
+ },
+ {
+  "start": 23.14,
+  "end": 23.42,
+  "word": "discuss",
+  "p": 1.0
+ },
+ {
+  "start": 23.42,
+  "end": 23.62,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 23.62,
+  "end": 24.04,
+  "word": "forthcoming",
+  "p": 1.0
+ },
+ {
+  "start": 24.04,
+  "end": 24.42,
+  "word": "Russia",
+  "p": 0.92
+ },
+ {
+  "start": 24.42,
+  "end": 24.62,
+  "word": "-U",
+  "p": 0.73
+ },
+ {
+  "start": 24.62,
+  "end": 24.72,
+  "word": ".S.",
+  "p": 1.0
+ },
+ {
+  "start": 24.84,
+  "end": 25.06,
+  "word": "summit",
+  "p": 0.58
+ },
+ {
+  "start": 25.06,
+  "end": 25.3,
+  "word": "in",
+  "p": 1.0
+ },
+ {
+  "start": 25.3,
+  "end": 25.86,
+  "word": "Helsinki.",
+  "p": 1.0
+ },
+ {
+  "start": 26.5,
+  "end": 27.06,
+  "word": "Regarding",
+  "p": 0.61
+ },
+ {
+  "start": 27.06,
+  "end": 27.42,
+  "word": "NATO",
+  "p": 0.97
+ },
+ {
+  "start": 27.42,
+  "end": 28.0,
+  "word": "expansion,",
+  "p": 0.97
+ },
+ {
+  "start": 28.3,
+  "end": 28.34,
+  "word": "she",
+  "p": 0.99
+ },
+ {
+  "start": 28.34,
+  "end": 28.54,
+  "word": "said",
+  "p": 0.97
+ },
+ {
+  "start": 28.54,
+  "end": 28.82,
+  "word": "she'd",
+  "p": 0.87
+ },
+ {
+  "start": 28.82,
+  "end": 28.96,
+  "word": "had",
+  "p": 0.95
+ },
+ {
+  "start": 28.96,
+  "end": 29.14,
+  "word": "a",
+  "p": 0.98
+ },
+ {
+  "start": 29.14,
+  "end": 29.44,
+  "word": "serious",
+  "p": 0.91
+ },
+ {
+  "start": 29.44,
+  "end": 29.68,
+  "word": "and",
+  "p": 0.98
+ },
+ {
+  "start": 29.68,
+  "end": 30.16,
+  "word": "constructive",
+  "p": 0.99
+ },
+ {
+  "start": 30.16,
+  "end": 30.7,
+  "word": "exchange",
+  "p": 1.0
+ },
+ {
+  "start": 30.7,
+  "end": 30.9,
+  "word": "with",
+  "p": 0.99
+ },
+ {
+  "start": 30.9,
+  "end": 31.68,
+  "word": "Primakov.",
+  "p": 0.66
+ },
+ {
+  "start": 32.16,
+  "end": 32.32,
+  "word": "The",
+  "p": 0.8
+ },
+ {
+  "start": 32.32,
+  "end": 32.62,
+  "word": "issues",
+  "p": 0.99
+ },
+ {
+  "start": 32.62,
+  "end": 33.22,
+  "word": "obviously",
+  "p": 0.79
+ },
+ {
+  "start": 33.22,
+  "end": 33.62,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 33.62,
+  "end": 34.38,
+  "word": "complex",
+  "p": 1.0
+ },
+ {
+  "start": 34.38,
+  "end": 35.7,
+  "word": "and",
+  "p": 0.83
+ },
+ {
+  "start": 35.7,
+  "end": 35.98,
+  "word": "will",
+  "p": 0.98
+ },
+ {
+  "start": 35.98,
+  "end": 36.4,
+  "word": "require",
+  "p": 1.0
+ },
+ {
+  "start": 36.4,
+  "end": 36.52,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 36.52,
+  "end": 36.72,
+  "word": "lot",
+  "p": 1.0
+ },
+ {
+  "start": 36.72,
+  "end": 37.02,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 37.02,
+  "end": 37.28,
+  "word": "hard",
+  "p": 1.0
+ },
+ {
+  "start": 37.28,
+  "end": 37.64,
+  "word": "work,",
+  "p": 1.0
+ },
+ {
+  "start": 37.78,
+  "end": 38.18,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 38.18,
+  "end": 38.52,
+  "word": "we",
+  "p": 1.0
+ },
+ {
+  "start": 38.52,
+  "end": 38.84,
+  "word": "have",
+  "p": 1.0
+ },
+ {
+  "start": 38.84,
+  "end": 39.32,
+  "word": "established",
+  "p": 1.0
+ },
+ {
+  "start": 39.32,
+  "end": 39.66,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 39.66,
+  "end": 39.92,
+  "word": "work",
+  "p": 0.99
+ },
+ {
+  "start": 39.92,
+  "end": 40.32,
+  "word": "plan",
+  "p": 0.98
+ },
+ {
+  "start": 40.32,
+  "end": 41.2,
+  "word": "to",
+  "p": 0.98
+ },
+ {
+  "start": 41.2,
+  "end": 41.46,
+  "word": "try",
+  "p": 1.0
+ },
+ {
+  "start": 41.46,
+  "end": 41.68,
+  "word": "to",
+  "p": 0.98
+ },
+ {
+  "start": 41.68,
+  "end": 41.84,
+  "word": "get",
+  "p": 1.0
+ },
+ {
+  "start": 41.84,
+  "end": 42.22,
+  "word": "as",
+  "p": 0.99
+ },
+ {
+  "start": 42.22,
+  "end": 42.4,
+  "word": "much",
+  "p": 1.0
+ },
+ {
+  "start": 42.4,
+  "end": 42.52,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 42.52,
+  "end": 42.74,
+  "word": "this",
+  "p": 1.0
+ },
+ {
+  "start": 42.74,
+  "end": 43.26,
+  "word": "accomplished",
+  "p": 1.0
+ },
+ {
+  "start": 43.26,
+  "end": 43.62,
+  "word": "as",
+  "p": 1.0
+ },
+ {
+  "start": 43.62,
+  "end": 43.9,
+  "word": "quickly",
+  "p": 1.0
+ },
+ {
+  "start": 43.9,
+  "end": 44.22,
+  "word": "as",
+  "p": 1.0
+ },
+ {
+  "start": 44.22,
+  "end": 44.62,
+  "word": "possible.",
+  "p": 1.0
+ },
+ {
+  "start": 44.86,
+  "end": 44.86,
+  "word": "It",
+  "p": 0.82
+ },
+ {
+  "start": 44.86,
+  "end": 45.22,
+  "word": "is",
+  "p": 0.99
+ },
+ {
+  "start": 45.22,
+  "end": 45.5,
+  "word": "on",
+  "p": 0.88
+ },
+ {
+  "start": 45.5,
+  "end": 46.22,
+  "word": "a,",
+  "p": 0.9
+ },
+ {
+  "start": 46.44,
+  "end": 46.84,
+  "word": "if",
+  "p": 0.77
+ },
+ {
+  "start": 46.84,
+  "end": 47.0,
+  "word": "I",
+  "p": 0.99
+ },
+ {
+  "start": 47.0,
+  "end": 47.18,
+  "word": "might",
+  "p": 0.98
+ },
+ {
+  "start": 47.18,
+  "end": 47.44,
+  "word": "use",
+  "p": 1.0
+ },
+ {
+  "start": 47.44,
+  "end": 47.58,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 47.58,
+  "end": 47.76,
+  "word": "word,",
+  "p": 0.99
+ },
+ {
+  "start": 47.84,
+  "end": 48.08,
+  "word": "on",
+  "p": 0.91
+ },
+ {
+  "start": 48.08,
+  "end": 48.18,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 48.18,
+  "end": 48.48,
+  "word": "fast",
+  "p": 0.98
+ },
+ {
+  "start": 48.48,
+  "end": 48.76,
+  "word": "track.",
+  "p": 0.97
+ },
+ {
+  "start": 48.92,
+  "end": 49.0,
+  "word": "We",
+  "p": 0.99
+ },
+ {
+  "start": 49.0,
+  "end": 49.28,
+  "word": "will",
+  "p": 0.99
+ },
+ {
+  "start": 49.28,
+  "end": 49.62,
+  "word": "try",
+  "p": 1.0
+ },
+ {
+  "start": 49.62,
+  "end": 50.1,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 50.1,
+  "end": 50.42,
+  "word": "get",
+  "p": 1.0
+ },
+ {
+  "start": 50.42,
+  "end": 50.68,
+  "word": "as",
+  "p": 1.0
+ },
+ {
+  "start": 50.68,
+  "end": 50.9,
+  "word": "many",
+  "p": 1.0
+ },
+ {
+  "start": 50.9,
+  "end": 51.04,
+  "word": "of",
+  "p": 0.99
+ },
+ {
+  "start": 51.04,
+  "end": 51.28,
+  "word": "these",
+  "p": 1.0
+ },
+ {
+  "start": 51.28,
+  "end": 51.64,
+  "word": "issues.",
+  "p": 1.0
+ },
+ {
+  "start": 51.64,
+  "end": 52.86,
+  "word": "But",
+  "p": 0.52
+ },
+ {
+  "start": 52.86,
+  "end": 53.12,
+  "word": "the",
+  "p": 0.96
+ },
+ {
+  "start": 53.12,
+  "end": 53.4,
+  "word": "Russian",
+  "p": 0.97
+ },
+ {
+  "start": 53.4,
+  "end": 53.9,
+  "word": "leadership",
+  "p": 0.99
+ },
+ {
+  "start": 53.9,
+  "end": 54.4,
+  "word": "was",
+  "p": 0.99
+ },
+ {
+  "start": 54.4,
+  "end": 54.98,
+  "word": "negatively",
+  "p": 0.96
+ },
+ {
+  "start": 54.98,
+  "end": 55.7,
+  "word": "disposed",
+  "p": 0.99
+ },
+ {
+  "start": 55.7,
+  "end": 55.94,
+  "word": "of",
+  "p": 0.73
+ },
+ {
+  "start": 55.94,
+  "end": 56.54,
+  "word": "Krimakov.",
+  "p": 0.34
+ },
+ {
+  "start": 56.62,
+  "end": 57.3,
+  "word": "He's",
+  "p": 0.86
+ },
+ {
+  "start": 57.3,
+  "end": 57.72,
+  "word": "insisting",
+  "p": 0.99
+ },
+ {
+  "start": 57.72,
+  "end": 57.92,
+  "word": "that",
+  "p": 0.98
+ },
+ {
+  "start": 57.92,
+  "end": 58.26,
+  "word": "any",
+  "p": 0.99
+ },
+ {
+  "start": 58.26,
+  "end": 58.6,
+  "word": "proposed",
+  "p": 0.99
+ },
+ {
+  "start": 58.6,
+  "end": 58.92,
+  "word": "charter",
+  "p": 0.91
+ },
+ {
+  "start": 58.92,
+  "end": 59.26,
+  "word": "linking",
+  "p": 0.98
+ },
+ {
+  "start": 59.26,
+  "end": 59.62,
+  "word": "Russia",
+  "p": 0.99
+ },
+ {
+  "start": 59.62,
+  "end": 59.88,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 59.88,
+  "end": 60.0,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 60.0,
+  "end": 60.42,
+  "word": "alliance",
+  "p": 0.7
+ },
+ {
+  "start": 60.42,
+  "end": 60.92,
+  "word": "be",
+  "p": 0.88
+ },
+ {
+  "start": 60.92,
+  "end": 61.32,
+  "word": "legally",
+  "p": 1.0
+ },
+ {
+  "start": 61.32,
+  "end": 61.62,
+  "word": "binding",
+  "p": 1.0
+ },
+ {
+  "start": 61.62,
+  "end": 61.88,
+  "word": "on",
+  "p": 1.0
+ },
+ {
+  "start": 61.88,
+  "end": 62.1,
+  "word": "both",
+  "p": 0.98
+ },
+ {
+  "start": 62.1,
+  "end": 62.6,
+  "word": "sides.",
+  "p": 1.0
+ },
+ {
+  "start": 63.46,
+  "end": 63.62,
+  "word": "Before",
+  "p": 0.99
+ },
+ {
+  "start": 63.62,
+  "end": 64.08,
+  "word": "embarking",
+  "p": 1.0
+ },
+ {
+  "start": 64.08,
+  "end": 64.3,
+  "word": "on",
+  "p": 1.0
+ },
+ {
+  "start": 64.3,
+  "end": 64.44,
+  "word": "a",
+  "p": 0.97
+ },
+ {
+  "start": 64.44,
+  "end": 64.86,
+  "word": "sightseeing",
+  "p": 0.96
+ },
+ {
+  "start": 64.86,
+  "end": 65.12,
+  "word": "tour",
+  "p": 0.99
+ },
+ {
+  "start": 65.12,
+  "end": 65.28,
+  "word": "of",
+  "p": 0.79
+ },
+ {
+  "start": 65.28,
+  "end": 65.4,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 65.4,
+  "end": 65.86,
+  "word": "Kremlin,",
+  "p": 1.0
+ },
+ {
+  "start": 66.24,
+  "end": 66.4,
+  "word": "Albright",
+  "p": 0.87
+ },
+ {
+  "start": 66.4,
+  "end": 66.64,
+  "word": "said",
+  "p": 0.98
+ },
+ {
+  "start": 66.64,
+  "end": 67.16,
+  "word": "Presidents",
+  "p": 0.8
+ },
+ {
+  "start": 67.16,
+  "end": 67.46,
+  "word": "Clinton",
+  "p": 0.99
+ },
+ {
+  "start": 67.46,
+  "end": 67.66,
+  "word": "and",
+  "p": 0.99
+ },
+ {
+  "start": 67.66,
+  "end": 68.1,
+  "word": "Yeltsin",
+  "p": 1.0
+ },
+ {
+  "start": 68.1,
+  "end": 68.54,
+  "word": "would",
+  "p": 0.98
+ },
+ {
+  "start": 68.54,
+  "end": 69.0,
+  "word": "provide",
+  "p": 1.0
+ },
+ {
+  "start": 69.0,
+  "end": 69.48,
+  "word": "personal",
+  "p": 0.99
+ },
+ {
+  "start": 69.48,
+  "end": 70.02,
+  "word": "assurances",
+  "p": 1.0
+ },
+ {
+  "start": 70.02,
+  "end": 70.36,
+  "word": "on",
+  "p": 1.0
+ },
+ {
+  "start": 70.36,
+  "end": 70.56,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 70.56,
+  "end": 70.8,
+  "word": "charter,",
+  "p": 0.96
+ },
+ {
+  "start": 71.32,
+  "end": 71.4,
+  "word": "which",
+  "p": 1.0
+ },
+ {
+  "start": 71.4,
+  "end": 71.58,
+  "word": "would",
+  "p": 0.98
+ },
+ {
+  "start": 71.58,
+  "end": 71.74,
+  "word": "then",
+  "p": 0.98
+ },
+ {
+  "start": 71.74,
+  "end": 71.96,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 71.96,
+  "end": 72.42,
+  "word": "ratified",
+  "p": 1.0
+ },
+ {
+  "start": 72.42,
+  "end": 72.64,
+  "word": "by",
+  "p": 1.0
+ },
+ {
+  "start": 72.64,
+  "end": 72.82,
+  "word": "the",
+  "p": 0.99
+ },
+ {
+  "start": 72.82,
+  "end": 72.92,
+  "word": "U",
+  "p": 0.55
+ },
+ {
+  "start": 72.92,
+  "end": 73.08,
+  "word": ".S.",
+  "p": 1.0
+ },
+ {
+  "start": 73.44,
+  "end": 73.44,
+  "word": "Congress",
+  "p": 0.97
+ },
+ {
+  "start": 73.44,
+  "end": 74.04,
+  "word": "and",
+  "p": 0.98
+ },
+ {
+  "start": 74.04,
+  "end": 74.58,
+  "word": "Russia's",
+  "p": 0.99
+ },
+ {
+  "start": 74.58,
+  "end": 74.82,
+  "word": "parliament,",
+  "p": 0.53
+ },
+ {
+  "start": 75.3,
+  "end": 75.48,
+  "word": "paving",
+  "p": 1.0
+ },
+ {
+  "start": 75.48,
+  "end": 75.7,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 75.7,
+  "end": 75.92,
+  "word": "way",
+  "p": 1.0
+ },
+ {
+  "start": 75.92,
+  "end": 76.2,
+  "word": "for",
+  "p": 1.0
+ },
+ {
+  "start": 76.2,
+  "end": 76.42,
+  "word": "NATO",
+  "p": 0.99
+ },
+ {
+  "start": 76.42,
+  "end": 77.04,
+  "word": "expansion",
+  "p": 0.99
+ },
+ {
+  "start": 77.04,
+  "end": 77.46,
+  "word": "with",
+  "p": 0.96
+ },
+ {
+  "start": 77.46,
+  "end": 78.14,
+  "word": "Moscow's",
+  "p": 0.99
+ },
+ {
+  "start": 78.14,
+  "end": 78.7,
+  "word": "cooperation.",
+  "p": 0.98
+ }
+]
