@@ -1,0 +1,164 @@
+[
+ {
+  "start": 1.36,
+  "end": 2.12,
+  "word": "The",
+  "p": 0.32
+ },
+ {
+  "start": 2.12,
+  "end": 2.58,
+  "word": "government",
+  "p": 0.75
+ },
+ {
+  "start": 2.58,
+  "end": 2.76,
+  "word": "of",
+  "p": 0.98
+ },
+ {
+  "start": 2.76,
+  "end": 3.16,
+  "word": "Bosnia",
+  "p": 0.99
+ },
+ {
+  "start": 3.16,
+  "end": 4.3,
+  "word": "Herzegovina,",
+  "p": 0.84
+ },
+ {
+  "start": 4.86,
+  "end": 5.04,
+  "word": "NATO",
+  "p": 0.98
+ },
+ {
+  "start": 5.04,
+  "end": 5.3,
+  "word": "will",
+  "p": 0.57
+ },
+ {
+  "start": 5.3,
+  "end": 5.54,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 5.54,
+  "end": 6.2,
+  "word": "automatically",
+  "p": 0.99
+ },
+ {
+  "start": 6.2,
+  "end": 6.7,
+  "word": "exclude",
+  "p": 1.0
+ },
+ {
+  "start": 6.7,
+  "end": 7.12,
+  "word": "any",
+  "p": 1.0
+ },
+ {
+  "start": 7.12,
+  "end": 7.5,
+  "word": "nation",
+  "p": 0.98
+ },
+ {
+  "start": 7.5,
+  "end": 7.8,
+  "word": "from",
+  "p": 0.99
+ },
+ {
+  "start": 7.8,
+  "end": 8.18,
+  "word": "joining.",
+  "p": 1.0
+ },
+ {
+  "start": 9.0,
+  "end": 9.18,
+  "word": "At",
+  "p": 0.99
+ },
+ {
+  "start": 9.18,
+  "end": 9.4,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 9.4,
+  "end": 9.62,
+  "word": "same",
+  "p": 1.0
+ },
+ {
+  "start": 9.62,
+  "end": 9.84,
+  "word": "time,",
+  "p": 1.0
+ },
+ {
+  "start": 9.98,
+  "end": 10.08,
+  "word": "no",
+  "p": 1.0
+ },
+ {
+  "start": 10.08,
+  "end": 10.46,
+  "word": "country",
+  "p": 1.0
+ },
+ {
+  "start": 10.46,
+  "end": 11.16,
+  "word": "outside",
+  "p": 0.99
+ },
+ {
+  "start": 11.16,
+  "end": 11.7,
+  "word": "will",
+  "p": 0.98
+ },
+ {
+  "start": 11.7,
+  "end": 11.94,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 11.94,
+  "end": 12.2,
+  "word": "allowed",
+  "p": 1.0
+ },
+ {
+  "start": 12.2,
+  "end": 12.48,
+  "word": "to",
+  "p": 0.99
+ },
+ {
+  "start": 12.48,
+  "end": 12.8,
+  "word": "veto",
+  "p": 1.0
+ },
+ {
+  "start": 12.8,
+  "end": 13.46,
+  "word": "expansion.",
+  "p": 0.99
+ }
+]

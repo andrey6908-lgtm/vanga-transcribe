@@ -1,0 +1,263 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 1.3600000000000003,
+  "end": 7.5,
+  "text": " The government of Bosnia Herzegovina, NATO will not automatically exclude any nation",
+  "tokens": [
+   50364,
+   440,
+   2463,
+   295,
+   22264,
+   12679,
+   24749,
+   1146,
+   5179,
+   1426,
+   11,
+   19419,
+   486,
+   406,
+   6772,
+   33536,
+   604,
+   4790,
+   50736
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.24033471040947493,
+  "compression_ratio": 1.2408759124087592,
+  "no_speech_prob": 0.6827659010887146,
+  "words": [
+   {
+    "word": " The",
+    "start": 1.3600000000000003,
+    "end": 2.12,
+    "probability": 0.3206764757633209
+   },
+   {
+    "word": " government",
+    "start": 2.12,
+    "end": 2.58,
+    "probability": 0.754106879234314
+   },
+   {
+    "word": " of",
+    "start": 2.58,
+    "end": 2.76,
+    "probability": 0.9843100309371948
+   },
+   {
+    "word": " Bosnia",
+    "start": 2.76,
+    "end": 3.16,
+    "probability": 0.9948244690895081
+   },
+   {
+    "word": " Herzegovina,",
+    "start": 3.16,
+    "end": 4.3,
+    "probability": 0.841927595436573
+   },
+   {
+    "word": " NATO",
+    "start": 4.86,
+    "end": 5.04,
+    "probability": 0.9807323813438416
+   },
+   {
+    "word": " will",
+    "start": 5.04,
+    "end": 5.3,
+    "probability": 0.5659883618354797
+   },
+   {
+    "word": " not",
+    "start": 5.3,
+    "end": 5.54,
+    "probability": 0.9977262616157532
+   },
+   {
+    "word": " automatically",
+    "start": 5.54,
+    "end": 6.2,
+    "probability": 0.9945429563522339
+   },
+   {
+    "word": " exclude",
+    "start": 6.2,
+    "end": 6.7,
+    "probability": 0.9973381161689758
+   },
+   {
+    "word": " any",
+    "start": 6.7,
+    "end": 7.12,
+    "probability": 0.9965678453445435
+   },
+   {
+    "word": " nation",
+    "start": 7.12,
+    "end": 7.5,
+    "probability": 0.978139340877533
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 7.5,
+  "end": 8.18,
+  "text": " from joining.",
+  "tokens": [
+   50736,
+   490,
+   5549,
+   13,
+   50818
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.24033471040947493,
+  "compression_ratio": 1.2408759124087592,
+  "no_speech_prob": 0.6827659010887146,
+  "words": [
+   {
+    "word": " from",
+    "start": 7.5,
+    "end": 7.8,
+    "probability": 0.9940361976623535
+   },
+   {
+    "word": " joining.",
+    "start": 7.8,
+    "end": 8.18,
+    "probability": 0.9970055222511292
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 9.0,
+  "end": 13.46,
+  "text": " At the same time, no country outside will be allowed to veto expansion.",
+  "tokens": [
+   50818,
+   1711,
+   264,
+   912,
+   565,
+   11,
+   572,
+   1941,
+   2380,
+   486,
+   312,
+   4350,
+   281,
+   42910,
+   11260,
+   13,
+   51404
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.24033471040947493,
+  "compression_ratio": 1.2408759124087592,
+  "no_speech_prob": 0.6827659010887146,
+  "words": [
+   {
+    "word": " At",
+    "start": 9.0,
+    "end": 9.18,
+    "probability": 0.9940704703330994
+   },
+   {
+    "word": " the",
+    "start": 9.18,
+    "end": 9.4,
+    "probability": 0.9990184307098389
+   },
+   {
+    "word": " same",
+    "start": 9.4,
+    "end": 9.62,
+    "probability": 0.9993621706962585
+   },
+   {
+    "word": " time,",
+    "start": 9.62,
+    "end": 9.84,
+    "probability": 0.9967664480209351
+   },
+   {
+    "word": " no",
+    "start": 9.98,
+    "end": 10.08,
+    "probability": 0.9965954422950745
+   },
+   {
+    "word": " country",
+    "start": 10.08,
+    "end": 10.46,
+    "probability": 0.9953267574310303
+   },
+   {
+    "word": " outside",
+    "start": 10.46,
+    "end": 11.16,
+    "probability": 0.9879542589187622
+   },
+   {
+    "word": " will",
+    "start": 11.16,
+    "end": 11.7,
+    "probability": 0.9812784790992737
+   },
+   {
+    "word": " be",
+    "start": 11.7,
+    "end": 11.94,
+    "probability": 0.9988179802894592
+   },
+   {
+    "word": " allowed",
+    "start": 11.94,
+    "end": 12.2,
+    "probability": 0.997826874256134
+   },
+   {
+    "word": " to",
+    "start": 12.2,
+    "end": 12.48,
+    "probability": 0.9936805963516235
+   },
+   {
+    "word": " veto",
+    "start": 12.48,
+    "end": 12.8,
+    "probability": 0.9984226226806641
+   },
+   {
+    "word": " expansion.",
+    "start": 12.8,
+    "end": 13.46,
+    "probability": 0.9923349022865295
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 1346,
+  "start": 13.46,
+  "end": 13.46,
+  "text": "",
+  "tokens": [],
+  "temperature": 0.0,
+  "avg_logprob": -0.868424654006958,
+  "compression_ratio": 0.5555555555555556,
+  "no_speech_prob": 0.6559162139892578,
+  "words": []
+ }
+]
