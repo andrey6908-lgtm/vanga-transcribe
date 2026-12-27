@@ -101,10 +101,11 @@ ID_FIXED = {
     "SCHEME-CIRCLE": {"type": "scheme", "kind": "circle", "labels": ["исчезло", "началось"]},
     "SCHEME-CHAIN": {"type": "scheme", "kind": "chain", "labels": ["РИА", "Блокнот", "belnovosti", "Городские легенды"]},
     "FX-ROUTE-BREAK": {"type": "scheme", "kind": "chain", "labels": ["Москва", "в пути", "Алма-Ата"]},
-    "FX-YEAR-FLIP": {"type": "year", "text": "2025", "anim": "flip", "to": "2026"},
+    "FX-YEAR-FLIP": {"type": "year", "text": "2025", "anim": "flip", "to": "2026", "pos": "tr"},   # pos — кадр 113/1 (координатор, чтобы не наезжать на doc)
     "FX-CALENDAR": {"type": "date_strip"},   # items — из описания строки (см. _guess_date_strip_items)
-    "FX-REDLINE": {"type": "words_run", "color": "red"},
-    "FX-BLUELINE": {"type": "words_run", "color": "blue"},
+    "FX-FIVE-KEYS": {"type": "keys5", "words": ["Музыкантом", "очень", "известным", "всему", "миру"]},  # кадр 47/1 (координатор, 27.12)
+    "FX-REDLINE": {"type": "words_run", "color": "red", "words": []},
+    "FX-BLUELINE": {"type": "words_run", "color": "blue", "words": []},
     "FX-SPLICE-MARK": {"type": "splice_mark", "at": 0.02, "text": "СКЛЕЙКА"},
     "SCALE-SIMILARITY": {"type": "similarity", "series": "similarity",
                           "rows": [{"label": "диктор", "fill": 0.8, "color": "blue"},
@@ -127,10 +128,21 @@ ID_BY_POS = {
     "54.1": {"type": "haze", "dir": "in"},
     "58.1": {"type": "haze", "dir": "out"},
 }
-# эти fx:-идентификаторы координатор описал словами типа «слова/заголовки из описания», но само
-# ОПИСАНИЕ строки в таблице не называет их буквально (не три конкретных слова и т.п.) — не
-# подставляю, это остаётся дырой на содержание, а не на схему движка.
-CONTENT_HOLE_IDS = {"FX-FIVE-KEYS", "FX-CIRCLE-WORD", "FX-HEADLINE-STACK"}
+# содержание, которого не было в таблице буквально — координатор прислал дословно 27.12 (см.
+# build_overlay: FX-CIRCLE-WORD, FX-HEADLINE-STACK, DOC-ONLINER@103.1, FX-CALENDAR@61.1 — особые
+# случаи ниже, не через этот список дыр).
+CONTENT_HOLE_IDS = set()
+
+# точечные правки по содержанию (координатор, 27.12) — не угадано, продиктовано дословно
+CALENDAR_BLANK_12 = {"type": "date_strip", "items": [""] * 12}   # кадр 61/1: 12 пустых листков
+HEADLINE_STACK_EXTRA = [   # кадр 8/3: ДВА дополнительных doc к уже существующему doc:DOC-NTV-2793652
+    {"type": "doc", "file": "docs/doc_ria_20250527_fedora.png", "pos": "tr", "anim": "fly_in",
+     "sub": "РИА, 27.05.2025", "highlight": "Вода дороже золота, огонь с неба", "at": 0.0},
+    {"type": "doc", "file": "docs/doc_bloknot_molchala_30_let.png", "pos": "bl", "anim": "fly_in",
+     "sub": "«Блокнот»", "highlight": "Она молчала 30 лет", "at": 0.3},
+]
+CIRCLE_WORD_OVERLAY = {"type": "doc", "file": "docs/doc_ntv_2793652.png", "anim": "circle", "circle_word": "разгром"}
+ONLINER_103_HIGHLIGHT = "рождается на своей земле несчитанное число раз"
 
 
 def norm(s):
@@ -370,15 +382,30 @@ class Builder:
         if base_kind == "split_freeze":
             m = re.match(r"^(NTV|[A-Za-z0-9_-]{6,})\s+t_left=([0-9:.]+)\s+t_right=([0-9:.]+)", src_text)
             if m:
-                file_ = NTV_FILE if m.group(1) == "NTV" else YT_IDS.get(m.group(1))
+                file_ = self._resolve_filename_token(m.group(1))
                 return {"type": "split_freeze", "file": file_,
                         "t_left": _hms_to_sec(m.group(2)), "t_right": _hms_to_sec(m.group(3))}
-            # вариант "ДОБРАТЬ-13 дно озера / NTV 24:22 полная вода" — две РАЗНЫЕ половины из разных
-            # источников; движок ov_base split_freeze поддерживает только ОДИН file + t_left/t_right
-            # одного ролика — здесь нужны разные файлы слева/справа, схемой не предусмотрено
-            self.holes.append("%s: split_freeze из двух РАЗНЫХ источников (%r) — схема движка "
-                               "(один file + t_left/t_right) этого не поддерживает, нужна доработка "
-                               "движка или другая раскадровка" % (frame_ref, src_text))
+            # кадр 101/2 (единственный такой случай, координатор 27.12): ДВА РАЗНЫХ файла —
+            # "FILE1 t_left=N | FILE2 t_right=M". Текущий ov_base split_freeze в shot.py читает
+            # только ОДНО верхнеуровневое поле "file" для обеих половин — технически не покажет два
+            # разных ролика. Кладу left/right как наиболее точное отражение содержания строки и
+            # ДУБЛИРУЮ "file"=left (чтобы не упасть в движке, который ещё не знает про left/right),
+            # явной пометкой — это требует маленькой правки shot.py (читать base["left"]/["right"],
+            # если они есть), не делаю её сам (чужой файл).
+            m2 = re.match(r"^(\S+)\s+t_left=([0-9:.]+)\s*\|\s*(\S+)\s+t_right=([0-9:.]+)", src_text)
+            if m2:
+                lf, lt, rf, rt = m2.group(1), m2.group(2), m2.group(3), m2.group(4)
+                self.holes.append("ДВИЖОК %s: split_freeze с ДВУМЯ разными файлами (%r) — shot.py "
+                                   "сейчас берёт обе половины из одного base[\"file\"]; я положил "
+                                   "left/right + file=left как запасной вариант, нужна правка "
+                                   "ov_base split_freeze (читать left/right, если есть) от владельца "
+                                   "shot.py" % (frame_ref, src_text))
+                return {"type": "split_freeze", "file": self._resolve_filename_token(lf),
+                        "t_left": _hms_to_sec(lt),
+                        "left": {"file": self._resolve_filename_token(lf), "t": _hms_to_sec(lt)},
+                        "right": {"file": self._resolve_filename_token(rf), "t": _hms_to_sec(rt)},
+                        "t_right": _hms_to_sec(lt)}   # t_right=t_left намеренно — заглушка, реальная вторая половина в "right"
+            self.holes.append("%s: не разобрал split_freeze %r" % (frame_ref, src_text))
             return None
 
         if base_kind == "windows3":
@@ -437,11 +464,22 @@ class Builder:
                                    "беру окно 1,0 с от неё, нужна проверка" % (frame_ref, yid, m.group(1)))
                 return {"type": "video", "file": fname, "s": t0, "e": t0 + 1.0}
 
-        # ДОБРАТЬ-N описание
+        # ДОБРАТЬ-N описание (старый формат — координатор 27.12: таких строк в таблице больше нет,
+        # DOBOR.tsv смотреть не нужно; оставляю разбор на случай, если где-то всплывёт)
         m = re.match(r"^ДОБРАТЬ-(\d+)\s+(.*)$", text)
         if m:
             grp, descr = m.group(1), m.group(2)
             return self._resolve_dobor(frame_ref, grp, descr)
+
+        # ЛЮБОЙ файл добора по прямому имени (координатор 27.12): "<имя>.mp4|.mkv старт-конец описание" —
+        # имя берётся как есть, лежит в video/dobor/; секунды бывают и "мм:сс-мм:сс", и просто "сек-сек"
+        m = re.match(r"^(\S+\.(?:mp4|mkv))\s+([0-9:.]+-[0-9:.]+)\s*(.*)$", text)
+        if m:
+            rng = parse_time_range(m.group(2))
+            if not rng:
+                self.holes.append("%s: не разобрал диапазон у файла добора %r" % (frame_ref, text))
+                return None
+            return {"type": "video", "file": m.group(1), "s": rng[0], "e": rng[1]}
 
         # people/places/docs/stills X
         m = re.match(r"^(people|places|docs)\s+(.*)$", text)
@@ -485,6 +523,14 @@ class Builder:
 
         self.holes.append("%s: не разобрал источник %r (тип базы=%s)" % (frame_ref, text, want_type))
         return None
+
+    def _resolve_filename_token(self, tok):
+        """'NTV' / 'VNgKJYxvVzU' / уже готовое 'YT_VNgKJYxvVzU.mp4' / имя файла добора как есть"""
+        if tok == "NTV":
+            return NTV_FILE
+        if tok in YT_IDS:
+            return YT_IDS[tok]
+        return tok   # 'YT_xxx.mp4' или имя добора — уже в готовом виде (координатор 27.12)
 
     def _resolve_dobor(self, frame_ref, grp, descr):
         inp = self.inp
@@ -557,19 +603,28 @@ class Builder:
             if ov["type"] == "segments" and kv.get("sub"):
                 ov["sub"] = kv["sub"]
             if ov["type"] == "date_strip":
-                items = self._guess_date_strip_items(rest)
-                if items is None:
-                    self.holes.append("%s: FX-CALENDAR (%r) — в описании нет явного перечня месяцев, "
-                                       "не домысливаю" % (frame_ref, rest))
-                    return None
-                ov["items"] = items
+                if frame_ref == "61.1":
+                    ov = dict(CALENDAR_BLANK_12)   # координатор 27.12: 12 ПУСТЫХ листков — «ни года, ни месяца»
+                else:
+                    items = self._guess_date_strip_items(rest)
+                    if items is None:
+                        self.holes.append("%s: FX-CALENDAR (%r) — в описании нет явного перечня месяцев, "
+                                           "не домысливаю" % (frame_ref, rest))
+                        return None
+                    ov["items"] = items
             if ov["type"] == "words_run":
-                self.holes.append("%s: %s:%s — цвет строки подтверждён (%s), но список слов с "
-                                   "таймингом берётся из пословного тайминга врезки, которого в "
-                                   "GOLOSA.tsv/timing.json нет (там только границы фразы целиком) — "
-                                   "оверлей не строю" % (frame_ref, kw, ident, ov["color"]))
-                return None
+                # координатор 27.12: пословный тайминг появится в финальном timing.json — ставим
+                # оверлей с пустым words и оставляем ПОМЕТКУ (не блокер), не дырой на содержание
+                self.holes.append("ОЖИДАНИЕ %s: %s:%s (color=%s) — words пуст до финального "
+                                   "voice/timing.json с пословным таймингом; заполнить при пересчёте"
+                                   % (frame_ref, kw, ident, ov["color"]))
             return ("overlay", ov)
+        if kw == "fx" and ident == "FX-HEADLINE-STACK":
+            # кадр 8/3: к уже существующему doc:DOC-NTV-2793652 в той же строке добавляем ещё ДВА —
+            # РИА и «Блокнот» (координатор дал весь текст дословно 27.12)
+            return ("overlays", [dict(o) for o in HEADLINE_STACK_EXTRA])
+        if kw == "fx" and ident == "FX-CIRCLE-WORD":
+            return ("overlay", dict(CIRCLE_WORD_OVERLAY))   # кадр 82/2: обводим слово «разгром» (координатор 27.12)
         if kw == "fx" and ident == "FX-TEXT-SHRINK":
             return ("overlay", {"type": "text_shrink", "long": rest, "short": ["собака", "чёрные глаза", "война"]})
         if kw == "fx" and ident == "FX-TWO-FACES":
@@ -682,6 +737,10 @@ class Builder:
                 ov["anim"] = kv["anim"]
             if kv.get("pos"):
                 ov["pos"] = kv["pos"]
+            if frame_ref == "103.1" and ident == "DOC-ONLINER":
+                ov["highlight"] = ONLINER_103_HIGHLIGHT   # координатор 27.12: другая строка, тот же скан
+            if frame_ref == "113.1" and ident == "DOC-RIA-2604":
+                ov["pos"] = "bl"   # координатор 27.12: не наезжать на year (pos=tr)
             return ("overlay", ov)
 
         if kw == "photo_print" and "официальных портрета" in rest:
@@ -752,7 +811,10 @@ class Builder:
             if q is None:
                 self.holes.append("%s: title без текста в кавычках: %r" % (frame_ref, part))
                 return None
-            return ("overlay", {"type": "title", "text": q})
+            ov = {"type": "title", "text": q}
+            if kv.get("series"):
+                ov["series"] = kv["series"]   # координатор 27.12: series=cta на 120/1-3 — один показ
+            return ("overlay", ov)
 
         if kw == "q":
             return ("overlay", {"type": "q"})
@@ -887,13 +949,10 @@ class Builder:
             if f:
                 return f
         if ident == "DOC-ONLINER":
-            # используется для ДВУХ разных публикаций (Onliner 13.02.2014 и перепечатка «Хартии-97») —
-            # файл в foto/docs есть только для Onliner; для «Хартии-97» отдельного скана нет (дыра
-            # регистрируется отдельно в build_overlay через отсутствие file)
-            f = inp.find_doc_file("doc_onliner_belorusskaya_celitelnica")
-            if "хартии" in rest.lower() or "хартия" in rest.lower():
-                return None
-            return f
+            # используется дважды (94/2 и 103/1) — координатор 27.12: ТОТ ЖЕ скриншот Onliner на обоих
+            # кадрах, просто подсвечена другая строка (на 103/1 — «рождается на своей земле несчитанное
+            # число раз»); отдельного скана «Хартии-97» не существует и не нужно
+            return inp.find_doc_file("doc_onliner_belorusskaya_celitelnica")
         return None
 
     def _guess_date_strip_items(self, text):
