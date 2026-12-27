@@ -316,7 +316,7 @@ K8	299	135	н	3.0	foto	photo/dobor/zhanna_nemtsova_01.jpg	Жанна Немцо�
 K8	300	135	сл:Решение	4.0	dokument	key=doc_echr_110723;place=ЕСПЧ, «Немцова против России»;date=11.07.2023;light_line=[«неэффективно»,«не установлен»];bg=roll hronika_memorialmarch2015_3.mkv 0:00–0:04 притемнён	строки загораются	tap, tap
 K8	301	135	сл:Политический	3.0	roll	video/hronika_memorialmarch2015_3.mkv 0:04–0:07;place=Москва · 1.03.2015	цветы несут	—
 K8	302	136	н	3.0	roll	video/hronika_memorialmarch2015_2.mkv 2:24–2:27;place=Москва · 2015	цветы у перил (без моста в кадре? — проверить по листу; иначе 2:20–2:23)	—
-K8	303	136	сл:доказательств	2.5	roll	video/hronika_memorialmarch2015_2.mkv 0:10–0:12.5;place=Москва · 2015	люди с цветами (memorialmarch2015_1 0:30 — голые ветки ч/б, заменено)	—
+K8	303	136	сл:доказательств	2.5	roll	video/hronika_memorialmarch2015_2.mkv 2:00–2:02.5;place=Москва · 2015	марш по мосту (katalog «мост_днём_ok»; 0:10 — не проверил katalog ЭТОГО файла, попал в «интервью политиков», плашка «Дмитрий Гудков»)	—
 K8	304	137	н	2.0	roll	video/hronika_memorialmarch2015_1.mkv 1:14–1:16;place=Москва · 1.03.2015	марш по мосту (katalog: «мост_днём_ок», без вшитых подписей-плашек)	tap
 K8	305	137	сл:памяти	2.5	roll	video/hronika_memorialmarch2015_3.mkv 0:15–0:17.5;place=Москва · 1.03.2015	плакаты «Я не боюсь», «Борис»	—
 K8	306	138	н	3.0	roll	video/G9_qYVsKoQXATY.webm 6:40–6:43;place=Би-би-си · 2019	Горбачёв один, медленный наезд; один удар; пауза 0,5	boom_lo
