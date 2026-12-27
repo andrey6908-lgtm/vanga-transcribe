@@ -1175,7 +1175,7 @@
   "overlays": [
    {
     "type": "photo_print",
-    "file": "cmc_khrushchev_01.jpg",
+    "file": "stalin_khrushchev_b_vystuplenie.jpg",
     "pos": "left"
    }
   ],
@@ -1913,6 +1913,11 @@
     "type": "plashka",
     "text": "Большой театр · 23 октября 1962",
     "pos": "bl"
+   },
+   {
+    "type": "caption",
+    "text": "Большой театр · фото наших дней",
+    "pos": "bottom"
    }
   ],
   "sfx": [
@@ -1936,6 +1941,11 @@
     "text": "СПОКОЙНЫ",
     "anim": "rise",
     "at": 2.84
+   },
+   {
+    "type": "caption",
+    "text": "Большой театр · фото наших дней",
+    "pos": "bottom"
    }
   ],
   "sfx": [
@@ -2557,7 +2567,7 @@
   "t1": 205.6,
   "base": {
    "type": "photo",
-   "file": "hrushchev_priem_1956_bokal.jpg",
+   "file": "khrushchev_1956_official.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -3137,7 +3147,7 @@
   "base": {
    "type": "photo",
    "file": "adzhubei_jakobson_sakharov_1963.jpg",
-   "motion": "zoom_in"
+   "motion": "pan_r"
   },
   "overlays": [
    {
@@ -3222,8 +3232,8 @@
   "base": {
    "type": "video",
    "file": "putin_2022-02-21.webm",
-   "s": 0.0,
-   "e": 3.6,
+   "s": 10.0,
+   "e": 13.6,
    "crop": "none",
    "dim": 0.3,
    "motion": "zoom_in",
@@ -4176,8 +4186,10 @@
   "overlays": [
    {
     "type": "doc",
-    "highlight": "",
-    "anim": "fly"
+    "highlight": "в одностороннем порядке",
+    "anim": "fly",
+    "text": "Скажу прямо: если вы сочтёте невозможным действовать вместе с нами… мы окажемся перед необходимостью срочно рассмотреть вопрос о принятии соответствующих шагов в одностороннем порядке",
+    "sub": "перевод с английского · FRUS 1969–76, т. XXV"
    },
    {
     "type": "plashka",
@@ -4276,8 +4288,8 @@
   "base": {
    "type": "video",
    "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
-   "s": 10.0,
-   "e": 13.2,
+   "s": 105.0,
+   "e": 108.2,
    "crop": "none",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -4310,8 +4322,8 @@
   "base": {
    "type": "video",
    "file": "radar_us_sac_command_post_QpGx_TBOaVg.mp4",
-   "s": 20.0,
-   "e": 22.8,
+   "s": 50.0,
+   "e": 52.8,
    "crop": "none",
    "dim": 0.0,
    "motion": "pan_r",
@@ -4483,8 +4495,8 @@
   "base": {
    "type": "video",
    "file": "brezhnev_congress_mira_1973_u3B4dGtYwgg.mp4",
-   "s": 1.0,
-   "e": 3.6,
+   "s": 133.0,
+   "e": 135.6,
    "crop": "none",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -4836,8 +4848,8 @@
   "base": {
    "type": "video",
    "file": "1973_oktyabr_1_hINAOU-nfMI.mp4",
-   "s": 0.0,
-   "e": 3.0,
+   "s": 44.0,
+   "e": 46.0,
    "crop": "tr",
    "dim": 0.0,
    "motion": "pan_r",
@@ -7076,8 +7088,8 @@
   "base": {
    "type": "video",
    "file": "rada_1991_arhiv_NmrsTTNzWN4.mp4",
-   "s": 71.0,
-   "e": 74.5,
+   "s": 121.0,
+   "e": 124.0,
    "crop": "none",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -7148,9 +7160,9 @@
   "t1": 698.9,
   "base": {
    "type": "video",
-   "file": "rada_1991_arhiv_NmrsTTNzWN4.mp4",
-   "s": 71.0,
-   "e": 73.5,
+   "file": "rada_nezavisimost_1991_UePyV4s67iE.mp4",
+   "s": 25.0,
+   "e": 28.0,
    "crop": "none",
    "dim": 0.0,
    "motion": "pan_l",
@@ -7389,7 +7401,7 @@
   "t1": 722.3,
   "base": {
    "type": "photo",
-   "file": "andropov_tihonov_chernenko_1983.jpg",
+   "file": "volskiy_2006.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -7505,22 +7517,21 @@
   "t0": 736.8,
   "t1": 739.6,
   "base": {
-   "type": "photo",
-   "file": "volskiy_2006.jpg",
-   "motion": "zoom_in"
+   "type": "video",
+   "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
+   "s": 605.0,
+   "e": 608.0,
+   "crop": "tr",
+   "dim": 0.0,
+   "motion": "pan_l",
+   "frame": true,
+   "source_label": "советская хроника"
   },
   "overlays": [
    {
-    "type": "icon",
-    "name": "empty_folder",
-    "anim": "open",
-    "at": 0.0
-   },
-   {
-    "type": "word",
-    "text": "ДОКУМЕНТА НЕТ",
-    "anim": "rise",
-    "at": 1.22
+    "type": "caption",
+    "text": "тот же зал",
+    "pos": "bottom"
    }
   ],
   "sfx": [
@@ -7800,8 +7811,8 @@
   "base": {
    "type": "video",
    "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
-   "s": 204.0,
-   "e": 207.0,
+   "s": 205.0,
+   "e": 207.3,
    "crop": "none",
    "dim": 0.0,
    "motion": "zoom_in",
@@ -7960,8 +7971,8 @@
   "base": {
    "type": "video",
    "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
-   "s": 10.0,
-   "e": 14.0,
+   "s": 70.0,
+   "e": 74.0,
    "crop": "none",
    "dim": 0.5,
    "motion": "zoom_in",
@@ -8026,7 +8037,7 @@
    "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
    "s": 40.0,
    "e": 43.0,
-   "crop": "none",
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,
@@ -8070,7 +8081,7 @@
   "overlays": [
    {
     "type": "caption",
-    "text": "расчёт · армия США",
+    "text": "пуск · армия США",
     "pos": "bottom"
    },
    {
@@ -8994,8 +9005,8 @@
   "base": {
    "type": "video",
    "file": "usa_radar_punkt_1_cg0SC7rB1bY.mp4",
-   "s": 10.0,
-   "e": 13.0,
+   "s": 60.0,
+   "e": 63.0,
    "crop": "none",
    "dim": 0.4,
    "motion": "zoom_out",
@@ -9191,9 +9202,9 @@
   "base": {
    "type": "video",
    "file": "1983_mutlangen_x9VGDIH0IxE.mp4",
-   "s": 40.0,
-   "e": 45.0,
-   "crop": "none",
+   "s": 66.0,
+   "e": 68.5,
+   "crop": "bottom",
    "dim": 0.0,
    "motion": "pan_r",
    "frame": true,
@@ -10179,8 +10190,8 @@
     {
      "type": "video",
      "file": "andropov_16iunya1983_izbranie_eywdX4-cYME.mp4",
-     "s": 470.0,
-     "e": 472.1,
+     "s": 632.0,
+     "e": 634.0,
      "crop": "tr",
      "dim": 0.0,
      "motion": "zoom_in",
@@ -10247,7 +10258,9 @@
     "type": "word",
     "text": "НИ ОДИН",
     "anim": "stamp",
-    "at": 0.0
+    "at": 0.0,
+    "color": "white",
+    "backing": true
    }
   ],
   "sfx": [
@@ -10351,8 +10364,8 @@
   "base": {
    "type": "video",
    "file": "pershing2_pusk_EWJrsCXXjqE.mp4",
-   "s": 136.0,
-   "e": 138.3,
+   "s": 137.0,
+   "e": 139.3,
    "crop": "none",
    "dim": 0.0,
    "motion": "pan_l",
@@ -10384,9 +10397,9 @@
   "base": {
    "type": "video",
    "file": "hruschev_1959_usa_1_ZDh_vLULCuM.mp4",
-   "s": 10.0,
-   "e": 12.0,
-   "crop": "none",
+   "s": 55.0,
+   "e": 57.0,
+   "crop": "tr",
    "dim": 0.0,
    "motion": "zoom_in",
    "frame": true,

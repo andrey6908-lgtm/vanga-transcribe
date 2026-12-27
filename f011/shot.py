@@ -346,9 +346,16 @@ def ov_word(ov, t, dur, frame):
         if kk > 0.03:
             d.ellipse([(lx - 10) * SS, (y + 2) * SS, (lx + 10) * SS, (y + 22) * SS], fill=C.RED + (int(255 * a),))
     elif anim == "stamp":
+        # красный штамп виден только на нейтральном фоне; на красном/ярком фоне — белый + тёмная
+        # подложка (его команда 27.12: «красный на красном» — B12-02 «НИ ОДИН» на Спасской башне)
         kk = C.out_back(k_in); ang = -6 * (1 - kk)
+        stamp_rgb = C.WHITE if ov.get("color") == "white" else (204, 34, 30)
         layer2 = Image.new("RGBA", (int(total) + 40 * SS, (px + 60) * SS), (0, 0, 0, 0))
-        d2 = ImageDraw.Draw(layer2); C.tracked(d2, 20 * SS, px * SS, text, fnt, (204, 34, 30, int(255 * a)), track)
+        d2 = ImageDraw.Draw(layer2)
+        if ov.get("backing"):
+            d2.rounded_rectangle([6 * SS, int(px * 0.22) * SS, layer2.size[0] - 6 * SS, int(px * 1.18) * SS],
+                                  radius=10 * SS, fill=(18, 16, 15, int(165 * a)))
+        C.tracked(d2, 20 * SS, px * SS, text, fnt, stamp_rgb + (int(255 * a),), track)
         layer2 = layer2.rotate(ang, expand=True, resample=Image.BICUBIC)
         im.alpha_composite(layer2, (int(x0 * SS - layer2.size[0] / 2 + total / 2), int(y * SS - layer2.size[1] * 0.7)))
     elif anim == "rise":
@@ -745,9 +752,45 @@ def ov_kanat(ov, t, dur, frame):
 
 # ── карта (светлая подложка, вода темнее суши — в отличие от f005/графита; ГЕЙТЫ: «карты живые»)
 LAND = (214, 206, 182); SEA = (46, 66, 92); COAST = (96, 82, 58)   # граница темнее — иначе не видна после супер-сэмплинга
+# моря по имени — подписываются 30px, только если видны внутри окна (его команда 27.12, п.5)
+NAMED_SEAS = [("ЧЁРНОЕ МОРЕ", 34.5, 43.0), ("КАСПИЙСКОЕ МОРЕ", 50.5, 42.0),
+              ("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5), ("СЕВЕРНЫЙ ЛЕДОВИТЫЙ ОКЕАН", 90.0, 78.5)]
+
+def _window_countries(okno):
+    """множество ADMIN-имён admin_0-полигонов, хотя бы частично попадающих в окно"""
+    names = set()
+    for ft in K.feats():
+        for ring in K.rings(ft):
+            if not ring: continue
+            rlons = [p[0] for p in ring]; rlats = [p[1] for p in ring]
+            if max(rlons) < okno.lon[0] or min(rlons) > okno.lon[1]: continue
+            if max(rlats) < okno.lat[0] or min(rlats) > okno.lat[1]: continue
+            names.add(K.name_of(ft))
+    return names
+
+def _window_has_context(okno):
+    """хотя бы граница другой страны ИЛИ край моря физически внутри окна — иначе панель будет сплошной
+    сушей без единой линии (его слово 27.12, п.5: «рисуй границы государств как условные линии республик,
+    моря тёмные»)."""
+    if len(_window_countries(okno)) >= 2: return True
+    return any(okno.lon[0] <= slon <= okno.lon[1] and okno.lat[0] <= slat <= okno.lat[1] for _, slon, slat in NAMED_SEAS)
+
+_OKNO_CACHE = {}
 def _okno_for(places, pad=6.0):
+    """окно карты: точка/набор точек + отступ pad. Если на пробном окне нет ни одной границы соседней
+    страны, ни края моря (вся панель — суша одного государства, например Сибирь или Подмосковье при
+    масштабе «СССР»/города) — раздвигаем окно шагами, пока не появится хоть один ориентир, не дальше
+    разумного предела (его слово 27.12, п.5)."""
+    key = (tuple((round(p["lon"], 3), round(p["lat"], 3)) for p in places), round(pad, 2))
+    if key in _OKNO_CACHE: return _OKNO_CACHE[key]
     lons = [p["lon"] for p in places] or [20, 40]; lats = [p["lat"] for p in places] or [40, 60]
-    return K.Okno(lon=(min(lons) - pad, max(lons) + pad), lat=(min(lats) - pad * 0.6, max(lats) + pad * 0.6))
+    lon0, lon1 = min(lons), max(lons); lat0, lat1 = min(lats), max(lats)
+    okno = None
+    for p in (pad, pad * 2.4, pad * 4.2, pad * 7.0):
+        okno = K.Okno(lon=(lon0 - p, lon1 + p), lat=(lat0 - p * 0.6, lat1 + p * 0.6))
+        if _window_has_context(okno): break
+    _OKNO_CACHE[key] = okno
+    return okno
 
 def _rounded_mask(w, h, r):
     m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=r, fill=255)
@@ -766,7 +809,9 @@ def ov_map(ov, t, dur, frame):
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
     kk = C.clamp(t / 0.6)
     lon_pad, lat_pad = (_ok.lon[1] - _ok.lon[0]) * 0.6, (_ok.lat[1] - _ok.lat[0]) * 0.6
+    feat_pts = {}   # имя страны → все видимые точки (для подписи, если панель оказалась «вся суша»)
     for ft in K.feats():
+        name = K.name_of(ft)
         for ring in K.rings(ft):
             if not ring: continue
             rlons = [p[0] for p in ring]; rlats = [p[1] for p in ring]
@@ -777,13 +822,40 @@ def ov_map(ov, t, dur, frame):
             d.polygon(pts, fill=LAND)   # границы — отдельной толстой линией (polygon outline=1px пропадает после даунсемпла)
             for i in range(len(pts)):
                 d.line([pts[i], pts[(i + 1) % len(pts)]], fill=COAST, width=3)
+            feat_pts.setdefault(name, []).extend(pts)
     panel = panel.filter(ImageFilter.GaussianBlur(0.5))
+    wide_scale = len(feat_pts) >= 2   # окно раздвинулось на несколько стран — подписываем их и моря (п.5)
+    geo_labels = []   # (x, y, text) — рисуются в dl ниже вместе с остальными подписями панели
+    if wide_scale:
+        for name, pts in feat_pts.items():
+            xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+            bw = max(xs) - min(xs)
+            if bw < pw * 0.1 or not name: continue   # мелкий обрезок на краю окна — не подписываем, чтобы не мельтешило
+            cx_l, cy_l = sum(xs) / len(xs), sum(ys) / len(ys)
+            cx_l = min(max(cx_l, 40), pw - 40); cy_l = min(max(cy_l, 40), ph - 40)
+            geo_labels.append((cx_l, cy_l, name.upper()))
+        for sname, slon, slat in NAMED_SEAS:
+            if _ok.lon[0] <= slon <= _ok.lon[1] and _ok.lat[0] <= slat <= _ok.lat[1]:
+                sx, sy = okno.xy(slon, slat)
+                geo_labels.append((sx, sy, sname))
     lay = Image.new("RGBA", (pw * SS, ph * SS), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    if geo_labels:   # названия стран/морей на «вся суша» окне — 30px (его команда 27.12, п.5)
+        gf = C.font("head_l", 30 * SS); ga = int(200 * kk)
+        for gx, gy, gtext in geo_labels:
+            C.tracked(dl, gx * SS, gy * SS, gtext, gf, C.GREY + (ga,), 0.08, "ms")
     if anim == "grid41":   # сетка ложится на панель и бледнеет (ссылка на «41 штат», ГЕЙТЫ)
         ga = int(160 * (1 - C.clamp((t - 1.0) / max(dur - 1.0, 0.3))) * C.clamp(t / 0.4))
         cols, rows = 7, 6
         for i in range(cols + 1): dl.line([(i * pw / cols * SS, 0), (i * pw / cols * SS, ph * SS)], fill=C.WHITE + (ga,), width=1 * SS)
         for j in range(rows + 1): dl.line([(0, j * ph / rows * SS), (pw * SS, j * ph / rows * SS)], fill=C.WHITE + (ga,), width=1 * SS)
+    if anim == "crack" and not zones:
+        # нет явных зон — трещины идут из точки места вдоль видимых границ (его команда 27.12, п.5)
+        px0, py0 = (okno.xy(places[0]["lon"], places[0]["lat"]) if places else (pw / 2, ph / 2))
+        rng = np.random.default_rng(abs(hash(ov.get("title", ""))) % (2 ** 31))
+        n = int(C.clamp(t / max(dur, 0.1)) * 14)
+        for i in range(n):
+            ang = rng.uniform(0, 2 * math.pi); L = rng.uniform(40, pw * 0.42)
+            dl.line([(px0 * SS, py0 * SS), ((px0 + math.cos(ang) * L) * SS, (py0 + math.sin(ang) * L) * SS)], fill=C.WHITE + (200,), width=2 * SS)
     for z in zones:
         pts = okno.pts(z["coords"])
         za = 55 * kk
@@ -921,8 +993,9 @@ OVERLAY = {
 }
 
 DIM_BY_TYPE = {"knopka": 0.5, "map": 0.3}  # панели поверх живого кадра темнят его, но не гасят (его команда 26.12);
-# потолок 0.5 — его команда 27.12 п.4 («dim не выше 0.5», кадр почти чёрным быть не должен)
-MAX_BASE_DIM = 0.5   # жёсткий потолок на ЛЮБОЙ dim базы (в т.ч. заданный вручную в raskadrovka.json)
+# потолок 0.45 — его слово 27.12 («кадр должен читаться как картинка», было 0.5 — тёмные карточки
+# B2-22/23/29, B7-12, B12-10 всё ещё гасили базу сильнее, чем читается)
+MAX_BASE_DIM = 0.45   # жёсткий потолок на ЛЮБОЙ dim базы (в т.ч. заданный вручную в raskadrovka.json)
 
 def overlay_dim(frame):
     dims = [DIM_BY_TYPE[ov["type"]] for ov in frame.get("overlays", []) if ov.get("type") in DIM_BY_TYPE]
