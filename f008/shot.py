@@ -597,7 +597,9 @@ def sh_golos_okno(tt, d, t, n, kto=None, gde=None, data=None, scale=1.0, small=F
     else:
         pic, playing, a0, a1 = _pic_golos(t, n)
         pic = f5.tape(pic, t, 0.6)
-    if has_src and src_crop and hasattr(pic, "size"): pic = crop_edges(pic, **src_crop)
+    if has_src and hasattr(pic, "size"):
+        print("CROP-DEBUG golos_okno: n=%s src_file=%r src_crop=%s size=%s" % (n, o.get("src_file"), src_crop, pic.size), flush=True)
+        if src_crop: pic = crop_edges(pic, **src_crop)
     img = lamp_bg(tt, d, 107, zoom=0.02, r=1700, dark=0.12, sway=40)
     kin = C.seg(tt, 0.0, 0.5)
     if small: sc = 0.42; pos = (W - SAFE_X - f5.FW * sc / 2, SAFE_Y + 60 + f5.FH * sc / 2)
@@ -651,7 +653,12 @@ def sh_roll(tt, d, t, name, place=None, date=None, src_start=0.0, cx=0.5, cy=0.5
     if not v.ok:  # его слово 26.12: техзаглушка с именем файла в кадре запрещена ВСЕГДА — падать, не рисовать
         raise SystemExit("ГЕЙТ: видео не нашлось на диске при рендере (roll) — %s (искал в video/, video/dobor/)" % name)
     im = v.at(tt)
-    if hasattr(im, "size"): im = crop_edges(im, **CROP_RULES.get(name, DEFAULT_CROP))
+    if hasattr(im, "size"):
+        crop = CROP_RULES.get(name, DEFAULT_CROP)
+        size0 = im.size
+        im = crop_edges(im, **crop)
+        print("CROP-DEBUG: name=%r resolved_path=%s src_start=%.2f size_before=%s crop=%s size_after=%s" %
+              (name, v.path, src_start, size0, crop, im.size), flush=True)
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy) if hasattr(im, "size") else im
     img = grade(img.convert("RGB"), 0.35)
     lays = [caption(place, date, C.seg(tt, 0.25, 0.7))] if place else []
