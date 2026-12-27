@@ -88,13 +88,15 @@ def do_probe_per_shot(frames_all, out_dir):
     """ПРОВЕРОЧНЫЙ ЛИСТ «один кадр на каждый из N кадров раскадровки» (t0+0,6с), плитка с ID и секундой,
     6×4 на картинку, 1920px (его задание 27.12, финальный пункт)."""
     imgs = []; dark_hits = []
-    for f in sorted(frames_all, key=lambda x: x["t0"]):
+    for i, f in enumerate(sorted(frames_all, key=lambda x: x["t0"])):
         t0, t1 = float(f["t0"]), float(f["t1"])
         t = min(t0 + 0.6, max(t0, t1 - 0.05))
         im = S.compose(f, t)
         if f["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
             dark_hits.append((f["id"], round(t, 2)))
         imgs.append((im, "%s %.0fс" % (f["id"], t0)))
+        S.close_unused(set())   # 349 разных кадров video — ffmpeg-декодер каждого держать нельзя (копились зомби-процессы)
+        if i % 20 == 0: print("…%d/%d" % (i, len(frames_all)), flush=True)
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "shots.jpg")
     paths = sheet_from_frames(imgs, out_path, cols=6, rows_per_sheet=4, tile_w=320, tile_h=180)
