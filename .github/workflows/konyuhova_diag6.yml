@@ -1,0 +1,33 @@
+name: konyuhova_diag6
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        required: true
+      times:
+        required: true
+        description: "через запятую, секунды"
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: скачать
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dl
+          gh release download konyukhova-src -R ${{ github.repository }} -p "${{ inputs.file }}" -D dl --clobber
+      - name: точный (медленный) seek — -ss ПОСЛЕ -i, как реально декодирует движок
+        run: |
+          cd dl
+          IFS=',' read -ra TS <<< "${{ inputs.times }}"
+          for t in "${TS[@]}"; do
+            ffmpeg -y -i "${{ inputs.file }}" -ss "$t" -frames:v 1 -q:v 2 "accurate_${t}.jpg"
+          done
+          ls -la *.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: konyuhova-diag6-frames
+          path: dl/accurate_*.jpg
