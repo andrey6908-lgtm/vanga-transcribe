@@ -1257,7 +1257,12 @@ def ov_map(ov, t, dur, frame):
     title = ov.get("title"); date = ov.get("date")
     if title: C.tracked(dl, 20 * SS, 40 * SS, title.upper(), C.font("head_r", 30 * SS), C.WHITE + (int(230 * kk),), 0.1)
     sub = " · ".join(v for v in (date, "карта условная") if v)
-    C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", 24 * SS), C.GREY + (int(210 * kk),), 0.1, "rs")
+    subf = C.font("head_l", 24 * SS)
+    # честная пометка «карта условная» обязана читаться на ЛЮБОМ фоне панели — серый по морю (SEA)
+    # почти сливался (его слово 28.12: «не читается»); тёмная обводка как у geo_labels
+    for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        C.tracked(dl, (pw - 20) * SS + ox * SS, (ph - 16) * SS + oy * SS, sub.upper(), subf, (10, 10, 12, int(200 * kk)), 0.1, "rs")
+    C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), subf, C.WHITE + (int(230 * kk),), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
     r = 26; mask = _rounded_mask(pw, ph, r); panel_rgba.putalpha(mask)
     kin = C.clamp(t / 0.35)
