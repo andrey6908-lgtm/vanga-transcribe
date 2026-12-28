@@ -472,6 +472,10 @@ def S_yard(tl, dur, ta):
     if tl > 2.3: lay.append(ink_note("ВСЕ ПОНИМАЮТ: ЭТО ФЕРЗЬ", 560, 120, (tl - 2.3) / 0.9, 56, RED, -2))
     return C.over(bg, *lay)
 
+# ───────────────────────── вопросы присяжным: один текст на реплику-вопрос И на план-паузу перед вердиктом,
+# ключ словаря — номер реплики ВЕРДИКТА (той, перед которой стоит пауза [ПАУЗА N] в сценарии)
+QUESTIONS = {15: dict(title="ВОПРОС ПРИСЯЖНЫМ", q="ПЕРЕВЁРНУТАЯ ЛАДЬЯ — ЭТО ФЕРЗЬ?")}
+
 # ───────────────────────── план: реплика → кадры (доли длительности). Звук на каждой склейке.
 def plan():
     P = {}
@@ -488,7 +492,7 @@ def plan():
     P[11] = [(0.55, S_board, dict(pieces=POS_START, arrows=[("d2", "d1", 0.2)], hl=["d1"], note="ДОШЛА ДО КРАЯ — ЛЮБАЯ ФИГУРА")), (0.45, S_board, dict(pieces=dict(POS_PROMO, d1="Q"), circles=[("d1", 0.2)], note="ОБЫЧНО — ФЕРЗЬ", cx=W * 0.6))]
     P[12] = [(0.45, S_box, dict(note="ВТОРОГО ФЕРЗЯ НЕТ")), (0.55, S_clock, dict(seq=("0:06", "0:05", "0:04", "0:03"), note="ОСТАНОВИТЬ ЧАСЫ = ПОТЕРЯТЬ СЕКУНДЫ"))]
     P[13] = [(1.0, S_yard, {})]
-    P[14] = [(1.0, S_question, dict(timer_from=None))]
+    P[14] = [(1.0, S_question, dict(timer_from=None, **QUESTIONS[15]))]
     P[15] = [(1.0, S_verdict, {})]
     P[16] = [(1.0, S_rule, {})]
     P[17] = [(1.0, S_scoresheet, {})]
@@ -515,7 +519,9 @@ def details(im, t, shots):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out_b"); ap.add_argument("--smoke", action="store_true"); a = ap.parse_args()
     import sudlib as L
-    tl = L.load_timeline(); shots = L.build_shots(tl, plan(), S_question, dict(timer_from=0.0), S_type)
+    tl = L.load_timeline()
+    question_kw_by_seg = {n: dict(timer_from=0.0, **q) for n, q in QUESTIONS.items()}
+    shots = L.build_shots(tl, plan(), S_question, question_kw_by_seg, S_type)
     if a.smoke: L.smoke(shots, a.out, "smoke_b.jpg", post=lambda im, t: details(im, t, shots)); return
     L.encode(shots, a.out, "delo1_B_papka.mp4", SFX, "mystery.mp3", 0.16, "sheet_b.jpg", post=lambda im, t: C.grain(details(im, t, shots), t, 0.03))
 

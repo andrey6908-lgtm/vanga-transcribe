@@ -5,7 +5,8 @@
 (как в «Авеле») или GAP_BLOCK=0,55 с на границе блока (вместе с LEAD даёт 0,85 с между блоками, его цифра); перед
 врезкой и после неё — ровно GOLOS_PAD=0,40 с тишины (врезка звучит сама, диктор поверх неё не идёт). Сверху —
 явная пауза сценария [ПАУЗА N] (поле pre). Тишина в начале и конце клипа срезается до 0,05 с.
-Выход: voice/voice.mp3 (48 кГц) и voice/timeline.json [{n, block, type, text, start, end, dur, src_file, src_start, src_end}].
+Выход: voice/voice.mp3 (48 кГц) и voice/timeline.json [{n, block, type, text, start, end, dur, pre, src_file, src_start, src_end}]
+(pre — явная пауза сценария [ПАУЗА N] из segments.json, без gap/lead; sudlib.build_shots ставит на ней план-паузу).
 Падает, если обнаружено перекрытие реплик (сверка после сборки). Текст реплик нигде не меняется."""
 import json, os, subprocess, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(HERE, "voice"); SR = 48000
@@ -59,7 +60,8 @@ def main():
         st = t; out.append(a); t += len(a) / SR
 
         entry = {"n": s["n"], "block": s["block"], "type": s["type"], "text": s["text"],
-                  "start": round(st, 3), "end": round(t, 3), "dur": round(len(a) / SR, 3)}
+                  "start": round(st, 3), "end": round(t, 3), "dur": round(len(a) / SR, 3),
+                  "pre": float(s.get("pre", 0.0))}
         if is_golos:
             v = vrezki[s["golos_n"]]
             entry["golos_n"] = s["golos_n"]

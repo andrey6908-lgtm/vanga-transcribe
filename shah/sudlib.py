@@ -13,13 +13,19 @@ def load_timeline():
     tl = json.load(open(os.path.join(VOICE, "timeline.json"), encoding="utf-8"))
     return {s["n"]: s for s in tl}
 
-def build_shots(tl, plan, question_fn, question_kw, fallback):
-    """абсолютные планы [(t0, t1, fn, kw, is_pause)]; реплика 14 — вопрос до паузы; пауза 3 с перед 15 — секундомер"""
+def build_shots(tl, plan, question_fn, question_kw_by_seg, fallback):
+    """абсолютные планы [(t0, t1, fn, kw, is_pause)]. Для ЛЮБОГО дела: если у реплики n в timeline поле
+    pre ≥ 2.5 (явная пауза сценария [ПАУЗА N], см. voice_build.py) — план предыдущей реплики заканчивается
+    в start(n) − pre(n), и на отрезке [start(n) − pre(n), start(n)] ставится план-пауза
+    question_fn(**question_kw_by_seg.get(n, {})) (секундомер и т.п.). question_kw_by_seg — словарь {n: kwargs}
+    по номеру реплики, на которую падает пауза."""
     shots = []; ns = sorted(tl); end = tl[ns[-1]]["end"] + 1.0
     for i, n in enumerate(ns):
         s = tl[n]; t0 = s["start"]; t1 = tl[ns[i + 1]]["start"] if i + 1 < len(ns) else end
-        if n == 14 and 15 in tl: t1 = tl[15]["start"] - 3.0
-        if n == 15: shots.append((t0 - 3.0, t0, question_fn, dict(question_kw), True))
+        nxt_pre = tl[ns[i + 1]].get("pre", 0.0) if i + 1 < len(ns) else 0.0
+        if nxt_pre >= 2.5: t1 -= nxt_pre
+        pre = s.get("pre", 0.0)
+        if pre >= 2.5: shots.append((t0 - pre, t0, question_fn, dict(question_kw_by_seg.get(n, {})), True))
         parts = plan.get(n, [(1.0, fallback, dict(lines=[s["text"][:40]]))]); total = sum(p[0] for p in parts); tt = t0
         for frac, fn, kw in parts:
             d = (t1 - t0) * frac / total; shots.append((tt, tt + d, fn, kw, False)); tt += d
