@@ -5927,16 +5927,19 @@
   "t1": 697.883,
   "base": {
    "type": "video",
-   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2768.0,
-   "e": 2771.0,
-   "motion": "zoom_out",
-   "crop": "ntv_hq"
+   "file": "vojna_hronika_donetsk2014_2.mkv",
+   "s": 30.0,
+   "e": 33.0,
+   "motion": "zoom_out"
   },
   "overlays": [
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "plashka",
+    "text": "хроника, общий план"
    }
   ],
   "n": 97
