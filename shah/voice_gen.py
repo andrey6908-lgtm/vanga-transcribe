@@ -40,7 +40,7 @@ def one(i, text, tpl_id, force=False):
     err = ""
     for attempt in range(3):
         try:
-            ans = req("POST", "/api/v1/client/tasks", {"text": speak_text, "template_id": tpl_id, "include_timestamps": True, "timestamps_granularity": "phrase", "auto_start": True})
+            ans = req("POST", "/api/v1/client/tasks", {"text": speak_text, "template_id": tpl_id, "include_timestamps": True, "timestamps_granularity": os.environ.get("VG_GRAN", "phrase"), "auto_start": True})
             task = ans.get("task") or {}; tid = task.get("task_id") or task.get("id")
             if not tid: raise RuntimeError("нет номера задачи: %s" % str(ans)[:200])
             deadline = time.time() + 900

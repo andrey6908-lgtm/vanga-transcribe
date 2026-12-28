@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "voice = проба написаний; check = проверка ударения в клипах"
+        description: "voice = проба написаний; check = проверка ударения в клипах; takes = дубли + автоотбор по ударению"
         default: "check"
       set:
         description: "набор пробы: ladya | ladyu"
@@ -24,6 +24,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PROBA_SET: ${{ inputs.set }}
         run: cd shah && python3 proba_udarenie.py && cd voice/proba && gh release upload shah proba_*.mp3 proba*_varianty.txt -R ${{ github.repository }} --clobber
+      - name: дубли и автоотбор по ударению
+        if: inputs.mode == 'takes'
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+          GH_TOKEN: ${{ github.token }}
+          VG_GRAN: word
+          TAKES: "5"
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy praat-parselmouth openai-whisper
+          cd shah && mkdir -p voice/proba && gh release download shah -R ${{ github.repository }} -p voice_clips.tar -p proba_1.mp3 -p proba_3.mp3 --clobber
+          tar xf voice_clips.tar && mv proba_1.mp3 proba_3.mp3 voice/proba/ && python3 proba_takes.py
+          tar cf voice_clips.tar voice/clips && cd voice/takes && tar cf takes_words.tar *.wav && gh release upload shah ../../voice_clips.tar takes.txt takes_words.tar -R ${{ github.repository }} --clobber
       - name: проверка ударения в клипах
         if: inputs.mode == 'check'
         env:
