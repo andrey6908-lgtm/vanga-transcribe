@@ -361,7 +361,8 @@ def S_type(tl, dur, ta, lines, px=66, y=300, color=INK, kind="head", bg_dark=Fal
             if k <= 0: continue
             cx = W * 0.80 - (j - (n - 1) / 2) * 190 if n > 1 else W * 0.80
             lay.append(ink_piece(g, cx, H * 0.50 + (j % 2) * 60, 300, k, INK, -8 + 9 * j, flip=0.0))
-            if j == 0 and g == "♜" and tl > t0 + 0.9: lay.append(ink_piece(g, cx, H * 0.50, 300, 1.0, RED, -8, flip=(tl - t0 - 0.9) / 0.6))
+            # переворот только когда фигура одна — иначе красная ладья наезжала на ферзя (лист v3, «2017»)
+            if n == 1 and j == 0 and g == "♜" and tl > t0 + 0.9: lay.append(ink_piece(g, cx, H * 0.50, 300, 1.0, RED, -8, flip=(tl - t0 - 0.9) / 0.6))
     if stamp_text and tl > stamp_at: lay.append(stamp(stamp_text, (tl - stamp_at) / 0.4, W * 0.5, H * 0.52, 150))
     return C.over(bg, *lay)
 
