@@ -1073,8 +1073,10 @@ def main():
         groups.append((cur_n, cur_rows))
 
     frames = []
-    long_frames = []  # дольше 5с после масштабирования (или номинально, если тайминга нет)
     frame_counter = 0
+    gap_count, gap_total = 0, 0.0   # паузы МЕЖДУ репликами в финальной дорожке — держим последний
+    # кадр предыдущей реплики до начала следующей (не оставляем «мёртвый эфир» без кадра)
+    frame_group_label = {}   # fid -> "n" (реплика/0/PAUSE/TITR), для пересчёта long_frames после сдвига пауз
 
     for n, rows in groups:
         blk = block_for(n)
@@ -1109,6 +1111,14 @@ def main():
                                   "кадров подряд от конца предыдущей реплики" % n)
             else:
                 t0_abs, t1_abs = float(g["start"]), float(g["end"])
+                if frames and frames[-1]["t1"] < t0_abs - 1e-6:
+                    gap = t0_abs - frames[-1]["t1"]
+                    gap_count += 1
+                    gap_total += gap
+                    frames[-1]["t1"] = round(t0_abs, 3)   # держим последний кадр предыдущей реплики через паузу
+                elif frames and frames[-1]["t1"] > t0_abs + 1e-6:
+                    holes.append("ТАЙМИНГ: реплика %s начинается (%.3f) РАНЬШЕ конца предыдущего кадра "
+                                  "(%.3f) — перекрытие в timing.json, не ожидалось" % (n, t0_abs, frames[-1]["t1"]))
                 scale = (t1_abs - t0_abs) / total_nominal if total_nominal > 0 else 1.0
 
         t_cursor = t0_abs
@@ -1176,10 +1186,16 @@ def main():
                     holes.append("%s: voice_diagram на служебном кадре (%s) — нет номера реплики для n" % (frame_ref, n))
 
             frames.append(frame)
+            frame_group_label[fid] = n   # для пересчёта "долгих планов" ПОСЛЕ сдвига пауз ниже
 
-            hard_limit = 8.0  # как в gates.py MAX_DUR_HARD
-            if dur > 5.0 and n not in ("77",) and n != "TITR":
-                long_frames.append((fid, frame_ref, round(dur, 2)))
+    # ---------- "долгие планы" — ПОСЛЕ того, как паузы между репликами удержаны предыдущим кадром
+    # выше (иначе длительность кадра перед паузой считалась бы без неё)
+    long_frames = []
+    for fr in frames:
+        dur = fr["t1"] - fr["t0"]
+        lbl = frame_group_label.get(fr["id"])
+        if dur > 5.0 and lbl != "77" and lbl != "TITR":
+            long_frames.append((fr["id"], lbl, round(dur, 2)))
 
     # ---------- постобработка words_run: пословный тайминг из words_voice.json по финальным
     # абсолютным t0/t1 кадра (их не было на этапе разбора наложений выше)
@@ -1263,6 +1279,21 @@ def main():
             if fr.get("overlays") and any(ov.get("type") == "voice_diagram" for ov in fr["overlays"]):
                 if fr.get("n") not in gol_ns:
                     holes.append("%s: voice_diagram без соответствующей реплики в GOLOSA.tsv (n=%r)" % (fr["id"], fr.get("n")))
+    # ---------- правило кадрирования (координатор 27.12): когда ляжет crop:"zoom" в движке — ВСЕМ
+    # кадрам источника NTV_Zhivaya_Vanga_20231008.mp4 ставим crop="zoom" вместо "bl" (снимает вшитые
+    # плашки сверху/снизу); 4C0b5tzLysw остаётся "bl". Одно правило, не руками по кадрам.
+    def _apply_crop_zoom(base):
+        if not isinstance(base, dict):
+            return
+        if base.get("file") == NTV_FILE and base.get("crop") == "bl":
+            base["crop"] = "zoom"
+        for side in ("left", "right"):
+            _apply_crop_zoom(base.get(side))
+        for it in (base.get("items") or []):
+            _apply_crop_zoom(it)
+    for fr in frames:
+        _apply_crop_zoom(fr["base"])
+
     # ---------- запись выхода
     raskadrovka_path = os.path.join(out, "raskadrovka.json")
     json.dump(frames, open(raskadrovka_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -1283,10 +1314,17 @@ def main():
     json.dump(holes, open(os.path.join(out, "holes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     total_dur = frames[-1]["t1"] if frames else 0.0
+    plan_durs = [round(f["t1"] - f["t0"], 3) for f in frames]
+    avg_dur = sum(plan_durs) / len(plan_durs) if plan_durs else 0.0
+    max_i = max(range(len(plan_durs)), key=lambda i: plan_durs[i]) if plan_durs else None
     report = []
     report.append("кадров в json: %d" % len(frames))
     report.append("суммарная длительность: %.1f с (%s)" % (total_dur, _fmt_mmss(total_dur)))
+    report.append("средний план: %.2f с" % avg_dur)
+    if max_i is not None:
+        report.append("самый длинный план: %s, %.2f с (t0=%.2f)" % (frames[max_i]["id"], plan_durs[max_i], frames[max_i]["t0"]))
     report.append("тайминг: %s (%s)" % (timing_path, "ФИНАЛЬНЫЙ" if timing_is_final else "нет/предварительный"))
+    report.append("пауз между репликами удержано предыдущим кадром: %d (суммарно %.2f с)" % (gap_count, gap_total))
     report.append("дыр: %d" % len(holes))
     report.append("кадров длиннее 5с (без вреки 77 и TITR): %d" % len(long_frames))
     for fid, ref, d in long_frames:
