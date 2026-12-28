@@ -65,6 +65,7 @@ def main():
                             "format=duration", "-of", "default=nw=1:nk=1", p], capture_output=True, text=True)
         return float(r.stdout.strip())
 
+    subprocess.run([C.ffmpeg(), "-hide_banner", "-i", allwav, "-af", "ebur128=peak=true", "-f", "null", "-"], check=False)
     dv, da = dur_of(a.video), dur_of(allwav)
     print("видео %.2f с, новая дорожка %.2f с" % (dv, da), flush=True)
     if abs(dv - da) > 1.0:
