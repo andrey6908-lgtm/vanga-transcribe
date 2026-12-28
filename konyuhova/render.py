@@ -202,7 +202,7 @@ def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
         mf += "[mus]"
         filters.append(mf); labels.append("[mus]"); idx += 1
     mix_in = "[b0]" + "".join(labels)
-    mix_f = "%samix=inputs=%d:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95:level=disabled" % (mix_in, 1 + len(labels))
+    mix_f = "%samix=inputs=%d:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.89:level=disabled" % (mix_in, 1 + len(labels))
     if block == 12:   # последний блок — звук плавно уходит на самом конце (его команда 27.12, п.1077,2)
         mix_f += ",afade=t=out:st=%.3f:d=0.8" % max(0.0, dur - 0.8)
     filters.append(mix_f + "[mix]")
