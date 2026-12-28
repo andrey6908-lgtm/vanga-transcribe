@@ -4,10 +4,8 @@
 import os
 import numpy as np
 from PIL import Image
-import engine as E
 from engine import (W, H, S, CYAN, GOLD, RED, MINT, WHITE, GREY, font, layer, background, finish,
-                    blur_glow, rr, circle, line)
-from engine import coin, human, house, crane
+                    blur_glow, rr, circle, line, money, fit_font)
 import scenes as SC
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
@@ -18,58 +16,56 @@ def save(im, name):
     print("обложка", name)
 
 
-def cover_a():
+def plate(d, txt=u"ПРОСТЫМИ СЛОВАМИ", y=640, col=CYAN):
+    rr(d, (620, y - 46, 1300, y + 46), 20, fill=col + (240,))
+    d.text((960 * S, y * S), txt, font=font(42, 800), anchor="mm", fill=(8, 14, 30, 255))
+
+
+def render(fn, name, tone=(14, 22, 50)):
     im, d = layer()
-    d.text((960 * S, 230 * S), "В 1923 ГОДУ БУХАНКА ХЛЕБА", font=font(62, 800), anchor="mm", fill=WHITE + (255,))
-    d.text((960 * S, 360 * S), "СТОИЛА 200 000 000 000", font=font(96, 800, True), anchor="mm", fill=GOLD + (255,))
-    d.text((960 * S, 470 * S), "И ЭТО КАСАЕТСЯ ТЕБЯ", font=font(78, 800), anchor="mm", fill=RED + (255,))
-    rr(d, (620, 560, 1300, 650), 20, fill=CYAN + (240,))
-    d.text((960 * S, 605 * S), "ИНФЛЯЦИЯ ПРОСТЫМИ СЛОВАМИ", font=font(42, 800), anchor="mm", fill=(8, 14, 30, 255))
-    cx, cy = 960, 840
-    d.ellipse([(cx - 230) * S, (cy - 110) * S, (cx + 230) * S, (cy + 110) * S], fill=(196, 146, 76, 255))
-    d.ellipse([(cx - 230) * S, (cy - 110) * S, (cx + 230) * S, (cy + 40) * S], fill=(236, 196, 126, 255))
-    im = blur_glow(im, 22, 0.55)
-    return finish(background(1.2, (28, 18, 8), 1.0), im, 1.2, 0, 0, 0, 4)
+    fn(d)
+    im = blur_glow(im, 22, 0.6)
+    arr = background(2.0, tone, 1.0)
+    save(finish(arr, im, 2.0, 0.0, 0.0, 0.0, 4.0), name)
+
+
+def cover_a():
+    """Главный крючок: она не считала."""
+    def draw(d):
+        d.text((960 * S, 190 * S), u"СПРОСИ: СКОЛЬКО БУДЕТ", font=font(56, 800), anchor="mm", fill=WHITE + (255,))
+        d.text((960 * S, 330 * S), u"2 + 2 = 4", font=font(150, 800, True), anchor="mm", fill=GOLD + (255,))
+        d.text((960 * S, 470 * S), u"НО ОНА НЕ СЧИТАЛА", font=font(84, 800), anchor="mm", fill=RED + (255,))
+        rr(d, (560, 404, 1360, 536), 16, outline=RED + (230,), width=7)
+        SC.net(d, 300, 760, 1620, 980, 1.2, (4, 7, 7, 4), 235, 1.0, 0.5)
+        plate(d)
+    render(draw, "oblozhka_A.jpg")
 
 
 def cover_b():
-    im, d = layer()
-    d.text((960 * S, 190 * S), "ФОКУС, КОТОРЫЙ ОТ ТЕБЯ ПРЯЧУТ", font=font(58, 800), anchor="mm", fill=CYAN + (255,))
-    d.text((960 * S, 330 * S), "БЫЛО 1 КГ", font=font(104, 800), anchor="mm", fill=WHITE + (255,))
-    d.text((960 * S, 460 * S), "СТАЛО 900 Г", font=font(104, 800), anchor="mm", fill=RED + (255,))
-    d.text((960 * S, 580 * S), "ЦЕНА ТА ЖЕ", font=font(74, 800), anchor="mm", fill=GOLD + (255,))
-    for i, (x, sh) in enumerate(((620, 0.0), (1300, 1.0))):
-        w = 230 * (1 - 0.18 * sh)
-        h = 280 * (1 - 0.14 * sh)
-        rr(d, (x - w / 2, 900 - h / 2, x + w / 2, 900 + h / 2), 12, fill=(62, 110, 180, 255))
-        rr(d, (x - w / 2 + 10, 900 - h * 0.1, x + w / 2 - 10, 900 + h * 0.26), 8, fill=(240, 245, 255, 240))
-        d.text((x * S, (900 + h * 0.08) * S), "1 КГ" if sh == 0 else "900 Г", font=font(32, 800), anchor="mm",
-               fill=(20, 30, 54, 255))
-    im = blur_glow(im, 22, 0.55)
-    return finish(background(3.4, (20, 14, 34), 1.0), im, 3.4, 0, 0, 0, 4)
+    """Масштаб: сотни миллиардов настроек."""
+    def draw(d):
+        d.text((960 * S, 170 * S), u"ВНУТРИ НЕЙРОСЕТИ", font=font(58, 800), anchor="mm", fill=WHITE + (255,))
+        d.text((960 * S, 320 * S), money(400000000000), font=font(104, 800, True), anchor="mm", fill=GOLD + (255,))
+        d.text((960 * S, 430 * S), u"НАСТРОЕК И НИ ОДНОГО ПРАВИЛА", font=font(52, 800), anchor="mm",
+               fill=CYAN + (255,))
+        for i in range(13):
+            SC.knob(d, 300 + i * 110, 790, 42, 0.6 + i * 0.5, 235, (120, 160, 230), 1.0 if i % 4 == 0 else 0.0)
+        plate(d, u"КАК ЭТО РАБОТАЕТ — ПРОСТЫМИ СЛОВАМИ", 630, GOLD)
+    render(draw, "oblozhka_B.jpg", (18, 28, 62))
 
 
 def cover_c():
-    im, d = layer()
-    rr(d, (560, 110, 1360, 196), 18, fill=RED + (240,))
-    d.text((960 * S, 153 * S), "ИНФЛЯЦИЯ ПРОСТЫМИ СЛОВАМИ", font=font(44, 800), anchor="mm", fill=(255, 255, 255, 255))
-    d.text((960 * S, 320 * S), "НАЛОГ, КОТОРЫЙ", font=font(92, 800), anchor="mm", fill=WHITE + (255,))
-    d.text((960 * S, 440 * S), "НИКТО НЕ ОБЪЯВЛЯЛ", font=font(92, 800), anchor="mm", fill=GOLD + (255,))
-    d.text((960 * S, 560 * S), "а ты платишь его каждый день", font=font(44, 700), anchor="mm", fill=GREY + (255,))
-    for i in range(5):
-        k = i / 4.0
-        w = 420 * (1 - 0.42 * k)
-        h = 190 * (1 - 0.42 * k)
-        x = 500 + i * 230
-        rr(d, (x - w / 2, 860 - h / 2, x + w / 2, 860 + h / 2), 10, fill=(206, 188, 142, 255))
-        d.ellipse([(x - w * 0.16) * S, (860 - h * 0.26) * S, (x + w * 0.02) * S, (860 + h * 0.26) * S],
-                  outline=(120, 100, 60, 255), width=int(3 * S))
-    im = blur_glow(im, 22, 0.55)
-    return finish(background(5.0, (26, 16, 20), 1.0), im, 5.0, 0, 0, 0, 4)
+    """Болезнь: уверена и неправа."""
+    def draw(d):
+        d.text((960 * S, 160 * S), u"ОНА НЕ ЗНАЕТ,", font=font(76, 800), anchor="mm", fill=WHITE + (255,))
+        d.text((960 * S, 260 * S), u"ЧЕГО НЕ ЗНАЕТ", font=font(76, 800), anchor="mm", fill=RED + (255,))
+        SC.gauge(d, 960, 600, 250, 0.98, 1.0, u"УВЕРЕННОСТЬ", 255, GOLD)
+        plate(d, u"ПОЧЕМУ ИИ ВРЁТ УВЕРЕННО", 900, CYAN)
+    render(draw, "oblozhka_C.jpg", (28, 20, 48))
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    save(cover_a(), "oblozhka_A.jpg")
-    save(cover_b(), "oblozhka_B.jpg")
-    save(cover_c(), "oblozhka_C.jpg")
+    cover_a()
+    cover_b()
+    cover_c()
