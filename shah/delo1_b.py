@@ -343,7 +343,7 @@ POS_D2 = {"e1": "K", "a1": "R", "h1": "R", "g5": "Q", "a2": "P", "b2": "P", "e2"
 POS_D2_CASTLED = dict(POS_D2); del POS_D2_CASTLED["e1"]; del POS_D2_CASTLED["h1"]
 POS_D2_CASTLED.update({"g1": "K", "f1": "R"})
 # учебная позиция для реплики 26 (не из партии): ладья h1 атакована тремя фигурами сразу
-POS_D2_THREE = {"e1": "K", "h1": "R", "f2": "P", "g2": "P", "h2": "P", "d5": "b", "g3": "n", "h4": "q"}
+POS_D2_THREE = {"e1": "K", "h1": "R", "g2": "P", "h2": "P", "d5": "b", "f2": "n", "h8": "r"}
 
 def S_cover(tl, dur, ta, text1="МОНРЕАЛЬ · 2017", text2=None, case_label="ДЕЛО № 1"):
     bg = drift(paper_bg(2, PAPER2), ta, 10, 1.0); lay = [folder(min(1, tl / 0.35), case_label, None, rot=-2.5)]
@@ -620,7 +620,7 @@ def plan():
                                    lines=["Рокировка невозможна, если король под шахом,", "…если король проходит через битое поле,", "…если король встаёт под бой."],
                                    hl_word="король", note="ВСЁ.")),
               (0.45, S_board, dict(pieces=POS_D2, circles=[("e1", 0.2), ("f1", 0.4), ("g1", 0.6)], hl=["e1", "f1", "g1"], note="СМОТРИМ ТОЛЬКО НА КОРОЛЯ"))]
-    P[26] = [(0.60, S_board, dict(pieces=POS_D2_THREE, arrows=[("d5", "h1", 0.2), ("g3", "h1", 0.45), ("h4", "h1", 0.7)], circles=[("h1", 1.0)], note="ХОТЬ ТРИ СРАЗУ")),
+    P[26] = [(0.60, S_board, dict(pieces=POS_D2_THREE, arrows=[("d5", "h1", 0.2), ("f2", "h1", 0.5), ("h8", "h1", 0.8)], circles=[("h1", 1.0)], note="ХОТЬ ТРИ СРАЗУ", size=760)),
               (0.40, S_type, dict(lines=["ЛАДЬЯ — НЕ В СЧЁТ", "ПРАВИЛАМ БЕЗРАЗЛИЧНО"], px=84, y=330, color=RED, prop=("♖",)))]
     P[27] = [(0.35, S_photo, dict(name="korchnoi1974/korchnoi1974_02.png", label="Виктор Корчной", note="ЗА ВСЮ КАРЬЕРУ — НИ РАЗУ", cx=W * 0.36, crop=(0.0, 0.08))),
               (0.30, S_type, dict(lines=["ПОНАДОБИЛОСЬ —", "В МАТЧЕ ЗА ПРАВО ИГРАТЬ С ЧЕМПИОНОМ МИРА"], px=72, y=330, prop=("♔", "♚"))),
