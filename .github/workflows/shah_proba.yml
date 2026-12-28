@@ -5,6 +5,9 @@ on:
       mode:
         description: "voice = проба написаний; check = проверка ударения в клипах"
         default: "check"
+      set:
+        description: "набор пробы: ladya | ladyu"
+        default: "ladya"
 permissions:
   contents: write
 jobs:
@@ -19,6 +22,7 @@ jobs:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
           VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
           GH_TOKEN: ${{ github.token }}
+          PROBA_SET: ${{ inputs.set }}
         run: cd shah && python3 proba_udarenie.py && cd voice/proba && gh release upload shah proba_*.mp3 proba_varianty.txt -R ${{ github.repository }} --clobber
       - name: проверка ударения в клипах
         if: inputs.mode == 'check'

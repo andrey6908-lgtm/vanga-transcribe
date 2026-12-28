@@ -25,8 +25,8 @@ def main():
         i, msg = vg.one(k, text, tpl, force=True)
         for ext in (".mp3", ".srt"):
             src = os.path.join(OUT, "seg_%03d" % k + ext)
-            if os.path.exists(src): os.replace(src, os.path.join(OUT, "proba_%d" % k + ext))
+            if os.path.exists(src): os.replace(src, os.path.join(OUT, "%s_%d" % (PFX, k) + ext))
         print(k, name, msg, flush=True)
         lines.append("%d. %s — «%s»  [%s]" % (k, name, w, msg))
-    open(os.path.join(OUT, "proba_varianty.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(OUT, PFX + "_varianty.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 if __name__ == "__main__": main()
