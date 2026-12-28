@@ -596,6 +596,12 @@ def load_zameny(path):
     return out
 
 
+# координатор 28.12: окно размечено «лечение/пациент/руки над телом» (лечебный жест, у Андрея
+# прямой запрет) — не отдаём его в резолвинг ВООБЩЕ, не только через гейт (та же проверка
+# независимо продублирована в gates.py, т.к. окно может попасть в кадр и в обход load_okna).
+FORBIDDEN_OKNA_CONTENT_RE = re.compile(r"лечени|пациент|руки над телом", re.I)
+
+
 def load_okna(path):
     """DOBOR2_OKNA.tsv (координатор 28.12): файл → [(s,e), ...] — ЕДИНСТВЕННЫЙ источник окон для
     дорборовских файлов (video/dobor2/*). Файла здесь нет — файл не используется вовсе."""
@@ -607,6 +613,9 @@ def load_okna(path):
         if len(c) < 2:
             continue
         fn = c[0].strip()
+        what = c[2].strip() if len(c) > 2 else ""
+        if FORBIDDEN_OKNA_CONTENT_RE.search(what):
+            continue
         m = re.match(r"(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)", c[1].strip())
         if m:
             out.setdefault(fn, []).append((float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))))

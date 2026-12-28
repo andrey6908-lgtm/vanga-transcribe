@@ -398,6 +398,67 @@ def _ntv_bases(base):
             yield b
 
 
+def _all_bases(base):
+    """все вложенные базы кадра (сам base, split left/right, cuts) — без фильтра по файлу."""
+    if not isinstance(base, dict):
+        return
+    yield base
+    for side in ("left", "right"):
+        for b in _all_bases(base.get(side)):
+            yield b
+    for c in (base.get("cuts") or []):
+        for b in _all_bases(c):
+            yield b
+
+
+# координатор 28.12: окна, размеченные в DOBOR2_OKNA.tsv как лечебный жест/пациент — у Андрея
+# прямой запрет, читаем независимо от build_rask2.py (своя копия разбора, та же таблица).
+_FORBIDDEN_OKNA_CONTENT_RE = re.compile(r"лечени|пациент|руки над телом", re.I)
+
+
+def _load_forbidden_okna_windows():
+    path = os.path.join(HERE, "DOBOR2_OKNA.tsv")
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for ln in open(path, encoding="utf-8").read().splitlines()[1:]:
+        c = ln.split("\t")
+        if len(c) < 3:
+            continue
+        fn, win, what = c[0].strip(), c[1].strip(), c[2].strip()
+        if not _FORBIDDEN_OKNA_CONTENT_RE.search(what):
+            continue
+        m = re.match(r"(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)", win)
+        if m:
+            s, e = float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))
+            out.setdefault(fn, []).append((s, e))
+    return out
+
+
+FORBIDDEN_OKNA_WINDOWS = _load_forbidden_okna_windows()
+
+
+def gate_forbidden_okna_content(frames, bad):
+    """координатор 28.12: лечебный жест/пациент (окно помечено в DOBOR2_OKNA.tsv) — запрет,
+    независимо от того, каким путём движок выбрал это окно (OKNA-цикл/alias-дефолт/хардкод) —
+    проверяем ЛЮБОЕ пересечение фактически используемого окна с запрещённым диапазоном."""
+    if not FORBIDDEN_OKNA_WINDOWS:
+        return
+    for f in frames:
+        for vb in _all_bases(f.get("base")):
+            if vb.get("type") == "foto":
+                continue
+            fn = vb.get("file")
+            wins = FORBIDDEN_OKNA_WINDOWS.get(fn)
+            if not wins or "s" not in vb:
+                continue
+            s = float(vb["s"]); e = float(vb.get("e", s))
+            for ws, we in wins:
+                if s < we and e > ws:
+                    bad.append("ЗАПРЕЩЁННОЕ ОКНО (лечебный жест/пациент): кадр %s — %s@%.1f-%.1fс" % (f["id"], fn, s, e))
+                    break
+
+
 def gate_photo_caption_source(frames, warn):
     """предупреждение (не блокер — находка 28.12, F306): caption без явного text на базе-фото тянет
     auto_caption(file); если файла нет в sources.tsv — раньше движок отдавал имя файла целиком прямо в
@@ -487,6 +548,7 @@ def run(path, block=None):
     gate_overlay_whitelist(frames_all, bad)   # белый список наложений — по всему фильму всегда
     gate_files(frames, bad)
     gate_banned_files(frames_all, bad)   # координатор 28.12: 13 роликов добора-2 — брак целиком
+    gate_forbidden_okna_content(frames_all, bad)   # координатор 28.12: лечебный жест/пациент — запрет
     gate_overlay_text_width(frames_all, bad)   # координатор 28.12: строка наложения ≤1728px
     gate_forbidden(frames_all, bad)   # запрещённое — по всему фильму всегда
     gate_duration(frames, bad, warn)

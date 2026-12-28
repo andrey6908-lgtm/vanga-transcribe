@@ -2493,9 +2493,10 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "covid_vrachi_mariupol_yt_xjMPp5ZyKO0.mp4",
-   "s": 85.0,
-   "e": 92.0
+   "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
+   "s": 10.0,
+   "e": 13.0,
+   "hole": true
   },
   "note": "golyi_ok"
  },
@@ -5121,8 +5122,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
-   "s": 11.0,
-   "e": 14.0
+   "s": 15.0,
+   "e": 18.0
   },
   "note": "golyi_ok"
  },
@@ -5676,8 +5677,8 @@
    "type": "video",
    "motion": "push",
    "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
-   "s": 15.0,
-   "e": 18.0
+   "s": 19.0,
+   "e": 22.0
   },
   "overlays": [
    {
