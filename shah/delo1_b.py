@@ -254,13 +254,36 @@ def checkbox_form(k, cx=W * 0.5, y=H * 0.80, mark=None):
             if e > 0.5: d.line([x + 46 * SS, (y + 8) * SS, x + (46 - 38 * (e - 0.5) * 2) * SS, (y + 8 + 38 * (e - 0.5) * 2) * SS], fill=RED + (255,), width=9 * SS)
     return C.done(im)
 
-def ink_note(text, x, y, k=1.0, px=40, color=RED, rot=-4.0):
-    """пометка «от руки» красным — курсив, с лёгким наклоном"""
-    lines, px2 = C.fit_lines([text], "serif_i", px, x, "ls"); f = C.font("serif_i", px2 * SS)
-    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4))); tw = int(d0.textlength(lines[0], font=f)) + 20 * SS
-    im = Image.new("RGBA", (tw, int(px2 * 1.5 * SS)), (0, 0, 0, 0)); d = ImageDraw.Draw(im); n = int(len(lines[0]) * C.clamp(k))
-    d.text((10 * SS, px2 * 0.1 * SS), lines[0][:n], font=f, fill=color + (240,)); im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
+def _wrap(text, f, maxw):
+    """перенос по словам, чтобы строка не шире maxw (в пикселях SS)"""
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4))); out = []; cur = ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if cur and d0.textlength(t, font=f) > maxw: out.append(cur); cur = w
+        else: cur = t
+    if cur: out.append(cur)
+    return out
+
+def ink_note(text, x, y, k=1.0, px=40, color=RED, rot=-4.0, maxw=None):
+    """пометка «от руки» красным — курсив, с лёгким наклоном. ЕГО СЛОВО 28.12: не наезжать на доску (maxw — ширина
+    свободного поля, текст переносится по словам) и не бледнить (полная непрозрачность + обводка)."""
+    if maxw is None: maxw = W - 100 - x
+    f = C.font("serif_i", px * SS); lines = _wrap(text, f, maxw * SS)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4))); tw = int(max(d0.textlength(ln, font=f) for ln in lines)) + 24 * SS
+    lh = int(px * 1.25 * SS); im = Image.new("RGBA", (tw, lh * len(lines) + int(px * 0.5 * SS)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    total = sum(len(ln) for ln in lines); n = int(total * C.clamp(k))
+    for j, ln in enumerate(lines):
+        if n <= 0: break
+        d.text((12 * SS, px * 0.1 * SS + j * lh), ln[:n], font=f, fill=color + (255,), stroke_width=max(1, int(0.6 * SS)), stroke_fill=color + (255,)); n -= len(ln)
+    im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
     lay = C.layer(); lay.alpha_composite(im, (x * SS, y * SS)); return C.done(lay)
+
+def box_cell_xy(i, cx=W * 0.5, cy=H * 0.52, w=820):
+    """центр ячейки i верхнего ряда коробки (та же геометрия, что в box_card) → (x, y, rx, ry) для кружка-маркера"""
+    h = int(w * 0.42); cw = (w - 60) / 8
+    left = int(cx - (w + 60) / 2); top = int(cy - (h + 60) / 2)
+    x = left + 60 + i * cw + cw / 2; y = top + (70 + 30 + h * 0.55) / 2
+    return int(x), int(y), int(cw * 0.62), int((30 + h * 0.55 - 70) * 0.6)
 
 def dark_veil(a=0.35):
     k = ("veil", a)
@@ -290,12 +313,13 @@ def S_board(tl, dur, ta, pieces, arrows=(), circles=(), hl=(), flip=None, note=N
     fl = (flip[0], (tl - flip[1]) / 0.6) if flip else None
     sz = int(size * (1 + zoom * tl / max(dur, 0.1)))
     lay = [board_ink(pieces, tl, sz, cx, H * 0.53, fl, ar, ci, hl, tilt=-1.5)]
-    if note: lay.append(ink_note(note, note_xy[0], note_xy[1], (tl - 0.3) / 0.9, 50))
+    if note: lay.append(ink_note(note, note_xy[0], note_xy[1], (tl - 0.3) / 0.9, 50, maxw=int(cx - size * (1 + zoom) / 2 - note_xy[0] - 40)))
     return C.over(bg, *lay)
 
 def S_box(tl, dur, ta, note="ВТОРОГО ФЕРЗЯ НЕТ"):
     bg = drift(desk_bg(), ta, 6, 4.0); lay = [box_card(min(1, tl / 0.5))]
-    if tl > 0.5: lay.append(marker_circle(W * 0.5 - 300, H * 0.42, 70, 90, (tl - 0.5) / 0.6))
+    if tl > 0.5:
+        qx, qy, qrx, qry = box_cell_xy(1); lay.append(marker_circle(qx, qy, qrx, qry, (tl - 0.5) / 0.6))
     if tl > 0.9: lay.append(ink_note(note, 1150, 180, (tl - 0.9) / 0.8, 52))
     return C.over(bg, *lay)
 

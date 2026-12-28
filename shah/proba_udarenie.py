@@ -23,6 +23,9 @@ def main():
     for k, (name, w) in enumerate(VAR, 1):
         text = FR % w
         i, msg = vg.one(k, text, tpl, force=True)
+        for ext in (".mp3", ".srt"):
+            src = os.path.join(OUT, "seg_%03d" % k + ext)
+            if os.path.exists(src): os.replace(src, os.path.join(OUT, "proba_%d" % k + ext))
         print(k, name, msg, flush=True)
         lines.append("%d. %s — «%s»  [%s]" % (k, name, w, msg))
     open(os.path.join(OUT, "proba_varianty.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
