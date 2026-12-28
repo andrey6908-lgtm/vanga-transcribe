@@ -114,6 +114,7 @@ class Builder:
         self.holes = []            # [(ctx, why)]
         self.last_was_hole = False
         self.slug_use = {}
+        self.ntv_face_i = 0
         self.report = []
         self.chapter_recent_file = {}   # chapter_no -> последний РЕАЛЬНЫЙ файл (для замены дыр)
         self.cur_chapter = 1
@@ -234,7 +235,18 @@ class Builder:
             return "tr"
         return None
 
+    def next_ntv_face(self):
+        """следующее окно из пула «её лицо» (NTV_FACE_POOL), по кругу, координатор 28.12 п.2."""
+        s = NTV_FACE_POOL[self.ntv_face_i % len(NTV_FACE_POOL)]
+        self.ntv_face_i += 1
+        return s
+
     def ntv_crop(self, s, e):
+        # координатор 28.12: 43:05-43:20 — сплит-экран САМОЙ передачи (она слева/операция справа) —
+        # half_l проверяется ПЕРВЫМ, иначе ntv_plate/ntv_hq покажут запретную правую половину.
+        for d0, d1, _why in NTV_HALF_WINDOWS:
+            if s < d1 and e > d0:
+                return "half_l"
         for d0, d1, _why in NTV_PLATE_WINDOWS:
             if s < d1 and e > d0:
                 return "ntv_plate"
@@ -281,6 +293,15 @@ os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
 import core as C  # noqa: E402
 import shot as S  # noqa: E402
 NTV_PLATE_WINDOWS = S.NTV_PLATE_WINDOWS
+NTV_HALF_WINDOWS = S.NTV_HALF_WINDOWS
+
+# координатор 28.12 (п.2): пул проверенных окон «её лицо» из NTV_KADRY.tsv (строки, где «что в кадре»
+# содержит «её лицо» И «чужой знак» — только лого НТВ внизу слева, без доп. плашек/титров/сплита) —
+# для кадров «NTV её лицо»/«NTV её лицо крупно» без явного таймкода в таблице. Секунды — из NTV_KADRY
+# (MM:SS → сек), исключены: 14:21 (видеозвонок + вшитый титр), 27:25 (сам сплит-экран).
+NTV_FACE_POOL = [340.0, 516.0, 1114.0, 1462.0, 1490.0, 1553.0, 1561.0, 1565.0, 1620.0, 1636.0,
+                 1725.0, 2363.0, 2367.0, 2526.0, 2632.0, 2788.0, 2793.0, 2820.0, 2826.0, 2834.0]
+# (2796.0 намеренно исключён — слишком близко к опасному окну 46:37-46:48/2797-2808, Порошенко)
 
 
 def load_dobor2(path):
@@ -539,11 +560,16 @@ def build_video_base(b, ctx, src, mov, note):
             out["s"], out["e"] = parse_time(rmatch.group(1)), parse_time(rmatch.group(2))
         else:
             tm = TIME_RE.search(src)
-            # координатор 28.12 (найдено через фолбэк «нет кадра на t» в --frame): «NTV» без
-            # явного таймкода тоже заезжало на 0:00 — это титр самой передачи («Новые русские
-            # сенсации», в состав которой входит «Живая Ванга»), та же ошибка, что была с
-            # YT_VNgKJYxvVzU. Дефолт — вглубь интервью, не заставка.
-            s = parse_time(tm.group(0)) if tm else 300.0
+            if tm:
+                s = parse_time(tm.group(0))
+            elif "лицо" in src:
+                # координатор 28.12 (п.2): «NTV её лицо»/«её лицо крупно» без таймкода — из ПУЛА
+                # проверенных окон NTV_FACE_POOL (NTV_KADRY.tsv), по кругу.
+                s = b.next_ntv_face()
+            else:
+                # прочее без таймкода (колодец/жест/стоп-кадр и т.п.) — вглубь интервью, не заставка
+                # (0:00 — титр программы «Новые русские сенсации», теперь и гейтом запрещено).
+                s = 300.0
             out["s"], out["e"] = s, s + 2.5
         if "не больше" in note:
             out["e"] = min(out["e"], out["s"] + 1.5)
@@ -618,13 +644,14 @@ def resolve_split_segment(b, ctx, text):
         if kind == "photo":
             fn = b.hole(ctx, "№%d внутри cut-кадра закрыт фото в карте замен — внутри cuts нужно видео" % n,
                         "video", b.recall("video", NTV))
-        return fn, 2.0, 6.0
+        return (fn, 300.0, 303.0) if fn == NTV else (fn, 2.0, 6.0)
     for tok, fn in ALIAS_MAP.items():
         if tok in text:
             b.remember("video", fn)
             return fn, 0.0, 4.0
     fn = b.hole(ctx, "вставка внутри cut-кадра не опознана: %r" % text, "video", b.recall("video", NTV))
-    return fn, 0.0, 4.0
+    # fn может оказаться НТВ (recall-фолбэк) — 0:00 теперь запрещено гейтом (заставка программы)
+    return (fn, 300.0, 303.0) if fn == NTV else (fn, 0.0, 4.0)
 
 
 def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):

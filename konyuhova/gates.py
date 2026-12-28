@@ -338,6 +338,30 @@ def gate_ntv_plate_required(frames, warn):
                     warn.append("НТВ БЕЗ ntv_plate: кадр %s %.1f-%.1f с пересекается с %s" % (f["id"], s0, s1, why))
 
 
+def gate_ntv_half_required(frames, warn):
+    """координатор 28.12 (п.1, проба 52356508024): 43:05-43:20 — сплит-экран самой передачи, без
+    crop="half_l" видна запретная половина («больница») — ПРЕДУПРЕЖДЕНИЕ."""
+    for f in frames:
+        for b in _ntv_bases(f.get("base")):
+            if "s" not in b or "e" not in b:
+                continue
+            s0, s1 = float(b["s"]), float(b["e"])
+            for d0, d1, why in S.NTV_HALF_WINDOWS:
+                if s0 < d1 and s1 > d0 and b.get("crop") != "half_l":
+                    warn.append("НТВ БЕЗ half_l: кадр %s %.1f-%.1f с пересекается с %s" % (f["id"], s0, s1, why))
+
+
+def gate_ntv_early_forbidden(frames, bad):
+    """координатор 28.12 (п.2): окно НТВ раньше 00:40 эфира — заставка/титры программы «Новые русские
+    сенсации», не содержание — ОШИБКА (блокер, не предупреждение)."""
+    for f in frames:
+        for b in _ntv_bases(f.get("base")):
+            if "s" not in b:
+                continue
+            if float(b["s"]) < S.NTV_MIN_START:
+                bad.append("НТВ РАНЬШЕ 00:40: кадр %s s=%.2f с (заставка программы, запрещено)" % (f["id"], float(b["s"])))
+
+
 def gate_ntv_crop_required(frames, bad):
     for f in frames:
         for b in _ntv_bases(f.get("base")):
@@ -382,6 +406,8 @@ def run(path, block=None):
     gate_ntv_crop_required(frames_all, bad)     # координатор 28.12: НТВ-кадр без crop — блокер
     gate_ntv_danger_windows(frames_all, warn)   # координатор 28.12: Порошенко/дисклеймер — предупреждение
     gate_ntv_plate_required(frames_all, warn)   # координатор 28.12 п.9 — заставка/плашка/титры без ntv_plate
+    gate_ntv_half_required(frames_all, warn)    # координатор 28.12 — сплит-экран 43:05-43:20 без half_l
+    gate_ntv_early_forbidden(frames_all, bad)   # координатор 28.12 — НТВ раньше 00:40 запрещено
     gate_photo_caption_source(frames_all, warn) # находка 28.12 (F306): подпись-фото без sources.tsv
     report = {"block": block, "frames_checked": len(frames), "frames_total": len(frames_all), "bad": bad, "warn": warn}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)

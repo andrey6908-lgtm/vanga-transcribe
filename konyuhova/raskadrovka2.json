@@ -175,7 +175,7 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2585.3,
    "e": 2592.5,
-   "crop": "ntv_hq"
+   "crop": "half_l"
   },
   "overlays": [
    {
@@ -547,8 +547,8 @@
     {
      "at": 1.494,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 0.0,
-     "e": 1.5,
+     "s": 300.0,
+     "e": 301.5,
      "crop": "ntv_hq"
     }
    ],
@@ -595,8 +595,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 340.0,
+   "e": 342.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -694,8 +694,8 @@
    "type": "video",
    "motion": "still",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 516.0,
+   "e": 518.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -770,8 +770,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1114.0,
+   "e": 1116.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -1919,8 +1919,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1462.0,
+   "e": 1464.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -1953,8 +1953,8 @@
     {
      "at": 3.767,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 0.0,
-     "e": 3.767,
+     "s": 300.0,
+     "e": 303.0,
      "crop": "ntv_hq"
     },
     {
@@ -2219,15 +2219,34 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1490.0,
+   "e": 1492.5,
    "crop": "ntv_hq"
   },
   "overlays": [
    {
     "type": "quote",
-    "lines": [
-     "Музыкантом. Очень известным всему миру."
+    "words": [
+     {
+      "text": "музыкантом,",
+      "t0": 3.6269999999999527
+     },
+     {
+      "text": "очень",
+      "t0": 4.826999999999998
+     },
+     {
+      "text": "известным",
+      "t0": 5.086999999999989
+     },
+     {
+      "text": "всему",
+      "t0": 5.56699999999995
+     },
+     {
+      "text": "миру.",
+      "t0": 5.8870000000000005
+     }
     ]
    }
   ]
@@ -2335,8 +2354,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1553.0,
+   "e": 1555.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -2505,10 +2524,10 @@
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2599.0,
      "e": 2603.3,
-     "crop": "ntv_hq"
+     "crop": "half_l"
     }
    ],
-   "crop": "ntv_hq"
+   "crop": "half_l"
   },
   "overlays": [
    {
@@ -2653,8 +2672,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1561.0,
+   "e": 1563.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -2869,8 +2888,8 @@
    "type": "video",
    "motion": "still",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1565.0,
+   "e": 1567.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -2947,8 +2966,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1620.0,
+   "e": 1622.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -3025,8 +3044,8 @@
     {
      "at": 4.1,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 2.0,
-     "e": 6.0,
+     "s": 300.0,
+     "e": 303.0,
      "crop": "ntv_hq"
     },
     {
@@ -3233,8 +3252,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1636.0,
+   "e": 1638.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -3396,15 +3415,22 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1725.0,
+   "e": 1727.5,
    "crop": "ntv_hq"
   },
   "overlays": [
    {
     "type": "quote",
-    "lines": [
-     "Я думаю"
+    "words": [
+     {
+      "text": "«Я",
+      "t0": 2.988999999999976
+     },
+     {
+      "text": "думаю».",
+      "t0": 3.2689999999999486
+     }
     ]
    }
   ]
@@ -3430,8 +3456,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2363.0,
+   "e": 2365.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -3582,8 +3608,8 @@
    "type": "video",
    "motion": "rewind_plain",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2367.0,
+   "e": 2369.5,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -3695,8 +3721,8 @@
     {
      "at": 2.45,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 0.0,
-     "e": 2.45,
+     "s": 300.0,
+     "e": 302.45,
      "crop": "ntv_hq"
     }
    ],
@@ -3742,8 +3768,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2526.0,
+   "e": 2528.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -4251,8 +4277,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2632.0,
+   "e": 2634.5,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -4437,8 +4463,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2788.0,
+   "e": 2790.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -4468,8 +4494,8 @@
     {
      "at": 3.433,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 2.0,
-     "e": 5.433,
+     "s": 300.0,
+     "e": 303.0,
      "crop": "ntv_hq"
     },
     {
@@ -4822,15 +4848,30 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2793.0,
+   "e": 2795.5,
    "crop": "ntv_hq"
   },
   "overlays": [
    {
     "type": "quote",
-    "lines": [
-     "Останутся только святые люди"
+    "words": [
+     {
+      "text": "Останутся",
+      "t0": 0.4568620689655063
+     },
+     {
+      "text": "только",
+      "t0": 0.9968620689654699
+     },
+     {
+      "text": "святые",
+      "t0": 1.3368620689655017
+     },
+     {
+      "text": "люди.",
+      "t0": 1.7768620689655563
+     }
     ]
    }
   ]
@@ -5321,8 +5362,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2820.0,
+   "e": 2822.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5398,8 +5439,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2826.0,
+   "e": 2828.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5427,8 +5468,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 2834.0,
+   "e": 2836.5,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -5497,8 +5538,23 @@
   "overlays": [
    {
     "type": "quote",
-    "lines": [
-     "Люди исчезнут и вернутся"
+    "words": [
+     {
+      "text": "Люди",
+      "t0": 2.7888073394495905
+     },
+     {
+      "text": "исчезнут",
+      "t0": 3.068807339449563
+     },
+     {
+      "text": "и",
+      "t0": 3.608807339449527
+     },
+     {
+      "text": "вернутся.",
+      "t0": 3.748807339449513
+     }
     ]
    }
   ]
@@ -5512,8 +5568,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 340.0,
+   "e": 342.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5537,8 +5593,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 516.0,
+   "e": 518.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5567,8 +5623,8 @@
    "type": "video",
    "motion": "still",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1114.0,
+   "e": 1116.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5629,8 +5685,8 @@
    "type": "video",
    "motion": "zoom_out",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 1462.0,
+   "e": 1464.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
