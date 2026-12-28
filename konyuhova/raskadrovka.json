@@ -6192,7 +6192,8 @@
     "type": "video",
     "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
     "s": 68.0,
-    "e": 71.0
+    "e": 71.0,
+    "crop": "bottom"
    },
    "right": {
     "type": "video",
