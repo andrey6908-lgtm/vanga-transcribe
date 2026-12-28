@@ -502,23 +502,14 @@ DETAILS = [("♙", 0.08, 0.86, 120), ("27.08.2017", 0.84, 0.08, 46), ("✎", 0.9
            ("ФИДЕ 4.4", 0.09, 0.93, 46), ("♗", 0.06, 0.52, 110), ("✓", 0.94, 0.50, 96), ("0:04", 0.90, 0.92, 54), ("♕", 0.50, 0.94, 110)]
 
 def details(im, t, shots):
-    """ЕГО СЛОВО 28.12 «больше динамики, детали постоянно меняются»: каждые 1,4 с в поле кадра падает новая мелкая деталь дела
-    (фигурка, дата, статья, галочка), живёт ~3 с и уходит; плюс медленный наезд 1,00→1,035 внутри каждого плана."""
+    """медленный наезд 1,00→1,035 внутри каждого плана (его слово 28.12 «чуть динамичнее»). Сыпавшиеся по полям детали убраны по его слову 28.12 ~15:50 (налезали на фигуры и фразы)."""
     a = b = None
     for sa, sb, *_ in shots:
         if sa <= t < sb: a, b = sa, sb; break
     if a is not None and b > a:
         z = 1 + 0.035 * (t - a) / (b - a); w, h = int(W / z), int(H / z)
         im = im.crop(((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)).resize((W, H), Image.BILINEAR)
-    lay = C.layer(); d = ImageDraw.Draw(lay); step = 1.4
-    for i in range(max(0, int((t - 3.0) / step)), int(t / step) + 1):
-        age = t - i * step
-        if age < 0 or age > 3.0: continue
-        g, fx, fy, px = DETAILS[i % len(DETAILS)]; k = C.clamp(age / 0.35); fade = 1.0 if age < 2.4 else C.clamp((3.0 - age) / 0.6)
-        col = (RED if i % 3 == 0 else INK) + (int(230 * fade),)
-        f = ImageFont.truetype(GLYPH, int(px * SS * (0.7 + 0.3 * C.out_back(k)))) if not g.isascii() or g[0] in "✎✓" else mono_font(int(px * SS * (0.7 + 0.3 * C.out_back(k))))
-        d.text((fx * W * SS, fy * H * SS - (1 - k) * 60 * SS), g, font=f, fill=col, anchor="mm")
-    return Image.alpha_composite(im.convert("RGBA"), C.done(lay)).convert("RGB")
+    return im  # ЕГО СЛОВО 28.12 ~15:50: «фигурки налазят друг на друга, на фразы, на квадратики» — слой сыпавшихся деталей СНЯТ; остаётся только наезд
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out_b"); ap.add_argument("--smoke", action="store_true"); a = ap.parse_args()
