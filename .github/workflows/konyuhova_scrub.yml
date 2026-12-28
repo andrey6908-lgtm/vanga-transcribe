@@ -1,0 +1,78 @@
+name: konyuhova_scrub
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "имя файла в релизе konyukhova-src"
+        required: true
+      ranges:
+        description: "диапазоны через запятую: start-end:step (секунды)"
+        required: true
+jobs:
+  scrub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install pillow
+      - name: скачать файл
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ inputs.file }}
+        run: |
+          mkdir -p dl
+          gh release download konyukhova-src -R ${{ github.repository }} -p "$FILE" -D dl --clobber
+      - name: вытащить кадры по диапазонам и склеить в подписанные листы
+        env:
+          FILE: ${{ inputs.file }}
+          RANGES: ${{ inputs.ranges }}
+        run: |
+          python3 - <<'PY'
+          import subprocess, os
+          from PIL import Image, ImageDraw
+          file = os.path.join("dl", os.environ["FILE"])
+          ranges = os.environ["RANGES"]
+          times = []
+          for part in ranges.split(","):
+              part = part.strip()
+              rng, step = part.split(":")
+              s0, s1 = rng.split("-")
+              s0, s1, step = float(s0), float(s1), float(step)
+              t = s0
+              while t < s1 + 1e-6:
+                  times.append(t)
+                  t += step
+          tile_w, tile_h = 320, 180
+          cols, rows_per_sheet = 6, 6
+          per_sheet = cols * rows_per_sheet
+          imgs = []
+          for t in times:
+              out = "f_%.1f.jpg" % t
+              subprocess.run(["ffmpeg", "-y", "-ss", "%.3f" % t, "-i", file,
+                              "-frames:v", "1", "-q:v", "4", "-vf", "scale=%d:%d" % (tile_w, tile_h), out],
+                             capture_output=True)
+              if os.path.exists(out):
+                  im = Image.open(out).convert("RGB")
+              else:
+                  im = Image.new("RGB", (tile_w, tile_h), (40, 0, 0))
+              imgs.append((im, t))
+          n = len(imgs)
+          for s0 in range(0, n, per_sheet):
+              chunk = imgs[s0:s0 + per_sheet]
+              import math
+              rows = math.ceil(len(chunk) / cols)
+              sheet = Image.new("RGB", (cols * tile_w, rows * tile_h), (10, 10, 12))
+              for i, (im, t) in enumerate(chunk):
+                  t2 = im.copy()
+                  d = ImageDraw.Draw(t2)
+                  d.rectangle([2, 2, 70, 20], fill=(6, 6, 8))
+                  d.text((6, 4), "%.1fs" % t, fill=(255, 230, 40))
+                  sheet.paste(t2, ((i % cols) * tile_w, (i // cols) * tile_h))
+              sheet.save("scrub_%d.jpg" % (s0 // per_sheet + 1), quality=85)
+          print("готово листов:", (n + per_sheet - 1) // per_sheet, "кадров:", n)
+          PY
+          ls -la scrub_*.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: konyuhova-scrub
+          path: scrub_*.jpg
