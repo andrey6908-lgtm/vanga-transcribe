@@ -483,7 +483,7 @@
   "overlays": [
    {
     "type": "photo_print",
-    "file": "tereshkova_1965_congress.jpg",
+    "file": "tereshkova_valentina_02.jpg",
     "pos": "tr",
     "anim": "slide_in"
    },
@@ -733,8 +733,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 182.0,
-   "e": 185.0,
+   "s": 180.0,
+   "e": 183.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -753,8 +753,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 186.0,
-   "e": 189.0,
+   "s": 543.0,
+   "e": 546.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -859,8 +859,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 190.0,
-   "e": 192.0,
+   "s": 182.0,
+   "e": 185.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -879,8 +879,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 195.0,
-   "e": 198.0,
+   "s": 448.0,
+   "e": 451.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -898,8 +898,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 545.0,
-   "e": 548.0,
+   "s": 212.0,
+   "e": 215.0,
    "motion": "push"
   },
   "overlays": [
@@ -935,8 +935,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 200.0,
-   "e": 203.0,
+   "s": 216.0,
+   "e": 219.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1054,8 +1054,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 205.0,
-   "e": 208.0,
+   "s": 420.0,
+   "e": 423.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1077,8 +1077,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 550.0,
-   "e": 553.0,
+   "s": 552.0,
+   "e": 555.0,
    "motion": "push"
   },
   "overlays": [
@@ -1097,8 +1097,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 450.0,
-   "e": 453.0,
+   "s": 238.0,
+   "e": 241.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1120,8 +1120,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 210.0,
-   "e": 213.0,
+   "s": 540.0,
+   "e": 543.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -1141,8 +1141,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 215.0,
-   "e": 218.0,
+   "s": 546.0,
+   "e": 549.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1283,8 +1283,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 430.0,
-   "e": 434.0,
+   "s": 428.0,
+   "e": 431.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -1308,8 +1308,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 220.0,
-   "e": 223.0,
+   "s": 423.0,
+   "e": 426.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -1331,8 +1331,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 225.0,
-   "e": 227.0,
+   "s": 184.0,
+   "e": 187.0,
    "motion": "push"
   },
   "overlays": [
@@ -1354,8 +1354,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 230.0,
-   "e": 232.0,
+   "s": 426.0,
+   "e": 429.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1394,8 +1394,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 5.0,
-   "e": 8.0,
+   "s": 15.0,
+   "e": 18.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1436,8 +1436,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 555.0,
-   "e": 559.0,
+   "s": 573.0,
+   "e": 576.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -1671,7 +1671,7 @@
   "t1": 183.502,
   "base": {
    "type": "photo",
-   "file": "tereshkova_air_force.jpg"
+   "file": "tereshkova_valentina_01.png"
   },
   "overlays": [
    {
@@ -2667,8 +2667,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 560.0,
-   "e": 563.0,
+   "s": 190.0,
+   "e": 193.0,
    "motion": "pan_l"
   },
   "overlays": [
