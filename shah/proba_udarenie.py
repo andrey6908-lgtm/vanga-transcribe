@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ШАХМАТНЫЙ СУД: проба ударения в слове «ладья» (его слово 28.12: «переозвучь кусочек, скинь мне, скажу, какой попал»).
+Одна фраза в нескольких написаниях → shah/voice/proba/proba_N.mp3 + proba_varianty.txt."""
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import voice_gen as vg
+OUT = os.path.join(HERE, "voice", "proba"); os.makedirs(OUT, exist_ok=True)
+FR = "Перевёрнутая %s. Так делают в каждом дворе, в каждом клубе. Все понимают: это ферзь."
+VAR = [
+    ("как было", "ладья"),
+    ("знак ударения над я", "ладья́"),
+    ("большая буква Я", "ладьЯ"),
+    ("плюс перед ударной", "ладь+я"),
+    ("твёрдый знак", "ладъя"),
+    ("через дефис", "ладь-я"),
+]
+def main():
+    tpls = {t["name"]: t["id"] for t in vg.req("GET", "/api/v1/client/templates")}
+    tpl = tpls["ПЛАНЕТА"]
+    vg.CLIPS = OUT
+    lines = []
+    for k, (name, w) in enumerate(VAR, 1):
+        text = FR % w
+        i, msg = vg.one(k, text, tpl, force=True)
+        print(k, name, msg, flush=True)
+        lines.append("%d. %s — «%s»  [%s]" % (k, name, w, msg))
+    open(os.path.join(OUT, "proba_varianty.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+if __name__ == "__main__": main()

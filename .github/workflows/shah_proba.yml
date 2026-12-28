@@ -1,0 +1,20 @@
+name: shah_proba
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: проба ударения
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: cd shah && python3 proba_udarenie.py
+      - name: в релиз shah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd shah/voice/proba && gh release upload shah proba_*.mp3 proba_varianty.txt -R ${{ github.repository }} --clobber
