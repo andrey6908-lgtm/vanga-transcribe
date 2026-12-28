@@ -18,11 +18,15 @@ on:
         description: "файл раскадровки"
         required: false
         default: "raskadrovka_test.json"
+      frames:
+        description: "координатор 28.12: секунды через запятую (абсолютно) — собранные кадры 1920×1080 PNG в konyukhova-out, без рендера видео"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
   probe:
-    if: ${{ inputs.probe != '' || inputs.probe_mode != '' }}
+    if: ${{ inputs.probe != '' || inputs.probe_mode != '' || inputs.frames != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -40,6 +44,7 @@ jobs:
           # распаковка тарболов фото: docs → scans, остальные → foto
           if [ -f archiv/_raw/foto_docs.tar ]; then tar -xf archiv/_raw/foto_docs.tar -C archiv/scans/; rm archiv/_raw/foto_docs.tar; fi
           for t in archiv/_raw/foto_*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/foto/; done
+          for t in archiv/_raw/dobor2_part*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/clips/; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
@@ -62,9 +67,12 @@ jobs:
           PROBE: ${{ inputs.probe }}
           PROBE_MODE: ${{ inputs.probe_mode }}
           RASK: ${{ inputs.raskadrovka }}
+          FRAMES: ${{ inputs.frames }}
         run: |
           cd konyuhova
-          if [ -n "$PROBE_MODE" ]; then
+          if [ -n "$FRAMES" ]; then
+            python3 render.py --frame "$FRAMES" --raskadrovka "$RASK"
+          elif [ -n "$PROBE_MODE" ]; then
             python3 render.py --probe-mode "$PROBE_MODE" --raskadrovka "$RASK"
           else
             python3 render.py --block "$BLOCK" --probe "$PROBE" --raskadrovka "$RASK"
@@ -78,7 +86,7 @@ jobs:
         run: |
           cd konyuhova
           gh release view konyukhova-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create konyukhova-out -R ${{ github.repository }} -t "Конюхова — рендер" -n "Пробы, чанки и готовые куски"
-          FILES=$(ls out/*.jpg 2>/dev/null || true)
+          FILES=$(ls out/*.jpg out/*.png 2>/dev/null || true)
           [ -n "$FILES" ] && gh release upload konyukhova-out $FILES -R ${{ github.repository }} --clobber
       - uses: actions/upload-artifact@v4
         if: always()
@@ -86,11 +94,12 @@ jobs:
           name: konyuhova-probe-${{ inputs.block }}
           path: |
             konyuhova/out/*.jpg
+            konyuhova/out/*.png
             konyuhova/out/gates_report.json
           if-no-files-found: ignore
 
   chunk:
-    if: ${{ inputs.probe == '' && inputs.probe_mode == '' }}
+    if: ${{ inputs.probe == '' && inputs.probe_mode == '' && inputs.frames == '' }}
     strategy:
       max-parallel: 2
       matrix:
@@ -111,6 +120,7 @@ jobs:
           # распаковка тарболов фото: docs → scans, остальные → foto
           if [ -f archiv/_raw/foto_docs.tar ]; then tar -xf archiv/_raw/foto_docs.tar -C archiv/scans/; rm archiv/_raw/foto_docs.tar; fi
           for t in archiv/_raw/foto_*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/foto/; done
+          for t in archiv/_raw/dobor2_part*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/clips/; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
@@ -138,7 +148,7 @@ jobs:
 
   assemble:
     needs: chunk
-    if: ${{ inputs.probe == '' && inputs.probe_mode == '' }}
+    if: ${{ inputs.probe == '' && inputs.probe_mode == '' && inputs.frames == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -156,6 +166,7 @@ jobs:
           # на гейте «НЕТ ФАЙЛА» — этого шага тут не было вовсе, в отличие от probe/chunk)
           if [ -f archiv/_raw/foto_docs.tar ]; then tar -xf archiv/_raw/foto_docs.tar -C archiv/scans/; rm archiv/_raw/foto_docs.tar; fi
           for t in archiv/_raw/foto_*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/foto/; done
+          for t in archiv/_raw/dobor2_part*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/clips/; done
           cd archiv/_raw
           for f in *; do
             case "$f" in

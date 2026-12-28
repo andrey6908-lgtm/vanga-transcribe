@@ -25,6 +25,7 @@ jobs:
           # распаковка тарболов фото: docs → scans, остальные → foto
           if [ -f archiv/_raw/foto_docs.tar ]; then tar -xf archiv/_raw/foto_docs.tar -C archiv/scans/; rm archiv/_raw/foto_docs.tar; fi
           for t in archiv/_raw/foto_*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/foto/; done
+          for t in archiv/_raw/dobor2_part*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/clips/; done
           cd archiv/_raw
           for f in *; do
             case "$f" in
