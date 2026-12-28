@@ -5,6 +5,9 @@ on:
       pieces:
         description: "куски по порядку"
         default: "K1,K2,K3,K4,K5,K6,K7,K8"
+      raskadrovka:
+        description: "файл раскадровки для гейтов целого"
+        default: "raskadrovka2.json"
 permissions:
   contents: write
 jobs:
@@ -41,8 +44,9 @@ jobs:
       - name: склейка
         env:
           PIECES: ${{ inputs.pieces }}
+          RASK: ${{ inputs.raskadrovka }}
         run: |
-          cd konyuhova && python3 concat.py --pieces "$PIECES"
+          cd konyuhova && python3 concat.py --pieces "$PIECES" --raskadrovka "$RASK"
       - name: публикация (файл релиза ≤2ГБ — целое может быть больше, делим на части)
         env:
           GH_TOKEN: ${{ github.token }}
