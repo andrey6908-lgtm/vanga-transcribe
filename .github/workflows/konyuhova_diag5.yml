@@ -1,0 +1,31 @@
+name: konyuhova_diag5
+on:
+  workflow_dispatch: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: скачать подозрительные файлы block5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dl
+          cd dl
+          for f in nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4 nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4 vojna_hronika_donetsk2014_2.mkv vojna_hronika_donetsk2014_3.mkv vojna_hronika_donetsk2014_4.mkv kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4; do
+            gh release download konyukhova-src -R ${{ github.repository }} -p "$f" --clobber || echo "MISS $f"
+          done
+          ls -la
+      - name: прогнать ту же команду, что Vid.__init__ (определение длительности), с таймаутом по каждому файлу
+        run: |
+          cd dl
+          for f in *; do
+            echo "=== $f ==="
+            start=$(date +%s)
+            timeout 25 ffmpeg -nostdin -i "$f" > /tmp/out.txt 2>&1
+            rc=$?
+            end=$(date +%s)
+            echo "exit=$rc elapsed=$((end-start))s"
+            grep -i "duration" /tmp/out.txt || echo "no duration line found"
+          done
