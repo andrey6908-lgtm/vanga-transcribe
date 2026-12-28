@@ -660,7 +660,8 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2370.0,
    "e": 2373.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -3366,7 +3367,8 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2682.0,
    "e": 2685.0,
-   "motion": "still_zoom"
+   "motion": "still_zoom",
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -3627,7 +3629,8 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2793.0,
    "e": 2795.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -4775,7 +4778,8 @@
    "type": "split_freeze",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "t_left": 2824.6,
-   "t_right": 2824.9
+   "t_right": 2824.9,
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
