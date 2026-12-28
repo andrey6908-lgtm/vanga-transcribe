@@ -1287,6 +1287,7 @@ def main():
     # не руками по кадрам; больше ничего не трогаю.
     NEWYORK_FILE = "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4"
     ARAL_FILE = "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4"
+    KIEV_MOST_FILE = "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4"
     def _apply_crop_rules(base):
         if not isinstance(base, dict):
             return
@@ -1302,6 +1303,10 @@ def main():
             # что и Нью-Йорку. Раньше правил crop руками прямо в raskadrovka.json — пересборка стирала
             # (F261, составной split, правая... то есть левая половина — регрессия поймана дважды).
             # Правило теперь здесь, переживает любую пересборку.
+            base["crop"] = "bottom"
+        elif base.get("file") == KIEV_MOST_FILE:
+            # его находка 28.12 (F189): канал «Ностальгия» внизу кадра — лого «В», плашка года «87»,
+            # подпись «Строительство нового моста». Тот же рецепт, сразу в генераторе.
             base["crop"] = "bottom"
         for side in ("left", "right"):
             _apply_crop_rules(base.get(side))

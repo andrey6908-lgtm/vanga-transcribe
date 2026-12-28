@@ -2249,7 +2249,8 @@
    "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
    "s": 15.0,
    "e": 18.0,
-   "motion": "pan_r"
+   "motion": "pan_r",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -3812,7 +3813,8 @@
    "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
    "s": 10.0,
    "e": 13.0,
-   "motion": "pan_r"
+   "motion": "pan_r",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -3992,8 +3994,8 @@
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 36.0,
-   "e": 39.0,
+   "s": 37.0,
+   "e": 40.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -4312,7 +4314,8 @@
    "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
    "s": 30.0,
    "e": 33.0,
-   "motion": "zoom_out"
+   "motion": "zoom_out",
+   "crop": "bottom"
   },
   "overlays": [
    {
