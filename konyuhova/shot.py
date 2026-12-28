@@ -8,7 +8,7 @@ karta.py, fx.py — те же, что у f005/f004) и из f011/ikon.py. Фор
 Звуки — f011/zvuk.py. Гейты — f011/gates.py (вызываются из render.py ДО рендера)."""
 import os, sys, math, json, glob, re, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
@@ -362,6 +362,7 @@ def render_base(base, t, dur, frame):
         br = float(base.get("brighten", 1.0))   # подлинная тёмная съёмка — поднять яркость, не трогая dim (ГЕЙТ «чёрный кадр»)
         if br != 1.0: img = C.brighten(img, br)
         img = efir.apply_grade(img, base, frame, t)
+        if base.get("mirror"): img = ImageOps.mirror(img)   # координатор 28.12: разрешённый второй показ окна — зеркально
         if base.get("frame"): img = draw_frame_border(img, base.get("source_label", "чужая съёмка"), frame)
         return img
     if typ == "split":

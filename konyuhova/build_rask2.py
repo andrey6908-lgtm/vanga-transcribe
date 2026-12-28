@@ -99,16 +99,16 @@ JUNK_REPLACEMENTS = {
 }
 
 # позиции с особым, явно заданным окном (не из общего DOBOR2_OKNA.tsv — moskva_pandemiya/meteor_lyrids
-# не дорборовские файлы; kolodec_zhuravl2 — дорборовский, но берём именно ВТОРОЕ его окно OKNA, чтобы
-# не повторить первое применение позиции 45).
+# не дорборовские файлы).
 POS_SPECIAL_WINDOW = {
     7: ("moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4", 140.0, 143.0),
-    41: ("kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4", 15.0, 20.0),
     47: ("meteor_lyrids_earth_night_nasa_archiveorg.mp4", 2.0, 5.0),   # координатор: «один раз» — см. pos47_used
-    # координатор 28.12 (после проб 2-4-6): для №49 (блэкаут) окна в DOBOR2_OKNA.tsv нет — замена
-    # тем же файлом/окном, что уже даёт DOBOR2_OKNA.tsv для №32 (здание метро ночью, 80-87 с).
-    49: ("metro_voina_1941_2022_yt_jIlr4FDRoFw.mp4", 80.0, 87.0),
 }
+# найдено 28.12 (гейт ПОВТОР ОКНА): №41 (родник, ZAMENY-строка «kolodec» без расширения — не
+# распарсилась как файл) и №49 (блэкаут, нет своего окна в DOBOR2_OKNA.tsv) раньше жёстко
+# хардкодили ОДНО И ТО ЖЕ окно, не зная о позициях 45/32 — повтор. Теперь делят файлы/счётчик
+# окон СОВСЕМ как своя позиция (ниже, POS_ALIAS_TO), а не байпасят next_okna_window напрямую.
+POS_ALIAS_TO = {41: 45, 49: 32}
 # координатор 28.12: второй meteor_lyrids (когда pos47_used уже True) — НЕ генерическая NTV-дырка,
 # а конкретная замена; nasa_zatmenie уже используется один раз (реплика 83) — берём второй вариант.
 METEOR_LYRIDS_SECOND = ("voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4", 20.0, 27.0)
@@ -200,7 +200,7 @@ class Builder:
         self.timing = {e["n"]: e for e in timing}
         self.words = words
         self.golosa = {g["replika"]: g for g in golosa}
-        self.dobor2 = dobor2       # pos -> filename or None
+        self.dobor2 = dobor2       # pos -> [filename, ...] (может быть несколько вариантов съёмки)
         self.foto2 = dict(foto2)   # slug -> [files]
         self.foto2.update(EXTRA_FOTO)   # координатор 28.12: biden_portrait/lukashenko_portrait (не в FOTO2_GODNYE.tsv)
         self.sources = sources     # filename -> caption dict (не используется напрямую, auto_caption в движке)
@@ -214,6 +214,7 @@ class Builder:
         self.slug_use = {}
         self.multi_pools = {}      # координатор 28.12: «пейзаж» и т.п. — несколько slug'ов, один общий пул по кругу
         self.default_win_use = {}  # координатор 28.12 п.4: счётчик повторных дефолт-окон по файлу (next_default_window)
+        self.mirror_use = {}      # координатор 28.12 (решение п.2): файл -> был ли уже зеркальный повтор (0/1)
         self.ntv_face_i = 0
         self.report = []
         self.chapter_recent_file = {}   # chapter_no -> последний РЕАЛЬНЫЙ файл (для замены дыр)
@@ -227,10 +228,22 @@ class Builder:
         если оно есть, иначе — универсально безопасные первые секунды, а не произвольная 300-я."""
         if fn == NTV:
             return 300.0, 303.0
-        wins = self.okna.get(fn)
-        if wins:
-            return wins[0]
-        return 2.0, 5.0
+        win = self.next_okna_window(fn)   # координатор 28.12: тоже по кругу, не вслепую wins[0]
+        if win:
+            return win
+        return self.next_default_window(fn, 2.0, 5.0)   # координатор 28.12: тоже разводим, не один и тот же (2,5) каждый раз
+
+    def window_for(self, fn, base_s, base_e):
+        """координатор 28.12 (решение): единая точка выбора окна для алиас-файла — сначала явный
+        ALIAS_DEFAULT_WINDOW, затем проверенные окна DOBOR2_OKNA.tsv по кругу (например aral_sea —
+        по DOBOR.tsv), и только если ни того, ни другого нет — дефолт-оффсет (next_default_window)."""
+        if fn in ALIAS_DEFAULT_WINDOW:
+            return ALIAS_DEFAULT_WINDOW[fn]
+        if fn in self.okna:
+            win = self.next_okna_window(fn)
+            if win:
+                return win
+        return self.next_default_window(fn, base_s, base_e)
 
     def next_default_window(self, fn, base_s, base_e):
         """координатор 28.12 п.4 (гейт ПОВТОР ОКНА ВИДЕО — ошибка): один и тот же алиас-файл без
@@ -244,6 +257,23 @@ class Builder:
         span = max(1.0, base_e - base_s)
         off = i * (span + 1.0)
         return base_s + off, base_e + off
+
+    def okna_or_mirror(self, fn):
+        """координатор 28.12 (решение п.2): окна файла (по кругу) исчерпаны — РАЗРЕШЁН РОВНО ОДИН
+        повтор как визуально другой кадр (зеркало + сдвиг старта +2с, гейт считает это отдельным
+        полем mirror=True); второй зеркальный повтор того же файла уже не положен — честная дырка.
+        Возвращает (s, e, mirror_bool) или None."""
+        win = self.next_okna_window(fn)
+        if win:
+            return win[0], win[1], False
+        wins = self.okna.get(fn)
+        if not wins:
+            return None
+        if self.mirror_use.get(fn, 0) >= 1:
+            return None
+        self.mirror_use[fn] = 1
+        s0, e0 = wins[0]
+        return s0 + 2.0, e0 + 2.0, True
 
     def next_okna_window(self, fn):
         """координатор 28.12 (п.4, повтор — ошибка): окна дорборовских файлов ТОЛЬКО из
@@ -295,14 +325,19 @@ class Builder:
             fn, s0, e0 = POS_SPECIAL_WINDOW[n]
             self.remember("video", fn)
             return "video_window", (fn, s0, e0)
-        fn = self.dobor2.get(n)
-        if fn and fn not in BANNED_DOBOR2_FILES:
+        # координатор 28.12 (решение): пробуем ВСЕ файлы позиции по порядку (не только первый) —
+        # у каждого свои окна из DOBOR2_OKNA.tsv, тоже по кругу БЕЗ повтора; переходим к следующему
+        # файлу позиции, только когда у текущего кончились окна. №41/№49 — alias на №45/№32 (делят
+        # файлы/счётчик окон с той позицией, не байпасят его отдельным хардкодом).
+        for fn in (self.dobor2.get(POS_ALIAS_TO.get(n, n)) or []):
+            if fn in BANNED_DOBOR2_FILES:
+                continue
             win = self.next_okna_window(fn)
             if win:
                 self.remember("video", fn)
                 return "video_window", (fn, win[0], win[1])
-            # в DOBOR2.tsv файл есть, но в DOBOR2_OKNA.tsv для него окон нет — координатор 28.12:
-            # «файла в ней нет — файл не использовать» (ведём себя так, будто DOBOR2.tsv тоже пуст)
+        # все файлы позиции исчерпаны (или без окон/в бан-листе) — координатор 28.12:
+        # «файла в ней нет — файл не использовать» (ведём себя так, будто DOBOR2.tsv тоже пуст)
         z = self.zameny.get(str(n))
         if z:
             kind, val = z
@@ -522,6 +557,9 @@ NTV_FACE_POOL = [340.0, 516.0, 1114.0, 1462.0, 1490.0, 1553.0, 1561.0, 1565.0, 1
 
 
 def load_dobor2(path):
+    """координатор 28.12 (решение): позиция → СПИСОК файлов (не один) — у некоторых позиций
+    в DOBOR2.tsv несколько вариантов съёмки одного сюжета (например №31 — drone1 И drone2);
+    раньше брался только первый, второй вариант простаивал, что вызывало повтор окна."""
     out = {}
     lines = open(path, encoding="utf-8").read().splitlines()[1:]
     for ln in lines:
@@ -529,8 +567,11 @@ def load_dobor2(path):
         if len(c) >= 3 and c[0].strip().isdigit():
             pos = int(c[0])
             fn = c[2].strip()
-            if fn and fn != "—" and pos not in out:
-                out[pos] = os.path.basename(fn)
+            if fn and fn != "—":
+                bn = os.path.basename(fn)
+                lst = out.setdefault(pos, [])
+                if bn not in lst:
+                    lst.append(bn)
     return out
 
 
@@ -917,11 +958,7 @@ def _build_video_base_inner(b, ctx, src, mov, note):
             out["brighten"] = 2.2
         return out
     fn = b.resolve_alias(ctx, tok)
-    if fn in ALIAS_DEFAULT_WINDOW:
-        s0, e0 = ALIAS_DEFAULT_WINDOW[fn]
-    else:
-        # координатор 28.12 п.5/п.4: первые 3с часто заставка/лого; повтор этого же дефолта — ошибка гейта.
-        s0, e0 = b.next_default_window(fn, 3.0, 6.0)
+    s0, e0 = b.window_for(fn, 3.0, 6.0)   # координатор 28.12 п.5/п.4: первые 3с часто заставка/лого
     out["file"], out["s"], out["e"] = fn, s0, e0
     cr = b.crop_for(fn, out["s"], out["e"])
     if cr:
@@ -941,7 +978,7 @@ def resolve_split_segment(b, ctx, text):
     text = text.strip()
     if "группа" in text:
         b.remember("video", GROUP13_FILE)
-        s0, e0 = b.next_default_window(GROUP13_FILE, 0.0, 4.0)
+        s0, e0 = b.window_for(GROUP13_FILE, 0.0, 4.0)
         return "video", GROUP13_FILE, s0, e0
     pos = POS_RE.search(text)
     if pos:
@@ -958,7 +995,7 @@ def resolve_split_segment(b, ctx, text):
     for tok, fn in ALIAS_MAP.items():
         if tok in text:
             b.remember("video", fn)
-            s0, e0 = b.next_default_window(fn, 0.0, 4.0)
+            s0, e0 = b.window_for(fn, 0.0, 4.0)
             return "video", fn, s0, e0
     # текст иногда называет контент по-русски словом, а не точным латинским алиасом
     # ("поезд"/"дорога домой" вместо «poezd_zhd», "aral" вместо «aral_sea») — найдено 28.12 на
@@ -967,7 +1004,7 @@ def resolve_split_segment(b, ctx, text):
         if word in text.lower():
             fn = ALIAS_MAP[tok]
             b.remember("video", fn)
-            s0, e0 = b.next_default_window(fn, 0.0, 4.0)
+            s0, e0 = b.window_for(fn, 0.0, 4.0)
             return "video", fn, s0, e0
     fn = b.hole(ctx, "вставка внутри cut-кадра не опознана: %r" % text, "video", b.recall("video", NTV))
     # fn может оказаться НТВ (recall-фолбэк) — 0:00 теперь запрещено гейтом (заставка программы)

@@ -314,17 +314,31 @@ def gate_video_window_repeat(frames, bad):
     дальше того же файла) мёрджатся как одно использование, как фото/doc в gate_repeat.
     NTV_Zhivaya_Vanga_20231008.mp4 ИСКЛЮЧЁН — это основной источник интервью, многократные законные
     возвраты к одному и тому же реальному моменту (окно врезки N — её настоящие слова, пул «её
-    лицо» по кругу) уже под СВОИМИ гейтами (gate_ntv_*), это не архивный b-roll-дубль."""
+    лицо» по кругу) уже под СВОИМИ гейтами (gate_ntv_*), это не архивный b-roll-дубль.
+    координатор 28.12 (решение п.2): если окно физически исчерпано, разрешён РОВНО ОДИН повтор как
+    визуально другой кадр — base['mirror']=True (зеркало + сдвиг старта +2с, его собственная
+    секунда отличается от оригинала) — гейт сводит зеркальный повтор обратно к исходной секунде и
+    считает группу «оригинал + 1 зеркальный» ОК, 3+ показов того же окна (зеркальных или нет) —
+    по-прежнему ошибка; обычный (НЕ зеркальный) повтор дважды — тоже ошибка, как раньше."""
     frames_sorted = sorted(frames, key=lambda f: f["t0"])
     def ident(f):
         b = f.get("base") or {}
         if b.get("type") != "video" or "s" not in b or not b.get("file") or b["file"] == "NTV_Zhivaya_Vanga_20231008.mp4":
             return None
-        return (b["file"], round(float(b["s"]), 1))
+        s = float(b["s"]) - (2.0 if b.get("mirror") else 0.0)
+        return (b["file"], round(s, 1))
+    mirror_at = {}
+    for f in frames_sorted:
+        k = ident(f)
+        if k is not None and (f.get("base") or {}).get("mirror"):
+            mirror_at[k] = mirror_at.get(k, 0) + 1
     cnt = _merge_adjacent(frames_sorted, ident)
     for key, n in cnt.items():
-        if key and n > 1:
-            bad.append("ПОВТОР ОКНА ВИДЕО: %s@%.1fс встречается %d раз" % (key[0], key[1], n))
+        if not key:
+            continue
+        n_mirror = mirror_at.get(key, 0)
+        if n > 2 or (n == 2 and n_mirror == 0):
+            bad.append("ПОВТОР ОКНА ВИДЕО: %s@%.1fс встречается %d раз (зеркальных: %d)" % (key[0], key[1], n, n_mirror))
 
 
 SERIES_LIMITS = {"kolodec": 6}   # единственная серия с правом больше ≤2 (его заказ 27.12); прочие — по умолчанию

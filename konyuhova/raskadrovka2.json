@@ -1520,8 +1520,8 @@
    "type": "video",
    "motion": "push",
    "file": "lubyanka_snos_pamyatnika_1991_yt_WkK4Dqc4fEY.mp4",
-   "s": 2.0,
-   "e": 5.0,
+   "s": 10.0,
+   "e": 13.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -2201,8 +2201,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "murmansk_port_uchebny_dokfilm_yt_UQUB7Jvmja0.mp4",
-   "s": 40.0,
-   "e": 47.0,
+   "s": 165.0,
+   "e": 172.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -2356,8 +2356,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "YT_LhTTpdRV1YA.mp4",
-   "s": 2.0,
-   "e": 5.0,
+   "s": 10.0,
+   "e": 13.0,
    "brighten": 1.8,
    "hole": true
   },
@@ -2857,8 +2857,8 @@
    "type": "video",
    "motion": "push",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 2.0,
-   "e": 5.0,
+   "s": 60.0,
+   "e": 115.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -3455,12 +3455,17 @@
   "base": {
    "type": "video",
    "motion": "pan_l",
-   "file": "kiev_lavra_drone1_4k_yt_T5k5Tt2FHH0.mp4",
-   "s": 5.0,
-   "e": 12.0,
-   "hole": true
+   "file": "kiev_lavra_drone2_4k_yt_r9FgmxWwojU.mp4",
+   "s": 90.0,
+   "e": 97.0
   },
-  "note": "golyi_ok"
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Киев",
+    "sub": "Печерская лавра"
+   }
+  ]
  },
  {
   "id": "G158",
@@ -4168,8 +4173,8 @@
    "type": "video",
    "motion": "push",
    "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
-   "s": 2.0,
-   "e": 5.0,
+   "s": 6.0,
+   "e": 9.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -4197,8 +4202,8 @@
    "type": "video",
    "motion": "push",
    "file": "putin_soveshchanie_ekonomika_yt_VN02O2bB3js.mp4",
-   "s": 50.0,
-   "e": 57.0,
+   "s": 2.0,
+   "e": 5.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -4496,8 +4501,8 @@
    "type": "video",
    "motion": "push",
    "file": "minsk_1944_razrushen_kinohronika_yt_1WkMLShzLd8.mp4",
-   "s": 20.0,
-   "e": 27.0,
+   "s": 2.0,
+   "e": 5.0,
    "hole": true
   },
   "overlays": [
@@ -4529,8 +4534,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
-   "s": 15.0,
-   "e": 20.0
+   "s": 0.0,
+   "e": 7.0
   },
   "note": "golyi_ok"
  },
@@ -4727,8 +4732,8 @@
    "type": "video",
    "motion": "push",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 7.0,
-   "e": 10.0
+   "s": 3.0,
+   "e": 6.0
   },
   "note": "golyi_ok"
  },
@@ -4816,8 +4821,8 @@
     {
      "at": 4.233,
      "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-     "s": 10.0,
-     "e": 14.0
+     "s": 5.0,
+     "e": 9.0
     },
     {
      "at": 8.467,
@@ -4931,8 +4936,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 15.0,
-   "e": 18.0
+   "s": 11.0,
+   "e": 14.0
   },
   "note": "golyi_ok"
  },
@@ -5150,8 +5155,8 @@
     {
      "at": 3.1,
      "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
-     "s": 0.0,
-     "e": 3.1
+     "s": 15.0,
+     "e": 18.1
     },
     {
      "at": 6.2,
@@ -5246,8 +5251,9 @@
    "type": "video",
    "motion": "push",
    "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
-   "s": 15.0,
-   "e": 22.0
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
   },
   "note": "golyi_ok"
  },
@@ -5260,8 +5266,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
-   "s": 0.0,
-   "e": 7.0,
+   "s": 6.0,
+   "e": 9.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -5275,8 +5281,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 19.0,
-   "e": 22.0
+   "s": 15.0,
+   "e": 18.0
   },
   "note": "golyi_ok"
  },
@@ -5288,9 +5294,10 @@
   "base": {
    "type": "video",
    "motion": "zoom_in",
-   "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
-   "s": 15.0,
-   "e": 20.0
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 18.0,
+   "e": 21.0,
+   "hole": true
   },
   "note": "golyi_ok"
  },
@@ -5588,8 +5595,8 @@
    "type": "video",
    "motion": "pan_l",
    "file": "metro_voina_1941_2022_yt_jIlr4FDRoFw.mp4",
-   "s": 80.0,
-   "e": 87.0,
+   "s": 2.0,
+   "e": 5.0,
    "brighten": 1.8,
    "hole": true
   },
@@ -5711,8 +5718,8 @@
    "type": "video",
    "motion": "push",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
-   "s": 2.0,
-   "e": 5.0,
+   "s": 26.0,
+   "e": 29.0,
    "hole": true
   },
   "overlays": [
