@@ -145,17 +145,29 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install numpy pillow
-      - name: материалы (archiv/clips для подлинных голосов, voice.wav для дорожки)
+      - name: материалы (archiv/clips для подлинных голосов, archiv/foto+scans — гейты внутри assemble их тоже проверяют, voice.wav для дорожки)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd konyuhova
-          mkdir -p archiv/clips archiv/_raw voice out
+          mkdir -p archiv/clips archiv/foto archiv/scans archiv/_raw voice out
           for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -D archiv/_raw --clobber && break; sleep 15; done
-          cd archiv/_raw; for f in *.mp4 *.mov *.webm *.mkv *.avi; do [ -e "$f" ] && cp -n "$f" ../clips/; done; cd ../.. ; rm -rf archiv/_raw
+          # распаковка тарболов фото: docs → scans, остальные → foto (его находка 28.12: assemble валился
+          # на гейте «НЕТ ФАЙЛА» — этого шага тут не было вовсе, в отличие от probe/chunk)
+          if [ -f archiv/_raw/foto_docs.tar ]; then tar -xf archiv/_raw/foto_docs.tar -C archiv/scans/; rm archiv/_raw/foto_docs.tar; fi
+          for t in archiv/_raw/foto_*.tar; do [ -f "$t" ] && tar -xf "$t" -C archiv/foto/; done
+          cd archiv/_raw
+          for f in *; do
+            case "$f" in
+              *.mp4|*.mov|*.webm|*.mkv|*.avi) cp -n "$f" ../clips/ ;;
+              *.jpg|*.jpeg|*.png|*.webp) cp -n "$f" ../foto/; cp -n "$f" ../scans/ ;;
+            esac
+          done
+          cd ../.. && rm -rf archiv/_raw
           for i in 1 2 3; do gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -D voice --clobber && break; sleep 15; done
           ffmpeg -i voice/voice.mp3 voice/voice.wav
           for i in 0 1; do gh release download konyukhova-out -R ${{ github.repository }} -p "K${{ inputs.block }}_chunk_0${i}.mp4" -D out --clobber; done
+          echo "клипов: $(ls archiv/clips | wc -l), фото: $(ls archiv/foto | wc -l), сканов: $(ls archiv/scans | wc -l)"
       - name: склейка чанков + звук
         env:
           BLOCK: ${{ inputs.block }}
