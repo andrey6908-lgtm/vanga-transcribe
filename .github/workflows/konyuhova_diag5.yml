@@ -44,3 +44,29 @@ jobs:
             echo "exit=$rc elapsed=$((end-start))s size=$(stat -c%s /tmp/frame.raw 2>/dev/null || echo 0)"
           done
           set -e
+      - name: проверить фото 4 портретов (F219/F220) — размер, формат, скорость PIL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          pip install pillow numpy
+          mkdir -p foto_test
+          gh release download konyukhova-src -R ${{ github.repository }} -p "foto_flat.tar" -D foto_test --clobber
+          cd foto_test
+          tar -xf foto_flat.tar zelensky_portrait_01.jpg biden_portrait_01.webp putin_portrait_01.jpg lukashenko_portrait_01.jpg 2>&1 || tar -xf foto_flat.tar
+          python3 - <<'PY'
+          import time, os
+          from PIL import Image
+          for f in ["zelensky_portrait_01.jpg","biden_portrait_01.webp","putin_portrait_01.jpg","lukashenko_portrait_01.jpg"]:
+              if not os.path.exists(f):
+                  print(f, "MISSING"); continue
+              sz = os.path.getsize(f)
+              t0=time.time()
+              im = Image.open(f).convert("RGB")
+              t1=time.time()
+              w,h = im.size
+              im2 = im.resize((600,740))
+              t2=time.time()
+              print(f, "bytes=%d size=%dx%d open=%.2fs resize=%.2fs" % (sz, w, h, t1-t0, t2-t1))
+          PY
+          set -e
