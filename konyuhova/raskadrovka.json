@@ -255,8 +255,8 @@
   "base": {
    "type": "video",
    "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
-   "s": 300.0,
-   "e": 303.0,
+   "s": 305.0,
+   "e": 308.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -476,8 +476,8 @@
   "base": {
    "type": "video",
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
-   "s": 250.0,
-   "e": 253.0,
+   "s": 245.0,
+   "e": 248.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -687,8 +687,8 @@
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 1114.0,
-   "e": 1116.0,
+   "s": 2666.0,
+   "e": 2669.0,
    "motion": "zoom_in",
    "crop": "ntv_hq"
   },
@@ -733,8 +733,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 185.0,
-   "e": 188.0,
+   "s": 182.0,
+   "e": 185.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -753,8 +753,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 190.0,
-   "e": 193.0,
+   "s": 186.0,
+   "e": 189.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -839,8 +839,8 @@
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 1114.0,
-   "e": 1116.0,
+   "s": 2526.0,
+   "e": 2529.0,
    "motion": "zoom_out",
    "crop": "ntv_hq"
   },
@@ -859,8 +859,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 200.0,
-   "e": 202.0,
+   "s": 190.0,
+   "e": 192.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -879,8 +879,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 205.0,
-   "e": 208.0,
+   "s": 195.0,
+   "e": 198.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -898,8 +898,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 210.0,
-   "e": 213.0,
+   "s": 545.0,
+   "e": 548.0,
    "motion": "push"
   },
   "overlays": [
@@ -935,8 +935,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 215.0,
-   "e": 218.0,
+   "s": 200.0,
+   "e": 203.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -960,8 +960,8 @@
   "base": {
    "type": "video",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
-   "s": 50.0,
-   "e": 53.0,
+   "s": 40.0,
+   "e": 43.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -1054,8 +1054,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 220.0,
-   "e": 223.0,
+   "s": 205.0,
+   "e": 208.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1077,8 +1077,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 225.0,
-   "e": 228.0,
+   "s": 550.0,
+   "e": 553.0,
    "motion": "push"
   },
   "overlays": [
@@ -1097,8 +1097,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 230.0,
-   "e": 233.0,
+   "s": 450.0,
+   "e": 453.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1120,8 +1120,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 235.0,
-   "e": 238.0,
+   "s": 210.0,
+   "e": 213.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -1141,8 +1141,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 240.0,
-   "e": 243.0,
+   "s": 215.0,
+   "e": 218.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1160,8 +1160,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 245.0,
-   "e": 247.0,
+   "s": 462.0,
+   "e": 465.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1283,8 +1283,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 250.0,
-   "e": 254.0,
+   "s": 430.0,
+   "e": 434.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -1308,8 +1308,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 255.0,
-   "e": 258.0,
+   "s": 220.0,
+   "e": 223.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -1331,8 +1331,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 260.0,
-   "e": 262.0,
+   "s": 225.0,
+   "e": 227.0,
    "motion": "push"
   },
   "overlays": [
@@ -1354,8 +1354,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 265.0,
-   "e": 267.0,
+   "s": 230.0,
+   "e": 232.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1394,8 +1394,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 0.0,
-   "e": 3.0,
+   "s": 5.0,
+   "e": 8.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1436,8 +1436,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 275.0,
-   "e": 279.0,
+   "s": 555.0,
+   "e": 559.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -1456,8 +1456,8 @@
   "base": {
    "type": "video",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
-   "s": 45.0,
-   "e": 48.0,
+   "s": 46.0,
+   "e": 49.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -1598,8 +1598,8 @@
   "base": {
    "type": "video",
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
-   "s": 245.0,
-   "e": 248.0,
+   "s": 250.0,
+   "e": 253.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1653,8 +1653,8 @@
   "base": {
    "type": "video",
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
-   "s": 45.0,
-   "e": 48.0,
+   "s": 42.0,
+   "e": 45.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1712,8 +1712,8 @@
   "base": {
    "type": "video",
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
-   "s": 50.0,
-   "e": 53.0,
+   "s": 48.0,
+   "e": 51.0,
    "motion": "push"
   },
   "overlays": [
@@ -2352,8 +2352,8 @@
   "base": {
    "type": "video",
    "file": "rupite_vanga_aerial1_yt_vg0YXSxO8LY.mp4",
-   "s": 40.0,
-   "e": 43.0,
+   "s": 42.0,
+   "e": 45.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -2391,8 +2391,8 @@
   "base": {
    "type": "video",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
-   "s": 40.0,
-   "e": 43.0,
+   "s": 44.0,
+   "e": 47.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -2411,8 +2411,8 @@
   "base": {
    "type": "video",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
-   "s": 45.0,
-   "e": 48.0,
+   "s": 50.0,
+   "e": 53.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -2667,8 +2667,8 @@
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
-   "s": 270.0,
-   "e": 273.0,
+   "s": 560.0,
+   "e": 563.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -3762,7 +3762,7 @@
   "t1": 446.951,
   "base": {
    "type": "video",
-   "file": "vojna_hronika_donetsk2014_2.mkv",
+   "file": "vojna_hronika_donetsk2014_3.mkv",
    "s": 20.0,
    "e": 24.0,
    "motion": "pan_l"
@@ -3787,7 +3787,7 @@
   "t1": 448.854,
   "base": {
    "type": "video",
-   "file": "vojna_hronika_donetsk2014_2.mkv",
+   "file": "vojna_hronika_donetsk2014_3.mkv",
    "s": 30.0,
    "e": 33.0,
    "motion": "zoom_out"
@@ -4015,9 +4015,9 @@
   "t1": 479.493,
   "base": {
    "type": "video",
-   "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 25.0,
-   "e": 28.0,
+   "file": "vojna_hronika_donetsk2014_2.mkv",
+   "s": 20.0,
+   "e": 23.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -5094,7 +5094,7 @@
   "t1": 596.903,
   "base": {
    "type": "video",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
    "s": 125.0,
    "e": 128.0,
    "motion": "zoom_in"
@@ -5118,7 +5118,7 @@
   "t1": 599.677,
   "base": {
    "type": "video",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
    "s": 130.0,
    "e": 133.0,
    "motion": "zoom_out"
@@ -5155,7 +5155,7 @@
   "t1": 602.026,
   "base": {
    "type": "video",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
    "s": 135.0,
    "e": 138.0,
    "motion": "zoom_in"
@@ -5174,7 +5174,7 @@
   "t1": 604.593,
   "base": {
    "type": "video",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
    "s": 140.0,
    "e": 143.0,
    "motion": "push"
@@ -5195,8 +5195,8 @@
   "base": {
    "type": "video",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
-   "s": 145.0,
-   "e": 148.0,
+   "s": 120.0,
+   "e": 123.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -6620,8 +6620,8 @@
     {
      "type": "video",
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 1114.0,
-     "e": 1115.0
+     "s": 2676.0,
+     "e": 2677.0
     },
     {
      "type": "video",
