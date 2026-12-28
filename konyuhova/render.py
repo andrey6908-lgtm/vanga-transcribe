@@ -135,7 +135,7 @@ def collect_sfx_events(frames, block_t0):
         if in_any(at_abs, SILENCE_WINDOWS): continue
         pool = [n for n in names if n not in last[-2:]] or names
         n = pool[i % len(pool)]; last.append(n)
-        ev.append((zvuk.path(n), max(0.0, f["t0"] - block_t0 + 0.02), 0.40))
+        ev.append((zvuk.path(n), max(0.0, f["t0"] - block_t0 + 0.02), 0.22))   # 0.40→0.22: голос диктора вперёд (его слово 28.12)
     return ev
 
 
@@ -158,17 +158,22 @@ def ffmpeg():
 
 
 def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
+    """ЗВУК БЛОКА. Его слово 28.12: «громкость ведущего — капец, очень тихо, делай 200»
+    и «почему реверберация на голосе Конюховой».
+    Две причины, обе убраны здесь:
+      1) amix по умолчанию НОРМАЛИЗУЕТ — делит каждый вход на число входов. В блоке до сорока
+         звуков склейки, и дорожка диктора шла тише в десяток раз (общий volume=1.6 это не
+         спасал). Теперь normalize=0, дорожка диктора идёт ×2.0, перегруз держит alimiter.
+      2) Врезки подлинного голоса УЖЕ вмонтированы в дорожку voice.mp3 (voice_build.py).
+         Раньше тот же кусок клипа подмешивался сюда вторым входом — два почти совпадающих
+         сигнала давали эхо/«реверберацию». Второй вход убран; её голос поднимается прямо
+         на дорожке (×1.3 в окнах врезок) — «её тоже чуть увеличить»."""
     dur = block_t1 - block_t0
     inputs = ["-ss", "%.3f" % block_t0, "-t", "%.3f" % dur, "-i", base_wav]
-    filters = ["[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono[b0]"]; labels = []; idx = 1
-    for v in voice_ev:
-        if not os.path.exists(v["file"]): continue
-        inputs += ["-ss", "%.3f" % v["src_start"], "-t", "%.3f" % v["dur"], "-i", v["file"]]
-        d_ms = max(0, int(v["at"] * 1000))
-        filters.append("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,"
-                        "afade=t=in:st=0:d=0.06,afade=t=out:st=%.3f:d=0.06,adelay=%d|%d,volume=1.15[v%d]" %
-                        (idx, max(0.0, v["dur"] - 0.06), d_ms, d_ms, idx))
-        labels.append("[v%d]" % idx); idx += 1
+    bf = "[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,volume=2.0"
+    for v in voice_ev:   # окна подлинного голоса на самой дорожке — чуть громче диктора
+        bf += ",volume=1.3:enable='between(t,%.3f,%.3f)'" % (max(0.0, v["at"]), min(dur, v["end"]))
+    filters = [bf + "[b0]"]; labels = []; idx = 1
     for path, at, vol in sfx_ev:
         if not os.path.exists(path): continue
         inputs += ["-i", path]
@@ -178,7 +183,7 @@ def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
         labels.append("[s%d]" % idx); idx += 1
     # музыка по блоку: фейд 1с на входе/выходе блока (его команда 26.12 — «кроссфейд на стыках» без
     # заимствования времени у соседних блоков, т.к. длина каждого блока жёстко задана дорожкой голоса);
-    # тише на -8дБ (×0.40) под слотами подлинных голосов; тишина в окнах КАРТА-УДЕРЖАНИЯ.md; обрыв на
+    # тише под слотами подлинных голосов; тишина в окнах КАРТА-УДЕРЖАНИЯ.md; обрыв на
     # слове «войны» (слот 138) — дальше музыки нет вообще, включая титры.
     mpath = os.path.join(MUSIC_DIR, BLOCK_MUSIC.get(block, ""))
     if BLOCK_MUSIC.get(block) and os.path.exists(mpath):
@@ -190,14 +195,14 @@ def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
             gate_terms.append("between(t,%.3f,%.3f)" % (max(0.0, a0 - block_t0), min(dur, a1 - block_t0)))
         cut = music_cut_at(); cut_rel = (cut - block_t0) if cut is not None else None
         mf = ("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,"
-              "afade=t=in:st=0:d=1.0,afade=t=out:st=%.3f:d=1.0,volume=0.11" % (idx, max(0.0, dur - 1.0)))
+              "afade=t=in:st=0:d=1.0,afade=t=out:st=%.3f:d=1.0,volume=0.09" % (idx, max(0.0, dur - 1.0)))
         if duck_terms: mf += ",volume=0.40:enable='%s'" % "+".join(duck_terms)
         if gate_terms: mf += ",volume=0:enable='%s'" % "+".join(gate_terms)
         if cut_rel is not None and 0.0 <= cut_rel <= dur: mf += ",volume=0:enable='gte(t,%.3f)'" % cut_rel
         mf += "[mus]"
         filters.append(mf); labels.append("[mus]"); idx += 1
     mix_in = "[b0]" + "".join(labels)
-    mix_f = "%samix=inputs=%d:duration=first:dropout_transition=0,volume=1.6" % (mix_in, 1 + len(labels))
+    mix_f = "%samix=inputs=%d:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95:level=disabled" % (mix_in, 1 + len(labels))
     if block == 12:   # последний блок — звук плавно уходит на самом конце (его команда 27.12, п.1077,2)
         mix_f += ",afade=t=out:st=%.3f:d=0.8" % max(0.0, dur - 0.8)
     filters.append(mix_f + "[mix]")
