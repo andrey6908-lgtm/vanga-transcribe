@@ -330,8 +330,16 @@ def doc_layer(spec, t, dur):
             sw, sh = stripped.size
             bx0, by0, bx1, by1 = _autodetect_text_band(stripped)
             region = stripped.crop((int(bx0 * sw), int(by0 * sh), int(bx1 * sw), int(by1 * sh)))
-        scan = C.cover(region, (cw - 50, ch - 140), cx=0.5, cy=0.5)
-        card.paste(scan, (25, 25))
+        # «contain», НЕ «cover»: найденная строка почти всегда широкая и низкая (~15:1) — cover()
+        # зумил по высоте и обрезАл по ширине до центральной полоски (видно было одно слово «сказала»
+        # из середины заголовка вместо всего заголовка целиком, проба 52340764864) — здесь просто
+        # вписываем строку целиком, без обрезки, даже если она не заполняет всю карточку по высоте
+        rw, rh = region.size
+        inner_w, inner_h = cw - 50, ch - 140
+        scale = min(inner_w / max(1, rw), inner_h / max(1, rh))
+        nw, nh = max(1, int(rw * scale)), max(1, int(rh * scale))
+        scan = region.resize((nw, nh), Image.LANCZOS)
+        card.paste(scan, (25 + (inner_w - nw) // 2, 25 + (inner_h - nh) // 2))
         hl = spec.get("highlight")
         if hl:
             hf = C.font("serif_b", 34)
