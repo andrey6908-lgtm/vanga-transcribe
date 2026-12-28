@@ -1,0 +1,27 @@
+name: konyuhova_get_photo
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "имя файла фото внутри foto_flat.tar"
+        required: true
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: достать один файл из foto_flat.tar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ inputs.name }}
+        run: |
+          mkdir -p dl out
+          gh release download konyukhova-src -R ${{ github.repository }} -p "foto_flat.tar" -D dl --clobber
+          tar -tf dl/foto_flat.tar | grep -F "$NAME" || true
+          tar -xf dl/foto_flat.tar -C out "$NAME" 2>/dev/null || tar -xf dl/foto_flat.tar -C out --wildcards "*$NAME*"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: konyuhova-photo
+          path: out/*
+          if-no-files-found: warn
