@@ -43,6 +43,8 @@ ALIAS_MAP = {
     "moskva_1973": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
     "moskva_pandemiya": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
     "nasa_zatmenie": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+    "nasa_zatmenie_2023_ring_of_fire_oficial": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+    "nasa_zatmenie_2023_annularity_live": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
     "newyork_1980_night": "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4",
     "poezd_zhd": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
     "rupite_vanga_aerial1": "rupite_vanga_aerial1_yt_vg0YXSxO8LY.mp4",
@@ -55,6 +57,21 @@ ALIAS_MAP = {
     "pecherskaya_lavra": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
     "vojna_hronika_donetsk2014": "vojna_hronika_donetsk2014_2.mkv",
     "vojna_hronika_mariupol2022": "vojna_hronika_mariupol2022_1.mkv",
+}
+
+# координатор 28.12 (проба блока 5, G161): vojna_hronika_donetsk2014_2.mkv — вшитый текст «АРТ
+# ОБСТРЕЛ Донецк» + дата держится ПЕРВЫЕ ~10 с, с 01:20 начинается картографическая часть (не
+# использовать) — по DOBOR.tsv чистое окно примерно 00:15-01:10; обычный алиас-дефолт (0.0-3.0)
+# ПОПАДАЛ ровно в испорченные первые секунды. Остальные файлы этой группы (donetsk2014_3/_4,
+# mariupol2022_*) в DOBOR.tsv вшитого ТЕКСТА не имеют (только угловые лого/подпись в конце) —
+# банить их не за что, дефолт 0.0-3.0 их не задевает.
+ALIAS_DEFAULT_WINDOW = {
+    "vojna_hronika_donetsk2014_2.mkv": (20.0, 23.0),
+    # координатор 28.12 (п.5, G183-185): 00:00-01:55 на обоих NASA-файлах — заставка «STARTING
+    # SOON»/CGI-анимация, НЕ хроника (DOBOR.tsv); единственное проверенное «точное совпадение» —
+    # 02:00-02:05 (человек в защитных очках смотрит на солнце / кольцо + PIP очков).
+    "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4": (120.0, 123.0),
+    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": (120.0, 123.0),
 }
 
 # «группа 13» из СТАРОГО DOBOR.tsv (не DOBOR2) — единственный РЕАЛЬНО годный файл той группы
@@ -106,7 +123,26 @@ DARK_BRIGHTEN_FILES = {
     "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4": 1.8,     # архивная плёнка 1979, тёмная экспозиция
     "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4": 1.8,  # архивная плёнка 1981, тёмная экспозиция
     "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4": 1.8,     # киножурнал 1941, тёмная плёнка
+    # добавлено по пробам 5/7/8 (28.12):
+    "vojna_hronika_donetsk2014_4.mkv": 1.8,             # военная хроника, дым/темнота в кадре
+    "metro_voina_1941_2022_yt_jIlr4FDRoFw.mp4": 1.8,    # «здание метро ночью» — подлинно тёмный файл целиком
 }
+# точечные тёмные ОКНА на файлах, которые в ОСТАЛЬНЫХ местах фильма светлые (её интервью НТВ, её
+# домашние врезки YT_VNgKJYxvVzU) — brighten по ФАЙЛУ тут нельзя (пересветит нормальные кадры того
+# же файла), только по конкретному окну (найдено 28.12, пробы 5/7).
+DARK_BRIGHTEN_WINDOWS = [
+    ("YT_VNgKJYxvVzU.mp4", 734.6, 1.8),
+    (NTV, 383.0, 1.8),
+]
+
+
+def _window_brighten(fn, s):
+    if fn is None or s is None:
+        return None
+    for wfn, ws, br in DARK_BRIGHTEN_WINDOWS:
+        if fn == wfn and abs(float(s) - ws) < 1.0:
+            return br
+    return None
 
 # EXTRA_FOTO: слоты вне FOTO2_GODNYE.tsv (старый каталог foto/people/, repo sources.tsv их уже знает)
 EXTRA_FOTO = {
@@ -139,6 +175,9 @@ POS_RE = re.compile(r"№(\d+)")
 RU_ALIAS_SYNONYMS = {"поезд": "poezd_zhd", "aral": "aral_sea"}
 GRAPHIC_RE = re.compile(r"([a-z_]+)\s*«([^»]*)»")
 CHAPTER_RE = re.compile(r"глава\s*«([^»]+)»")
+# координатор 28.12: это указание БАЗЫ title-кадра («на затемнённой хронике деревни №1» и т.п.),
+# не текст наложения — отрезать от этой фразы и дальше, если в тексте нет явных кавычек «…».
+BASE_HINT_RE = re.compile(r"\bна\s+(?:затемнён\w*|тёмном|чёрном|фоне)\b", re.IGNORECASE)
 
 
 def parse_time(s):
@@ -173,6 +212,8 @@ class Builder:
         self.holes = []            # [(ctx, why)]
         self.last_was_hole = False
         self.slug_use = {}
+        self.multi_pools = {}      # координатор 28.12: «пейзаж» и т.п. — несколько slug'ов, один общий пул по кругу
+        self.default_win_use = {}  # координатор 28.12 п.4: счётчик повторных дефолт-окон по файлу (next_default_window)
         self.ntv_face_i = 0
         self.report = []
         self.chapter_recent_file = {}   # chapter_no -> последний РЕАЛЬНЫЙ файл (для замены дыр)
@@ -191,14 +232,31 @@ class Builder:
             return wins[0]
         return 2.0, 5.0
 
+    def next_default_window(self, fn, base_s, base_e):
+        """координатор 28.12 п.4 (гейт ПОВТОР ОКНА ВИДЕО — ошибка): один и тот же алиас-файл без
+        собственного пула окон (старый ALIAS_MAP, не DOBOR2) при многократном упоминании раньше
+        ВСЕГДА давал тот же дефолт — гарантированный повтор. Каждое следующее обращение к тому же
+        файлу сдвигает окно на (длина+1) с вперёд от исходного — разные секунды, не выдуманный файл."""
+        i = self.default_win_use.get(fn, 0)
+        self.default_win_use[fn] = i + 1
+        if i == 0:
+            return base_s, base_e
+        span = max(1.0, base_e - base_s)
+        off = i * (span + 1.0)
+        return base_s + off, base_e + off
+
     def next_okna_window(self, fn):
-        """координатор 28.12: окна дорборовских файлов ТОЛЬКО из DOBOR2_OKNA.tsv, по кругу."""
+        """координатор 28.12 (п.4, повтор — ошибка): окна дорборовских файлов ТОЛЬКО из
+        DOBOR2_OKNA.tsv, КАЖДОЕ ОДИН РАЗ — пул исчерпан (окон меньше, чем обращений к файлу) →
+        None, вызывающая сторона берёт следующий файл той же главы, НЕ повторяет окно по кругу."""
         wins = self.okna.get(fn)
         if not wins:
             return None
         i = self.okna_use.get(fn, 0)
+        if i >= len(wins):
+            return None
         self.okna_use[fn] = i + 1
-        return wins[i % len(wins)]
+        return wins[i]
 
     def hole(self, ctx, why, fallback_kind, fallback_val):
         self.holes.append("%s: %s" % (ctx, why))
@@ -224,8 +282,10 @@ class Builder:
         if n == 47:
             fn, s0, e0 = POS_SPECIAL_WINDOW[47]
             if self.pos47_used:
-                # координатор 28.12: второй раз — НЕ дырка, конкретная замена (voshod_timelaps).
-                fn2, s2, e2 = METEOR_LYRIDS_SECOND
+                # координатор 28.12: второй+ раз — НЕ дырка, конкретная замена (voshod_timelaps);
+                # повторных вызовов этой замены может быть несколько — дефолт-окно тоже разводим.
+                fn2, s2b, e2b = METEOR_LYRIDS_SECOND
+                s2, e2 = self.next_default_window(fn2, s2b, e2b)
                 self.remember("video", fn2)
                 return "video_window", (fn2, s2, e2)
             self.pos47_used = True
@@ -254,19 +314,38 @@ class Builder:
                 # пул фото исчерпан (упоминаний больше, чем годных фото) — координатор 28.12,
                 # примечание к №1: «плюс NTV 06:23–06:38 (дорога, деревенская улица) как видео-
                 # вариант» — для №1 конкретно; для прочих — ближайшее по смыслу видео той же главы.
+                # найдено 28.12 (G182, «Джо Байден» на кадре Зеленского): это НАСТОЯЩАЯ дырка —
+                # через hole(), чтобы последующая нижняя треть с именем корректно снималась (главный
+                # цикл проверяет base['hole']) и чтобы пробел был честно виден в holes.txt.
                 if n == 1:
                     self.remember("video", NTV)
-                    return "video_window", (NTV, 383.0, 398.0)
-                fn_fb = self.recall("video", NTV)
+                    fn_ntv, s_ntv, e_ntv = NTV, 383.0, 398.0
+                    self.hole(ctx, "№1 — пул belarus_village_aerial исчерпан, видео-вариант NTV 06:23-06:38", None, None)
+                    return "video_window", (fn_ntv, s_ntv, e_ntv)
+                fn_fb = self.hole(ctx, "№%d — пул фото DOBOR2_ZAMENY исчерпан, взято видео той же главы" % n,
+                                   "video", self.recall("video", NTV))
                 return "video_window", (fn_fb,) + self.safe_window(fn_fb)
             elif kind == "video" and val:
                 i = self.zameny_use.get(str(n), 0)
                 self.zameny_use[str(n)] = i + 1
                 fn2 = val[i % len(val)]
-                self.remember("video", fn2)
+                if fn2 not in self.okna:
+                    # НЕ дорборовский-2 файл (старый video/dobor/*, например vojna_hronika_*) —
+                    # строгое «окна ТОЛЬКО из DOBOR2_OKNA.tsv» на него не распространяется, это
+                    # правило координатора 28.12 именно «для файлов dobor2». Обычный дефолт-оффсет.
+                    self.remember("video", fn2)
+                    s2, e2 = self.next_default_window(fn2, 3.0, 6.0)
+                    return "video_window", (fn2, s2, e2)
                 win = self.next_okna_window(fn2)
-                s2, e2 = win if win else (0.0, 3.0)
-                return "video_window", (fn2, s2, e2)
+                if win:
+                    self.remember("video", fn2)
+                    return "video_window", (fn2, win[0], win[1])
+                # координатор 28.12 п.4: окна ТОЛЬКО из DOBOR2_OKNA.tsv, без повтора — этот
+                # dobor2-файл пула исчерпан, берём не ту же секунду того же файла, а другой файл
+                # той же главы.
+                fn_fb = self.hole(ctx, "№%d — файл %s из DOBOR2_ZAMENY исчерпан (окна), взят другой файл главы" % (n, fn2),
+                                   "video", self.recall("video", NTV))
+                return "video_window", (fn_fb,) + self.safe_window(fn_fb)
         fn = self.hole(ctx, "№%d не найден ни в DOBOR2.tsv (или брак/без окон), ни в DOBOR2_ZAMENY.tsv" % n,
                         "video", self.recall("video", NTV))
         return "video_window", (fn,) + self.safe_window(fn)
@@ -298,7 +377,40 @@ class Builder:
         self.slug_use[slug] = i + 1
         return files[i]
 
+    def _next_multi_slug_file(self, slugs_csv):
+        """координатор 28.12 («пейзаж» — пул из 6 разных slug'ов для типографских карточек): по
+        кругу МЕЖДУ slug'ами, но через ОБЩИЙ self.slug_use каждого slug'а (_next_slug_file) — иначе
+        «пейзаж» и прямое обращение к тому же slug'у (например №1 belarus_village_aerial) не знают
+        друг о друге и выдают ОДИН И ТОТ ЖЕ файл дважды (найдено 28.12, гейт ФОТО ≤1 РАЗ)."""
+        slugs = [x.strip() for x in slugs_csv.split(",") if x.strip()]
+        if not slugs:
+            return None
+        i = self.multi_pools.get(slugs_csv, 0)
+        for _ in range(len(slugs)):
+            s = slugs[i % len(slugs)]
+            i += 1
+            fn = self._next_slug_file(s)
+            if fn:
+                self.multi_pools[slugs_csv] = i
+                return fn
+        self.multi_pools[slugs_csv] = i
+        return None
+
     def resolve_foto(self, ctx, descr):
+        d = descr.strip()
+        if d.startswith("foto:"):
+            # координатор 28.12: «foto:<ключ>» — ключ карты замен DOBOR2_ZAMENY.tsv (пул slug'ов
+            # через запятую, напр. «пейзаж»), а не прямое имя slug'а из FOTO_SLUG_MAP ниже.
+            token = d[5:].strip()
+            z = self.zameny.get(token)
+            if z and z[0] == "foto":
+                csv = z[1]
+                fn = self._next_multi_slug_file(csv) if "," in csv else self._next_slug_file(csv)
+                if fn:
+                    self.remember("photo", fn)
+                    return fn
+                return self.hole(ctx, "пул «foto:%s» исчерпан" % token, "photo",
+                                  self.recall("photo", "konyuhova_fedora_02.webp"))
         for rx, slug in FOTO_SLUG_MAP:
             if rx.search(descr):
                 if slug is None:
@@ -586,6 +698,11 @@ def main():
                 g = r["grafika"].strip()
                 if g and g not in ("—", baza):
                     ov = build_overlay(b, ctx, r, g, is_her_voice, t0)
+                    # координатор 28.12 (G182, «Джо Байден» на кадре Зеленского): нижняя треть с
+                    # именем ставится ТОЛЬКО если база — тот самый источник из таблицы; при любой
+                    # замене базы (бан-лист/дыра/зameny-фолбэк) снимаем подпись, не вводим в заблуждение.
+                    if ov and ov.get("type") == "lower_third" and ov.get("name") and base.get("hole"):
+                        ov = None
                     if ov:
                         overlays.append(ov)
 
@@ -634,14 +751,23 @@ def build_base(b, ctx, r, is_her_voice):
         if mov == "scroll":
             return {"type": "title", "anim": "scroll", "items": b.credits_items()}
         m = CHAPTER_RE.search(src)
-        text = m.group(1) if m else src
+        if m:
+            text = m.group(1)
+        else:
+            # координатор 28.12 (00:25, «БЕЛОРУССКАЯ ВАНГА»): текст после «на затемнён.../на
+            # тёмном.../на чёрном.../на фоне...» — указание БАЗЫ (какая хроника под титром), а не
+            # текст самого титра; раньше text=src целиком выводил эту пометку буквами на экран.
+            qm = re.search(r"«([^»]+)»", src)
+            if qm:
+                text = qm.group(1)
+            else:
+                text = BASE_HINT_RE.split(src)[0].strip()
         sub = None
-        msub = re.search(r"подстрока[«\s]*«([^»]+)»", src + " " + note)
+        # координатор 28.12: подстрока — ТОЛЬКО из явного фрагмента «подстрока «…»»/«подстрока:»,
+        # нигде больше (общий «·»-разделитель убран — ложно ловил случайный текст без этого слова).
+        msub = re.search(r"подстрока\s*[:\s]*«([^»]+)»", src)
         if msub:
             sub = msub.group(1)
-        elif "·" in src:
-            parts = src.split("·", 1)
-            sub = parts[1].strip() if len(parts) > 1 else None
         out = {"type": "title", "text": text}
         if sub:
             out["sub"] = sub
@@ -656,7 +782,12 @@ def build_base(b, ctx, r, is_her_voice):
         return build_wave_base(b, ctx, src)
     if baza == "photo":
         fn = b.resolve_foto(ctx, src)
-        return {"type": "photo", "file": fn, "motion": mov or "zoom_in", "cy": 0.33}
+        out = {"type": "photo", "file": fn, "motion": mov or "zoom_in", "cy": 0.33}
+        if src.strip() == "foto:пейзаж":
+            # координатор 28.12: типографская карточка-вердикт (замена 14 «пустых листов» doc)
+            # — пейзаж затемняется до 55%.
+            out["dim"] = 0.55
+        return out
     if baza == "video":
         return build_video_base(b, ctx, src, mov, note)
     raise SystemExit("build_rask2: неизвестная база %r (%s)" % (baza, ctx))
@@ -669,6 +800,10 @@ def build_video_base(b, ctx, src, mov, note):
     # конкретном окне — поднимаем яркость по имени файла, как уже сделано для meteor_lyrids.
     if out.get("file") in DARK_BRIGHTEN_FILES and "brighten" not in out:
         out["brighten"] = DARK_BRIGHTEN_FILES[out["file"]]
+    if "brighten" not in out:
+        wbr = _window_brighten(out.get("file"), out.get("s"))
+        if wbr:
+            out["brighten"] = wbr
     return out
 
 
@@ -729,7 +864,11 @@ def _build_video_base_inner(b, ctx, src, mov, note):
                 # (нашлось на «YT_VNgKJYxvVzU 2012» — там на 0:00 чужой бренд «Новые русские
                 # сенсации») — по умолчанию прыгаем вглубь ролика; для этого конкретного файла
                 # есть проверенное чистое окно (ISHODNIKI_KADRY.tsv, 06:00+).
-                s = 360.0 if fn == "YT_VNgKJYxvVzU.mp4" else 60.0
+                # координатор 28.12 п.4: без своего таймкода разные строки описывают РАЗНЫЕ моменты
+                # одного файла («её руки», «камера», «пробирка»...) — одна и та же дефолт-секунда
+                # на всех — гарантированный повтор, разводим next_default_window'ом.
+                base_s = 360.0 if fn == "YT_VNgKJYxvVzU.mp4" else 60.0
+                s, _ = b.next_default_window(fn, base_s, base_s + 2.5)
             e = s + 2.5
         out["file"], out["s"], out["e"] = fn, s, e
         if fn == "YT_VNgKJYxvVzU.mp4":
@@ -763,7 +902,8 @@ def _build_video_base_inner(b, ctx, src, mov, note):
         # координатор 28.12: meteor_lyrids — РОВНО один раз на весь фильм, тот же счётчик, что и у
         # №47 в resolve_pos (четыре ссылки в таблице, оба механизма ведут к одному файлу/флагу).
         if b.pos47_used:
-            fn2, s2, e2 = METEOR_LYRIDS_SECOND
+            fn2, s2b, e2b = METEOR_LYRIDS_SECOND
+            s2, e2 = b.next_default_window(fn2, s2b, e2b)
             b.remember("video", fn2)
         else:
             b.pos47_used = True
@@ -777,7 +917,12 @@ def _build_video_base_inner(b, ctx, src, mov, note):
             out["brighten"] = 2.2
         return out
     fn = b.resolve_alias(ctx, tok)
-    out["file"], out["s"], out["e"] = fn, 0.0, 3.0
+    if fn in ALIAS_DEFAULT_WINDOW:
+        s0, e0 = ALIAS_DEFAULT_WINDOW[fn]
+    else:
+        # координатор 28.12 п.5/п.4: первые 3с часто заставка/лого; повтор этого же дефолта — ошибка гейта.
+        s0, e0 = b.next_default_window(fn, 3.0, 6.0)
+    out["file"], out["s"], out["e"] = fn, s0, e0
     cr = b.crop_for(fn, out["s"], out["e"])
     if cr:
         out["crop"] = cr
@@ -796,7 +941,8 @@ def resolve_split_segment(b, ctx, text):
     text = text.strip()
     if "группа" in text:
         b.remember("video", GROUP13_FILE)
-        return "video", GROUP13_FILE, 0.0, 4.0
+        s0, e0 = b.next_default_window(GROUP13_FILE, 0.0, 4.0)
+        return "video", GROUP13_FILE, s0, e0
     pos = POS_RE.search(text)
     if pos:
         n = int(pos.group(1))
@@ -812,7 +958,8 @@ def resolve_split_segment(b, ctx, text):
     for tok, fn in ALIAS_MAP.items():
         if tok in text:
             b.remember("video", fn)
-            return "video", fn, 0.0, 4.0
+            s0, e0 = b.next_default_window(fn, 0.0, 4.0)
+            return "video", fn, s0, e0
     # текст иногда называет контент по-русски словом, а не точным латинским алиасом
     # ("поезд"/"дорога домой" вместо «poezd_zhd», "aral" вместо «aral_sea») — найдено 28.12 на
     # двух дырках, материал УЖЕ есть в ALIAS_MAP, просто не тем ключом.
@@ -820,7 +967,8 @@ def resolve_split_segment(b, ctx, text):
         if word in text.lower():
             fn = ALIAS_MAP[tok]
             b.remember("video", fn)
-            return "video", fn, 0.0, 4.0
+            s0, e0 = b.next_default_window(fn, 0.0, 4.0)
+            return "video", fn, s0, e0
     fn = b.hole(ctx, "вставка внутри cut-кадра не опознана: %r" % text, "video", b.recall("video", NTV))
     # fn может оказаться НТВ (recall-фолбэк) — 0:00 теперь запрещено гейтом (заставка программы)
     return ("video", fn) + ((300.0, 303.0) if fn == NTV else (0.0, 4.0))
@@ -836,6 +984,10 @@ def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):
     files = [base.get("file")] + [c.get("file") for c in (base.get("cuts") or [])]
     if any(f in DARK_BRIGHTEN_FILES for f in files) and "brighten" not in base:
         base["brighten"] = max(DARK_BRIGHTEN_FILES[f] for f in files if f in DARK_BRIGHTEN_FILES)
+    if "brighten" not in base:
+        wbr = _window_brighten(base.get("file"), base.get("s"))
+        if wbr:
+            base["brighten"] = wbr
     return base
 
 
@@ -893,13 +1045,16 @@ def _build_video_cuts_inner(b, ctx, src, mov, note, nominal_sek, scale):
             fn2 = pf
             elapsed_primary += seg_dur_nom
         else:
-            # найдено 28.12 (holes.txt): вставка иногда продолжает тот же эфир абсолютным
-            # таймкодом НТВ ("47:07,2 военное совещание") без слова «NTV» и без алиаса — если
+            # найдено 28.12 (holes.txt): вставка продолжает тот же эфир явным диапазоном НТВ
+            # ("NTV 47:07.2–47:08.7 военное совещание") или голым таймкодом без слова «NTV» — если
             # первый сегмент кадра уже на NTV, это ПРОДОЛЖЕНИЕ того же файла, не дырка.
-            tcm = TIME_RE.match(text.strip())
-            if tcm and pf == NTV:
-                s2 = parse_time(tcm.group(0))
-                e2 = s2 + 2.5
+            rangem = RANGE_RE.search(text) if "NTV" in text else None
+            tcm = None if rangem else TIME_RE.match(text.strip())
+            if (rangem or tcm) and pf == NTV:
+                if rangem:
+                    s2, e2 = parse_time(rangem.group(1)), parse_time(rangem.group(2))
+                else:
+                    s2 = parse_time(tcm.group(0)); e2 = s2 + 2.5
                 fn2 = NTV
                 b.remember("video", NTV)
                 seg_kind = "video"
@@ -982,7 +1137,33 @@ def build_wave_base(b, ctx, src):
     return out
 
 
+def verbatim_words_with_timing(gdata):
+    """координатор 28.12 (G163, whisper-бред «навратный» вместо «навряд ли»): текст на экране — ТОЛЬКО
+    дословный из GOLOSA.tsv (gdata['text']), whisper-слова (gdata['words']) — только тайминг.
+    Сопоставление по ПОРЯДКУ слов; если число слов разошлось — равномерно по интервалу, который
+    покрывают сами whisper-слова (их 's'/'e' — абсолютные секунды по дорожке фильма)."""
+    verbatim = str(gdata.get("text", "")).strip()
+    toks = [t for t in verbatim.split(" ") if t]
+    if not toks:
+        return []
+    wwords = gdata.get("words") or []
+    if not wwords:
+        return [{"text": t, "s": 0.0} for t in toks]
+    if len(wwords) == len(toks):
+        return [{"text": t, "s": float(w["s"])} for t, w in zip(toks, wwords)]
+    span_s = float(wwords[0]["s"])
+    span_e = float(wwords[-1].get("e", wwords[-1]["s"]))
+    span = max(0.1, span_e - span_s)
+    n = len(toks)
+    return [{"text": t, "s": span_s + span * i / n} for i, t in enumerate(toks)]
+
+
 def build_overlay(b, ctx, r, g, is_her_voice, frame_t0_abs):
+    # координатор 28.12 (строка 71/3): «quote «A» / «B»» — ДВЕ строки ПО ОЧЕРЕДИ на один кадр,
+    # не слитно словами — отдельный спецслучай (efir.quote_layer: lines_seq).
+    seq_m = re.match(r"quote\s*«([^»]+)»\s*/\s*«([^»]+)»", g.strip())
+    if seq_m:
+        return {"type": "quote", "lines_seq": [seq_m.group(1), seq_m.group(2)]}
     m = GRAPHIC_RE.search(g)
     if not m:
         # «quote по строкам» / «quote» без «текста» в кавычках (например реплика 3: «её лицо,
@@ -991,10 +1172,11 @@ def build_overlay(b, ctx, r, g, is_her_voice, frame_t0_abs):
         if g.strip().split(" ", 1)[0] == "quote" and is_her_voice:
             n = int(r["replika"]) if r["replika"] not in ("0", "—") else None
             gdata = b.golosa.get(n) if n else None
-            if gdata and gdata.get("words"):
-                words = [{"text": w["w"], "t0": max(0.0, float(w["s"]) - frame_t0_abs)} for w in gdata["words"]]
-                return {"type": "quote", "words": words, "sign": "Федора Конюхова · 2023"}
             if gdata and gdata.get("text"):
+                vw = verbatim_words_with_timing(gdata)
+                if vw:
+                    words = [{"text": w["text"], "t0": max(0.0, w["s"] - frame_t0_abs)} for w in vw]
+                    return {"type": "quote", "words": words, "sign": "Федора Конюхова · 2023"}
                 return {"type": "quote", "lines": [gdata["text"].strip().rstrip(".")],
                         "sign": "Федора Конюхова · 2023"}
         return None
@@ -1015,9 +1197,12 @@ def build_overlay(b, ctx, r, g, is_her_voice, frame_t0_abs):
         if is_her_voice and n:
             # координатор 28.12: пословные границы врезок (konyuhova_granicy) записаны в
             # golosa.json[n]['words'] — [{w,s,e}], секунды АБСОЛЮТНО по дорожке фильма (как t0/t1).
+            # На экран — ТОЛЬКО дословный текст golosa.json[n]['text'] (GOLOSA.tsv), whisper-слова —
+            # только тайминг (найдено 28.12, G163: whisper-ошибка «навратный» вместо «навряд ли»).
             g = b.golosa.get(n)
-            if g and g.get("words"):
-                words = [{"text": w["w"], "t0_abs": float(w["s"])} for w in g["words"]]
+            if g and g.get("text"):
+                vw = verbatim_words_with_timing(g)
+                words = [{"text": w["text"], "t0_abs": w["s"]} for w in vw]
         elif not is_her_voice and n:
             words = b.words_for_phrase(n, text)
         if words:

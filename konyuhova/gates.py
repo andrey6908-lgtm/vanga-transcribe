@@ -8,6 +8,8 @@ import os, sys, re, json, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import shot as S
+import efir as E
+from PIL import Image, ImageDraw
 
 FORBIDDEN_FILES = set()   # расчищено под «Конюхову» 27.12 — список «Трёх генсеков» сюда не относился
 FORBIDDEN_NAMES = ["АллатРа", "Аллатра", "allatra", "АЛЛАТРА"]
@@ -97,6 +99,39 @@ BANNED_DOBOR2_FILES = {
     "kolodec_zhuravl1_yt_JhtR9zXxjEk.mp4", "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
     "lukashenko_selhoz_fabrika_yt_ELlAo5yjgpg.mp4",
 }
+
+
+SAFE_TEXT_W = 1728   # координатор 28.12: ни одна строка текста наложения не шире безопасной зоны
+
+
+def _tw(text, kind, px):
+    probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    return probe.textlength(str(text), font=E.C.font(kind, px))
+
+
+def gate_overlay_text_width(frames, bad):
+    """координатор 28.12 (00:25, «БЕЛОРУССКАЯ ВАНГА» за краем кадра): ни одна строка текста
+    наложения не шире SAFE_TEXT_W. title/lower_third уже сами подгоняют размер (efir._fit_lines) —
+    это сеть безопасности на регресс; caption/stamp/doc меряются их реальными шрифтами/размерами."""
+    for f in frames:
+        for ov in f.get("overlays", []):
+            t = ov.get("type")
+            if t == "title":
+                for ln in str(ov.get("text", "")).upper().split("\n"):
+                    if ln and _tw(ln, "head", 56) > SAFE_TEXT_W:
+                        bad.append("ТЕКСТ ШИРЕ 1728px (title): кадр %s — %r" % (f["id"], ln))
+            elif t == "lower_third":
+                name = ov.get("name")
+                if name and _tw(name, "head", 40) > SAFE_TEXT_W:
+                    bad.append("ТЕКСТ ШИРЕ 1728px (lower_third): кадр %s — %r" % (f["id"], name))
+            elif t == "caption":
+                text = ov.get("text")
+                if text and _tw(text, "head_r", 36) > SAFE_TEXT_W:
+                    bad.append("ТЕКСТ ШИРЕ 1728px (caption): кадр %s — %r" % (f["id"], text))
+            elif t == "stamp":
+                text = ov.get("text")
+                if text and _tw(str(text).upper(), "arimo", 32) > SAFE_TEXT_W:
+                    bad.append("ТЕКСТ ШИРЕ 1728px (stamp): кадр %s — %r" % (f["id"], text))
 
 
 def gate_banned_files(frames, bad):
@@ -272,6 +307,26 @@ def gate_repeat(frames, bad):
         if n > 4: bad.append("ИКОНКА «КНОПКА» (series=knopka) >4 раз: %r — %d" % (name, n))
 
 
+def gate_video_window_repeat(frames, bad):
+    """координатор 28.12 (п.4): одно и то же окно видео (файл + секунда начала) дважды на весь
+    фильм — ОШИБКА, не предупреждение (нашли по пробам: свеча/закат из «группы 13», руины,
+    колодец, пустая Москва — по 2-4 раза). Соседние кадры-продолжения (то же окно, кадр длится
+    дальше того же файла) мёрджатся как одно использование, как фото/doc в gate_repeat.
+    NTV_Zhivaya_Vanga_20231008.mp4 ИСКЛЮЧЁН — это основной источник интервью, многократные законные
+    возвраты к одному и тому же реальному моменту (окно врезки N — её настоящие слова, пул «её
+    лицо» по кругу) уже под СВОИМИ гейтами (gate_ntv_*), это не архивный b-roll-дубль."""
+    frames_sorted = sorted(frames, key=lambda f: f["t0"])
+    def ident(f):
+        b = f.get("base") or {}
+        if b.get("type") != "video" or "s" not in b or not b.get("file") or b["file"] == "NTV_Zhivaya_Vanga_20231008.mp4":
+            return None
+        return (b["file"], round(float(b["s"]), 1))
+    cnt = _merge_adjacent(frames_sorted, ident)
+    for key, n in cnt.items():
+        if key and n > 1:
+            bad.append("ПОВТОР ОКНА ВИДЕО: %s@%.1fс встречается %d раз" % (key[0], key[1], n))
+
+
 SERIES_LIMITS = {"kolodec": 6}   # единственная серия с правом больше ≤2 (его заказ 27.12); прочие — по умолчанию
 DEFAULT_SERIES_LIMIT = 2
 
@@ -381,6 +436,9 @@ def gate_ntv_early_forbidden(frames, bad):
                 continue
             if float(b["s"]) < S.NTV_MIN_START:
                 bad.append("НТВ РАНЬШЕ 00:40: кадр %s s=%.2f с (заставка программы, запрещено)" % (f["id"], float(b["s"])))
+            e_val = float(b.get("e", b["s"]))
+            if e_val > S.NTV_MAX_END:
+                bad.append("НТВ ПОЗЖЕ 48:02: кадр %s e=%.2f с (за пределами записи, запрещено)" % (f["id"], e_val))
 
 
 def gate_ntv_crop_required(frames, bad):
@@ -415,6 +473,7 @@ def run(path, block=None):
     gate_overlay_whitelist(frames_all, bad)   # белый список наложений — по всему фильму всегда
     gate_files(frames, bad)
     gate_banned_files(frames_all, bad)   # координатор 28.12: 13 роликов добора-2 — брак целиком
+    gate_overlay_text_width(frames_all, bad)   # координатор 28.12: строка наложения ≤1728px
     gate_forbidden(frames_all, bad)   # запрещённое — по всему фильму всегда
     gate_duration(frames, bad, warn)
     gate_bare(frames, bad)
@@ -422,6 +481,7 @@ def run(path, block=None):
     gate_text_on_text(frames, bad)
     gate_runs(frames, bad)
     gate_repeat(frames_all, bad)      # повтор элементов — по всему фильму всегда
+    gate_video_window_repeat(frames_all, bad)   # координатор 28.12 п.4 — повтор окна видео, блокер
     gate_series_repeat(frames_all, bad)   # повтор по series (four_words/credits/kolodec) — по всему фильму
     gate_ruler_names(frames_all, bad)     # имена правителей — не больше 1 раза на фильм
     gate_voice_slots(frames_all, bad)

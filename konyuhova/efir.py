@@ -148,21 +148,49 @@ def render_card_base(typ, base, t, dur, frame):
     return out.convert("RGB")
 
 
+def _measure(text, kind, px):
+    probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    return probe.textlength(text, font=C.font(kind, px))
+
+
+def _fit_lines(lines, kind, max_w, start_px, min_px, step=2):
+    """координатор 28.12 (00:25, «БЕЛОРУССКАЯ ВАНГА» вылезла за край кадра): уменьшаем размер шрифта,
+    пока САМАЯ ДЛИННАЯ строка не влезет в max_w, не ниже min_px; если не влезает даже на min_px и
+    строка всего одна — переносим на две по ближайшему к середине пробелу."""
+    px = start_px
+    while px > min_px and max(_measure(ln, kind, px) for ln in lines) > max_w:
+        px -= step
+    px = max(px, min_px)
+    if len(lines) == 1 and _measure(lines[0], kind, px) > max_w:
+        words = lines[0].split(" ")
+        if len(words) > 1:
+            best = None
+            for i in range(1, len(words)):
+                l1, l2 = " ".join(words[:i]), " ".join(words[i:])
+                wmax = max(_measure(l1, kind, px), _measure(l2, kind, px))
+                if best is None or wmax < best[0]:
+                    best = (wmax, [l1, l2])
+            if best:
+                lines = best[1]
+    return lines, px
+
+
 # ─────────────────────────────────────────────────────────── TITLE (ЭФИР §2 / ДВИЖОК-2 §2)
 def title_layer(spec, t, dur):
     anim = spec.get("anim", "naezd")
     if anim == "scroll":
         return _title_scroll(spec, t, dur)
-    lines = [ln.upper() for ln in str(spec.get("text", "")).split("\n") if ln][:2]
-    if not lines:
+    raw_lines = [ln.upper() for ln in str(spec.get("text", "")).split("\n") if ln][:2]
+    if not raw_lines:
         return None
+    # координатор 28.12: автоподгон размера, строка ≤1600 px, минимум 56 px, перенос на 2 строки
+    lines, px = _fit_lines(raw_lines, "head", 1600, 112, 56)
     sub = spec.get("sub")
     k_in = 1.0 if anim == "fade" else C.clamp(t / 0.4)
     k_out = C.clamp((dur - t) / 0.3) if dur > 0.3 else 1.0
     a = min(k_in, k_out)
     if a <= 0:
         return None
-    px = 112
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     f = C.font("head", px)
@@ -230,12 +258,35 @@ def quote_layer(spec, t, dur, frame=None):
     синтетическим тайпингом по длине слова на весь dur кадра — вместо старого «вся строка разом»."""
     words = spec.get("words")
     lines_in = spec.get("lines")
+    lines_seq = spec.get("lines_seq")
     sign = spec.get("sign")
     f = C.font("serif_b", QUOTE_PX)
     signf = C.font("arimo", 34)
     maxw = W - 2 * QUOTE_MARGIN
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
+    if lines_seq:
+        # координатор 28.12 (71/3): «A» / «B» — ДВЕ строки ПО ОЧЕРЕДИ, не слитно словами.
+        return _quote_sequence(lines_seq, t, dur)
+    if not words and not lines_in:
+        return None
+    if not words and not sign:
+        # координатор 28.12 (типографская карточка-вердикт): без подписи — текст появляется
+        # ЦЕЛИКОМ с мягким входом 0,4 с, без пословного тайминга (не «вся строка разом» по буквам).
+        full_text = "«" + " ".join(str(l) for l in lines_in if l) + "»"
+        wrapped = C.wrap(full_text, "serif_b", QUOTE_PX, maxw, track=0.0)
+        n_lines = len(wrapped)
+        if n_lines == 0:
+            return None
+        y0 = H * 0.5 - (n_lines * QUOTE_LINE_H) / 2
+        k_in = C.clamp(t / 0.4)
+        k_out = C.clamp((dur - t) / 0.3) if dur > 0.3 else 1.0
+        a = min(k_in, k_out)
+        if a <= 0:
+            return None
+        for li, wline in enumerate(wrapped):
+            C.tracked(d, W / 2, y0 + li * QUOTE_LINE_H, wline, f, C.WHITE + (int(255 * a),), 0.0, "ms")
+        return im
     if words:
         toks = [(str(w["text"]), float(w.get("t0", 0.0))) for w in words]
     else:
@@ -269,6 +320,35 @@ def quote_layer(spec, t, dur, frame=None):
     if sign:
         ky = C.clamp((t - max(dur - 1.0, 0.3)) / 0.4)
         C.tracked(d, W / 2, y0 + n_lines * QUOTE_LINE_H + 54, sign, signf, (200, 200, 200, int(255 * ky)), 0.04, "ms")
+    return im
+
+
+def _quote_sequence(lines_seq, t, dur):
+    """координатор 28.12 (строка 71/3): «A» / «B» — ДВЕ строки ПО ОЧЕРЕДИ на один кадр (не вместе,
+    не пословно) — каждая получает свою долю dur, мягкий вход/выход 0,3 с."""
+    lines_seq = [str(l) for l in lines_seq if l]
+    if not lines_seq:
+        return None
+    f = C.font("serif_b", QUOTE_PX)
+    maxw = W - 2 * QUOTE_MARGIN
+    half = max(0.1, dur / len(lines_seq))
+    idx = min(len(lines_seq) - 1, int(t / half))
+    local_t = t - idx * half
+    text = "«" + lines_seq[idx] + "»"
+    wrapped = C.wrap(text, "serif_b", QUOTE_PX, maxw, track=0.0)
+    n_lines = len(wrapped)
+    if n_lines == 0:
+        return None
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y0 = H * 0.5 - (n_lines * QUOTE_LINE_H) / 2
+    k_in = C.clamp(local_t / 0.3)
+    k_out = C.clamp((half - local_t) / 0.3) if half > 0.3 else 1.0
+    a = min(k_in, k_out)
+    if a <= 0:
+        return None
+    for li, wline in enumerate(wrapped):
+        C.tracked(d, W / 2, y0 + li * QUOTE_LINE_H, wline, f, C.WHITE + (int(255 * a),), 0.0, "ms")
     return im
 
 
@@ -623,20 +703,24 @@ def ov_lower_third(ov, t, dur, frame):
     if a <= 0 or not name:
         return None
     probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    namef = C.font("head", 68)
-    tw = probe.textlength(name, font=namef)
-    bw = int(min(960, max(480, tw + 240)))
-    bh = 150
+    # координатор 28.12: автоподгон размера, строка ≤1600 px, минимум 40 px, перенос на 2 строки
+    name_lines, px = _fit_lines([name], "head", 1600, 68, 40)
+    namef = C.font("head", px)
+    tw = max(probe.textlength(ln, font=namef) for ln in name_lines)
+    bw = int(min(1600, max(480, tw + 240)))
+    line_h = int(px * 1.15)
+    bh = 150 + (len(name_lines) - 1) * line_h
     x0 = S.SAFE_X + int((1 - k_in) * -260)
     y0 = H - 96 - bh
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     im.alpha_composite(_chrome_block(bw, bh, a), (x0, y0))
     d = ImageDraw.Draw(im)
     name_top = y0 + 20
-    d.text((x0 + 34, name_top), name, font=namef, fill=C.WHITE + (int(255 * a),))
+    for i, ln in enumerate(name_lines):
+        d.text((x0 + 34, name_top + i * line_h), ln, font=namef, fill=C.WHITE + (int(255 * a),))
     if sub:
         subf = C.font("arimo", 34)
-        name_bottom = name_top + int(68 * 1.15)   # «la»-anchor: верх строки + полная высота строки
+        name_bottom = name_top + len(name_lines) * line_h   # «la»-anchor: верх + полная высота строк(и)
         sub_top = name_bottom + 8
         d.text((x0 + 34, sub_top), str(sub), font=subf, fill=(220, 220, 220, int(230 * a)))
     return im
