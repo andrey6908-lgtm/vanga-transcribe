@@ -720,7 +720,15 @@ def ov_icon(ov, t, dur, frame):
     x, y = pos_xy_safe(pos, size, size)
     k = C.clamp(t / 0.5)
     if anim == "arc":
-        p0 = pos_xy(ov.get("from", "left")); p1 = pos_xy(ov.get("to", "right"))
+        base_type = (frame or {}).get("base", {}).get("type")
+        if base_type == "photo" and "from" not in ov and "to" not in ov:
+            # на фото-портрете путь по умолчанию (left→right через H/2) пересекает лицо — у портретов
+            # лицо в верхней трети (cy=0.33, его команда 27.12, п.7); уводим полёт в нижнюю свободную
+            # полосу (найдено на листе K3: спутник летел прямо по лбу Николаева, F075, 28.12)
+            fy = H - SAFE_Y - 180
+            p0, p1 = (SAFE_X + 260, fy), (W - SAFE_X - 260, fy)
+        else:
+            p0 = pos_xy(ov.get("from", "left")); p1 = pos_xy(ov.get("to", "right"))
         return I.fly(name, C.clamp(t / max(dur, 0.1)), p0, p1, size=size, trail=True)
     if anim == "march":
         p0 = pos_xy(ov.get("from", "left")); p1 = pos_xy(ov.get("to", "right"))
@@ -1124,6 +1132,11 @@ def ov_map(ov, t, dur, frame):
     crack·erase·grid41·pulse."""
     places = ov.get("places", []); routes = ov.get("routes", []); zones = ov.get("zones", [])
     anim = ov.get("anim", "ring"); side = ov.get("pos", "right")
+    if not routes and len(places) >= 2 and anim in ("dashed", "arrow", "arc"):
+        # контент задаёт маршрут через anim без явного "routes" (ожидая, что точки свяжутся сами) —
+        # раньше без явного routes линия вообще не рисовалась (его находка на листе K2: «маршрута не
+        # видно», F040 Москва—Алма-Ата). Соединяем places по порядку.
+        routes = [[(p["lon"], p["lat"]) for p in places]]
     pw, ph = int(W * 0.58), H - 2 * (SAFE_Y + 50)   # 55–60% ширины (его команда 27.12, п.3)
     _ok = UNION_OKNO if ov.get("scale") == "union" else _okno_for(places)
     okno = K.Okno(lon=_ok.lon, lat=_ok.lat, w=pw, h=ph)
@@ -1160,7 +1173,10 @@ def ov_map(ov, t, dur, frame):
             # (его слово 27.12/28.12: подписи налезали друг на друга)
             if bw < pw * 0.1 or bh < ph * 0.1 or not name: continue   # тонкий обрезок у КРАЯ окна — min(), не and()
             cx_l, cy_l = sum(xs) / len(xs), sum(ys) / len(ys)
-            cx_l = min(max(cx_l, 60), pw - 60); cy_l = min(max(cy_l, 40), ph - 40)
+            # низ clamp поднят с 40 до 85 — на 40 подпись страны ложилась РЯДОМ С ЗАГОЛОВКОМ панели
+            # (тот тоже рисуется у y=40) и визуально сливалась с ним в кашу (его находка на листе K2,
+            # «МОСКВА — АЛМА-ОУШ» — это был заголовок, перекрытый словом «РОССИЯ», а не порча текста)
+            cx_l = min(max(cx_l, 60), pw - 60); cy_l = min(max(cy_l, 85), ph - 40)
             cand.append((bw * bh, cx_l, cy_l, name.upper()))
         cand.sort(key=lambda c: -c[0])
         for _, cx_l, cy_l, nm in cand[:9]:
