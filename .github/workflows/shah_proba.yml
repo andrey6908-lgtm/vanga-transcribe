@@ -11,6 +11,18 @@ on:
       segs:
         description: "takes: номера реплик для дублей"
         default: "3,9,13,14,15,16"
+      dubli_n:
+        description: "dubli_d2: номера реплик (пусто = умолчание 20,21,24,27)"
+        default: ""
+      dubli_k:
+        description: "dubli_d2: число дублей на реплику (пусто = умолчание 4)"
+        default: ""
+      dubli_start:
+        description: "dubli_d2: начальный номер дубля (пусто = умолчание 1)"
+        default: ""
+      dubli_ladya:
+        description: "dubli_d2: переопределить написание «ладья» для этой пробы (пусто = не менять, «ладь-Я»)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -47,8 +59,16 @@ jobs:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
           VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
           GH_TOKEN: ${{ github.token }}
+          DUBLI_N: ${{ inputs.dubli_n }}
+          DUBLI_K: ${{ inputs.dubli_k }}
+          DUBLI_START: ${{ inputs.dubli_start }}
+          DUBLI_LADYA: ${{ inputs.dubli_ladya }}
         run: |
-          cd shah && mkdir -p voice/src && gh release download shah -R ${{ github.repository }} -p segments.json -D voice/src --clobber
+          cd shah && mkdir -p voice/src voice/dubli
+          gh release download shah -R ${{ github.repository }} -p segments.json -D voice/src --clobber
+          gh release download shah -R ${{ github.repository }} -p dubl_varianty.txt -D voice/dubli --clobber || true
+          [ -n "$DUBLI_N" ] || unset DUBLI_N; [ -n "$DUBLI_K" ] || unset DUBLI_K
+          [ -n "$DUBLI_START" ] || unset DUBLI_START; [ -n "$DUBLI_LADYA" ] || unset DUBLI_LADYA
           python3 dubli_delo2.py && cd voice/dubli && gh release upload shah dubl_*.mp3 dubl_varianty.txt -R ${{ github.repository }} --clobber
       - name: калибровка детектора ударения
         if: inputs.mode == 'calib'
