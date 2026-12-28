@@ -154,14 +154,17 @@ def grid_attn(d, cx, cy, words, weights, t, cell=118, a=255):
     n = len(words)
     x0 = cx - n * cell / 2
     y0 = cy - n * cell / 2
-    f = font(26, 700)
+    f = font(30, 800)
     for i in range(n):
         for j in range(n):
             p = ease_out(seg(t, (i + j) * 0.05, (i + j) * 0.05 + 0.4))
             v = weights[i][j] * p
             x, y = x0 + j * cell, y0 + i * cell
-            rr(d, (x + 4, y + 4, x + cell - 4, y + cell - 4), 8,
-               fill=(40 + int(200 * v), 70 + int(140 * v), 120 + int(130 * v), int(a * (0.25 + 0.7 * v))))
+            rr(d, (x + 5, y + 5, x + cell - 5, y + cell - 5), 10,
+               fill=(30 + int(225 * v), 60 + int(160 * v), 110 + int(145 * v), int(a * (0.22 + 0.78 * v))))
+            if v > 0.6:
+                d.text(((x + cell / 2) * S, (y + cell / 2) * S), "%d" % int(v * 100), font=font(26, 800, True),
+                       anchor="mm", fill=(8, 14, 30, int(a * 0.9)))
     for i, wd in enumerate(words):
         d.text(((x0 - 22) * S, (y0 + i * cell + cell / 2) * S), wd, font=f, anchor="rm", fill=WHITE + (a,))
         d.text(((x0 + i * cell + cell / 2) * S, (y0 - 26) * S), wd, font=f, anchor="mm", fill=GREY + (a,))
@@ -273,7 +276,7 @@ def s02(d, t, D):
     """Она угадала: столбики вероятностей после «два плюс два равно»."""
     fx = {"tone": (12, 20, 46)}
     d.text((960 * S, 180 * S), T["guessed"], font=font(74, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.05, 0.5))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.38))),))
     d.text((960 * S, 286 * S), T["ctx_two"], font=font(44, 700, True), anchor="mm",
            fill=CYAN + (int(255 * ease_out(seg(t, 0.35, 0.8))),))
     items = [("ЧЕТЫРЕ", 97.0), ("4", 1.6), ("ПЯТЬ", 0.7), ("ВОСЕМЬ", 0.4)]
@@ -281,7 +284,7 @@ def s02(d, t, D):
     if t > 2.4:
         p = seg(t, 2.4, 2.9)
         arrow(d, (1440, 450), (1300, 450), GOLD, 8, 26, ease_out(p))
-        d.text((1560 * S, 450 * S), "ПОСТАВИЛА", font=font(34, 800), anchor="mm", fill=GOLD + (int(255 * p),))
+        d.text((1560 * S, 450 * S), T["placed"], font=font(34, 800), anchor="mm", fill=GOLD + (int(255 * p),))
     DUST.draw(d, t, 0.4)
     return fx
 
@@ -323,8 +326,11 @@ def s04(d, t, D):
         rr(d, (560, 800, 560 + 160, 826), 13, fill=CYAN + (int(235 * p),))
         for i, lab in enumerate(("ТОКЕНЫ", "СМЫСЛ", "ВЫБОР", "ОБУЧЕНИЕ", "БОЛЕЗНЬ")):
             x = 600 + i * 190
-            circle(d, x, 813, 9, fill=(GOLD if i == 0 else GREY) + (int(235 * p),))
-            d.text((x * S, 868 * S), lab, font=font(24, 700), anchor="mm", fill=GREY + (int(220 * p),))
+            pi = seg(t, 2.3 + i * 0.26, 2.6 + i * 0.26)
+            r = 9 + 5 * pi * (1 - clamp(seg(t, 2.6 + i * 0.26, 3.0 + i * 0.26)))
+            circle(d, x, 813, r, fill=(GOLD if pi > 0.4 else GREY) + (int(235 * p),))
+            d.text((x * S, 868 * S), lab, font=font(24, 700), anchor="mm",
+                   fill=(WHITE if pi > 0.5 else GREY) + (int(220 * p),))
     DUST.draw(d, t, 0.5)
     return fx
 
@@ -333,10 +339,10 @@ def s05(d, t, D):
     """Слов она не видит: фразу режут лезвием на кусочки."""
     fx = {"tone": (12, 18, 44)}
     d.text((960 * S, 190 * S), T["no_words"], font=font(70, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.05, 0.45))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.34))),))
     d.text((960 * S, 288 * S), T["cuts"], font=font(38, 700), anchor="mm",
            fill=GREY + (int(255 * ease_out(seg(t, 0.5, 0.95))),))
-    phrase = "КОТ СИДЕЛ НА КОВРИКЕ"
+    phrase = T["demo_phrase"]
     f = font(78, 800)
     tw = d.textlength(phrase, font=f) / S
     x0 = 960 - tw / 2
@@ -354,7 +360,7 @@ def s05(d, t, D):
                 line(d, (mx, 486), (mx, 634), (255, 120, 150, 210), 4)
     if t / D > 0.68:
         p = spring(seg(t / D, 0.68, 0.95))
-        for i, tk in enumerate(("КОТ", "СИД", "ЕЛ", "НА", "КОВ", "РИКЕ")):
+        for i, tk in enumerate(T["demo_tokens"].split("|")):
             x = 420 + i * 190
             dy = (1 - p) * 60 * (1 if i % 2 else -1)
             tile(d, x, 790 + dy, tk, None, None, 78, int(255 * p), (32, 52, 104), WHITE, 34)
@@ -364,7 +370,7 @@ def s05(d, t, D):
 def s06(d, t, D):
     """«Искусственный» — три обломка со своими номерами."""
     fx = {"tone": (14, 22, 50)}
-    p0 = ease_out(seg(t, 0.05, 0.5))
+    p0 = ease_out(seg(t, 0.0, 0.38))
     d.text((960 * S, 230 * S), T["word_demo"], font=font(96, 800), anchor="mm",
            fill=WHITE + (int(255 * p0),))
     if t > 0.8:
@@ -381,13 +387,14 @@ def s06(d, t, D):
             continue
         x = 520 + i * 440
         y = 520 - (1 - p) * 120
-        tile(d, x, y, T[kk], num, 380, 132, int(255 * clamp(p)), (32, 52, 104), WHITE, 54)
+        hot = clamp(1 - abs(((t - 2.4) * 0.9) - i * 0.33) * 3.2) if t > 2.4 else 0.0
+        tile(d, x, y, T[kk], num, 380, 132, int(255 * clamp(p)), (32, 52, 104), WHITE, 54, glow=hot)
     if t / D > 0.66:
         p = ease_out(seg(t / D, 0.66, 0.92))
         d.text((960 * S, 760 * S), T["tokens"], font=font(76, 800), anchor="mm", fill=GOLD + (int(255 * p),))
         d.text((960 * S, 840 * S), T["tokens_sub"], font=font(34, 700), anchor="mm", fill=GREY + (int(255 * p),))
     if t / D > 0.84:
-        d.text((960 * S, 930 * S), T["dict_size"], font=font(32, 700, True), anchor="mm",
+        d.text((960 * S, 906 * S), T["dict_size"], font=font(32, 700, True), anchor="mm",
                fill=CYAN + (int(230 * seg(t / D, 0.84, 1.0)),))
     return fx
 
@@ -396,7 +403,7 @@ def s07(d, t, D):
     """Номер превращается в ряд чисел — адрес в пространстве смыслов."""
     fx = {"tone": (16, 26, 56)}
     d.text((960 * S, 150 * S), T["to_numbers"], font=font(50, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.05, 0.5))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.38))),))
     tile(d, 420, 460, T["tok1"], "48215", 330, 128, 255, (32, 52, 104), WHITE, 50)
     p = seg(t, 0.7, 1.5)
     arrow(d, (610, 460), (800, 460), CYAN, 8, 26, ease_out(p))
@@ -419,13 +426,13 @@ def s08(d, t, D):
     fx = {"tone": (14, 24, 54), "energy": 1.1}
     space_cloud(d, 960, 560, 760, 430, t, 255, ease_out(seg(t, 0.0, 0.8)))
     d.text((960 * S, 140 * S), T["near"], font=font(56, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.05, 0.5))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.38))),))
     pk = spring(seg(t, 0.7, 1.3))
     if pk > 0.01:
         dot_label(d, 760, 470, T["king"], GOLD, int(255 * pk))
         dot_label(d, 905, 520, T["queen"], GOLD, int(255 * pk), 34, False)
         line(d, (760, 470), (905, 520), GOLD + (int(200 * pk),), 3)
-        d.text((830 * S, 452 * S), T["close"], font=font(26, 700), anchor="mm", fill=GOLD + (int(220 * pk),))
+        d.text((836 * S, 560 * S), T["close"], font=font(28, 700), anchor="mm", fill=GOLD + (int(220 * pk),))
     ps = spring(seg(t, 1.6, 2.2))
     if ps > 0.01:
         dot_label(d, 1480, 820, T["stool"], (120, 150, 200), int(255 * ps))
@@ -446,7 +453,7 @@ def s09(d, t, D):
     fx = {"tone": (18, 28, 62), "energy": 1.2}
     space_cloud(d, 960, 580, 740, 400, t, 190, 0.7)
     d.text((960 * S, 130 * S), T["arith"], font=font(56, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.05, 0.45))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.34))),))
     K = (640, 420)
     M = (640, 700)
     Wm = (1080, 700)
@@ -462,9 +469,11 @@ def s09(d, t, D):
     if t > 2.3:
         pq = ease_out(seg(t, 2.3, 2.9))
         arrow(d, Wm, Q, GOLD, 7, 24, pq)
-        if pq > 0.75:
-            dot_label(d, Q[0], Q[1], T["queen"], GOLD, int(255 * spring(seg(t, 2.8, 3.3))), 36)
-            circle(d, Q[0], Q[1], 44 + 16 * pulse(t, 0.8), outline=GOLD + (150,), width=4)
+        pqq = spring(seg(t, 2.55, 3.05))
+        if pqq > 0.02:
+            dot_label(d, Q[0], Q[1], T["queen"], GOLD, int(255 * pqq), 36)
+            circle(d, Q[0], Q[1], (30 + 14 * pqq) + 14 * pulse(t, 0.8) * pqq,
+                   outline=GOLD + (int(150 * pqq),), width=4)
     if t / D > 0.62:
         p = ease_out(seg(t / D, 0.62, 0.85))
         d.text((1540 * S, 500 * S), T["equation"], font=fit_font(d, T["equation"], 640, 36, 800),
@@ -478,7 +487,7 @@ def s09(d, t, D):
 def s10(d, t, D):
     """Главное: сеть выдаёт список вероятностей для следующего слова."""
     fx = {"tone": (16, 26, 58), "energy": 1.25}
-    p0 = spring(seg(t, 0.03, 0.5))
+    p0 = spring(seg(t, 0.0, 0.36))
     d.text((960 * S, 150 * S), T["main_thing"], font=font(int(78 * (0.85 + 0.15 * p0)), 800), anchor="mm",
            fill=GOLD + (int(255 * clamp(p0)),))
     if t > 0.7:
@@ -501,7 +510,7 @@ def s11(d, t, D):
     """«Кот сидел на…» — настоящие вероятности."""
     fx = {"tone": (14, 22, 52)}
     d.text((960 * S, 140 * S), T["ctx_cat"], font=font(66, 800, True), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.02, 0.4))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.32))),))
     items = [(T["w1"], 41.0), (T["w2"], 22.0), (T["w3"], 9.0), (T["w4"], 4.0), (T["w5"], 2.0)]
     prob_bars(d, 880, 320, items, seg(t, 0.35, 3.0), 700, 62, 22, hl=0)
     if t / D > 0.62:
@@ -539,14 +548,16 @@ def s12(d, t, D):
         prev = None
         for i in range(31):
             u = i / 30.0 * p
-            ang = math.pi * (0.1 + 0.85 * u)
-            x = 960 + math.cos(ang) * 560
-            y = 470 + math.sin(ang) * 120
+            # дуга идёт справа налево: от «считает заново» обратно ко «выбирает»
+            px = 1520 - 1120 * u
+            py = 400 + math.sin(math.pi * u) * 150
             if prev:
-                line(d, prev, (x, y), VIOLET + (200,), 4)
-            prev = (x, y)
-        if p > 0.9:
-            arrow(d, (420, 480), (390, 400), VIOLET, 5, 18, 1.0)
+                line(d, prev, (px, py), VIOLET + (210,), 4)
+            prev = (px, py)
+        if p > 0.85:
+            arrow(d, (430, 452), (400, 372), VIOLET, 6, 20, 1.0)
+            d.text((960 * S, 572 * S), T["and_again"], font=font(32, 700), anchor="mm",
+                   fill=VIOLET + (int(230 * seg(p, 0.85, 1.0)),))
     # растущая фраза
     if t / D > 0.5:
         pg = seg(t / D, 0.5, 0.95)
@@ -567,7 +578,7 @@ def s12(d, t, D):
 def s13(d, t, D):
     """Внимание: какое слово сейчас важнее."""
     fx = {"tone": (18, 28, 60), "energy": 1.15}
-    p0 = spring(seg(t, 0.03, 0.5))
+    p0 = spring(seg(t, 0.0, 0.36))
     d.text((960 * S, 140 * S), T["attention"], font=font(int(84 * (0.85 + 0.15 * p0)), 800), anchor="mm",
            fill=GOLD + (int(255 * clamp(p0)),))
     d.text((960 * S, 228 * S), T["attention_sub"], font=font(34, 700), anchor="mm",
@@ -578,7 +589,7 @@ def s13(d, t, D):
            [0.1, 0.35, 0.15, 0.25],
            [0.8, 0.45, 0.2, 0.2]]
     if t > 0.9:
-        grid_attn(d, 960, 620, words, wts, t - 0.9, 118, int(255 * seg(t, 0.9, 1.4)))
+        grid_attn(d, 960, 640, words, wts, t - 0.9, 152, int(255 * seg(t, 0.9, 1.4)))
     if t / D > 0.76:
         lower_third(d, seg(t / D, 0.76, 1.0), T["weighs"], 980, CYAN)
     return fx
@@ -627,16 +638,20 @@ def scales(d, cx, cy, tilt, left, right, t, a=255):
 def s14(d, t, D):
     """Одно слово — два смысла: внимание смотрит на соседей."""
     fx = {"tone": (16, 24, 54)}
-    p1 = ease_out(seg(t, 0.05, 0.5))
+    p1 = ease_out(seg(t, 0.0, 0.38))
     if p1 > 0.01:
         d.text((960 * S, 230 * S), T["key1"], font=font(58, 800), anchor="mm", fill=GREY + (int(120 * p1),))
         arcs(d, T["key1"].split(), 230, seg(t, 0.3, 1.4), [(0, 2, 0.9)], 58, int(255 * p1), GREY, GOLD)
         # дверь
         if t > 1.1:
             pp = spring(seg(t, 1.1, 1.6))
-            rr(d, (1520, 170 - 20 * (1 - pp), 1620, 320 - 20 * (1 - pp)), 8,
-               fill=(60, 90, 150, int(235 * pp)), outline=(130, 170, 230, int(235 * pp)), width=3)
-            circle(d, 1600, 250 - 20 * (1 - pp), 7, fill=GOLD + (int(255 * pp),))
+            dy = 20 * (1 - pp)
+            rr(d, (1500, 120 - dy, 1680, 390 - dy), 10,
+               fill=(52, 80, 140, int(240 * pp)), outline=(140, 180, 240, int(240 * pp)), width=4)
+            rr(d, (1520, 145 - dy, 1660, 300 - dy), 6, fill=(38, 62, 112, int(220 * pp)))
+            circle(d, 1648, 260 - dy, 11, fill=GOLD + (int(255 * pp),))
+            d.text((1590 * S, (430 - dy) * S), T["lock"], font=font(26, 700), anchor="mm",
+                   fill=GREY + (int(230 * pp),))
     if t > 1.7:
         p2 = ease_out(seg(t, 1.7, 2.2))
         d.text((960 * S, 560 * S), T["key2"], font=font(58, 800), anchor="mm", fill=GREY + (int(120 * p2),))
@@ -644,10 +659,14 @@ def s14(d, t, D):
         # родник
         if t > 2.6:
             pp = seg(t, 2.6, 3.1)
-            for i in range(9):
-                u = i / 8.0
-                circle(d, 1540 + math.sin(u * 6 + t * 3) * 16, 620 - u * 120 * pp, 6 + 5 * (1 - u),
-                       fill=CYAN + (int(200 * pp * (1 - u * 0.6)),))
+            for i in range(14):
+                u = i / 13.0
+                circle(d, 1590 + math.sin(u * 6 + t * 3) * 26, 700 - u * 220 * pp, 9 + 8 * (1 - u),
+                       fill=CYAN + (int(215 * pp * (1 - u * 0.5)),))
+            for i in range(3):
+                rr(d, (1500 + i * 8, 706 + i * 16, 1680 - i * 8, 712 + i * 16), 3,
+                   fill=CYAN + (int(150 * pp),))
+            d.text((1590 * S, 790 * S), T["spring_w"], font=font(26, 700), anchor="mm", fill=GREY + (int(230 * pp),))
     if t / D > 0.72:
         p = ease_out(seg(t / D, 0.72, 0.95))
         d.text((640 * S, 830 * S), T["same_word"], font=font(44, 800), anchor="mm", fill=WHITE + (int(255 * p),))
@@ -661,9 +680,9 @@ def s15(d, t, D):
     """Правил грамматики ей не писал никто."""
     fx = {"tone": (14, 20, 46)}
     d.text((960 * S, 150 * S), T["where_from"], font=font(56, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.05, 0.5))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.38))),))
     # стопка листов «правила грамматики»
-    p = spring(seg(t, 0.6, 1.2))
+    p = spring(seg(t, 0.25, 0.85))
     if p > 0.01:
         for i in range(5):
             off = i * 12
@@ -689,7 +708,7 @@ def s16(d, t, D):
     """Ей закрывали слово и заставляли угадать."""
     fx = {"tone": (16, 24, 54)}
     d.text((960 * S, 160 * S), T["hide_word"], font=font(54, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.05, 0.45))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.34))),))
     f = font(54, 800)
     src = T["train_src"]
     tw = d.textlength(src + " ", font=f) / S
@@ -719,7 +738,7 @@ def s17(d, t, D):
     """Ошибка — число; её разворачивают назад по всем настройкам."""
     fx = {"tone": (20, 26, 56), "energy": 1.2}
     d.text((960 * S, 140 * S), T["error_is"], font=font(52, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.03, 0.4))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.32))),))
     pe = spring(seg(t, 0.3, 0.9))
     if pe > 0.01:
         rr(d, (780, 210, 1140, 330), 18, fill=(44, 18, 34, int(240 * pe)))
@@ -784,7 +803,7 @@ def s19(d, t, D):
     """Шарик катится в самую низкую точку — это и есть обучение."""
     fx = {"tone": (16, 26, 58), "energy": 1.15}
     d.text((960 * S, 140 * S), T["ball"], font=font(48, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.03, 0.45))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.34))),))
     bp = seg(t, 0.6, D * 0.82)
     bx, by, u = valley(d, 900, 640, 1180, 420, t, bp, 255)
     # падающее число ошибки рядом с шариком
@@ -809,7 +828,7 @@ def s19(d, t, D):
 def s20(d, t, D):
     """Вот и всё устройство: ни знаний, ни правил, ни понимания."""
     fx = {"tone": (14, 22, 50)}
-    p0 = spring(seg(t, 0.03, 0.5))
+    p0 = spring(seg(t, 0.0, 0.36))
     d.text((960 * S, 160 * S), T["all_device"], font=font(int(72 * (0.86 + 0.14 * p0)), 800), anchor="mm",
            fill=WHITE + (int(255 * clamp(p0)),))
     items = (T["no_knowledge"], T["no_rules"], T["no_understanding"])
@@ -847,7 +866,7 @@ def s20(d, t, D):
 def s21(d, t, D):
     """Она не знает, чего она не знает."""
     fx = {"tone": (26, 20, 48), "energy": 1.1}
-    p0 = spring(seg(t, 0.03, 0.5))
+    p0 = spring(seg(t, 0.0, 0.36))
     d.text((960 * S, 160 * S), T["illness"], font=font(54, 800), anchor="mm",
            fill=RED + (int(255 * clamp(p0)),))
     if t > 0.6:
@@ -872,10 +891,10 @@ def s22(d, t, D):
     """Достроит гладко, уверенно и неправду."""
     fx = {"tone": (28, 20, 46)}
     d.text((960 * S, 150 * S), T["will_build"], font=font(50, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.03, 0.45))),))
-    chatbox(d, 960, 400, 1340, 210, int(235 * ease_out(seg(t, 0.4, 0.8))), (20, 30, 58), GOLD)
-    typeline(d, 320, 370, "В 1894 ГОДУ ПРОФЕССОР МИХАИЛ", seg(t, 0.6, 1.9), 44, WHITE, "lm")
-    typeline(d, 320, 440, "ВОРОНЦОВ ОПИСАЛ ЭТОТ ЭФФЕКТ…", seg(t, 1.5, 2.8), 44, WHITE, "lm")
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.34))),))
+    chatbox(d, 960, 400, 1340, 210, int(235 * ease_out(seg(t, 0.0, 0.3))), (20, 30, 58), GOLD)
+    typeline(d, 300, 370, T["halluc_l1"], seg(t, 0.25, 1.6), 40, WHITE, "lm")
+    typeline(d, 300, 440, T["halluc_l2"], seg(t, 1.3, 2.6), 40, WHITE, "lm")
     labels = ((T["smooth"], MINT, 520), (T["confident"], CYAN, 960), (T["untrue"], RED, 1400))
     for i, (txt, col, x) in enumerate(labels):
         p = spring(seg(t, 2.1 + i * 0.35, 2.6 + i * 0.35))
@@ -901,7 +920,7 @@ def s23(d, t, D):
     """Она не лжёт — она продолжает узор."""
     fx = {"tone": (16, 24, 54), "energy": 1.1}
     d.text((960 * S, 170 * S), T["not_lying"], font=font(64, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.03, 0.5))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.36))),))
     # узор, который достраивается дальше
     base = 560
     for i in range(26):
@@ -919,7 +938,7 @@ def s23(d, t, D):
     if t > 1.4:
         p = ease_out(seg(t, 1.4, 1.9))
         line(d, (1060, 380), (1060, 760), (255, 197, 61, int(150 * p)), 3)
-        d.text((1060 * S, 350 * S), "ФАКТЫ КОНЧИЛИСЬ", font=font(28, 700), anchor="mm",
+        d.text((1060 * S, 350 * S), T["facts_over"], font=font(28, 700), anchor="mm",
                fill=GOLD + (int(230 * p),))
     if t / D > 0.66:
         p = ease_out(seg(t / D, 0.66, 0.9))
@@ -932,12 +951,12 @@ def s24(d, t, D):
     """Парадокс: понимания нет, а задачи решаются."""
     fx = {"tone": (18, 28, 60), "energy": 1.15}
     d.text((960 * S, 150 * S), T["paradox"], font=fit_font(d, T["paradox"], 1500, 46, 800), anchor="mm",
-           fill=WHITE + (int(255 * ease_out(seg(t, 0.03, 0.45))),))
+           fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.34))),))
     tilt = math.sin(min(t, 2.6) * 1.8) * (1 - clamp(seg(t, 1.6, 3.0))) * 0.8
-    scales(d, 960, 520, tilt, T["no_sense"], T["tasks_solved"], t, int(255 * ease_out(seg(t, 0.4, 0.9))))
+    scales(d, 960, 520, tilt, T["no_sense"], T["tasks_solved"], t, int(255 * ease_out(seg(t, 0.05, 0.5))))
     if t / D > 0.72:
         p = ease_out(seg(t / D, 0.72, 0.95))
-        d.text((960 * S, 960 * S), "И ТО, И ДРУГОЕ — ПРАВДА", font=font(44, 800), anchor="mm",
+        d.text((960 * S, 960 * S), T["both_true"], font=font(44, 800), anchor="mm",
                fill=GOLD + (int(255 * p),))
     DUST.draw(d, t, 0.4)
     return fx
@@ -946,7 +965,7 @@ def s24(d, t, D):
 def s25(d, t, D):
     """Финал-переворот: неотличимо от мысли."""
     fx = {"tone": (20, 30, 66), "energy": 1.25}
-    p0 = ease_out(seg(t, 0.03, 0.5))
+    p0 = ease_out(seg(t, 0.0, 0.36))
     d.text((960 * S, 150 * S), T["not_like_human"], font=font(58, 800), anchor="mm",
            fill=WHITE + (int(255 * p0),))
     # человек слева, сеть справа
@@ -978,7 +997,7 @@ def s26(d, t, D):
     if t > 0.9:
         d.text((960 * S, 340 * S), T["itself"], font=font(38, 700), anchor="mm",
                fill=CYAN + (int(255 * ease_out(seg(t, 0.9, 1.4))),))
-    if t > 1.3:
+    if t > 0.75:
         net(d, 700, 400, 1220, 560, t, (3, 4, 3), int(190 * seg(t, 1.3, 1.9)), 1.0, 0.4)
     # подписка — ДО титров
     if t > 1.8:

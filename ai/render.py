@@ -28,7 +28,8 @@ def frame(t, tl, total):
         if t < tl[0]["start"]:
             fx = SC.intro(d, t, tl[0]["start"])
         else:
-            fx = SC.s23(d, tl[-1]["dur"] - 0.01, tl[-1]["dur"])
+            # хвост после последней реплики — держим финальный кадр последней сцены
+            fx = SC.SCENES[-1](d, tl[-1]["dur"] - 0.01, tl[-1]["dur"]) or {}
             fx["flash"] = 0.0
     else:
         b = tl[idx]
