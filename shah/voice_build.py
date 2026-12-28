@@ -7,12 +7,16 @@
 явная пауза сценария [ПАУЗА N] (поле pre). Тишина в начале и конце клипа срезается до 0,05 с.
 Выход: voice/voice.mp3 (48 кГц) и voice/timeline.json [{n, block, type, text, start, end, dur, pre, src_file, src_start, src_end}]
 (pre — явная пауза сценария [ПАУЗА N] из segments.json, без gap/lead; sudlib.build_shots ставит на ней план-паузу).
-Падает, если обнаружено перекрытие реплик (сверка после сборки). Текст реплик нигде не меняется."""
+Падает, если обнаружено перекрытие реплик (сверка после сборки). Текст реплик нигде не меняется.
+Если есть voice/zameny.json ({"20": "dubl_20_3.mp3", …}) — для этих номеров реплик берётся указанный файл
+из voice/dubli/ (выбранный дубль) вместо штатного voice/clips/seg_NNN.mp3; тайминг считается от его реальной
+длины, остальное без изменений."""
 import json, os, subprocess, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(HERE, "voice"); SR = 48000
 LEAD = 0.22; GAP = 0.34; GAP_BLOCK = 0.45;  # ЕГО СЛОВО 28.12 «динамичнее, чуть быстрее»: паузы короче
 TEMPO = float(os.environ.get("VOICE_TEMPO", "1.07"))  # его слово 28.12: речь диктора чуть быстрее (atempo без смены тона)
 GOLOS_PAD = 0.40; TAIL = 0.05; END_SILENCE = 1.0
+ZAMENY_PATH = os.path.join(V, "zameny.json")
 
 
 def load(p, tempo=1.0):
@@ -30,12 +34,15 @@ def trim(a, thr=0.004):
 def main():
     segs = json.load(open(os.path.join(V, "src", "segments.json"), encoding="utf-8"))
     vrezki = {v["n"]: v for v in json.load(open(os.path.join(V, "src", "vrezki.json"), encoding="utf-8"))}
+    zameny = json.load(open(ZAMENY_PATH, encoding="utf-8")) if os.path.exists(ZAMENY_PATH) else {}
 
     out = []; t = 0.0; tl = []; prev = None
     for s in segs:
         is_golos = s["type"] == "golos"
         if is_golos:
             clip_path = os.path.join(V, "golos", "golos_%02d.mp3" % s["golos_n"])
+        elif str(s["n"]) in zameny:
+            clip_path = os.path.join(V, "dubli", zameny[str(s["n"])])
         else:
             clip_path = os.path.join(V, "clips", "seg_%03d.mp3" % s["n"])
         if not os.path.exists(clip_path):

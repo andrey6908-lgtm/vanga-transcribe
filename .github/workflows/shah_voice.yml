@@ -21,6 +21,16 @@ jobs:
           cd shah
           (gh release download shah -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar) || echo "клипов ещё нет"
           (gh release download shah -R ${{ github.repository }} -p attempts_log.json -D voice/src --clobber) || echo "лога попыток ещё нет"
+      - name: дубли для замены (если есть voice/zameny.json)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah
+          if [ -f voice/zameny.json ]; then
+            mkdir -p voice/dubli && cd voice/dubli && gh release download shah -R ${{ github.repository }} -p 'dubl_*.mp3' --clobber
+          else
+            echo "zameny.json нет — замены не нужны"
+          fi
       - name: реплики из текста → segments.json
         env:
           GH_TOKEN: ${{ github.token }}

@@ -405,21 +405,21 @@ def ink_piece(glyph, cx, cy, px, k, color=INK, rot=0.0, flip=0.0):
     lay = C.layer(); lay.alpha_composite(im, (int(cx * SS - im.width / 2), int(cy * SS - im.height / 2 - (1 - e) * 140 * SS)))
     return C.alpha(C.done(lay), min(1.0, k * 3))
 
-def S_type(tl, dur, ta, lines, px=66, y=300, color=INK, kind="head", bg_dark=False, stamp_text=None, stamp_at=0.0, prop=("♜", "♛")):
+def S_type(tl, dur, ta, lines, px=66, y=300, color=INK, kind="head", bg_dark=False, stamp_text=None, stamp_at=0.0, prop=("♜", "♛"), prop_y=None):
     """текст машинкой слева; справа — предметы дела (фигуры), появляются волнами, чтобы правая половина не пустовала"""
     bg = drift(paper_bg(5, PAPER), ta, 10, 6.0); lay = []
     if bg_dark: lay.append(dark_veil(0.2))
     per = max(0.4, dur * 0.55 / max(1, len(lines)))
     for i, ln in enumerate(lines): lay.append(typed_ink(ln, (tl - i * per) / per, px, 120, y + i * int(px * 1.45), color, kind, t=ta))
     if prop:
-        n = len(prop)
+        n = len(prop); py = H * 0.50 if prop_y is None else prop_y
         for j, g in enumerate(prop):
             t0 = 0.25 + j * max(0.5, (dur - 0.8) / max(1, n)); k = (tl - t0) / 0.45
             if k <= 0: continue
             cx = W * 0.80 - (j - (n - 1) / 2) * 190 if n > 1 else W * 0.80
-            lay.append(ink_piece(g, cx, H * 0.50 + (j % 2) * 60, 300, k, INK, -8 + 9 * j, flip=0.0))
+            lay.append(ink_piece(g, cx, py + (j % 2) * 60, 300, k, INK, -8 + 9 * j, flip=0.0))
             # переворот только когда фигура одна — иначе красная ладья наезжала на ферзя (лист v3, «2017»)
-            if n == 1 and j == 0 and g == "♜" and tl > t0 + 0.9: lay.append(ink_piece(g, cx, H * 0.50, 300, 1.0, RED, -8, flip=(tl - t0 - 0.9) / 0.6))
+            if n == 1 and j == 0 and g == "♜" and tl > t0 + 0.9: lay.append(ink_piece(g, cx, py, 300, 1.0, RED, -8, flip=(tl - t0 - 0.9) / 0.6))
     if stamp_text and tl > stamp_at: lay.append(stamp(stamp_text, (tl - stamp_at) / 0.4, W * 0.5, H * 0.52, 150))
     return C.over(bg, *lay)
 
@@ -623,7 +623,7 @@ def plan():
     P[26] = [(0.60, S_board, dict(pieces=POS_D2_THREE, arrows=[("d5", "h1", 0.2), ("f2", "h1", 0.5), ("h8", "h1", 0.8)], circles=[("h1", 1.0)], note="ХОТЬ ТРИ СРАЗУ", size=760)),
               (0.40, S_type, dict(lines=["ЛАДЬЯ — НЕ В СЧЁТ", "ПРАВИЛАМ БЕЗРАЗЛИЧНО"], px=84, y=330, color=RED, prop=("♖",)))]
     P[27] = [(0.35, S_photo, dict(name="korchnoi1974/korchnoi1974_02.png", label="Виктор Корчной", note="ЗА ВСЮ КАРЬЕРУ — НИ РАЗУ", cx=W * 0.36, crop=(0.0, 0.08))),
-              (0.30, S_type, dict(lines=["ПОНАДОБИЛОСЬ —", "В МАТЧЕ ЗА ПРАВО ИГРАТЬ С ЧЕМПИОНОМ МИРА"], px=72, y=330, prop=("♔", "♚"))),
+              (0.30, S_type, dict(lines=["ПОНАДОБИЛОСЬ —", "В МАТЧЕ ЗА ПРАВО ИГРАТЬ С ЧЕМПИОНОМ МИРА"], px=72, y=330, prop=("♔", "♚"), prop_y=H * 0.74)),
               (0.35, S_memo, dict(header="ПАМЯТКА · ДЕЛО № 2",
                                     rows=[("СМОТРЕТЬ ТОЛЬКО НА КОРОЛЯ", True), ("ЛАДЬЮ ПОД БОЕМ — РОКИРОВАТЬ", True), ("КОРОЛЯ — ЧЕРЕЗ БИТОЕ ПОЛЕ", False)],
                                     stamp_text="ДЕЛО № 2 ЗАКРЫТО"))]
