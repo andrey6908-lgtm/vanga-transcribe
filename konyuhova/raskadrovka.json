@@ -3159,7 +3159,8 @@
    "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
    "s": 5.0,
    "e": 8.0,
-   "motion": "zoom_out"
+   "motion": "zoom_out",
+   "brighten": 2.2
   },
   "overlays": [
    {
@@ -6674,7 +6675,8 @@
    "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
    "s": 15.0,
    "e": 18.0,
-   "motion": "pan_r"
+   "motion": "pan_r",
+   "brighten": 2.2
   },
   "overlays": [
    {
