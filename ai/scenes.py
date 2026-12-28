@@ -739,15 +739,15 @@ def s17(d, t, D):
     fx = {"tone": (20, 26, 56), "energy": 1.2}
     d.text((960 * S, 140 * S), T["error_is"], font=font(52, 800), anchor="mm",
            fill=WHITE + (int(255 * ease_out(seg(t, 0.0, 0.32))),))
-    pe = spring(seg(t, 0.3, 0.9))
+    pe = spring(seg(t, 0.0, 0.5))
     if pe > 0.01:
         rr(d, (780, 210, 1140, 330), 18, fill=(44, 18, 34, int(240 * pe)))
         d.text((960 * S, 270 * S), "0,84", font=font(74, 800, True), anchor="mm", fill=RED + (int(255 * pe),))
     # сеть и волна, идущая НАЗАД (справа налево)
-    if t > 0.9:
+    if t > 0.3:
         pts = net(d, 460, 420, 1460, 760, -t * 1.6, (4, 6, 6, 4), 255, 1.0, 0.4)
-        if t > 1.4:
-            wv = ((t - 1.4) * 0.8) % 1.0
+        if t > 0.9:
+            wv = ((t - 0.9) * 0.8) % 1.0
             x = 1460 - (1460 - 460) * wv
             for i in range(9):
                 yy = 420 + (760 - 420) * (i + 0.5) / 9
