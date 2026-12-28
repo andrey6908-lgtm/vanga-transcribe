@@ -980,10 +980,11 @@
   "t1": 99.679,
   "base": {
    "type": "video",
-   "file": "YT_VNgKJYxvVzU.mp4",
-   "s": 768.0,
-   "e": 771.0,
-   "motion": "still_zoom"
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 1550.0,
+   "e": 1552.0,
+   "motion": "still_zoom",
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -6790,6 +6791,10 @@
      "belnovosti",
      "Городские легенды"
     ]
+   },
+   {
+    "type": "caption",
+    "text": "удостоверение Ф. Д. Конюховой"
    }
   ]
  },
@@ -6801,8 +6806,8 @@
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
-   "s": 294.0,
-   "e": 297.0,
+   "s": 316.0,
+   "e": 319.0,
    "motion": "zoom_in"
   },
   "overlays": [
