@@ -110,14 +110,26 @@ def main():
         videos = [v for v in videos if v in wanted]
     print(f"Found {len(videos)} video assets in {release}: {videos}")
 
+    # тарболы добора (dobor2_part*.tar): скачать, распаковать, листы по каждому видео внутри (28.12)
+    tars = [a['name'] for a in assets if a['name'].lower().endswith('.tar') and (not only or a['name'] in [x.strip() for x in only.split(',')])]
     with tempfile.TemporaryDirectory() as tmp:
-        for v in videos:
+        queue = [(v, None) for v in videos]
+        for t in tars:
+            sh(['gh', 'release', 'download', release, '-p', t, '-D', tmp, '--clobber'], env={**os.environ, 'GH_REPO': gh_repo})
+            tdir = os.path.join(tmp, 'tar_' + t.replace('.', '_')); os.makedirs(tdir, exist_ok=True)
+            sh(['tar', 'xf', os.path.join(tmp, t), '-C', tdir]); os.remove(os.path.join(tmp, t))
+            for root, _, files in os.walk(tdir):
+                for f in sorted(files):
+                    if f.lower().endswith(('.mp4', '.mkv', '.webm')): queue.append((f, os.path.join(root, f)))
+            print(f"tar {t}: {sum(1 for q in queue if q[1] and q[1].startswith(tdir))} video(s)")
+        for v, pre in queue:
             print(f"\n=== {v} ===")
-            vpath = os.path.join(tmp, v)
-            dl = sh(['gh', 'release', 'download', release, '-p', v, '-D', tmp, '--clobber'],
-                    env={**os.environ, 'GH_REPO': gh_repo})
+            vpath = pre or os.path.join(tmp, v)
+            if not pre:
+                dl = sh(['gh', 'release', 'download', release, '-p', v, '-D', tmp, '--clobber'],
+                        env={**os.environ, 'GH_REPO': gh_repo})
             if not os.path.exists(vpath):
-                print(f"  download failed: {dl.stderr}")
+                print(f"  download failed")
                 continue
             duration = ffprobe_duration(vpath)
             step = pick_step(duration, 5.0)
