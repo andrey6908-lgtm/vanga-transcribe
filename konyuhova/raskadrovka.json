@@ -3195,11 +3195,11 @@
   "t1": 378.39,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 180.0,
-   "e": 183.0,
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 1459.0,
+   "e": 1462.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -3260,8 +3260,8 @@
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2598.0,
-   "e": 2601.0,
+   "s": 2604.0,
+   "e": 2607.0,
    "motion": "zoom_in",
    "crop": "ntv_hq"
   },
@@ -3326,11 +3326,10 @@
   "t1": 397.214,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 190.0,
-   "e": 193.0,
-   "motion": "zoom_in",
-   "crop": "bl"
+   "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
+   "s": 41.0,
+   "e": 44.0,
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -3350,11 +3349,10 @@
   "t1": 399.383,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 200.0,
-   "e": 203.0,
-   "motion": "zoom_in",
-   "crop": "bl"
+   "file": "altamira_naskalnye_risunki_yt_FgbykqCHz98.mp4",
+   "s": 25.0,
+   "e": 28.0,
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -4351,11 +4349,11 @@
   "t1": 521.258,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 240.0,
-   "e": 243.0,
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 1438.0,
+   "e": 1440.0,
    "motion": "pan_r",
-   "crop": "bl"
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -4420,11 +4418,11 @@
   "t1": 532.903,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 250.0,
-   "e": 253.0,
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 1565.0,
+   "e": 1568.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -5995,11 +5993,10 @@
   "t1": 708.005,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 170.0,
-   "e": 173.0,
-   "motion": "pan_r",
-   "crop": "bl"
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 100.0,
+   "e": 103.0,
+   "motion": "pan_r"
   },
   "overlays": [
    {
@@ -6617,7 +6614,8 @@
      "type": "video",
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2676.0,
-     "e": 2677.0
+     "e": 2677.0,
+     "crop": "ntv_hq"
     },
     {
      "type": "video",
@@ -6740,11 +6738,10 @@
   "t1": 802.976,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 165.0,
-   "e": 168.0,
-   "motion": "zoom_out",
-   "crop": "bl"
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 105.0,
+   "e": 108.0,
+   "motion": "zoom_out"
   },
   "overlays": [
    {
@@ -6915,11 +6912,10 @@
   "t1": 827.746,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 260.0,
-   "e": 263.0,
-   "motion": "pan_r",
-   "crop": "bl"
+   "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
+   "s": 1760.0,
+   "e": 1763.0,
+   "motion": "pan_r"
   },
   "overlays": [
    {
@@ -6959,11 +6955,10 @@
   "t1": 833.924,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 270.0,
-   "e": 273.0,
-   "motion": "pan_l",
-   "crop": "bl"
+   "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
+   "s": 1765.0,
+   "e": 1768.0,
+   "motion": "pan_l"
   },
   "overlays": [
    {
@@ -6987,11 +6982,10 @@
   "t1": 836.867,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 175.0,
-   "e": 178.0,
-   "motion": "zoom_in",
-   "crop": "bl"
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 110.0,
+   "e": 113.0,
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -7028,11 +7022,10 @@
   "t1": 841.151,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 210.0,
-   "e": 213.0,
-   "motion": "zoom_out",
-   "crop": "bl"
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 125.0,
+   "e": 128.0,
+   "motion": "zoom_out"
   },
   "overlays": [
    {
