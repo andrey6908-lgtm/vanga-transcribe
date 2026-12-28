@@ -4316,7 +4316,8 @@
    "s": 30.0,
    "e": 33.0,
    "motion": "zoom_out",
-   "crop": "bottom"
+   "crop": "bottom",
+   "brighten": 1.8
   },
   "overlays": [
    {
