@@ -19,7 +19,7 @@
    "s": 2834.0,
    "e": 2836.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -43,7 +43,7 @@
    "s": 2836.0,
    "e": 2838.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -85,7 +85,7 @@
    "s": 2793.0,
    "e": 2795.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -132,7 +132,7 @@
    "s": 383.0,
    "e": 385.0,
    "motion": "pan_r",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -168,7 +168,7 @@
    "s": 387.0,
    "e": 389.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -188,7 +188,7 @@
    "s": 520.0,
    "e": 522.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -210,7 +210,7 @@
    "s": 516.0,
    "e": 518.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -234,7 +234,7 @@
    "s": 1462.0,
    "e": 1465.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -278,7 +278,7 @@
    "s": 1553.0,
    "e": 1556.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -299,7 +299,7 @@
    "s": 2363.0,
    "e": 2365.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -321,7 +321,7 @@
    "s": 2365.0,
    "e": 2367.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -414,7 +414,7 @@
    "s": 391.0,
    "e": 394.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -524,7 +524,7 @@
    "s": 1718.0,
    "e": 1721.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -545,7 +545,7 @@
    "s": 1438.0,
    "e": 1440.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -571,7 +571,7 @@
    "s": 1459.0,
    "e": 1461.0,
    "motion": "pan_r",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -592,7 +592,8 @@
    "s": 855.0,
    "e": 858.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "bl",
+   "brighten": 1.7
   },
   "overlays": [
    {
@@ -620,7 +621,7 @@
    "s": 2820.0,
    "e": 2822.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -659,7 +660,8 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2370.0,
    "e": 2373.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -683,7 +685,7 @@
    "s": 1114.0,
    "e": 1116.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -707,7 +709,7 @@
    "s": 1757.0,
    "e": 1759.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "silence": true,
   "overlays": [
@@ -769,7 +771,7 @@
    "s": 340.0,
    "e": 342.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -835,7 +837,7 @@
    "s": 1114.0,
    "e": 1116.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -1179,7 +1181,7 @@
    "s": 1410.0,
    "e": 1412.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -1786,7 +1788,7 @@
    "s": 639.0,
    "e": 641.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -1896,7 +1898,7 @@
    "s": 664.0,
    "e": 667.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -1917,7 +1919,7 @@
    "s": 684.0,
    "e": 687.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -1937,7 +1939,7 @@
    "s": 688.0,
    "e": 691.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -1985,7 +1987,7 @@
    "s": 680.0,
    "e": 683.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2282,7 +2284,7 @@
    "s": 910.0,
    "e": 913.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2427,7 +2429,7 @@
    "s": 2643.0,
    "e": 2646.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2451,7 +2453,7 @@
    "s": 1010.0,
    "e": 1013.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2472,7 +2474,7 @@
    "s": 2666.0,
    "e": 2669.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2493,7 +2495,7 @@
    "s": 520.0,
    "e": 522.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2554,7 +2556,7 @@
    "s": 1550.0,
    "e": 1552.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "silence": true,
   "overlays": [
@@ -2576,7 +2578,7 @@
    "s": 1725.0,
    "e": 1728.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2600,7 +2602,7 @@
    "s": 1650.0,
    "e": 1653.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2642,7 +2644,7 @@
    "s": 1725.0,
    "e": 1728.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2706,7 +2708,7 @@
    "s": 513.0,
    "e": 515.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2728,7 +2730,7 @@
    "s": 2575.0,
    "e": 2578.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2748,7 +2750,7 @@
    "s": 1490.0,
    "e": 1493.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2849,7 +2851,7 @@
    "s": 2180.0,
    "e": 2183.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2875,7 +2877,7 @@
    "s": 2189.0,
    "e": 2192.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2901,7 +2903,7 @@
    "s": 525.0,
    "e": 527.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -2966,7 +2968,7 @@
    "s": 2180.0,
    "e": 2183.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3001,7 +3003,7 @@
    "s": 2526.0,
    "e": 2529.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3085,7 +3087,7 @@
    "s": 2632.0,
    "e": 2635.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3106,7 +3108,7 @@
    "s": 2575.0,
    "e": 2577.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3209,7 +3211,7 @@
    "s": 2676.0,
    "e": 2679.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3233,7 +3235,7 @@
    "s": 2583.0,
    "e": 2587.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3254,7 +3256,7 @@
    "s": 2598.0,
    "e": 2601.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3279,7 +3281,7 @@
    "s": 2680.0,
    "e": 2683.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3300,7 +3302,7 @@
    "s": 1665.0,
    "e": 1668.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3365,7 +3367,8 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2682.0,
    "e": 2685.0,
-   "motion": "still_zoom"
+   "motion": "still_zoom",
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3389,7 +3392,7 @@
    "s": 2643.0,
    "e": 2645.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3409,7 +3412,7 @@
    "s": 2686.0,
    "e": 2689.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3497,7 +3500,7 @@
    "s": 2776.0,
    "e": 2779.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3605,7 +3608,7 @@
    "s": 2788.0,
    "e": 2790.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "silence": true,
   "overlays": [
@@ -3626,7 +3629,8 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2793.0,
    "e": 2795.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3650,7 +3654,7 @@
    "s": 2796.0,
    "e": 2798.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3674,7 +3678,7 @@
    "s": 2367.0,
    "e": 2369.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3711,7 +3715,7 @@
    "s": 1780.0,
    "e": 1783.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3738,7 +3742,7 @@
    "s": 1768.0,
    "e": 1770.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3878,7 +3882,7 @@
    "s": 2776.0,
    "e": 2779.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3922,7 +3926,7 @@
    "s": 2793.0,
    "e": 2796.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -3966,7 +3970,7 @@
    "s": 2788.0,
    "e": 2790.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4075,7 +4079,7 @@
    "s": 391.0,
    "e": 394.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4120,7 +4124,7 @@
    "s": 387.0,
    "e": 389.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4140,7 +4144,7 @@
    "s": 2820.0,
    "e": 2822.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "silence": true,
   "overlays": [
@@ -4162,7 +4166,7 @@
    "s": 2834.0,
    "e": 2837.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4228,7 +4232,7 @@
    "s": 2841.0,
    "e": 2844.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4272,7 +4276,7 @@
    "s": 2834.0,
    "e": 2837.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4331,7 +4335,7 @@
    "s": 2822.0,
    "e": 2824.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "silence": true,
   "overlays": [
@@ -4374,7 +4378,7 @@
    "s": 2838.0,
    "e": 2840.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "no_music": true,
   "overlays": [
@@ -4491,7 +4495,7 @@
    "s": 2818.0,
    "e": 2840.0,
    "speed": 6.0,
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4513,7 +4517,7 @@
    "s": 2829.0,
    "e": 2840.0,
    "speed": 6.0,
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4534,7 +4538,7 @@
    "s": 2818.0,
    "e": 2820.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4580,7 +4584,7 @@
    "s": 2820.0,
    "e": 2824.6,
    "motion": "still_zoom",
-   "crop": "bl",
+   "crop": "zoom",
    "frame": true,
    "source_label": "Фёдора Конюхова · Пильшичи · НТВ, 8 октября 2023"
   },
@@ -4668,7 +4672,7 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2824.7,
    "e": 2829.3,
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4769,7 +4773,8 @@
    "type": "split_freeze",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "t_left": 2824.6,
-   "t_right": 2824.9
+   "t_right": 2824.9,
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4790,7 +4795,7 @@
    "s": 2827.5,
    "e": 2829.5,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4810,7 +4815,7 @@
    "s": 2825.5,
    "e": 2826.5,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -4830,7 +4835,7 @@
    "s": 2827.4,
    "e": 2829.9,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5022,7 +5027,7 @@
    "s": 2306.0,
    "e": 2309.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5044,7 +5049,7 @@
    "s": 2292.0,
    "e": 2295.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5066,7 +5071,7 @@
    "s": 2696.0,
    "e": 2699.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5296,7 +5301,7 @@
    "s": 680.0,
    "e": 683.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5321,7 +5326,7 @@
    "s": 395.0,
    "e": 398.0,
    "motion": "pan_r",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5365,7 +5370,7 @@
    "s": 2682.0,
    "e": 2685.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "silence": true,
   "overlays": [
@@ -5397,7 +5402,7 @@
    "s": 2686.0,
    "e": 2689.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5441,7 +5446,7 @@
    "s": 2796.0,
    "e": 2798.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5462,7 +5467,7 @@
    "s": 1625.0,
    "e": 1628.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5493,7 +5498,7 @@
    "s": 1630.0,
    "e": 1632.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5514,7 +5519,7 @@
    "s": 1640.0,
    "e": 1643.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5554,7 +5559,7 @@
    "s": 1656.0,
    "e": 1659.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5574,7 +5579,7 @@
    "s": 1620.0,
    "e": 1623.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5733,7 +5738,7 @@
    "s": 1760.0,
    "e": 1763.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5816,7 +5821,7 @@
    "s": 1565.0,
    "e": 1568.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5835,7 +5840,7 @@
    "s": 1561.0,
    "e": 1564.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5901,7 +5906,7 @@
    "s": 2632.0,
    "e": 2635.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5925,7 +5930,7 @@
    "s": 2768.0,
    "e": 2771.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -5946,7 +5951,7 @@
    "s": 2643.0,
    "e": 2646.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -6208,7 +6213,7 @@
    "s": 1636.0,
    "e": 1639.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -6229,7 +6234,7 @@
    "s": 1660.0,
    "e": 1663.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -6457,7 +6462,7 @@
    "s": 1764.0,
    "e": 1767.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -6630,7 +6635,7 @@
    "s": 1521.0,
    "e": 1523.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -6840,7 +6845,7 @@
    "s": 0.0,
    "e": 3.0,
    "motion": "push",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -6861,7 +6866,7 @@
    "s": 2370.0,
    "e": 2373.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -6886,7 +6891,7 @@
    "s": 4.0,
    "e": 6.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7039,7 +7044,7 @@
    "s": 340.0,
    "e": 343.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7060,7 +7065,7 @@
    "s": 1480.0,
    "e": 1482.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7143,7 +7148,7 @@
    "s": 1410.0,
    "e": 1412.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7184,7 +7189,7 @@
    "s": 2841.0,
    "e": 2844.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7207,7 +7212,7 @@
    "s": 2831.0,
    "e": 2833.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7227,7 +7232,7 @@
    "s": 1772.0,
    "e": 1775.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7251,7 +7256,7 @@
    "s": 2844.0,
    "e": 2847.0,
    "motion": "zoom_out",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "no_music": true,
   "overlays": [
@@ -7272,7 +7277,7 @@
    "s": 1732.0,
    "e": 1735.0,
    "motion": "zoom_in",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {
@@ -7292,7 +7297,7 @@
    "s": 2831.0,
    "e": 2833.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "no_music": true,
   "overlays": [
@@ -7314,7 +7319,7 @@
    "s": 1768.0,
    "e": 1771.0,
    "motion": "still_zoom",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "silence": true,
   "overlays": [
@@ -7449,7 +7454,7 @@
    "s": 387.0,
    "e": 393.0,
    "motion": "pan_l",
-   "crop": "bl"
+   "crop": "zoom"
   },
   "overlays": [
    {

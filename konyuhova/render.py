@@ -70,7 +70,17 @@ def sheet_from_frames(images_with_tc, out_path, cols=6, rows_per_sheet=4, tile_w
 
 
 def frame_at(frames, t):
-    return next((f for f in frames if f["t0"] - 1e-6 <= t < f["t1"]), frames[-1])
+    f = next((f for f in frames if f["t0"] - 1e-6 <= t < f["t1"]), None)
+    if f is not None:
+        return f
+    # t попал в зазор между кадрами (дыра в раскадровке) или после конца блока — держим БЛИЖАЙШИЙ
+    # ПРЕДЫДУЩИЙ кадр, а не прыгаем на последний кадр блока (баг нашёлся на пробе K1 28.12: 0.5-секундная
+    # дыра F003→F004 рендерила случайный кадр из конца блока вместо подвисания на соседнем плане).
+    prev = None
+    for fr in frames:
+        if fr["t0"] <= t: prev = fr
+        else: break
+    return prev or frames[0]
 
 
 def do_probe(frames, block, step):
