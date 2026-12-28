@@ -456,14 +456,14 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 206.0,
-   "e": 209.0,
+   "s": 170.0,
+   "e": 172.0,
    "motion": "push"
   },
   "overlays": [
    {
     "type": "plashka",
-    "text": "вероятно она · фильм „Народные целители“, 1990"
+    "text": "опыты с кровью, 1990"
    }
   ]
  },
@@ -477,7 +477,8 @@
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
    "s": 250.0,
    "e": 253.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "brighten": 1.6
   },
   "overlays": [
    {
@@ -709,7 +710,8 @@
    "s": 1757.0,
    "e": 1759.0,
    "motion": "zoom_in",
-   "crop": "ntv_hq"
+   "crop": "ntv_hq",
+   "brighten": 1.6
   },
   "silence": true,
   "overlays": [
