@@ -60,8 +60,12 @@ def sources():
     return _SRC
 
 def auto_caption(file):
-    s = sources().get(file)
-    if not s: return os.path.splitext(file)[0]
+    """координатор 28.12: НИКОГДА не показывать техническое имя файла как подпись — если записи в
+    sources.tsv нет, или поле «кто/что» пусто/само похоже на имя файла, подписи не будет вовсе
+    (ov_caption ниже отменяет весь оверлей, если auto_caption вернула None)."""
+    s = sources().get(os.path.basename(file))
+    if not s or not s.get("who") or s["who"].strip() == os.path.splitext(os.path.basename(file))[0]:
+        return None
     return "%s · %s · %s" % (s["who"], s["year"], s["site"])
 
 # ───────────────────────────────────────── голоса подлинные (golosa.json) — по номеру реплики n
@@ -507,8 +511,12 @@ def _caption_y(ov, frame):
     return CAP_Y - 150 if has_plashka else CAP_Y   # выше полосы plashka, если оба на одном кадре (ГЕЙТЫ п.4)
 
 def ov_caption(ov, t, dur, frame):
-    """подпись хроники/фото: кегль 28, лёгкая тёмная подложка 45% (его команда 27.12, п.2)"""
+    """подпись хроники/фото: кегль 28, лёгкая тёмная подложка 45% (его команда 27.12, п.2).
+    Координатор 28.12: если нет явного текста и auto_caption не нашла честной подписи в
+    sources.tsv — подписи НЕ РИСУЕМ вовсе (никогда не техническое имя файла)."""
     text = ov.get("text") or (auto_caption(frame["base"]["file"]) if frame["base"].get("type") == "photo" else "")
+    if not text or not text.strip():
+        return None
     parts = [p.strip() for p in text.split("·")]
     place = parts[0].upper(); sub = " · ".join(parts[1:]).upper() if len(parts) > 1 else None
     k = min(C.clamp(t / 0.3), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)
