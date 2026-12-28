@@ -93,7 +93,7 @@ def do_probe(frames, block, step):
     while t < t1 - 1e-6:
         fr = frame_at(frames, t)
         im = S.compose(fr, t)
-        if fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
+        if fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.06:
             dark_hits.append((fr["id"], t))
         imgs.append((im, "%.1fс · %s" % (t, fr["id"]))); t += step   # номер кадра на листе — его просьба 28.12, легче показывать, что править
     os.makedirs(OUT, exist_ok=True)
@@ -101,7 +101,12 @@ def do_probe(frames, block, step):
     paths = sheet_from_frames(imgs, out_path)
     print("ПРОБА: %d кадров, лист(ы): %s" % (len(imgs), ", ".join(paths)))
     if dark_hits:
-        print("ГЕЙТ (предупреждение на пробе): почти чёрные кадры вне DARK — %s" % dark_hits)
+        # координатор 28.12 (новая правка): «средняя яркость <6% дольше 0,4с вне DARK — ошибка,
+        # как в старом рендере» — на пробе шаг обычно ≥0,4с, поэтому любой такой сэмпл уже и есть
+        # «дольше 0,4с»; жёсткий стоп, не предупреждение.
+        if step >= 0.4:
+            raise SystemExit("ГЕЙТ: ПОЧТИ ЧЁРНЫЙ КАДР вне DARK (яркость < 6%%) — %s" % dark_hits)
+        print("ПРЕДУПРЕЖДЕНИЕ (шаг пробы <0,4с, одиночный тёмный сэмпл может быть переходом): %s" % dark_hits)
     return paths
 
 
@@ -225,11 +230,11 @@ def render_video_only(frames, t0, t1, raw_path):
         used_now |= set(S.used_files(fr))
         img = S.compose(fr, t)
         if fr["base"].get("type") != "dark":
-            if S.frame_brightness(img) < 0.08:
+            if S.frame_brightness(img) < 0.06:
                 dark_streak += 1.0 / S.FPS
-                if dark_streak > 0.5:
+                if dark_streak > 0.4:
                     proc.stdin.close(); proc.kill()
-                    raise SystemExit("ГЕЙТ: ПОЧТИ ЧЁРНЫЙ КАДР дольше 0,5с вне DARK — кадр %s, t=%.2f (яркость < 8%%)" % (fr["id"], t))
+                    raise SystemExit("ГЕЙТ: ПОЧТИ ЧЁРНЫЙ КАДР дольше 0,4с вне DARK — кадр %s, t=%.2f (яркость < 6%%)" % (fr["id"], t))
             else:
                 dark_streak = 0.0
         proc.stdin.write(img.convert("RGB").tobytes())
