@@ -388,9 +388,9 @@
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
-   "s": 736.0,
-   "e": 739.0,
-   "motion": "still_zoom"
+   "s": 693.0,
+   "e": 696.0,
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -398,7 +398,8 @@
     "color": "red"
    },
    {
-    "type": "caption"
+    "type": "plashka",
+    "text": "запись 2012 года"
    }
   ],
   "n": 6
@@ -477,8 +478,7 @@
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
    "s": 250.0,
    "e": 253.0,
-   "motion": "zoom_in",
-   "brighten": 1.6
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -577,9 +577,14 @@
   },
   "overlays": [
    {
-    "type": "doc",
-    "file": "doc_bloknot_molchala_30_let.png",
-    "highlight": "три месяца хаоса"
+    "type": "word",
+    "text": "ОГОНЬ С НЕБА",
+    "anim": "flash"
+   },
+   {
+    "type": "icon",
+    "name": "newspaper",
+    "anim": "drop"
    }
   ]
  },
@@ -661,8 +666,7 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2370.0,
    "e": 2373.0,
-   "motion": "zoom_in",
-   "crop": "ntv_hq"
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -710,8 +714,7 @@
    "s": 1757.0,
    "e": 1759.0,
    "motion": "zoom_in",
-   "crop": "ntv_hq",
-   "brighten": 1.6
+   "crop": "ntv_hq"
   },
   "silence": true,
   "overlays": [
@@ -3369,8 +3372,7 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2682.0,
    "e": 2685.0,
-   "motion": "still_zoom",
-   "crop": "ntv_hq"
+   "motion": "still_zoom"
   },
   "overlays": [
    {
@@ -3631,8 +3633,7 @@
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2793.0,
    "e": 2795.0,
-   "motion": "zoom_in",
-   "crop": "ntv_hq"
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -4780,8 +4781,7 @@
    "type": "split_freeze",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "t_left": 2824.6,
-   "t_right": 2824.9,
-   "crop": "ntv_hq"
+   "t_right": 2824.9
   },
   "overlays": [
    {
@@ -6443,9 +6443,9 @@
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
-   "s": 736.0,
-   "e": 740.0,
-   "motion": "still_zoom"
+   "s": 688.0,
+   "e": 691.0,
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -6453,7 +6453,8 @@
     "color": "red"
    },
    {
-    "type": "caption"
+    "type": "plashka",
+    "text": "запись 2012 года"
    }
   ],
   "n": 105
@@ -6527,9 +6528,9 @@
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
-   "s": 750.0,
-   "e": 753.0,
-   "motion": "zoom_in"
+   "s": 708.0,
+   "e": 711.0,
+   "motion": "zoom_out"
   },
   "overlays": [
    {
