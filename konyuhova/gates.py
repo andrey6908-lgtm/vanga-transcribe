@@ -313,6 +313,19 @@ def gate_photo_caption_source(frames, warn):
                                 "в sources.tsv (подписи не будет, не имя файла)" % (f["id"], b.get("file")))
 
 
+def gate_ntv_plate_required(frames, warn):
+    """координатор 28.12 (п.9): окна НТВ, попадающие на заставку/плашку/титры по NTV_KADRY.tsv
+    (S.NTV_PLATE_WINDOWS), без crop="ntv_plate" — ПРЕДУПРЕЖДЕНИЕ (не блокер, окна приблизительные)."""
+    for f in frames:
+        for b in _ntv_bases(f.get("base")):
+            if "s" not in b or "e" not in b:
+                continue
+            s0, s1 = float(b["s"]), float(b["e"])
+            for d0, d1, why in S.NTV_PLATE_WINDOWS:
+                if s0 < d1 and s1 > d0 and b.get("crop") != "ntv_plate":
+                    warn.append("НТВ БЕЗ ntv_plate: кадр %s %.1f-%.1f с пересекается с %s" % (f["id"], s0, s1, why))
+
+
 def gate_ntv_crop_required(frames, bad):
     for f in frames:
         for b in _ntv_bases(f.get("base")):
@@ -356,6 +369,7 @@ def run(path, block=None):
     gate_voice_slots(frames_all, bad)
     gate_ntv_crop_required(frames_all, bad)     # координатор 28.12: НТВ-кадр без crop — блокер
     gate_ntv_danger_windows(frames_all, warn)   # координатор 28.12: Порошенко/дисклеймер — предупреждение
+    gate_ntv_plate_required(frames_all, warn)   # координатор 28.12 п.9 — заставка/плашка/титры без ntv_plate
     gate_photo_caption_source(frames_all, warn) # находка 28.12 (F306): подпись-фото без sources.tsv
     report = {"block": block, "frames_checked": len(frames), "frames_total": len(frames_all), "bad": bad, "warn": warn}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)

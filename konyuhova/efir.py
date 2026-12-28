@@ -121,6 +121,15 @@ def _dark_surface(seed=7):
 def render_card_base(typ, base, t, dur, frame):
     if typ == "map":
         return render_map(base, t, dur)
+    if typ == "title" and base.get("bg"):
+        # координатор 28.12 (п.7): под титром — затемнённая хроника, не пустой чёрный
+        bg_img = S.render_base(dict(base["bg"]), t, dur, frame)
+        bg_img = C.fade(bg_img, 1 - 0.65)   # «кадр затемняется до 35%» (ЭФИР §2)
+        lay = title_layer(base, t, dur)
+        out = bg_img.convert("RGBA")
+        if lay is not None:
+            out = C.over(out, lay)
+        return out.convert("RGB")
     bg = _dark_surface()
     if typ == "doc":
         lay = doc_layer(base, t, dur)
@@ -207,53 +216,58 @@ def ov_title(ov, t, dur, frame):
 
 
 # ─────────────────────────────────────────────────────────── QUOTE (главный приём фильма)
+QUOTE_PX = 80
+QUOTE_LINE_H = QUOTE_PX * 1.25
+QUOTE_MARGIN = 200
+
+
 def quote_layer(spec, t, dur, frame=None):
+    """координатор 28.12 (перепроба блока 0, п.1): PTSerif-Bold 80px, межстрочный 1,25, отступ 200px,
+    подпись 34px; появление ПО СЛОВАМ — либо по настоящему пословному таймингу врезки (spec['words'],
+    когда build_rask2.py его соберёт из golosa.json[n]['words'] — на 28.12 это поле везде пустое,
+    whisper-пас ещё не делан, см. vrezki_words.py), либо, за неимением реальных данных, равномерно
+    синтетическим тайпингом по длине слова на весь dur кадра — вместо старого «вся строка разом»."""
     words = spec.get("words")
-    lines = spec.get("lines")
+    lines_in = spec.get("lines")
     sign = spec.get("sign")
-    f = C.font("serif", 64)
-    signf = C.font("arimo", 30)
-    margin = 160
-    maxw = W - 2 * margin
+    f = C.font("serif_b", QUOTE_PX)
+    signf = C.font("arimo", 34)
+    maxw = W - 2 * QUOTE_MARGIN
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    n_lines = 0
     if words:
-        # пословный тайминг врезки (ЭФИР §2: «по строкам... или по пословному таймингу врезки, если
-        # в кадре есть n»). words — [{"text":w,"t0":сек-ЛОКАЛЬНО-от-at}], собирает build_rask2.py из
-        # golosa.json[n]["words"] — на 28.12 это поле у всех врезок ПУСТОЕ (whisper-пас ещё не делан,
-        # см. vrezki_words.py), поэтому путь ниже сейчас не исполняется ни на одном кадре; оставлен
-        # готовым — заполнится словами сам, без правки кода, когда results/words_*.json появятся.
-        full = " ".join(w["text"] for w in words)
-        acc = ""
-        for w in words:
-            if t + 1e-6 >= float(w.get("t0", 0.0)):
-                acc = (acc + " " + w["text"]).strip()
-        shown = acc if acc else ""
-        wrapped = C.wrap("«" + shown + ("»" if shown == full else ""), "serif", 64, maxw) if shown else []
-        total_wrapped = C.wrap("«" + full + "»", "serif", 64, maxw)
-        n_lines = len(total_wrapped)
-        y0 = H * 0.5 - (n_lines * 78) / 2
-        for j, wl in enumerate(wrapped):
-            C.tracked(d, W / 2, y0 + j * 78, wl, f, C.WHITE + (255,), 0.0, "ms")
+        toks = [(str(w["text"]), float(w.get("t0", 0.0))) for w in words]
     else:
-        lines = [str(l) for l in (lines or []) if l]
-        if not lines:
+        lines_in = [str(l) for l in (lines_in or []) if l]
+        if not lines_in:
             return None
-        quoted = list(lines)
-        quoted[0] = "«" + quoted[0]
-        quoted[-1] = quoted[-1] + "»"
-        n_lines = len(quoted)
-        y0 = H * 0.5 - (n_lines * 78) / 2
-        for i, ln in enumerate(quoted):
-            k = C.clamp((t - i * 0.9) / 0.35)
-            if k <= 0:
-                continue
-            for wl in C.wrap(ln, "serif", 64, maxw):
-                C.tracked(d, W / 2, y0 + i * 78, wl, f, C.WHITE + (int(255 * k),), 0.0, "ms")
-    if sign and n_lines:
-        ky = C.clamp((t - max(dur - 1.2, 0.3)) / 0.4)
-        C.tracked(d, W / 2, y0 + n_lines * 78 + 50, sign, signf, (200, 200, 200, int(255 * ky)), 0.04, "ms")
+        full = "«" + " ".join(lines_in) + "»"
+        raw_toks = full.split(" ")
+        weights = [max(1, len(w)) for w in raw_toks]
+        total_w = sum(weights)
+        acc = 0.0
+        toks = []
+        for w, wt in zip(raw_toks, weights):
+            toks.append((w, dur * (acc / total_w) * 0.85))
+            acc += wt
+    full_text = " ".join(tok for tok, _ in toks)
+    wrapped = C.wrap(full_text, "serif_b", QUOTE_PX, maxw, track=0.0)
+    n_lines = len(wrapped)
+    if n_lines == 0:
+        return None
+    y0 = H * 0.5 - (n_lines * QUOTE_LINE_H) / 2
+    idx = 0
+    for li, wline in enumerate(wrapped):
+        shown_words = []
+        for w in wline.split(" "):
+            if idx < len(toks) and t + 1e-6 >= toks[idx][1]:
+                shown_words.append(w)
+            idx += 1
+        if shown_words:
+            C.tracked(d, W / 2, y0 + li * QUOTE_LINE_H, " ".join(shown_words), f, C.WHITE + (255,), 0.0, "ms")
+    if sign:
+        ky = C.clamp((t - max(dur - 1.0, 0.3)) / 0.4)
+        C.tracked(d, W / 2, y0 + n_lines * QUOTE_LINE_H + 54, sign, signf, (200, 200, 200, int(255 * ky)), 0.04, "ms")
     return im
 
 
@@ -262,50 +276,97 @@ def ov_quote(ov, t, dur, frame):
 
 
 # ─────────────────────────────────────────────────────────── DOC (документ/страница/заголовок сайта)
+def _autodetect_text_band(img):
+    """координатор 28.12 (п.5): без crop_box — ищем самый крупный текстовый блок. Первая попытка
+    (горизонтальная проекция ТЁМНЫХ пикселей) ловила сплошной чёрный плеер/рекламный блок — он темнее
+    любой строки текста, но у него нет текстуры. Берём энергию ГОРИЗОНТАЛЬНЫХ ПЕРЕПАДОВ яркости по
+    строке (|gx|) вместо средней тьмы: ровная заливка (чёрный плеер, логотип) даёт низкий edge-score,
+    настоящая строка текста (много границ букв) — высокий. Возвращает доли (x0,y0,x1,y1)."""
+    gray = np.asarray(img.convert("L"), dtype=np.float32)
+    h, w = gray.shape
+    gx = np.abs(np.diff(gray, axis=1))
+    row_edge = gx.sum(axis=1)
+    k = max(3, h // 70)
+    kernel = np.ones(k) / k
+    smoothed = np.convolve(row_edge, kernel, mode="same")
+    peak = int(np.argmax(smoothed))
+    thresh = smoothed[peak] * 0.5
+    top, bot = peak, peak
+    while top > 0 and smoothed[top - 1] >= thresh:
+        top -= 1
+    while bot < h - 1 and smoothed[bot + 1] >= thresh:
+        bot += 1
+    col_edge = gx[top:bot + 1].sum(axis=0) if bot > top else np.zeros(w - 1)
+    peak_c = float(col_edge.max()) if col_edge.size else 0.0
+    cols = np.where(col_edge >= peak_c * 0.08)[0] if peak_c > 0 else np.array([])
+    x0, x1 = (int(cols.min()), int(cols.max())) if len(cols) else (0, w)
+    pad_y = max(4, int((bot - top) * 1.4))
+    y0b, y1b = max(0, top - pad_y), min(h, bot + pad_y + 1)
+    pad_x = max(4, int((x1 - x0) * 0.06))
+    x0b, x1b = max(0, x0 - pad_x), min(w, x1 + pad_x)
+    return (x0b / w, y0b / h, x1b / w, y1b / h)
+
+
 def doc_layer(spec, t, dur):
-    cw = int(W * 0.56)
-    ch = int(cw * 440 / 640)
-    card = Image.new("RGB", (cw, ch), (225, 219, 203))
-    cd = ImageDraw.Draw(card)
     file_ = spec.get("file")
     if file_:
-        full = C.foto(file_)
-        iw, ih = full.size
-        if spec.get("screenshot", True):
-            top = int(ih * 0.10)   # рамка браузера — верх 10%
-            full = full.crop((0, top, iw, ih))
-        hl_y = spec.get("hl_y", 0.30)
-        scan = C.kb(full, 1.0, 0.85, 0.5, hl_y, (cw - 50, ch - 140))
-        card.paste(scan, (25, 25))
+        cw, ch = int(W * 0.56), int(W * 0.56 * 440 / 640)
     else:
-        f = C.font("arimo", 40)
+        # координатор 28.12 (п.4): текстовая карточка — 70% кадра, не «марка в углу»
+        cw, ch = int(W * 0.70), int(H * 0.70)
+    card = Image.new("RGB", (cw, ch), (225, 219, 203))
+    cd = ImageDraw.Draw(card)
+    if file_:
+        full = C.foto(file_)
+        crop_box = spec.get("crop_box")
+        if crop_box:
+            iw, ih = full.size
+            bx0, by0, bx1, by1 = crop_box
+            region = full.crop((int(bx0 * iw), int(by0 * ih), int(bx1 * iw), int(by1 * ih)))
+        else:
+            iw, ih = full.size
+            top = int(ih * 0.10)   # рамка браузера — верх 10%
+            stripped = full.crop((0, top, iw, ih))
+            sw, sh = stripped.size
+            bx0, by0, bx1, by1 = _autodetect_text_band(stripped)
+            region = stripped.crop((int(bx0 * sw), int(by0 * sh), int(bx1 * sw), int(by1 * sh)))
+        scan = C.cover(region, (cw - 50, ch - 140), cx=0.5, cy=0.5)
+        card.paste(scan, (25, 25))
+        hl = spec.get("highlight")
+        if hl:
+            hf = C.font("serif_b", 34)
+            hw = cd.textlength(hl[:70], font=hf)
+            mk_y0, mk_y1 = ch - 108, ch - 64
+            cd.rectangle([40, mk_y0, 50 + hw, mk_y1], fill=(255, 221, 64))
+            cd.text((46, ch - 100), hl[:70], font=hf, fill=(140, 20, 16))
+            k = C.clamp((t - 1.2) / 0.5)
+            cd.line([(46, ch - 60), (46 + min(cw - 90, hw * k), ch - 60)], fill=C.RED, width=4)
+        if spec.get("sub"):
+            subf = C.font("arimo", 26)
+            for i, sl in enumerate(C.wrap(spec["sub"], "arimo", 26, cw - 90)[:2]):
+                cd.text((45, ch - 44 + i * 28), sl, font=subf, fill=(90, 86, 78))
+    else:
+        # координатор 28.12 (п.4): Arimo 60px, первая строка жирная Arimo-Bold 72px, центр по вертикали, отступ 120px
         lines = spec.get("text_lines") or [l for l in str(spec.get("text", "")).split("\n") if l]
-        for i, ln in enumerate(lines[:9]):
-            cd.text((45, 36 + i * 52), ln, font=f, fill=(30, 28, 26))
-    hl = spec.get("highlight")
-    hw = 0
-    if hl:
-        hf = C.font("serif_b", 34)
-        hw = cd.textlength(hl[:70], font=hf)
-        mk_y0, mk_y1 = ch - 108, ch - 64
-        cd.rectangle([40, mk_y0, 50 + hw, mk_y1], fill=(255, 221, 64))
-        cd.text((46, ch - 100), hl[:70], font=hf, fill=(140, 20, 16))
-        k = C.clamp((t - 1.2) / 0.5)
-        cd.line([(46, ch - 60), (46 + min(cw - 90, hw * k), ch - 60)], fill=C.RED, width=4)
-    if spec.get("sub"):
-        subf = C.font("arimo", 26)
-        for i, sl in enumerate(C.wrap(spec["sub"], "arimo", 26, cw - 90)[:2]):
-            cd.text((45, ch - 44 + i * 28), sl, font=subf, fill=(90, 86, 78))
+        f0, f1 = C.font("arimo_b", 72), C.font("arimo", 60)
+        line_hs = [72 * 1.25] + [60 * 1.25] * max(0, len(lines) - 1)
+        total_h = sum(line_hs[:len(lines)])
+        y = (ch - total_h) / 2
+        for i, ln in enumerate(lines[:7]):
+            fnt = f0 if i == 0 else f1
+            cd.text((120, y), ln, font=fnt, fill=(30, 28, 26))
+            y += line_hs[i]
     card = card.rotate(-1.5, expand=True, resample=Image.BICUBIC, fillcolor=(28, 28, 30))
     sc = 1.00 + 0.08 * C.clamp(t / max(dur, 0.1))
     cw2, ch2 = max(1, int(card.size[0] * sc)), max(1, int(card.size[1] * sc))
     card = card.resize((cw2, ch2), Image.LANCZOS)
-    shadow, pad = C.shadow_box(card.size, blur=24, a=170)
+    # координатор 28.12 (п.4): тень глубже — смещение (0,24), блюр 60, альфа 60%
+    shadow, pad = C.shadow_box(card.size, blur=60, a=153)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     x0, y0 = (W - cw2) // 2, (H - ch2) // 2
     k_in = C.clamp(t / 0.45)
     shadow.putalpha(Image.eval(shadow.split()[3], lambda v: int(v * k_in)))
-    im.alpha_composite(shadow.convert("RGBA"), (x0 - pad, y0 - pad))
+    im.alpha_composite(shadow.convert("RGBA"), (x0 - pad, y0 - pad + 24))
     cardc = card.convert("RGBA")
     cardc.putalpha(int(255 * C.clamp(k_in * 3)))
     im.alpha_composite(cardc, (x0, y0))
@@ -318,8 +379,9 @@ def ov_doc(ov, t, dur, frame):
 
 # ─────────────────────────────────────────────────────────── MAP (карта эфирного вида)
 def _map_bg(okno):
-    """подложка (18,22,28), суша (44,48,54), границы (90,94,100) 2px, лёгкий рельеф — палитра ровно
-    по ЭФИР §2 «map» (НЕ палитра военной карты Украины из karta.base — та красит по-другому)."""
+    """подложка (18,22,28), суша (52,56,62), границы (120,124,130) 2px, лёгкий рельеф — палитра ровно
+    по правке координатора 28.12 (п.3; НЕ палитра военной карты Украины из karta.base — та красит
+    иначе и мультяшнее)."""
     w, h, s = W, H, 2
     im = Image.new("RGB", (w * s, h * s), (18, 22, 28))
     d = ImageDraw.Draw(im)
@@ -328,12 +390,12 @@ def _map_bg(okno):
         for ring in K.rings(ft):
             pts = o.pts(ring, s)
             if len(pts) > 2:
-                d.polygon(pts, fill=(44, 48, 54))
+                d.polygon(pts, fill=(52, 56, 62))
     for ft in K.feats():
         for ring in K.rings(ft):
             pts = o.pts(ring, s)
             if len(pts) > 2:
-                d.line(pts + [pts[0]], fill=(90, 94, 100), width=2 * s)
+                d.line(pts + [pts[0]], fill=(120, 124, 130), width=2 * s)
     im = im.resize((w, h), Image.LANCZOS)
     a = np.asarray(im, np.float32)
     mask = (a[:, :, 0] > 30).astype(np.float32)
@@ -341,6 +403,13 @@ def _map_bg(okno):
     a += (sh * mask)[:, :, None]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
     return C.vignette(im, 0.30)
+
+
+# координатор 28.12 (п.3): заливка/подпись страны — по умолчанию алая (168,22,32) 40% + свечение
+# 24px для «горячей» страны и светлая (235,235,235) 18% без свечения для остальных (не мультяшный
+# жёлтый); build_rask2.py может переопределить через item['color']/item['fill_a']/item['glow_px'].
+_MAP_HOT_DEFAULT = {"color": (168, 22, 32), "fill_a": 102, "glow_px": 24, "glow": True}
+_MAP_COLD_DEFAULT = {"color": (235, 235, 235), "fill_a": 46, "glow_px": 0, "glow": False}
 
 
 def render_map(base, t, dur):
@@ -351,15 +420,29 @@ def render_map(base, t, dur):
     hi = base.get("highlight")
     if hi:
         items = hi if isinstance(hi, list) else [hi]
-        for it in items:
-            if isinstance(it, dict):
-                nm, col = it.get("name"), tuple(it.get("color", C.RED))
-            else:
-                nm, col = it, C.RED
+        probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+        labf = C.font("arimo", 40)
+        for i, it in enumerate(items):
+            d = it if isinstance(it, dict) else {"name": it}
+            nm = d.get("name")
             if not nm:
                 continue
-            lay = K.country_layer(nm, color=col, fill_a=95, k=C.clamp(t / 0.8), okno=okno)
+            defaults = _MAP_HOT_DEFAULT if i == 0 else _MAP_COLD_DEFAULT
+            col = tuple(d.get("color", defaults["color"]))
+            fill_a = int(d.get("fill_a", defaults["fill_a"]))
+            glow_px = int(d.get("glow_px", defaults["glow_px"]))
+            lay = K.country_layer(nm, color=col, fill_a=fill_a, k=C.clamp(t / 0.8), okno=okno,
+                                   glow=glow_px > 0, glow_px=max(1, glow_px))
             out = Image.alpha_composite(out, lay)
+            label = d.get("label")
+            if label:
+                cen = K.country_centroid(nm, okno)
+                if cen:
+                    cx, cy = cen
+                    dd = ImageDraw.Draw(out)
+                    a = int(255 * 0.85 * C.clamp(t / 0.8))
+                    tw = probe.textlength(label, font=labf)
+                    dd.text((cx - tw / 2, cy - 20), label, font=labf, fill=C.WHITE + (a,))
     route = base.get("route")
     if route:
         pts = [K.CITIES[p] if isinstance(p, str) else (p["lon"], p["lat"]) for p in route]
@@ -438,30 +521,43 @@ def _spectrogram_img(path, start, dur_, w, h):
     return Image.fromarray(img, "L").resize((w, h), Image.BILINEAR)
 
 
+WAVE_GREY = (200, 200, 200)
+WAVE_PANEL_BG = (14, 16, 20)
+WAVE_GRID = (30, 32, 36)
+
+
 def wave_layer(spec, t, dur, frame=None):
+    """координатор 28.12 (п.6): обе дорожки светло-серые (не красная/синяя), метка красная 3px,
+    подписи Oswald 44px, дорожки выше (220px), тёмная панель с сеткой под ними."""
     tracks = spec.get("tracks") or []
     if not tracks:
         return None
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     n_tr = len(tracks)
-    band_h = 180
+    band_h = 220
     y0_base = H / 2 - (n_tr * band_h) / 2
     x0, x1 = 240, W - 240
+    pad = 40
+    panel = [x0 - pad, y0_base - pad, x1 + pad, y0_base + n_tr * band_h + pad]
+    d.rectangle(panel, fill=WAVE_PANEL_BG + (235,))
+    for gx in range(int(panel[0]), int(panel[2]), 110):
+        d.line([(gx, panel[1]), (gx, panel[3])], fill=WAVE_GRID + (255,), width=1)
+    for gy in range(int(panel[1]), int(panel[3]), 60):
+        d.line([(panel[0], gy), (panel[2], gy)], fill=WAVE_GRID + (255,), width=1)
     frac = C.clamp(t / max(dur, 0.1))
     marker_x = x0 + (x1 - x0) * frac
     for ti, tr in enumerate(tracks):
         label = str(tr.get("label", "?")).upper()
-        color = S.BLUE if tr.get("color") == "blue" else C.RED
         file_ = tr.get("file")
         path = S.apath("clips", file_) if file_ else None
         s_ = float(tr.get("s", 0.0))
         e_ = float(tr.get("e", s_ + max(dur, 0.1)))
         yc = y0_base + ti * band_h + band_h / 2
         hmax = band_h * 0.38
-        f = C.font("head", 40)
+        f = C.font("head", 44)
         C.tracked(d, x0 - 20, yc - band_h * 0.30, label, f, C.WHITE + (220,), 0.06, "ls")
-        d.line([(x0, yc), (x1, yc)], fill=color + (80,), width=1)
+        d.line([(x0, yc), (x1, yc)], fill=WAVE_GREY + (70,), width=1)
         if tr.get("spectrogram"):
             simg = _spectrogram_img(path, s_, e_ - s_, int(x1 - x0), int(hmax * 2))
             rgb = Image.merge("RGBA", (simg, simg, simg, Image.new("L", simg.size, 200)))
@@ -474,8 +570,8 @@ def wave_layer(spec, t, dur, frame=None):
                 px = x0 + (x1 - x0) * j / max(1, len(env) - 1)
                 hh = max(1.5, (0.12 + 0.88 * v) * hmax)
                 a_fade = 1.0 if px <= marker_x else 0.25
-                d.rectangle([px - 1.6, yc - hh, px + 1.6, yc + hh], fill=color + (int(230 * a_fade),))
-        d.line([(marker_x, yc - band_h * 0.42), (marker_x, yc + band_h * 0.42)], fill=C.WHITE + (200,), width=2)
+                d.rectangle([px - 1.6, yc - hh, px + 1.6, yc + hh], fill=WAVE_GREY + (int(230 * a_fade),))
+    d.line([(marker_x, panel[1]), (marker_x, panel[3])], fill=(220, 30, 26, 235), width=3)
     return im
 
 
@@ -484,23 +580,24 @@ def ov_wave(ov, t, dur, frame):
 
 
 # ─────────────────────────────────────────────────────────── LOWER_THIRD / CAPTION (CNN/НТВ-«шапка»)
-def _chrome_block(bw, bh, a):
-    """общая «подложка» lower_third/caption: градиент слева-направо чёрный 70%→0%, красная полоса 8px."""
-    im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-    grad = np.zeros((bh, bw), np.uint8)
+def _chrome_block(bw, bh, a, grad_frac=0.6, bg_alpha=0.75, stripe_w=10):
+    """общая «подложка» lower_third/caption: градиент слева-направо чёрный (bg_alpha)→0% в пределах
+    grad_frac ширины (дальше прозрачно), красная полоса stripe_w px — координатор 28.12 (п.2):
+    «сейчас еле видно» — подложка плотнее (0,70→0,75) и падает круче (на 60% ширины, не на всю)."""
     xs = np.arange(bw)
-    row = (255 * 0.70 * (1 - xs / max(1, bw)) * a).astype(np.uint8)
-    grad[:, :] = row
+    frac = np.clip(xs / max(1, bw * grad_frac), 0, 1)
+    row = (255 * bg_alpha * (1 - frac) * a).astype(np.uint8)
     base_black = np.zeros((bh, bw, 4), np.uint8)
     base_black[:, :, 0:3] = 6
-    base_black[:, :, 3] = grad
+    base_black[:, :, 3] = np.tile(row, (bh, 1))
     im = Image.fromarray(base_black, "RGBA")
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, 8, bh], fill=C.RED + (int(255 * a),))
+    d.rectangle([0, 0, stripe_w, bh], fill=C.RED + (int(255 * a),))
     return im
 
 
 def ov_lower_third(ov, t, dur, frame):
+    """координатор 28.12 (п.2): имя Oswald-Bold 68px, подстрока Arimo 34px, высота 140px, полоса 10px."""
     name = str(ov.get("name", ""))
     sub = ov.get("sub")
     k_in = C.out_cubic(C.clamp(t / 0.3))
@@ -509,19 +606,19 @@ def ov_lower_third(ov, t, dur, frame):
     if a <= 0 or not name:
         return None
     probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    namef = C.font("head", 54)
+    namef = C.font("head", 68)
     tw = probe.textlength(name, font=namef)
-    bw = int(min(900, max(420, tw + 220)))
-    bh = 120
+    bw = int(min(960, max(480, tw + 240)))
+    bh = 140
     x0 = S.SAFE_X + int((1 - k_in) * -260)
     y0 = H - 96 - bh
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     im.alpha_composite(_chrome_block(bw, bh, a), (x0, y0))
     d = ImageDraw.Draw(im)
-    d.text((x0 + 30, y0 + 40), name, font=namef, fill=C.WHITE + (int(255 * a),))
+    d.text((x0 + 34, y0 + 48), name, font=namef, fill=C.WHITE + (int(255 * a),))
     if sub:
-        subf = C.font("arimo", 30)
-        d.text((x0 + 30, y0 + 80), str(sub), font=subf, fill=C.GREY + (int(230 * a),))
+        subf = C.font("arimo", 34)
+        d.text((x0 + 34, y0 + 96), str(sub), font=subf, fill=C.GREY + (int(230 * a),))
     return im
 
 
@@ -537,46 +634,39 @@ def ov_caption(ov, t, dur, frame):
     k_out = C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0
     a = min(1.0, k_out)
     probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    f = C.font("head_r", 34)
+    f = C.font("head_r", 36)
     tw = probe.textlength(str(text), font=f)
-    bw = int(min(900, max(380, tw + 160)))
-    bh = 86
+    bw = int(min(960, max(400, tw + 180)))
+    bh = 96
     x0 = S.SAFE_X + int((1 - k_in) * -260)
     y0 = H - 96 - bh
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     im.alpha_composite(_chrome_block(bw, bh, a), (x0, y0))
     d = ImageDraw.Draw(im)
-    d.text((x0 + 26, y0 + 26), str(text), font=f, fill=C.WHITE + (int(255 * a),))
+    d.text((x0 + 30, y0 + 30), str(text), font=f, fill=C.WHITE + (int(255 * a),))
     return im
 
 
 # ─────────────────────────────────────────────────────────── STAMP (угловая отметка)
-_CORNERS = {
-    "tl": lambda w, h: (S.SAFE_X + 10, S.SAFE_Y + 30, "la"),
-    "tr": lambda w, h: (W - S.SAFE_X - 10, S.SAFE_Y + 30, "ra"),
-    "bl": lambda w, h: (S.SAFE_X + 10, H - S.SAFE_Y - 60, "la"),
-    "br": lambda w, h: (W - S.SAFE_X - 10, H - S.SAFE_Y - 60, "ra"),
-}
-
-
 def ov_stamp(ov, t, dur, frame):
+    """координатор 28.12 (п.8): ТОЛЬКО верхний правый угол (у штампа, в отличие от lower_third, нет
+    красной полосы — она признак нижней трети), 32px."""
     text = str(ov.get("text", "")).upper()
     if not text:
         return None
-    corner = ov.get("corner", "tr")
     k = min(C.clamp(t / 0.25), C.clamp((dur - t) / 0.2) if dur > 0.2 else 1.0)
     if k <= 0:
         return None
-    x, y, anchor = _CORNERS.get(corner, _CORNERS["tr"])(W, H)
+    x, y = W - S.SAFE_X - 10, S.SAFE_Y + 40
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    f = C.font("arimo", 28)
+    f = C.font("arimo", 32)
     a = int(255 * 0.85 * k)
     probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
     tw = probe.textlength(text, font=f)
-    tx = x - tw if anchor == "ra" else x
+    tx = x - tw
     d.text((tx, y), text, font=f, fill=C.WHITE + (a,))
-    d.line([(tx, y + 34), (tx + tw, y + 34)], fill=C.WHITE + (int(a * 0.6),), width=1)
+    d.line([(tx, y + 40), (tx + tw, y + 40)], fill=C.WHITE + (int(a * 0.6),), width=1)
     return im
 
 

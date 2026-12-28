@@ -324,7 +324,24 @@ def _city_layer(names, k, okno, px, side, dot, color):
     return C.done(im)
 
 
-def country_layer(name, color=C.RED, fill_a=90, k=1.0, okno=UA, glow=True):
+def country_centroid(name, okno=UA):
+    """центр самого крупного видимого кольца страны в данном окне — для подписи (ЭФИР, правка 28.12)."""
+    best = None
+    for ft in feats():
+        if name_of(ft) != name:
+            continue
+        for ring in rings(ft):
+            if len(ring) < 3:
+                continue
+            pts = okno.pts(ring)
+            xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+            area = (max(xs) - min(xs)) * (max(ys) - min(ys))
+            if best is None or area > best[0]:
+                best = (area, sum(xs) / len(xs), sum(ys) / len(ys))
+    return (best[1], best[2]) if best else None
+
+
+def country_layer(name, color=C.RED, fill_a=90, k=1.0, okno=UA, glow=True, glow_px=6):
     """заливка одной страны по имени ADMIN (ЭФИР «подсветка страны») — в отличие от zone_layer
     (который рисует произвольный полигон координат) тут контур берётся прямо из geo/ne50.geojson,
     чтобы для map {highlight: "Ukraine"/...} не нужно было руками обводить границу."""
@@ -345,7 +362,7 @@ def country_layer(name, color=C.RED, fill_a=90, k=1.0, okno=UA, glow=True):
     if not found:
         return C.done(im)
     if glow:
-        im = im.filter(ImageFilter.GaussianBlur(3 * SS))
+        im = im.filter(ImageFilter.GaussianBlur(glow_px * SS))
     return C.done(im)
 
 

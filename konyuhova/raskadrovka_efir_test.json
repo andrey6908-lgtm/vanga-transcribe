@@ -28,7 +28,7 @@
     "lines": [
      "Я думаю, она отойдёт всё равно к России"
     ],
-    "sign": "Федора Конюхова, 2023"
+    "sign": "Федора Конюхова · 2023"
    }
   ],
   "n": 1
@@ -44,27 +44,18 @@
    "highlight": [
     {
      "name": "Ukraine",
-     "color": [
-      204,
-      34,
-      30
-     ]
+     "label": "УКРАИНА"
     },
     {
      "name": "Belarus",
-     "color": [
-      200,
-      160,
-      40
-     ]
+     "label": "БЕЛАРУСЬ"
     }
    ]
   },
   "overlays": [
    {
     "type": "stamp",
-    "text": "ЭФИР НТВ · 08.10.2023",
-    "corner": "tr"
+    "text": "ЭФИР НТВ · 08.10.2023"
    }
   ]
  },
@@ -96,7 +87,16 @@
   "t1": 10.1,
   "base": {
    "type": "title",
-   "text": "БЕЛОРУССКАЯ ВАНГА"
+   "text": "БЕЛОРУССКАЯ ВАНГА",
+   "sub": "один из них спас ей жизнь",
+   "bg": {
+    "type": "video",
+    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+    "s": 2050.0,
+    "e": 2052.5,
+    "motion": "slow_push",
+    "crop": "ntv_hq"
+   }
   }
  },
  {
@@ -117,8 +117,7 @@
   "base": {
    "type": "doc",
    "file": "doc_ntv_2793652.png",
-   "highlight": "когда наступит разгром режима Зеленского",
-   "hl_y": 0.4
+   "highlight": "когда наступит разгром режима Зеленского"
   }
  },
  {
@@ -139,8 +138,7 @@
      "label": "ДИКТОР КАНАЛА",
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2827.35,
-     "e": 2830.0,
-     "color": "blue"
+     "e": 2830.0
     }
    ]
   }
@@ -154,7 +152,8 @@
    "type": "photo",
    "file": "YT_P0lVzwv4L1c_245s.jpg",
    "motion": "parallax",
-   "cy": 0.33
+   "cy": 0.33,
+   "crop": "ntv_plate"
   },
   "overlays": [
    {
@@ -179,8 +178,7 @@
   "overlays": [
    {
     "type": "stamp",
-    "text": "АРХИВ · 1941",
-    "corner": "tr"
+    "text": "АРХИВ · 1941"
    }
   ]
  },
@@ -201,8 +199,7 @@
   "overlays": [
    {
     "type": "stamp",
-    "text": "−30 с",
-    "corner": "tr"
+    "text": "−30 с"
    }
   ]
  },
