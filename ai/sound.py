@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""ЗВУК РОЛИКА ПРО ИНФЛЯЦИЮ, СВОИМ КОДОМ (уровни музыки и эффектов снижены по его правке 27.12): музыка (синтез) + шумовые эффекты + сведение с голосом.
+Ни стока, ни чужих треков — всё считается numpy. Выход: vvp/out/mix.wav (48 кГц, стерео).
+
+Музыка собирается по «карте секций»: у каждой секции свой характер (спокойно, драйв,
+темно, подъём, финал), а не одна петля на весь ролик — иначе под картинку не ляжет."""
+import json, os, subprocess, sys
+import numpy as np
+from timeline import build
+
+SR = 48000
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+CLIPS = os.path.join(HERE, "voice", "clips")
+BPM = 100.0
+BEAT = 60.0 / BPM
+
+A = 440.0
+def note(semitone_from_a4, octave_shift=0):
+    return A * (2 ** ((semitone_from_a4 + 12 * octave_shift) / 12.0))
+
+# Am – F – C – G, по два такта (4/4)
+PROG = [[-12, -3, 4], [-16, -4, 0], [-9, -5, 3], [-14, -2, 2]]
+ROOTS = [-12, -16, -9, -14]
+
+
+def env(n, a=0.005, d=0.12, s=0.0, r=0.05, sus=0.0):
+    """Простая ADSR-огибающая длиной n отсчётов."""
+    e = np.zeros(n, dtype=np.float32)
+    na, nd = int(a * SR), int(d * SR)
+    na = min(na, n)
+    e[:na] = np.linspace(0, 1, na, dtype=np.float32)
+    nd = min(nd, n - na)
+    if nd > 0:
+        e[na:na + nd] = np.linspace(1, sus if sus else 0.0, nd, dtype=np.float32)
+    if sus:
+        e[na + nd:] = sus
+        nr = min(int(r * SR), n - na - nd)
+        if nr > 0:
+            e[n - nr:] = np.linspace(sus, 0, nr, dtype=np.float32)
+    return e
+
+
+def tone(freq, dur, kind="sine", detune=0.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = freq * (1 + detune)
+    if kind == "sine":
+        return np.sin(2 * np.pi * f * t).astype(np.float32)
+    if kind == "tri":
+        return (2 / np.pi * np.arcsin(np.sin(2 * np.pi * f * t))).astype(np.float32)
+    if kind == "saw":
+        x = (t * f) % 1.0
+        return (2 * x - 1).astype(np.float32) * 0.6
+    return np.sin(2 * np.pi * f * t).astype(np.float32)
+
+
+def box(x, k):
+    """Скользящее среднее за O(n) — через кумулятивную сумму, не свёрткой."""
+    k = max(1, int(k))
+    c = np.cumsum(np.concatenate([np.zeros(1, dtype=np.float64), x.astype(np.float64)]))
+    y = np.empty_like(x, dtype=np.float32)
+    n = len(x)
+    half = k // 2
+    i0 = np.clip(np.arange(n) - half, 0, n)
+    i1 = np.clip(np.arange(n) - half + k, 0, n)
+    y[:] = ((c[i1] - c[i0]) / np.maximum(1, i1 - i0)).astype(np.float32)
+    return y
+
+
+def lp(x, cut):
+    """Однополюсный ФНЧ: рекурсия через scipy.lfilter (быстро), иначе — каскад скользящих средних."""
+    cut = float(np.mean(cut))
+    a = float(np.exp(-2 * np.pi * cut / SR))
+    try:
+        from scipy.signal import lfilter
+        return lfilter([1 - a], [1, -a], x).astype(np.float32)
+    except Exception:
+        k = max(1, int(SR / max(cut, 20.0)))
+        return box(box(x, k), k)
+
+
+def hp(x, cut):
+    return (x - lp(x, cut)).astype(np.float32)
+
+
+def place(buf, x, at, gain=1.0):
+    i = int(at * SR)
+    if i < 0:
+        x = x[-i:]
+        i = 0
+    j = min(len(buf), i + len(x))
+    if j > i:
+        buf[i:j] += x[:j - i] * gain
+
+
+# ───────────────────────── ударные ─────────────────────────
+def kick(dur=0.34):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = 110 * np.exp(-t * 38) + 42
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR).astype(np.float32)
+    x *= np.exp(-t * 9.0)
+    x += np.random.default_rng(1).normal(0, 1, n).astype(np.float32) * np.exp(-t * 260) * 0.25
+    return np.tanh(x * 1.6) * 0.9
+
+
+def snare(dur=0.26):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    nz = np.random.default_rng(3).normal(0, 1, n).astype(np.float32)
+    x = hp(nz, 1400) * np.exp(-t * 17) + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 26) * 0.5
+    return x * 0.55
+
+
+def hat(dur=0.08, open_=False):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    nz = np.random.default_rng(5).normal(0, 1, n).astype(np.float32)
+    return hp(nz, 7000) * np.exp(-t * (14 if open_ else 48)) * 0.3
+
+
+def clap(dur=0.3):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    nz = np.random.default_rng(9).normal(0, 1, n).astype(np.float32)
+    e = np.exp(-t * 13) + 0.6 * np.exp(-((t - 0.012) ** 2) / 1e-5) + 0.4 * np.exp(-((t - 0.026) ** 2) / 1e-5)
+    return hp(nz, 1100) * e * 0.4
+
+
+# ───────────────────────── эффекты ─────────────────────────
+def whoosh(dur=0.55, up=True, bright=1.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    nz = np.random.default_rng(int(dur * 1000) % 1000).normal(0, 1, n).astype(np.float32)
+    k = (t / dur) if up else (1 - t / dur)
+    x = hp(nz, 400) * (0.3 + 0.7 * k) * np.sin(np.pi * t / dur) ** 1.5
+    x = x * (0.6 + 0.4 * bright)
+    return x * 0.5
+
+
+def impact(dur=1.4, low=52):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    x = np.sin(2 * np.pi * low * t) * np.exp(-t * 4.2)
+    x += np.sin(2 * np.pi * low * 1.5 * t) * np.exp(-t * 7) * 0.4
+    nz = np.random.default_rng(13).normal(0, 1, n).astype(np.float32)
+    x += hp(nz, 2000) * np.exp(-t * 22) * 0.35
+    tail = lp(np.random.default_rng(17).normal(0, 1, n).astype(np.float32), 1800) * np.exp(-t * 3.0) * 0.1
+    return np.tanh((x + tail) * 1.3) * 0.85
+
+
+def riser(dur=1.6):
+    """Подъём перед ударом: шум «раскрывается» вверх (смесь трёх полос) плюс восходящий тон.
+    Частоту фильтра менять по времени нельзя — поэтому смешиваем три фиксированные полосы."""
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    k = (t / dur) ** 1.7
+    nz = np.random.default_rng(23).normal(0, 1, n).astype(np.float32)
+    low, mid, high = hp(nz, 400), hp(nz, 1800), hp(nz, 5200)
+    band = low * (1 - k) + mid * np.clip(1 - np.abs(k - 0.5) * 2, 0, 1) + high * k
+    x = band * k * 0.45
+    f = 180 * (1 + 3.2 * k)
+    x += np.sin(2 * np.pi * np.cumsum(f) / SR).astype(np.float32) * k * 0.18
+    return x.astype(np.float32)
+
+
+def tick(dur=0.07, f=2300):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    return (np.sin(2 * np.pi * f * t) * np.exp(-t * 90) * 0.35).astype(np.float32)
+
+
+def coin_s(dur=0.4):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    x = np.sin(2 * np.pi * 1180 * t) * np.exp(-t * 11) + np.sin(2 * np.pi * 1760 * t) * np.exp(-t * 14) * 0.7
+    return (x * 0.28).astype(np.float32)
+
+
+def pop(dur=0.5):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    nz = np.random.default_rng(31).normal(0, 1, n).astype(np.float32)
+    x = nz * np.exp(-t * 55) * 0.8 + np.sin(2 * np.pi * 90 * t) * np.exp(-t * 16) * 0.5
+    return np.tanh(x * 1.4) * 0.7
+
+
+def rumble(dur=4.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    nz = np.random.default_rng(37).normal(0, 1, n).astype(np.float32)
+    x = lp(nz, 120) * np.sin(np.pi * t / dur) ** 0.6
+    x += np.sin(2 * np.pi * 38 * t) * 0.3 * np.sin(np.pi * t / dur)
+    return x * 0.55
+
+
+# ───────────────────────── музыка ─────────────────────────
+# (t0, уровень, характер)
+def sections(tl, total):
+    """Характер музыки по ходу ролика: тревога в прологе, светлый «остров», давление
+    на шринкфляции и налоге, подъём на второй стороне, темнота на дефляции, финал."""
+    def st(i):
+        return tl[i]["start"]
+    return [(0.0, 0.5, "calm"), (st(0), 0.7, "dark"), (st(2), 0.85, "drive"), (st(5), 0.8, "air"),
+            (st(8), 0.95, "lift"), (st(9), 0.85, "drive"), (st(11), 0.9, "tense"), (st(13), 0.75, "dark"),
+            (st(15), 0.95, "lift"), (st(18), 0.9, "tense"), (st(20), 0.7, "dark"), (st(21), 0.9, "drive"),
+            (st(23), 1.0, "final"), (total, 0.0, "end")]
+
+
+def mode_at(secs, t):
+    cur = secs[0]
+    for s in secs:
+        if t >= s[0]:
+            cur = s
+        else:
+            break
+    return cur[1], cur[2]
+
+
+def music(total, tl):
+    n = int(total * SR)
+    buf = np.zeros(n, dtype=np.float32)
+    secs = sections(tl, total)
+    nbeats = int(total / BEAT) + 1
+    for b in range(nbeats):
+        t = b * BEAT
+        lvl, mode = mode_at(secs, t)
+        if mode == "end" or lvl <= 0:
+            continue
+        bar = (b // 4) % 4
+        chord = PROG[bar]
+        root = ROOTS[bar]
+        beat_in_bar = b % 4
+        # бас
+        if mode != "air":
+            bl = 0.30 * lvl * (1.0 if mode in ("drive", "lift", "final") else 0.75)
+            x = tone(note(root, -1), BEAT * 0.95, "tri") * env(int(BEAT * 0.95 * SR), 0.01, 0.5, 0, 0.1, 0.5)
+            place(buf, lp(x, 420), t, bl)
+        # ударные
+        if mode in ("drive", "lift", "final", "tense"):
+            if beat_in_bar in (0, 2) or (mode == "final" and beat_in_bar == 3):
+                place(buf, kick(), t, 0.52 * lvl)
+            if beat_in_bar in (1, 3):
+                place(buf, (clap() if mode != "tense" else snare()), t, 0.30 * lvl)
+            for h in range(2 if mode != "final" else 4):
+                place(buf, hat(0.07, h % 2 == 1), t + h * BEAT / (2 if mode != "final" else 4), 0.22 * lvl)
+        if mode == "dark":
+            if beat_in_bar == 0:
+                place(buf, kick(0.5), t, 0.45 * lvl)
+            place(buf, hat(0.1, True), t + BEAT * 0.5, 0.10 * lvl)
+        # аккорд-pad
+        if beat_in_bar == 0:
+            for s in chord:
+                x = tone(note(s), BEAT * 4.0, "saw", 0.004)
+                e = env(len(x), 0.35, 1.2, 0, 0.9, 0.42)
+                place(buf, lp(x * e, 900 if mode != "dark" else 480), t, 0.055 * lvl)
+        # арпеджио
+        if mode in ("drive", "lift", "final", "air"):
+            steps = [0, 1, 2, 1] if mode != "final" else [0, 2, 1, 2]
+            s = chord[steps[beat_in_bar] % 3]
+            for k in (0, 1):
+                x = tone(note(s, 1), 0.28, "tri")
+                x = x * env(len(x), 0.004, 0.26)
+                place(buf, x, t + k * BEAT / 2, (0.10 if mode != "air" else 0.14) * lvl * (1.0 if k == 0 else 0.6))
+        if mode == "lift" and beat_in_bar == 0:
+            x = tone(note(chord[2], 2), 1.4, "sine") * env(int(1.4 * SR), 0.5, 0.9, 0, 0.3, 0.3)
+            place(buf, x, t, 0.07 * lvl)
+    return buf
+
+
+def sfx(total, tl):
+    n = int(total * SR)
+    buf = np.zeros(n, dtype=np.float32)
+    st = [b["start"] for b in tl]
+    # смена сцены — короткий свуш, заметно тише голоса
+    for s_ in st:
+        place(buf, whoosh(0.5, True, 0.7), s_ - 0.18, 0.30)
+    ev = [(0.02, "impact", 0.6), (0.3, "riser", 0.4),
+          (st[0] + 1.6, "tick", 0.7), (st[0] + 3.05, "impact", 0.6),
+          (st[1] + 0.2, "rumble", 0.5), (st[1] + 3.3, "tick", 0.6),
+          (st[2] + 0.1, "impact", 0.6), (st[2] + 2.2, "tick", 0.6),
+          (st[3] + 2.4, "tick", 0.6), (st[3] + 3.5, "whoosh", 0.4),
+          (st[4] + 2.0, "tick", 0.6),
+          (st[5] + 0.3, "whoosh", 0.4), (st[5] + 4.3, "tick", 0.7),
+          (st[6] + 0.6, "coin", 0.7), (st[6] + 0.9, "coin", 0.6), (st[6] + 1.3, "coin", 0.6),
+          (st[7] + 1.7, "impact", 0.6), (st[7] + 2.7, "tick", 0.6),
+          (st[8] + 2.0, "riser", 0.5), (st[8] + 3.05, "impact", 0.7),
+          (st[9] + 2.5, "whoosh", 0.4), (st[9] + 3.7, "tick", 0.6),
+          (st[10] + 0.5, "tick", 0.6), (st[10] + 4.0, "tick", 0.6), (st[10] + 7.5, "tick", 0.6),
+          (st[11] + 0.1, "impact", 0.7), (st[11] + 3.1, "tick", 0.6),
+          (st[12] + 1.0, "tick", 0.6), (st[12] + 2.3, "tick", 0.6),
+          (st[13] + 1.4, "riser", 0.45), (st[13] + 1.95, "impact", 0.7),
+          (st[14] + 1.5, "tick", 0.5),
+          (st[15] + 0.6, "whoosh", 0.5), (st[15] + 1.25, "impact", 0.6),
+          (st[16] + 0.5, "tick", 0.6), (st[16] + 4.3, "coin", 0.6),
+          (st[17] + 0.4, "whoosh", 0.4), (st[17] + 2.7, "tick", 0.6),
+          (st[18] + 1.6, "riser", 0.5), (st[18] + 2.9, "impact", 0.8),
+          (st[19] + 3.9, "tick", 0.6), (st[19] + 4.7, "impact", 0.5),
+          (st[20] + 0.1, "rumble", 0.6), (st[20] + 4.1, "tick", 0.5),
+          (st[21] + 0.9, "whoosh", 0.4), (st[21] + 2.9, "tick", 0.6),
+          (st[22] + 1.3, "tick", 0.6), (st[22] + 2.3, "tick", 0.6), (st[22] + 3.1, "tick", 0.6), (st[22] + 4.0, "tick", 0.6),
+          (st[23] + 2.1, "impact", 0.6),
+          (st[24] + 2.4, "coin", 0.6),
+          (st[25] + 0.05, "impact", 0.7), (st[25] + 0.5, "coin", 0.6)]
+    mk = {"impact": impact, "riser": riser, "tick": tick, "coin": coin_s, "pop": pop, "rumble": rumble,
+          "whoosh": lambda: whoosh(0.6)}
+    for at, kind, g in ev:
+        x = mk[kind]()
+        off = -1.5 if kind == "riser" else (-1.0 if kind == "rumble" else 0.0)
+        place(buf, x, at + off, g * 0.45)
+    return buf
+
+
+def voice(total, tl):
+    """Голос: каждая реплика ставится на своё место таймлайна."""
+    n = int(total * SR)
+    buf = np.zeros(n, dtype=np.float32)
+    for b in tl:
+        p = os.path.join(CLIPS, "seg_%03d.mp3" % b["n"])
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                             capture_output=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32).copy()
+        place(buf, x, b["voice_at"], 1.0)
+    return buf
+
+
+def duck(mus, voc, amount=0.68, attack=0.08, release=0.5):
+    """Сайдчейн: музыка приседает под голосом."""
+    envv = box(np.abs(voc), int(0.02 * SR))
+    envv = envv / (envv.max() + 1e-9)
+    gate = np.clip(envv * 6.0, 0, 1)
+    sm = box(box(gate, int(attack * SR)), int(release * SR))
+    sm = np.clip(sm * 1.6, 0, 1)
+    return mus * (1 - amount * sm)
+
+
+def main():
+    tl, total = build()
+    os.makedirs(OUT, exist_ok=True)
+    print("звук: %.1f с" % total, flush=True)
+    voc = voice(total, tl)
+    print("голос собран", flush=True)
+    mus = music(total, tl)
+    print("музыка собрана", flush=True)
+    fx = sfx(total, tl)
+    print("эффекты собраны", flush=True)
+    n = int(total * SR)
+    for arr in (voc, mus, fx):
+        assert len(arr) >= n - 10
+    voc = voc[:n]; mus = mus[:n]; fx = fx[:n]
+    voc = voc / (np.percentile(np.abs(voc), 99.5) + 1e-9) * 0.62
+    mus = mus / (np.percentile(np.abs(mus), 99.5) + 1e-9) * 0.20
+    fx = fx / (np.percentile(np.abs(fx), 99.9) + 1e-9) * 0.20
+    mus = duck(mus, voc)
+    mix = voc + mus + fx
+    # лёгкая стерео-ширина для музыки и эффектов, голос по центру
+    side = box(mus + fx, int(0.012 * SR)) * 0.18
+    L = np.tanh((mix + side) * 1.05)
+    R = np.tanh((mix - side) * 1.05)
+    st = np.stack([L, R], axis=1)
+    raw = (np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes()
+    dst = os.path.join(OUT, "mix.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", dst], input=raw, check=True)
+    print("готово:", dst, "%.1f МБ" % (os.path.getsize(dst) / 1e6))
+
+
+if __name__ == "__main__":
+    main()
