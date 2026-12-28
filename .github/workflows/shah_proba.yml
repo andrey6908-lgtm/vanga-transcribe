@@ -23,6 +23,9 @@ on:
       dubli_ladya:
         description: "dubli_d2: переопределить написание «ладья» для этой пробы (пусто = не менять, «ладь-Я»)"
         default: ""
+      dubli_pron:
+        description: "dubli_d2: JSON-словарь {слово: написание} поверх PRONOUNCE для этой пробы (пусто = нет)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -63,12 +66,14 @@ jobs:
           DUBLI_K: ${{ inputs.dubli_k }}
           DUBLI_START: ${{ inputs.dubli_start }}
           DUBLI_LADYA: ${{ inputs.dubli_ladya }}
+          DUBLI_PRON: ${{ inputs.dubli_pron }}
         run: |
           cd shah && mkdir -p voice/src voice/dubli
           gh release download shah -R ${{ github.repository }} -p segments.json -D voice/src --clobber
           gh release download shah -R ${{ github.repository }} -p dubl_varianty.txt -D voice/dubli --clobber || true
           [ -n "$DUBLI_N" ] || unset DUBLI_N; [ -n "$DUBLI_K" ] || unset DUBLI_K
           [ -n "$DUBLI_START" ] || unset DUBLI_START; [ -n "$DUBLI_LADYA" ] || unset DUBLI_LADYA
+          [ -n "$DUBLI_PRON" ] || unset DUBLI_PRON
           python3 dubli_delo2.py && cd voice/dubli && gh release upload shah dubl_*.mp3 dubl_varianty.txt -R ${{ github.repository }} --clobber
       - name: калибровка детектора ударения
         if: inputs.mode == 'calib'
