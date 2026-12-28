@@ -1279,20 +1279,26 @@ def main():
             if fr.get("overlays") and any(ov.get("type") == "voice_diagram" for ov in fr["overlays"]):
                 if fr.get("n") not in gol_ns:
                     holes.append("%s: voice_diagram без соответствующей реплики в GOLOSA.tsv (n=%r)" % (fr["id"], fr.get("n")))
-    # ---------- правило кадрирования (координатор 27.12): когда ляжет crop:"zoom" в движке — ВСЕМ
-    # кадрам источника NTV_Zhivaya_Vanga_20231008.mp4 ставим crop="zoom" вместо "bl" (снимает вшитые
-    # плашки сверху/снизу); 4C0b5tzLysw остаётся "bl". Одно правило, не руками по кадрам.
-    def _apply_crop_zoom(base):
+    # ---------- правило кадрирования (координатор, обновлено 28.12 — НТВ-ассет заменён на 1920×1080):
+    # ВСЕМ кадрам источника NTV_Zhivaya_Vanga_20231008.mp4 ставим crop="ntv_hq" (было "zoom", до него
+    # "bl") — окно 1280×720 со смещением x=320,y=176, заводит агент сборки в движке. 4C0b5tzLysw
+    # остаётся "bl" (из таблицы, как есть). Хроника Нью-Йорка (newyork_1980_night_archival_yt_*) —
+    # crop="bottom", у неё в таблице нет своего crop= токена вовсе, ставим по имени файла. Одно место,
+    # не руками по кадрам; больше ничего не трогаю.
+    NEWYORK_FILE = "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4"
+    def _apply_crop_rules(base):
         if not isinstance(base, dict):
             return
-        if base.get("file") == NTV_FILE and base.get("crop") == "bl":
-            base["crop"] = "zoom"
+        if base.get("file") == NTV_FILE and base.get("crop") in ("bl", "zoom"):
+            base["crop"] = "ntv_hq"
+        elif base.get("file") == NEWYORK_FILE:
+            base["crop"] = "bottom"
         for side in ("left", "right"):
-            _apply_crop_zoom(base.get(side))
+            _apply_crop_rules(base.get(side))
         for it in (base.get("items") or []):
-            _apply_crop_zoom(it)
+            _apply_crop_rules(it)
     for fr in frames:
-        _apply_crop_zoom(fr["base"])
+        _apply_crop_rules(fr["base"])
 
     # ---------- запись выхода
     raskadrovka_path = os.path.join(out, "raskadrovka.json")
