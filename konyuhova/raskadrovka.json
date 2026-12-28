@@ -6680,7 +6680,7 @@
    "s": 15.0,
    "e": 18.0,
    "motion": "pan_r",
-   "brighten": 2.2
+   "brighten": 3.0
   },
   "overlays": [
    {
