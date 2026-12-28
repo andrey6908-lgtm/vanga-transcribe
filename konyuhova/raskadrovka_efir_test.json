@@ -1,0 +1,237 @@
+[
+ {
+  "id": "E00",
+  "block": 0,
+  "t0": 0.0,
+  "t1": 0.6,
+  "base": {
+   "type": "dark"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "E01",
+  "block": 0,
+  "t0": 0.6,
+  "t1": 3.8,
+  "base": {
+   "type": "video",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2829.2,
+   "e": 2832.4,
+   "motion": "push",
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Я думаю, она отойдёт всё равно к России"
+    ],
+    "sign": "Федора Конюхова, 2023"
+   }
+  ],
+  "n": 1
+ },
+ {
+  "id": "E02",
+  "block": 0,
+  "t0": 3.8,
+  "t1": 5.4,
+  "base": {
+   "type": "map",
+   "center": "belarus_ukraine",
+   "highlight": [
+    {
+     "name": "Ukraine",
+     "color": [
+      204,
+      34,
+      30
+     ]
+    },
+    {
+     "name": "Belarus",
+     "color": [
+      200,
+      160,
+      40
+     ]
+    }
+   ]
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ЭФИР НТВ · 08.10.2023",
+    "corner": "tr"
+   }
+  ]
+ },
+ {
+  "id": "E03",
+  "block": 0,
+  "t0": 5.4,
+  "t1": 7.6,
+  "base": {
+   "type": "video",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2000.0,
+   "e": 2002.2,
+   "motion": "pan_r",
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Федора Конюхова",
+    "sub": "96 лет"
+   }
+  ]
+ },
+ {
+  "id": "E04",
+  "block": 0,
+  "t0": 7.6,
+  "t1": 10.1,
+  "base": {
+   "type": "title",
+   "text": "БЕЛОРУССКАЯ ВАНГА"
+  }
+ },
+ {
+  "id": "E05",
+  "block": 0,
+  "t0": 10.1,
+  "t1": 12.2,
+  "base": {
+   "type": "doc",
+   "text": "Год: —\nПодтверждение: —"
+  }
+ },
+ {
+  "id": "E06",
+  "block": 0,
+  "t0": 12.2,
+  "t1": 14.6,
+  "base": {
+   "type": "doc",
+   "file": "docs/doc_ntv_2793652.png",
+   "highlight": "когда наступит разгром режима Зеленского",
+   "hl_y": 0.4
+  }
+ },
+ {
+  "id": "E07",
+  "block": 0,
+  "t0": 14.6,
+  "t1": 17.6,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0,
+     "color": "blue"
+    }
+   ]
+  }
+ },
+ {
+  "id": "E08",
+  "block": 0,
+  "t0": 17.6,
+  "t1": 19.8,
+  "base": {
+   "type": "photo",
+   "file": "YT_P0lVzwv4L1c_245s.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Федора Конюхова",
+    "sub": "архив 1990-х"
+   }
+  ]
+ },
+ {
+  "id": "E09",
+  "block": 0,
+  "t0": 19.8,
+  "t1": 21.8,
+  "base": {
+   "type": "video",
+   "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
+   "s": 45.0,
+   "e": 47.0,
+   "motion": "push"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "АРХИВ · 1941",
+    "corner": "tr"
+   }
+  ]
+ },
+ {
+  "id": "E10",
+  "block": 0,
+  "t0": 21.8,
+  "t1": 23.4,
+  "base": {
+   "type": "video",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2100.0,
+   "e": 2103.0,
+   "motion": "rewind_plain",
+   "crop": "ntv_hq",
+   "speed": 4
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "−30 с",
+    "corner": "tr"
+   }
+  ]
+ },
+ {
+  "id": "E11",
+  "block": 0,
+  "t0": 23.4,
+  "t1": 27.4,
+  "base": {
+   "type": "video",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2150.0,
+   "e": 2154.0,
+   "motion": "cut",
+   "crop": "ntv_hq",
+   "cuts": [
+    {
+     "at": 2.0,
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2160.0,
+     "e": 2162.0
+    }
+   ]
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "text": "НТВ · склейка внутри кадра"
+   }
+  ]
+ }
+]

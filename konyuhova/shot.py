@@ -1474,12 +1474,15 @@ def frame_brightness(img):
 def used_files(frame):
     out = []
     b = frame["base"]
-    if b.get("type") in ("video", "photo", "rewind", "split_freeze"): out.append(b.get("file"))
+    if b.get("type") in ("video", "photo", "rewind", "split_freeze", "doc"): out.append(b.get("file"))
     for side in ("left", "right"):
         if b.get(side): out.append(b[side].get("file"))
     for it in b.get("items", []) or []: out.append(it.get("file"))
+    for c in b.get("cuts", []) or []: out.append(c.get("file"))   # ЭФИР §3 «cuts» — тоже реальные файлы
+    for tr in b.get("tracks", []) or []: out.append(tr.get("file"))   # база wave — звук из клипа-источника
     for ov in frame.get("overlays", []):
         if ov.get("file"): out.append(ov["file"])
+        for tr in ov.get("tracks", []) or []: out.append(tr.get("file"))
     return [f for f in out if f]
 
 import shot_extra  # noqa: F401 — второй механик (27.12.2026): 18 доп. наложений + flip/circle, OVERLAY мутируется там
