@@ -1,0 +1,27 @@
+name: kon_voice_vng
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: VNG из релиза konyukhova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download konyukhova -R ${{ github.repository }} -p "YT_VNgKJYxvVzU.mp4" --clobber
+      - name: Нарезка клипов для сличения голоса
+        run: |
+          mkdir -p clips
+          f=YT_VNgKJYxvVzU.mp4
+          # спорный фрагмент (врезки 6/105) -- 734-744 с
+          ffmpeg -y -v error -ss 734.0 -to 744.0 -i "$f" -vn -ar 16000 -ac 1 clips/vng_disputed_exact.wav
+          # контроль: она точно в кадре, чистая первая речь от лица рассказчицы (дедушка/колодец/1945 год)
+          ffmpeg -y -v error -ss 610.0 -to 625.0 -i "$f" -vn -ar 16000 -ac 1 clips/vng_ctrl_exact.wav
+          ls -la clips/
+      - name: Выгрузка в konyukhova-chunks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload konyukhova-chunks clips/*.wav -R ${{ github.repository }} --clobber
