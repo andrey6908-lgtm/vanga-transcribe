@@ -28,6 +28,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 1
@@ -70,6 +74,10 @@
     ],
     "anim": "pulse",
     "pos": "right"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 1
@@ -95,6 +103,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -154,6 +166,10 @@
     ],
     "anim": "ring",
     "pos": "tr"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -173,6 +189,10 @@
   "overlays": [
    {
     "type": "plashka",
+    "text": "НТВ · 8 октября 2023"
+   },
+   {
+    "type": "src_top",
     "text": "НТВ · 8 октября 2023"
    }
   ]
@@ -196,6 +216,10 @@
     "name": "rec",
     "anim": "pulse",
     "pos": "tr"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -220,6 +244,10 @@
     "type": "icon",
     "name": "camera",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -243,6 +271,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 3
@@ -284,6 +316,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 3
@@ -307,6 +343,10 @@
     "text": "ФЕДОРА КОНЮХОВА",
     "anim": "typewriter",
     "pos": "bottom"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -333,6 +373,10 @@
     "type": "photo_print",
     "file": "NTV_Zhivaya_Vanga_20231008_965s.jpg",
     "pos": "right"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -425,6 +469,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 6
@@ -532,6 +580,10 @@
     "type": "year",
     "text": "1945",
     "anim": "fade"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -558,6 +610,10 @@
    {
     "type": "caption",
     "text": "РИА Новости, 27 мая 2025"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -579,6 +635,10 @@
     "type": "doc",
     "file": "doc_bloknot_molchala_30_let.png",
     "highlight": "три месяца хаоса"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -628,6 +688,10 @@
     "type": "rec_scale",
     "dir": "fwd",
     "label": "запись"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -671,6 +735,10 @@
    {
     "type": "tracks2",
     "mode": "blink"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -695,6 +763,10 @@
     "type": "icon",
     "name": "eye",
     "anim": "pulse"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -717,6 +789,10 @@
     "type": "kolodec",
     "state": 1,
     "series": "kolodec"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -780,6 +856,10 @@
    {
     "type": "plashka",
     "text": "её рассказ"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -843,6 +923,10 @@
    {
     "type": "plashka",
     "text": "её рассказ"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -1187,6 +1271,10 @@
    {
     "type": "plashka",
     "text": "она никому не сказала ни слова"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -1800,6 +1888,10 @@
     "text": "8–10",
     "anim": "count",
     "label_bottom": "отобрали"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -1905,6 +1997,10 @@
     "type": "word",
     "text": "СЕКРЕТНО",
     "anim": "stamp"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -1925,6 +2021,10 @@
    {
     "type": "plashka",
     "text": "рассказ одного участника"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -1950,6 +2050,10 @@
    {
     "type": "plashka",
     "text": "видеоряд НТВ"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -1994,6 +2098,10 @@
     "type": "icon",
     "name": "safe",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2294,6 +2402,10 @@
     "type": "icon",
     "name": "crown",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2438,6 +2550,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 39
@@ -2459,6 +2575,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 39
@@ -2480,6 +2600,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 39
@@ -2502,6 +2626,10 @@
     "type": "clock",
     "pos": "tr",
     "time": "02:00"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2564,6 +2692,10 @@
     "type": "icon",
     "name": "moon",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2587,6 +2719,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 42
@@ -2629,6 +2765,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 42
@@ -2650,6 +2790,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 42
@@ -2716,6 +2860,10 @@
     "name": "rec",
     "anim": "pulse",
     "pos": "tr"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2736,6 +2884,10 @@
    {
     "type": "plashka",
     "text": "утверждение НТВ"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2757,6 +2909,10 @@
     "type": "word",
     "text": "ОДНОМУ",
     "anim": "rise"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2863,6 +3019,10 @@
     "text": "9",
     "anim": "grow",
     "label_bottom": "ему девять лет"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2889,6 +3049,10 @@
      "всему",
      "миру"
     ]
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2910,6 +3074,10 @@
     "type": "icon",
     "name": "hand",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -2974,6 +3142,10 @@
    {
     "type": "plashka",
     "text": "его рассказ"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3013,6 +3185,10 @@
     "type": "icon",
     "name": "pin",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3094,6 +3270,10 @@
     "type": "word",
     "text": "ВИРУС",
     "anim": "tremble"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3114,6 +3294,10 @@
    {
     "type": "plashka",
     "text": "первое пророчество под запись"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3220,6 +3404,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 52
@@ -3241,6 +3429,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 52
@@ -3266,6 +3458,10 @@
    {
     "type": "plashka",
     "text": "иллюстрация передачи"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 52
@@ -3287,6 +3483,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 52
@@ -3309,6 +3509,10 @@
     "type": "doc",
     "file": "obrazets_letopis_01.jpg",
     "anim": "unfold"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3378,6 +3582,10 @@
    {
     "type": "haze",
     "dir": "in"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3398,6 +3606,10 @@
    {
     "type": "plashka",
     "text": "видение"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3421,6 +3633,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 55
@@ -3506,6 +3722,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 55
@@ -3616,6 +3836,10 @@
     "type": "word",
     "text": "ВИДЕНИЕ · НЕ ФАКТ",
     "anim": "stamp"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3640,6 +3864,10 @@
    {
     "type": "haze",
     "dir": "out"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3663,6 +3891,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 59
@@ -3701,6 +3933,10 @@
     "anim": "arrow",
     "scale": "union",
     "pos": "center"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3728,6 +3964,10 @@
      "",
      ""
     ]
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3749,6 +3989,10 @@
     "type": "icon",
     "name": "chain",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -3891,6 +4135,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 65
@@ -3932,6 +4180,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 65
@@ -3975,6 +4227,10 @@
   "overlays": [
    {
     "type": "eye_dark"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4090,6 +4346,10 @@
      "чёрные глаза",
      "война"
     ]
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4130,6 +4390,10 @@
    {
     "type": "plashka",
     "text": "в записи всё проще"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4152,6 +4416,10 @@
     "type": "rec_scale",
     "dir": "fwd",
     "label": "запись"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4175,6 +4443,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 70
@@ -4238,6 +4510,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 70
@@ -4283,6 +4559,10 @@
     "type": "words_pair",
     "keep": "Я ДУМАЮ",
     "strike": "я вижу"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4343,6 +4623,10 @@
     "type": "icon",
     "name": "hourglass",
     "anim": "spin"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4391,6 +4675,10 @@
     "text": "НАВРЯД ЛИ",
     "anim": "rise",
     "pos": "tr"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 73
@@ -4503,6 +4791,10 @@
     "from": "47:32",
     "to": "46:58",
     "pos": "tl"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4524,6 +4816,10 @@
     "type": "rec_scale",
     "dir": "back",
     "label": "запись"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4574,6 +4870,10 @@
    {
     "type": "plashka",
     "text": "так выглядел кадр в эту секунду"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 77
@@ -4658,6 +4958,10 @@
       "t1": 4.563
      }
     ]
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 77
@@ -4765,6 +5069,10 @@
     "type": "splice_mark",
     "at": 0.02,
     "text": "СКЛЕЙКА"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 78
@@ -4786,6 +5094,10 @@
     "type": "split_label",
     "left": "её голос",
     "right": "голос диктора"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4806,6 +5118,10 @@
    {
     "type": "plashka",
     "text": "вторая фраза — уже не её"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4826,6 +5142,10 @@
    {
     "type": "plashka",
     "text": "картинка ушла с её лица"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -4856,6 +5176,10 @@
    {
     "type": "plashka",
     "text": "на этих словах её в кадре нет"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5040,6 +5364,10 @@
     "file": "doc_ntv_2793652.png",
     "highlight": "разгром киевского режима",
     "anim": "fly_in,"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5062,6 +5390,10 @@
     "file": "doc_ntv_2793652.png",
     "anim": "circle",
     "circle_word": "разгром"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5082,6 +5414,10 @@
    {
     "type": "plashka",
     "text": "текст диктора НТВ"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5317,6 +5653,10 @@
     "type": "icon",
     "name": "mic",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5338,6 +5678,10 @@
     "type": "icon",
     "name": "house",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5393,6 +5737,10 @@
     ],
     "anim": "pulse",
     "pos": "tl"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5416,6 +5764,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 89
@@ -5457,6 +5809,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 89
@@ -5489,6 +5845,10 @@
     ],
     "anim": "pulse",
     "pos": "tl"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5510,6 +5870,10 @@
     "type": "icon",
     "name": "lamps_row",
     "anim": "pulse"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5534,6 +5898,10 @@
     "type": "icon",
     "name": "cross",
     "anim": "grow"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5570,6 +5938,10 @@
    {
     "type": "plashka",
     "text": "сильнее креста ничего нет — её слова"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5590,6 +5962,10 @@
    {
     "type": "plashka",
     "text": "на месте снесённой церкви"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5750,6 +6126,10 @@
     "type": "kolodec",
     "state": 3,
     "series": "kolodec"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5831,6 +6211,10 @@
   "overlays": [
    {
     "type": "horizon_dark"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5852,6 +6236,10 @@
     "type": "icon",
     "name": "two_arrows",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -5920,6 +6308,10 @@
    },
    {
     "type": "caption"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 97
@@ -5941,6 +6333,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 97
@@ -5962,6 +6358,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 97
@@ -6225,6 +6625,10 @@
     "type": "doc",
     "file": "doc_sb_by_belorusy_chishche.png",
     "anim": "underline"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -6246,6 +6650,10 @@
     "type": "cross_row",
     "n_filled": 5,
     "n_empty": 3
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -6473,6 +6881,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 105
@@ -6650,6 +7062,10 @@
     "type": "icon",
     "name": "candle",
     "anim": "pulse"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -6857,6 +7273,10 @@
     "type": "text_rebuild",
     "from_text": "30 лет молчания",
     "to_text": "октябрь 2023 · 48 минут"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -6882,6 +7302,10 @@
     "text": "48",
     "anim": "count",
     "label_bottom": "минут выпуска"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -6902,6 +7326,10 @@
    {
     "type": "plashka",
     "text": "октябрь 2023 · 48 минут"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7056,6 +7484,10 @@
     "type": "icon",
     "name": "reel",
     "anim": "spin"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7076,6 +7508,10 @@
    {
     "type": "plashka",
     "text": "записи нет"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7161,6 +7597,10 @@
     "series": "four_words",
     "text": "вернутся",
     "pos": "br"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7203,6 +7643,10 @@
      "имён нет",
      "срок один"
     ]
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7223,6 +7667,10 @@
    {
     "type": "plashka",
     "text": "и тот — навряд ли"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7247,6 +7695,10 @@
     "type": "icon",
     "name": "chain",
     "anim": "drop"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7268,6 +7720,10 @@
    {
     "type": "plashka",
     "text": "НТВ · 8 октября 2023 · конец выпуска"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7288,6 +7744,10 @@
    {
     "type": "plashka",
     "text": "последнее, что звучит в той съёмке"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7309,6 +7769,10 @@
    {
     "type": "voice_diagram",
     "color": "red"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ],
   "n": 119
@@ -7332,6 +7796,10 @@
     "type": "kolodec",
     "state": 5,
     "series": "kolodec"
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },
@@ -7481,6 +7949,10 @@
     ],
     "seq_t0": 885.984,
     "seq_dur": 18.0
+   },
+   {
+    "type": "src_top",
+    "text": "НТВ · 8 октября 2023"
    }
   ]
  },

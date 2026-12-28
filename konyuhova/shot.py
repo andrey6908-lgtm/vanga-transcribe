@@ -1298,8 +1298,25 @@ def ov_knopka(ov, t, dur, frame):
         if ep is not None: out = C.over(out, ep)
     return out
 
+def ov_src_top(ov, t, dur, frame):
+    """полоса-перекрытие во всю ширину сверху кадра — закрывает вшитый титр источника насмерть (НЕ
+    полупрозрачная, как plashka, а полностью непрозрачная: задача не притемнить, а физически убрать
+    чужую надпись, его команда 28.12). Исходник 640×360 — свой кроп (вариант C, ×1,5) дал бы кашу,
+    поэтому верх закрывается нашей подписью, а не кропом. Высота 170 — с запасом от замера титра
+    (0–130 px по выходному кадру на уже применённом crop=ntv_b) плюс люфт на Ken Burns поверх базы.
+    В счёт «≤2 раза» НЕ идёт — это системный элемент как подпись источника внизу (его команда 28.12),
+    поэтому тип не входит в TEXT_OVERLAY_TYPES/gate_repeat по замыслу."""
+    bh = 170
+    im = C.layer(); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W * SS, bh * SS], fill=(8, 8, 10, 255))
+    d.rectangle([0, (bh - 5) * SS, W * SS, bh * SS], fill=C.RED + (255,))
+    text = ov.get("text", "").upper()
+    C.tracked(d, (SAFE_X + 10) * SS, (bh * 0.56) * SS, text, C.font("head_r", 38 * SS), C.WHITE + (255,), 0.08)
+    return C.done(im)
+
 OVERLAY = {
     "plashka": ov_plashka, "caption": ov_caption, "word": ov_word, "number": ov_number, "year": ov_year,
+    "src_top": ov_src_top,
     "date_strip": ov_date_strip, "map": ov_map, "doc": ov_doc, "photo_print": ov_photo_print, "icon": ov_icon,
     "knopka": ov_knopka, "kanat": ov_kanat, "voice_diagram": ov_voice_diagram, "split_label": ov_split_label,
     "checklist": ov_checklist, "timeline": ov_timeline, "clock": ov_clock, "scale": ov_scale,
