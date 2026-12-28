@@ -609,7 +609,11 @@ def _chrome_block(bw, bh, a, grad_frac=0.6, bg_alpha=0.75, stripe_w=10):
 
 
 def ov_lower_third(ov, t, dur, frame):
-    """координатор 28.12 (п.2): имя Oswald-Bold 68px, подстрока Arimo 34px, высота 140px, полоса 10px."""
+    """координатор 28.12 (правка #2): имя Oswald-Bold 68px на ПЕРВОЙ строке, подстрока Arimo 34px на
+    ОТДЕЛЬНОЙ строке НИЖЕ (отступ 8px) — раньше подстрока рисовалась на y0+96, что было ВНУТРИ
+    вертикального пятна самого имени (68px шрифт занимает примерно 78px по высоте от своего top-anchor
+    y0+48 до ~y0+126) — отсюда «призрак сквозь имя». Высота подложки 150px (было 140 — не хватало
+    места под обе строки с отступом)."""
     name = str(ov.get("name", ""))
     sub = ov.get("sub")
     k_in = C.out_cubic(C.clamp(t / 0.3))
@@ -621,16 +625,19 @@ def ov_lower_third(ov, t, dur, frame):
     namef = C.font("head", 68)
     tw = probe.textlength(name, font=namef)
     bw = int(min(960, max(480, tw + 240)))
-    bh = 140
+    bh = 150
     x0 = S.SAFE_X + int((1 - k_in) * -260)
     y0 = H - 96 - bh
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     im.alpha_composite(_chrome_block(bw, bh, a), (x0, y0))
     d = ImageDraw.Draw(im)
-    d.text((x0 + 34, y0 + 48), name, font=namef, fill=C.WHITE + (int(255 * a),))
+    name_top = y0 + 20
+    d.text((x0 + 34, name_top), name, font=namef, fill=C.WHITE + (int(255 * a),))
     if sub:
         subf = C.font("arimo", 34)
-        d.text((x0 + 34, y0 + 96), str(sub), font=subf, fill=C.GREY + (int(230 * a),))
+        name_bottom = name_top + int(68 * 1.15)   # «la»-anchor: верх строки + полная высота строки
+        sub_top = name_bottom + 8
+        d.text((x0 + 34, sub_top), str(sub), font=subf, fill=(220, 220, 220, int(230 * a)))
     return im
 
 
