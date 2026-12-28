@@ -170,7 +170,7 @@ def ffmpeg():
     return C.ffmpeg()
 
 
-def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
+def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav, is_last=False):
     """ЗВУК БЛОКА. Его слово 28.12: «громкость ведущего — капец, очень тихо, делай 200»
     и «почему реверберация на голосе Конюховой».
     Две причины, обе убраны здесь:
@@ -183,7 +183,11 @@ def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
          на дорожке (×1.3 в окнах врезок) — «её тоже чуть увеличить»."""
     dur = block_t1 - block_t0
     inputs = ["-ss", "%.3f" % block_t0, "-t", "%.3f" % dur, "-i", base_wav]
-    bf = "[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,volume=2.0"
+    # режиссёр 28.12: дорожка voice.wav блока 8 кончается на 886,1с, а блок идёт до 897,9с (титры
+    # «Подпишитесь»+прокрутка источников) — amix duration=first укорачивал весь блок под голос.
+    # apad=whole_dur добивает срез голоса тишиной РОВНО до dur, дальше amix duration=first даёт dur.
+    bf = ("[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=mono,"
+          "apad=whole_dur=%.3f,volume=2.0" % dur)
     for v in voice_ev:   # окна подлинного голоса на самой дорожке — чуть громче диктора
         bf += ",volume=1.3:enable='between(t,%.3f,%.3f)'" % (max(0.0, v["at"]), min(dur, v["end"]))
     filters = [bf + "[b0]"]; labels = []; idx = 1
@@ -216,7 +220,7 @@ def mix_audio(block, block_t0, block_t1, sfx_ev, voice_ev, base_wav, out_wav):
         filters.append(mf); labels.append("[mus]"); idx += 1
     mix_in = "[b0]" + "".join(labels)
     mix_f = "%samix=inputs=%d:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.89:level=disabled" % (mix_in, 1 + len(labels))
-    if block == 12:   # последний блок — звук плавно уходит на самом конце (его команда 27.12, п.1077,2)
+    if is_last:   # последний блок — звук плавно уходит на самом конце (его команда 27.12, п.1077,2)
         mix_f += ",afade=t=out:st=%.3f:d=0.8" % max(0.0, dur - 0.8)
     filters.append(mix_f + "[mix]")
     fc = ";".join(filters)
@@ -252,12 +256,12 @@ def render_video_only(frames, t0, t1, raw_path):
     if proc.returncode: raise SystemExit("РЕНДЕР: ffmpeg упал на %s" % raw_path)
 
 
-def finish_block(frames, block, t0, t1, raw, voice_wav, out_dir):
+def finish_block(frames, block, t0, t1, raw, voice_wav, out_dir, is_last=False):
     """звук (голоса+музыка+sfx) + мукс + лист — общий хвост и для обычного, и для «assemble» чанков"""
     sfx_ev = collect_sfx_events(frames, t0)
     voice_ev = collect_voice_events(frames, t0, t1, S.timing_entries())
     wav_out = os.path.join(out_dir, "K%s_audio.wav" % block)
-    mix_audio(block, t0, t1, sfx_ev, voice_ev, voice_wav, wav_out)
+    mix_audio(block, t0, t1, sfx_ev, voice_ev, voice_wav, wav_out, is_last=is_last)
     mp4 = os.path.join(out_dir, "K%s.mp4" % block)
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", raw, "-i", wav_out,
                      "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], check=True)
@@ -269,7 +273,7 @@ def finish_block(frames, block, t0, t1, raw, voice_wav, out_dir):
     print("РЕНДЕР K%s: %s (%.1f с)" % (block, mp4, t1 - t0))
 
 
-def do_render(frames, block, voice_wav, out_dir, chunks=None):
+def do_render(frames, block, voice_wav, out_dir, chunks=None, is_last=False):
     t0, t1 = frames[0]["t0"], frames[-1]["t1"]
     os.makedirs(out_dir, exist_ok=True)
     if chunks:
@@ -284,7 +288,7 @@ def do_render(frames, block, voice_wav, out_dir, chunks=None):
             subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", raw], check=True)
             for p in parts: os.remove(p)
             os.remove(lst)
-            finish_block(frames, block, t0, t1, raw, voice_wav, out_dir)
+            finish_block(frames, block, t0, t1, raw, voice_wav, out_dir, is_last=is_last)
             return
         i = part
         c0 = t0 + (t1 - t0) * i / n; c1 = t0 + (t1 - t0) * (i + 1) / n
@@ -294,7 +298,7 @@ def do_render(frames, block, voice_wav, out_dir, chunks=None):
         return
     raw = os.path.join(out_dir, "K%s_raw.mp4" % block)
     render_video_only(frames, t0, t1, raw)
-    finish_block(frames, block, t0, t1, raw, voice_wav, out_dir)
+    finish_block(frames, block, t0, t1, raw, voice_wav, out_dir, is_last=is_last)
 
 
 def main():
@@ -341,7 +345,10 @@ def main():
         n_s, part_s = a.chunks.split(":")
         chunks = (int(n_s), "assemble" if part_s == "assemble" else int(part_s))
     voice_wav = a.voice or os.path.join(HERE, "voice", "voice.wav")
-    do_render(frames, block, voice_wav, OUT, chunks=chunks)
+    # настоящий последний блок раскадровки (не зашитое число — было «block == 12» от F011,
+    # у КОНЮХОВОЙ блоков 8), фейд звука в самом конце фильма вешаем только на нём.
+    last_block = max(f["block"] for f in frames_all)
+    do_render(frames, block, voice_wav, OUT, chunks=chunks, is_last=(block == last_block))
 
 
 if __name__ == "__main__":

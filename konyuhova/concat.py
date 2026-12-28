@@ -33,9 +33,14 @@ def main():
     out = os.path.join(a.indir, "KONYUHOVA_CELIKOM.mp4")
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
     dur = ffprobe_dur(out); vdur = ffprobe_dur(a.voice)
-    if abs(dur - vdur) > 1.5:
-        raise SystemExit("СКЛЕЙКА: длина целого %.1f с не совпадает с дорожкой голоса %.1f с" % (dur, vdur))
-    print("СКЛЕЙКА: %s, %.1f с (дорожка %.1f с) — совпадает" % (out, dur, vdur))
+    # режиссёр 28.12: целое теперь ДЛИННЕЕ дорожки голоса на хвост титров последнего блока
+    # (apad в mix_audio не режет видео, voice.wav кончается раньше конца раскадровки) — допуск
+    # по голосу снизу, по концу раскадровки сверху, а не просто |dur-vdur|<=1.5.
+    frames_all = S.load(a.raskadrovka)
+    last_t1 = max(f["t1"] for f in frames_all)
+    if dur < vdur - 1.5 or dur > last_t1 + 1.5:
+        raise SystemExit("СКЛЕЙКА: длина целого %.1f с, дорожка голоса %.1f с, конец раскадровки %.1f с — не совпадает" % (dur, vdur, last_t1))
+    print("СКЛЕЙКА: %s, %.1f с (дорожка %.1f с, конец раскадровки %.1f с) — совпадает" % (out, dur, vdur, last_t1))
     sheet = os.path.join(a.indir, "KONYUHOVA_sheet.jpg")
     cols, step = 10, 10
     rows = max(1, math.ceil(dur / step / cols))

@@ -584,7 +584,7 @@
   "id": "G027",
   "block": 1,
   "t0": 64.481,
-  "t1": 68.024,
+  "t1": 68.525,
   "base": {
    "type": "video",
    "motion": "zoom_in",
@@ -1183,7 +1183,7 @@
   "id": "G056",
   "block": 2,
   "t0": 160.466,
-  "t1": 163.352,
+  "t1": 163.852,
   "base": {
    "type": "video",
    "motion": "zoom_in",
@@ -2152,7 +2152,7 @@
   "id": "G103",
   "block": 3,
   "t0": 312.11,
-  "t1": 315.387,
+  "t1": 315.887,
   "base": {
    "type": "video",
    "motion": "pan_l",
@@ -3082,7 +3082,7 @@
   "id": "G142",
   "block": 4,
   "t0": 446.946,
-  "t1": 449.517,
+  "t1": 450.017,
   "base": {
    "type": "video",
    "motion": "freeze",
@@ -4259,7 +4259,7 @@
   "id": "G191",
   "block": 5,
   "t0": 618.963,
-  "t1": 623.047,
+  "t1": 623.547,
   "base": {
    "type": "video",
    "motion": "still_zoom",
@@ -4622,7 +4622,7 @@
   "id": "G210",
   "block": 6,
   "t0": 682.71,
-  "t1": 685.406,
+  "t1": 685.906,
   "base": {
    "type": "video",
    "motion": "zoom_in",
@@ -5400,7 +5400,7 @@
   "id": "G238",
   "block": 7,
   "t0": 788.215,
-  "t1": 790.414,
+  "t1": 790.915,
   "base": {
    "type": "photo",
    "file": "forest_cross_altar_04.jpg",

@@ -841,10 +841,22 @@ def main():
             frames.append(frame)
             last_t1 = t1
 
+    # сортировка по t0 (режиссёр 28.12: склейка целого роняла звук из-за зазоров МЕЖДУ
+    # блоками — ~0.5с на границе каждой главы, 7 раз = 3,5с терялись при рендере по блокам).
+    frames.sort(key=lambda f: f["t0"])
+    gaps_closed = 0
+    for i in range(len(frames) - 1):
+        if frames[i]["block"] != frames[i + 1]["block"]:
+            gap = round(frames[i + 1]["t0"] - frames[i]["t1"], 3)
+            if 0 < gap <= 1.0:
+                frames[i]["t1"] = frames[i + 1]["t0"]
+                gaps_closed += 1
+
     json.dump(frames, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(a.holes, "w", encoding="utf-8").write("\n".join(b.holes) + "\n" if b.holes else "дыр нет\n")
     rep_txt = ["СБОРКА raskadrovka2.json (build_rask2.py, 28.12.2026, повторный заход)",
                "кадров: %d, реплик: %d, дыр: %d" % (len(frames), len(groups), len(b.holes)),
+               "зазоров между блоками закрыто: %d" % gaps_closed,
                "",
                "Составные cut-кадры («окно врезки N → на k-й сек. … → лицо») — теперь ОДИН кадр с",
                "base['cuts'] (последовательные полнокадровые окна, build_video_cuts), секунда",
