@@ -309,13 +309,7 @@ def _autodetect_text_band(img):
 
 def doc_layer(spec, t, dur):
     file_ = spec.get("file")
-    if file_:
-        cw, ch = int(W * 0.56), int(W * 0.56 * 440 / 640)
-    else:
-        # координатор 28.12 (п.4): текстовая карточка — 70% кадра, не «марка в углу»
-        cw, ch = int(W * 0.70), int(H * 0.70)
-    card = Image.new("RGB", (cw, ch), (225, 219, 203))
-    cd = ImageDraw.Draw(card)
+    hl = spec.get("highlight")
     if file_:
         full = C.foto(file_)
         crop_box = spec.get("crop_box")
@@ -330,39 +324,49 @@ def doc_layer(spec, t, dur):
             sw, sh = stripped.size
             bx0, by0, bx1, by1 = _autodetect_text_band(stripped)
             region = stripped.crop((int(bx0 * sw), int(by0 * sh), int(bx1 * sw), int(by1 * sh)))
-        # «contain», НЕ «cover»: найденная строка почти всегда широкая и низкая (~15:1) — cover()
-        # зумил по высоте и обрезАл по ширине до центральной полоски (видно было одно слово «сказала»
-        # из середины заголовка вместо всего заголовка целиком, проба 52340764864) — здесь просто
-        # вписываем строку целиком, без обрезки, даже если она не заполняет всю карточку по высоте
+        # координатор 28.12 (п.2 повторной правки): зум — чтобы строка заголовка заняла ≥65% ШИРИНЫ
+        # КАДРА (не листа) — лист при этом может выходить за края кадра, это нормально («камера
+        # наехала на документ»). Поэтому сам лист здесь НЕ фиксированного размера 0.56W — он подгоняется
+        # под уже отмасштабированную строку + отступы, а не наоборот.
         rw, rh = region.size
-        inner_w, inner_h = cw - 50, ch - 140
-        scale = min(inner_w / max(1, rw), inner_h / max(1, rh))
+        scale = (W * 0.65) / max(1, rw)
         nw, nh = max(1, int(rw * scale)), max(1, int(rh * scale))
         scan = region.resize((nw, nh), Image.LANCZOS)
-        card.paste(scan, (25 + (inner_w - nw) // 2, 25 + (inner_h - nh) // 2))
-        hl = spec.get("highlight")
+        pad_x, pad_top, pad_bot = 50, 50, 140
+        cw, ch = nw + pad_x * 2, nh + pad_top + pad_bot
+        card = Image.new("RGB", (cw, ch), (225, 219, 203))
+        cd = ImageDraw.Draw(card)
+        card.paste(scan, (pad_x, pad_top))
         if hl:
             hf = C.font("serif_b", 34)
             hw = cd.textlength(hl[:70], font=hf)
             mk_y0, mk_y1 = ch - 108, ch - 64
             cd.rectangle([40, mk_y0, 50 + hw, mk_y1], fill=(255, 221, 64))
             cd.text((46, ch - 100), hl[:70], font=hf, fill=(140, 20, 16))
+            # координатор: подчёркивание 8px красным, рисуется за 0,5с
             k = C.clamp((t - 1.2) / 0.5)
-            cd.line([(46, ch - 60), (46 + min(cw - 90, hw * k), ch - 60)], fill=C.RED, width=4)
+            cd.line([(46, ch - 56), (46 + min(cw - 90, hw * k), ch - 56)], fill=C.RED, width=8)
         if spec.get("sub"):
             subf = C.font("arimo", 26)
             for i, sl in enumerate(C.wrap(spec["sub"], "arimo", 26, cw - 90)[:2]):
                 cd.text((45, ch - 44 + i * 28), sl, font=subf, fill=(90, 86, 78))
     else:
-        # координатор 28.12 (п.4): Arimo 60px, первая строка жирная Arimo-Bold 72px, центр по вертикали, отступ 120px
+        # координатор 28.12 (повторная правка, п.1): карточка 70% кадра, первая строка Arimo-Bold
+        # 76px, остальные Arimo 60px, межстрочный 1,4, по центру ВСЕГДА (даже 1-2 строки — крупно
+        # и по центру, не мелко в углу).
+        cw, ch = int(W * 0.70), int(H * 0.70)
+        card = Image.new("RGB", (cw, ch), (225, 219, 203))
+        cd = ImageDraw.Draw(card)
         lines = spec.get("text_lines") or [l for l in str(spec.get("text", "")).split("\n") if l]
-        f0, f1 = C.font("arimo_b", 72), C.font("arimo", 60)
-        line_hs = [72 * 1.25] + [60 * 1.25] * max(0, len(lines) - 1)
+        f0, f1 = C.font("arimo_b", 76), C.font("arimo", 60)
+        line_hs = [76 * 1.4] + [60 * 1.4] * max(0, len(lines) - 1)
         total_h = sum(line_hs[:len(lines)])
         y = (ch - total_h) / 2
         for i, ln in enumerate(lines[:7]):
             fnt = f0 if i == 0 else f1
-            cd.text((120, y), ln, font=fnt, fill=(30, 28, 26))
+            probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+            tw = probe.textlength(ln, font=fnt)
+            cd.text(((cw - tw) / 2, y), ln, font=fnt, fill=(30, 28, 26))
             y += line_hs[i]
     card = card.rotate(-1.5, expand=True, resample=Image.BICUBIC, fillcolor=(28, 28, 30))
     sc = 1.00 + 0.08 * C.clamp(t / max(dur, 0.1))

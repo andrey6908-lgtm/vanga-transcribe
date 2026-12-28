@@ -1503,7 +1503,8 @@ def used_files(frame):
     if b.get("type") in ("video", "photo", "rewind", "split_freeze", "doc"): out.append(b.get("file"))
     for side in ("left", "right"):
         if b.get(side): out.append(b[side].get("file"))
-    for it in b.get("items", []) or []: out.append(it.get("file"))
+    for it in b.get("items", []) or []:
+        if isinstance(it, dict): out.append(it.get("file"))   # windows3; title-scroll даёт строки текста, не файлы
     for c in b.get("cuts", []) or []: out.append(c.get("file"))   # ЭФИР §3 «cuts» — тоже реальные файлы
     for tr in b.get("tracks", []) or []: out.append(tr.get("file"))   # база wave — звук из клипа-источника
     for ov in frame.get("overlays", []):
