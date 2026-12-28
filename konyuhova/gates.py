@@ -24,7 +24,17 @@ TECH_RE = re.compile(r"(Traceback|/[a-zA-Z0-9_\-./]+\.(py|mp4|jpg|jpeg|png|json|
 # «похожий на имя файла» токен: 4+ подряд underscore-групп из букв/цифр одним словом
 TECH_FILENAME_RE = re.compile(r"\b\w*_\d{8}_\w*[Ss]\b|\b[A-Za-zА-Яа-яЁё0-9]+(?:_[A-Za-zА-Яа-яЁё0-9]+){3,}\b")
 INSERT_TYPES = {"map", "doc", "number"}
-TEXT_OVERLAY_TYPES = {"plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title"}
+TEXT_OVERLAY_TYPES = {"plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title",
+                      "lower_third", "quote", "wave", "stamp"}
+
+# ГЕЙТ БЕЛОГО СПИСКА НАЛОЖЕНИЙ («ЭФИР», 28.12.2026) — разрешены ровно эти 8 типов наложений
+# (ЭФИР.md §1: «Разрешённые типы наложений»). Всё, что было (icon/dots/number/keys5/silhouettes/
+# split_freeze-оверлей/rewind-с-таймером/kolodec/voice_diagram/words_run/similarity/segments/
+# splice_mark/windows3-оверлей/frames4/horizon_dark/cross_row/text_rebuild/haze/eye_dark/tracks2/
+# card_wall/film_frame/board/rec_scale/scheme/year-flip/word/credits/knopka/kanat/photo_print/
+# checklist/timeline/clock/scale/split_label/timer/q/year/number/plashka и т.д.) — ВЫПИЛЕНО из
+# раскадровки этим гейтом; сам код функций можно не трогать (мёртвый), но дальше в сборку не идёт.
+ALLOWED_OVERLAYS = {"lower_third", "title", "quote", "doc", "map", "wave", "stamp", "caption"}
 MAX_DUR_HARD = 8.0
 MAX_DUR_WARN = 5.0
 
@@ -124,10 +134,19 @@ def gate_bare(frames, bad):
             bad.append("ГОЛЫЙ ПЛАН без наложения: %s (нет note=golyi_ok)" % f["id"])
 
 
+def gate_overlay_whitelist(frames, bad):
+    """ЭФИР 28.12 §1: любой тип наложения вне белого списка — ОШИБКА, сборка не идёт."""
+    for f in frames:
+        for ov in f.get("overlays", []):
+            if ov.get("type") not in ALLOWED_OVERLAYS:
+                bad.append("НАЛОЖЕНИЕ ВНЕ БЕЛОГО СПИСКА: кадр %s — %r (разрешено: %s)" %
+                           (f["id"], ov.get("type"), ", ".join(sorted(ALLOWED_OVERLAYS))))
+
+
 def gate_margins(frames, bad):
     for f in frames:
         for ov in f.get("overlays", []):
-            if ov["type"] not in ("plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title"): continue
+            if ov["type"] not in TEXT_OVERLAY_TYPES: continue
             x0, y0, x1, y1 = S.measured_rect(ov, f)
             if x0 < S.SAFE_X - 40 or y0 < S.SAFE_Y - 40 or x1 > S.W - S.SAFE_X + 40 or y1 > S.H - S.SAFE_Y + 40:
                 bad.append("ПОЛЯ 96/54: кадр %s, наложение %s выходит за безопасную зону" % (f["id"], ov["type"]))
@@ -323,6 +342,7 @@ def run(path, block=None):
     frames = S.block_frames(frames_all, block) if block is not None else frames_all
     bad, warn = [], []
     gate_tech_text(frames, bad)
+    gate_overlay_whitelist(frames_all, bad)   # белый список наложений — по всему фильму всегда
     gate_files(frames, bad)
     gate_forbidden(frames_all, bad)   # запрещённое — по всему фильму всегда
     gate_duration(frames, bad, warn)
