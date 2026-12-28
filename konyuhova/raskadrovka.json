@@ -5972,9 +5972,9 @@
   "t1": 705.86,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 0.0,
-   "e": 5.0,
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 1165.0,
+   "e": 1168.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -5984,8 +5984,7 @@
     "label": "сколько ещё?"
    },
    {
-    "type": "caption",
-    "text": "архив 1980-х"
+    "type": "caption"
    }
   ]
  },
