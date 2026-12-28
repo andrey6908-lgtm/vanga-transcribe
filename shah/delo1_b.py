@@ -559,14 +559,15 @@ def S_case_switch(tl, dur, ta):
     cx1 = C.lerp(W * 0.52, W * 0.14, k1); cy1 = C.lerp(H * 0.50, H * 0.90, k1); sc1 = C.lerp(1.0, 0.30, k1); rot1 = C.lerp(-1.5, -7.0, k1)
     im1 = _folder_img("ДЕЛО № 1", None, rot=rot1)
     if sc1 < 0.999: im1 = im1.resize((max(2, int(im1.width * sc1)), max(2, int(im1.height * sc1))), Image.LANCZOS)
-    f1 = C.layer(); f1.alpha_composite(im1, (int(cx1 * SS - im1.width / 2), int(cy1 * SS - im1.height / 2))); lay.append(C.done(f1))
+    # _folder_img рисуется в обычном (не супersampled) масштабе — композитим на холст W×H напрямую, без *SS (как в folder())
+    f1 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); f1.alpha_composite(im1, (int(cx1 - im1.width / 2), int(cy1 - im1.height / 2))); lay.append(f1)
     lay.append(stamp("ДЕЛО № 1 ЗАКРЫТО", 1.0, cx1, cy1 - 40 * sc1, max(34, int(74 * sc1)), INK, -8, True))
     # папка №2 — влетает из верхнего правого угла и ложится в центр стола
     if tl > 0.55:
         e2 = C.out_expo(C.clamp((tl - 0.55) / 0.85))
         cx2 = C.lerp(W * 1.22, W * 0.5, e2); cy2 = C.lerp(-H * 0.35, H * 0.48, e2); rot2 = C.lerp(11.0, -1.0, e2)
         im2 = _folder_img("ДЕЛО № 2", None, rot=rot2)
-        f2 = C.layer(); f2.alpha_composite(im2, (int(cx2 * SS - im2.width / 2), int(cy2 * SS - im2.height / 2))); lay.append(C.done(f2))
+        f2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); f2.alpha_composite(im2, (int(cx2 - im2.width / 2), int(cy2 - im2.height / 2))); lay.append(f2)
         if tl > 1.35: lay.append(typed_center("РОКИРОВКА ПОД ОГНЁМ", (tl - 1.35) / 0.9, W * 0.5, H * 0.70, 70, INK))
     # HUD: ярлык «перекидывается», Эло остаётся на месте
     lay.append(tab_hud_switch(C.clamp((tl - 1.6) / 0.5)))
