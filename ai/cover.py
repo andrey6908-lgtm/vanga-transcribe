@@ -16,9 +16,11 @@ def save(im, name):
     print("обложка", name)
 
 
-def plate(d, txt=u"ПРОСТЫМИ СЛОВАМИ", y=640, col=CYAN):
-    rr(d, (620, y - 46, 1300, y + 46), 20, fill=col + (240,))
-    d.text((960 * S, y * S), txt, font=font(42, 800), anchor="mm", fill=(8, 14, 30, 255))
+def plate(d, txt=u"ПРОСТЫМИ СЛОВАМИ", y=640, col=CYAN, size=42):
+    f = fit_font(d, txt, 1500, size, 800)
+    w = d.textlength(txt, font=f) / S + 96
+    rr(d, (960 - w / 2, y - 46, 960 + w / 2, y + 46), 20, fill=col + (240,))
+    d.text((960 * S, y * S), txt, font=f, anchor="mm", fill=(8, 14, 30, 255))
 
 
 def render(fn, name, tone=(14, 22, 50)):
@@ -33,11 +35,11 @@ def cover_a():
     """Главный крючок: она не считала."""
     def draw(d):
         d.text((960 * S, 190 * S), u"СПРОСИ: СКОЛЬКО БУДЕТ", font=font(56, 800), anchor="mm", fill=WHITE + (255,))
-        d.text((960 * S, 330 * S), u"2 + 2 = 4", font=font(150, 800, True), anchor="mm", fill=GOLD + (255,))
-        d.text((960 * S, 470 * S), u"НО ОНА НЕ СЧИТАЛА", font=font(84, 800), anchor="mm", fill=RED + (255,))
-        rr(d, (560, 404, 1360, 536), 16, outline=RED + (230,), width=7)
+        d.text((960 * S, 318 * S), u"2 + 2 = 4", font=font(150, 800, True), anchor="mm", fill=GOLD + (255,))
+        d.text((960 * S, 500 * S), u"НО ОНА НЕ СЧИТАЛА", font=font(84, 800), anchor="mm", fill=RED + (255,))
+        rr(d, (548, 438, 1372, 562), 16, outline=RED + (230,), width=7)
         SC.net(d, 300, 760, 1620, 980, 1.2, (4, 7, 7, 4), 235, 1.0, 0.5)
-        plate(d)
+        plate(d, u"ПРОСТЫМИ СЛОВАМИ", 660)
     render(draw, "oblozhka_A.jpg")
 
 
