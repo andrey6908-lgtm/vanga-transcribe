@@ -3237,11 +3237,10 @@
   "t1": 385.27,
   "base": {
    "type": "video",
-   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2583.0,
-   "e": 2587.0,
-   "motion": "push",
-   "crop": "ntv_hq"
+   "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
+   "s": 50.0,
+   "e": 53.0,
+   "motion": "push"
   },
   "overlays": [
    {
@@ -3655,8 +3654,8 @@
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2796.0,
-   "e": 2798.0,
+   "s": 2684.0,
+   "e": 2687.0,
    "motion": "zoom_in",
    "crop": "ntv_hq"
   },
@@ -5442,8 +5441,8 @@
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2796.0,
-   "e": 2798.0,
+   "s": 2692.0,
+   "e": 2695.0,
    "motion": "zoom_in",
    "crop": "ntv_hq"
   },
@@ -5595,8 +5594,8 @@
   "base": {
    "type": "video",
    "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
-   "s": 30.0,
-   "e": 33.0,
+   "s": 45.0,
+   "e": 48.0,
    "motion": "pan_l"
   },
   "overlays": [
