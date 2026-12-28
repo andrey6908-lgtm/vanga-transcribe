@@ -83,10 +83,10 @@ def golosa():
 
 # ───────────────────────────────────────── видео-декодер (кэш по процессу)
 _VIDS = {}
-def vid(file, src_start=0.0, cx=0.5, cy=0.5, zoom=1.08):
-    key = (file, round(src_start, 2), round(cx, 3), round(cy, 3), round(zoom, 3))
+def vid(file, src_start=0.0, cx=0.5, cy=0.5, zoom=1.08, size=None):
+    key = (file, round(src_start, 2), round(cx, 3), round(cy, 3), round(zoom, 3), size)
     if key not in _VIDS:
-        _VIDS[key] = C.Vid(file, src_start=src_start, size=(W, H), fps=FPS, cx=cx, cy=cy, zoom=zoom)
+        _VIDS[key] = C.Vid(file, src_start=src_start, size=size or (W, H), fps=FPS, cx=cx, cy=cy, zoom=zoom)
     return _VIDS[key]
 _REWIND = {}     # (file, s, e, crop) -> список декодированных кадров (base "rewind")
 _FREEZE = {}     # (file, round(t,2), crop) -> один стоп-кадр (base "split_freeze")
@@ -349,7 +349,8 @@ def render_base(base, t, dur, frame):
             img = big.crop((x0, y0, x0 + w0, y0 + h0))
         elif motion == "pan_up":
             # настоящий вертикальный проезд по видео — декодируем с запасом 22% и сами двигаем окно
-            vb = C.Vid(base["file"], src_start=s, size=(int(W * 1.22), int(H * 1.22)), fps=FPS, cx=cx, cy=cy, zoom=zb)
+            # 28.12 (режиссёр): декодер pan_up кэшируется в _VIDS — раньше новый ffmpeg на каждый кадр, раннер K8 падал по памяти
+            vb = vid(base["file"], src_start=s, cx=cx, cy=cy, zoom=zb, size=(int(W * 1.22), int(H * 1.22)))
             raw = vb.at(min(t, e - s))
             frac = C.clamp(t / max(dur, 0.1))
             bw, bh = raw.size
