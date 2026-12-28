@@ -427,7 +427,10 @@ def main():
             # DOBOR2_ZAMENY.tsv: точечная замена, не общий механизм.
             special = (r["replika"] == "56" and r["kadr"] in ("2", "3"))
 
-            if baza == "title":
+            # НЕ любой base=title растит номер блока — только настоящая граница главы («глава «X»»,
+            # 7 штук); «БЕЛОРУССКАЯ ВАНГА»/«Подпишитесь»/титры-скролл — тоже title, но не глава
+            # (БЫЛ БАГ: 10 title-строк вместо 7 глав растягивали фильм на 11 блоков, не 8).
+            if baza == "title" and CHAPTER_RE.search(r["istochnik"]):
                 b.cur_chapter += 1
 
             b.last_was_hole = False
