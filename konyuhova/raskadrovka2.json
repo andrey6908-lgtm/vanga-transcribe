@@ -603,6 +603,12 @@
   "base": {
    "type": "title",
    "text": "СНЫ",
+   "bg": {
+    "type": "photo",
+    "file": "village_house_night_01.jpg",
+    "motion": "parallax",
+    "cy": 0.33
+   },
    "sub": "один из них спас ей жизнь"
   }
  },
@@ -613,7 +619,7 @@
   "t1": 75.707,
   "base": {
    "type": "photo",
-   "file": "village_house_night_01.jpg",
+   "file": "village_house_night_02.jpg",
    "motion": "parallax",
    "cy": 0.33
   },
@@ -753,8 +759,8 @@
    "type": "video",
    "motion": "pan_l",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
-   "s": 3.0,
-   "e": 6.0
+   "s": 35.0,
+   "e": 42.0
   },
   "note": "golyi_ok"
  },
@@ -911,8 +917,8 @@
    "type": "video",
    "motion": "push",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
-   "s": 7.0,
-   "e": 10.0
+   "s": 42.0,
+   "e": 50.0
   },
   "note": "golyi_ok"
  },
@@ -972,8 +978,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
-   "s": 3.0,
-   "e": 6.0,
+   "s": 35.0,
+   "e": 40.0,
    "brighten": 1.8
   },
   "overlays": [
@@ -1117,8 +1123,8 @@
    "type": "video",
    "motion": "still",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 303.5,
+   "e": 306.0,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -1153,8 +1159,8 @@
    "type": "video",
    "motion": "pan_l",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
-   "s": 7.0,
-   "e": 10.0,
+   "s": 45.0,
+   "e": 52.0,
    "brighten": 1.8
   },
   "note": "golyi_ok"
@@ -1199,7 +1205,14 @@
   "t1": 165.914,
   "base": {
    "type": "title",
-   "text": "ПРОВЕРЯЮЩИЕ"
+   "text": "ПРОВЕРЯЮЩИЕ",
+   "bg": {
+    "type": "video",
+    "file": "nauka_tehnika_1979_kinozhurnal_yt_QIElnPjyj6s.mp4",
+    "s": 125.0,
+    "e": 137.0,
+    "motion": "still_zoom"
+   }
   }
  },
  {
@@ -1230,8 +1243,9 @@
    "type": "video",
    "motion": "push",
    "file": "nauka_tehnika_1979_kinozhurnal_yt_QIElnPjyj6s.mp4",
-   "s": 125.0,
-   "e": 137.0
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
   },
   "note": "golyi_ok"
  },
@@ -1244,8 +1258,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
-   "s": 11.0,
-   "e": 14.0,
+   "s": 52.0,
+   "e": 58.0,
    "brighten": 1.8
   },
   "overlays": [
@@ -1548,8 +1562,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 307.0,
+   "e": 309.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -1698,8 +1712,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
-   "s": 3.0,
-   "e": 6.0
+   "s": 10.0,
+   "e": 20.0
   },
   "overlays": [
    {
@@ -1811,8 +1825,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
-   "s": 11.0,
-   "e": 14.0
+   "s": 50.0,
+   "e": 58.0
   },
   "note": "golyi_ok"
  },
@@ -1965,7 +1979,7 @@
   "t1": 290.885,
   "base": {
    "type": "photo",
-   "file": "village_house_night_02.jpg",
+   "file": "village_house_night_04.jpg",
    "motion": "parallax",
    "cy": 0.33
   },
@@ -2108,8 +2122,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 310.5,
+   "e": 313.0,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -2128,8 +2142,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 314.0,
+   "e": 316.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -2143,8 +2157,8 @@
    "type": "video",
    "motion": "pan_l",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 317.5,
+   "e": 320.0,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -2156,7 +2170,15 @@
   "t1": 319.787,
   "base": {
    "type": "title",
-   "text": "ПОД ЗАПИСЬ"
+   "text": "ПОД ЗАПИСЬ",
+   "bg": {
+    "type": "video",
+    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+    "s": 321.0,
+    "e": 323.5,
+    "motion": "still_zoom",
+    "crop": "ntv_hq"
+   }
   }
  },
  {
@@ -2216,8 +2238,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 324.5,
+   "e": 327.0,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -2231,8 +2253,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 328.0,
+   "e": 330.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -2370,7 +2392,7 @@
   "t1": 351.807,
   "base": {
    "type": "photo",
-   "file": "village_house_night_04.jpg",
+   "file": "village_house_night_06.jpg",
    "motion": "parallax",
    "cy": 0.33
   },
@@ -2426,8 +2448,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 331.5,
+   "e": 334.0,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -3067,8 +3089,8 @@
    "type": "video",
    "motion": "freeze",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 335.0,
+   "e": 337.5,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -3085,7 +3107,14 @@
   "t1": 452.43,
   "base": {
    "type": "title",
-   "text": "УКРАИНА И РОССИЯ"
+   "text": "УКРАИНА И РОССИЯ",
+   "bg": {
+    "type": "video",
+    "file": "vojna_hronika_mariupol2022_2.mkv",
+    "s": 3.0,
+    "e": 6.0,
+    "motion": "still_zoom"
+   }
   }
  },
  {
@@ -3219,7 +3248,7 @@
   "base": {
    "type": "video",
    "motion": "pan_r",
-   "file": "vojna_hronika_mariupol2022_2.mkv",
+   "file": "vojna_hronika_mariupol2022_3.mkv",
    "s": 3.0,
    "e": 6.0
   },
@@ -3234,8 +3263,8 @@
    "type": "video",
    "motion": "freeze",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 338.5,
+   "e": 341.0,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -3253,7 +3282,7 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_mariupol2022_3.mkv",
+   "file": "vojna_hronika_donetsk2014_2.mkv",
    "s": 3.0,
    "e": 6.0
   },
@@ -3544,7 +3573,7 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_donetsk2014_2.mkv",
+   "file": "vojna_hronika_donetsk2014_3.mkv",
    "s": 3.0,
    "e": 6.0
   },
@@ -3654,9 +3683,10 @@
   "base": {
    "type": "video",
    "motion": "pan_r",
-   "file": "vojna_hronika_donetsk2014_3.mkv",
+   "file": "vojna_hronika_donetsk2014_4.mkv",
    "s": 3.0,
-   "e": 6.0
+   "e": 6.0,
+   "brighten": 1.8
   },
   "note": "golyi_ok"
  },
@@ -3668,10 +3698,9 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_donetsk2014_4.mkv",
-   "s": 3.0,
-   "e": 6.0,
-   "brighten": 1.8
+   "file": "vojna_hronika_mariupol2022_1.mkv",
+   "s": 7.0,
+   "e": 10.0
   },
   "note": "golyi_ok"
  },
@@ -4222,8 +4251,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 342.0,
+   "e": 344.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -4236,7 +4265,7 @@
   "base": {
    "type": "video",
    "motion": "still_zoom",
-   "file": "vojna_hronika_mariupol2022_1.mkv",
+   "file": "vojna_hronika_mariupol2022_2.mkv",
    "s": 7.0,
    "e": 9.05,
    "cuts": [
@@ -4259,7 +4288,14 @@
   "t1": 627.161,
   "base": {
    "type": "title",
-   "text": "БЕЛАРУСЬ"
+   "text": "БЕЛАРУСЬ",
+   "bg": {
+    "type": "photo",
+    "file": "kiev_lavra_02.jpg",
+    "motion": "parallax",
+    "cy": 0.33
+   },
+   "hole": true
   }
  },
  {
@@ -4374,8 +4410,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 345.5,
+   "e": 348.0,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -4389,8 +4425,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 349.0,
+   "e": 351.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -4401,12 +4437,10 @@
   "t0": 647.693,
   "t1": 650.827,
   "base": {
-   "type": "video",
-   "motion": "still_zoom",
-   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2632.0,
-   "e": 2634.5,
-   "crop": "ntv_hq"
+   "type": "photo",
+   "file": "forest_cross_altar_03.jpg",
+   "motion": "parallax",
+   "cy": 0.33
   },
   "overlays": [
    {
@@ -4553,8 +4587,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 352.5,
+   "e": 355.0,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -4595,8 +4629,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2788.0,
-   "e": 2790.5,
+   "s": 356.0,
+   "e": 358.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -4608,7 +4642,13 @@
   "t1": 690.075,
   "base": {
    "type": "title",
-   "text": "КОНЕЦ СВЕТА"
+   "text": "КОНЕЦ СВЕТА",
+   "bg": {
+    "type": "photo",
+    "file": "drought_dry_river_03.jpg",
+    "motion": "parallax",
+    "cy": 0.33
+   }
   }
  },
  {
@@ -4626,7 +4666,7 @@
     {
      "at": 3.433,
      "type": "foto",
-     "file": "drought_dry_river_03.jpg"
+     "file": "drought_dry_river_04.jpg"
     },
     {
      "at": 6.867,
@@ -4749,7 +4789,7 @@
   "t1": 707.46,
   "base": {
    "type": "photo",
-   "file": "drought_dry_river_04.jpg",
+   "file": "drought_dry_river_05.jpg",
    "motion": "parallax",
    "cy": 0.33
   },
@@ -4762,7 +4802,7 @@
   "t1": 710.542,
   "base": {
    "type": "photo",
-   "file": "kiev_lavra_02.jpg",
+   "file": "pilshichi_03.png",
    "motion": "parallax",
    "cy": 0.33,
    "dim": 0.55
@@ -4953,7 +4993,7 @@
   "t1": 732.907,
   "base": {
    "type": "photo",
-   "file": "drought_dry_river_05.jpg",
+   "file": "drought_dry_river_06.jpg",
    "motion": "parallax",
    "cy": 0.33
   },
@@ -5006,8 +5046,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2793.0,
-   "e": 2795.5,
+   "s": 2632.0,
+   "e": 2634.5,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -5086,8 +5126,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 302.5,
+   "s": 359.5,
+   "e": 362.0,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -5139,7 +5179,7 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_mariupol2022_2.mkv",
+   "file": "vojna_hronika_mariupol2022_3.mkv",
    "s": 7.0,
    "e": 10.0
   },
@@ -5380,7 +5420,13 @@
   "t1": 793.257,
   "base": {
    "type": "title",
-   "text": "ЧУЖИЕ СЛОВА"
+   "text": "ЧУЖИЕ СЛОВА",
+   "bg": {
+    "type": "photo",
+    "file": "ntv_site_headline_02.jpg",
+    "motion": "parallax",
+    "cy": 0.33
+   }
   }
  },
  {
@@ -5389,10 +5435,13 @@
   "t0": 793.756,
   "t1": 796.054,
   "base": {
-   "type": "photo",
-   "file": "ntv_site_headline_02.jpg",
-   "motion": "parallax",
-   "cy": 0.33
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 300.0,
+   "e": 303.0,
+   "crop": "ntv_hq",
+   "hole": true
   },
   "overlays": [
    {
@@ -5472,7 +5521,7 @@
   "t1": 811.027,
   "base": {
    "type": "photo",
-   "file": "pilshichi_03.png",
+   "file": "forest_cross_altar_04.jpg",
    "motion": "parallax",
    "cy": 0.33,
    "dim": 0.55
@@ -5536,8 +5585,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2820.0,
-   "e": 2822.5,
+   "s": 2788.0,
+   "e": 2790.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5618,8 +5667,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2826.0,
-   "e": 2828.5,
+   "s": 2793.0,
+   "e": 2795.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5631,7 +5680,7 @@
   "t1": 845.525,
   "base": {
    "type": "photo",
-   "file": "forest_cross_altar_03.jpg",
+   "file": "kiev_lavra_03.jpg",
    "motion": "parallax",
    "cy": 0.33,
    "dim": 0.55
@@ -5661,8 +5710,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2834.0,
-   "e": 2836.5,
+   "s": 2820.0,
+   "e": 2822.5,
    "crop": "ntv_hq"
   },
   "overlays": [
@@ -5762,8 +5811,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 340.0,
-   "e": 342.5,
+   "s": 2826.0,
+   "e": 2828.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5775,7 +5824,7 @@
   "t1": 861.274,
   "base": {
    "type": "photo",
-   "file": "drought_dry_river_06.jpg",
+   "file": "pilshichi_04.jpg",
    "motion": "parallax",
    "cy": 0.33,
    "dim": 0.55
@@ -5798,8 +5847,8 @@
    "type": "video",
    "motion": "push",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 516.0,
-   "e": 518.5,
+   "s": 2834.0,
+   "e": 2836.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5830,8 +5879,8 @@
    "type": "video",
    "motion": "still",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 1114.0,
-   "e": 1116.5,
+   "s": 340.0,
+   "e": 342.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"
@@ -5880,8 +5929,8 @@
    "type": "video",
    "motion": "zoom_out",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 1462.0,
-   "e": 1464.5,
+   "s": 516.0,
+   "e": 518.5,
    "crop": "ntv_hq"
   },
   "note": "golyi_ok"

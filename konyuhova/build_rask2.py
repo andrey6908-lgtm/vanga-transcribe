@@ -80,6 +80,17 @@ FRZY_CONTENT_WINDOWS = [
     (re.compile(r"лицо"), [(90.0, 95.0), (110.0, 120.0)]),   # «её лицо» без «плёнки» — та же тема
 ]
 
+# координатор 28.12 (лист K3): эти файлы DOBOR.tsv имеют КОНКРЕТНЫЙ дефект вне проверенных окон
+# (вшитая титровая карточка киножурнала/подписи интервью/нетематический остаток ролика) — для
+# них дефолт-оффсет запрещён СОВСЕМ, только окна DOBOR.tsv/DOBOR2_OKNA.tsv, исчерпаны — дырка.
+# aral_sea и подобные НЕ сюда — у них просто добавлены окна для разнообразия, не для защиты от
+# дефекта, обычный дефолт-фолбэк для них по-прежнему допустим.
+STRICT_OKNA_ONLY_FILES = {
+    "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
+    "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
+    "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
+}
+
 ALIAS_DEFAULT_WINDOW = {
     "vojna_hronika_donetsk2014_2.mkv": (20.0, 23.0),
     # координатор 28.12 (п.5, G183-185): 00:00-01:55 на обоих NASA-файлах — заставка «STARTING
@@ -251,16 +262,23 @@ class Builder:
             return win
         return self.next_default_window(fn, 2.0, 5.0)   # координатор 28.12: тоже разводим, не один и тот же (2,5) каждый раз
 
-    def window_for(self, fn, base_s, base_e):
-        """координатор 28.12 (решение): единая точка выбора окна для алиас-файла — сначала явный
-        ALIAS_DEFAULT_WINDOW, затем проверенные окна DOBOR2_OKNA.tsv по кругу (например aral_sea —
-        по DOBOR.tsv), и только если ни того, ни другого нет — дефолт-оффсет (next_default_window)."""
+    def window_for(self, fn, base_s, base_e, ctx=None):
+        """координатор 28.12 (решение + «только окна DOBOR.tsv, не дефолт»): единая точка выбора
+        окна для алиас-файла — сначала явный ALIAS_DEFAULT_WINDOW, затем проверенные окна
+        DOBOR2_OKNA.tsv по кругу (kiev_most_dnepr_1987/tu154/almaata_1979/aral_sea — по DOBOR.tsv).
+        Если файл ЗНАЕТ проверенные окна (есть в self.okna) — дефолт-оффсет для него запрещён
+        ВООБЩЕ, даже когда окна кончились: честная дырка, а не вшитый титр/подпись за кадром."""
         if fn in ALIAS_DEFAULT_WINDOW:
             return ALIAS_DEFAULT_WINDOW[fn]
         if fn in self.okna:
             win = self.next_okna_window(fn)
             if win:
                 return win
+            if fn in STRICT_OKNA_ONLY_FILES:
+                fn2 = self.hole(ctx or ("window_for(%s)" % fn),
+                                 "%s — проверенные окна DOBOR.tsv исчерпаны, дефолт запрещён (конкретный дефект за кадром)" % fn,
+                                 "video", self.recall("video", NTV))
+                return self.safe_window(fn2)
         return self.next_default_window(fn, base_s, base_e)
 
     def next_default_window(self, fn, base_s, base_e):
@@ -479,6 +497,15 @@ class Builder:
                     self.remember("photo", fn)
                     return fn
                 return self.hole(ctx, "пул «foto:%s» исчерпан" % token, "photo",
+                                  self.recall("photo", "konyuhova_fedora_02.webp"))
+            # координатор 28.12 (91/3, «foto:forest_cross_altar»): не ключ карты замен — прямое
+            # имя slug'а из FOTO2_GODNYE.tsv.
+            if token in self.foto2:
+                fn = self._next_slug_file(token)
+                if fn:
+                    self.remember("photo", fn)
+                    return fn
+                return self.hole(ctx, "slug «%s» (foto:%s) исчерпан" % (token, token), "photo",
                                   self.recall("photo", "konyuhova_fedora_02.webp"))
         for rx, slug in FOTO_SLUG_MAP:
             if rx.search(descr):
@@ -856,6 +883,32 @@ def build_base(b, ctx, r, is_her_voice):
         if msub:
             sub = msub.group(1)
         out = {"type": "title", "text": text}
+        if m:
+            # координатор 28.12 (лист K3, 164с — титр главы на полностью чёрном): настоящая
+            # глава обязана лежать на затемнённой (45%, efir.render_card_base) хронике/фото, а не
+            # на пустой карточке — note даёт «на затемнённом №N» / «...NTV-доме».
+            bg = None
+            bgm = re.search(r"№(\d+)", note)
+            if bgm:
+                b.last_was_hole = False
+                kind, val = b.resolve_pos(ctx, int(bgm.group(1)))
+                if kind == "video_window" and not b.last_was_hole:
+                    fn2, s2, e2 = val
+                    bg = {"type": "video", "file": fn2, "s": s2, "e": e2, "motion": "still_zoom"}
+                    cr = b.crop_for(fn2, s2, e2)
+                    if cr:
+                        bg["crop"] = cr
+                elif kind == "photo" and not b.last_was_hole:
+                    bg = {"type": "photo", "file": val, "motion": "parallax", "cy": 0.33}
+            elif "NTV" in note:
+                s0, e0 = b.next_default_window(NTV, 300.0, 302.5)
+                bg = {"type": "video", "file": NTV, "s": s0, "e": e0, "motion": "still_zoom",
+                      "crop": b.ntv_crop(s0, e0)}
+            if bg is None:
+                # дыра/не распознано — пул «пейзаж», НЕ чёрная карточка (координатор 28.12).
+                fn2 = b.resolve_foto(ctx, "foto:пейзаж")
+                bg = {"type": "photo", "file": fn2, "motion": "parallax", "cy": 0.33}
+            out["bg"] = bg
         if sub:
             out["sub"] = sub
         return out
@@ -929,7 +982,9 @@ def _build_video_base_inner(b, ctx, src, mov, note):
             else:
                 # прочее без таймкода (колодец/жест/стоп-кадр и т.п.) — вглубь интервью, не заставка
                 # (0:00 — титр программы «Новые русские сенсации», теперь и гейтом запрещено).
-                s = 300.0
+                # координатор 28.12 (95/2 «другое окно, чем 94/1»): разводим повторные обращения —
+                # раньше ВСЕ такие ссылки без таймкода получали одну и ту же секунду 300.0.
+                s, _ = b.next_default_window(NTV, 300.0, 302.5)
             out["s"], out["e"] = s, s + 2.5
         if "не больше" in note:
             out["e"] = min(out["e"], out["s"] + 1.5)
@@ -1022,7 +1077,7 @@ def _build_video_base_inner(b, ctx, src, mov, note):
             out["brighten"] = 2.2
         return out
     fn = b.resolve_alias(ctx, tok)
-    s0, e0 = b.window_for(fn, 3.0, 6.0)   # координатор 28.12 п.5/п.4: первые 3с часто заставка/лого
+    s0, e0 = b.window_for(fn, 3.0, 6.0, ctx)   # координатор 28.12 п.5/п.4: первые 3с часто заставка/лого
     out["file"], out["s"], out["e"] = fn, s0, e0
     cr = b.crop_for(fn, out["s"], out["e"])
     if cr:
@@ -1042,7 +1097,7 @@ def resolve_split_segment(b, ctx, text):
     text = text.strip()
     if "группа" in text:
         b.remember("video", GROUP13_FILE)
-        s0, e0 = b.window_for(GROUP13_FILE, 0.0, 4.0)
+        s0, e0 = b.window_for(GROUP13_FILE, 0.0, 4.0, ctx)
         return "video", GROUP13_FILE, s0, e0
     pos = POS_RE.search(text)
     if pos:
@@ -1059,7 +1114,7 @@ def resolve_split_segment(b, ctx, text):
     for tok, fn in ALIAS_MAP.items():
         if tok in text:
             b.remember("video", fn)
-            s0, e0 = b.window_for(fn, 0.0, 4.0)
+            s0, e0 = b.window_for(fn, 0.0, 4.0, ctx)
             return "video", fn, s0, e0
     # текст иногда называет контент по-русски словом, а не точным латинским алиасом
     # ("поезд"/"дорога домой" вместо «poezd_zhd», "aral" вместо «aral_sea») — найдено 28.12 на
@@ -1068,7 +1123,7 @@ def resolve_split_segment(b, ctx, text):
         if word in text.lower():
             fn = ALIAS_MAP[tok]
             b.remember("video", fn)
-            s0, e0 = b.window_for(fn, 0.0, 4.0)
+            s0, e0 = b.window_for(fn, 0.0, 4.0, ctx)
             return "video", fn, s0, e0
     fn = b.hole(ctx, "вставка внутри cut-кадра не опознана: %r" % text, "video", b.recall("video", NTV))
     # fn может оказаться НТВ (recall-фолбэк) — 0:00 теперь запрещено гейтом (заставка программы)
