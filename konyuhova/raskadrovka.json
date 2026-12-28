@@ -2732,8 +2732,8 @@
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 2575.0,
-   "e": 2578.0,
+   "s": 504.0,
+   "e": 507.0,
    "motion": "zoom_in",
    "crop": "ntv_hq"
   },
