@@ -24,7 +24,8 @@ jobs:
           cd shah && mkdir -p voice
           gh release download shah -R ${{ github.repository }} -p voice.mp3 -p timeline.json -p words.json -D voice --clobber
           gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo1.tar --clobber && tar xf shah_foto_yandex_delo1.tar && rm shah_foto_yandex_delo1.tar
-          ls voice; ls sbor_out_delo1
+          gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo2.tar --clobber && tar xf shah_foto_yandex_delo2.tar && rm shah_foto_yandex_delo2.tar
+          ls voice; ls sbor_out_delo1; ls sbor_out_delo2
       - name: рендер
         run: |
           cd shah

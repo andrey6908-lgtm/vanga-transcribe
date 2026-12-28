@@ -12,6 +12,8 @@ import core as C, fx as FX
 from core import W, H, FPS, SS
 
 VOICE = os.path.join(HERE, "voice"); FOTO = os.environ.get("SHAH_FOTO", os.path.join(HERE, "sbor_out_delo1"))
+# ДЕЛО 2: фото могут лежать в любой из папок сбора — ищем по порядку (28.12, раскадровка Дело 2)
+FOTO_ROOTS = [FOTO, os.path.join(HERE, "sbor_out_delo2")]
 ZVUK = os.path.join(HERE, "..", "f001", "zvuk")
 INK = (28, 26, 30); RED = (190, 36, 30); RED2 = (214, 60, 48); GREY = (105, 100, 95); YEL = (250, 222, 60); GREEN = (40, 120, 70)
 PAPER = (236, 228, 208); PAPER2 = (222, 212, 188); MANILA = (214, 186, 130); WOOD = (74, 50, 32)
@@ -82,10 +84,18 @@ def pin(d, x, y, color=RED2):
     d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=(40, 40, 40, 70)); d.ellipse([x - 11, y - 15, x + 11, y + 7], fill=color + (255,))
     d.ellipse([x - 5, y - 12, x + 1, y - 6], fill=(255, 255, 255, 170))
 
-def photo_card(name, size=(620, 440), rot=-3.0, label=None, k=1.0, cx=None, cy=None):
-    """фото-улика на белой подложке, булавка сверху, подпись печатной машинкой; k — выезд"""
+def photo_card(name, size=(620, 440), rot=-3.0, label=None, k=1.0, cx=None, cy=None, crop=(0.0, 0.0)):
+    """фото-улика на белой подложке, булавка сверху, подпись печатной машинкой; k — выезд.
+    crop=(top, bottom) в долях высоты — обрезать калибровочную шкалу/иконку на исходнике (Дело 2, 28.12)."""
     cx = W * 0.3 if cx is None else cx; cy = H * 0.5 if cy is None else cy
-    p = os.path.join(FOTO, name); im = Image.open(p).convert("RGB") if os.path.exists(p) else C.placeholder(name, size)
+    p = None
+    for root in FOTO_ROOTS:
+        cand = os.path.join(root, name)
+        if os.path.exists(cand): p = cand; break
+    im = Image.open(p).convert("RGB") if p else C.placeholder(name, size)
+    if crop and (crop[0] > 0 or crop[1] > 0):
+        iw, ih = im.size; t = int(ih * C.clamp(crop[0])); b = int(ih * (1 - C.clamp(crop[1])))
+        if b > t + 10: im = im.crop((0, t, iw, b))
     im = ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, 0.35)); im = ImageOps.autocontrast(im, cutoff=1)
     bw = size[0] + 48; bh = size[1] + 48 + (54 if label else 0)
     card = Image.new("RGBA", (bw, bh), (248, 246, 240, 255)); card.paste(im, (24, 24))
@@ -229,11 +239,40 @@ def elo_hud(value, pop=0.0, t=0.0):
         d.text((x0 + 165 * SS, y0 - (10 + 50 * e) * SS), "+100", font=C.font("head", int(54 * SS * (0.6 + 0.4 * e))), fill=RED + (max(0, a),), anchor="ms")
     return C.done(im)
 
+TAB_X, TAB_Y, TAB_W, TAB_H = 96, 54, 250, 60  # геометрия ярлыка HUD в пикселях кадра (для tab_hud_switch)
+
 def tab_hud(text="ДЕЛО 1 / 8"):
-    im = C.layer(); d = ImageDraw.Draw(im); x0, y0 = 96 * SS, 54 * SS
-    d.rounded_rectangle([x0, y0, x0 + 250 * SS, y0 + 60 * SS], radius=8 * SS, fill=MANILA + (240,), outline=(150, 120, 70, 255), width=3 * SS)
-    d.text((x0 + 125 * SS, y0 + 31 * SS), text, font=C.font("head", 30 * SS), fill=INK + (255,), anchor="mm")
+    im = C.layer(); d = ImageDraw.Draw(im); x0, y0 = TAB_X * SS, TAB_Y * SS
+    d.rounded_rectangle([x0, y0, x0 + TAB_W * SS, y0 + TAB_H * SS], radius=8 * SS, fill=MANILA + (240,), outline=(150, 120, 70, 255), width=3 * SS)
+    d.text((x0 + TAB_W / 2 * SS, y0 + TAB_H / 2 * SS), text, font=C.font("head", 30 * SS), fill=INK + (255,), anchor="mm")
     return C.done(im)
+
+def tab_hud_switch(flip_k, before="ДЕЛО 1 / 8", after="ДЕЛО 2 / 8"):
+    """ярлык HUD «перекидное табло»: на середине перещёлкивания текст меняется, ширина ярлыка схлопывается до нуля и снова раскрывается"""
+    text = before if flip_k < 0.5 else after; im = tab_hud(text)
+    sx = abs(math.cos(math.pi * C.clamp(flip_k)))
+    if sx >= 0.999: return im
+    pad = 6; box = im.crop((TAB_X - pad, TAB_Y - pad, TAB_X + TAB_W + pad, TAB_Y + TAB_H + pad))
+    neww = max(2, int(box.width * sx)); box2 = box.resize((neww, box.height), Image.BILINEAR)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); cx = TAB_X + TAB_W // 2
+    out.alpha_composite(box2, (cx - neww // 2, TAB_Y - pad)); return out
+
+def typed_center(text, k, cx, cy, px=78, color=INK, kind="head"):
+    """печатная машинка с центровкой по cx (ширина считается по полному тексту, чтобы буквы не «гуляли»)"""
+    f = C.font(kind, px * SS); d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4))); full_w = d0.textlength(text, font=f)
+    n = int(round(len(text) * C.clamp(k))); s = text[:n]; x0 = cx * SS - full_w / 2
+    im = C.layer(); d = ImageDraw.Draw(im); d.text((x0, cy * SS), s, font=f, fill=color + (255,), anchor="lm")
+    return C.done(im)
+
+def _folder_img(label, sub=None, w=1180, h=820, rot=-2.0):
+    """картинка папки без позиционирования/тени — для сцены перехода, где папка движется и меняет масштаб кадр за кадром"""
+    im = Image.new("RGBA", (w + 60, h + 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([30, 90, 30 + w, 90 + h], radius=18, fill=MANILA + (255,), outline=(150, 120, 70, 255), width=4)
+    d.rounded_rectangle([30 + w * 0.06, 42, 30 + w * 0.36, 110], radius=10, fill=MANILA + (255,), outline=(150, 120, 70, 255), width=4)
+    f = C.font("head", 44); d.text((30 + w * 0.21, 76), label, font=f, fill=INK, anchor="mm")
+    if sub:
+        f2 = C.font("head", 78); d.text((30 + w / 2, 90 + h * 0.46), sub, font=f2, fill=INK, anchor="mm")
+    return im.rotate(rot, resample=Image.BICUBIC, expand=True)
 
 def timer_ring(k, cx=W * 0.5, cy=H * 0.62, r=120, secs=3):
     """секундомер «законно или нет?»: кольцо убывает, цифра в центре"""
@@ -243,15 +282,19 @@ def timer_ring(k, cx=W * 0.5, cy=H * 0.62, r=120, secs=3):
     n = max(1, int(math.ceil(secs * (1 - kk) - 1e-6))); d.text((cx * SS, (cy + 4) * SS), str(n), font=C.font("head", 110 * SS), fill=INK + (255,), anchor="mm")
     return C.done(im)
 
-def checkbox_form(k, cx=W * 0.5, y=H * 0.80, mark=None):
-    """два окошка: ЗАКОННО / НЕЗАКОННО; mark — какое отметить крестом маркера"""
+def checkbox_form(k, cx=W * 0.5, y=H * 0.80, mark=None, shape="cross"):
+    """два окошка: ЗАКОННО / НЕЗАКОННО; mark — какое отметить; shape «cross» (как в Деле 1) или «check» — зелёная галочка (Дело 2)"""
     im = C.layer(); d = ImageDraw.Draw(im); f = C.font("head", 46 * SS)
     for i, (txt, dx) in enumerate((("ЗАКОННО", -330), ("НЕЗАКОННО", 150))):
         x = (cx + dx) * SS; d.rectangle([x, y * SS, x + 54 * SS, (y + 54) * SS], outline=INK + (255,), width=4 * SS, fill=(248, 246, 240, 230))
         d.text((x + 76 * SS, (y + 27) * SS), txt, font=f, fill=INK + (255,), anchor="lm")
         if mark == txt and k > 0:
-            e = C.clamp(k); d.line([x + 8 * SS, (y + 8) * SS, x + (8 + 38 * e) * SS, (y + 8 + 38 * e) * SS], fill=RED + (255,), width=9 * SS)
-            if e > 0.5: d.line([x + 46 * SS, (y + 8) * SS, x + (46 - 38 * (e - 0.5) * 2) * SS, (y + 8 + 38 * (e - 0.5) * 2) * SS], fill=RED + (255,), width=9 * SS)
+            e = C.clamp(k)
+            if shape == "check":
+                d.line([x + 10 * SS, y * SS + 30 * SS, x + (10 + 16 * e) * SS, y * SS + (30 + 18 * e) * SS, x + (10 + 44 * e) * SS, y * SS + (48 - 36 * e) * SS], fill=GREEN + (255,), width=9 * SS, joint="curve")
+            else:
+                d.line([x + 8 * SS, (y + 8) * SS, x + (8 + 38 * e) * SS, (y + 8 + 38 * e) * SS], fill=RED + (255,), width=9 * SS)
+                if e > 0.5: d.line([x + 46 * SS, (y + 8) * SS, x + (46 - 38 * (e - 0.5) * 2) * SS, (y + 8 + 38 * (e - 0.5) * 2) * SS], fill=RED + (255,), width=9 * SS)
     return C.done(im)
 
 def _wrap(text, f, maxw):
@@ -294,8 +337,16 @@ def dark_veil(a=0.35):
 POS_START = {"e1": "K", "a1": "R", "h2": "P", "g2": "P", "f2": "P", "d2": "P", "e8": "k", "a8": "r", "h7": "p", "g7": "p", "b5": "b", "c6": "n"}
 POS_PROMO = {"e1": "K", "a1": "R", "h2": "P", "g2": "P", "f2": "P", "e8": "k", "a8": "r", "h7": "p", "g7": "p", "b5": "b", "c6": "n"}
 
-def S_cover(tl, dur, ta, text1="МОНРЕАЛЬ · 2017", text2=None):
-    bg = drift(paper_bg(2, PAPER2), ta, 10, 1.0); lay = [folder(min(1, tl / 0.35), "ДЕЛО № 1", None, rot=-2.5)]
+# ───────────────────────── Дело 2 «Рокировка под огнём»: позиция после 17…Bxd5 (FEN 1r2r1k1/p2p1p2/1p4p1/2pbn1Q1/2P5/6P1/PP2PP1P/R3K2R)
+POS_D2 = {"e1": "K", "a1": "R", "h1": "R", "g5": "Q", "a2": "P", "b2": "P", "e2": "P", "f2": "P", "h2": "P", "g3": "P", "c4": "P",
+          "g8": "k", "b8": "r", "e8": "r", "e5": "n", "d5": "b", "a7": "p", "d7": "p", "f7": "p", "b6": "p", "g6": "p", "c5": "p"}
+POS_D2_CASTLED = dict(POS_D2); del POS_D2_CASTLED["e1"]; del POS_D2_CASTLED["h1"]
+POS_D2_CASTLED.update({"g1": "K", "f1": "R"})
+# учебная позиция для реплики 26 (не из партии): ладья h1 атакована тремя фигурами сразу
+POS_D2_THREE = {"e1": "K", "h1": "R", "f2": "P", "g2": "P", "h2": "P", "d5": "b", "g3": "n", "h4": "q"}
+
+def S_cover(tl, dur, ta, text1="МОНРЕАЛЬ · 2017", text2=None, case_label="ДЕЛО № 1"):
+    bg = drift(paper_bg(2, PAPER2), ta, 10, 1.0); lay = [folder(min(1, tl / 0.35), case_label, None, rot=-2.5)]
     lay.append(typed_ink(text1, tl / 0.9, 64, 560, 380, INK, "head", t=ta))
     if text2: lay.append(typed_ink(text2, (tl - 0.6) / 1.1, 44, 560, 470, GREY, "head_r", t=ta))
     return C.over(bg, *lay)
@@ -307,13 +358,18 @@ def S_clock(tl, dur, ta, seq=("0:06", "0:05", "0:04"), press_at=None, note=None)
     if note and tl > 0.5: lay.append(ink_note(note, 1180, 260, (tl - 0.5) / 0.6, 48))
     return C.over(bg, *lay)
 
-def S_board(tl, dur, ta, pieces, arrows=(), circles=(), hl=(), flip=None, note=None, note_xy=(150, 220), cx=W * 0.6, zoom=0.0, size=620):
+def S_board(tl, dur, ta, pieces, arrows=(), circles=(), hl=(), flip=None, note=None, note_xy=(150, 220), cx=W * 0.6, zoom=0.0, size=620, stamp2=None):
+    """stamp2 — второй штамп на свободном месте (Дело 2): dict(text, cx, cy, px, color, rot, t0, ring, sub, rise)"""
     bg = drift(paper_bg(3, PAPER), ta, 10, 3.0)
     ar = [(a, b, (tl - t0) / 0.5) for a, b, t0 in arrows]; ci = [(sq, (tl - t0) / 0.5) for sq, t0 in circles]
     fl = (flip[0], (tl - flip[1]) / 0.6) if flip else None
     sz = int(size * (1 + zoom * tl / max(dur, 0.1)))
     lay = [board_ink(pieces, tl, sz, cx, H * 0.53, fl, ar, ci, hl, tilt=-1.5)]
     if note: lay.append(ink_note(note, note_xy[0], note_xy[1], (tl - 0.3) / 0.9, 50, maxw=int(cx - size * (1 + zoom) / 2 - note_xy[0] - 40)))
+    if stamp2:
+        t0 = stamp2.get("t0", 0.5); rise = stamp2.get("rise", 0.4)
+        lay.append(stamp(stamp2["text"], (tl - t0) / rise, stamp2.get("cx", cx), stamp2.get("cy", H * 0.3),
+                         stamp2.get("px", 90), stamp2.get("color", RED), stamp2.get("rot", -6), stamp2.get("ring", False), stamp2.get("sub")))
     return C.over(bg, *lay)
 
 def S_box(tl, dur, ta, note="ВТОРОГО ФЕРЗЯ НЕТ"):
@@ -323,11 +379,12 @@ def S_box(tl, dur, ta, note="ВТОРОГО ФЕРЗЯ НЕТ"):
     if tl > 0.9: lay.append(ink_note(note, 1150, 180, (tl - 0.9) / 0.8, 52))
     return C.over(bg, *lay)
 
-def S_photo(tl, dur, ta, name, label, note=None, cx=W * 0.36, circle=None, big=False):
+def S_photo(tl, dur, ta, name, label, note=None, cx=W * 0.36, circle=None, big=False, crop=(0.0, 0.0)):
     bg = drift(paper_bg(4, PAPER2), ta, 8, 5.0); size = (1000, 640) if big else (680, 470)
-    lay = [photo_card(name, size, -2.5 if cx < W / 2 else 2.5, label, min(1, tl / 0.38), cx, H * 0.52)]
+    lay = [photo_card(name, size, -2.5 if cx < W / 2 else 2.5, label, min(1, tl / 0.38), cx, H * 0.52, crop=crop)]
     if circle and tl > 0.6: lay.append(marker_circle(circle[0], circle[1], circle[2], circle[3], (tl - 0.6) / 0.7))
-    if note and tl > 0.45: lay.append(ink_note(note, int(cx + 420) if cx < W / 2 else 120, 300, (tl - 0.7) / 0.9, 48))
+    # отступ под заметку = половина ширины карточки + 80 px свободного поля (при size по умолчанию это ровно 420 — как было)
+    if note and tl > 0.45: lay.append(ink_note(note, int(cx + size[0] / 2 + 80) if cx < W / 2 else 120, 300, (tl - 0.7) / 0.9, 48))
     return C.over(bg, *lay)
 
 def S_two_photos(tl, dur, ta, a, la, b, lb, tag=None):
@@ -419,20 +476,38 @@ def S_question(tl, dur, ta, title="ВОПРОС ПРИСЯЖНЫМ", q="ПЕРЕ
     lay.append(checkbox_form(0, W * 0.5, H * 0.84))
     return C.over(bg, *lay)
 
-def S_verdict(tl, dur, ta):
-    bg = drift(paper_bg(6, PAPER), ta, 6, 12.0); lay = [typed_ink("ВОПРОС ПРИСЯЖНЫМ", 1, 40, 120, 120, GREY, "head_r"), typed_ink("ПЕРЕВЁРНУТАЯ ЛАДЬЯ — ЭТО ФЕРЗЬ?", 1, 78, 120, 190, INK, "head")]
-    lay.append(checkbox_form((tl - 0.1) / 0.4, W * 0.5, H * 0.84, mark="НЕЗАКОННО"))
-    lay.append(stamp("НЕЗАКОННО", tl / 0.35, W * 0.5, H * 0.52, 190, RED, -12, True, "АРБИТР: ПЬЕР ДЕНОНМЕ · ФИДЕ"))
-    lay.append(elo_hud(100 if tl > 0.6 else 0, (tl - 0.6) / 1.0 if 0.6 < tl < 1.6 else 0.0, ta))
+def S_verdict(tl, dur, ta, title="ВОПРОС ПРИСЯЖНЫМ", q="ПЕРЕВЁРНУТАЯ ЛАДЬЯ — ЭТО ФЕРЗЬ?", stamp_text="НЕЗАКОННО",
+              color=RED, mark="НЕЗАКОННО", mark_shape="cross", sub="АРБИТР: ПЬЕР ДЕНОНМЕ · ФИДЕ", elo_before=0, elo_after=100):
+    """вердикт: вопрос+штамп+чекбокс+Эло. Параметризовано для Дела 2 (case=2): цвет/текст штампа, форма отметки,
+    подпись арбитра, значения Эло «до/после». Без kwargs рисуется ТОЧНО как раньше (Дело 1)."""
+    bg = drift(paper_bg(6, PAPER), ta, 6, 12.0); lay = [typed_ink(title, 1, 40, 120, 120, GREY, "head_r"), typed_ink(q, 1, 78, 120, 190, INK, "head")]
+    lay.append(checkbox_form((tl - 0.1) / 0.4, W * 0.5, H * 0.84, mark=mark, shape=mark_shape))
+    lay.append(stamp(stamp_text, tl / 0.35, W * 0.5, H * 0.52, 190, color, -12, True, sub))
+    lay.append(elo_hud(elo_after if tl > 0.6 else elo_before, (tl - 0.6) / 1.0 if 0.6 < tl < 1.6 else 0.0, ta))
     return C.over(bg, *lay)
 
-def S_rule(tl, dur, ta):
+def S_rule(tl, dur, ta, header="ПРАВИЛА ШАХМАТ ФИДЕ · СТАТЬЯ 4.4(d)", lines=None, hl_word=None, note=None, note_xy=None):
+    """правило статьи: шапка + строки машинкой. hl_word=None — поведение Дела 1 без изменений (маркер по целым строкам 3–4);
+    hl_word задан (Дело 2) — жёлтый маркер считается по самому слову во всех строках, где оно встречается."""
+    if lines is None:
+        lines = ["Если игрок ставит на поле превращения фигуру,", "выбор фигуры считается сделанным.", "«Перевёрнутая ладья» в правилах не существует:", "какую фигуру поставили — той и ходите."]
     bg = drift(paper_bg(7, PAPER), ta, 6, 13.0)
-    lines = ["ПРАВИЛА ШАХМАТ ФИДЕ · СТАТЬЯ 4.4(d)", "Если игрок ставит на поле превращения фигуру,", "выбор фигуры считается сделанным.", "«Перевёрнутая ладья» в правилах не существует:", "какую фигуру поставили — той и ходите."]
-    lay = [typed_ink(lines[0], min(1, tl / 0.8), 36, 120, 130, GREY, "head_r", t=ta)]
-    for i, ln in enumerate(lines[1:]): lay.append(typed_ink(ln, (tl - 0.5 - i * 0.75) / 0.75, 48, 120, 230 + i * 88, INK, "serif", t=ta))
-    if tl > 3.2: lay.insert(1, marker_hl(110, 230 + 2 * 88 - 6, 1380, 62, (tl - 3.2) / 0.6))
-    if tl > 4.0: lay.insert(1, marker_hl(110, 230 + 3 * 88 - 6, 1300, 62, (tl - 4.0) / 0.6))
+    lay = [typed_ink(header, min(1, tl / 0.8), 36, 120, 130, GREY, "head_r", t=ta)]
+    for i, ln in enumerate(lines): lay.append(typed_ink(ln, (tl - 0.5 - i * 0.75) / 0.75, 48, 120, 230 + i * 88, INK, "serif", t=ta))
+    if hl_word is None:
+        if tl > 3.2: lay.insert(1, marker_hl(110, 230 + 2 * 88 - 6, 1380, 62, (tl - 3.2) / 0.6))
+        if tl > 4.0: lay.insert(1, marker_hl(110, 230 + 3 * 88 - 6, 1300, 62, (tl - 4.0) / 0.6))
+    else:
+        f_serif = C.font("serif", 48 * SS); d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+        for i, ln in enumerate(lines):
+            if hl_word not in ln: continue
+            idx = ln.find(hl_word); pre = ln[:idx]
+            x0 = 120 + d0.textlength(pre, font=f_serif) / SS; w = d0.textlength(hl_word, font=f_serif) / SS
+            thl = 0.5 + i * 0.75 + 0.55
+            lay.insert(1, marker_hl(int(x0) - 4, 230 + i * 88 - 6, int(w) + 10, 62, (tl - thl) / 0.5))
+    if note:
+        nx, ny = note_xy or (120, 230 + len(lines) * 88 + 24)
+        lay.append(ink_note(note, nx, ny, (tl - (0.5 + len(lines) * 0.75 + 0.6)) / 0.6, 46, INK, -3))
     lay.append(elo_hud(100)); lay.append(tab_hud()); return C.over(bg, *lay)
 
 def S_scoresheet(tl, dur, ta):
@@ -444,9 +519,11 @@ def S_scoresheet(tl, dur, ta):
     if tl > 3.0: lay.append(stamp("ОТКЛОНЕНО", (tl - 3.0) / 0.4, W * 0.72, H * 0.72, 120, RED, -14))
     lay.append(elo_hud(100)); lay.append(tab_hud()); return C.over(bg, *lay)
 
-def S_memo(tl, dur, ta):
-    bg = drift(paper_bg(9, PAPER2), ta, 6, 15.0); lay = [typed_ink("ПАМЯТКА · ДЕЛО № 1", min(1, tl / 0.6), 36, 120, 130, GREY, "head_r", t=ta)]
-    rows = [("ОСТАНОВИТЬ ЧАСЫ", True), ("ПОТРЕБОВАТЬ ФЕРЗЯ", True), ("ПЕРЕВОРАЧИВАТЬ ЛАДЬЮ", False)]
+def S_memo(tl, dur, ta, header="ПАМЯТКА · ДЕЛО № 1", rows=None, stamp_text="ДЕЛО № 1 ЗАКРЫТО"):
+    """памятка-чеклист + штамп «закрыто». Без kwargs — Дело 1 без изменений; rows/header/stamp_text — для Дела 2."""
+    if rows is None:
+        rows = [("ОСТАНОВИТЬ ЧАСЫ", True), ("ПОТРЕБОВАТЬ ФЕРЗЯ", True), ("ПЕРЕВОРАЧИВАТЬ ЛАДЬЮ", False)]
+    bg = drift(paper_bg(9, PAPER2), ta, 6, 15.0); lay = [typed_ink(header, min(1, tl / 0.6), 36, 120, 130, GREY, "head_r", t=ta)]
     for i, (txt, ok) in enumerate(rows):
         k = (tl - 0.5 - i * 1.0) / 0.8
         if k <= 0: break
@@ -457,7 +534,7 @@ def S_memo(tl, dur, ta):
         else:
             d.line([x + 8 * SS, y + 8 * SS, x + (8 + 44 * e) * SS, y + (8 + 44 * e) * SS], fill=RED + (255,), width=8 * SS); d.line([x + 52 * SS, y + 8 * SS, x + (52 - 44 * e) * SS, y + (8 + 44 * e) * SS], fill=RED + (255,), width=8 * SS)
         lay.append(C.done(s))
-    if tl > dur - 1.2: lay.append(stamp("ДЕЛО № 1 ЗАКРЫТО", (tl - (dur - 1.2)) / 0.4, W * 0.62, H * 0.78, 100, INK, -8))
+    if tl > dur - 1.2: lay.append(stamp(stamp_text, (tl - (dur - 1.2)) / 0.4, W * 0.62, H * 0.78, 100, INK, -8))
     lay.append(elo_hud(100)); lay.append(tab_hud()); return C.over(bg, *lay)
 
 def S_yard(tl, dur, ta):
@@ -472,9 +549,34 @@ def S_yard(tl, dur, ta):
     if tl > 2.3: lay.append(ink_note("ВСЕ ПОНИМАЮТ: ЭТО ФЕРЗЬ", 560, 120, (tl - 2.3) / 0.9, 56, RED, -2))
     return C.over(bg, *lay)
 
+def S_case_switch(tl, dur, ta):
+    """ПЕРЕХОД Дело 1 → Дело 2 (вся реплика 19, ~2,6 с): закрытая папка №1 уменьшается и падает в стопку закрытых
+    дел внизу слева; новая папка №2 влетает из верхнего правого угла с хлопком, на ней печатается «РОКИРОВКА ПОД
+    ОГНЁМ»; ярлык HUD перещёлкивается «ДЕЛО 1/8»→«ДЕЛО 2/8»; счётчик Эло остаётся 0100."""
+    bg = drift(desk_bg(), ta, 4, 17.0); lay = []
+    # папка №1 — уже закрыта (стоит на столе со штампом), едет вниз в стопку и уменьшается
+    k1 = C.out_expo(C.clamp((tl - 0.1) / 0.75))
+    cx1 = C.lerp(W * 0.52, W * 0.14, k1); cy1 = C.lerp(H * 0.50, H * 0.90, k1); sc1 = C.lerp(1.0, 0.30, k1); rot1 = C.lerp(-1.5, -7.0, k1)
+    im1 = _folder_img("ДЕЛО № 1", None, rot=rot1)
+    if sc1 < 0.999: im1 = im1.resize((max(2, int(im1.width * sc1)), max(2, int(im1.height * sc1))), Image.LANCZOS)
+    f1 = C.layer(); f1.alpha_composite(im1, (int(cx1 * SS - im1.width / 2), int(cy1 * SS - im1.height / 2))); lay.append(C.done(f1))
+    lay.append(stamp("ДЕЛО № 1 ЗАКРЫТО", 1.0, cx1, cy1 - 40 * sc1, max(34, int(74 * sc1)), INK, -8, True))
+    # папка №2 — влетает из верхнего правого угла и ложится в центр стола
+    if tl > 0.55:
+        e2 = C.out_expo(C.clamp((tl - 0.55) / 0.85))
+        cx2 = C.lerp(W * 1.22, W * 0.5, e2); cy2 = C.lerp(-H * 0.35, H * 0.48, e2); rot2 = C.lerp(11.0, -1.0, e2)
+        im2 = _folder_img("ДЕЛО № 2", None, rot=rot2)
+        f2 = C.layer(); f2.alpha_composite(im2, (int(cx2 * SS - im2.width / 2), int(cy2 * SS - im2.height / 2))); lay.append(C.done(f2))
+        if tl > 1.35: lay.append(typed_center("РОКИРОВКА ПОД ОГНЁМ", (tl - 1.35) / 0.9, W * 0.5, H * 0.70, 70, INK))
+    # HUD: ярлык «перекидывается», Эло остаётся на месте
+    lay.append(tab_hud_switch(C.clamp((tl - 1.6) / 0.5)))
+    lay.append(elo_hud(100))
+    return C.over(bg, *lay)
+
 # ───────────────────────── вопросы присяжным: один текст на реплику-вопрос И на план-паузу перед вердиктом,
 # ключ словаря — номер реплики ВЕРДИКТА (той, перед которой стоит пауза [ПАУЗА N] в сценарии)
-QUESTIONS = {15: dict(title="ВОПРОС ПРИСЯЖНЫМ", q="ПЕРЕВЁРНУТАЯ ЛАДЬЯ — ЭТО ФЕРЗЬ?")}
+QUESTIONS = {15: dict(title="ВОПРОС ПРИСЯЖНЫМ", q="ПЕРЕВЁРНУТАЯ ЛАДЬЯ — ЭТО ФЕРЗЬ?"),
+             24: dict(title="ВОПРОС ПРИСЯЖНЫМ", q="ЛАДЬЯ АТАКОВАНА. РОКИРОВКА ЗАКОННА?")}
 
 # ───────────────────────── план: реплика → кадры (доли длительности). Звук на каждой склейке.
 def plan():
@@ -497,11 +599,39 @@ def plan():
     P[16] = [(1.0, S_rule, {})]
     P[17] = [(1.0, S_scoresheet, {})]
     P[18] = [(1.0, S_memo, {})]
+    # ───────────────────────── ДЕЛО 2 «Рокировка под огнём» (реплики 19–27, раскадровка Fable 28.12.2026)
+    P[19] = [(1.0, S_case_switch, {})]
+    P[20] = [(0.30, S_cover, dict(text1="МОСКВА · 1974", text2="ФИНАЛ ПРЕТЕНДЕНТОВ", case_label="ДЕЛО № 2")),
+              (0.45, S_photo, dict(name="korchnoi1974/korchnoi1974_07.jpg", label="Карпов — Корчной · Москва, 1974", note="21-Я ПАРТИЯ", cx=W * 0.34, big=True)),
+              (0.25, S_photo, dict(name="match1974/match1974_05.jpg", label="Афиша матча", note="КОЛОННЫЙ ЗАЛ ДОМА СОЮЗОВ", crop=(0.33, 0.0)))]
+    P[21] = [(0.55, S_board, dict(pieces=POS_D2, arrows=[("d5", "h1", 0.3)], hl=["e1", "h1"], circles=[("h1", 0.9)], note="ЛАДЬЯ h1 — ПОД УДАРОМ")),
+              (0.45, S_board, dict(pieces=POS_D2, arrows=[("e1", "g1", 0.25), ("h1", "f1", 0.25)], note="МОЖНО ЛИ?", zoom=0.08,
+                                    stamp2=dict(text="?", cx=W * 0.17, cy=H * 0.74, px=130, color=RED, rot=-6, t0=0.5, rise=0.4, ring=False)))]
+    P[22] = [(0.35, S_type, dict(lines=["2 500 ПАРТИЙ"], px=200, y=360, prop=("♔",))),
+              (0.35, S_photo, dict(name="korchnoi1974/korchnoi1974_12.webp", label="Виктор Корчной", note="ВСТАЁТ. ИДЁТ К АРБИТРУ", cx=W * 0.36)),
+              (0.30, S_photo, dict(name="arbiter1974/arbiter1974_04.jpg", label="Сало Флор · арбитр матча", note="ВОПРОС НОВИЧКА", cx=W * 0.36))]
+    P[23] = [(1.0, S_question, dict(timer_from=None, **QUESTIONS[24]))]
+    P[24] = [(0.50, S_verdict, dict(title="ВОПРОС ПРИСЯЖНЫМ", q="ЛАДЬЯ АТАКОВАНА. РОКИРОВКА ЗАКОННА?", stamp_text="ЗАКОННО",
+                                      color=GREEN, mark="ЗАКОННО", mark_shape="check", sub="АРБИТР САЛО ФЛОР · 1974", elo_before=100, elo_after=200)),
+              (0.50, S_board, dict(pieces=POS_D2_CASTLED, arrows=[("e1", "g1", 0.2), ("h1", "f1", 0.2)], note="18. О-О. КАРПОВ СДАЛСЯ",
+                                    stamp2=dict(text="1 : 0", cx=300, cy=430, px=56, color=INK, rot=-4, t0=1.0, rise=0.4, ring=False)))]
+    P[25] = [(0.55, S_rule, dict(header="ПРАВИЛА ФИДЕ · СТАТЬЯ 3.8",
+                                   lines=["Рокировка невозможна, если король под шахом,", "…если король проходит через битое поле,", "…если король встаёт под бой."],
+                                   hl_word="король", note="ВСЁ.")),
+              (0.45, S_board, dict(pieces=POS_D2, circles=[("e1", 0.2), ("f1", 0.4), ("g1", 0.6)], hl=["e1", "f1", "g1"], note="СМОТРИМ ТОЛЬКО НА КОРОЛЯ"))]
+    P[26] = [(0.60, S_board, dict(pieces=POS_D2_THREE, arrows=[("d5", "h1", 0.2), ("g3", "h1", 0.45), ("h4", "h1", 0.7)], circles=[("h1", 1.0)], note="ХОТЬ ТРИ СРАЗУ")),
+              (0.40, S_type, dict(lines=["ЛАДЬЯ — НЕ В СЧЁТ", "ПРАВИЛАМ БЕЗРАЗЛИЧНО"], px=84, y=330, color=RED, prop=("♖",)))]
+    P[27] = [(0.35, S_photo, dict(name="korchnoi1974/korchnoi1974_02.png", label="Виктор Корчной", note="ЗА ВСЮ КАРЬЕРУ — НИ РАЗУ", cx=W * 0.36, crop=(0.0, 0.08))),
+              (0.30, S_type, dict(lines=["ПОНАДОБИЛОСЬ —", "В МАТЧЕ ЗА ПРАВО ИГРАТЬ С ЧЕМПИОНОМ МИРА"], px=72, y=330, prop=("♔", "♚"))),
+              (0.35, S_memo, dict(header="ПАМЯТКА · ДЕЛО № 2",
+                                    rows=[("СМОТРЕТЬ ТОЛЬКО НА КОРОЛЯ", True), ("ЛАДЬЮ ПОД БОЕМ — РОКИРОВАТЬ", True), ("КОРОЛЯ — ЧЕРЕЗ БИТОЕ ПОЛЕ", False)],
+                                    stamp_text="ДЕЛО № 2 ЗАКРЫТО"))]
     return P
 
 SFX = {S_cover: "swoosh.mp3", S_clock: "tick.mp3", S_board: "scribble.mp3", S_box: "thud.mp3", S_photo: "click.mp3", S_two_photos: "click.mp3",
        S_type: "whoosh.mp3", S_title: "thud.mp3", S_question_demo: "tick.mp3", S_elo_demo: "click.mp3", S_gavel: "thud.mp3", S_case_cover: "swoosh.mp3",
-       S_question: "tick.mp3", S_verdict: "thud.mp3", S_rule: "scribble.mp3", S_scoresheet: "scribble.mp3", S_memo: "click.mp3", S_yard: "scribble.mp3"}
+       S_question: "tick.mp3", S_verdict: "thud.mp3", S_rule: "scribble.mp3", S_scoresheet: "scribble.mp3", S_memo: "click.mp3", S_yard: "scribble.mp3",
+       S_case_switch: "thud.mp3"}
 
 DETAILS = [("♙", 0.08, 0.86, 120), ("27.08.2017", 0.84, 0.08, 46), ("✎", 0.93, 0.80, 100), ("№ 1", 0.07, 0.09, 60), ("♘", 0.92, 0.14, 120),
            ("ФИДЕ 4.4", 0.09, 0.93, 46), ("♗", 0.06, 0.52, 110), ("✓", 0.94, 0.50, 96), ("0:04", 0.90, 0.92, 54), ("♕", 0.50, 0.94, 110)]
@@ -516,12 +646,44 @@ def details(im, t, shots):
         im = im.crop(((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)).resize((W, H), Image.BILINEAR)
     return im  # ЕГО СЛОВО 28.12 ~15:50: «фигурки налазят друг на друга, на фразы, на квадратики» — слой сыпавшихся деталей СНЯТ; остаётся только наезд
 
+def _case2_wrap(fn, tab_text, elo_val):
+    """оборачивает готовый кадр сцены ярлыком HUD + счётчиком Эло — так HUD для Дела 2 ставится ОДНИМ механизмом
+    (не литералом в каждой сцене). elo_val=None — не трогать Эло (сцена уже рисует его сама, напр. вердикт с всплеском)."""
+    def _f(tl_, dur_, ta_, **kw):
+        im = fn(tl_, dur_, ta_, **kw); over = [tab_hud(tab_text)]
+        if elo_val is not None: over.append(elo_hud(elo_val))
+        return C.over(im, *over)
+    return _f
+
+def apply_case2_hud(shots, tl, sfx):
+    """HUD «ДЕЛО 2 / 8» + Эло для всех планов реплик ≥20 (реплика 19 — сама сцена перехода, со своей анимацией
+    HUD); Эло 0100 до вердикта (реплика 24), 0200 после; на самом вердикте (S_verdict) Эло не трогаем — он
+    анимирует всплеск «+100» сам, добавляем только ярлык."""
+    ns = sorted(tl)
+    def n_at(t):
+        best = ns[0]
+        for n in ns:
+            if tl[n]["start"] <= t + 1e-6: best = n
+            else: break
+        return best
+    out = []
+    for a, b, fn, kw, isp in shots:
+        n = n_at(a)
+        if 20 <= n <= 27:
+            elo = None if fn is S_verdict else (100 if n < 24 else 200)
+            fn2 = _case2_wrap(fn, "ДЕЛО 2 / 8", elo); sfx[fn2] = sfx.get(fn, "click.mp3")
+            out.append((a, b, fn2, kw, isp))
+        else:
+            out.append((a, b, fn, kw, isp))
+    return out
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out_b"); ap.add_argument("--smoke", action="store_true"); a = ap.parse_args()
     import sudlib as L
     tl = L.load_timeline()
     question_kw_by_seg = {n: dict(timer_from=0.0, **q) for n, q in QUESTIONS.items()}
     shots = L.build_shots(tl, plan(), S_question, question_kw_by_seg, S_type)
+    shots = apply_case2_hud(shots, tl, SFX)
     if a.smoke: L.smoke(shots, a.out, "smoke_b.jpg", post=lambda im, t: details(im, t, shots)); return
     L.encode(shots, a.out, "delo1_B_papka.mp4", SFX, "mystery.mp3", 0.16, "sheet_b.jpg", post=lambda im, t: C.grain(details(im, t, shots), t, 0.03))
 
