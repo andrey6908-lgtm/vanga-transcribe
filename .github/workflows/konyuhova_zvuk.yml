@@ -1,0 +1,41 @@
+name: konyuhova_zvuk
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "части готового целого в релизе konyukhova-out"
+        default: "KONYUHOVA_CELIKOM.part00,KONYUHOVA_CELIKOM.part01,KONYUHOVA_CELIKOM.part02"
+permissions:
+  contents: write
+jobs:
+  z:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: собрать готовое целое из частей + дорожка голоса
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARTS: ${{ inputs.parts }}
+        run: |
+          cd konyuhova && mkdir -p out voice
+          for p in $(echo "$PARTS" | tr ',' ' '); do
+            for i in 1 2 3; do gh release download konyukhova-out -R ${{ github.repository }} -p "$p" -D out --clobber && break; sleep 15; done
+          done
+          cd out && cat $(echo "$PARTS" | tr ',' ' ') > KONYUHOVA_CELIKOM.mp4 && rm -f KONYUHOVA_CELIKOM.part* && cd ..
+          ls -la out
+          gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -p "timing.json" -D voice --clobber
+          ffmpeg -loglevel error -i voice/voice.mp3 voice/voice.wav
+      - name: пересборка звука и мукс (видео -c:v copy)
+        run: |
+          cd konyuhova && python3 rezvuk.py --video out/KONYUHOVA_CELIKOM.mp4 --out out/KONYUHOVA_CELIKOM_v2.mp4
+      - name: публикация (части по 1900 МБ)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova
+          ls -la out/KONYUHOVA_CELIKOM_v2.mp4
+          split -b 1900m -d -a 2 out/KONYUHOVA_CELIKOM_v2.mp4 out/KONYUHOVA_V2.part
+          gh release upload konyukhova-out out/KONYUHOVA_V2.part* -R ${{ github.repository }} --clobber
