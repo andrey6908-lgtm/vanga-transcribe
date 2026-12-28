@@ -247,6 +247,54 @@ def gate_voice_slots(frames, bad):
             bad.append("ДИАГРАММА НЕ НА ПОДЛИННОМ ГОЛОСЕ: кадр %s, n=%r" % (f["id"], f.get("n")))
 
 
+# защита по НТВ-исходнику (координатор, 28.12): три чужих/опасных интервала по таймкоду НТВ
+# (вставки с Порошенко, вшитый дисклеймер) — ПРЕДУПРЕЖДЕНИЕ, не блокер; и отдельно — БЛОКЕР на любой
+# кадр НТВ без поля crop вообще (таких быть не должно).
+NTV_FILE_NAME = "NTV_Zhivaya_Vanga_20231008.mp4"
+NTV_DANGER_WINDOWS = [
+    (46 * 60 + 10, 46 * 60 + 15, "чужая вставка с Порошенко"),
+    (46 * 60 + 37, 46 * 60 + 48, "чужая вставка с Порошенко"),
+    (45 * 60 + 35, 45 * 60 + 40, "кадр с вшитым дисклеймером"),
+]
+
+
+def _ntv_bases(base):
+    if not isinstance(base, dict):
+        return
+    if base.get("file") == NTV_FILE_NAME:
+        yield base
+    for side in ("left", "right"):
+        for b in _ntv_bases(base.get(side)):
+            yield b
+    for it in (base.get("items") or []):
+        for b in _ntv_bases(it):
+            yield b
+
+
+def gate_ntv_crop_required(frames, bad):
+    for f in frames:
+        for b in _ntv_bases(f.get("base")):
+            if "crop" not in b:
+                bad.append("НТВ БЕЗ CROP: кадр %s — у кадра на NTV_Zhivaya_Vanga_20231008.mp4 нет поля crop" % f["id"])
+
+
+def gate_ntv_danger_windows(frames, warn):
+    for f in frames:
+        for b in _ntv_bases(f.get("base")):
+            spans = []
+            if "s" in b and "e" in b:
+                spans.append((float(b["s"]), float(b["e"])))
+            if "t_left" in b and "t_right" in b:
+                spans.append((min(float(b["t_left"]), float(b["t_right"])), max(float(b["t_left"]), float(b["t_right"]))))
+            if "t" in b:
+                spans.append((float(b["t"]), float(b["t"])))
+            for s0, s1 in spans:
+                for d0, d1, why in NTV_DANGER_WINDOWS:
+                    if s0 < d1 and s1 > d0:
+                        warn.append("НТВ ОПАСНОЕ ОКНО: кадр %s %.1f–%.1f с пересекается с %d:%02d–%d:%02d (%s)" %
+                                     (f["id"], s0, s1, d0 // 60, d0 % 60, d1 // 60, d1 % 60, why))
+
+
 def run(path, block=None):
     frames_all = S.load(path)
     frames = S.block_frames(frames_all, block) if block is not None else frames_all
@@ -263,6 +311,8 @@ def run(path, block=None):
     gate_series_repeat(frames_all, bad)   # повтор по series (four_words/credits/kolodec) — по всему фильму
     gate_ruler_names(frames_all, bad)     # имена правителей — не больше 1 раза на фильм
     gate_voice_slots(frames_all, bad)
+    gate_ntv_crop_required(frames_all, bad)     # координатор 28.12: НТВ-кадр без crop — блокер
+    gate_ntv_danger_windows(frames_all, warn)   # координатор 28.12: Порошенко/дисклеймер — предупреждение
     report = {"block": block, "frames_checked": len(frames), "frames_total": len(frames_all), "bad": bad, "warn": warn}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(report, open(os.path.join(HERE, "out", "gates_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
