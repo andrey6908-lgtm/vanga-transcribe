@@ -2551,8 +2551,7 @@
    "motion": "zoom_out",
    "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
    "s": 20.0,
-   "e": 27.0,
-   "brighten": 1.6
+   "e": 27.0
   },
   "note": "golyi_ok"
  },
@@ -2717,8 +2716,7 @@
      "s": 20.0,
      "e": 21.75
     }
-   ],
-   "brighten": 1.6
+   ]
   },
   "note": "golyi_ok"
  },
@@ -5404,12 +5402,10 @@
   "t0": 788.215,
   "t1": 790.414,
   "base": {
-   "type": "video",
-   "motion": "push",
-   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
-   "s": 28.0,
-   "e": 35.0,
-   "brighten": 1.6
+   "type": "photo",
+   "file": "forest_cross_altar_04.jpg",
+   "motion": "parallax",
+   "cy": 0.33
   },
   "note": "golyi_ok"
  },
@@ -5478,12 +5474,10 @@
   "t0": 800.65,
   "t1": 802.948,
   "base": {
-   "type": "video",
-   "motion": "pan_r",
-   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
-   "s": 36.0,
-   "e": 43.0,
-   "brighten": 1.6
+   "type": "photo",
+   "file": "kiev_lavra_03.jpg",
+   "motion": "parallax",
+   "cy": 0.33
   },
   "note": "golyi_ok"
  },
@@ -5521,7 +5515,7 @@
   "t1": 811.027,
   "base": {
    "type": "photo",
-   "file": "forest_cross_altar_04.jpg",
+   "file": "pilshichi_04.jpg",
    "motion": "parallax",
    "cy": 0.33,
    "dim": 0.55
@@ -5680,7 +5674,7 @@
   "t1": 845.525,
   "base": {
    "type": "photo",
-   "file": "kiev_lavra_03.jpg",
+   "file": "kiev_lavra_04.jpg",
    "motion": "parallax",
    "cy": 0.33,
    "dim": 0.55
@@ -5824,7 +5818,7 @@
   "t1": 861.274,
   "base": {
    "type": "photo",
-   "file": "pilshichi_04.jpg",
+   "file": "pilshichi_05.jpg",
    "motion": "parallax",
    "cy": 0.33,
    "dim": 0.55

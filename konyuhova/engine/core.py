@@ -327,6 +327,19 @@ def brighten(img, factor=1.0):
     return Image.fromarray((np.clip(a, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8), "RGB")
 
 
+def ensure_min_brightness(img, below=0.10, target=0.12):
+    """координатор 28.12 (G028 «СНЫ» на затемнённом village_house_night — и так тёмное фото,
+    минус 45% → <6%): title/quote-карточки с базой под затемнением должны сами проверять итог,
+    не полагаться на фиксированный dim/fade. Если средняя яркость после затемнения ушла ниже
+    below — линейно поднимаем до target (то же правило, что «дотягивание» в brighten())."""
+    a = np.asarray(img.convert("RGB"), np.float32) / 255.0
+    lum = float((a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114).mean())
+    if lum < below:
+        a = np.clip(a * (target / max(lum, 1e-4)), 0.0, 1.0)
+        return Image.fromarray((a * 255.0 + 0.5).astype(np.uint8), "RGB")
+    return img
+
+
 def in_out_fade(img, t, dur, fi=0.6, fo=0.8):
     k = 1.0
     if fi > 0:

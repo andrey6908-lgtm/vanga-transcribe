@@ -126,6 +126,7 @@ def render_card_base(typ, base, t, dur, frame):
         # координатор 28.12 (п.7): под титром — затемнённая хроника, не пустой чёрный
         bg_img = S.render_base(dict(base["bg"]), t, dur, frame)
         bg_img = C.fade(bg_img, 1 - 0.45)   # координатор 28.12: затемнение до 45%, не 65% (был «почти чёрный» на пробе)
+        bg_img = C.ensure_min_brightness(bg_img)   # координатор 28.12 (G028 «СНЫ»): база и так тёмная — поднять, не полагаться на фикс. dim
         lay = title_layer(base, t, dur)
         out = bg_img.convert("RGBA")
         if lay is not None:

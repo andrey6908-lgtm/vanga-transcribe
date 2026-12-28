@@ -154,7 +154,6 @@ DARK_BRIGHTEN_FILES = {
     "metro_voina_1941_2022_yt_jIlr4FDRoFw.mp4": 1.8,    # «здание метро ночью» — подлинно тёмный файл целиком
     # полные рендеры блоков 5/8 (28.12): гейт честно остановил —
     "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4": 1.8,   # затмение темнит небо, единственное окно (02:00-02:05)
-    "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4": 1.6,              # ранние секунды таймлапса рассвета темнее поздних
 }
 # точечные тёмные ОКНА на файлах, которые в ОСТАЛЬНЫХ местах фильма светлые (её интервью НТВ, её
 # домашние врезки YT_VNgKJYxvVzU) — brighten по ФАЙЛУ тут нельзя (пересветит нормальные кадры того
@@ -244,6 +243,7 @@ class Builder:
         self.multi_pools = {}      # координатор 28.12: «пейзаж» и т.п. — несколько slug'ов, один общий пул по кругу
         self.default_win_use = {}  # координатор 28.12 п.4: счётчик повторных дефолт-окон по файлу (next_default_window)
         self.mirror_use = {}      # координатор 28.12 (решение п.2): файл -> был ли уже зеркальный повтор (0/1)
+        self.meteor_second_used = False   # координатор 28.12: второй показ meteor_lyrids/№47 — ровно один раз
         self.ntv_face_i = 0
         self.report = []
         self.chapter_recent_file = {}   # chapter_no -> последний РЕАЛЬНЫЙ файл (для замены дыр)
@@ -261,6 +261,19 @@ class Builder:
         if win:
             return win
         return self.next_default_window(fn, 2.0, 5.0)   # координатор 28.12: тоже разводим, не один и тот же (2,5) каждый раз
+
+    def meteor_second(self, ctx):
+        """координатор 28.12: второй показ meteor_lyrids/№47 — ТОЛЬКО voshod_timelaps@20-27
+        (строгое окно файла из DOBOR2_OKNA.tsv, без дрейфа в его тёмные ранние секунды); третий+
+        показ — НЕ второе окно того же файла (у него только одно), а пул «пейзаж» целиком."""
+        if not self.meteor_second_used:
+            self.meteor_second_used = True
+            fn2, s2, e2 = METEOR_LYRIDS_SECOND
+            self.remember("video", fn2)
+            return "video", fn2, s2, e2
+        fn3 = self.resolve_foto(ctx, "foto:пейзаж")
+        self.remember("photo", fn3)
+        return "photo", fn3, None, None
 
     def window_for(self, fn, base_s, base_e, ctx=None):
         """координатор 28.12 (решение + «только окна DOBOR.tsv, не дефолт»): единая точка выбора
@@ -364,11 +377,9 @@ class Builder:
         if n == 47:
             fn, s0, e0 = POS_SPECIAL_WINDOW[47]
             if self.pos47_used:
-                # координатор 28.12: второй+ раз — НЕ дырка, конкретная замена (voshod_timelaps);
-                # повторных вызовов этой замены может быть несколько — дефолт-окно тоже разводим.
-                fn2, s2b, e2b = METEOR_LYRIDS_SECOND
-                s2, e2 = self.next_default_window(fn2, s2b, e2b)
-                self.remember("video", fn2)
+                kind, fn2, s2, e2 = self.meteor_second(ctx)
+                if kind == "photo":
+                    return "photo", fn2
                 return "video_window", (fn2, s2, e2)
             self.pos47_used = True
             self.remember("video", fn)
@@ -1062,9 +1073,9 @@ def _build_video_base_inner(b, ctx, src, mov, note):
         # координатор 28.12: meteor_lyrids — РОВНО один раз на весь фильм, тот же счётчик, что и у
         # №47 в resolve_pos (четыре ссылки в таблице, оба механизма ведут к одному файлу/флагу).
         if b.pos47_used:
-            fn2, s2b, e2b = METEOR_LYRIDS_SECOND
-            s2, e2 = b.next_default_window(fn2, s2b, e2b)
-            b.remember("video", fn2)
+            kind, fn2, s2, e2 = b.meteor_second(ctx)
+            if kind == "photo":
+                return {"type": "photo", "file": fn2, "motion": "parallax", "cy": 0.33}
         else:
             b.pos47_used = True
             fn2, s2, e2 = METEOR_LYRIDS_FILE, 2.0, 5.0

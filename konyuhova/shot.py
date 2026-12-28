@@ -291,7 +291,9 @@ def render_base(base, t, dur, frame):
         else:
             img = motion_img(im, t, dur, motion, 0.5, cy0)
         dim = float(base.get("dim", 0.0))
-        if dim > 0: img = C.fade(img, 1 - dim)
+        if dim > 0:
+            img = C.fade(img, 1 - dim)
+            img = C.ensure_min_brightness(img)   # координатор 28.12: типографская карточка-вердикт — не полагаться на фикс. dim
         br = float(base.get("brighten", 1.0))
         if br != 1.0: img = C.brighten(img, br)
         img = efir.apply_grade(img, base, frame, t)
