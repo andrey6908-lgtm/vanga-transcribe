@@ -1,0 +1,38 @@
+name: benzin_pack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd benzin && mkdir -p out
+          gh release download benzin-out -R ${{ github.repository }} -p "K*.mp4" -D out --clobber
+          gh release download benzin-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+          gh release download benzin-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+      - run: cd benzin && python3 sound.py
+      - name: склейка и пережатие в один файл для выгрузки
+        run: |
+          cd benzin
+          for f in $(ls out/K*.mp4 | sort); do echo "file '$PWD/$f'"; done > out/parts.txt
+          cat out/parts.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/parts.txt -c copy out/body.mp4
+          ffmpeg -y -v error -i out/body.mp4 -i out/mix.wav -map 0:v:0 -map 1:a:0 \
+            -c:v libx264 -preset slow -crf 20 -maxrate 24M -bufsize 48M -pix_fmt yuv420p \
+            -c:a aac -b:a 224k -movflags +faststart -shortest out/BENZIN_YT.mp4
+          ls -la out/BENZIN_YT.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=nw=1 out/BENZIN_YT.mp4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd benzin
+          gh release view benzin-final -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create benzin-final -R ${{ github.repository }} -t "БЕНЗИН — целиком" -n "готовый ролик «Как работает искусственный интеллект простыми словами»"
+          gh release upload benzin-final out/BENZIN_YT.mp4 -R ${{ github.repository }} --clobber
