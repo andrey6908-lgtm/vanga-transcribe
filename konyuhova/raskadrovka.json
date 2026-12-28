@@ -36,7 +36,7 @@
   "id": "F003",
   "block": 1,
   "t0": 2.25,
-  "t1": 4.0,
+  "t1": 4.5,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -203,7 +203,7 @@
   "id": "F009",
   "block": 1,
   "t0": 11.428,
-  "t1": 13.275,
+  "t1": 13.775,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -271,7 +271,7 @@
   "id": "F012",
   "block": 1,
   "t0": 19.132,
-  "t1": 21.275,
+  "t1": 21.775,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -314,7 +314,7 @@
   "id": "F014",
   "block": 1,
   "t0": 23.581,
-  "t1": 25.988,
+  "t1": 26.488,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -360,7 +360,7 @@
   "id": "F016",
   "block": 1,
   "t0": 28.252,
-  "t1": 30.016,
+  "t1": 30.516,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -407,7 +407,7 @@
   "id": "F018",
   "block": 1,
   "t0": 32.666,
-  "t1": 34.816,
+  "t1": 35.316,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -517,7 +517,7 @@
   "id": "F023",
   "block": 1,
   "t0": 43.24,
-  "t1": 46.212,
+  "t1": 46.712,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -585,15 +585,14 @@
   "id": "F026",
   "block": 1,
   "t0": 50.847,
-  "t1": 53.603,
+  "t1": 54.103,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
    "s": 855.0,
    "e": 858.0,
    "motion": "zoom_in",
-   "crop": "bl",
-   "brighten": 1.7
+   "crop": "bl"
   },
   "overlays": [
    {
@@ -654,14 +653,13 @@
   "id": "F029",
   "block": 1,
   "t0": 59.281,
-  "t1": 63.165,
+  "t1": 63.665,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2370.0,
    "e": 2373.0,
-   "motion": "zoom_in",
-   "crop": "zoom"
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -702,7 +700,7 @@
   "id": "F031",
   "block": 1,
   "t0": 65.164,
-  "t1": 67.163,
+  "t1": 67.663,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -744,7 +742,7 @@
   "id": "F033",
   "block": 2,
   "t0": 70.175,
-  "t1": 71.849,
+  "t1": 72.349,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -764,7 +762,7 @@
   "id": "F034",
   "block": 2,
   "t0": 72.349,
-  "t1": 75.087,
+  "t1": 75.179,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -786,8 +784,8 @@
  {
   "id": "F035",
   "block": 2,
-  "t0": 75.087,
-  "t1": 78.373,
+  "t0": 75.179,
+  "t1": 78.576,
   "base": {
    "type": "video",
    "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
@@ -806,8 +804,8 @@
  {
   "id": "F036",
   "block": 2,
-  "t0": 78.373,
-  "t1": 81.659,
+  "t0": 78.576,
+  "t1": 81.972,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -829,8 +827,8 @@
  {
   "id": "F037",
   "block": 2,
-  "t0": 81.659,
-  "t1": 85.492,
+  "t0": 81.972,
+  "t1": 86.435,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -849,8 +847,8 @@
  {
   "id": "F038",
   "block": 2,
-  "t0": 85.992,
-  "t1": 87.543,
+  "t0": 86.435,
+  "t1": 88.487,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -869,8 +867,8 @@
  {
   "id": "F039",
   "block": 2,
-  "t0": 88.043,
-  "t1": 90.132,
+  "t0": 88.487,
+  "t1": 90.576,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -888,8 +886,8 @@
  {
   "id": "F040",
   "block": 2,
-  "t0": 90.132,
-  "t1": 92.744,
+  "t0": 90.576,
+  "t1": 93.188,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -925,8 +923,8 @@
  {
   "id": "F041",
   "block": 2,
-  "t0": 92.744,
-  "t1": 94.834,
+  "t0": 93.188,
+  "t1": 95.277,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -950,8 +948,8 @@
  {
   "id": "F042",
   "block": 2,
-  "t0": 94.834,
-  "t1": 96.923,
+  "t0": 95.277,
+  "t1": 97.866,
   "base": {
    "type": "video",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
@@ -971,8 +969,8 @@
  {
   "id": "F043",
   "block": 2,
-  "t0": 97.423,
-  "t1": 98.736,
+  "t0": 97.866,
+  "t1": 99.679,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -991,8 +989,8 @@
  {
   "id": "F044",
   "block": 2,
-  "t0": 99.236,
-  "t1": 102.871,
+  "t0": 99.679,
+  "t1": 103.314,
   "base": {
    "type": "video",
    "file": "YT_LhTTpdRV1YA.mp4",
@@ -1015,8 +1013,8 @@
  {
   "id": "F045",
   "block": 2,
-  "t0": 102.871,
-  "t1": 106.507,
+  "t0": 103.314,
+  "t1": 106.95,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -1044,8 +1042,8 @@
  {
   "id": "F046",
   "block": 2,
-  "t0": 106.507,
-  "t1": 109.536,
+  "t0": 106.95,
+  "t1": 110.479,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1067,8 +1065,8 @@
  {
   "id": "F047",
   "block": 2,
-  "t0": 110.036,
-  "t1": 112.509,
+  "t0": 110.479,
+  "t1": 112.952,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1087,8 +1085,8 @@
  {
   "id": "F048",
   "block": 2,
-  "t0": 112.509,
-  "t1": 114.981,
+  "t0": 112.952,
+  "t1": 115.425,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1110,8 +1108,8 @@
  {
   "id": "F049",
   "block": 2,
-  "t0": 114.981,
-  "t1": 118.072,
+  "t0": 115.425,
+  "t1": 119.016,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1131,8 +1129,8 @@
  {
   "id": "F050",
   "block": 2,
-  "t0": 118.572,
-  "t1": 120.542,
+  "t0": 119.016,
+  "t1": 120.985,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1150,8 +1148,8 @@
  {
   "id": "F051",
   "block": 2,
-  "t0": 120.542,
-  "t1": 122.019,
+  "t0": 120.985,
+  "t1": 122.463,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1173,8 +1171,8 @@
  {
   "id": "F052",
   "block": 2,
-  "t0": 122.019,
-  "t1": 123.989,
+  "t0": 122.463,
+  "t1": 124.932,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -1193,8 +1191,8 @@
  {
   "id": "F053",
   "block": 2,
-  "t0": 124.489,
-  "t1": 126.834,
+  "t0": 124.932,
+  "t1": 127.277,
   "base": {
    "type": "video",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
@@ -1230,8 +1228,8 @@
  {
   "id": "F054",
   "block": 2,
-  "t0": 126.834,
-  "t1": 128.397,
+  "t0": 127.277,
+  "t1": 129.34,
   "base": {
    "type": "video",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
@@ -1250,8 +1248,8 @@
  {
   "id": "F055",
   "block": 2,
-  "t0": 128.897,
-  "t1": 131.477,
+  "t0": 129.34,
+  "t1": 131.92,
   "base": {
    "type": "video",
    "file": "YT_LhTTpdRV1YA.mp4",
@@ -1273,8 +1271,8 @@
  {
   "id": "F056",
   "block": 2,
-  "t0": 131.477,
-  "t1": 134.917,
+  "t0": 131.92,
+  "t1": 135.36,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1298,8 +1296,8 @@
  {
   "id": "F057",
   "block": 2,
-  "t0": 134.917,
-  "t1": 137.497,
+  "t0": 135.36,
+  "t1": 138.44,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1321,8 +1319,8 @@
  {
   "id": "F058",
   "block": 2,
-  "t0": 137.997,
-  "t1": 140.336,
+  "t0": 138.44,
+  "t1": 140.779,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1344,8 +1342,8 @@
  {
   "id": "F059",
   "block": 2,
-  "t0": 140.336,
-  "t1": 142.674,
+  "t0": 140.779,
+  "t1": 143.117,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1365,8 +1363,8 @@
  {
   "id": "F060",
   "block": 2,
-  "t0": 142.674,
-  "t1": 144.545,
+  "t0": 143.117,
+  "t1": 145.488,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -1384,8 +1382,8 @@
  {
   "id": "F061",
   "block": 2,
-  "t0": 145.045,
-  "t1": 147.658,
+  "t0": 145.488,
+  "t1": 148.101,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1407,8 +1405,8 @@
  {
   "id": "F062",
   "block": 2,
-  "t0": 147.658,
-  "t1": 150.271,
+  "t0": 148.101,
+  "t1": 151.215,
   "base": {
    "type": "video",
    "file": "YT_LhTTpdRV1YA.mp4",
@@ -1426,8 +1424,8 @@
  {
   "id": "F063",
   "block": 2,
-  "t0": 150.771,
-  "t1": 153.58,
+  "t0": 151.215,
+  "t1": 154.024,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -1446,8 +1444,8 @@
  {
   "id": "F064",
   "block": 2,
-  "t0": 153.58,
-  "t1": 154.985,
+  "t0": 154.024,
+  "t1": 155.928,
   "base": {
    "type": "video",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
@@ -1465,8 +1463,8 @@
  {
   "id": "F065",
   "block": 2,
-  "t0": 155.485,
-  "t1": 158.37,
+  "t0": 155.928,
+  "t1": 158.814,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -1487,8 +1485,8 @@
  {
   "id": "F066",
   "block": 2,
-  "t0": 158.37,
-  "t1": 161.256,
+  "t0": 158.814,
+  "t1": 162.2,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -1510,8 +1508,8 @@
  {
   "id": "F067",
   "block": 3,
-  "t0": 161.756,
-  "t1": 163.818,
+  "t0": 162.2,
+  "t1": 164.761,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -1530,8 +1528,8 @@
  {
   "id": "F068",
   "block": 3,
-  "t0": 164.318,
-  "t1": 166.632,
+  "t0": 164.761,
+  "t1": 167.075,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -1549,8 +1547,8 @@
  {
   "id": "F069",
   "block": 3,
-  "t0": 166.632,
-  "t1": 168.945,
+  "t0": 167.075,
+  "t1": 169.389,
   "base": {
    "type": "photo",
    "file": "inyushin_viktor_01.jpg"
@@ -1569,8 +1567,8 @@
  {
   "id": "F070",
   "block": 3,
-  "t0": 168.945,
-  "t1": 171.837,
+  "t0": 169.389,
+  "t1": 172.781,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -1588,8 +1586,8 @@
  {
   "id": "F071",
   "block": 3,
-  "t0": 172.337,
-  "t1": 175.367,
+  "t0": 172.781,
+  "t1": 175.811,
   "base": {
    "type": "video",
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
@@ -1623,8 +1621,8 @@
  {
   "id": "F072",
   "block": 3,
-  "t0": 175.367,
-  "t1": 178.398,
+  "t0": 175.811,
+  "t1": 178.842,
   "base": {
    "type": "photo",
    "file": "beregovoy_cosmonaut.jpg"
@@ -1643,8 +1641,8 @@
  {
   "id": "F073",
   "block": 3,
-  "t0": 178.398,
-  "t1": 180.822,
+  "t0": 178.842,
+  "t1": 181.766,
   "base": {
    "type": "video",
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
@@ -1662,8 +1660,8 @@
  {
   "id": "F074",
   "block": 3,
-  "t0": 181.322,
-  "t1": 183.058,
+  "t0": 181.766,
+  "t1": 183.502,
   "base": {
    "type": "photo",
    "file": "tereshkova_air_force.jpg"
@@ -1682,8 +1680,8 @@
  {
   "id": "F075",
   "block": 3,
-  "t0": 183.058,
-  "t1": 184.794,
+  "t0": 183.502,
+  "t1": 185.239,
   "base": {
    "type": "photo",
    "file": "nikolaev_andriyan_01.jpg"
@@ -1702,8 +1700,8 @@
  {
   "id": "F076",
   "block": 3,
-  "t0": 184.794,
-  "t1": 188.267,
+  "t0": 185.239,
+  "t1": 189.211,
   "base": {
    "type": "video",
    "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
@@ -1722,8 +1720,8 @@
  {
   "id": "F077",
   "block": 3,
-  "t0": 188.767,
-  "t1": 191.704,
+  "t0": 189.211,
+  "t1": 192.147,
   "base": {
    "type": "photo",
    "file": "spirkin_aleksandr_01.png"
@@ -1738,8 +1736,8 @@
  {
   "id": "F078",
   "block": 3,
-  "t0": 191.704,
-  "t1": 194.64,
+  "t0": 192.147,
+  "t1": 195.084,
   "base": {
    "type": "video",
    "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
@@ -1761,8 +1759,8 @@
  {
   "id": "F079",
   "block": 3,
-  "t0": 194.64,
-  "t1": 198.164,
+  "t0": 195.084,
+  "t1": 199.107,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -1780,8 +1778,8 @@
  {
   "id": "F080",
   "block": 3,
-  "t0": 198.664,
-  "t1": 200.939,
+  "t0": 199.107,
+  "t1": 201.382,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -1806,8 +1804,8 @@
  {
   "id": "F081",
   "block": 3,
-  "t0": 200.939,
-  "t1": 202.646,
+  "t0": 201.382,
+  "t1": 203.089,
   "base": {
    "type": "photo",
    "file": "kulagina_ninel_01.jpg"
@@ -1826,8 +1824,8 @@
  {
   "id": "F082",
   "block": 3,
-  "t0": 202.646,
-  "t1": 204.352,
+  "t0": 203.089,
+  "t1": 204.795,
   "base": {
    "type": "photo",
    "file": "dzhuna_01.jpg"
@@ -1846,8 +1844,8 @@
  {
   "id": "F083",
   "block": 3,
-  "t0": 204.352,
-  "t1": 207.196,
+  "t0": 204.795,
+  "t1": 207.64,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -1867,8 +1865,8 @@
  {
   "id": "F084",
   "block": 3,
-  "t0": 207.196,
-  "t1": 209.471,
+  "t0": 207.64,
+  "t1": 210.415,
   "base": {
    "type": "video",
    "file": "lubyanka_snos_pamyatnika_1991_yt_WkK4Dqc4fEY.mp4",
@@ -1890,8 +1888,8 @@
  {
   "id": "F085",
   "block": 3,
-  "t0": 209.971,
-  "t1": 212.231,
+  "t0": 210.415,
+  "t1": 212.675,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -1911,8 +1909,8 @@
  {
   "id": "F086",
   "block": 3,
-  "t0": 212.231,
-  "t1": 213.738,
+  "t0": 212.675,
+  "t1": 214.681,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -1931,8 +1929,8 @@
  {
   "id": "F087",
   "block": 3,
-  "t0": 214.238,
-  "t1": 217.495,
+  "t0": 214.681,
+  "t1": 217.939,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -1956,8 +1954,8 @@
  {
   "id": "F088",
   "block": 3,
-  "t0": 217.495,
-  "t1": 219.822,
+  "t0": 217.939,
+  "t1": 220.266,
   "base": {
    "type": "video",
    "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
@@ -1979,8 +1977,8 @@
  {
   "id": "F089",
   "block": 3,
-  "t0": 219.822,
-  "t1": 221.683,
+  "t0": 220.266,
+  "t1": 222.627,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2000,8 +1998,8 @@
  {
   "id": "F090",
   "block": 3,
-  "t0": 222.183,
-  "t1": 225.237,
+  "t0": 222.627,
+  "t1": 225.68,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2023,8 +2021,8 @@
  {
   "id": "F091",
   "block": 3,
-  "t0": 225.237,
-  "t1": 227.68,
+  "t0": 225.68,
+  "t1": 228.123,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2043,8 +2041,8 @@
  {
   "id": "F092",
   "block": 3,
-  "t0": 227.68,
-  "t1": 230.123,
+  "t0": 228.123,
+  "t1": 231.066,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2066,8 +2064,8 @@
  {
   "id": "F093",
   "block": 3,
-  "t0": 230.623,
-  "t1": 233.447,
+  "t0": 231.066,
+  "t1": 233.89,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2090,8 +2088,8 @@
  {
   "id": "F094",
   "block": 3,
-  "t0": 233.447,
-  "t1": 235.8,
+  "t0": 233.89,
+  "t1": 236.243,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2109,8 +2107,8 @@
  {
   "id": "F095",
   "block": 3,
-  "t0": 235.8,
-  "t1": 237.682,
+  "t0": 236.243,
+  "t1": 238.625,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2128,8 +2126,8 @@
  {
   "id": "F096",
   "block": 3,
-  "t0": 238.182,
-  "t1": 242.448,
+  "t0": 238.625,
+  "t1": 242.891,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2146,8 +2144,8 @@
  {
   "id": "F097",
   "block": 3,
-  "t0": 242.448,
-  "t1": 244.885,
+  "t0": 242.891,
+  "t1": 245.329,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2165,8 +2163,8 @@
  {
   "id": "F098",
   "block": 3,
-  "t0": 244.885,
-  "t1": 247.323,
+  "t0": 245.329,
+  "t1": 248.267,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2185,8 +2183,8 @@
  {
   "id": "F099",
   "block": 3,
-  "t0": 247.823,
-  "t1": 249.558,
+  "t0": 248.267,
+  "t1": 250.002,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2215,8 +2213,8 @@
  {
   "id": "F100",
   "block": 3,
-  "t0": 249.558,
-  "t1": 251.727,
+  "t0": 250.002,
+  "t1": 252.171,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -2234,8 +2232,8 @@
  {
   "id": "F101",
   "block": 3,
-  "t0": 251.727,
-  "t1": 253.896,
+  "t0": 252.171,
+  "t1": 254.84,
   "base": {
    "type": "video",
    "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
@@ -2276,8 +2274,8 @@
  {
   "id": "F102",
   "block": 3,
-  "t0": 254.396,
-  "t1": 257.233,
+  "t0": 254.84,
+  "t1": 257.677,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2300,8 +2298,8 @@
  {
   "id": "F103",
   "block": 3,
-  "t0": 257.233,
-  "t1": 260.637,
+  "t0": 257.677,
+  "t1": 261.081,
   "base": {
    "type": "video",
    "file": "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4",
@@ -2342,8 +2340,8 @@
  {
   "id": "F104",
   "block": 3,
-  "t0": 260.637,
-  "t1": 264.041,
+  "t0": 261.081,
+  "t1": 264.485,
   "base": {
    "type": "video",
    "file": "rupite_vanga_aerial1_yt_vg0YXSxO8LY.mp4",
@@ -2361,8 +2359,8 @@
  {
   "id": "F105",
   "block": 3,
-  "t0": 264.041,
-  "t1": 266.878,
+  "t0": 264.485,
+  "t1": 267.822,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -2381,8 +2379,8 @@
  {
   "id": "F106",
   "block": 3,
-  "t0": 267.378,
-  "t1": 270.15,
+  "t0": 267.822,
+  "t1": 270.593,
   "base": {
    "type": "video",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
@@ -2401,8 +2399,8 @@
  {
   "id": "F107",
   "block": 3,
-  "t0": 270.15,
-  "t1": 271.998,
+  "t0": 270.593,
+  "t1": 272.941,
   "base": {
    "type": "video",
    "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
@@ -2421,8 +2419,8 @@
  {
   "id": "F108",
   "block": 3,
-  "t0": 272.498,
-  "t1": 275.723,
+  "t0": 272.941,
+  "t1": 276.166,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2445,8 +2443,8 @@
  {
   "id": "F109",
   "block": 3,
-  "t0": 275.723,
-  "t1": 278.948,
+  "t0": 276.166,
+  "t1": 279.391,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2466,8 +2464,8 @@
  {
   "id": "F110",
   "block": 3,
-  "t0": 278.948,
-  "t1": 281.098,
+  "t0": 279.391,
+  "t1": 282.041,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2487,8 +2485,8 @@
  {
   "id": "F111",
   "block": 3,
-  "t0": 281.598,
-  "t1": 283.541,
+  "t0": 282.041,
+  "t1": 283.985,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2508,8 +2506,8 @@
  {
   "id": "F112",
   "block": 3,
-  "t0": 283.541,
-  "t1": 285.485,
+  "t0": 283.985,
+  "t1": 285.928,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -2527,8 +2525,8 @@
  {
   "id": "F113",
   "block": 3,
-  "t0": 285.485,
-  "t1": 287.428,
+  "t0": 285.928,
+  "t1": 288.372,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -2548,8 +2546,8 @@
  {
   "id": "F114",
   "block": 3,
-  "t0": 287.928,
-  "t1": 288.877,
+  "t0": 288.372,
+  "t1": 289.821,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2570,8 +2568,8 @@
  {
   "id": "F115",
   "block": 3,
-  "t0": 289.377,
-  "t1": 292.945,
+  "t0": 289.821,
+  "t1": 293.389,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2594,8 +2592,8 @@
  {
   "id": "F116",
   "block": 3,
-  "t0": 292.945,
-  "t1": 297.109,
+  "t0": 293.389,
+  "t1": 297.553,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2636,8 +2634,8 @@
  {
   "id": "F117",
   "block": 3,
-  "t0": 297.109,
-  "t1": 300.677,
+  "t0": 297.553,
+  "t1": 301.621,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2657,8 +2655,8 @@
  {
   "id": "F118",
   "block": 3,
-  "t0": 301.177,
-  "t1": 303.433,
+  "t0": 301.621,
+  "t1": 303.795,
   "base": {
    "type": "video",
    "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -2680,8 +2678,8 @@
  {
   "id": "F119",
   "block": 3,
-  "t0": 303.433,
-  "t1": 306.252,
+  "t0": 303.795,
+  "t1": 307.013,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -2700,8 +2698,8 @@
  {
   "id": "F120",
   "block": 3,
-  "t0": 306.752,
-  "t1": 309.709,
+  "t0": 307.013,
+  "t1": 309.97,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2722,8 +2720,8 @@
  {
   "id": "F121",
   "block": 3,
-  "t0": 309.709,
-  "t1": 313.406,
+  "t0": 309.97,
+  "t1": 314.167,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2742,8 +2740,8 @@
  {
   "id": "F122",
   "block": 4,
-  "t0": 313.906,
-  "t1": 316.246,
+  "t0": 314.167,
+  "t1": 316.506,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2763,8 +2761,8 @@
  {
   "id": "F123",
   "block": 4,
-  "t0": 316.246,
-  "t1": 317.806,
+  "t0": 316.506,
+  "t1": 318.566,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -2782,8 +2780,8 @@
  {
   "id": "F124",
   "block": 4,
-  "t0": 318.306,
-  "t1": 321.203,
+  "t0": 318.566,
+  "t1": 321.464,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -2806,8 +2804,8 @@
  {
   "id": "F125",
   "block": 4,
-  "t0": 321.203,
-  "t1": 324.68,
+  "t0": 321.464,
+  "t1": 324.941,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -2843,8 +2841,8 @@
  {
   "id": "F126",
   "block": 4,
-  "t0": 324.68,
-  "t1": 328.157,
+  "t0": 324.941,
+  "t1": 328.918,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2869,8 +2867,8 @@
  {
   "id": "F127",
   "block": 4,
-  "t0": 328.657,
-  "t1": 332.811,
+  "t0": 328.918,
+  "t1": 333.071,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2895,8 +2893,8 @@
  {
   "id": "F128",
   "block": 4,
-  "t0": 332.811,
-  "t1": 334.888,
+  "t0": 333.071,
+  "t1": 335.648,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2916,8 +2914,8 @@
  {
   "id": "F129",
   "block": 4,
-  "t0": 335.388,
-  "t1": 338.16,
+  "t0": 335.648,
+  "t1": 338.42,
   "base": {
    "type": "photo",
    "file": "frolov_semen_01.jpg"
@@ -2936,8 +2934,8 @@
  {
   "id": "F130",
   "block": 4,
-  "t0": 338.16,
-  "t1": 342.042,
+  "t0": 338.42,
+  "t1": 342.302,
   "base": {
    "type": "split",
    "left": {
@@ -2960,8 +2958,8 @@
  {
   "id": "F131",
   "block": 4,
-  "t0": 342.042,
-  "t1": 344.814,
+  "t0": 342.302,
+  "t1": 345.074,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -2980,8 +2978,8 @@
  {
   "id": "F132",
   "block": 4,
-  "t0": 344.814,
-  "t1": 347.032,
+  "t0": 345.074,
+  "t1": 347.792,
   "base": {
    "type": "photo",
    "file": "frolov_semen_03.jpg"
@@ -2995,8 +2993,8 @@
  {
   "id": "F133",
   "block": 4,
-  "t0": 347.532,
-  "t1": 350.27,
+  "t0": 347.792,
+  "t1": 350.53,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3019,8 +3017,8 @@
  {
   "id": "F134",
   "block": 4,
-  "t0": 350.27,
-  "t1": 353.555,
+  "t0": 350.53,
+  "t1": 353.815,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -3039,8 +3037,8 @@
  {
   "id": "F135",
   "block": 4,
-  "t0": 353.555,
-  "t1": 356.84,
+  "t0": 353.815,
+  "t1": 357.1,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -3058,8 +3056,8 @@
  {
   "id": "F136",
   "block": 4,
-  "t0": 356.84,
-  "t1": 359.03,
+  "t0": 357.1,
+  "t1": 359.79,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -3079,8 +3077,8 @@
  {
   "id": "F137",
   "block": 4,
-  "t0": 359.53,
-  "t1": 363.409,
+  "t0": 359.79,
+  "t1": 363.669,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3100,8 +3098,8 @@
  {
   "id": "F138",
   "block": 4,
-  "t0": 363.409,
-  "t1": 365.625,
+  "t0": 363.669,
+  "t1": 366.385,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3120,8 +3118,8 @@
  {
   "id": "F139",
   "block": 4,
-  "t0": 366.125,
-  "t1": 368.74,
+  "t0": 366.385,
+  "t1": 369.0,
   "base": {
    "type": "video",
    "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
@@ -3143,8 +3141,8 @@
  {
   "id": "F140",
   "block": 4,
-  "t0": 368.74,
-  "t1": 371.877,
+  "t0": 369.0,
+  "t1": 372.137,
   "base": {
    "type": "video",
    "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
@@ -3163,8 +3161,8 @@
  {
   "id": "F141",
   "block": 4,
-  "t0": 371.877,
-  "t1": 375.015,
+  "t0": 372.137,
+  "t1": 375.275,
   "base": {
    "type": "video",
    "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
@@ -3183,8 +3181,8 @@
  {
   "id": "F142",
   "block": 4,
-  "t0": 375.015,
-  "t1": 377.63,
+  "t0": 375.275,
+  "t1": 378.39,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -3203,8 +3201,8 @@
  {
   "id": "F143",
   "block": 4,
-  "t0": 378.13,
-  "t1": 381.57,
+  "t0": 378.39,
+  "t1": 381.83,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3227,8 +3225,8 @@
  {
   "id": "F144",
   "block": 4,
-  "t0": 381.57,
-  "t1": 385.01,
+  "t0": 381.83,
+  "t1": 385.27,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3248,8 +3246,8 @@
  {
   "id": "F145",
   "block": 4,
-  "t0": 385.01,
-  "t1": 387.59,
+  "t0": 385.27,
+  "t1": 387.85,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3273,8 +3271,8 @@
  {
   "id": "F146",
   "block": 4,
-  "t0": 387.59,
-  "t1": 391.03,
+  "t0": 387.85,
+  "t1": 391.79,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3294,8 +3292,8 @@
  {
   "id": "F147",
   "block": 4,
-  "t0": 391.53,
-  "t1": 394.45,
+  "t0": 391.79,
+  "t1": 394.711,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3315,8 +3313,8 @@
  {
   "id": "F148",
   "block": 4,
-  "t0": 394.45,
-  "t1": 396.953,
+  "t0": 394.711,
+  "t1": 397.214,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -3339,8 +3337,8 @@
  {
   "id": "F149",
   "block": 4,
-  "t0": 396.953,
-  "t1": 398.622,
+  "t0": 397.214,
+  "t1": 399.383,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -3360,15 +3358,14 @@
  {
   "id": "F150",
   "block": 4,
-  "t0": 399.122,
-  "t1": 401.646,
+  "t0": 399.383,
+  "t1": 401.906,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2682.0,
    "e": 2685.0,
-   "motion": "still_zoom",
-   "crop": "zoom"
+   "motion": "still_zoom"
   },
   "overlays": [
    {
@@ -3384,8 +3381,8 @@
  {
   "id": "F151",
   "block": 4,
-  "t0": 401.646,
-  "t1": 402.908,
+  "t0": 401.906,
+  "t1": 403.668,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3404,8 +3401,8 @@
  {
   "id": "F152",
   "block": 4,
-  "t0": 403.408,
-  "t1": 407.083,
+  "t0": 403.668,
+  "t1": 407.343,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3428,8 +3425,8 @@
  {
   "id": "F153",
   "block": 4,
-  "t0": 407.083,
-  "t1": 411.217,
+  "t0": 407.343,
+  "t1": 411.477,
   "base": {
    "type": "video",
    "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
@@ -3469,8 +3466,8 @@
  {
   "id": "F154",
   "block": 4,
-  "t0": 411.217,
-  "t1": 414.433,
+  "t0": 411.477,
+  "t1": 414.693,
   "base": {
    "type": "video",
    "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
@@ -3492,8 +3489,8 @@
  {
   "id": "F155",
   "block": 4,
-  "t0": 414.433,
-  "t1": 418.108,
+  "t0": 414.693,
+  "t1": 418.868,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3513,8 +3510,8 @@
  {
   "id": "F156",
   "block": 4,
-  "t0": 418.608,
-  "t1": 422.219,
+  "t0": 418.868,
+  "t1": 422.479,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -3555,8 +3552,8 @@
  {
   "id": "F157",
   "block": 4,
-  "t0": 422.219,
-  "t1": 425.378,
+  "t0": 422.479,
+  "t1": 425.638,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -3579,8 +3576,8 @@
  {
   "id": "F158",
   "block": 4,
-  "t0": 425.378,
-  "t1": 427.183,
+  "t0": 425.638,
+  "t1": 427.943,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -3600,8 +3597,8 @@
  {
   "id": "F159",
   "block": 4,
-  "t0": 427.683,
-  "t1": 430.353,
+  "t0": 427.943,
+  "t1": 430.913,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3622,15 +3619,14 @@
  {
   "id": "F160",
   "block": 4,
-  "t0": 430.653,
-  "t1": 431.693,
+  "t0": 430.913,
+  "t1": 432.453,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "s": 2793.0,
    "e": 2795.0,
-   "motion": "zoom_in",
-   "crop": "zoom"
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -3646,8 +3642,8 @@
  {
   "id": "F161",
   "block": 4,
-  "t0": 432.193,
-  "t1": 434.493,
+  "t0": 432.453,
+  "t1": 435.253,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3670,8 +3666,8 @@
  {
   "id": "F162",
   "block": 4,
-  "t0": 434.993,
-  "t1": 436.975,
+  "t0": 435.253,
+  "t1": 437.735,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3707,8 +3703,8 @@
  {
   "id": "F163",
   "block": 4,
-  "t0": 437.475,
-  "t1": 440.957,
+  "t0": 437.735,
+  "t1": 441.218,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3734,8 +3730,8 @@
  {
   "id": "F164",
   "block": 4,
-  "t0": 440.957,
-  "t1": 442.45,
+  "t0": 441.218,
+  "t1": 443.211,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3755,8 +3751,8 @@
  {
   "id": "F165",
   "block": 4,
-  "t0": 442.95,
-  "t1": 446.691,
+  "t0": 443.211,
+  "t1": 446.951,
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_2.mkv",
@@ -3780,8 +3776,8 @@
  {
   "id": "F166",
   "block": 4,
-  "t0": 446.691,
-  "t1": 448.094,
+  "t0": 446.951,
+  "t1": 448.854,
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_2.mkv",
@@ -3800,8 +3796,8 @@
  {
   "id": "F167",
   "block": 5,
-  "t0": 448.594,
-  "t1": 451.007,
+  "t0": 448.854,
+  "t1": 451.767,
   "base": {
    "type": "video",
    "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
@@ -3837,8 +3833,8 @@
  {
   "id": "F168",
   "block": 5,
-  "t0": 451.507,
-  "t1": 453.901,
+  "t0": 451.767,
+  "t1": 454.161,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -3855,8 +3851,8 @@
  {
   "id": "F169",
   "block": 5,
-  "t0": 453.901,
-  "t1": 455.098,
+  "t0": 454.161,
+  "t1": 455.858,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -3874,8 +3870,8 @@
  {
   "id": "F170",
   "block": 5,
-  "t0": 455.598,
-  "t1": 459.876,
+  "t0": 455.858,
+  "t1": 460.136,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3898,8 +3894,8 @@
  {
   "id": "F171",
   "block": 5,
-  "t0": 459.876,
-  "t1": 463.62,
+  "t0": 460.136,
+  "t1": 463.88,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -3918,8 +3914,8 @@
  {
   "id": "F172",
   "block": 5,
-  "t0": 463.62,
-  "t1": 467.898,
+  "t0": 463.88,
+  "t1": 468.658,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3939,8 +3935,8 @@
  {
   "id": "F173",
   "block": 5,
-  "t0": 468.398,
-  "t1": 470.394,
+  "t0": 468.658,
+  "t1": 470.654,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -3962,8 +3958,8 @@
  {
   "id": "F174",
   "block": 5,
-  "t0": 470.394,
-  "t1": 472.39,
+  "t0": 470.654,
+  "t1": 473.15,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -3981,8 +3977,8 @@
  {
   "id": "F175",
   "block": 5,
-  "t0": 472.89,
-  "t1": 476.514,
+  "t0": 473.15,
+  "t1": 476.774,
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_3.mkv",
@@ -4008,8 +4004,8 @@
  {
   "id": "F176",
   "block": 5,
-  "t0": 476.514,
-  "t1": 479.233,
+  "t0": 476.774,
+  "t1": 479.493,
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_3.mkv",
@@ -4031,8 +4027,8 @@
  {
   "id": "F177",
   "block": 5,
-  "t0": 479.233,
-  "t1": 481.045,
+  "t0": 479.493,
+  "t1": 481.805,
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_2.mkv",
@@ -4051,8 +4047,8 @@
  {
   "id": "F178",
   "block": 5,
-  "t0": 481.545,
-  "t1": 484.917,
+  "t0": 481.805,
+  "t1": 485.177,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -4071,8 +4067,8 @@
  {
   "id": "F179",
   "block": 5,
-  "t0": 484.917,
-  "t1": 487.867,
+  "t0": 485.177,
+  "t1": 488.128,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4096,8 +4092,8 @@
  {
   "id": "F180",
   "block": 5,
-  "t0": 487.867,
-  "t1": 489.553,
+  "t0": 488.128,
+  "t1": 489.814,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -4116,8 +4112,8 @@
  {
   "id": "F181",
   "block": 5,
-  "t0": 489.553,
-  "t1": 491.239,
+  "t0": 489.814,
+  "t1": 492.0,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4136,8 +4132,8 @@
  {
   "id": "F182",
   "block": 5,
-  "t0": 491.739,
-  "t1": 492.762,
+  "t0": 492.0,
+  "t1": 493.522,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4158,8 +4154,8 @@
  {
   "id": "F183",
   "block": 5,
-  "t0": 493.262,
-  "t1": 496.062,
+  "t0": 493.522,
+  "t1": 496.322,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4182,8 +4178,8 @@
  {
   "id": "F184",
   "block": 5,
-  "t0": 496.062,
-  "t1": 498.862,
+  "t0": 496.322,
+  "t1": 499.122,
   "base": {
    "type": "video",
    "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
@@ -4224,8 +4220,8 @@
  {
   "id": "F185",
   "block": 5,
-  "t0": 498.862,
-  "t1": 500.962,
+  "t0": 499.122,
+  "t1": 501.722,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4245,8 +4241,8 @@
  {
   "id": "F186",
   "block": 5,
-  "t0": 501.462,
-  "t1": 504.476,
+  "t0": 501.722,
+  "t1": 504.737,
   "base": {
    "type": "video",
    "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
@@ -4268,8 +4264,8 @@
  {
   "id": "F187",
   "block": 5,
-  "t0": 504.476,
-  "t1": 507.993,
+  "t0": 504.737,
+  "t1": 508.254,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4289,8 +4285,8 @@
  {
   "id": "F188",
   "block": 5,
-  "t0": 507.993,
-  "t1": 510.505,
+  "t0": 508.254,
+  "t1": 510.766,
   "base": {
    "type": "video",
    "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
@@ -4308,8 +4304,8 @@
  {
   "id": "F189",
   "block": 5,
-  "t0": 510.505,
-  "t1": 513.017,
+  "t0": 510.766,
+  "t1": 513.778,
   "base": {
    "type": "video",
    "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
@@ -4327,8 +4323,8 @@
  {
   "id": "F190",
   "block": 5,
-  "t0": 513.517,
-  "t1": 517.706,
+  "t0": 513.778,
+  "t1": 517.966,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4349,8 +4345,8 @@
  {
   "id": "F191",
   "block": 5,
-  "t0": 517.706,
-  "t1": 520.498,
+  "t0": 517.966,
+  "t1": 521.258,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -4370,8 +4366,8 @@
  {
   "id": "F192",
   "block": 5,
-  "t0": 520.998,
-  "t1": 525.498,
+  "t0": 521.258,
+  "t1": 526.258,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4398,8 +4394,8 @@
  {
   "id": "F193",
   "block": 5,
-  "t0": 525.998,
-  "t1": 529.07,
+  "t0": 526.258,
+  "t1": 529.331,
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_4.mkv",
@@ -4418,8 +4414,8 @@
  {
   "id": "F194",
   "block": 5,
-  "t0": 529.07,
-  "t1": 532.142,
+  "t0": 529.331,
+  "t1": 532.903,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -4442,8 +4438,8 @@
  {
   "id": "F195",
   "block": 5,
-  "t0": 532.642,
-  "t1": 536.272,
+  "t0": 532.903,
+  "t1": 536.533,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -4468,8 +4464,8 @@
  {
   "id": "F196",
   "block": 5,
-  "t0": 536.272,
-  "t1": 538.864,
+  "t0": 536.533,
+  "t1": 539.625,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -4487,8 +4483,8 @@
  {
   "id": "F197",
   "block": 5,
-  "t0": 539.364,
-  "t1": 542.247,
+  "t0": 539.625,
+  "t1": 542.508,
   "base": {
    "type": "rewind",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4509,8 +4505,8 @@
  {
   "id": "F198",
   "block": 5,
-  "t0": 542.247,
-  "t1": 543.689,
+  "t0": 542.508,
+  "t1": 544.449,
   "base": {
    "type": "rewind",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4530,8 +4526,8 @@
  {
   "id": "F199",
   "block": 5,
-  "t0": 544.189,
-  "t1": 545.837,
+  "t0": 544.449,
+  "t1": 546.097,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4551,18 +4547,23 @@
     "words": [
      {
       "w": "И",
-      "t0": 0.871,
-      "t1": 0.991
+      "t0": 0.611,
+      "t1": 0.731
      },
      {
       "w": "только",
-      "t0": 0.991,
-      "t1": 1.311
+      "t0": 0.731,
+      "t1": 1.051
      },
      {
       "w": "все",
-      "t0": 1.311,
-      "t1": 1.631
+      "t0": 1.051,
+      "t1": 1.371
+     },
+     {
+      "w": "время",
+      "t0": 1.371,
+      "t1": 1.648
      }
     ]
    },
@@ -4576,8 +4577,8 @@
  {
   "id": "F200",
   "block": 5,
-  "t0": 545.837,
-  "t1": 550.889,
+  "t0": 546.097,
+  "t1": 551.649,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4598,64 +4599,59 @@
     "color": "red",
     "words": [
      {
-      "w": "время",
-      "t0": 0.0,
-      "t1": 0.403
-     },
-     {
       "w": "я",
-      "t0": 0.403,
-      "t1": 0.683
+      "t0": 0.143,
+      "t1": 0.423
      },
      {
       "w": "прошу,",
-      "t0": 0.683,
-      "t1": 1.103
+      "t0": 0.423,
+      "t1": 0.843
      },
      {
       "w": "чтобы",
-      "t0": 1.223,
-      "t1": 1.363
+      "t0": 0.963,
+      "t1": 1.103
      },
      {
       "w": "у",
-      "t0": 1.363,
-      "t1": 1.443
+      "t0": 1.103,
+      "t1": 1.183
      },
      {
       "w": "нас",
-      "t0": 1.443,
-      "t1": 1.743
+      "t0": 1.183,
+      "t1": 1.483
      },
      {
       "w": "был",
-      "t0": 1.743,
-      "t1": 1.903
+      "t0": 1.483,
+      "t1": 1.643
      },
      {
       "w": "покой",
-      "t0": 1.903,
-      "t1": 2.943
+      "t0": 1.643,
+      "t1": 2.683
      },
      {
       "w": "по",
-      "t0": 2.943,
-      "t1": 3.823
+      "t0": 2.683,
+      "t1": 3.563
      },
      {
       "w": "всей",
-      "t0": 3.823,
-      "t1": 4.123
+      "t0": 3.563,
+      "t1": 3.863
      },
      {
       "w": "нашей",
-      "t0": 4.123,
-      "t1": 4.523
+      "t0": 3.863,
+      "t1": 4.263
      },
      {
       "w": "земле.",
-      "t0": 4.523,
-      "t1": 4.823
+      "t0": 4.263,
+      "t1": 4.563
      }
     ]
    }
@@ -4665,8 +4661,8 @@
  {
   "id": "F201",
   "block": 5,
-  "t0": 551.389,
-  "t1": 556.289,
+  "t0": 551.649,
+  "t1": 557.049,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4686,73 +4682,78 @@
     "words": [
      {
       "w": "Но",
-      "t0": 0.371,
-      "t1": 0.471
+      "t0": 0.111,
+      "t1": 0.211
      },
      {
       "w": "покоя",
-      "t0": 0.471,
-      "t1": 0.891
+      "t0": 0.211,
+      "t1": 0.631
      },
      {
       "w": "на",
-      "t0": 0.891,
-      "t1": 1.211
+      "t0": 0.631,
+      "t1": 0.951
      },
      {
       "w": "нашей",
-      "t0": 1.211,
-      "t1": 1.331
+      "t0": 0.951,
+      "t1": 1.071
      },
      {
       "w": "земле",
-      "t0": 1.331,
-      "t1": 1.711
+      "t0": 1.071,
+      "t1": 1.451
      },
      {
       "w": "не",
-      "t0": 1.711,
-      "t1": 1.951
+      "t0": 1.451,
+      "t1": 1.691
      },
      {
       "w": "будет,",
-      "t0": 1.951,
-      "t1": 2.191
+      "t0": 1.691,
+      "t1": 1.931
      },
      {
       "w": "пока",
-      "t0": 2.311,
-      "t1": 2.471
+      "t0": 2.051,
+      "t1": 2.211
      },
      {
       "w": "режим",
-      "t0": 2.471,
-      "t1": 2.811
+      "t0": 2.211,
+      "t1": 2.551
      },
      {
       "w": "Зеленского",
-      "t0": 2.811,
-      "t1": 3.431
+      "t0": 2.551,
+      "t1": 3.171
      },
      {
       "w": "у",
-      "t0": 3.431,
-      "t1": 3.631
+      "t0": 3.171,
+      "t1": 3.371
      },
      {
       "w": "власти",
-      "t0": 3.631,
-      "t1": 4.051
+      "t0": 3.371,
+      "t1": 3.791
      },
      {
       "w": "на",
-      "t0": 4.051,
-      "t1": 4.291
+      "t0": 3.791,
+      "t1": 4.031
      },
      {
       "w": "Украине.",
-      "t0": 4.291,
-      "t1": 4.9
+      "t0": 4.031,
+      "t1": 4.691
+     },
+     {
+      "w": "Слышали?",
+      "t0": 4.691,
+      "t1": 5.4
      }
     ]
    },
@@ -4767,14 +4768,13 @@
  {
   "id": "F202",
   "block": 5,
-  "t0": 556.789,
-  "t1": 560.597,
+  "t0": 557.049,
+  "t1": 560.857,
   "base": {
    "type": "split_freeze",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
    "t_left": 2824.6,
-   "t_right": 2824.9,
-   "crop": "zoom"
+   "t_right": 2824.9
   },
   "overlays": [
    {
@@ -4787,8 +4787,8 @@
  {
   "id": "F203",
   "block": 5,
-  "t0": 560.597,
-  "t1": 562.12,
+  "t0": 560.857,
+  "t1": 562.38,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4807,8 +4807,8 @@
  {
   "id": "F204",
   "block": 5,
-  "t0": 562.12,
-  "t1": 563.643,
+  "t0": 562.38,
+  "t1": 564.403,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4827,8 +4827,8 @@
  {
   "id": "F205",
   "block": 5,
-  "t0": 564.143,
-  "t1": 568.369,
+  "t0": 564.403,
+  "t1": 568.629,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -4857,8 +4857,8 @@
  {
   "id": "F206",
   "block": 5,
-  "t0": 568.369,
-  "t1": 571.328,
+  "t0": 568.629,
+  "t1": 571.588,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -4888,8 +4888,8 @@
  {
   "id": "F207",
   "block": 5,
-  "t0": 571.328,
-  "t1": 574.286,
+  "t0": 571.588,
+  "t1": 574.546,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -4919,8 +4919,8 @@
  {
   "id": "F208",
   "block": 5,
-  "t0": 574.286,
-  "t1": 576.399,
+  "t0": 574.546,
+  "t1": 577.159,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -4950,8 +4950,8 @@
  {
   "id": "F209",
   "block": 5,
-  "t0": 576.899,
-  "t1": 580.501,
+  "t0": 577.159,
+  "t1": 580.761,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -4984,8 +4984,8 @@
  {
   "id": "F210",
   "block": 5,
-  "t0": 580.501,
-  "t1": 584.103,
+  "t0": 580.761,
+  "t1": 584.863,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -5019,8 +5019,8 @@
  {
   "id": "F211",
   "block": 5,
-  "t0": 584.603,
-  "t1": 587.6,
+  "t0": 584.863,
+  "t1": 587.86,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5041,8 +5041,8 @@
  {
   "id": "F212",
   "block": 5,
-  "t0": 587.6,
-  "t1": 590.596,
+  "t0": 587.86,
+  "t1": 591.356,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5063,8 +5063,8 @@
  {
   "id": "F213",
   "block": 5,
-  "t0": 591.096,
-  "t1": 593.87,
+  "t0": 591.356,
+  "t1": 594.13,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5083,8 +5083,8 @@
  {
   "id": "F214",
   "block": 5,
-  "t0": 593.87,
-  "t1": 596.643,
+  "t0": 594.13,
+  "t1": 596.903,
   "base": {
    "type": "video",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
@@ -5107,8 +5107,8 @@
  {
   "id": "F215",
   "block": 5,
-  "t0": 596.643,
-  "t1": 599.417,
+  "t0": 596.903,
+  "t1": 599.677,
   "base": {
    "type": "video",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
@@ -5144,8 +5144,8 @@
  {
   "id": "F216",
   "block": 5,
-  "t0": 599.417,
-  "t1": 601.266,
+  "t0": 599.677,
+  "t1": 602.026,
   "base": {
    "type": "video",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
@@ -5163,8 +5163,8 @@
  {
   "id": "F217",
   "block": 5,
-  "t0": 601.766,
-  "t1": 604.332,
+  "t0": 602.026,
+  "t1": 604.593,
   "base": {
    "type": "video",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
@@ -5183,8 +5183,8 @@
  {
   "id": "F218",
   "block": 5,
-  "t0": 604.332,
-  "t1": 605.615,
+  "t0": 604.593,
+  "t1": 606.376,
   "base": {
    "type": "video",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
@@ -5203,8 +5203,8 @@
  {
   "id": "F219",
   "block": 5,
-  "t0": 606.115,
-  "t1": 608.567,
+  "t0": 606.376,
+  "t1": 608.828,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -5250,8 +5250,8 @@
  {
   "id": "F220",
   "block": 5,
-  "t0": 608.567,
-  "t1": 612.07,
+  "t0": 608.828,
+  "t1": 612.331,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -5274,8 +5274,8 @@
  {
   "id": "F221",
   "block": 5,
-  "t0": 612.07,
-  "t1": 613.822,
+  "t0": 612.331,
+  "t1": 614.583,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -5293,8 +5293,8 @@
  {
   "id": "F222",
   "block": 5,
-  "t0": 614.322,
-  "t1": 617.343,
+  "t0": 614.583,
+  "t1": 618.104,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5318,8 +5318,8 @@
  {
   "id": "F223",
   "block": 5,
-  "t0": 617.843,
-  "t1": 619.885,
+  "t0": 618.104,
+  "t1": 620.146,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5339,8 +5339,8 @@
  {
   "id": "F224",
   "block": 5,
-  "t0": 619.885,
-  "t1": 621.928,
+  "t0": 620.146,
+  "t1": 622.688,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -5362,8 +5362,8 @@
  {
   "id": "F225",
   "block": 6,
-  "t0": 622.428,
-  "t1": 626.042,
+  "t0": 622.688,
+  "t1": 626.802,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5394,8 +5394,8 @@
  {
   "id": "F226",
   "block": 6,
-  "t0": 626.542,
-  "t1": 629.392,
+  "t0": 626.802,
+  "t1": 629.652,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5418,8 +5418,8 @@
  {
   "id": "F227",
   "block": 6,
-  "t0": 629.392,
-  "t1": 632.242,
+  "t0": 629.652,
+  "t1": 632.502,
   "base": {
    "type": "photo",
    "file": "ikona_sergiy_radonezhsky_01.webp"
@@ -5438,8 +5438,8 @@
  {
   "id": "F228",
   "block": 6,
-  "t0": 632.242,
-  "t1": 634.142,
+  "t0": 632.502,
+  "t1": 634.902,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5459,8 +5459,8 @@
  {
   "id": "F229",
   "block": 6,
-  "t0": 634.642,
-  "t1": 638.395,
+  "t0": 634.902,
+  "t1": 638.656,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5490,8 +5490,8 @@
  {
   "id": "F230",
   "block": 6,
-  "t0": 638.395,
-  "t1": 639.803,
+  "t0": 638.656,
+  "t1": 640.564,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5511,8 +5511,8 @@
  {
   "id": "F231",
   "block": 6,
-  "t0": 640.303,
-  "t1": 643.479,
+  "t0": 640.564,
+  "t1": 643.74,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5535,8 +5535,8 @@
  {
   "id": "F232",
   "block": 6,
-  "t0": 643.479,
-  "t1": 647.184,
+  "t0": 643.74,
+  "t1": 647.445,
   "base": {
    "type": "photo",
    "file": "derevyannaya_cerkov_mogilev_01.jpg"
@@ -5551,8 +5551,8 @@
  {
   "id": "F233",
   "block": 6,
-  "t0": 647.184,
-  "t1": 650.889,
+  "t0": 647.445,
+  "t1": 651.15,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5571,8 +5571,8 @@
  {
   "id": "F234",
   "block": 6,
-  "t0": 650.889,
-  "t1": 653.536,
+  "t0": 651.15,
+  "t1": 654.296,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5591,8 +5591,8 @@
  {
   "id": "F235",
   "block": 6,
-  "t0": 654.036,
-  "t1": 656.829,
+  "t0": 654.296,
+  "t1": 657.089,
   "base": {
    "type": "video",
    "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
@@ -5628,8 +5628,8 @@
  {
   "id": "F236",
   "block": 6,
-  "t0": 656.829,
-  "t1": 660.087,
+  "t0": 657.089,
+  "t1": 660.348,
   "base": {
    "type": "video",
    "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
@@ -5648,8 +5648,8 @@
  {
   "id": "F237",
   "block": 6,
-  "t0": 660.087,
-  "t1": 662.414,
+  "t0": 660.348,
+  "t1": 662.675,
   "base": {
    "type": "video",
    "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
@@ -5667,8 +5667,8 @@
  {
   "id": "F238",
   "block": 6,
-  "t0": 662.414,
-  "t1": 664.276,
+  "t0": 662.675,
+  "t1": 665.037,
   "base": {
    "type": "video",
    "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
@@ -5686,8 +5686,8 @@
  {
   "id": "F239",
   "block": 6,
-  "t0": 664.776,
-  "t1": 667.441,
+  "t0": 665.037,
+  "t1": 667.702,
   "base": {
    "type": "video",
    "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
@@ -5709,8 +5709,8 @@
  {
   "id": "F240",
   "block": 6,
-  "t0": 667.441,
-  "t1": 669.663,
+  "t0": 667.702,
+  "t1": 669.923,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -5730,8 +5730,8 @@
  {
   "id": "F241",
   "block": 6,
-  "t0": 669.663,
-  "t1": 672.328,
+  "t0": 669.923,
+  "t1": 673.088,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5751,8 +5751,8 @@
  {
   "id": "F242",
   "block": 6,
-  "t0": 672.828,
-  "t1": 674.836,
+  "t0": 673.088,
+  "t1": 675.096,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -5774,8 +5774,8 @@
  {
   "id": "F243",
   "block": 6,
-  "t0": 674.836,
-  "t1": 677.647,
+  "t0": 675.096,
+  "t1": 677.907,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -5794,8 +5794,8 @@
  {
   "id": "F244",
   "block": 6,
-  "t0": 677.647,
-  "t1": 679.253,
+  "t0": 677.907,
+  "t1": 680.013,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -5813,8 +5813,8 @@
  {
   "id": "F245",
   "block": 6,
-  "t0": 679.753,
-  "t1": 682.748,
+  "t0": 680.013,
+  "t1": 683.008,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5832,8 +5832,8 @@
  {
   "id": "F246",
   "block": 6,
-  "t0": 682.748,
-  "t1": 685.244,
+  "t0": 683.008,
+  "t1": 686.004,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5853,8 +5853,8 @@
  {
   "id": "F247",
   "block": 7,
-  "t0": 685.744,
-  "t1": 688.245,
+  "t0": 686.004,
+  "t1": 688.505,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -5877,8 +5877,8 @@
  {
   "id": "F248",
   "block": 7,
-  "t0": 688.245,
-  "t1": 689.913,
+  "t0": 688.505,
+  "t1": 690.673,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -5898,8 +5898,8 @@
  {
   "id": "F249",
   "block": 7,
-  "t0": 690.413,
-  "t1": 694.533,
+  "t0": 690.673,
+  "t1": 694.793,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5922,8 +5922,8 @@
  {
   "id": "F250",
   "block": 7,
-  "t0": 694.533,
-  "t1": 697.623,
+  "t0": 694.793,
+  "t1": 697.883,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5943,8 +5943,8 @@
  {
   "id": "F251",
   "block": 7,
-  "t0": 697.623,
-  "t1": 700.713,
+  "t0": 697.883,
+  "t1": 701.473,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -5964,8 +5964,8 @@
  {
   "id": "F252",
   "block": 7,
-  "t0": 701.213,
-  "t1": 705.599,
+  "t0": 701.473,
+  "t1": 705.86,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -5988,8 +5988,8 @@
  {
   "id": "F253",
   "block": 7,
-  "t0": 705.599,
-  "t1": 707.244,
+  "t0": 705.86,
+  "t1": 708.005,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6009,8 +6009,8 @@
  {
   "id": "F254",
   "block": 7,
-  "t0": 707.744,
-  "t1": 710.039,
+  "t0": 708.005,
+  "t1": 710.3,
   "base": {
    "type": "video",
    "file": "YT_LhTTpdRV1YA.mp4",
@@ -6033,8 +6033,8 @@
  {
   "id": "F255",
   "block": 7,
-  "t0": 710.039,
-  "t1": 712.908,
+  "t0": 710.3,
+  "t1": 713.669,
   "base": {
    "type": "video",
    "file": "altamira_naskalnye_risunki_yt_FgbykqCHz98.mp4",
@@ -6053,8 +6053,8 @@
  {
   "id": "F256",
   "block": 7,
-  "t0": 713.408,
-  "t1": 716.795,
+  "t0": 713.669,
+  "t1": 717.056,
   "base": {
    "type": "video",
    "file": "YT_LhTTpdRV1YA.mp4",
@@ -6076,8 +6076,8 @@
  {
   "id": "F257",
   "block": 7,
-  "t0": 716.795,
-  "t1": 720.605,
+  "t0": 717.056,
+  "t1": 720.866,
   "base": {
    "type": "video",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
@@ -6111,8 +6111,8 @@
  {
   "id": "F258",
   "block": 7,
-  "t0": 720.605,
-  "t1": 723.145,
+  "t0": 720.866,
+  "t1": 723.406,
   "base": {
    "type": "video",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
@@ -6134,8 +6134,8 @@
  {
   "id": "F259",
   "block": 7,
-  "t0": 723.145,
-  "t1": 726.108,
+  "t0": 723.406,
+  "t1": 726.869,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6158,8 +6158,8 @@
  {
   "id": "F260",
   "block": 7,
-  "t0": 726.608,
-  "t1": 729.649,
+  "t0": 726.869,
+  "t1": 729.91,
   "base": {
    "type": "video",
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
@@ -6177,8 +6177,8 @@
  {
   "id": "F261",
   "block": 7,
-  "t0": 729.649,
-  "t1": 732.691,
+  "t0": 729.91,
+  "t1": 733.452,
   "base": {
    "type": "split",
    "left": {
@@ -6205,8 +6205,8 @@
  {
   "id": "F262",
   "block": 7,
-  "t0": 733.191,
-  "t1": 737.091,
+  "t0": 733.452,
+  "t1": 737.352,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -6226,8 +6226,8 @@
  {
   "id": "F263",
   "block": 7,
-  "t0": 737.091,
-  "t1": 740.015,
+  "t0": 737.352,
+  "t1": 740.276,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -6247,8 +6247,8 @@
  {
   "id": "F264",
   "block": 7,
-  "t0": 740.015,
-  "t1": 741.965,
+  "t0": 740.276,
+  "t1": 742.726,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6266,8 +6266,8 @@
  {
   "id": "F265",
   "block": 7,
-  "t0": 742.465,
-  "t1": 745.965,
+  "t0": 742.726,
+  "t1": 746.226,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6288,8 +6288,8 @@
  {
   "id": "F266",
   "block": 7,
-  "t0": 745.965,
-  "t1": 748.59,
+  "t0": 746.226,
+  "t1": 748.85,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6312,8 +6312,8 @@
  {
   "id": "F267",
   "block": 7,
-  "t0": 748.59,
-  "t1": 750.34,
+  "t0": 748.85,
+  "t1": 751.1,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6332,8 +6332,8 @@
  {
   "id": "F268",
   "block": 7,
-  "t0": 750.84,
-  "t1": 753.893,
+  "t0": 751.1,
+  "t1": 754.153,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6365,8 +6365,8 @@
  {
   "id": "F269",
   "block": 7,
-  "t0": 753.893,
-  "t1": 757.455,
+  "t0": 754.153,
+  "t1": 757.715,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6389,8 +6389,8 @@
  {
   "id": "F270",
   "block": 7,
-  "t0": 757.455,
-  "t1": 760.509,
+  "t0": 757.715,
+  "t1": 760.769,
   "base": {
    "type": "video",
    "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
@@ -6412,8 +6412,8 @@
  {
   "id": "F271",
   "block": 7,
-  "t0": 760.509,
-  "t1": 763.053,
+  "t0": 760.769,
+  "t1": 763.813,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6431,8 +6431,8 @@
  {
   "id": "F272",
   "block": 7,
-  "t0": 763.553,
-  "t1": 765.741,
+  "t0": 763.813,
+  "t1": 766.001,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6454,8 +6454,8 @@
  {
   "id": "F273",
   "block": 7,
-  "t0": 765.741,
-  "t1": 767.656,
+  "t0": 766.001,
+  "t1": 767.916,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -6475,8 +6475,8 @@
  {
   "id": "F274",
   "block": 7,
-  "t0": 767.656,
-  "t1": 769.571,
+  "t0": 767.916,
+  "t1": 769.831,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6495,8 +6495,8 @@
  {
   "id": "F275",
   "block": 7,
-  "t0": 769.571,
-  "t1": 771.212,
+  "t0": 769.831,
+  "t1": 771.472,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6515,8 +6515,8 @@
  {
   "id": "F276",
   "block": 7,
-  "t0": 771.212,
-  "t1": 772.853,
+  "t0": 771.472,
+  "t1": 773.613,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6535,8 +6535,8 @@
  {
   "id": "F277",
   "block": 7,
-  "t0": 773.353,
-  "t1": 776.852,
+  "t0": 773.613,
+  "t1": 777.112,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6555,8 +6555,8 @@
  {
   "id": "F278",
   "block": 7,
-  "t0": 776.852,
-  "t1": 779.476,
+  "t0": 777.112,
+  "t1": 779.736,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6578,8 +6578,8 @@
  {
   "id": "F279",
   "block": 7,
-  "t0": 779.476,
-  "t1": 781.226,
+  "t0": 779.736,
+  "t1": 781.986,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6598,8 +6598,8 @@
  {
   "id": "F280",
   "block": 7,
-  "t0": 781.726,
-  "t1": 785.19,
+  "t0": 781.986,
+  "t1": 785.45,
   "base": {
    "type": "windows3",
    "items": [
@@ -6627,8 +6627,8 @@
  {
   "id": "F281",
   "block": 7,
-  "t0": 785.19,
-  "t1": 787.499,
+  "t0": 785.45,
+  "t1": 788.26,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -6651,8 +6651,8 @@
  {
   "id": "F282",
   "block": 7,
-  "t0": 787.999,
-  "t1": 790.199,
+  "t0": 788.26,
+  "t1": 790.959,
   "base": {
    "type": "video",
    "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
@@ -6669,8 +6669,8 @@
  {
   "id": "F283",
   "block": 8,
-  "t0": 790.699,
-  "t1": 793.041,
+  "t0": 790.959,
+  "t1": 793.801,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -6689,8 +6689,8 @@
  {
   "id": "F284",
   "block": 8,
-  "t0": 793.541,
-  "t1": 796.438,
+  "t0": 793.801,
+  "t1": 796.698,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -6709,8 +6709,8 @@
  {
   "id": "F285",
   "block": 8,
-  "t0": 796.438,
-  "t1": 799.336,
+  "t0": 796.698,
+  "t1": 799.596,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -6732,8 +6732,8 @@
  {
   "id": "F286",
   "block": 8,
-  "t0": 799.336,
-  "t1": 802.716,
+  "t0": 799.596,
+  "t1": 802.976,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6752,8 +6752,8 @@
  {
   "id": "F287",
   "block": 8,
-  "t0": 802.716,
-  "t1": 805.131,
+  "t0": 802.976,
+  "t1": 805.891,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -6772,8 +6772,8 @@
  {
   "id": "F288",
   "block": 8,
-  "t0": 805.631,
-  "t1": 809.735,
+  "t0": 805.891,
+  "t1": 809.995,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6797,8 +6797,8 @@
  {
   "id": "F289",
   "block": 8,
-  "t0": 809.735,
-  "t1": 813.326,
+  "t0": 809.995,
+  "t1": 813.586,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6817,8 +6817,8 @@
  {
   "id": "F290",
   "block": 8,
-  "t0": 813.326,
-  "t1": 815.891,
+  "t0": 813.586,
+  "t1": 816.651,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -6837,8 +6837,8 @@
  {
   "id": "F291",
   "block": 8,
-  "t0": 816.391,
-  "t1": 819.184,
+  "t0": 816.651,
+  "t1": 819.444,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -6858,8 +6858,8 @@
  {
   "id": "F292",
   "block": 8,
-  "t0": 819.184,
-  "t1": 821.511,
+  "t0": 819.444,
+  "t1": 821.771,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -6883,8 +6883,8 @@
  {
   "id": "F293",
   "block": 8,
-  "t0": 821.511,
-  "t1": 823.373,
+  "t0": 821.771,
+  "t1": 824.133,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -6903,8 +6903,8 @@
  {
   "id": "F294",
   "block": 8,
-  "t0": 823.873,
-  "t1": 827.486,
+  "t0": 824.133,
+  "t1": 827.746,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6924,8 +6924,8 @@
  {
   "id": "F295",
   "block": 8,
-  "t0": 827.486,
-  "t1": 830.583,
+  "t0": 827.746,
+  "t1": 830.843,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -6947,8 +6947,8 @@
  {
   "id": "F296",
   "block": 8,
-  "t0": 830.583,
-  "t1": 833.164,
+  "t0": 830.843,
+  "t1": 833.924,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6975,8 +6975,8 @@
  {
   "id": "F297",
   "block": 8,
-  "t0": 833.664,
-  "t1": 836.607,
+  "t0": 833.924,
+  "t1": 836.867,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -6996,8 +6996,8 @@
  {
   "id": "F298",
   "block": 8,
-  "t0": 836.607,
-  "t1": 838.708,
+  "t0": 836.867,
+  "t1": 838.969,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -7016,8 +7016,8 @@
  {
   "id": "F299",
   "block": 8,
-  "t0": 838.708,
-  "t1": 840.39,
+  "t0": 838.969,
+  "t1": 841.151,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -7036,8 +7036,8 @@
  {
   "id": "F300",
   "block": 8,
-  "t0": 840.89,
-  "t1": 844.137,
+  "t0": 841.151,
+  "t1": 844.397,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7057,8 +7057,8 @@
  {
   "id": "F301",
   "block": 8,
-  "t0": 844.137,
-  "t1": 845.354,
+  "t0": 844.397,
+  "t1": 846.114,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7077,8 +7077,8 @@
  {
   "id": "F302",
   "block": 8,
-  "t0": 845.854,
-  "t1": 847.904,
+  "t0": 846.114,
+  "t1": 848.164,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -7098,8 +7098,8 @@
  {
   "id": "F303",
   "block": 8,
-  "t0": 847.904,
-  "t1": 849.955,
+  "t0": 848.164,
+  "t1": 850.215,
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
@@ -7119,8 +7119,8 @@
  {
   "id": "F304",
   "block": 8,
-  "t0": 849.955,
-  "t1": 852.005,
+  "t0": 850.215,
+  "t1": 852.265,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -7140,8 +7140,8 @@
  {
   "id": "F305",
   "block": 8,
-  "t0": 852.005,
-  "t1": 854.055,
+  "t0": 852.265,
+  "t1": 854.315,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7162,8 +7162,8 @@
  {
   "id": "F306",
   "block": 8,
-  "t0": 854.055,
-  "t1": 856.789,
+  "t0": 854.315,
+  "t1": 857.549,
   "base": {
    "type": "photo",
    "file": "NTV_Zhivaya_Vanga_20231008_1120s.jpg"
@@ -7181,8 +7181,8 @@
  {
   "id": "F307",
   "block": 8,
-  "t0": 857.289,
-  "t1": 859.832,
+  "t0": 857.549,
+  "t1": 860.092,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7204,8 +7204,8 @@
  {
   "id": "F308",
   "block": 8,
-  "t0": 859.832,
-  "t1": 861.103,
+  "t0": 860.092,
+  "t1": 861.863,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7224,8 +7224,8 @@
  {
   "id": "F309",
   "block": 8,
-  "t0": 861.603,
-  "t1": 864.802,
+  "t0": 861.863,
+  "t1": 865.062,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7248,8 +7248,8 @@
  {
   "id": "F310",
   "block": 8,
-  "t0": 864.802,
-  "t1": 868.0,
+  "t0": 865.062,
+  "t1": 868.261,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7269,8 +7269,8 @@
  {
   "id": "F311",
   "block": 8,
-  "t0": 868.0,
-  "t1": 871.199,
+  "t0": 868.261,
+  "t1": 871.96,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7289,8 +7289,8 @@
  {
   "id": "F312",
   "block": 8,
-  "t0": 871.699,
-  "t1": 873.599,
+  "t0": 871.96,
+  "t1": 873.86,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7311,8 +7311,8 @@
  {
   "id": "F313",
   "block": 8,
-  "t0": 873.599,
-  "t1": 876.099,
+  "t0": 873.86,
+  "t1": 876.36,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7333,8 +7333,8 @@
  {
   "id": "F314",
   "block": 8,
-  "t0": 876.099,
-  "t1": 879.765,
+  "t0": 876.36,
+  "t1": 880.026,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -7359,8 +7359,8 @@
  {
   "id": "F315",
   "block": 8,
-  "t0": 879.765,
-  "t1": 883.432,
+  "t0": 880.026,
+  "t1": 883.693,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -7385,8 +7385,8 @@
  {
   "id": "F316",
   "block": 8,
-  "t0": 883.432,
-  "t1": 885.723,
+  "t0": 883.693,
+  "t1": 885.984,
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
@@ -7411,8 +7411,8 @@
  {
   "id": "F317",
   "block": 8,
-  "t0": 885.723,
-  "t1": 891.723,
+  "t0": 885.984,
+  "t1": 891.984,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -7438,7 +7438,7 @@
      "Хроника — по подписям в кадре",
      "Сличение голосов и сверка записей выполнены авторами фильма"
     ],
-    "seq_t0": 885.723,
+    "seq_t0": 885.984,
     "seq_dur": 18.0
    }
   ]
@@ -7446,8 +7446,8 @@
  {
   "id": "F318",
   "block": 8,
-  "t0": 891.723,
-  "t1": 897.723,
+  "t0": 891.984,
+  "t1": 897.984,
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
@@ -7474,7 +7474,7 @@
      "Хроника — по подписям в кадре",
      "Сличение голосов и сверка записей выполнены авторами фильма"
     ],
-    "seq_t0": 885.723,
+    "seq_t0": 885.984,
     "seq_dur": 18.0
    }
   ]
@@ -7482,8 +7482,8 @@
  {
   "id": "F319",
   "block": 8,
-  "t0": 897.723,
-  "t1": 903.723,
+  "t0": 897.984,
+  "t1": 903.984,
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
@@ -7509,7 +7509,7 @@
      "Хроника — по подписям в кадре",
      "Сличение голосов и сверка записей выполнены авторами фильма"
     ],
-    "seq_t0": 885.723,
+    "seq_t0": 885.984,
     "seq_dur": 18.0,
     "final": true
    }
