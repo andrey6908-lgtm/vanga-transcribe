@@ -1,0 +1,21 @@
+позиция	замена (файл-видео из релиза или фото-slug с parallax)	примечание
+1	foto:belarus_village_aerial	аэросъёмка деревни — фото с параллаксом; плюс NTV 06:23–06:38 (дорога, деревенская улица) как видео-вариант
+2	video:vojna_hronika_mariupol2022_1.mkv,vojna_hronika_mariupol2022_2.mkv,vojna_hronika_mariupol2022_3.mkv,vojna_hronika_donetsk2014_2.mkv,vojna_hronika_donetsk2014_3.mkv,vojna_hronika_donetsk2014_4.mkv	война — есть шесть файлов, каждое окно один раз
+9	foto:village_house_night	изба ночью
+10	video:russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4	пожар — огонь в топке крупно (окно 20–35 с), вместо пожара
+11	video:poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4	поезд/купе — окна 03:00–03:55 и другие по DOBOR.tsv, каждое один раз
+13	foto:train_wreck_soviet	крушение состава
+18	video:zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4	ЦПК — другое окно, чем в реплике 27 кадр 1 (04:00–04:40)
+19	foto:kgb_archive_folders	архив, папки, машинка
+21	foto:hospital_corridor_1980s	больница 1980-х
+26	foto:cemetery_fog_far	кладбище издалека
+28	foto:colorado_beetle_soviet	НЕТ годных — заменить на NTV её лицо + quote «отравим и вас, не только вашу картошку» (реплика 56 кадр 2), кадр 3 — поле группы 13 заросшая деревня
+30	foto:dog_black_eyes	собака
+36	foto:observatory_telescope	обсерватория
+40	foto:evacuation_1941	эвакуация
+41	video:kolodec	родник/вода — любой из колодцев-журавлей dobor2 (kolodec_*), каждое окно один раз
+42	foto:drought_dry_river	засуха
+44	foto:newborn_elder_cycle	младенец общим планом / старик
+46	foto:ntv_site_headline	человек с телефоном нет — взять doc со скриншотом сайта (ntv_site_headline_02), кадр как документ
+48	foto:water_canisters_queue	очередь за водой
+группа 13	video:dobor группа 13 по DOBOR.tsv	«заросшая пустая деревня / туман над рекой / закат ускоренно» — файл группы 13 из DOBOR.tsv (alias «группа 13»)
