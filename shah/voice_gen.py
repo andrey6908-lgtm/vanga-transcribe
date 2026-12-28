@@ -12,12 +12,9 @@ URL = os.environ.get("VOICEGEN_API_URL", "https://api.qw1voicegencore.pro").rstr
 TEMPLATE = {"planeta": "ПЛАНЕТА"}
 # Подсказка произношения голосу (его слово 25.12, расхождения из ozvuchka_rashozhdeniya.md): применяется
 # ТОЛЬКО к тексту, который уходит в озвучку, — в segments.json/timeline.json текст остаётся исходным.
-PRONOUNCE = {
-    "приставляли": "пристав ляли",
-    "колоколен": "колоколе\u0301н",
-    # ЕГО ВЫБОР 28.12 (проба шести написаний): ударение — БОЛЬШОЙ БУКВОЙ ударной гласной
-    "ладья": "ладьЯ", "ладью": "ладь-Ю", "ладьи": "ладьИ", "ладье": "ладьЕ", "ладьей": "ладьЕй", "ладей": "ладЕй", "ладьями": "ладьЯми",
-}
+PRONOUNCE = {"приставляли": "пристав ляли", "колоколен": "колоколе\u0301н"}
+# КОНСТАНТА КАНАЛА: shah/udareniya.json (его слово 28.12.2026) — читается всегда, ключи с «_» — комментарии
+PRONOUNCE.update({k: v for k, v in json.load(open(os.path.join(HERE, "udareniya.json"), encoding="utf-8")).items() if not k.startswith("_")})
 _WORD_RE = re.compile(r"[А-Яа-яЁё]+")
 def apply_pronounce(text):
     def repl(m):
