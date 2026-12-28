@@ -3994,8 +3994,8 @@
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 37.0,
-   "e": 40.0,
+   "s": 28.0,
+   "e": 30.5,
    "motion": "pan_r"
   },
   "overlays": [
