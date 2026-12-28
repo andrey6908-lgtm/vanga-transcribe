@@ -1475,8 +1475,8 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 1300.0,
-   "e": 1302.0,
+   "s": 95.0,
+   "e": 98.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1856,8 +1856,8 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 1305.0,
-   "e": 1307.0,
+   "s": 110.0,
+   "e": 113.0,
    "motion": "zoom_in"
   },
   "overlays": [
