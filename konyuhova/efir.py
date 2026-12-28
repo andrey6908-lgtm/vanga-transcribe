@@ -110,9 +110,10 @@ def parallax_photo(im, t, dur, cy0=0.33):
 
 # ─────────────────────────────────────────────────────────── карточные базы (doc/map/quote/title/wave)
 def _dark_surface(seed=7):
-    """тёмная поверхность (28,28,30) с виньеткой — «стол», на котором лежат doc/quote/title/wave,
-    когда под ними нет живого видео (ДВИЖОК-2 §2 «doc»)."""
-    im = Image.new("RGB", (W, H), (28, 28, 30))
+    """тёмная поверхность (40,42,46) с виньеткой — «стол», на котором лежат doc/quote/title/wave,
+    когда под ними нет живого видео (ДВИЖОК-2 §2 «doc»). Поднято с (28,28,30) координатором 28.12
+    (пробы блоков 2-4-6 показали «почти чёрные» doc/title-плашки на гейте яркости)."""
+    im = Image.new("RGB", (W, H), (40, 42, 46))
     n = C.noise(W, H, seed=seed, scale=1.0)
     im = Image.blend(im, n.convert("RGB"), 0.02)
     return C.vignette(im, 0.45)
@@ -124,7 +125,7 @@ def render_card_base(typ, base, t, dur, frame):
     if typ == "title" and base.get("bg"):
         # координатор 28.12 (п.7): под титром — затемнённая хроника, не пустой чёрный
         bg_img = S.render_base(dict(base["bg"]), t, dur, frame)
-        bg_img = C.fade(bg_img, 1 - 0.65)   # «кадр затемняется до 35%» (ЭФИР §2)
+        bg_img = C.fade(bg_img, 1 - 0.45)   # координатор 28.12: затемнение до 45%, не 65% (был «почти чёрный» на пробе)
         lay = title_layer(base, t, dur)
         out = bg_img.convert("RGBA")
         if lay is not None:

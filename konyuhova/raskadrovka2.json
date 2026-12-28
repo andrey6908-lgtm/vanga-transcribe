@@ -434,8 +434,8 @@
    "type": "video",
    "motion": "push",
    "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
-   "s": 0.0,
-   "e": 3.0,
+   "s": 2.0,
+   "e": 5.0,
    "brighten": 2.2
   },
   "note": "golyi_ok"
@@ -646,7 +646,8 @@
    "motion": "zoom_in",
    "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "note": "golyi_ok"
  },
@@ -660,7 +661,8 @@
    "motion": "pan_r",
    "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -679,7 +681,8 @@
    "motion": "rewind_plain",
    "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "note": "golyi_ok"
  },
@@ -798,7 +801,8 @@
      "s": 511.033,
      "e": 514.467
     }
-   ]
+   ],
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -973,7 +977,8 @@
    "motion": "pan_r",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -992,7 +997,8 @@
    "motion": "still_zoom",
    "file": "YT_LhTTpdRV1YA.mp4",
    "s": 567.3,
-   "e": 575.6
+   "e": 575.6,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -1145,7 +1151,8 @@
    "motion": "pan_l",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "note": "golyi_ok"
  },
@@ -1235,7 +1242,8 @@
    "motion": "pan_r",
    "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -1685,7 +1693,8 @@
    "motion": "push",
    "file": "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -1704,7 +1713,8 @@
    "motion": "zoom_in",
    "file": "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "note": "golyi_ok"
  },
@@ -2169,8 +2179,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "murmansk_port_uchebny_dokfilm_yt_UQUB7Jvmja0.mp4",
-   "s": 300.0,
-   "e": 303.0,
+   "s": 40.0,
+   "e": 47.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -2290,7 +2300,8 @@
    "motion": "push",
    "file": "YT_LhTTpdRV1YA.mp4",
    "s": 60.0,
-   "e": 62.5
+   "e": 62.5,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -2309,7 +2320,8 @@
    "motion": "zoom_in",
    "file": "YT_LhTTpdRV1YA.mp4",
    "s": 60.0,
-   "e": 62.5
+   "e": 62.5,
+   "brighten": 1.8
   },
   "note": "golyi_ok"
  },
@@ -2490,9 +2502,9 @@
   "base": {
    "type": "video",
    "motion": "zoom_out",
-   "file": "altamira_naskalnye_risunki_yt_FgbykqCHz98.mp4",
-   "s": 0.0,
-   "e": 3.0
+   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
+   "s": 20.0,
+   "e": 27.0
   },
   "note": "golyi_ok"
  },
@@ -3038,10 +3050,8 @@
    "cuts": [
     {
      "at": 4.1,
-     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 300.0,
-     "e": 303.0,
-     "crop": "ntv_hq"
+     "type": "foto",
+     "file": "dog_black_eyes_02.jpg"
     },
     {
      "at": 8.2,
@@ -3051,8 +3061,7 @@
      "crop": "ntv_hq"
     }
    ],
-   "crop": "ntv_hq",
-   "hole": true
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -3951,8 +3960,8 @@
    "type": "video",
    "motion": "push",
    "file": "zelensky_evrorada_vystuplenie_yt_1SETsHigogg.mp4",
-   "s": 300.0,
-   "e": 303.0
+   "s": 60.0,
+   "e": 67.0
   },
   "overlays": [
    {
@@ -4044,8 +4053,8 @@
    "type": "video",
    "motion": "push",
    "file": "zelensky_evrorada_vystuplenie_yt_1SETsHigogg.mp4",
-   "s": 300.0,
-   "e": 303.0
+   "s": 60.0,
+   "e": 67.0
   },
   "note": "golyi_ok"
  },
@@ -4072,8 +4081,8 @@
    "type": "video",
    "motion": "push",
    "file": "putin_soveshchanie_ekonomika_yt_VN02O2bB3js.mp4",
-   "s": 300.0,
-   "e": 303.0
+   "s": 50.0,
+   "e": 57.0
   },
   "note": "golyi_ok"
  },
@@ -4106,12 +4115,10 @@
    "cuts": [
     {
      "at": 2.042,
-     "file": "vojna_hronika_mariupol2022_1.mkv",
-     "s": 2.0,
-     "e": 4.05
+     "type": "foto",
+     "file": "belarus_village_aerial_06.jpg"
     }
-   ],
-   "hole": true
+   ]
   },
   "note": "golyi_ok"
  },
@@ -4308,7 +4315,8 @@
    "motion": "push",
    "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
    "s": 0.0,
-   "e": 3.0
+   "e": 3.0,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -4486,10 +4494,8 @@
    "cuts": [
     {
      "at": 3.433,
-     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-     "s": 300.0,
-     "e": 303.0,
-     "crop": "ntv_hq"
+     "type": "foto",
+     "file": "drought_dry_river_01.jpg"
     },
     {
      "at": 6.867,
@@ -4499,8 +4505,7 @@
      "crop": "ntv_hq"
     }
    ],
-   "crop": "ntv_hq",
-   "hole": true
+   "crop": "ntv_hq"
   },
   "overlays": [
    {
@@ -4673,7 +4678,8 @@
      "s": 1396.533,
      "e": 1400.767
     }
-   ]
+   ],
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -5195,11 +5201,9 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 303.0,
-   "crop": "ntv_hq",
-   "hole": true
+   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
+   "s": 20.0,
+   "e": 27.0
   },
   "note": "golyi_ok"
  },
@@ -5261,11 +5265,9 @@
   "base": {
    "type": "video",
    "motion": "pan_r",
-   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 300.0,
-   "e": 303.0,
-   "crop": "ntv_hq",
-   "hole": true
+   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
+   "s": 20.0,
+   "e": 27.0
   },
   "note": "golyi_ok"
  },
@@ -5394,10 +5396,9 @@
   "base": {
    "type": "video",
    "motion": "pan_r",
-   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
-   "s": 300.0,
-   "e": 303.0,
-   "hole": true
+   "file": "metro_voina_1941_2022_yt_jIlr4FDRoFw.mp4",
+   "s": 80.0,
+   "e": 87.0
   },
   "note": "golyi_ok"
  },

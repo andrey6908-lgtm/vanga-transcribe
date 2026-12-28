@@ -60,12 +60,20 @@ def sheet_from_frames(images_with_tc, out_path, cols=6, rows_per_sheet=4, tile_w
         chunk = images_with_tc[s0:s0 + per_sheet]
         rows = math.ceil(len(chunk) / cols)
         sheet = Image.new("RGB", (cols * tile_w, rows * tile_h), (10, 10, 12))
-        for i, (im, tc) in enumerate(chunk):
+        for i, item in enumerate(chunk):
+            im, tc, is_dark = (item + (False,))[:3] if len(item) == 2 else item
             t = im.resize((tile_w, tile_h), Image.LANCZOS).copy().convert("RGB")
             td = ImageDraw.Draw(t)
             tw = td.textlength(tc)
             td.rectangle([2, 2, 8 + tw, 20], fill=(6, 6, 8))   # подложка под подпись — дольше читать по листу (его просьба 28.12: номер кадра рядом с секундами)
             td.text((6, 4), tc, fill=(255, 230, 40))
+            if is_dark:
+                # координатор 28.12: «почти чёрный кадр» на ПРОБЕ — не блокер (лист всё равно обязан
+                # собраться), только пометка на плитке — чинится по итогам ПОСЛЕ, не до листа.
+                td.rectangle([0, 0, tile_w - 1, tile_h - 1], outline=(230, 30, 30), width=4)
+                dw = td.textlength("ТЁМНО")
+                td.rectangle([2, tile_h - 22, 10 + dw, tile_h - 2], fill=(140, 0, 0))
+                td.text((6, tile_h - 20), "ТЁМНО", fill=(255, 255, 255))
             sheet.paste(t, ((i % cols) * tile_w, (i // cols) * tile_h))
         p = out_path if n <= per_sheet else out_path.replace(".jpg", "_%d.jpg" % (s0 // per_sheet + 1))
         sheet.save(p, quality=88); paths.append(p)
@@ -93,20 +101,19 @@ def do_probe(frames, block, step):
     while t < t1 - 1e-6:
         fr = frame_at(frames, t)
         im = S.compose(fr, t)
-        if fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.06:
+        is_dark = fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.06
+        if is_dark:
             dark_hits.append((fr["id"], t))
-        imgs.append((im, "%.1fс · %s" % (t, fr["id"]))); t += step   # номер кадра на листе — его просьба 28.12, легче показывать, что править
+        imgs.append((im, "%.1fс · %s" % (t, fr["id"]), is_dark)); t += step   # номер кадра на листе — его просьба 28.12, легче показывать, что править
     os.makedirs(OUT, exist_ok=True)
     out_path = os.path.join(OUT, "probe_b%s.jpg" % block)
     paths = sheet_from_frames(imgs, out_path)
     print("ПРОБА: %d кадров, лист(ы): %s" % (len(imgs), ", ".join(paths)))
     if dark_hits:
-        # координатор 28.12 (новая правка): «средняя яркость <6% дольше 0,4с вне DARK — ошибка,
-        # как в старом рендере» — на пробе шаг обычно ≥0,4с, поэтому любой такой сэмпл уже и есть
-        # «дольше 0,4с»; жёсткий стоп, не предупреждение.
-        if step >= 0.4:
-            raise SystemExit("ГЕЙТ: ПОЧТИ ЧЁРНЫЙ КАДР вне DARK (яркость < 6%%) — %s" % dark_hits)
-        print("ПРЕДУПРЕЖДЕНИЕ (шаг пробы <0,4с, одиночный тёмный сэмпл может быть переходом): %s" % dark_hits)
+        # координатор 28.12: на ПРОБЕ этот гейт — ПРЕДУПРЕЖДЕНИЕ в логе, лист всё равно обязан
+        # собраться (тёмные кадры подписаны красным «ТЁМНО» на плитке); ошибка — только в ПОЛНОМ
+        # рендере (render_video_only), где нет листа, который можно было бы потерять.
+        print("ПРЕДУПРЕЖДЕНИЕ: ПОЧТИ ЧЁРНЫЙ КАДР вне DARK (яркость < 6%%) — %s" % dark_hits)
     return paths
 
 
@@ -118,9 +125,10 @@ def do_probe_per_shot(frames_all, out_dir):
         t0, t1 = float(f["t0"]), float(f["t1"])
         t = min(t0 + 0.6, max(t0, t1 - 0.05))
         im = S.compose(f, t)
-        if f["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
+        is_dark = f["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08
+        if is_dark:
             dark_hits.append((f["id"], round(t, 2)))
-        imgs.append((im, "%s %.0fс" % (f["id"], t0)))
+        imgs.append((im, "%s %.0fс" % (f["id"], t0), is_dark))
         S.close_unused(set())   # 349 разных кадров video — ffmpeg-декодер каждого держать нельзя (копились зомби-процессы)
         if i % 20 == 0: print("…%d/%d" % (i, len(frames_all)), flush=True)
     os.makedirs(out_dir, exist_ok=True)

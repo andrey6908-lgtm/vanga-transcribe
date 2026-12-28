@@ -88,8 +88,25 @@ POS_SPECIAL_WINDOW = {
     7: ("moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4", 140.0, 143.0),
     41: ("kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4", 15.0, 20.0),
     47: ("meteor_lyrids_earth_night_nasa_archiveorg.mp4", 2.0, 5.0),   # координатор: «один раз» — см. pos47_used
+    # координатор 28.12 (после проб 2-4-6): для №49 (блэкаут) окна в DOBOR2_OKNA.tsv нет — замена
+    # тем же файлом/окном, что уже даёт DOBOR2_OKNA.tsv для №32 (здание метро ночью, 80-87 с).
+    49: ("metro_voina_1941_2022_yt_jIlr4FDRoFw.mp4", 80.0, 87.0),
 }
+# координатор 28.12: второй meteor_lyrids (когда pos47_used уже True) — НЕ генерическая NTV-дырка,
+# а конкретная замена; nasa_zatmenie уже используется один раз (реплика 83) — берём второй вариант.
+METEOR_LYRIDS_SECOND = ("voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4", 20.0, 27.0)
 METEOR_LYRIDS_FILE = "meteor_lyrids_earth_night_nasa_archiveorg.mp4"
+
+# координатор 28.12 (пробы блоков 2/3/4/6, гейт «почти чёрный кадр <6%»): эти архивные ролики
+# подлинно тёмные по всей длине (ночной интерьер/печь/старая плёнка) — не окна-дырки, а реальный
+# материал, который просто нужно поднять по яркости, не затемнять сильнее.
+DARK_BRIGHTEN_FILES = {
+    "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4": 1.8,   # изба/печь/огонь, ночной интерьер
+    "YT_LhTTpdRV1YA.mp4": 1.8,                          # её врезка, тёмное домашнее видео (507,6 с)
+    "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4": 1.8,     # архивная плёнка 1979, тёмная экспозиция
+    "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4": 1.8,  # архивная плёнка 1981, тёмная экспозиция
+    "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4": 1.8,     # киножурнал 1941, тёмная плёнка
+}
 
 # EXTRA_FOTO: слоты вне FOTO2_GODNYE.tsv (старый каталог foto/people/, repo sources.tsv их уже знает)
 EXTRA_FOTO = {
@@ -161,6 +178,19 @@ class Builder:
         self.chapter_recent_file = {}   # chapter_no -> последний РЕАЛЬНЫЙ файл (для замены дыр)
         self.cur_chapter = 1
 
+    def safe_window(self, fn):
+        """найдено 28.12 (тёмный кадр G107, дырка №24): фолбэк-окно (300.0, 303.0) задумано как
+        «вглубь интервью НТВ, не заставка» — но recall() может вернуть СОВСЕМ ДРУГОЙ файл (например
+        murmansk_port, если он был последним видео в главе), и там секунда 300 — чей-то чёрный переход,
+        не проверенное окно. Для НЕ-NTV файла берём его СОБСТВЕННОЕ проверенное окно из DOBOR2_OKNA.tsv,
+        если оно есть, иначе — универсально безопасные первые секунды, а не произвольная 300-я."""
+        if fn == NTV:
+            return 300.0, 303.0
+        wins = self.okna.get(fn)
+        if wins:
+            return wins[0]
+        return 2.0, 5.0
+
     def next_okna_window(self, fn):
         """координатор 28.12: окна дорборовских файлов ТОЛЬКО из DOBOR2_OKNA.tsv, по кругу."""
         wins = self.okna.get(fn)
@@ -194,9 +224,10 @@ class Builder:
         if n == 47:
             fn, s0, e0 = POS_SPECIAL_WINDOW[47]
             if self.pos47_used:
-                fn2 = self.hole(ctx, "№47 (meteor_lyrids) уже использован один раз — его команда "
-                                 "«meteor_chelyabinsk → meteor_lyrids один раз»", "video", self.recall("video", NTV))
-                return "video_window", (fn2, 300.0, 303.0)
+                # координатор 28.12: второй раз — НЕ дырка, конкретная замена (voshod_timelaps).
+                fn2, s2, e2 = METEOR_LYRIDS_SECOND
+                self.remember("video", fn2)
+                return "video_window", (fn2, s2, e2)
             self.pos47_used = True
             self.remember("video", fn)
             return "video_window", (fn, s0, e0)
@@ -226,7 +257,8 @@ class Builder:
                 if n == 1:
                     self.remember("video", NTV)
                     return "video_window", (NTV, 383.0, 398.0)
-                return "video_window", (self.recall("video", NTV), 300.0, 303.0)
+                fn_fb = self.recall("video", NTV)
+                return "video_window", (fn_fb,) + self.safe_window(fn_fb)
             elif kind == "video" and val:
                 i = self.zameny_use.get(str(n), 0)
                 self.zameny_use[str(n)] = i + 1
@@ -237,7 +269,7 @@ class Builder:
                 return "video_window", (fn2, s2, e2)
         fn = self.hole(ctx, "№%d не найден ни в DOBOR2.tsv (или брак/без окон), ни в DOBOR2_ZAMENY.tsv" % n,
                         "video", self.recall("video", NTV))
-        return "video_window", (fn, 300.0, 303.0)
+        return "video_window", (fn,) + self.safe_window(fn)
 
     def resolve_alias(self, ctx, token):
         if token.lower().endswith((".mp4", ".mkv", ".webm", ".mov")):
@@ -247,12 +279,6 @@ class Builder:
             self.remember("video", GROUP13_FILE)
             return GROUP13_FILE
         fn = ALIAS_MAP.get(token)
-        if fn == METEOR_LYRIDS_FILE:
-            # координатор 28.12: meteor_lyrids — РОВНО один раз на весь фильм (тот же счётчик, что
-            # и у №47 в resolve_pos — оба пути ведут к одному и тому же файлу).
-            if self.pos47_used:
-                return self.recall("video", NTV)
-            self.pos47_used = True
         if fn:
             self.remember("video", fn)
             return fn
@@ -637,6 +663,16 @@ def build_base(b, ctx, r, is_her_voice):
 
 
 def build_video_base(b, ctx, src, mov, note):
+    out = _build_video_base_inner(b, ctx, src, mov, note)
+    # координатор 28.12 (пробы блоков 2-4-6, гейт «почти чёрный кадр»): несколько архивных роликов
+    # подлинно тёмные (ночной интерьер/печь/архивная плёнка) по ВСЕЙ длине файла, не только в
+    # конкретном окне — поднимаем яркость по имени файла, как уже сделано для meteor_lyrids.
+    if out.get("file") in DARK_BRIGHTEN_FILES and "brighten" not in out:
+        out["brighten"] = DARK_BRIGHTEN_FILES[out["file"]]
+    return out
+
+
+def _build_video_base_inner(b, ctx, src, mov, note):
     out = {"type": "video", "motion": mov or "still_zoom"}
     vrez = VREZKA_RE.search(src)
     if vrez:
@@ -723,6 +759,23 @@ def build_video_base(b, ctx, src, mov, note):
             out["brighten"] = 2.2
         return out
     tok = tok0
+    if tok == "meteor_lyrids":
+        # координатор 28.12: meteor_lyrids — РОВНО один раз на весь фильм, тот же счётчик, что и у
+        # №47 в resolve_pos (четыре ссылки в таблице, оба механизма ведут к одному файлу/флагу).
+        if b.pos47_used:
+            fn2, s2, e2 = METEOR_LYRIDS_SECOND
+            b.remember("video", fn2)
+        else:
+            b.pos47_used = True
+            fn2, s2, e2 = METEOR_LYRIDS_FILE, 2.0, 5.0
+            b.remember("video", fn2)
+        out["file"], out["s"], out["e"] = fn2, s2, e2
+        cr = b.crop_for(fn2, s2, e2)
+        if cr:
+            out["crop"] = cr
+        if fn2 == METEOR_LYRIDS_FILE:
+            out["brighten"] = 2.2
+        return out
     fn = b.resolve_alias(ctx, tok)
     out["file"], out["s"], out["e"] = fn, 0.0, 3.0
     cr = b.crop_for(fn, out["s"], out["e"])
@@ -736,27 +789,30 @@ def build_video_base(b, ctx, src, mov, note):
 # ── «окно врезки N → на k-й сек. … → лицо» — один кадр с base['cuts'] (ПОСЛЕДОВАТЕЛЬНЫЕ полнокадровые
 # окна, не сплит-экран) — движение «cut» в таблице.
 def resolve_split_segment(b, ctx, text):
-    """координатор 28.12: вставка внутри составного cut-кадра — видео ТОЛЬКО (cuts поддерживает
-    только video-сегменты в движке), фото сюда не годится даже если позиция закрыта фото в карте
-    замен — для таких берём «ближайшее по смыслу» видео той же главы (дырка, не выдумка)."""
+    """вставка внутри составного cut-кадра. Возвращает 4-кортеж: ("video", file, s, e) —
+    последовательное полнокадровое окно, ИЛИ ("foto", file, None, None) — координатор 28.12 (п.3):
+    cuts теперь поддерживает и фото-сегмент (parallax на отрезке, shot.py), когда позиция закрыта
+    только фото в DOBOR2_ZAMENY.tsv — больше не дырка."""
     text = text.strip()
     if "группа" in text:
         b.remember("video", GROUP13_FILE)
-        return GROUP13_FILE, 0.0, 4.0
+        return "video", GROUP13_FILE, 0.0, 4.0
     pos = POS_RE.search(text)
     if pos:
         n = int(pos.group(1))
         kind, fn = b.resolve_pos(ctx, n)
         if kind == "video_window":
-            return fn
+            fn2, s2, e2 = fn
+            return "video", fn2, s2, e2
         if kind == "photo":
-            fn = b.hole(ctx, "№%d внутри cut-кадра закрыт фото в карте замен — внутри cuts нужно видео" % n,
-                        "video", b.recall("video", NTV))
-        return (fn, 300.0, 303.0) if fn == NTV else (fn, 2.0, 6.0)
+            b.remember("photo", fn)
+            return "foto", fn, None, None
+        fn3 = fn
+        return ("video", fn3) + ((300.0, 303.0) if fn3 == NTV else (2.0, 6.0))
     for tok, fn in ALIAS_MAP.items():
         if tok in text:
             b.remember("video", fn)
-            return fn, 0.0, 4.0
+            return "video", fn, 0.0, 4.0
     # текст иногда называет контент по-русски словом, а не точным латинским алиасом
     # ("поезд"/"дорога домой" вместо «poezd_zhd», "aral" вместо «aral_sea») — найдено 28.12 на
     # двух дырках, материал УЖЕ есть в ALIAS_MAP, просто не тем ключом.
@@ -764,13 +820,26 @@ def resolve_split_segment(b, ctx, text):
         if word in text.lower():
             fn = ALIAS_MAP[tok]
             b.remember("video", fn)
-            return fn, 0.0, 4.0
+            return "video", fn, 0.0, 4.0
     fn = b.hole(ctx, "вставка внутри cut-кадра не опознана: %r" % text, "video", b.recall("video", NTV))
     # fn может оказаться НТВ (recall-фолбэк) — 0:00 теперь запрещено гейтом (заставка программы)
-    return (fn, 300.0, 303.0) if fn == NTV else (fn, 0.0, 4.0)
+    return ("video", fn) + ((300.0, 303.0) if fn == NTV else (0.0, 4.0))
 
 
 def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):
+    base = _build_video_cuts_inner(b, ctx, src, mov, note, nominal_sek, scale)
+    if base is None:
+        return None
+    # координатор 28.12 (гейт «почти чёрный кадр»): brighten в движке — на уровне ВСЕГО кадра (все
+    # cuts-сегменты показываются через общий render_base, см. shot.py), не на отдельный сегмент —
+    # поднимаем, если хоть один из файлов кадра (основной или внутри cuts) подлинно тёмный.
+    files = [base.get("file")] + [c.get("file") for c in (base.get("cuts") or [])]
+    if any(f in DARK_BRIGHTEN_FILES for f in files) and "brighten" not in base:
+        base["brighten"] = max(DARK_BRIGHTEN_FILES[f] for f in files if f in DARK_BRIGHTEN_FILES)
+    return base
+
+
+def _build_video_cuts_inner(b, ctx, src, mov, note, nominal_sek, scale):
     """координатор 28.12 (составные кадры, п.2): движение «cut» в таблице → ОДИН кадр с полем
     base['cuts'] — ПОСЛЕДОВАТЕЛЬНЫЕ полнокадровые окна (окно А во весь кадр до секунды k, окно Б во
     весь кадр с k, затем возврат) — НЕ сплит-экран (у engine это уже так, shot.py switches между
@@ -833,8 +902,14 @@ def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):
                 e2 = s2 + 2.5
                 fn2 = NTV
                 b.remember("video", NTV)
+                seg_kind = "video"
             else:
-                fn2, s2, e2 = resolve_split_segment(b, ctx, text)
+                seg_kind, fn2, s2, e2 = resolve_split_segment(b, ctx, text)
+            if seg_kind == "foto":
+                # координатор 28.12 (п.3): фото-сегмент внутри cuts — parallax на отрезке, без s/e.
+                cut = {"at": round(bounds[i + 1] * scale, 3), "type": "foto", "file": fn2}
+                cuts.append(cut)
+                continue
             s0, e0 = s2, s2 + min(seg_dur_nom, max(0.5, e2 - s2))
         cut = {"at": round(bounds[i + 1] * scale, 3), "file": fn2, "s": round(s0, 3), "e": round(e0, 3)}
         cr = b.crop_for(fn2, s0, e0)
