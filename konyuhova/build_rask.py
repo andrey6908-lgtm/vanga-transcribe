@@ -1300,6 +1300,38 @@ def main():
     for fr in frames:
         _apply_crop_rules(fr["base"])
 
+    # ---------- защита от чужих вставок в NTV_Zhivaya_Vanga_20231008.mp4 (координатор, 28.12): три
+    # опасных интервала (секунды попадания по НТВ-таймкоду) — печатаем ПРЕДУПРЕЖДЕНИЕ в отчёт, если
+    # окно кадра туда залезает, но ничего не меняем сами (решение — за режиссёром)
+    DANGER_WINDOWS = [
+        (46 * 60 + 10, 46 * 60 + 15, "чужая вставка с Порошенко"),
+        (46 * 60 + 37, 46 * 60 + 48, "чужая вставка с Порошенко"),
+        (45 * 60 + 35, 45 * 60 + 40, "кадр с вшитым дисклеймером"),
+    ]
+    def _check_danger(base, frame_ref):
+        if not isinstance(base, dict):
+            return
+        if base.get("file") == NTV_FILE:
+            spans = []
+            if "s" in base and "e" in base:
+                spans.append((base["s"], base["e"]))
+            if "t_left" in base and "t_right" in base:
+                spans.append((min(base["t_left"], base["t_right"]), max(base["t_left"], base["t_right"])))
+            if "t" in base:
+                spans.append((base["t"], base["t"]))
+            for s0, s1 in spans:
+                for d0, d1, why in DANGER_WINDOWS:
+                    if s0 < d1 and s1 > d0:
+                        holes.append("ПРЕДУПРЕЖДЕНИЕ %s: окно NTV %.1f–%.1f с пересекается с опасным "
+                                      "интервалом %d:%02d–%d:%02d (%s)" %
+                                      (frame_ref, s0, s1, d0 // 60, d0 % 60, d1 // 60, d1 % 60, why))
+        for side in ("left", "right"):
+            _check_danger(base.get(side), frame_ref)
+        for it in (base.get("items") or []):
+            _check_danger(it, frame_ref)
+    for fr in frames:
+        _check_danger(fr["base"], fr["id"])
+
     # ---------- запись выхода
     raskadrovka_path = os.path.join(out, "raskadrovka.json")
     json.dump(frames, open(raskadrovka_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
