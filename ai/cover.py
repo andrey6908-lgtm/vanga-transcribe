@@ -36,8 +36,11 @@ def cover_a():
     def draw(d):
         d.text((960 * S, 190 * S), u"СПРОСИ: СКОЛЬКО БУДЕТ", font=font(56, 800), anchor="mm", fill=WHITE + (255,))
         d.text((960 * S, 318 * S), u"2 + 2 = 4", font=font(150, 800, True), anchor="mm", fill=GOLD + (255,))
-        d.text((960 * S, 500 * S), u"НО ОНА НЕ СЧИТАЛА", font=font(84, 800), anchor="mm", fill=RED + (255,))
-        rr(d, (548, 438, 1372, 562), 16, outline=RED + (230,), width=7)
+        f = font(80, 800)
+        txt = u"НО ОНА НЕ СЧИТАЛА"
+        w = d.textlength(txt, font=f) / S
+        rr(d, (960 - w / 2 - 42, 440, 960 + w / 2 + 42, 560), 16, outline=RED + (230,), width=7)
+        d.text((960 * S, 500 * S), txt, font=f, anchor="mm", fill=RED + (255,))
         SC.net(d, 300, 760, 1620, 980, 1.2, (4, 7, 7, 4), 235, 1.0, 0.5)
         plate(d, u"ПРОСТЫМИ СЛОВАМИ", 660)
     render(draw, "oblozhka_A.jpg")
