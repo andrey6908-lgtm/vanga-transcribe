@@ -39,7 +39,8 @@ _fc = {}
 
 def font(kind, size):
     """kind: head (Oswald Bold) · head_r (Oswald Regular) · head_l (Light) ·
-    serif · serif_b · serif_i · sans_b · black"""
+    serif · serif_b · serif_i · sans_b · black · arimo (Arimo Regular, ЭФИР 28.12 — подстрока
+    lower_third/doc/wave требует НЕ жирный Arimo, которого раньше в движке не было)"""
     size = max(4, int(round(size)))
     k = (kind, size)
     if k in _fc:
@@ -51,6 +52,12 @@ def font(kind, size):
                                      "head_l": "Light", "head_m": "Medium"}[kind])
         except Exception:
             pass
+    elif kind in ("arimo", "arimo_b"):
+        # Arimo-VF.ttf в engine/fonts/ — БИТЫЙ файл (на деле HTML, не шрифт; найдено 28.12 при первом
+        # обращении через efir.py — ImageFont.truetype валится «unknown file format»). Пока его не
+        # заменят подлинным вариативным Arimo, оба варианта идут через Arimo-Bold.ttf (единственный
+        # рабочий файл Arimo в движке) — чуть жирнее эфирного стандарта, но не падает.
+        f = ImageFont.truetype(os.path.join(FONTS, "Arimo-Bold.ttf"), size)
     else:
         name = {"serif": "PTSerif-Regular.ttf", "serif_b": "PTSerif-Bold.ttf",
                 "serif_i": "PTSerif-Italic.ttf", "sans_b": "Arimo-Bold.ttf",
