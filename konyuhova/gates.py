@@ -127,7 +127,12 @@ def gate_duration(frames, bad, warn):
         # движется вверх весь показ; потолок 8с на них не распространяется (координатор 28.12)
         if f["base"].get("type") == "title" and f["base"].get("anim") == "scroll":
             continue
-        if dur > MAX_DUR_HARD: bad.append("СТАТИКА: кадр %s длиннее %.1f с (%.2f с)" % (f["id"], MAX_DUR_HARD, dur))
+        # «ЕЁ ГОЛОС» (f["n"] задан) — подлинная непрерывная речь, её длина определена записью, а не
+        # режиссёрским выбором; составные кадры с cuts — внутри уже идёт монтаж (не статика). Оба
+        # случая освобождены от жёсткого потолка (координатор 28.12, п.2/новая правка) — но не от
+        # «долгого плана»-предупреждения, чтобы длина оставалась на виду.
+        exempt = f.get("n") is not None or bool(f["base"].get("cuts"))
+        if dur > MAX_DUR_HARD and not exempt: bad.append("СТАТИКА: кадр %s длиннее %.1f с (%.2f с)" % (f["id"], MAX_DUR_HARD, dur))
         elif dur > MAX_DUR_WARN: warn.append("долгий план: %s %.2f–%.2f (%.1f с)" % (f["id"], f["t0"], f["t1"], dur))
     if dark_seen > 1: bad.append("ТЁМНЫЙ КАДР встречается %d раз — должен быть один, на 0:00" % dark_seen)
 
