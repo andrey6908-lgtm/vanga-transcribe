@@ -818,10 +818,11 @@ def s19(d, t, D):
     circle(d, 1620, 330 + 530 * (1 - err / 0.84), 12, fill=GOLD + (240,))
     if t / D > 0.58:
         p = ease_out(seg(t / D, 0.58, 0.82))
-        d.text((640 * S, 950 * S), T["step_by_step"], font=font(42, 800), anchor="mm", fill=CYAN + (int(255 * p),))
+        d.text((430 * S, 952 * S), T["step_by_step"], font=font(40, 800), anchor="mm", fill=CYAN + (int(255 * p),))
     if t / D > 0.78:
         p = ease_out(seg(t / D, 0.78, 0.98))
-        d.text((1180 * S, 950 * S), T["lowest"], font=font(38, 800), anchor="mm", fill=GOLD + (int(255 * p),))
+        d.text((1230 * S, 952 * S), T["lowest"], font=fit_font(d, T["lowest"], 640, 36, 800), anchor="mm",
+               fill=GOLD + (int(255 * p),))
     return fx
 
 
