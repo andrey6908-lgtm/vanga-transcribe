@@ -216,6 +216,10 @@ def render_base(base, t, dur, frame):
         return Image.blend(im, g.convert("RGB"), 0.025)
     if typ == "photo":
         im = C.foto(base["file"])
+        if _NTV_STILL_RE.match(base["file"]):   # тот же стоп-кадр эфира НТВ с вшитым титром/плашкой, что и в photo_print (F014/F306, 28.12)
+            iw, ih = im.size
+            top, bot = int(ih * 0.16), int(ih * 0.20)
+            im = im.crop((0, top, iw, max(top + 1, ih - bot)))
         # cy=0.33 (не 0.5) — приоритет верхней трети кадра, лица не обрезаются наездом (его команда 27.12, п.7)
         img = motion_img(im, t, dur, base.get("motion", "zoom_in"), 0.5, float(base.get("cy", 0.33)))
         dim = float(base.get("dim", 0.0))
@@ -782,10 +786,20 @@ def ov_doc(ov, t, dur, frame):
         if mag is not None: im = C.over(im, mag)
     return C.done(im)
 
+_NTV_STILL_RE = re.compile(r"NTV_Zhivaya_Vanga_20231008_\d+s\.")
+
 def ov_photo_print(ov, t, dur, frame):
     """отпечаток ≥30% ширины кадра — не «почтовая марка» (его команда 27.12, п.2)"""
     im = C.layer(); k = C.clamp(t / 0.4); kk = C.out_cubic(k)
-    pw, ph = 600, 740; photo = C.foto(ov["file"]).resize((pw - 40, ph - 120), Image.LANCZOS)
+    pw, ph = 600, 740
+    photo_src = C.foto(ov["file"])
+    if _NTV_STILL_RE.match(ov["file"]):
+        # стоп-кадр из эфира НТВ — в самом файле вшиты титр сверху и плашка снизу (та же история,
+        # что с видео-источником, F014 на листе K1, 28.12); обрезаем те же доли, что и crop=ntv_b
+        iw, ih = photo_src.size
+        top, bot = int(ih * 0.16), int(ih * 0.20)
+        photo_src = photo_src.crop((0, top, iw, max(top + 1, ih - bot)))
+    photo = photo_src.resize((pw - 40, ph - 120), Image.LANCZOS)
     card = Image.new("RGB", (pw, ph), (244, 242, 236)); card.paste(photo, (15, 15))
     x0, y0 = pos_xy_safe(ov.get("pos", "left"), pw, ph); x0 -= pw // 2; y0 -= ph // 2
     anim = ov.get("anim", "slide_in")
