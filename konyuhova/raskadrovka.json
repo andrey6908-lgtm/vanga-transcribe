@@ -2250,7 +2250,8 @@
    "s": 15.0,
    "e": 18.0,
    "motion": "pan_r",
-   "crop": "bottom"
+   "crop": "bottom",
+   "brighten": 3.0
   },
   "overlays": [
    {
@@ -3180,7 +3181,8 @@
    "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
    "s": 10.0,
    "e": 13.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "brighten": 2.2
   },
   "overlays": [
    {
@@ -3815,7 +3817,8 @@
    "s": 10.0,
    "e": 13.0,
    "motion": "pan_r",
-   "crop": "bottom"
+   "crop": "bottom",
+   "brighten": 3.0
   },
   "overlays": [
    {
@@ -4317,7 +4320,7 @@
    "e": 33.0,
    "motion": "zoom_out",
    "crop": "bottom",
-   "brighten": 1.8
+   "brighten": 3.0
   },
   "overlays": [
    {
