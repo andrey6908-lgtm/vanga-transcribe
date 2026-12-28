@@ -65,7 +65,24 @@ CITIES = {
     "Запорожье": (35.14, 47.84), "Херсон": (32.62, 46.64), "Харьков": (36.23, 49.99),
     "Одесса": (30.73, 46.48), "Севастополь": (33.52, 44.60), "Мариуполь": (37.55, 47.10),
     "Днепр": (35.05, 48.46), "Минск": (27.56, 53.90), "Москва": (37.62, 55.75),
+
+    # добавлено для «ЭФИР» (28.12, карты эфирного вида ДВИЖОК-2 п.2): Пильшичи/Алма-Ата/Мурманск/
+    # Рупите/Лондон — координаты приблизительные (та же оговорка, что и у линий выше).
+    "Пильшичи": (29.05, 54.33), "Алма-Ата": (76.95, 43.25), "Мурманск": (33.08, 68.97),
+    "Рупите": (23.26, 41.45), "Лондон": (-0.1276, 51.5074), "Вашингтон": (-77.04, 38.91),
 }
+
+# окна карты эфирного вида (ЭФИР.md §2 «map»; ДВИЖОК-2 §2) — те же географические рамки, что
+# и UA/Okno выше, просто другой центр/масштаб под нужный маршрут или страну.
+WINDOWS = {
+    "belarus_ukraine": Okno(lon=(20.5, 41.0), lat=(43.0, 56.3)),
+    "moskva_almaata": Okno(lon=(32.0, 80.0), lat=(38.0, 58.0)),
+    "murmansk_pilshichi": Okno(lon=(24.0, 36.5), lat=(52.0, 70.0)),
+    "kiev": Okno(lon=(27.5, 33.5), lat=(48.3, 52.3)),
+    "rupite": Okno(lon=(19.5, 27.5), lat=(39.0, 44.0)),
+    "london": Okno(lon=(-6.0, 4.0), lat=(49.0, 54.5)),
+}
+
 
 CRIMEA = [(33.60, 46.15), (33.00, 45.95), (32.55, 45.45), (32.48, 45.35), (33.35, 45.18),
           (33.52, 44.62), (33.75, 44.40), (34.20, 44.50), (34.42, 44.68), (35.00, 44.85),
@@ -304,6 +321,31 @@ def _city_layer(names, k, okno, px, side, dot, color):
             C.tracked(d, x - 14 * SS, y + px * 0.36 * SS, n.upper(), f, color + (a,), 0.14, "rs")
         else:  # сверху
             C.tracked(d, x, y - 12 * SS, n.upper(), f, color + (a,), 0.14, "ms")
+    return C.done(im)
+
+
+def country_layer(name, color=C.RED, fill_a=90, k=1.0, okno=UA, glow=True):
+    """заливка одной страны по имени ADMIN (ЭФИР «подсветка страны») — в отличие от zone_layer
+    (который рисует произвольный полигон координат) тут контур берётся прямо из geo/ne50.geojson,
+    чтобы для map {highlight: "Ukraine"/...} не нужно было руками обводить границу."""
+    im = C.layer()
+    d = ImageDraw.Draw(im)
+    a = int(fill_a * C.smoother(k))
+    found = False
+    for ft in feats():
+        if name_of(ft) != name:
+            continue
+        found = True
+        for ring in rings(ft):
+            if len(ring) < 3:
+                continue
+            pts = okno.pts(ring, SS)
+            d.polygon(pts, fill=tuple(color) + (a,))
+            d.line(pts + [pts[0]], fill=tuple(color) + (int(min(255, a * 2.4)),), width=2 * SS)
+    if not found:
+        return C.done(im)
+    if glow:
+        im = im.filter(ImageFilter.GaussianBlur(3 * SS))
     return C.done(im)
 
 
