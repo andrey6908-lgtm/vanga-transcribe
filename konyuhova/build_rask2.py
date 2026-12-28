@@ -539,7 +539,11 @@ def build_video_base(b, ctx, src, mov, note):
             out["s"], out["e"] = parse_time(rmatch.group(1)), parse_time(rmatch.group(2))
         else:
             tm = TIME_RE.search(src)
-            s = parse_time(tm.group(0)) if tm else 0.0
+            # координатор 28.12 (найдено через фолбэк «нет кадра на t» в --frame): «NTV» без
+            # явного таймкода тоже заезжало на 0:00 — это титр самой передачи («Новые русские
+            # сенсации», в состав которой входит «Живая Ванга»), та же ошибка, что была с
+            # YT_VNgKJYxvVzU. Дефолт — вглубь интервью, не заставка.
+            s = parse_time(tm.group(0)) if tm else 300.0
             out["s"], out["e"] = s, s + 2.5
         if "не больше" in note:
             out["e"] = min(out["e"], out["s"] + 1.5)
