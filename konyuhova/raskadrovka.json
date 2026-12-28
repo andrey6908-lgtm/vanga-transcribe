@@ -505,10 +505,9 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 120.0,
-   "e": 122.0,
-   "motion": "push",
-   "brighten": 1.5
+   "s": 206.0,
+   "e": 209.0,
+   "motion": "push"
   },
   "overlays": [
    {
@@ -627,11 +626,10 @@
   "base": {
    "type": "video",
    "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 1459.0,
-   "e": 1461.0,
+   "s": 1490.0,
+   "e": 1493.0,
    "motion": "pan_r",
-   "crop": "ntv_b",
-   "brighten": 1.7
+   "crop": "ntv_b"
   },
   "overlays": [
    {
