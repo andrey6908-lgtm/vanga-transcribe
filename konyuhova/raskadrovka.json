@@ -3523,8 +3523,8 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 220.0,
-   "e": 223.0,
+   "s": 165.0,
+   "e": 168.0,
    "motion": "zoom_in",
    "crop": "bl"
   },
@@ -3565,8 +3565,8 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 230.0,
-   "e": 233.0,
+   "s": 170.0,
+   "e": 173.0,
    "motion": "pan_r",
    "crop": "bl"
   },
@@ -3589,8 +3589,8 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 280.0,
-   "e": 283.0,
+   "s": 1655.0,
+   "e": 1658.0,
    "motion": "pan_l",
    "crop": "bl"
   },
@@ -5859,9 +5859,10 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 90.0,
-   "e": 93.0,
-   "motion": "pan_r"
+   "s": 905.0,
+   "e": 908.0,
+   "motion": "pan_r",
+   "crop": "bl"
   },
   "overlays": [
    {
@@ -5998,15 +5999,13 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 100.0,
    "e": 103.0,
-   "motion": "pan_r",
-   "crop": "bottom"
+   "motion": "pan_r"
   },
   "overlays": [
    {
     "type": "icon",
     "name": "hourglass_stuck",
-    "anim": "pulse",
-    "pos": "bl"
+    "anim": "pulse"
    }
   ]
  },
@@ -6087,8 +6086,7 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 115.0,
    "e": 119.0,
-   "motion": "push",
-   "crop": "bottom"
+   "motion": "push"
   },
   "overlays": [
    {
@@ -6123,8 +6121,7 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 120.0,
    "e": 124.0,
-   "motion": "zoom_in",
-   "crop": "bottom"
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -6145,9 +6142,10 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 85.0,
-   "e": 89.0,
-   "motion": "pan_l"
+   "s": 1565.0,
+   "e": 1568.0,
+   "motion": "pan_l",
+   "crop": "bl"
   },
   "overlays": [
    {
@@ -6171,8 +6169,7 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 20.0,
    "e": 23.0,
-   "motion": "zoom_in",
-   "crop": "bottom"
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -6192,8 +6189,7 @@
     "type": "video",
     "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
     "s": 68.0,
-    "e": 71.0,
-    "crop": "bottom"
+    "e": 71.0
    },
    "right": {
     "type": "video",
@@ -6303,8 +6299,7 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 140.0,
    "e": 143.0,
-   "motion": "zoom_out",
-   "crop": "bottom"
+   "motion": "zoom_out"
   },
   "overlays": [
    {
@@ -6581,9 +6576,7 @@
    {
     "type": "icon",
     "name": "path",
-    "anim": "march",
-    "from": "bl",
-    "to": "br"
+    "anim": "march"
    }
   ]
  },
@@ -6752,8 +6745,7 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 105.0,
    "e": 108.0,
-   "motion": "zoom_out",
-   "crop": "bottom"
+   "motion": "zoom_out"
   },
   "overlays": [
    {
@@ -6819,8 +6811,8 @@
   "base": {
    "type": "video",
    "file": "YT_VNgKJYxvVzU.mp4",
-   "s": 316.0,
-   "e": 319.0,
+   "s": 286.0,
+   "e": 289.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -6997,8 +6989,7 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 110.0,
    "e": 113.0,
-   "motion": "zoom_in",
-   "crop": "bottom"
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -7038,8 +7029,7 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 125.0,
    "e": 128.0,
-   "motion": "zoom_out",
-   "crop": "bottom"
+   "motion": "zoom_out"
   },
   "overlays": [
    {
@@ -7331,12 +7321,10 @@
   "t1": 876.36,
   "base": {
    "type": "video",
-   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
-   "s": 1768.0,
-   "e": 1771.0,
-   "motion": "still_zoom",
-   "crop": "ntv_hq",
-   "brighten": 1.6
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 700.0,
+   "e": 703.0,
+   "motion": "still_zoom"
   },
   "silence": true,
   "overlays": [
