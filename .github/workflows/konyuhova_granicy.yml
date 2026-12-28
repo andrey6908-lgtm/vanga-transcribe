@@ -1,0 +1,45 @@
+name: konyuhova_granicy
+on:
+  workflow_dispatch:
+    inputs:
+      okna:
+        description: "окна записи НТВ: начало-конец через запятую, секунды"
+        default: "2820-2840,2870-2890"
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q openai-whisper
+      - name: запись НТВ
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work && cd work
+          for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -p "NTV_Zhivaya_Vanga_20231008*.mp4" -D . --clobber && break; sleep 15; done
+          ls -la
+      - name: пословная расшифровка окон
+        env:
+          OKNA: ${{ inputs.okna }}
+        run: |
+          cd work
+          SRC=$(ls NTV_Zhivaya_Vanga_20231008*.mp4 | head -1)
+          echo "источник: $SRC"
+          for w in $(echo "$OKNA" | tr ',' ' '); do
+            a=${w%-*}; b=${w#*-}; d=$((b-a))
+            ffmpeg -y -loglevel error -i "$SRC" -ss $a -t $d -vn -ac 1 -ar 16000 "okno_$a.wav"
+            echo "=== ОКНО $a–$b с ==="
+            python3 - "okno_$a.wav" "$a" <<'PY'
+import sys, whisper, json
+m = whisper.load_model("large-v3", device="cpu")
+r = m.transcribe(sys.argv[1], language="ru", word_timestamps=True, condition_on_previous_text=False)
+off = float(sys.argv[2])
+for seg in r["segments"]:
+    print("  [%.2f–%.2f] %s" % (off+seg["start"], off+seg["end"], seg["text"].strip()))
+    for w in seg.get("words", []):
+        print("      %.2f–%.2f  %s" % (off+w["start"], off+w["end"], w["word"].strip()))
+PY
+          done
