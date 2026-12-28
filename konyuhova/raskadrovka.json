@@ -631,7 +631,7 @@
    "e": 1461.0,
    "motion": "pan_r",
    "crop": "ntv_b",
-   "brighten": 1.7
+   "brighten": 4.0
   },
   "overlays": [
    {
