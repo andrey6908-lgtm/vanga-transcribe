@@ -123,6 +123,10 @@ def gate_duration(frames, bad, warn):
             dark_seen += 1
             if dur > 1.2 or float(f["t0"]) != 0.0: bad.append("ТЁМНЫЙ КАДР не на 0:00 или длиннее 1,2 с: %s (%.2f–%.2f)" % (f["id"], f["t0"], f["t1"]))
             continue
+        # титры-скролл (base.type=title, anim=scroll) — НЕ статичный план, картинка непрерывно
+        # движется вверх весь показ; потолок 8с на них не распространяется (координатор 28.12)
+        if f["base"].get("type") == "title" and f["base"].get("anim") == "scroll":
+            continue
         if dur > MAX_DUR_HARD: bad.append("СТАТИКА: кадр %s длиннее %.1f с (%.2f с)" % (f["id"], MAX_DUR_HARD, dur))
         elif dur > MAX_DUR_WARN: warn.append("долгий план: %s %.2f–%.2f (%.1f с)" % (f["id"], f["t0"], f["t1"], dur))
     if dark_seen > 1: bad.append("ТЁМНЫЙ КАДР встречается %d раз — должен быть один, на 0:00" % dark_seen)

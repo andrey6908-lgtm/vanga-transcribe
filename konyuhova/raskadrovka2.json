@@ -1,0 +1,4624 @@
+[
+ {
+  "id": "G001",
+  "block": 1,
+  "t0": 0.0,
+  "t1": 0.6,
+  "base": {
+   "type": "dark"
+  }
+ },
+ {
+  "id": "G002",
+  "block": 1,
+  "t0": 1.0,
+  "t1": 3.009,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2829.5,
+   "e": 2831.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Я думаю, она отойдёт всё равно к России"
+    ],
+    "sign": "Федора Конюхова · 2023"
+   }
+  ],
+  "n": 1
+ },
+ {
+  "id": "G003",
+  "block": 1,
+  "t0": 3.009,
+  "t1": 4.7,
+  "base": {
+   "type": "map",
+   "center": "belarus_ukraine",
+   "highlight": [
+    {
+     "name": "Ukraine",
+     "label": "УКРАИНА"
+    },
+    {
+     "name": "Belarus",
+     "label": "БЕЛАРУСЬ"
+    }
+   ]
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ЭФИР НТВ · 08.10.2023"
+   }
+  ]
+ },
+ {
+  "id": "G004",
+  "block": 1,
+  "t0": 5.2,
+  "t1": 7.394,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Пильшичи",
+    "sub": "Крупский район · Беларусь"
+   }
+  ]
+ },
+ {
+  "id": "G005",
+  "block": 1,
+  "t0": 7.394,
+  "t1": 9.388,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 395,
+   "e": 397.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G006",
+  "block": 1,
+  "t0": 9.388,
+  "t1": 11.682,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 340,
+   "e": 342.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Федора Конюхова",
+    "sub": "96 лет"
+   }
+  ]
+ },
+ {
+  "id": "G007",
+  "block": 1,
+  "t0": 11.682,
+  "t1": 13.975,
+  "base": {
+   "type": "video",
+   "motion": "freeze",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0,
+   "e": 1.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "НТВ · осень 2023"
+   }
+  ]
+ },
+ {
+  "id": "G008",
+  "block": 1,
+  "t0": 14.475,
+  "t1": 21.975,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2585.3,
+   "e": 2592.5,
+   "crop": "ntv_hq"
+  },
+  "n": 3,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G009",
+  "block": 1,
+  "t0": 22.475,
+  "t1": 24.682,
+  "base": {
+   "type": "photo",
+   "file": "konyuhova_fedora_02.webp",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Федора Конюхова"
+   }
+  ]
+ },
+ {
+  "id": "G010",
+  "block": 2,
+  "t0": 24.682,
+  "t1": 26.688,
+  "base": {
+   "type": "title",
+   "text": "«БЕЛОРУССКАЯ ВАНГА» на затемнённой хронике деревни №1"
+  }
+ },
+ {
+  "id": "G011",
+  "block": 2,
+  "t0": 27.188,
+  "t1": 30.716,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ЗАПИСЬ 2012"
+   }
+  ]
+ },
+ {
+  "id": "G012",
+  "block": 2,
+  "t0": 31.216,
+  "t1": 35.516,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 736.6,
+   "e": 740.6
+  },
+  "n": 6,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G013",
+  "block": 2,
+  "t0": 36.016,
+  "t1": 38.015,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "nauka_tehnika_1979_kinozhurnal_yt_QIElnPjyj6s.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "АРХИВ · ~1980"
+   }
+  ]
+ },
+ {
+  "id": "G014",
+  "block": 2,
+  "t0": 38.015,
+  "t1": 40.015,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G015",
+  "block": 2,
+  "t0": 40.015,
+  "t1": 42.014,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Звёздный городок"
+   }
+  ]
+ },
+ {
+  "id": "G016",
+  "block": 2,
+  "t0": 42.014,
+  "t1": 44.014,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Нью-Йорк",
+    "sub": "1980"
+   }
+  ]
+ },
+ {
+  "id": "G017",
+  "block": 2,
+  "t0": 44.014,
+  "t1": 46.913,
+  "base": {
+   "type": "video",
+   "motion": "zoom_out",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G018",
+  "block": 2,
+  "t0": 47.412,
+  "t1": 49.033,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G019",
+  "block": 2,
+  "t0": 49.033,
+  "t1": 50.654,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "ochered_pustye_polki_2022_yt_1zjmiztCzWM.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G020",
+  "block": 2,
+  "t0": 50.654,
+  "t1": 51.566,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "zelensky_evrorada_vystuplenie_yt_1SETsHigogg.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G021",
+  "block": 2,
+  "t0": 51.566,
+  "t1": 52.478,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "biden_july4_remarks_yt_uqYam0UGZf8.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G022",
+  "block": 2,
+  "t0": 52.478,
+  "t1": 53.39,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "putin_soveshchanie_ekonomika_yt_VN02O2bB3js.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G023",
+  "block": 2,
+  "t0": 53.39,
+  "t1": 54.302,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "lukashenko_selhoz_fabrika_yt_ELlAo5yjgpg.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G024",
+  "block": 2,
+  "t0": 54.803,
+  "t1": 57.791,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "G025",
+  "block": 2,
+  "t0": 57.791,
+  "t1": 60.779,
+  "base": {
+   "type": "video",
+   "motion": "cut",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2824.8,
+   "e": 2827.3,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "47:04 эфира"
+   }
+  ]
+ },
+ {
+  "id": "G026",
+  "block": 2,
+  "t0": 60.779,
+  "t1": 63.866,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0,
+     "spectrogram": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "G027",
+  "block": 2,
+  "t0": 64.365,
+  "t1": 67.863,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G028",
+  "block": 3,
+  "t0": 68.364,
+  "t1": 72.55,
+  "base": {
+   "type": "title",
+   "text": "СНЫ",
+   "sub": "один из них спас ей жизнь"
+  }
+ },
+ {
+  "id": "G029",
+  "block": 3,
+  "t0": 73.049,
+  "t1": 75.546,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G030",
+  "block": 3,
+  "t0": 75.546,
+  "t1": 78.044,
+  "base": {
+   "type": "photo",
+   "file": "konyuhova_fedora_06.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G031",
+  "block": 3,
+  "t0": 78.044,
+  "t1": 81.041,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G032",
+  "block": 3,
+  "t0": 81.041,
+  "t1": 83.838,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "АРХИВ"
+   }
+  ]
+ },
+ {
+  "id": "G033",
+  "block": 3,
+  "t0": 83.838,
+  "t1": 86.635,
+  "base": {
+   "type": "video",
+   "motion": "rewind_plain",
+   "file": "russkaya_pech_ogon_4k_yt_LDXitlKHA9g.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G034",
+  "block": 3,
+  "t0": 87.135,
+  "t1": 88.687,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G035",
+  "block": 3,
+  "t0": 89.187,
+  "t1": 91.382,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Москва"
+   }
+  ]
+ },
+ {
+  "id": "G036",
+  "block": 3,
+  "t0": 91.382,
+  "t1": 93.577,
+  "base": {
+   "type": "map",
+   "center": "moskva_almaata",
+   "route": [
+    "Москва",
+    "Алма-Ата"
+   ]
+  }
+ },
+ {
+  "id": "G037",
+  "block": 3,
+  "t0": 93.577,
+  "t1": 95.772,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G038",
+  "block": 3,
+  "t0": 95.772,
+  "t1": 98.067,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G039",
+  "block": 3,
+  "t0": 98.566,
+  "t1": 99.879,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G040",
+  "block": 3,
+  "t0": 100.379,
+  "t1": 104.379,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 507.6,
+   "e": 511.6,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G041",
+  "block": 3,
+  "t0": 104.379,
+  "t1": 110.679,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 6.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G042",
+  "block": 3,
+  "t0": 111.179,
+  "t1": 113.188,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G043",
+  "block": 3,
+  "t0": 113.188,
+  "t1": 115.197,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G044",
+  "block": 3,
+  "t0": 115.197,
+  "t1": 117.207,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G045",
+  "block": 3,
+  "t0": 117.207,
+  "t1": 119.216,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "3,5 суток"
+   }
+  ]
+ },
+ {
+  "id": "G046",
+  "block": 3,
+  "t0": 119.716,
+  "t1": 122.424,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G047",
+  "block": 3,
+  "t0": 122.424,
+  "t1": 125.132,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G048",
+  "block": 3,
+  "t0": 125.632,
+  "t1": 129.54,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Алма-Ата"
+   }
+  ]
+ },
+ {
+  "id": "G049a",
+  "block": 3,
+  "t0": 130.04,
+  "t1": 134.34,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 567.3,
+   "e": 571.45
+  },
+  "n": 20,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G049b",
+  "block": 3,
+  "t0": 134.34,
+  "t1": 138.64,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 571.45,
+   "e": 575.6
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G050",
+  "block": 3,
+  "t0": 139.14,
+  "t1": 142.414,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "АРХИВ"
+   }
+  ]
+ },
+ {
+  "id": "G051",
+  "block": 3,
+  "t0": 142.414,
+  "t1": 145.688,
+  "base": {
+   "type": "video",
+   "motion": "zoom_out",
+   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G052",
+  "block": 3,
+  "t0": 146.188,
+  "t1": 148.801,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G053",
+  "block": 3,
+  "t0": 148.801,
+  "t1": 151.414,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G054",
+  "block": 3,
+  "t0": 151.915,
+  "t1": 154.022,
+  "base": {
+   "type": "doc",
+   "text": "Год: —  Подтверждение: —"
+  }
+ },
+ {
+  "id": "G055",
+  "block": 3,
+  "t0": 154.022,
+  "t1": 156.129,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G056",
+  "block": 3,
+  "t0": 156.628,
+  "t1": 159.513,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G057",
+  "block": 3,
+  "t0": 159.513,
+  "t1": 162.399,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ПЛЁНКА · ~1980"
+   }
+  ]
+ },
+ {
+  "id": "G058",
+  "block": 4,
+  "t0": 162.9,
+  "t1": 164.962,
+  "base": {
+   "type": "title",
+   "text": "ПРОВЕРЯЮЩИЕ"
+  }
+ },
+ {
+  "id": "G059",
+  "block": 4,
+  "t0": 165.461,
+  "t1": 167.967,
+  "base": {
+   "type": "photo",
+   "file": "inyushin_viktor_01.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Виктор Инюшин · биофизик",
+    "sub": "КазГУ"
+   }
+  ]
+ },
+ {
+  "id": "G060",
+  "block": 4,
+  "t0": 167.967,
+  "t1": 170.474,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "nauka_tehnika_1979_kinozhurnal_yt_QIElnPjyj6s.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G061",
+  "block": 4,
+  "t0": 170.474,
+  "t1": 172.98,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "almaata_1979_dokfilm_yt_eVcX42B-QCo.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Алма-Ата",
+    "sub": "1970-е"
+   }
+  ]
+ },
+ {
+  "id": "G062",
+  "block": 4,
+  "t0": 173.481,
+  "t1": 176.276,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Звёздный городок"
+   }
+  ]
+ },
+ {
+  "id": "G063",
+  "block": 4,
+  "t0": 176.276,
+  "t1": 179.071,
+  "base": {
+   "type": "photo",
+   "file": "beregovoy_georgiy_02.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Георгий Береговой",
+    "sub": "начальник ЦПК"
+   }
+  ]
+ },
+ {
+  "id": "G064",
+  "block": 4,
+  "t0": 179.071,
+  "t1": 181.966,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G065",
+  "block": 4,
+  "t0": 182.466,
+  "t1": 184.781,
+  "base": {
+   "type": "photo",
+   "file": "tereshkova_1960s_01.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Валентина Терешкова"
+   }
+  ]
+ },
+ {
+  "id": "G066",
+  "block": 4,
+  "t0": 184.781,
+  "t1": 187.096,
+  "base": {
+   "type": "photo",
+   "file": "nikolaev_andriyan_02.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Андриян Николаев"
+   }
+  ]
+ },
+ {
+  "id": "G067",
+  "block": 4,
+  "t0": 187.096,
+  "t1": 189.411,
+  "base": {
+   "type": "doc",
+   "text": "Документов нет"
+  }
+ },
+ {
+  "id": "G068",
+  "block": 4,
+  "t0": 189.911,
+  "t1": 193.01,
+  "base": {
+   "type": "photo",
+   "file": "spirkin_aleksandr_01.png",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Александр Спиркин",
+    "sub": "профессор"
+   }
+  ]
+ },
+ {
+  "id": "G069",
+  "block": 4,
+  "t0": 193.01,
+  "t1": 196.208,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "zvezdny_gorodok_podgotovka1otryad_yt_5bQw3bnQuU8.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "АРХИВ"
+   }
+  ]
+ },
+ {
+  "id": "G070",
+  "block": 4,
+  "t0": 196.208,
+  "t1": 199.307,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "lubyanka_snos_pamyatnika_1991_yt_WkK4Dqc4fEY.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Лубянка"
+   }
+  ]
+ },
+ {
+  "id": "G071",
+  "block": 4,
+  "t0": 199.807,
+  "t1": 202.509,
+  "base": {
+   "type": "photo",
+   "file": "fomin_ivan_03.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Иван Фомин",
+    "sub": "целитель"
+   }
+  ]
+ },
+ {
+  "id": "G072",
+  "block": 4,
+  "t0": 202.509,
+  "t1": 205.21,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "kulagina_1990_lennauchfilm_yt_Y9x7alMDFvI.mkv",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Нинель Кулагина"
+   }
+  ]
+ },
+ {
+  "id": "G073",
+  "block": 4,
+  "t0": 205.21,
+  "t1": 207.912,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "dzhuna_mistifikacia_dokfilm_yt_0fOlP8uD-xA.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Джуна"
+   }
+  ]
+ },
+ {
+  "id": "G074",
+  "block": 4,
+  "t0": 207.912,
+  "t1": 210.614,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "dzhuna_mistifikacia_dokfilm_yt_0fOlP8uD-xA.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G075",
+  "block": 4,
+  "t0": 211.115,
+  "t1": 214.881,
+  "base": {
+   "type": "doc",
+   "text": "рассказ участника"
+  }
+ },
+ {
+  "id": "G076",
+  "block": 4,
+  "t0": 215.381,
+  "t1": 217.897,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "nauka_tehnika_1979_kinozhurnal_yt_QIElnPjyj6s.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G077",
+  "block": 4,
+  "t0": 217.897,
+  "t1": 220.311,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "nauka_tehnika_1979_kinozhurnal_yt_QIElnPjyj6s.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G078",
+  "block": 4,
+  "t0": 220.311,
+  "t1": 222.827,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G079",
+  "block": 4,
+  "t0": 223.327,
+  "t1": 226.007,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ПЛЁНКА · ~1980"
+   }
+  ]
+ },
+ {
+  "id": "G080",
+  "block": 4,
+  "t0": 226.007,
+  "t1": 228.687,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G081",
+  "block": 4,
+  "t0": 228.687,
+  "t1": 231.267,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G082",
+  "block": 4,
+  "t0": 231.766,
+  "t1": 235.296,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G083",
+  "block": 4,
+  "t0": 235.296,
+  "t1": 238.825,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G084",
+  "block": 4,
+  "t0": 239.325,
+  "t1": 242.405,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G085",
+  "block": 4,
+  "t0": 242.405,
+  "t1": 245.486,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G086",
+  "block": 4,
+  "t0": 245.486,
+  "t1": 248.467,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "YT_fRZy0HM6Nyw.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G087",
+  "block": 4,
+  "t0": 248.967,
+  "t1": 252.004,
+  "base": {
+   "type": "photo",
+   "file": "olender_viktor_01.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Виктор Олендер · режиссёр",
+    "sub": "Киев"
+   }
+  ]
+ },
+ {
+  "id": "G088",
+  "block": 4,
+  "t0": 252.004,
+  "t1": 255.04,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Киев",
+    "sub": "1987"
+   }
+  ]
+ },
+ {
+  "id": "G089",
+  "block": 4,
+  "t0": 255.54,
+  "t1": 258.636,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Лондон"
+   }
+  ]
+ },
+ {
+  "id": "G090",
+  "block": 4,
+  "t0": 258.636,
+  "t1": 261.731,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G091",
+  "block": 4,
+  "t0": 261.731,
+  "t1": 264.827,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "rupite_vanga_aerial1_yt_vg0YXSxO8LY.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Рупите",
+    "sub": "Болгария"
+   }
+  ]
+ },
+ {
+  "id": "G092",
+  "block": 4,
+  "t0": 264.827,
+  "t1": 268.022,
+  "base": {
+   "type": "photo",
+   "file": "vanga_rupite_02.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Ванга"
+   }
+  ]
+ },
+ {
+  "id": "G093",
+  "block": 4,
+  "t0": 268.522,
+  "t1": 270.832,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Нью-Йорк",
+    "sub": "1980"
+   }
+  ]
+ },
+ {
+  "id": "G094",
+  "block": 4,
+  "t0": 270.832,
+  "t1": 273.141,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "tu154_sodruzhestvo_1984_yt_nEAf77A6ITk.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G095a",
+  "block": 4,
+  "t0": 273.641,
+  "t1": 277.941,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2722.1,
+   "e": 2726.25,
+   "crop": "ntv_hq"
+  },
+  "n": 39,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G095b",
+  "block": 4,
+  "t0": 277.941,
+  "t1": 282.241,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2726.25,
+   "e": 2730.4,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G096",
+  "block": 4,
+  "t0": 282.741,
+  "t1": 284.717,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Москва",
+    "sub": "больница"
+   }
+  ]
+ },
+ {
+  "id": "G097",
+  "block": 4,
+  "t0": 284.717,
+  "t1": 286.694,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G098",
+  "block": 4,
+  "t0": 286.694,
+  "t1": 288.571,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G099",
+  "block": 4,
+  "t0": 289.072,
+  "t1": 290.021,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G100",
+  "block": 4,
+  "t0": 290.521,
+  "t1": 295.521,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 1721.0,
+   "e": 1726.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G101",
+  "block": 4,
+  "t0": 295.521,
+  "t1": 301.821,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 4.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G102",
+  "block": 4,
+  "t0": 302.321,
+  "t1": 304.896,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Пильшичи"
+   }
+  ]
+ },
+ {
+  "id": "G103",
+  "block": 4,
+  "t0": 304.896,
+  "t1": 307.368,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "1945"
+   }
+  ]
+ },
+ {
+  "id": "G104",
+  "block": 4,
+  "t0": 307.868,
+  "t1": 311.245,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G105",
+  "block": 4,
+  "t0": 311.245,
+  "t1": 314.522,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G106",
+  "block": 5,
+  "t0": 315.022,
+  "t1": 318.922,
+  "base": {
+   "type": "title",
+   "text": "ПОД ЗАПИСЬ"
+  }
+ },
+ {
+  "id": "G107",
+  "block": 5,
+  "t0": 319.422,
+  "t1": 321.432,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "murmansk_port_uchebny_dokfilm_yt_UQUB7Jvmja0.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Мурманская область"
+   }
+  ]
+ },
+ {
+  "id": "G108",
+  "block": 5,
+  "t0": 321.432,
+  "t1": 323.443,
+  "base": {
+   "type": "map",
+   "center": "murmansk_pilshichi",
+   "route": [
+    "Мурманск",
+    "Пильшичи"
+   ]
+  }
+ },
+ {
+  "id": "G109",
+  "block": 5,
+  "t0": 323.443,
+  "t1": 325.453,
+  "base": {
+   "type": "photo",
+   "file": "pilgrims_crowd_1990s_01.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G110",
+  "block": 5,
+  "t0": 325.453,
+  "t1": 327.363,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G111",
+  "block": 5,
+  "t0": 327.363,
+  "t1": 329.273,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G112",
+  "block": 5,
+  "t0": 329.773,
+  "t1": 332.889,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "words": [
+     {
+      "text": "музыкантом,",
+      "t0": 3.6269999999999527
+     },
+     {
+      "text": "очень",
+      "t0": 4.826999999999998
+     },
+     {
+      "text": "известным",
+      "t0": 5.086999999999989
+     },
+     {
+      "text": "всему",
+      "t0": 5.56699999999995
+     },
+     {
+      "text": "миру.",
+      "t0": 5.8870000000000005
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G113",
+  "block": 5,
+  "t0": 332.889,
+  "t1": 336.004,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "frolov_koncert_prishelec_2004_yt_N53XdGRVB34.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Семён Фролов",
+    "sub": "певец"
+   }
+  ]
+ },
+ {
+  "id": "G114",
+  "block": 5,
+  "t0": 336.504,
+  "t1": 339.415,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "frolov_koncert_prishelec_2004_yt_N53XdGRVB34.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G115",
+  "block": 5,
+  "t0": 339.415,
+  "t1": 342.326,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "33 года спустя"
+   }
+  ]
+ },
+ {
+  "id": "G116",
+  "block": 5,
+  "t0": 342.326,
+  "t1": 345.237,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G117",
+  "block": 5,
+  "t0": 345.237,
+  "t1": 348.148,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "frolov_koncert_prishelec_2004_yt_N53XdGRVB34.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G118",
+  "block": 5,
+  "t0": 348.648,
+  "t1": 351.547,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "frolov_koncert_prishelec_2004_yt_N53XdGRVB34.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G119",
+  "block": 5,
+  "t0": 351.547,
+  "t1": 354.447,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G120",
+  "block": 5,
+  "t0": 354.447,
+  "t1": 357.346,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G121",
+  "block": 5,
+  "t0": 357.346,
+  "t1": 360.146,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G122",
+  "block": 5,
+  "t0": 360.645,
+  "t1": 363.643,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ПЕРВОЕ ПРОРОЧЕСТВО ПОД ЗАПИСЬ"
+   }
+  ]
+ },
+ {
+  "id": "G123",
+  "block": 5,
+  "t0": 363.643,
+  "t1": 366.74,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "covid_vrachi_mariupol_yt_xjMPp5ZyKO0.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G124",
+  "block": 5,
+  "t0": 367.24,
+  "t1": 369.641,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G125",
+  "block": 5,
+  "t0": 369.641,
+  "t1": 371.942,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Москва",
+    "sub": "апрель 2020"
+   }
+  ]
+ },
+ {
+  "id": "G126",
+  "block": 5,
+  "t0": 371.942,
+  "t1": 374.243,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "covid_vrachi_mariupol_yt_xjMPp5ZyKO0.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G127",
+  "block": 5,
+  "t0": 374.243,
+  "t1": 376.544,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "altamira_naskalnye_risunki_yt_FgbykqCHz98.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ПЯТНАДЦАТЬ ЧЕЛОВЕК"
+   }
+  ]
+ },
+ {
+  "id": "G128",
+  "block": 5,
+  "t0": 376.544,
+  "t1": 378.745,
+  "base": {
+   "type": "video",
+   "motion": "zoom_out",
+   "file": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G129",
+  "block": 5,
+  "t0": 379.245,
+  "t1": 384.245,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2594.7,
+   "e": 2599.7,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G130",
+  "block": 5,
+  "t0": 384.245,
+  "t1": 392.145,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "altamira_naskalnye_risunki_yt_FgbykqCHz98.mp4",
+   "s": 0.0,
+   "e": 4.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G131",
+  "block": 5,
+  "t0": 392.645,
+  "t1": 396.241,
+  "base": {
+   "type": "doc",
+   "text": "Летописи: упоминаний — 0"
+  }
+ },
+ {
+  "id": "G132",
+  "block": 5,
+  "t0": 396.241,
+  "t1": 399.737,
+  "base": {
+   "type": "video",
+   "motion": "cut",
+   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G133",
+  "block": 5,
+  "t0": 400.238,
+  "t1": 404.024,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G134",
+  "block": 5,
+  "t0": 404.524,
+  "t1": 408.524,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2643.8,
+   "e": 2647.8,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G135a",
+  "block": 5,
+  "t0": 408.524,
+  "t1": 413.874,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "washington_capitol_yt_kAln0aReJdY.mp4",
+   "s": 2.0,
+   "e": 4.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G135b",
+  "block": 5,
+  "t0": 413.874,
+  "t1": 419.224,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "washington_capitol_yt_kAln0aReJdY.mp4",
+   "s": 4.0,
+   "e": 6.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G136",
+  "block": 5,
+  "t0": 419.724,
+  "t1": 422.65,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "washington_capitol_yt_kAln0aReJdY.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Вашингтон"
+   }
+  ]
+ },
+ {
+  "id": "G137",
+  "block": 5,
+  "t0": 422.65,
+  "t1": 425.474,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "washington_capitol_yt_kAln0aReJdY.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "АРХИВ · 1950-е"
+   }
+  ]
+ },
+ {
+  "id": "G138",
+  "block": 5,
+  "t0": 425.474,
+  "t1": 428.299,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "washington_capitol_yt_kAln0aReJdY.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G139",
+  "block": 5,
+  "t0": 428.798,
+  "t1": 431.468,
+  "base": {
+   "type": "doc",
+   "text": "Доказательств: нет"
+  }
+ },
+ {
+  "id": "G140",
+  "block": 5,
+  "t0": 431.769,
+  "t1": 432.809,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G141",
+  "block": 5,
+  "t0": 433.308,
+  "t1": 435.608,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2680.4,
+   "e": 2682.4,
+   "crop": "ntv_hq"
+  },
+  "n": 59,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G142",
+  "block": 5,
+  "t0": 436.108,
+  "t1": 438.09,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "washington_capitol_yt_kAln0aReJdY.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G143",
+  "block": 5,
+  "t0": 438.591,
+  "t1": 441.079,
+  "base": {
+   "type": "doc",
+   "text": "календарь без дат — пустые клетки"
+  }
+ },
+ {
+  "id": "G144",
+  "block": 5,
+  "t0": 441.079,
+  "t1": 443.566,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G145",
+  "block": 5,
+  "t0": 444.066,
+  "t1": 446.637,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G146",
+  "block": 5,
+  "t0": 446.637,
+  "t1": 449.209,
+  "base": {
+   "type": "video",
+   "motion": "freeze",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "08.10.2023"
+   }
+  ]
+ },
+ {
+  "id": "G147",
+  "block": 6,
+  "t0": 449.709,
+  "t1": 452.122,
+  "base": {
+   "type": "title",
+   "text": "УКРАИНА И РОССИЯ"
+  }
+ },
+ {
+  "id": "G148",
+  "block": 6,
+  "t0": 452.623,
+  "t1": 456.214,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G149",
+  "block": 6,
+  "t0": 456.713,
+  "t1": 460.713,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2776.0,
+   "e": 2780.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G150a",
+  "block": 6,
+  "t0": 460.713,
+  "t1": 464.863,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 4.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G150b",
+  "block": 6,
+  "t0": 464.863,
+  "t1": 469.013,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 4.0,
+   "e": 6.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G151",
+  "block": 6,
+  "t0": 469.513,
+  "t1": 471.511,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G152",
+  "block": 6,
+  "t0": 471.511,
+  "t1": 473.41,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G153",
+  "block": 6,
+  "t0": 473.911,
+  "t1": 476.596,
+  "base": {
+   "type": "video",
+   "motion": "freeze",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "осень 2023"
+   }
+  ]
+ },
+ {
+  "id": "G154",
+  "block": 6,
+  "t0": 476.596,
+  "t1": 479.281,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Украина",
+    "sub": "2023"
+   }
+  ]
+ },
+ {
+  "id": "G155",
+  "block": 6,
+  "t0": 479.281,
+  "t1": 482.066,
+  "base": {
+   "type": "doc",
+   "text": "Знак назван после события"
+  }
+ },
+ {
+  "id": "G156",
+  "block": 6,
+  "t0": 482.565,
+  "t1": 484.964,
+  "base": {
+   "type": "doc",
+   "file": "doc_ntv_2793652.png",
+   "highlight": "…видение… борьба с нацизмом"
+  }
+ },
+ {
+  "id": "G157",
+  "block": 6,
+  "t0": 484.964,
+  "t1": 487.362,
+  "base": {
+   "type": "doc",
+   "file": "doc_ntv_2793652.png"
+  }
+ },
+ {
+  "id": "G158",
+  "block": 6,
+  "t0": 487.362,
+  "t1": 489.86,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G159",
+  "block": 6,
+  "t0": 489.86,
+  "t1": 492.259,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Собака. Чёрные глаза. Война."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G160",
+  "block": 6,
+  "t0": 492.76,
+  "t1": 493.783,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "kiev_lavra_drone1_4k_yt_T5k5Tt2FHH0.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G161",
+  "block": 6,
+  "t0": 494.282,
+  "t1": 497.282,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2829.2,
+   "e": 2832.2,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G162",
+  "block": 6,
+  "t0": 497.282,
+  "t1": 501.982,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "kiev_lavra_drone1_4k_yt_T5k5Tt2FHH0.mp4",
+   "s": 2.0,
+   "e": 6.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G163",
+  "block": 6,
+  "t0": 502.482,
+  "t1": 505.371,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "kiev_lavra_drone1_4k_yt_T5k5Tt2FHH0.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Киев",
+    "sub": "Печерская лавра"
+   }
+  ]
+ },
+ {
+  "id": "G164",
+  "block": 6,
+  "t0": 505.371,
+  "t1": 508.26,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "words": [
+     {
+      "text": "«Я",
+      "t0": 2.988999999999976
+     },
+     {
+      "text": "думаю».",
+      "t0": 3.2689999999999486
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G165",
+  "block": 6,
+  "t0": 508.26,
+  "t1": 511.149,
+  "base": {
+   "type": "quote",
+   "lines": [
+    "я думаю"
+   ]
+  }
+ },
+ {
+  "id": "G166",
+  "block": 6,
+  "t0": 511.149,
+  "t1": 514.038,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G167",
+  "block": 6,
+  "t0": 514.538,
+  "t1": 518.028,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G168",
+  "block": 6,
+  "t0": 518.028,
+  "t1": 521.518,
+  "base": {
+   "type": "doc",
+   "text": "осень"
+  }
+ },
+ {
+  "id": "G169",
+  "block": 6,
+  "t0": 522.018,
+  "t1": 526.518,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2848.2,
+   "e": 2852.4,
+   "crop": "ntv_hq"
+  },
+  "n": 73,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G170",
+  "block": 6,
+  "t0": 527.018,
+  "t1": 530.04,
+  "base": {
+   "type": "video",
+   "motion": "freeze",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "08.10.2023"
+   }
+  ]
+ },
+ {
+  "id": "G171",
+  "block": 6,
+  "t0": 530.04,
+  "t1": 533.163,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G172",
+  "block": 6,
+  "t0": 533.663,
+  "t1": 536.774,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G173",
+  "block": 6,
+  "t0": 536.774,
+  "t1": 539.885,
+  "base": {
+   "type": "doc",
+   "text": "Сроков в записях: 1"
+  }
+ },
+ {
+  "id": "G174",
+  "block": 6,
+  "t0": 540.385,
+  "t1": 544.709,
+  "base": {
+   "type": "video",
+   "motion": "rewind_plain",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "−30 с"
+   }
+  ]
+ },
+ {
+  "id": "G175",
+  "block": 6,
+  "t0": 545.209,
+  "t1": 551.909,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2820,
+   "e": 2824,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "…чтобы у нас был покой по всей нашей земле"
+    ],
+    "sign": "Федора Конюхова · 2023"
+   }
+  ],
+  "n": 77
+ },
+ {
+  "id": "G176",
+  "block": 6,
+  "t0": 552.409,
+  "t1": 557.309,
+  "base": {
+   "type": "video",
+   "motion": "cut",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2824.8,
+   "e": 2827.3,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "ЭФИР · 47:04"
+   }
+  ]
+ },
+ {
+  "id": "G177",
+  "block": 6,
+  "t0": 557.809,
+  "t1": 561.186,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "G178",
+  "block": 6,
+  "t0": 561.186,
+  "t1": 564.663,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G179",
+  "block": 6,
+  "t0": 565.163,
+  "t1": 568.152,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "47:04,8"
+   }
+  ]
+ },
+ {
+  "id": "G180",
+  "block": 6,
+  "t0": 568.152,
+  "t1": 571.142,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "47:07,2"
+   }
+  ]
+ },
+ {
+  "id": "G181",
+  "block": 6,
+  "t0": 571.142,
+  "t1": 574.23,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0,
+     "spectrogram": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "G182",
+  "block": 6,
+  "t0": 574.23,
+  "t1": 577.419,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0,
+     "spectrogram": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "G183",
+  "block": 6,
+  "t0": 577.919,
+  "t1": 581.472,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2829.5,
+   "e": 2832.0,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "…отойдёт всё равно к России"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G184",
+  "block": 6,
+  "t0": 581.472,
+  "t1": 585.123,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "G185",
+  "block": 6,
+  "t0": 585.623,
+  "t1": 588.62,
+  "base": {
+   "type": "doc",
+   "file": "doc_ntv_2793652.png",
+   "highlight": "когда наступит разгром режима Зеленского"
+  }
+ },
+ {
+  "id": "G186",
+  "block": 6,
+  "t0": 588.62,
+  "t1": 591.616,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "zelensky_evrorada_vystuplenie_yt_1SETsHigogg.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Владимир Зеленский"
+   }
+  ]
+ },
+ {
+  "id": "G187",
+  "block": 6,
+  "t0": 592.116,
+  "t1": 594.633,
+  "base": {
+   "type": "doc",
+   "file": "doc_ntv_2793652.png",
+   "highlight": "14 октября"
+  }
+ },
+ {
+  "id": "G188",
+  "block": 6,
+  "t0": 594.633,
+  "t1": 597.151,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "biden_july4_remarks_yt_uqYam0UGZf8.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Джо Байден"
+   }
+  ]
+ },
+ {
+  "id": "G189",
+  "block": 6,
+  "t0": 597.151,
+  "t1": 599.668,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "14.10.2023"
+   }
+  ]
+ },
+ {
+  "id": "G190",
+  "block": 6,
+  "t0": 599.668,
+  "t1": 602.286,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "ФЕДОРА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2824.7,
+     "e": 2827.35
+    },
+    {
+     "label": "ДИКТОР КАНАЛА",
+     "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+     "s": 2827.35,
+     "e": 2830.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "G191",
+  "block": 6,
+  "t0": 602.787,
+  "t1": 606.636,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "NASA"
+   }
+  ]
+ },
+ {
+  "id": "G192",
+  "block": 6,
+  "t0": 607.136,
+  "t1": 609.038,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "zelensky_evrorada_vystuplenie_yt_1SETsHigogg.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G193",
+  "block": 6,
+  "t0": 609.038,
+  "t1": 610.939,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "biden_july4_remarks_yt_uqYam0UGZf8.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G194",
+  "block": 6,
+  "t0": 610.939,
+  "t1": 612.841,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "putin_soveshchanie_ekonomika_yt_VN02O2bB3js.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G195",
+  "block": 6,
+  "t0": 612.841,
+  "t1": 614.843,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "lukashenko_selhoz_fabrika_yt_ELlAo5yjgpg.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G196",
+  "block": 6,
+  "t0": 615.343,
+  "t1": 618.364,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G197",
+  "block": 6,
+  "t0": 618.864,
+  "t1": 622.948,
+  "base": {
+   "type": "video",
+   "motion": "cut",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G198",
+  "block": 7,
+  "t0": 623.448,
+  "t1": 627.062,
+  "base": {
+   "type": "title",
+   "text": "БЕЛАРУСЬ"
+  }
+ },
+ {
+  "id": "G199",
+  "block": 7,
+  "t0": 627.562,
+  "t1": 635.162,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2688.7,
+   "e": 2696.0,
+   "crop": "ntv_hq"
+  },
+  "n": 89,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G200",
+  "block": 7,
+  "t0": 635.662,
+  "t1": 638.243,
+  "base": {
+   "type": "photo",
+   "file": "sergiy_radonezhsky_icon_01.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Сергий Радонежский"
+   }
+  ]
+ },
+ {
+  "id": "G201",
+  "block": 7,
+  "t0": 638.243,
+  "t1": 640.823,
+  "base": {
+   "type": "photo",
+   "file": "sergiy_radonezhsky_icon_02.jpg",
+   "motion": "parallax",
+   "cy": 0.33,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G202",
+  "block": 7,
+  "t0": 641.324,
+  "t1": 644.632,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G203",
+  "block": 7,
+  "t0": 644.632,
+  "t1": 647.941,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G204",
+  "block": 7,
+  "t0": 647.941,
+  "t1": 651.249,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Сильнее креста на земле ничего нет"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G205",
+  "block": 7,
+  "t0": 651.249,
+  "t1": 654.557,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "zabroshennaya_cerkov_les_yt_iXpckkEl7H0.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G206",
+  "block": 7,
+  "t0": 655.057,
+  "t1": 657.667,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "1941"
+   }
+  ]
+ },
+ {
+  "id": "G207",
+  "block": 7,
+  "t0": 657.667,
+  "t1": 660.278,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "soyuzkinozhurnal_70_1941_yt__petE2eaIgM.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "lower_third",
+    "name": "Вологодская область"
+   }
+  ]
+ },
+ {
+  "id": "G208",
+  "block": 7,
+  "t0": 660.278,
+  "t1": 662.788,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "minsk_1944_razrushen_kinohronika_yt_1WkMLShzLd8.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G209",
+  "block": 7,
+  "t0": 662.788,
+  "t1": 665.298,
+  "base": {
+   "type": "video",
+   "motion": "zoom_out",
+   "file": "minsk_1944_razrushen_kinohronika_yt_1WkMLShzLd8.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G210",
+  "block": 7,
+  "t0": 665.797,
+  "t1": 668.299,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "minsk_1944_razrushen_kinohronika_yt_1WkMLShzLd8.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "1945"
+   }
+  ]
+ },
+ {
+  "id": "G211",
+  "block": 7,
+  "t0": 668.299,
+  "t1": 670.802,
+  "base": {
+   "type": "photo",
+   "file": "belarus_1944_burned_01.jpg",
+   "motion": "parallax",
+   "cy": 0.33
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G212",
+  "block": 7,
+  "t0": 670.802,
+  "t1": 673.404,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "minsk_1944_razrushen_kinohronika_yt_1WkMLShzLd8.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G213",
+  "block": 7,
+  "t0": 673.904,
+  "t1": 677.116,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G214",
+  "block": 7,
+  "t0": 677.116,
+  "t1": 680.329,
+  "base": {
+   "type": "doc",
+   "text": "свет начинается отсюда, из Беларуси"
+  }
+ },
+ {
+  "id": "G215",
+  "block": 7,
+  "t0": 680.829,
+  "t1": 683.624,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G216",
+  "block": 7,
+  "t0": 683.624,
+  "t1": 686.32,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G217",
+  "block": 8,
+  "t0": 686.82,
+  "t1": 690.989,
+  "base": {
+   "type": "title",
+   "text": "КОНЕЦ СВЕТА"
+  }
+ },
+ {
+  "id": "G218",
+  "block": 8,
+  "t0": 691.489,
+  "t1": 695.489,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2748.2,
+   "e": 2752.2,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G219",
+  "block": 8,
+  "t0": 695.489,
+  "t1": 701.789,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 6.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G220",
+  "block": 8,
+  "t0": 702.289,
+  "t1": 705.304,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G221",
+  "block": 8,
+  "t0": 705.304,
+  "t1": 708.32,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G222",
+  "block": 8,
+  "t0": 708.82,
+  "t1": 711.402,
+  "base": {
+   "type": "doc",
+   "text": "календарь пустой"
+  }
+ },
+ {
+  "id": "G223",
+  "block": 8,
+  "t0": 711.402,
+  "t1": 713.984,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "2012"
+   }
+  ]
+ },
+ {
+  "id": "G224a",
+  "block": 8,
+  "t0": 714.484,
+  "t1": 718.717,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 1392.3,
+   "e": 1396.4333333333334
+  },
+  "n": 100,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G224b",
+  "block": 8,
+  "t0": 718.717,
+  "t1": 722.951,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 1396.4333333333334,
+   "e": 1400.5666666666666
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G224c",
+  "block": 8,
+  "t0": 722.951,
+  "t1": 727.184,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "YT_LhTTpdRV1YA.mp4",
+   "s": 1400.5666666666666,
+   "e": 1404.7
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G225",
+  "block": 8,
+  "t0": 727.684,
+  "t1": 730.676,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G226",
+  "block": 8,
+  "t0": 730.676,
+  "t1": 733.767,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G227",
+  "block": 8,
+  "t0": 734.267,
+  "t1": 736.486,
+  "base": {
+   "type": "doc",
+   "text": "все народы станут искать крест"
+  }
+ },
+ {
+  "id": "G228",
+  "block": 8,
+  "t0": 736.486,
+  "t1": 738.704,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "kuznec_kuznica_galileo_yt_n_RSJc9131A.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G229",
+  "block": 8,
+  "t0": 738.704,
+  "t1": 740.923,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "kuznec_kuznica_galileo_yt_n_RSJc9131A.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G230",
+  "block": 8,
+  "t0": 740.923,
+  "t1": 743.041,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "words": [
+     {
+      "text": "Останутся",
+      "t0": 0.4568620689655063
+     },
+     {
+      "text": "только",
+      "t0": 0.9968620689654699
+     },
+     {
+      "text": "святые",
+      "t0": 1.3368620689655017
+     },
+     {
+      "text": "люди.",
+      "t0": 1.7768620689655563
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G231",
+  "block": 8,
+  "t0": 743.541,
+  "t1": 746.132,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G232",
+  "block": 8,
+  "t0": 746.132,
+  "t1": 748.824,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G233",
+  "block": 8,
+  "t0": 748.824,
+  "t1": 751.415,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G234",
+  "block": 8,
+  "t0": 751.916,
+  "t1": 755.019,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "2023"
+   }
+  ]
+ },
+ {
+  "id": "G235",
+  "block": 8,
+  "t0": 755.019,
+  "t1": 758.123,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 0.0,
+   "e": 2.5
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "2012"
+   }
+  ]
+ },
+ {
+  "id": "G236",
+  "block": 8,
+  "t0": 758.123,
+  "t1": 761.126,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G237",
+  "block": 8,
+  "t0": 761.126,
+  "t1": 764.129,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G238a",
+  "block": 8,
+  "t0": 764.629,
+  "t1": 769.279,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 734.6,
+   "e": 739.1
+  },
+  "n": 105,
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G238b",
+  "block": 8,
+  "t0": 769.279,
+  "t1": 773.929,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 739.1,
+   "e": 743.6
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G239",
+  "block": 8,
+  "t0": 774.429,
+  "t1": 776.422,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G240",
+  "block": 8,
+  "t0": 776.422,
+  "t1": 778.415,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G241",
+  "block": 8,
+  "t0": 778.415,
+  "t1": 780.408,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
+   "s": 0.0,
+   "e": 3.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G242",
+  "block": 8,
+  "t0": 780.408,
+  "t1": 782.302,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G243",
+  "block": 8,
+  "t0": 782.802,
+  "t1": 785.688,
+  "base": {
+   "type": "video",
+   "motion": "cut",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "2023 · 2012 · ~1980"
+   }
+  ]
+ },
+ {
+  "id": "G244",
+  "block": 8,
+  "t0": 785.688,
+  "t1": 788.575,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G245",
+  "block": 8,
+  "t0": 789.075,
+  "t1": 791.274,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G246",
+  "block": 9,
+  "t0": 791.775,
+  "t1": 794.117,
+  "base": {
+   "type": "title",
+   "text": "ЧУЖИЕ СЛОВА"
+  }
+ },
+ {
+  "id": "G247",
+  "block": 9,
+  "t0": 794.617,
+  "t1": 796.915,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "МАЙ 2025"
+   }
+  ]
+ },
+ {
+  "id": "G248",
+  "block": 9,
+  "t0": 796.915,
+  "t1": 799.213,
+  "base": {
+   "type": "doc",
+   "file": "doc_ntv_2793652.png",
+   "highlight": "прервала тридцатилетнее молчание"
+  }
+ },
+ {
+  "id": "G249",
+  "block": 9,
+  "t0": 799.213,
+  "t1": 801.511,
+  "base": {
+   "type": "doc",
+   "file": "doc_ntv_2793652.png",
+   "highlight": "три месяца хаоса"
+  }
+ },
+ {
+  "id": "G250",
+  "block": 9,
+  "t0": 801.511,
+  "t1": 803.809,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G251",
+  "block": 9,
+  "t0": 803.809,
+  "t1": 806.207,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G252",
+  "block": 9,
+  "t0": 806.707,
+  "t1": 809.297,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "G253",
+  "block": 9,
+  "t0": 809.297,
+  "t1": 811.887,
+  "base": {
+   "type": "doc",
+   "text": "интервью: нет"
+  }
+ },
+ {
+  "id": "G254",
+  "block": 9,
+  "t0": 811.887,
+  "t1": 814.477,
+  "base": {
+   "type": "doc",
+   "file": "doc_ntv_2793652.png",
+   "highlight": "Городские легенды"
+  }
+ },
+ {
+  "id": "G255",
+  "block": 9,
+  "t0": 814.477,
+  "t1": 816.967,
+  "base": {
+   "type": "doc",
+   "text": "Городские легенды"
+  }
+ },
+ {
+  "id": "G256",
+  "block": 9,
+  "t0": 817.467,
+  "t1": 821.009,
+  "base": {
+   "type": "video",
+   "motion": "cut",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "stamp",
+    "text": "08.10.2023 · ЭФИР НТВ"
+   }
+  ]
+ },
+ {
+  "id": "G257",
+  "block": 9,
+  "t0": 821.009,
+  "t1": 824.449,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G258",
+  "block": 9,
+  "t0": 824.949,
+  "t1": 828.046,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G259",
+  "block": 9,
+  "t0": 828.046,
+  "t1": 831.143,
+  "base": {
+   "type": "doc",
+   "text": "отключение интернета и банков"
+  }
+ },
+ {
+  "id": "G260",
+  "block": 9,
+  "t0": 831.143,
+  "t1": 834.24,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "blekaut_bez_sveta_sutkami_yt_F2IsV2ThNp8.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G261",
+  "block": 9,
+  "t0": 834.74,
+  "t1": 838.104,
+  "base": {
+   "type": "doc",
+   "text": "огненные сердца"
+  }
+ },
+ {
+  "id": "G262",
+  "block": 9,
+  "t0": 838.104,
+  "t1": 841.467,
+  "base": {
+   "type": "video",
+   "motion": "pan_l",
+   "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G263",
+  "block": 9,
+  "t0": 841.966,
+  "t1": 844.197,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G264",
+  "block": 9,
+  "t0": 844.197,
+  "t1": 846.429,
+  "base": {
+   "type": "wave",
+   "tracks": [
+    {
+     "label": "?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "G265",
+  "block": 9,
+  "t0": 846.93,
+  "t1": 849.137,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Украина отойдёт к России — „я думаю“"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G266",
+  "block": 9,
+  "t0": 849.137,
+  "t1": 851.344,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Вирус не уйдёт"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G267",
+  "block": 9,
+  "t0": 851.344,
+  "t1": 853.551,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 0.0,
+   "e": 3.0
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Конец света идёт давно и надолго"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G268",
+  "block": 9,
+  "t0": 853.551,
+  "t1": 855.758,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4",
+   "s": 2.0,
+   "e": 5.0
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "words": [
+     {
+      "text": "Люди",
+      "t0": 2.7888073394495905
+     },
+     {
+      "text": "исчезнут",
+      "t0": 3.068807339449563
+     },
+     {
+      "text": "и",
+      "t0": 3.608807339449527
+     },
+     {
+      "text": "вернутся.",
+      "t0": 3.748807339449513
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "G269",
+  "block": 9,
+  "t0": 855.758,
+  "t1": 857.865,
+  "base": {
+   "type": "video",
+   "motion": "zoom_in",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G270",
+  "block": 9,
+  "t0": 858.365,
+  "t1": 862.179,
+  "base": {
+   "type": "doc",
+   "text": "Имён: 0 · Сроков: 1 — „навряд ли“"
+  }
+ },
+ {
+  "id": "G271",
+  "block": 9,
+  "t0": 862.679,
+  "t1": 865.878,
+  "base": {
+   "type": "video",
+   "motion": "push",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G272",
+  "block": 9,
+  "t0": 865.878,
+  "t1": 869.077,
+  "base": {
+   "type": "video",
+   "motion": "pan_r",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G273",
+  "block": 9,
+  "t0": 869.077,
+  "t1": 872.276,
+  "base": {
+   "type": "video",
+   "motion": "still",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G274",
+  "block": 9,
+  "t0": 872.775,
+  "t1": 876.275,
+  "base": {
+   "type": "video",
+   "motion": "still_zoom",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2878.4,
+   "e": 2881.6,
+   "crop": "ntv_plate"
+  },
+  "overlays": [
+   {
+    "type": "quote",
+    "lines": [
+     "Закончится всё равно. Наши все победят."
+    ],
+    "sign": "Федора Конюхова · 2023"
+   }
+  ],
+  "n": 119
+ },
+ {
+  "id": "G275",
+  "block": 9,
+  "t0": 877.175,
+  "t1": 880.383,
+  "base": {
+   "type": "video",
+   "motion": "zoom_out",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 0.0,
+   "e": 2.5,
+   "crop": "ntv_hq"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "G276",
+  "block": 9,
+  "t0": 880.383,
+  "t1": 883.591,
+  "base": {
+   "type": "video",
+   "motion": "pan_up",
+   "file": "NTV_Zhivaya_Vanga_20231008.mp4",
+   "s": 2.0,
+   "e": 5.0,
+   "crop": "ntv_hq",
+   "hole": true
+  },
+  "overlays": [
+   {
+    "type": "title",
+    "text": "Напишите в комментариях"
+   }
+  ]
+ },
+ {
+  "id": "G277",
+  "block": 10,
+  "t0": 883.591,
+  "t1": 886.799,
+  "base": {
+   "type": "title",
+   "text": "«Подпишитесь: впереди другие голоса и другие записи»"
+  }
+ },
+ {
+  "id": "G278",
+  "block": 11,
+  "t0": 886.799,
+  "t1": 898.799,
+  "base": {
+   "type": "title",
+   "anim": "scroll",
+   "items": [
+    "НТВ, «Живая Ванга» · эфир 08.10.2023",
+    "YouTube, авторские и документальные каналы",
+    "archive.org (общественное достояние)",
+    "NASA (официальная трансляция)",
+    "Леннаучфильм (документальный)",
+    "Беларусь 1 / официальная съёмка",
+    "Forgotten Russia",
+    "авторский канал",
+    "Галилео (научно-поп)",
+    "официальная съёмка Белого дома",
+    "авторский дрон-канал",
+    "авторский канал (регистратор)",
+    "Кремль (официальная съёмка)",
+    "документальный канал",
+    "авторский репортаж",
+    "Офіс Президента України (офіційний)",
+    "учебный документальный фильм СССР",
+    "авторский канал (не степь конкретно, общий таймлапс рассвета)",
+    "личный канал",
+    "кинохроника (архивный ролик)",
+    "репортаж",
+    "киножурнал «Наука и техника»"
+   ]
+  }
+ }
+]
