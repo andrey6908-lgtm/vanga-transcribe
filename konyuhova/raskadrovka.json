@@ -3071,8 +3071,8 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 885.0,
-   "e": 888.0,
+   "s": 889.0,
+   "e": 892.0,
    "motion": "zoom_in",
    "crop": "bl"
   },
@@ -3765,8 +3765,8 @@
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 20.0,
-   "e": 24.0,
+   "s": 30.0,
+   "e": 33.0,
    "motion": "pan_l"
   },
   "overlays": [
@@ -3790,8 +3790,8 @@
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 30.0,
-   "e": 33.0,
+   "s": 35.0,
+   "e": 38.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -3991,8 +3991,8 @@
   "base": {
    "type": "video",
    "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 15.0,
-   "e": 19.0,
+   "s": 36.0,
+   "e": 39.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -6274,8 +6274,8 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 888.0,
-   "e": 891.0,
+   "s": 892.0,
+   "e": 895.0,
    "motion": "zoom_in",
    "crop": "bl"
   },
@@ -6295,11 +6295,10 @@
   "t1": 748.85,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 892.0,
-   "e": 895.0,
-   "motion": "zoom_out",
-   "crop": "bl"
+   "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
+   "s": 140.0,
+   "e": 143.0,
+   "motion": "zoom_out"
   },
   "overlays": [
    {
@@ -6544,9 +6543,10 @@
   "base": {
    "type": "video",
    "file": "YT_4C0b5tzLysw.mp4",
-   "s": 1268.0,
-   "e": 1272.0,
-   "motion": "zoom_in"
+   "s": 1266.0,
+   "e": 1269.0,
+   "motion": "zoom_in",
+   "crop": "bl"
   },
   "overlays": [
    {
@@ -6586,9 +6586,9 @@
   "t1": 781.986,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 1275.0,
-   "e": 1278.0,
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 705.0,
+   "e": 708.0,
    "motion": "pan_r"
   },
   "overlays": [
@@ -7394,11 +7394,10 @@
   "t1": 885.984,
   "base": {
    "type": "video",
-   "file": "YT_4C0b5tzLysw.mp4",
-   "s": 15.0,
-   "e": 19.0,
-   "motion": "zoom_in",
-   "crop": "bl"
+   "file": "YT_VNgKJYxvVzU.mp4",
+   "s": 700.0,
+   "e": 703.0,
+   "motion": "zoom_in"
   },
   "overlays": [
    {
