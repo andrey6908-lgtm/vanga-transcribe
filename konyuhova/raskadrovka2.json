@@ -269,7 +269,8 @@
    "motion": "push",
    "file": "YT_VNgKJYxvVzU.mp4",
    "s": 360.0,
-   "e": 362.5
+   "e": 362.5,
+   "crop": "tr"
   },
   "overlays": [
    {
@@ -288,7 +289,8 @@
    "motion": "still",
    "file": "YT_VNgKJYxvVzU.mp4",
    "s": 736.6,
-   "e": 740.6
+   "e": 740.6,
+   "crop": "tr"
   },
   "overlays": [
    {
@@ -546,7 +548,8 @@
      "at": 1.494,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 0.0,
-     "e": 1.5
+     "e": 1.5,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq",
@@ -1951,13 +1954,15 @@
      "at": 3.767,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 0.0,
-     "e": 3.767
+     "e": 3.767,
+     "crop": "ntv_hq"
     },
     {
      "at": 7.533,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 1724.767,
-     "e": 1728.533
+     "e": 1728.533,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq",
@@ -2499,7 +2504,8 @@
      "at": 8.6,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2599.0,
-     "e": 2603.3
+     "e": 2603.3,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq"
@@ -2681,7 +2687,8 @@
      "at": 11.025,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2647.475,
-     "e": 2651.15
+     "e": 2651.15,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq"
@@ -3019,13 +3026,15 @@
      "at": 4.1,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2.0,
-     "e": 6.0
+     "e": 6.0,
+     "crop": "ntv_hq"
     },
     {
      "at": 8.2,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2780.1,
-     "e": 2784.2
+     "e": 2784.2,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq",
@@ -3286,7 +3295,8 @@
      "at": 5.133,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2831.767,
-     "e": 2834.333
+     "e": 2834.333,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq"
@@ -3686,7 +3696,8 @@
      "at": 2.45,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 0.0,
-     "e": 2.45
+     "e": 2.45,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq",
@@ -4458,13 +4469,15 @@
      "at": 3.433,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2.0,
-     "e": 5.433
+     "e": 5.433,
+     "crop": "ntv_hq"
     },
     {
      "at": 6.867,
      "file": "NTV_Zhivaya_Vanga_20231008.mp4",
      "s": 2751.633,
-     "e": 2755.067
+     "e": 2755.067,
+     "crop": "ntv_hq"
     }
    ],
    "crop": "ntv_hq",
@@ -4607,7 +4620,8 @@
    "motion": "push",
    "file": "YT_VNgKJYxvVzU.mp4",
    "s": 360.0,
-   "e": 362.5
+   "e": 362.5,
+   "crop": "tr"
   },
   "overlays": [
    {
@@ -4632,7 +4646,8 @@
      "at": 4.233,
      "file": "YT_VNgKJYxvVzU.mp4",
      "s": 0.0,
-     "e": 4.0
+     "e": 4.0,
+     "crop": "tr"
     },
     {
      "at": 8.467,
@@ -4891,7 +4906,8 @@
    "motion": "push",
    "file": "YT_VNgKJYxvVzU.mp4",
    "s": 360.0,
-   "e": 362.5
+   "e": 362.5,
+   "crop": "tr"
   },
   "overlays": [
    {
@@ -4950,7 +4966,8 @@
      "at": 6.2,
      "file": "YT_VNgKJYxvVzU.mp4",
      "s": 737.7,
-     "e": 740.8
+     "e": 740.8,
+     "crop": "tr"
     }
    ]
   },
@@ -5105,7 +5122,8 @@
      "at": 0.962,
      "file": "YT_VNgKJYxvVzU.mp4",
      "s": 740.0,
-     "e": 740.9666666666667
+     "e": 740.9666666666667,
+     "crop": "tr"
     },
     {
      "at": 1.924,

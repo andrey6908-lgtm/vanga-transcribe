@@ -286,16 +286,21 @@ def render_base(base, t, dur, frame):
         cuts = base.get("cuts")   # ЭФИР §3 «cut»: несколько окон базы внутри одного кадра
         if cuts:
             bounds = [0.0] + [float(c["at"]) for c in cuts] + [dur]
-            segs = [{"file": base["file"], "s": s, "e": e}] + [{"file": c["file"], "s": float(c["s"]), "e": float(c["e"])} for c in cuts]
+            segs = [{"file": base["file"], "s": s, "e": e, "crop": base.get("crop", "none")}] + \
+                   [{"file": c["file"], "s": float(c["s"]), "e": float(c["e"]), "crop": c.get("crop", "none")} for c in cuts]
             idx = len(segs) - 1
             for i in range(len(segs)):
                 if t < bounds[i + 1]:
                     idx = i; break
             seg, seg_t0 = segs[idx], bounds[idx]
             seg_dur = max(0.1, bounds[idx + 1] - seg_t0)
-            v = vid(seg["file"], src_start=seg["s"], cx=cx, cy=cy, zoom=zb)
+            # кроп — СВОЙ на каждый сегмент (разные источники внутри cuts часто требуют разный кроп,
+            # например YT_VNgKJYxvVzU всегда "tr", а НТВ — "ntv_hq"/"ntv_plate"; раньше весь cuts-кадр
+            # использовал только внешний base['crop'] — БАГ, его команда 28.12)
+            seg_cx, seg_cy, seg_zb = CROP_BIAS.get(seg["crop"], CROP_BIAS["none"])
+            v = vid(seg["file"], src_start=seg["s"], cx=seg_cx, cy=seg_cy, zoom=seg_zb)
             mo = motion if motion != "cut" else "still_zoom"
-            img = motion_img(lambda tt: v.at(min(tt, seg["e"] - seg["s"])), t - seg_t0, seg_dur, mo, cx, cy)
+            img = motion_img(lambda tt: v.at(min(tt, seg["e"] - seg["s"])), t - seg_t0, seg_dur, mo, seg_cx, seg_cy)
         elif motion == "rewind_plain":
             # обратный ход БЕЗ полос/таймера/дрожания (ЭФИР §1: старый «rewind с таймером» запрещён)
             speed = float(base.get("speed", 4))

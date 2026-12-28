@@ -303,6 +303,9 @@ def _ntv_bases(base):
     for it in (base.get("items") or []):
         for b in _ntv_bases(it):
             yield b
+    for c in (base.get("cuts") or []):
+        for b in _ntv_bases(c):
+            yield b
 
 
 def gate_photo_caption_source(frames, warn):

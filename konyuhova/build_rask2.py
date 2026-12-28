@@ -224,6 +224,16 @@ class Builder:
                     seen.add(lic); items.append(lic)
         return items
 
+    def crop_for(self, fn, s=0.0, e=1.0):
+        """кроп по имени файла — НТВ (ntv_hq/ntv_plate по секундам) или известный чужой логотип
+        (YT_VNgKJYxvVzU — «Новые русские сенсации», правый верхний угол, держится по всему ролику,
+        не только на 0:00 — координатор 28.12, проба 52354159070)."""
+        if fn == NTV:
+            return self.ntv_crop(s, e)
+        if fn == "YT_VNgKJYxvVzU.mp4":
+            return "tr"
+        return None
+
     def ntv_crop(self, s, e):
         for d0, d1, _why in NTV_PLATE_WINDOWS:
             if s < d1 and e > d0:
@@ -517,8 +527,9 @@ def build_video_base(b, ctx, src, mov, note):
             b.hole(ctx, "окно врезки %s не найдено ни в timing.json, ни в golosa.json" % vrez.group(1), None, None)
             fn, s, e = NTV, 2800.0, 2803.0
         out["file"], out["s"], out["e"] = fn, s, e
-        if fn == NTV:
-            out["crop"] = b.ntv_crop(s, e)
+        cr = b.crop_for(fn, s, e)
+        if cr:
+            out["crop"] = cr
         b.remember("video", fn)
         return out
     if "NTV" in src:
@@ -553,6 +564,12 @@ def build_video_base(b, ctx, src, mov, note):
                 s = 360.0 if fn == "YT_VNgKJYxvVzU.mp4" else 60.0
             e = s + 2.5
         out["file"], out["s"], out["e"] = fn, s, e
+        if fn == "YT_VNgKJYxvVzU.mp4":
+            # координатор 28.12 (проба 52354159070, кадр t=47с): лого «Новые русские сенсации»
+            # ПРАВЫЙ ВЕРХНИЙ угол — подтверждено картинкой, держится и на 6:19 (не только 0:00,
+            # вопреки заметке в ISHODNIKI_KADRY.tsv «логотип не обнаружен» — похоже, проверяли не
+            # эти секунды); кроп нужен всегда на этом файле, не только при t=0.
+            out["crop"] = "tr"
         b.remember("video", fn)
         return out
     pos = POS_RE.search(src)
@@ -618,7 +635,8 @@ def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):
     if "три записи" in src:
         third_nom = nominal_sek / 3.0
         cuts = [
-            {"at": round(third_nom * scale, 3), "file": "YT_VNgKJYxvVzU.mp4", "s": 740.0, "e": 740.0 + third_nom},
+            {"at": round(third_nom * scale, 3), "file": "YT_VNgKJYxvVzU.mp4", "s": 740.0, "e": 740.0 + third_nom,
+             "crop": "tr"},
             {"at": round(2 * third_nom * scale, 3), "file": "YT_fRZy0HM6Nyw.mp4", "s": 60.0, "e": 60.0 + third_nom},
         ]
         base = {"type": "video", "motion": "still_zoom", "file": NTV, "s": 2600.0, "e": 2600.0 + third_nom,
@@ -661,7 +679,11 @@ def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):
         else:
             fn2, s2, e2 = resolve_split_segment(b, ctx, text)
             s0, e0 = s2, s2 + min(seg_dur_nom, max(0.5, e2 - s2))
-        cuts.append({"at": round(bounds[i + 1] * scale, 3), "file": fn2, "s": round(s0, 3), "e": round(e0, 3)})
+        cut = {"at": round(bounds[i + 1] * scale, 3), "file": fn2, "s": round(s0, 3), "e": round(e0, 3)}
+        cr = b.crop_for(fn2, s0, e0)
+        if cr:
+            cut["crop"] = cr
+        cuts.append(cut)
     base = {"type": "video", "motion": "still_zoom", "file": pf, "s": ps, "e": ps + (bounds[1] - bounds[0])}
     if cuts:
         base["cuts"] = cuts
