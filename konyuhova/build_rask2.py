@@ -62,6 +62,41 @@ ALIAS_MAP = {
 # но координатор 28.12 прямо велел «алиас группа 13 — файлы группы 13 из DOBOR.tsv», это он и есть).
 GROUP13_FILE = "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4"
 
+# координатор 28.12 (разметка по листам): 13 роликов добора-2 — БРАК ЦЕЛИКОМ (водяные знаки/лого в
+# двух углах/рендер Google Earth) — не использовать НИ ПРИ КАКИХ обстоятельствах, даже если DOBOR2.tsv
+# даёт для них файл. Гейт на это тоже есть (gate_banned_files в gates.py).
+BANNED_DOBOR2_FILES = {
+    "kulagina_1990_lennauchfilm_yt_Y9x7alMDFvI.mkv", "dzhuna_mistifikacia_dokfilm_yt_0fOlP8uD-xA.mp4",
+    "biden_july4_remarks_yt_uqYam0UGZf8.mp4", "nauka_tehnika_1988_kinozhurnal_yt_VgfjewYKP1Q.mp4",
+    "poliklinika_syktyvkar_1978_yt_FR5vWn2QMbg.mp4", "train_wreck_pottersbar_1946_yt_OX13MAAE07k.mp4",
+    "rhine_drought_2022_euronews_yt_uCUH6uujHjY.mp4", "washington_capitol_whitehouse_aerial_yt_5Mr-vfHLRII.mp4",
+    "ochered_pustye_polki_2022_yt_1zjmiztCzWM.mp4", "belarus_village_2022_fog_yt_LLESDU7DZ1E.mp4",
+    "kolodec_zhuravl1_yt_JhtR9zXxjEk.mp4", "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
+    "lukashenko_selhoz_fabrika_yt_ELlAo5yjgpg.mp4",
+}
+
+# координатор 28.12: точечные замены брака — слиты в zameny тем же форматом (foto:slug / video:файл)
+JUNK_REPLACEMENTS = {
+    "4": ("foto", "biden_portrait"), "6": ("foto", "lukashenko_portrait"),
+    "16": ("foto", "kulagina_ninel"), "17": ("foto", "dzhuna"),
+}
+
+# позиции с особым, явно заданным окном (не из общего DOBOR2_OKNA.tsv — moskva_pandemiya/meteor_lyrids
+# не дорборовские файлы; kolodec_zhuravl2 — дорборовский, но берём именно ВТОРОЕ его окно OKNA, чтобы
+# не повторить первое применение позиции 45).
+POS_SPECIAL_WINDOW = {
+    7: ("moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4", 140.0, 143.0),
+    41: ("kolodec_zhuravl2_staryj_yt_EL87mn-ENFw.mp4", 15.0, 20.0),
+    47: ("meteor_lyrids_earth_night_nasa_archiveorg.mp4", 2.0, 5.0),   # координатор: «один раз» — см. pos47_used
+}
+METEOR_LYRIDS_FILE = "meteor_lyrids_earth_night_nasa_archiveorg.mp4"
+
+# EXTRA_FOTO: слоты вне FOTO2_GODNYE.tsv (старый каталог foto/people/, repo sources.tsv их уже знает)
+EXTRA_FOTO = {
+    "biden_portrait": ["biden_portrait_01.webp"],
+    "lukashenko_portrait": ["lukashenko_portrait_01.jpg"],
+}
+
 # «foto X» → slug FOTO2_GODNYE.tsv (ДВИЖОК-2 §4 «foto <кто>»); кто не нашёлся — дырка.
 FOTO_SLUG_MAP = [
     (re.compile(r"Берегов", re.I), "beregovoy_georgiy"),
@@ -82,6 +117,9 @@ TIME_RE = re.compile(r"(\d{1,3}):(\d{2})(?:[,.](\d+))?")
 RANGE_RE = re.compile(r"(\d{1,3}:\d{2}(?:[,.]\d+)?)\s*[–-]\s*(\d{1,3}:\d{2}(?:[,.]\d+)?)")
 VREZKA_RE = re.compile(r"окно врезки\s*(\d+)")
 POS_RE = re.compile(r"№(\d+)")
+# найдено 28.12 (holes.txt): текст внутри cut-вставки называет уже имеющийся в ALIAS_MAP ролик
+# русским словом вместо латинского ключа — те же файлы, просто другой токен в тексте.
+RU_ALIAS_SYNONYMS = {"поезд": "poezd_zhd", "aral": "aral_sea"}
 GRAPHIC_RE = re.compile(r"([a-z_]+)\s*«([^»]*)»")
 CHAPTER_RE = re.compile(r"глава\s*«([^»]+)»")
 
@@ -102,15 +140,19 @@ def norm_words(text):
 
 
 class Builder:
-    def __init__(self, timing, words, golosa, dobor2, foto2, sources, zameny=None):
+    def __init__(self, timing, words, golosa, dobor2, foto2, sources, zameny=None, okna=None):
         self.timing = {e["n"]: e for e in timing}
         self.words = words
         self.golosa = {g["replika"]: g for g in golosa}
         self.dobor2 = dobor2       # pos -> filename or None
-        self.foto2 = foto2         # slug -> [files]
+        self.foto2 = dict(foto2)   # slug -> [files]
+        self.foto2.update(EXTRA_FOTO)   # координатор 28.12: biden_portrait/lukashenko_portrait (не в FOTO2_GODNYE.tsv)
         self.sources = sources     # filename -> caption dict (не используется напрямую, auto_caption в движке)
         self.zameny = zameny or {}  # pos(str)/"группа 13" -> ("foto", slug) | ("video", [files])
         self.zameny_use = {}
+        self.okna = okna or {}     # dobor2-файл -> [(s,e), ...] (DOBOR2_OKNA.tsv)
+        self.okna_use = {}
+        self.pos47_used = False
         self.holes = []            # [(ctx, why)]
         self.last_was_hole = False
         self.slug_use = {}
@@ -118,6 +160,15 @@ class Builder:
         self.report = []
         self.chapter_recent_file = {}   # chapter_no -> последний РЕАЛЬНЫЙ файл (для замены дыр)
         self.cur_chapter = 1
+
+    def next_okna_window(self, fn):
+        """координатор 28.12: окна дорборовских файлов ТОЛЬКО из DOBOR2_OKNA.tsv, по кругу."""
+        wins = self.okna.get(fn)
+        if not wins:
+            return None
+        i = self.okna_use.get(fn, 0)
+        self.okna_use[fn] = i + 1
+        return wins[i % len(wins)]
 
     def hole(self, ctx, why, fallback_kind, fallback_val):
         self.holes.append("%s: %s" % (ctx, why))
@@ -134,13 +185,33 @@ class Builder:
 
     # ── источники
     def resolve_pos(self, ctx, n):
-        """координатор 28.12 (карта замен): DOBOR2.tsv (по номеру позиции) — приоритет; если там
-        пусто — DOBOR2_ZAMENY.tsv (foto:slug или video:файл1,файл2,...; несколько файлов — по кругу,
-        «каждое окно один раз»); если нет и там — дырка. Возвращает ("video"|"photo", filename)."""
-        fn = self.dobor2.get(n)
-        if fn:
+        """координатор 28.12 (карта замен + разметка окон + брак): приоритет —
+        1) особые позиции (7/41/47 — явно заданное окно, 47 — РОВНО один раз);
+        2) DOBOR2.tsv, но только если файл НЕ в BANNED_DOBOR2_FILES И у него есть окна в
+           DOBOR2_OKNA.tsv (иначе — «файл не использовать», как будто DOBOR2.tsv для него пуст);
+        3) DOBOR2_ZAMENY.tsv (foto:slug — single-use-pool фото, видео — ротация по файлам/кругу);
+        4) дырка. Возвращает ("photo", filename) | ("video_window", (file, s, e))."""
+        if n == 47:
+            fn, s0, e0 = POS_SPECIAL_WINDOW[47]
+            if self.pos47_used:
+                fn2 = self.hole(ctx, "№47 (meteor_lyrids) уже использован один раз — его команда "
+                                 "«meteor_chelyabinsk → meteor_lyrids один раз»", "video", self.recall("video", NTV))
+                return "video_window", (fn2, 300.0, 303.0)
+            self.pos47_used = True
             self.remember("video", fn)
-            return "video", fn
+            return "video_window", (fn, s0, e0)
+        if n in POS_SPECIAL_WINDOW:
+            fn, s0, e0 = POS_SPECIAL_WINDOW[n]
+            self.remember("video", fn)
+            return "video_window", (fn, s0, e0)
+        fn = self.dobor2.get(n)
+        if fn and fn not in BANNED_DOBOR2_FILES:
+            win = self.next_okna_window(fn)
+            if win:
+                self.remember("video", fn)
+                return "video_window", (fn, win[0], win[1])
+            # в DOBOR2.tsv файл есть, но в DOBOR2_OKNA.tsv для него окон нет — координатор 28.12:
+            # «файла в ней нет — файл не использовать» (ведём себя так, будто DOBOR2.tsv тоже пуст)
         z = self.zameny.get(str(n))
         if z:
             kind, val = z
@@ -155,16 +226,18 @@ class Builder:
                 if n == 1:
                     self.remember("video", NTV)
                     return "video_window", (NTV, 383.0, 398.0)
-                return "video", self.recall("video", NTV)
+                return "video_window", (self.recall("video", NTV), 300.0, 303.0)
             elif kind == "video" and val:
                 i = self.zameny_use.get(str(n), 0)
                 self.zameny_use[str(n)] = i + 1
                 fn2 = val[i % len(val)]
                 self.remember("video", fn2)
-                return "video", fn2
-        fn = self.hole(ctx, "№%d не найден ни в DOBOR2.tsv, ни в DOBOR2_ZAMENY.tsv (материал ещё не докачан)" % n,
+                win = self.next_okna_window(fn2)
+                s2, e2 = win if win else (0.0, 3.0)
+                return "video_window", (fn2, s2, e2)
+        fn = self.hole(ctx, "№%d не найден ни в DOBOR2.tsv (или брак/без окон), ни в DOBOR2_ZAMENY.tsv" % n,
                         "video", self.recall("video", NTV))
-        return "video", fn
+        return "video_window", (fn, 300.0, 303.0)
 
     def resolve_alias(self, ctx, token):
         if token.lower().endswith((".mp4", ".mkv", ".webm", ".mov")):
@@ -174,6 +247,12 @@ class Builder:
             self.remember("video", GROUP13_FILE)
             return GROUP13_FILE
         fn = ALIAS_MAP.get(token)
+        if fn == METEOR_LYRIDS_FILE:
+            # координатор 28.12: meteor_lyrids — РОВНО один раз на весь фильм (тот же счётчик, что
+            # и у №47 в resolve_pos — оба пути ведут к одному и тому же файлу).
+            if self.pos47_used:
+                return self.recall("video", NTV)
+            self.pos47_used = True
         if fn:
             self.remember("video", fn)
             return fn
@@ -334,6 +413,24 @@ def load_zameny(path):
             files = [x.strip() for x in val[6:].split(",") if x.strip() and "." in x]
             if files:
                 out[key] = ("video", files)
+    out.update(JUNK_REPLACEMENTS)   # точечные замены брака — приоритет над картой замен
+    return out
+
+
+def load_okna(path):
+    """DOBOR2_OKNA.tsv (координатор 28.12): файл → [(s,e), ...] — ЕДИНСТВЕННЫЙ источник окон для
+    дорборовских файлов (video/dobor2/*). Файла здесь нет — файл не используется вовсе."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for ln in open(path, encoding="utf-8").read().splitlines()[1:]:
+        c = ln.split("\t")
+        if len(c) < 2:
+            continue
+        fn = c[0].strip()
+        m = re.match(r"(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)", c[1].strip())
+        if m:
+            out.setdefault(fn, []).append((float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))))
     return out
 
 
@@ -365,6 +462,7 @@ def main():
     ap.add_argument("--golosa", default=os.path.join(HERE, "golosa.json"))
     ap.add_argument("--dobor2", default=os.path.join(HERE, "DOBOR2.tsv"))
     ap.add_argument("--zameny", default=os.path.join(HERE, "DOBOR2_ZAMENY.tsv"))
+    ap.add_argument("--okna", default=os.path.join(HERE, "DOBOR2_OKNA.tsv"))
     ap.add_argument("--foto2", default=os.path.join(HERE, "foto_FOTO2_GODNYE.tsv"))
     ap.add_argument("--out", default=os.path.join(HERE, "raskadrovka2.json"))
     ap.add_argument("--holes", default=os.path.join(HERE, "holes.txt"))
@@ -379,7 +477,8 @@ def main():
     dobor2 = load_dobor2(a.dobor2)
     foto2 = load_foto2(a.foto2)
     zameny = load_zameny(a.zameny)
-    b = Builder(timing, words, golosa, dobor2, foto2, {}, zameny)
+    okna = load_okna(a.okna)
+    b = Builder(timing, words, golosa, dobor2, foto2, {}, zameny, okna)
 
     # группировка по реплике, сохраняя порядок появления
     groups = []
@@ -606,25 +705,31 @@ def build_video_base(b, ctx, src, mov, note):
         b.remember("video", fn)
         return out
     pos = POS_RE.search(src)
-    if pos:
+    tok0 = src.split(" ")[0].split("(")[0].strip()
+    # координатор 28.12 (№47): строка часто называет АЛИАС первым, а «№N» — только во ВТОРОЙ
+    # половине описания (например «meteor_lyrids (ночная Земля, brighten) → №47 Челябинск») — раньше
+    # POS_RE.search находил №N ГДЕ УГОДНО в строке и перебивал настоящий первый источник. Теперь, если
+    # строка явно НАЧИНАЕТСЯ с известного алиаса, он в приоритете над «№N» внутри той же строки.
+    if pos and tok0 not in ALIAS_MAP:
         kind, fn = b.resolve_pos(ctx, int(pos.group(1)))
         if kind == "photo":
             return {"type": "photo", "file": fn, "motion": "parallax", "cy": 0.33}
-        if kind == "video_window":
-            fn2, s2, e2 = fn
-            out["file"], out["s"], out["e"] = fn2, s2, e2
-            if fn2 == NTV:
-                out["crop"] = b.ntv_crop(s2, e2)
-            return out
-        out["file"], out["s"], out["e"] = fn, 2.0, 2.0 + 3.0
-        if fn == NTV:
-            out["crop"] = b.ntv_crop(out["s"], out["e"])
+        fn2, s2, e2 = fn
+        out["file"], out["s"], out["e"] = fn2, s2, e2
+        cr = b.crop_for(fn2, s2, e2)
+        if cr:
+            out["crop"] = cr
+        if fn2 == METEOR_LYRIDS_FILE:
+            out["brighten"] = 2.2
         return out
-    tok = src.split(" ")[0].split("(")[0].strip()
+    tok = tok0
     fn = b.resolve_alias(ctx, tok)
     out["file"], out["s"], out["e"] = fn, 0.0, 3.0
-    if fn == NTV:
-        out["crop"] = b.ntv_crop(out["s"], out["e"])
+    cr = b.crop_for(fn, out["s"], out["e"])
+    if cr:
+        out["crop"] = cr
+    if fn == METEOR_LYRIDS_FILE:
+        out["brighten"] = 2.2
     return out
 
 
@@ -650,6 +755,14 @@ def resolve_split_segment(b, ctx, text):
         return (fn, 300.0, 303.0) if fn == NTV else (fn, 2.0, 6.0)
     for tok, fn in ALIAS_MAP.items():
         if tok in text:
+            b.remember("video", fn)
+            return fn, 0.0, 4.0
+    # текст иногда называет контент по-русски словом, а не точным латинским алиасом
+    # ("поезд"/"дорога домой" вместо «poezd_zhd», "aral" вместо «aral_sea») — найдено 28.12 на
+    # двух дырках, материал УЖЕ есть в ALIAS_MAP, просто не тем ключом.
+    for word, tok in RU_ALIAS_SYNONYMS.items():
+        if word in text.lower():
+            fn = ALIAS_MAP[tok]
             b.remember("video", fn)
             return fn, 0.0, 4.0
     fn = b.hole(ctx, "вставка внутри cut-кадра не опознана: %r" % text, "video", b.recall("video", NTV))
@@ -711,7 +824,17 @@ def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):
             fn2 = pf
             elapsed_primary += seg_dur_nom
         else:
-            fn2, s2, e2 = resolve_split_segment(b, ctx, text)
+            # найдено 28.12 (holes.txt): вставка иногда продолжает тот же эфир абсолютным
+            # таймкодом НТВ ("47:07,2 военное совещание") без слова «NTV» и без алиаса — если
+            # первый сегмент кадра уже на NTV, это ПРОДОЛЖЕНИЕ того же файла, не дырка.
+            tcm = TIME_RE.match(text.strip())
+            if tcm and pf == NTV:
+                s2 = parse_time(tcm.group(0))
+                e2 = s2 + 2.5
+                fn2 = NTV
+                b.remember("video", NTV)
+            else:
+                fn2, s2, e2 = resolve_split_segment(b, ctx, text)
             s0, e0 = s2, s2 + min(seg_dur_nom, max(0.5, e2 - s2))
         cut = {"at": round(bounds[i + 1] * scale, 3), "file": fn2, "s": round(s0, 3), "e": round(e0, 3)}
         cr = b.crop_for(fn2, s0, e0)

@@ -85,6 +85,27 @@ def gate_files(frames, bad):
         if not found: bad.append("НЕТ ФАЙЛА (фото/скан): %s" % fn)
 
 
+# координатор 28.12: 13 роликов добора-2 — брак целиком (водяные знаки/лого в двух углах/рендер
+# Google Earth). Список продублирован из build_rask2.py (gates.py не должен от него зависеть) —
+# «файл из списка брака в raskadrovka2.json — ошибка».
+BANNED_DOBOR2_FILES = {
+    "kulagina_1990_lennauchfilm_yt_Y9x7alMDFvI.mkv", "dzhuna_mistifikacia_dokfilm_yt_0fOlP8uD-xA.mp4",
+    "biden_july4_remarks_yt_uqYam0UGZf8.mp4", "nauka_tehnika_1988_kinozhurnal_yt_VgfjewYKP1Q.mp4",
+    "poliklinika_syktyvkar_1978_yt_FR5vWn2QMbg.mp4", "train_wreck_pottersbar_1946_yt_OX13MAAE07k.mp4",
+    "rhine_drought_2022_euronews_yt_uCUH6uujHjY.mp4", "washington_capitol_whitehouse_aerial_yt_5Mr-vfHLRII.mp4",
+    "ochered_pustye_polki_2022_yt_1zjmiztCzWM.mp4", "belarus_village_2022_fog_yt_LLESDU7DZ1E.mp4",
+    "kolodec_zhuravl1_yt_JhtR9zXxjEk.mp4", "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
+    "lukashenko_selhoz_fabrika_yt_ELlAo5yjgpg.mp4",
+}
+
+
+def gate_banned_files(frames, bad):
+    for f in frames:
+        for fn in S.used_files(f):
+            if fn in BANNED_DOBOR2_FILES:
+                bad.append("ФАЙЛ ИЗ СПИСКА БРАКА: кадр %s — %s" % (f["id"], fn))
+
+
 # по целым словам (границы \b), а не по вхождению подстроки — иначе «жива» ловит «Живая Ванга»
 # (название передачи в титрах) как запрещённое слово (его поручение через координатора 27.12)
 _FORBIDDEN_WORD_RE = [(w, re.compile(r"\b%s\b" % re.escape(w), re.IGNORECASE | re.UNICODE)) for w in FORBIDDEN_WORDS]
@@ -393,6 +414,7 @@ def run(path, block=None):
     gate_tech_text(frames, bad)
     gate_overlay_whitelist(frames_all, bad)   # белый список наложений — по всему фильму всегда
     gate_files(frames, bad)
+    gate_banned_files(frames_all, bad)   # координатор 28.12: 13 роликов добора-2 — брак целиком
     gate_forbidden(frames_all, bad)   # запрещённое — по всему фильму всегда
     gate_duration(frames, bad, warn)
     gate_bare(frames, bad)
