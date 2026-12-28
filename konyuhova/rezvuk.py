@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--raskadrovka", default=os.path.join(HERE, "raskadrovka.json"))
     ap.add_argument("--voice", default=os.path.join(HERE, "voice", "voice.wav"))
     ap.add_argument("--out", default=os.path.join(OUT, "KONYUHOVA_CELIKOM_v2.mp4"))
+    ap.add_argument("--only-audio", action="store_true", help="только собрать дорожку и померить громкость, без видео")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
 
@@ -51,6 +52,13 @@ def main():
     allwav = os.path.join(OUT, "zvuk_celikom.wav")
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                     "-c", "copy", allwav], check=True)
+
+    if a.only_audio:
+        subprocess.run([C.ffmpeg(), "-hide_banner", "-i", allwav, "-af", "ebur128=peak=true", "-f", "null", "-"], check=True)
+        subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-i", allwav, "-b:a", "128k",
+                        os.path.join(OUT, "zvuk_celikom.mp3")], check=True)
+        print("ДОРОЖКА СОБРАНА (без видео): %s" % allwav)
+        return
 
     def dur_of(p):
         r = subprocess.run([C.ffmpeg().replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries",
