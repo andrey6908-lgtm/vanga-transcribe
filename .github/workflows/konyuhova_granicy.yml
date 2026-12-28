@@ -3,8 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       okna:
-        description: "окна записи НТВ: начало-конец через пробел, секунды"
+        description: "окна: начало-конец через пробел, секунды"
         default: "2820-2840 2870-2890"
+      src:
+        description: "ntv — запись НТВ, voice — собранная дорожка фильма"
+        default: "ntv"
 permissions:
   contents: write
 jobs:
@@ -14,18 +17,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q openai-whisper
-      - name: запись НТВ
+      - name: источник
         env:
           GH_TOKEN: ${{ github.token }}
+          SRC: ${{ inputs.src }}
         run: |
           mkdir -p work && cd work
-          for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -p "NTV_Zhivaya_Vanga_20231008*.mp4" -D . --clobber && break; sleep 15; done
+          if [ "$SRC" = "voice" ]; then
+            gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -D . --clobber
+          else
+            for i in 1 2 3; do gh release download konyukhova-src -R ${{ github.repository }} -p "NTV_Zhivaya_Vanga_20231008*.mp4" -D . --clobber && break; sleep 15; done
+          fi
           ls -la
       - name: пословные границы фраз
         env:
           OKNA: ${{ inputs.okna }}
+          SRC: ${{ inputs.src }}
         run: |
           cd work
-          SRC=$(ls NTV_Zhivaya_Vanga_20231008*.mp4 | head -1)
-          echo "источник: $SRC"
-          python3 ../konyuhova/granicy.py "$SRC" $OKNA
+          if [ "$SRC" = "voice" ]; then F=voice.mp3; else F=$(ls NTV_Zhivaya_Vanga_20231008*.mp4 | head -1); fi
+          echo "источник: $F"
+          python3 ../konyuhova/granicy.py "$F" $OKNA
