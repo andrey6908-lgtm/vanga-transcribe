@@ -432,7 +432,7 @@ def s08(d, t, D):
         dot_label(d, 760, 470, T["king"], GOLD, int(255 * pk))
         dot_label(d, 905, 520, T["queen"], GOLD, int(255 * pk), 34, False)
         line(d, (760, 470), (905, 520), GOLD + (int(200 * pk),), 3)
-        d.text((836 * S, 560 * S), T["close"], font=font(28, 700), anchor="mm", fill=GOLD + (int(220 * pk),))
+        d.text((1030 * S, 452 * S), T["close"], font=font(28, 700), anchor="mm", fill=GOLD + (int(220 * pk),))
     ps = spring(seg(t, 1.6, 2.2))
     if ps > 0.01:
         dot_label(d, 1480, 820, T["stool"], (120, 150, 200), int(255 * ps))
