@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "voice = проба написаний; check = проверка ударения в клипах; takes = дубли + автоотбор по ударению"
+        description: "voice = проба написаний; check = проверка ударения в клипах; takes = дубли + автоотбор по ударению; dubli_d2 = дубли реплик Дела 2 без автоотбора"
         default: "check"
       set:
         description: "набор пробы: ladya | ladyu"
@@ -41,6 +41,15 @@ jobs:
           cd shah && mkdir -p voice/proba && gh release download shah -R ${{ github.repository }} -p voice_clips.tar -p proba_1.mp3 -p proba_3.mp3 --clobber
           tar xf voice_clips.tar && mv proba_1.mp3 proba_3.mp3 voice/proba/ && python3 proba_takes.py
           tar cf voice_clips.tar voice/clips && cd voice/takes && tar cf takes_words.tar *.wav && gh release upload shah ../../voice_clips.tar takes.txt takes_words.tar -R ${{ github.repository }} --clobber
+      - name: дубли реплик Дела 2 (без автоотбора, на его слух)
+        if: inputs.mode == 'dubli_d2'
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah && mkdir -p voice/src && gh release download shah -R ${{ github.repository }} -p segments.json -D voice/src --clobber
+          python3 dubli_delo2.py && cd voice/dubli && gh release upload shah dubl_*.mp3 dubl_varianty.txt -R ${{ github.repository }} --clobber
       - name: калибровка детектора ударения
         if: inputs.mode == 'calib'
         env:
