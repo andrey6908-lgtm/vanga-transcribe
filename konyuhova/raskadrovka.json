@@ -1497,8 +1497,8 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 150.0,
-   "e": 152.0,
+   "s": 195.0,
+   "e": 197.0,
    "motion": "push"
   },
   "overlays": [
@@ -2010,8 +2010,8 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 50.0,
-   "e": 52.0,
+   "s": 185.0,
+   "e": 187.0,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -2053,8 +2053,8 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 90.0,
-   "e": 92.0,
+   "s": 215.0,
+   "e": 217.0,
    "motion": "push"
   },
   "overlays": [
@@ -2312,8 +2312,7 @@
    "file": "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4",
    "s": 5.0,
    "e": 8.0,
-   "motion": "pan_l",
-   "crop": "bottom"
+   "motion": "pan_l"
   },
   "overlays": [
    {
@@ -2519,8 +2518,8 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 100.0,
-   "e": 102.0,
+   "s": 205.0,
+   "e": 207.0,
    "motion": "still_zoom"
   },
   "overlays": [
@@ -4189,11 +4188,8 @@
   "t0": 496.322,
   "t1": 499.122,
   "base": {
-   "type": "video",
-   "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
-   "s": 20.0,
-   "e": 23.0,
-   "motion": "zoom_in"
+   "type": "photo",
+   "file": "kievo_pecherskaya_lavra_01.jpg"
   },
   "overlays": [
    {
@@ -4252,11 +4248,8 @@
   "t0": 501.722,
   "t1": 504.737,
   "base": {
-   "type": "video",
-   "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
-   "s": 30.0,
-   "e": 33.0,
-   "motion": "push"
+   "type": "photo",
+   "file": "kievo_pecherskaya_lavra_02.jpg"
   },
   "overlays": [
    {
@@ -4296,11 +4289,8 @@
   "t0": 508.254,
   "t1": 510.766,
   "base": {
-   "type": "video",
-   "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
-   "s": 50.0,
-   "e": 53.0,
-   "motion": "push"
+   "type": "photo",
+   "file": "kievo_pecherskaya_lavra_03.jpg"
   },
   "overlays": [
    {
@@ -4316,9 +4306,9 @@
   "t1": 513.778,
   "base": {
    "type": "video",
-   "file": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
-   "s": 40.0,
-   "e": 43.0,
+   "file": "kiev_most_dnepr_1987_yt_UR37C8O0gEw.mp4",
+   "s": 30.0,
+   "e": 33.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -6938,8 +6928,8 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 340.0,
-   "e": 343.0,
+   "s": 265.0,
+   "e": 267.0,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -7010,8 +7000,8 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 350.0,
-   "e": 353.0,
+   "s": 270.0,
+   "e": 272.0,
    "motion": "push"
   },
   "overlays": [
@@ -7112,8 +7102,8 @@
   "base": {
    "type": "video",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 250.0,
-   "e": 252.0,
+   "s": 225.0,
+   "e": 227.0,
    "motion": "zoom_out"
   },
   "overlays": [
