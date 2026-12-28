@@ -19,6 +19,10 @@ RULER_NAMES = ["Зеленский", "Байден", "Путин", "Лукаше
 # честные обязательные подписи — не считаются повтором, даже если стоят на каждом кадре своего типа
 EXEMPT_REPEAT_TEXTS = {"карта условная", "образец", "текст по публикации"}
 TECH_RE = re.compile(r"(Traceback|/[a-zA-Z0-9_\-./]+\.(py|mp4|jpg|jpeg|png|json|txt|wav)\b|File \"|konyuhova/|archiv/|\bNone\b.*Error|KINO_ARCHIV)")
+# координатор 28.12: имя файла БЕЗ расширения тоже техтекст (попало на экран как подпись, когда
+# auto_caption не нашла записи в sources.tsv) — ловим «_ДАТА8цифр_...S» (как у stills) и вообще любой
+# «похожий на имя файла» токен: 4+ подряд underscore-групп из букв/цифр одним словом
+TECH_FILENAME_RE = re.compile(r"\b\w*_\d{8}_\w*[Ss]\b|\b[A-Za-zА-Яа-яЁё0-9]+(?:_[A-Za-zА-Яа-яЁё0-9]+){3,}\b")
 INSERT_TYPES = {"map", "doc", "number"}
 TEXT_OVERLAY_TYPES = {"plashka", "caption", "year", "number", "doc", "checklist", "timeline", "date_strip", "scale", "title"}
 MAX_DUR_HARD = 8.0
@@ -44,6 +48,8 @@ def gate_tech_text(frames, bad):
         for fid, typ, txt in all_texts(f):
             if TECH_RE.search(txt):
                 bad.append("ТЕХТЕКСТ: кадр %s (%s): %r" % (fid, typ, txt[:80]))
+            elif TECH_FILENAME_RE.search(txt):
+                bad.append("ТЕХТЕКСТ (похоже на имя файла): кадр %s (%s): %r" % (fid, typ, txt[:80]))
 
 
 def gate_files(frames, bad):
