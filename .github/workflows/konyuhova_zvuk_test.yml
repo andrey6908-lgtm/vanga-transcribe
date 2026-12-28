@@ -1,0 +1,32 @@
+name: konyuhova_zvuk_test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  z:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: дорожка голоса
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova && mkdir -p out voice
+          gh release download konyukhova-voice -R ${{ github.repository }} -p "voice.mp3" -p "timing.json" -D voice --clobber
+          ffmpeg -loglevel error -i voice/voice.mp3 voice/voice.wav
+          echo "=== ГРОМКОСТЬ ИСХОДНОЙ ДОРОЖКИ ДИКТОРА (voice.mp3) ==="
+          ffmpeg -hide_banner -i voice/voice.wav -af ebur128=peak=true -f null - 2>&1 | tail -12
+      - name: новая общая дорожка фильма + замер
+        run: |
+          cd konyuhova
+          echo "=== НОВЫЙ МИКС ЦЕЛОГО ==="
+          python3 rezvuk.py --video none --only-audio 2>&1 | tail -30
+      - name: превью дорожки в релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd konyuhova && gh release upload konyukhova-out out/zvuk_celikom.mp3 -R ${{ github.repository }} --clobber
