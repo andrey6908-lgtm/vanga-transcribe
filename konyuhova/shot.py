@@ -711,6 +711,10 @@ def ov_credits(ov, t, dur, frame):
         for i, ln in enumerate(col):
             yy = y + i * step
             if -step < yy < H + step:
+                # тёмная обводка — на светлой/зелёной хронике белый текст без неё терялся (его
+                # находка 28.12, F318); тот же приём, что и у подписи «карта условная»
+                for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    C.tracked(d, cx * SS + ox * SS, yy * SS + oy * SS, ln, f, (10, 10, 12, 190), 0.04, "ms")
                 C.tracked(d, cx * SS, yy * SS, ln, f, C.WHITE + (220,), 0.04, "ms")
     out = C.done(im)
     if ov.get("final") and dur > 1.0 and t > dur - 1.0:   # затемнение на последней секунде — ТОЛЬКО на самом финальном кадре (flag "final")

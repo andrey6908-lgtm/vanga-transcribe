@@ -5999,7 +5999,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 100.0,
    "e": 103.0,
-   "motion": "pan_r"
+   "motion": "pan_r",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -6086,7 +6087,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 115.0,
    "e": 119.0,
-   "motion": "push"
+   "motion": "push",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -6121,7 +6123,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 120.0,
    "e": 124.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -6169,7 +6172,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 20.0,
    "e": 23.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -6189,7 +6193,8 @@
     "type": "video",
     "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
     "s": 68.0,
-    "e": 71.0
+    "e": 71.0,
+    "crop": "bottom"
    },
    "right": {
     "type": "video",
@@ -6299,7 +6304,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 140.0,
    "e": 143.0,
-   "motion": "zoom_out"
+   "motion": "zoom_out",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -6745,7 +6751,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 105.0,
    "e": 108.0,
-   "motion": "zoom_out"
+   "motion": "zoom_out",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -6989,7 +6996,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 110.0,
    "e": 113.0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": "bottom"
   },
   "overlays": [
    {
@@ -7029,7 +7037,8 @@
    "file": "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4",
    "s": 125.0,
    "e": 128.0,
-   "motion": "zoom_out"
+   "motion": "zoom_out",
+   "crop": "bottom"
   },
   "overlays": [
    {

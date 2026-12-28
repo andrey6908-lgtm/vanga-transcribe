@@ -1286,6 +1286,7 @@ def main():
     # crop="bottom", у неё в таблице нет своего crop= токена вовсе, ставим по имени файла. Одно место,
     # не руками по кадрам; больше ничего не трогаю.
     NEWYORK_FILE = "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4"
+    ARAL_FILE = "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4"
     def _apply_crop_rules(base):
         if not isinstance(base, dict):
             return
@@ -1295,6 +1296,12 @@ def main():
             # только там, где в таблице был явный crop=bl/zoom (часть строк токен просто не несла)
             base["crop"] = "ntv_hq"
         elif base.get("file") == NEWYORK_FILE:
+            base["crop"] = "bottom"
+        elif base.get("file") == ARAL_FILE:
+            # его находка 28.12: вшитые англ. субтитры снизу (Aral Sea archiveorg) — тот же рецепт,
+            # что и Нью-Йорку. Раньше правил crop руками прямо в raskadrovka.json — пересборка стирала
+            # (F261, составной split, правая... то есть левая половина — регрессия поймана дважды).
+            # Правило теперь здесь, переживает любую пересборку.
             base["crop"] = "bottom"
         for side in ("left", "right"):
             _apply_crop_rules(base.get(side))
