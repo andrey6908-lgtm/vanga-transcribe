@@ -41,6 +41,14 @@ jobs:
           cd shah && mkdir -p voice/proba && gh release download shah -R ${{ github.repository }} -p voice_clips.tar -p proba_1.mp3 -p proba_3.mp3 --clobber
           tar xf voice_clips.tar && mv proba_1.mp3 proba_3.mp3 voice/proba/ && python3 proba_takes.py
           tar cf voice_clips.tar voice/clips && cd voice/takes && tar cf takes_words.tar *.wav && gh release upload shah ../../voice_clips.tar takes.txt takes_words.tar -R ${{ github.repository }} --clobber
+      - name: калибровка детектора ударения
+        if: inputs.mode == 'calib'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy praat-parselmouth openai-whisper
+          cd shah && mkdir -p voice/proba && cd voice/proba && gh release download shah -R ${{ github.repository }} -p "proba_*.mp3" -p voice.mp3 -p voice_clips.tar --clobber && tar xf voice_clips.tar -C ../.. && cd ../..
+          python3 proba_calib.py && cd voice/proba && tar cf calib_words.tar cal_*.wav && gh release upload shah calib.txt calib_words.tar -R ${{ github.repository }} --clobber
       - name: проверка ударения в клипах
         if: inputs.mode == 'check'
         env:
