@@ -1,0 +1,30 @@
+name: konyuhova_raw_frame
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "имя файла в релизе konyukhova-src"
+        required: true
+      t:
+        description: "секунда исходника"
+        required: true
+jobs:
+  frame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: скачать файл и вытащить один сырой кадр (без кропа движка)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ inputs.file }}
+          T: ${{ inputs.t }}
+        run: |
+          mkdir -p dl
+          gh release download konyukhova-src -R ${{ github.repository }} -p "$FILE" -D dl --clobber
+          ffmpeg -y -ss "$T" -i "dl/$FILE" -frames:v 1 -q:v 2 "frame_${T}.jpg"
+          ls -la frame_*.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: konyuhova-raw-frame
+          path: frame_*.jpg
