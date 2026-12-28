@@ -421,14 +421,21 @@ def _load_forbidden_okna_windows():
     out = {}
     if not os.path.exists(path):
         return out
+    rng_re = re.compile(r"(\d+(?:[.,]\d+)?)\s*[-–—]\s*(\d+(?:[.,]\d+)?)")
     for ln in open(path, encoding="utf-8").read().splitlines()[1:]:
         c = ln.split("\t")
         if len(c) < 3:
             continue
         fn, win, what = c[0].strip(), c[1].strip(), c[2].strip()
+        # координатор 28.12: строка «ЗАПРЕТ a–b, c–d, …» — несколько диапазонов одной строкой.
+        if win.upper().startswith("ЗАПРЕТ"):
+            for m in rng_re.finditer(win):
+                s, e = float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))
+                out.setdefault(fn, []).append((s, e))
+            continue
         if not _FORBIDDEN_OKNA_CONTENT_RE.search(what):
             continue
-        m = re.match(r"(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)", win)
+        m = rng_re.match(win)
         if m:
             s, e = float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))
             out.setdefault(fn, []).append((s, e))

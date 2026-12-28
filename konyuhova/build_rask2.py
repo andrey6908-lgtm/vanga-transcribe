@@ -65,6 +65,21 @@ ALIAS_MAP = {
 # ПОПАДАЛ ровно в испорченные первые секунды. Остальные файлы этой группы (donetsk2014_3/_4,
 # mariupol2022_*) в DOBOR.tsv вшитого ТЕКСТА не имеют (только угловые лого/подпись в конце) —
 # банить их не за что, дефолт 0.0-3.0 их не задевает.
+# координатор 28.12: YT_fRZy0HM6Nyw — 17 годных окон в DOBOR2_OKNA.tsv + строка «ЗАПРЕТ» (пациенты
+# на кушетке/лечебные жесты, исключены при загрузке). Все 6 реплик, называющих этот файл в
+# таблице, резолвятся по ФРАЗЕ — конкретная тема берёт своё(и) окно(а), при конфликте (тема
+# встретилась чаще, чем у неё окон) — любое другое ещё не занятое окно файла (pick_okna_window).
+FRZY_FILE = "YT_fRZy0HM6Nyw.mp4"
+FRZY_CONTENT_WINDOWS = [
+    (re.compile(r"пробирк", re.I), [(160.0, 164.0), (165.0, 169.0)]),
+    (re.compile(r"приборы.*показ|запись показ", re.I), [(175.0, 184.0), (220.0, 224.0)]),
+    (re.compile(r"металл.*экран|пластик.*экран", re.I), [(155.0, 159.0)]),
+    (re.compile(r"пациент.*сеанс|сеанс", re.I), [(225.0, 235.0)]),
+    (re.compile(r"кинокамер|съёмочная групп", re.I), [(185.0, 189.0)]),
+    (re.compile(r"лицо.*плёнк|плёнк.*лицо", re.I), [(90.0, 95.0), (110.0, 120.0)]),
+    (re.compile(r"лицо"), [(90.0, 95.0), (110.0, 120.0)]),   # «её лицо» без «плёнки» — та же тема
+]
+
 ALIAS_DEFAULT_WINDOW = {
     "vojna_hronika_donetsk2014_2.mkv": (20.0, 23.0),
     # координатор 28.12 (п.5, G183-185): 00:00-01:55 на обоих NASA-файлах — заставка «STARTING
@@ -126,6 +141,9 @@ DARK_BRIGHTEN_FILES = {
     # добавлено по пробам 5/7/8 (28.12):
     "vojna_hronika_donetsk2014_4.mkv": 1.8,             # военная хроника, дым/темнота в кадре
     "metro_voina_1941_2022_yt_jIlr4FDRoFw.mp4": 1.8,    # «здание метро ночью» — подлинно тёмный файл целиком
+    # полные рендеры блоков 5/8 (28.12): гейт честно остановил —
+    "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4": 1.8,   # затмение темнит небо, единственное окно (02:00-02:05)
+    "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4": 1.6,              # ранние секунды таймлапса рассвета темнее поздних
 }
 # точечные тёмные ОКНА на файлах, которые в ОСТАЛЬНЫХ местах фильма светлые (её интервью НТВ, её
 # домашние врезки YT_VNgKJYxvVzU) — brighten по ФАЙЛУ тут нельзя (пересветит нормальные кадры того
@@ -207,7 +225,7 @@ class Builder:
         self.zameny = zameny or {}  # pos(str)/"группа 13" -> ("foto", slug) | ("video", [files])
         self.zameny_use = {}
         self.okna = okna or {}     # dobor2-файл -> [(s,e), ...] (DOBOR2_OKNA.tsv)
-        self.okna_use = {}
+        self.okna_used = {}       # fn -> {(s,e), ...} занятые окна (делится next_okna_window/pick_okna_window)
         self.pos47_used = False
         self.holes = []            # [(ctx, why)]
         self.last_was_hole = False
@@ -278,15 +296,31 @@ class Builder:
     def next_okna_window(self, fn):
         """координатор 28.12 (п.4, повтор — ошибка): окна дорборовских файлов ТОЛЬКО из
         DOBOR2_OKNA.tsv, КАЖДОЕ ОДИН РАЗ — пул исчерпан (окон меньше, чем обращений к файлу) →
-        None, вызывающая сторона берёт следующий файл той же главы, НЕ повторяет окно по кругу."""
+        None, вызывающая сторона берёт следующий файл той же главы, НЕ повторяет окно по кругу.
+        Множество уже занятых окон (self.okna_used), не индекс-счётчик — делится с
+        pick_okna_window() (контент-зависимый выбор), иначе два механизма могли бы выдать
+        одно и то же окно дважды, не зная друг о друге."""
         wins = self.okna.get(fn)
         if not wins:
             return None
-        i = self.okna_use.get(fn, 0)
-        if i >= len(wins):
-            return None
-        self.okna_use[fn] = i + 1
-        return wins[i]
+        used = self.okna_used.setdefault(fn, set())
+        for w in wins:
+            if w not in used:
+                used.add(w)
+                return w
+        return None
+
+    def pick_okna_window(self, fn, preferred):
+        """координатор 28.12 (YT_fRZy0HM6Nyw — контент-зависимые окна по фразе): сначала пробуем
+        preferred (окна этой конкретной темы — «пробирки», «приборы» и т.п.), первое ещё не
+        занятое; если все заняты — любое другое ещё не занятое окно файла по порядку (общий пул,
+        без повторов), а не дырка — тема просто не единственная, где годится это окно."""
+        used = self.okna_used.setdefault(fn, set())
+        for w in preferred:
+            if w not in used:
+                used.add(w)
+                return w
+        return self.next_okna_window(fn)
 
     def hole(self, ctx, why, fallback_kind, fallback_val):
         self.holes.append("%s: %s" % (ctx, why))
@@ -613,10 +647,13 @@ def load_okna(path):
         if len(c) < 2:
             continue
         fn = c[0].strip()
+        win_col = c[1].strip()
         what = c[2].strip() if len(c) > 2 else ""
-        if FORBIDDEN_OKNA_CONTENT_RE.search(what):
+        # координатор 28.12: строка «ЗАПРЕТ a–b, c–d, …» (и/или «что в кадре» с лечебным
+        # содержанием) — диапазоны этого файла НЕ отдаём в резолвинг вовсе.
+        if win_col.upper().startswith("ЗАПРЕТ") or FORBIDDEN_OKNA_CONTENT_RE.search(what):
             continue
-        m = re.match(r"(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)", c[1].strip())
+        m = re.match(r"(\d+(?:[.,]\d+)?)\s*[-–—]\s*(\d+(?:[.,]\d+)?)", win_col)
         if m:
             out.setdefault(fn, []).append((float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))))
     return out
@@ -909,6 +946,24 @@ def _build_video_base_inner(b, ctx, src, mov, note):
             tm = TIME_RE.search(src)
             if tm:
                 s = parse_time(tm.group(0))
+            elif fn == FRZY_FILE:
+                # координатор 28.12: YT_fRZy0HM6Nyw — окно по ФРАЗЕ (17 годных окон в
+                # DOBOR2_OKNA.tsv, «ЗАПРЕТ»-диапазоны уже отфильтрованы в load_okna).
+                prefer = []
+                for rx, wins in FRZY_CONTENT_WINDOWS:
+                    if rx.search(src):
+                        prefer = wins
+                        break
+                win = b.pick_okna_window(fn, prefer)
+                if win:
+                    s, e = win
+                else:
+                    fn = b.hole(ctx, "YT_fRZy0HM6Nyw — все годные окна заняты (%r)" % src,
+                                "video", b.recall("video", NTV))
+                    s, e = b.safe_window(fn)
+                out["file"], out["s"], out["e"] = fn, s, e
+                b.remember("video", fn)
+                return out
             else:
                 # координатор 28.12: без явного таймкода 0:00 почти всегда интро/лого загрузившего
                 # (нашлось на «YT_VNgKJYxvVzU 2012» — там на 0:00 чужой бренд «Новые русские
@@ -1048,10 +1103,14 @@ def _build_video_cuts_inner(b, ctx, src, mov, note, nominal_sek, scale):
         return None
     if "три записи" in src:
         third_nom = nominal_sek / 3.0
+        # координатор 28.12: голый s=60.0 падал ПРЯМО в «ЗАПРЕТ 45-64» (лечебный жест) — теперь
+        # из общего пула годных окон файла (pick_okna_window, без конкретной темы).
+        frzy_win = b.pick_okna_window(FRZY_FILE, [])
+        frzy_s = frzy_win[0] if frzy_win else 185.0
         cuts = [
             {"at": round(third_nom * scale, 3), "file": "YT_VNgKJYxvVzU.mp4", "s": 740.0, "e": 740.0 + third_nom,
              "crop": "tr"},
-            {"at": round(2 * third_nom * scale, 3), "file": "YT_fRZy0HM6Nyw.mp4", "s": 60.0, "e": 60.0 + third_nom},
+            {"at": round(2 * third_nom * scale, 3), "file": FRZY_FILE, "s": frzy_s, "e": frzy_s + third_nom},
         ]
         base = {"type": "video", "motion": "still_zoom", "file": NTV, "s": 2600.0, "e": 2600.0 + third_nom,
                 "cuts": cuts, "crop": b.ntv_crop(2600.0, 2600.0 + third_nom)}

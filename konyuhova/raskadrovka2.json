@@ -362,8 +362,8 @@
    "type": "video",
    "motion": "push",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 60.0,
-   "e": 62.5
+   "s": 160.0,
+   "e": 164.0
   },
   "note": "golyi_ok"
  },
@@ -1168,8 +1168,8 @@
    "type": "video",
    "motion": "push",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 63.5,
-   "e": 66.0
+   "s": 185.0,
+   "e": 189.0
   },
   "note": "golyi_ok"
  },
@@ -1182,8 +1182,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 67.0,
-   "e": 69.5
+   "s": 90.0,
+   "e": 95.0
   },
   "overlays": [
    {
@@ -1563,8 +1563,8 @@
    "type": "video",
    "motion": "push",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 70.5,
-   "e": 73.0
+   "s": 165.0,
+   "e": 169.0
   },
   "overlays": [
    {
@@ -1582,8 +1582,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 74.0,
-   "e": 76.5
+   "s": 0.0,
+   "e": 20.0
   },
   "note": "golyi_ok"
  },
@@ -1596,8 +1596,8 @@
    "type": "video",
    "motion": "still_zoom",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 77.5,
-   "e": 80.0
+   "s": 35.0,
+   "e": 44.0
   },
   "note": "golyi_ok"
  },
@@ -1610,8 +1610,8 @@
    "type": "video",
    "motion": "push",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 81.0,
-   "e": 83.5
+   "s": 175.0,
+   "e": 184.0
   },
   "note": "golyi_ok"
  },
@@ -1624,8 +1624,8 @@
    "type": "video",
    "motion": "pan_r",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 84.5,
-   "e": 87.0
+   "s": 155.0,
+   "e": 159.0
   },
   "note": "golyi_ok"
  },
@@ -1638,8 +1638,8 @@
    "type": "video",
    "motion": "push",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 88.0,
-   "e": 90.5
+   "s": 225.0,
+   "e": 235.0
   },
   "note": "golyi_ok"
  },
@@ -1665,8 +1665,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "YT_fRZy0HM6Nyw.mp4",
-   "s": 91.5,
-   "e": 94.0
+   "s": 110.0,
+   "e": 120.0
   },
   "note": "golyi_ok"
  },
@@ -2529,7 +2529,8 @@
    "motion": "zoom_out",
    "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
    "s": 20.0,
-   "e": 27.0
+   "e": 27.0,
+   "brighten": 1.6
   },
   "note": "golyi_ok"
  },
@@ -2694,7 +2695,8 @@
      "s": 20.0,
      "e": 21.75
     }
-   ]
+   ],
+   "brighten": 1.6
   },
   "note": "golyi_ok"
  },
@@ -4037,7 +4039,8 @@
    "motion": "push",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
    "s": 120.0,
-   "e": 123.0
+   "e": 123.0,
+   "brighten": 1.8
   },
   "overlays": [
    {
@@ -4086,6 +4089,7 @@
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
    "s": 2.0,
    "e": 5.0,
+   "brighten": 1.8,
    "hole": true
   },
   "note": "golyi_ok"
@@ -5324,8 +5328,8 @@
     {
      "at": 1.924,
      "file": "YT_fRZy0HM6Nyw.mp4",
-     "s": 60.0,
-     "e": 60.96666666666667
+     "s": 65.0,
+     "e": 65.96666666666667
     }
    ],
    "crop": "ntv_hq"
@@ -5364,7 +5368,8 @@
    "motion": "push",
    "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
    "s": 28.0,
-   "e": 35.0
+   "e": 35.0,
+   "brighten": 1.6
   },
   "note": "golyi_ok"
  },
@@ -5428,7 +5433,8 @@
    "motion": "pan_r",
    "file": "voshod_timelaps_filippovskoe_yt_cE-MWJ-rPHo.mp4",
    "s": 36.0,
-   "e": 43.0
+   "e": 43.0,
+   "brighten": 1.6
   },
   "note": "golyi_ok"
  },
