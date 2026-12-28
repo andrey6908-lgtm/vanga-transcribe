@@ -2312,7 +2312,8 @@
    "file": "london_queen_christmas_1981_yt_M7Mq8WdY69M.mp4",
    "s": 5.0,
    "e": 8.0,
-   "motion": "pan_l"
+   "motion": "pan_l",
+   "crop": "bottom"
   },
   "overlays": [
    {
