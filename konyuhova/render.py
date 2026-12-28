@@ -61,8 +61,11 @@ def sheet_from_frames(images_with_tc, out_path, cols=6, rows_per_sheet=4, tile_w
         rows = math.ceil(len(chunk) / cols)
         sheet = Image.new("RGB", (cols * tile_w, rows * tile_h), (10, 10, 12))
         for i, (im, tc) in enumerate(chunk):
-            t = im.resize((tile_w, tile_h), Image.LANCZOS).copy()
-            ImageDraw.Draw(t).text((6, 4), tc, fill=(255, 230, 40))
+            t = im.resize((tile_w, tile_h), Image.LANCZOS).copy().convert("RGB")
+            td = ImageDraw.Draw(t)
+            tw = td.textlength(tc)
+            td.rectangle([2, 2, 8 + tw, 20], fill=(6, 6, 8))   # подложка под подпись — дольше читать по листу (его просьба 28.12: номер кадра рядом с секундами)
+            td.text((6, 4), tc, fill=(255, 230, 40))
             sheet.paste(t, ((i % cols) * tile_w, (i // cols) * tile_h))
         p = out_path if n <= per_sheet else out_path.replace(".jpg", "_%d.jpg" % (s0 // per_sheet + 1))
         sheet.save(p, quality=88); paths.append(p)
@@ -92,7 +95,7 @@ def do_probe(frames, block, step):
         im = S.compose(fr, t)
         if fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.08:
             dark_hits.append((fr["id"], t))
-        imgs.append((im, "%.1fс" % t)); t += step
+        imgs.append((im, "%.1fс · %s" % (t, fr["id"]))); t += step   # номер кадра на листе — его просьба 28.12, легче показывать, что править
     os.makedirs(OUT, exist_ok=True)
     out_path = os.path.join(OUT, "probe_b%s.jpg" % block)
     paths = sheet_from_frames(imgs, out_path)
