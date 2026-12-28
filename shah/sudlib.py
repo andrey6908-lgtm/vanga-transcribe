@@ -32,10 +32,12 @@ def render(shots, out, name, sfx, music="mystery.mp3", music_gain=0.16, smoke_na
         if b - a > 5.2: print("ВНИМАНИЕ: план длиннее 5 с: %s %.1f–%.1f" % (fn.__name__, a, b))
     return total, nfr
 
-def smoke(shots, out, smoke_name):
+def smoke(shots, out, smoke_name, post=None):
     os.makedirs(out, exist_ok=True); tiles = []
     for a, b, fn, kw, _ in shots:
-        t = a + min(0.9, (b - a) * 0.6); im = fn(t - a, b - a, t, **kw).convert("RGB"); tiles.append((t, im))
+        t = a + min(0.9, (b - a) * 0.6); im = fn(t - a, b - a, t, **kw).convert("RGB")
+        if post: im = post(im, t)
+        tiles.append((t, im))
     cols = 4; tw, th = 480, 270; rows = (len(tiles) + cols - 1) // cols; sh = Image.new("RGB", (cols * tw, rows * (th + 24)), (20, 20, 20)); d = ImageDraw.Draw(sh)
     for i, (t, im) in enumerate(tiles):
         sh.paste(im.resize((tw, th), Image.LANCZOS), ((i % cols) * tw, (i // cols) * (th + 24))); d.text(((i % cols) * tw + 6, (i // cols) * (th + 24) + th + 4), "%.1f с" % t, fill=(230, 230, 230))

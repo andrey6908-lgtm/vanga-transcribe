@@ -295,7 +295,7 @@ POS_START = {"e1": "K", "a1": "R", "h2": "P", "g2": "P", "f2": "P", "d2": "P", "
 POS_PROMO = {"e1": "K", "a1": "R", "h2": "P", "g2": "P", "f2": "P", "e8": "k", "a8": "r", "h7": "p", "g7": "p", "b5": "b", "c6": "n"}
 
 def S_cover(tl, dur, ta, text1="МОНРЕАЛЬ · 2017", text2=None):
-    bg = drift(paper_bg(2, PAPER2), ta, 10, 1.0); lay = [folder(min(1, tl / 0.5), "ДЕЛО № 1", None, rot=-2.5)]
+    bg = drift(paper_bg(2, PAPER2), ta, 10, 1.0); lay = [folder(min(1, tl / 0.35), "ДЕЛО № 1", None, rot=-2.5)]
     lay.append(typed_ink(text1, tl / 0.9, 64, 560, 380, INK, "head", t=ta))
     if text2: lay.append(typed_ink(text2, (tl - 0.6) / 1.1, 44, 560, 470, GREY, "head_r", t=ta))
     return C.over(bg, *lay)
@@ -303,8 +303,8 @@ def S_cover(tl, dur, ta, text1="МОНРЕАЛЬ · 2017", text2=None):
 def S_clock(tl, dur, ta, seq=("0:06", "0:05", "0:04"), press_at=None, note=None):
     bg = drift(desk_bg(), ta, 6, 2.0); i = min(len(seq) - 1, int(tl / max(0.4, dur / len(seq)))); press = 0.0
     if press_at is not None and tl > press_at: press = 1 - C.out_expo(min(1, (tl - press_at) / 0.25)) * 0.0 + (1.0 if tl - press_at < 0.3 else 0.3)
-    lay = [clock_card(seq[i], min(1, tl / 0.45), press=press)]
-    if note and tl > 0.8: lay.append(ink_note(note, 1180, 260, (tl - 0.8) / 0.8, 48))
+    lay = [clock_card(seq[i], min(1, tl / 0.32), press=press)]
+    if note and tl > 0.5: lay.append(ink_note(note, 1180, 260, (tl - 0.5) / 0.6, 48))
     return C.over(bg, *lay)
 
 def S_board(tl, dur, ta, pieces, arrows=(), circles=(), hl=(), flip=None, note=None, note_xy=(150, 220), cx=W * 0.6, zoom=0.0, size=620):
@@ -317,7 +317,7 @@ def S_board(tl, dur, ta, pieces, arrows=(), circles=(), hl=(), flip=None, note=N
     return C.over(bg, *lay)
 
 def S_box(tl, dur, ta, note="ВТОРОГО ФЕРЗЯ НЕТ"):
-    bg = drift(desk_bg(), ta, 6, 4.0); lay = [box_card(min(1, tl / 0.5))]
+    bg = drift(desk_bg(), ta, 6, 4.0); lay = [box_card(min(1, tl / 0.35))]
     if tl > 0.5:
         qx, qy, qrx, qry = box_cell_xy(1); lay.append(marker_circle(qx, qy, qrx, qry, (tl - 0.5) / 0.6))
     if tl > 0.9: lay.append(ink_note(note, 1150, 180, (tl - 0.9) / 0.8, 52))
@@ -325,25 +325,43 @@ def S_box(tl, dur, ta, note="ВТОРОГО ФЕРЗЯ НЕТ"):
 
 def S_photo(tl, dur, ta, name, label, note=None, cx=W * 0.36, circle=None, big=False):
     bg = drift(paper_bg(4, PAPER2), ta, 8, 5.0); size = (1000, 640) if big else (680, 470)
-    lay = [photo_card(name, size, -2.5 if cx < W / 2 else 2.5, label, min(1, tl / 0.55), cx, H * 0.52)]
+    lay = [photo_card(name, size, -2.5 if cx < W / 2 else 2.5, label, min(1, tl / 0.38), cx, H * 0.52)]
     if circle and tl > 0.6: lay.append(marker_circle(circle[0], circle[1], circle[2], circle[3], (tl - 0.6) / 0.7))
-    if note and tl > 0.7: lay.append(ink_note(note, int(cx + 420) if cx < W / 2 else 120, 300, (tl - 0.7) / 0.9, 48))
+    if note and tl > 0.45: lay.append(ink_note(note, int(cx + 420) if cx < W / 2 else 120, 300, (tl - 0.7) / 0.9, 48))
     return C.over(bg, *lay)
 
 def S_two_photos(tl, dur, ta, a, la, b, lb, tag=None):
     bg = drift(paper_bg(4, PAPER2), ta, 8, 5.0)
-    lay = [photo_card(a, (560, 420), -3.0, la, min(1, tl / 0.5), W * 0.27, H * 0.5), photo_card(b, (560, 420), 3.0, lb, min(1, (tl - 0.35) / 0.5), W * 0.73, H * 0.5)]
-    if tl > 0.9:
+    lay = [photo_card(a, (560, 420), -3.0, la, min(1, tl / 0.35), W * 0.27, H * 0.5), photo_card(b, (560, 420), 3.0, lb, min(1, (tl - 0.25) / 0.35), W * 0.73, H * 0.5)]
+    if tl > 0.6:
         s = C.layer(); d = ImageDraw.Draw(s); k = min(1, (tl - 0.9) / 0.5); x2 = W * 0.27 + (W * 0.46) * k
         red_string(d, [(W * 0.27 * SS, (H * 0.5 - 230) * SS), (x2 * SS, (H * 0.5 - 230) * SS)], 40 * SS, 3 * SS); lay.append(C.done(s))
         if tag and tl > 1.3: lay.append(ink_note(tag, int(W * 0.5 - 260), int(H * 0.5 - 330), (tl - 1.3) / 0.8, 46, RED, 0))
     return C.over(bg, *lay)
 
-def S_type(tl, dur, ta, lines, px=66, y=300, color=INK, kind="head", bg_dark=False, stamp_text=None, stamp_at=0.0):
+def ink_piece(glyph, cx, cy, px, k, color=INK, rot=0.0, flip=0.0):
+    """крупная фигура чернилами: падает на лист с лёгким поворотом; flip — доля переворота (0→1 = 180°)"""
+    f = ImageFont.truetype(GLYPH, int(px * SS)); im = Image.new("RGBA", (int(px * 1.4 * SS), int(px * 1.4 * SS)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.text((im.width / 2, im.height / 2), glyph, font=f, fill=color + (235,), anchor="mm")
+    e = C.out_back(C.clamp(k)); im = im.rotate(rot + 180 * C.clamp(flip) + (1 - e) * 25, resample=Image.BICUBIC)
+    sc = 0.6 + 0.4 * e; im = im.resize((max(2, int(im.width * sc)), max(2, int(im.height * sc))), Image.LANCZOS)
+    lay = C.layer(); lay.alpha_composite(im, (int(cx * SS - im.width / 2), int(cy * SS - im.height / 2 - (1 - e) * 140 * SS)))
+    return C.alpha(C.done(lay), min(1.0, k * 3))
+
+def S_type(tl, dur, ta, lines, px=66, y=300, color=INK, kind="head", bg_dark=False, stamp_text=None, stamp_at=0.0, prop=("♜", "♛")):
+    """текст машинкой слева; справа — предметы дела (фигуры), появляются волнами, чтобы правая половина не пустовала"""
     bg = drift(paper_bg(5, PAPER), ta, 10, 6.0); lay = []
     if bg_dark: lay.append(dark_veil(0.2))
-    per = max(0.5, dur * 0.7 / max(1, len(lines)))
+    per = max(0.4, dur * 0.55 / max(1, len(lines)))
     for i, ln in enumerate(lines): lay.append(typed_ink(ln, (tl - i * per) / per, px, 120, y + i * int(px * 1.45), color, kind, t=ta))
+    if prop:
+        n = len(prop)
+        for j, g in enumerate(prop):
+            t0 = 0.25 + j * max(0.5, (dur - 0.8) / max(1, n)); k = (tl - t0) / 0.45
+            if k <= 0: continue
+            cx = W * 0.80 - (j - (n - 1) / 2) * 190 if n > 1 else W * 0.80
+            lay.append(ink_piece(g, cx, H * 0.50 + (j % 2) * 60, 300, k, INK, -8 + 9 * j, flip=0.0))
+            if j == 0 and g == "♜" and tl > t0 + 0.9: lay.append(ink_piece(g, cx, H * 0.50, 300, 1.0, RED, -8, flip=(tl - t0 - 0.9) / 0.6))
     if stamp_text and tl > stamp_at: lay.append(stamp(stamp_text, (tl - stamp_at) / 0.4, W * 0.5, H * 0.52, 150))
     return C.over(bg, *lay)
 
@@ -385,7 +403,7 @@ def S_gavel(tl, dur, ta):
     return C.over(bg, *lay)
 
 def S_case_cover(tl, dur, ta):
-    bg = drift(desk_bg(), ta, 4, 11.0); lay = [folder(min(1, tl / 0.5), "ДЕЛО № 1", "ПЕРЕВЁРНУТАЯ ЛАДЬЯ", rot=-1.0)]
+    bg = drift(desk_bg(), ta, 4, 11.0); lay = [folder(min(1, tl / 0.35), "ДЕЛО № 1", "ПЕРЕВЁРНУТАЯ ЛАДЬЯ", rot=-1.0)]
     if tl > 0.9:
         s = Image.new("RGBA", (260, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(s); fp = ImageFont.truetype(GLYPH, 230)
         d.text((130, 140), PIECE["r"], font=fp, fill=INK + (255,), anchor="mm"); s = s.rotate(180 * C.smoother(min(1, (tl - 0.9) / 0.7)), resample=Image.BICUBIC)
@@ -458,8 +476,8 @@ def plan():
     P = {}
     P[1] = [(0.32, S_cover, dict(text1="МОНРЕАЛЬ · 2017")), (0.30, S_cover, dict(text1="ФИНАЛ ЧЕМПИОНАТА КАНАДЫ", text2="БЛИЦ · ПЛЕЙ-ОФФ ЗА ТИТУЛ")), (0.38, S_clock, dict(seq=("0:08", "0:07", "0:06"), note="У НОРИЦЫНА — СЕКУНДЫ"))]
     P[2] = [(0.4, S_board, dict(pieces=POS_START, arrows=[("d2", "d1", 0.2)], hl=["d1"], note="ПЕШКА — НА ПОСЛЕДНЮЮ ЛИНИЮ")), (0.3, S_box, dict(note="ФЕРЗЯ НЕТ")), (0.3, S_photo, dict(name="sambuev/sambuev_01.jpg", label="Батор Самбуев", note="ФЕРЗЬ — В ЕГО КУЛАКЕ", cx=W * 0.34))]
-    P[3] = [(0.55, S_board, dict(pieces=dict(POS_PROMO, d1="R"), flip=("d1", 0.1), circles=[("d1", 0.5)], note="СНЯТАЯ ЛАДЬЯ — ВВЕРХ НОГАМИ")), (0.45, S_type, dict(lines=["«ФЕРЗЬ!»"], px=220, y=380, color=RED, kind="head"))]
-    P[4] = [(0.36, S_photo, dict(name="blitz_clock/blitz_clock_01.jpg", label="Часы нажаты", note="0:04", cx=W * 0.38, big=True)), (0.34, S_type, dict(lines=["СОПЕРНИК ЗОВЁТ АРБИТРА"], px=72, y=380)), (0.30, S_type, dict(lines=["И ВОТ ЗДЕСЬ —", "САМОЕ ИНТЕРЕСНОЕ"], px=84, y=330, color=RED))]
+    P[3] = [(0.55, S_board, dict(pieces=dict(POS_PROMO, d1="R"), flip=("d1", 0.1), circles=[("d1", 0.5)], note="СНЯТАЯ ЛАДЬЯ — ВВЕРХ НОГАМИ")), (0.45, S_type, dict(lines=["«ФЕРЗЬ!»"], px=220, y=380, color=RED, kind="head", prop=("♜",)))]
+    P[4] = [(0.36, S_photo, dict(name="blitz_clock/blitz_clock_01.jpg", label="Часы нажаты", note="0:04", cx=W * 0.38, big=True)), (0.34, S_type, dict(lines=["СОПЕРНИК ЗОВЁТ АРБИТРА"], px=72, y=380, prop=("♚", "♔"))), (0.30, S_type, dict(lines=["И ВОТ ЗДЕСЬ —", "САМОЕ ИНТЕРЕСНОЕ"], px=84, y=330, color=RED, prop=("♜",)))]
     P[5] = [(1.0, S_title, {})]
     P[6] = [(1.0, S_question_demo, {})]
     P[7] = [(1.0, S_elo_demo, {})]
@@ -480,12 +498,34 @@ SFX = {S_cover: "swoosh.mp3", S_clock: "tick.mp3", S_board: "scribble.mp3", S_bo
        S_type: "whoosh.mp3", S_title: "thud.mp3", S_question_demo: "tick.mp3", S_elo_demo: "click.mp3", S_gavel: "thud.mp3", S_case_cover: "swoosh.mp3",
        S_question: "tick.mp3", S_verdict: "thud.mp3", S_rule: "scribble.mp3", S_scoresheet: "scribble.mp3", S_memo: "click.mp3", S_yard: "scribble.mp3"}
 
+DETAILS = [("♙", 0.08, 0.86, 70), ("27.08.2017", 0.84, 0.10, 34), ("✎", 0.93, 0.80, 64), ("№ 1", 0.07, 0.10, 40), ("♘", 0.92, 0.14, 72),
+           ("ФИДЕ 4.4", 0.08, 0.93, 32), ("♗", 0.06, 0.52, 68), ("✓", 0.94, 0.50, 60), ("0:04", 0.90, 0.92, 38), ("♕", 0.50, 0.94, 66)]
+
+def details(im, t, shots):
+    """ЕГО СЛОВО 28.12 «больше динамики, детали постоянно меняются»: каждые 1,4 с в поле кадра падает новая мелкая деталь дела
+    (фигурка, дата, статья, галочка), живёт ~3 с и уходит; плюс медленный наезд 1,00→1,035 внутри каждого плана."""
+    a = b = None
+    for sa, sb, *_ in shots:
+        if sa <= t < sb: a, b = sa, sb; break
+    if a is not None and b > a:
+        z = 1 + 0.035 * (t - a) / (b - a); w, h = int(W / z), int(H / z)
+        im = im.crop(((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)).resize((W, H), Image.BILINEAR)
+    lay = C.layer(); d = ImageDraw.Draw(lay); step = 1.4
+    for i in range(max(0, int((t - 3.0) / step)), int(t / step) + 1):
+        age = t - i * step
+        if age < 0 or age > 3.0: continue
+        g, fx, fy, px = DETAILS[i % len(DETAILS)]; k = C.clamp(age / 0.35); fade = 1.0 if age < 2.4 else C.clamp((3.0 - age) / 0.6)
+        col = (RED if i % 3 == 0 else INK) + (int(230 * fade),)
+        f = ImageFont.truetype(GLYPH, int(px * SS * (0.7 + 0.3 * C.out_back(k)))) if not g.isascii() or g[0] in "✎✓" else mono_font(int(px * SS * (0.7 + 0.3 * C.out_back(k))))
+        d.text((fx * W * SS, fy * H * SS - (1 - k) * 60 * SS), g, font=f, fill=col, anchor="mm")
+    return Image.alpha_composite(im.convert("RGBA"), C.done(lay)).convert("RGB")
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out_b"); ap.add_argument("--smoke", action="store_true"); a = ap.parse_args()
     import sudlib as L
     tl = L.load_timeline(); shots = L.build_shots(tl, plan(), S_question, dict(timer_from=0.0), S_type)
-    if a.smoke: L.smoke(shots, a.out, "smoke_b.jpg"); return
-    L.encode(shots, a.out, "delo1_B_papka.mp4", SFX, "mystery.mp3", 0.16, "sheet_b.jpg", post=lambda im, t: C.grain(im, t, 0.03))
+    if a.smoke: L.smoke(shots, a.out, "smoke_b.jpg", post=lambda im, t: details(im, t, shots)); return
+    L.encode(shots, a.out, "delo1_B_papka.mp4", SFX, "mystery.mp3", 0.16, "sheet_b.jpg", post=lambda im, t: C.grain(details(im, t, shots), t, 0.03))
 
 if __name__ == "__main__":
     main()
