@@ -1,0 +1,21 @@
+name: konyuhova_probe_info
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "имя файла в релизе konyukhova-src"
+        required: true
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: скачать только нужный файл и ffprobe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ inputs.file }}
+        run: |
+          mkdir -p dl
+          gh release download konyukhova-src -R ${{ github.repository }} -p "$FILE" -D dl --clobber
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,r_frame_rate -of default=noprint_wrappers=1 "dl/$FILE"
