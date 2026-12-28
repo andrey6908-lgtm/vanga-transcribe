@@ -1,6 +1,10 @@
 name: shah_proba
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "voice = проба написаний; check = проверка ударения в клипах"
+        default: "check"
 permissions:
   contents: write
 jobs:
@@ -9,12 +13,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: проба ударения
+      - name: проба написаний
+        if: inputs.mode == 'voice'
         env:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
           VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
-        run: cd shah && python3 proba_udarenie.py
-      - name: в релиз shah
+          GH_TOKEN: ${{ github.token }}
+        run: cd shah && python3 proba_udarenie.py && cd voice/proba && gh release upload shah proba_*.mp3 proba_varianty.txt -R ${{ github.repository }} --clobber
+      - name: проверка ударения в клипах
+        if: inputs.mode == 'check'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: cd shah/voice/proba && gh release upload shah proba_*.mp3 proba_varianty.txt -R ${{ github.repository }} --clobber
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy openai-whisper
+          cd shah && mkdir -p voice/proba && gh release download shah -R ${{ github.repository }} -p voice_clips.tar -p proba_1.mp3 -p proba_3.mp3 --clobber
+          tar xf voice_clips.tar && mv proba_1.mp3 proba_3.mp3 voice/proba/ && python3 proba_check.py
+          cd voice/proba && tar cf words_check_cut.tar word_*.wav && gh release upload shah check.txt words_check_cut.tar -R ${{ github.repository }} --clobber
