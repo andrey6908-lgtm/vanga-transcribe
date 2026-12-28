@@ -228,6 +228,9 @@ def _freeze_frame(file, tt, crop):
 # ───────────────────────────────────────── БАЗА
 def render_base(base, t, dur, frame):
     typ = base.get("type")
+    if typ in ("doc", "map", "quote", "title", "wave"):
+        # карточные базы «ЭФИР» (28.12) — сами себе кадр (тёмная подложка + содержимое), код в efir.py
+        return efir.render_card_base(typ, base, t, dur, frame)
     if typ == "dark":
         g = C.noise(W, H, seed=int(t * 50) % 97, scale=1.0)
         im = Image.new("RGB", (W, H), (4, 4, 5))
@@ -239,21 +242,68 @@ def render_base(base, t, dur, frame):
             top, bot = int(ih * 0.16), int(ih * 0.20)
             im = im.crop((0, top, iw, max(top + 1, ih - bot)))
         # cy=0.33 (не 0.5) — приоритет верхней трети кадра, лица не обрезаются наездом (его команда 27.12, п.7)
-        img = motion_img(im, t, dur, base.get("motion", "zoom_in"), 0.5, float(base.get("cy", 0.33)))
+        motion = base.get("motion", "zoom_in"); cy0 = float(base.get("cy", 0.33))
+        if motion == "parallax":   # ЭФИР §4/ДВИЖОК-2 §3: 2.5D — фон 1.06, центр 1.02, маска-градиент
+            img = efir.parallax_photo(im, t, dur, cy0)
+        else:
+            img = motion_img(im, t, dur, motion, 0.5, cy0)
         dim = float(base.get("dim", 0.0))
         if dim > 0: img = C.fade(img, 1 - dim)
         br = float(base.get("brighten", 1.0))
         if br != 1.0: img = C.brighten(img, br)
+        img = efir.apply_grade(img, base, frame, t)
         return img
     if typ == "video":
         s, e = float(base["s"]), float(base["e"])
+        motion = base.get("motion", "still_zoom")
         cx, cy, zb = CROP_BIAS.get(base.get("crop", "none"), CROP_BIAS["none"])
-        v = vid(base["file"], src_start=s, cx=cx, cy=cy, zoom=zb)
-        img = motion_img(lambda tt: v.at(min(tt, e - s)), t, dur, base.get("motion", "still_zoom"), cx, cy)
+        cuts = base.get("cuts")   # ЭФИР §3 «cut»: несколько окон базы внутри одного кадра
+        if cuts:
+            bounds = [0.0] + [float(c["at"]) for c in cuts] + [dur]
+            segs = [{"file": base["file"], "s": s, "e": e}] + [{"file": c["file"], "s": float(c["s"]), "e": float(c["e"])} for c in cuts]
+            idx = len(segs) - 1
+            for i in range(len(segs)):
+                if t < bounds[i + 1]:
+                    idx = i; break
+            seg, seg_t0 = segs[idx], bounds[idx]
+            seg_dur = max(0.1, bounds[idx + 1] - seg_t0)
+            v = vid(seg["file"], src_start=seg["s"], cx=cx, cy=cy, zoom=zb)
+            mo = motion if motion != "cut" else "still_zoom"
+            img = motion_img(lambda tt: v.at(min(tt, seg["e"] - seg["s"])), t - seg_t0, seg_dur, mo, cx, cy)
+        elif motion == "rewind_plain":
+            # обратный ход БЕЗ полос/таймера/дрожания (ЭФИР §1: старый «rewind с таймером» запрещён)
+            speed = float(base.get("speed", 4))
+            frames = _rewind_frames(base["file"], s, e, base.get("crop", "none"))
+            n = len(frames); span = max(0.05, e - s)
+            pos = max(0.0, span - speed * t)
+            idxf = min(n - 1, max(0, int(pos * FPS)))
+            img = frames[idxf].resize((W, H), Image.LANCZOS)
+        elif motion == "freeze":
+            # стоп-кадр (последняя секунда окна) с медленным наездом — мотив базы video, НЕ база split_freeze
+            v = vid(base["file"], src_start=s, cx=cx, cy=cy, zoom=zb)
+            still = v.at(max(0.0, e - s - 0.04))
+            frac = C.clamp(t / max(dur, 0.1)); sc = 1.0 + 0.06 * frac
+            w0, h0 = still.size; nw, nh = int(w0 * sc), int(h0 * sc)
+            big = still.resize((nw, nh), Image.LANCZOS)
+            x0, y0 = (nw - w0) // 2, (nh - h0) // 2
+            img = big.crop((x0, y0, x0 + w0, y0 + h0))
+        elif motion == "pan_up":
+            # настоящий вертикальный проезд по видео — декодируем с запасом 22% и сами двигаем окно
+            vb = C.Vid(base["file"], src_start=s, size=(int(W * 1.22), int(H * 1.22)), fps=FPS, cx=cx, cy=cy, zoom=zb)
+            raw = vb.at(min(t, e - s))
+            frac = C.clamp(t / max(dur, 0.1))
+            bw, bh = raw.size
+            y0 = int((bh - H) * (0.78 - 0.56 * frac)); x0 = (bw - W) // 2
+            y0 = max(0, min(bh - H, y0))
+            img = raw.crop((x0, y0, x0 + W, y0 + H))
+        else:
+            v = vid(base["file"], src_start=s, cx=cx, cy=cy, zoom=zb)
+            img = motion_img(lambda tt: v.at(min(tt, e - s)), t, dur, motion, cx, cy)
         dim = float(base.get("dim", 0.0))
         if dim > 0: img = C.fade(img, 1 - dim)
         br = float(base.get("brighten", 1.0))   # подлинная тёмная съёмка — поднять яркость, не трогая dim (ГЕЙТ «чёрный кадр»)
         if br != 1.0: img = C.brighten(img, br)
+        img = efir.apply_grade(img, base, frame, t)
         if base.get("frame"): img = draw_frame_border(img, base.get("source_label", "чужая съёмка"), frame)
         return img
     if typ == "split":
@@ -336,7 +386,8 @@ def pos_xy(pos):
 OV_SIZES = {"plashka": (900, 110), "caption": (820, 90), "year": (520, 220), "number": (560, 260),
             "doc": (1075, 739), "checklist": (560, 420), "timeline": (1400, 140), "date_strip": (1400, 160),
             "split_label": (300, 70), "clock": (260, 260), "scale": (560, 300), "photo_print": (600, 740),
-            "title": (1200, 220), "q": (260, 260)}
+            "title": (1200, 220), "q": (260, 260),
+            "lower_third": (900, 120), "quote": (1600, 420), "wave": (1680, 420), "stamp": (460, 50)}
 
 def pos_xy_safe(pos, w, h):
     """центр оверлея, зажатый внутрь полей 96/54 с учётом его реального размера (ГЕЙТЫ п.3)"""
@@ -345,7 +396,7 @@ def pos_xy_safe(pos, w, h):
     y = min(max(y, SAFE_Y + h / 2), H - SAFE_Y - h / 2)
     return int(round(x)), int(round(y))
 
-DEFAULT_POS = {"doc": "right", "photo_print": "left", "date_strip": "center", "checklist": "left", "clock": "tr"}
+DEFAULT_POS = {"doc": "right", "photo_print": "left", "date_strip": "center", "checklist": "left", "clock": "tr", "lower_third": "bl", "stamp": "tr", "wave": "center", "quote": "center"}
 
 def zone_rect(ov_type, pos=None):
     """приближённый прямоугольник, который занимает оверлей — для гейта «текст на текст» (ЗАДАЧА 2).
@@ -1388,10 +1439,12 @@ OVERLAY = {
     "splice_mark": ov_splice_mark, "kolodec": ov_kolodec,
 }
 
-DIM_BY_TYPE = {"knopka": 0.5, "map": 0.3}  # панели поверх живого кадра темнят его, но не гасят (его команда 26.12);
-# потолок 0.45 — его слово 27.12 («кадр должен читаться как картинка», было 0.5 — тёмные карточки
-# B2-22/23/29, B7-12, B12-10 всё ещё гасили базу сильнее, чем читается)
-MAX_BASE_DIM = 0.45   # жёсткий потолок на ЛЮБОЙ dim базы (в т.ч. заданный вручную в raskadrovka.json)
+DIM_BY_TYPE = {"knopka": 0.5, "map": 0.3, "quote": 0.55, "title": 0.65}  # панели/текстовые кадры
+# темнят живую базу под собой, но не гасят совсем (его команда 26.12); quote/title — ЭФИР 28.12 §2:
+# «кадр затемняется до 45%/35%» (dim 0.55/0.65 — ДОЛЖЕН превышать прежний потолок 0.45, см. ниже)
+MAX_BASE_DIM = 0.66   # жёсткий потолок на ЛЮБОЙ dim базы. Было 0.45 (его слово 27.12, «кадр должен
+# читаться как картинка») — закон «ЭФИР» 28.12 (позднее отменяет раннее) прямо требует 45%/35% для
+# quote/title, поднимаем потолок ровно настолько, чтобы не срезать эти два новых значения
 
 def overlay_dim(frame):
     dims = [DIM_BY_TYPE[ov["type"]] for ov in frame.get("overlays", []) if ov.get("type") in DIM_BY_TYPE]
@@ -1430,3 +1483,4 @@ def used_files(frame):
     return [f for f in out if f]
 
 import shot_extra  # noqa: F401 — второй механик (27.12.2026): 18 доп. наложений + flip/circle, OVERLAY мутируется там
+import efir  # noqa: F401 — «ЭФИР» (28.12.2026): 8 эфирных наложений + карточные базы + новые движения/грейд
