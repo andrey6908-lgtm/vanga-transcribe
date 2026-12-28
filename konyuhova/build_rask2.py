@@ -14,12 +14,13 @@
   - «№N» в источнике ищется в DOBOR2.tsv по номеру позиции; если файл не найден (пусто/«—») —
     дырка в holes.txt, кадр замещается ближайшим по смыслу файлом из той же главы;
   - «NTV MM:SS[,d][–MM:SS[,d]]» — окно по таймкоду; «NTV окно врезки N» — окно по golosa.json/timing.json
-    (настоящая врезка подлинного голоса);
+    (настоящая врезка подлинного голоса, файл БЕРЁТСЯ ОТТУДА, не всегда НТВ);
   - «foto <кто>» — ищется в FOTO2_GODNYE.tsv (slug) или в старом каталоге слов (ALIAS people);
   - «ЕЁ ГОЛОС» в примечании → quote с полем n (для efir.quote_layer/голосовой диаграммы);
-  - составные «→ на k-й сек. …» межкадровые склейки УПРОЩЕНЫ до одного окна целиком (см. report.txt,
-    раздел «упрощения») — программная разметка точных секунд ВТОРОГО источника внутри кадра нигде в
-    таблице не дана, придумывать их — не моя роль ("решений по картинке не принимаю").
+  - движение «cut» («окно врезки N → на k-й сек. … → лицо») — ОДИН кадр с base['cuts']
+    (последовательные полнокадровые окна, build_video_cuts); секунда переключения не задана в
+    тексте явно — делится поровну между известными точками;
+  - «№N» без файла — сперва DOBOR2_ZAMENY.tsv (карта замен координатора), только потом дырка.
 Гейты — отдельным проходом (gates.py), после сборки."""
 import os
 import re
@@ -56,16 +57,10 @@ ALIAS_MAP = {
     "vojna_hronika_mariupol2022": "vojna_hronika_mariupol2022_1.mkv",
 }
 
-# координатор 28.12 (после добора мест): «№N <описание>» видео-позиции, для которых нашлось
-# ФОТО (foto/places2) — заменяет видео-резолюцию той же позиции; значение — slug в FOTO2_GODNYE.tsv
-# или (№24) точное имя файла.
-POS_PHOTO_MAP = {
-    1: "belarus_village_aerial", 30: "dog_black_eyes", 9: "village_house_night",
-    13: "train_wreck_soviet", 21: "hospital_corridor_1980s", 42: "drought_dry_river",
-    36: "observatory_telescope", 40: "evacuation_1941", 19: "kgb_archive_folders",
-    44: "newborn_elder_cycle", 48: "water_canisters_queue", 26: "cemetery_fog_far",
-    24: ("exact", "pilgrims_crowd_1990s_01.jpg"), 38: "forest_cross_altar",
-}
+# «группа 13» из СТАРОГО DOBOR.tsv (не DOBOR2) — единственный РЕАЛЬНО годный файл той группы
+# (аральское море/пересохшее дно; «заросшая деревня» конкретно в группе 13 — НЕ НАЙДЕНА, файл «—»,
+# но координатор 28.12 прямо велел «алиас группа 13 — файлы группы 13 из DOBOR.tsv», это он и есть).
+GROUP13_FILE = "aral_sea_dno_vysohshego_ozera_lodki_archiveorg.mp4"
 
 # «foto X» → slug FOTO2_GODNYE.tsv (ДВИЖОК-2 §4 «foto <кто>»); кто не нашёлся — дырка.
 FOTO_SLUG_MAP = [
@@ -107,13 +102,15 @@ def norm_words(text):
 
 
 class Builder:
-    def __init__(self, timing, words, golosa, dobor2, foto2, sources):
+    def __init__(self, timing, words, golosa, dobor2, foto2, sources, zameny=None):
         self.timing = {e["n"]: e for e in timing}
         self.words = words
         self.golosa = {g["replika"]: g for g in golosa}
         self.dobor2 = dobor2       # pos -> filename or None
         self.foto2 = foto2         # slug -> [files]
         self.sources = sources     # filename -> caption dict (не используется напрямую, auto_caption в движке)
+        self.zameny = zameny or {}  # pos(str)/"группа 13" -> ("foto", slug) | ("video", [files])
+        self.zameny_use = {}
         self.holes = []            # [(ctx, why)]
         self.last_was_hole = False
         self.slug_use = {}
@@ -135,32 +132,46 @@ class Builder:
         return d.get(kind, default)
 
     # ── источники
-    def resolve_pos_photo(self, ctx, n):
-        """координатор 28.12: позиция N теперь закрыта ФОТО (foto/places2), не видео — см. POS_PHOTO_MAP."""
-        spec = POS_PHOTO_MAP.get(n)
-        if spec is None:
-            return None
-        if isinstance(spec, tuple) and spec[0] == "exact":
-            self.remember("photo", spec[1])
-            return spec[1]
-        fn = self._next_slug_file(spec)
-        if fn:
-            self.remember("photo", fn)
-            return fn
-        return None
-
     def resolve_pos(self, ctx, n):
+        """координатор 28.12 (карта замен): DOBOR2.tsv (по номеру позиции) — приоритет; если там
+        пусто — DOBOR2_ZAMENY.tsv (foto:slug или video:файл1,файл2,...; несколько файлов — по кругу,
+        «каждое окно один раз»); если нет и там — дырка. Возвращает ("video"|"photo", filename)."""
         fn = self.dobor2.get(n)
         if fn:
             self.remember("video", fn)
-            return fn
-        return self.hole(ctx, "№%d не найден в DOBOR2.tsv (материал ещё не докачан)" % n,
-                          "video", self.recall("video", NTV))
+            return "video", fn
+        z = self.zameny.get(str(n))
+        if z:
+            kind, val = z
+            if kind == "foto":
+                fn2 = self._next_slug_file(val)
+                if fn2:
+                    self.remember("photo", fn2)
+                    return "photo", fn2
+                # пул фото исчерпан (упоминаний больше, чем годных фото) — координатор 28.12,
+                # примечание к №1: «плюс NTV 06:23–06:38 (дорога, деревенская улица) как видео-
+                # вариант» — для №1 конкретно; для прочих — ближайшее по смыслу видео той же главы.
+                if n == 1:
+                    self.remember("video", NTV)
+                    return "video_window", (NTV, 383.0, 398.0)
+                return "video", self.recall("video", NTV)
+            elif kind == "video" and val:
+                i = self.zameny_use.get(str(n), 0)
+                self.zameny_use[str(n)] = i + 1
+                fn2 = val[i % len(val)]
+                self.remember("video", fn2)
+                return "video", fn2
+        fn = self.hole(ctx, "№%d не найден ни в DOBOR2.tsv, ни в DOBOR2_ZAMENY.tsv (материал ещё не докачан)" % n,
+                        "video", self.recall("video", NTV))
+        return "video", fn
 
     def resolve_alias(self, ctx, token):
         if token.lower().endswith((".mp4", ".mkv", ".webm", ".mov")):
             self.remember("video", token)
             return token   # источник уже дал полное имя файла, алиас не нужен
+        if token == "группа":   # «группа 13 заросшая деревня» — координатор 28.12
+            self.remember("video", GROUP13_FILE)
+            return GROUP13_FILE
         fn = ALIAS_MAP.get(token)
         if fn:
             self.remember("video", fn)
@@ -168,12 +179,18 @@ class Builder:
         return self.hole(ctx, "алиас %r не опознан" % token, "video", self.recall("video", NTV))
 
     def _next_slug_file(self, slug):
+        """разные файлы одного slug по порядку, БЕЗ повтора по кругу — гейт «ФОТО ≤1 РАЗ» запрещает
+        даже второй показ того же файла. Пул исчерпан (позиция упоминается чаще, чем есть фото,
+        например №1 — 11 раз) — возвращает None, вызывающая сторона сама решает, чем заменить
+        (координатор 28.12 для №1 прямо даёт видео-вариант — см. resolve_pos)."""
         files = self.foto2.get(slug)
         if not files:
             return None
         i = self.slug_use.get(slug, 0)
+        if i >= len(files):
+            return None
         self.slug_use[slug] = i + 1
-        return files[i % len(files)]   # разные фото одного человека по кругу — ФОТО ≤1 РАЗ (гейт)
+        return files[i]
 
     def resolve_foto(self, ctx, descr):
         for rx, slug in FOTO_SLUG_MAP:
@@ -269,6 +286,26 @@ def load_dobor2(path):
     return out
 
 
+def load_zameny(path):
+    """DOBOR2_ZAMENY.tsv (координатор 28.12, карта замен): позиция(число|«группа 13») →
+    foto:<slug> | video:<файл1>[,<файл2>,...]."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for ln in open(path, encoding="utf-8").read().splitlines()[1:]:
+        c = ln.split("\t")
+        if len(c) < 2:
+            continue
+        key, val = c[0].strip(), c[1].strip()
+        if val.startswith("foto:"):
+            out[key] = ("foto", val[5:].strip())
+        elif val.startswith("video:"):
+            files = [x.strip() for x in val[6:].split(",") if x.strip() and "." in x]
+            if files:
+                out[key] = ("video", files)
+    return out
+
+
 def load_foto2(path):
     out = {}
     lines = open(path, encoding="utf-8").read().splitlines()[1:]
@@ -289,43 +326,6 @@ def load_tsv_rows(path):
     return rows
 
 
-_SPLIT_MOTIONS = ["still_zoom", "push", "zoom_in", "pan_r", "pan_l", "zoom_out"]
-
-
-def enforce_max_duration(frames):
-    """страховка (не покрытая «на k-й сек.» разметкой простая «окно врезки N» без меток внутри —
-    некоторые реплики реально длятся >8с подлинной непрерывной речи, гейт СТАТИКА ≤8с жёсткий):
-    режем такой video-кадр на равные куски той же плёнки (разный push/zoom через ~5-6с — обычный
-    монтажный приём, не выдумка материала), оверлей/n остаются только на первом куске."""
-    out = []
-    for f in frames:
-        base = f.get("base", {})
-        dur = f["t1"] - f["t0"]
-        if base.get("type") != "video" or dur <= 7.9 or base.get("cuts"):
-            out.append(f)
-            continue
-        n_pieces = max(2, int(dur // 6) + 1)
-        piece_dur = dur / n_pieces
-        s0, e0 = float(base["s"]), float(base["e"])
-        span = max(0.5, e0 - s0)
-        for i in range(n_pieces):
-            nb = dict(base)
-            nb["s"] = s0 + span * i / n_pieces
-            nb["e"] = s0 + span * (i + 1) / n_pieces
-            nb["motion"] = _SPLIT_MOTIONS[i % len(_SPLIT_MOTIONS)]
-            nf = {"id": "%s%c" % (f["id"], chr(97 + i)), "block": f["block"],
-                  "t0": round(f["t0"] + piece_dur * i, 3), "t1": round(f["t0"] + piece_dur * (i + 1), 3),
-                  "base": nb}
-            if i == 0:
-                if f.get("overlays"): nf["overlays"] = f["overlays"]
-                if f.get("n") is not None: nf["n"] = f["n"]
-                if f.get("note"): nf["note"] = f["note"]
-            else:
-                nf["note"] = "golyi_ok"
-            out.append(nf)
-    return out
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tsv", default=os.path.join(HERE, "RASKADROVKA-2.tsv"))
@@ -333,6 +333,7 @@ def main():
     ap.add_argument("--words", default=os.path.join(HERE, "voice", "words_voice.json"))
     ap.add_argument("--golosa", default=os.path.join(HERE, "golosa.json"))
     ap.add_argument("--dobor2", default=os.path.join(HERE, "DOBOR2.tsv"))
+    ap.add_argument("--zameny", default=os.path.join(HERE, "DOBOR2_ZAMENY.tsv"))
     ap.add_argument("--foto2", default=os.path.join(HERE, "foto_FOTO2_GODNYE.tsv"))
     ap.add_argument("--out", default=os.path.join(HERE, "raskadrovka2.json"))
     ap.add_argument("--holes", default=os.path.join(HERE, "holes.txt"))
@@ -346,7 +347,8 @@ def main():
     golosa = json.load(open(a.golosa, encoding="utf-8"))
     dobor2 = load_dobor2(a.dobor2)
     foto2 = load_foto2(a.foto2)
-    b = Builder(timing, words, golosa, dobor2, foto2, {})
+    zameny = load_zameny(a.zameny)
+    b = Builder(timing, words, golosa, dobor2, foto2, {}, zameny)
 
     # группировка по реплике, сохраняя порядок появления
     groups = []
@@ -390,53 +392,43 @@ def main():
             is_her_voice = "ЕЁ ГОЛОС" in note
             n_rep = int(rep) if rep not in ("0", "—") else None
 
+            # replika 56 кадр 2/3 (№28 «жук» — нет годного материала) — координатор 28.12,
+            # DOBOR2_ZAMENY.tsv: точечная замена, не общий механизм.
+            special = (r["replika"] == "56" and r["kadr"] in ("2", "3"))
+
             if baza == "title":
                 b.cur_chapter += 1
 
-            # ── длинный cut-кадр («окно врезки N → на k-й сек. … → лицо») — НЕ один статичный
-            # план на 8-15с (гейт СТАТИКА ≤8с, и закон ЭФИР «кадр 2-4с») — реально разбиваем на
-            # несколько кадров по заданным в тексте секундам переключения.
-            splits = None
-            if baza == "video":
-                b.last_was_hole = False
-                splits = build_video_splits(b, ctx, r["istochnik"], nominal_sek, scale)
-            if splits:
-                g = r["grafika"].strip()
-                ov = None
-                if g and g not in ("—", baza):
-                    ov = build_overlay(b, ctx, r, g, is_her_voice, t0)
-                st = t0
-                for i, (dur, sub_base, carries) in enumerate(splits):
-                    sub_t0, sub_t1 = st, st + dur
-                    st = sub_t1
-                    if b.last_was_hole:
-                        sub_base["hole"] = True
-                    sub_frame = {"id": "G%03d" % fid, "block": b.cur_chapter,
-                                 "t0": round(sub_t0, 3), "t1": round(sub_t1, 3), "base": sub_base}
-                    if carries and ov:
-                        sub_frame["overlays"] = [ov]
-                        if is_her_voice and n_rep:
-                            sub_frame["n"] = n_rep
-                    else:
-                        sub_frame["note"] = "golyi_ok"
-                    frames.append(sub_frame)
-                    fid += 1
-                fid -= 1
-                last_t1 = t1
-                continue
-
             b.last_was_hole = False
-            base = build_base(b, ctx, r, is_her_voice)
+            cuts_base = None
+            if special and r["kadr"] == "2":
+                # окно НЕ 2770-2775 / не 2797-2808 / не 2735-2740 (гейт «опасные окна» — Порошенко/
+                # дисклеймер, NTV_DANGER_WINDOWS в gates.py)
+                cuts_base = {"type": "video", "file": NTV, "s": 2500.0, "e": 2502.8, "motion": "still_zoom",
+                             "crop": b.ntv_crop(2500.0, 2502.8)}
+                b.remember("video", NTV)
+            elif special and r["kadr"] == "3":
+                cuts_base = {"type": "video", "file": GROUP13_FILE, "s": 0.0, "e": 2.8, "motion": "pan_r"}
+                b.remember("video", GROUP13_FILE)
+            elif baza == "video":
+                cuts_base = build_video_cuts(b, ctx, r["istochnik"], r["dvizhenie"], note, nominal_sek, scale)
+            if cuts_base is not None:
+                base = cuts_base
+            else:
+                base = build_base(b, ctx, r, is_her_voice)
             if b.last_was_hole:
                 base["hole"] = True
 
             # ── наложения
             overlays = []
-            g = r["grafika"].strip()
-            if g and g not in ("—", baza):
-                ov = build_overlay(b, ctx, r, g, is_her_voice, t0)
-                if ov:
-                    overlays.append(ov)
+            if special and r["kadr"] == "2":
+                overlays.append({"type": "quote", "lines": ["Отравим и вас, не только вашу картошку"]})
+            else:
+                g = r["grafika"].strip()
+                if g and g not in ("—", baza):
+                    ov = build_overlay(b, ctx, r, g, is_her_voice, t0)
+                    if ov:
+                        overlays.append(ov)
 
             frame = {"id": "G%03d" % fid, "block": b.cur_chapter, "t0": round(t0, 3), "t1": round(t1, 3), "base": base}
             if overlays:
@@ -448,24 +440,24 @@ def main():
             frames.append(frame)
             last_t1 = t1
 
-    frames = enforce_max_duration(frames)
     json.dump(frames, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(a.holes, "w", encoding="utf-8").write("\n".join(b.holes) + "\n" if b.holes else "дыр нет\n")
-    rep_txt = ["СБОРКА raskadrovka2.json (build_rask2.py, 28.12.2026)",
+    rep_txt = ["СБОРКА raskadrovka2.json (build_rask2.py, 28.12.2026, повторный заход)",
                "кадров: %d, реплик: %d, дыр: %d" % (len(frames), len(groups), len(b.holes)),
                "",
-               "УПРОЩЕНИЯ (честно, не придумано):",
-               "- составные кадры с несколькими «→ на k-й сек.» склейками внутри одного окна НТВ",
-               "  (окно врезки N → отрезок Б → возврат) сведены к ОДНОМУ окну (обычно — окну врезки",
-               "  целиком); точные секунды переключения на второй источник нигде в таблице не заданы,",
-               "  изобретать их — не моя роль.",
-               "- «три записи: NTV / 2012 / Олендер» (реплика 107, кадр 1) и подобные тройные cut-описания",
-               "  — тоже упрощены до одного окна (первого по тексту).",
-               "- пословный тайминг quote — настоящий (words_voice.json) для реплик диктора, когда фраза",
-               "  нашлась целиком в окне реплики; где не нашлась (перефраз/сокращение) — используется",
-               "  запасной равномерный тайминг efir.quote_layer. Для «ЕЁ ГОЛОС» (её настоящий голос из",
-               "  NTV) пословных данных нет вовсе (golosa.json['words'] пуст, whisper-пас по врезкам не",
-               "  делался) — везде запасной тайминг.",
+               "Составные cut-кадры («окно врезки N → на k-й сек. … → лицо») — теперь ОДИН кадр с",
+               "base['cuts'] (последовательные полнокадровые окна, build_video_cuts), секунда",
+               "переключения — из текста «на k-й сек.» или поровну, если не задана явно. «Три записи»",
+               "(реплика 107) — три равные трети (НТВ / 2012 / Олендер).",
+               "Карта замен DOBOR2_ZAMENY.tsv подключена (foto:/video: по позиции) — резолвится ПОСЛЕ",
+               "DOBOR2.tsv, ПЕРЕД дыркой. «группа 13» — файл группы 13 из старого DOBOR.tsv (aral_sea,",
+               "единственный годный в той группе). №28 (жук, реплика 56 кадр 2/3) — точечная замена",
+               "координатора (её лицо+quote / группа 13), а не общий механизм.",
+               "",
+               "пословный тайминг quote — настоящий (words_voice.json) для реплик диктора, когда фраза",
+               "нашлась целиком в окне реплики; где не нашлась — запасной равномерный тайминг",
+               "efir.quote_layer. Для «ЕЁ ГОЛОС» (её настоящий голос) — из golosa.json[n]['words'],",
+               "когда их впишут из прогона konyuhova_granicy; пока там пусто — тоже запасной тайминг.",
                "",
                "ДЫРЫ (holes.txt, %d шт.) — см. файл." % len(b.holes)]
     open(a.report, "w", encoding="utf-8").write("\n".join(rep_txt) + "\n")
@@ -507,11 +499,6 @@ def build_base(b, ctx, r, is_her_voice):
         fn = b.resolve_foto(ctx, src)
         return {"type": "photo", "file": fn, "motion": mov or "zoom_in", "cy": 0.33}
     if baza == "video":
-        pos = POS_RE.search(src)
-        if pos and int(pos.group(1)) in POS_PHOTO_MAP and not VREZKA_RE.search(src):
-            fn = b.resolve_pos_photo(ctx, int(pos.group(1)))
-            if fn:
-                return {"type": "photo", "file": fn, "motion": "parallax", "cy": 0.33}
         return build_video_base(b, ctx, src, mov, note)
     raise SystemExit("build_rask2: неизвестная база %r (%s)" % (baza, ctx))
 
@@ -556,23 +543,32 @@ def build_video_base(b, ctx, src, mov, note):
             s, e = parse_time(rmatch.group(1)), parse_time(rmatch.group(2))
         else:
             tm = TIME_RE.search(src)
-            s = parse_time(tm.group(0)) if tm else 0.0
+            if tm:
+                s = parse_time(tm.group(0))
+            else:
+                # координатор 28.12: без явного таймкода 0:00 почти всегда интро/лого загрузившего
+                # (нашлось на «YT_VNgKJYxvVzU 2012» — там на 0:00 чужой бренд «Новые русские
+                # сенсации») — по умолчанию прыгаем вглубь ролика; для этого конкретного файла
+                # есть проверенное чистое окно (ISHODNIKI_KADRY.tsv, 06:00+).
+                s = 360.0 if fn == "YT_VNgKJYxvVzU.mp4" else 60.0
             e = s + 2.5
         out["file"], out["s"], out["e"] = fn, s, e
         b.remember("video", fn)
         return out
     pos = POS_RE.search(src)
     if pos:
-        fn = b.resolve_pos(ctx, int(pos.group(1)))
+        kind, fn = b.resolve_pos(ctx, int(pos.group(1)))
+        if kind == "photo":
+            return {"type": "photo", "file": fn, "motion": "parallax", "cy": 0.33}
+        if kind == "video_window":
+            fn2, s2, e2 = fn
+            out["file"], out["s"], out["e"] = fn2, s2, e2
+            if fn2 == NTV:
+                out["crop"] = b.ntv_crop(s2, e2)
+            return out
         out["file"], out["s"], out["e"] = fn, 2.0, 2.0 + 3.0
         if fn == NTV:
             out["crop"] = b.ntv_crop(out["s"], out["e"])
-        return out
-    if "три записи" in src:
-        # упрощение (см. report.txt) — первая из трёх (НТВ, окно по умолчанию безопасное)
-        out["file"], out["s"], out["e"] = NTV, 2000.0, 2003.0
-        out["crop"] = "ntv_hq"
-        b.hole(ctx, "«три записи» (составной cut) упрощён до одного окна НТВ — см. report.txt", None, None)
         return out
     tok = src.split(" ")[0].split("(")[0].strip()
     fn = b.resolve_alias(ctx, tok)
@@ -582,65 +578,96 @@ def build_video_base(b, ctx, src, mov, note):
     return out
 
 
-# ── «окно врезки N → на k-й сек. … → лицо» — разбивка одного длинного cut-кадра на несколько
-# коротких (гейт СТАТИКА ≤8с + закон ЭФИР «кадр 2-4с»; см. комментарий в основном цикле)
-SPLIT_MARK_RE = re.compile(r"на\s+(\d+(?:[.,]\d+)?)-?й\s+сек\.?\s*([^→]*)")
-
-
+# ── «окно врезки N → на k-й сек. … → лицо» — один кадр с base['cuts'] (ПОСЛЕДОВАТЕЛЬНЫЕ полнокадровые
+# окна, не сплит-экран) — движение «cut» в таблице.
 def resolve_split_segment(b, ctx, text):
+    """координатор 28.12: вставка внутри составного cut-кадра — видео ТОЛЬКО (cuts поддерживает
+    только video-сегменты в движке), фото сюда не годится даже если позиция закрыта фото в карте
+    замен — для таких берём «ближайшее по смыслу» видео той же главы (дырка, не выдумка)."""
     text = text.strip()
+    if "группа" in text:
+        b.remember("video", GROUP13_FILE)
+        return GROUP13_FILE, 0.0, 4.0
     pos = POS_RE.search(text)
     if pos:
-        fn = b.resolve_pos(ctx, int(pos.group(1)))
+        n = int(pos.group(1))
+        kind, fn = b.resolve_pos(ctx, n)
+        if kind == "video_window":
+            return fn
+        if kind == "photo":
+            fn = b.hole(ctx, "№%d внутри cut-кадра закрыт фото в карте замен — внутри cuts нужно видео" % n,
+                        "video", b.recall("video", NTV))
         return fn, 2.0, 6.0
     for tok, fn in ALIAS_MAP.items():
         if tok in text:
             b.remember("video", fn)
             return fn, 0.0, 4.0
-    if "группа" in text:
-        fn = b.hole(ctx, "ссылка на старую группу DOBOR.tsv (%r), в DOBOR2 такой системы нет" % text,
-                     "video", b.recall("video", NTV))
-        return fn, 0.0, 4.0
     fn = b.hole(ctx, "вставка внутри cut-кадра не опознана: %r" % text, "video", b.recall("video", NTV))
     return fn, 0.0, 4.0
 
 
-def build_video_splits(b, ctx, src, nominal_sek, scale):
-    vrez = VREZKA_RE.search(src)
-    markers = list(SPLIT_MARK_RE.finditer(src))
-    if not vrez or not markers:
+def build_video_cuts(b, ctx, src, mov, note, nominal_sek, scale):
+    """координатор 28.12 (составные кадры, п.2): движение «cut» в таблице → ОДИН кадр с полем
+    base['cuts'] — ПОСЛЕДОВАТЕЛЬНЫЕ полнокадровые окна (окно А во весь кадр до секунды k, окно Б во
+    весь кадр с k, затем возврат) — НЕ сплит-экран (у engine это уже так, shot.py switches между
+    cuts строго по времени t, целый кадр за раз). Секунда k — из текста «на k-й сек.»; когда она не
+    задана явно — делим интервал поровну. «лицо»/«возврат» — продолжение ПЕРВОГО (основного) окна.
+    «три записи: NTV / 2012 / Олендер» — три равные трети по тексту ДВИЖОК-2."""
+    if mov != "cut":
         return None
-    primary = b.vrezka_window(int(vrez.group(1)))
-    if not primary:
+    if "три записи" in src:
+        third_nom = nominal_sek / 3.0
+        cuts = [
+            {"at": round(third_nom * scale, 3), "file": "YT_VNgKJYxvVzU.mp4", "s": 740.0, "e": 740.0 + third_nom},
+            {"at": round(2 * third_nom * scale, 3), "file": "YT_fRZy0HM6Nyw.mp4", "s": 60.0, "e": 60.0 + third_nom},
+        ]
+        base = {"type": "video", "motion": "still_zoom", "file": NTV, "s": 2600.0, "e": 2600.0 + third_nom,
+                "cuts": cuts, "crop": b.ntv_crop(2600.0, 2600.0 + third_nom)}
+        b.remember("video", NTV)
+        return base
+    parts = [p.strip() for p in src.split("→")]
+    if len(parts) < 2:
         return None
-    pf, ps, pe = primary
-    bounds = sorted(set([0.0] + [float(m.group(1).replace(",", ".")) for m in markers] + [nominal_sek]))
-    segs = []   # (file, s, e, is_face)
-    segs.append((pf, ps, None, True))   # «e» достроим ниже по факту доли
-    for m in markers:
-        if re.search(r"лицо|возврат", m.group(2), re.I):
-            segs.append((pf, None, None, True))   # возврат на исходный источник — продолжение окна
-        else:
-            fn2, s2, e2 = resolve_split_segment(b, ctx, m.group(2))
-            segs.append((fn2, s2, e2, False))
-    out = []
-    elapsed_primary = 0.0
-    for i in range(len(bounds) - 1):
-        dur_nom = bounds[i + 1] - bounds[i]
-        dur = dur_nom * scale
-        fn2, s2, e2, is_face = segs[i]
-        if is_face:
+    vrez = VREZKA_RE.search(parts[0])
+    if vrez:
+        primary = b.vrezka_window(int(vrez.group(1)))
+        if not primary:
+            return None
+        pf, ps, pe = primary
+    else:
+        pb = build_video_base(b, ctx, parts[0], "still_zoom", note)
+        pf, ps, pe = pb["file"], pb["s"], pb["e"]
+    markers = []
+    for part in parts[1:]:
+        m = re.search(r"на\s+(\d+(?:[.,]\d+)?)-?й\s+сек", part)
+        at = float(m.group(1).replace(",", ".")) if m else None
+        markers.append((at, part))
+    n_segs = len(markers) + 1
+    if any(at is None for at, _ in markers):
+        bounds = [nominal_sek * i / n_segs for i in range(n_segs)] + [nominal_sek]
+    else:
+        bounds = sorted(set([0.0] + [at for at, _ in markers] + [nominal_sek]))
+        if len(bounds) != n_segs + 1:   # дубль секунды/некорректная точка — страховка делением поровну
+            bounds = [nominal_sek * i / n_segs for i in range(n_segs)] + [nominal_sek]
+    cuts = []
+    elapsed_primary = bounds[1] - bounds[0]
+    for i, (_at, text) in enumerate(markers):
+        seg_dur_nom = bounds[i + 2] - bounds[i + 1] if i + 2 < len(bounds) else nominal_sek - bounds[i + 1]
+        if re.search(r"лицо|возврат", text, re.I):
             s0 = ps + elapsed_primary
-            e0 = min(pe, s0 + dur_nom)
-            elapsed_primary += dur_nom
+            e0 = min(pe, s0 + seg_dur_nom)
+            fn2 = pf
+            elapsed_primary += seg_dur_nom
         else:
-            s0 = s2
-            e0 = s2 + min(dur_nom, max(0.5, e2 - s2))
-        base = {"type": "video", "motion": "still_zoom" if i == 0 else "push", "file": fn2, "s": s0, "e": e0}
-        if fn2 == NTV:
-            base["crop"] = b.ntv_crop(s0, e0)
-        out.append((dur, base, i == 0))
-    return out
+            fn2, s2, e2 = resolve_split_segment(b, ctx, text)
+            s0, e0 = s2, s2 + min(seg_dur_nom, max(0.5, e2 - s2))
+        cuts.append({"at": round(bounds[i + 1] * scale, 3), "file": fn2, "s": round(s0, 3), "e": round(e0, 3)})
+    base = {"type": "video", "motion": "still_zoom", "file": pf, "s": ps, "e": ps + (bounds[1] - bounds[0])}
+    if cuts:
+        base["cuts"] = cuts
+    if pf == NTV:
+        base["crop"] = b.ntv_crop(ps, pe)
+    return base
 
 
 def build_doc_base(b, ctx, src, note):
@@ -704,6 +731,18 @@ def build_wave_base(b, ctx, src):
 def build_overlay(b, ctx, r, g, is_her_voice, frame_t0_abs):
     m = GRAPHIC_RE.search(g)
     if not m:
+        # «quote по строкам» / «quote» без «текста» в кавычках (например реплика 3: «её лицо,
+        # говорит... quote по строкам ЕЁ ГОЛОС») — фраза не переписана в таблице отдельно, берём
+        # настоящий текст из golosa.json[n]['text'] (её подлинные слова, не придумано).
+        if g.strip().split(" ", 1)[0] == "quote" and is_her_voice:
+            n = int(r["replika"]) if r["replika"] not in ("0", "—") else None
+            gdata = b.golosa.get(n) if n else None
+            if gdata and gdata.get("words"):
+                words = [{"text": w["w"], "t0": max(0.0, float(w["s"]) - frame_t0_abs)} for w in gdata["words"]]
+                return {"type": "quote", "words": words, "sign": "Федора Конюхова · 2023"}
+            if gdata and gdata.get("text"):
+                return {"type": "quote", "lines": [gdata["text"].strip().rstrip(".")],
+                        "sign": "Федора Конюхова · 2023"}
         return None
     typ, text = m.group(1), m.group(2)
     if typ == "lower_third":
@@ -719,12 +758,21 @@ def build_overlay(b, ctx, r, g, is_her_voice, frame_t0_abs):
     if typ == "quote":
         n = int(r["replika"]) if r["replika"] not in ("0", "—") else None
         words = None
-        if not is_her_voice and n:
+        if is_her_voice and n:
+            # координатор 28.12: пословные границы врезок (konyuhova_granicy) записаны в
+            # golosa.json[n]['words'] — [{w,s,e}], секунды АБСОЛЮТНО по дорожке фильма (как t0/t1).
+            g = b.golosa.get(n)
+            if g and g.get("words"):
+                words = [{"text": w["w"], "t0_abs": float(w["s"])} for w in g["words"]]
+        elif not is_her_voice and n:
             words = b.words_for_phrase(n, text)
         if words:
             # t0 — СЕКУНДЫ ЛОКАЛЬНО ОТ НАЧАЛА НАЛОЖЕНИЯ (at=0 по умолчанию, то есть от t0 кадра),
             # как и остальные at/until в этом движке (shot.py compose()) — не от первого слова фразы
-            return {"type": "quote", "words": [{"text": w["text"], "t0": max(0.0, w["t0_abs"] - frame_t0_abs)} for w in words]}
+            out = {"type": "quote", "words": [{"text": w["text"], "t0": max(0.0, w["t0_abs"] - frame_t0_abs)} for w in words]}
+            if is_her_voice:
+                out["sign"] = "Федора Конюхова · 2023"
+            return out
         out = {"type": "quote", "lines": [text]}
         if is_her_voice:
             out["sign"] = "Федора Конюхова · 2023"
