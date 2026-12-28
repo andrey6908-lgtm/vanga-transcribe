@@ -1289,11 +1289,10 @@ def main():
     def _apply_crop_rules(base):
         if not isinstance(base, dict):
             return
-        if base.get("file") == NTV_FILE and base.get("crop") != "ntv_hq":
-            # было "in ('bl','zoom')" — кадры, у которых crop вообще не был выставлен (None), условию
-            # не попадали и оставались БЕЗ кропа после каждой пересборки (F029/F060/F150/F160/F202/F302
-            # регрессировали так минимум дважды, 28.12). НТВ без ntv_hq быть не должно вообще — условие
-            # сделано безусловным по файлу.
+        if base.get("file") == NTV_FILE:
+            # координатор 28.12: блокер «НТВ-кадр без crop быть не должно ни одного» — ставим
+            # ntv_hq БЕЗУСЛОВНО для любой НТВ-базы (video/rewind/split_freeze/windows3-items), а не
+            # только там, где в таблице был явный crop=bl/zoom (часть строк токен просто не несла)
             base["crop"] = "ntv_hq"
         elif base.get("file") == NEWYORK_FILE:
             base["crop"] = "bottom"
