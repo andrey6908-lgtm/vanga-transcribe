@@ -193,11 +193,17 @@ def draw_frame_border(img, label=None, frame=None):
 
 def _rewind_frames(file, s, e, crop):
     """декодирует [s,e] файла ОДИН раз по порядку (прямо), отдаёт список PIL-кадров (RGB) — перестановка
-    задом наперёд и ускорение делает render_base по времени кадра (base "rewind")"""
+    задом наперёд и ускорение делает render_base по времени кадра (base "rewind").
+    Декодируется и кэшируется в ПОЛОВИННОМ разрешении (W/2×H/2), не W×H — после замены НТВ на
+    1920×1080 полное разрешение держало в памяти ~550 кадров по 6+ МБ (≈3,4 ГБ на одно окно 22с),
+    раннер уходил в своп и 2-3-минутная проба растягивалась на 25-30+ минут без падения и без ошибки
+    (его находка 28.12, K5 висел трижды). В половинном разрешении то же окно — ~0,8 ГБ; апскейл до
+    W×H — в render_base, на ОДНОМ кадре за раз, не на всех 550."""
     key = (file, round(float(s), 2), round(float(e), 2), crop)
     if key in _REWIND: return _REWIND[key]
     cx, cy, zb = CROP_BIAS.get(crop, CROP_BIAS["none"])
-    v = C.Vid(file, src_start=s, size=(W, H), fps=FPS, cx=cx, cy=cy, zoom=zb)
+    hw, hh = W // 2, H // 2
+    v = C.Vid(file, src_start=s, size=(hw, hh), fps=FPS, cx=cx, cy=cy, zoom=zb)
     n = max(1, int(round((e - s) * FPS)))
     frames = [v.at(i / FPS).convert("RGB") for i in range(n)]
     try:
@@ -266,7 +272,7 @@ def render_base(base, t, dur, frame):
         n = len(frames); span = max(0.05, e - s)
         pos = max(0.0, span - speed * t)
         idx = min(n - 1, max(0, int(pos * FPS)))
-        img = frames[idx].copy()
+        img = frames[idx].resize((W, H), Image.LANCZOS)   # кэш в половинном разрешении — апскейл ОДНОГО кадра, не всех
         jy = int(round(2.5 * math.sin(t * 37.0) + 0.6 * math.sin(t * 71.0)))   # дрожание 2-3px
         if jy:
             shifted = Image.new("RGB", img.size, (4, 4, 5)); shifted.paste(img, (0, jy)); img = shifted
