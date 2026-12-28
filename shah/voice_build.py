@@ -9,11 +9,14 @@
 Падает, если обнаружено перекрытие реплик (сверка после сборки). Текст реплик нигде не меняется."""
 import json, os, subprocess, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(HERE, "voice"); SR = 48000
-LEAD = 0.30; GAP = 0.45; GAP_BLOCK = 0.55; GOLOS_PAD = 0.40; TAIL = 0.05; END_SILENCE = 1.0
+LEAD = 0.22; GAP = 0.34; GAP_BLOCK = 0.45;  # ЕГО СЛОВО 28.12 «динамичнее, чуть быстрее»: паузы короче
+TEMPO = float(os.environ.get("VOICE_TEMPO", "1.07"))  # его слово 28.12: речь диктора чуть быстрее (atempo без смены тона)
+GOLOS_PAD = 0.40; TAIL = 0.05; END_SILENCE = 1.0
 
 
-def load(p):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
+def load(p, tempo=1.0):
+    af = ["-af", "atempo=%.3f" % tempo] if abs(tempo - 1.0) > 1e-3 else []
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p] + af + ["-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
 
@@ -36,7 +39,7 @@ def main():
             clip_path = os.path.join(V, "clips", "seg_%03d.mp3" % s["n"])
         if not os.path.exists(clip_path):
             sys.exit("нет клипа: %s" % clip_path)
-        a = load(clip_path)
+        a = load(clip_path, 1.0 if is_golos else TEMPO)
         if not is_golos:
             a = trim(a)
 
