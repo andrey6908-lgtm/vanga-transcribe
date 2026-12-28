@@ -277,6 +277,23 @@ def _ntv_bases(base):
             yield b
 
 
+def gate_photo_caption_source(frames, warn):
+    """предупреждение (не блокер — находка 28.12, F306): caption без явного text на базе-фото тянет
+    auto_caption(file); если файла нет в sources.tsv — раньше движок отдавал имя файла целиком прямо в
+    кадр (блокер «имя файла в кадре»). sources.tsv в этом движке сейчас ВООБЩЕ не существует (скопирован
+    из f011/, не перенесён) — auto_caption уже починен (пустая строка вместо имени файла, подписи просто
+    не будет), поэтому утечки в кадр больше нет; оставлено предупреждением — список, каким фото нужна
+    подлинная подпись в sources.tsv, когда её туда добавят."""
+    for f in frames:
+        b = f.get("base", {})
+        if b.get("type") != "photo": continue
+        for ov in f.get("overlays", []):
+            if ov.get("type") == "caption" and not ov.get("text"):
+                if not S.sources().get(b.get("file")):
+                    warn.append("ПОДПИСЬ БЕЗ ИСТОЧНИКА: кадр %s, фото %r — caption без text и без записи "
+                                "в sources.tsv (подписи не будет, не имя файла)" % (f["id"], b.get("file")))
+
+
 def gate_ntv_crop_required(frames, bad):
     for f in frames:
         for b in _ntv_bases(f.get("base")):
@@ -319,6 +336,7 @@ def run(path, block=None):
     gate_voice_slots(frames_all, bad)
     gate_ntv_crop_required(frames_all, bad)     # координатор 28.12: НТВ-кадр без crop — блокер
     gate_ntv_danger_windows(frames_all, warn)   # координатор 28.12: Порошенко/дисклеймер — предупреждение
+    gate_photo_caption_source(frames_all, warn) # находка 28.12 (F306): подпись-фото без sources.tsv
     report = {"block": block, "frames_checked": len(frames), "frames_total": len(frames_all), "bad": bad, "warn": warn}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(report, open(os.path.join(HERE, "out", "gates_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

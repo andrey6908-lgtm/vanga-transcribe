@@ -67,7 +67,6 @@ def auto_caption(file):
     if not s or not s.get("who") or s["who"].strip() == os.path.splitext(os.path.basename(file))[0]:
         return None
     return "%s · %s · %s" % (s["who"], s["year"], s["site"])
-
 # ───────────────────────────────────────── голоса подлинные (golosa.json) — по номеру реплики n
 def timing_entries():
     """f011/voice/timing.json: либо плоский список реплик, либо {"words_source":..., "entries":[...]} — отдаём список"""
