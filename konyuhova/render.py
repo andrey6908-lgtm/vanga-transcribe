@@ -292,12 +292,26 @@ def main():
     ap.add_argument("--raskadrovka", default=None)
     ap.add_argument("--voice", default=None)
     ap.add_argument("--chunks", default=None, help="N:i (рендер чанка i из N, без звука) или N:assemble (склейка + звук)")
+    ap.add_argument("--frame", default=None, help="координатор 28.12: список секунд через запятую "
+                    "(абсолютно, от начала дорожки) — СОБРАННЫЙ кадр (S.compose, со всей графикой) "
+                    "1920×1080 PNG каждая в out/frame_<t>.png, без рендера видео/звука")
     a = ap.parse_args()
     path = a.raskadrovka or os.path.join(HERE, "raskadrovka.json")
     global SILENCE_WINDOWS, NO_MUSIC_WINDOWS
     frames_all = S.load(path)
     SILENCE_WINDOWS = silence_windows_from(frames_all)      # поле "silence": true — тишина (ровно 4 на фильм)
     NO_MUSIC_WINDOWS = no_music_windows_from(frames_all)     # поле "no_music": true — без музыки (ровно 2 на фильм)
+    if a.frame:
+        gates.run(path, block=None)
+        os.makedirs(OUT, exist_ok=True)
+        for ts in a.frame.split(","):
+            t = float(ts.strip().replace(",", "."))
+            fr = frame_at(frames_all, t)
+            img = S.compose(fr, t)
+            out_path = os.path.join(OUT, "frame_%s.png" % ts.strip().replace(".", "_").replace(",", "_"))
+            img.convert("RGB").save(out_path)
+            print("КАДР %.2fс (%s) -> %s" % (t, fr["id"], out_path))
+        return
     if a.probe_mode == "per_shot":
         gates.run(path, block=None)
         do_probe_per_shot(frames_all, OUT)
