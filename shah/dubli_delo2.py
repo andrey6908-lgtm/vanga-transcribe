@@ -8,6 +8,8 @@ DUBLI_N — список реплик (умолч. «20,21,24,27»), DUBLI_K —
 дубля, DUBLI_LADYA — если задано, переопределяет на эту пробу написание для слова «ладья» (вместо
 «ладь-Я»), например «ладьЯ». DUBLI_PRON — если задано, JSON-словарь {слово_строчными: написание_для_
 движка}, переопределяет на эту пробу vg.PRONOUNCE для любых слов (кроме «ладья» — для неё свой DUBLI_LADYA).
+DUBLI_TEXT — если задано, JSON-словарь {"номер_реплики": "текст"} — для этих реплик вместо текста из
+segments.json берётся указанный текст (дальше, как обычно, через vg.apply_pronounce).
 Автоотбора нет — слушает он сам.
 Выход: voice/dubli/dubl_<n>_<k>.mp3 + dubl_varianty.txt (дописывается, не перезаписывается; файл →
 реплика → текст, ушедший в движок)."""
@@ -19,16 +21,18 @@ SEGS = [int(x) for x in os.environ.get("DUBLI_N", "20,21,24,27").split(",")]
 K = int(os.environ.get("DUBLI_K", "4")); START = int(os.environ.get("DUBLI_START", "1"))
 LADYA = os.environ.get("DUBLI_LADYA", "").strip()
 PRON = os.environ.get("DUBLI_PRON", "").strip()
+TEXT = os.environ.get("DUBLI_TEXT", "").strip()
 
 def main():
     if LADYA: vg.PRONOUNCE["ладья"] = LADYA  # переопределение написания только для этого прогона
     if PRON: vg.PRONOUNCE.update(json.loads(PRON))  # переопределение написаний только для этого прогона
+    text_override = json.loads(TEXT) if TEXT else {}  # {"номер": "текст"} — замена текста реплики
     segs = {s["n"]: s["text"] for s in json.load(open(os.path.join(SRC, "segments.json"), encoding="utf-8"))}
     tpls = {t["name"]: t["id"] for t in vg.req("GET", "/api/v1/client/templates")}; tpl = tpls["ПЛАНЕТА"]
     vg.CLIPS = OUT
     lines = []
     for n in SEGS:
-        text = segs[n]; speak = vg.apply_pronounce(text)
+        text = text_override.get(str(n), segs[n]); speak = vg.apply_pronounce(text)
         for k in range(START, START + K):
             i, msg = vg.one(n * 10 + k, text, tpl, force=True)
             src = os.path.join(OUT, "seg_%03d.mp3" % (n * 10 + k)); dst = os.path.join(OUT, "dubl_%d_%d.mp3" % (n, k))
