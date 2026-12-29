@@ -1,0 +1,211 @@
+{
+ "blocks": [
+  {
+   "block": 1,
+   "t0": 0.2,
+   "t1": 89.388,
+   "track": null
+  },
+  {
+   "block": 2,
+   "t0": 90.188,
+   "t1": 176.472,
+   "track": null
+  },
+  {
+   "block": 3,
+   "t0": 177.272,
+   "t1": 249.234,
+   "track": null
+  },
+  {
+   "block": 4,
+   "t0": 250.034,
+   "t1": 309.349,
+   "track": null
+  },
+  {
+   "block": 5,
+   "t0": 310.149,
+   "t1": 365.312,
+   "track": null
+  },
+  {
+   "block": 6,
+   "t0": 366.112,
+   "t1": 484.684,
+   "track": null
+  },
+  {
+   "block": 7,
+   "t0": 485.484,
+   "t1": 541.557,
+   "track": null
+  },
+  {
+   "block": 8,
+   "t0": 542.357,
+   "t1": 659.231,
+   "track": null
+  },
+  {
+   "block": 9,
+   "t0": 660.031,
+   "t1": 810.442,
+   "track": null
+  },
+  {
+   "block": 10,
+   "t0": 811.242,
+   "t1": 846.438,
+   "track": null
+  },
+  {
+   "block": 11,
+   "t0": 847.238,
+   "t1": 888.036,
+   "track": null
+  },
+  {
+   "block": 12,
+   "t0": 888.836,
+   "t1": 993.332,
+   "track": null
+  },
+  {
+   "block": 13,
+   "t0": 994.132,
+   "t1": 1070.99,
+   "track": null
+  },
+  {
+   "block": 14,
+   "t0": 1071.79,
+   "t1": 1117.852,
+   "track": null
+  }
+ ],
+ "available_tracks": [
+  {
+   "name": "calm",
+   "path": "f011/music/calm.mp3",
+   "size_bytes": 2502045,
+   "duration_s": 125.0,
+   "sha256": "9e8340f90bab94c99d60644bae9955faf019eb2147e135a33bd71ae4557737ec",
+   "also_at": [
+    "f001/zvuk/calm.mp3"
+   ],
+   "character_guess_by_name": "спокойный, лирический — для тихих/личных сцен"
+  },
+  {
+   "name": "eyes",
+   "path": "f011/music/eyes.mp3",
+   "size_bytes": 6055220,
+   "duration_s": 151.31,
+   "sha256": "a0a9909ccdec30b2addf2e0856af70fe848776a2049bae7947c1cd6d1d123513",
+   "also_at": [
+    "f001/zvuk/eyes.mp3"
+   ],
+   "character_guess_by_name": "«Eyes of Glory» — триумфальный, героический подъём"
+  },
+  {
+   "name": "inception",
+   "path": "f011/music/inception.mp3",
+   "size_bytes": 6485718,
+   "duration_s": 162.08,
+   "sha256": "b99cc583636d35e6100d2c0f484d96925bd100cbc87e93fb5e37f22ec4233e84",
+   "also_at": [
+    "f001/zvuk/inception.mp3"
+   ],
+   "character_guess_by_name": "эпический, нарастающий, тревожно-масштабный"
+  },
+  {
+   "name": "mystery",
+   "path": "f011/music/mystery.mp3",
+   "size_bytes": 2502045,
+   "duration_s": 125.0,
+   "sha256": "9f899e4daa3a505321211b6daa1675ae24ae1de599214ce272a254fea79582c6",
+   "also_at": [
+    "f001/zvuk/mystery.mp3"
+   ],
+   "character_guess_by_name": "загадочный, напряжённый, для расследования/архивов"
+  },
+  {
+   "name": "tense",
+   "path": "f011/music/tense.mp3",
+   "size_bytes": 2502045,
+   "duration_s": 125.0,
+   "sha256": "9a82503859303ed5a9dcd0d432f2cdc7a2516b8571244ae661e18fdbf460a431",
+   "also_at": [
+    "f001/zvuk/tense.mp3"
+   ],
+   "character_guess_by_name": "тревожный, саспенс, для нарастающей угрозы"
+  },
+  {
+   "name": "topass",
+   "path": "f011/music/topass.mp3",
+   "size_bytes": 4316510,
+   "duration_s": 107.84,
+   "sha256": "16cdd9c4a24f74793d6293d2e84aec62ebdcabc94fa6905754c28131be33abe9",
+   "also_at": [
+    "f001/zvuk/topass.mp3"
+   ],
+   "character_guess_by_name": "«To Pass» — движение вперёд, решительный марш"
+  },
+  {
+   "name": "click",
+   "path": "f001/zvuk/click.mp3",
+   "size_bytes": 2133,
+   "duration_s": 0.06,
+   "sha256": "3e221db40436d77e35ea8401830fafa78a0eaf9f1ad8b1b2ec6f7caa9837a391",
+   "also_at": [],
+   "character_guess_by_name": "?"
+  },
+  {
+   "name": "scribble",
+   "path": "f001/zvuk/scribble.mp3",
+   "size_bytes": 12164,
+   "duration_s": 0.7,
+   "sha256": "6cd35d4aa553328a57a244da0ce7e7df364c39c30b1863eb4bf1f88f29a3712f",
+   "also_at": [],
+   "character_guess_by_name": "?"
+  },
+  {
+   "name": "swoosh",
+   "path": "f001/zvuk/swoosh.mp3",
+   "size_bytes": 7567,
+   "duration_s": 0.4,
+   "sha256": "74e430e26df00e0216abbf08cae1e442f818419d57109072db3a3a01699f2a88",
+   "also_at": [],
+   "character_guess_by_name": "?"
+  },
+  {
+   "name": "thud",
+   "path": "f001/zvuk/thud.mp3",
+   "size_bytes": 8403,
+   "duration_s": 0.45,
+   "sha256": "1d660f38bf3d96d6e345f1c2309d1ef9398ff8539e2f29bdef0ef5447583aad8",
+   "also_at": [],
+   "character_guess_by_name": "?"
+  },
+  {
+   "name": "tick",
+   "path": "f001/zvuk/tick.mp3",
+   "size_bytes": 2133,
+   "duration_s": 0.07,
+   "sha256": "bffd4826b5582f695c2b1ff4d99c4828c965dc22a7084fa7d0f79e32ab1368f0",
+   "also_at": [],
+   "character_guess_by_name": "?"
+  },
+  {
+   "name": "whoosh",
+   "path": "f001/zvuk/whoosh.mp3",
+   "size_bytes": 12164,
+   "duration_s": 0.7,
+   "sha256": "15adc9176b47aa1f46a3ec73f32e4b310196f86a2abb6822ff753189d673a8bb",
+   "also_at": [],
+   "character_guess_by_name": "?"
+  }
+ ],
+ "note": "треки НЕ назначены на блоки — решение режиссёра. Найдено уникальных треков: 12 (библиотека одна и та же в f011/music и f001/zvuk, по sha256; f001/zvuk дополнительно содержит короткие звуки склеек click/scribble/swoosh/thud/tick/whoosh, 2-12 КБ — это не музыка, в опись не включены). Проверка на дубль по байтовому размеру: 2502045 байт: calm, mystery, tense — разные файлы (sha256 разный), совпадение размера случайно; 2133 байт: click, tick — разные файлы (sha256 разный), совпадение размера случайно; 12164 байт: scribble, whoosh — разные файлы (sha256 разный), совпадение размера случайно. Схема подключения — f005/f5.py run(music, music_start, music_vol=0.08, duck_vol=0.03): музыка одна на всё, с дакингом (duck_vol во время подлинных врезок golos, music_vol — везде ещё, включая под диктором)."
+}
