@@ -1461,8 +1461,9 @@ def ov_dve_ramki(ov, t, dur, frame):
     boxes = []
     for r, edge in ((r1, "l"), (r2, "r")):
         tx0, ty0 = float(r["x"]), float(r["y"]); tx1, ty1 = tx0 + float(r["w"]), ty0 + float(r["h"])
-        sx0, sx1 = (-80, -20) if edge == "l" else (W + 80, W + 20)
+        sx0, sx1 = (-80, -20) if edge == "l" else (W + 20, W + 80)   # правая рамка: x0 < x1 и на старте (7-й круг: PIL падал на x1<x0)
         x0 = sx0 + (tx0 - sx0) * kk; x1 = sx1 + (tx1 - sx1) * kk
+        if x1 < x0: x0, x1 = x1, x0
         boxes.append((x0, ty0, x1, ty1))
     glow = C.layer(); gd = ImageDraw.Draw(glow)
     for (x0, y0, x1, y1) in boxes: gd.rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], outline=(230, 196, 120, 220), width=14 * SS)
