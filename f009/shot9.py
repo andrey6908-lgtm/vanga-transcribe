@@ -382,6 +382,10 @@ def ov_plashka(ov, t, dur, frame):
     zone = ov.get("zone", "bl")
     if frame.get("kind") == "golos" and zone in ("bl", "br", "bottom"):
         zone = "tr" if zone == "br" else "tl"
+    karta_pos = next((o.get("pos", "right") for o in frame.get("overlays", []) if o.get("type") == "karta" and not o.get("size")), None)
+    if karta_pos in ("left", "right") and zone in ("bl", "br"):   # карта (большая, не small) и
+        # plashka не делят один нижний угол — plashka уходит в противоположный (B07_067_1, 6-й круг)
+        zone = "bl" if karta_pos == "right" else "br"
     k = _fade_k(t, dur)
     x0, y0 = zone_xy(zone)
     pad_x = 30
@@ -775,7 +779,8 @@ def ov_karta(ov, t, dur, frame):
     if region_rings:
         zones = zones + [{"name": "", "coords": [{"lon": lo, "lat": la} for (lo, la) in ring]} for ring in region_rings]
     small = ov.get("size") == "small"   # панель 520×380 в углу, подписи 32/28px (п.11, 6-й круг)
-    pw, ph = (520, 380) if small else (int(W * 0.58), H - KARTA_TOP - (SAFE_Y + 50))
+    pw, ph = (520, 380) if small else (int(W * 0.48), H - KARTA_TOP - (SAFE_Y + 50))   # ≤50% кадра
+    # (была 58% — карта поверх plashka bl, B07_067_1, 6-й круг)
     okno_geo = _okno_for_points(points, zones, scale, lines)
     okno = K.Okno(lon=okno_geo.lon, lat=okno_geo.lat, w=pw, h=ph)
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
@@ -817,6 +822,16 @@ def ov_karta(ov, t, dur, frame):
                 dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=line_col + (int(230 * kk),), width=6 * SS)
     lay.alpha_composite(glow.filter(ImageFilter.GaussianBlur(int(6 * SS))))
     dl = ImageDraw.Draw(lay)
+    if style == "liniya":   # подписи точек на обоих концах линии обязательны (B08_081_3
+        # Новосибирск→Москва без подписей, 6-й круг, п.5)
+        for ln in lines:
+            for p in ln.get("points", []) or []:
+                nm = p.get("name")
+                if not nm: continue
+                px_, py_ = okno.xy(p["lon"], p["lat"])
+                dl.ellipse([(px_ - 5) * SS, (py_ - 5) * SS, (px_ + 5) * SS, (py_ + 5) * SS], fill=C.WHITE + (255,))
+                C.tracked(dl, (px_ + 14) * SS, (py_ - 10) * SS, nm.upper(), C.font("head_l", (28 if small else 36) * SS),
+                          (40, 40, 40, 255), 0.06, "ls", stroke_width=2 * SS, stroke_fill=C.WHITE + (255,))
     for z in zones:
         pts = okno.pts([(p["lon"], p["lat"]) for p in z.get("coords", [])])
         if not pts: continue
@@ -905,15 +920,24 @@ def ov_karta(ov, t, dur, frame):
         nm = SHORT_COUNTRY.get(cand[3], cand[3])
         if nm in seen_names: continue
         seen_names.add(nm); dedup.append((cand[0], cand[1], cand[2], nm))
+    d0lbl = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    def _fits(cx, text, fnt):   # подпись, не влезающая в панель, не рисуется вовсе, не обрезается
+        # («…КОЕ МОРЕ» / «ДОВИТЫЙ ОКЕАН», 6-й круг, п.4)
+        tw_ = C.text_w(d0lbl, text, fnt, 0.06)
+        return 4 <= cx - tw_ / 2 and cx + tw_ / 2 <= pw * SS - 4
     max_country = 1 if small else 3
     for _area, lx, ly, lname in dedup[:max_country]:   # тёмно-серые жирные с белой обводкой (п.7б, 6-й круг)
-        C.tracked(dl, lx * SS, ly * SS, lname, C.font("head_l", 28 * SS), (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
+        f_lbl = C.font("head_l", 28 * SS)
+        if not _fits(lx * SS, lname, f_lbl): continue
+        C.tracked(dl, lx * SS, ly * SS, lname, f_lbl, (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
     sea_drawn = 0; max_sea = 1 if small else 3
     for sname, slon, slat in NAMED_SEAS:
         if sea_drawn >= max_sea: break
         if okno.lon[0] <= slon <= okno.lon[1] and okno.lat[0] <= slat <= okno.lat[1]:
             sx, sy = okno.xy(slon, slat)
-            C.tracked(dl, sx * SS, sy * SS, sname, C.font("head_l", 28 * SS), (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
+            f_lbl = C.font("head_l", 28 * SS)
+            if not _fits(sx * SS, sname, f_lbl): continue
+            C.tracked(dl, sx * SS, sy * SS, sname, f_lbl, (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
             sea_drawn += 1
     date = ov.get("date"); sub = " · ".join(v for v in (date, "карта условная") if v)
     C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (210,), 0.1, "rs")
@@ -945,7 +969,12 @@ def ov_ikonka(ov, t, dur, frame):
     0,15с; head_silhouette с inner_text — бегущая строка кеглем 40 внутри маски силуэта (решение
     режиссёра 29.12, 6-й круг, п.2, п.9)."""
     name = ov["name"]; anim = ov.get("anim", "puls"); zone = ov.get("zone", "br"); size = int(ov.get("size", 200))
+    if name == "head_silhouette" and ov.get("inner_text"): size = max(size, 420)   # силуэт с бегущей
+    # строкой внутри — читаемо только крупно, 420px минимум (B08_079_3, 6-й круг)
     x, y = zone_xy(zone)
+    half = size * 0.75   # запас под авто-увеличение силуэта/тень — иконка не режется о край кадра
+    # (question_mark в zone=tr резался верхним краем, B07_069_3, 6-й круг)
+    x = C.clamp(x, SAFE_X + half, W - SAFE_X - half); y = C.clamp(y, SAFE_Y + half, H - SAFE_Y - half)
     if name == "head_silhouette" and ov.get("inner_text"):
         k = C.clamp(t / 0.5)
         return _head_silhouette_ticker(x, y, size, t, ov["inner_text"], k)
@@ -1236,7 +1265,7 @@ def _bubble_img(w, h):
 def ov_puzyr(ov, t, dur, frame):
     """пустой пузырь речи у точки/зоны; from/to (зона или rect) — перелёт по дуге за 0,8с; pop —
     лопается на 10 осколков в конце показа (решение режиссёра 29.12, 6-й круг, п.7)."""
-    w, h = 220, 150
+    w, h = 280, 190   # было 220×150 — «мелкий пузырь» ~120px на пробе (B08_076_2/B08_086_1, 6-й круг)
     frm, to = ov.get("from"), ov.get("to")
     if frm and to:
         p0 = _point_from_spec(frm); p1 = _point_from_spec(to)

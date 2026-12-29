@@ -235,20 +235,18 @@ def sprite(name, size=64, color=C.WHITE, accent=C.RED, ang=0.0):
         elif base == "star": cx, cy = item[1]; d.polygon(_star(pad + cx * size, pad + cy * size, item[2] * size, s), fill=col + (255,))
     bbox = im.getbbox()   # многие силуэты рисуются не на весь квадрат (флаги/папка/весы/гиря и
     # т.п. занимали по факту 45-65% высоты «size») — иконка выглядела мельче заявленного size на
-    # пробах (повторяющаяся жалоба, 6-й круг); авто-масштаб до ~88% заполнения по факту чернил,
-    # с перецентровкой, вместо ручной правки каждого отдельного силуэта.
+    # пробах (жалоба повторялась 4 круга подряд — предыдущая версия этого фикса сама была с багом:
+    # увеличенное содержимое composite'илось НАЗАД на канву СТАРОГО размера и обрезалось по её
+    # границе, так что видимый размер фактически не менялся). Теперь масштабируем ВЕСЬ холст
+    # целиком (im.resize) — отступы вокруг силуэта растут вместе с ним, обрезки нет, итоговый
+    # спрайт (после финального /s) получается физически крупнее.
     if bbox:
         bw_ink = bbox[2] - bbox[0]; bh_ink = bbox[3] - bbox[1]
         target = size * s * 0.88
-        fit_scale = min(1.8, target / max(bw_ink, bh_ink, 1))
+        fit_scale = min(2.6, target / max(bw_ink, bh_ink, 1))
         if abs(fit_scale - 1.0) > 0.04:
             new_w = max(1, int(im.size[0] * fit_scale)); new_h = max(1, int(im.size[1] * fit_scale))
-            im_scaled = im.resize((new_w, new_h), Image.LANCZOS)
-            cx_ink = (bbox[0] + bbox[2]) / 2 * fit_scale; cy_ink = (bbox[1] + bbox[3]) / 2 * fit_scale
-            canvas = Image.new("RGBA", im.size, (0, 0, 0, 0))
-            off = (int(im.size[0] / 2 - cx_ink), int(im.size[1] / 2 - cy_ink))
-            canvas.alpha_composite(im_scaled, off)
-            im = canvas
+            im = im.resize((new_w, new_h), Image.LANCZOS)
     if abs(ang) > 90:
         im = im.transpose(Image.FLIP_LEFT_RIGHT); ang = ang - 180 if ang > 0 else ang + 180
     if abs(ang) > 0.1: im = im.rotate(ang, Image.BICUBIC)

@@ -131,7 +131,7 @@ def _rect_for(ov, frame):
                 x0 = {"left": S.SAFE_X + 40, "right": S.W - S.SAFE_X - 40 - pw, "center": S.W / 2 - pw / 2}.get(corner, S.W - S.SAFE_X - 40 - pw)
                 y0 = S.KARTA_TOP
             return (x0, y0, x0 + pw, y0 + ph)
-        pw = int(S.W * 0.58); ph = S.H - S.KARTA_TOP - (S.SAFE_Y + 50)
+        pw = int(S.W * 0.48); ph = S.H - S.KARTA_TOP - (S.SAFE_Y + 50)
         x0 = S.SAFE_X + 40 if ov.get("pos", "right") == "left" else S.W - S.SAFE_X - 40 - pw
         return (x0, S.KARTA_TOP, x0 + pw, S.KARTA_TOP + ph)
     if typ == "bloknot":   # ov_bloknot ровно: 900×600 по центру-справа (решение режиссёра, п.6)
@@ -174,6 +174,10 @@ def _rect_for(ov, frame):
     zone = ov.get("zone") or ov.get("pos")
     if typ == "plashka" and frame.get("kind") == "golos" and zone in ("bl", "br", "bottom"):   # п.12, 6-й круг
         zone = "tr" if zone == "br" else "tl"
+    if typ == "plashka":
+        karta_pos = next((o.get("pos", "right") for o in frame.get("overlays", []) if o.get("type") == "karta" and not o.get("size")), None)
+        if karta_pos in ("left", "right") and zone in ("bl", "br"):   # п.3, 6-й круг
+            zone = "bl" if karta_pos == "right" else "br"
     x, y = S.zone_xy(zone)
     if typ == "ikonka":
         sz = int(ov.get("size", 200)); w, h = sz, sz
@@ -181,7 +185,7 @@ def _rect_for(ov, frame):
         sizes = {"plashka": (900, 195), "slovo": (900, 220),   # plashka: до 3 строк (п.1, 6-й круг)
                  "foto": (760, 740), "ramka": (700, 64),
                  "shkala": (1600, 140), "titry": (560, S.H - 2 * S.SAFE_Y),
-                 "puzyr": (220, 150)}
+                 "puzyr": (280, 190)}
         w, h = sizes.get(typ, (400, 140))
     if ov["type"] == "foto" and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
     elif ov["type"] == "foto": x = S.W - S.SAFE_X - w / 2
@@ -422,6 +426,16 @@ def gate_caption_required(frames, bad):
         bad.append("ФОТО/ВИДЕО БЕЗ ПОДПИСИ: план %s (нет caption/foto/ramka, нет no_caption)" % f["id"])
 
 
+def gate_karta_zone_contour(frames, bad):
+    """zona без countries/region/region_poly рисует голый прямоугольник поверх карты/моря —
+    запрещено, настоящий контур обязателен (решение режиссёра 29.12, 6-й круг, п.2)."""
+    for f in frames:
+        for ov in f.get("overlays", []):
+            if ov.get("type") != "karta" or ov.get("style") != "zona": continue
+            if ov.get("zones") and not (ov.get("countries") or ov.get("region") or ov.get("region_poly")):
+                bad.append("КАРТА ЗОНА БЕЗ КОНТУРА: план %s — style=zona без countries/region/region_poly" % f["id"])
+
+
 def run(path, block=None):
     frames_all = S.load(path)
     frames = S.block_frames(frames_all, block) if block is not None else frames_all
@@ -441,6 +455,7 @@ def run(path, block=None):
     gate_static(frames, bad)
     gate_bare(frames, bad)
     gate_word_len(frames, bad)
+    gate_karta_zone_contour(frames, bad)
     gate_repeat(frames_all, bad)
     gate_voice_slots(frames_all, bad)
     report = {"block": block, "frames_checked": len(frames), "frames_total": len(frames_all), "bad": bad, "warn": warn}

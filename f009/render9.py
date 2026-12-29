@@ -58,22 +58,33 @@ def do_probe(frames, block, step, out_dir=OUT):
 
 
 def do_icon_sheet(out_dir=OUT):
-    """лист всех иконок (п.9, 29.12, 3-й круг): сетка 7×6, 240×240 на тёмно-сером, имя под ней 28px
-    → out/ikonki.jpg."""
+    """лист всех иконок (п.9, 29.12, 3-й круг): сетка, 300×300 на тёмно-сером (под size=200, с
+    запасом на тень/свечение), имя под ней 28px → out/ikonki.jpg. Плюс таблица в лог: имя →
+    реальная ширина/высота спрайта (bbox непрозрачных пикселей) при size=200 — проверка, что
+    каждая иконка действительно ≥180px (решение режиссёра 29.12, 6-й круг, проверка после фикса
+    авто-масштаба)."""
     import ikon9 as I
     names = sorted(I.ICONS.keys())
-    cols, cell, lab_h = 7, 240, 44
+    cols, cell, lab_h = 6, 300, 44
     rows = math.ceil(len(names) / cols)
     sheet = Image.new("RGB", (cols * cell, rows * (cell + lab_h)), (28, 28, 30))
+    print("ТАБЛИЦА РАЗМЕРОВ ИКОНОК (size=200, измерено по bbox непрозрачных пикселей):")
+    bad = []
     for i, name in enumerate(names):
         r, c = divmod(i, cols)
-        sp = I.sprite(name, 160)
+        sp = I.sprite(name, 200)
+        bbox = sp.split()[3].getbbox()
+        bw, bh = (bbox[2] - bbox[0], bbox[3] - bbox[1]) if bbox else (0, 0)
+        mark = "" if min(bw, bh) >= 180 else "  <-- МЕЛКО"
+        if min(bw, bh) < 180: bad.append(name)
+        print("  %-20s %dx%d%s" % (name, bw, bh, mark))
         x0 = c * cell + (cell - sp.size[0]) // 2; y0 = r * (cell + lab_h) + (cell - sp.size[1]) // 2
         sheet.paste(sp, (x0, y0), sp)
         d = ImageDraw.Draw(sheet)
         f = S.C.font("head_l", 28 * S.SS)
         tw = S.C.text_w(d, name, f, 0.02) / S.SS
         d.text((c * cell + cell / 2 - tw / 2, r * (cell + lab_h) + cell + 6), name, font=S.C.font("head_l", 28), fill=(220, 220, 224))
+    print("ИТОГО мельче 180px: %d из %d: %s" % (len(bad), len(names), bad))
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "ikonki.jpg")
     sheet.save(out_path, quality=92)
