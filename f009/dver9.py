@@ -97,14 +97,18 @@ def _door_leaf(im, x0, y0, x1, y1, open_deg=0.0, hinge="left", nato=False):
     cw_px, ch_px = max(2, int(nw)), max(2, int(y1 - y0))
     card = Image.new("RGBA", (cw_px * s, ch_px * s), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
     cd.rectangle([0, 0, cw_px * s, ch_px * s], fill=WOOD + (255,))
-    pad = max(10, int(cw_px * 0.12)); gap = max(8, int(ch_px * 0.04))
-    panel_h = (ch_px - 3 * gap) * 0.5
-    _bevel_panel(cd, pad, gap, cw_px - pad, gap + panel_h, s)
-    _bevel_panel(cd, pad, gap * 2 + panel_h, cw_px - pad, gap * 2 + panel_h * 2, s)
-    hx = (cw_px - 20) if hinge == "left" else 20; hy = ch_px * 0.52
-    cd.ellipse([(hx - 11) * s, (hy - 15) * s, (hx + 11) * s, (hy + 15) * s], fill=BRASS + (255,))
-    cd.ellipse([(hx - 4) * s, (hy - 9) * s, (hx + 2) * s, (hy - 3) * s], fill=BRASS_HI + (255,))
-    if nato:
+    # створка почти рёбром к камере (сильно распахнута) — слишком узко для филёнок/ручки, оставляем
+    # просто доску дерева (иначе фаска даёт x1<x0: pad/inset не помещаются в cw_px)
+    narrow = cw_px < 46
+    pad = min(max(10, int(cw_px * 0.12)), max(2, cw_px // 2 - 8)) if not narrow else 0
+    gap = max(8, int(ch_px * 0.04)); panel_h = (ch_px - 3 * gap) * 0.5
+    if not narrow:
+        _bevel_panel(cd, pad, gap, cw_px - pad, gap + panel_h, s)
+        _bevel_panel(cd, pad, gap * 2 + panel_h, cw_px - pad, gap * 2 + panel_h * 2, s)
+        hx = (cw_px - 20) if hinge == "left" else 20; hy = ch_px * 0.52
+        cd.ellipse([(hx - 11) * s, (hy - 15) * s, (hx + 11) * s, (hy + 15) * s], fill=BRASS + (255,))
+        cd.ellipse([(hx - 4) * s, (hy - 9) * s, (hx + 2) * s, (hy - 3) * s], fill=BRASS_HI + (255,))
+    if nato and not narrow:
         rose = _nato_rose(min(cw_px, ch_px) * 0.42)
         card.alpha_composite(rose.resize((rose.size[0] * s, rose.size[1] * s), Image.LANCZOS),
                               (int(cw_px * s / 2 - rose.size[0] * s / 2), int(ch_px * s * 0.3 - rose.size[1] * s / 2)))
