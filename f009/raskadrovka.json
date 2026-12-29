@@ -1570,7 +1570,8 @@
       ]
      }
     ],
-    "date": "карта условная"
+    "date": "карта условная",
+    "size": "small"
    },
    {
     "type": "kartochki",
@@ -1916,6 +1917,11 @@
    "motion": "zoom_out"
   },
   "overlays": [
+   {
+    "type": "ikonka",
+    "name": "flags_row",
+    "zone": "left"
+   },
    {
     "type": "plashka",
     "zone": "tl",
@@ -2330,7 +2336,7 @@
     "type": "slovo",
     "text": "ВЕТО",
     "style": "zacherknuto",
-    "zone": "right",
+    "zone": "center",
     "px": 150
    }
   ],
@@ -2768,7 +2774,8 @@
       ]
      }
     ],
-    "date": "1994"
+    "date": "1994",
+    "size": "small"
    },
    {
     "type": "caption",
@@ -3451,7 +3458,6 @@
    }
   ],
   "sounds": [],
-  "todo": "звук базового видео приглушён ×0,25 под диктором (base.audio=0.25) — поля для этого в схеме движка нет, см. отчёт",
   "no_caption": true
  },
  {
@@ -3648,7 +3654,8 @@
       ]
      }
     ],
-    "date": "1997"
+    "date": "1997",
+    "size": "small"
    },
    {
     "type": "slovo",
@@ -4132,21 +4139,24 @@
     "px": 50
    },
    {
-    "type": "ikonka",
-    "name": "pen_sign",
-    "anim": "posadka",
-    "zone": "left",
-    "size": 200
-   },
-   {
     "type": "caption",
     "who": "Босния",
     "year": "1995",
     "source": "АП"
+   },
+   {
+    "type": "obvodka",
+    "rect": {
+     "x": 640,
+     "y": 505,
+     "w": 110,
+     "h": 70
+    },
+    "shape": "ellipse",
+    "color": "red"
    }
   ],
-  "sounds": [],
-  "todo": "«обводка красным эллипсом первого слова If» — НЕТ В ДВИЖКЕ, заменено иконкой pen_sign без обводки"
+  "sounds": []
  },
  {
   "id": "B04_040_2",
@@ -4780,7 +4790,8 @@
       ]
      }
     ],
-    "date": "1996"
+    "date": "1996",
+    "size": "small"
    },
    {
     "type": "caption",
@@ -6931,7 +6942,7 @@
   "overlays": [
    {
     "type": "karta",
-    "style": "punktir",
+    "style": "liniya",
     "pos": "left",
     "scale": "country",
     "lines": [
@@ -6950,7 +6961,8 @@
       ]
      }
     ],
-    "date": "1997-1998"
+    "date": "1997-1998",
+    "size": "small"
    },
    {
     "type": "plashka",
@@ -6982,7 +6994,7 @@
   "overlays": [
    {
     "type": "karta",
-    "style": "punktir",
+    "style": "liniya",
     "pos": "right",
     "scale": "country",
     "lines": [
@@ -7102,7 +7114,8 @@
       ]
      }
     ],
-    "date": "1998"
+    "date": "1998",
+    "size": "small"
    },
    {
     "type": "slovo",
@@ -7133,7 +7146,7 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "albright_1998_mic_portrait_03.jpg",
+   "asset": "albright_1999_01.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -7147,8 +7160,7 @@
    {
     "type": "caption",
     "who": "Мадлен Олбрайт",
-    "year": "у микрофона",
-    "source": "1998"
+    "year": "1999"
    }
   ],
   "sounds": []
@@ -7169,7 +7181,7 @@
    {
     "type": "ikonka",
     "name": "chessboard",
-    "anim": "posadka",
+    "anim": "regroup",
     "zone": "left",
     "size": 200
    },
@@ -7185,8 +7197,7 @@
     "t": 0.2,
     "name": "glukhoy_udar"
    }
-  ],
-  "todo": "«фигуры обоих цветов встают на одну сторону» (фаза 2) — НЕТ В ДВИЖКЕ, одна статичная иконка chessboard"
+  ]
  },
  {
   "id": "B07_072_2",
@@ -7479,7 +7490,8 @@
       ]
      }
     ],
-    "date": "карта условная"
+    "date": "карта условная",
+    "size": "small"
    },
    {
     "type": "slovo",
@@ -7519,9 +7531,10 @@
    {
     "type": "slovo",
     "text": "НЕСПРАВЕДЛИВО, ЧТО СИБИРЬЮ ВЛАДЕЕТ ОДНА СТРАНА",
-    "style": "otpechatok",
+    "style": "beguschaya",
     "zone": "center",
-    "px": 56
+    "px": 56,
+    "rows": 3
    },
    {
     "type": "caption",
@@ -7535,8 +7548,7 @@
     "t": 0.2,
     "name": "peremotka"
    }
-  ],
-  "todo": "«бегущая строка в три ряда, скорость каждого ряда своя» — НЕТ В ДВИЖКЕ, заменено одной строкой otpechatok"
+  ]
  },
  {
   "id": "B08_076_2",
@@ -7825,7 +7837,8 @@
     "name": "head_silhouette",
     "anim": "puls",
     "zone": "left",
-    "size": 200
+    "size": 200,
+    "inner_text": "несправедливо, что Сибирью владеет одна страна"
    },
    {
     "type": "slovo",
@@ -7846,8 +7859,7 @@
     "t": 0.2,
     "name": "peremotka"
    }
-  ],
-  "todo": "«та же строка про Сибирь крутится внутри силуэта» — НЕТ В ДВИЖКЕ, силуэт без вписанного текста"
+  ]
  },
  {
   "id": "B08_080_1",
@@ -7864,7 +7876,12 @@
   "overlays": [
    {
     "type": "puzyr",
-    "zone": "left"
+    "from": {
+     "zone": "left"
+    },
+    "to": {
+     "zone": "right"
+    }
    },
    {
     "type": "ikonka",
@@ -7892,8 +7909,7 @@
     "t": 0.2,
     "name": "hlopok"
    }
-  ],
-  "todo": "«пузырь перелетает к силуэту» — НЕТ В ДВИЖКЕ, показаны оба элемента одновременно без перелёта"
+  ]
  },
  {
   "id": "B08_081_1",
@@ -7980,7 +7996,8 @@
       ]
      }
     ],
-    "date": "2007"
+    "date": "2007",
+    "size": "small"
    },
    {
     "type": "caption",
@@ -8414,7 +8431,8 @@
   "overlays": [
    {
     "type": "puzyr",
-    "zone": "center"
+    "zone": "center",
+    "pop": true
    },
    {
     "type": "caption",
@@ -8439,7 +8457,7 @@
   "base": {
    "type": "video",
    "asset": "kremlin_2021_pobeda_committee",
-   "s0": 1800,
+   "s0": 1500,
    "darken": 0.4
   },
   "overlays": [
@@ -8584,6 +8602,21 @@
     "zone": "bl",
     "where": "Кремль",
     "when": "2 февраля 2000"
+   },
+   {
+    "type": "dve_ramki",
+    "rect1": {
+     "x": 0,
+     "y": 390,
+     "w": 640,
+     "h": 300
+    },
+    "rect2": {
+     "x": 1280,
+     "y": 390,
+     "w": 640,
+     "h": 300
+    }
    }
   ],
   "sounds": [
@@ -8596,7 +8629,6 @@
     "name": "shelchok"
    }
   ],
-  "todo": "«две рамки сходятся на лицах» — НЕТ В ДВИЖКЕ (нет позиционируемого прямоугольника вокруг произвольной точки кадра), заменено на plashka",
   "no_caption": true
  },
  {
@@ -9083,7 +9115,8 @@
       "lat": 50.0
      }
     ],
-    "date": "1999"
+    "date": "1999",
+    "size": "small"
    },
    {
     "type": "caption",
@@ -9352,7 +9385,8 @@
     "zone": "left",
     "px": 150,
     "at": 1.956,
-    "until": 4.0
+    "until": 4.0,
+    "series": true
    }
   ],
   "sounds": [],
@@ -9379,7 +9413,8 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150
+    "px": 150,
+    "series": true
    },
    {
     "type": "caption",
@@ -9411,7 +9446,8 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150
+    "px": 150,
+    "series": true
    },
    {
     "type": "slovo",
@@ -9420,7 +9456,8 @@
     "zone": "right",
     "px": 150,
     "at": 1.476,
-    "until": 4.0
+    "until": 4.0,
+    "series": true
    },
    {
     "type": "caption",
@@ -9452,14 +9489,16 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150
+    "px": 150,
+    "series": true
    },
    {
     "type": "slovo",
     "text": "ВСЕГДА",
     "style": "vspyshka",
     "zone": "right",
-    "px": 150
+    "px": 150,
+    "series": true
    },
    {
     "type": "caption",
@@ -9489,14 +9528,16 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150
+    "px": 150,
+    "series": true
    },
    {
     "type": "slovo",
     "text": "ВСЕГДА",
     "style": "vspyshka",
     "zone": "right",
-    "px": 150
+    "px": 150,
+    "series": true
    },
    {
     "type": "caption",
@@ -9527,13 +9568,23 @@
     "text": "НИКОГДА · ВСЕГДА",
     "style": "otpechatok",
     "zone": "center",
-    "px": 150
+    "px": 150,
+    "series": true
    },
    {
     "type": "caption",
     "who": "Борис Ельцин",
     "year": "31 декабря 1999",
     "source": "Президентский центр Ельцина"
+   },
+   {
+    "type": "volna",
+    "rect": {
+     "x": 660,
+     "y": 565,
+     "w": 600,
+     "h": 40
+    }
    }
   ],
   "sounds": [
@@ -9541,8 +9592,7 @@
     "t": 0.2,
     "name": "roscherk_pera"
    }
-  ],
-  "todo": "«волнистая линия под словами» — НЕТ В ДВИЖКЕ, без подчёркивающей линии"
+  ]
  },
  {
   "id": "B09_101_2",
@@ -9827,10 +9877,11 @@
   },
   "overlays": [
    {
-    "type": "dokument",
-    "style": "podlet",
-    "pos": "center",
-    "perevod": "…стыдится того, что случилось с его страной…"
+    "type": "bloknot",
+    "state": "open",
+    "line_en": "…ashamed of what had happened to his country…",
+    "line_ru": "стыдится того, что случилось с его страной… вернуть ей величие",
+    "podpis": "личная запись, по её статье 2022 года"
    },
    {
     "type": "caption",
@@ -9844,8 +9895,7 @@
     "t": 0.2,
     "name": "roscherk_pera"
    }
-  ],
-  "todo": "«блокнот, страница раскрывается, строка пишется от руки» — ближайший тип dokument без скана (style podlet), настоящего блокнот-эффекта в движке нет"
+  ]
  },
  {
   "id": "B09_104_2",
@@ -9863,11 +9913,12 @@
   },
   "overlays": [
    {
-    "type": "slovo",
-    "text": "ВЕЛИЧИЕ",
-    "style": "pechat",
-    "zone": "center",
-    "px": 150
+    "type": "bloknot",
+    "state": "open",
+    "word": "ВЕЛИЧИЕ",
+    "line_en": "…ashamed of what had happened to his country…",
+    "line_ru": "стыдится того, что случилось с его страной… вернуть ей величие",
+    "podpis": "личная запись, по её статье 2022 года"
    },
    {
     "type": "caption",
@@ -9930,18 +9981,8 @@
   },
   "overlays": [
    {
-    "type": "ikonka",
-    "name": "book",
-    "anim": "puls",
-    "zone": "center",
-    "size": 200
-   },
-   {
-    "type": "ikonka",
-    "name": "lock",
-    "anim": "puls",
-    "zone": "right",
-    "size": 200
+    "type": "bloknot",
+    "state": "close"
    },
    {
     "type": "chislo",
@@ -10198,15 +10239,10 @@
     "type": "ikonka",
     "name": "typewriter",
     "anim": "duga",
-    "zone": "left",
-    "size": 200
-   },
-   {
-    "type": "ikonka",
-    "name": "typewriter",
-    "anim": "duga",
-    "zone": "right",
-    "size": 200
+    "zone": "center",
+    "size": 200,
+    "count": 2,
+    "layout": "row"
    },
    {
     "type": "caption",
@@ -11057,7 +11093,8 @@
       ]
      }
     ],
-    "date": "2019"
+    "date": "2019",
+    "size": "small"
    },
    {
     "type": "caption",
@@ -11429,7 +11466,8 @@
     "mode": "listki",
     "items": [
      "1"
-    ]
+    ],
+    "zone": "center"
    },
    {
     "type": "caption",
@@ -11463,7 +11501,9 @@
     "name": "weapons_crate",
     "anim": "duga",
     "zone": "bottom",
-    "size": 200
+    "size": 200,
+    "count": 3,
+    "layout": "row"
    },
    {
     "type": "caption",
@@ -12265,7 +12305,8 @@
     "mode": "listki",
     "items": [
      "5"
-    ]
+    ],
+    "zone": "center"
    },
    {
     "type": "caption",
@@ -12320,7 +12361,7 @@
   "t0": 978.9,
   "t1": 981.8,
   "block": 12,
-  "kind": "slovo",
+  "kind": "ikonka",
   "base": {
    "type": "video",
    "asset": "G4fvbymobA0",
@@ -12330,10 +12371,10 @@
   },
   "overlays": [
    {
-    "type": "slovo",
-    "text": "ОКРУЖЕНИЕ",
-    "style": "pechat",
-    "zone": "bl"
+    "type": "ikonka",
+    "name": "people_row",
+    "zone": "bottom",
+    "size": 360
    },
    {
     "type": "caption",
@@ -12577,7 +12618,8 @@
       ]
      }
     ],
-    "date": "2022 · карта условная"
+    "date": "2022 · карта условная",
+    "size": "small"
    },
    {
     "type": "slovo",
@@ -13054,7 +13096,7 @@
     "type": "slovo",
     "text": "ОТКАЗАЛИ",
     "style": "otpechatok",
-    "zone": "bl",
+    "zone": "center",
     "px": 150
    }
   ],
@@ -13162,7 +13204,8 @@
       ]
      }
     ],
-    "date": "1999-2024 · карта условная"
+    "date": "1999-2024 · карта условная",
+    "size": "small"
    },
    {
     "type": "caption",
@@ -13242,17 +13285,21 @@
     "series": true
    },
    {
-    "type": "ikonka",
-    "name": "pen_sign",
-    "anim": "posadka",
-    "zone": "center",
-    "size": 200
-   },
-   {
     "type": "caption",
     "who": "Париж",
     "year": "27 мая 1997",
     "source": "АП"
+   },
+   {
+    "type": "obvodka",
+    "rect": {
+     "x": 860,
+     "y": 700,
+     "w": 220,
+     "h": 100
+    },
+    "shape": "ellipse",
+    "color": "red"
    }
   ],
   "sounds": [
@@ -13629,7 +13676,8 @@
       ]
      }
     ],
-    "date": "карта условная"
+    "date": "карта условная",
+    "size": "small"
    },
    {
     "type": "slovo",
