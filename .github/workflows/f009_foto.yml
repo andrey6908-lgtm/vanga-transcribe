@@ -43,8 +43,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p f009/foto
-          cp f009/sbor_out_${{ inputs.tag }}/sources_dobor.tsv f009/foto/sources_dobor.tsv 2>/dev/null || true
-          cp f009/sbor_out_${{ inputs.tag }}/ne_naideno.tsv f009/foto/ne_naideno_dobor.tsv 2>/dev/null || true
+          ls -la f009/sbor_out_${{ inputs.tag }}/ || true
+          cp -v f009/sbor_out_${{ inputs.tag }}/sources_dobor.tsv f009/foto/sources_dobor.tsv
+          cp -v f009/sbor_out_${{ inputs.tag }}/ne_naideno.tsv f009/foto/ne_naideno_dobor.tsv 2>/dev/null || true
           git config user.email "actions@users.noreply.github.com"
           git config user.name "github-actions"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
