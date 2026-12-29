@@ -11,7 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "voice"); CLIPS = os.path.join(SRC, "clips")
 URL = os.environ.get("VOICEGEN_API_URL", "https://api.qw1voicegencore.pro").rstrip("/")
 KEY = os.environ.get("VOICEGEN_API_KEY", "")
-TEMPLATE = "ПЛАНЕТА"
+TEMPLATE = "ПЛАНЕТА"            # русская линия; английская озвучивается голосом ниже
+EL_VOICE = "UHtKhv2fcg9KFkCkqRi1"  # голос английского канала (ElevenLabs), закреплён 29.12.2026
 
 # Аббревиатура читается по буквам, иначе сервис произносит «вып».
 def apply_pronounce(text):
@@ -46,8 +47,14 @@ def one(n, text, tpl_id, force=False):
     err = ""
     for attempt in range(3):
         try:
-            ans = req("POST", "/api/v1/client/tasks", {"text": apply_pronounce(text), "template_id": tpl_id,
-                                                       "include_timestamps": True, "timestamps_granularity": "phrase", "auto_start": True})
+            body = {"text": apply_pronounce(text), "include_timestamps": True,
+                    "timestamps_granularity": "phrase", "auto_start": True}
+            if EL_VOICE:
+                body["elevenlabs_voice_id"] = EL_VOICE
+                body["voice_engine"] = "elevenlabs"
+            else:
+                body["template_id"] = tpl_id
+            ans = req("POST", "/api/v1/client/tasks", body)
             task = ans.get("task") or {}
             tid = task.get("task_id") or task.get("id")
             if not tid:
@@ -63,7 +70,10 @@ def one(n, text, tpl_id, force=False):
                 time.sleep(3)
             else:
                 raise RuntimeError("таймаут задачи %s" % tid)
-            audio = req("GET", st.get("result_download_url") or "/api/v1/client/tasks/%s/download" % tid, raw=True)
+            try:
+                audio = req("GET", "/api/v1/client/tasks/%s/download" % tid, raw=True)
+            except Exception:
+                audio = req("GET", st.get("result_download_url"), raw=True)
             open(mp3, "wb").write(audio)
             try:
                 subs = req("GET", st.get("timestamps_url") or "/downloads/tasks/%s/timestamps" % tid, raw=True)
@@ -91,7 +101,7 @@ def main():
     print("реплик: %d, знаков: %d" % (len(segs), sum(len(s["text"]) for s in segs)))
     tpls = {t["name"]: t["id"] for t in req("GET", "/api/v1/client/templates")}
     print("шаблоны:", sorted(tpls))
-    tid = tpls[TEMPLATE]
+    tid = tpls.get(TEMPLATE)
     jobs = [(s["n"], s["text"], tid, s["n"] in redo) for s in segs if not redo or s["n"] in redo]
     bad = 0
     with ThreadPoolExecutor(3) as ex:
