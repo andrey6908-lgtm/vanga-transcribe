@@ -28,17 +28,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -U yt-dlp openai-whisper
-      - name: download audio
+      - run: pip install -U openai-whisper
+      - name: download source video from release (already fetched earlier, not from YouTube)
         env:
+          GH_TOKEN: ${{ github.token }}
           ID: ${{ matrix.id }}
         run: |
-          for client in android web ios; do
-            yt-dlp -f "bestaudio/best" -x --audio-format mp3 \
-              --extractor-args "youtube:player_client=${client}" \
-              -o "audio.%(ext)s" "https://www.youtube.com/watch?v=${ID}" && break
-            sleep 5
-          done
+          gh release download f006-sverka-src --repo ${{ github.repository }} -p "${ID}.webm" -O src.webm
+          ls -la src.webm
+          ffmpeg -y -i src.webm -vn -acodec libmp3lame -q:a 2 audio.mp3
           ls -la audio.mp3
       - name: cut windows and transcribe each with large-v3
         env:
