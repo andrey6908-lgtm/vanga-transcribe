@@ -1,0 +1,17 @@
+[
+ {
+  "key": "rusvesna_su_01",
+  "url": "https://rusvesna.su/news/1578071543",
+  "full_page": "OK",
+  "crop": "OK"
+ },
+ {
+  "key": "livejournal_limonov_01",
+  "url": "https://limonov-eduard.livejournal.com/1016932.html",
+  "full_page": "FAIL: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://limonov-eduard.livejournal.com/1016932.html\", waiting until \"domcontentloaded\"\n"
+ },
+ {
+  "key": "novayagazeta_01_answer_crop",
+  "status": "FAIL: Page.screenshot: Clipped area is either empty or outside the resulting image\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ }
+]
