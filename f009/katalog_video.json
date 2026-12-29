@@ -11,6 +11,17 @@
     "sheets": 1
   },
   {
+    "id": "-w_KH6Rl6fw",
+    "asset": "raw1_-w_KH6Rl6fw.mp4",
+    "duration_sec": 250.95,
+    "fps": 25.0,
+    "width": 640,
+    "height": 360,
+    "step_sec": 5.0,
+    "frames": 50,
+    "sheets": 2
+  },
+  {
     "id": "0EKAaguXJkU",
     "asset": "raw4_0EKAaguXJkU_Russian.Flag.Raised.Over.Seized.Crimea.Parliament.in.Simfero.mp4",
     "duration_sec": 44.42,
