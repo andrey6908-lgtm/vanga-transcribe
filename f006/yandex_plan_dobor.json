@@ -1,0 +1,24 @@
+[
+  {"slug": "castro_sierramaestra", "what": "Фидель Кастро в горах Сьерра-Маэстра 1950-е", "need": 3, "minw": 1000,
+   "q": [
+     "Фидель Кастро горы Сьерра-Маэстра 1950-е фото",
+     "Кастро Сьерра-Маэстра партизаны фото",
+     "Fidel Castro Sierra Maestra 1950s photo mountain"
+   ]},
+  {"slug": "putin_2014", "what": "Владимир Путин 2014 год фото", "need": 3, "minw": 1000,
+   "q": [
+     "Путин 2014 год фото президент",
+     "Владимир Путин 2014 Крым фото",
+     "Putin 2014 photo president"
+   ]},
+  {"slug": "harkov_ploshchad_svobody_sovremenno", "what": "Харьков площадь Свободы современный вид", "need": 2, "minw": 1000,
+   "q": [
+     "Харьков площадь Свободы фото современный",
+     "Kharkiv Freedom Square photo modern"
+   ]},
+  {"slug": "bashnya_klubа_morayakov_sevastopol_sovremenny", "what": "Башня Клуба моряков Севастополь современный вид", "need": 2, "minw": 1000,
+   "q": [
+     "Башня Клуба моряков Севастополь фото современный",
+     "Sailors Club tower Sevastopol photo modern"
+   ]}
+]
