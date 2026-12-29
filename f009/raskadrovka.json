@@ -796,7 +796,8 @@
     "name": "clock_midnight",
     "anim": "duga",
     "zone": "br",
-    "size": 200
+    "size": 200,
+    "series": true
    },
    {
     "type": "caption",
@@ -832,7 +833,8 @@
     "zone": "br",
     "size": 200,
     "at": 0.0,
-    "until": 1.0
+    "until": 1.0,
+    "series": true
    },
    {
     "type": "caption",
@@ -1182,7 +1184,8 @@
     "name": "nato_star",
     "anim": "duga",
     "zone": "bottom",
-    "size": 200
+    "size": 200,
+    "series": true
    },
    {
     "type": "caption",
@@ -1219,7 +1222,8 @@
     "zone": "bottom",
     "size": 200,
     "at": 0.0,
-    "until": 1.0
+    "until": 1.0,
+    "series": true
    },
    {
     "type": "caption",
@@ -9439,9 +9443,12 @@
   "overlays": [
    {
     "type": "foto",
-    "asset": "putin_1999_01.jpg",
+    "asset": "putin_pm_autumn1999_01.jpg",
     "direction": "right",
-    "size": "third"
+    "size": "third",
+    "who": "Владимир Путин",
+    "year": "осень 1999",
+    "source": "по реестру добора"
    },
    {
     "type": "slovo",
