@@ -392,7 +392,8 @@ def ov_slovo(ov, t, dur, frame):
     if style == "beguschaya":   # бегущая строка, 1-3 ряда с разной скоростью, кегль 64 (решение
         # режиссёра 29.12, 6-й круг, п.5) — движение само по себе, без появления/затухания
         rows = max(1, min(3, int(ov.get("rows", 1)))); speed = float(ov.get("speed", 260))
-        f = C.font("head", 64 * SS); dmeas = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+        px_b = max(MIN_PX, int(ov.get("px", 64)))   # по умолчанию 64, но раскадровка может задать свой (≥44)
+        f = C.font("head", px_b * SS); dmeas = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
         tw = C.text_w(dmeas, text, f, 0.08) / SS; period = tw + 100.0
         for r in range(rows):
             row_speed = speed * (1.0 + 0.3 * r)
@@ -692,10 +693,15 @@ def ov_karta(ov, t, dur, frame):
     C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (210,), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    if small:   # pos — угол tl|tr|bl|br (по умолчанию br)
-        corner = ov.get("pos", "br")
-        x0 = SAFE_X + 40 if corner in ("tl", "bl") else W - SAFE_X - 40 - pw
-        y0 = KARTA_TOP if corner in ("tl", "tr") else H - SAFE_Y - 40 - ph
+    if small:   # pos — по факту раскадровки чаще left|right|center (как у обычной karta), угол
+        # tl|tr|bl|br тоже понимается (решение режиссёра 29.12, 6-й круг, п.11)
+        corner = ov.get("pos", "right")
+        if corner in ("tl", "tr", "bl", "br"):
+            x0 = SAFE_X + 40 if corner in ("tl", "bl") else W - SAFE_X - 40 - pw
+            y0 = KARTA_TOP if corner in ("tl", "tr") else H - SAFE_Y - 40 - ph
+        else:
+            x0 = {"left": SAFE_X + 40, "right": W - SAFE_X - 40 - pw, "center": W / 2 - pw / 2}.get(corner, W - SAFE_X - 40 - pw)
+            y0 = KARTA_TOP
     else:
         x0 = SAFE_X + 40 if ov.get("pos", "right") == "left" else W - SAFE_X - 40 - pw
         y0 = KARTA_TOP
@@ -939,10 +945,11 @@ def ov_kartochki(ov, t, dur, frame):
 
 # ───────────────────────────────────────── puzyr (пустой пузырь речи у точки/зоны)
 def _point_from_spec(spec):
-    """from/to у puzyr — зона ("zone") ИЛИ прямоугольник долями кадра ("rect": {x,y,w,h})."""
+    """from/to у puzyr — зона ("zone") ИЛИ прямоугольник в пикселях кадра ("rect": {x,y,w,h},
+    как у obvodka/volna/dve_ramki — по факту раскадровки, не долями)."""
     if "zone" in spec: return zone_xy(spec["zone"])
     r = spec.get("rect", spec)
-    return (r["x"] * W + r.get("w", 0.0) * W / 2, r["y"] * H + r.get("h", 0.0) * H / 2)
+    return (float(r["x"]) + float(r.get("w", 0.0)) / 2, float(r["y"]) + float(r.get("h", 0.0)) / 2)
 
 
 def _bubble_img(w, h):
@@ -987,7 +994,7 @@ def ov_puzyr(ov, t, dur, frame):
 def ov_obvodka(ov, t, dur, frame):
     """обводка рисуется за 0,6с, линия 8px, лёгкое дрожание руки (решение режиссёра 29.12, 6-й
     круг, п.3). rect — доли кадра {x,y,w,h}, shape ellipse|rect."""
-    r = ov["rect"]; x0 = r["x"] * W; y0 = r["y"] * H; w = r["w"] * W; h = r["h"] * H
+    r = ov["rect"]; x0 = float(r["x"]); y0 = float(r["y"]); w = float(r["w"]); h = float(r["h"])
     x1, y1 = x0 + w, y0 + h
     shape = ov.get("shape", "ellipse"); col = C.RED if ov.get("color", "red") == "red" else C.WHITE
     frac = C.clamp(t / 0.6)
@@ -1014,7 +1021,7 @@ def ov_obvodka(ov, t, dur, frame):
 def ov_volna(ov, t, dur, frame):
     """волнистая линия слева направо за 0,5с под текстом (решение режиссёра 29.12, 6-й круг, п.4).
     rect — доли кадра {x,y,w,h}."""
-    r = ov["rect"]; x0 = r["x"] * W; y0 = r["y"] * H; w = r["w"] * W; h = r["h"] * H
+    r = ov["rect"]; x0 = float(r["x"]); y0 = float(r["y"]); w = float(r["w"]); h = float(r["h"])
     col = C.WHITE if ov.get("color", "white") == "white" else C.RED
     frac = C.clamp(t / 0.5)
     if frac <= 0: return None
@@ -1038,7 +1045,7 @@ def ov_dve_ramki(ov, t, dur, frame):
     kk = C.out_cubic(C.clamp(t / 0.8))
     boxes = []
     for r, edge in ((r1, "l"), (r2, "r")):
-        tx0, ty0 = r["x"] * W, r["y"] * H; tx1, ty1 = tx0 + r["w"] * W, ty0 + r["h"] * H
+        tx0, ty0 = float(r["x"]), float(r["y"]); tx1, ty1 = tx0 + float(r["w"]), ty0 + float(r["h"])
         sx0, sx1 = (-80, -20) if edge == "l" else (W + 80, W + 20)
         x0 = sx0 + (tx0 - sx0) * kk; x1 = sx1 + (tx1 - sx1) * kk
         boxes.append((x0, ty0, x1, ty1))

@@ -120,9 +120,13 @@ def _rect_for(ov, frame):
     if typ == "karta":   # геометрия ov_karta ровно (KARTA_TOP — ниже зоны знака АП, 29.12, 4-й круг);
         # size=small — панель 520×380 в углу tl|tr|bl|br (решение режиссёра 29.12, 6-й круг, п.11)
         if ov.get("size") == "small":
-            pw, ph = 520, 380; corner = ov.get("pos", "br")
-            x0 = S.SAFE_X + 40 if corner in ("tl", "bl") else S.W - S.SAFE_X - 40 - pw
-            y0 = S.KARTA_TOP if corner in ("tl", "tr") else S.H - S.SAFE_Y - 40 - ph
+            pw, ph = 520, 380; corner = ov.get("pos", "right")
+            if corner in ("tl", "tr", "bl", "br"):
+                x0 = S.SAFE_X + 40 if corner in ("tl", "bl") else S.W - S.SAFE_X - 40 - pw
+                y0 = S.KARTA_TOP if corner in ("tl", "tr") else S.H - S.SAFE_Y - 40 - ph
+            else:
+                x0 = {"left": S.SAFE_X + 40, "right": S.W - S.SAFE_X - 40 - pw, "center": S.W / 2 - pw / 2}.get(corner, S.W - S.SAFE_X - 40 - pw)
+                y0 = S.KARTA_TOP
             return (x0, y0, x0 + pw, y0 + ph)
         pw = int(S.W * 0.58); ph = S.H - S.KARTA_TOP - (S.SAFE_Y + 50)
         x0 = S.SAFE_X + 40 if ov.get("pos", "right") == "left" else S.W - S.SAFE_X - 40 - pw
