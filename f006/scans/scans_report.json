@@ -1,0 +1,48 @@
+[
+ {
+  "key": "ura_news_01",
+  "url": "https://ura.news/articles/1036262132",
+  "full_page": "OK",
+  "crop": "OK"
+ },
+ {
+  "key": "svoboda_org_01",
+  "url": "https://www.svoboda.org/a/25202137/lbl0lbi16944.html",
+  "full_page": "OK",
+  "crop": "OK"
+ },
+ {
+  "key": "novayagazeta_01",
+  "url": "https://novayagazeta.ru/articles/2017/03/12/71752-puteshestvie-natsbolov-k-putinu-i-obratno",
+  "full_page": "OK",
+  "crop": "OK"
+ },
+ {
+  "key": "lgz_ru_01",
+  "url": "https://lgz.ru/article/eduard-limonov-ya-vsegda-byl-gosudarstvennikom-",
+  "full_page": "OK",
+  "crop": "OK"
+ },
+ {
+  "key": "rusvesna_su_01",
+  "url": "https://rusvesna.su/news/1578071543",
+  "full_page": "FAIL: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://rusvesna.su/news/1578071543\", waiting until \"load\"\n"
+ },
+ {
+  "key": "livejournal_limonov_01",
+  "url": "https://limonov-eduard.livejournal.com/1016932.html",
+  "full_page": "FAIL: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://limonov-eduard.livejournal.com/1016932.html\", waiting until \"load\"\n"
+ },
+ {
+  "key": "nvo_ng_ru_01",
+  "url": "https://nvo.ng.ru/events/1999-09-04/limonovcy.html",
+  "full_page": "OK",
+  "crop": "не требовался"
+ },
+ {
+  "key": "rutgers_serbiandigest_01",
+  "url": "https://serbiandigest.libraries.rutgers.edu/100/i-didnt-kill-aunt",
+  "full_page": "OK",
+  "crop": "не требовался"
+ }
+]
