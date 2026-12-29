@@ -20,7 +20,7 @@ def plate(d, txt=u"IN PLAIN WORDS", y=640, col=CYAN, size=42):
     f = fit_font(d, txt, 1500, size, 800)
     w = d.textlength(txt, font=f) / S + 96
     rr(d, (960 - w / 2, y - 46, 960 + w / 2, y + 46), 20, fill=col + (240,))
-    d.text((960 * S, y * S), txt, font=f, anchor="mm", fill=(8, 14, 30, 255))
+    d.text((960 * S, y * S), txt, font=f, anchor="mm", fill=(8, 30, 23, 255))
 
 
 def render(fn, name, tone=(14, 50, 38)):

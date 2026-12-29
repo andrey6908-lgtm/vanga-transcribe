@@ -21,10 +21,10 @@ def save(im, name):
 def cover_a():
     im, d = layer()
     d.text((960 * S, 230 * S), "IN 1923 ONE LOAF OF BREAD", font=font(62, 800), anchor="mm", fill=WHITE + (255,))
-    d.text((960 * S, 360 * S), "COST 200 000 000 000", font=font(96, 800, True), anchor="mm", fill=GOLD + (255,))
+    d.text((960 * S, 360 * S), "COST 200,000,000,000", font=font(96, 800, True), anchor="mm", fill=GOLD + (255,))
     d.text((960 * S, 470 * S), "AND IT CONCERNS YOU TOO", font=font(78, 800), anchor="mm", fill=RED + (255,))
     rr(d, (620, 560, 1300, 650), 20, fill=CYAN + (240,))
-    d.text((960 * S, 605 * S), "INFLATION IN PLAIN WORDS", font=font(42, 800), anchor="mm", fill=(8, 14, 30, 255))
+    d.text((960 * S, 605 * S), "INFLATION IN PLAIN WORDS", font=font(42, 800), anchor="mm", fill=(30, 21, 8, 255))
     cx, cy = 960, 840
     d.ellipse([(cx - 230) * S, (cy - 110) * S, (cx + 230) * S, (cy + 110) * S], fill=(196, 146, 76, 255))
     d.ellipse([(cx - 230) * S, (cy - 110) * S, (cx + 230) * S, (cy + 40) * S], fill=(236, 196, 126, 255))
@@ -41,10 +41,10 @@ def cover_b():
     for i, (x, sh) in enumerate(((620, 0.0), (1300, 1.0))):
         w = 230 * (1 - 0.18 * sh)
         h = 280 * (1 - 0.14 * sh)
-        rr(d, (x - w / 2, 900 - h / 2, x + w / 2, 900 + h / 2), 12, fill=(62, 110, 180, 255))
+        rr(d, (x - w / 2, 900 - h / 2, x + w / 2, 900 + h / 2), 12, fill=(180, 128, 62, 255))
         rr(d, (x - w / 2 + 10, 900 - h * 0.1, x + w / 2 - 10, 900 + h * 0.26), 8, fill=(240, 245, 255, 240))
         d.text((x * S, (900 + h * 0.08) * S), "1 KG" if sh == 0 else "900 G", font=font(32, 800), anchor="mm",
-               fill=(20, 30, 54, 255))
+               fill=(54, 40, 20, 255))
     im = blur_glow(im, 22, 0.55)
     return finish(background(3.4, (34, 29, 14), 1.0), im, 3.4, 0, 0, 0, 4)
 

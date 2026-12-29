@@ -83,7 +83,7 @@ T = {
     "back": "AND IT IS PUSHED BACKWARDS",
     "back_sub": "through every setting at once, nudging each one a tiny bit",
     "knobs_label": "SETTINGS INSIDE",
-    "knobs_count": "400 000 000 000",
+    "knobs_count": "400,000,000,000",
     "tries_label": "ATTEMPTS LIKE THAT",
     "tries_count": "TRILLIONS",
     "ball": "THE BALL ROLLS TO THE LOWEST POINT",

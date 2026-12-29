@@ -442,7 +442,7 @@ def s08(d, t, D):
                 break
             x = 905 + (1480 - 905) * u
             y = 520 + (820 - 520) * u
-            circle(d, x, y, 3, fill=(170, 190, 230, 150))
+            circle(d, x, y, 3, fill=(170, 230, 208, 150))
         d.text((1180 * S, 620 * S), T["far"], font=font(28, 700), anchor="mm",
                fill=(170, 230, 208) + (int(220 * seg(t, 2.2, 2.6)),))
     return fx
@@ -742,7 +742,7 @@ def s17(d, t, D):
     pe = spring(seg(t, 0.0, 0.5))
     if pe > 0.01:
         rr(d, (780, 210, 1140, 330), 18, fill=(44, 18, 34, int(240 * pe)))
-        d.text((960 * S, 270 * S), "0,84", font=font(74, 800, True), anchor="mm", fill=RED + (int(255 * pe),))
+        d.text((960 * S, 270 * S), "0.84", font=font(74, 800, True), anchor="mm", fill=RED + (int(255 * pe),))
     # сеть и волна, идущая НАЗАД (справа налево)
     if t > 0.3:
         pts = net(d, 460, 420, 1460, 760, -t * 1.6, (4, 6, 6, 4), 255, 1.0, 0.4)
@@ -787,7 +787,7 @@ def s18(d, t, D):
         val = int(400000000000 * ease_out(p, 2))
         f = font(96, 800, True)
         txt = money(val)
-        rr(d, (300, 820, 1620, 960), 20, fill=(10, 18, 40, 235))
+        rr(d, (300, 820, 1620, 960), 20, fill=(10, 40, 30, 235))
         d.text((960 * S, 890 * S), txt, font=f, anchor="mm", fill=GOLD + (255,))
     if t / D > 0.66:
         p = spring(seg(t / D, 0.66, 0.92))
@@ -811,10 +811,10 @@ def s19(d, t, D):
     d.text((bx * S, (by - 56) * S), "%.2f" % err, font=font(40, 800, True), anchor="mm", fill=GOLD + (240,))
     d.text((1660 * S, 300 * S), T["loss"], font=font(32, 700), anchor="mm", fill=GREY + (220,))
     # ось ошибки
-    line(d, (1620, 330), (1620, 860), (80, 110, 160, 200), 4)
+    line(d, (1620, 330), (1620, 860), (80, 160, 130, 200), 4)
     for i in range(6):
         y = 330 + i * 106
-        line(d, (1606, y), (1634, y), (80, 110, 160, 200), 3)
+        line(d, (1606, y), (1634, y), (80, 160, 130, 200), 3)
     circle(d, 1620, 330 + 530 * (1 - err / 0.84), 12, fill=GOLD + (240,))
     if t / D > 0.58:
         p = ease_out(seg(t / D, 0.58, 0.82))

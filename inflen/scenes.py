@@ -97,7 +97,7 @@ def valve(d, cx, cy, r=90, a=255, angle=0.0, col=(220, 190, 150)):
 
 def scale_bar(d, x0, y0, w, h, value, t, zones, label=None):
     """Горизонтальная шкала с цветными зонами и бегунком."""
-    rr(d, (x0, y0 - h / 2, x0 + w, y0 + h / 2), h / 2, fill=(12, 20, 42, 235))
+    rr(d, (x0, y0 - h / 2, x0 + w, y0 + h / 2), h / 2, fill=(42, 30, 12, 235))
     pos = 0.0
     for frac, col in zones:
         rr(d, (x0 + w * pos + 3, y0 - h / 2 + 3, x0 + w * (pos + frac) - 3, y0 + h / 2 - 3), h / 2 - 3,
@@ -258,7 +258,7 @@ def s03(d, t, D):
         banknote(d, 1300, 560, 330 * (1 - 0.42 * k), 170 * (1 - 0.42 * k), 255, (206, 188, 142), "$")
         d.text((1300 * S, 760 * S), T["power_label"], font=font(30, 700), anchor="mm", fill=GREY + (235,))
         w = 420
-        rr(d, (1300 - w / 2, 800, 1300 + w / 2, 836), 18, fill=(12, 20, 42, 235))
+        rr(d, (1300 - w / 2, 800, 1300 + w / 2, 836), 18, fill=(42, 30, 12, 235))
         rr(d, (1300 - w / 2 + 4, 804, 1300 - w / 2 + 4 + (w - 8) * (1 - 0.45 * k), 832), 14, fill=RED + (230,))
         d.text((1300 * S, 880 * S), "−%d %%" % int(45 * k), font=font(40, 800, True), anchor="mm", fill=RED + (255,))
     COINS.draw(d, t * 0.4, 0.25)
@@ -511,7 +511,7 @@ def s12(d, t, D):
     if t > 1.8:
         k = ease_io(seg(t, 1.8, 3.6))
         pack(d, 700, 720, 230, 280, 255, "GOODS", "", (180, 128, 62), shrink=k)
-        pricetag(d, 1250, 720, "199 ₽", 260, 255, size=56)
+        pricetag(d, 1250, 720, "$1.99", 260, 255, size=56)
         d.text((1250 * S, 820 * S), T["price_same"], font=font(30, 800), anchor="mm", fill=GOLD + (255,))
         if t > 3.0:
             arrow(d, (820, 640), (1080, 640), RED, 6, 22, ease_out(seg(t, 3.0, 3.5)))
@@ -535,7 +535,7 @@ def s13(d, t, D):
         circle(d, cx + math.sin(t * 1.4) * 26, cy, 46 * pe, fill=(40, 80, 140, int(255 * pe)))
         circle(d, cx + math.sin(t * 1.4) * 26, cy, 20 * pe, fill=(10, 16, 32, int(255 * pe)))
     if t > 0.9:
-        pricetag(d, 620, 640, "199 ₽", 300, int(255 * spring(seg(t, 0.9, 1.4))), size=72)
+        pricetag(d, 620, 640, "$1.99", 300, int(255 * spring(seg(t, 0.9, 1.4))), size=72)
         d.text((620 * S, 740 * S), T["why_hide"], font=font(32, 800), anchor="mm",
                fill=CYAN + (int(255 * seg(t, 1.2, 1.6)),))
         check(d, 620, 820, 40, MINT, seg(t, 1.4, 1.9), 9)
@@ -561,7 +561,7 @@ def s14(d, t, D):
             pr = seg(t, 0.4 + i * 0.09, 0.7 + i * 0.09)
             if pr > 0.02:
                 w = [420, 380, 440, 300, 400, 350, 260][i]
-                rr(d, (710, 340 + i * 56, 710 + w * pr, 356 + i * 56), 6, fill=(190, 200, 220, 255))
+                rr(d, (710, 340 + i * 56, 710 + w * pr, 356 + i * 56), 6, fill=(220, 207, 190, 255))
     if t > 1.8:
         stamp(d, 960, 600, T["tax"].split(",")[0], int(255 * spring(seg(t, 1.8, 2.3))), RED, -0.2, 420)
     if t > 2.6:
@@ -599,7 +599,7 @@ def s15(d, t, D):
                fill=RED + (int(255 * seg(t, 2.4, 2.9)),))
         if t > 3.0:
             w = 460
-            rr(d, (1420 - w / 2, 850, 1420 + w / 2, 892), 21, fill=(12, 20, 42, 235))
+            rr(d, (1420 - w / 2, 850, 1420 + w / 2, 892), 21, fill=(42, 30, 12, 235))
             rr(d, (1420 - w / 2 + 5, 855, 1420 - w / 2 + 5 + (w - 10) * (1 - 0.38 * k), 887), 16, fill=RED + (230,))
             d.text((1420 * S, 950 * S), "−%d %% of purchasing power" % int(38 * k),
                    font=font(34, 800), anchor="mm", fill=RED + (255,))
@@ -735,7 +735,7 @@ def s20(d, t, D):
     if pz > 0.02:
         k = ease_io(seg(t, 0.4, 2.6))
         v = 1000 - 240 * k
-        pricetag(d, 560, 380 + 120 * k, money(v) + " ₽", 300, int(255 * pz), size=56)
+        pricetag(d, 560, 380 + 120 * k, "$" + money(v), 300, int(255 * pz), size=56)
         arrow(d, (560, 330), (560, 300 + 140 * k), MINT, 6, 20, 1.0)
     if t > 1.0:
         human(d, 1150, 760, 230 * spring(seg(t, 1.0, 1.5)), (220, 191, 150), 255)
@@ -862,7 +862,7 @@ def graph(d, x0, y0, w, h, pts, t, color=MINT, label=None, fill_under=True):
             poly(d, sc + [(sc[-1][0], y0), (x0, y0)], fill=color + (38,))
         d.line([(a * S, b * S) for a, b in sc], fill=color + (255,), width=int(6 * S), joint="curve")
         circle(d, sc[-1][0], sc[-1][1], 10, fill=WHITE + (255,))
-    line(d, (x0, y0), (x0 + w, y0), (90, 110, 150, 180), 3)
+    line(d, (x0, y0), (x0 + w, y0), (150, 125, 90, 180), 3)
 
 
 def s24(d, t, D):

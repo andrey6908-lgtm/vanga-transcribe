@@ -343,7 +343,7 @@ def money(n):
         out = ch + out
         c += 1
         if c % 3 == 0 and c < len(s):
-            out = " " + out
+            out = "," + out
     return out
 
 
@@ -406,13 +406,13 @@ def crane(d, x, y, h=320, a=255, color=(190, 151, 96)):
 def ticker(d, t, items, y=58, speed=150):
     """Бегущая строка вверху — создаёт «эфирность»."""
     f = font(26, 600)
-    rr(d, (0, y - 26, W, y + 26), 0, fill=(6, 11, 24, 210))
+    rr(d, (0, y - 26, W, y + 26), 0, fill=(24, 17, 6, 210))
     txt = "     •     ".join(items) + "     •     "
     wtxt = d.textlength(txt, font=f)
     off = (t * speed * S) % wtxt
     x = -off
     while x < W * S:
-        d.text((x, y * S), txt, font=f, anchor="lm", fill=(150, 170, 205, 235))
+        d.text((x, y * S), txt, font=f, anchor="lm", fill=(205, 181, 150, 235))
         x += wtxt
     rr(d, (0, y + 26, W, y + 29), 0, fill=CYAN + (120,))
 
@@ -424,7 +424,7 @@ def badge(d, x, y, txt, color=RED, t=1.0):
     f = font(30, 800)
     w = d.textlength(txt, font=f) / S + 40
     rr(d, (x - w / 2, y - 24, x + w / 2, y + 24), 24, fill=color + (int(235 * clamp(p)),))
-    d.text((x * S, y * S), txt, font=f, anchor="mm", fill=(10, 14, 26, 255))
+    d.text((x * S, y * S), txt, font=f, anchor="mm", fill=(26, 20, 10, 255))
 
 
 def cross(d, cx, cy, r, color=RED, p=1.0, width=14):
