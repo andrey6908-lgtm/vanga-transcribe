@@ -187,6 +187,11 @@ DARK_BRIGHTEN_WINDOWS = [
     (NTV, 383.0, 1.8),
 ]
 
+# 29.12 (режиссёр): затмение — законно тёмный кадр, гейт чёрного кадра не применяется. Яркость
+# НЕ поднимаем (чёрное небо должно остаться чёрным) — только снимаем гейт render.py (dark_ok),
+# brighten/DARK_BRIGHTEN_FILES этого файла не касаемся.
+DARK_OK_FILES = {"nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4"}
+
 
 def _window_brighten(fn, s):
     if fn is None or s is None:
@@ -230,6 +235,22 @@ CHAPTER_RE = re.compile(r"глава\s*«([^»]+)»")
 # координатор 28.12: это указание БАЗЫ title-кадра («на затемнённой хронике деревни №1» и т.п.),
 # не текст наложения — отрезать от этой фразы и дальше, если в тексте нет явных кавычек «…».
 BASE_HINT_RE = re.compile(r"\bна\s+(?:затемнён\w*|тёмном|чёрном|фоне)\b", re.IGNORECASE)
+
+
+def mark_dark_ok(base):
+    """29.12 (режиссёр): ставит base["dark_ok"]=True, если этот собранный base хоть каким-то
+    путём (прямой файл, hole-фолбэк — тот же out["file"], cuts-сегмент, bg титра) показывает файл
+    из DARK_OK_FILES — затмение законно тёмное, гейт чёрного кадра (render.py) на него не распространяется."""
+    if not isinstance(base, dict):
+        return
+    files = [base.get("file")]
+    bg = base.get("bg")
+    if isinstance(bg, dict):
+        files.append(bg.get("file"))
+    for cut in base.get("cuts") or []:
+        files.append(cut.get("file"))
+    if any(f in DARK_OK_FILES for f in files):
+        base["dark_ok"] = True
 
 
 def parse_time(s):
@@ -871,6 +892,7 @@ def main():
                 base = build_base(b, ctx, r, is_her_voice)
             if b.last_was_hole:
                 base["hole"] = True
+            mark_dark_ok(base)
 
             # ── наложения
             overlays = []

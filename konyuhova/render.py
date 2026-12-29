@@ -110,7 +110,9 @@ def do_probe(frames, block, step):
             S.close_unused(set())
             last_id = fr["id"]
         im = S.compose(fr, t)
-        is_dark = fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.06
+        # 29.12 (режиссёр): dark_ok — законно тёмный кадр (затмение), гейт не применяется
+        is_dark = (fr["base"].get("type") != "dark" and not fr["base"].get("dark_ok")
+                   and S.frame_brightness(im) < 0.06)
         if is_dark:
             dark_hits.append((fr["id"], t))
         imgs.append((im, "%.1fс · %s" % (t, fr["id"]), is_dark)); t += step   # номер кадра на листе — его просьба 28.12, легче показывать, что править
@@ -250,7 +252,8 @@ def render_video_only(frames, t0, t1, raw_path):
         fr = frame_at(frames, t)
         used_now |= set(S.used_files(fr))
         img = S.compose(fr, t)
-        if fr["base"].get("type") != "dark":
+        # 29.12 (режиссёр): dark_ok — законно тёмный кадр (затмение), гейт не применяется
+        if fr["base"].get("type") != "dark" and not fr["base"].get("dark_ok"):
             if S.frame_brightness(img) < 0.06:
                 dark_streak += 1.0 / S.FPS
                 if dark_streak > 0.4:
