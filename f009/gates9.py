@@ -12,7 +12,7 @@ TECH_RE = re.compile(r"(Traceback|/[A-Za-z0-9_\-./]+\.(py|mp4|mkv|jpg|jpeg|png|j
 TEXT_TYPES = {"plashka", "slovo", "chislo", "dokument", "karta", "foto", "ramka", "split", "kartochki", "shkala", "titry", "prizyv"}
 CAPTION_EXEMPT = {"foto", "karta", "ramka"}   # подпись кто/что·год·источник — исключение ≥32px (не 44px)
 TEXT_ONLY_KINDS = {"slovo", "chislo", "dokument"}
-INSERT_KINDS = {"karta", "dokument", "chislo"}
+INSERT_TYPES = {"karta", "dokument", "chislo"}   # «вставка» — по составу наложений (как у f011 INSERT_TYPES), не по полю kind
 MAX_RUN_DUR = 20.0
 MAX_STATIC_DUR = 2.0
 
@@ -79,11 +79,15 @@ def _rect_for(ov, frame):
     """грубый прямоугольник наложения для гейтов «текст на текст» / «поля» — по зоне/позиции."""
     zone = ov.get("zone") or ov.get("pos")
     x, y = S.zone_xy(zone)
-    sizes = {"plashka": (900, 90), "slovo": (900, 220), "chislo": (700, 260), "dokument": (900, 620),
-             "foto": (760, 740), "karta": (int(S.W * 0.58), S.H - 108), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
-             "kartochki": (1800, 200), "shkala": (1600, 140), "titry": (S.W, S.H), "prizyv": (700, 400),
-             "puzyr": (220, 150), "ikonka": (int(ov.get("size", 200)),) * 2, "split": (S.W, 90)}
-    w, h = sizes.get(ov["type"], (400, 140))
+    typ = ov["type"]
+    if typ == "ikonka":
+        sz = int(ov.get("size", 200)); w, h = sz, sz
+    else:
+        sizes = {"plashka": (900, 90), "slovo": (900, 220), "chislo": (700, 260), "dokument": (900, 620),
+                 "foto": (760, 740), "karta": (int(S.W * 0.58), S.H - 108), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
+                 "kartochki": (1800, 200), "shkala": (1600, 140), "titry": (S.W, S.H), "prizyv": (700, 400),
+                 "puzyr": (220, 150), "split": (S.W, 90)}
+        w, h = sizes.get(typ, (400, 140))
     if ov["type"] in ("dokument", "karta", "foto") and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
     elif ov["type"] in ("dokument", "karta", "foto"): x = S.W - S.SAFE_X - w / 2
     x0, y0, x1, y1 = x - w / 2, y - h / 2, x + w / 2, y + h / 2
@@ -138,10 +142,15 @@ def gate_two_text_frames(frames, bad):
 
 
 def gate_insert_runs(frames, bad):
+    """«вставка» = base.type==none ИЛИ кадр несёт наложения, и ВСЕ они из {karta,dokument,chislo}
+    (как у f011 INSERT_TYPES — такая панель закрывает большую часть кадра и визуально не «живая»,
+    даже если база video/photo); п.5 задания не привязывает это именно к полю kind (в отличие от
+    соседнего гейта «два текстовых плана подряд», где kind назван явно)."""
     frames = sorted(frames, key=lambda f: f["t0"])
     run = 0; run_dur = 0.0; run_start_id = None
     for f in frames:
-        is_insert = f.get("kind") in INSERT_KINDS or f.get("base", {}).get("type") == "none"
+        ovs = [ov["type"] for ov in f.get("overlays", [])]
+        is_insert = f.get("base", {}).get("type") == "none" or (bool(ovs) and all(t in INSERT_TYPES for t in ovs))
         dur = float(f["t1"]) - float(f["t0"])
         if is_insert:
             if run == 0: run_start_id = f["id"]

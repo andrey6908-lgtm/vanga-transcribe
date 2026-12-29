@@ -69,10 +69,13 @@ def block_frames(frames, block):
 # ───────────────────────────────────────── каталог видео (другой агент пишет f009/katalog_video.json — не трогать)
 _KATALOG = None
 def katalog():
+    """f009/katalog_video.json пишет другой агент — список {id, asset, ...} (на 29.12 ещё без поля
+    ap_logo — добавится позже; читаем как есть, по умолчанию False)."""
     global _KATALOG
     if _KATALOG is None:
         p = os.path.join(HERE, "katalog_video.json")
-        _KATALOG = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        raw = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+        _KATALOG = {e["id"]: e for e in raw} if isinstance(raw, list) else raw
     return _KATALOG
 
 
@@ -85,10 +88,12 @@ def has_ap_logo(base):
 # ───────────────────────────────────────── подлинные голоса (golosa.json, timing.json — пишет другой агент)
 _GOL = None
 def golosa():
+    """f009/golosa.json пишет другой агент — список {n, who, src_asset, start, end, ...}, ключ n —
+    номер реплики диктора (на 29.12 уже сдан частично, 14 записей)."""
     global _GOL
     if _GOL is None:
         p = os.path.join(HERE, "golosa.json")
-        _GOL = {g["replika"]: g for g in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else {}
+        _GOL = {g["n"]: g for g in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else {}
     return _GOL
 
 
@@ -518,14 +523,16 @@ def _decode_env(path, start, dur):
 def ov_diagramma(ov, t, dur, frame):
     if frame.get("kind") != "golos":
         raise SystemExit("ДВИЖОК: diagramma разрешена только на kind=golos (кадр %s)" % frame.get("id"))
-    src_path = None; src_start = 0.0
+    src_path = None; src_start = 0.0; src_dur = dur
     if ov.get("asset"):
         src_path = resolve_asset(ov["asset"]); src_start = float(ov.get("s0", 0.0))
     else:
         g = golosa().get(frame.get("n"))
-        if g: src_path = resolve_asset(g.get("video")); src_start = g.get("start", 0.0)
+        if g:
+            src_path = resolve_asset(g.get("src_asset")); src_start = float(g.get("start", 0.0))
+            src_dur = max(0.2, float(g.get("end", src_start + dur)) - src_start)
     if not src_path: return None
-    env = _decode_env(src_path, src_start, dur)
+    env = _decode_env(src_path, src_start, src_dur)
     im = C.layer(); d = ImageDraw.Draw(im)
     x0, x1 = SAFE_X + 40, W - SAFE_X - 40; y = VOICE_Y; h = 26
     k_edge = min(C.clamp(t / 0.25), C.clamp((dur - t) / 0.25) if dur > 0.25 else 1.0)

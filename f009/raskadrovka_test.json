@@ -1,0 +1,603 @@
+[
+ {
+  "id": "T01",
+  "t0": 0.0,
+  "t1": 4.0,
+  "block": 0,
+  "kind": "hronika",
+  "base": {
+   "type": "video",
+   "asset": "QgbHhx2pfb8",
+   "s0": 5,
+   "motion": "zoom_in",
+   "darken": 0.1
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "who": "Борис Ельцин",
+    "where": "Кремль",
+    "when": "1996",
+    "zone": "bl",
+    "at": 0.0,
+    "until": 3.5
+   },
+   {
+    "type": "ikonka",
+    "name": "flag_rf",
+    "zone": "tr",
+    "anim": "puls",
+    "at": 0.3,
+    "until": 3.8
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.1,
+    "name": "shelchok.wav"
+   }
+  ]
+ },
+ {
+  "id": "T02",
+  "t0": 4.0,
+  "t1": 8.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 1,
+    "side": "right",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "skrip_petel.wav"
+   }
+  ]
+ },
+ {
+  "id": "T03",
+  "t0": 8.0,
+  "t1": 12.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 2,
+    "side": "left",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "stuk_dveri.wav"
+   }
+  ]
+ },
+ {
+  "id": "T04",
+  "t0": 12.0,
+  "t1": 16.0,
+  "block": 0,
+  "kind": "slovo",
+  "base": {
+   "type": "video",
+   "asset": "-w_KH6Rl6fw",
+   "s0": 3,
+   "motion": "slow:0.5"
+  },
+  "overlays": [
+   {
+    "type": "slovo",
+    "text": "ОТКАЗ",
+    "style": "pechat",
+    "zone": "center",
+    "px": 150,
+    "at": 0.3,
+    "until": 3.0
+   },
+   {
+    "type": "puzyr",
+    "zone": "tl",
+    "at": 3.2,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.4,
+    "name": "hlopok.wav"
+   }
+  ]
+ },
+ {
+  "id": "T05",
+  "t0": 16.0,
+  "t1": 20.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 3,
+    "side": "right",
+    "word": "НАТО",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "zvon.wav"
+   }
+  ]
+ },
+ {
+  "id": "T06",
+  "t0": 20.0,
+  "t1": 24.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 4,
+    "side": "left",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "nizkiy_gul.wav"
+   }
+  ]
+ },
+ {
+  "id": "T07",
+  "t0": 24.0,
+  "t1": 28.0,
+  "block": 0,
+  "kind": "foto",
+  "base": {
+   "type": "photo",
+   "asset": "1994_Madeleine_Albright_UN_Security_Council_voting_on_H_26.jpg",
+   "motion": "pan_r",
+   "darken": 0.05
+  },
+  "overlays": [
+   {
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "ООН",
+    "when": "1994",
+    "original": true,
+    "at": 0.0,
+    "until": 1.8
+   },
+   {
+    "type": "foto",
+    "asset": "1991_Boris_Yeltsin_Official_U_S_visit_in_New_York_35.jpg",
+    "direction": "right",
+    "size": "third",
+    "who": "Борис Ельцин",
+    "year": "1991",
+    "source": "АП",
+    "at": 2.0,
+    "until": 3.8
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.2,
+    "name": "shelest_bumagi.wav"
+   }
+  ]
+ },
+ {
+  "id": "T08",
+  "t0": 28.0,
+  "t1": 32.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 5,
+    "side": "right",
+    "word": "УКРАИНА",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "tresk_lda.wav"
+   }
+  ]
+ },
+ {
+  "id": "T09",
+  "t0": 32.0,
+  "t1": 36.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 6,
+    "side": "left",
+    "text": "?",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "roscherk_pera.wav"
+   }
+  ]
+ },
+ {
+  "id": "T10",
+  "t0": 36.0,
+  "t1": 40.0,
+  "block": 0,
+  "kind": "deystvie",
+  "base": {
+   "type": "video",
+   "asset": "1ENivw9AxFk",
+   "s0": 10,
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "strelki",
+    "at": 0.0,
+    "until": 2.2
+   },
+   {
+    "type": "shkala",
+    "years": [
+     1991,
+     1996,
+     2000
+    ],
+    "active": 2,
+    "at": 2.4,
+    "until": 3.8
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "tikane.wav"
+   }
+  ]
+ },
+ {
+  "id": "T11",
+  "t0": 40.0,
+  "t1": 44.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 7,
+    "side": "right",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "strekot_proektora.wav"
+   }
+  ]
+ },
+ {
+  "id": "T12",
+  "t0": 44.0,
+  "t1": 48.0,
+  "block": 0,
+  "kind": "obraz",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "obraz_dver",
+    "state": 8,
+    "side": "left",
+    "text": "24.02.2022",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 3.5,
+    "name": "shelchok_tablo.wav"
+   }
+  ]
+ },
+ {
+  "id": "T13",
+  "t0": 48.0,
+  "t1": 52.0,
+  "block": 0,
+  "kind": "deystvie",
+  "base": {
+   "type": "video",
+   "asset": "QgbHhx2pfb8",
+   "s0": 25,
+   "motion": "zoom_out"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "А",
+     "Б",
+     "В"
+    ],
+    "highlight_index": 1,
+    "effect": "podsvetka",
+    "at": 0.0,
+    "until": 3.5
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.2,
+    "name": "peremotka.wav"
+   }
+  ]
+ },
+ {
+  "id": "T14",
+  "t0": 52.0,
+  "t1": 56.0,
+  "block": 0,
+  "kind": "karta",
+  "base": {
+   "type": "video",
+   "asset": "-w_KH6Rl6fw",
+   "s0": 6,
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "kolco",
+    "points": [
+     {
+      "name": "Москва",
+      "lon": 37.62,
+      "lat": 55.75
+     }
+    ],
+    "date": "1996",
+    "pos": "right",
+    "at": 0.3,
+    "until": 3.5
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "kolokol.wav"
+   }
+  ]
+ },
+ {
+  "id": "T15",
+  "t0": 56.0,
+  "t1": 60.0,
+  "block": 0,
+  "kind": "dokument",
+  "base": {
+   "type": "video",
+   "asset": "1ENivw9AxFk",
+   "s0": 14,
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "asset": "crimea_1996_p1.png",
+    "style": "fonar",
+    "rect": {
+     "x": 0.5,
+     "y": 0.3
+    },
+    "perevod": "Перевод строки документа",
+    "word": "КРЫМ",
+    "pos": "right",
+    "at": 0.3,
+    "until": 3.5
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "vspyshka_foto.wav"
+   }
+  ]
+ },
+ {
+  "id": "T16",
+  "t0": 60.0,
+  "t1": 64.0,
+  "block": 0,
+  "kind": "hronika",
+  "base": {
+   "type": "video",
+   "asset": "476ZmIGXAZg",
+   "s0": 5,
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "titry",
+    "items": [
+     "ИСТОЧНИК 1",
+     "ИСТОЧНИК 2",
+     "ИСТОЧНИК 3",
+     "ИСТОЧНИК 4",
+     "ИСТОЧНИК 5",
+     "ИСТОЧНИК 6"
+    ],
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.2,
+    "name": "kolokol.wav"
+   }
+  ]
+ },
+ {
+  "id": "T17",
+  "t0": 64.0,
+  "t1": 68.0,
+  "block": 0,
+  "kind": "chislo",
+  "base": {
+   "type": "photo",
+   "asset": "1992_Boris_Yeltsin_Talks_with_President_George_Bush_cow_2.jpg",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "a": 0,
+    "b": 300,
+    "zone": "center",
+    "at": 0.2,
+    "until": 3.5
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "T18",
+  "t0": 68.0,
+  "t1": 72.0,
+  "block": 0,
+  "kind": "hronika",
+  "base": {
+   "type": "video",
+   "asset": "476ZmIGXAZg",
+   "s0": 20,
+   "motion": "pan_r"
+  },
+  "overlays": [
+   {
+    "type": "prizyv",
+    "text": "Подпишись",
+    "at": 0.2,
+    "until": 3.5
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.3,
+    "name": "vspyshka_foto.wav"
+   }
+  ]
+ },
+ {
+  "id": "T19",
+  "t0": 72.0,
+  "t1": 75.0,
+  "block": 0,
+  "kind": "golos",
+  "base": {
+   "type": "video",
+   "asset": "-w_KH6Rl6fw",
+   "s0": 8,
+   "motion": "slow:0.5"
+  },
+  "overlays": [
+   {
+    "type": "diagramma",
+    "asset": "-w_KH6Rl6fw",
+    "s0": 8,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ],
+  "sounds": [],
+  "n": 1
+ },
+ {
+  "id": "T20",
+  "t0": 75.0,
+  "t1": 78.0,
+  "block": 0,
+  "kind": "split",
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "video",
+    "asset": "1ENivw9AxFk",
+    "s0": 18,
+    "motion": "zoom_in"
+   },
+   "right": {
+    "type": "photo",
+    "asset": "1993_Boris_Yeltsin_With_Canadian_PM_Brian_Mulroney_disp_4.jpg",
+    "motion": "zoom_in"
+   }
+  },
+  "overlays": [
+   {
+    "type": "split",
+    "left": "РОССИЯ",
+    "right": "США",
+    "at": 0.2,
+    "until": 2.8
+   }
+  ],
+  "sounds": []
+ }
+]
