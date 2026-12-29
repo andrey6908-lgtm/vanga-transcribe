@@ -786,16 +786,16 @@ def ov_obraz_dver(ov, t, dur, frame):
 
 
 # ───────────────────────────────────────── kartochki (ряд карточек, одна подсвечивается/рассыпается/переворачивается)
-def _kartochka_card(text, w, h, fill, textcol, border_col, border_w=3):
+def _kartochka_card(text, w, h, fill, textcol, border_col, border_w=3, start_px=48):
     s = SS
     card = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
     cd.rounded_rectangle([0, 0, w * s - 1, h * s - 1], radius=12 * s, fill=fill)
     cd.rounded_rectangle([border_w * s, border_w * s, w * s - 1 - border_w * s, h * s - 1 - border_w * s],
                           radius=10 * s, outline=border_col, width=border_w * s)
-    px = 48
+    px = start_px
     lines = C.wrap(text.upper(), "head_r", px, w - 60, 0.04)[:3]
-    while len(lines) > 3 and px > 28:
-        px -= 4; lines = C.wrap(text.upper(), "head_r", px, w - 60, 0.04)[:3]
+    while len(lines) > 3 and px > 44:
+        px -= 2; lines = C.wrap(text.upper(), "head_r", px, w - 60, 0.04)[:3]
     y0 = h / 2 - (len(lines) - 1) * px * 0.6
     for j, ln in enumerate(lines):
         C.tracked(cd, w / 2 * s, (y0 + j * px * 1.2) * s, ln, C.font("head_r", px * s), textcol, 0.04, "ms")
@@ -824,12 +824,18 @@ def _scatter_card(im, card, cx, cy, frac):
 
 
 def ov_kartochki(ov, t, dur, frame):
-    """ряд карточек по центру, 360×200, скругление 12px, текст ≥48px белым, тёмная подложка 70%,
-    тонкая светлая рамка; появление по одной со сдвигом 0,15с («щелчок»); подсветка выбранной —
-    тёплая рамка; рассыпается — осколки; переворачивается — сжатие по ширине с другим текстом
-    (п.4, 29.12, 3-й круг)."""
-    items = ov["items"]; hi = ov.get("highlight_index"); effect = ov.get("effect", "podsvetka")
-    n = len(items); cw, ch = 360, 200; gap = 30
+    """ряд карточек по центру, скругление 12px, текст белым, тёмная подложка 70%, тонкая светлая
+    рамка; появление по одной со сдвигом 0,15с («щелчок»); подсветка выбранной — тёплая рамка;
+    рассыпается — осколки; переворачивается — сжатие по ширине с другим текстом (п.4, 29.12, 3-й
+    круг). size: normal (360×200, текст ≥48px, по умолчанию) | small (240×130, текст 44px — для
+    рядов из 4-5+ карточек, чтобы не вылезать за поля 96/54, п. «а», 5-й круг). highlight — список
+    индексов (несколько карточек сразу), highlight_index — старое поле с одним индексом (оба
+    принимаются)."""
+    items = ov["items"]; effect = ov.get("effect", "podsvetka")
+    hi_list = set(ov["highlight"]) if ov.get("highlight") is not None else set()
+    if ov.get("highlight_index") is not None: hi_list.add(ov["highlight_index"])
+    small = ov.get("size") == "small"
+    n = len(items); cw, ch = (240, 130) if small else (360, 200); gap = 20 if small else 30
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     total_w = n * cw + (n - 1) * gap; x_start = W / 2 - total_w / 2
     zone = ov.get("zone", "top")   # top|center|bottom — по умолчанию верхняя треть, не на лицо в кадре (п.6, 29.12, 4-й круг)
@@ -840,12 +846,12 @@ def ov_kartochki(ov, t, dur, frame):
         k = C.clamp((t - i * 0.15) / 0.2)
         if k <= 0: continue
         cx = x_start + i * (cw + gap) + cw / 2
-        is_hi = (hi is not None and i == hi)
+        is_hi = i in hi_list
         border = warm_border if (is_hi and effect == "podsvetka") else plain_border
         if is_hi and effect == "rassypka" and t > scatter_at:
             frac = C.clamp((t - scatter_at) / 0.8)
             if frac >= 1.0: continue
-            card = _kartochka_card(text, cw, ch, fillc, C.WHITE + (255,), border)
+            card = _kartochka_card(text, cw, ch, fillc, C.WHITE + (255,), border, start_px=44 if small else 48)
             _scatter_card(im, card, cx, cy, frac)
             continue
         text_show = text; scale_w = 1.0
@@ -854,7 +860,7 @@ def ov_kartochki(ov, t, dur, frame):
             scale_w = max(0.02, abs(1 - 2 * p) if p < 0.5 else abs(2 * p - 1))
             text_show = text if p < 0.5 else ov.get("alt_text", text)
         kk = C.out_back(k)
-        card = _kartochka_card(text_show, cw, ch, fillc, C.WHITE + (255,), border)
+        card = _kartochka_card(text_show, cw, ch, fillc, C.WHITE + (255,), border, start_px=44 if small else 48)
         if scale_w < 0.999:
             card = card.resize((max(2, int(cw * scale_w)), ch), Image.LANCZOS)
         cardc = card.copy(); cardc.putalpha(card.split()[3].point(lambda v: int(v * C.clamp(kk * 3))))

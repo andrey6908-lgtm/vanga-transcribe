@@ -56,6 +56,9 @@ jobs:
           [ -f f009_media.tar ] && tar xf f009_media.tar -C archiv && rm -f f009_media.tar
           for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_src_batch1.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
           [ -f f009_src_batch1.tar ] && tar xf f009_src_batch1.tar -C archiv && rm -f f009_src_batch1.tar
+          mkdir -p archiv/photo
+          for i in 1 2 3; do gh release download f009-foto -R ${{ github.repository }} -p "*.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
+          for t in f009_docs.tar f009_docs_retry.tar f009_foto_dobor1.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/photo && rm -f "$t"; done
           echo "--- archiv listing (верх дерева) ---"; find archiv -maxdepth 2 -type d | sort
           echo "--- archiv файлов всего: $(find archiv -type f | wc -l) ---"
           find archiv -type f | sort > ../out_asset_listing.txt || true

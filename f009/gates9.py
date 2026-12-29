@@ -106,11 +106,14 @@ def _rect_for(ov, frame):
         x0 = S.SAFE_X + 10; y1 = (S.SAFE_Y + 70) if bottom_busy else (S.H - S.SAFE_Y - 40)
         y0 = y1 - 44 if bottom_busy else y1 - 44
         return (x0, y0, x0 + 520, y0 + 44)
-    if typ == "kartochki":   # ряд центрирован по формуле ov_kartochki (360×200, gap 30), zone top|center|bottom
+    if typ == "kartochki":   # ряд центрирован по формуле ov_kartochki; size=small — 240×130, gap 20
+        # (п. «а», 5-й круг), иначе 360×200, gap 30; zone top|center|bottom
+        small = ov.get("size") == "small"
+        cw, ch, gap = (240, 130, 20) if small else (360, 200, 30)
         n = max(1, len(ov.get("items", [])))
-        tw = n * 360 + (n - 1) * 30
+        tw = n * cw + (n - 1) * gap
         cy = {"top": S.H * 0.22, "center": S.H / 2, "bottom": S.H * 0.78}.get(ov.get("zone", "top"), S.H * 0.22)
-        return (S.W / 2 - tw / 2, cy - 100, S.W / 2 + tw / 2, cy + 100)
+        return (S.W / 2 - tw / 2, cy - ch / 2, S.W / 2 + tw / 2, cy + ch / 2)
     if typ == "prizyv":   # нижняя треть по формуле ov_prizyv — не центр кадра
         return (S.W / 2 - 500, S.H * 0.78 - 140, S.W / 2 + 500, S.H * 0.78 + 140)
     if typ == "karta":   # геометрия ov_karta ровно (KARTA_TOP — ниже зоны знака АП, 29.12, 4-й круг);
@@ -243,11 +246,22 @@ def gate_word_len(frames, bad):
 
 
 def _karta_key(ov):
-    """ключ повтора карты = style + имена точек/зон; «карта условная»/date НЕ ключ (его слово 29.12,
-    5-й круг — иначе разные карты с одной датой считались повтором)."""
+    """ключ повтора карты = style + имена точек/зон + координаты (большинство карт liniya/zona/zakras/
+    ogon/punktir/treschina в реальной раскадровке безымянные — только style давал ложный повтор у
+    карт на один год с разными зонами/линиями, 5-й круг прогон 52560520118); «карта условная»/date
+    НЕ ключ (его слово 29.12)."""
     names = [p.get("name", "") for p in ov.get("points", []) or [] if p.get("name")]
     names += [z.get("name", "") for z in ov.get("zones", []) or [] if z.get("name")]
-    return (ov.get("style"), tuple(sorted(names)))
+    coords = []
+    for p in ov.get("points", []) or []:
+        coords.append((round(p.get("lon", 0.0), 1), round(p.get("lat", 0.0), 1)))
+    for z in ov.get("zones", []) or []:
+        for c in z.get("coords", []) or []:
+            coords.append((round(c.get("lon", 0.0), 1), round(c.get("lat", 0.0), 1)))
+    for ln in ov.get("lines", []) or []:
+        for p in ln.get("points", []) or []:
+            coords.append((round(p.get("lon", 0.0), 1), round(p.get("lat", 0.0), 1)))
+    return (ov.get("style"), tuple(sorted(names)), tuple(sorted(coords)))
 
 
 def gate_repeat(frames, bad):
@@ -262,8 +276,11 @@ def gate_repeat(frames, bad):
     def bump(bucket, ident, t0, t1, series):
         if not ident: return
         key = (bucket, ident)
-        if series and key in open_series and abs(t0 - open_series[key]) < EPS:
-            open_series[key] = t1   # продолжение показа — НЕ новый показ
+        # продолжение показа — встык (t0 ≈ предыдущий t1) ИЛИ наложение/вложение в то же окно
+        # (тот же план кладёт один и тот же элемент дважды, напр. база=фото + оверлей foto тем же
+        # кадром) — тоже НЕ новый показ, иначе один факт на экране считался дважды (5-й круг).
+        if series and key in open_series and t0 <= open_series[key] + EPS:
+            open_series[key] = max(open_series[key], t1)
             return
         cnt[bucket][ident] += 1
         if series: open_series[key] = t1
@@ -272,8 +289,8 @@ def gate_repeat(frames, bad):
     open_photo = {}
     def bump_photo(fn, t0, t1):
         if not fn: return
-        if fn in open_photo and abs(t0 - open_photo[fn]) < EPS:
-            open_photo[fn] = t1
+        if fn in open_photo and t0 <= open_photo[fn] + EPS:
+            open_photo[fn] = max(open_photo[fn], t1)
             return
         photo_cnt[fn] += 1
         open_photo[fn] = t1
