@@ -788,7 +788,7 @@ def ov_karta(ov, t, dur, frame):
             x0 = SAFE_X + 40 if corner in ("tl", "bl") else W - SAFE_X - 40 - pw
             y0 = KARTA_TOP if corner in ("tl", "tr") else H - SAFE_Y - 40 - ph
         else:
-            x0 = {"left": SAFE_X + 40, "right": W - SAFE_X - 40 - pw, "center": W / 2 - pw / 2}.get(corner, W - SAFE_X - 40 - pw)
+            x0 = {"left": SAFE_X + 40, "right": W - SAFE_X - 40 - pw, "center": (W - pw) // 2}.get(corner, W - SAFE_X - 40 - pw)
             y0 = KARTA_TOP
     else:
         x0 = SAFE_X + 40 if ov.get("pos", "right") == "left" else W - SAFE_X - 40 - pw
