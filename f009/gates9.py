@@ -347,6 +347,8 @@ def gate_empty_frame(frames, bad):
     текст JSON — иначе эту дыру нечем поймать до прогона."""
     for f in frames:
         if f.get("base", {}).get("type") != "none": continue
+        if f.get("final_black") or f.get("note") == "allow_bare" or f.get("allow_bare"): continue   # намеренный
+        # чёрный кадр в конце фильма (final_black) или иной разрешённый голый план — не брак (6-й круг)
         tmid = (float(f["t0"]) + float(f["t1"])) / 2.0
         img = S.compose(f, tmid)
         br = S.frame_brightness(img)
