@@ -179,9 +179,9 @@
 81	2	3.7	wave	три фразы подряд на одной шкале: её / чужая / её	run	wave	
 82	1	3.0	doc	сайт НТВ, заголовок крупно, подчёркнуто «когда наступит разгром режима Зеленского»	push	doc	
 82	2	3.0	video	№3 Зеленский, совещание	push	lower_third «Владимир Зеленский»	
-83	1	2.5	video	nasa_zatmenie_2023_ring_of_fire_oficial (окно 02:05–02:08)	push	quote «14 октября: в западном полушарии погаснет свет»	вместо второго показа того же скриншота
+83	1	2.5	video	nasa_zatmenie_2023_ring_of_fire_oficial (окно 02:10–02:13)	push	quote «14 октября: в западном полушарии погаснет свет»	вместо второго показа того же скриншота
 83	2	2.5	video	№4 Байден	push	lower_third «Джо Байден»	
-83	3	2.5	video	nasa_zatmenie_2023_annularity_live (окно 02:00–02:55, НЕ заставка STARTING SOON)	zoom_in	stamp «14.10.2023»	
+83	3	2.5	video	nasa_zatmenie_2023_annularity_live (окно 02:18–02:20.5, НЕ заставка STARTING SOON)	zoom_in	stamp «14.10.2023»	
 83	4	2.6	wave	фраза о Байдене: голос диктора	run	wave	
 84	1	3.9	video	№36 обсерватория/телескоп	push	lower_third «NASA»	
 85	1	1.9	video	№3 Зеленский	push	—	по 1,9 с

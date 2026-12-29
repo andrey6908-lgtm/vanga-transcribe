@@ -99,13 +99,13 @@ ALIAS_DEFAULT_WINDOW = {
     # режиссёр 29.12 (реплика 67/2): дрон/разрушения, окно по DOBOR.tsv (трим первых секунд не
     # нужен — вшитый текст только на donetsk2014_2, этот файл комплекта Мариуполь-2022 чист).
     "vojna_hronika_mariupol2022_2.mkv": (12.0, 15.0),
-    # координатор 28.12 (п.5, G183-185): 00:00-01:55 на обоих NASA-файлах — заставка «STARTING
-    # SOON»/CGI-анимация, НЕ хроника (DOBOR.tsv); единственное проверенное «точное совпадение» —
-    # 02:00-02:05 (человек в защитных очках смотрит на солнце / кольцо + PIP очков).
-    "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4": (120.0, 123.0),
-    # режиссёр 29.12 (просмотр целого): annularity_live на 02:00 дублировало окно ring_of_fire
-    # (G181) — сдвинуто на 02:10, всё равно внутри проверенного 02:00-02:55 (настоящая камера).
-    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": (130.0, 132.0),
+    # режиссёр 29.12 (просмотр контрольных кадров, G181-187): 00:00-02:08 на обоих NASA-файлах —
+    # эфирная оболочка (карточка «JOIN US LIVE», счётчик ANNULARITY, бегущая строка, PIP с толпой,
+    # плашка LIVE KERRVILLE/TX, логотип NASA, оранжевая панель) — само кольцо неподвижно в кадре
+    # (телескоп на штативе) только с 02:08 (128с), окно НИКОГДА раньше 02:10 (130с), crop=nasa_ring
+    # (crop_for) дополнительно срезает остаток оболочки по краям.
+    "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4": (130.0, 133.0),
+    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": (138.0, 140.5),
 }
 
 # «группа 13» из СТАРОГО DOBOR.tsv (не DOBOR2) — единственный РЕАЛЬНО годный файл той группы
@@ -587,6 +587,11 @@ class Builder:
         if fn in ("vojna_hronika_mariupol2022_1.mkv", "vojna_hronika_mariupol2022_2.mkv",
                   "vojna_hronika_mariupol2022_3.mkv"):
             return "tl"
+        # режиссёр 29.12: прямая трансляция NASA затмения 14.10.2023 — счётчик/бегущая строка/PIP/
+        # логотип/оранжевая панель эфирной оболочки NASA, кроп внутрь самого кольца (nasa_ring).
+        if fn in ("nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+                  "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4"):
+            return "nasa_ring"
         return None
 
     def next_ntv_face(self):
@@ -1289,6 +1294,14 @@ def _build_video_cuts_inner(b, ctx, src, mov, note, nominal_sek, scale):
         base["cuts"] = cuts
     if pf == NTV:
         base["crop"] = b.ntv_crop(ps, pe)
+    else:
+        # режиссёр 29.12 (G191, «RTÉ News»): главный сегмент составного cut-кадра (vrezka/
+        # build_video_base как primary) раньше крупа не получал вообще — crop_for считался
+        # только для cuts-вставок, не для самого pf; тот же чужой логотип (mariupol/covid), что
+        # crop_for уже знает на одиночных кадрах, остаётся в кадре на составных.
+        cr = b.crop_for(pf, ps, pe)
+        if cr:
+            base["crop"] = cr
     return base
 
 
