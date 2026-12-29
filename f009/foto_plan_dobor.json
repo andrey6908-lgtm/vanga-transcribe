@@ -1,0 +1,107 @@
+[
+  {"slug":"yeltsin_budapest_1994","who":"Ельцин, Будапешт, декабрь 1994 (саммит СБСЕ)","year":"1994","reps":"2,10,15-17","need":6,"minw":1000,
+   "q":["Ельцин Будапешт декабрь 1994 саммит СБСЕ","Ельцин и Клинтон Будапешт 1994","Yeltsin Budapest 1994 CSCE summit","Yeltsin Clinton Budapest December 1994"]},
+
+  {"slug":"gore_1994_portrait","who":"Альберт Гор, портрет","year":"1994","reps":"24,26","need":3,"minw":1000,
+   "q":["Альберт Гор 1994 портрет","Al Gore 1994 portrait vice president"]},
+  {"slug":"gore_moscow_dec1994","who":"Альберт Гор в Москве","year":"1994","reps":"24,26","need":3,"minw":1000,
+   "q":["Гор в Москве декабрь 1994","Al Gore Moscow December 1994"]},
+
+  {"slug":"kennan_1990s_portrait","who":"Джордж Кеннан, портрет 1990-е","year":"1990-е","reps":"31,32","need":3,"minw":1000,
+   "q":["Джордж Кеннан 1990-е портрет","George Kennan 1990s portrait"]},
+  {"slug":"kennan_at_desk","who":"Джордж Кеннан за письменным столом","year":"1990-е","reps":"31,32","need":3,"minw":1000,
+   "q":["Кеннан за письменным столом","George Kennan at his desk writing"]},
+
+  {"slug":"yeltsin_1995_presscon_sept8","who":"Ельцин, пресс-конференция 8 сентября 1995, Кремль","year":"1995","reps":"37,43,141","need":3,"minw":1000,
+   "q":["Ельцин пресс-конференция 8 сентября 1995 Кремль","Yeltsin press conference September 1995 Kremlin"]},
+  {"slug":"yeltsin_1995_mics","who":"Ельцин, 1995, у микрофонов","year":"1995","reps":"37,43,141","need":3,"minw":1000,
+   "q":["Ельцин 1995 у микрофонов","Yeltsin 1995 at microphones speaking"]},
+  {"slug":"yeltsin_1995_kremlin","who":"Ельцин, 1995, в Кремле","year":"1995","reps":"37,43,141","need":3,"minw":1000,
+   "q":["Ельцин 1995 в Кремле","Yeltsin 1995 Kremlin"]},
+
+  {"slug":"zyuganov_1996_portrait","who":"Геннадий Зюганов, портрет (выборы 1996)","year":"1996","reps":"45","need":4,"minw":1000,
+   "q":["Зюганов 1996 портрет выборы президента","Zyuganov 1996 election portrait"]},
+
+  {"slug":"primakov_1997_portrait","who":"Евгений Примаков, портрет","year":"1997","reps":"53","need":4,"minw":1000,
+   "q":["Примаков 1997 портрет","Primakov 1997 portrait foreign minister"]},
+  {"slug":"clinton_yeltsin_helsinki_mar1997","who":"Клинтон и Ельцин, Хельсинки, март 1997","year":"1997","reps":"53","need":4,"minw":1000,
+   "q":["Клинтон и Ельцин Хельсинки март 1997","Clinton Yeltsin Helsinki March 1997 summit"]},
+  {"slug":"yeltsin_helsinki_1997_closeup","who":"Ельцин, Хельсинки 1997, крупный план","year":"1997","reps":"56","need":4,"minw":1000,
+   "q":["Ельцин Хельсинки 1997 крупно портрет","Yeltsin Helsinki 1997 close-up"]},
+  {"slug":"albright_1997_secstate_portrait","who":"Мадлен Олбрайт, портрет госсекретаря 1997","year":"1997","reps":"53,7","need":5,"minw":1000,
+   "q":["Олбрайт 1997 портрет государственный секретарь","Madeleine Albright 1997 Secretary of State portrait"]},
+
+  {"slug":"kyiv_mohyla_academy_1990s","who":"Киево-Могилянская академия, фасад, 1990-е (Контрактовая площадь, Подол)","year":"1990-е","reps":"67,71","need":4,"minw":1000,
+   "q":["Киево-Могилянская академия 1990-е фасад здание","Kyiv-Mohyla Academy building 1990s Podil Kontraktova"]},
+  {"slug":"albright_kyiv_mar1998","who":"Олбрайт, Киев, март 1998","year":"1998","reps":"67,71","need":4,"minw":1000,
+   "q":["Олбрайт Киев март 1998","Madeleine Albright Kyiv March 1998"]},
+  {"slug":"albright_1998_mic_portrait","who":"Олбрайт, 1998, у микрофона, портрет","year":"1998","reps":"67,71","need":4,"minw":1000,
+   "q":["Олбрайт 1998 портрет у микрофона","Madeleine Albright 1998 at microphone portrait"]},
+
+  {"slug":"mikhalkov_2005","who":"Никита Михалков","year":"2005","reps":"78","need":3,"minw":1000,
+   "q":["Никита Михалков 2005 фото","Nikita Mikhalkov 2005 photo"]},
+
+  {"slug":"putin_direct_line_18oct2007","who":"Путин, «Прямая линия», 18 октября 2007","year":"2007","reps":"81","need":4,"minw":1000,
+   "q":["Путин прямая линия 18 октября 2007 kremlin.ru","Putin direct line October 18 2007"]},
+
+  {"slug":"albright_2015_speaking","who":"Олбрайт, 2015, выступает","year":"2015","reps":"87","need":3,"minw":1000,
+   "q":["Олбрайт 2015 выступает","Madeleine Albright 2015 speaking"]},
+
+  {"slug":"albright_putin_kremlin_2feb2000","who":"Олбрайт и Путин, Кремль, 2 февраля 2000","year":"2000","reps":"89,102","need":6,"minw":1000,
+   "q":["Олбрайт и Путин Кремль 2 февраля 2000","Albright Putin Kremlin February 2 2000"]},
+
+  {"slug":"clinton_yeltsin_istanbul_nov1999","who":"Клинтон и Ельцин, Стамбул, ноябрь 1999","year":"1999","reps":"94,96,97","need":4,"minw":1000,
+   "q":["Клинтон и Ельцин Стамбул ноябрь 1999","Clinton Yeltsin Istanbul November 1999"]},
+  {"slug":"yeltsin_istanbul_1999_closeup","who":"Ельцин, Стамбул 1999, крупный план","year":"1999","reps":"94,96,97","need":3,"minw":1000,
+   "q":["Ельцин Стамбул 1999 крупно","Yeltsin Istanbul 1999 close-up"]},
+  {"slug":"osce_istanbul_1999_opening","who":"Открытие саммита ОБСЕ, Стамбул, 1999","year":"1999","reps":"94,96,97","need":4,"minw":1000,
+   "q":["открытие саммита ОБСЕ Стамбул 1999","OSCE summit opening Istanbul 1999"]},
+
+  {"slug":"putin_pm_autumn1999","who":"Путин, премьер-министр, осень 1999","year":"1999","reps":"97,103","need":4,"minw":1000,
+   "q":["Путин премьер-министр осень 1999 фото","Putin prime minister autumn 1999"]},
+  {"slug":"putin_feb2000_office","who":"Путин, февраль 2000, в кабинете","year":"2000","reps":"97,103","need":3,"minw":1000,
+   "q":["Путин февраль 2000 в кабинете","Putin February 2000 office"]},
+
+  {"slug":"albright_2018_fascism_book","who":"Олбрайт, 2018, с книгой «Фашизм: предупреждение»","year":"2018","reps":"105","need":4,"minw":1000,
+   "q":["Олбрайт 2018 книга Фашизм предупреждение презентация","Madeleine Albright 2018 Fascism a Warning book presentation"]},
+
+  {"slug":"yuriev_portrait","who":"Михаил Юрьев, портрет","year":"","reps":"110","need":3,"minw":1000,
+   "q":["Михаил Юрьев писатель портрет","Mikhail Yuriev writer portrait"]},
+  {"slug":"yuriev_tretya_imperiya_2006","who":"Обложка книги «Третья империя», 2006","year":"2006","reps":"110","need":2,"minw":1000,
+   "q":["обложка книги Третья империя Юрьев 2006","Mikhail Yuriev Third Empire book cover 2006"]},
+
+  {"slug":"albright_2021_last_year","who":"Олбрайт, 2021, последний год, выступления","year":"2021","reps":"121","need":4,"minw":1000,
+   "q":["Олбрайт 2021 выступление","Madeleine Albright 2021 speaking appearance"]},
+  {"slug":"albright_2016_smiling","who":"Олбрайт, 2016, улыбается","year":"2016","reps":"134","need":3,"minw":1000,
+   "q":["Олбрайт 2016 улыбается фото","Madeleine Albright 2016 smiling photo"]},
+
+  {"slug":"yeltsin_1996_mic","who":"Ельцин, 1996, говорит в микрофон","year":"1996","reps":"135","need":3,"minw":1000,
+   "q":["Ельцин 1996 говорит в микрофон","Yeltsin 1996 speaking into microphone"]},
+
+  {"slug":"yeltsin_1997_portraits","who":"Ельцин, портреты 1997 (несколько)","year":"1997","reps":"","need":5,"minw":1000,
+   "q":["Ельцин 1997 портрет","Yeltsin 1997 portrait"]},
+  {"slug":"yeltsin_dec1999","who":"Ельцин, декабрь 1999","year":"1999","reps":"","need":3,"minw":1000,
+   "q":["Ельцин декабрь 1999 фото","Yeltsin December 1999 photo"]},
+  {"slug":"yeltsin_1991","who":"Ельцин, 1991","year":"1991","reps":"","need":2,"minw":1000,
+   "q":["Ельцин 1991 фото","Yeltsin 1991 photo"]},
+  {"slug":"yeltsin_1992","who":"Ельцин, 1992","year":"1992","reps":"","need":2,"minw":1000,
+   "q":["Ельцин 1992 фото","Yeltsin 1992 photo"]},
+  {"slug":"yeltsin_1993","who":"Ельцин, 1993","year":"1993","reps":"","need":2,"minw":1000,
+   "q":["Ельцин 1993 фото","Yeltsin 1993 photo"]},
+
+  {"slug":"clinton_1994_portrait","who":"Клинтон, портрет 1994","year":"1994","reps":"","need":1,"minw":1000,
+   "q":["Клинтон 1994 портрет президент","Clinton 1994 portrait president"]},
+  {"slug":"clinton_1995_portrait","who":"Клинтон, портрет 1995","year":"1995","reps":"","need":1,"minw":1000,
+   "q":["Клинтон 1995 портрет","Clinton 1995 portrait"]},
+  {"slug":"clinton_1996_portrait","who":"Клинтон, портрет 1996","year":"1996","reps":"","need":1,"minw":1000,
+   "q":["Клинтон 1996 портрет","Clinton 1996 portrait"]},
+  {"slug":"clinton_1997_portrait","who":"Клинтон, портрет 1997","year":"1997","reps":"","need":1,"minw":1000,
+   "q":["Клинтон 1997 портрет","Clinton 1997 portrait"]},
+  {"slug":"clinton_1998_portrait","who":"Клинтон, портрет 1998","year":"1998","reps":"","need":1,"minw":1000,
+   "q":["Клинтон 1998 портрет","Clinton 1998 portrait"]},
+  {"slug":"clinton_1999_portrait","who":"Клинтон, портрет 1999","year":"1999","reps":"","need":1,"minw":1000,
+   "q":["Клинтон 1999 портрет","Clinton 1999 portrait"]},
+
+  {"slug":"yeltsin_albright_koln_20jun1999_large","who":"Ельцин и Олбрайт, Кёльн, 20 июня 1999 (крупнее, чем есть)","year":"1999","reps":"","need":4,"minw":1400,
+   "q":["Ельцин и Олбрайт Кёльн 20 июня 1999","Yeltsin Albright Cologne June 20 1999 G8"]}
+]

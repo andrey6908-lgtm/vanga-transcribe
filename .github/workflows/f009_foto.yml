@@ -1,0 +1,137 @@
+name: f009_foto
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в f009/"
+        default: "foto_plan_dobor.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "dobor1"
+permissions:
+  contents: write
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: сбор фото (Яндекс/Bing)
+        env:
+          SBOR_ROOT: ${{ github.workspace }}/f009/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f009
+          python3 foto_sbor.py ${{ inputs.plan }}
+      - name: контактные листы
+        env:
+          SBOR_ROOT: ${{ github.workspace }}/f009/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f009
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          import foto_sbor as s
+          s.sheets(s.ROOT)
+          EOF
+      - name: тарбол
+        run: |
+          cd f009
+          tar cf f009_foto_${{ inputs.tag }}.tar sbor_out_${{ inputs.tag }}
+      - name: реестр в репозиторий
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f009/foto
+          cp f009/sbor_out_${{ inputs.tag }}/sources_dobor.tsv f009/foto/sources_dobor.tsv 2>/dev/null || true
+          cp f009/sbor_out_${{ inputs.tag }}/ne_naideno.tsv f009/foto/ne_naideno_dobor.tsv 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f009/foto/sources_dobor.tsv f009/foto/ne_naideno_dobor.tsv 2>/dev/null || true
+          git commit -m "F009: реестр добора фото (${{ inputs.tag }})" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
+      - name: релиз f009-foto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f009
+          gh release view f009-foto -R ${{ github.repository }} || gh release create f009-foto -R ${{ github.repository }} --title f009-foto --notes "F009 Ельцин и Олбрайт — добор фото (Яндекс/Bing) + контактные листы"
+          gh release upload f009-foto f009_foto_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
+
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install playwright && playwright install --with-deps chromium
+      - name: скан документов (НАТО-Россия, Договор РФ-Украина, РГ 2006)
+        run: |
+          mkdir -p out
+          python3 - <<'PYTHON_EOF'
+          import urllib.request, ssl, os
+          CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
+          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+          cands = {
+            "nato_founding_act_1997": [
+              "https://www.nato.int/docu/comm/1997/970527-fact.pdf",
+              "https://www.nato.int/nato_static_fl2014/assets/pdf/pdf_publications/20120214_nato-russia-founding-act.pdf",
+            ],
+            "treaty_rf_ua_1997": [
+              "http://static.kremlin.ru/media/events/files/ru/1qxbv2.pdf",
+            ],
+          }
+          for slug, urls in cands.items():
+              for u in urls:
+                  try:
+                      req = urllib.request.Request(u, headers=UA)
+                      with urllib.request.urlopen(req, timeout=25, context=CTX) as r:
+                          data = r.read()
+                      if data[:4] == b"%PDF" and len(data) > 20000:
+                          open(f"out/{slug}.pdf", "wb").write(data)
+                          print("PDF OK", slug, u, len(data)); break
+                      else:
+                          print("не PDF/мал", slug, u, len(data))
+                  except Exception as e:
+                      print("FAIL", slug, u, e)
+          PYTHON_EOF
+          for f in out/*.pdf; do
+            [ -f "$f" ] || continue
+            base=$(basename "$f" .pdf)
+            pdftoppm -png -r 200 -f 1 -l 1 "$f" "out/${base}_p1"
+          done
+          ls -la out/
+      - name: скриншоты-резерв (если PDF не нашлись) + РГ 22.12.2006
+        run: |
+          python - <<'PYTHON_EOF'
+          import os
+          from playwright.sync_api import sync_playwright
+          pages = {}
+          if not any(f.startswith("nato_founding_act_1997_p1") for f in os.listdir("out")):
+              pages["nato_founding_act_1997_p1_html"] = "https://web.archive.org/web/2018/https://www.nato.int/cps/en/natohq/official_texts_25468.htm"
+          if not any(f.startswith("treaty_rf_ua_1997_p1") for f in os.listdir("out")):
+              pages["treaty_rf_ua_1997_p1_html"] = "https://web.archive.org/web/2021/https://zakon.rada.gov.ua/laws/show/643_006"
+          pages["rg_2006_12_22_ratnikov_try1"] = "https://rg.ru/2006/12/22/ratnikov.html"
+          pages["rg_2006_12_22_ratnikov_search"] = "https://web.archive.org/web/2020*/rg.ru/*ratnikov*"
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for key, url in pages.items():
+                  try:
+                      page = browser.new_page(viewport={"width": 1280, "height": 2400})
+                      page.goto(url, timeout=25000, wait_until="load")
+                      page.screenshot(path=f"out/{key}.png", full_page=False)
+                      print("OK", key, url)
+                  except Exception as e:
+                      print("FAIL", key, url, e)
+              browser.close()
+          PYTHON_EOF
+          ls -la out/
+      - name: тарбол и релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar cf f009_docs.tar out
+          gh release view f009-foto -R ${{ github.repository }} || gh release create f009-foto -R ${{ github.repository }} --title f009-foto --notes "F009 Ельцин и Олбрайт — добор фото + сканы документов"
+          gh release upload f009-foto f009_docs.tar -R ${{ github.repository }} --clobber
