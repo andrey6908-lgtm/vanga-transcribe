@@ -10468,7 +10468,7 @@
     ],
     "at": 1.9,
     "until": 3.7999999999999545,
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -13895,7 +13895,7 @@
     "type": "slovo",
     "text": "ПОДПИСАЛ САМ",
     "style": "pechat",
-    "zone": "tl",
+    "zone": "tr",
     "px": 150
    },
    {

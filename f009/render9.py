@@ -121,11 +121,12 @@ def collect_sfx_events(frames, block_t0):
     for f in frames:
         for s in f.get("sounds", []) or []:
             name = s["name"]
-            if name not in zvuk9.NAMES: raise SystemExit("РЕНДЕР: неизвестный звук %r (план %s) — см. zvuk9.NAMES" % (name, f["id"]))
+            fn = name if name.endswith(".wav") else name + ".wav"  # имена в раскадровке без .wav, в NAMES — с .wav (7-й круг)
+            if fn not in zvuk9.NAMES: raise SystemExit("РЕНДЕР: неизвестный звук %r (план %s) — см. zvuk9.NAMES" % (name, f["id"]))
             if last[-MAX_GAP_SFX:].count(name) > 0:
                 print("ПРЕДУПРЕЖДЕНИЕ: звук %r на плане %s повторяется раньше, чем через %d других" % (name, f["id"], MAX_GAP_SFX))
             last.append(name)
-            ev.append((zvuk9.path(name), max(0.0, float(f["t0"]) + float(s["t"]) - block_t0), 0.40))
+            ev.append((zvuk9.path(fn), max(0.0, float(f["t0"]) + float(s["t"]) - block_t0), 0.40))
     return ev
 
 
