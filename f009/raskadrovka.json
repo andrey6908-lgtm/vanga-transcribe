@@ -3979,36 +3979,22 @@
     "style": "zona",
     "pos": "center",
     "scale": "country",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": -5.0,
-        "lat": 60.0
-       },
-       {
-        "name": "",
-        "lon": 30.0,
-        "lat": 60.0
-       },
-       {
-        "name": "",
-        "lon": 30.0,
-        "lat": 42.0
-       },
-       {
-        "name": "",
-        "lon": -5.0,
-        "lat": 42.0
-       }
-      ]
-     }
-    ],
     "date": "1997",
     "size": "small",
-    "allow_overlap": true
+    "allow_overlap": true,
+    "countries": [
+     "DEU",
+     "POL",
+     "CZE",
+     "HUN",
+     "AUT",
+     "SVK",
+     "FRA",
+     "ITA",
+     "NLD",
+     "BEL",
+     "CHE"
+    ]
    },
    {
     "type": "slovo",
@@ -4298,7 +4284,7 @@
    {
     "type": "slovo",
     "text": "УНИЖЕНИЕ",
-    "style": "pechat",
+    "style": "padenie",
     "zone": "center",
     "px": 180
    },
@@ -4788,26 +4774,9 @@
   "overlays": [
    {
     "type": "strelki",
-    "at": 0.0,
-    "until": 3.0
-   },
-   {
-    "type": "slovo",
-    "text": "ПРОГНОЗ",
-    "style": "otpechatok",
-    "zone": "left",
-    "px": 150,
-    "at": 0.0,
-    "until": 3.0
-   },
-   {
-    "type": "slovo",
-    "text": "НАЖИМ",
-    "style": "otpechatok",
-    "zone": "right",
-    "px": 150,
-    "at": 0.0,
-    "until": 3.0
+    "vilka": true,
+    "left_text": "ПРОГНОЗ",
+    "right_text": "НАЖИМ"
    },
    {
     "type": "slovo",
@@ -9674,7 +9643,11 @@
   "block": 9,
   "kind": "foto",
   "base": {
-   "type": "none"
+   "type": "video",
+   "asset": "hBBMEV_3hbs",
+   "s0": 203,
+   "motion": "pan_r",
+   "darken": 0.5
   },
   "overlays": [
    {
@@ -11573,37 +11546,21 @@
     "style": "zona",
     "pos": "right",
     "scale": "city",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 55.0
-       },
-       {
-        "name": "",
-        "lon": 45.0,
-        "lat": 55.0
-       },
-       {
-        "name": "",
-        "lon": 45.0,
-        "lat": 40.0
-       },
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 40.0
-       }
-      ]
-     }
-    ],
     "date": "2019",
     "size": "small",
     "at": 0.85,
-    "until": 1.7000000000000455
+    "until": 1.7000000000000455,
+    "countries": [
+     "UKR"
+    ],
+    "pulse": true,
+    "points": [
+     {
+      "name": "",
+      "lon": 31.2,
+      "lat": 49.0
+     }
+    ]
    },
    {
     "type": "caption",
@@ -13643,7 +13600,11 @@
   "block": 13,
   "kind": "foto",
   "base": {
-   "type": "none"
+   "type": "video",
+   "asset": "4Ra3J99FK_Q",
+   "s0": 85,
+   "crop_y": 0.0,
+   "darken": 0.5
   },
   "overlays": [
    {
@@ -13891,18 +13852,11 @@
   },
   "overlays": [
    {
-    "type": "slovo",
-    "text": "ПРОГНОЗ",
-    "style": "otpechatok",
-    "zone": "left",
-    "px": 150
-   },
-   {
-    "type": "slovo",
-    "text": "НАЖИМ",
-    "style": "otpechatok",
-    "zone": "right",
-    "px": 150
+    "type": "strelki",
+    "vilka": true,
+    "both": true,
+    "left_text": "ПРОГНОЗ",
+    "right_text": "НАЖИМ"
    },
    {
     "type": "caption",
