@@ -226,9 +226,13 @@ def main():
     save_wav(track, os.path.join(V, "voice.wav"))
     json.dump(timing, open(os.path.join(V, "timing.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    lines = ["n\ttip\tt0\tt1\tdlina_s\tzazor_do\tfleg"]
-    for n, typ, st, en, dur, gap, flag in report:
-        lines.append("%s\t%s\t%.3f\t%.3f\t%.3f\t%.3f\t%s" % (n, typ, st, en, dur, gap, flag))
+    # zazor_do_sleduyushchego[i] = gap_before следующего элемента (своё gap_before — это зазор ДО него самого,
+    # т.е. зазор ПОСЛЕ предыдущего; в отчёте нужна колонка «зазор до следующего», поэтому сдвиг на 1)
+    lines = ["n\ttip\tt0\tt1\tdlina_s\tzazor_do_sleduyushchego\tfleg"]
+    for i, (n, typ, st, en, dur, gap, flag) in enumerate(report):
+        zazor_next = report[i + 1][5] if i + 1 < len(report) else None
+        lines.append("%s\t%s\t%.3f\t%.3f\t%.3f\t%s\t%s" % (
+            n, typ, st, en, dur, ("%.3f" % zazor_next) if zazor_next is not None else "-", flag))
     open(os.path.join(V, "track_report.tsv"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
     total = len(track) / SR
