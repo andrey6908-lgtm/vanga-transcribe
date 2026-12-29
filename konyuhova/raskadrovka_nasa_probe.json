@@ -1,0 +1,2162 @@
+[
+ {
+  "id": "N001",
+  "block": 0,
+  "t0": 0.0,
+  "t1": 1.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 128.0,
+   "e": 129.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N002",
+  "block": 0,
+  "t0": 1.0,
+  "t1": 2.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 129.0,
+   "e": 130.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N003",
+  "block": 0,
+  "t0": 2.0,
+  "t1": 3.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 130.0,
+   "e": 131.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N004",
+  "block": 0,
+  "t0": 3.0,
+  "t1": 4.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 131.0,
+   "e": 132.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N005",
+  "block": 0,
+  "t0": 4.0,
+  "t1": 5.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 132.0,
+   "e": 133.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N006",
+  "block": 0,
+  "t0": 5.0,
+  "t1": 6.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 133.0,
+   "e": 134.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N007",
+  "block": 0,
+  "t0": 6.0,
+  "t1": 7.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 134.0,
+   "e": 135.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N008",
+  "block": 0,
+  "t0": 7.0,
+  "t1": 8.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 135.0,
+   "e": 136.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N009",
+  "block": 0,
+  "t0": 8.0,
+  "t1": 9.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 136.0,
+   "e": 137.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N010",
+  "block": 0,
+  "t0": 9.0,
+  "t1": 10.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 137.0,
+   "e": 138.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N011",
+  "block": 0,
+  "t0": 10.0,
+  "t1": 11.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 138.0,
+   "e": 139.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N012",
+  "block": 0,
+  "t0": 11.0,
+  "t1": 12.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 139.0,
+   "e": 140.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N013",
+  "block": 0,
+  "t0": 12.0,
+  "t1": 13.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 140.0,
+   "e": 141.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N014",
+  "block": 0,
+  "t0": 13.0,
+  "t1": 14.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 141.0,
+   "e": 142.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N015",
+  "block": 0,
+  "t0": 14.0,
+  "t1": 15.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 142.0,
+   "e": 143.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N016",
+  "block": 0,
+  "t0": 15.0,
+  "t1": 16.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 143.0,
+   "e": 144.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N017",
+  "block": 0,
+  "t0": 16.0,
+  "t1": 17.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 144.0,
+   "e": 145.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N018",
+  "block": 0,
+  "t0": 17.0,
+  "t1": 18.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 145.0,
+   "e": 146.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N019",
+  "block": 0,
+  "t0": 18.0,
+  "t1": 19.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 146.0,
+   "e": 147.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N020",
+  "block": 0,
+  "t0": 19.0,
+  "t1": 20.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 147.0,
+   "e": 148.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N021",
+  "block": 0,
+  "t0": 20.0,
+  "t1": 21.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 148.0,
+   "e": 149.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N022",
+  "block": 0,
+  "t0": 21.0,
+  "t1": 22.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 149.0,
+   "e": 150.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N023",
+  "block": 0,
+  "t0": 22.0,
+  "t1": 23.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 150.0,
+   "e": 151.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N024",
+  "block": 0,
+  "t0": 23.0,
+  "t1": 24.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 151.0,
+   "e": 152.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N025",
+  "block": 0,
+  "t0": 24.0,
+  "t1": 25.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 152.0,
+   "e": 153.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N026",
+  "block": 0,
+  "t0": 25.0,
+  "t1": 26.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 153.0,
+   "e": 154.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N027",
+  "block": 0,
+  "t0": 26.0,
+  "t1": 27.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 154.0,
+   "e": 155.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N028",
+  "block": 0,
+  "t0": 27.0,
+  "t1": 28.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 155.0,
+   "e": 156.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N029",
+  "block": 0,
+  "t0": 28.0,
+  "t1": 29.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 156.0,
+   "e": 157.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N030",
+  "block": 0,
+  "t0": 29.0,
+  "t1": 30.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 157.0,
+   "e": 158.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N031",
+  "block": 0,
+  "t0": 30.0,
+  "t1": 31.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 158.0,
+   "e": 159.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N032",
+  "block": 0,
+  "t0": 31.0,
+  "t1": 32.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 159.0,
+   "e": 160.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N033",
+  "block": 0,
+  "t0": 32.0,
+  "t1": 33.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 160.0,
+   "e": 161.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N034",
+  "block": 0,
+  "t0": 33.0,
+  "t1": 34.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 161.0,
+   "e": 162.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N035",
+  "block": 0,
+  "t0": 34.0,
+  "t1": 35.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 162.0,
+   "e": 163.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N036",
+  "block": 0,
+  "t0": 35.0,
+  "t1": 36.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 163.0,
+   "e": 164.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N037",
+  "block": 0,
+  "t0": 36.0,
+  "t1": 37.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 164.0,
+   "e": 165.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N038",
+  "block": 0,
+  "t0": 37.0,
+  "t1": 38.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 165.0,
+   "e": 166.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N039",
+  "block": 0,
+  "t0": 38.0,
+  "t1": 39.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 166.0,
+   "e": 167.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N040",
+  "block": 0,
+  "t0": 39.0,
+  "t1": 40.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 167.0,
+   "e": 168.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N041",
+  "block": 0,
+  "t0": 40.0,
+  "t1": 41.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 168.0,
+   "e": 169.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N042",
+  "block": 0,
+  "t0": 41.0,
+  "t1": 42.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 169.0,
+   "e": 170.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N043",
+  "block": 0,
+  "t0": 42.0,
+  "t1": 43.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 170.0,
+   "e": 171.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N044",
+  "block": 0,
+  "t0": 43.0,
+  "t1": 44.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 171.0,
+   "e": 172.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N045",
+  "block": 0,
+  "t0": 44.0,
+  "t1": 45.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 172.0,
+   "e": 173.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N046",
+  "block": 0,
+  "t0": 45.0,
+  "t1": 46.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 173.0,
+   "e": 174.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N047",
+  "block": 0,
+  "t0": 46.0,
+  "t1": 47.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 174.0,
+   "e": 175.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N048",
+  "block": 0,
+  "t0": 47.0,
+  "t1": 48.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 175.0,
+   "e": 176.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N049",
+  "block": 0,
+  "t0": 48.0,
+  "t1": 49.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 176.0,
+   "e": 177.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N050",
+  "block": 0,
+  "t0": 49.0,
+  "t1": 50.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 177.0,
+   "e": 178.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N051",
+  "block": 0,
+  "t0": 50.0,
+  "t1": 51.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 178.0,
+   "e": 179.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N052",
+  "block": 0,
+  "t0": 51.0,
+  "t1": 52.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 179.0,
+   "e": 180.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N053",
+  "block": 0,
+  "t0": 52.0,
+  "t1": 53.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 180.0,
+   "e": 181.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N054",
+  "block": 0,
+  "t0": 53.0,
+  "t1": 54.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 181.0,
+   "e": 182.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N055",
+  "block": 0,
+  "t0": 54.0,
+  "t1": 55.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 182.0,
+   "e": 183.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N056",
+  "block": 0,
+  "t0": 55.0,
+  "t1": 56.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 183.0,
+   "e": 184.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N057",
+  "block": 0,
+  "t0": 56.0,
+  "t1": 57.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 184.0,
+   "e": 185.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N058",
+  "block": 0,
+  "t0": 57.0,
+  "t1": 58.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 185.0,
+   "e": 186.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N059",
+  "block": 0,
+  "t0": 58.0,
+  "t1": 59.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 186.0,
+   "e": 187.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N060",
+  "block": 0,
+  "t0": 59.0,
+  "t1": 60.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 187.0,
+   "e": 188.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N061",
+  "block": 0,
+  "t0": 60.0,
+  "t1": 61.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 188.0,
+   "e": 189.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N062",
+  "block": 0,
+  "t0": 61.0,
+  "t1": 62.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 189.0,
+   "e": 190.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N063",
+  "block": 0,
+  "t0": 62.0,
+  "t1": 63.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 190.0,
+   "e": 191.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N064",
+  "block": 0,
+  "t0": 63.0,
+  "t1": 64.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 191.0,
+   "e": 192.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N065",
+  "block": 0,
+  "t0": 64.0,
+  "t1": 65.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 192.0,
+   "e": 193.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N066",
+  "block": 0,
+  "t0": 65.0,
+  "t1": 66.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 193.0,
+   "e": 194.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N067",
+  "block": 0,
+  "t0": 66.0,
+  "t1": 67.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 194.0,
+   "e": 195.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N068",
+  "block": 0,
+  "t0": 67.0,
+  "t1": 68.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 195.0,
+   "e": 196.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N069",
+  "block": 0,
+  "t0": 68.0,
+  "t1": 69.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 196.0,
+   "e": 197.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N070",
+  "block": 0,
+  "t0": 69.0,
+  "t1": 70.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 197.0,
+   "e": 198.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N071",
+  "block": 0,
+  "t0": 70.0,
+  "t1": 71.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 198.0,
+   "e": 199.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N072",
+  "block": 0,
+  "t0": 71.0,
+  "t1": 72.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+   "s": 199.0,
+   "e": 200.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N073",
+  "block": 0,
+  "t0": 72.0,
+  "t1": 73.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 128.0,
+   "e": 129.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N074",
+  "block": 0,
+  "t0": 73.0,
+  "t1": 74.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 129.0,
+   "e": 130.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N075",
+  "block": 0,
+  "t0": 74.0,
+  "t1": 75.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 130.0,
+   "e": 131.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N076",
+  "block": 0,
+  "t0": 75.0,
+  "t1": 76.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 131.0,
+   "e": 132.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N077",
+  "block": 0,
+  "t0": 76.0,
+  "t1": 77.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 132.0,
+   "e": 133.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N078",
+  "block": 0,
+  "t0": 77.0,
+  "t1": 78.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 133.0,
+   "e": 134.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N079",
+  "block": 0,
+  "t0": 78.0,
+  "t1": 79.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 134.0,
+   "e": 135.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N080",
+  "block": 0,
+  "t0": 79.0,
+  "t1": 80.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 135.0,
+   "e": 136.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N081",
+  "block": 0,
+  "t0": 80.0,
+  "t1": 81.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 136.0,
+   "e": 137.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N082",
+  "block": 0,
+  "t0": 81.0,
+  "t1": 82.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 137.0,
+   "e": 138.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N083",
+  "block": 0,
+  "t0": 82.0,
+  "t1": 83.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 138.0,
+   "e": 139.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N084",
+  "block": 0,
+  "t0": 83.0,
+  "t1": 84.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 139.0,
+   "e": 140.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N085",
+  "block": 0,
+  "t0": 84.0,
+  "t1": 85.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 140.0,
+   "e": 141.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N086",
+  "block": 0,
+  "t0": 85.0,
+  "t1": 86.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 141.0,
+   "e": 142.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N087",
+  "block": 0,
+  "t0": 86.0,
+  "t1": 87.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 142.0,
+   "e": 143.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N088",
+  "block": 0,
+  "t0": 87.0,
+  "t1": 88.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 143.0,
+   "e": 144.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N089",
+  "block": 0,
+  "t0": 88.0,
+  "t1": 89.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 144.0,
+   "e": 145.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N090",
+  "block": 0,
+  "t0": 89.0,
+  "t1": 90.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 145.0,
+   "e": 146.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N091",
+  "block": 0,
+  "t0": 90.0,
+  "t1": 91.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 146.0,
+   "e": 147.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N092",
+  "block": 0,
+  "t0": 91.0,
+  "t1": 92.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 147.0,
+   "e": 148.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N093",
+  "block": 0,
+  "t0": 92.0,
+  "t1": 93.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 148.0,
+   "e": 149.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N094",
+  "block": 0,
+  "t0": 93.0,
+  "t1": 94.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 149.0,
+   "e": 150.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N095",
+  "block": 0,
+  "t0": 94.0,
+  "t1": 95.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 150.0,
+   "e": 151.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N096",
+  "block": 0,
+  "t0": 95.0,
+  "t1": 96.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 151.0,
+   "e": 152.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N097",
+  "block": 0,
+  "t0": 96.0,
+  "t1": 97.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 152.0,
+   "e": 153.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N098",
+  "block": 0,
+  "t0": 97.0,
+  "t1": 98.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 153.0,
+   "e": 154.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N099",
+  "block": 0,
+  "t0": 98.0,
+  "t1": 99.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 154.0,
+   "e": 155.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N100",
+  "block": 0,
+  "t0": 99.0,
+  "t1": 100.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 155.0,
+   "e": 156.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N101",
+  "block": 0,
+  "t0": 100.0,
+  "t1": 101.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 156.0,
+   "e": 157.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N102",
+  "block": 0,
+  "t0": 101.0,
+  "t1": 102.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 157.0,
+   "e": 158.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N103",
+  "block": 0,
+  "t0": 102.0,
+  "t1": 103.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 158.0,
+   "e": 159.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N104",
+  "block": 0,
+  "t0": 103.0,
+  "t1": 104.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 159.0,
+   "e": 160.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N105",
+  "block": 0,
+  "t0": 104.0,
+  "t1": 105.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 160.0,
+   "e": 161.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N106",
+  "block": 0,
+  "t0": 105.0,
+  "t1": 106.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 161.0,
+   "e": 162.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N107",
+  "block": 0,
+  "t0": 106.0,
+  "t1": 107.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 162.0,
+   "e": 163.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N108",
+  "block": 0,
+  "t0": 107.0,
+  "t1": 108.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 163.0,
+   "e": 164.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N109",
+  "block": 0,
+  "t0": 108.0,
+  "t1": 109.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 164.0,
+   "e": 165.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N110",
+  "block": 0,
+  "t0": 109.0,
+  "t1": 110.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 165.0,
+   "e": 166.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N111",
+  "block": 0,
+  "t0": 110.0,
+  "t1": 111.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 166.0,
+   "e": 167.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N112",
+  "block": 0,
+  "t0": 111.0,
+  "t1": 112.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 167.0,
+   "e": 168.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N113",
+  "block": 0,
+  "t0": 112.0,
+  "t1": 113.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 168.0,
+   "e": 169.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N114",
+  "block": 0,
+  "t0": 113.0,
+  "t1": 114.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 169.0,
+   "e": 170.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N115",
+  "block": 0,
+  "t0": 114.0,
+  "t1": 115.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 170.0,
+   "e": 171.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N116",
+  "block": 0,
+  "t0": 115.0,
+  "t1": 116.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 171.0,
+   "e": 172.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N117",
+  "block": 0,
+  "t0": 116.0,
+  "t1": 117.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 172.0,
+   "e": 173.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N118",
+  "block": 0,
+  "t0": 117.0,
+  "t1": 118.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 173.0,
+   "e": 174.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N119",
+  "block": 0,
+  "t0": 118.0,
+  "t1": 119.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 174.0,
+   "e": 175.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N120",
+  "block": 0,
+  "t0": 119.0,
+  "t1": 120.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 175.0,
+   "e": 176.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N121",
+  "block": 0,
+  "t0": 120.0,
+  "t1": 121.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 176.0,
+   "e": 177.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N122",
+  "block": 0,
+  "t0": 121.0,
+  "t1": 122.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 177.0,
+   "e": 178.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N123",
+  "block": 0,
+  "t0": 122.0,
+  "t1": 123.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 178.0,
+   "e": 179.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N124",
+  "block": 0,
+  "t0": 123.0,
+  "t1": 124.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 179.0,
+   "e": 180.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N125",
+  "block": 0,
+  "t0": 124.0,
+  "t1": 125.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 180.0,
+   "e": 181.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N126",
+  "block": 0,
+  "t0": 125.0,
+  "t1": 126.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 181.0,
+   "e": 182.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N127",
+  "block": 0,
+  "t0": 126.0,
+  "t1": 127.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 182.0,
+   "e": 183.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N128",
+  "block": 0,
+  "t0": 127.0,
+  "t1": 128.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 183.0,
+   "e": 184.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N129",
+  "block": 0,
+  "t0": 128.0,
+  "t1": 129.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 184.0,
+   "e": 185.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N130",
+  "block": 0,
+  "t0": 129.0,
+  "t1": 130.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 185.0,
+   "e": 186.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N131",
+  "block": 0,
+  "t0": 130.0,
+  "t1": 131.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 186.0,
+   "e": 187.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N132",
+  "block": 0,
+  "t0": 131.0,
+  "t1": 132.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 187.0,
+   "e": 188.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N133",
+  "block": 0,
+  "t0": 132.0,
+  "t1": 133.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 188.0,
+   "e": 189.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N134",
+  "block": 0,
+  "t0": 133.0,
+  "t1": 134.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 189.0,
+   "e": 190.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N135",
+  "block": 0,
+  "t0": 134.0,
+  "t1": 135.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 190.0,
+   "e": 191.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N136",
+  "block": 0,
+  "t0": 135.0,
+  "t1": 136.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 191.0,
+   "e": 192.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N137",
+  "block": 0,
+  "t0": 136.0,
+  "t1": 137.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 192.0,
+   "e": 193.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N138",
+  "block": 0,
+  "t0": 137.0,
+  "t1": 138.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 193.0,
+   "e": 194.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N139",
+  "block": 0,
+  "t0": 138.0,
+  "t1": 139.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 194.0,
+   "e": 195.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N140",
+  "block": 0,
+  "t0": 139.0,
+  "t1": 140.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 195.0,
+   "e": 196.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N141",
+  "block": 0,
+  "t0": 140.0,
+  "t1": 141.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 196.0,
+   "e": 197.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N142",
+  "block": 0,
+  "t0": 141.0,
+  "t1": 142.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 197.0,
+   "e": 198.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N143",
+  "block": 0,
+  "t0": 142.0,
+  "t1": 143.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 198.0,
+   "e": 199.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ },
+ {
+  "id": "N144",
+  "block": 0,
+  "t0": 143.0,
+  "t1": 144.0,
+  "base": {
+   "type": "video",
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 199.0,
+   "e": 200.0,
+   "motion": "still",
+   "crop": "nasa_ring"
+  },
+  "note": "golyi_ok"
+ }
+]
