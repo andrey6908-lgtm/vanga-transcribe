@@ -108,9 +108,10 @@ def _rect_for(ov, frame):
         return (x0, y0, x0 + 520, y0 + 44)
     if typ == "kartochki":   # ряд центрирован по формуле ov_kartochki; size=small — 240×130, gap 20
         # (п. «а», 5-й круг), иначе 360×200, gap 30; zone top|center|bottom
-        small = ov.get("size") == "small"
-        cw, ch, gap = (240, 130, 20) if small else (360, 200, 30)
         n = max(1, len(ov.get("items", [])))
+        normal_tw = n * 360 + (n - 1) * 30
+        small = ov.get("size") == "small" or (ov.get("size") is None and normal_tw > S.W - 2 * S.SAFE_X)
+        cw, ch, gap = (240, 130, 20) if small else (360, 200, 30)
         tw = n * cw + (n - 1) * gap
         cy = {"top": S.H * 0.22, "center": S.H / 2, "bottom": S.H * 0.78}.get(ov.get("zone", "top"), S.H * 0.22)
         return (S.W / 2 - tw / 2, cy - ch / 2, S.W / 2 + tw / 2, cy + ch / 2)

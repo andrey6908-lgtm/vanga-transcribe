@@ -834,8 +834,12 @@ def ov_kartochki(ov, t, dur, frame):
     items = ov["items"]; effect = ov.get("effect", "podsvetka")
     hi_list = set(ov["highlight"]) if ov.get("highlight") is not None else set()
     if ov.get("highlight_index") is not None: hi_list.add(ov["highlight_index"])
-    small = ov.get("size") == "small"
-    n = len(items); cw, ch = (240, 130) if small else (360, 200); gap = 20 if small else 30
+    n = len(items)
+    # size="small" — явно от режиссёра; иначе — автоподбор: 5+ карточек нормального размера не
+    # влезают в поля 96/54 (360×200 на 5 штук = ровно ширина кадра) — сами уходим на small, не падаем
+    # в гейте «ПОЛЯ» (страховка движка, не решение за режиссёра — размер карточки, не их число/текст).
+    small = ov.get("size") == "small" or (ov.get("size") is None and n * 360 + (n - 1) * 30 > W - 2 * SAFE_X)
+    cw, ch = (240, 130) if small else (360, 200); gap = 20 if small else 30
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     total_w = n * cw + (n - 1) * gap; x_start = W / 2 - total_w / 2
     zone = ov.get("zone", "top")   # top|center|bottom — по умолчанию верхняя треть, не на лицо в кадре (п.6, 29.12, 4-й круг)
