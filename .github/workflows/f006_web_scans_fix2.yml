@@ -1,0 +1,100 @@
+name: f006_web_scans_fix2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: novayagazeta answer paragraph via DOM walk + livejournal last try
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import json
+          from playwright.sync_api import sync_playwright
+
+          report = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+
+              # novayagazeta: find the <p> after the one containing "погибли", union their rects
+              try:
+                  page = browser.new_page(viewport={"width": 1280, "height": 1600})
+                  page.goto("https://novayagazeta.ru/articles/2017/03/12/71752-puteshestvie-natsbolov-k-putinu-i-obratno",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(1500)
+                  rect = page.evaluate("""
+                  () => {
+                      const ps = Array.from(document.querySelectorAll('p'));
+                      const idx = ps.findIndex(p => p.textContent.includes('погибли'));
+                      if (idx === -1) return null;
+                      const targets = ps.slice(idx, idx + 2).filter(p => p.textContent.trim().length > 0);
+                      let minX=1e9, minY=1e9, maxX=0, maxY=0;
+                      for (const el of targets) {
+                          const r = el.getBoundingClientRect();
+                          minX = Math.min(minX, r.left); minY = Math.min(minY, r.top);
+                          maxX = Math.max(maxX, r.right); maxY = Math.max(maxY, r.bottom);
+                      }
+                      return {x: minX, y: minY, width: maxX-minX, height: maxY-minY,
+                              texts: targets.map(t => t.textContent.trim())};
+                  }
+                  """)
+                  if rect:
+                      page.mouse.wheel(0, rect["y"] - 100)
+                      page.wait_for_timeout(500)
+                      rect2 = page.evaluate("""
+                      () => {
+                          const ps = Array.from(document.querySelectorAll('p'));
+                          const idx = ps.findIndex(p => p.textContent.includes('погибли'));
+                          const targets = ps.slice(idx, idx + 2).filter(p => p.textContent.trim().length > 0);
+                          let minX=1e9, minY=1e9, maxX=0, maxY=0;
+                          for (const el of targets) {
+                              const r = el.getBoundingClientRect();
+                              minX = Math.min(minX, r.left); minY = Math.min(minY, r.top);
+                              maxX = Math.max(maxX, r.right); maxY = Math.max(maxY, r.bottom);
+                          }
+                          return {x: Math.max(0,minX), y: Math.max(0,minY), width: maxX-minX, height: maxY-minY};
+                      }
+                      """)
+                      page.screenshot(path="out/novayagazeta_01_answer_crop.png", clip=rect2)
+                      report.append({"key": "novayagazeta_01_answer_crop", "status": "OK", "texts": rect["texts"]})
+                  else:
+                      report.append({"key": "novayagazeta_01_answer_crop", "status": "FAIL: paragraph not found"})
+              except Exception as e:
+                  report.append({"key": "novayagazeta_01_answer_crop", "status": f"FAIL: {e}"})
+              try: page.close()
+              except Exception: pass
+
+              # livejournal: last try, minimal wait condition
+              try:
+                  page = browser.new_page(viewport={"width": 1280, "height": 1600})
+                  page.goto("https://limonov-eduard.livejournal.com/1016932.html", timeout=45000, wait_until="commit")
+                  page.wait_for_timeout(5000)
+                  page.screenshot(path="out/livejournal_limonov_01.png", full_page=True)
+                  report.append({"key": "livejournal_limonov_01", "status": "OK (commit-wait)"})
+              except Exception as e:
+                  report.append({"key": "livejournal_limonov_01", "status": f"FAIL: {e}"})
+              try: page.close()
+              except Exception: pass
+
+              browser.close()
+          json.dump(report, open("out/_report_fix2.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(report, ensure_ascii=False, indent=1))
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/scans
+          cp out/*.png f006/scans/ 2>/dev/null || true
+          cp out/_report_fix2.json f006/scans/scans_report_fix2.json 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/scans/
+          git commit -m "F006: точный кроп ответа novayagazeta (DOM walk) + финальная попытка livejournal" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
