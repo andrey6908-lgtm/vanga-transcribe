@@ -372,7 +372,7 @@ def ink_note(text, x, y, k=1.0, px=40, color=RED, rot=-4.0, maxw=None):
         if n <= 0: break
         d.text((12 * SS, px * 0.1 * SS + j * lh), ln[:n], font=f, fill=color + (255,), stroke_width=max(1, int(0.6 * SS)), stroke_fill=color + (255,)); n -= len(ln)
     im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
-    lay = C.layer(); lay.alpha_composite(im, (x * SS, y * SS)); return C.done(lay)
+    lay = C.layer(); lay.alpha_composite(im, (int(x * SS), int(y * SS))); return C.done(lay)
 
 def box_cell_xy(i, cx=W * 0.5, cy=H * 0.52, w=820):
     """центр ячейки i верхнего ряда коробки (та же геометрия, что в box_card) → (x, y, rx, ry) для кружка-маркера"""
@@ -855,7 +855,7 @@ def S_timeline(tl, dur, ta, milestones, note=None):
     runner_k = C.clamp(tl / max(0.1, dur * 0.85)); rx = x0 + (x1 - x0) * runner_k
     d.ellipse([(rx - 10) * SS, (y - 10) * SS, (rx + 10) * SS, (y + 10) * SS], outline=RED + (255,), width=4 * SS)
     lay.insert(0, C.done(s))
-    if note: lay.append(ink_note(note, 160, H * 0.80, (tl - 0.3) / 0.6, 42))
+    if note: lay.append(ink_note(note, 160, int(H * 0.80), (tl - 0.3) / 0.6, 42))
     return C.over(bg, *lay)
 
 def S_counter(tl, dur, ta, start=1, end=124, label="ХОДА"):
@@ -929,7 +929,7 @@ def S_ladder(tl, dur, ta, steps, note=None):
         d.text((x * SS, y * SS), label, font=C.font("head", 30 * SS), fill=INK + (255,), anchor="mm")
         lay.append(C.done(s))
         if st and k > 0.5: lay.append(stamp(st, (k - 0.5) * 2, x, y - 70, 46, col, -6 + i * 3, False))
-    if note: lay.append(ink_note(note, 140, H * 0.16, C.clamp((tl - 0.8) / 0.6), 42))
+    if note: lay.append(ink_note(note, 140, int(H * 0.16), C.clamp((tl - 0.8) / 0.6), 42))
     return C.over(bg, *lay)
 
 def S_type_phone(*a, **kw):
@@ -1145,7 +1145,7 @@ def plan():
     P[77] = [(0.55, S_rule, dict(header="ПРАВИЛА ФИДЕ · СТАТЬИ 8.1(b), 11.3(a)",
                                    lines=["Во время партии игроку запрещено", "пользоваться любыми заметками.", "Бланк — только для записи ходов,", "времени и предложений ничьей."],
                                    hl_word="любыми заметками")),
-              (0.45, S_photo, dict(name="scoresheet/scoresheet_01.jpg", label="Бланк партии", note="ТОЛЬКО ХОДЫ. ТОЛЬКО ВРЕМЯ"))]
+              (0.45, S_photo, dict(name="scoresheet/scoresheet_02.jpg", label="Бланк партии", note="ТОЛЬКО ХОДЫ. ТОЛЬКО ВРЕМЯ"))]
     P[78] = [(0.60, S_warnings, {}),
               (0.40, S_photo, dict(name="so2015/so2015_07.jpg", label="Весли Со", note="ТРЕТЬЕ — ПОСЛЕДНЕЕ"))]
     P[79] = [(0.50, S_quote, dict(text="Не торопись", author="СОВЕТ САМОМУ СЕБЕ · НАКАЗУЕМ", rot=-2)),
