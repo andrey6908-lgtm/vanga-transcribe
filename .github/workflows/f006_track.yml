@@ -1,0 +1,71 @@
+name: f006_track
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy openai-whisper
+
+      - name: исходники врезок (f006-video-src) и звук Дудя (f006-dud2018)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/voice/golos_src
+          cd f006/voice/golos_src
+          for f in "1zWmuAMQEoY.webm" "-jLuKCP341c.mp4" "Ac88uOVuLvY.webm" "lUwbvqh8C-g.webm" \
+                   "OAPnigcSI8I.webm" "pozner_bsPabPUf_Xk.webm" "Xli9DiZro9k.webm"; do
+            gh release download f006-video-src -R ${{ github.repository }} -p "$f" --clobber
+          done
+          gh release download f006-dud2018 -R ${{ github.repository }} -p "dud2018.m4a" --clobber
+          ls -la
+
+      - name: сверка шкалы Дудя (видео X2gALEgKXt0.f616.mp4 из f006-video-src2 против dud2018.m4a, только ffprobe длительностей)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/dud_check && cd /tmp/dud_check
+          gh release download f006-video-src2 -R ${{ github.repository }} -p "X2gALEgKXt0.f616.mp4" --clobber
+          DV=$(ffprobe -v error -show_entries format=duration -of csv=p=0 X2gALEgKXt0.f616.mp4)
+          DA=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$GITHUB_WORKSPACE/f006/voice/golos_src/dud2018.m4a")
+          echo "видео X2gALEgKXt0.f616.mp4: ${DV} с; аудио dud2018.m4a: ${DA} с" | tee "$GITHUB_WORKSPACE/f006/voice/dud_sverka.txt"
+          python3 -c "
+          dv=float('$DV'); da=float('$DA'); diff=abs(dv-da)
+          flag='ФЛАГ: расхождение > 0.5 с' if diff>0.5 else 'ок, расхождение <= 0.5 с'
+          print('расхождение: %.3f с -- %s' % (diff, flag))
+          " | tee -a "$GITHUB_WORKSPACE/f006/voice/dud_sverka.txt"
+
+      - name: реплики диктора из кэша f006-voice (rep/, rep_words/)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          gh release download f006-voice -R ${{ github.repository }} -p voice_clips.tar --clobber
+          tar xf voice_clips.tar && rm voice_clips.tar
+          python3 make_segments.py
+          python3 voice_trim.py
+          python3 words_track.py
+
+      - name: сборка дорожки (voice.wav + timing.json + track_report.tsv)
+        run: cd f006 && python3 voice_build6.py
+
+      - name: обратная расшифровка всей дорожки и сверка слово в слово
+        run: cd f006 && python3 track_check6.py
+
+      - name: выгрузка voice.wav в релиз f006-voice и коммит
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          gh release create f006-voice -R ${{ github.repository }} --notes "F006 «Лимонов»: дорожка диктора+врезок, этап Б3" || true
+          gh release upload f006-voice -R ${{ github.repository }} --clobber voice/voice.wav
+          cd ..
+          git config user.name f006-track && git config user.email f006-track@users.noreply.github.com
+          git add f006/voice/timing.json f006/voice/track_report.tsv f006/voice/words_track.txt \
+                  f006/voice/track_check_redo.txt f006/voice/dud_sverka.txt f006/voice/rep_words \
+                  f006/voice_build6.py f006/track_check6.py
+          git commit -qm "F006 «Лимонов»: дорожка voice.wav + timing.json, этап Б3 (сборка, сверка Whisper'ом, ffprobe Дудя)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
