@@ -337,18 +337,39 @@
       "points": [
        {
         "name": "",
-        "lon": 20.0,
-        "lat": 54.0
+        "lon": 14.2,
+        "lat": 53.9
        },
        {
         "name": "",
-        "lon": 14.0,
+        "lon": 14.6,
         "lat": 53.0
+       },
+       {
+        "name": "",
+        "lon": 14.7,
+        "lat": 52.4
+       },
+       {
+        "name": "",
+        "lon": 14.6,
+        "lat": 51.8
+       },
+       {
+        "name": "",
+        "lon": 15.0,
+        "lat": 51.0
+       },
+       {
+        "name": "",
+        "lon": 14.8,
+        "lat": 50.9
        }
       ]
      }
     ],
-    "date": "1994"
+    "date": "граница НАТО · 1994",
+    "color": "blue"
    },
    {
     "type": "caption",
@@ -388,20 +409,41 @@
       "points": [
        {
         "name": "",
-        "lon": 20.0,
-        "lat": 54.0
+        "lon": 14.2,
+        "lat": 53.9
        },
        {
         "name": "",
-        "lon": 14.0,
+        "lon": 14.6,
         "lat": 53.0
+       },
+       {
+        "name": "",
+        "lon": 14.7,
+        "lat": 52.4
+       },
+       {
+        "name": "",
+        "lon": 14.6,
+        "lat": 51.8
+       },
+       {
+        "name": "",
+        "lon": 15.0,
+        "lat": 51.0
+       },
+       {
+        "name": "",
+        "lon": 14.8,
+        "lat": 50.9
        }
       ]
      }
     ],
-    "date": "1994",
+    "date": "граница НАТО · 1994",
     "at": 0.0,
-    "until": 0.8999999999999986
+    "until": 0.8999999999999986,
+    "color": "blue"
    },
    {
     "type": "caption",
@@ -984,14 +1026,13 @@
   "block": 1,
   "kind": "foto",
   "base": {
-   "type": "none"
+   "type": "photo",
+   "asset": "albright_2020_wellesley_01.jpg",
+   "motion": "zoom_in"
   },
   "overlays": [
    {
-    "type": "foto",
-    "asset": "albright_2020_wellesley_01.jpg",
-    "direction": "left",
-    "size": "third",
+    "type": "caption",
     "who": "Мадлен Олбрайт",
     "year": "2020"
    }
@@ -1824,7 +1865,7 @@
     "name": "question_mark",
     "anim": "pryzhok",
     "zone": "top",
-    "size": 150
+    "size": 200
    },
    {
     "type": "caption",
@@ -2022,7 +2063,7 @@
    "asset": "ew0_Xcx3Fuk",
    "s0": 85,
    "motion": "zoom_in",
-   "darken": 0.65,
+   "darken": 0.6,
    "crop_y": 0.0
   },
   "overlays": [
@@ -2100,7 +2141,8 @@
    {
     "type": "ikonka",
     "name": "flags_row",
-    "zone": "left"
+    "zone": "left",
+    "size": 900
    },
    {
     "type": "plashka",
@@ -2203,7 +2245,7 @@
     "name": "glass_whole",
     "anim": "puls",
     "zone": "right",
-    "size": 200
+    "size": 260
    },
    {
     "type": "caption",
@@ -2245,7 +2287,7 @@
     "name": "glass_cracked",
     "anim": "puls",
     "zone": "right",
-    "size": 200
+    "size": 260
    },
    {
     "type": "caption",
@@ -2410,9 +2452,23 @@
         "lat": 38.9
        },
        {
-        "name": "",
-        "lon": 20.0,
-        "lat": 50.0
+        "name": "Будапешт",
+        "lon": 19.04,
+        "lat": 47.5
+       }
+      ]
+     },
+     {
+      "points": [
+       {
+        "name": "Вашингтон",
+        "lon": -77.0,
+        "lat": 38.9
+       },
+       {
+        "name": "Москва",
+        "lon": 37.62,
+        "lat": 55.75
        }
       ]
      }
@@ -2482,8 +2538,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Ельцин и Клинтон",
+    "year": "Будапешт, 5 декабря 1994",
+    "source": "по реестру"
    }
   ],
   "sounds": [
@@ -2519,9 +2576,10 @@
     "type": "slovo",
     "text": "ВЕТО",
     "style": "zacherknuto",
-    "zone": "top",
+    "zone": "center",
     "px": 150,
-    "allow_overlap": true
+    "at": 4.9,
+    "until": 5.767
    }
   ],
   "sounds": [
@@ -2549,8 +2607,8 @@
     "type": "ikonka",
     "name": "stamp_forbidden",
     "anim": "padenie",
-    "zone": "bottom",
-    "size": 200
+    "zone": "right",
+    "size": 240
    },
    {
     "type": "caption",
@@ -2647,13 +2705,29 @@
     "name": "scales",
     "anim": "puls",
     "zone": "center",
-    "size": 200
+    "size": 320
    },
    {
     "type": "caption",
     "who": "Кремль",
     "year": "10 мая 1995",
     "source": "АП"
+   },
+   {
+    "type": "slovo",
+    "text": "НАТО",
+    "style": "pechat",
+    "zone": "left",
+    "px": 44,
+    "allow_overlap": true
+   },
+   {
+    "type": "slovo",
+    "text": "УСТУПКИ",
+    "style": "pechat",
+    "zone": "right",
+    "px": 44,
+    "allow_overlap": true
    }
   ],
   "sounds": [
@@ -2708,7 +2782,7 @@
     "name": "ballot_box",
     "anim": "puls",
     "zone": "right",
-    "size": 200
+    "size": 240
    },
    {
     "type": "caption",
@@ -2771,14 +2845,10 @@
   },
   "overlays": [
    {
-    "type": "foto",
-    "asset": "gore_1994_portret.jpg",
-    "direction": "left",
-    "size": "third",
+    "type": "plashka",
+    "zone": "bl",
     "who": "Альберт Гор",
-    "year": "вице-президент США",
-    "at": 0.0,
-    "until": 1.5
+    "where": "вице-президент США"
    },
    {
     "type": "chislo",
@@ -2795,7 +2865,8 @@
     "t": 0.2,
     "name": "shelest_bumagi"
    }
-  ]
+  ],
+  "no_caption": true
  },
  {
   "id": "B02_024_2",
@@ -2967,8 +3038,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Альберт Гор",
+    "year": "1994"
    }
   ],
   "sounds": [
@@ -3022,12 +3093,13 @@
       ]
      }
     ],
-    "date": "1994"
+    "date": "1994",
+    "size": "small"
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Ельцин и Клинтон",
+    "year": "у Царь-пушки, 1994"
    }
   ],
   "sounds": [
@@ -3192,7 +3264,7 @@
     "name": "folder",
     "anim": "posadka",
     "zone": "bottom",
-    "size": 200
+    "size": 240
    },
    {
     "type": "caption",
@@ -3262,7 +3334,8 @@
     "mode": "listki",
     "items": [
      "23 ЯНВАРЯ 1997"
-    ]
+    ],
+    "zone": "tl"
    },
    {
     "type": "caption",
@@ -3367,35 +3440,25 @@
     "style": "zakras",
     "pos": "right",
     "scale": "country",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": -10.0,
-        "lat": 55.0
-       },
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 55.0
-       },
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 40.0
-       },
-       {
-        "name": "",
-        "lon": -10.0,
-        "lat": 40.0
-       }
-      ]
-     }
-    ],
     "date": "1997",
-    "allow_overlap": true
+    "allow_overlap": true,
+    "countries": [
+     "FRA",
+     "DEU",
+     "GBR",
+     "ITA",
+     "ESP",
+     "PRT",
+     "BEL",
+     "NLD",
+     "LUX",
+     "DNK",
+     "NOR",
+     "ISL",
+     "GRC",
+     "TUR"
+    ],
+    "sweep": "east"
    }
   ],
   "sounds": [],
@@ -3439,7 +3502,7 @@
    "asset": "FI5Bb_zSZhE",
    "s0": 1750,
    "motion": "zoom_in",
-   "darken": 0.6,
+   "darken": 0.55,
    "crop_y": 0.0
   },
   "overlays": [
@@ -3504,7 +3567,7 @@
    "asset": "WFrcK3aDRzM",
    "s0": 0,
    "motion": "zoom_in",
-   "darken": 0.65,
+   "darken": 0.6,
    "crop_y": 0.0
   },
   "overlays": [
@@ -3621,8 +3684,8 @@
    },
    {
     "type": "caption",
-    "who": "Джордж Кеннан за письменным столом",
-    "year": "1990-е"
+    "who": "Джордж Кеннан",
+    "source": "по реестру добора"
    }
   ],
   "sounds": [
@@ -3678,18 +3741,55 @@
       "points": [
        {
         "name": "",
-        "lon": 20.0,
-        "lat": 56.0
+        "lon": 10.9,
+        "lat": 54.0
        },
        {
         "name": "",
-        "lon": 14.0,
-        "lat": 44.0
+        "lon": 10.5,
+        "lat": 53.0
+       },
+       {
+        "name": "",
+        "lon": 11.0,
+        "lat": 52.0
+       },
+       {
+        "name": "",
+        "lon": 12.0,
+        "lat": 50.5
+       },
+       {
+        "name": "",
+        "lon": 12.6,
+        "lat": 49.5
+       },
+       {
+        "name": "",
+        "lon": 13.8,
+        "lat": 48.8
+       },
+       {
+        "name": "",
+        "lon": 16.9,
+        "lat": 48.0
+       },
+       {
+        "name": "",
+        "lon": 16.1,
+        "lat": 46.8
+       },
+       {
+        "name": "",
+        "lon": 13.6,
+        "lat": 45.7
        }
       ]
      }
     ],
-    "date": "1945-1989"
+    "date": "1945-1989",
+    "color": "red",
+    "width": 8
    },
    {
     "type": "caption",
@@ -3965,7 +4065,10 @@
     "years": [
      "1997",
      "1995"
-    ]
+    ],
+    "a": 1997,
+    "b": 1995,
+    "speed": 700
    },
    {
     "type": "caption",
@@ -4031,7 +4134,7 @@
     "type": "plashka",
     "zone": "bl",
     "where": "Москва · пресс-конференция",
-    "when": "8 сентября 1995",
+    "when": "8.09.1995",
     "at": 0.0,
     "until": 4.0
    },
@@ -4174,7 +4277,7 @@
    "asset": "zCdlp2lgyrw",
    "s0": 10,
    "motion": "zoom_in",
-   "darken": 0.6,
+   "darken": 0.55,
    "crop_y": 0.0
   },
   "overlays": [
@@ -4182,7 +4285,9 @@
     "type": "dokument",
     "style": "fonar",
     "pos": "center",
-    "perevod": "If NATO approaches Russia's borders, the flame of war may flare up across Europe — Если НАТО подойдёт к границам России, пламя войны может вспыхнуть по всей Европе"
+    "en": "If NATO approaches Russia's borders, the flame of war may flare up across Europe",
+    "ru": "Если НАТО подойдёт к границам России, пламя войны может вспыхнуть по всей Европе",
+    "podpis": "Jamestown Monitor, 08.09.1995 · пересказ прессы · текст по публикации"
    },
    {
     "type": "caption",
@@ -4335,7 +4440,8 @@
     "text": "IF NATO APPROACHES RUSSIA'S BORDERS…",
     "style": "otpechatok",
     "zone": "center",
-    "px": 50
+    "px": 50,
+    "id": "slovo_if_citata"
    },
    {
     "type": "caption",
@@ -4345,14 +4451,12 @@
    },
    {
     "type": "obvodka",
-    "rect": {
-     "x": 640,
-     "y": 505,
-     "w": 110,
-     "h": 70
-    },
     "shape": "ellipse",
-    "color": "red"
+    "color": "red",
+    "target": {
+     "overlay": "slovo_if_citata",
+     "word_index": 0
+    }
    }
   ],
   "sounds": []
@@ -4410,34 +4514,8 @@
     "style": "zona",
     "pos": "right",
     "scale": "city",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 17.0,
-        "lat": 45.0
-       },
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 45.0
-       },
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 42.5
-       },
-       {
-        "name": "",
-        "lon": 17.0,
-        "lat": 42.5
-       }
-      ]
-     }
-    ],
-    "date": "сентябрь 1995"
+    "date": "сентябрь 1995",
+    "region": "Bosnia and Herzegovina"
    },
    {
     "type": "caption",
@@ -4502,10 +4580,9 @@
   "overlays": [
    {
     "type": "chislo",
-    "mode": "lenta",
-    "years": [
-     "ДО ВЫБОРОВ 9 МЕС."
-    ]
+    "mode": "polosa",
+    "text": "ДО ВЫБОРОВ 9 МЕСЯЦЕВ",
+    "zone": "bottom"
    },
    {
     "type": "caption",
@@ -4693,8 +4770,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Ельцин и Клинтон",
+    "year": "1995",
+    "source": "по реестру"
    }
   ],
   "sounds": [
@@ -4733,34 +4811,65 @@
     "style": "zona",
     "pos": "right",
     "scale": "city",
-    "zones": [
+    "date": "1996",
+    "region_poly": [
      {
       "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 33.5,
-        "lat": 46.0
-       },
-       {
-        "name": "",
-        "lon": 36.8,
-        "lat": 46.0
-       },
-       {
-        "name": "",
-        "lon": 36.8,
-        "lat": 44.0
-       },
-       {
-        "name": "",
-        "lon": 33.5,
-        "lat": 44.0
-       }
-      ]
+      "lon": 32.5,
+      "lat": 46.2
+     },
+     {
+      "name": "",
+      "lon": 33.6,
+      "lat": 46.1
+     },
+     {
+      "name": "",
+      "lon": 34.6,
+      "lat": 45.9
+     },
+     {
+      "name": "",
+      "lon": 35.4,
+      "lat": 45.3
+     },
+     {
+      "name": "",
+      "lon": 36.6,
+      "lat": 45.4
+     },
+     {
+      "name": "",
+      "lon": 36.4,
+      "lat": 45.0
+     },
+     {
+      "name": "",
+      "lon": 35.3,
+      "lat": 44.6
+     },
+     {
+      "name": "",
+      "lon": 34.3,
+      "lat": 44.4
+     },
+     {
+      "name": "",
+      "lon": 33.5,
+      "lat": 44.4
+     },
+     {
+      "name": "",
+      "lon": 32.5,
+      "lat": 45.2
+     },
+     {
+      "name": "",
+      "lon": 32.9,
+      "lat": 45.9
      }
     ],
-    "date": "1996"
+    "window_km": 900
    },
    {
     "type": "caption",
@@ -4825,14 +4934,15 @@
     "type": "chislo",
     "mode": "lenta",
     "years": [
-     "ДО ВЫБОРОВ 2 МЕС."
-    ]
+     "ДО ВЫБОРОВ ДВА МЕСЯЦА"
+    ],
+    "zone": "bottom"
    },
    {
     "type": "ikonka",
     "name": "calendar",
     "anim": "posadka",
-    "zone": "right",
+    "zone": "tl",
     "size": 200
    },
    {
@@ -4922,7 +5032,7 @@
    "asset": "ew0_Xcx3Fuk",
    "s0": 120,
    "motion": "zoom_in",
-   "darken": 0.6,
+   "darken": 0.55,
    "crop_y": 0.0
   },
   "overlays": [
@@ -4957,7 +5067,7 @@
    "asset": "4Ra3J99FK_Q",
    "s0": 135,
    "motion": "pan_l",
-   "darken": 0.6,
+   "darken": 0.55,
    "crop_y": 0.0
   },
   "overlays": [
@@ -4970,27 +5080,16 @@
    },
    {
     "type": "karta",
-    "style": "liniya",
+    "style": "lastik",
     "pos": "left",
     "scale": "country",
-    "lines": [
-     {
-      "points": [
-       {
-        "name": "",
-        "lon": 25.0,
-        "lat": 50.0
-       },
-       {
-        "name": "",
-        "lon": 35.0,
-        "lat": 50.0
-       }
-      ]
-     }
-    ],
     "date": "1996",
-    "size": "small"
+    "size": "small",
+    "countries": [
+     "UKR",
+     "RUS",
+     "BLR"
+    ]
    },
    {
     "type": "caption",
@@ -5017,7 +5116,7 @@
     "type": "slovo",
     "text": "АЛЯСКА",
     "style": "otpechatok",
-    "zone": "tl",
+    "zone": "top",
     "px": 150
    },
    {
@@ -5389,34 +5488,10 @@
     "style": "zona",
     "pos": "right",
     "scale": "city",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 22.0,
-        "lat": 52.5
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 52.5
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 44.0
-       },
-       {
-        "name": "",
-        "lon": 22.0,
-        "lat": 44.0
-       }
-      ]
-     }
-    ],
-    "date": "1997"
+    "date": "1997",
+    "countries": [
+     "UKR"
+    ]
    },
    {
     "type": "caption",
@@ -5610,8 +5685,9 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "primakov_1997_01.jpg",
-   "motion": "zoom_in"
+   "asset": "clinton_yeltsin_helsinki_mar1997_01.jpg",
+   "motion": "zoom_in",
+   "darken": 0.5
   },
   "overlays": [
    {
@@ -5621,10 +5697,13 @@
     "asset": "helsinki_1997_p1.png"
    },
    {
-    "type": "plashka",
-    "zone": "bl",
+    "type": "foto",
+    "asset": "primakov_1997_01.jpg",
+    "direction": "left",
+    "size": "third",
     "who": "Евгений Примаков",
-    "when": "1997"
+    "year": "1997",
+    "allow_overlap": true
    }
   ],
   "sounds": [
@@ -5643,8 +5722,9 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "albright_1997_01.jpg",
-   "motion": "zoom_in"
+   "asset": "clinton_yeltsin_helsinki_mar1997_01.jpg",
+   "motion": "zoom_in",
+   "darken": 0.5
   },
   "overlays": [
    {
@@ -5654,10 +5734,13 @@
     "asset": "helsinki_1997_p1.png"
    },
    {
-    "type": "plashka",
-    "zone": "bl",
+    "type": "foto",
+    "asset": "albright_1997_01.jpg",
+    "direction": "right",
+    "size": "third",
     "who": "Мадлен Олбрайт",
-    "when": "1997"
+    "year": "1997",
+    "allow_overlap": true
    }
   ],
   "sounds": [
@@ -5678,7 +5761,7 @@
    "type": "video",
    "asset": "91SC5pHtofs",
    "s0": 200,
-   "darken": 0.65
+   "darken": 0.6
   },
   "overlays": [
    {
@@ -5767,8 +5850,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Мадлен Олбрайт",
+    "year": "1997",
+    "source": "по реестру"
    }
   ],
   "sounds": [
@@ -5797,33 +5881,23 @@
     "style": "liniya",
     "pos": "right",
     "scale": "country",
-    "lines": [
-     {
-      "points": [
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 65.0
-       },
-       {
-        "name": "",
-        "lon": 50.0,
-        "lat": 65.0
-       },
-       {
-        "name": "",
-        "lon": 50.0,
-        "lat": 42.0
-       },
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 42.0
-       }
-      ]
-     }
-    ],
-    "date": "1997"
+    "date": "1997",
+    "countries": [
+     "UKR",
+     "BLR",
+     "MDA",
+     "GEO",
+     "ARM",
+     "AZE",
+     "KAZ",
+     "UZB",
+     "TKM",
+     "KGZ",
+     "TJK",
+     "EST",
+     "LVA",
+     "LTU"
+    ]
    },
    {
     "type": "caption",
@@ -5891,7 +5965,7 @@
     "name": "inkwell",
     "anim": "puls",
     "zone": "left",
-    "size": 200
+    "size": 240
    },
    {
     "type": "caption",
@@ -5916,7 +5990,7 @@
   "base": {
    "type": "photo",
    "asset": "yeltsin_helsinki_1997_closeup_01.jpg",
-   "motion": "slow:0.5",
+   "motion": "zoom_in",
    "darken": 0.5
   },
   "overlays": [
@@ -5943,11 +6017,17 @@
   "kind": "dokument",
   "base": {
    "type": "video",
-   "asset": "4Ra3J99FK_Q",
-   "s0": 85,
+   "asset": "nK1yQBSGIlo",
+   "s0": 1500,
    "motion": "zoom_in",
-   "darken": 0.6,
-   "crop_y": 0.0
+   "darken": 0.55,
+   "crop_y": 0.0,
+   "crop": {
+    "x": 0.1,
+    "y": 0.13,
+    "w": 0.8,
+    "h": 0.7
+   }
   },
   "overlays": [
    {
@@ -5978,7 +6058,13 @@
   "base": {
    "type": "video",
    "asset": "nK1yQBSGIlo",
-   "s0": 1500
+   "s0": 1500,
+   "crop": {
+    "x": 0.1,
+    "y": 0.13,
+    "w": 0.8,
+    "h": 0.7
+   }
   },
   "overlays": [
    {
@@ -6052,7 +6138,7 @@
     "name": "handshake",
     "anim": "puls",
     "zone": "left",
-    "size": 200
+    "size": 260
    },
    {
     "type": "caption",
@@ -6683,14 +6769,19 @@
    "type": "video",
    "asset": "nK1yQBSGIlo",
    "s0": 1570,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": {
+    "x": 0.1,
+    "y": 0.13,
+    "w": 0.8,
+    "h": 0.7
+   }
   },
   "overlays": [
    {
     "type": "plashka",
     "zone": "bl",
-    "where": "Киев · 31 мая 1997 · съёмка Н. Пивненко",
-    "when": "31 мая 1997"
+    "where": "Киев · 31 мая 1997 · съёмка Н. Пивненко"
    }
   ],
   "sounds": [
@@ -6711,7 +6802,13 @@
    "type": "video",
    "asset": "nK1yQBSGIlo",
    "s0": 1520,
-   "darken": 0.5
+   "darken": 0.5,
+   "crop": {
+    "x": 0.1,
+    "y": 0.13,
+    "w": 0.8,
+    "h": 0.7
+   }
   },
   "overlays": [
    {
@@ -6719,33 +6816,10 @@
     "style": "liniya",
     "pos": "right",
     "scale": "country",
-    "lines": [
-     {
-      "points": [
-       {
-        "name": "",
-        "lon": 22.0,
-        "lat": 52.5
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 52.5
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 44.0
-       },
-       {
-        "name": "",
-        "lon": 22.0,
-        "lat": 44.0
-       }
-      ]
-     }
-    ],
-    "date": "1997"
+    "date": "1997",
+    "countries": [
+     "UKR"
+    ]
    },
    {
     "type": "caption",
@@ -7790,8 +7864,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Мадлен Олбрайт",
+    "year": "2012"
    }
   ],
   "sounds": [
@@ -9305,8 +9379,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Клинтон и Ельцин",
+    "year": "Стамбул, 1999"
    }
   ],
   "sounds": [
@@ -9358,8 +9432,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Стамбул",
+    "year": "саммит ОБСЕ, ноябрь 1999"
    }
   ],
   "sounds": []
@@ -9928,8 +10002,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Путин и Олбрайт",
+    "year": "2000"
    }
   ],
   "sounds": [
@@ -12400,8 +12474,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "ООН",
+    "year": "пресс-релиз, 24 февраля 2025"
    }
   ],
   "sounds": [
@@ -13354,7 +13428,13 @@
    "type": "video",
    "asset": "nK1yQBSGIlo",
    "s0": 680,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "crop": {
+    "x": 0.1,
+    "y": 0.13,
+    "w": 0.8,
+    "h": 0.7
+   }
   },
   "overlays": [
    {
@@ -13664,8 +13744,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Борис Ельцин",
+    "year": "1995"
    }
   ],
   "sounds": [
