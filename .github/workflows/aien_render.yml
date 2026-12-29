@@ -57,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd aien
-          gh release view aien-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create aien-out -R ${{ github.repository }} -t "AI (EN) chunks" -n "chunks and contact sheets, AI explainer in English"
+          gh release view aien-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create aien-out -R ${{ github.repository }} -t "AI (EN) chunks" -n "chunks and contact sheets, AI explainer in English" || true
           ls out/
           for f in out/*.mp4 out/*.jpg; do
             [ -e "$f" ] || continue

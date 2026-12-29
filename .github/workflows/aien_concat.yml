@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd aien
-          gh release view aien-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create aien-final -R ${{ github.repository }} -t "AI (EN) — full" -n "How Artificial Intelligence Works in Plain Words"
+          gh release view aien-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create aien-final -R ${{ github.repository }} -t "AI (EN) — full" -n "How Artificial Intelligence Works in Plain Words" || true
           SZ=$(stat -c%s out/AIEN_CELIKOM.mp4)
           if [ "$SZ" -lt 1800000000 ]; then
             gh release upload aien-final out/AIEN_CELIKOM.mp4 out/list_celikom.jpg -R ${{ github.repository }} --clobber

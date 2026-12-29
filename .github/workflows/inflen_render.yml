@@ -57,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd inflen
-          gh release view inflen-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create inflen-out -R ${{ github.repository }} -t "inflen" -n "inflen assets"
+          gh release view inflen-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create inflen-out -R ${{ github.repository }} -t "inflen" -n "inflen assets" || true
           ls out/
           for f in out/*.mp4 out/*.jpg; do
             [ -e "$f" ] || continue

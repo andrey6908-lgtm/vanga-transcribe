@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd inflen
-          gh release view inflen-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create inflen-final -R ${{ github.repository }} -t "inflen" -n "inflen assets"
+          gh release view inflen-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create inflen-final -R ${{ github.repository }} -t "inflen" -n "inflen assets" || true
           SZ=$(stat -c%s out/INFLEN_CELIKOM.mp4)
           if [ "$SZ" -lt 1800000000 ]; then
             gh release upload inflen-final out/INFLEN_CELIKOM.mp4 out/list_celikom.jpg -R ${{ github.repository }} --clobber

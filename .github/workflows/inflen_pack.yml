@@ -34,5 +34,5 @@ jobs:
         run: |
           cd inflen
           gh release view inflen-final -R ${{ github.repository }} >/dev/null 2>&1 || \
-            gh release create inflen-final -R ${{ github.repository }} -t "inflen" -n "inflen assets"
+            gh release create inflen-final -R ${{ github.repository }} -t "inflen" -n "inflen assets" || true
           gh release upload inflen-final out/INFLEN_YT.mp4 -R ${{ github.repository }} --clobber

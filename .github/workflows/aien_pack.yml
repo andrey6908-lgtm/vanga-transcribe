@@ -34,5 +34,5 @@ jobs:
         run: |
           cd aien
           gh release view aien-final -R ${{ github.repository }} >/dev/null 2>&1 || \
-            gh release create aien-final -R ${{ github.repository }} -t "AI (EN) — full" -n "How Artificial Intelligence Works in Plain Words"
+            gh release create aien-final -R ${{ github.repository }} -t "AI (EN) — full" -n "How Artificial Intelligence Works in Plain Words" || true
           gh release upload aien-final out/AIEN_YT.mp4 -R ${{ github.repository }} --clobber

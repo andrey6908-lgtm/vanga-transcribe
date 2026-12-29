@@ -32,7 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd aien
-          gh release view aien-voice -R ${{ github.repository }} >/dev/null 2>&1 || gh release create aien-voice -R ${{ github.repository }} -t "AI (EN) voice" -n "English voice-over, how AI works"
+          gh release view aien-voice -R ${{ github.repository }} >/dev/null 2>&1 || gh release create aien-voice -R ${{ github.repository }} -t "AI (EN) voice" -n "English voice-over, how AI works" || true
           tar cf voice_clips.tar voice/clips
           gh release upload aien-voice voice_clips.tar voice/replicas.json -R ${{ github.repository }} --clobber
           cd ..
