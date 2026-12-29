@@ -373,6 +373,31 @@
   },
   "overlays": [
    {
+    "type": "karta",
+    "style": "liniya",
+    "pos": "right",
+    "scale": "city",
+    "lines": [
+     {
+      "points": [
+       {
+        "name": "",
+        "lon": 20.0,
+        "lat": 54.0
+       },
+       {
+        "name": "",
+        "lon": 14.0,
+        "lat": 53.0
+       }
+      ]
+     }
+    ],
+    "date": "1994",
+    "at": 0.0,
+    "until": 0.8999999999999986
+   },
+   {
     "type": "caption",
     "who": "Будапешт, саммит СБСЕ",
     "year": "5 декабря 1994",
@@ -428,6 +453,15 @@
    "motion": "zoom_in"
   },
   "overlays": [
+   {
+    "type": "ikonka",
+    "name": "arrow_hand",
+    "anim": "duga",
+    "zone": "right",
+    "size": 200,
+    "at": 0.0,
+    "until": 1.0
+   },
    {
     "type": "caption",
     "who": "Будапешт, саммит СБСЕ",
@@ -485,6 +519,16 @@
    "motion": "zoom_in"
   },
   "overlays": [
+   {
+    "type": "chislo",
+    "mode": "lenta",
+    "years": [
+     "1994",
+     "2022"
+    ],
+    "at": 0.0,
+    "until": 0.8499999999999979
+   },
    {
     "type": "caption",
     "who": "Будапешт, саммит СБСЕ",
@@ -544,6 +588,15 @@
   },
   "overlays": [
    {
+    "type": "slovo",
+    "text": "27 ЛЕТ",
+    "style": "vspyshka",
+    "zone": "bl",
+    "px": 150,
+    "at": 0.0,
+    "until": 1.3499999999999979
+   },
+   {
     "type": "caption",
     "who": "Киев",
     "year": "февраль–март 2022",
@@ -569,37 +622,42 @@
   "overlays": [
    {
     "type": "karta",
-    "style": "zona",
+    "style": "znachki",
     "pos": "right",
     "scale": "city",
-    "zones": [
+    "date": "23 февраля 2022",
+    "points": [
      {
       "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 36.0,
-        "lat": 50.0
-       },
-       {
-        "name": "",
-        "lon": 38.0,
-        "lat": 50.0
-       },
-       {
-        "name": "",
-        "lon": 38.0,
-        "lat": 48.0
-       },
-       {
-        "name": "",
-        "lon": 36.0,
-        "lat": 48.0
-       }
-      ]
+      "lon": 37.8,
+      "lat": 50.4
+     },
+     {
+      "name": "",
+      "lon": 38.3,
+      "lat": 49.9
+     },
+     {
+      "name": "",
+      "lon": 39.7,
+      "lat": 49.2
+     },
+     {
+      "name": "",
+      "lon": 40.0,
+      "lat": 48.3
+     },
+     {
+      "name": "",
+      "lon": 39.8,
+      "lat": 47.6
+     },
+     {
+      "name": "",
+      "lon": 38.4,
+      "lat": 47.2
      }
-    ],
-    "date": "23 февраля 2022"
+    ]
    },
    {
     "type": "caption",
@@ -630,6 +688,47 @@
    "crop_y": 0.0
   },
   "overlays": [
+   {
+    "type": "karta",
+    "style": "znachki",
+    "pos": "right",
+    "scale": "city",
+    "date": "23 февраля 2022",
+    "points": [
+     {
+      "name": "",
+      "lon": 37.8,
+      "lat": 50.4
+     },
+     {
+      "name": "",
+      "lon": 38.3,
+      "lat": 49.9
+     },
+     {
+      "name": "",
+      "lon": 39.7,
+      "lat": 49.2
+     },
+     {
+      "name": "",
+      "lon": 40.0,
+      "lat": 48.3
+     },
+     {
+      "name": "",
+      "lon": 39.8,
+      "lat": 47.6
+     },
+     {
+      "name": "",
+      "lon": 38.4,
+      "lat": 47.2
+     }
+    ],
+    "at": 0.0,
+    "until": 1.0
+   },
    {
     "type": "caption",
     "who": "Киев",
@@ -721,6 +820,15 @@
   },
   "overlays": [
    {
+    "type": "ikonka",
+    "name": "clock_midnight",
+    "anim": "duga",
+    "zone": "br",
+    "size": 200,
+    "at": 0.0,
+    "until": 1.0
+   },
+   {
     "type": "caption",
     "who": "Киев",
     "year": "февраль–март 2022",
@@ -776,6 +884,15 @@
    "motion": "pan_r"
   },
   "overlays": [
+   {
+    "type": "slovo",
+    "text": "ОДИН ДЕНЬ",
+    "style": "pechat",
+    "zone": "bl",
+    "px": 150,
+    "at": 0.0,
+    "until": 1.2000000000000028
+   },
    {
     "type": "caption",
     "who": "Киев",
@@ -834,6 +951,15 @@
    "darken": 0.5
   },
   "overlays": [
+   {
+    "type": "dokument",
+    "style": "podlet",
+    "pos": "right",
+    "asset": "albright_nyt_2022_p1.png",
+    "perevod": "историческая ошибка",
+    "at": 0.0,
+    "until": 1.0
+   },
    {
     "type": "caption",
     "who": "Киев",
@@ -954,6 +1080,15 @@
   },
   "overlays": [
    {
+    "type": "slovo",
+    "text": "ИСТОРИЧЕСКАЯ",
+    "style": "otpechatok",
+    "zone": "bl",
+    "px": 150,
+    "at": 0.0,
+    "until": 1.1499999999999986
+   },
+   {
     "type": "caption",
     "who": "Киев",
     "year": "февраль–март 2022",
@@ -1004,6 +1139,15 @@
    "motion": "zoom_in"
   },
   "overlays": [
+   {
+    "type": "plashka",
+    "zone": "bl",
+    "who": "Мадлен Олбрайт",
+    "where": "государственный секретарь США",
+    "when": "1997–2001",
+    "at": 0.0,
+    "until": 1.0
+   },
    {
     "type": "caption",
     "who": "Вашингтон",
@@ -1063,6 +1207,15 @@
   },
   "overlays": [
    {
+    "type": "ikonka",
+    "name": "nato_star",
+    "anim": "duga",
+    "zone": "bottom",
+    "size": 200,
+    "at": 0.0,
+    "until": 1.0
+   },
+   {
     "type": "caption",
     "who": "Индепенденс, США",
     "year": "12 марта 1999",
@@ -1118,6 +1271,15 @@
    "motion": "zoom_in"
   },
   "overlays": [
+   {
+    "type": "chislo",
+    "mode": "listki",
+    "items": [
+     "1999"
+    ],
+    "at": 0.0,
+    "until": 0.8999999999999986
+   },
    {
     "type": "caption",
     "who": "Сенат США",
@@ -1192,7 +1354,7 @@
  {
   "id": "B01_008_3",
   "t0": 49.8,
-  "t1": 50.8,
+  "t1": 51.8,
   "block": 1,
   "kind": "foto",
   "base": {
@@ -1203,6 +1365,12 @@
    "darken": 0.5
   },
   "overlays": [
+   {
+    "type": "foto",
+    "asset": "putin_1999_01.jpg",
+    "direction": "center",
+    "size": "third"
+   },
    {
     "type": "slovo",
     "text": "ПРЕЕМНИК",
@@ -1225,38 +1393,14 @@
   ]
  },
  {
-  "id": "B01_008_4",
-  "t0": 50.8,
-  "t1": 51.8,
-  "block": 1,
-  "kind": "foto",
-  "base": {
-   "type": "video",
-   "asset": "-w_KH6Rl6fw",
-   "s0": 155.0,
-   "motion": "zoom_in",
-   "darken": 0.5
-  },
-  "overlays": [
-   {
-    "type": "caption",
-    "who": "Мадлен Олбрайт",
-    "year": "Москва, 2 февраля 2000",
-    "source": "АП"
-   }
-  ],
-  "sounds": []
- },
- {
   "id": "B01_008_5",
   "t0": 51.8,
-  "t1": 53.05,
+  "t1": 54.3,
   "block": 1,
   "kind": "slovo",
   "base": {
-   "type": "video",
-   "asset": "SvMwgsMUNQU",
-   "s0": 152,
+   "type": "photo",
+   "asset": "2000_Boris_Yeltsin_With_Vladimir_Putin_before_Putin_s_i_25.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -1269,9 +1413,9 @@
    },
    {
     "type": "caption",
-    "who": "Москва",
-    "year": "март 2000",
-    "source": "АП"
+    "who": "Ельцин и Путин",
+    "year": "2000",
+    "source": "Президентский центр Ельцина"
    }
   ],
   "sounds": [
@@ -1280,28 +1424,6 @@
     "name": "shelchok"
    }
   ]
- },
- {
-  "id": "B01_008_6",
-  "t0": 53.05,
-  "t1": 54.3,
-  "block": 1,
-  "kind": "slovo",
-  "base": {
-   "type": "video",
-   "asset": "SvMwgsMUNQU",
-   "s0": 155.0,
-   "motion": "zoom_in"
-  },
-  "overlays": [
-   {
-    "type": "caption",
-    "who": "Москва",
-    "year": "март 2000",
-    "source": "АП"
-   }
-  ],
-  "sounds": []
  },
  {
   "id": "B01_009_1",
@@ -1358,6 +1480,19 @@
    "crop_y": 0.0
   },
   "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "effect": "podsvetka",
+    "zone": "top",
+    "at": 0.0,
+    "until": 1.0499999999999972
+   },
    {
     "type": "caption",
     "who": "Стамбул, саммит ОБСЕ",
@@ -1422,6 +1557,17 @@
   },
   "overlays": [
    {
+    "type": "kartochki",
+    "items": [
+     "ХОЛОДНЫЙ МИР"
+    ],
+    "effect": "podsvetka",
+    "zone": "top",
+    "highlight_index": 0,
+    "at": 0.0,
+    "until": 1.0
+   },
+   {
     "type": "caption",
     "who": "Будапешт, саммит СБСЕ",
     "year": "5 декабря 1994",
@@ -1479,6 +1625,17 @@
    "motion": "zoom_in"
   },
   "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "ОСОБЕННО УКРАИНА"
+    ],
+    "effect": "podsvetka",
+    "zone": "top",
+    "highlight_index": 0,
+    "at": 0.0,
+    "until": 1.0
+   },
    {
     "type": "caption",
     "who": "Хельсинки",
@@ -1622,6 +1779,13 @@
     "who": "Париж",
     "year": "27 мая 1997",
     "source": "АП"
+   },
+   {
+    "type": "ikonka",
+    "name": "paper_sheet",
+    "anim": "posadka",
+    "zone": "bl",
+    "size": 200
    }
   ],
   "sounds": [
@@ -1649,7 +1813,7 @@
     "name": "question_mark",
     "anim": "pryzhok",
     "zone": "top",
-    "size": 200
+    "size": 150
    },
    {
     "type": "caption",
@@ -1808,7 +1972,12 @@
    "asset": "bXNUvrm2VTs",
    "s0": 72,
    "motion": "zoom_in",
-   "cut_logo": true
+   "crop": {
+    "x": 0.15,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.62
+   }
   },
   "overlays": [
    {
@@ -2336,7 +2505,7 @@
     "type": "slovo",
     "text": "ВЕТО",
     "style": "zacherknuto",
-    "zone": "center",
+    "zone": "top",
     "px": 150
    }
   ],
@@ -3662,7 +3831,8 @@
     "text": "НАПРЯЖЕНИЕ",
     "style": "vspyshka",
     "zone": "center",
-    "px": 110
+    "px": 110,
+    "allow_overlap": true
    },
    {
     "type": "caption",
@@ -6568,13 +6738,15 @@
     "type": "dokument",
     "style": "podlet",
     "pos": "left",
-    "asset": "nato_founding_act_1997_p1_direct.png"
+    "asset": "nato_founding_act_1997_p1_direct.png",
+    "size": "half"
    },
    {
     "type": "dokument",
     "style": "podlet",
     "pos": "right",
-    "asset": "treaty_rf_ua_1997_p1_html.png"
+    "asset": "treaty_rf_ua_1997_p1_html.png",
+    "size": "half"
    },
    {
     "type": "caption",
@@ -7122,7 +7294,8 @@
     "text": "НЕ НРАВИТСЯ",
     "style": "pechat",
     "zone": "top",
-    "px": 150
+    "px": 150,
+    "allow_overlap": true
    },
    {
     "type": "caption",
@@ -7309,9 +7482,9 @@
   "kind": "chislo",
   "base": {
    "type": "video",
-   "asset": "SvMwgsMUNQU",
-   "s0": 150,
-   "motion": "zoom_in"
+   "asset": "xJIs-r1DR8A",
+   "s0": 0,
+   "motion": "pan_r"
   },
   "overlays": [
    {
@@ -7324,7 +7497,7 @@
    {
     "type": "caption",
     "who": "Москва",
-    "year": "март 2000",
+    "year": "2000",
     "source": "АП"
    }
   ],
@@ -7498,7 +7671,8 @@
     "text": "СИБИРЬ",
     "style": "otpechatok",
     "zone": "top",
-    "px": 150
+    "px": 150,
+    "allow_overlap": true
    },
    {
     "type": "caption",
@@ -7604,7 +7778,9 @@
     "type": "dokument",
     "style": "podlet",
     "pos": "right",
-    "asset": "theins_sibir.png"
+    "asset": "theins_sibir.png",
+    "at": 0.0,
+    "until": 2.42
    },
    {
     "type": "kartochki",
@@ -7614,7 +7790,9 @@
      "КНИГА"
     ],
     "effect": "podsvetka",
-    "zone": "top"
+    "zone": "top",
+    "at": 1.98,
+    "until": 4.399999999999977
    },
    {
     "type": "caption",
@@ -8519,7 +8697,12 @@
    "asset": "bXNUvrm2VTs",
    "s0": 120,
    "motion": "zoom_in",
-   "cut_logo": true
+   "crop": {
+    "x": 0.15,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.62
+   }
   },
   "overlays": [
    {
@@ -9231,11 +9414,9 @@
   "block": 9,
   "kind": "dokument",
   "base": {
-   "type": "video",
-   "asset": "SvMwgsMUNQU",
-   "s0": 150,
-   "motion": "slow:0.6",
-   "darken": 0.5
+   "type": "photo",
+   "asset": "putin_yeltsin_2000_02.jpg",
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -9254,9 +9435,8 @@
    },
    {
     "type": "caption",
-    "who": "Москва",
-    "year": "март 2000",
-    "source": "АП"
+    "who": "Путин и Ельцин",
+    "year": "2000"
    }
   ],
   "sounds": []
@@ -9382,7 +9562,7 @@
     "type": "slovo",
     "text": "НИКОГДА",
     "style": "vspyshka",
-    "zone": "left",
+    "zone": "tl",
     "px": 150,
     "at": 1.956,
     "until": 4.0,
@@ -9760,10 +9940,9 @@
   "block": 9,
   "kind": "golos",
   "base": {
-   "type": "video",
-   "asset": "SvMwgsMUNQU",
-   "s0": 130,
-   "motion": "pan_r"
+   "type": "photo",
+   "asset": "2000_Madeleine_Albright_Kremlin_meeting_with_Vladimir_P_30.jpg",
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -9771,9 +9950,8 @@
    },
    {
     "type": "caption",
-    "who": "Москва",
-    "year": "март 2000",
-    "source": "АП"
+    "who": "Олбрайт и Путин",
+    "year": "Кремль, 2000"
    }
   ],
   "sounds": [],
@@ -9982,14 +10160,18 @@
   "overlays": [
    {
     "type": "bloknot",
-    "state": "close"
+    "state": "close",
+    "at": 0.0,
+    "until": 2.09
    },
    {
     "type": "chislo",
     "mode": "listki",
     "items": [
      "ОБНАРОДОВАНО: 2018"
-    ]
+    ],
+    "at": 1.71,
+    "until": 3.7999999999999545
    },
    {
     "type": "caption",
@@ -10137,7 +10319,12 @@
    "asset": "bXNUvrm2VTs",
    "s0": 30,
    "motion": "zoom_in",
-   "cut_logo": true
+   "crop": {
+    "x": 0.15,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.62
+   }
   },
   "overlays": [
    {
@@ -10170,7 +10357,12 @@
    "type": "video",
    "asset": "golos_108",
    "s0": 0.0,
-   "cut_logo": true
+   "crop": {
+    "x": 0.15,
+    "y": 0.0,
+    "w": 0.7,
+    "h": 0.62
+   }
   },
   "overlays": [
    {
@@ -11059,7 +11251,9 @@
     "pos": "center",
     "asset": "rand_rr3063_p300_wider_conflict.png",
     "perevod": "much wider conflict",
-    "word": "ШИРЕ"
+    "word": "ШИРЕ",
+    "at": 0.0,
+    "until": 0.935
    },
    {
     "type": "karta",
@@ -11094,7 +11288,9 @@
      }
     ],
     "date": "2019",
-    "size": "small"
+    "size": "small",
+    "at": 0.765,
+    "until": 1.7000000000000455
    },
    {
     "type": "caption",
@@ -11299,7 +11495,9 @@
     "type": "dokument",
     "style": "razvorot",
     "pos": "center",
-    "asset": "albright_nyt_2022_p1.png"
+    "asset": "albright_nyt_2022_p1.png",
+    "at": 0.0,
+    "until": 1.265
    },
    {
     "type": "foto",
@@ -11307,7 +11505,9 @@
     "direction": "right",
     "size": "third",
     "who": "Мадлен Олбрайт",
-    "year": "2021"
+    "year": "2021",
+    "at": 1.035,
+    "until": 2.300000000000068
    }
   ],
   "sounds": [
@@ -11459,7 +11659,9 @@
     "type": "dokument",
     "style": "fonar",
     "pos": "right",
-    "asset": "albright_nyt_2022_p1.png"
+    "asset": "albright_nyt_2022_p1.png",
+    "at": 0.0,
+    "until": 1.65
    },
    {
     "type": "chislo",
@@ -11467,7 +11669,9 @@
     "items": [
      "1"
     ],
-    "zone": "center"
+    "zone": "center",
+    "at": 1.35,
+    "until": 3.0
    },
    {
     "type": "caption",
@@ -12298,7 +12502,9 @@
     "pos": "right",
     "asset": "albright_nyt_2022_p2.png",
     "perevod": "может",
-    "word": "MAY"
+    "word": "MAY",
+    "at": 0.0,
+    "until": 1.925
    },
    {
     "type": "chislo",
@@ -12306,7 +12512,9 @@
     "items": [
      "5"
     ],
-    "zone": "center"
+    "zone": "center",
+    "at": 1.575,
+    "until": 3.5
    },
    {
     "type": "caption",
@@ -12626,7 +12834,8 @@
     "text": "НАПРЯЖЕНИЕ",
     "style": "vspyshka",
     "zone": "center",
-    "px": 110
+    "px": 110,
+    "allow_overlap": true
    },
    {
     "type": "caption",
@@ -13525,7 +13734,12 @@
     "asset": "bXNUvrm2VTs",
     "s0": 75,
     "motion": "zoom_in",
-    "cut_logo": true
+    "crop": {
+     "x": 0.15,
+     "y": 0.0,
+     "w": 0.7,
+     "h": 0.62
+    }
    }
   },
   "overlays": [
@@ -13684,7 +13898,8 @@
     "text": "ЕСЛИ",
     "style": "vspyshka",
     "zone": "top",
-    "px": 170
+    "px": 170,
+    "allow_overlap": true
    },
    {
     "type": "caption",
