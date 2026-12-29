@@ -261,14 +261,21 @@ def _ebur128_momentary(wav_path):
     """(время, momentary LUFS) по всему файлу — для таблицы уровней по блокам/окнам. Строки ffmpeg
     вида «[Parsed_ebur128_0 @ ...] t: 1.8 TARGET:... M: -20.3 S: ... I: ... LRA: ...» — «t:»/«M:» не в
     начале строки, искать по всей строке, не по префиксу (это и не сработало при первой попытке)."""
-    out = subprocess.run([C.ffmpeg(), "-nostdin", "-i", wav_path, "-filter_complex", "ebur128=metadata=1",
-                           "-f", "null", "-"], capture_output=True, text=True).stderr
+    res = subprocess.run([C.ffmpeg(), "-nostdin", "-loglevel", "info", "-i", wav_path,
+                           "-af", "ebur128=metadata=1:framelog=verbose:peak=true",
+                           "-f", "null", "-"], capture_output=True, text=True)
+    out = res.stderr
     pts = []
     for ln in out.splitlines():
         mt = _EBUR_T_RE.search(ln); mm = _EBUR_M_RE.search(ln)
         if mt and mm:
             try: pts.append((float(mt.group(1)), float(mm.group(1))))
             except Exception: pass
+    if not pts:
+        # диагностика на будущее — несколько строк реального вывода ffmpeg в отчёт, не падать
+        sample = "\n".join(out.splitlines()[-25:])
+        open(os.path.join(os.path.dirname(wav_path), "ebur128_debug.txt"), "w", encoding="utf-8").write(out)
+        print("ПРЕДУПРЕЖДЕНИЕ: ebur128 не дал точек, хвост вывода ffmpeg:\n%s" % sample)
     return pts
 
 
