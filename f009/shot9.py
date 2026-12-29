@@ -1233,10 +1233,39 @@ def ov_puzyr(ov, t, dur, frame):
 
 
 # ───────────────────────────────────────── obvodka (красный карандаш обводит слово/подпись)
+def _obvodka_rect_from_target(target, frame):
+    """target: {overlay: id наложения-slovo, word_index: N} — геометрия N-го слова этой строки
+    (кодировщик расставляет id/target, когда обводка должна лечь на конкретное слово, а не на
+    координаты кадра — B04_040_1, 6-й круг, п.2)."""
+    oid = target.get("overlay") or target.get("overlay_id"); widx = int(target.get("word_index", 0))
+    ov2 = next((o for o in frame.get("overlays", []) if o.get("id") == oid), None)
+    if ov2 is None or ov2.get("type") != "slovo": return None
+    text = ov2["text"].upper(); zone = ov2.get("zone", "center"); px = int(ov2.get("px", 150))
+    x, y = zone_xy(zone)
+    if zone in ("tl", "tr", "top"): y = max(y, SAFE_Y + px * 0.85)
+    if zone in ("top", "center") and any(o.get("type") == "ramka" for o in frame.get("overlays", [])):
+        y = max(y, KARTA_TOP + 130 + 70)
+    words = text.split()
+    if widx >= len(words): return None
+    f = C.font("head", px); d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    full_w = C.text_w(d0, text, f, 0.08)
+    anchor, xd = _slovo_anchor_and_x(zone, x, full_w)
+    line_x0 = xd if anchor == "ls" else (xd - full_w if anchor == "rs" else xd - full_w / 2)
+    pre = (" ".join(words[:widx]) + " ") if widx > 0 else ""
+    pre_w = C.text_w(d0, pre, f, 0.08) if pre else 0.0
+    word_w = C.text_w(d0, words[widx], f, 0.08)
+    pad = 14
+    return {"x": line_x0 + pre_w - pad, "y": y - px * 0.78, "w": word_w + 2 * pad, "h": px * 0.95}
+
+
 def ov_obvodka(ov, t, dur, frame):
     """обводка рисуется за 0,6с, линия 8px, лёгкое дрожание руки (решение режиссёра 29.12, 6-й
-    круг, п.3). rect — доли кадра {x,y,w,h}, shape ellipse|rect."""
-    r = ov["rect"]; x0 = float(r["x"]); y0 = float(r["y"]); w = float(r["w"]); h = float(r["h"])
+    круг, п.3). rect — доли кадра {x,y,w,h} в ПИКСЕЛЯХ, shape ellipse|rect; либо target —
+    геометрия N-го слова указанного slovo-наложения (п.2, 6-й круг)."""
+    r = ov.get("rect")
+    if r is None and ov.get("target"): r = _obvodka_rect_from_target(ov["target"], frame)
+    if r is None: return None
+    x0 = float(r["x"]); y0 = float(r["y"]); w = float(r["w"]); h = float(r["h"])
     x1, y1 = x0 + w, y0 + h
     shape = ov.get("shape", "ellipse"); col = C.RED if ov.get("color", "red") == "red" else C.WHITE
     frac = C.clamp(t / 0.6)
