@@ -14,6 +14,9 @@ on:
       out:
         description: "имя итогового файла в релизе (без .mp4)"
         default: "NECHAY_SAMPLE"
+      sheet_step:
+        description: "шаг листа в секундах (29.12 v2: 3, было 5)"
+        default: "5"
 permissions:
   contents: write
 jobs:
@@ -30,7 +33,7 @@ jobs:
           ffmpeg -y -loglevel error -i "${{ inputs.name }}.mp4" -t ${{ inputs.seconds }} -c:v libx264 -crf 18 -preset veryfast -c:a aac -b:a 192k "${{ inputs.out }}.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "${{ inputs.out }}.mp4"
           mkdir -p sheet_frames
-          ffmpeg -y -loglevel error -i "${{ inputs.out }}.mp4" -vf "fps=1/5" sheet_frames/f_%03d.jpg
+          ffmpeg -y -loglevel error -i "${{ inputs.out }}.mp4" -vf "fps=1/${{ inputs.sheet_step }}" sheet_frames/f_%03d.jpg
           python3 - <<'PY'
           import glob
           from PIL import Image
