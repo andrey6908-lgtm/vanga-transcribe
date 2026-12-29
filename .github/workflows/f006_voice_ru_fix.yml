@@ -1,0 +1,113 @@
+name: f006_voice_ru_fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  medium_ru:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [gordon2007, minsk_donbass]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: transcribe medium, language=ru explicit
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          mkdir -p out
+          AUDIO=$(ls f006/audio/${KEY}.* | head -1)
+          cp "$AUDIO" audio_in.$(echo "$AUDIO" | sed -E 's/.*\.//')
+          python - <<'PYTHON_EOF'
+          import os, json, glob, whisper
+          key = os.environ["KEY"]
+          audio = glob.glob("audio_in.*")[0]
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, audio, language="ru", word_timestamps=True,
+                                  condition_on_previous_text=False, verbose=False)
+          words = [{"start": round(w["start"], 3), "end": round(w["end"], 3),
+                    "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                   for s in r["segments"] for w in s.get("words", [])]
+          json.dump(words, open(f"out/{key}_ru_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump(r["segments"], open(f"out/{key}_ru_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mm:02d}:{s:06.3f}"
+          with open(f"out/{key}_ru_text.txt", "w", encoding="utf-8") as o:
+              o.write(f"язык (задан явно): ru\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print("=== TEXT", key, "_ru ===")
+          print(r["text"][:3000])
+          PYTHON_EOF
+      - name: commit result
+        env:
+          KEY: ${{ matrix.key }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/results
+          cp out/${KEY}_ru_words.json out/${KEY}_ru_segments.json out/${KEY}_ru_text.txt f006/results/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/results/${KEY}_ru_words.json f006/results/${KEY}_ru_segments.json f006/results/${KEY}_ru_text.txt
+          git commit -m "F006: расшифровка ${KEY} заново (language=ru явно, исправлен баг автоопределения)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
+
+  largev3_clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: cut clips
+        run: |
+          mkdir -p clips out
+          ffmpeg -y -i f006/audio/pozner.ogg -ss 2105 -to 2137 -c:a pcm_s16le clips/pozner_clip.wav
+          ffmpeg -y -i f006/audio/ukraina2017.ogg -ss 7 -to 20 -c:a pcm_s16le clips/ukraina2017_clip.wav
+          ffmpeg -y -i f006/audio/gordon2007.ogg -ss 1738 -to 1815 -c:a pcm_s16le clips/gordon2007_sarajevo_clip.wav
+          ls -la clips
+      - name: transcribe large-v3, language=ru explicit
+        run: |
+          python - <<'PYTHON_EOF'
+          import json, whisper
+          m = whisper.load_model("large-v3", device="cpu")
+          jobs = [
+              ("pozner_clip", "clips/pozner_clip.wav", 2105),
+              ("ukraina2017_clip", "clips/ukraina2017_clip.wav", 7),
+              ("gordon2007_sarajevo_clip", "clips/gordon2007_sarajevo_clip.wav", 1738),
+          ]
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mm:02d}:{s:06.3f}"
+          for key, path, offset in jobs:
+              r = whisper.transcribe(m, path, language="ru", word_timestamps=True,
+                                      condition_on_previous_text=False, verbose=False)
+              words = [{"start": round(w["start"] + offset, 3), "end": round(w["end"] + offset, 3),
+                        "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                       for s in r["segments"] for w in s.get("words", [])]
+              json.dump(words, open(f"out/{key}_largev3_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              json.dump(r["segments"], open(f"out/{key}_largev3_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              with open(f"out/{key}_largev3_text.txt", "w", encoding="utf-8") as o:
+                  o.write("язык (задан явно): ru; модель: large-v3\n\n")
+                  for seg in r["segments"]:
+                      o.write(f"[{ts(seg['start']+offset)} - {ts(seg['end']+offset)}] {seg['text'].strip()}\n")
+              print("=== TEXT", key, "===")
+              print(r["text"][:3000])
+          PYTHON_EOF
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/results
+          cp out/*_largev3_words.json out/*_largev3_segments.json out/*_largev3_text.txt f006/results/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/results/*_largev3_words.json f006/results/*_largev3_segments.json f006/results/*_largev3_text.txt
+          git commit -m "F006: large-v3 сверка на трёх отрезках (pozner, ukraina2017, gordon2007/Сараево)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
