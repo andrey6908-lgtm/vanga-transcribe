@@ -49,7 +49,8 @@ jobs:
               ]
               for url in candidates:
                   try:
-                      page.goto(url, timeout=30000, wait_until="load")
+                      page.goto(url, timeout=45000, wait_until="domcontentloaded")
+                      page.wait_for_timeout(4000)
                       body = page.inner_text("body")
                       if "historic mistake" in body.lower() and "albright" in body.lower():
                           page.screenshot(path="out/nyt_albright_2022.png", full_page=False)
