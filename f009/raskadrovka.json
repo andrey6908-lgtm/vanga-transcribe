@@ -248,7 +248,7 @@
   "base": {
    "type": "video",
    "asset": "QgbHhx2pfb8",
-   "s0": 65,
+   "s0": 85,
    "motion": "pan_l"
   },
   "overlays": [
@@ -282,7 +282,7 @@
   "base": {
    "type": "video",
    "asset": "QgbHhx2pfb8",
-   "s0": 68.0,
+   "s0": 88,
    "motion": "pan_l"
   },
   "overlays": [
@@ -1917,13 +1917,6 @@
   },
   "overlays": [
    {
-    "type": "ikonka",
-    "name": "flag_rf",
-    "anim": "posadka",
-    "zone": "left",
-    "size": 200
-   },
-   {
     "type": "plashka",
     "zone": "tl",
     "where": "Будапешт · саммит СБСЕ",
@@ -2857,7 +2850,7 @@
   "kind": "slovo",
   "base": {
    "type": "photo",
-   "asset": "gore_1994_portrait_03_dobor.jpg",
+   "asset": "gore_1994_portrait_03.jpg",
    "motion": "pan_r"
   },
   "overlays": [
@@ -2870,8 +2863,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Альберт Гор",
+    "year": "портрет",
+    "source": "1994"
    }
   ],
   "sounds": [
@@ -2879,15 +2873,14 @@
     "t": 0.2,
     "name": "shelchok"
    }
-  ],
-  "todo": "добор: gore_1994_portrait_03 (фото не должно повторять план 24)"
+  ]
  },
  {
   "id": "B02_026_3",
   "t0": 167.4,
   "t1": 169.4,
   "block": 2,
-  "kind": "ikonka",
+  "kind": "slovo",
   "base": {
    "type": "video",
    "asset": "QgbHhx2pfb8",
@@ -2896,11 +2889,11 @@
   },
   "overlays": [
    {
-    "type": "ikonka",
-    "name": "question_mark",
-    "anim": "puls",
+    "type": "slovo",
+    "text": "С НАТО? С АМЕРИКОЙ?",
+    "style": "pechat",
     "zone": "right",
-    "size": 200
+    "px": 64
    },
    {
     "type": "caption",
@@ -3414,7 +3407,7 @@
   "kind": "slovo",
   "base": {
    "type": "photo",
-   "asset": "kennan_at_desk_01_dobor.jpg",
+   "asset": "kennan_at_desk_01.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -3427,8 +3420,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Джордж Кеннан за письменным столом",
+    "year": "1990-е"
    }
   ],
   "sounds": [
@@ -3436,8 +3429,7 @@
     "t": 0.2,
     "name": "shelchok"
    }
-  ],
-  "todo": "добор: kennan_at_desk_01 (DOBOR), год в подписи не подтверждён"
+  ]
  },
  {
   "id": "B03_033_1",
@@ -3820,7 +3812,7 @@
  {
   "id": "B04_037_1",
   "t0": 250.0,
-  "t1": 254.0,
+  "t1": 257.3,
   "block": 4,
   "kind": "foto",
   "base": {
@@ -3833,7 +3825,18 @@
     "type": "plashka",
     "zone": "bl",
     "where": "Москва · пресс-конференция",
-    "when": "8 сентября 1995"
+    "when": "8 сентября 1995",
+    "at": 0.0,
+    "until": 4.0
+   },
+   {
+    "type": "slovo",
+    "text": "ПОЧТИ ЗА ГОД",
+    "style": "otpechatok",
+    "zone": "bl",
+    "px": 150,
+    "at": 4.0,
+    "until": 7.3
    }
   ],
   "sounds": [
@@ -3848,41 +3851,14 @@
    {
     "t": 1.8,
     "name": "vspyshka_foto"
-   }
-  ],
-  "no_caption": true
- },
- {
-  "id": "B04_037_2",
-  "t0": 254.0,
-  "t1": 257.3,
-  "block": 4,
-  "kind": "slovo",
-  "base": {
-   "type": "photo",
-   "asset": "sept1995_pressconf_sokolov_01.jpg",
-   "motion": "pan_r"
-  },
-  "overlays": [
-   {
-    "type": "slovo",
-    "text": "ПОЧТИ ЗА ГОД",
-    "style": "otpechatok",
-    "zone": "bl",
-    "px": 150
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
-   }
-  ],
-  "sounds": [
-   {
-    "t": 0.2,
+    "t": 4.2,
     "name": "vspyshka_foto"
    }
-  ]
+  ],
+  "todo": "объединено из двух планов с одним фото (B04_037_1+B04_037_2) — движок поддерживает один motion на весь план; «две фазы (зум, потом панорама)» не реализовать в JSON без правки core.py",
+  "no_caption": true
  },
  {
   "id": "B04_038_1",
@@ -4465,7 +4441,7 @@
  {
   "id": "B04_043_1",
   "t0": 302.0,
-  "t1": 305.0,
+  "t1": 307.0,
   "block": 4,
   "kind": "deystvie",
   "base": {
@@ -4475,21 +4451,36 @@
   },
   "overlays": [
    {
-    "type": "strelki"
+    "type": "strelki",
+    "at": 0.0,
+    "until": 3.0
    },
    {
     "type": "slovo",
     "text": "ПРОГНОЗ",
     "style": "otpechatok",
     "zone": "left",
-    "px": 150
+    "px": 150,
+    "at": 0.0,
+    "until": 3.0
    },
    {
     "type": "slovo",
     "text": "НАЖИМ",
     "style": "otpechatok",
     "zone": "right",
-    "px": 150
+    "px": 150,
+    "at": 0.0,
+    "until": 3.0
+   },
+   {
+    "type": "slovo",
+    "text": "ЗАПОМНИМ",
+    "style": "otpechatok",
+    "zone": "bl",
+    "px": 150,
+    "at": 3.0,
+    "until": 5.0
    },
    {
     "type": "caption",
@@ -4505,40 +4496,13 @@
    {
     "t": 1.0,
     "name": "shelchok"
-   }
-  ]
- },
- {
-  "id": "B04_043_2",
-  "t0": 305.0,
-  "t1": 307.0,
-  "block": 4,
-  "kind": "slovo",
-  "base": {
-   "type": "photo",
-   "asset": "yeltsin_1995_01.jpg",
-   "motion": "pan_l"
-  },
-  "overlays": [
-   {
-    "type": "slovo",
-    "text": "ЗАПОМНИМ",
-    "style": "otpechatok",
-    "zone": "bl",
-    "px": 150
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
-   }
-  ],
-  "sounds": [
-   {
-    "t": 0.2,
+    "t": 3.2,
     "name": "shelchok"
    }
-  ]
+  ],
+  "todo": "объединено из двух планов с одним фото (B04_043_1+B04_043_2) — движок поддерживает один motion на весь план; «две фазы (зум, потом панорама)» не реализовать в JSON без правки core.py"
  },
  {
   "id": "B04_043_3",
@@ -4657,7 +4621,7 @@
    },
    {
     "type": "ikonka",
-    "name": "ballot_box",
+    "name": "calendar",
     "anim": "posadka",
     "zone": "right",
     "size": 200
@@ -4691,7 +4655,7 @@
   "overlays": [
    {
     "type": "foto",
-    "asset": "zyuganov_1996_portrait_01_dobor.jpg",
+    "asset": "zyuganov_1996_portrait_01.jpg",
     "direction": "left",
     "size": "third",
     "who": "Геннадий Зюганов",
@@ -4703,8 +4667,7 @@
     "t": 0.2,
     "name": "shelchok"
    }
-  ],
-  "todo": "добор: zyuganov_1996_portrait_01"
+  ]
  },
  {
   "id": "B05_045_2",
@@ -5400,7 +5363,7 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "clinton_yeltsin_helsinki_mar1997_01_dobor.jpg",
+   "asset": "clinton_yeltsin_helsinki_mar1997_01.jpg",
    "motion": "zoom_in",
    "darken": 0.5
   },
@@ -5413,8 +5376,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Клинтон и Ельцин",
+    "year": "Хельсинки",
+    "source": "март 1997"
    }
   ],
   "sounds": [
@@ -5426,8 +5390,7 @@
     "t": 1.4,
     "name": "shelchok"
    }
-  ],
-  "todo": "добор: clinton_yeltsin_helsinki_mar1997_01"
+  ]
  },
  {
   "id": "B06_053_2",
@@ -5721,13 +5684,6 @@
     "size": 200
    },
    {
-    "type": "ikonka",
-    "name": "pen_sign",
-    "anim": "puls",
-    "zone": "right",
-    "size": 200
-   },
-   {
     "type": "caption",
     "who": "Хельсинки",
     "year": "21 марта 1997",
@@ -5749,7 +5705,7 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "yeltsin_helsinki_1997_closeup_01_dobor.jpg",
+   "asset": "yeltsin_helsinki_1997_closeup_01.jpg",
    "motion": "slow:0.5",
    "darken": 0.5
   },
@@ -5763,12 +5719,11 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Борис Ельцин",
+    "year": "Хельсинки, 1997"
    }
   ],
-  "sounds": [],
-  "todo": "добор: yeltsin_helsinki_1997_closeup_01"
+  "sounds": []
  },
  {
   "id": "B06_057_1",
@@ -5813,7 +5768,7 @@
   "base": {
    "type": "video",
    "asset": "nK1yQBSGIlo",
-   "s0": 1440
+   "s0": 1500
   },
   "overlays": [
    {
@@ -6505,7 +6460,7 @@
   "base": {
    "type": "video",
    "asset": "nK1yQBSGIlo",
-   "s0": 1500,
+   "s0": 1570,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -6533,7 +6488,7 @@
   "base": {
    "type": "video",
    "asset": "nK1yQBSGIlo",
-   "s0": 1510,
+   "s0": 1520,
    "darken": 0.5
   },
   "overlays": [
@@ -6753,7 +6708,7 @@
   "kind": "foto",
   "base": {
    "type": "photo",
-   "asset": "kyiv_mohyla_academy_1990s_02_dobor.jpg",
+   "asset": "kyiv_mohyla_academy_1990s_02.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -6784,7 +6739,6 @@
     "name": "nizkiy_gul"
    }
   ],
-  "todo": "добор: kyiv_mohyla_academy_1990s_02",
   "no_caption": true
  },
  {
@@ -6828,7 +6782,7 @@
   "kind": "slovo",
   "base": {
    "type": "photo",
-   "asset": "albright_1998_mic_portrait_02_dobor.jpg",
+   "asset": "albright_1998_mic_portrait_02.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -6841,8 +6795,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Мадлен Олбрайт",
+    "year": "у микрофона",
+    "source": "1998"
    }
   ],
   "sounds": [
@@ -6850,8 +6805,7 @@
     "t": 0.2,
     "name": "shelchok"
    }
-  ],
-  "todo": "добор: albright_1998_mic_portrait_02"
+  ]
  },
  {
   "id": "B07_068_1",
@@ -6971,7 +6925,7 @@
   "base": {
    "type": "video",
    "asset": "91SC5pHtofs",
-   "s0": 0,
+   "s0": 138,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -7011,7 +6965,6 @@
     "name": "zvon"
    }
   ],
-  "todo": "@ДВЕРИ (hel2a: двери резиденции) — секунды по пачке 1 ещё не определены, s0=0 — заглушка",
   "no_caption": true
  },
  {
@@ -7072,7 +7025,7 @@
   "kind": "foto",
   "base": {
    "type": "photo",
-   "asset": "albright_kyiv_mar1998_01_dobor.jpg",
+   "asset": "albright_kyiv_mar1998_01.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -7092,8 +7045,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Мадлен Олбрайт",
+    "year": "Киев",
+    "source": "март 1998"
    }
   ],
   "sounds": [
@@ -7101,8 +7055,7 @@
     "t": 0.2,
     "name": "shelchok"
    }
-  ],
-  "todo": "добор: albright_kyiv_mar1998_01"
+  ]
  },
  {
   "id": "B07_070_1",
@@ -7152,13 +7105,6 @@
     "date": "1998"
    },
    {
-    "type": "ikonka",
-    "name": "head_silhouette",
-    "anim": "puls",
-    "zone": "left",
-    "size": 200
-   },
-   {
     "type": "slovo",
     "text": "НЕ НРАВИТСЯ",
     "style": "pechat",
@@ -7187,7 +7133,7 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "albright_1998_mic_portrait_03_dobor.jpg",
+   "asset": "albright_1998_mic_portrait_03.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -7200,12 +7146,12 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Мадлен Олбрайт",
+    "year": "у микрофона",
+    "source": "1998"
    }
   ],
-  "sounds": [],
-  "todo": "добор: albright_1998_mic_portrait_03"
+  "sounds": []
  },
  {
   "id": "B07_072_1",
@@ -7952,12 +7898,12 @@
  {
   "id": "B08_081_1",
   "t0": 581.6,
-  "t1": 583.6,
+  "t1": 587.2,
   "block": 8,
   "kind": "slovo",
   "base": {
    "type": "photo",
-   "asset": "putin_direct_line_18oct2007_01_dobor.jpg",
+   "asset": "putin_direct_line_18oct2007_01.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -7966,54 +7912,39 @@
     "text": "СЛЕД ТРЕТИЙ",
     "style": "pechat",
     "zone": "tl",
-    "px": 150
+    "px": 150,
+    "at": 0.0,
+    "until": 2.0
    },
    {
     "type": "plashka",
     "zone": "bl",
     "where": "прямая линия",
-    "when": "18 октября 2007"
+    "when": "18 октября 2007",
+    "at": 0.0,
+    "until": 2.0
+   },
+   {
+    "type": "dokument",
+    "style": "podlet",
+    "pos": "right",
+    "asset": "svoboda_417216.png",
+    "at": 2.0,
+    "until": 5.6
    }
   ],
   "sounds": [
    {
     "t": 0.2,
     "name": "shelchok"
-   }
-  ],
-  "todo": "добор: putin_direct_line_18oct2007_01",
-  "no_caption": true
- },
- {
-  "id": "B08_081_2",
-  "t0": 583.6,
-  "t1": 587.2,
-  "block": 8,
-  "kind": "dokument",
-  "base": {
-   "type": "photo",
-   "asset": "putin_direct_line_18oct2007_01_dobor.jpg",
-   "darken": 0.5
-  },
-  "overlays": [
-   {
-    "type": "dokument",
-    "style": "podlet",
-    "pos": "right",
-    "asset": "svoboda_417216.png"
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
-   }
-  ],
-  "sounds": [
-   {
-    "t": 0.2,
+    "t": 2.2,
     "name": "shelest_bumagi"
    }
-  ]
+  ],
+  "todo": "объединено из двух планов с одним фото (B08_081_1+B08_081_2) — движок поддерживает один motion на весь план; «две фазы (зум, потом панорама)» не реализовать в JSON без правки core.py",
+  "no_caption": true
  },
  {
   "id": "B08_081_3",
@@ -8050,13 +7981,6 @@
      }
     ],
     "date": "2007"
-   },
-   {
-    "type": "ikonka",
-    "name": "mic",
-    "anim": "puls",
-    "zone": "left",
-    "size": 200
    },
    {
     "type": "caption",
@@ -8191,13 +8115,6 @@
     "zone": "bl",
     "where": "Москва · заседание оргкомитета «Победа»",
     "when": "20 мая 2021"
-   },
-   {
-    "type": "ikonka",
-    "name": "mic",
-    "anim": "posadka",
-    "zone": "left",
-    "size": 200
    }
   ],
   "sounds": [
@@ -8243,7 +8160,7 @@
   "base": {
    "type": "video",
    "asset": "kremlin_2021_pobeda_committee",
-   "s0": 2130,
+   "s0": 1620,
    "darken": 0.5
   },
   "overlays": [
@@ -8491,7 +8408,7 @@
   "base": {
    "type": "video",
    "asset": "kremlin_2021_pobeda_committee",
-   "s0": 2130,
+   "s0": 1800,
    "motion": "zoom_out"
   },
   "overlays": [
@@ -8522,7 +8439,7 @@
   "base": {
    "type": "video",
    "asset": "kremlin_2021_pobeda_committee",
-   "s0": 2130,
+   "s0": 1800,
    "darken": 0.4
   },
   "overlays": [
@@ -8550,7 +8467,7 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "albright_2015_speaking_03_dobor.jpg",
+   "asset": "albright_2015_speaking_03.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -8562,8 +8479,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Мадлен Олбрайт",
+    "year": "2015"
    }
   ],
   "sounds": [
@@ -8571,8 +8488,7 @@
     "t": 0.2,
     "name": "shelest_bumagi"
    }
-  ],
-  "todo": "добор: albright_2015_speaking_03"
+  ]
  },
  {
   "id": "B08_087_2",
@@ -9092,19 +9008,30 @@
  {
   "id": "B09_094_1",
   "t0": 695.5,
-  "t1": 698.5,
+  "t1": 701.0,
   "block": 9,
   "kind": "obraz",
   "base": {
    "type": "photo",
    "asset": "istanbul_1999_clinton_yeltsin_01.jpg",
-   "darken": 0.6
+   "darken": 0.6,
+   "motion": "pan_l"
   },
   "overlays": [
    {
     "type": "obraz_dver",
     "state": 7,
-    "side": "right"
+    "side": "right",
+    "at": 0.0,
+    "until": 3.0
+   },
+   {
+    "type": "dokument",
+    "style": "podlet",
+    "pos": "left",
+    "asset": "istanbul_1999_p1.png",
+    "at": 3.0,
+    "until": 5.5
    },
    {
     "type": "caption",
@@ -9116,39 +9043,13 @@
    {
     "t": 0.2,
     "name": "stuk_dveri"
-   }
-  ]
- },
- {
-  "id": "B09_094_2",
-  "t0": 698.5,
-  "t1": 701.0,
-  "block": 9,
-  "kind": "dokument",
-  "base": {
-   "type": "photo",
-   "asset": "istanbul_1999_clinton_yeltsin_01.jpg",
-   "motion": "pan_l"
-  },
-  "overlays": [
-   {
-    "type": "dokument",
-    "style": "podlet",
-    "pos": "left",
-    "asset": "istanbul_1999_p1.png"
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
-   }
-  ],
-  "sounds": [
-   {
-    "t": 0.2,
+    "t": 3.2,
     "name": "shelest_bumagi"
    }
-  ]
+  ],
+  "todo": "объединено из двух планов с одним фото (B09_094_1+B09_094_2) — движок поддерживает один motion на весь план; «две фазы (зум, потом панорама)» не реализовать в JSON без правки core.py"
  },
  {
   "id": "B09_095_1",
@@ -9200,7 +9101,7 @@
   "kind": "slovo",
   "base": {
    "type": "photo",
-   "asset": "yeltsin_istanbul_1999_closeup_02_dobor.jpg",
+   "asset": "yeltsin_istanbul_1999_closeup_02.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -9213,8 +9114,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Борис Ельцин",
+    "year": "Стамбул",
+    "source": "1999"
    }
   ],
   "sounds": [
@@ -9222,8 +9124,7 @@
     "t": 0.2,
     "name": "glukhoy_udar"
    }
-  ],
-  "todo": "добор: yeltsin_istanbul_1999_closeup_02"
+  ]
  },
  {
   "id": "B09_097_1",
@@ -9869,7 +9770,7 @@
   "kind": "golos",
   "base": {
    "type": "photo",
-   "asset": "putin_feb2000_office_02_dobor.jpg",
+   "asset": "putin_feb2000_office_02.webp",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -9878,13 +9779,13 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Владимир Путин",
+    "year": "февраль 2000",
+    "source": "в кабинете"
    }
   ],
   "sounds": [],
-  "n": 103,
-  "todo": "добор: putin_feb2000_office_02"
+  "n": 103
  },
  {
   "id": "B09_103_5",
@@ -10024,7 +9925,7 @@
   "kind": "foto",
   "base": {
    "type": "photo",
-   "asset": "albright_2018_fascism_book_04_dobor.jpg",
+   "asset": "albright_2018_fascism_book_04.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -10051,8 +9952,9 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Мадлен Олбрайт",
+    "year": "2018",
+    "source": "«Фашизм: предупреждение»"
    }
   ],
   "sounds": [
@@ -10060,8 +9962,7 @@
     "t": 0.2,
     "name": "shelchok_tablo"
    }
-  ],
-  "todo": "добор: albright_2018_fascism_book_04"
+  ]
  },
  {
   "id": "B09_106_1",
@@ -10410,7 +10311,7 @@
   "kind": "foto",
   "base": {
    "type": "photo",
-   "asset": "yuryev_portret_01.jpg",
+   "asset": "yuriev_portrait_03.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -10923,7 +10824,7 @@
    },
    {
     "type": "ikonka",
-    "name": "folder",
+    "name": "paper_sheet",
     "anim": "posadka",
     "zone": "left",
     "size": 200
@@ -11365,7 +11266,7 @@
    },
    {
     "type": "foto",
-    "asset": "albright_2021_last_year_03_dobor.jpg",
+    "asset": "albright_2021_last_year_03.png",
     "direction": "right",
     "size": "third",
     "who": "Мадлен Олбрайт",
@@ -11377,8 +11278,7 @@
     "t": 0.2,
     "name": "shelchok"
    }
-  ],
-  "todo": "добор: albright_2021_last_year_03"
+  ]
  },
  {
   "id": "B12_121_3",
@@ -12420,7 +12320,7 @@
   "t0": 978.9,
   "t1": 981.8,
   "block": 12,
-  "kind": "ikonka",
+  "kind": "slovo",
   "base": {
    "type": "video",
    "asset": "G4fvbymobA0",
@@ -12430,11 +12330,10 @@
   },
   "overlays": [
    {
-    "type": "ikonka",
-    "name": "head_silhouette",
-    "anim": "puls",
-    "zone": "bottom",
-    "size": 360
+    "type": "slovo",
+    "text": "ОКРУЖЕНИЕ",
+    "style": "pechat",
+    "zone": "bl"
    },
    {
     "type": "caption",
@@ -12448,8 +12347,7 @@
     "t": 0.2,
     "name": "nizkiy_gul"
    }
-  ],
-  "todo": "«4 силуэта в ряд» — НЕТ В ДВИЖКЕ (одна иконка на зону), показан один силуэт"
+  ]
  },
  {
   "id": "B12_134_1",
@@ -12493,7 +12391,7 @@
   "kind": "foto",
   "base": {
    "type": "photo",
-   "asset": "albright_2016_01.jpg",
+   "asset": "albright_2016_smiling_01.jpg",
    "motion": "zoom_out"
   },
   "overlays": [
@@ -12521,7 +12419,7 @@
   "base": {
    "type": "video",
    "asset": "zCdlp2lgyrw",
-   "s0": 0,
+   "s0": 30,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -12543,8 +12441,7 @@
     "t": 0.2,
     "name": "shelest_bumagi"
    }
-  ],
-  "todo": "@ДЫМ (bos2: дым над холмами) — секунды по пачке 1 ещё не определены, s0=0 заглушка"
+  ]
  },
  {
   "id": "B12_135_2",
@@ -12554,7 +12451,7 @@
   "kind": "slovo",
   "base": {
    "type": "photo",
-   "asset": "yeltsin_1996_mic_03_dobor.jpg",
+   "asset": "yeltsin_1996_mic_03.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -12567,8 +12464,8 @@
    },
    {
     "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "who": "Борис Ельцин",
+    "year": "1996"
    }
   ],
   "sounds": [
@@ -12576,8 +12473,7 @@
     "t": 0.2,
     "name": "nizkiy_gul"
    }
-  ],
-  "todo": "добор: yeltsin_1996_mic_03"
+  ]
  },
  {
   "id": "B13_136_1",
@@ -13087,7 +12983,7 @@
   "base": {
    "type": "video",
    "asset": "91SC5pHtofs",
-   "s0": 0,
+   "s0": 80,
    "darken": 0.55
   },
   "overlays": [
@@ -13118,8 +13014,7 @@
     "t": 0.2,
     "name": "shelest_bumagi"
    }
-  ],
-  "todo": "@ЗАКРЫТЫЕ_ДВЕРИ (hel2a) — секунды по пачке 1 не определены, s0=0 заглушка"
+  ]
  },
  {
   "id": "B13_139_5",
@@ -13129,11 +13024,17 @@
   "kind": "ikonka",
   "base": {
    "type": "video",
-   "asset": "4Ra3J99FK_Q",
-   "s0": 0,
+   "asset": "nK1yQBSGIlo",
+   "s0": 680,
    "motion": "zoom_in"
   },
   "overlays": [
+   {
+    "type": "plashka",
+    "zone": "bl",
+    "where": "Киев",
+    "when": "31 мая 1997"
+   },
    {
     "type": "slovo",
     "text": "ЗА",
@@ -13155,11 +13056,6 @@
     "style": "otpechatok",
     "zone": "bl",
     "px": 150
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [
@@ -13168,7 +13064,7 @@
     "name": "glukhoy_udar"
    }
   ],
-  "todo": "@ПО_ПАЧКЕ_1 (kiev97) — секунды ещё не определены, s0=0 заглушка"
+  "no_caption": true
  },
  {
   "id": "B13_139_6",
@@ -13190,7 +13086,7 @@
    },
    {
     "type": "foto",
-    "asset": "kennan_1990s_portrait_01_dobor.jpg",
+    "asset": "kennan_1990s_portrait_01.jpg",
     "direction": "left",
     "size": "third",
     "who": "Джордж Кеннан",
@@ -13332,8 +13228,8 @@
   "kind": "ikonka",
   "base": {
    "type": "video",
-   "asset": "6DzePCZN200",
-   "s0": 0,
+   "asset": "bLe1y3yypsI",
+   "s0": 140,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -13364,8 +13260,7 @@
     "t": 0.2,
     "name": "roscherk_pera"
    }
-  ],
-  "todo": "@ПОДПИСЬ (par6) — секунды по пачке 1 не определены, s0=0 заглушка; «обводка красным эллипсом» НЕТ В ДВИЖКЕ"
+  ]
  },
  {
   "id": "B13_140_4",
@@ -13376,7 +13271,7 @@
   "base": {
    "type": "video",
    "asset": "bLe1y3yypsI",
-   "s0": 0
+   "s0": 130
   },
   "overlays": [
    {
@@ -13406,8 +13301,7 @@
     "t": 0.2,
     "name": "glukhoy_udar"
    }
-  ],
-  "todo": "@ПО_ПАЧКЕ_1 (par1) — секунды не определены, s0=0 заглушка"
+  ]
  },
  {
   "id": "B13_141_1",
@@ -13461,7 +13355,7 @@
   "base": {
    "type": "video",
    "asset": "Wgk5616xxtk",
-   "s0": 0,
+   "s0": 160,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -13484,8 +13378,7 @@
     "t": 0.2,
     "name": "shelchok"
    }
-  ],
-  "todo": "@ПО_ПАЧКЕ_1 (kr95) — секунды не определены, s0=0 заглушка"
+  ]
  },
  {
   "id": "B13_141_3",
@@ -13496,7 +13389,7 @@
   "base": {
    "type": "video",
    "asset": "Wgk5616xxtk",
-   "s0": 5
+   "s0": 10
   },
   "overlays": [
    {
@@ -13833,7 +13726,7 @@
   "base": {
    "type": "video",
    "asset": "ddMrpbhAUPw",
-   "s0": 6,
+   "s0": 5,
    "motion": "slow:0.7"
   },
   "overlays": [
@@ -13990,7 +13883,7 @@
   "base": {
    "type": "video",
    "asset": "91SC5pHtofs",
-   "s0": 0,
+   "s0": 95,
    "motion": "slow:0.8",
    "darken": 0.4
   },
@@ -14014,8 +13907,7 @@
     "source": "АП"
    }
   ],
-  "sounds": [],
-  "todo": "@ПО_ПАЧКЕ_1 (hel2a: приезд в Хельсинки) — секунды не определены, s0=0 заглушка"
+  "sounds": []
  },
  {
   "id": "B14_titry_2",
