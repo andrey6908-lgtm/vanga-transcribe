@@ -13,7 +13,7 @@ SHORT_MERGED.update(set())   # круг 16: реплики короче 0,6с �
 SPEC = []
 SPEC += seq(1, [
     ("vid", lambda w: V(w, "putin_july_2026_Zo5h2GkFr2g", 2, 'конец июля 2026', None, evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 1.6),
-    ("doc", lambda w: D(w, "putin_ukrpravda_2026_view.png", 'Украинская правда', '26.07.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 8, move='in'), box=box_px((400, 145, 1160, 300), (1600, 900))), 1.4),
+    ("doc", lambda w: D(w, "putin_ukrpravda_2026_view.png", 'Украинская правда', '26.07.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 8, move='in'), box=box_px((400, 145, 1160, 300), (1600, 900)), plate=("до 2008", "2026")), 1.4),
     ("doc", lambda w: D(w, "putin_espreso_2026_view.png", 'Еспресо', '27.07.2026', bg_v("carpathians_drone_cf4IBzeZO3g", 8), box=box_px((280, 370, 1030, 560), (1600, 900))), 1.4),
     ("vid", lambda w: V(w, "putin_july_2026_Zo5h2GkFr2g", 20, None, None), 1.6),
     ("word", lambda w: W(w, 'ПОЛЬШЕ · ВЕНГРИИ · РУМЫНИИ', bg_v("putin_july_2026_Zo5h2GkFr2g", 30), px=72), 1.6),

@@ -258,6 +258,18 @@ def shadow_of(size, lx, ly, cx, cy, blur=18, a=170, depth=0.07):
     return lay, int(cx - w / 2 - 60 + dx), int(cy - h / 2 - 60 + dy)
 
 
+def wax_seal(cx, cy, r=34):
+    """маленькая сургучная печать: янтарный круг с мягкой тенью (профиль prorok, задание 29.12.2026 v2 —
+    замена повторного плана мольфара страницей; возвращает готовый RGB-размера слой для C.over())."""
+    sh = C.layer()
+    ImageDraw.Draw(sh).ellipse([(cx - r - 4) * SS, (cy - r + 7) * SS, (cx + r - 4) * SS, (cy + r + 7) * SS], fill=(20, 16, 10, 110))
+    sh = sh.filter(ImageFilter.GaussianBlur(7 * SS))
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    dd.ellipse([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS], fill=C.RED + (235,))
+    dd.ellipse([(cx - r * 0.55) * SS, (cy - r * 0.55) * SS, (cx + r * 0.55) * SS, (cy + r * 0.55) * SS], outline=(120, 82, 24, 170), width=int(2 * SS))
+    return C.over(C.done(sh), C.done(lay))
+
+
 # ── 9. механический счётчик
 def flip_number(values, k, cx, cy, px=220, color=C.WHITE, kind="head"):
     """values — список строк; k 0…1 — пробег по списку; цифры перещёлкиваются вверх с размытием"""
