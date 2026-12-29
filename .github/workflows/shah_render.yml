@@ -11,21 +11,25 @@ on:
 permissions:
   contents: write
 jobs:
+  # ОДИН job — как раньше: smoke (контактный лист, дёшево, без параллели) ИЛИ концепции v/a (не трогаем).
+  # ДЕЛА 3–8 (задание kod п.5): концепция b при smoke=0 рендерится параллельно — см. plan/render/concat ниже.
   r:
+    if: ${{ inputs.smoke == '1' || inputs.concept != 'b' }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow chess
       - name: голос и фото из релизов
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd shah && mkdir -p voice
           gh release download shah -R ${{ github.repository }} -p voice.mp3 -p timeline.json -p words.json -D voice --clobber
-          gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo1.tar --clobber && tar xf shah_foto_yandex_delo1.tar && rm shah_foto_yandex_delo1.tar
-          gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo2.tar --clobber && tar xf shah_foto_yandex_delo2.tar && rm shah_foto_yandex_delo2.tar
-          ls voice; ls sbor_out_delo1; ls sbor_out_delo2
+          for n in 1 2 3 4 5 6 7 8; do
+            gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo$n.tar --clobber 2>/dev/null && tar xf shah_foto_yandex_delo$n.tar && rm shah_foto_yandex_delo$n.tar
+          done
+          ls voice; ls | grep sbor_out_delo || true
       - name: рендер
         run: |
           cd shah
@@ -37,4 +41,91 @@ jobs:
         run: |
           cd shah/out_${{ inputs.concept }}
           for f in *.jpg *.mp4; do [ -f "$f" ] || continue; case "$f" in delo1_*_video.mp4) continue;; esac; gh release upload shah "$f" -R ${{ github.repository }} --clobber; done
+          ls
+
+  # ДЕЛА 3–8 (задание kod п.5): границы кусков — старт реплик 1,9,19,28,40,51,60,70,80,93 и конец (10 кусков,
+  # резать строго по старту реплики — переходы S_case_switch целиком внутри куска).
+  plan:
+    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' }}
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'EOF2' >> $GITHUB_OUTPUT
+          import json
+          bounds = [1, 9, 19, 28, 40, 51, 60, 70, 80, 93]
+          items = [{"i": i, "from": b, "to": (bounds[i + 1] if i + 1 < len(bounds) else -1)} for i, b in enumerate(bounds)]
+          print("matrix=" + json.dumps({"include": items}))
+          EOF2
+
+  render:
+    needs: plan
+    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow chess
+      - name: голос и фото из релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah && mkdir -p voice
+          gh release download shah -R ${{ github.repository }} -p voice.mp3 -p timeline.json -p words.json -D voice --clobber
+          for n in 1 2 3 4 5 6 7 8; do
+            gh release download shah-src -R ${{ github.repository }} -p shah_foto_yandex_delo$n.tar --clobber 2>/dev/null && tar xf shah_foto_yandex_delo$n.tar && rm shah_foto_yandex_delo$n.tar
+          done
+      - name: рендер куска (видео без звука)
+        run: |
+          cd shah
+          python3 delo1_b.py --out out_piece --piece ${{ matrix.from }},${{ matrix.to }} --piece-name piece_${{ matrix.i }}.mp4
+          ls -la out_piece
+      - name: выгрузка куска в релиз shah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah/out_piece
+          gh release upload shah piece_${{ matrix.i }}.mp4 -R ${{ github.repository }} --clobber
+
+  concat:
+    needs: render
+    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow chess
+      - name: голос из релиза + куски видео
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah && mkdir -p voice out_piece
+          gh release download shah -R ${{ github.repository }} -p voice.mp3 -p timeline.json -p words.json -D voice --clobber
+          for i in 0 1 2 3 4 5 6 7 8 9; do
+            gh release download shah -R ${{ github.repository }} -p piece_$i.mp4 -D out_piece --clobber
+          done
+          ls out_piece
+      - name: конкат кусков (без перекодирования)
+        run: |
+          cd shah/out_piece
+          for i in 0 1 2 3 4 5 6 7 8 9; do echo "file 'piece_$i.mp4'"; done > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video_concat.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video_concat.mp4
+      - name: звук один раз на весь таймлайн + mux
+        run: |
+          cd shah
+          python3 delo1_b.py --out out_b --mux --mux-video out_piece/video_concat.mp4
+          ls -la out_b
+      - name: выгрузка целого в релиз shah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shah/out_b
+          for f in *.jpg *.mp4; do [ -f "$f" ] || continue; gh release upload shah "$f" -R ${{ github.repository }} --clobber; done
           ls
