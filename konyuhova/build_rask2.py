@@ -57,6 +57,9 @@ ALIAS_MAP = {
     "pecherskaya_lavra": "pecherskaya_lavra_dalnie_peshchery_yt_hCtXFSBiqgc.mp4",
     "vojna_hronika_donetsk2014": "vojna_hronika_donetsk2014_2.mkv",
     "vojna_hronika_mariupol2022": "vojna_hronika_mariupol2022_1.mkv",
+    # режиссёр 29.12 (реплика 67/2, подпись 2022 а не 2023): прямая ссылка на конкретный файл
+    # комплекта Мариуполь-2022, в отличие от общего алиаса (который всегда даёт _1.mkv).
+    "vojna_hronika_mariupol2022_2": "vojna_hronika_mariupol2022_2.mkv",
 }
 
 # координатор 28.12 (проба блока 5, G161): vojna_hronika_donetsk2014_2.mkv — вшитый текст «АРТ
@@ -93,11 +96,16 @@ STRICT_OKNA_ONLY_FILES = {
 
 ALIAS_DEFAULT_WINDOW = {
     "vojna_hronika_donetsk2014_2.mkv": (20.0, 23.0),
+    # режиссёр 29.12 (реплика 67/2): дрон/разрушения, окно по DOBOR.tsv (трим первых секунд не
+    # нужен — вшитый текст только на donetsk2014_2, этот файл комплекта Мариуполь-2022 чист).
+    "vojna_hronika_mariupol2022_2.mkv": (12.0, 15.0),
     # координатор 28.12 (п.5, G183-185): 00:00-01:55 на обоих NASA-файлах — заставка «STARTING
     # SOON»/CGI-анимация, НЕ хроника (DOBOR.tsv); единственное проверенное «точное совпадение» —
     # 02:00-02:05 (человек в защитных очках смотрит на солнце / кольцо + PIP очков).
     "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4": (120.0, 123.0),
-    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": (120.0, 123.0),
+    # режиссёр 29.12 (просмотр целого): annularity_live на 02:00 дублировало окно ring_of_fire
+    # (G181) — сдвинуто на 02:10, всё равно внутри проверенного 02:00-02:55 (настоящая камера).
+    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": (130.0, 132.0),
 }
 
 # «группа 13» из СТАРОГО DOBOR.tsv (не DOBOR2) — единственный РЕАЛЬНО годный файл той группы
@@ -116,6 +124,9 @@ BANNED_DOBOR2_FILES = {
     "ochered_pustye_polki_2022_yt_1zjmiztCzWM.mp4", "belarus_village_2022_fog_yt_LLESDU7DZ1E.mp4",
     "kolodec_zhuravl1_yt_JhtR9zXxjEk.mp4", "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
     "lukashenko_selhoz_fabrika_yt_ELlAo5yjgpg.mp4",
+    # режиссёр 29.12 (просмотр целого): "титровая карточка" — текст + лого "NovorossiaTV.com"
+    # (~29% ширины, угловой кроп не спрячет) на s=3.0, по DOBOR.tsv — тот же источник для 2/3/4.
+    "vojna_hronika_donetsk2014_2.mkv", "vojna_hronika_donetsk2014_3.mkv", "vojna_hronika_donetsk2014_4.mkv",
 }
 
 # координатор 28.12: точечные замены брака — слиты в zameny тем же форматом (foto:slug / video:файл)
@@ -260,6 +271,11 @@ class Builder:
         win = self.next_okna_window(fn)   # координатор 28.12: тоже по кругу, не вслепую wins[0]
         if win:
             return win
+        if fn in ALIAS_DEFAULT_WINDOW:
+            # режиссёр 29.12 (G182/G186/G187): «универсально безопасные первые секунды» НЕВЕРНЫ
+            # для файлов с проверенной защищённой базой (NASA — 00:00-01:55 заставка STARTING
+            # SOON) — используем ту же базу/счётчик, что и window_for, никогда не раньше неё.
+            return self.next_default_window(fn, *ALIAS_DEFAULT_WINDOW[fn])
         return self.next_default_window(fn, 2.0, 5.0)   # координатор 28.12: тоже разводим, не один и тот же (2,5) каждый раз
 
     def meteor_second(self, ctx):
@@ -282,7 +298,10 @@ class Builder:
         Если файл ЗНАЕТ проверенные окна (есть в self.okna) — дефолт-оффсет для него запрещён
         ВООБЩЕ, даже когда окна кончились: честная дырка, а не вшитый титр/подпись за кадром."""
         if fn in ALIAS_DEFAULT_WINDOW:
-            return ALIAS_DEFAULT_WINDOW[fn]
+            # режиссёр 29.12: через next_default_window (не фикс.значение), чтобы повторные
+            # обращения к тому же файлу-алиасу (включая фолбэки из safe_window) сдвигались вперёд
+            # от проверенной базы, а не повторяли её/не уходили раньше базы (NASA STARTING SOON).
+            return self.next_default_window(fn, *ALIAS_DEFAULT_WINDOW[fn])
         if fn in self.okna:
             win = self.next_okna_window(fn)
             if win:
@@ -424,6 +443,10 @@ class Builder:
                                    "video", self.recall("video", NTV))
                 return "video_window", (fn_fb,) + self.safe_window(fn_fb)
             elif kind == "video" and val:
+                # режиссёр 29.12: файлы из БАН-листа (donetsk2014_2/3/4 — титровая карточка с
+                # логотипом «NovorossiaTV.com») не участвуют в ротации пула, даже если перечислены
+                # в DOBOR2_ZAMENY.tsv — позиция закрывается только небаненными файлами.
+                val = [f for f in val if f not in BANNED_DOBOR2_FILES] or val
                 i = self.zameny_use.get(str(n), 0)
                 self.zameny_use[str(n)] = i + 1
                 fn2 = val[i % len(val)]
@@ -557,6 +580,13 @@ class Builder:
             return self.ntv_crop(s, e)
         if fn == "YT_VNgKJYxvVzU.mp4":
             return "tr"
+        # режиссёр 29.12 (просмотр целого): «СВОИ.CITY» правый верхний угол по всему ролику;
+        # «RTÉ News»/круглый логотип в комплекте из трёх файлов Мариуполь-2022 — левый верхний.
+        if fn == "covid_vrachi_mariupol_yt_xjMPp5ZyKO0.mp4":
+            return "tr"
+        if fn in ("vojna_hronika_mariupol2022_1.mkv", "vojna_hronika_mariupol2022_2.mkv",
+                  "vojna_hronika_mariupol2022_3.mkv"):
+            return "tl"
         return None
 
     def next_ntv_face(self):

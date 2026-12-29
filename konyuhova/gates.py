@@ -98,6 +98,9 @@ BANNED_DOBOR2_FILES = {
     "ochered_pustye_polki_2022_yt_1zjmiztCzWM.mp4", "belarus_village_2022_fog_yt_LLESDU7DZ1E.mp4",
     "kolodec_zhuravl1_yt_JhtR9zXxjEk.mp4", "meteor_chelyabinsk_2013_dashcam_yt_FziYWFDrl0k.mp4",
     "lukashenko_selhoz_fabrika_yt_ELlAo5yjgpg.mp4",
+    # режиссёр 29.12 (просмотр целого, дублировано из build_rask2.py): титровая карточка с
+    # текстом + лого "NovorossiaTV.com" (~29% ширины) — не спрятать кропом.
+    "vojna_hronika_donetsk2014_2.mkv", "vojna_hronika_donetsk2014_3.mkv", "vojna_hronika_donetsk2014_4.mkv",
 }
 
 

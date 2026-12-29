@@ -2469,7 +2469,8 @@
    "motion": "pan_r",
    "file": "covid_vrachi_mariupol_yt_xjMPp5ZyKO0.mp4",
    "s": 5.0,
-   "e": 12.0
+   "e": 12.0,
+   "crop": "tr"
   },
   "note": "golyi_ok"
  },
@@ -3074,7 +3075,8 @@
    "motion": "push",
    "file": "vojna_hronika_mariupol2022_1.mkv",
    "s": 3.0,
-   "e": 6.0
+   "e": 6.0,
+   "crop": "tl"
   },
   "note": "golyi_ok"
  },
@@ -3111,7 +3113,8 @@
     "file": "vojna_hronika_mariupol2022_2.mkv",
     "s": 3.0,
     "e": 6.0,
-    "motion": "still_zoom"
+    "motion": "still_zoom",
+    "crop": "tl"
    }
   }
  },
@@ -3248,7 +3251,8 @@
    "motion": "pan_r",
    "file": "vojna_hronika_mariupol2022_3.mkv",
    "s": 3.0,
-   "e": 6.0
+   "e": 6.0,
+   "crop": "tl"
   },
   "note": "golyi_ok"
  },
@@ -3280,15 +3284,16 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_donetsk2014_2.mkv",
-   "s": 3.0,
-   "e": 6.0
+   "file": "vojna_hronika_mariupol2022_2.mkv",
+   "s": 16.0,
+   "e": 19.0,
+   "crop": "tl"
   },
   "overlays": [
    {
     "type": "lower_third",
     "name": "Украина",
-    "sub": "2023"
+    "sub": "2022"
    }
   ]
  },
@@ -3571,9 +3576,10 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_donetsk2014_3.mkv",
-   "s": 3.0,
-   "e": 6.0
+   "file": "vojna_hronika_mariupol2022_1.mkv",
+   "s": 7.0,
+   "e": 10.0,
+   "crop": "tl"
   },
   "note": "golyi_ok"
  },
@@ -3681,10 +3687,10 @@
   "base": {
    "type": "video",
    "motion": "pan_r",
-   "file": "vojna_hronika_donetsk2014_4.mkv",
-   "s": 3.0,
-   "e": 6.0,
-   "brighten": 1.8
+   "file": "vojna_hronika_mariupol2022_2.mkv",
+   "s": 11.0,
+   "e": 14.0,
+   "crop": "tl"
   },
   "note": "golyi_ok"
  },
@@ -3696,9 +3702,10 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_mariupol2022_1.mkv",
+   "file": "vojna_hronika_mariupol2022_3.mkv",
    "s": 7.0,
-   "e": 10.0
+   "e": 10.0,
+   "crop": "tl"
   },
   "note": "golyi_ok"
  },
@@ -4114,8 +4121,8 @@
    "type": "video",
    "motion": "push",
    "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
-   "s": 2.0,
-   "e": 5.0,
+   "s": 124.0,
+   "e": 127.0,
    "brighten": 1.8,
    "hole": true
   },
@@ -4130,8 +4137,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
-   "s": 120.0,
-   "e": 123.0
+   "s": 130.0,
+   "e": 132.0
   },
   "overlays": [
    {
@@ -4190,8 +4197,8 @@
    "type": "video",
    "motion": "push",
    "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
-   "s": 2.0,
-   "e": 5.0,
+   "s": 133.0,
+   "e": 135.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -4205,8 +4212,8 @@
    "type": "video",
    "motion": "push",
    "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
-   "s": 6.0,
-   "e": 9.0,
+   "s": 136.0,
+   "e": 138.0,
    "hole": true
   },
   "note": "golyi_ok"
@@ -4263,9 +4270,9 @@
   "base": {
    "type": "video",
    "motion": "still_zoom",
-   "file": "vojna_hronika_mariupol2022_2.mkv",
-   "s": 7.0,
-   "e": 9.05,
+   "file": "vojna_hronika_mariupol2022_1.mkv",
+   "s": 11.0,
+   "e": 13.05,
    "cuts": [
     {
      "at": 2.042,
@@ -5177,9 +5184,10 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "vojna_hronika_mariupol2022_3.mkv",
-   "s": 7.0,
-   "e": 10.0
+   "file": "vojna_hronika_mariupol2022_2.mkv",
+   "s": 15.0,
+   "e": 18.0,
+   "crop": "tl"
   },
   "note": "golyi_ok"
  },
