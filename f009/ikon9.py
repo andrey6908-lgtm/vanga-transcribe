@@ -244,8 +244,16 @@ def sprite(name, size=64, color=C.WHITE, accent=C.RED, ang=0.0):
         bw_ink = bbox[2] - bbox[0]; bh_ink = bbox[3] - bbox[1]
         target = size * s * 0.88
         fit_scale = min(2.6, target / max(bw_ink, bh_ink, 1))
-        if abs(fit_scale - 1.0) > 0.04:
-            new_w = max(1, int(im.size[0] * fit_scale)); new_h = max(1, int(im.size[1] * fit_scale))
+        # измерено по факту (таблица bbox, 6-й круг): после изотропного масштаба БОЛЬШАЯ сторона
+        # верно выходит на ~200px, но у вытянутых силуэтов (рукопожатие, микрофон, погранстолб,
+        # весы-табличка) МЕНЬШАЯ сторона остаётся тонкой по рисунку — требование «обе стороны
+        # ≥180px» для них одним изотропным масштабом не выполнить; доращиваем меньшую сторону
+        # отдельно (лёгкое неизотропное растяжение, не больше чем до пола 0.82*size).
+        floor = size * s * 0.91
+        sx = fit_scale if bw_ink * fit_scale >= floor else floor / max(bw_ink, 1)
+        sy = fit_scale if bh_ink * fit_scale >= floor else floor / max(bh_ink, 1)
+        if abs(sx - 1.0) > 0.04 or abs(sy - 1.0) > 0.04:
+            new_w = max(1, int(im.size[0] * sx)); new_h = max(1, int(im.size[1] * sy))
             im = im.resize((new_w, new_h), Image.LANCZOS)
     if abs(ang) > 90:
         im = im.transpose(Image.FLIP_LEFT_RIGHT); ang = ang - 180 if ang > 0 else ang + 180
