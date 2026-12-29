@@ -1,0 +1,113 @@
+name: f009_golos_words
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: budapest_1994_holodnyi_mir
+            model: large-v3
+            lang: en
+            crop_start: 68
+            crop_end: 90
+          - key: sibir_2021_pobeda
+            model: large-v3
+            lang: ru
+            crop_start: 2370
+            crop_end: 2410
+          - key: helsinki_1997_oshibka
+            model: large-v3
+            lang: ru
+            crop_start: 135
+            crop_end: 168
+          - key: istanbul_1999_latest
+            model: large-v3
+            lang: ru
+            crop_start: 140
+            crop_end: 155
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: check audio file exists
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          f="f009/audio/${KEY}.mp3"
+          [ -f "$f" ] || f="f009/audio/${KEY}.wav"
+          if [ ! -f "$f" ]; then
+            echo "ERROR: audio for ${KEY} not found"
+            ls -la f009/audio/ || true
+            exit 1
+          fi
+          echo "AUDIO_FILE=$f" >> "$GITHUB_ENV"
+          ls -lh "$f"
+      - name: crop (ffmpeg, re-encode for accurate boundaries)
+        env:
+          START: ${{ matrix.crop_start }}
+          END: ${{ matrix.crop_end }}
+        run: |
+          mkdir -p out
+          ffmpeg -y -ss "${START}" -to "${END}" -i "$AUDIO_FILE" -ar 16000 -ac 1 out/crop.wav
+          ls -lh out/crop.wav
+      - name: transcribe crop (word timestamps, language forced, offset added back)
+        env:
+          KEY: ${{ matrix.key }}
+          MODEL: ${{ matrix.model }}
+          LANG: ${{ matrix.lang }}
+          START: ${{ matrix.crop_start }}
+          END: ${{ matrix.crop_end }}
+        run: |
+          python - <<'PYTHON_EOF'
+          import os, json, whisper
+          key = os.environ["KEY"]
+          model_name = os.environ["MODEL"]
+          lang = os.environ["LANG"]
+          start_off = float(os.environ["START"])
+          end_crop = float(os.environ["END"])
+          m = whisper.load_model(model_name, device="cpu")
+          r = whisper.transcribe(m, "out/crop.wav", language=lang, word_timestamps=True,
+                                  condition_on_previous_text=False, fp16=False, verbose=False)
+          out_name = f"{key}_crop{int(start_off)}-{int(end_crop)}"
+          words = [{"start": round(w["start"] + start_off, 3), "end": round(w["end"] + start_off, 3),
+                    "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                   for s in r["segments"] for w in s.get("words", [])]
+          json.dump(words, open(f"out/{out_name}_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          segs = []
+          for s in r["segments"]:
+              s2 = dict(s)
+              s2["start"] = round(s["start"] + start_off, 3)
+              s2["end"] = round(s["end"] + start_off, 3)
+              segs.append(s2)
+          json.dump(segs, open(f"out/{out_name}_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mm:02d}:{s:06.3f}"
+          with open(f"out/{out_name}_text.txt", "w", encoding="utf-8") as o:
+              o.write(f"модель: {model_name}, язык принудительно: {lang}, обрезка {start_off}-{end_crop}с исходника, смещение прибавлено обратно\n\n")
+              for seg in segs:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print("=== TEXT", out_name, "===")
+          print(r["text"][:3000])
+          PYTHON_EOF
+      - name: commit result
+        env:
+          KEY: ${{ matrix.key }}
+          START: ${{ matrix.crop_start }}
+          END: ${{ matrix.crop_end }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OUT_NAME="${KEY}_crop${START}-${END}"
+          mkdir -p f009/results
+          cp out/${OUT_NAME}_words.json out/${OUT_NAME}_segments.json out/${OUT_NAME}_text.txt f009/results/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f009/results/${OUT_NAME}_words.json f009/results/${OUT_NAME}_segments.json f009/results/${OUT_NAME}_text.txt
+          git commit -m "F009: уточнение ${OUT_NAME} (golos_words, large-v3)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
