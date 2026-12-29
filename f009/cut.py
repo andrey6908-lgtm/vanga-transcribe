@@ -9,6 +9,10 @@
 
 Режим frames: список {asset, sec, name}. Полноразмерный PNG кадр на точной секунде
   исходника -> <name>.png -> релиз f009-cuts.
+
+Режим sheet_from_frames: спецификация — список имён уже готовых кадров в релизе
+  (строки или {name, label}), собирает их в ОДИН лист --out-name (плитки 480x270,
+  6 в ряд, подпись крупно ПОД плиткой) -> релиз f009-cuts (координатор 29.12).
 """
 import argparse
 import json
@@ -16,9 +20,11 @@ import os
 import sys
 import tempfile
 
+import re
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ffutil import (ffprobe_info, upload_release, build_contact_sheets,
-                     sh, get_asset_path)
+                     sh, get_asset_path, download_asset, build_sheet_labels_below)
 
 
 def load_spec(spec_arg):
@@ -98,13 +104,47 @@ def frame_one(item, release_src, cache_dir, work_dir):
     return out_png
 
 
+def sheet_from_frames(items, release_src, cache_dir, out_name):
+    """Координатор 29.12: один лист из уже готовых кадров релиза (имена точные,
+    напр. ruk_12.0.png...ruk_17.0.png) — плитки 480x270, 6 в ряд, подпись
+    (секунда) крупно ПОД плиткой, не поверх кадра."""
+    paths, labels = [], []
+    for it in items:
+        if isinstance(it, str):
+            name, label = it, None
+        else:
+            name, label = it['name'], it.get('label')
+        if label is None:
+            m = re.search(r'(-?\d+(?:\.\d+)?)', os.path.splitext(name)[0])
+            label = m.group(1) if m else os.path.splitext(name)[0]
+        path = download_asset(name, release_src, cache_dir)
+        paths.append(path)
+        labels.append(label)
+    out_path = os.path.join(cache_dir, out_name)
+    build_sheet_labels_below(paths, labels, out_path, cols=6, tile_w=480, tile_h=270,
+                              font_size=34)
+    return out_path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--spec', required=True, help='JSON-строка, @путь или путь к файлу в репо')
-    ap.add_argument('--mode', choices=['cut', 'frames'], default='cut')
+    ap.add_argument('--mode', choices=['cut', 'frames', 'sheet_from_frames'], default='cut')
     ap.add_argument('--release-src', default='f009-src')
     ap.add_argument('--release-out', default='f009-cuts')
+    ap.add_argument('--out-name', default='sheet.jpg',
+                     help='имя файла для режима sheet_from_frames')
     args = ap.parse_args()
+
+    if args.mode == 'sheet_from_frames':
+        items = load_spec(args.spec)
+        if not isinstance(items, list):
+            raise SystemExit('spec должен быть списком имён/объектов')
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = sheet_from_frames(items, args.release_src, tmp, args.out_name)
+            upload_release(args.release_out, [out_path])
+        print(json.dumps({'ok': True, 'out': args.out_name}, ensure_ascii=False))
+        return
 
     items = load_spec(args.spec)
     if not isinstance(items, list):

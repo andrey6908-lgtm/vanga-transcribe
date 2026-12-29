@@ -251,3 +251,48 @@ def build_contact_sheets(frame_paths, times, title, out_dir, name_prefix,
         names.append(out_name)
         print(f"  лист {out_name}: {os.path.getsize(out_path)/1024:.0f} КБ, кадров {len(chunk_paths)}")
     return sheet_num
+
+
+def build_sheet_labels_below(image_paths, labels, out_path, cols=6, tile_w=480,
+                              tile_h=270, font_size=34, quality=90):
+    """Один лист: плитки tile_w x tile_h, cols в ряд, подпись КРУПНО ПОД плиткой
+    (белым с чёрной обводкой), не поверх кадра. Для координаторского запроса
+    (29.12): ruk_sheet.jpg — 480x270, 6 в ряд, секунда под плиткой >=28px."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    try:
+        font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', font_size)
+    except Exception:
+        font = ImageFont.load_default()
+
+    label_h = font_size + 20
+    n = len(image_paths)
+    rows = (n + cols - 1) // cols
+    sheet_w = cols * tile_w
+    sheet_h = rows * (tile_h + label_h)
+    sheet = Image.new('RGB', (sheet_w, sheet_h), 'black')
+    draw = ImageDraw.Draw(sheet)
+
+    for i, (path, label) in enumerate(zip(image_paths, labels)):
+        row, col = divmod(i, cols)
+        x = col * tile_w
+        y = row * (tile_h + label_h)
+        try:
+            img = Image.open(path).convert('RGB').resize((tile_w, tile_h), Image.LANCZOS)
+            sheet.paste(img, (x, y))
+        except Exception as e:
+            print(f"  кадр {path} не вставлен: {e}")
+
+        text = str(label)
+        tb = draw.textbbox((0, 0), text, font=font)
+        tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        tx = x + (tile_w - tw) // 2
+        ty = y + tile_h + (label_h - th) // 2 - tb[1]
+        for dx in (-2, -1, 0, 1, 2):
+            for dy in (-2, -1, 0, 1, 2):
+                draw.text((tx + dx, ty + dy), text, fill='black', font=font)
+        draw.text((tx, ty), text, fill='white', font=font)
+
+    sheet.save(out_path, 'JPEG', quality=quality)
+    print(f"  {out_path}: {os.path.getsize(out_path)/1024:.0f} КБ, плиток {n}")
+    return out_path

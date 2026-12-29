@@ -7,17 +7,21 @@ on:
         description: 'JSON-строка или путь к файлу в репозитории (f009/...) со списком кусков/кадров'
         required: true
       mode:
-        description: 'cut (куски+листы) или frames (полноразмерные PNG)'
+        description: 'cut / frames / sheet_from_frames (собрать один лист из готовых кадров)'
         required: false
         default: 'cut'
       release_src:
-        description: 'Релиз с исходными роликами'
+        description: 'Релиз с исходными роликами (или с готовыми кадрами для sheet_from_frames)'
         required: false
         default: 'f009-src'
       release_out:
         description: 'Релиз для результата'
         required: false
         default: 'f009-cuts'
+      out_name:
+        description: 'Имя файла листа (только для режима sheet_from_frames)'
+        required: false
+        default: 'sheet.jpg'
 
 permissions:
   contents: write
@@ -47,4 +51,5 @@ jobs:
             --spec '${{ github.event.inputs.spec }}' \
             --mode "${{ github.event.inputs.mode }}" \
             --release-src "${{ github.event.inputs.release_src }}" \
-            --release-out "${{ github.event.inputs.release_out }}"
+            --release-out "${{ github.event.inputs.release_out }}" \
+            --out-name "${{ github.event.inputs.out_name }}"
