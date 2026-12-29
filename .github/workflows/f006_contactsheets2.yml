@@ -1,0 +1,81 @@
+name: f006_contactsheets2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U pillow
+      - name: download source videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src
+          gh release download f006-video-src2 --repo ${{ github.repository }} --dir src --clobber
+          ls -la src | head -50
+      - name: build contact sheets (frame every 10s, small jpg + grid)
+        run: |
+          mkdir -p sheets
+          python - <<'PYTHON_EOF'
+          import subprocess, pathlib, json
+          from PIL import Image
+
+          src = pathlib.Path("src")
+          out = pathlib.Path("sheets")
+          results = []
+          for vid in sorted(src.iterdir()):
+              if vid.suffix.lower() not in (".mp4", ".webm", ".mkv"):
+                  continue
+              code = vid.stem
+              frdir = out / code / "frames"
+              frdir.mkdir(parents=True, exist_ok=True)
+              r = subprocess.run(
+                  ["ffmpeg", "-y", "-v", "error", "-i", str(vid), "-vf", "fps=1/10,scale=320:-1",
+                   "-q:v", "5", str(frdir / "f_%04d.jpg")],
+                  timeout=1800
+              )
+              frames = sorted(frdir.glob("f_*.jpg"))
+              status = "ok" if frames else f"failed (ffmpeg rc={r.returncode}, no frames)"
+              if frames:
+                  cols = 6
+                  rows = (len(frames) + cols - 1) // cols
+                  thumb_w, thumb_h = 320, 180
+                  sheet = Image.new("RGB", (cols * thumb_w, rows * thumb_h), "black")
+                  for i, fp in enumerate(frames):
+                      try:
+                          im = Image.open(fp).convert("RGB").resize((thumb_w, thumb_h))
+                      except Exception:
+                          continue
+                      x = (i % cols) * thumb_w
+                      y = (i // cols) * thumb_h
+                      sheet.paste(im, (x, y))
+                  sheet.save(out / f"{code}_sheet.jpg", quality=70)
+              results.append({"code": code, "frames": len(frames), "status": status})
+              print(code, status, len(frames), "кадров")
+          json.dump(results, open(out / "_contactsheets_results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PYTHON_EOF
+      - name: upload sheets to release (grid images only, not raw frames)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view f006-contactsheets --repo ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create f006-contactsheets --repo ${{ github.repository }} --title "F006 контактные листы" --notes "auto"
+          mkdir -p /tmp/f006sheets
+          cp sheets/*_sheet.jpg /tmp/f006sheets/ 2>/dev/null || true
+          gh release upload f006-contactsheets /tmp/f006sheets/* --repo ${{ github.repository }} --clobber || true
+      - name: commit results log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/contactsheets_log
+          cp sheets/_contactsheets_results.json f006/contactsheets_log/results2_$(date +%s).json
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/contactsheets_log
+          git commit -m "F006: лог контактных листов (новые 15)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
