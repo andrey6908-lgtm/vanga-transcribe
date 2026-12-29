@@ -13,8 +13,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ffutil import (ffprobe_info, download_asset, basename_noext, upload_release,
-                     build_contact_sheets, sh, extract_id, resolve_asset)
+from ffutil import (ffprobe_info, basename_noext, upload_release,
+                     build_contact_sheets, sh, extract_id, get_asset_path)
 
 
 def step_for(duration):
@@ -46,9 +46,8 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         cache = os.path.join(tmp, 'in')
-        resolved = resolve_asset(args.asset, args.release)
+        video_path, resolved = get_asset_path(args.asset, args.release, cache)
         video_id = extract_id(resolved)
-        video_path = download_asset(resolved, args.release, cache)
         duration, fps, width, height = ffprobe_info(video_path)
         step = step_for(duration)
         print(f"{video_id} ({resolved}): duration={duration:.1f}s fps={fps:.2f} {width}x{height} step={step}")

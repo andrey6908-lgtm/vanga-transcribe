@@ -115,11 +115,12 @@ def resolve_asset(asset_or_id, release, repo=None):
     names = list_release_assets(release, repo)
     if asset_or_id in names:
         return asset_or_id
+    key = extract_id(asset_or_id)
     for n in names:
-        if extract_id(n) == asset_or_id:
+        if extract_id(n) == asset_or_id or extract_id(n) == key:
             return n
     for n in names:
-        if asset_or_id in n:
+        if asset_or_id in n or key in n:
             return n
     raise RuntimeError(f"ассет/id '{asset_or_id}' не найден в релизе {release}: {names}")
 
@@ -135,6 +136,54 @@ def download_asset(asset, release, cache_dir):
     if r.returncode != 0 or not os.path.exists(dest):
         raise RuntimeError(f"не удалось скачать ассет {asset} из релиза {release}")
     return dest
+
+
+BATCH_TAR = 'f009_src_batch1.tar'
+
+
+def get_asset_path(asset_or_id, release, cache_dir, batch_tar=BATCH_TAR):
+    """Путь к ролику: сначала пробует resolve_asset+download_asset (отдельный
+    ассет релиза), если не найден — вытаскивает тот же ролик из старого
+    батч-тарбола f009_src_batch1.tar (резерв, как написано в задании).
+    Возвращает (путь_к_файлу, имя_ассета/члена_тарбола)."""
+    try:
+        resolved = resolve_asset(asset_or_id, release)
+        return download_asset(resolved, release, cache_dir), resolved
+    except RuntimeError:
+        pass
+
+    os.makedirs(cache_dir, exist_ok=True)
+    batch_path = os.path.join(cache_dir, batch_tar)
+    if not (os.path.exists(batch_path) and os.path.getsize(batch_path) > 0):
+        r = sh(['gh', 'release', 'download', release, '-R', GH_REPO,
+                '-p', batch_tar, '-D', cache_dir, '--clobber'])
+        if r.returncode != 0 or not os.path.exists(batch_path):
+            raise RuntimeError(f"ассет {asset_or_id} не найден отдельно, и {batch_tar} недоступен")
+
+    members = sh(['tar', '-tf', batch_path]).stdout.splitlines()
+    key = extract_id(asset_or_id)
+    match = None
+    for m in members:
+        base = os.path.basename(m.strip())
+        if not base:
+            continue
+        if base == asset_or_id or extract_id(base) == key or key in base:
+            match = m.strip()
+            break
+    if not match:
+        raise RuntimeError(f"ассет {asset_or_id} (id {key}) не найден ни отдельно, ни в {batch_tar}")
+
+    extract_dir = os.path.join(cache_dir, '_batch_extract')
+    os.makedirs(extract_dir, exist_ok=True)
+    sh(['tar', '-xf', batch_path, '-C', extract_dir, match])
+    extracted = os.path.join(extract_dir, match)
+    dest = os.path.join(cache_dir, os.path.basename(match))
+    if os.path.exists(extracted) and not os.path.exists(dest):
+        import shutil
+        shutil.copy(extracted, dest)
+    if not os.path.exists(dest):
+        raise RuntimeError(f"не удалось извлечь {match} из {batch_tar}")
+    return dest, os.path.basename(match)
 
 
 def upload_release(release, files, repo=None):
