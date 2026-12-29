@@ -7,7 +7,7 @@
 считается в numpy (градиент + свечение + перспективная сетка), контент — слоями
 RGBA поверх, в конце — зерно, виньетка и лёгкая хроматика на ударах.
 
-ЦВЕТ. Тёмно-синяя база, три акцента: электрик-циан (нейтральный факт),
+ЦВЕТ (английская версия). Тёмно-зелёная база «терминал», акценты: неон-зелёный (нейтральный факт),
 золото (деньги и главное слово), алый (запрет, «не считается»), мята (рост).
 """
 import math, os, random
@@ -19,15 +19,15 @@ S = 2                      # супер-сэмплинг
 WS, HS = W * S, H * S
 FPS = 30
 
-INK = (8, 13, 28)
-INK2 = (16, 26, 52)
-CYAN = (45, 226, 255)
-GOLD = (255, 197, 61)
+INK = (8, 28, 21)
+INK2 = (16, 52, 40)
+CYAN = (45, 255, 146)
+GOLD = (240, 220, 90)
 RED = (255, 77, 109)
 MINT = (61, 220, 151)
-VIOLET = (154, 125, 255)
-WHITE = (240, 246, 255)
-GREY = (120, 136, 170)
+VIOLET = (150, 180, 255)
+WHITE = (236, 255, 246)
+GREY = (120, 170, 152)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "fonts")
@@ -117,7 +117,7 @@ def _gradient():
     g = bot[None, None, :] * y[..., None] + top[None, None, :] * (1 - y[..., None])
     r = np.sqrt((x - 0.5) ** 2 * 1.4 + (y - 0.42) ** 2)
     halo = np.clip(1 - r / 0.75, 0, 1) ** 2.2
-    g = g + halo[..., None] * np.array([18, 34, 70], dtype=np.float32)
+    g = g + halo[..., None] * np.array([18, 70, 52], dtype=np.float32)
     _bg_cache["g"] = g
     return g
 
@@ -152,7 +152,7 @@ def background(t, tone=None, energy=1.0):
         if hor < yy < H - 1:
             w = 1 + int(2.6 * k)
             gy[yy:yy + w, :] = 0.10 + 0.55 * k
-    g += (gy * energy)[..., None] * np.array([18, 52, 92], dtype=np.float32)
+    g += (gy * energy)[..., None] * np.array([18, 92, 63], dtype=np.float32)
     if tone is not None:
         g += np.array(tone, dtype=np.float32) * 0.055
     return g
@@ -378,7 +378,7 @@ def human(d, x, y, h=170, color=WHITE, a=255, arm=0.0, step=0.0, head_r=None):
                 (ax + s * h * 0.10) * S, (y - h * 0.46 + arm * h * 0.3) * S], fill=col, width=int(sw * 0.85 * S))
 
 
-def house(d, x, y, w=220, color=(60, 86, 140), a=255, windows=True, lit=GOLD):
+def house(d, x, y, w=220, color=(60, 140, 112), a=255, windows=True, lit=GOLD):
     hh = w * 0.62
     rr(d, (x - w / 2, y - hh, x + w / 2, y), 6, fill=color + (a,))
     poly(d, [(x - w / 2 - 14, y - hh), (x, y - hh - w * 0.33), (x + w / 2 + 14, y - hh)], fill=(84, 112, 174, a))
@@ -389,14 +389,14 @@ def house(d, x, y, w=220, color=(60, 86, 140), a=255, windows=True, lit=GOLD):
                        y - hh * (0.56 - j * 0.38)), 3, fill=lit + (int(a * 0.9),))
 
 
-def factory(d, x, y, w=260, color=(54, 78, 128), a=255):
+def factory(d, x, y, w=260, color=(54, 128, 102), a=255):
     rr(d, (x - w / 2, y - w * 0.42, x + w / 2, y), 4, fill=color + (a,))
     for i in range(3):
         cx = x - w * 0.3 + i * w * 0.3
         rr(d, (cx - w * 0.055, y - w * 0.72, cx + w * 0.055, y - w * 0.42), 3, fill=(70, 98, 156, a))
 
 
-def crane(d, x, y, h=320, a=255, color=(96, 124, 190)):
+def crane(d, x, y, h=320, a=255, color=(96, 190, 157)):
     line(d, (x, y), (x, y - h), color + (a,), 9)
     line(d, (x - h * 0.42, y - h * 0.92), (x + h * 0.2, y - h * 0.92), color + (a,), 8)
     line(d, (x - h * 0.3, y - h * 0.92), (x - h * 0.3, y - h * 0.62), (150, 170, 220, a), 3)
@@ -454,7 +454,7 @@ class Particles:
         self.p = [(rng.uniform(spread[0], spread[1]), rng.uniform(spread[2], spread[3]),
                    rng.uniform(1.6, 5.2), rng.uniform(0.15, 0.9), rng.uniform(0, 6.28)) for _ in range(n)]
 
-    def draw(self, d, t, alpha=1.0, color=(130, 190, 255)):
+    def draw(self, d, t, alpha=1.0, color=(130, 255, 205)):
         for x, y, r, sp, ph in self.p:
             yy = (y - t * sp * 26) % (H + 80) - 40
             xx = x + math.sin(t * 0.6 + ph) * 22

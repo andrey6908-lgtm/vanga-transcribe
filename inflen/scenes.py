@@ -38,7 +38,7 @@ def wallet(d, cx, cy, w=330, a=255, open_=0.0):
     rr(d, (cx + w * 0.16, cy - w * 0.06, cx + w * 0.42, cy + w * 0.08), 6, fill=(60, 38, 24, a))
 
 
-def pack(d, cx, cy, w=200, h=250, a=255, label="", sub="", col=(70, 130, 200), shrink=0.0):
+def pack(d, cx, cy, w=200, h=250, a=255, label="", sub="", col=(200, 141, 70), shrink=0.0):
     """Пачка товара: упаковка с этикеткой. shrink — насколько «похудела»."""
     ww = w * (1 - 0.18 * shrink)
     hh = h * (1 - 0.14 * shrink)
@@ -55,13 +55,13 @@ def pack(d, cx, cy, w=200, h=250, a=255, label="", sub="", col=(70, 130, 200), s
            3, fill=(255, 255, 255, int(a * 0.45)))
 
 
-def pricetag(d, cx, cy, txt, w=180, a=255, col=(240, 246, 255), ink=(18, 26, 48), size=40):
+def pricetag(d, cx, cy, txt, w=180, a=255, col=(240, 246, 255), ink=(48, 36, 18), size=40):
     rr(d, (cx - w / 2, cy - 34, cx + w / 2, cy + 34), 10, fill=col + (a,))
     f = fit_font(d, txt, w * 0.86, size, 800)
     d.text((cx * S, cy * S), txt, font=f, anchor="mm", fill=ink + (a,))
 
 
-def fish(d, cx, cy, r=34, a=255, col=(110, 190, 230)):
+def fish(d, cx, cy, r=34, a=255, col=(230, 170, 110)):
     poly(d, [(cx - r, cy), (cx - r * 0.2, cy - r * 0.55), (cx + r * 0.55, cy - r * 0.45),
              (cx + r, cy), (cx + r * 0.55, cy + r * 0.45), (cx - r * 0.2, cy + r * 0.55)], fill=col + (a,))
     poly(d, [(cx - r, cy), (cx - r * 1.5, cy - r * 0.45), (cx - r * 1.5, cy + r * 0.45)], fill=col + (a,))
@@ -86,7 +86,7 @@ def stamp(d, cx, cy, txt, a=255, col=RED, rot=-0.18, w=440):
     d.text((cx * S, cy * S), txt, font=f, anchor="mm", fill=col + (a,))
 
 
-def valve(d, cx, cy, r=90, a=255, angle=0.0, col=(150, 175, 220)):
+def valve(d, cx, cy, r=90, a=255, angle=0.0, col=(220, 190, 150)):
     circle(d, cx, cy, r, outline=col + (a,), width=12)
     for i in range(4):
         ang = angle + i * math.pi / 2
@@ -183,7 +183,7 @@ def s01(d, t, D):
         d.text((1380 * S, 790 * S), T["hook_marks"], font=font(30, 700), anchor="mm",
                fill=(200, 170, 110, int(255 * pe)))
     if t > 4.8:
-        badge(d, 1380, 880, "ОДИН И ТОТ ЖЕ ДЕНЬ", GOLD, seg(t, 4.8, 5.3))
+        badge(d, 1380, 880, "ONE AND THE SAME DAY", GOLD, seg(t, 4.8, 5.3))
     fx["chroma"] = 0.45 * max(0.0, 1 - abs(t - 3.05) / 0.2)
     DUST.draw(d, t, 0.3, (200, 170, 120))
     return fx
@@ -225,7 +225,7 @@ def s02(d, t, D):
     # ребёнок с пачками
     if t > 3.2:
         pc = spring(seg(t, 3.2, 3.8))
-        human(d, 1470, floor, 260 * pc, (150, 170, 220), int(255 * pc), arm=0.45 * pulse(t * 1.3, 0.8))
+        human(d, 1470, floor, 260 * pc, (220, 191, 150), int(255 * pc), arm=0.45 * pulse(t * 1.3, 0.8))
         for i in range(6):
             banknote(d, 1610 + (i % 2) * 96, floor - 30 - (i // 2) * 58, 120, 62, int(245 * pc),
                      (214, 194, 146), small=True, rot=(i - 2.5) * 0.18)
@@ -236,7 +236,7 @@ def s02(d, t, D):
 
 def s03(d, t, D):
     """Это инфляция — и она прямо сейчас с твоими деньгами."""
-    fx = {"tone": (16, 18, 40), "energy": 0.9}
+    fx = {"tone": (40, 31, 16), "energy": 0.9}
     if t < 1.5:
         big_line(d, 470, T["this_is"], t, 108, WHITE, GOLD)
         if t > 0.7:
@@ -247,15 +247,15 @@ def s03(d, t, D):
     pw = spring(seg(tt, 0, 0.5))
     if pw > 0.02:
         wallet(d, 660, 640, 520 * pw, int(255 * pw))
-        d.text((660 * S, 840 * S), "ТВОЙ КОШЕЛЁК", font=font(36, 800), anchor="mm",
+        d.text((660 * S, 840 * S), "YOUR WALLET", font=font(36, 800), anchor="mm",
                fill=GREY + (int(255 * pw),))
         for i in range(3):
             banknote(d, 660, 560 - i * 26, 300 * pw, 130 * pw, int(230 * pw), (206, 188, 142),
-                     "₽" if i == 0 else "", small=i > 0)
+                     "$" if i == 0 else "", small=i > 0)
     # купюра усыхает
     if tt > 0.6:
         k = ease_io(seg(tt, 0.8, 3.2))
-        banknote(d, 1300, 560, 330 * (1 - 0.42 * k), 170 * (1 - 0.42 * k), 255, (206, 188, 142), "₽")
+        banknote(d, 1300, 560, 330 * (1 - 0.42 * k), 170 * (1 - 0.42 * k), 255, (206, 188, 142), "$")
         d.text((1300 * S, 760 * S), T["power_label"], font=font(30, 700), anchor="mm", fill=GREY + (235,))
         w = 420
         rr(d, (1300 - w / 2, 800, 1300 + w / 2, 836), 18, fill=(12, 20, 42, 235))
@@ -267,7 +267,7 @@ def s03(d, t, D):
 
 def s04(d, t, D):
     """Обещание зрителю: через две минуты поймёшь лучше девяти из десяти + тизер фокуса."""
-    fx = {"tone": (12, 22, 46), "energy": 1.1}
+    fx = {"tone": (46, 32, 12), "energy": 1.1}
     lines = T["promise"].split("\n")
     for i, ln in enumerate(lines):
         p = spring(seg(t, 0.05 + i * 0.3, 0.55 + i * 0.3))
@@ -280,10 +280,10 @@ def s04(d, t, D):
             p = spring(seg(t, 1.5 + i * 0.06, 1.9 + i * 0.06))
             if p < 0.02:
                 continue
-            col = MINT if i < 9 else (70, 88, 126)
+            col = MINT if i < 9 else (126, 103, 70)
             human(d, 620 + i * 80, 660, 110 * p, col, int(255 * p))
         if t > 2.4:
-            badge(d, 960, 720, "9 ИЗ 10 НЕ ПОНИМАЮТ", RED, seg(t, 2.4, 2.9))
+            badge(d, 960, 720, "9 OUT OF 10 DO NOT GET IT", RED, seg(t, 2.4, 2.9))
     if t > 3.4:
         pp = spring(seg(t, 3.4, 4.0))
         magnifier(d, 1560, 900, 80 * pp, int(255 * pp))
@@ -296,7 +296,7 @@ def s04(d, t, D):
 
 def s05(d, t, D):
     """Не товар дорожает — деньги дешевеют."""
-    fx = {"tone": (14, 20, 42), "energy": 0.9}
+    fx = {"tone": (42, 31, 14), "energy": 0.9}
     p0 = ease_in(seg(t, 1.6, 2.2))
     if t < 2.2:
         big_line(d, 300, T["not_expensive"], t, 56, GREY)
@@ -308,7 +308,7 @@ def s05(d, t, D):
     if t > 3.0:
         tt = t - 3.0
         k = ease_io(seg(tt, 0.4, 2.6))
-        pack(d, 620, 760, 180, 230, 255, "ТОВАР", "", (62, 110, 180))
+        pack(d, 620, 760, 180, 230, 255, "GOODS", "", (180, 128, 62))
         d.text((620 * S, 920 * S), T["goods_same"], font=font(32, 800), anchor="mm", fill=CYAN + (255,))
         coin(d, 1300, 760, 110 * (1 - 0.48 * k), 255)
         d.text((1300 * S, 920 * S), T["coin_lighter"], font=font(32, 800), anchor="mm", fill=GOLD + (255,))
@@ -319,7 +319,7 @@ def s05(d, t, D):
 
 def s06(d, t, D):
     """Остров: десять человек, десять монет, десять рыб."""
-    fx = {"tone": (10, 26, 44), "energy": 0.8}
+    fx = {"tone": (44, 29, 10), "energy": 0.8}
     # вода и песок
     p = ease_out(seg(t, 0, 0.5))
     if p > 0.02:
@@ -342,7 +342,7 @@ def s06(d, t, D):
                 continue
             x = 540 + i * 94
             if kind == 2:
-                human(d, x, 700, 84 * pp, (150, 180, 230), int(255 * pp))
+                human(d, x, 700, 84 * pp, (230, 195, 150), int(255 * pp))
             elif kind == 3:
                 coin(d, x, 820, 24 * pp, int(255 * pp))
             else:
@@ -357,7 +357,7 @@ def s06(d, t, D):
 
 def s07(d, t, D):
     """Ночью монет стало вдвое больше, рыбы — столько же."""
-    fx = {"tone": (12, 14, 46), "energy": 0.6}
+    fx = {"tone": (46, 34, 12), "energy": 0.6}
     d.text((960 * S, 170 * S), T["night"], font=font(44, 800), anchor="mm",
            fill=WHITE + (int(255 * spring(seg(t, 0.05, 0.5))),))
     # падающие монеты
@@ -380,7 +380,7 @@ def s07(d, t, D):
         d.text((1280 * S, 560 * S), "10", font=font(104, 800, True), anchor="mm",
                fill=CYAN + (int(255 * seg(t, 2.8, 3.1)),))
         if t > 3.2:
-            badge(d, 1280, 650, "БЕЗ ИЗМЕНЕНИЙ", CYAN, seg(t, 3.2, 3.6))
+            badge(d, 1280, 650, "NO CHANGE", CYAN, seg(t, 3.2, 3.6))
     for i in range(10):
         fish(d, 540 + i * 94, 880, 26, 230)
     return fx
@@ -394,7 +394,7 @@ def s08(d, t, D):
     if p0 > 0.02:
         rr(d, (420, floor, 1500, floor + 38), 8, fill=(48, 66, 108, int(255 * p0)))
         rr(d, (470, floor + 38, 1450, 980), 4, fill=(28, 42, 76, int(255 * p0)))
-        human(d, 480, floor, 250 * p0, (150, 180, 230), int(255 * p0), arm=0.25 * pulse(t, 1.2))
+        human(d, 480, floor, 250 * p0, (230, 195, 150), int(255 * p0), arm=0.25 * pulse(t, 1.2))
     fish(d, 760, floor - 120, 130 * spring(seg(t, 0.05, 0.5)), 255)
     if t > 0.6:
         pt = spring(seg(t, 0.6, 1.1))
@@ -407,7 +407,7 @@ def s08(d, t, D):
     if t > 3.6:
         k = ease_io(seg(t, 3.6, 5.0))
         coin(d, 700, 1000, 60 * (1 - 0.5 * k), 255)
-        d.text((800 * S, 1000 * S), "монета стала легче вдвое", font=font(32, 700), anchor="lm",
+        d.text((800 * S, 1000 * S), "the coin lost half of its weight", font=font(32, 700), anchor="lm",
                fill=GOLD + (int(255 * seg(t, 3.8, 4.3)),))
     fx["shake"] = 0.3 * max(0.0, 1 - abs(t - 1.7) / 0.15)
     return fx
@@ -415,7 +415,7 @@ def s08(d, t, D):
 
 def s09(d, t, D):
     """Формула: денег больше + товаров столько же = цены вверх."""
-    fx = {"tone": (12, 22, 46), "energy": 1.1}
+    fx = {"tone": (46, 32, 12), "energy": 1.1}
     items = [(T["formula_more"], GOLD, 0.05, "coins"), (T["formula_same"], CYAN, 0.9, "goods"),
              (T["formula_up"], RED, 1.8, "up")]
     for i, (txt, col, t0, kind) in enumerate(items):
@@ -430,7 +430,7 @@ def s09(d, t, D):
                 coin(d, x - 110 + (j % 3) * 110, 470 + (j // 3) * 60, 28, int(255 * p))
         elif kind == "goods":
             for j in range(3):
-                pack(d, x - 120 + j * 120, 500, 80, 110, int(255 * p), "", "", (62, 110, 180))
+                pack(d, x - 120 + j * 120, 500, 80, 110, int(255 * p), "", "", (180, 128, 62))
         else:
             arrow(d, (x, 580), (x, 440), RED, 10, 32, ease_out(seg(t, t0 + 0.3, t0 + 0.9)))
         f = fit_font(d, txt, 420, 36, 800)
@@ -448,21 +448,21 @@ def s09(d, t, D):
 def s10(d, t, D):
     """Фокус: иди на кухню и посмотри на пачку, которая была килограммовой."""
     fx = {"tone": (22, 20, 10), "energy": 0.8}
-    badge(d, 300, 150, "ОБЕЩАННЫЙ ФОКУС", GOLD, seg(t, 0.05, 0.5))
+    badge(d, 300, 150, "THE PROMISED TRICK", GOLD, seg(t, 0.05, 0.5))
     if t > 0.4:
         big_line(d, 270, T["kitchen"], t - 0.4, 70, WHITE)
     # кухонная полка
     p = spring(seg(t, 0.8, 1.4))
     if p > 0.02:
         rr(d, (420, 760, 1500, 790), 6, fill=(64, 82, 124, int(255 * p)))
-        pack(d, 700, 640, 190, 240, int(255 * p), "МУКА", T["was_kilo"], (62, 110, 180))
-        pack(d, 960, 650, 160, 220, int(255 * p), "КРУПА", "", (180, 110, 70))
-        pack(d, 1210, 645, 170, 230, int(255 * p), "САХАР", "", (90, 150, 120))
+        pack(d, 700, 640, 190, 240, int(255 * p), "FLOUR", T["was_kilo"], (180, 128, 62))
+        pack(d, 960, 650, 160, 220, int(255 * p), "GRAIN", "", (180, 110, 70))
+        pack(d, 1210, 645, 170, 230, int(255 * p), "SUGAR", "", (90, 150, 120))
     if t > 2.4:
         pm = ease_out(seg(t, 2.4, 3.2), 2)
         magnifier(d, 700 + (1 - pm) * 500, 640 - (1 - pm) * 180, 150, 255)
     if t > 3.6:
-        badge(d, 960, 950, "ПОСМОТРИ НА ВЕС, А НЕ НА ЦЕНУ", CYAN, seg(t, 3.6, 4.1))
+        badge(d, 960, 950, "LOOK AT THE WEIGHT, NOT THE PRICE", CYAN, seg(t, 3.6, 4.1))
     return fx
 
 
@@ -471,8 +471,8 @@ def s11(d, t, D):
     fx = {"tone": (24, 16, 12), "energy": 1.0}
     step = D / 3.0
     blocks = [
-        (T["was_kilo"], T["now_900"], lambda x, y, p: pack(d, x, y, 200, 250, int(255 * p), "МУКА", "1 КГ", (62, 110, 180)),
-         lambda x, y, p: pack(d, x, y, 200, 250, int(255 * p), "МУКА", "900 Г", (62, 110, 180), shrink=1.0)),
+        (T["was_kilo"], T["now_900"], lambda x, y, p: pack(d, x, y, 200, 250, int(255 * p), "FLOUR", "1 KG", (180, 128, 62)),
+         lambda x, y, p: pack(d, x, y, 200, 250, int(255 * p), "FLOUR", "900 G", (180, 128, 62), shrink=1.0)),
         (T["choco_was"], T["choco_now"],
          lambda x, y, p: rr(d, (x - 150, y - 50 * p, x + 150, y + 50 * p), 10, fill=(118, 72, 40, int(255 * p))),
          lambda x, y, p: rr(d, (x - 150, y - 24 * p, x + 150, y + 24 * p), 8, fill=(118, 72, 40, int(255 * p)))),
@@ -492,7 +492,7 @@ def s11(d, t, D):
             badge(d, 1360, 800, T["price_same"], GOLD, seg(lt, 0.9, 1.3))
     for i in range(3):
         done = t >= i * step + 0.4
-        circle(d, 860 + i * 100, 960, 9, fill=(GOLD if done else (60, 78, 116)) + (255,))
+        circle(d, 860 + i * 100, 960, 9, fill=(GOLD if done else (116, 93, 60)) + (255,))
     fx["chroma"] = 0.4 if (t % step) < 0.09 else 0.0
     return fx
 
@@ -510,7 +510,7 @@ def s12(d, t, D):
                fill=GREY + (int(255 * seg(t, 1.0, 1.5)),))
     if t > 1.8:
         k = ease_io(seg(t, 1.8, 3.6))
-        pack(d, 700, 720, 230, 280, 255, "ТОВАР", "", (62, 110, 180), shrink=k)
+        pack(d, 700, 720, 230, 280, 255, "GOODS", "", (180, 128, 62), shrink=k)
         pricetag(d, 1250, 720, "199 ₽", 260, 255, size=56)
         d.text((1250 * S, 820 * S), T["price_same"], font=font(30, 800), anchor="mm", fill=GOLD + (255,))
         if t > 3.0:
@@ -518,14 +518,14 @@ def s12(d, t, D):
             d.text((950 * S, 600 * S), "−10 %", font=font(34, 800), anchor="mm",
                    fill=RED + (int(255 * seg(t, 3.2, 3.6)),))
     if t > 4.4:
-        badge(d, 960, 960, "ИНФЛЯЦИЯ ЕСТЬ. ПРОСТО ЕЁ НЕ ВИДНО", RED, seg(t, 4.4, 4.9))
+        badge(d, 960, 960, "INFLATION IS HERE. YOU JUST CANNOT SEE IT", RED, seg(t, 4.4, 4.9))
     fx["shake"] = 0.25 * max(0.0, 1 - abs(t - 0.1) / 0.12)
     return fx
 
 
 def s13(d, t, D):
     """Ценник ты замечаешь, вес мелким шрифтом — нет."""
-    fx = {"tone": (18, 18, 38), "energy": 0.8}
+    fx = {"tone": (38, 31, 18), "energy": 0.8}
     # глаз
     pe = spring(seg(t, 0.05, 0.6))
     if pe > 0.02:
@@ -542,7 +542,7 @@ def s13(d, t, D):
     if t > 2.2:
         pw = spring(seg(t, 2.2, 2.7))
         rr(d, (1120, 600, 1680, 690), 10, fill=(236, 240, 250, int(245 * pw)))
-        d.text((1400 * S, 645 * S), "масса нетто 900 г", font=font(22, 600), anchor="mm",
+        d.text((1400 * S, 645 * S), "net weight 900 g", font=font(22, 600), anchor="mm",
                fill=(120, 130, 155, int(255 * pw)))
         d.text((1400 * S, 740 * S), T["why_hide2"], font=font(32, 800), anchor="mm",
                fill=RED + (int(255 * seg(t, 2.5, 3.0)),))
@@ -579,7 +579,7 @@ def s14(d, t, D):
 
 def s15(d, t, D):
     """Деньги лежали в тумбочке и тихо похудели."""
-    fx = {"tone": (20, 16, 34), "energy": 0.5}
+    fx = {"tone": (34, 29, 16), "energy": 0.5}
     floor = 860
     p = spring(seg(t, 0.05, 0.6))
     if p > 0.02:
@@ -594,21 +594,21 @@ def s15(d, t, D):
         sc = 1 - 0.42 * k
         for i in range(5):
             banknote(d, 1420, 520 + i * 54 * sc, 420 * sc, 190 * sc, 255, (206, 188, 142),
-                     "₽" if i == 0 else "", small=i > 0, rot=(i - 2) * 0.035)
+                     "$" if i == 0 else "", small=i > 0, rot=(i - 2) * 0.035)
         d.text((1420 * S, 790 * S), T["and_shrank"], font=font(40, 800), anchor="mm",
                fill=RED + (int(255 * seg(t, 2.4, 2.9)),))
         if t > 3.0:
             w = 460
             rr(d, (1420 - w / 2, 850, 1420 + w / 2, 892), 21, fill=(12, 20, 42, 235))
             rr(d, (1420 - w / 2 + 5, 855, 1420 - w / 2 + 5 + (w - 10) * (1 - 0.38 * k), 887), 16, fill=RED + (230,))
-            d.text((1420 * S, 950 * S), "−%d %% покупательной способности" % int(38 * k),
+            d.text((1420 * S, 950 * S), "−%d %% of purchasing power" % int(38 * k),
                    font=font(34, 800), anchor="mm", fill=RED + (255,))
     return fx
 
 
 def s16(d, t, D):
     """Но есть и вторая сторона — переворот кадра."""
-    fx = {"tone": (14, 24, 40), "energy": 1.0}
+    fx = {"tone": (40, 29, 14), "energy": 1.0}
     k = ease_io(seg(t, 0.1, 1.1))
     # монета переворачивается
     r = 190
@@ -623,10 +623,10 @@ def s16(d, t, D):
         d.text((cx * S, cy * S), "−" if k < 0.5 else "+", font=f, anchor="mm",
                fill=((90, 60, 10) if k < 0.5 else (12, 70, 48)) + (255,))
     if k < 0.45:
-        d.text((cx * S, (cy + 260) * S), "ТЫ ТЕРЯЕШЬ", font=font(40, 800), anchor="mm",
+        d.text((cx * S, (cy + 260) * S), "YOU LOSE", font=font(40, 800), anchor="mm",
                fill=RED + (int(235 * (1 - k * 2)),))
     if k > 0.6:
-        d.text((cx * S, (cy + 260) * S), "ТЫ ВЫИГРЫВАЕШЬ", font=font(40, 800), anchor="mm",
+        d.text((cx * S, (cy + 260) * S), "YOU WIN", font=font(40, 800), anchor="mm",
                fill=MINT + (int(235 * seg(k, 0.6, 0.85)),))
     if t > 1.2:
         big_line(d, 840, T["other_side"], t - 1.2, 72, WHITE, MINT)
@@ -647,7 +647,7 @@ def s17(d, t, D):
              fill=(90, 110, 150, int(255 * p)))
         d.ellipse([(cx - 60 * p) * S, (cy - 160 * p) * S, (cx + 60 * p) * S, (cy - 60 * p) * S],
                   outline=(90, 110, 150, int(255 * p)), width=int(16 * S))
-        d.text((cx * S, (cy + 40) * S), "ДОЛГ", font=font(44, 800), anchor="mm", fill=WHITE + (int(255 * p),))
+        d.text((cx * S, (cy + 40) * S), "DEBT", font=font(44, 800), anchor="mm", fill=WHITE + (int(255 * p),))
         d.text((cx * S, (cy + 200) * S), T["debt_same"], font=font(32, 800), anchor="mm",
                fill=CYAN + (int(255 * p),))
     # деньги усыхают
@@ -655,7 +655,7 @@ def s17(d, t, D):
         k = ease_io(seg(t, 1.8, 4.0))
         for i in range(4):
             banknote(d, 1300, 420 + i * 60, 300 * (1 - 0.4 * k), 130 * (1 - 0.4 * k), 255,
-                     (206, 188, 142), "₽" if i == 0 else "", small=i > 0)
+                     (206, 188, 142), "$" if i == 0 else "", small=i > 0)
         d.text((1300 * S, 780 * S), T["money_cheaper"], font=font(32, 800), anchor="mm",
                fill=GOLD + (int(255 * seg(t, 2.2, 2.7)),))
     if t > 4.2:
@@ -665,12 +665,12 @@ def s17(d, t, D):
 
 def s18(d, t, D):
     """Кто копит наличными — теряет; кто должен — выигрывает."""
-    fx = {"tone": (16, 20, 38), "energy": 0.9}
+    fx = {"tone": (38, 30, 16), "energy": 0.9}
     def left(x, y, p):
-        human(d, x, y + 210, 300 * p, (150, 170, 220), int(255 * p))
+        human(d, x, y + 210, 300 * p, (220, 191, 150), int(255 * p))
         for i in range(3):
             banknote(d, x, y - 120 + i * 52, 260 * p, 112 * p, int(240 * p), (206, 188, 142),
-                     "₽" if i == 0 else "", small=i > 0)
+                     "$" if i == 0 else "", small=i > 0)
         arrow(d, (x + 250, y - 90), (x + 250, y + 60), RED, 8, 26, ease_out(seg(p, 0.5, 1.0)))
 
     def right(x, y, p):
@@ -678,18 +678,18 @@ def s18(d, t, D):
         rr(d, (x - 150 * p, y - 160, x + 150 * p, y - 40), 12, fill=(90, 110, 150, int(255 * p)))
         d.ellipse([(x - 40 * p) * S, (y - 210 * p) * S, (x + 40 * p) * S, (y - 140 * p) * S],
                   outline=(90, 110, 150, int(255 * p)), width=int(12 * S))
-        d.text((x * S, (y - 100) * S), "ДОЛГ", font=font(40, 800), anchor="mm", fill=WHITE + (int(255 * p),))
+        d.text((x * S, (y - 100) * S), "DEBT", font=font(40, 800), anchor="mm", fill=WHITE + (int(255 * p),))
         arrow(d, (x + 250, y + 60), (x + 250, y - 90), MINT, 8, 26, ease_out(seg(p, 0.5, 1.0)))
 
     compare(d, t, T["saver"], T["debtor"], 520, T["saver_sub"], T["debtor_sub"], left, right, RED, MINT)
     if t > 2.6:
-        badge(d, 960, 960, "ОДНА И ТА ЖЕ ИНФЛЯЦИЯ — ДВА РАЗНЫХ ИТОГА", GOLD, seg(t, 2.6, 3.1))
+        badge(d, 960, 960, "SAME INFLATION — TWO OPPOSITE OUTCOMES", GOLD, seg(t, 2.6, 3.1))
     return fx
 
 
 def s19(d, t, D):
     """А сделать инфляцию нулевой? Это ловушка."""
-    fx = {"tone": (22, 18, 34), "energy": 0.8}
+    fx = {"tone": (34, 30, 18), "energy": 0.8}
     if t < 1.6:
         big_line(d, 420, T["zero_q"], t, 66, WHITE)
         if t > 0.8:
@@ -729,7 +729,7 @@ def s19(d, t, D):
 
 def s20(d, t, D):
     """Цены падают → покупку откладывают → заводы встают."""
-    fx = {"tone": (14, 16, 34), "energy": 0.6}
+    fx = {"tone": (34, 27, 14), "energy": 0.6}
     # ценник ползёт вниз
     pz = spring(seg(t, 0.05, 0.5))
     if pz > 0.02:
@@ -738,19 +738,19 @@ def s20(d, t, D):
         pricetag(d, 560, 380 + 120 * k, money(v) + " ₽", 300, int(255 * pz), size=56)
         arrow(d, (560, 330), (560, 300 + 140 * k), MINT, 6, 20, 1.0)
     if t > 1.0:
-        human(d, 1150, 760, 230 * spring(seg(t, 1.0, 1.5)), (150, 170, 220), 255)
+        human(d, 1150, 760, 230 * spring(seg(t, 1.0, 1.5)), (220, 191, 150), 255)
         if t > 1.6:
             badge(d, 1150, 460, T["wait"], CYAN, seg(t, 1.6, 2.1))
     if t > 2.6:
         for i in range(4):
             pp = spring(seg(t, 2.6 + i * 0.12, 3.0 + i * 0.12))
             if pp > 0.02:
-                human(d, 1340 + i * 120, 760, 190 * pp, (110, 130, 180), int(230 * pp))
+                human(d, 1340 + i * 120, 760, 190 * pp, (180, 151, 110), int(230 * pp))
         d.text((1500 * S, 870 * S), T["all_wait"], font=font(34, 800), anchor="mm",
                fill=GREY + (int(255 * seg(t, 3.2, 3.6)),))
     if t > 3.8:
         pf = spring(seg(t, 3.8, 4.3))
-        factory(d, 560, 820, 300 * pf, (54, 66, 100), int(255 * pf))
+        factory(d, 560, 820, 300 * pf, (100, 81, 54), int(255 * pf))
         d.text((560 * S, 880 * S), T["factory_stops"], font=font(32, 800), anchor="mm",
                fill=RED + (int(255 * seg(t, 4.1, 4.5)),))
         if t > 4.6:
@@ -793,7 +793,7 @@ def s21(d, t, D):
 
 def s22(d, t, D):
     """Цель — около четырёх процентов в год."""
-    fx = {"tone": (10, 24, 40), "energy": 1.0}
+    fx = {"tone": (40, 26, 10), "energy": 1.0}
     big_line(d, 230, T["target"], t, 56, WHITE, GOLD, T["target_sub"])
     if t > 0.8:
         zones = [(0.18, RED), (0.34, MINT), (0.48, (190, 120, 60))]
@@ -805,14 +805,14 @@ def s22(d, t, D):
                 d.text(((310 + 1300 * k) * S, 730 * S), txt, font=font(30, 800), anchor="mm",
                        fill=col + (int(255 * pp),))
     if t > 2.8:
-        badge(d, 960, 880, "ЭТО НЕ ОШИБКА — ЭТО ЗАМЫСЕЛ", GOLD, seg(t, 2.8, 3.3))
+        badge(d, 960, 880, "NOT A MISTAKE — A DESIGN", GOLD, seg(t, 2.8, 3.3))
     DUST.draw(d, t, 0.35)
     return fx
 
 
 def s23(d, t, D):
     """Ключевая ставка: кран, который перекрывает поток денег."""
-    fx = {"tone": (12, 22, 44), "energy": 1.0}
+    fx = {"tone": (44, 31, 12), "energy": 1.0}
     badge(d, 280, 150, T["key_rate"], CYAN, seg(t, 0.05, 0.5))
     p = spring(seg(t, 0.3, 0.9))
     if p > 0.02:
@@ -867,7 +867,7 @@ def graph(d, x0, y0, w, h, pts, t, color=MINT, label=None, fill_under=True):
 
 def s24(d, t, D):
     """Деньги — это договорённость."""
-    fx = {"tone": (14, 20, 42), "energy": 0.9}
+    fx = {"tone": (42, 31, 14), "energy": 0.9}
     if t < 2.0:
         big_line(d, 420, T["money_not_value"], t, 70, GREY)
         if t > 0.9:
@@ -877,15 +877,15 @@ def s24(d, t, D):
     big_line(d, 300, T["money_agreement"], tt, 92, WHITE, GOLD, T["agreement_sub"])
     if tt > 0.9:
         p = spring(seg(tt, 0.9, 1.5))
-        banknote(d, 960, 650, 520 * p, 260 * p, 255, (206, 188, 142), "₽")
+        banknote(d, 960, 650, 520 * p, 260 * p, 255, (206, 188, 142), "$")
         if tt > 1.5:
             pa = seg(tt, 1.5, 2.0)
-            for sgn, lab in ((-1, "ТЫ СОГЛАСЕН"), (1, "ВСЕ СОГЛАСНЫ")):
+            for sgn, lab in ((-1, "YOU AGREE"), (1, "EVERYONE AGREES")):
                 x = 960 + sgn * 300
                 rr(d, (x - 150, 760, x + 150, 816), 28, fill=(14, 24, 48, int(235 * pa)))
                 d.text((x * S, 788 * S), lab, font=font(28, 800), anchor="mm", fill=CYAN + (int(255 * pa),))
                 line(d, (x, 760), (960 + sgn * 120, 700), (90, 120, 170, int(160 * pa)), 2)
-            d.text((960 * S, 880 * S), "бумага и доверие — больше ничего",
+            d.text((960 * S, 880 * S), "paper and trust — nothing else",
                    font=font(34, 700), anchor="mm", fill=GREY + (int(255 * pa),))
     DUST.draw(d, t, 0.4)
     return fx
@@ -908,14 +908,14 @@ def s25(d, t, D):
             y = 700 + math.sin(ph * 3.0) * 60 + ph * 120
             coin(d, x, y, 26 * (1 - ph * 0.45), int(245 * (1 - ph * 0.8)))
         if t > 3.4:
-            d.text((1420 * S, 900 * S), "каждый день, понемногу", font=font(32, 700), anchor="mm",
+            d.text((1420 * S, 900 * S), "every day, little by little", font=font(32, 700), anchor="mm",
                    fill=GREY + (int(255 * seg(t, 3.4, 3.9)),))
     return fx
 
 
 def s26(d, t, D):
     """Финал: подписка и следующая тема."""
-    fx = {"tone": (12, 24, 46), "energy": 1.2}
+    fx = {"tone": (46, 32, 12), "energy": 1.2}
     p = spring(seg(t, 0.05, 0.55))
     d.text((960 * S, 400 * S), T["subscribe"], font=font(int(112 * (0.8 + 0.2 * p)), 800), anchor="mm",
            fill=WHITE + (int(255 * clamp(p)),))
@@ -953,7 +953,7 @@ SCENES = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, 
 
 def intro(d, t, D):
     """Холодный старт: название темы вспышкой, сразу в крючок."""
-    fx = {"tone": (12, 18, 40), "energy": 1.3}
+    fx = {"tone": (40, 29, 12), "energy": 1.3}
     p = spring(seg(t, 0.02, 0.5))
     d.text((960 * S, 470 * S), T["intro_title"], font=font(int(120 * (0.78 + 0.22 * p)), 800), anchor="mm",
            fill=WHITE + (int(255 * clamp(p)),))
