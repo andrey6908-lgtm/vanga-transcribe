@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import core as C
 from core import W, H, SS
 
-WOOD = (54, 36, 24); WOOD_HI = (86, 58, 36); BRASS = (196, 160, 70); WARM = (255, 196, 120)
+WOOD = (92, 62, 38); WOOD_HI = (142, 102, 62); BRASS = (214, 176, 84); WARM = (255, 196, 120)
 NATO_BLUE = (18, 38, 92)
 
 
@@ -47,6 +47,12 @@ def dver(state, side, t, dur, word=None, text=None, ang_ps=None):
     frame_in = (x0 + (x1 - x0) * 0.1, y0 + H * 0.06, x1 - (x1 - x0) * 0.1, y1 - H * 0.04)
     fx0, fy0, fx1, fy1 = frame_in
     d.rectangle([fx0 * SS - 10 * SS, fy0 * SS - 10 * SS, fx1 * SS + 10 * SS, fy1 * SS + 10 * SS], outline=(20, 14, 8, 255), width=14 * SS)
+    # ровный ключевой свет на весь проём всегда (не только в состояниях с явной подсветкой) — без
+    # него тёмное дерево на тёмном фоне типа none/darken почти сливалось в чёрное (проба 29.12)
+    key = Image.new("RGBA", im.size, (0, 0, 0, 0)); kd = ImageDraw.Draw(key)
+    kd.ellipse([(fx0 - 60) * SS, (fy0 - 120) * SS, (fx1 + 60) * SS, (fy0 + 420) * SS], fill=(255, 238, 205, 60))
+    im.alpha_composite(key.filter(ImageFilter.GaussianBlur(40 * SS)))
+    d = ImageDraw.Draw(im)
 
     if state == 1:   # zakryta_svet — закрыта, из-под неё полоса тёплого света, две тени на полу
         _door_leaf(d, fx0, fy0, fx1, fy1, 0.0)
