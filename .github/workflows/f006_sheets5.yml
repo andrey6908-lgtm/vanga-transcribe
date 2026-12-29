@@ -1,0 +1,65 @@
+name: f006_sheets5
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U pillow
+      - name: исходники из релизов (только ролики сценария)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src
+          for id in 1zWmuAMQEoY t9u3_TjBCRY gbrkffSNBGY uhxHAHOAUes C9SLZIhTtS0 -jLuKCP341c 1w-CT3rQgkI Ms45UdK3wbY rFFcSs-8LEQ zol2GsuMjng -eIBX6zQ7n4 duCguu-Y33c 81bqxP4x56g BczQl1MNe9c ITRwUDqEekQ 7O3EUw8WqCE OAPnigcSI8I lUwbvqh8C-g Ac88uOVuLvY Xli9DiZro9k pozner_bsPabPUf_Xk 9MB5zmstP2c gwQATclkyLs 6O8i5z0tpOI; do
+            gh release download f006-video-src --repo ${{ github.repository }} --dir src --clobber -p "${id}.*" || echo "нет $id в src"; done
+          for id in jCNfvxJDiiY PlDQaHGX-1k bNyg0doiN44 yTOnNYLZtMQ K479lkA6U8c w8ajxdoNVX0 faX4epBtE9s -YUOZOAGWXk ykSESohO3oU SoMlwXYKnf4 -rK2ge5L_4Q AaYLop9CPXs zfhuBuZvBC8 QgdQgY8o8Ls 4xBc3PPd8A8 X2gALEgKXt0.f616; do
+            gh release download f006-video-src2 --repo ${{ github.repository }} --dir src --clobber -p "${id}.*" || echo "нет $id в src2"; done
+          ls -la src
+      - name: листы каждые 5 с (6×4 = 2 мин на лист, секунда на плитке) + стоп-кадры
+        run: |
+          mkdir -p sheets stops
+          python - <<'PY'
+          import subprocess, pathlib, json
+          from PIL import Image, ImageDraw
+          src = pathlib.Path("src"); out = pathlib.Path("sheets"); stops = pathlib.Path("stops")
+          LIMIT = {"w8ajxdoNVX0": 360, "duCguu-Y33c": 2100}
+          STOPS = {"1zWmuAMQEoY":[6.0,10.5,22.5,30.0,45.0,60.5],"-jLuKCP341c":[12,200,402,1745],"lUwbvqh8C-g":[2,48,125,162,192],
+                   "Xli9DiZro9k":[2,14,32,100,252],"X2gALEgKXt0.f616":[42,72,132,482,645,662,1545,3718,4250],
+                   "pozner_bsPabPUf_Xk":[102,302,1682,1951,2107,2114,2122,2130,2510],"7O3EUw8WqCE":[32,82,192,252,292],
+                   "ITRwUDqEekQ":[22,42,112],"BczQl1MNe9c":[22,82,101],"81bqxP4x56g":[42,52,232],"9MB5zmstP2c":[2,30],"6O8i5z0tpOI":[2,82,302,652]}
+          results = []
+          for vid in sorted(src.iterdir()):
+              if vid.suffix.lower() not in (".mp4", ".webm", ".mkv"): continue
+              code = vid.stem
+              frdir = out / code; frdir.mkdir(parents=True, exist_ok=True)
+              lim = LIMIT.get(code)
+              cmd = ["ffmpeg","-y","-v","error","-i",str(vid)] + (["-t",str(lim)] if lim else []) + ["-vf","fps=1/5,scale=320:-1","-q:v","5",str(frdir/"f_%05d.jpg")]
+              r = subprocess.run(cmd, timeout=3000)
+              frames = sorted(frdir.glob("f_*.jpg")); n = len(frames)
+              cols, rows = 6, 4; tw, th = 320, 180; per = cols*rows; sheets = 0
+              for s0 in range(0, n, per):
+                  chunk = frames[s0:s0+per]; rws = (len(chunk)+cols-1)//cols
+                  sheet = Image.new("RGB", (cols*tw, rws*th), "black"); d = ImageDraw.Draw(sheet)
+                  for i, fp in enumerate(chunk):
+                      try: im = Image.open(fp).convert("RGB").resize((tw, th))
+                      except Exception: continue
+                      x, y = (i % cols)*tw, (i // cols)*th; sheet.paste(im, (x, y))
+                      sec = (s0+i)*5; d.rectangle([x, y, x+92, y+22], fill=(0,0,0)); d.text((x+4, y+4), "%d:%02d" % (sec//60, sec%60), fill=(255,230,40))
+                  sheets += 1; sheet.save(out / f"{code}_5s_{sheets:02d}.jpg", quality=72)
+              for sec in STOPS.get(code, []):
+                  subprocess.run(["ffmpeg","-y","-v","error","-ss",str(sec),"-i",str(vid),"-frames:v","1","-q:v","2",str(stops/f"stop_{code}_{int(sec*10):06d}.jpg")], timeout=600)
+              results.append({"code": code, "frames": n, "sheets": sheets, "rc": r.returncode}); print(code, n, "кадров", sheets, "листов")
+          json.dump(results, open(out/"_sheets5_results.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+      - name: в релиз f006-sheets5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view f006-sheets5 --repo ${{ github.repository }} >/dev/null 2>&1 || gh release create f006-sheets5 --repo ${{ github.repository }} --title "F006 листы каждые 5 с + стоп-кадры" --notes "auto"
+          gh release upload f006-sheets5 sheets/*_5s_*.jpg sheets/_sheets5_results.json --repo ${{ github.repository }} --clobber
+          ls stops | wc -l; tar cf stops.tar -C stops . && gh release upload f006-sheets5 stops.tar --repo ${{ github.repository }} --clobber
