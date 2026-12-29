@@ -1,0 +1,5 @@
+модель: large-v3, язык принудительно: en, обрезка 68.0-90.0с исходника, смещение прибавлено обратно
+
+[00:01:08.000 - 00:01:14.460] The government of Bosnia-Herzegovina, NATO will not automatically exclude any nation from joining.
+[00:01:15.380 - 00:01:19.520] At the same time, no country outside will be allowed to veto expansion.
+[00:01:26.520 - 00:01:29.820] We are not willing to create one.

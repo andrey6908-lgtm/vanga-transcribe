@@ -1,0 +1,206 @@
+[
+ {
+  "start": 68.0,
+  "end": 68.56,
+  "word": "The",
+  "p": 0.63
+ },
+ {
+  "start": 68.56,
+  "end": 68.88,
+  "word": "government",
+  "p": 0.96
+ },
+ {
+  "start": 68.88,
+  "end": 69.12,
+  "word": "of",
+  "p": 1.0
+ },
+ {
+  "start": 69.12,
+  "end": 69.52,
+  "word": "Bosnia",
+  "p": 1.0
+ },
+ {
+  "start": 69.52,
+  "end": 70.26,
+  "word": "-Herzegovina,",
+  "p": 0.96
+ },
+ {
+  "start": 70.34,
+  "end": 71.3,
+  "word": "NATO",
+  "p": 1.0
+ },
+ {
+  "start": 71.3,
+  "end": 71.58,
+  "word": "will",
+  "p": 0.75
+ },
+ {
+  "start": 71.58,
+  "end": 71.78,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 71.78,
+  "end": 72.32,
+  "word": "automatically",
+  "p": 1.0
+ },
+ {
+  "start": 72.32,
+  "end": 72.84,
+  "word": "exclude",
+  "p": 1.0
+ },
+ {
+  "start": 72.84,
+  "end": 73.42,
+  "word": "any",
+  "p": 1.0
+ },
+ {
+  "start": 73.42,
+  "end": 73.78,
+  "word": "nation",
+  "p": 1.0
+ },
+ {
+  "start": 73.78,
+  "end": 74.06,
+  "word": "from",
+  "p": 1.0
+ },
+ {
+  "start": 74.06,
+  "end": 74.46,
+  "word": "joining.",
+  "p": 1.0
+ },
+ {
+  "start": 75.16,
+  "end": 75.5,
+  "word": "At",
+  "p": 1.0
+ },
+ {
+  "start": 75.5,
+  "end": 75.64,
+  "word": "the",
+  "p": 1.0
+ },
+ {
+  "start": 75.64,
+  "end": 75.9,
+  "word": "same",
+  "p": 1.0
+ },
+ {
+  "start": 75.9,
+  "end": 76.2,
+  "word": "time,",
+  "p": 1.0
+ },
+ {
+  "start": 76.2,
+  "end": 76.36,
+  "word": "no",
+  "p": 1.0
+ },
+ {
+  "start": 76.36,
+  "end": 76.74,
+  "word": "country",
+  "p": 1.0
+ },
+ {
+  "start": 76.74,
+  "end": 77.12,
+  "word": "outside",
+  "p": 1.0
+ },
+ {
+  "start": 77.12,
+  "end": 78.02,
+  "word": "will",
+  "p": 1.0
+ },
+ {
+  "start": 78.02,
+  "end": 78.18,
+  "word": "be",
+  "p": 1.0
+ },
+ {
+  "start": 78.18,
+  "end": 78.48,
+  "word": "allowed",
+  "p": 1.0
+ },
+ {
+  "start": 78.48,
+  "end": 78.72,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 78.72,
+  "end": 79.0,
+  "word": "veto",
+  "p": 1.0
+ },
+ {
+  "start": 79.0,
+  "end": 79.52,
+  "word": "expansion.",
+  "p": 1.0
+ },
+ {
+  "start": 86.52,
+  "end": 87.2,
+  "word": "We",
+  "p": 0.95
+ },
+ {
+  "start": 87.2,
+  "end": 87.38,
+  "word": "are",
+  "p": 1.0
+ },
+ {
+  "start": 87.38,
+  "end": 87.6,
+  "word": "not",
+  "p": 1.0
+ },
+ {
+  "start": 87.6,
+  "end": 87.92,
+  "word": "willing",
+  "p": 1.0
+ },
+ {
+  "start": 87.92,
+  "end": 88.88,
+  "word": "to",
+  "p": 1.0
+ },
+ {
+  "start": 88.88,
+  "end": 89.36,
+  "word": "create",
+  "p": 1.0
+ },
+ {
+  "start": 89.36,
+  "end": 89.82,
+  "word": "one.",
+  "p": 0.98
+ }
+]

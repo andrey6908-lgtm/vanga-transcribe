@@ -1,0 +1,302 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 68.0,
+  "end": 74.46,
+  "text": " The government of Bosnia-Herzegovina, NATO will not automatically exclude any nation from joining.",
+  "tokens": [
+   50365,
+   440,
+   2463,
+   295,
+   22264,
+   12679,
+   12,
+   27934,
+   89,
+   1146,
+   5179,
+   1426,
+   11,
+   19419,
+   486,
+   406,
+   6772,
+   33536,
+   604,
+   4790,
+   490,
+   5549,
+   13,
+   50693
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1779621564424955,
+  "compression_ratio": 1.3161290322580645,
+  "no_speech_prob": 0.22294825315475464,
+  "words": [
+   {
+    "word": " The",
+    "start": 0.0,
+    "end": 0.56,
+    "probability": 0.625849187374115
+   },
+   {
+    "word": " government",
+    "start": 0.56,
+    "end": 0.88,
+    "probability": 0.9589802622795105
+   },
+   {
+    "word": " of",
+    "start": 0.88,
+    "end": 1.12,
+    "probability": 0.9970505237579346
+   },
+   {
+    "word": " Bosnia",
+    "start": 1.12,
+    "end": 1.52,
+    "probability": 0.9991124272346497
+   },
+   {
+    "word": "-Herzegovina,",
+    "start": 1.52,
+    "end": 2.26,
+    "probability": 0.9552644888559977
+   },
+   {
+    "word": " NATO",
+    "start": 2.34,
+    "end": 3.3,
+    "probability": 0.9965522289276123
+   },
+   {
+    "word": " will",
+    "start": 3.3,
+    "end": 3.58,
+    "probability": 0.7474705576896667
+   },
+   {
+    "word": " not",
+    "start": 3.58,
+    "end": 3.78,
+    "probability": 0.9996517896652222
+   },
+   {
+    "word": " automatically",
+    "start": 3.78,
+    "end": 4.32,
+    "probability": 0.9996377229690552
+   },
+   {
+    "word": " exclude",
+    "start": 4.32,
+    "end": 4.84,
+    "probability": 0.9996100068092346
+   },
+   {
+    "word": " any",
+    "start": 4.84,
+    "end": 5.42,
+    "probability": 0.9993263483047485
+   },
+   {
+    "word": " nation",
+    "start": 5.42,
+    "end": 5.78,
+    "probability": 0.9983130693435669
+   },
+   {
+    "word": " from",
+    "start": 5.78,
+    "end": 6.06,
+    "probability": 0.9994974136352539
+   },
+   {
+    "word": " joining.",
+    "start": 6.06,
+    "end": 6.46,
+    "probability": 0.9989215135574341
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 75.38,
+  "end": 79.52,
+  "text": " At the same time, no country outside will be allowed to veto expansion.",
+  "tokens": [
+   50734,
+   1711,
+   264,
+   912,
+   565,
+   11,
+   572,
+   1941,
+   2380,
+   486,
+   312,
+   4350,
+   281,
+   42910,
+   11260,
+   13,
+   50955
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1779621564424955,
+  "compression_ratio": 1.3161290322580645,
+  "no_speech_prob": 0.22294825315475464,
+  "words": [
+   {
+    "word": " At",
+    "start": 7.16,
+    "end": 7.5,
+    "probability": 0.9993599057197571
+   },
+   {
+    "word": " the",
+    "start": 7.5,
+    "end": 7.64,
+    "probability": 0.9998031258583069
+   },
+   {
+    "word": " same",
+    "start": 7.64,
+    "end": 7.9,
+    "probability": 0.9998676776885986
+   },
+   {
+    "word": " time,",
+    "start": 7.9,
+    "end": 8.2,
+    "probability": 0.9998672008514404
+   },
+   {
+    "word": " no",
+    "start": 8.2,
+    "end": 8.36,
+    "probability": 0.9995231628417969
+   },
+   {
+    "word": " country",
+    "start": 8.36,
+    "end": 8.74,
+    "probability": 0.9998372793197632
+   },
+   {
+    "word": " outside",
+    "start": 8.74,
+    "end": 9.12,
+    "probability": 0.9988558292388916
+   },
+   {
+    "word": " will",
+    "start": 9.12,
+    "end": 10.02,
+    "probability": 0.9977176189422607
+   },
+   {
+    "word": " be",
+    "start": 10.02,
+    "end": 10.18,
+    "probability": 0.9998749494552612
+   },
+   {
+    "word": " allowed",
+    "start": 10.18,
+    "end": 10.48,
+    "probability": 0.9996470212936401
+   },
+   {
+    "word": " to",
+    "start": 10.48,
+    "end": 10.72,
+    "probability": 0.9993526339530945
+   },
+   {
+    "word": " veto",
+    "start": 10.72,
+    "end": 11.0,
+    "probability": 0.997856080532074
+   },
+   {
+    "word": " expansion.",
+    "start": 11.0,
+    "end": 11.52,
+    "probability": 0.997893750667572
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 86.52,
+  "end": 89.82,
+  "text": " We are not willing to create one.",
+  "tokens": [
+   51291,
+   492,
+   366,
+   406,
+   4950,
+   281,
+   1884,
+   472,
+   13,
+   51465
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.1779621564424955,
+  "compression_ratio": 1.3161290322580645,
+  "no_speech_prob": 0.22294825315475464,
+  "words": [
+   {
+    "word": " We",
+    "start": 18.52,
+    "end": 19.2,
+    "probability": 0.9497736692428589
+   },
+   {
+    "word": " are",
+    "start": 19.2,
+    "end": 19.38,
+    "probability": 0.9993336796760559
+   },
+   {
+    "word": " not",
+    "start": 19.38,
+    "end": 19.6,
+    "probability": 0.9995524287223816
+   },
+   {
+    "word": " willing",
+    "start": 19.6,
+    "end": 19.92,
+    "probability": 0.9982916712760925
+   },
+   {
+    "word": " to",
+    "start": 19.92,
+    "end": 20.88,
+    "probability": 0.9986785054206848
+   },
+   {
+    "word": " create",
+    "start": 20.88,
+    "end": 21.36,
+    "probability": 0.999097466468811
+   },
+   {
+    "word": " one.",
+    "start": 21.36,
+    "end": 21.82,
+    "probability": 0.9767107367515564
+   }
+  ]
+ }
+]
