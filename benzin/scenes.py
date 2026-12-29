@@ -117,25 +117,28 @@ def price_board(d, cx, cy, value, a=255, w=420, label="АИ-95"):
     d.text((cx * S, (cy + 22) * S), "%.2f" % value, font=font(74, 800, True), anchor="mm", fill=GOLD + (a,))
 
 
-def feather(d, cx, cy, a=255, ang=0.0):
-    """Перо."""
+def feather(d, cx, cy, a=255, ang=0.0, s_=1.0):
+    """Перо: стержень с бородками."""
     pts = []
-    for i in range(14):
-        u = i / 13.0
-        x = cx + math.sin(u * 3.0 + ang) * 26 - u * 10
-        y = cy - 90 + u * 180
+    for i in range(18):
+        u = i / 17.0
+        x = cx + math.sin(u * 2.4 + ang) * 40 * s_ - u * 14 * s_
+        y = cy - 150 * s_ + u * 300 * s_
         pts.append((x, y))
     prev = None
     for p_ in pts:
         if prev:
-            line(d, prev, p_, (210, 225, 250, a), 5)
+            line(d, prev, p_, (225, 235, 255, a), 7 * s_)
         prev = p_
-    for i in range(12):
-        u = i / 11.0
-        x = cx + math.sin(u * 3.0 + ang) * 26 - u * 10
-        y = cy - 86 + u * 170
-        line(d, (x, y), (x - 26 + u * 8, y - 16), (180, 200, 240, int(a * 0.8)), 3)
-        line(d, (x, y), (x + 26 - u * 8, y - 16), (180, 200, 240, int(a * 0.8)), 3)
+    for i in range(16):
+        u = i / 15.0
+        x = cx + math.sin(u * 2.4 + ang) * 40 * s_ - u * 14 * s_
+        y = cy - 144 * s_ + u * 288 * s_
+        wdt = (1 - abs(u - 0.45) * 1.5) * 64 * s_
+        if wdt < 6:
+            continue
+        line(d, (x, y), (x - wdt, y - 22 * s_), (195, 215, 250, int(a * 0.85)), 4 * s_)
+        line(d, (x, y), (x + wdt, y - 22 * s_), (195, 215, 250, int(a * 0.85)), 4 * s_)
 
 
 def rocket(d, cx, cy, s_=1.0, a=255, col=RED, flame=1.0):
@@ -533,13 +536,13 @@ def s20(d, t, D):
     pr = seg(t, 0.1, 0.9)
     y = 880 - 520 * ease_out(pr, 2)
     rocket(d, 620, y, 1.2, 255, RED, 1.0)
-    d.text((620 * S, 240 * S), T["rocket"], font=font(46, 800), anchor="mm",
+    d.text((520 * S, 220 * S), T["rocket"], font=fit_font(d, T["rocket"], 620, 46, 800), anchor="mm",
            fill=RED + (int(255 * ease_out(seg(t, 0.5, 1.0))),))
     if t > 1.2:
         pf = seg(t, 1.2, D * 0.92)
         fy = 300 + 520 * ease_io(pf)
-        feather(d, 1340, fy, 255, math.sin(t * 1.6) * 0.6)
-        d.text((1340 * S, 240 * S), T["feather"], font=font(46, 800), anchor="mm",
+        feather(d, 1400, fy, 255, math.sin(t * 1.6) * 0.6, 1.25)
+        d.text((1400 * S, 220 * S), T["feather"], font=fit_font(d, T["feather"], 760, 46, 800), anchor="mm",
                fill=CYAN + (int(255 * ease_out(seg(t, 1.4, 1.9))),))
     return fx
 
@@ -554,7 +557,7 @@ def s21(d, t, D):
     rr(d, (960 - 470 * pl, 500, 960 + 470 * pl, 508), 4, fill=RED + (235,))
     if t > 0.8:
         rocket(d, 480, 700, 0.9, int(235 * seg(t, 0.8, 1.2)), RED, 1.0)
-        feather(d, 1440, 700, int(235 * seg(t, 1.0, 1.4)), math.sin(t * 1.4) * 0.5)
+        feather(d, 1440, 700, int(235 * seg(t, 1.0, 1.4)), math.sin(t * 1.4) * 0.5, 1.2)
     if t / D > 0.66:
         pp = ease_out(seg(t / D, 0.66, 0.92))
         d.text((960 * S, 900 * S), "ПОДНИМАЮТ СРАЗУ. ОПУСКАЮТ МЕДЛЕННО.", font=fit_font(d, "ПОДНИМАЮТ СРАЗУ. ОПУСКАЮТ МЕДЛЕННО.", 1500, 44, 800),
