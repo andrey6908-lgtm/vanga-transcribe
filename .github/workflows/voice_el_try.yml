@@ -2,6 +2,9 @@ name: voice_el_try
 on:
   workflow_dispatch:
     inputs:
+      task:
+        description: "готовая задача: только скачать (пусто = озвучить заново)"
+        default: ""
       voice:
         description: "ID голоса ElevenLabs"
         default: "DODLEQrClDo8wCz460ld"
@@ -21,6 +24,7 @@ jobs:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
           VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
           VOICE: ${{ inputs.voice }}
+          TASK: ${{ inputs.task }}
           TEXT: ${{ inputs.text }}
         run: |
           python3 - <<'PY'
@@ -35,6 +39,26 @@ jobs:
               with urllib.request.urlopen(r, timeout=120) as resp:
                   b = resp.read()
               return b if raw else json.loads(b.decode())
+
+          def fetch(tid):
+              """Скачивание: штатный путь, запасной — ссылка из состояния задачи."""
+              try:
+                  return req("GET", "/api/v1/client/tasks/%s/download" % tid, raw=True)
+              except Exception as e:
+                  print("штатный путь не дал файл: %s" % str(e)[:120])
+                  st = req("GET", "/api/v1/client/tasks/%s/state" % tid)
+                  u = st.get("result_download_url") or ""
+                  print("ссылка из состояния:", u[:120])
+                  return req("GET", u, raw=True)
+
+          TASK = os.environ.get("TASK", "").strip()
+          if TASK:
+              audio = fetch(TASK)
+              os.makedirs("eltry", exist_ok=True)
+              open("eltry/proba_el.mp3", "wb").write(audio)
+              print("скачано: %.1f КБ" % (len(audio) / 1024))
+              print("баланс:", req("GET", "/api/v1/client/balance"))
+              raise SystemExit(0)
 
           variants = [
             ("elevenlabs_voice_id + engine", {"text": TEXT, "elevenlabs_voice_id": V, "voice_engine": "elevenlabs", "auto_start": True}),
@@ -68,7 +92,7 @@ jobs:
               if s in ("completed", "done", "finished", "success"): break
               if s in ("failed", "error", "cancelled", "canceled"): raise SystemExit("задача не удалась: %s" % st.get("error_message"))
               time.sleep(3)
-          audio = req("GET", st.get("result_download_url") or "/api/v1/client/tasks/%s/download" % tid, raw=True)
+          audio = fetch(tid)
           os.makedirs("eltry", exist_ok=True)
           open("eltry/proba_el.mp3", "wb").write(audio)
           print("готово: %.1f КБ, способ: %s" % (len(audio)/1024, name))
