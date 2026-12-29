@@ -299,7 +299,7 @@ def lower_third(d, t, txt, y=980, color=CYAN):
     f = font(32, 700)
     w = d.textlength(txt, font=f) + 54 * S
     x0 = 120 * S - (1 - p) * 200 * S
-    d.rounded_rectangle([x0, (y - 26) * S, x0 + w * p, (y + 26) * S], radius=26 * S, fill=(10, 18, 38, int(225 * p)))
+    d.rounded_rectangle([x0, (y - 26) * S, x0 + w * p, (y + 26) * S], radius=26 * S, fill=(10, 38, 28, int(225 * p)))
     d.rounded_rectangle([x0, (y - 26) * S, x0 + 7 * S, (y + 26) * S], radius=4 * S, fill=color + (255,))
     if p > 0.55:
         d.text((x0 + 28 * S, y * S), txt, font=f, anchor="lm", fill=WHITE + (int(255 * seg(p, 0.55, 1)),))
@@ -381,7 +381,7 @@ def human(d, x, y, h=170, color=WHITE, a=255, arm=0.0, step=0.0, head_r=None):
 def house(d, x, y, w=220, color=(60, 140, 112), a=255, windows=True, lit=GOLD):
     hh = w * 0.62
     rr(d, (x - w / 2, y - hh, x + w / 2, y), 6, fill=color + (a,))
-    poly(d, [(x - w / 2 - 14, y - hh), (x, y - hh - w * 0.33), (x + w / 2 + 14, y - hh)], fill=(84, 112, 174, a))
+    poly(d, [(x - w / 2 - 14, y - hh), (x, y - hh - w * 0.33), (x + w / 2 + 14, y - hh)], fill=(84, 174, 142, a))
     if windows:
         for i in (-1, 1):
             for j in (0, 1):
@@ -393,13 +393,13 @@ def factory(d, x, y, w=260, color=(54, 128, 102), a=255):
     rr(d, (x - w / 2, y - w * 0.42, x + w / 2, y), 4, fill=color + (a,))
     for i in range(3):
         cx = x - w * 0.3 + i * w * 0.3
-        rr(d, (cx - w * 0.055, y - w * 0.72, cx + w * 0.055, y - w * 0.42), 3, fill=(70, 98, 156, a))
+        rr(d, (cx - w * 0.055, y - w * 0.72, cx + w * 0.055, y - w * 0.42), 3, fill=(70, 156, 125, a))
 
 
 def crane(d, x, y, h=320, a=255, color=(96, 190, 157)):
     line(d, (x, y), (x, y - h), color + (a,), 9)
     line(d, (x - h * 0.42, y - h * 0.92), (x + h * 0.2, y - h * 0.92), color + (a,), 8)
-    line(d, (x - h * 0.3, y - h * 0.92), (x - h * 0.3, y - h * 0.62), (150, 170, 220, a), 3)
+    line(d, (x - h * 0.3, y - h * 0.92), (x - h * 0.3, y - h * 0.62), (150, 220, 196, a), 3)
     rr(d, (x - h * 0.35, y - h * 0.62, x - h * 0.25, y - h * 0.54), 2, fill=GOLD + (a,))
 
 

@@ -16,7 +16,7 @@ T = {
     "this_is": "THIS IS INFLATION",
     "your_money": "AND IT IS RUNNING RIGHT NOW",
     "promise": "IN TWO MINUTES YOU WILL UNDERSTAND IT\nBETTER THAN NINE PEOPLE OUT OF TEN",
-    "promise_small": "and on the way you will see the trick your supermarket pulls on you every week",
+    "promise_small": "and you will see the trick your supermarket pulls on you every week",
     "promise_badge": "THE TRICK — IN THE SECOND MINUTE",
     # 5 the core
     "not_expensive": "IT IS NOT THAT EVERYTHING GETS DEARER",
@@ -86,7 +86,7 @@ T = {
     "danger_zone": "OVERHEATING",
     "key_rate": "INTEREST RATE",
     "rate_up": "RATE UP",
-    "credit_dear": "BORROWING GETS DEARER",
+    "credit_dear": "LOANS GET DEARER",
     "money_less": "LESS MONEY MOVING",
     "prices_brake": "PRICES SLOW DOWN",
     # 24-26 finale

@@ -46,10 +46,10 @@ def pack(d, cx, cy, w=200, h=250, a=255, label="", sub="", col=(200, 141, 70), s
     rr(d, (cx - ww / 2 + 8, cy - hh * 0.12, cx + ww / 2 - 8, cy + hh * 0.3), 6, fill=(240, 245, 255, int(a * 0.92)))
     if label:
         f = fit_font(d, label, ww * 0.8, 34, 800)
-        d.text((cx * S, (cy + hh * 0.09) * S), label, font=f, anchor="mm", fill=(20, 30, 54, a))
+        d.text((cx * S, (cy + hh * 0.09) * S), label, font=f, anchor="mm", fill=(54, 40, 20, a))
     if sub:
         f2 = fit_font(d, sub, ww * 0.8, 22, 700)
-        d.text((cx * S, (cy + hh * 0.22) * S), sub, font=f2, anchor="mm", fill=(90, 104, 134, a))
+        d.text((cx * S, (cy + hh * 0.22) * S), sub, font=f2, anchor="mm", fill=(134, 116, 90, a))
     for i in range(3):
         rr(d, (cx - ww * 0.3 + i * ww * 0.22, cy - hh * 0.36, cx - ww * 0.22 + i * ww * 0.22, cy - hh * 0.2),
            3, fill=(255, 255, 255, int(a * 0.45)))
@@ -65,13 +65,13 @@ def fish(d, cx, cy, r=34, a=255, col=(230, 170, 110)):
     poly(d, [(cx - r, cy), (cx - r * 0.2, cy - r * 0.55), (cx + r * 0.55, cy - r * 0.45),
              (cx + r, cy), (cx + r * 0.55, cy + r * 0.45), (cx - r * 0.2, cy + r * 0.55)], fill=col + (a,))
     poly(d, [(cx - r, cy), (cx - r * 1.5, cy - r * 0.45), (cx - r * 1.5, cy + r * 0.45)], fill=col + (a,))
-    circle(d, cx + r * 0.45, cy - r * 0.12, r * 0.1, fill=(20, 32, 56, a))
+    circle(d, cx + r * 0.45, cy - r * 0.12, r * 0.1, fill=(56, 41, 20, a))
 
 
 def magnifier(d, cx, cy, r=120, a=255):
-    circle(d, cx, cy, r, fill=(170, 220, 255, int(a * 0.12)))
-    circle(d, cx, cy, r, outline=(210, 230, 255, a), width=8)
-    line(d, (cx + r * 0.72, cy + r * 0.72), (cx + r * 1.5, cy + r * 1.5), (210, 230, 255, a), 16)
+    circle(d, cx, cy, r, fill=(255, 214, 170, int(a * 0.12)))
+    circle(d, cx, cy, r, outline=(255, 235, 210, a), width=8)
+    line(d, (cx + r * 0.72, cy + r * 0.72), (cx + r * 1.5, cy + r * 1.5), (255, 235, 210, a), 16)
 
 
 def stamp(d, cx, cy, txt, a=255, col=RED, rot=-0.18, w=440):
@@ -145,7 +145,7 @@ def compare(d, t, left, right, y=600, lab_l="", lab_r="", draw_l=None, draw_r=No
         if lab_r:
             d.text((1360 * S, (y + 210) * S), lab_r, font=font(30, 700), anchor="mm", fill=GREY + (int(255 * pr),))
     if pl > 0.5:
-        line(d, (960, y - 180), (960, y + 180), (70, 90, 130, int(200 * pl)), 3)
+        line(d, (960, y - 180), (960, y + 180), (130, 105, 70, int(200 * pl)), 3)
 
 
 # ═════════════════════════ СЦЕНЫ ═════════════════════════
@@ -323,11 +323,11 @@ def s06(d, t, D):
     # вода и песок
     p = ease_out(seg(t, 0, 0.5))
     if p > 0.02:
-        rr(d, (0, 700, W, H), 0, fill=(26, 74, 112, int(240 * p)))
+        rr(d, (0, 700, W, H), 0, fill=(112, 71, 26, int(240 * p)))
         for i in range(6):
             yy = 720 + i * 60
             off = math.sin(t * 1.2 + i) * 30
-            line(d, (0, yy), (W, yy + 6), (60, 120, 170, int(120 * p)), 4)
+            line(d, (0, yy), (W, yy + 6), (170, 118, 60, int(120 * p)), 4)
         poly(d, [(430, 760), (960, 560), (1490, 760)], fill=(206, 178, 118, int(250 * p)))
         d.text((960 * S, 200 * S), T["island"], font=font(54, 800), anchor="mm",
                fill=(230, 200, 140, int(255 * p)), track=8)
@@ -392,8 +392,8 @@ def s08(d, t, D):
     floor = 760
     p0 = ease_out(seg(t, 0, 0.35))
     if p0 > 0.02:
-        rr(d, (420, floor, 1500, floor + 38), 8, fill=(48, 66, 108, int(255 * p0)))
-        rr(d, (470, floor + 38, 1450, 980), 4, fill=(28, 42, 76, int(255 * p0)))
+        rr(d, (420, floor, 1500, floor + 38), 8, fill=(108, 83, 48, int(255 * p0)))
+        rr(d, (470, floor + 38, 1450, 980), 4, fill=(76, 56, 28, int(255 * p0)))
         human(d, 480, floor, 250 * p0, (230, 195, 150), int(255 * p0), arm=0.25 * pulse(t, 1.2))
     fish(d, 760, floor - 120, 130 * spring(seg(t, 0.05, 0.5)), 255)
     if t > 0.6:
@@ -423,7 +423,7 @@ def s09(d, t, D):
         if p < 0.02:
             continue
         x = 400 + i * 560
-        rr(d, (x - 230, 380, x + 230, 700), 18, fill=(14, 24, 48, int(238 * p)))
+        rr(d, (x - 230, 380, x + 230, 700), 18, fill=(48, 34, 14, int(238 * p)))
         rr(d, (x - 230, 380, x + 230, 388), 4, fill=col + (int(255 * p),))
         if kind == "coins":
             for j in range(6):
@@ -454,7 +454,7 @@ def s10(d, t, D):
     # кухонная полка
     p = spring(seg(t, 0.8, 1.4))
     if p > 0.02:
-        rr(d, (420, 760, 1500, 790), 6, fill=(64, 82, 124, int(255 * p)))
+        rr(d, (420, 760, 1500, 790), 6, fill=(124, 99, 64, int(255 * p)))
         pack(d, 700, 640, 190, 240, int(255 * p), "FLOUR", T["was_kilo"], (180, 128, 62))
         pack(d, 960, 650, 160, 220, int(255 * p), "GRAIN", "", (180, 110, 70))
         pack(d, 1210, 645, 170, 230, int(255 * p), "SUGAR", "", (90, 150, 120))
@@ -532,8 +532,8 @@ def s13(d, t, D):
         cx, cy = 960, 330
         poly(d, [(cx - 150 * pe, cy), (cx, cy - 80 * pe), (cx + 150 * pe, cy), (cx, cy + 80 * pe)],
              fill=(235, 242, 255, int(240 * pe)))
-        circle(d, cx + math.sin(t * 1.4) * 26, cy, 46 * pe, fill=(40, 80, 140, int(255 * pe)))
-        circle(d, cx + math.sin(t * 1.4) * 26, cy, 20 * pe, fill=(10, 16, 32, int(255 * pe)))
+        circle(d, cx + math.sin(t * 1.4) * 26, cy, 46 * pe, fill=(140, 96, 40, int(255 * pe)))
+        circle(d, cx + math.sin(t * 1.4) * 26, cy, 20 * pe, fill=(32, 23, 10, int(255 * pe)))
     if t > 0.9:
         pricetag(d, 620, 640, "$1.99", 300, int(255 * spring(seg(t, 0.9, 1.4))), size=72)
         d.text((620 * S, 740 * S), T["why_hide"], font=font(32, 800), anchor="mm",
@@ -543,7 +543,7 @@ def s13(d, t, D):
         pw = spring(seg(t, 2.2, 2.7))
         rr(d, (1120, 600, 1680, 690), 10, fill=(236, 240, 250, int(245 * pw)))
         d.text((1400 * S, 645 * S), "net weight 900 g", font=font(22, 600), anchor="mm",
-               fill=(120, 130, 155, int(255 * pw)))
+               fill=(155, 141, 120, int(255 * pw)))
         d.text((1400 * S, 740 * S), T["why_hide2"], font=font(32, 800), anchor="mm",
                fill=RED + (int(255 * seg(t, 2.5, 3.0)),))
         cross(d, 1400, 820, 40, RED, seg(t, 2.7, 3.2), 9)
@@ -644,9 +644,9 @@ def s17(d, t, D):
     if p > 0.02:
         cx, cy = 660, 580
         poly(d, [(cx - 150 * p, cy + 130), (cx - 110 * p, cy - 90), (cx + 110 * p, cy - 90), (cx + 150 * p, cy + 130)],
-             fill=(90, 110, 150, int(255 * p)))
+             fill=(150, 125, 90, int(255 * p)))
         d.ellipse([(cx - 60 * p) * S, (cy - 160 * p) * S, (cx + 60 * p) * S, (cy - 60 * p) * S],
-                  outline=(90, 110, 150, int(255 * p)), width=int(16 * S))
+                  outline=(150, 125, 90, int(255 * p)), width=int(16 * S))
         d.text((cx * S, (cy + 40) * S), "DEBT", font=font(44, 800), anchor="mm", fill=WHITE + (int(255 * p),))
         d.text((cx * S, (cy + 200) * S), T["debt_same"], font=font(32, 800), anchor="mm",
                fill=CYAN + (int(255 * p),))
@@ -675,9 +675,9 @@ def s18(d, t, D):
 
     def right(x, y, p):
         human(d, x, y + 210, 300 * p, (140, 210, 180), int(255 * p))
-        rr(d, (x - 150 * p, y - 160, x + 150 * p, y - 40), 12, fill=(90, 110, 150, int(255 * p)))
+        rr(d, (x - 150 * p, y - 160, x + 150 * p, y - 40), 12, fill=(150, 125, 90, int(255 * p)))
         d.ellipse([(x - 40 * p) * S, (y - 210 * p) * S, (x + 40 * p) * S, (y - 140 * p) * S],
-                  outline=(90, 110, 150, int(255 * p)), width=int(12 * S))
+                  outline=(150, 125, 90, int(255 * p)), width=int(12 * S))
         d.text((x * S, (y - 100) * S), "DEBT", font=font(40, 800), anchor="mm", fill=WHITE + (int(255 * p),))
         arrow(d, (x + 250, y + 60), (x + 250, y - 90), MINT, 8, 26, ease_out(seg(p, 0.5, 1.0)))
 
@@ -715,8 +715,8 @@ def s19(d, t, D):
             x = cx - 340 * p + R * (1 - math.cos(ang)) * 1.13
             y = cy - R * math.sin(ang) * (1 - k)
             arc.append((x * S, y * S))
-        d.line(arc, fill=(198, 208, 228, int(255 * p)), width=int(14 * S), joint="curve")
-        circle(d, cx - 340 * p, cy, 18 * p, fill=(150, 165, 195, int(255 * p)))
+        d.line(arc, fill=(228, 215, 198, int(255 * p)), width=int(14 * S), joint="curve")
+        circle(d, cx - 340 * p, cy, 18 * p, fill=(195, 176, 150, int(255 * p)))
         circle(d, cx + 150 * p, cy - 16, 44 * p, fill=MINT + (int(255 * p),))
         d.text(((cx + 150) * S, (cy - 16) * S), "0 %", font=font(int(40 * p), 800), anchor="mm",
                fill=(10, 30, 24, int(255 * p)))
@@ -797,7 +797,7 @@ def s22(d, t, D):
     big_line(d, 230, T["target"], t, 56, WHITE, GOLD, T["target_sub"])
     if t > 0.8:
         zones = [(0.18, RED), (0.34, MINT), (0.48, (190, 120, 60))]
-        scale_bar(d, 310, 620, 1300, 60, 0.30, seg(t, 0.8, 2.2), zones, "4 %")
+        scale_bar(d, 310, 620, 1300, 60, 0.26, seg(t, 0.8, 2.2), zones, "2 %")
         labs = [(T["deflation_zone"], 0.09, RED), (T["ok_zone"], 0.35, MINT), (T["danger_zone"], 0.76, (210, 150, 80))]
         for txt, k, col in labs:
             pp = seg(t, 1.6, 2.1)
@@ -817,10 +817,10 @@ def s23(d, t, D):
     p = spring(seg(t, 0.3, 0.9))
     if p > 0.02:
         # труба и вентиль
-        rr(d, (260, 500, 1660, 660), 16, fill=(44, 58, 94, int(255 * p)))
-        rr(d, (260, 500, 1660, 512), 6, fill=(66, 86, 134, int(255 * p)))
+        rr(d, (260, 500, 1660, 660), 16, fill=(94, 74, 44, int(255 * p)))
+        rr(d, (260, 500, 1660, 512), 6, fill=(134, 106, 66, int(255 * p)))
         valve(d, 820, 400, 120 * p, int(255 * p), angle=ease_out(seg(t, 1.4, 2.6)) * 2.2)
-        rr(d, (786, 470, 854, 510), 8, fill=(150, 175, 220, int(255 * p)))
+        rr(d, (786, 470, 854, 510), 8, fill=(220, 190, 150, int(255 * p)))
     # поток монет сужается
     k = ease_out(seg(t, 1.6, 3.2), 2)
     for i in range(14):
@@ -838,7 +838,7 @@ def s23(d, t, D):
         if pp < 0.02:
             continue
         x = 300 + i * 440
-        rr(d, (x - 190, 760, x + 190, 850), 14, fill=(14, 24, 48, int(238 * pp)))
+        rr(d, (x - 190, 760, x + 190, 850), 14, fill=(48, 34, 14, int(238 * pp)))
         rr(d, (x - 190, 760, x - 182, 850), 4, fill=(CYAN if i < 3 else MINT) + (int(255 * pp),))
         f = fit_font(d, txt, 350, 32, 800)
         d.text((x * S, 805 * S), txt, font=f, anchor="mm", fill=WHITE + (int(255 * pp),))
@@ -882,9 +882,9 @@ def s24(d, t, D):
             pa = seg(tt, 1.5, 2.0)
             for sgn, lab in ((-1, "YOU AGREE"), (1, "EVERYONE AGREES")):
                 x = 960 + sgn * 300
-                rr(d, (x - 150, 760, x + 150, 816), 28, fill=(14, 24, 48, int(235 * pa)))
+                rr(d, (x - 150, 760, x + 150, 816), 28, fill=(48, 34, 14, int(235 * pa)))
                 d.text((x * S, 788 * S), lab, font=font(28, 800), anchor="mm", fill=CYAN + (int(255 * pa),))
-                line(d, (x, 760), (960 + sgn * 120, 700), (90, 120, 170, int(160 * pa)), 2)
+                line(d, (x, 760), (960 + sgn * 120, 700), (170, 136, 90, int(160 * pa)), 2)
             d.text((960 * S, 880 * S), "paper and trust — nothing else",
                    font=font(34, 700), anchor="mm", fill=GREY + (int(255 * pa),))
     DUST.draw(d, t, 0.4)

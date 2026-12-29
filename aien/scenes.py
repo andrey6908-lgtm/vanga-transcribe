@@ -47,7 +47,7 @@ def tile(d, cx, cy, txt, num=None, w=None, h=96, a=255, col=(32, 104, 79), ink=W
         rr(d, (cx - w / 2 - 8 * glow, cy - h / 2 - 8 * glow, cx + w / 2 + 8 * glow, cy + h / 2 + 8 * glow),
            16, fill=GOLD + (int(70 * glow),))
     rr(d, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 14, fill=col + (a,))
-    rr(d, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 14, outline=(120, 170, 255, int(a * 0.8)), width=3)
+    rr(d, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 14, outline=(120, 255, 205, int(a * 0.8)), width=3)
     d.text((cx * S, (cy - (10 if num is not None else 0)) * S), txt, font=f, anchor="mm", fill=ink + (a,))
     if num is not None:
         fn = font(24, 700, True)
@@ -60,7 +60,7 @@ def vector_col(d, cx, cy, vals, p=1.0, h=360, a=255, size=26, color=MINT):
     n = len(vals)
     step = h / n
     f = font(size, 700, True)
-    rr(d, (cx - 92, cy - h / 2 - 16, cx + 92, cy + h / 2 + 16), 12, fill=(14, 22, 48, int(a * 0.92)))
+    rr(d, (cx - 92, cy - h / 2 - 16, cx + 92, cy + h / 2 + 16), 12, fill=(14, 48, 37, int(a * 0.92)))
     rr(d, (cx - 92, cy - h / 2 - 16, cx + 92, cy + h / 2 + 16), 12, outline=color + (int(a * 0.5),), width=2)
     k = int(n * clamp(p) + 0.001)
     for i, v in enumerate(vals[:k]):
@@ -89,7 +89,7 @@ def net(d, x0, y0, x1, y1, t=0.0, layers=(4, 6, 6, 4), a=255, flow=1.0, dim=0.5)
                 w = (t * 0.55 * flow) % 1.6
                 act = clamp(1 - abs(w - phase) * 3.2)
                 al = int(a * (0.07 * dim + 0.55 * act))
-                line(d, (ax, ay), (bx, by), (90, 150, 240, al), 1.6 + 2.2 * act)
+                line(d, (ax, ay), (bx, by), (90, 240, 183, al), 1.6 + 2.2 * act)
     # узлы
     for li, col in enumerate(pts):
         phase = li / max(1, nl - 1)
@@ -97,7 +97,7 @@ def net(d, x0, y0, x1, y1, t=0.0, layers=(4, 6, 6, 4), a=255, flow=1.0, dim=0.5)
         act = clamp(1 - abs(w - phase) * 3.0)
         for (x, y) in col:
             r = 9 + 5 * act
-            circle(d, x, y, r + 6 * act, fill=(70, 200, 255, int(a * 0.18 * act)))
+            circle(d, x, y, r + 6 * act, fill=(70, 255, 168, int(a * 0.18 * act)))
             circle(d, x, y, r, fill=(150 + int(90 * act), 210 + int(40 * act), 255, a))
     return pts
 
@@ -114,7 +114,7 @@ def prob_bars(d, cx, y0, items, p=1.0, w=640, bh=52, gap=16, hl=0, a=255, show_v
             continue
         col = GOLD if i == hl else (72, 220, 164)
         ink = (10, 34, 26) if i == hl else WHITE
-        rr(d, (cx - w / 2, y - bh / 2, cx + w / 2, y + bh / 2), bh / 2, fill=(14, 22, 46, int(a * 0.85)))
+        rr(d, (cx - w / 2, y - bh / 2, cx + w / 2, y + bh / 2), bh / 2, fill=(14, 46, 35, int(a * 0.85)))
         bw = w * (v / mx) * pi
         rr(d, (cx - w / 2, y - bh / 2, cx - w / 2 + max(bh, bw), y + bh / 2), bh / 2, fill=col + (a,))
         d.text(((cx - w / 2 + 26) * S, y * S), name, font=f, anchor="lm", fill=ink + (a,))
@@ -138,7 +138,7 @@ def space_cloud(d, cx, cy, rx, ry, t, a=255, alpha_mul=1.0):
         xx = cx + (x * math.cos(ang) - y * math.sin(ang) * 0.35) * rx
         yy = cy + (y * 0.55 + math.sin(t * 0.5 + i) * 0.015) * ry
         r = 2.2 + 3.4 * z
-        circle(d, xx, yy, r, fill=(110, 170, 255, int(a * 0.5 * z * alpha_mul)))
+        circle(d, xx, yy, r, fill=(110, 255, 200, int(a * 0.5 * z * alpha_mul)))
 
 
 def dot_label(d, x, y, txt, color=CYAN, a=255, size=34, up=True, r=13):
@@ -164,7 +164,7 @@ def grid_attn(d, cx, cy, words, weights, t, cell=118, a=255):
                fill=(30 + int(225 * v), 60 + int(160 * v), 110 + int(145 * v), int(a * (0.22 + 0.78 * v))))
             if v > 0.6:
                 d.text(((x + cell / 2) * S, (y + cell / 2) * S), "%d" % int(v * 100), font=font(26, 800, True),
-                       anchor="mm", fill=(8, 14, 30, int(a * 0.9)))
+                       anchor="mm", fill=(8, 30, 23, int(a * 0.9)))
     for i, wd in enumerate(words):
         d.text(((x0 - 22) * S, (y0 + i * cell + cell / 2) * S), wd, font=f, anchor="rm", fill=WHITE + (a,))
         d.text(((x0 + i * cell + cell / 2) * S, (y0 - 26) * S), wd, font=f, anchor="mm", fill=GREY + (a,))
@@ -225,11 +225,11 @@ def valley(d, cx, cy, wid, hei, t, ball_p=1.0, a=255):
     prev = None
     for p_ in pts:
         if prev:
-            line(d, prev, p_, (90, 140, 220, int(a * 0.95)), 5)
+            line(d, prev, p_, (90, 220, 171, int(a * 0.95)), 5)
         prev = p_
     # заливка под кривой
     poly(d, pts + [(cx + wid / 2, cy + hei * 0.6), (cx - wid / 2, cy + hei * 0.6)],
-         fill=(24, 46, 96, int(a * 0.35)))
+         fill=(24, 96, 71, int(a * 0.35)))
     # шарик: движется от края к минимуму ступенями
     steps = 7
     k = clamp(ball_p)
@@ -301,7 +301,7 @@ def s03(d, t, D):
         cross(d, 960, 246, 72, RED, seg(t, 1.2, 1.9), 12)
     if t / D > 0.52:
         p = ease_out(seg(t / D, 0.52, 0.8))
-        rr(d, (520, 860, 1400, 976), 22, fill=(14, 24, 52, int(230 * p)))
+        rr(d, (520, 860, 1400, 976), 22, fill=(14, 52, 39, int(230 * p)))
         d.text((960 * S, 896 * S), T["only_one"], font=font(30, 700), anchor="mm", fill=GREY + (int(255 * p),))
         d.text((960 * S, 944 * S), T["only_one2"], font=font(42, 800), anchor="mm", fill=GOLD + (int(255 * p),))
     return fx
@@ -322,7 +322,7 @@ def s04(d, t, D):
     # шкала прохождения ролика
     if t > 2.0:
         p = seg(t, 2.0, 2.5)
-        rr(d, (560, 800, 1360, 826), 13, fill=(16, 26, 54, int(220 * p)))
+        rr(d, (560, 800, 1360, 826), 13, fill=(16, 54, 41, int(220 * p)))
         rr(d, (560, 800, 560 + 160, 826), 13, fill=CYAN + (int(235 * p),))
         for i, lab in enumerate(("TOKENS", "MEANING", "CHOICE", "TRAINING", "ILLNESS")):
             x = 600 + i * 190
@@ -522,7 +522,7 @@ def s11(d, t, D):
             x = 300 + i * 40
             hgt = max(3, 26 * (0.35 ** (i / 6.0)))
             pp = seg(t / D, 0.66 + i * 0.004, 0.76 + i * 0.004)
-            rr(d, (x, 880 - hgt * pp, x + 24, 880), 4, fill=(60, 110, 190, int(220 * pp)))
+            rr(d, (x, 880 - hgt * pp, x + 24, 880), 4, fill=(60, 190, 141, int(220 * pp)))
     return fx
 
 
@@ -536,7 +536,7 @@ def s12(d, t, D):
             continue
         x = 400 + i * 560
         rr(d, (x - 230, 250 - 60 * (1 - p), x + 230, 360 - 60 * (1 - p)), 18,
-           fill=(16, 26, 54, int(235 * clamp(p))))
+           fill=(16, 54, 41, int(235 * clamp(p))))
         rr(d, (x - 230, 250 - 60 * (1 - p), x - 222, 360 - 60 * (1 - p)), 4, fill=col + (int(255 * p),))
         d.text((x * S, (305 - 60 * (1 - p)) * S), txt, font=fit_font(d, txt, 420, 38, 800), anchor="mm",
                fill=WHITE + (int(255 * clamp(p)),))
@@ -621,18 +621,18 @@ def gauge(d, cx, cy, r, value, t, label="", a=255, color=GOLD):
 def scales(d, cx, cy, tilt, left, right, t, a=255):
     """Весы с двумя надписями: tilt −1…+1 — перекос."""
     ang = tilt * 0.17
-    line(d, (cx, cy + 180), (cx, cy - 40), (130, 160, 210, a), 10)
+    line(d, (cx, cy + 180), (cx, cy - 40), (130, 210, 180, a), 10)
     x1 = cx - 330 * math.cos(ang)
     y1 = cy - 40 + 330 * math.sin(ang)
     x2 = cx + 330 * math.cos(ang)
     y2 = cy - 40 - 330 * math.sin(ang)
-    line(d, (x1, y1), (x2, y2), (150, 180, 230, a), 9)
+    line(d, (x1, y1), (x2, y2), (150, 230, 200, a), 9)
     for (x, y, txt, col) in ((x1, y1, left, RED), (x2, y2, right, MINT)):
-        line(d, (x, y), (x, y + 70), (110, 140, 190, a), 4)
-        rr(d, (x - 210, y + 70, x + 210, y + 162), 16, fill=(16, 26, 54, int(a * 0.95)))
+        line(d, (x, y), (x, y + 70), (110, 190, 160, a), 4)
+        rr(d, (x - 210, y + 70, x + 210, y + 162), 16, fill=(16, 54, 41, int(a * 0.95)))
         rr(d, (x - 210, y + 70, x - 202, y + 162), 4, fill=col + (a,))
         d.text((x * S, (y + 116) * S), txt, font=fit_font(d, txt, 380, 38, 800), anchor="mm", fill=WHITE + (a,))
-    rr(d, (cx - 120, cy + 180, cx + 120, cy + 200), 10, fill=(110, 140, 190, a))
+    rr(d, (cx - 120, cy + 180, cx + 120, cy + 200), 10, fill=(110, 190, 160, a))
 
 
 def s14(d, t, D):
@@ -647,8 +647,8 @@ def s14(d, t, D):
             pp = spring(seg(t, 1.1, 1.6))
             dy = 20 * (1 - pp)
             rr(d, (1500, 120 - dy, 1680, 390 - dy), 10,
-               fill=(52, 80, 140, int(240 * pp)), outline=(140, 180, 240, int(240 * pp)), width=4)
-            rr(d, (1520, 145 - dy, 1660, 300 - dy), 6, fill=(38, 62, 112, int(220 * pp)))
+               fill=(52, 140, 109, int(240 * pp)), outline=(140, 240, 202, int(240 * pp)), width=4)
+            rr(d, (1520, 145 - dy, 1660, 300 - dy), 6, fill=(38, 112, 86, int(220 * pp)))
             circle(d, 1648, 260 - dy, 11, fill=GOLD + (int(255 * pp),))
             d.text((1590 * S, (430 - dy) * S), T["lock"], font=font(26, 700), anchor="mm",
                    fill=GREY + (int(230 * pp),))
@@ -672,7 +672,7 @@ def s14(d, t, D):
         d.text((640 * S, 830 * S), T["same_word"], font=font(44, 800), anchor="mm", fill=WHITE + (int(255 * p),))
         d.text((1280 * S, 830 * S), T["diff_sense"], font=font(44, 800), anchor="mm", fill=GOLD + (int(255 * p),))
         rr(d, (900, 806, 1020, 854), 24, fill=(255, 120, 150, int(200 * p)))
-        d.text((960 * S, 830 * S), "≠", font=font(40, 800), anchor="mm", fill=(10, 16, 34, int(255 * p)))
+        d.text((960 * S, 830 * S), "≠", font=font(40, 800), anchor="mm", fill=(10, 34, 26, int(255 * p)))
     return fx
 
 
@@ -687,13 +687,13 @@ def s15(d, t, D):
         for i in range(5):
             off = i * 12
             rr(d, (760 - off, 330 + off - 40 * (1 - p), 1160 - off, 740 + off - 40 * (1 - p)), 10,
-               fill=(226, 232, 244, int(245 * p)) if i == 4 else (150, 164, 192, int(220 * p)))
+               fill=(226, 232, 244, int(245 * p)) if i == 4 else (150, 192, 177, int(220 * p)))
         lines = T["rules_book"].split("\n")
         for i, ln in enumerate(lines):
             d.text(((960 - 48) * S, (430 + i * 56) * S), ln, font=font(44, 800), anchor="mm",
-                   fill=(26, 38, 70, int(255 * p)))
+                   fill=(26, 70, 55, int(255 * p)))
         for i in range(7):
-            rr(d, (790 - 48, 560 + i * 26, 1110 - 48, 568 + i * 26), 4, fill=(120, 136, 170, int(200 * p)))
+            rr(d, (790 - 48, 560 + i * 26, 1110 - 48, 568 + i * 26), 4, fill=(120, 170, 152, int(200 * p)))
     if t > 1.6:
         cross(d, 912, 530, 230, RED, seg(t, 1.6, 2.4), 16)
     if t / D > 0.64:
@@ -717,9 +717,9 @@ def s16(d, t, D):
     # закрытое слово
     ph = spring(seg(t, 0.5, 1.0))
     if ph > 0.01:
-        rr(d, (x0 + tw, 340, x0 + tw + 230, 420), 10, fill=(50, 62, 96, int(245 * ph)))
+        rr(d, (x0 + tw, 340, x0 + tw + 230, 420), 10, fill=(50, 96, 81, int(245 * ph)))
         for i in range(7):
-            rr(d, (x0 + tw + 14 + i * 30, 364, x0 + tw + 36 + i * 30, 396), 4, fill=(140, 156, 190, int(235 * ph)))
+            rr(d, (x0 + tw + 14 + i * 30, 364, x0 + tw + 36 + i * 30, 396), 4, fill=(140, 190, 172, int(235 * ph)))
     if t > 1.2:
         d.text((960 * S, 490 * S), T["guess_it"], font=font(40, 700), anchor="mm",
                fill=CYAN + (int(255 * ease_out(seg(t, 1.2, 1.7))),))
@@ -791,7 +791,7 @@ def s18(d, t, D):
         d.text((960 * S, 890 * S), txt, font=f, anchor="mm", fill=GOLD + (255,))
     if t / D > 0.66:
         p = spring(seg(t / D, 0.66, 0.92))
-        rr(d, (560, 980 - 40 * (1 - p), 1360, 1060 - 40 * (1 - p)), 18, fill=(18, 30, 64, int(240 * p)))
+        rr(d, (560, 980 - 40 * (1 - p), 1360, 1060 - 40 * (1 - p)), 18, fill=(18, 64, 49, int(240 * p)))
         d.text((760 * S, (1020 - 40 * (1 - p)) * S), T["tries_label"], font=font(32, 700), anchor="mm",
                fill=GREY + (int(255 * p),))
         d.text((1150 * S, (1020 - 40 * (1 - p)) * S), T["tries_count"], font=font(46, 800), anchor="mm",
@@ -846,7 +846,7 @@ def s20(d, t, D):
                  RED + (235,), 7)
     if t / D > 0.6:
         p = spring(seg(t / D, 0.6, 0.9))
-        rr(d, (1120, 380 - 40 * (1 - p), 1800, 540 - 40 * (1 - p)), 22, fill=(18, 32, 70, int(245 * p)))
+        rr(d, (1120, 380 - 40 * (1 - p), 1800, 540 - 40 * (1 - p)), 22, fill=(18, 70, 52, int(245 * p)))
         d.text((1460 * S, (436 - 40 * (1 - p)) * S), T["only_numbers"], font=font(62, 800), anchor="mm",
                fill=GOLD + (int(255 * p),))
         d.text((1460 * S, (500 - 40 * (1 - p)) * S), T["only_numbers_sub"],
@@ -878,9 +878,9 @@ def s21(d, t, D):
     if t > 1.8:
         p = ease_out(seg(t, 1.8, 2.4))
         # пустая полка фактов
-        rr(d, (1120, 480, 1760, 800), 16, outline=(120, 150, 200, int(220 * p)), width=4)
+        rr(d, (1120, 480, 1760, 800), 16, outline=(120, 200, 170, int(220 * p)), width=4)
         for i in range(3):
-            line(d, (1120, 480 + (i + 1) * 80), (1760, 480 + (i + 1) * 80), (90, 120, 170, int(200 * p)), 3)
+            line(d, (1120, 480 + (i + 1) * 80), (1760, 480 + (i + 1) * 80), (90, 170, 140, int(200 * p)), 3)
         d.text((1440 * S, 860 * S), T["facts_empty"], font=font(40, 800), anchor="mm",
                fill=(255, 140, 170) + (int(255 * p),))
         if p > 0.7:
@@ -901,7 +901,7 @@ def s22(d, t, D):
         p = spring(seg(t, 2.1 + i * 0.35, 2.6 + i * 0.35))
         if p <= 0.01:
             continue
-        rr(d, (x - 190, 600 - 30 * (1 - p), x + 190, 690 - 30 * (1 - p)), 18, fill=(14, 22, 48, int(240 * p)))
+        rr(d, (x - 190, 600 - 30 * (1 - p), x + 190, 690 - 30 * (1 - p)), 18, fill=(14, 48, 37, int(240 * p)))
         d.text((x * S, (645 - 30 * (1 - p)) * S), txt, font=fit_font(d, txt, 330, 44, 800), anchor="mm",
                fill=col + (int(255 * p),))
     if t / D > 0.74:
@@ -982,7 +982,7 @@ def s25(d, t, D):
         d.text((960 * S, 880 * S), T["guess_next"], font=font(40, 700), anchor="mm", fill=CYAN + (int(255 * p),))
     if t / D > 0.72:
         p = spring(seg(t / D, 0.72, 0.96))
-        rr(d, (420, 940 - 30 * (1 - p), 1500, 1040 - 30 * (1 - p)), 22, fill=(18, 32, 70, int(245 * p)))
+        rr(d, (420, 940 - 30 * (1 - p), 1500, 1040 - 30 * (1 - p)), 22, fill=(18, 70, 52, int(245 * p)))
         d.text((960 * S, (990 - 30 * (1 - p)) * S), T["indistinguishable"], font=font(58, 800), anchor="mm",
                fill=GOLD + (int(255 * p),))
     DUST.draw(d, t, 0.5)
