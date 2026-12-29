@@ -1752,35 +1752,85 @@
     "style": "zona",
     "pos": "right",
     "scale": "country",
-    "zones": [
+    "date": "карта условная",
+    "size": "small",
+    "region_poly": [
      {
       "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 70.0,
-        "lat": 70.0
-       },
-       {
-        "name": "",
-        "lon": 170.0,
-        "lat": 70.0
-       },
-       {
-        "name": "",
-        "lon": 170.0,
-        "lat": 50.0
-       },
-       {
-        "name": "",
-        "lon": 70.0,
-        "lat": 50.0
-       }
-      ]
+      "lon": 60.0,
+      "lat": 68.5
+     },
+     {
+      "name": "",
+      "lon": 73.0,
+      "lat": 73.0
+     },
+     {
+      "name": "",
+      "lon": 90.0,
+      "lat": 75.5
+     },
+     {
+      "name": "",
+      "lon": 110.0,
+      "lat": 74.0
+     },
+     {
+      "name": "",
+      "lon": 130.0,
+      "lat": 72.0
+     },
+     {
+      "name": "",
+      "lon": 141.0,
+      "lat": 66.0
+     },
+     {
+      "name": "",
+      "lon": 139.0,
+      "lat": 59.0
+     },
+     {
+      "name": "",
+      "lon": 131.0,
+      "lat": 52.0
+     },
+     {
+      "name": "",
+      "lon": 118.0,
+      "lat": 50.5
+     },
+     {
+      "name": "",
+      "lon": 104.0,
+      "lat": 50.3
+     },
+     {
+      "name": "",
+      "lon": 92.0,
+      "lat": 50.5
+     },
+     {
+      "name": "",
+      "lon": 85.0,
+      "lat": 50.0
+     },
+     {
+      "name": "",
+      "lon": 73.0,
+      "lat": 54.0
+     },
+     {
+      "name": "",
+      "lon": 61.0,
+      "lat": 54.5
+     },
+     {
+      "name": "",
+      "lon": 60.0,
+      "lat": 60.0
      }
-    ],
-    "date": "карта условная",
-    "size": "small"
+    ]
    },
    {
     "type": "kartochki",
@@ -7025,7 +7075,7 @@
    {
     "type": "karta",
     "style": "kolco",
-    "pos": "right",
+    "pos": "tr",
     "scale": "city",
     "points": [
      {
@@ -7034,7 +7084,8 @@
       "lat": 50.46
      }
     ],
-    "date": "1998"
+    "date": "1998",
+    "size": "small"
    }
   ],
   "sounds": [
@@ -7170,7 +7221,7 @@
     "type": "dokument",
     "style": "fonar",
     "pos": "left",
-    "asset": "state_kyiv_1998.png",
+    "asset": "state_kyiv_1998_qa.png",
     "perevod": "А если Россия не пустит… Если дойдёт до конфликта?"
    },
    {
@@ -7345,7 +7396,7 @@
     "type": "ikonka",
     "name": "question_mark",
     "anim": "puls",
-    "zone": "tr",
+    "zone": "right",
     "size": 200
    },
    {
@@ -7378,37 +7429,13 @@
    {
     "type": "karta",
     "style": "zona",
-    "pos": "left",
+    "pos": "tl",
     "scale": "country",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 82.0
-       },
-       {
-        "name": "",
-        "lon": 180.0,
-        "lat": 82.0
-       },
-       {
-        "name": "",
-        "lon": 180.0,
-        "lat": 41.0
-       },
-       {
-        "name": "",
-        "lon": 20.0,
-        "lat": 41.0
-       }
-      ]
-     }
-    ],
     "date": "1998",
-    "size": "small"
+    "size": "small",
+    "countries": [
+     "RUS"
+    ]
    },
    {
     "type": "slovo",
@@ -7448,7 +7475,7 @@
     "type": "dokument",
     "style": "fonar",
     "pos": "right",
-    "asset": "state_kyiv_1998.png",
+    "asset": "state_kyiv_1998_qa.png",
     "perevod": "но принимают его"
    },
    {
@@ -7544,7 +7571,7 @@
     "type": "dokument",
     "style": "fonar",
     "pos": "left",
-    "asset": "state_kyiv_1998.png"
+    "asset": "state_kyiv_1998_qa.png"
    },
    {
     "type": "caption",
@@ -7757,35 +7784,85 @@
     "style": "zona",
     "pos": "right",
     "scale": "country",
-    "zones": [
+    "date": "карта условная",
+    "size": "small",
+    "region_poly": [
      {
       "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 60.0,
-        "lat": 77.0
-       },
-       {
-        "name": "",
-        "lon": 170.0,
-        "lat": 77.0
-       },
-       {
-        "name": "",
-        "lon": 170.0,
-        "lat": 51.0
-       },
-       {
-        "name": "",
-        "lon": 60.0,
-        "lat": 51.0
-       }
-      ]
+      "lon": 60.0,
+      "lat": 68.5
+     },
+     {
+      "name": "",
+      "lon": 73.0,
+      "lat": 73.0
+     },
+     {
+      "name": "",
+      "lon": 90.0,
+      "lat": 75.5
+     },
+     {
+      "name": "",
+      "lon": 110.0,
+      "lat": 74.0
+     },
+     {
+      "name": "",
+      "lon": 130.0,
+      "lat": 72.0
+     },
+     {
+      "name": "",
+      "lon": 141.0,
+      "lat": 66.0
+     },
+     {
+      "name": "",
+      "lon": 139.0,
+      "lat": 59.0
+     },
+     {
+      "name": "",
+      "lon": 131.0,
+      "lat": 52.0
+     },
+     {
+      "name": "",
+      "lon": 118.0,
+      "lat": 50.5
+     },
+     {
+      "name": "",
+      "lon": 104.0,
+      "lat": 50.3
+     },
+     {
+      "name": "",
+      "lon": 92.0,
+      "lat": 50.5
+     },
+     {
+      "name": "",
+      "lon": 85.0,
+      "lat": 50.0
+     },
+     {
+      "name": "",
+      "lon": 73.0,
+      "lat": 54.0
+     },
+     {
+      "name": "",
+      "lon": 61.0,
+      "lat": 54.5
+     },
+     {
+      "name": "",
+      "lon": 60.0,
+      "lat": 60.0
      }
-    ],
-    "date": "карта условная",
-    "size": "small"
+    ]
    },
    {
     "type": "slovo",
@@ -7853,7 +7930,7 @@
   "kind": "foto",
   "base": {
    "type": "photo",
-   "asset": "albright_2012_01.jpg",
+   "asset": "albright_2013_01.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -7871,7 +7948,7 @@
    {
     "type": "caption",
     "who": "Мадлен Олбрайт",
-    "year": "2012"
+    "year": "2013"
    }
   ],
   "sounds": [
@@ -8296,7 +8373,19 @@
      }
     ],
     "date": "2007",
-    "size": "small"
+    "size": "small",
+    "points": [
+     {
+      "name": "Новосибирск",
+      "lon": 82.92,
+      "lat": 55.03
+     },
+     {
+      "name": "Москва",
+      "lon": 37.62,
+      "lat": 55.75
+     }
+    ]
    },
    {
     "type": "caption",
@@ -8496,35 +8585,102 @@
     "style": "zona",
     "pos": "center",
     "scale": "country",
-    "zones": [
+    "date": "2021",
+    "allow_overlap": true,
+    "region_poly": [
      {
       "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 60.0,
-        "lat": 77.0
-       },
-       {
-        "name": "",
-        "lon": 170.0,
-        "lat": 77.0
-       },
-       {
-        "name": "",
-        "lon": 170.0,
-        "lat": 51.0
-       },
-       {
-        "name": "",
-        "lon": 60.0,
-        "lat": 51.0
-       }
-      ]
+      "lon": 60.0,
+      "lat": 68.5
+     },
+     {
+      "name": "",
+      "lon": 73.0,
+      "lat": 73.0
+     },
+     {
+      "name": "",
+      "lon": 90.0,
+      "lat": 75.5
+     },
+     {
+      "name": "",
+      "lon": 110.0,
+      "lat": 74.0
+     },
+     {
+      "name": "",
+      "lon": 130.0,
+      "lat": 72.0
+     },
+     {
+      "name": "",
+      "lon": 141.0,
+      "lat": 66.0
+     },
+     {
+      "name": "",
+      "lon": 139.0,
+      "lat": 59.0
+     },
+     {
+      "name": "",
+      "lon": 131.0,
+      "lat": 52.0
+     },
+     {
+      "name": "",
+      "lon": 118.0,
+      "lat": 50.5
+     },
+     {
+      "name": "",
+      "lon": 104.0,
+      "lat": 50.3
+     },
+     {
+      "name": "",
+      "lon": 92.0,
+      "lat": 50.5
+     },
+     {
+      "name": "",
+      "lon": 85.0,
+      "lat": 50.0
+     },
+     {
+      "name": "",
+      "lon": 73.0,
+      "lat": 54.0
+     },
+     {
+      "name": "",
+      "lon": 61.0,
+      "lat": 54.5
+     },
+     {
+      "name": "",
+      "lon": 60.0,
+      "lat": 60.0
      }
     ],
-    "date": "2021",
-    "allow_overlap": true
+    "points": [
+     {
+      "name": "Обь",
+      "lon": 73.4,
+      "lat": 61.0
+     },
+     {
+      "name": "Енисей",
+      "lon": 92.9,
+      "lat": 56.0
+     },
+     {
+      "name": "Лена",
+      "lon": 127.0,
+      "lat": 62.0
+     }
+    ]
    }
   ],
   "sounds": [],
