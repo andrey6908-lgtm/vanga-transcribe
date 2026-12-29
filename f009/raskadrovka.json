@@ -2072,7 +2072,7 @@
   "base": {
    "type": "video",
    "asset": "bXNUvrm2VTs",
-   "s0": 72,
+   "s0": 125,
    "motion": "zoom_in",
    "crop": {
     "x": 0.15,
@@ -3237,7 +3237,12 @@
    "asset": "XptkGHmfIWg",
    "s0": 46,
    "motion": "zoom_in",
-   "cut_logo": true
+   "crop": {
+    "x": 0.12,
+    "y": 0.08,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -8950,7 +8955,7 @@
   "base": {
    "type": "video",
    "asset": "bXNUvrm2VTs",
-   "s0": 120,
+   "s0": 125,
    "motion": "zoom_in",
    "crop": {
     "x": 0.15,
@@ -10603,7 +10608,7 @@
   "base": {
    "type": "video",
    "asset": "bXNUvrm2VTs",
-   "s0": 30,
+   "s0": 125,
    "motion": "zoom_in",
    "crop": {
     "x": 0.15,
@@ -10710,7 +10715,12 @@
    "asset": "XptkGHmfIWg",
    "s0": 122,
    "motion": "pan_r",
-   "cut_logo": true
+   "crop": {
+    "x": 0.12,
+    "y": 0.08,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -10967,37 +10977,13 @@
   "overlays": [
    {
     "type": "karta",
-    "style": "zakras",
+    "style": "zona",
     "pos": "right",
     "scale": "country",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 22.0,
-        "lat": 52.5
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 52.5
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 44.0
-       },
-       {
-        "name": "",
-        "lon": 22.0,
-        "lat": 44.0
-       }
-      ]
-     }
-    ],
-    "date": "по роману · карта условная"
+    "date": "по роману · карта условная",
+    "countries": [
+     "UKR"
+    ]
    },
    {
     "type": "caption",
@@ -11107,34 +11093,46 @@
     "style": "zakras",
     "pos": "center",
     "scale": "country",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": -10.0,
-        "lat": 70.0
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 70.0
-       },
-       {
-        "name": "",
-        "lon": 40.0,
-        "lat": 36.0
-       },
-       {
-        "name": "",
-        "lon": -10.0,
-        "lat": 36.0
-       }
-      ]
-     }
+    "date": "по роману · карта условная",
+    "countries": [
+     "FRA",
+     "DEU",
+     "GBR",
+     "IRL",
+     "ITA",
+     "ESP",
+     "PRT",
+     "BEL",
+     "NLD",
+     "LUX",
+     "DNK",
+     "NOR",
+     "SWE",
+     "FIN",
+     "POL",
+     "CZE",
+     "SVK",
+     "HUN",
+     "AUT",
+     "CHE",
+     "ROU",
+     "BGR",
+     "GRC",
+     "SRB",
+     "HRV",
+     "BIH",
+     "SVN",
+     "MKD",
+     "ALB",
+     "MNE",
+     "EST",
+     "LVA",
+     "LTU",
+     "BLR",
+     "UKR",
+     "MDA"
     ],
-    "date": "по роману · карта условная"
+    "fade": true
    },
    {
     "type": "caption",
@@ -11196,7 +11194,12 @@
    "asset": "XptkGHmfIWg",
    "s0": 12,
    "motion": "zoom_out",
-   "cut_logo": true
+   "crop": {
+    "x": 0.12,
+    "y": 0.08,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -11253,7 +11256,12 @@
    "s0": 152,
    "motion": "zoom_in",
    "darken": 0.4,
-   "cut_logo": true
+   "crop": {
+    "x": 0.12,
+    "y": 0.08,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -11293,7 +11301,12 @@
    "asset": "XptkGHmfIWg",
    "s0": 180,
    "motion": "pan_r",
-   "cut_logo": true
+   "crop": {
+    "x": 0.12,
+    "y": 0.08,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -11327,7 +11340,12 @@
    "asset": "XptkGHmfIWg",
    "s0": 88,
    "motion": "zoom_out",
-   "cut_logo": true
+   "crop": {
+    "x": 0.12,
+    "y": 0.08,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -11582,7 +11600,12 @@
    "s0": 125,
    "motion": "zoom_in",
    "darken": 0.5,
-   "cut_logo": true
+   "crop": {
+    "x": 0.12,
+    "y": 0.08,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -12151,37 +12174,45 @@
   "overlays": [
    {
     "type": "karta",
-    "style": "zakras",
+    "style": "zona",
     "pos": "right",
     "scale": "country",
-    "zones": [
+    "date": "2023-2024",
+    "countries": [
+     "FIN",
+     "SWE"
+    ],
+    "lines": [
      {
-      "name": "",
-      "coords": [
+      "points": [
        {
         "name": "",
-        "lon": 20.0,
-        "lat": 70.0
+        "lon": 28.5,
+        "lat": 69.0
        },
        {
         "name": "",
-        "lon": 31.0,
-        "lat": 70.0
+        "lon": 29.9,
+        "lat": 67.7
        },
        {
         "name": "",
-        "lon": 31.0,
-        "lat": 60.0
+        "lon": 30.0,
+        "lat": 65.0
        },
        {
         "name": "",
-        "lon": 20.0,
-        "lat": 60.0
+        "lon": 29.6,
+        "lat": 63.1
+       },
+       {
+        "name": "",
+        "lon": 28.0,
+        "lat": 60.6
        }
       ]
      }
-    ],
-    "date": "2023-2024"
+    ]
    },
    {
     "type": "caption",
@@ -12332,7 +12363,7 @@
     "name": "wall",
     "anim": "puls",
     "zone": "left",
-    "size": 200
+    "size": 240
    },
    {
     "type": "caption",
@@ -12580,21 +12611,22 @@
   "block": 12,
   "kind": "dokument",
   "base": {
-   "type": "photo",
-   "asset": "un_press_2025.png",
+   "type": "video",
+   "asset": "un_ga_ukraine_vote_24022025",
+   "s0": 85,
    "darken": 0.5
   },
   "overlays": [
    {
     "type": "dokument",
-    "style": "fonar",
+    "style": "podlet",
     "pos": "center",
     "asset": "un_press_2025.png"
    },
    {
     "type": "caption",
-    "who": "ООН",
-    "year": "пресс-релиз, 24 февраля 2025"
+    "who": "press.un.org",
+    "year": "24.02.2025"
    }
   ],
   "sounds": [
@@ -12879,14 +12911,20 @@
    "asset": "ipQsnI38pUk",
    "s0": 20,
    "motion": "zoom_in",
-   "crop_y": 0.0
+   "crop_y": 0.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
     "type": "chislo",
     "mode": "listki",
     "items": [
-     "23.02 → 23.03.2022"
+     "23.02 — 23.03.2022"
     ]
    },
    {
@@ -14005,7 +14043,7 @@
    "right": {
     "type": "video",
     "asset": "bXNUvrm2VTs",
-    "s0": 75,
+    "s0": 125,
     "motion": "zoom_in",
     "crop": {
      "x": 0.15,
@@ -14064,7 +14102,10 @@
     ],
     "effect": "podsvetka",
     "zone": "top",
-    "highlight_index": 2
+    "highlight": [
+     2,
+     4
+    ]
    },
    {
     "type": "caption",
@@ -14353,7 +14394,9 @@
     "mode": "listki",
     "items": [
      "21 ФЕВРАЛЯ 1997"
-    ]
+    ],
+    "zone": "bl",
+    "allow_overlap": true
    },
    {
     "type": "caption",
@@ -14389,7 +14432,7 @@
   "overlays": [
    {
     "type": "prizyv",
-    "text": "Он или она? Напишите в комментариях\\nПодпишитесь на канал"
+    "text": "Он или она? Напишите в комментариях\nПодпишитесь на канал"
    },
    {
     "type": "split",
