@@ -971,7 +971,11 @@
     "style": "podlet",
     "pos": "right",
     "asset": "albright_nyt_2022_p1.png",
-    "perevod": "историческая ошибка"
+    "perevod": "историческая ошибка",
+    "rect": {
+     "x": 0.5,
+     "y": 0.115
+    }
    },
    {
     "type": "caption",
@@ -7196,7 +7200,11 @@
     "style": "fonar",
     "pos": "left",
     "asset": "state_kyiv_1998_qa.png",
-    "perevod": "А если Россия не пустит… Если дойдёт до конфликта?"
+    "perevod": "А если Россия не пустит… Если дойдёт до конфликта?",
+    "rect": {
+     "x": 0.5,
+     "y": 0.3
+    }
    },
    {
     "type": "caption",
@@ -7450,7 +7458,11 @@
     "style": "fonar",
     "pos": "right",
     "asset": "state_kyiv_1998_qa.png",
-    "perevod": "но принимают его"
+    "perevod": "но принимают его",
+    "rect": {
+     "x": 0.5,
+     "y": 0.77
+    }
    },
    {
     "type": "caption",
@@ -7545,7 +7557,12 @@
     "type": "dokument",
     "style": "fonar",
     "pos": "left",
-    "asset": "state_kyiv_1998_qa.png"
+    "asset": "state_kyiv_1998_qa.png",
+    "rect": {
+     "x": 0.5,
+     "y": 0.65
+    },
+    "perevod": "Я не уверена, что поняла последнюю часть"
    },
    {
     "type": "caption",
@@ -11756,7 +11773,11 @@
     "type": "dokument",
     "style": "razvorot",
     "pos": "center",
-    "asset": "albright_nyt_2022_p1.png"
+    "asset": "albright_nyt_2022_p1.png",
+    "rect": {
+     "x": 0.5,
+     "y": 0.115
+    }
    },
    {
     "type": "caption",
@@ -11790,7 +11811,11 @@
     "pos": "center",
     "asset": "albright_nyt_2022_p1.png",
     "at": 0.0,
-    "until": 1.15
+    "until": 1.15,
+    "rect": {
+     "x": 0.5,
+     "y": 0.115
+    }
    },
    {
     "type": "foto",
@@ -11954,7 +11979,11 @@
     "pos": "right",
     "asset": "albright_nyt_2022_p1.png",
     "at": 0.0,
-    "until": 1.5
+    "until": 1.5,
+    "rect": {
+     "x": 0.5,
+     "y": 0.75
+    }
    },
    {
     "type": "chislo",
@@ -12286,7 +12315,11 @@
     "type": "dokument",
     "style": "fonar",
     "pos": "center",
-    "asset": "albright_nyt_2022_p2.png"
+    "asset": "albright_nyt_2022_p2.png",
+    "rect": {
+     "x": 0.5,
+     "y": 0.75
+    }
    },
    {
     "type": "caption",
@@ -12321,7 +12354,11 @@
     "style": "fonar",
     "pos": "center",
     "asset": "albright_nyt_2022_p2.png",
-    "perevod": "в дипломатической изоляции, с подорванной экономикой и стратегически уязвимой"
+    "perevod": "в дипломатической изоляции, с подорванной экономикой и стратегически уязвимой",
+    "rect": {
+     "x": 0.5,
+     "y": 0.75
+    }
    },
    {
     "type": "caption",
@@ -12806,7 +12843,11 @@
     "perevod": "может",
     "word": "MAY",
     "at": 0.0,
-    "until": 1.75
+    "until": 1.75,
+    "rect": {
+     "x": 0.5,
+     "y": 0.75
+    }
    },
    {
     "type": "chislo",
@@ -12984,7 +13025,11 @@
     "type": "dokument",
     "style": "podlet",
     "pos": "right",
-    "asset": "albright_nyt_2022_p1.png"
+    "asset": "albright_nyt_2022_p1.png",
+    "rect": {
+     "x": 0.5,
+     "y": 0.115
+    }
    },
    {
     "type": "caption",
