@@ -258,7 +258,7 @@ def _molfar_page(tt, d, t):
                 lx = W / 2 + tw_full / 2 - tw_last
                 layb = C.layer(); ddb = ImageDraw.Draw(layb)
                 C.tracked(ddb, lx * SS, (y + 2) * SS, last_word, f, C.INK + (130,), 0.0)
-                layb = layb.filter(ImageFilter.GaussianBlur(3 * SS))
+                layb = C.done(layb.filter(ImageFilter.GaussianBlur(3 * SS)))
                 bg = Image.alpha_composite(bg.convert("RGBA"), layb).convert("RGB")
                 d_ = ImageDraw.Draw(bg)
             y += lh
