@@ -65,12 +65,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "Будапешт, саммит СБСЕ",
+    "when": "5 декабря 1994",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -116,6 +119,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "Будапешт, саммит СБСЕ",
+    "when": "5 декабря 1994",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -126,11 +137,6 @@
     "px": 150,
     "at": 1.18,
     "until": 1.6
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [
@@ -1375,8 +1381,9 @@
     "type": "slovo",
     "text": "ПРЕЕМНИК",
     "style": "otpechatok",
-    "zone": "center",
-    "px": 150
+    "zone": "bottom",
+    "px": 150,
+    "allow_overlap": true
    },
    {
     "type": "caption",
@@ -2289,13 +2296,14 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "встреча СБСЕ, Будапешт",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "Будапешт, саммит СБСЕ",
-    "year": "5 декабря 1994",
-    "source": "АП"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -2314,6 +2322,13 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "встреча СБСЕ, Будапешт",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -2322,11 +2337,6 @@
     "style": "vspyshka",
     "zone": "bottom",
     "px": 130
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [],
@@ -2506,7 +2516,8 @@
     "text": "ВЕТО",
     "style": "zacherknuto",
     "zone": "top",
-    "px": 150
+    "px": 150,
+    "allow_overlap": true
    }
   ],
   "sounds": [
@@ -2761,14 +2772,18 @@
     "direction": "left",
     "size": "third",
     "who": "Альберт Гор",
-    "year": "вице-президент США"
+    "year": "вице-президент США",
+    "at": 0.0,
+    "until": 1.5
    },
    {
     "type": "chislo",
     "mode": "listki",
     "items": [
      "5-16 ДЕК"
-    ]
+    ],
+    "at": 1.5,
+    "until": 3.0
    }
   ],
   "sounds": [
@@ -3333,6 +3348,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "Сенат США",
+    "when": "8 января 1997",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -3367,13 +3390,8 @@
       ]
      }
     ],
-    "date": "1997"
-   },
-   {
-    "type": "caption",
-    "who": "Сенат США",
-    "year": "8 января 1997",
-    "source": "АП"
+    "date": "1997",
+    "allow_overlap": true
    }
   ],
   "sounds": [],
@@ -3392,12 +3410,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "Сенат США",
+    "when": "8 января 1997",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -3789,6 +3810,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "Сенат США",
+    "when": "23 апреля 1997",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -3824,7 +3853,8 @@
      }
     ],
     "date": "1997",
-    "size": "small"
+    "size": "small",
+    "allow_overlap": true
    },
    {
     "type": "slovo",
@@ -3833,11 +3863,6 @@
     "zone": "center",
     "px": 110,
     "allow_overlap": true
-   },
-   {
-    "type": "caption",
-    "who": "март 1999",
-    "year": "АП"
    }
   ],
   "sounds": [],
@@ -6211,12 +6236,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "Хельсинки",
+    "when": "21 марта 1997",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -6235,6 +6263,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "Хельсинки",
+    "when": "21 марта 1997",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -6243,11 +6279,6 @@
     "style": "vspyshka",
     "zone": "bl",
     "px": 150
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [
@@ -6395,13 +6426,14 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "следующая фраза · без паузы",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "Париж",
-    "year": "27 мая 1997",
-    "source": "АП"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -6420,12 +6452,14 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "следующая фраза · без паузы",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -6444,13 +6478,14 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "следующая фраза · без паузы",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "Париж",
-    "year": "27 мая 1997",
-    "source": "АП"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -6469,6 +6504,13 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "следующая фраза · без паузы",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -6477,11 +6519,6 @@
     "style": "otpechatok",
     "zone": "bl",
     "px": 150
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [],
@@ -7780,7 +7817,7 @@
     "pos": "right",
     "asset": "theins_sibir.png",
     "at": 0.0,
-    "until": 2.42
+    "until": 2.2
    },
    {
     "type": "kartochki",
@@ -7791,7 +7828,7 @@
     ],
     "effect": "podsvetka",
     "zone": "top",
-    "at": 1.98,
+    "at": 2.2,
     "until": 4.399999999999977
    },
    {
@@ -8360,6 +8397,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Владимир Путин",
+    "where": "Кремль",
+    "when": "20 мая 2021",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -8394,13 +8439,8 @@
       ]
      }
     ],
-    "date": "2021"
-   },
-   {
-    "type": "caption",
-    "who": "Заседание оргкомитета «Победа»",
-    "year": "20 мая 2021",
-    "source": "kremlin.ru"
+    "date": "2021",
+    "allow_overlap": true
    }
   ],
   "sounds": [],
@@ -8419,6 +8459,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Владимир Путин",
+    "where": "Кремль",
+    "when": "20 мая 2021",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -8427,11 +8475,6 @@
     "style": "pechat",
     "zone": "br",
     "px": 56
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [],
@@ -8544,13 +8587,14 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Владимир Путин",
+    "where": "то же заседание · через несколько секунд",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "Заседание оргкомитета «Победа»",
-    "year": "20 мая 2021",
-    "source": "kremlin.ru"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -8569,6 +8613,13 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Владимир Путин",
+    "where": "то же заседание · через несколько секунд",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -8579,11 +8630,6 @@
     "px": 150,
     "at": 2.791,
     "until": 3.591
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [
@@ -9156,13 +9202,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "саммит ОБСЕ, Стамбул",
+    "when": "18 ноября 1999",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "Стамбул, саммит ОБСЕ",
-    "year": "ноябрь 1999",
-    "source": "АП"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -9181,12 +9229,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "саммит ОБСЕ, Стамбул",
+    "when": "18 ноября 1999",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -9566,7 +9617,8 @@
     "px": 150,
     "at": 1.956,
     "until": 4.0,
-    "series": true
+    "series": true,
+    "allow_overlap": true
    }
   ],
   "sounds": [],
@@ -9586,6 +9638,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "последний день у власти",
+    "when": "31 декабря 1999",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -9595,12 +9655,6 @@
     "zone": "left",
     "px": 150,
     "series": true
-   },
-   {
-    "type": "caption",
-    "who": "Москва",
-    "year": "март 2000",
-    "source": "АП"
    }
   ],
   "sounds": [],
@@ -9618,6 +9672,14 @@
    "s0": 7.0
   },
   "overlays": [
+   {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "последний день у власти",
+    "when": "31 декабря 1999",
+    "original": true,
+    "series": true
+   },
    {
     "type": "diagramma"
    },
@@ -9638,11 +9700,6 @@
     "at": 1.476,
     "until": 4.0,
     "series": true
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [],
@@ -9662,6 +9719,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "последний день у власти",
+    "when": "31 декабря 1999",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -9679,12 +9744,6 @@
     "zone": "right",
     "px": 150,
     "series": true
-   },
-   {
-    "type": "caption",
-    "who": "Москва",
-    "year": "январь 2000",
-    "source": "АП"
    }
   ],
   "sounds": [],
@@ -9946,12 +10005,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "Москва, после встречи с Путиным",
+    "when": "2 февраля 2000",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "Олбрайт и Путин",
-    "year": "Кремль, 2000"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -9970,6 +10032,14 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "Москва, после встречи с Путиным",
+    "when": "2 февраля 2000",
+    "original": true,
+    "series": true
+   },
+   {
     "type": "diagramma"
    },
    {
@@ -9980,11 +10050,6 @@
     "px": 150,
     "at": 0.3,
     "until": 1.5
-   },
-   {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
    }
   ],
   "sounds": [],
@@ -10003,13 +10068,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "Москва, после встречи с Путиным",
+    "when": "2 февраля 2000",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "Владимир Путин",
-    "year": "февраль 2000",
-    "source": "в кабинете"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -10028,12 +10095,15 @@
   },
   "overlays": [
    {
-    "type": "diagramma"
+    "type": "ramka",
+    "who": "Мадлен Олбрайт",
+    "where": "Москва, после встречи с Путиным",
+    "when": "2 февраля 2000",
+    "original": true,
+    "series": true
    },
    {
-    "type": "caption",
-    "who": "архив",
-    "source": "источник см. титры"
+    "type": "diagramma"
    }
   ],
   "sounds": [],
@@ -10162,7 +10232,7 @@
     "type": "bloknot",
     "state": "close",
     "at": 0.0,
-    "until": 2.09
+    "until": 1.9
    },
    {
     "type": "chislo",
@@ -10170,7 +10240,7 @@
     "items": [
      "ОБНАРОДОВАНО: 2018"
     ],
-    "at": 1.71,
+    "at": 1.9,
     "until": 3.7999999999999545
    },
    {
@@ -11253,7 +11323,7 @@
     "perevod": "much wider conflict",
     "word": "ШИРЕ",
     "at": 0.0,
-    "until": 0.935
+    "until": 0.85
    },
    {
     "type": "karta",
@@ -11289,7 +11359,7 @@
     ],
     "date": "2019",
     "size": "small",
-    "at": 0.765,
+    "at": 0.85,
     "until": 1.7000000000000455
    },
    {
@@ -11497,7 +11567,7 @@
     "pos": "center",
     "asset": "albright_nyt_2022_p1.png",
     "at": 0.0,
-    "until": 1.265
+    "until": 1.15
    },
    {
     "type": "foto",
@@ -11506,7 +11576,7 @@
     "size": "third",
     "who": "Мадлен Олбрайт",
     "year": "2021",
-    "at": 1.035,
+    "at": 1.15,
     "until": 2.300000000000068
    }
   ],
@@ -11661,7 +11731,7 @@
     "pos": "right",
     "asset": "albright_nyt_2022_p1.png",
     "at": 0.0,
-    "until": 1.65
+    "until": 1.5
    },
    {
     "type": "chislo",
@@ -11670,7 +11740,7 @@
      "1"
     ],
     "zone": "center",
-    "at": 1.35,
+    "at": 1.5,
     "until": 3.0
    },
    {
@@ -12504,7 +12574,7 @@
     "perevod": "может",
     "word": "MAY",
     "at": 0.0,
-    "until": 1.925
+    "until": 1.75
    },
    {
     "type": "chislo",
@@ -12513,7 +12583,7 @@
      "5"
     ],
     "zone": "center",
-    "at": 1.575,
+    "at": 1.75,
     "until": 3.5
    },
    {
