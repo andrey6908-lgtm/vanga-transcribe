@@ -97,9 +97,18 @@ def frame_at(frames, t):
 def do_probe(frames, block, step):
     if not frames: raise SystemExit("ПРОБА: в блоке %s нет кадров" % block)
     t0, t1 = frames[0]["t0"], frames[-1]["t1"]
-    imgs = []; t = t0; dark_hits = []
+    imgs = []; t = t0; dark_hits = []; last_id = None
     while t < t1 - 1e-6:
         fr = frame_at(frames, t)
+        if fr["id"] != last_id:
+            # механик 29.12 (проба NASA, 144 кадра по 1с с РАЗНЫМИ окнами): без этого каждый новый
+            # кадр открывает НОВЫЙ ffmpeg-декодер (кэш _VIDS ключуется по src_start) и ни один не
+            # закрывается — за минуту копятся десятки висящих процессов, раннер падает по памяти
+            # (тот же класс бага, что уже чинили у pan_up/do_probe_per_shot). Закрываем декодер
+            # предыдущего кадра при переходе на новый; повтор той же секунды внутри одного кадра
+            # (несколько проб на один и тот же "fr") кэш по-прежнему переиспользует.
+            S.close_unused(set())
+            last_id = fr["id"]
         im = S.compose(fr, t)
         is_dark = fr["base"].get("type") != "dark" and S.frame_brightness(im) < 0.06
         if is_dark:
