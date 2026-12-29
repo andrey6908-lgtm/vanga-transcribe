@@ -67,10 +67,10 @@ jobs:
           GH_REPO: andrey6908-lgtm/vanga-transcribe
         run: |
           python3 f009/sheets.py \
-            --asset "${{ matrix.asset }}" \
-            --release "${{ github.event.inputs.release }}" \
-            --out-release f009-sheets \
-            --info-out "/tmp/info_${{ strategy.job-index }}.json"
+            --asset="${{ matrix.asset }}" \
+            --release="${{ github.event.inputs.release }}" \
+            --out-release=f009-sheets \
+            --info-out="/tmp/info_${{ strategy.job-index }}.json"
 
       - name: Артефакт с метаданными
         if: always()
