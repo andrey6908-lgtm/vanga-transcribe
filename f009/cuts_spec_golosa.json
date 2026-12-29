@@ -1,0 +1,114 @@
+[
+  {
+    "asset": "QgbHhx2pfb8.mp4",
+    "start": 45.9,
+    "end": 53.98,
+    "name": "golos_1",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "QgbHhx2pfb8.mp4",
+    "start": 57.98,
+    "end": 66.93,
+    "name": "golos_17",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "QgbHhx2pfb8.mp4",
+    "start": 74.86,
+    "end": 79.67,
+    "name": "golos_20",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "usa9v1KzGIY.mp4",
+    "start": 77.06,
+    "end": 84.81,
+    "name": "golos_29",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "m4hBluDVE-k.mp4",
+    "start": 74.28,
+    "end": 80.36,
+    "name": "golos_34a",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "m4hBluDVE-k.mp4",
+    "start": 102.76,
+    "end": 107.0,
+    "name": "golos_34b",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "UMhV0lKircU.mp4",
+    "start": 137.72,
+    "end": 146.9,
+    "name": "golos_60",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "UMhV0lKircU.mp4",
+    "start": 146.95,
+    "end": 162.14,
+    "name": "golos_62",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "sibir_2021_pobeda.mp4",
+    "start": 2375.32,
+    "end": 2386.79,
+    "name": "golos_83",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "sibir_2021_pobeda.mp4",
+    "start": 2393.18,
+    "end": 2404.09,
+    "name": "golos_85",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "ORA7aQxCNOc.mp4",
+    "start": 143.14,
+    "end": 151.05,
+    "name": "golos_92",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "q0Zb8QqXo0A.mp4",
+    "start": 321.16,
+    "end": 335.64,
+    "name": "golos_100",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "-w_KH6Rl6fw.mp4",
+    "start": 89.16,
+    "end": 104.17,
+    "name": "golos_103",
+    "audio": true,
+    "speed": 1.0
+  },
+  {
+    "asset": "bXNUvrm2VTs.mp4",
+    "start": 70.92,
+    "end": 74.87,
+    "name": "golos_108",
+    "audio": true,
+    "speed": 1.0
+  }
+]
