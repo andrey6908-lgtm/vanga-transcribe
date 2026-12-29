@@ -1,0 +1,14 @@
+[
+ {
+  "key": "novayagazeta_01_answer_crop",
+  "status": "OK",
+  "texts": [
+   "— Много ведь мирных людей на Донбассе из-за вас погибли, — говорю я Лимонову.",
+   "— Ну что погибли! Этого нельзя избежать, это должно быть. Исторические события не оцениваются количеством смертей, не так это должно быть."
+  ]
+ },
+ {
+  "key": "livejournal_limonov_01",
+  "status": "FAIL: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://limonov-eduard.livejournal.com/1016932.html\", waiting until \"commit\"\n"
+ }
+]
