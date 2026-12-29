@@ -827,7 +827,11 @@ def ov_karta(ov, t, dur, frame):
     # (была 58% — карта поверх plashka bl, B07_067_1, 6-й круг)
     okno_geo = _okno_for_points(points, zones, scale, lines)
     okno = K.Okno(lon=okno_geo.lon, lat=okno_geo.lat, w=pw, h=ph)
-    panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
+    is_ogon = style == "ogon"   # тёмная панель — «огонь горит в одном месте», не тонкая линия на
+    # светлой карте (B13_137_1/B14_145_1, 6-й круг, п.1)
+    sea_col = (30, 34, 44) if is_ogon else SEA; land_col = (60, 60, 66) if is_ogon else LAND
+    coast_col = (20, 22, 28) if is_ogon else COAST
+    panel = Image.new("RGB", (pw, ph), sea_col); d = ImageDraw.Draw(panel)
     land_mask = Image.new("L", (pw, ph), 0); dm = ImageDraw.Draw(land_mask)   # суша=255, море=0 —
     # для zakras (красим ТОЛЬКО сушу, не прямоугольником по всему, включая море, п.1, 6-й круг)
     kk = C.clamp(t / 0.6)
@@ -840,9 +844,9 @@ def ov_karta(ov, t, dur, frame):
             if max(rlats) < okno.lat[0] - 4 or min(rlats) > okno.lat[1] + 4: continue
             pts = okno.pts(ring)
             if not pts: continue
-            d.polygon(pts, fill=LAND)
+            d.polygon(pts, fill=land_col)
             dm.polygon(pts, fill=255)
-            for i in range(len(pts)): d.line([pts[i], pts[(i + 1) % len(pts)]], fill=COAST, width=2)
+            for i in range(len(pts)): d.line([pts[i], pts[(i + 1) % len(pts)]], fill=coast_col, width=2)
             xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
             bw_, bh_ = max(xs) - min(xs), max(ys) - min(ys)
             nm_ru = ft["properties"].get("NAME_RU")   # Natural Earth уже по-русски — свой словарь не нужен (п.2, 29.12, 4-й круг)
@@ -861,9 +865,15 @@ def ov_karta(ov, t, dur, frame):
             if style == "ogon":
                 frac = C.clamp(t / max(dur, 0.1))
                 lit = i / max(1, len(pts) - 1) <= frac
-                col = (255, 150, 40) if lit else (90, 70, 40)
-                gld.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=col + (200,), width=14 * SS)
-                dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=col + (255,), width=6 * SS)
+                col = (255, 150, 40) if lit else (70, 40, 30)
+                gld.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=col + (200,), width=10 * SS)
+                dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=col + (255,), width=4 * SS)
+                if lit and (i + 1) / max(1, len(pts) - 1) > frac - 1e-6:   # горящий конец — пульс
+                    # оранжево-красным свечением 60-120px (не просто тонкая линия, п.1, 6-й круг)
+                    tipx, tipy = pts[i + 1]
+                    rr = 60 + 60 * (0.5 + 0.5 * math.sin(t * 7.0))
+                    gld.ellipse([(tipx - rr) * SS, (tipy - rr) * SS, (tipx + rr) * SS, (tipy + rr) * SS], fill=(255, 120, 30, 160))
+                    dl.ellipse([(tipx - 10) * SS, (tipy - 10) * SS, (tipx + 10) * SS, (tipy + 10) * SS], fill=(255, 210, 120, 255))
             else:
                 gld.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=line_col + (180,), width=16 * SS)
                 dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=line_col + (int(230 * kk),), width=6 * SS)
@@ -1555,9 +1565,13 @@ def ov_strelki(ov, t, dur, frame):
 
 # ───────────────────────────────────────── shkala (годы на линии, активные горят)
 def ov_shkala(ov, t, dur, frame):
+    """линия-шкала с точками-годами; zone top|bottom|center — по умолчанию bottom (y≈0.85), подписи
+    лет 44/52px (решение режиссёра 29.12, 6-й круг, п.2)."""
     years = ov["years"]; active = ov.get("active", len(years))
     im = C.layer(); d = ImageDraw.Draw(im)
-    n = len(years); x0, x1, y = SAFE_X + 200, W - SAFE_X - 200, H * 0.5
+    zone = ov.get("zone", "bottom")
+    y = {"top": H * 0.18, "center": H * 0.5, "bottom": H * 0.85}.get(zone, H * 0.85)
+    n = len(years); x0, x1 = SAFE_X + 200, W - SAFE_X - 200
     kl = C.out_cubic(C.clamp(t / 0.8))
     d.rectangle([x0 * SS, (y - 3) * SS, (x0 + (x1 - x0) * kl) * SS, (y + 3) * SS], fill=C.RED + (255,))
     for i, yr in enumerate(years):
