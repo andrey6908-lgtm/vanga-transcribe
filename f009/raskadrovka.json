@@ -2072,7 +2072,7 @@
   "base": {
    "type": "video",
    "asset": "bXNUvrm2VTs",
-   "s0": 125,
+   "s0": 122,
    "motion": "zoom_in",
    "crop": {
     "x": 0.15,
@@ -8955,7 +8955,7 @@
   "base": {
    "type": "video",
    "asset": "bXNUvrm2VTs",
-   "s0": 125,
+   "s0": 140,
    "motion": "zoom_in",
    "crop": {
     "x": 0.15,
@@ -10608,7 +10608,7 @@
   "base": {
    "type": "video",
    "asset": "bXNUvrm2VTs",
-   "s0": 125,
+   "s0": 150,
    "motion": "zoom_in",
    "crop": {
     "x": 0.15,
@@ -14043,7 +14043,7 @@
    "right": {
     "type": "video",
     "asset": "bXNUvrm2VTs",
-    "s0": 125,
+    "s0": 128,
     "motion": "zoom_in",
     "crop": {
      "x": 0.15,
