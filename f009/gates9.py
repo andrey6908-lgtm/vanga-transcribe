@@ -103,7 +103,9 @@ def _rect_for(ov, frame):
     """грубый прямоугольник наложения для гейтов «текст на текст» / «поля» — по зоне/позиции."""
     typ = ov["type"]
     if typ == "caption":   # позиция реально считает ov_caption (bl, или tl если занято снизу) — не по zone/pos
-        bottom_busy = S.has_diagramma(frame) or any(o.get("type") in ("plashka", "prizyv") for o in frame.get("overlays", []))
+        bottom_busy = S.has_diagramma(frame) or any(
+            o.get("type") in ("plashka", "prizyv") or (o.get("type") == "slovo" and o.get("zone") in ("bottom", "bl", "br"))
+            for o in frame.get("overlays", []))
         x0 = S.SAFE_X + 10; y1 = (S.SAFE_Y + 70) if bottom_busy else (S.H - S.SAFE_Y - 40)
         y0 = y1 - 44 if bottom_busy else y1 - 44
         return (x0, y0, x0 + 520, y0 + 44)
@@ -151,17 +153,17 @@ def _rect_for(ov, frame):
         # (была коллизия с полосой 96px, п.2, 6-й круг)
         x0, y0 = S.SAFE_X + 10, S.KARTA_TOP
         return (x0, y0, x0 + 700, y0 + 64)
-    if typ == "dokument":   # ov_dokument ровно: size="half" — 44% ширины у своего края, не по
-        # центру зоны (чтобы два документа left+right не пересекались, п.11, 6-й круг)
+    if typ == "dokument":   # ov_dokument ровно: pos left|right — у своего края (SAFE_X), не по
+        # центру zone_xy (там card шириной ~0.46 кадра уходила за край — баг был всегда, не
+        # только у size="half", нашёлся по пути к п.11, 6-й круг); pos=center — по центру кадра.
         pos = ov.get("pos", "right")
-        if ov.get("size") == "half":
-            cw = int(S.W * 0.44); ch = int(cw * 440 / 640)
+        cw = int(S.W * (0.44 if ov.get("size") == "half" else 0.46)); ch = int(cw * 440 / 640)
+        if pos in ("left", "right"):
             x0 = S.SAFE_X + 20 if pos == "left" else S.W - S.SAFE_X - 20 - cw
             y0 = S.H / 2 - ch / 2
-            return (x0, y0, x0 + cw, y0 + ch)
-        cw = int(S.W * 0.46); ch = int(cw * 440 / 640)
-        x, y = S.zone_xy(pos)
-        return (x - cw / 2, y - ch / 2, x + cw / 2, y + ch / 2)
+        else:
+            x, y = S.zone_xy(pos); x0, y0 = x - cw / 2, y - ch / 2
+        return (x0, y0, x0 + cw, y0 + ch)
     zone = ov.get("zone") or ov.get("pos")
     if typ == "plashka" and frame.get("kind") == "golos" and zone in ("bl", "br", "bottom"):   # п.12, 6-й круг
         zone = "tr" if zone == "br" else "tl"

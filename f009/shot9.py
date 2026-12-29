@@ -547,8 +547,10 @@ def ov_dokument(ov, t, dur, frame):
     if ov.get("perevod"):   # подпись-перевод — как подпись хроники/фото, кегль 32 (документированное исключение)
         for i, ln in enumerate(C.wrap(ov["perevod"], "serif_i", 32, cw - 90)[:2]):
             cd.text((45, ch - 74 + i * 36), ln, font=C.font("serif_i", 32), fill=(90, 86, 78))
-    if half:   # size="half" — у своего края, не по центру зоны: два документа left+right не
-        # пересекаются (была общая центровка в zone_xy("left"/"right"), п.11, 6-й круг)
+    if pos in ("left", "right"):   # у своего края (SAFE_X), не по центру zone_xy — у zone_xy("left"/
+        # "right") центр точки на x=396/1524, а card шириной ~883-845px там половиной уходила ЗА
+        # КРАЙ КАДРА (пересчитал геометрию для гейта в п.11 и обнаружил: баг был всегда, не только
+        # у size=half — попутно чиним оба случая, 6-й круг).
         x0 = SAFE_X + 20 if pos == "left" else W - SAFE_X - 20 - cw
         y0 = H // 2 - ch // 2
     else:
@@ -1305,7 +1307,9 @@ def ov_caption(ov, t, dur, frame):
     text = " · ".join(parts).upper()
     if not text: return None
     k = _fade_k(t, dur)
-    bottom_busy = has_diagramma(frame) or any(o.get("type") in ("plashka", "prizyv") for o in frame.get("overlays", []))
+    bottom_busy = has_diagramma(frame) or any(
+        o.get("type") in ("plashka", "prizyv") or (o.get("type") == "slovo" and o.get("zone") in ("bottom", "bl", "br"))
+        for o in frame.get("overlays", []))
     x = SAFE_X + 10
     y = (SAFE_Y + 70) if bottom_busy else (H - SAFE_Y - 40)
     im = C.layer(); d = ImageDraw.Draw(im)

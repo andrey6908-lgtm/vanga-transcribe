@@ -631,17 +631,16 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "интервью",
+    "when": "1999",
+    "original": true
+   },
+   {
     "type": "diagramma",
     "asset": "-w_KH6Rl6fw",
     "s0": 8,
-    "at": 0.0,
-    "until": 3.0
-   },
-   {
-    "type": "caption",
-    "who": "Борис Ельцин",
-    "year": "1999",
-    "source": "АП",
     "at": 0.0,
     "until": 3.0
    }
@@ -732,17 +731,16 @@
   },
   "overlays": [
    {
+    "type": "ramka",
+    "who": "Борис Ельцин",
+    "where": "подлинная запись",
+    "when": "",
+    "original": true
+   },
+   {
     "type": "diagramma",
     "asset": "golos_60",
     "s0": 0.0,
-    "at": 0.0,
-    "until": 4.0
-   },
-   {
-    "type": "caption",
-    "who": "Борис Ельцин",
-    "year": "подлинная запись",
-    "source": "ОРТ",
     "at": 0.0,
     "until": 4.0
    }
@@ -1288,14 +1286,10 @@
     "zone": "bl",
     "who": "Билл Клинтон",
     "where": "слушает"
-   },
-   {
-    "type": "caption",
-    "who": "x",
-    "source": "y"
    }
   ],
-  "sounds": []
+  "sounds": [],
+  "no_caption": true
  },
  {
   "id": "T39",
@@ -1333,7 +1327,10 @@
   "block": 0,
   "kind": "chislo",
   "base": {
-   "type": "none"
+   "type": "video",
+   "asset": "QgbHhx2pfb8",
+   "s0": 70,
+   "darken": 0.3
   },
   "overlays": [
    {
@@ -1364,8 +1361,8 @@
   "kind": "hronika",
   "base": {
    "type": "video",
-   "asset": "476ZmIGXAZg",
-   "s0": 6,
+   "asset": "-w_KH6Rl6fw",
+   "s0": 20,
    "darken": 0.3
   },
   "overlays": [
@@ -1450,28 +1447,6 @@
   "sounds": []
  },
  {
-  "id": "T44",
-  "t0": 153.0,
-  "t1": 156.0,
-  "block": 0,
-  "kind": "foto",
-  "base": {
-   "type": "photo",
-   "asset": "1994_Madeleine_Albright_UN_Security_Council_voting_on_H_26.jpg",
-   "motion": "zoom_in",
-   "darken": 0.1
-  },
-  "overlays": [
-   {
-    "type": "caption",
-    "who": "Мадлен Олбрайт",
-    "year": "1994",
-    "source": "АП"
-   }
-  ],
-  "sounds": []
- },
- {
   "id": "T45",
   "t0": 156.0,
   "t1": 159.0,
@@ -1537,8 +1512,8 @@
   "kind": "karta",
   "base": {
    "type": "video",
-   "asset": "476ZmIGXAZg",
-   "s0": 3,
+   "asset": "1ENivw9AxFk",
+   "s0": 25,
    "darken": 0.4
   },
   "overlays": [
@@ -1607,6 +1582,13 @@
   },
   "overlays": [
    {
+    "type": "plashka",
+    "zone": "bl",
+    "text": "CROP ТЕСТ",
+    "at": 0.0,
+    "until": 2.3
+   },
+   {
     "type": "caption",
     "who": "тест",
     "year": "crop CNN-style",
@@ -1670,9 +1652,8 @@
   "block": 0,
   "kind": "dokument",
   "base": {
-   "type": "photo",
-   "asset": "1994_Boris_Yeltsin_Chak_chak_kremlin_shaped_cake_welcom_36.jpg",
-   "darken": 0.4
+   "type": "none",
+   "darken": 0.0
   },
   "overlays": [
    {
