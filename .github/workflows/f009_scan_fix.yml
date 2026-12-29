@@ -28,13 +28,19 @@ jobs:
 
               # Q&A: student question about NATO + Albright's answer ending "...accepting it."
               q = page.get_by_text("spreading the influence of this organization", exact=False).first
+              q.scroll_into_view_if_needed()
               qb = q.bounding_box()
               a = page.get_by_text("but they are accepting it", exact=False).first
+              a.scroll_into_view_if_needed()
               ab = a.bounding_box()
-              qa_top = max(0, qb["y"] - 60)
-              qa_bottom = ab["y"] + ab["height"] + 150
-              page.screenshot(path="out/state_kyiv_1998_qa.png", clip={"x": 0, "y": qa_top, "width": 1600, "height": qa_bottom - qa_top})
-              print("OK state_kyiv_1998_qa, q top =", qb["y"], "a bottom =", ab["y"] + ab["height"])
+              print("DEBUG qb =", qb, "ab =", ab)
+              page_height = page.evaluate("document.body.scrollHeight")
+              print("DEBUG page_height =", page_height)
+              qa_top = max(0, min(qb["y"], ab["y"]) - 60)
+              qa_bottom = min(page_height, max(qb["y"] + qb["height"], ab["y"] + ab["height"]) + 150)
+              qa_height = max(50, qa_bottom - qa_top)
+              page.screenshot(path="out/state_kyiv_1998_qa.png", clip={"x": 0, "y": qa_top, "width": 1600, "height": qa_height})
+              print("OK state_kyiv_1998_qa, top =", qa_top, "height =", qa_height)
 
           def shoot_albright2022(page):
               candidates = [
