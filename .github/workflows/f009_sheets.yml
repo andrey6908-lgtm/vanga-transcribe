@@ -70,14 +70,14 @@ jobs:
             --asset "${{ matrix.asset }}" \
             --release "${{ github.event.inputs.release }}" \
             --out-release f009-sheets \
-            --info-out "/tmp/info.json"
+            --info-out "/tmp/info_${{ strategy.job-index }}.json"
 
       - name: Артефакт с метаданными
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: info-${{ strategy.job-index }}
-          path: /tmp/info.json
+          path: /tmp/info_${{ strategy.job-index }}.json
           if-no-files-found: ignore
 
   catalog:
