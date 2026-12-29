@@ -1,0 +1,68 @@
+name: f006_voice
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "перезаписать реплики (id через запятую, напр. planeta_005,planeta_040); пусто = обычный прогон со сверкой"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy openai-whisper
+      - name: клипы из релиза (докачка кэша)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          gh release create f006-voice -R ${{ github.repository }} --notes "F006 «Лимонов»: озвучка диктора, этап Б" || true
+          (gh release download f006-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar) || echo "клипов ещё нет"
+          (gh release download f006-voice -R ${{ github.repository }} -p attempts_log.json -D voice/src --clobber) || echo "лога попыток ещё нет"
+      - name: текст -> segments.json
+        run: cd f006 && python3 make_segments.py
+      - name: озвучка по репликам (ПЛАНЕТА)
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd f006
+          if [ -n "${{ inputs.redo }}" ]; then python3 voice_gen.py --redo "${{ inputs.redo }}"; else python3 voice_gen.py; fi
+      - name: реплики по отдельности (запас 0,30 с, короткий хвост)
+        run: |
+          cd f006
+          if [ -n "${{ inputs.redo }}" ]; then python3 voice_trim.py "${{ inputs.redo }}"; else python3 voice_trim.py; fi
+      - name: сверка Whisper'ом, до трёх попыток
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd f006
+          for attempt in 1 2 3; do
+            MT_ATTEMPT=$attempt python3 words.py
+            REDO=$(cat voice/src/redo_list.txt)
+            if [ -z "$REDO" ]; then echo "всё принято на попытке $attempt"; break; fi
+            if [ "$attempt" = "3" ]; then echo "после 3 попыток остались: $REDO — приняты как есть"; break; fi
+            python3 voice_gen.py --redo "$REDO" && python3 voice_trim.py "$REDO"
+          done
+      - name: пословная разметка реплик (для сборки дорожки на этапе Б3)
+        run: cd f006 && python3 words_track.py
+      - name: выгрузка кэша в релиз и коммит
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          tar cf voice_clips.tar voice/clips
+          gh release upload f006-voice voice_clips.tar voice/src/attempts_log.json -R ${{ github.repository }} --clobber
+          du -sh voice/rep | true
+          cd ..
+          git config user.name f006-voice && git config user.email f006-voice@users.noreply.github.com
+          git add f006/voice/src/segments.json f006/voice/src/tekst_planeta.txt f006/voice/src/citation_ids.txt \
+                  f006/voice/udareniya.json f006/voice/rep f006/voice/rep_words f006/voice/trim_report.json \
+                  f006/voice/words_check.txt f006/voice/report.tsv \
+                  f006/make_segments.py f006/voice_gen.py f006/voice_trim.py f006/words.py f006/words_track.py
+          git commit -qm "F006 «Лимонов»: озвучка диктора по репликам, этап Б1-Б2 (ПЛАНЕТА) и обратная проверка Whisper" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
