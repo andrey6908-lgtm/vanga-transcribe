@@ -1,5 +1,16 @@
 [
   {
+    "id": "Ris9_3crDWw",
+    "asset": "raw4_Ris9_3crDWw.mp4",
+    "duration_sec": 661.42,
+    "fps": 25.0,
+    "width": 492,
+    "height": 360,
+    "step_sec": 10.0,
+    "frames": 66,
+    "sheets": 2
+  },
+  {
     "id": "ZuCM81mq4BE",
     "asset": "raw3_ZuCM81mq4BE_25.1999.mp4",
     "duration_sec": 18.55,
