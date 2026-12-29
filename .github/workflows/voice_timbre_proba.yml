@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: озвучка из релиза
         env:
           GH_TOKEN: ${{ github.token }}
@@ -28,22 +28,22 @@ jobs:
         run: |
           cd ${{ inputs.proj }}
           mkdir -p timbre
+          # Смена ТЕМБРА: вместе с высотой сдвигаются форманты — слышно как другой человек,
+          # а не как замедленная плёнка (темп возвращается на место через atempo).
+          shift_voice () {   # $1 = вход, $2 = выход, $3 = коэффициент (0.90 ниже … 1.10 выше)
+            ffmpeg -y -v error -i "$1" -af "asetrate=44100*$3,aresample=44100,atempo=1/$3" -ar 44100 -ac 1 "$2"
+          }
           for N in $(echo "${{ inputs.segs }}" | tr ',' ' '); do
             SRC=$(printf "voice/clips/seg_%03d.mp3" "$N")
             [ -f "$SRC" ] || { echo "нет $SRC"; continue; }
-            ffmpeg -y -v error -i "$SRC" -ar 44100 -ac 1 "timbre/w_$N.wav"
-            cp "timbre/w_$N.wav" "timbre/${N}_0_original.wav"
-            # ниже и «крупнее» — другой мужчина, спокойнее
-            rubberband -q --pitch -2 --formant "timbre/w_$N.wav" "timbre/${N}_1_lower.wav"
-            # выше и легче — моложе
-            rubberband -q --pitch 1.5 --formant "timbre/w_$N.wav" "timbre/${N}_2_higher.wav"
-            # тот же тон, но другой размер головы (только форманты)
-            rubberband -q --pitch 0.01 --formantscale 1.12 "timbre/w_$N.wav" "timbre/${N}_3_wider.wav"
-            rubberband -q --pitch 0.01 --formantscale 0.9 "timbre/w_$N.wav" "timbre/${N}_4_tighter.wav"
-            # ниже + чуть медленнее + тёплая эквализация: «радио-диктор»
-            rubberband -q --pitch -1.5 --formant --tempo 0.96 "timbre/w_$N.wav" "timbre/t_$N.wav"
-            ffmpeg -y -v error -i "timbre/t_$N.wav" -af "equalizer=f=180:t=q:w=1:g=3,equalizer=f=3200:t=q:w=2:g=2,acompressor=threshold=-18dB:ratio=3:attack=10:release=200" "timbre/${N}_5_radio.wav"
-            rm -f "timbre/w_$N.wav" "timbre/t_$N.wav"
+            ffmpeg -y -v error -i "$SRC" -ar 44100 -ac 1 "timbre/${N}_0_original.wav"
+            shift_voice "$SRC" "timbre/${N}_1_nizhe.wav"     0.93
+            shift_voice "$SRC" "timbre/${N}_2_vyshe.wav"     1.07
+            shift_voice "$SRC" "timbre/${N}_3_gluboko.wav"   0.88
+            # «радио-диктор»: ниже, чуть медленнее, тёплая эквализация и компрессия
+            shift_voice "$SRC" "timbre/tmp_$N.wav" 0.95
+            ffmpeg -y -v error -i "timbre/tmp_$N.wav" -af "atempo=0.97,equalizer=f=180:t=q:w=1:g=3,equalizer=f=3200:t=q:w=2:g=2,acompressor=threshold=-18dB:ratio=3:attack=10:release=200" "timbre/${N}_4_radio.wav"
+            rm -f "timbre/tmp_$N.wav"
           done
           for f in timbre/*.wav; do ffmpeg -y -v error -i "$f" -b:a 192k "${f%.wav}.mp3"; rm "$f"; done
           ls -la timbre/
