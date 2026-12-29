@@ -48,19 +48,28 @@ def table_scene(d, cx, cy, payers, eaters, t, a=255):
         circle(d, cx - 360 + i * 180, cy + 26, 34, fill=(220, 230, 245, int(a * 0.9)))
 
 
-def ratio_group(d, cx, cy, n, t, a=255, label="", col=(170, 195, 235)):
-    """Группа работающих вокруг одного пенсионера."""
-    elder(d, cx, cy, 190, a)
+def ratio_group(d, cx, cy, n, t, a=255, label="", col=(150, 180, 225)):
+    """Работающие в ряд, перед ними — пенсионер, которого они содержат."""
+    step = 120
+    x0 = cx - (n - 1) * step / 2
     for i in range(n):
-        p = ease_out(seg(t, i * 0.18, i * 0.18 + 0.5))
+        p = ease_out(seg(t, i * 0.2, i * 0.2 + 0.5))
         if p <= 0.02:
             continue
-        ang = math.pi + (i + 1) * math.pi / (n + 1)
-        x = cx + math.cos(ang) * 210
-        y = cy - 10 + math.sin(ang) * 60
-        human(d, x, y, 150, col, int(a * p), 0.1)
+        human(d, x0 + i * step, cy - 40, 180, col, int(a * p), 0.12 * math.sin(t * 2 + i))
+    pe = ease_out(seg(t, 0.15, 0.7))
+    elder(d, cx, cy + 180, 250, int(a * pe), (240, 206, 130))
+    d.text((cx * S, (cy + 230) * S), "ПЕНСИОНЕР", font=font(30, 800), anchor="mm",
+           fill=GOLD + (int(a * pe),))
+    for i in range(n):
+        p = ease_out(seg(t, 0.4 + i * 0.16, 0.9 + i * 0.16))
+        if p > 0.1:
+            u = ((t * 0.6) + i / max(1, n)) % 1.0
+            sx = x0 + i * step
+            coin(d, sx + (cx - sx) * u, (cy - 70) + (cy + 60 - (cy - 70)) * u, 22, int(a * 0.9))
     if label:
-        d.text((cx * S, (cy + 90) * S), label, font=font(36, 800), anchor="mm", fill=WHITE + (a,))
+        rr(d, (cx - 110, cy - 300, cx + 110, cy - 230), 16, fill=(16, 26, 54, a))
+        d.text((cx * S, (cy - 265) * S), label, font=font(42, 800, True), anchor="mm", fill=WHITE + (a,))
 
 
 def bars(d, cx, cy, vals, labels, t, a=255, w=150, gap=90, hmax=340, cols=None):
@@ -80,9 +89,22 @@ def bars(d, cx, cy, vals, labels, t, a=255, w=150, gap=90, hmax=340, cols=None):
         x += w + gap
 
 
-def door(d, cx, cy, w, h, a=255, col=(60, 90, 150), label="", locked=False):
+def door(d, cx, cy, w, h, a=255, col=(60, 90, 150), label="", locked=False, icon=None, t=0.0):
     rr(d, (cx - w / 2, cy - h, cx + w / 2, cy), 10, fill=col + (a,), outline=(130, 170, 230, a), width=4)
-    circle(d, cx + w * 0.3, cy - h * 0.5, 9, fill=GOLD + (a,))
+    circle(d, cx + w * 0.3, cy - h * 0.5, 11, fill=GOLD + (a,))
+    iy = cy - h * 0.62
+    if icon == "coin":
+        for i in range(3):
+            coin(d, cx - 40 + i * 40, iy, 26, a)
+    elif icon == "clock":
+        circle(d, cx, iy, 46, outline=(220, 230, 250, a), width=7)
+        line(d, (cx, iy), (cx, iy - 28), (220, 230, 250, a), 6)
+        line(d, (cx, iy), (cx + 22, iy + 12), (220, 230, 250, a), 6)
+    elif icon == "press":
+        rr(d, (cx - 56, iy - 20, cx + 56, iy + 26), 8, fill=(190, 200, 230, a))
+        rr(d, (cx - 34, iy + 26, cx + 34, iy + 52), 6, fill=(150, 165, 205, a))
+        for i in range(3):
+            rr(d, (cx - 44 + i * 34, iy - 46, cx - 18 + i * 34, iy - 24), 4, fill=(206, 188, 142, a))
     if locked:
         rr(d, (cx - 40, cy - h * 0.58, cx + 40, cy - h * 0.38), 8, fill=(190, 160, 70, a))
         circle(d, cx, cy - h * 0.58, 22, outline=(190, 160, 70, a), width=8)
@@ -455,7 +477,8 @@ def s19(d, t, D):
         if p <= 0.01:
             continue
         x = 480 + i * 480
-        door(d, x, 820 - 40 * (1 - p), 280, 420, int(245 * p), (56, 84, 142), T[k])
+        door(d, x, 840 - 40 * (1 - p), 300, 450, int(245 * p), (56, 84, 142), T[k],
+             False, ("coin", "clock", "press")[i], t)
     if t / D > 0.8:
         pp = ease_out(seg(t / D, 0.8, 0.98))
         d.text((960 * S, 980 * S), "И КАЖДЫЙ УПИРАЕТСЯ", font=font(42, 800), anchor="mm",
