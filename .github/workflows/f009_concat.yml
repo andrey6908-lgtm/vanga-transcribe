@@ -33,7 +33,7 @@ jobs:
           cd f009 && mkdir -p out voice archiv
           for p in $(echo "$PIECES" | tr ',' ' '); do gh release download f009-proba -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
           gh release download f009-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан"
-          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "raw*.mp4" -D archiv --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "raw*.mp4" -p "raw*.webm" -p "raw*.mkv" -p "kremlin_2021_pobeda_committee.mp4" -p "hronika_crimea2014_*.mkv" -D archiv --clobber && break; sleep 15; done
           for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_media.tar" -D . --clobber && break; sleep 15; done
           [ -f f009_media.tar ] && tar xf f009_media.tar -C archiv && rm -f f009_media.tar
           for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_src_batch1.tar" -D . --clobber && break; sleep 15; done

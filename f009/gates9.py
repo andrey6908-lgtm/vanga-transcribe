@@ -113,19 +113,36 @@ def _rect_for(ov, frame):
         return (S.W / 2 - tw / 2, cy - 100, S.W / 2 + tw / 2, cy + 100)
     if typ == "prizyv":   # нижняя треть по формуле ov_prizyv — не центр кадра
         return (S.W / 2 - 500, S.H * 0.78 - 140, S.W / 2 + 500, S.H * 0.78 + 140)
-    if typ == "karta":   # геометрия ov_karta ровно (KARTA_TOP — ниже зоны знака АП, 29.12, 4-й круг)
+    if typ == "karta":   # геометрия ov_karta ровно (KARTA_TOP — ниже зоны знака АП, 29.12, 4-й круг);
+        # size=small — панель 520×380 в углу (п. «к», 5-й круг)
+        if ov.get("size") == "small":
+            pw, ph = 520, 380
+            x0 = S.SAFE_X + 40 if ov.get("pos", "right") == "left" else S.W - S.SAFE_X - 40 - pw
+            return (x0, S.KARTA_TOP, x0 + pw, S.KARTA_TOP + ph)
         pw = int(S.W * 0.58); ph = S.H - S.KARTA_TOP - (S.SAFE_Y + 50)
         x0 = S.SAFE_X + 40 if ov.get("pos", "right") == "left" else S.W - S.SAFE_X - 40 - pw
         return (x0, S.KARTA_TOP, x0 + pw, S.KARTA_TOP + ph)
+    if typ == "chislo":   # геометрия ov_chislo РОВНО по mode (5-й круг, 29.12: была заглушка «bottom»,
+        # отсюда 62 ложных «текст на текст» — chislo реально в центре/верху, не внизу)
+        mode = ov.get("mode", "schetchik")
+        if mode == "lenta": return (S.SAFE_X, S.H / 2 - 110, S.W - S.SAFE_X, S.H / 2 + 110)
+        if mode == "listki":
+            n = max(1, len(ov.get("items") or ov.get("years", [])))
+            tw = n * 180 + (n - 1) * 16
+            cy = S.H * 0.42
+            return (S.W / 2 - tw / 2, cy - 140, S.W / 2 + tw / 2, cy + 140)
+        return (S.W / 2 - 320, S.H / 2 - 150, S.W / 2 + 320, S.H / 2 + 220)   # schetchik
+    if typ == "split":   # подписи половин — верх каждой половины, не низ (ov_split, 5-й круг)
+        return (S.W * 0.08, S.SAFE_Y + 20, S.W * 0.92, S.SAFE_Y + 120)
     zone = ov.get("zone") or ov.get("pos")
     x, y = S.zone_xy(zone)
     if typ == "ikonka":
         sz = int(ov.get("size", 200)); w, h = sz, sz
     else:
-        sizes = {"plashka": (900, 90), "slovo": (900, 220), "chislo": (700, 260), "dokument": (900, 620),
+        sizes = {"plashka": (900, 90), "slovo": (900, 220), "dokument": (900, 620),
                  "foto": (760, 740), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
                  "shkala": (1600, 140), "titry": (560, S.H - 2 * S.SAFE_Y),
-                 "puzyr": (220, 150), "split": (S.W, 90)}
+                 "puzyr": (220, 150)}
         w, h = sizes.get(typ, (400, 140))
     if ov["type"] in ("dokument", "foto") and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
     elif ov["type"] in ("dokument", "foto"): x = S.W - S.SAFE_X - w / 2
@@ -225,23 +242,56 @@ def gate_word_len(frames, bad):
                 bad.append("СЛОВО У ДОКУМЕНТА ДЛИННЕЕ 8 БУКВ: план %s (%r)" % (f["id"], ov["word"]))
 
 
+def _karta_key(ov):
+    """ключ повтора карты = style + имена точек/зон; «карта условная»/date НЕ ключ (его слово 29.12,
+    5-й круг — иначе разные карты с одной датой считались повтором)."""
+    names = [p.get("name", "") for p in ov.get("points", []) or [] if p.get("name")]
+    names += [z.get("name", "") for z in ov.get("zones", []) or [] if z.get("name")]
+    return (ov.get("style"), tuple(sorted(names)))
+
+
 def gate_repeat(frames, bad):
+    """непрерывный показ одного и того же (series=true у slovo/ikonka/karta, или просто одно и то же
+    фото) через СОСЕДНИЕ по времени планы — один показ, не несколько (его слово 29.12, 5-й круг)."""
+    frames_sorted = sorted(frames, key=lambda f: float(f["t0"]))
     cnt = collections.defaultdict(collections.Counter)
     photo_cnt = collections.Counter(); clip_cnt = collections.Counter()
-    for f in frames:
-        base = f.get("base", {})
-        if base.get("type") == "photo" and base.get("asset"): photo_cnt[base["asset"]] += 1
+    open_series = {}   # (bucket, ident) -> last t1 секунда
+    EPS = 0.05
+
+    def bump(bucket, ident, t0, t1, series):
+        if not ident: return
+        key = (bucket, ident)
+        if series and key in open_series and abs(t0 - open_series[key]) < EPS:
+            open_series[key] = t1   # продолжение показа — НЕ новый показ
+            return
+        cnt[bucket][ident] += 1
+        if series: open_series[key] = t1
+        elif key in open_series: del open_series[key]
+
+    open_photo = {}
+    def bump_photo(fn, t0, t1):
+        if not fn: return
+        if fn in open_photo and abs(t0 - open_photo[fn]) < EPS:
+            open_photo[fn] = t1
+            return
+        photo_cnt[fn] += 1
+        open_photo[fn] = t1
+
+    for f in frames_sorted:
+        t0, t1 = float(f["t0"]), float(f["t1"]); base = f.get("base", {})
+        if base.get("type") == "photo" and base.get("asset"): bump_photo(base["asset"], t0, t1)
         if base.get("type") == "video" and base.get("asset"):
             key = (base["asset"], round(float(base.get("s0", 0.0)) / 2.0))   # ±2с — бакет по 2с
             clip_cnt[key] += 1
         for ov in f.get("overlays", []):
-            t = ov["type"]
+            t = ov["type"]; series = bool(ov.get("series"))
             if t == "obraz_dver": continue   # исключение — его слово/п.3: разрешено больше 2 раз
-            if t == "plashka": cnt["plashka"][ov.get("text") or (ov.get("who"), ov.get("where"), ov.get("when"))] += 1
-            elif t == "slovo": cnt["slovo"][ov.get("text")] += 1
-            elif t == "ikonka": cnt["ikonka"][ov.get("name")] += 1
-            elif t == "karta": cnt["karta"][ov.get("date")] += 1
-            elif t == "foto" and ov.get("asset"): photo_cnt[ov["asset"]] += 1
+            if t == "plashka": bump("plashka", ov.get("text") or (ov.get("who"), ov.get("where"), ov.get("when")), t0, t1, series)
+            elif t == "slovo": bump("slovo", ov.get("text"), t0, t1, series)
+            elif t == "ikonka": bump("ikonka", ov.get("name"), t0, t1, series)
+            elif t == "karta": bump("karta", _karta_key(ov), t0, t1, series)
+            elif t == "foto" and ov.get("asset"): bump_photo(ov["asset"], t0, t1)
     for bucket, c in cnt.items():
         for ident, n in c.items():
             if ident and n > 2: bad.append("ПОВТОР ≤2 (%s): %r — %d раз на фильм" % (bucket, ident, n))
