@@ -203,8 +203,7 @@ def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None):
                                   g.point(lambda v: int(v * 0.68 + 4))))
     win = win.resize((ww, wh), Image.LANCZOS)
     cx, cy = W * 0.47, H * 0.46
-    sh_lay, sx, sy = FX.shadow_of((ww, wh), W * 0.30, H * 0.08, cx, cy, blur=22, a=120, depth=0.04)
-    out = bg.convert("RGBA"); out.alpha_composite(sh_lay, (sx, sy))
+    out = bg.convert("RGBA")
     card = Image.new("RGBA", (ww + 10, wh + 10), (0, 0, 0, 0))
     card.paste(win, (5, 5))
     ImageDraw.Draw(card).rectangle([3, 3, ww + 6, wh + 6], outline=C.INK + (255,), width=4)
@@ -214,6 +213,12 @@ def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None):
     kin = C.seg(tt, 0.0, 0.36) if tt is not None else 1.0
     offx = (1 - C.out_cubic(kin)) * 50 * (1 if (hv % 2 == 0) else -1)
     a_card = C.smoother(kin)
+    # его слово 29.12 v3 (правило 3, починка листа): тень раньше рисовалась ВСЕГДА в полную силу, ДО
+    # фейда карточки — на первых кадрах въезда был виден «тёмный блик без окна» (тень уже есть, карточка
+    # ещё прозрачная). Тень теперь проявляется той же кривой, что и карточка — пустого силуэта нет.
+    if a_card > 0.02:
+        sh_lay, sx, sy = FX.shadow_of((ww, wh), W * 0.30, H * 0.08, cx, cy, blur=22, a=int(120 * a_card), depth=0.04)
+        out.alpha_composite(sh_lay, (sx, sy))
     if a_card < 1.0:
         r_, g_, b_, al_ = card.split(); al_ = al_.point(lambda v: int(v * a_card)); card = Image.merge("RGBA", (r_, g_, b_, al_))
     out.alpha_composite(card, (int(cx - card.size[0] / 2 + offx), int(cy - card.size[1] / 2)))
@@ -1324,8 +1329,13 @@ def build(spec, first_minute=None, extra=0.0, max_insert_share=None):
         tr = r[3] or TRANS[i % len(TRANS)]
         if tr == "wipe" and r[3] is None and i >= 1 and (_has_caption_text(kind, r[2]) or _has_caption_text(rows[i - 1][1], rows[i - 1][2])):
             tr = "cut"   # текст есть у соседа — не тащить его огрызок через стык (см. _has_caption_text)
-        if C.PROFILE == "prorok" and r[3] is None and kind in ("title", "word"):
-            tr = "page_turn"   # правило 2ж (29.12 v3): переход «между главами» — перелистывание страницы
+        if C.PROFILE == "prorok" and r[3] is None:
+            # правило 3 (29.12 v3, «ни одного чёрного кадра»): dip (в чёрное) и flash (в белое) на
+            # полпути дают чистый чёрный/белый кадр без бумаги — убираем их для prorok целиком.
+            if kind in ("title", "word"):
+                tr = "page_turn"   # правило 2ж: переход «между главами» — перелистывание страницы
+            elif tr in ("dip", "flash"):
+                tr = "cut"
         pool = [s for s in SFX_POOL if s not in last_sfx[-2:]]; sfx = rng.choice(pool); last_sfx.append(sfx)
         r += [t1, tr, sfx]
         lim_first = 2.6; lim = 4.5
