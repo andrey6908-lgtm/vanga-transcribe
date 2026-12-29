@@ -1,0 +1,55 @@
+name: voice_timbre_proba
+on:
+  workflow_dispatch:
+    inputs:
+      proj:
+        description: "откуда брать реплику (aien | inflen)"
+        default: "aien"
+      segs:
+        description: "номера реплик через запятую"
+        default: "1,11"
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rubberband-cli >/dev/null
+      - name: озвучка из релиза
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ${{ inputs.proj }}
+          gh release download ${{ inputs.proj }}-voice -R ${{ github.repository }} -p voice_clips.tar --clobber
+          tar xf voice_clips.tar && rm voice_clips.tar
+      - name: пять тембров одной фразы
+        run: |
+          cd ${{ inputs.proj }}
+          mkdir -p timbre
+          for N in $(echo "${{ inputs.segs }}" | tr ',' ' '); do
+            SRC=$(printf "voice/clips/seg_%03d.mp3" "$N")
+            [ -f "$SRC" ] || { echo "нет $SRC"; continue; }
+            ffmpeg -y -v error -i "$SRC" -ar 44100 -ac 1 "timbre/w_$N.wav"
+            cp "timbre/w_$N.wav" "timbre/${N}_0_original.wav"
+            # ниже и «крупнее» — другой мужчина, спокойнее
+            rubberband -q --pitch -2 --formant "timbre/w_$N.wav" "timbre/${N}_1_lower.wav"
+            # выше и легче — моложе
+            rubberband -q --pitch 1.5 --formant "timbre/w_$N.wav" "timbre/${N}_2_higher.wav"
+            # тот же тон, но другой размер головы (только форманты)
+            rubberband -q --pitch 0.01 --formantscale 1.12 "timbre/w_$N.wav" "timbre/${N}_3_wider.wav"
+            rubberband -q --pitch 0.01 --formantscale 0.9 "timbre/w_$N.wav" "timbre/${N}_4_tighter.wav"
+            # ниже + чуть медленнее + тёплая эквализация: «радио-диктор»
+            rubberband -q --pitch -1.5 --formant --tempo 0.96 "timbre/w_$N.wav" "timbre/t_$N.wav"
+            ffmpeg -y -v error -i "timbre/t_$N.wav" -af "equalizer=f=180:t=q:w=1:g=3,equalizer=f=3200:t=q:w=2:g=2,acompressor=threshold=-18dB:ratio=3:attack=10:release=200" "timbre/${N}_5_radio.wav"
+            rm -f "timbre/w_$N.wav" "timbre/t_$N.wav"
+          done
+          for f in timbre/*.wav; do ffmpeg -y -v error -i "$f" -b:a 192k "${f%.wav}.mp3"; rm "$f"; done
+          ls -la timbre/
+      - name: в релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view voice-timbre -R ${{ github.repository }} >/dev/null 2>&1 || gh release create voice-timbre -R ${{ github.repository }} -t "Проба тембров" -n "одна фраза в разных тембрах на выбор" || true
+          gh release upload voice-timbre ${{ inputs.proj }}/timbre/*.mp3 -R ${{ github.repository }} --clobber
