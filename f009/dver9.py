@@ -1,16 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F009 «Ельцин и Олбрайт» — сквозной образ «дверь» (п.3 задания). Рисуется кодом, занимает правую
-или левую треть кадра, живёт 3–4 с, движется в каждом кадре. Состояния 1–8 (9 — настоящая съёмка,
-в движке не используется). Единственный элемент, которому разрешено показываться больше двух раз
-на фильм (гейт gates9.gate_repeat делает для type=obraz_dver исключение)."""
+"""F009 «Ельцин и Олбрайт» — сквозной образ «дверь» (п.3 задания, второй круг правок 29.12). Рисуется
+кодом, занимает треть кадра по ширине, высота 70-80% кадра, затемняет подложку до 55-65%
+(DIM_BY_TYPE в shot9.py). Состояния 1-8 (9 — настоящая съёмка, не в движке). Единственный элемент,
+которому разрешено показываться больше двух раз на фильм.
+
+КОНВЕНЦИЯ МАСШТАБА: весь холст `im` в этом файле — НАТИВНЫЙ W×H (без супersampling); рисуем на нём
+координатами как есть, без «* SS». Супersampling (SS) используется только ВНУТРИ отдельных вложенных
+карточек (_door_leaf, _nato_rose), которые строятся на своём маленьком SS-холсте и потом уменьшаются
+до нативного размера перед вклейкой — так же, как C.text_layer()/C.font() делают по всему движку."""
 import math
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import core as C
 from core import W, H, SS
 
-WOOD = (92, 62, 38); WOOD_HI = (142, 102, 62); BRASS = (214, 176, 84); WARM = (255, 196, 120)
-NATO_BLUE = (18, 38, 92)
+WOOD = (92, 62, 38); WOOD_DARK = (62, 40, 24); WOOD_HI = (142, 102, 62)
+BRASS = (214, 176, 84); BRASS_HI = (250, 226, 160)
+WARM = (255, 196, 120)
+NATO_BLUE = (24, 46, 108)
+
+DOOR_W_FRAC = 0.62     # доля своей трети, которую занимает сама створка (остальное — косяк)
+DOOR_H = H * 0.76      # высота двери — 70-80% кадра
+DOOR_BOTTOM = H * 0.90
+DOOR_TOP = DOOR_BOTTOM - DOOR_H
+JAMB = 26.0            # глубина косяка, px
 
 
 def _panel_rect(side):
@@ -19,127 +33,262 @@ def _panel_rect(side):
     return (0, 0, pw, H)
 
 
-def _door_leaf(d, x0, y0, x1, y1, open_deg=0.0, hinge="left"):
-    """одна створка под углом open_deg (0 — закрыта вровень с проёмом, >0 — распахнута); рисуется как
-    трапеция, сужающаяся в сторону открытия (простая иллюзия поворота по вертикальной оси)."""
+def _door_geom(side):
+    x0, _, x1, _ = _panel_rect(side)
+    pw = x1 - x0
+    leaf_w = pw * DOOR_W_FRAC
+    cx = x0 + pw / 2
+    return cx - leaf_w / 2, DOOR_TOP, cx + leaf_w / 2, DOOR_BOTTOM
+
+
+def _jamb(im, fx0, fy0, fx1, fy1):
+    """косяк с глубиной 20-30px (светлее/темнее по сторонам — иллюзия объёма) + тень от косяка на
+    полотне (тёмная растушёванная полоска у внутреннего края, без отдельного слоя — проще и надёжнее)."""
+    d = ImageDraw.Draw(im)
+    d.rectangle([fx0 - JAMB, fy0 - JAMB, fx1 + JAMB, fy1], fill=WOOD_DARK + (255,))
+    d.rectangle([fx0 - JAMB, fy0 - JAMB, fx0 - JAMB + 10, fy1], fill=(40, 26, 16, 255))
+    d.rectangle([fx1 + JAMB - 10, fy0 - JAMB, fx1 + JAMB, fy1], fill=(126, 92, 56, 255))
+    for i in range(22):
+        a = int(130 * (1 - i / 22))
+        d.line([(fx0 + i, fy0), (fx0 + i, fy1)], fill=(0, 0, 0, a))
+        d.line([(fx1 - i, fy0), (fx1 - i, fy1)], fill=(0, 0, 0, a))
+
+
+def _bevel_panel(cd, x0, y0, x1, y1, s):
+    """филёнка — прямоугольная панель с фаской (светлый верх-лево, тёмный низ-право), координаты в
+    единицах СВОЕЙ SS-карточки (умножаются на s внутри)."""
+    cd.rectangle([x0 * s, y0 * s, x1 * s, y1 * s], fill=WOOD_DARK + (255,))
+    inset = 6
+    cd.rectangle([(x0 + inset) * s, (y0 + inset) * s, (x1 - inset) * s, (y1 - inset) * s], fill=WOOD + (255,))
+    lw = max(1, int(3 * s))
+    cd.line([(x0 + inset) * s, (y1 - inset) * s, (x0 + inset) * s, (y0 + inset) * s], fill=WOOD_HI + (220,), width=lw)
+    cd.line([(x0 + inset) * s, (y0 + inset) * s, (x1 - inset) * s, (y0 + inset) * s], fill=WOOD_HI + (220,), width=lw)
+    cd.line([(x1 - inset) * s, (y0 + inset) * s, (x1 - inset) * s, (y1 - inset) * s], fill=(30, 20, 12, 220), width=lw)
+    cd.line([(x0 + inset) * s, (y1 - inset) * s, (x1 - inset) * s, (y1 - inset) * s], fill=(30, 20, 12, 220), width=lw)
+
+
+_ROSE_CACHE = {}
+def _nato_rose(r):
+    """компасная роза НАТО: синий круг, 4 длинных + 4 коротких белых луча — читается на 960px плитке."""
+    key = round(r)
+    if key in _ROSE_CACHE: return _ROSE_CACHE[key]
+    s = SS; d_ = max(2, int(r * 2 * s)); im = Image.new("RGBA", (d_, d_), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+    cx = cy = d_ / 2; R = r * s
+    dd.ellipse([cx - R, cy - R, cx + R, cy + R], fill=NATO_BLUE + (255,), outline=(240, 240, 244, 255), width=max(1, int(3 * s)))
+    for i in range(8):
+        ang = i * math.pi / 4; long_ = (i % 2 == 0)
+        L = R * (0.82 if long_ else 0.46); w = R * (0.14 if long_ else 0.09)
+        bx, by = cx + L * math.cos(ang), cy + L * math.sin(ang)
+        px, py = -math.sin(ang) * w, math.cos(ang) * w
+        dd.polygon([(cx, cy), (bx + px, by + py), (bx, by), (bx - px, by - py)], fill=(240, 240, 244, 255))
+    im = im.resize((max(1, int(d_ / s)), max(1, int(d_ / s))), Image.LANCZOS)
+    _ROSE_CACHE[key] = im
+    return im
+
+
+def _door_leaf(im, x0, y0, x1, y1, open_deg=0.0, hinge="left", nato=False):
+    """одна створка: ширина сокращается по cos(угла) при открывании (перспективное сокращение), две
+    филёнки с фаской, латунная ручка с бликом, эмблема НАТО опционально. Строится на своей SS-карточке
+    и уменьшается до нативного размера перед вклейкой в `im`."""
+    s = SS
     w = x1 - x0; k = math.cos(math.radians(open_deg))
-    nw = max(4, w * max(0.05, k))
-    if hinge == "left":
-        pts = [(x0, y0), (x0 + nw, y0), (x0 + nw, y1), (x0, y1)]
-    else:
-        pts = [(x1 - nw, y0), (x1, y0), (x1, y1), (x1 - nw, y1)]
-    d.polygon([(px * SS, py * SS) for px, py in pts], fill=WOOD + (255,))
-    d.rectangle([(pts[0][0] + 6) * SS, (pts[0][1] + 10) * SS, (pts[1][0] - 6) * SS, (pts[3][1] - 10) * SS], outline=WOOD_HI + (255,), width=4 * SS)
-    # ручка латунь — на свободном (не петлевом) крае
-    hx = pts[1][0] - 18 if hinge == "left" else pts[0][0] + 18
-    hy = (y0 + y1) / 2
-    d.ellipse([(hx - 7) * SS, (hy - 7) * SS, (hx + 7) * SS, (hy + 7) * SS], fill=BRASS + (255,))
+    nw = max(4, w * max(0.04, k))
+    x0l = x0 if hinge == "left" else x1 - nw
+    cw_px, ch_px = max(2, int(nw)), max(2, int(y1 - y0))
+    card = Image.new("RGBA", (cw_px * s, ch_px * s), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+    cd.rectangle([0, 0, cw_px * s, ch_px * s], fill=WOOD + (255,))
+    pad = max(10, int(cw_px * 0.12)); gap = max(8, int(ch_px * 0.04))
+    panel_h = (ch_px - 3 * gap) * 0.5
+    _bevel_panel(cd, pad, gap, cw_px - pad, gap + panel_h, s)
+    _bevel_panel(cd, pad, gap * 2 + panel_h, cw_px - pad, gap * 2 + panel_h * 2, s)
+    hx = (cw_px - 20) if hinge == "left" else 20; hy = ch_px * 0.52
+    cd.ellipse([(hx - 11) * s, (hy - 15) * s, (hx + 11) * s, (hy + 15) * s], fill=BRASS + (255,))
+    cd.ellipse([(hx - 4) * s, (hy - 9) * s, (hx + 2) * s, (hy - 3) * s], fill=BRASS_HI + (255,))
+    if nato:
+        rose = _nato_rose(min(cw_px, ch_px) * 0.42)
+        card.alpha_composite(rose.resize((rose.size[0] * s, rose.size[1] * s), Image.LANCZOS),
+                              (int(cw_px * s / 2 - rose.size[0] * s / 2), int(ch_px * s * 0.3 - rose.size[1] * s / 2)))
+    card = card.resize((cw_px, ch_px), Image.LANCZOS)
+    im.alpha_composite(card, (int(x0l), int(y0)))
     return nw
 
 
-def dver(state, side, t, dur, word=None, text=None, ang_ps=None):
-    """слой W×H (RGBA) с дверью в своей трети кадра; t — секунда внутри показа (0..dur)."""
-    x0, y0, x1, y1 = _panel_rect(side)
-    # холст в SS (супersampling) — координаты ниже уже умножаются на SS везде по файлу;
-    # I.ikon()/C.text_layer() отдают слой (W,H) — C.over() сам подгонит размер при компоновке.
-    im = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    k = C.clamp(t / max(dur, 0.1))
-    frame_in = (x0 + (x1 - x0) * 0.1, y0 + H * 0.06, x1 - (x1 - x0) * 0.1, y1 - H * 0.04)
-    fx0, fy0, fx1, fy1 = frame_in
-    d.rectangle([fx0 * SS - 10 * SS, fy0 * SS - 10 * SS, fx1 * SS + 10 * SS, fy1 * SS + 10 * SS], outline=(20, 14, 8, 255), width=14 * SS)
-    # ровный ключевой свет на весь проём всегда (не только в состояниях с явной подсветкой) — без
-    # него тёмное дерево на тёмном фоне типа none/darken почти сливалось в чёрное (проба 29.12)
-    key = Image.new("RGBA", im.size, (0, 0, 0, 0)); kd = ImageDraw.Draw(key)
-    kd.ellipse([(fx0 - 60) * SS, (fy0 - 120) * SS, (fx1 + 60) * SS, (fy0 + 420) * SS], fill=(255, 238, 205, 60))
-    im.alpha_composite(key.filter(ImageFilter.GaussianBlur(40 * SS)))
-    d = ImageDraw.Draw(im)
+def _floor_and_light(im, fx0, fy0, fx1, fy1, leak):
+    """пол (горизонт на 2/3 высоты зоны) + тёплый свет из-под двери конусом ~40°, затухающий; две
+    вытянутые тени людей по обе стороны полосы света (видны, когда leak > 0)."""
+    horizon_y = H * (2.0 / 3.0)
+    floor = Image.new("RGBA", im.size, (0, 0, 0, 0)); fd = ImageDraw.Draw(floor)
+    fd.polygon([(fx0 - 60, horizon_y), (fx1 + 60, horizon_y), (fx1 + 140, H), (fx0 - 140, H)], fill=(30, 28, 30, 90))
+    im.alpha_composite(floor)
+    if leak <= 0.01: return
+    cx = (fx0 + fx1) / 2; cy = fy1
+    cone = Image.new("RGBA", im.size, (0, 0, 0, 0)); cdd = ImageDraw.Draw(cone)
+    for i in range(6):   # конус ~40° раскрытия, затухает с удалением от двери
+        frac = 1 - i / 6
+        spread = (fx1 - fx0) * 0.5 + i * 24
+        yy = cy + i * 32
+        cdd.ellipse([cx - spread, yy - 16, cx + spread, yy + 16], fill=WARM + (int(70 * frac * leak),))
+    im.alpha_composite(cone.filter(ImageFilter.GaussianBlur(18)))
+    for sgn in (-1, 1):   # силуэты лежат по обе стороны полосы света, вытянуты наружу
+        ox = cx + sgn * (fx1 - fx0) * 0.55
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sdd = ImageDraw.Draw(sh)
+        body = [(ox, cy + 10), (ox + sgn * 90, cy + 28), (ox + sgn * 150, cy + 24), (ox + sgn * 150, cy + 50), (ox, cy + 46)]
+        sdd.polygon(body, fill=(8, 6, 6, int(170 * leak)))
+        sdd.ellipse([ox + sgn * 165 - 20, cy + 16, ox + sgn * 165 + 20, cy + 56], fill=(8, 6, 6, int(170 * leak)))
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
 
-    if state == 1:   # zakryta_svet — закрыта, из-под неё полоса тёплого света, две тени на полу
-        _door_leaf(d, fx0, fy0, fx1, fy1, 0.0)
-        glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-        gd.rectangle([fx0 * SS, (fy1 - 4) * SS, fx1 * SS, (fy1 + 10) * SS], fill=WARM + (220,))
-        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10 * SS)))
-        sway = 18 * math.sin(t * 1.4)
-        for sgn, ox in ((-1, -40), (1, 60)):
-            tw = 70 + 20 * math.sin(t * 1.1 + sgn)
-            d.polygon([((fx0 + fx1) / 2 + ox * SS, (fy1 + 6) * SS), ((fx0 + fx1) / 2 + (ox + sgn * tw + sway) * SS, (fy1 + 60) * SS),
-                       ((fx0 + fx1) / 2 + (ox + sgn * 18) * SS, (fy1 + 60) * SS)], fill=(10, 8, 6, 140))
-    elif state == 2:   # palata — больничная палата, приоткрыта на 20°, лампа внутри, свет растёт
-        _door_leaf(d, fx0, fy0, fx1, fy1, 20.0)
+
+def _flash_disc(im, x, y, r, a):
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(220 * a)))
+    for i in range(8):
+        ang = i * math.pi / 4
+        d.line([(x, y), (x + math.cos(ang) * r * 2.2, y + math.sin(ang) * r * 2.2)], fill=(255, 255, 255, int(160 * a)), width=2)
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2)))
+
+
+def _journalist(im, x, y, h, flip=False):
+    """простой силуэт журналиста (голова+плечи+корпус) с камерой на плече."""
+    d = ImageDraw.Draw(im); sgn = -1 if flip else 1
+    hd_r = h * 0.11
+    d.ellipse([x - hd_r, y - h, x + hd_r, y - h + 2 * hd_r], fill=(10, 10, 12, 235))
+    body = [(x - h * 0.16, y - h + 2 * hd_r), (x + h * 0.16, y - h + 2 * hd_r), (x + h * 0.20, y), (x - h * 0.20, y)]
+    d.polygon(body, fill=(10, 10, 12, 235))
+    cam_x = x + sgn * h * 0.22; cam_y = y - h + 2 * hd_r + h * 0.1
+    d.rectangle([cam_x - h * 0.1, cam_y - h * 0.06, cam_x + h * 0.1, cam_y + h * 0.06], fill=(16, 16, 18, 235))
+
+
+def _key_light(im, fx0, fy0, fx1, fy1):
+    """ровный ключевой свет на весь проём всегда — тёмное дерево на тёмном фоне иначе сливается в
+    чёрное (его слово 29.12: «ПУСТОЙ КАДР»)."""
+    key = Image.new("RGBA", im.size, (0, 0, 0, 0)); kd = ImageDraw.Draw(key)
+    kd.ellipse([fx0 - 60, fy0 - 120, fx1 + 60, fy0 + 420], fill=(255, 238, 205, 55))
+    im.alpha_composite(key.filter(ImageFilter.GaussianBlur(40)))
+
+
+def _journalists_and_flashes(im, side, fy1, t):
+    rng_seed = 0 if side == "right" else 1
+    base_x = fy1 and (W / 3 - 70 if side == "right" else W * 2 / 3 + 70)   # толпа СНАРУЖИ, в соседней трети
+    step = -16 if side == "right" else 16
+    for i in range(6):
+        hh = 90 + (i % 3) * 22
+        jx = base_x + i * step
+        if 0 < jx < W: _journalist(im, jx, fy1 + 4, hh, flip=(side == "right"))
+    frame_i = int(t * 25)
+    for i in range(6):
+        seed = (frame_i // 3 + i * 17 + rng_seed * 5) % 23
+        if seed == 0:
+            jx = base_x + i * step + 10
+            _flash_disc(im, jx, fy1 - 60 - (i % 3) * 20, 14, 1.0)
+
+
+def dver(state, side, t, dur, word=None, text=None):
+    """слой W×H (RGBA) с дверью в своей трети кадра; t — секунда внутри показа (0..dur)."""
+    fx0, fy0, fx1, fy1 = _door_geom(side)
+    hinge = "left" if side == "right" else "right"
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    k = C.clamp(t / max(dur, 0.1))
+
+    word_show = None; text_show = None; shake = 0.0; journal = None
+
+    if state == 1:   # zakryta_svet
+        _floor_and_light(im, fx0, fy0, fx1, fy1, 1.0)
+        _jamb(im, fx0, fy0, fx1, fy1)
+        _door_leaf(im, fx0, fy0, fx1, fy1, 0.0, hinge)
+    elif state == 2:   # palata — приоткрыта на 20°, лампа внутри, свет растёт
+        leak = 0.4 + 0.5 * k
+        _floor_and_light(im, fx0, fy0, fx1, fy1, leak)
+        _jamb(im, fx0, fy0, fx1, fy1)
         gap_w = (fx1 - fx0) * 0.35
-        lamp = C.clamp(t / max(dur, 0.1))
         glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-        gd.ellipse([(fx1 - gap_w) * SS, fy0 * SS, (fx1 + 10) * SS, fy1 * SS], fill=(255, 240, 210, int(200 * lamp)))
-        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(26 * SS)))
-    elif state == 3:   # nato_vostok — двустворчатая, эмблема НАТО, расходится на восток (вправо)
-        ang = 55.0 * C.out_cubic(k)
+        gd.ellipse([fx1 - gap_w, fy0, fx1 + 10, fy1], fill=(255, 240, 210, int(170 * leak)))
+        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(26)))
+        _door_leaf(im, fx0, fy0, fx1, fy1, 20.0, hinge)
+    elif state == 3:   # nato_vostok — двустворчатая, эмблема НАТО, расходится на восток
+        ang = 62.0 * C.out_cubic(k)
+        _floor_and_light(im, fx0, fy0, fx1, fy1, 0.3 + 0.5 * k)
+        _jamb(im, fx0, fy0, fx1, fy1)
         midx = (fx0 + fx1) / 2
-        _door_leaf(d, fx0, fy0, midx, fy1, ang, hinge="left")
-        _door_leaf(d, midx, fy0, fx1, fy1, ang, hinge="right")
-        import ikon9 as I
-        lay = I.ikon("nato_star", 1.0, (fx0 + midx) / 2, (fy0 + fy1) / 2, size=90, color=C.WHITE, accent=C.RED, t=t, anim="puls")
-        if lay is not None: im = C.over(im, lay)
-        d = ImageDraw.Draw(im)
-        if ang > 25:
+        _door_leaf(im, fx0, fy0, midx, fy1, ang, "left", nato=True)
+        _door_leaf(im, midx, fy0, fx1, fy1, ang, "right", nato=True)
+        if ang > 20:
             glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-            gd.rectangle([midx * SS, fy0 * SS, (midx + (ang - 25) * 3) * SS, fy1 * SS], fill=(230, 232, 240, 160))
-            im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14 * SS)))
-    elif state == 4:   # helsinki_zakryta — двустворчатая закрыта, силуэты журналистов, вспышки
-        _door_leaf(d, fx0, fy0, (fx0 + fx1) / 2, fy1, 0.0, hinge="left")
-        _door_leaf(d, (fx0 + fx1) / 2, fy0, fx1, fy1, 0.0, hinge="right")
-        for i in range(4):
-            cx = fx0 - 30 + i * 22; cy = fy1 - 10
-            d.ellipse([(cx - 7) * SS, (cy - 60) * SS, (cx + 7) * SS, (cy - 46) * SS], fill=(10, 10, 12, 230))
-            d.polygon([(cx - 12) * SS, cy * SS, (cx + 12) * SS, cy * SS, (cx + 8) * SS, (cy - 46) * SS, (cx - 8) * SS, (cy - 46) * SS], fill=(10, 10, 12, 230))
-        if int(t * 3) % 2 == 0:
-            fl = Image.new("RGBA", im.size, (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
-            fd.ellipse([(fx0 - 50) * SS, (fy1 - 90) * SS, (fx0 - 20) * SS, (fy1 - 60) * SS], fill=(255, 255, 255, 220))
-            im.alpha_composite(fl.filter(ImageFilter.GaussianBlur(6 * SS)))
-    elif state == 5:   # helsinki_otkryta — створки расходятся, вспышки бьют в зал, слово остаётся за порогом
-        ang = 70.0 * C.out_cubic(k)
+            gd.rectangle([midx, fy0, midx + (ang - 20) * 4, fy1], fill=(235, 238, 248, 150))
+            im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(16)))
+    elif state == 4:   # helsinki_zakryta — двустворчатая закрыта, журналисты, вспышки
+        _floor_and_light(im, fx0, fy0, fx1, fy1, 0.15)
+        _jamb(im, fx0, fy0, fx1, fy1)
         midx = (fx0 + fx1) / 2
-        _door_leaf(d, fx0, fy0, midx, fy1, ang, hinge="left")
-        _door_leaf(d, midx, fy0, fx1, fy1, ang, hinge="right")
+        _door_leaf(im, fx0, fy0, midx, fy1, 0.0, "left", nato=True)
+        _door_leaf(im, midx, fy0, fx1, fy1, 0.0, "right", nato=True)
+        journal = True
+    elif state == 5:   # helsinki_otkryta — створки расходятся, вспышки, слово остаётся за порогом
+        ang = 70.0 * C.out_cubic(k); leak = 0.4 + 0.6 * k
+        _floor_and_light(im, fx0, fy0, fx1, fy1, leak)
+        _jamb(im, fx0, fy0, fx1, fy1)
+        midx = (fx0 + fx1) / 2
+        _door_leaf(im, fx0, fy0, midx, fy1, ang, "left")
+        _door_leaf(im, midx, fy0, fx1, fy1, ang, "right")
         glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-        gd.rectangle([midx * SS - 30 * SS, fy0 * SS, midx * SS + 30 * SS, fy1 * SS], fill=(255, 255, 255, int(160 * k)))
-        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(20 * SS)))
-        if word:
-            fall = C.clamp((t - dur * 0.5) / max(dur * 0.45, 0.1))
-            fy = fy1 - 40 - fall * 10
-            lay = C.text_layer([word.upper()], "head", 60, C.WHITE, midx, fy, "ms", 0.06, a=C.clamp(t / 0.3))
-            im = C.over(im, lay); d = ImageDraw.Draw(im)
-            d.rectangle([(midx - 90) * SS, (fy + 20) * SS, (midx + 90) * SS, (fy + 26) * SS], fill=C.RED + (int(220 * C.clamp(t / 0.3)),))
+        gd.rectangle([midx - 30, fy0, midx + 30, fy1], fill=(255, 255, 255, int(170 * k)))
+        im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(20)))
+        journal = True
+        if word: word_show = word
     elif state == 6:   # kiev_raspahnuta — распахнута, на пороге знак вопроса/слово
-        _door_leaf(d, fx0, fy0, (fx0 + fx1) / 2, fy1, 85.0, hinge="left")
-        txt = (word or text or "?")
-        lay = C.text_layer([txt.upper()], "head", 100, C.RED, (fx0 + fx1) / 2, (fy0 + fy1) / 2, "mm", 0.04, a=C.clamp(t / 0.3))
-        im = C.over(im, lay); d = ImageDraw.Draw(im)
-    elif state == 7:   # istanbul_schel — закрыта, в узкой щели видны край стола и два стакана
-        _door_leaf(d, fx0, fy0, fx1, fy1, 6.0 + 1.0 * math.sin(t * 1.0))
-        gap_x = fx1 - 10
+        _floor_and_light(im, fx0, fy0, fx1, fy1, 0.5)
+        _jamb(im, fx0, fy0, fx1, fy1)
+        _door_leaf(im, fx0, fy0, (fx0 + fx1) / 2, fy1, 85.0, "left")
+        text_show = word or text or "?"
+    elif state == 7:   # istanbul_schel — закрыта, в щели край стола и стакан
+        _jamb(im, fx0, fy0, fx1, fy1)
+        _door_leaf(im, fx0, fy0, fx1, fy1, 7.0 + 1.0 * math.sin(t * 1.0), hinge)
+        gap_x = fx1 - 8
         glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-        gd.rectangle([gap_x * SS, (fy1 - 140) * SS, (gap_x + 18) * SS, fy1 * SS], fill=(210, 190, 150, 200))
+        gd.rectangle([gap_x, fy1 - 150, gap_x + 22, fy1], fill=(200, 178, 140, 190))
         im.alpha_composite(glow)
         import ikon9 as I
-        lay = I.ikon("glass_whole", 1.0, gap_x + 10, fy1 - 60, size=50, t=t, anim="puls")
-        if lay is not None: im = C.over(im, lay)
-        d = ImageDraw.Draw(im)
-    elif state == 8:   # zahlop — дверь захлопывается (поворот 40°→0 за 0,6с), дата проступает, удар
-        ang = max(0.0, 40.0 * (1 - C.clamp(t / 0.6)))
-        _door_leaf(d, fx0, fy0, fx1, fy1, ang)
+        lay = I.ikon("glass_whole", 1.0, gap_x + 14, fy1 - 60, size=56, t=t, anim="puls")
+        if lay is not None: im = C.over(im, lay).convert("RGBA")
+    elif state == 8:   # zahlop — захлопывается, дата проступает, удар, дрожание кадра
+        ang = max(0.0, 40.0 * (1 - C.clamp(t / 0.6))); leak = 0.3 * C.clamp(1 - t / 0.6)
+        _floor_and_light(im, fx0, fy0, fx1, fy1, leak)
+        _jamb(im, fx0, fy0, fx1, fy1)
+        _door_leaf(im, fx0, fy0, fx1, fy1, ang, hinge)
         if t > 0.55:
             flash = Image.new("RGBA", im.size, (0, 0, 0, 0)); fd = ImageDraw.Draw(flash)
-            fd.rectangle([fx0 * SS, fy0 * SS, fx1 * SS, fy1 * SS], fill=(255, 255, 255, int(120 * C.clamp((0.75 - t) / 0.2))))
+            fd.rectangle([fx0, fy0, fx1, fy1], fill=(255, 255, 255, int(130 * C.clamp((0.75 - t) / 0.2))))
             im.alpha_composite(flash)
-        if text and t > 0.5:
-            a = C.clamp((t - 0.5) / 0.4)
-            lay = C.text_layer([text], "head", 46, C.WHITE, (fx0 + fx1) / 2, (fy0 + fy1) / 2, "mm", 0.04, a=a)
-            im = C.over(im, lay)
+        if text and t > 0.55:
+            shake = max(0.0, 1 - (t - 0.55) / 0.3)
+            text_show = text
     else:
         raise SystemExit("DVER9: неизвестное состояние двери %r (допустимо 1..8)" % state)
 
-    im = im.resize((W, H), Image.LANCZOS)   # вниз с SS к нативному W×H (иначе compose() падает:
-    # alpha_composite требует одинаковый размер у базы и наложения)
+    _key_light(im, fx0, fy0, fx1, fy1)
+
+    if journal:
+        _journalists_and_flashes(im, side, fy1, t)
+
+    if word_show:   # «УКРАИНА» — крупно (≥56px), отрывается от листа и остаётся ПО ЭТУ сторону порога
+        midx = (fx0 + fx1) / 2
+        fall = C.clamp((t - dur * 0.5) / max(dur * 0.45, 0.1))
+        fy = fy1 - 50 - fall * 12
+        lay = C.text_layer([word_show.upper()], "head", 60, C.WHITE, midx, fy, "ms", 0.06, a=C.clamp(t / 0.3))
+        im = C.over(im, lay).convert("RGBA")
+        d2 = ImageDraw.Draw(im)
+        d2.rectangle([midx - 100, fy + 20, midx + 100, fy + 26], fill=C.RED + (int(220 * C.clamp(t / 0.3)),))
+
+    if text_show:
+        midx = (fx0 + fx1) / 2; midy = (fy0 + fy1) / 2
+        is_q = (text_show == "?")
+        px = 150 if is_q else 70   # знак вопроса ≥120px высотой, дата ≥64px
+        pulse = (1.0 + 0.05 * math.sin(t * 3.0)) if is_q else 1.0
+        jx = float(np.random.default_rng(int(t * 97) + 1).normal(0, shake * 3)) if shake > 0 else 0.0
+        jy = float(np.random.default_rng(int(t * 131) + 2).normal(0, shake * 3)) if shake > 0 else 0.0
+        lay = C.text_layer([text_show.upper()], "head", int(px * pulse), C.RED if is_q else C.WHITE,
+                            midx + jx, midy + jy, "mm", 0.04, a=C.clamp(t / 0.3))
+        im = C.over(im, lay).convert("RGBA")
+
     a_in = C.clamp(t / 0.3); a_out = C.clamp((dur - t) / 0.3) if dur > 0.3 else 1.0
     return C.alpha(im, min(a_in, a_out))
 

@@ -364,9 +364,9 @@ def ov_dokument(ov, t, dur, frame):
         else:
             scan = C.cover(full, (cw - 50, ch - 160), cx=0.5, cy=0.3)
         card.paste(scan, (25, 25))
-    if ov.get("perevod"):
-        for i, ln in enumerate(C.wrap(ov["perevod"], "serif_i", 28, cw - 90)[:2]):
-            cd.text((45, ch - 70 + i * 32), ln, font=C.font("serif_i", 28), fill=(90, 86, 78))
+    if ov.get("perevod"):   # подпись-перевод — как подпись хроники/фото, кегль 32 (документированное исключение)
+        for i, ln in enumerate(C.wrap(ov["perevod"], "serif_i", 32, cw - 90)[:2]):
+            cd.text((45, ch - 74 + i * 36), ln, font=C.font("serif_i", 32), fill=(90, 86, 78))
     x0, y0 = zone_xy(pos); x0 -= cw // 2; y0 -= ch // 2
     if style == "podlet": x0 += int((1 - C.out_cubic(k)) * (W * 0.4 if pos in ("left",) else -W * 0.4))
     card_img = card
@@ -422,7 +422,7 @@ def ov_foto(ov, t, dur, frame):
 
 
 # ───────────────────────────────────────── karta (kolco|zona|liniya|ogon|treschina|ladon|punktir|zakras)
-LAND = (214, 206, 182); SEA = (46, 66, 92); COAST = (96, 82, 58)
+LAND = (205, 198, 178); SEA = (52, 62, 78); COAST = (132, 130, 128)   # песочно-серая суша, вода заметно темнее, границы тонкие серые без раскраски «чьё» (его команда 29.12, п.4)
 def _okno_for_points(points, pad=8.0):
     lons = [p["lon"] for p in points] or [20, 40]; lats = [p["lat"] for p in points] or [40, 60]
     return K.Okno(lon=(min(lons) - pad, max(lons) + pad), lat=(min(lats) - pad * 0.6, max(lats) + pad * 0.6))
@@ -444,6 +444,7 @@ def ov_karta(ov, t, dur, frame):
             if not pts: continue
             d.polygon(pts, fill=LAND)
             for i in range(len(pts)): d.line([pts[i], pts[(i + 1) % len(pts)]], fill=COAST, width=2)
+    panel = panel.filter(ImageFilter.GaussianBlur(0.4))   # снять «лесенку» после даунсемпла (видна на крупной пробе)
     lay = Image.new("RGBA", (pw * SS, ph * SS), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
     for ln in lines:
         pts = okno.pts([(p["lon"], p["lat"]) for p in ln.get("points", [])])
@@ -470,8 +471,16 @@ def ov_karta(ov, t, dur, frame):
                 dl.line([(cx * SS, cy * SS), ((cx + math.cos(ang) * L) * SS, (cy + math.sin(ang) * L) * SS)], fill=C.WHITE + (200,), width=2 * SS)
         era = C.clamp(t / max(dur, 0.1)) if style == "zakras" else 1.0
         dl.polygon([(x * SS, y * SS) for x, y in pts], fill=C.RED + (int(za * era),), outline=C.RED + (int(180 * kk),))
+    WARM_GLOW = (255, 176, 86)
     for p in points:
         x, y = okno.xy(p["lon"], p["lat"])
+        # тёплое свечение с пульсом у КАЖДОЙ названной точки (его команда 29.12, п.4) — радиус 20→34px за 1с
+        gr = 20 + 14 * (0.5 + 0.5 * math.sin(2 * math.pi * t / 1.0))
+        dl.ellipse([(x - gr) * SS, (y - gr) * SS, (x + gr) * SS, (y + gr) * SS], outline=WARM_GLOW + (200,), width=3 * SS)
+        glow_dot = Image.new("RGBA", lay.size, (0, 0, 0, 0)); gdd = ImageDraw.Draw(glow_dot)
+        gdd.ellipse([(x - gr) * SS, (y - gr) * SS, (x + gr) * SS, (y + gr) * SS], fill=WARM_GLOW + (70,))
+        lay.alpha_composite(glow_dot.filter(ImageFilter.GaussianBlur(int(6 * SS))))
+        dl = ImageDraw.Draw(lay)
         if style == "kolco":
             for i in range(3):
                 rr = ((t * 60 + i * 40) % 140)
@@ -480,8 +489,9 @@ def ov_karta(ov, t, dur, frame):
             import ikon9 as _I
             hand = _I.ikon("arrow_hand", 1.0, x, y - 40, size=90, t=t, anim="padenie")
             if hand is not None: lay = C.over(lay, hand.crop((0, 0, pw, ph)) if hand.size == (W, H) else hand)
+            dl = ImageDraw.Draw(lay)
         dl.ellipse([(x - 5) * SS, (y - 5) * SS, (x + 5) * SS, (y + 5) * SS], fill=C.WHITE + (255,))
-        C.tracked(dl, (x + 14) * SS, (y - 10) * SS, p.get("name", "").upper(), C.font("head_l", 28 * SS), C.WHITE + (230,), 0.1)
+        C.tracked(dl, (x + 16) * SS, (y - 12) * SS, p.get("name", "").upper(), C.font("head_l", 44 * SS), C.WHITE + (230,), 0.08)
     date = ov.get("date"); sub = " · ".join(v for v in (date, "карта условная") if v)
     C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (210,), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
@@ -553,7 +563,7 @@ def ov_ramka(ov, t, dur, frame):
     parts = [v for v in (ov.get("who"), ov.get("where"), ov.get("when")) if v]
     label = (" · ".join(parts) + (" · «подлинная запись»" if ov.get("original") else "")) if not ov.get("source") else ov["source"]
     k = _fade_k(t, dur)
-    C.tracked(d, (SAFE_X - 10) * SS, (H - SAFE_Y + 10) * SS, label.upper(), C.font("head_l", 26 * SS), C.GREY + (int(230 * k),), 0.14)
+    C.tracked(d, (SAFE_X - 10) * SS, (H - SAFE_Y + 14) * SS, label.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (int(230 * k),), 0.14)
     return C.done(im)
 
 
@@ -576,7 +586,7 @@ def ov_obraz_dver(ov, t, dur, frame):
 # ───────────────────────────────────────── kartochki (ряд карточек, одна подсвечивается/рассыпается/переворачивается)
 def ov_kartochki(ov, t, dur, frame):
     items = ov["items"]; hi = ov.get("highlight_index"); effect = ov.get("effect", "podsvetka")
-    n = len(items); cw, ch = 460, 180; lays = []
+    n = len(items); cw, ch = 460, 220; lays = []   # ch выше — кегль карточек поднят до 44px (пол по кеглю)
     im = C.layer(); d = ImageDraw.Draw(im)
     for i, text in enumerate(items):
         k = C.clamp((t - i * 0.12) / 0.35)
@@ -588,8 +598,8 @@ def ov_kartochki(ov, t, dur, frame):
         if is_hi and effect == "rassypka" and t > dur * 0.6:
             continue   # карточка рассыпалась — не рисуем (искры опустим, минимально)
         cd.rectangle([0, 0, cw * SS, ch * SS], fill=fillc + (255,))
-        lines = C.wrap(text.upper(), "head_r", 32, cw - 60, 0.04)[:3]
-        for j, ln in enumerate(lines): C.tracked(cd, 30 * SS, (40 + j * 42) * SS, ln, C.font("head_r", 32 * SS), (C.WHITE if is_hi else C.INK) + (255,), 0.04)
+        lines = C.wrap(text.upper(), "head_r", 44, cw - 60, 0.04)[:3]
+        for j, ln in enumerate(lines): C.tracked(cd, 30 * SS, (56 + j * 54) * SS, ln, C.font("head_r", 44 * SS), (C.WHITE if is_hi else C.INK) + (255,), 0.04)
         ang = 0.0
         if is_hi and effect == "perevorot":
             ang = 180 * min(1.0, (t / max(dur, 0.1)))
@@ -641,21 +651,23 @@ def ov_shkala(ov, t, dur, frame):
         col = C.RED if on else C.GREY2
         r = (16 if on else 10) * SS * C.out_back(k)
         d.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], fill=col + (int(255 * k),))
-        C.tracked(d, x * SS, (y - 44) * SS, str(yr), C.font("head", 48 * SS if on else 38 * SS), col + (int(255 * k),), 0.04, "ms")
+        C.tracked(d, x * SS, (y - 44) * SS, str(yr), C.font("head", 52 * SS if on else 44 * SS), col + (int(255 * k),), 0.04, "ms")
     return C.done(im)
 
 
 # ───────────────────────────────────────── titry (бегущие титры источников поверх живого кадра)
 def ov_titry(ov, t, dur, frame):
-    items = ov["items"]
-    im = C.layer(); d = ImageDraw.Draw(im); f = C.font("head_r", 30 * SS)
-    half = (len(items) + 1) // 2; col_l, col_r = items[:half], items[half:]
-    step = 58.0; total = max(len(col_l), len(col_r)) * step
+    """одна бегущая колонка (центр/слева), строка за строкой снизу вверх, кегль ≥44px; затемнение
+    живого кадра 40% — через DIM_BY_TYPE (его команда 29.12, п.6)."""
+    items = ov["items"]; pos = ov.get("pos", "center")
+    im = C.layer(); d = ImageDraw.Draw(im); px = 44; f = C.font("head_r", px * SS)
+    step = px * 1.5; total = len(items) * step
     frac = C.clamp(t / max(dur, 0.1)); y = (H + 40) - frac * (total + H + 80)
-    for cx, col in ((W * 0.30, col_l), (W * 0.70, col_r)):
-        for i, ln in enumerate(col):
-            yy = y + i * step
-            if -step < yy < H + step: C.tracked(d, cx * SS, yy * SS, ln, f, C.WHITE + (220,), 0.04, "ms")
+    cx = W * 0.5 if pos == "center" else SAFE_X + 320
+    anchor = "ms" if pos == "center" else "ls"
+    for i, ln in enumerate(items):
+        yy = y + i * step
+        if -step < yy < H + step: C.tracked(d, cx * SS, yy * SS, ln, f, C.WHITE + (230,), 0.05, anchor)
     return C.done(im)
 
 
@@ -679,7 +691,7 @@ OVERLAY = {
     "shkala": ov_shkala, "titry": ov_titry, "prizyv": ov_prizyv,
 }
 
-DIM_BY_TYPE = {"obraz_dver": 0.6, "karta": 0.25, "dokument": 0.15}
+DIM_BY_TYPE = {"obraz_dver": 0.6, "karta": 0.25, "dokument": 0.15, "titry": 0.4}
 MAX_BASE_DIM = 0.65
 
 

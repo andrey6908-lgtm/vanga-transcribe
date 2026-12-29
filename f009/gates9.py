@@ -52,13 +52,29 @@ def gate_ap_logo(frames, bad):
             if ov.get("zone") == "tr": bad.append("ЗОНА ЛОГОТИПА AP: план %s — наложение %s стоит в tr поверх ролика AP" % (f["id"], ov["type"]))
 
 
+# кегль ПО УМОЛЧАНИЮ, который реально рисует shot9.py для каждого типа (его слово 29.12: гейт должен
+# проверять размер шрифта каждой надписи, а не только наличие явного ov["px"]). Цифры синхронизированы
+# с кодом рендера — если меняется дефолт в shot9.py, менять и здесь.
+DEFAULT_PX = {"plashka": 44, "slovo": 150, "titry": 44, "prizyv": 70, "kartochki": 44, "shkala": 44,
+              "ramka": 32, "foto": 32, "karta": 32, "split": 46}
+# chislo: дефолт зависит от mode (schetchik=220, lenta=150, listki=36→44 после правки 29.12) — считаем отдельно
+
+
+def _chislo_default_px(ov):
+    mode = ov.get("mode", "schetchik")
+    return {"schetchik": 220, "lenta": 150, "listki": 44}.get(mode, 44)
+
+
 def gate_min_px(frames, bad):
     for f in frames:
         for ov in f.get("overlays", []):
-            px = ov.get("px")
+            typ = ov["type"]
+            default = _chislo_default_px(ov) if typ == "chislo" else DEFAULT_PX.get(typ)
+            if default is None and "px" not in ov: continue
+            px = ov.get("px", default)
             if px is None: continue
-            floor = 32 if ov["type"] in CAPTION_EXEMPT else S.MIN_PX
-            if px < floor: bad.append("КЕГЛЬ < %dpx: план %s, наложение %s (px=%s)" % (floor, f["id"], ov["type"], px))
+            floor = 32 if typ in CAPTION_EXEMPT else S.MIN_PX
+            if px < floor: bad.append("КЕГЛЬ < %dpx: план %s, наложение %s (px=%s)" % (floor, f["id"], typ, px))
 
 
 def gate_textwidth(frames, bad):
@@ -225,12 +241,27 @@ def gate_voice_slots(frames, bad):
             bad.append("ДИАГРАММА НЕ НА ПОДЛИННОМ ГОЛОСЕ: план %s, n=%r" % (f["id"], f.get("n")))
 
 
+def gate_empty_frame(frames, bad):
+    """ПУСТОЙ КАДР (его слово 29.12, второй круг): план с base=none и без видимого наложения — брак.
+    Рендерим середину плана по-настоящему (это и есть «наложение видно или нет») и меряем среднюю
+    яркость; < 4% — падение. Единственный гейт, которому нужен реальный рендер кадра, а не только
+    текст JSON — иначе эту дыру нечем поймать до прогона."""
+    for f in frames:
+        if f.get("base", {}).get("type") != "none": continue
+        tmid = (float(f["t0"]) + float(f["t1"])) / 2.0
+        img = S.compose(f, tmid)
+        br = S.frame_brightness(img)
+        if br < 0.04:
+            bad.append("ПУСТОЙ КАДР: план %s — средняя яркость %.1f%% < 4%% (base=none, наложение не видно)" % (f["id"], br * 100))
+
+
 def run(path, block=None):
     frames_all = S.load(path)
     frames = S.block_frames(frames_all, block) if block is not None else frames_all
     bad, warn = [], []
     gate_tech_text(frames, bad)
     gate_files(frames, bad)
+    if not bad: gate_empty_frame(frames, bad)   # только когда файлы на месте — иначе compose() упадёт раньше времени
     gate_ap_logo(frames, bad)
     gate_min_px(frames, bad)
     gate_textwidth(frames, bad)

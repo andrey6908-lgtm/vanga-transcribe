@@ -14,6 +14,14 @@ on:
         description: "1 — полный рендер блока (в 2 потока), игнорирует smoke"
         required: false
         default: "0"
+      big:
+        description: "1 — крупная проба: один кадр на каждый план (середина), плитка --tile (игнорирует smoke/full)"
+        required: false
+        default: "0"
+      tile:
+        description: "размер плитки крупной пробы, px"
+        required: false
+        default: "960"
       raskadrovka:
         description: "файл раскадровки"
         required: false
@@ -62,10 +70,14 @@ jobs:
           BLOCK: ${{ inputs.block }}
           SMOKE: ${{ inputs.smoke }}
           FULL: ${{ inputs.full }}
+          BIG: ${{ inputs.big }}
+          TILE: ${{ inputs.tile }}
           RASK: ${{ inputs.raskadrovka }}
         run: |
           cd f009
-          if [ "$FULL" = "1" ]; then
+          if [ "$BIG" = "1" ]; then
+            python3 render9.py --block "$BLOCK" --probe-big --tile "$TILE" --raskadrovka "$RASK"
+          elif [ "$FULL" = "1" ]; then
             python3 render9.py --block "$BLOCK" --raskadrovka "$RASK"
           elif [ -n "$SMOKE" ]; then
             python3 render9.py --block "$BLOCK" --probe "$SMOKE" --raskadrovka "$RASK"

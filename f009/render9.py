@@ -57,6 +57,28 @@ def do_probe(frames, block, step, out_dir=OUT):
     return paths
 
 
+def do_probe_big(frames, block, tile=960, out_dir=OUT):
+    """проба КРУПНЕЕ (его слово 29.12, второй круг — «по мелким плиткам судить нельзя»): одна плитка
+    tile×tile*9/16 на КАЖДЫЙ план (не через равный шаг времени), в середине плана; 2 плитки в ряд ×
+    2 ряда = 4 плана на лист. Лист — out/probe_big_b{block}.jpg (+ _2, _3…)."""
+    if not frames: raise SystemExit("ПРОБА: в блоке %s нет планов" % block)
+    tile_h = int(tile * 9 / 16)
+    frames_sorted = sorted(frames, key=lambda f: f["t0"])
+    imgs = []; dark_hits = []
+    for fr in frames_sorted:
+        tmid = (float(fr["t0"]) + float(fr["t1"])) / 2.0
+        im = S.compose(fr, tmid)
+        br = S.frame_brightness(im)
+        if fr["base"].get("type") != "none" and br < 0.08: dark_hits.append((fr["id"], round(tmid, 2)))
+        imgs.append((im, "%s %.1fс" % (fr["id"], tmid)))
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "probe_big_b%s.jpg" % block)
+    paths = sheet_from_frames(imgs, out_path, cols=2, rows_per_sheet=2, tile_w=tile, tile_h=tile_h)
+    print("ПРОБА КРУПНАЯ: %d планов, плитка %dx%d, лист(ы): %s" % (len(imgs), tile, tile_h, ", ".join(paths)))
+    if dark_hits: print("ПРЕДУПРЕЖДЕНИЕ: почти тёмные планы (середина) вне none — %s" % dark_hits)
+    return paths
+
+
 def collect_sfx_events(frames, block_t0):
     """звук по списку sounds у каждого плана {t,name}; гейт очерёдности — тот же не раньше чем через
     MAX_GAP_SFX других (п.4 задания)."""
@@ -169,6 +191,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--block", default=None)
     ap.add_argument("--probe", type=float, default=None)
+    ap.add_argument("--probe-big", action="store_true", help="один кадр на КАЖДЫЙ план (середина), крупные плитки (--tile)")
+    ap.add_argument("--tile", type=int, default=960)
     ap.add_argument("--raskadrovka", default=None)
     ap.add_argument("--voice", default=None)
     ap.add_argument("--workers", type=int, default=2)
@@ -181,6 +205,9 @@ def main():
     frames_all = S.load(path)
     frames = frames_all if block == "all" else S.block_frames(frames_all, block)
     voice_wav = a.voice or os.path.join(HERE, "voice", "voice.wav")
+    if a.probe_big:
+        do_probe_big(frames, block, tile=a.tile)
+        return
     if a.probe:
         do_probe(frames, block, a.probe)
         return
