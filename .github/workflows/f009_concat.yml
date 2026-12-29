@@ -41,6 +41,8 @@ jobs:
           mkdir -p archiv/photo
           for i in 1 2 3; do gh release download f009-foto -R ${{ github.repository }} -p "*.tar" -D . --clobber && break; sleep 15; done
           for t in f009_docs.tar f009_docs_retry.tar f009_foto_dobor1.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/photo && rm -f "$t"; done
+          for i in 1 2 3; do gh release download f009-cuts -R ${{ github.repository }} -p "golos_*.mp4" -D archiv --clobber && break; echo "повтор $i"; sleep 15; done
+          echo "golos-кусков в архиве: $(ls archiv/golos_*.mp4 2>/dev/null | wc -l)"
       - name: voice.wav для audio_only
         if: ${{ inputs.audio_only == '1' }}
         env:
