@@ -1,0 +1,143 @@
+name: f006_dobor_pages_v1
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  dobor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium && apt-get update && apt-get install -y ffmpeg
+      - name: Скачиваем файлы для стоп-кадра
+        run: |
+          gh release download f006-video-src --pattern "pozner*.webm" --dir assets/ || true
+          ls -la assets/ 2>/dev/null | head -5
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Снимки страниц + стоп-кадр
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import json
+          from playwright.sync_api import sync_playwright
+          import subprocess
+          import os
+
+          report = []
+
+          def close_popups(page):
+              selectors = [
+                  "button[aria-label='Close']", "button[aria-label='close']",
+                  "[class*='close']", "[class*='Close']",
+                  "[id*='close']", "[class*='popup'] button", "[class*='modal'] button",
+              ]
+              for sel in selectors:
+                  try:
+                      els = page.locator(sel)
+                      n = els.count()
+                      for i in range(min(n, 3)):
+                          try:
+                              els.nth(i).click(timeout=800, force=True)
+                          except:
+                              pass
+                  except:
+                      pass
+              try:
+                  page.keyboard.press("Escape")
+              except:
+                  pass
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+
+              # 1) МТБЮ Овчара
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://www.icty.org/en/press/mrk%C5%A1i%C4%87-found-guilty-aiding-and-abetting-murders-ov%C4%8Dara-and-%C5%A1ljivan%C4%8Danin-guilty-mistreatment",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(2000)
+                  close_popups(page)
+                  page.screenshot(path="out/icty_mrkic_ovchara.png", full_page=True)
+                  report.append({"key": "icty_mrkic_ovchara", "status": "OK"})
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "icty_mrkic_ovchara", "status": f"FAIL: {e}"})
+
+              # 2) МК 08.10.2015
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://www.mk.ru/politics/2015/10/08/futurologiya-eduarda-limonova-nam-malo-kryma.html",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(2000)
+                  close_popups(page)
+                  page.screenshot(path="out/mk_futurologiya_2015.png", full_page=True)
+                  report.append({"key": "mk_futurologiya_2015", "status": "OK"})
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "mk_futurologiya_2015", "status": f"FAIL: {e}"})
+
+              # 3) ООН доклад 2017
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://reliefweb.int/report/ukraine/report-human-rights-situation-ukraine-16-february-15-may-2017-ahrc34crp5-enruuk",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(2000)
+                  close_popups(page)
+                  page.screenshot(path="out/un_ohchr_2017.png", full_page=True)
+                  report.append({"key": "un_ohchr_2017", "status": "OK"})
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "un_ohchr_2017", "status": f"FAIL: {e}"})
+
+              # 4) Литературная Россия 26.05.2017
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://litrossia.ru/item/10022-eduard-limonov-rossiya-matushka-plodit-babushek-intervyu/",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(2000)
+                  close_popups(page)
+                  page.screenshot(path="out/litrossia_limonov_2017.png", full_page=True)
+                  report.append({"key": "litrossia_limonov_2017", "status": "OK"})
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "litrossia_limonov_2017", "status": f"FAIL: {e}"})
+
+              browser.close()
+
+          # Стоп-кадр из Познера (секунда 2130)
+          try:
+              cmd = [
+                  "ffmpeg", "-i", "assets/pozner_bsPabPUf_Xk.webm",
+                  "-ss", "2130", "-vframes", "1",
+                  "out/pozner_stopframe_2130.png"
+              ]
+              result = subprocess.run(cmd, capture_output=True, text=True)
+              if result.returncode == 0:
+                  report.append({"key": "pozner_stopframe_2130", "status": "OK"})
+              else:
+                  report.append({"key": "pozner_stopframe_2130", "status": f"FAIL: {result.stderr}"})
+          except Exception as e:
+              report.append({"key": "pozner_stopframe_2130", "status": f"FAIL: {e}"})
+
+          json.dump(report, open("out/_report_dobor.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(report, ensure_ascii=False, indent=1))
+          PYTHON_EOF
+          ls -la out/
+      - name: Commit + Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/scans
+          cp out/*.png f006/scans/ 2>/dev/null || true
+          cp out/_report_dobor.json f006/scans/ 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/scans/
+          git commit -m "F006: добор — МТБЮ, МК, ООН, ЛР, стоп-кадр Познера" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
+
+          # Create/update release
+          gh release create f006-dobor-pages-v1 --title "F006 Добор: страницы и стоп-кадры" --notes "МТБЮ, МК, ООН, ЛР, Познер 2130s" 2>/dev/null || \
+          gh release upload f006-dobor-pages-v1 out/*.png out/_report_dobor.json --clobber
