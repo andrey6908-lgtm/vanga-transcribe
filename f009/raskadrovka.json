@@ -534,8 +534,8 @@
   "overlays": [
    {
     "type": "chislo",
-    "mode": "lenta",
-    "years": [
+    "mode": "listki",
+    "items": [
      "1994",
      "2022"
     ]
@@ -569,13 +569,13 @@
   "overlays": [
    {
     "type": "chislo",
-    "mode": "lenta",
-    "years": [
+    "mode": "listki",
+    "at": 0.0,
+    "until": 0.8499999999999979,
+    "items": [
      "1994",
      "2022"
-    ],
-    "at": 0.0,
-    "until": 0.8499999999999979
+    ]
    },
    {
     "type": "caption",
@@ -4070,7 +4070,7 @@
    {
     "type": "slovo",
     "text": "СДЕЛАЛИ",
-    "style": "pechat",
+    "style": "otpechatok",
     "zone": "tl",
     "px": 150
    },
@@ -4104,7 +4104,7 @@
   "overlays": [
    {
     "type": "chislo",
-    "mode": "lenta",
+    "mode": "schetchik",
     "years": [
      "1997",
      "1995"
@@ -4293,7 +4293,7 @@
     "text": "УНИЖЕНИЕ",
     "style": "padenie",
     "zone": "center",
-    "px": 180
+    "px": 120
    },
    {
     "type": "caption",
@@ -4825,7 +4825,7 @@
   "base": {
    "type": "video",
    "asset": "0EKAaguXJkU",
-   "s0": 0,
+   "s0": 2,
    "motion": "zoom_in",
    "darken": 0.55,
    "crop_y": 0.0
@@ -4957,11 +4957,11 @@
   "overlays": [
    {
     "type": "chislo",
-    "mode": "lenta",
-    "years": [
+    "mode": "listki",
+    "zone": "bottom",
+    "items": [
      "ДО ВЫБОРОВ ДВА МЕСЯЦА"
-    ],
-    "zone": "bottom"
+    ]
    },
    {
     "type": "ikonka",
@@ -5174,7 +5174,7 @@
    {
     "type": "slovo",
     "text": "ГРАЖДАНСКАЯ ВОЙНА",
-    "style": "pechat",
+    "style": "otpechatok",
     "zone": "center",
     "px": 120
    },
@@ -5446,7 +5446,7 @@
    {
     "type": "slovo",
     "text": "НЕ ПРОГНОЗ",
-    "style": "pechat",
+    "style": "otpechatok",
     "zone": "center",
     "px": 150
    },
@@ -5956,7 +5956,7 @@
    {
     "type": "slovo",
     "text": "НЕ ПОДПИШЕТ",
-    "style": "pechat",
+    "style": "otpechatok",
     "zone": "bl",
     "px": 150
    },
@@ -7928,7 +7928,7 @@
    {
     "type": "slovo",
     "text": "БУДТО БЫ",
-    "style": "pechat",
+    "style": "otpechatok",
     "zone": "bl",
     "px": 150
    },
@@ -11690,8 +11690,8 @@
   "overlays": [
    {
     "type": "chislo",
-    "mode": "lenta",
-    "years": [
+    "mode": "listki",
+    "items": [
      "2019",
      "ФЕВРАЛЬ 2022"
     ]
