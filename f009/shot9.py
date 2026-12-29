@@ -446,6 +446,23 @@ def ov_slovo(ov, t, dur, frame):
                 C.tracked(d, xx * SS, yy_r * SS, text, f, color + (255,), 0.08, "ls")
                 xx -= period
         return C.done(im)
+    if style == "padenie":   # буквы падают сверху с замедлением и лёгким отскоком 2px (план 38
+        # «УНИЖЕНИЕ», 6-й круг) — каждая буква своя фаза (чуть позже предыдущей)
+        f = C.font("head", px * SS)
+        tw_full = C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), text, f, 0.08) / SS
+        anchor, xd = _slovo_anchor_and_x(zone, x, tw_full)
+        x0_ = xd if anchor == "ls" else (xd - tw_full if anchor == "rs" else xd - tw_full / 2)
+        dmeas = ImageDraw.Draw(Image.new("RGBA", (4, 4))); cx_ = x0_
+        for i, ch in enumerate(text):
+            chw = C.text_w(dmeas, ch, f, 0.08)
+            tt = C.clamp((t - i * 0.05) / 0.5)
+            kk = C.out_back(tt) if tt > 0 else 0.0
+            drop = max(0.0, (1 - kk)) * -(H * 0.35)
+            bounce = 2 * abs(math.sin(tt * 9)) * (1 - tt) if tt > 0 else 0.0
+            if tt > 0:
+                C.tracked(d, cx_ * SS, (yy + drop - bounce) * SS, ch, f, color + (int(255 * C.clamp(tt * 3)),), 0.08, "ls")
+            cx_ += chw + 0.08 * f.size / SS
+        return C.done(im)
     if style == "pechat":   # штамп: удар сверху с перелётом, рамка контуром (как f005 stamp());
         # въезд ≤0,3с (kk из out_back за k≤0,3 почти 1), карта клампится в поля целиком (не только
         # центр), а не центрируется в zone_xy — отсюда обрезанные «ПРЕДИЛА» на зоне bl (п.5, 6-й круг)
@@ -506,6 +523,18 @@ def ov_chislo(ov, t, dur, frame):
         kk = C.clamp(t / max(dur * 0.92, 0.3)); cur = int(round(a + (b - a) * kk))
         k = _fade_k(t, dur, 0.25, 0.25)
         return C.text_layer([str(cur)], "head", 220, C.RED, W / 2, H / 2 + 70 + drift(t, 4, 0.4), "ms", 0.02, a=k)
+    if mode == "polosa":   # подпись + полоса-прогресс убывает за длительность плана (план 41
+        # «ДО ВЫБОРОВ 9 МЕСЯЦЕВ», 6-й круг, п.3)
+        text = ov.get("text", "").upper(); zone = ov.get("zone", "center")
+        x, y = zone_xy(zone); k = _fade_k(t, dur, 0.3, 0.25)
+        bw = min(W - 2 * SAFE_X, 900); bh = 14
+        im = C.layer(); d = ImageDraw.Draw(im)
+        f = C.font("head_r", 56 * SS)
+        C.tracked(d, x * SS, (y - 30) * SS, text, f, C.WHITE + (int(255 * k),), 0.05, "ms")
+        frac = 1.0 - C.clamp(t / max(dur, 0.1))
+        d.rounded_rectangle([(x - bw / 2) * SS, y * SS, (x + bw / 2) * SS, (y + bh) * SS], radius=7 * SS, outline=C.WHITE + (int(200 * k),), width=2 * SS)
+        d.rounded_rectangle([(x - bw / 2) * SS, y * SS, (x - bw / 2 + bw * frac) * SS, (y + bh) * SS], radius=7 * SS, fill=C.RED + (int(255 * k),))
+        return C.done(im)
     if mode == "lenta":   # лента годов едет; ни одна надпись не выходит за поля 96/54 ни в одном
         # кадре — клампим позицию отрисовки (была обрезана правым краем кадра, п.4, 6-й круг)
         years = ov.get("years", []); speed = float(ov.get("speed", 260.0))
@@ -524,8 +553,21 @@ def ov_chislo(ov, t, dur, frame):
     # listki — листки календаря срываются по одному (как f011 ov_date_strip); плитка ≥320×240,
     # дата ≥64px, красная полоса сверху (была «крошечная карточка» 180×120/36px, п.4, 6-й круг)
     items = ov.get("items") or ov.get("years", []); n = max(1, len(items))
-    tile_w, tile_h, gap = 320, 240, 24; stripe_h = 44
-    total_w = n * tile_w + (n - 1) * gap
+    tile_w0, tile_h0, gap = 320, 240, 24; stripe_h = 44; dd0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    # карточка растёт под текст (до 520×300), перенос на 2 строки + кегль ↓48, если не влезает в
+    # одну строку на 320×240 (было: текст просто обрезался — «О ХЕЛЬСИНКИ 28 ДНЕ», 6-й круг, п.1)
+    tiles_info = []
+    for it in items:
+        txt = str(it).upper(); tw_, th_, px_ = tile_w0, tile_h0, 64
+        lines = [txt]
+        if C.text_w(dd0, txt, C.font("head_r", px_ * SS), 0.03) / SS > tw_ - 30:
+            px_ = 48
+            lines = C.wrap(txt, "head_r", px_, tw_ - 30, 0.03)[:2]
+            if len(lines) > 1 or C.text_w(dd0, lines[0], C.font("head_r", px_ * SS), 0.03) / SS > tw_ - 30:
+                tw_, th_ = 520, 300
+                lines = C.wrap(txt, "head_r", px_, tw_ - 30, 0.03)[:2]
+        tiles_info.append((txt, lines, px_, tw_, th_))
+    total_w = sum(ti[3] for ti in tiles_info) + (n - 1) * gap
     zone = ov.get("zone", "center")   # уважать зону (была всегда в центре, падала на лицо — B03_028_2, 6-й круг)
     if zone in ("tl", "bl", "left"): x_start = SAFE_X + 20
     elif zone in ("tr", "br", "right"): x_start = W - SAFE_X - 20 - total_w
@@ -535,19 +577,21 @@ def ov_chislo(ov, t, dur, frame):
     else: y_mid = H * 0.42
     im = C.layer(); d = ImageDraw.Draw(im)
     step = float(ov.get("stagger", min(0.22, max(0.06, dur / (n + 1)))))
-    for i, it in enumerate(items):
+    cx_acc = x_start
+    for i, (txt, lines, px_, tile_w, tile_h) in enumerate(tiles_info):
         tt = t - i * step
+        x = cx_acc + tile_w / 2; cx_acc += tile_w + gap
         if tt <= 0: continue
         kk = C.out_back(C.clamp(tt / 0.35)); a = int(255 * C.clamp(tt * 3))
         drop = (1 - kk) * -220; rot = (1 - kk) * (-10 if i % 2 else 10)
-        x = x_start + i * (tile_w + gap); y = y_mid + drop
+        y = y_mid + drop
         tile = Image.new("RGBA", (tile_w * SS, tile_h * SS), (0, 0, 0, 0)); td = ImageDraw.Draw(tile)
         td.rectangle([2 * SS, 2 * SS, (tile_w - 2) * SS, (tile_h - 2) * SS], fill=(235, 230, 214, a), outline=(60, 55, 40, a), width=3 * SS)
         td.rectangle([2 * SS, 2 * SS, (tile_w - 2) * SS, stripe_h * SS], fill=C.RED + (a,))
-        txt = str(it).upper()
-        f = C.font("head_r", 64 * SS); dd0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-        while C.text_w(dd0, txt, f, 0.03) / SS > tile_w - 30 and f.size > 36 * SS: f = C.font("head_r", f.size - 4)
-        C.tracked(td, tile_w * SS // 2, (stripe_h + (tile_h - stripe_h) / 2 + 24) * SS, txt, f, (30, 26, 18, a), 0.03, "ms")
+        f = C.font("head_r", px_ * SS)
+        lh = px_ * 1.25; y0_ = stripe_h + (tile_h - stripe_h) / 2 - (len(lines) - 1) * lh / 2 + 24
+        for j, ln in enumerate(lines):
+            C.tracked(td, tile_w * SS // 2, (y0_ + j * lh) * SS, ln, f, (30, 26, 18, a), 0.03, "ms")
         tile = tile.rotate(rot, expand=True, resample=Image.BICUBIC)
         im.alpha_composite(tile, (int(x * SS - tile.size[0] / 2), int(y * SS - tile.size[1] / 2)))
     return C.done(im)
@@ -952,7 +996,10 @@ def ov_karta(ov, t, dur, frame):
             if not _fits(sx * SS, sname, f_lbl): continue
             C.tracked(dl, sx * SS, sy * SS, sname, f_lbl, (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
             sea_drawn += 1
-    date = ov.get("date"); sub = " · ".join(v for v in (date, "карта условная") if v)
+    date = ov.get("date")   # «карта условная» ровно один раз — date иногда УЖЕ содержит эту
+    # фразу (B10_111_4 и т.п.), раньше дублировали подпись (6-й круг, п.6)
+    need_suffix = "карта условная" not in (date or "").lower()
+    sub = " · ".join(v for v in (date, "карта условная" if need_suffix else None) if v)
     C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (210,), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -1252,7 +1299,9 @@ def ov_kartochki(ov, t, dur, frame):
         card = _kartochka_card(text_show, cw, ch, fillc, C.WHITE + (255,), border, start_px=44 if small else 48)
         if scale_w < 0.999:
             card = card.resize((max(2, int(cw * scale_w)), ch), Image.LANCZOS)
-        cardc = card.copy(); cardc.putalpha(card.split()[3].point(lambda v: int(v * C.clamp(kk * 3))))
+        dim = 0.45 if (hi_list and not is_hi and effect == "podsvetka") else 1.0   # остальные карточки
+        # гаснут, когда есть подсветка нескольких (highlight списком), п.5, 6-й круг
+        cardc = card.copy(); cardc.putalpha(card.split()[3].point(lambda v: int(v * C.clamp(kk * 3) * dim)))
         yy = cy + (1 - kk) * 40
         im.alpha_composite(cardc, (int(cx - cardc.size[0] / 2), int(yy - ch / 2)))
     return im
@@ -1447,9 +1496,34 @@ def ov_bloknot(ov, t, dur, frame):
 
 
 # ───────────────────────────────────────── strelki (две стрелки навстречу, удар)
+def _ov_strelki_vilka(ov, t, dur, frame):
+    """вилка — стрелка раздваивается: ветка влево-вверх (left_text у конца, левее центра на
+    420px), ветка вправо-вверх (right_text, правее на 420px); both:true — обе ветки красные/горят,
+    иначе левая белая (план 43/141, 6-й круг, п.4)."""
+    both = bool(ov.get("both"))
+    cx, cy = W / 2, H / 2 + 60
+    tip_l = (cx - 420, cy - 200); tip_r = (cx + 420, cy - 200)
+    frac = C.out_cubic(C.clamp(t / max(dur * 0.5, 0.2)))
+    im = C.layer(); d = ImageDraw.Draw(im); glow = C.layer(); gd = ImageDraw.Draw(glow)
+    for tip, col in ((tip_l, C.RED if both else C.WHITE), (tip_r, C.RED)):
+        x1_ = cx + (tip[0] - cx) * frac; y1_ = cy + (tip[1] - cy) * frac
+        gd.line([(cx * SS, cy * SS), (x1_ * SS, y1_ * SS)], fill=col + (255,), width=30 * SS)
+        d.line([(cx * SS, cy * SS), (x1_ * SS, y1_ * SS)], fill=col + (255,), width=16 * SS)
+    im.alpha_composite(C.alpha(glow.filter(ImageFilter.GaussianBlur(10 * SS)), 0.5))
+    out = C.done(im)
+    k = C.clamp(t / 0.3)
+    for txt, tip, anchor in ((ov.get("left_text", ""), tip_l, "rs"), (ov.get("right_text", ""), tip_r, "ls")):
+        if not txt: continue
+        tx = tip[0] + (-24 if anchor == "rs" else 24)
+        lay = C.text_layer([txt.upper()], "head", 56, C.WHITE, tx, tip[1] - 16, anchor, 0.06, a=k)
+        out = C.over(out, lay)
+    return out
+
+
 def ov_strelki(ov, t, dur, frame):
     """линия 16px, наконечник 60px, свечение; в момент встречи — вспышка-диск 120px и дрожание
     кадра ±3px/0,2с (п.3, 29.12, 3-й круг)."""
+    if ov.get("vilka"): return _ov_strelki_vilka(ov, t, dur, frame)
     LW, AH = 16, 60
     im = C.layer(); d = ImageDraw.Draw(im)
     frac = C.clamp(t / max(dur * 0.7, 0.2)); y = H / 2
@@ -1501,11 +1575,15 @@ def ov_titry(ov, t, dur, frame):
     живого кадра 40% — через DIM_BY_TYPE (его команда 29.12, п.6)."""
     items = ov["items"]; pos = ov.get("pos", "center")
     im = C.layer(); d = ImageDraw.Draw(im); px = 44; f = C.font("head_r", px * SS)
-    step = px * 1.5; total = len(items) * step
+    maxw = W * 0.8   # перенос по словам в ширину ≤80% кадра — строки шире кадра обрезались с
+    # обеих сторон (B14_titry_1/2, 6-й круг, п.3)
+    lines = []
+    for it in items: lines.extend(C.wrap(it, "head_r", px, maxw, 0.05) or [it])
+    step = px * 1.5; total = len(lines) * step
     frac = C.clamp(t / max(dur, 0.1)); y = (H + 40) - frac * (total + H + 80)
     cx = W * 0.5 if pos == "center" else SAFE_X + 320
     anchor = "ms" if pos == "center" else "ls"
-    for i, ln in enumerate(items):
+    for i, ln in enumerate(lines):
         yy = y + i * step
         if -step < yy < H + step: C.tracked(d, cx * SS, yy * SS, ln, f, C.WHITE + (230,), 0.05, anchor)
     return C.done(im)
@@ -1517,6 +1595,8 @@ def ov_prizyv(ov, t, dur, frame):
     комментарий/колокольчик 140px по бокам, подпрыгивают ПООЧЕРЁДНО; затемнение 40% только за
     текстовым блоком (п.5, 29.12, 3-й круг)."""
     raw = ov.get("text", "ПОДПИШИСЬ\nНА КАНАЛ")
+    raw = raw.replace("\\n", "\n")   # раскадровка иногда даёт буквально «\n» (двойное экранирование
+    # в JSON) вместо настоящего перевода строки — на экране было видно «\N» целиком (6-й круг)
     lines = [ln.strip() for ln in raw.split("\n") if ln.strip()][:2]
     if len(lines) == 1:
         words = lines[0].split()

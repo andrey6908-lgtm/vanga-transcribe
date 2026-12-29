@@ -329,8 +329,11 @@ def kb(im, t, zoom=0.06, cx=0.5, cy=0.5, size=(W, H)):
     """медленный наезд: кадр заполняет окно size, центр интереса cx,cy"""
     w, h = size
     iw, ih = im.size
-    s = max(w / iw, h / ih) * (1.0 + zoom * t)
-    nw, nh = int(iw * s) + 1, int(ih * s) + 1
+    if iw <= 0 or ih <= 0: return Image.new("RGB", (max(1, w), max(1, h)), (5, 5, 6))   # decode edge
+    # case (кадр источника нулевого размера) — не падать, отдать заглушку (нашёл на полном рендере
+    # блока 1, крупная проба по одному кадру на план такое не ловит, 6-й круг)
+    s = max(w / iw, h / ih) * max(0.01, 1.0 + zoom * t)   # множитель времени не уходит в ноль/минус
+    nw, nh = max(1, int(iw * s) + 1), max(1, int(ih * s) + 1)
     big = im.resize((nw, nh), Image.LANCZOS)
     x0 = int((nw - w) * cx)
     y0 = int((nh - h) * cy)
