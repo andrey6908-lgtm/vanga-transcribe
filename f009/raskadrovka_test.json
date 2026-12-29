@@ -597,7 +597,7 @@
   "overlays": [
    {
     "type": "prizyv",
-    "text": "Подпишись",
+    "text": "Он или она? Напишите в комментариях\nПодпишитесь на канал",
     "at": 0.2,
     "until": 3.5
    },
@@ -704,7 +704,8 @@
     "effect": "rassypka",
     "scatter_at": 1.8,
     "at": 0.0,
-    "until": 4.3
+    "until": 4.3,
+    "zone": "top"
    },
    {
     "type": "caption",

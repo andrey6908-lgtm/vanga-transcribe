@@ -79,10 +79,24 @@ def katalog():
     return _KATALOG
 
 
+# ассеты, про которые его слово 29.12 (4-й круг) прямо говорит «это НЕ АП» (свои нарезки/не-АП хроника)
+AP_EXCLUDED_ASSETS = {"sib21", "kremlin_2021_pobeda_committee", "q0Zb8QqXo0A", "yvSpiFvPUP4", "bXNUvrm2VTs", "XptkGHmfIWg"}
+
+
 def has_ap_logo(base):
-    if base.get("ap_logo"): return True
-    k = katalog().get(base.get("asset", ""))
-    return bool(k and k.get("ap_logo"))
+    """по умолчанию знак АП есть у ЛЮБОГО архивного видео-ассета (его слово 29.12: «считать ap_logo=true
+    для всех... кроме...») — кроме явного base.ap_logo=False, явного списка исключений, и явного поля
+    katalog_video.json, если оно появится у другого агента."""
+    if "ap_logo" in base: return bool(base["ap_logo"])
+    asset = base.get("asset", "")
+    if asset in AP_EXCLUDED_ASSETS: return False
+    k = katalog().get(asset)
+    if k and "ap_logo" in k: return bool(k["ap_logo"])
+    return base.get("type") == "video"
+
+
+AP_ZONE = (W * 0.84, 0.0, float(W), H * 0.11)   # верхние 11% высоты × правые 16% ширины ПОСЛЕ cover (29.12, 4-й круг)
+KARTA_TOP = int(H * 0.11) + 14   # панель карты начинается ниже зоны знака АП, не наезжает (29.12, 4-й круг)
 
 
 # ───────────────────────────────────────── подлинные голоса (golosa.json, timing.json — пишет другой агент)
@@ -227,13 +241,14 @@ def _frame_grain(im, seed, amount=0.02):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 
 
-def cover_fit(im, out_w, out_h, crop_y=0.35, t_seed=0.0, trim=True, sharpen=True, grain_amt=0.02):
+def cover_fit(im, out_w, out_h, crop_y=0.35, t_seed=0.0, trim=True, sharpen=True, grain_amt=0.02, zoom_extra=1.0):
     """режим cover «целиком» (п.1, 29.12): срезать запечённый леттербокс/пиллербокс → масштаб по
     бОльшей стороне (lanczos) → центр по ширине, кроп по высоте со сдвигом crop_y (0 — верх, 1 — низ;
-    по умолчанию 0,35 — чуть выше центра, чтобы не резать головы) → лёгкий unsharp → зерно 2%."""
+    по умолчанию 0,35 — чуть выше центра, чтобы не резать головы) → лёгкий unsharp → зерно 2%.
+    zoom_extra>1 — доп. зум для cut_logo (выгнать чужой знак за край кадра, 29.12, 4-й круг)."""
     if trim: im = _trim_bars(im)
     sw, sh = im.size
-    scale = max(out_w / sw, out_h / sh)
+    scale = max(out_w / sw, out_h / sh) * zoom_extra
     nw, nh = max(1, round(sw * scale)), max(1, round(sh * scale))
     im2 = im.resize((nw, nh), Image.LANCZOS)
     x0 = max(0, min(nw - out_w, (nw - out_w) // 2))
@@ -280,7 +295,12 @@ def motion_img(base_img_fn, t, dur, motion, cx0=0.5, cy0=0.5, size=None):
 def render_base(base, t, dur, frame, size=None):
     out_w, out_h = size or (W, H)
     typ = base.get("type", "none")
-    crop_y = float(base.get("crop_y", 0.35))
+    cut_logo = bool(base.get("cut_logo"))
+    if "crop_y" in base: crop_y = float(base["crop_y"])
+    elif cut_logo: crop_y = 1.0
+    elif has_ap_logo(base): crop_y = 0.0   # окно от верхнего края — знак АП целиком, головы целы (п.1, 29.12, 4-й круг)
+    else: crop_y = 0.35
+    zoom_extra = 1.12 if cut_logo else 1.0
     if typ == "none":
         g = C.noise(out_w, out_h, seed=int(t * 37) % 97, scale=1.0)
         return Image.blend(Image.new("RGB", (out_w, out_h), (5, 5, 6)), g.convert("RGB"), 0.02)
@@ -290,7 +310,7 @@ def render_base(base, t, dur, frame, size=None):
         if not path: raise SystemExit("ДВИЖОК: нет файла фото/документа %r (кадр %s)" % (asset, frame.get("id")))
         im = Image.open(path).convert("RGB")
         im = _crop_src(im, base.get("crop"))
-        covered = cover_fit(im, out_w, out_h, crop_y=crop_y, t_seed=t, trim=False)   # фото не леттербоксим
+        covered = cover_fit(im, out_w, out_h, crop_y=crop_y, t_seed=t, trim=False, zoom_extra=zoom_extra)   # фото не леттербоксим
         img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.5, size=(out_w, out_h))
         dk = float(base.get("darken", 0.0))
         if dk > 0: img = C.fade(img, 1 - min(dk, 0.65))
@@ -305,7 +325,7 @@ def render_base(base, t, dur, frame, size=None):
         v = vid(asset, path, src_start=s0, fps_read=max(1.0, fps_read))
         raw = v.at(t)
         raw = _crop_src(raw, base.get("crop"))
-        covered = cover_fit(raw, out_w, out_h, crop_y=crop_y, t_seed=t, trim=True)
+        covered = cover_fit(raw, out_w, out_h, crop_y=crop_y, t_seed=t, trim=True, zoom_extra=zoom_extra)
         img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.5, size=(out_w, out_h))
         dk = float(base.get("darken", 0.0))
         if dk > 0: img = C.fade(img, 1 - min(dk, 0.65))
@@ -516,41 +536,50 @@ def ov_foto(ov, t, dur, frame):
 # ───────────────────────────────────────── karta (kolco|zona|liniya|ogon|treschina|ladon|punktir|zakras)
 LAND = (205, 198, 178); SEA = (52, 62, 78); COAST = (110, 108, 106)   # границы чуть темнее (п.7, 29.12, 3-й круг)
 KM_PER_DEG = 111.0
-NAMED_SEAS = [("ЧЁРНОЕ МОРЕ", 34.5, 43.0), ("КАСПИЙСКОЕ МОРЕ", 50.5, 42.0), ("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5)]
+# моря/океаны — подпись обязательна, если видны в окне (п.2, 29.12, 4-й круг)
+NAMED_SEAS = [("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5), ("ЧЁРНОЕ МОРЕ", 34.5, 43.0), ("БАРЕНЦЕВО МОРЕ", 40.0, 72.0),
+              ("СРЕДИЗЕМНОЕ МОРЕ", 18.0, 36.0), ("КАСПИЙСКОЕ МОРЕ", 50.5, 42.0),
+              ("СЕВЕРНЫЙ ЛЕДОВИТЫЙ ОКЕАН", 60.0, 78.0), ("ТИХИЙ ОКЕАН", 160.0, 50.0), ("АТЛАНТИЧЕСКИЙ ОКЕАН", -30.0, 40.0)]
 _OKNO_CACHE = {}
 
 
 def _window_feature_count(okno):
-    """сколько отдельных контуров (стран) физически видно в окне хотя бы 3 точками — автомасштаб
-    не отпускает окно, пока не наберётся 2-3 ориентира (п.7, 29.12)."""
+    """сколько отдельных стран С РУССКИМ НАЗВАНИЕМ (NAME_RU в ne50.geojson — Natural Earth уже несёт
+    перевод, отдельный словарь не нужен) видно в окне хотя бы 3 точками; автомасштаб не отпускает окно,
+    пока не наберётся ≥2 страны И ≥1 море (п.2, 29.12, 4-й круг — было «≥2 ИЛИ море», мало)."""
     names = set()
     for ft in K.feats():
         for ring in K.rings(ft):
             if not ring: continue
             inside = sum(1 for lo, la in ring if okno.lon[0] <= lo <= okno.lon[1] and okno.lat[0] <= la <= okno.lat[1])
-            if inside >= 3: names.add(K.name_of(ft))
+            if inside >= 3:
+                nm = ft["properties"].get("NAME_RU")
+                if nm: names.add(nm)
     has_sea = any(okno.lon[0] <= slon <= okno.lon[1] and okno.lat[0] <= slat <= okno.lat[1] for _, slon, slat in NAMED_SEAS)
     return len(names), has_sea
 
 
 def _okno_for_points(points, zones=None, scale="city"):
-    """автомасштаб: окно подбирается так, чтобы попали точка/зона И хотя бы 2-3 границы/береговая
-    линия; минимальный охват — 600км (city) / 1500км (country) по ширине (п.7, 29.12, 3-й круг)."""
+    """автомасштаб: окно подбирается так, чтобы попали точка/зона И ≥2-3 страны И ≥1 море/озеро;
+    минимальный охват — 1500км (city) / 3000км (country) по ширине (п.2, 29.12, 4-й круг)."""
     key = (tuple((round(p["lon"], 2), round(p["lat"], 2)) for p in points), scale)
     if key in _OKNO_CACHE: return _OKNO_CACHE[key]
     lons = [p["lon"] for p in points] or [20, 40]; lats = [p["lat"] for p in points] or [40, 60]
     lon0, lon1 = min(lons), max(lons); lat0, lat1 = min(lats), max(lats)
     cx, cy = (lon0 + lon1) / 2, (lat0 + lat1) / 2
-    min_km = 1500.0 if scale == "country" else 600.0
+    min_km = 3000.0 if scale == "country" else 1500.0
     min_deg = min_km / KM_PER_DEG
     span = max(lon1 - lon0, lat1 - lat0, min_deg)
-    pad_mult = 1.0; okno = None
-    for _attempt in range(4):
+    pad_mult = 1.0; okno = None; best = None; best_score = -1
+    for _attempt in range(6):
         half = span / 2 * pad_mult + 2.0
         okno = K.Okno(lon=(cx - half, cx + half), lat=(cy - half * 0.68, cy + half * 0.68))
         n_feat, has_sea = _window_feature_count(okno)
-        if n_feat >= 2 or (n_feat >= 1 and has_sea): break
-        pad_mult *= 1.7
+        score = n_feat + (1 if has_sea else 0)
+        if score > best_score: best_score, best = score, okno
+        if n_feat >= 2 and has_sea: break
+        pad_mult *= 1.8
+    okno = best
     _OKNO_CACHE[key] = okno
     return okno
 
@@ -558,7 +587,7 @@ def _okno_for_points(points, zones=None, scale="city"):
 def ov_karta(ov, t, dur, frame):
     style = ov.get("style", "kolco"); points = ov.get("points", []); zones = ov.get("zones", []); lines = ov.get("lines", [])
     scale = ov.get("scale", "city")
-    pw, ph = int(W * 0.58), H - 2 * (SAFE_Y + 50); okno_geo = _okno_for_points(points, zones, scale)
+    pw, ph = int(W * 0.58), H - KARTA_TOP - (SAFE_Y + 50); okno_geo = _okno_for_points(points, zones, scale)
     okno = K.Okno(lon=okno_geo.lon, lat=okno_geo.lat, w=pw, h=ph)
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
     kk = C.clamp(t / 0.6)
@@ -575,8 +604,9 @@ def ov_karta(ov, t, dur, frame):
             for i in range(len(pts)): d.line([pts[i], pts[(i + 1) % len(pts)]], fill=COAST, width=2)
             xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
             bw_, bh_ = max(xs) - min(xs), max(ys) - min(ys)
-            if bw_ > pw * 0.08 and bh_ > ph * 0.06:
-                label_cands.append((bw_ * bh_, sum(xs) / len(xs), sum(ys) / len(ys), K.name_of(ft).upper()))
+            nm_ru = ft["properties"].get("NAME_RU")   # Natural Earth уже по-русски — свой словарь не нужен (п.2, 29.12, 4-й круг)
+            if nm_ru and bw_ > 10 and bh_ > 10:
+                label_cands.append((bw_ * bh_, sum(xs) / len(xs), sum(ys) / len(ys), nm_ru.upper()))
     panel = panel.filter(ImageFilter.GaussianBlur(0.4))   # снять «лесенку» после даунсемпла (видна на крупной пробе)
     lay = Image.new("RGBA", (pw * SS, ph * SS), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
     for ln in lines:
@@ -627,7 +657,11 @@ def ov_karta(ov, t, dur, frame):
         C.tracked(dl, (x + 16) * SS, (y - 12) * SS, p.get("name", "").upper(), C.font("head_l", 44 * SS), C.WHITE + (230,), 0.08)
     # подпись страны/моря мелким серым 28px для 2-3 ориентиров — автоматически из geojson (п.7, 29.12)
     label_cands.sort(key=lambda c: -c[0])
-    for _area, lx, ly, lname in label_cands[:3]:
+    seen_names = set(); dedup = []
+    for cand in label_cands:
+        if cand[3] in seen_names: continue
+        seen_names.add(cand[3]); dedup.append(cand)
+    for _area, lx, ly, lname in dedup[:3]:
         C.tracked(dl, lx * SS, ly * SS, lname, C.font("head_l", 28 * SS), (190, 188, 184, 200), 0.06, "ms")
     for sname, slon, slat in NAMED_SEAS:
         if okno.lon[0] <= slon <= okno.lon[1] and okno.lat[0] <= slat <= okno.lat[1]:
@@ -638,7 +672,7 @@ def ov_karta(ov, t, dur, frame):
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     x0 = SAFE_X + 40 if ov.get("pos", "right") == "left" else W - SAFE_X - 40 - pw
-    y0 = SAFE_Y + 50
+    y0 = KARTA_TOP
     kin = C.clamp(t / 0.35)
     shadow, pad = C.shadow_box((pw, ph), blur=20, a=170)   # тень 20px (п.7, 29.12)
     out.alpha_composite(shadow.convert("RGBA"), (x0 - pad, y0 - pad))
@@ -733,11 +767,15 @@ def ov_ramka(ov, t, dur, frame):
 
 # ───────────────────────────────────────── split_label (два слова над уже разделённым экраном)
 def ov_split(ov, t, dur, frame):
-    im = C.layer(); d = ImageDraw.Draw(im); k = _fade_k(t, dur)
+    """подписи половин — белые с тенью, 56px, по центру верхней части каждой половины (п.3, 29.12,
+    4-й круг: были серо-ватые по краям, стали белые по центру)."""
+    im = C.layer(); d = ImageDraw.Draw(im); k = _fade_k(t, dur); px = 56
     for side, txt in (("l", ov.get("left")), ("r", ov.get("right"))):
         if not txt: continue
-        x = (SAFE_X + 20) if side == "l" else (W - SAFE_X - 20)
-        C.tracked(d, x * SS, (SAFE_Y + 44) * SS, txt.upper(), C.font("head_r", 46 * SS), C.WHITE + (int(230 * k),), 0.1, "ls" if side == "l" else "rs")
+        x = W / 4 if side == "l" else W * 3 / 4; y = SAFE_Y + 70
+        f = C.font("head_r", px * SS)
+        C.tracked(d, x * SS + 3 * SS, y * SS + 3 * SS, txt.upper(), f, (0, 0, 0, int(180 * k)), 0.08, "ms")
+        C.tracked(d, x * SS, y * SS, txt.upper(), f, C.WHITE + (int(240 * k),), 0.08, "ms")
     return C.done(im)
 
 
@@ -793,7 +831,9 @@ def ov_kartochki(ov, t, dur, frame):
     items = ov["items"]; hi = ov.get("highlight_index"); effect = ov.get("effect", "podsvetka")
     n = len(items); cw, ch = 360, 200; gap = 30
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    total_w = n * cw + (n - 1) * gap; x_start = W / 2 - total_w / 2; cy = H / 2
+    total_w = n * cw + (n - 1) * gap; x_start = W / 2 - total_w / 2
+    zone = ov.get("zone", "top")   # top|center|bottom — по умолчанию верхняя треть, не на лицо в кадре (п.6, 29.12, 4-й круг)
+    cy = {"top": H * 0.22, "center": H / 2, "bottom": H * 0.78}.get(zone, H * 0.22)
     scatter_at = float(ov.get("scatter_at", dur * 0.55))
     fillc = (10, 10, 12, int(255 * 0.70)); warm_border = (230, 196, 120, 255); plain_border = (214, 214, 220, 170)
     for i, text in enumerate(items):
@@ -910,7 +950,10 @@ def ov_prizyv(ov, t, dur, frame):
         if len(words) > 1:
             mid = (len(words) + 1) // 2
             lines = [" ".join(words[:mid]), " ".join(words[mid:])]
-    k = _fade_k(t, dur); px = 64; cy0 = H * 0.78
+    k = _fade_k(t, dur); cy0 = H * 0.78
+    # длинный текст (п.5, 29.12, 4-й круг — полная фраза с призывом) — кегль ужимается, если не влезает
+    # в безопасную ширину, тем же способом, что и везде (C.fit_lines), а не обрезается молча
+    lines, px = C.fit_lines([ln.upper() for ln in lines], "head", 64, W / 2, "ms", 0.05, min_scale=0.7)   # не ниже ~44px (пол кегля)
     d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
     widths = [C.text_w(d0, ln.upper(), C.font("head", px * SS), 0.05) / SS for ln in lines] or [200]
     bw = max(widths) + 90; bh = len(lines) * px * 1.3 + 50

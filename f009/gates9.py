@@ -47,17 +47,23 @@ def gate_files(frames, bad):
 
 
 def gate_ap_logo(frames, bad):
+    """зона знака АП — верхние 11% высоты × правые 16% ширины ПОСЛЕ cover (его слово 29.12, 4-й круг);
+    чужой знак либо целиком, либо срезан целиком — тут только «ничего своего поверх него»."""
+    ax0, ay0, ax1, ay1 = S.AP_ZONE
     for f in frames:
-        if not S.has_ap_logo(f.get("base", {})): continue
+        if not S.has_ap_logo(f.get("base", {})) or f.get("base", {}).get("cut_logo"): continue
         for ov in f.get("overlays", []):
-            if ov.get("zone") == "tr": bad.append("ЗОНА ЛОГОТИПА AP: план %s — наложение %s стоит в tr поверх ролика AP" % (f["id"], ov["type"]))
+            if ov["type"] not in TEXT_TYPES: continue
+            rx0, ry0, rx1, ry1 = _rect_for(ov, f)
+            if not (rx1 <= ax0 or ax1 <= rx0 or ry1 <= ay0 or ay1 <= ry0):
+                bad.append("ЗОНА ЛОГОТИПА AP: план %s — наложение %s попадает в верхний правый угол поверх знака АП" % (f["id"], ov["type"]))
 
 
 # кегль ПО УМОЛЧАНИЮ, который реально рисует shot9.py для каждого типа (его слово 29.12: гейт должен
 # проверять размер шрифта каждой надписи, а не только наличие явного ov["px"]). Цифры синхронизированы
 # с кодом рендера — если меняется дефолт в shot9.py, менять и здесь.
 DEFAULT_PX = {"plashka": 44, "slovo": 150, "titry": 44, "prizyv": 64, "kartochki": 48, "shkala": 44,
-              "ramka": 32, "foto": 32, "karta": 32, "split": 46, "caption": 32}
+              "ramka": 32, "foto": 32, "karta": 32, "split": 56, "caption": 32}
 # chislo: дефолт зависит от mode (schetchik=220, lenta=150, listki=36→44 после правки 29.12) — считаем отдельно
 
 
@@ -100,24 +106,29 @@ def _rect_for(ov, frame):
         x0 = S.SAFE_X + 10; y1 = (S.SAFE_Y + 70) if bottom_busy else (S.H - S.SAFE_Y - 40)
         y0 = y1 - 44 if bottom_busy else y1 - 44
         return (x0, y0, x0 + 520, y0 + 44)
-    if typ == "kartochki":   # ряд центрирован по формуле ov_kartochki (360×200, gap 30), не zone_xy
+    if typ == "kartochki":   # ряд центрирован по формуле ov_kartochki (360×200, gap 30), zone top|center|bottom
         n = max(1, len(ov.get("items", [])))
         tw = n * 360 + (n - 1) * 30
-        return (S.W / 2 - tw / 2, S.H / 2 - 100, S.W / 2 + tw / 2, S.H / 2 + 100)
+        cy = {"top": S.H * 0.22, "center": S.H / 2, "bottom": S.H * 0.78}.get(ov.get("zone", "top"), S.H * 0.22)
+        return (S.W / 2 - tw / 2, cy - 100, S.W / 2 + tw / 2, cy + 100)
     if typ == "prizyv":   # нижняя треть по формуле ov_prizyv — не центр кадра
         return (S.W / 2 - 500, S.H * 0.78 - 140, S.W / 2 + 500, S.H * 0.78 + 140)
+    if typ == "karta":   # геометрия ov_karta ровно (KARTA_TOP — ниже зоны знака АП, 29.12, 4-й круг)
+        pw = int(S.W * 0.58); ph = S.H - S.KARTA_TOP - (S.SAFE_Y + 50)
+        x0 = S.SAFE_X + 40 if ov.get("pos", "right") == "left" else S.W - S.SAFE_X - 40 - pw
+        return (x0, S.KARTA_TOP, x0 + pw, S.KARTA_TOP + ph)
     zone = ov.get("zone") or ov.get("pos")
     x, y = S.zone_xy(zone)
     if typ == "ikonka":
         sz = int(ov.get("size", 200)); w, h = sz, sz
     else:
         sizes = {"plashka": (900, 90), "slovo": (900, 220), "chislo": (700, 260), "dokument": (900, 620),
-                 "foto": (760, 740), "karta": (int(S.W * 0.58), S.H - 108), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
+                 "foto": (760, 740), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
                  "shkala": (1600, 140), "titry": (560, S.H - 2 * S.SAFE_Y),
                  "puzyr": (220, 150), "split": (S.W, 90)}
         w, h = sizes.get(typ, (400, 140))
-    if ov["type"] in ("dokument", "karta", "foto") and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
-    elif ov["type"] in ("dokument", "karta", "foto"): x = S.W - S.SAFE_X - w / 2
+    if ov["type"] in ("dokument", "foto") and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
+    elif ov["type"] in ("dokument", "foto"): x = S.W - S.SAFE_X - w / 2
     x0, y0, x1, y1 = x - w / 2, y - h / 2, x + w / 2, y + h / 2
     x0 = max(S.SAFE_X, x0); y0 = max(S.SAFE_Y, y0); x1 = min(S.W - S.SAFE_X, x1); y1 = min(S.H - S.SAFE_Y, y1)
     return (x0, y0, x1, y1)
