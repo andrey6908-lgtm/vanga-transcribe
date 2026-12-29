@@ -1,0 +1,86 @@
+name: f006_web_scans
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: screenshot pages (full page + crop of named fragment)
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import re, json
+          from playwright.sync_api import sync_playwright
+
+          pages = [
+              {"key": "ura_news_01", "url": "https://ura.news/articles/1036262132", "needle": "НАТО"},
+              {"key": "svoboda_org_01", "url": "https://www.svoboda.org/a/25202137/lbl0lbi16944.html", "needle": "16 декабря"},
+              {"key": "novayagazeta_01", "url": "https://novayagazeta.ru/articles/2017/03/12/71752-puteshestvie-natsbolov-k-putinu-i-obratno", "needle": "погиб"},
+              {"key": "lgz_ru_01", "url": "https://lgz.ru/article/eduard-limonov-ya-vsegda-byl-gosudarstvennikom-", "needle": "рано или поздно"},
+              {"key": "rusvesna_su_01", "url": "https://rusvesna.su/news/1578071543", "needle": "Донецк"},
+              {"key": "livejournal_limonov_01", "url": "https://limonov-eduard.livejournal.com/1016932.html", "needle": "стрельбищ"},
+              {"key": "nvo_ng_ru_01", "url": "https://nvo.ng.ru/events/1999-09-04/limonovcy.html", "needle": None},
+              {"key": "rutgers_serbiandigest_01", "url": "https://serbiandigest.libraries.rutgers.edu/100/i-didnt-kill-aunt", "needle": None},
+          ]
+          report = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for item in pages:
+                  key, url, needle = item["key"], item["url"], item["needle"]
+                  rec = {"key": key, "url": url}
+                  try:
+                      page = browser.new_page(viewport={"width": 1280, "height": 1600})
+                      page.goto(url, timeout=30000, wait_until="load")
+                      page.wait_for_timeout(1500)
+                      page.screenshot(path=f"out/{key}.png", full_page=True)
+                      rec["full_page"] = "OK"
+                      print("OK full", key)
+                  except Exception as e:
+                      rec["full_page"] = f"FAIL: {e}"
+                      print("FAIL full", key, e)
+                      report.append(rec)
+                      try:
+                          page.close()
+                      except Exception:
+                          pass
+                      continue
+                  if needle:
+                      try:
+                          loc = page.locator(f":text('{needle}')").first
+                          loc.wait_for(timeout=8000)
+                          loc.scroll_into_view_if_needed()
+                          loc.screenshot(path=f"out/{key}_crop.png")
+                          rec["crop"] = "OK"
+                          print("OK crop", key)
+                      except Exception as e:
+                          rec["crop"] = f"FAIL: {e}"
+                          print("FAIL crop", key, e)
+                  else:
+                      rec["crop"] = "не требовался"
+                  try:
+                      page.close()
+                  except Exception:
+                      pass
+                  report.append(rec)
+              browser.close()
+          json.dump(report, open("out/_report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(report, ensure_ascii=False, indent=1))
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/scans
+          cp out/*.png f006/scans/ 2>/dev/null || true
+          cp out/_report.json f006/scans/scans_report.json 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/scans/
+          git commit -m "F006: скриншоты 8 страниц (блок 3)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
