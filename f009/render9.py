@@ -248,7 +248,7 @@ def main():
     block = a.block if a.block == "all" else int(a.block)
     gates9.run(path, block=None if block == "all" else block)
     frames_all = S.load(path)
-    frames = frames_all if block == "all" else S.block_frames(frames_all, block)
+    frames = S.close_gaps(frames_all) if block == "all" else S.block_frames(frames_all, block)
     voice_wav = a.voice or os.path.join(HERE, "voice", "voice.wav")
     if a.probe_big:
         do_probe_big(frames, block, tile=a.tile)

@@ -62,8 +62,20 @@ def load(path=None):
     return sorted(json.load(open(path, encoding="utf-8")), key=lambda f: f["t0"])
 
 
+def close_gaps(frames, max_gap=1.0):
+    """зазоры между соседними планами одного блока (паузы диктора ≤ max_gap с) закрываются —
+    t1 плана дотягивается до t0 следующего, чтобы в зазоре картинка держалась, а не падала в чёрный
+    (29.12, 7-й круг: frame_at в зазоре возвращал frames[-1] с отрицательным t → чёрный кадр)."""
+    out = sorted(frames, key=lambda f: (int(f.get("block", 0)), float(f["t0"])))
+    for a, b in zip(out, out[1:]):
+        if int(a.get("block", 0)) != int(b.get("block", 0)): continue
+        gap = float(b["t0"]) - float(a["t1"])
+        if 0.0 < gap <= max_gap: a["t1"] = float(b["t0"])
+    return out
+
+
 def block_frames(frames, block):
-    return [f for f in frames if int(f.get("block", 0)) == int(block)]
+    return close_gaps([f for f in frames if int(f.get("block", 0)) == int(block)])
 
 
 # ───────────────────────────────────────── каталог видео (другой агент пишет f009/katalog_video.json — не трогать)

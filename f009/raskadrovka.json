@@ -2150,7 +2150,7 @@
   "base": {
    "type": "video",
    "asset": "QgbHhx2pfb8",
-   "s0": 105,
+   "s0": 116,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -9704,7 +9704,7 @@
   "kind": "dokument",
   "base": {
    "type": "photo",
-   "asset": "putin_yeltsin_2000_02.jpg",
+   "asset": "yeltsin_1999_december_01.jpg",
    "motion": "zoom_in"
   },
   "overlays": [
@@ -9725,7 +9725,7 @@
    {
     "type": "caption",
     "who": "Путин и Ельцин",
-    "year": "2000"
+    "year": "31 декабря 1999"
    }
   ],
   "sounds": []
