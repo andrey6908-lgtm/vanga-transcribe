@@ -1,0 +1,142 @@
+name: F009 Sheets
+
+on:
+  workflow_dispatch:
+    inputs:
+      assets:
+        description: 'Имена ассетов релиза через запятую, или "all"'
+        required: false
+        default: 'all'
+      release:
+        description: 'Релиз с исходными роликами'
+        required: false
+        default: 'f009-src'
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - name: Список ассетов
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          inp="${{ github.event.inputs.assets }}"
+          if [ "$inp" = "all" ] || [ -z "$inp" ]; then
+            names=$(gh release view "${{ github.event.inputs.release }}" \
+              -R andrey6908-lgtm/vanga-transcribe --json assets \
+              --jq '.assets[].name' | grep -Ei '\.(mp4|mkv)$' || true)
+          else
+            names=$(echo "$inp" | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$')
+          fi
+          json=$(printf '%s\n' "$names" | jq -R -s -c 'split("\n") | map(select(length>0))')
+          echo "список роликов: $json"
+          echo "matrix=$json" >> "$GITHUB_OUTPUT"
+
+  sheets:
+    needs: discover
+    if: needs.discover.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 6
+      fail-fast: false
+      matrix:
+        asset: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            f009
+            .github/workflows
+
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-pil >/dev/null
+
+      - name: Контактный лист для ${{ matrix.asset }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: andrey6908-lgtm/vanga-transcribe
+        run: |
+          python3 f009/sheets.py \
+            --asset "${{ matrix.asset }}" \
+            --release "${{ github.event.inputs.release }}" \
+            --out-release f009-sheets \
+            --info-out "/tmp/info.json"
+
+      - name: Артефакт с метаданными
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: info-${{ strategy.job-index }}
+          path: /tmp/info.json
+          if-no-files-found: ignore
+
+  catalog:
+    needs: sheets
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          sparse-checkout: |
+            f009
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: info-*
+          path: infos
+          merge-multiple: true
+        continue-on-error: true
+
+      - name: Собрать каталог
+        run: |
+          python3 - <<'PY'
+          import json, glob, os
+          entries = []
+          for f in sorted(glob.glob('infos/*.json')):
+              try:
+                  entries.append(json.load(open(f, encoding='utf-8')))
+              except Exception as e:
+                  print('пропуск', f, e)
+          os.makedirs('f009', exist_ok=True)
+          path = 'f009/katalog_video.json'
+          existing = []
+          if os.path.exists(path):
+              try:
+                  existing = json.load(open(path, encoding='utf-8'))
+              except Exception:
+                  existing = []
+          by_asset = {e['asset']: e for e in existing}
+          for e in entries:
+              by_asset[e['asset']] = e
+          out = sorted(by_asset.values(), key=lambda x: x['asset'])
+          json.dump(out, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          print(f"каталог: {len(out)} роликов")
+          PY
+
+      - name: Закоммитить каталог
+        run: |
+          git config user.name "f009-sheets-bot"
+          git config user.email "f009-sheets-bot@users.noreply.github.com"
+          git add f009/katalog_video.json
+          if ! git diff --cached --quiet; then
+            git commit -qm "f009: каталог контактных листов (прогон ${{ github.run_id }})"
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase origin master && git push -q origin HEAD:master && break
+              sleep $((i*7))
+            done
+          else
+            echo "изменений нет"
+          fi

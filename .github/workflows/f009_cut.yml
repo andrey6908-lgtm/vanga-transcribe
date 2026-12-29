@@ -1,0 +1,50 @@
+name: F009 Cut
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: 'JSON-строка или путь к файлу в репозитории (f009/...) со списком кусков/кадров'
+        required: true
+      mode:
+        description: 'cut (куски+листы) или frames (полноразмерные PNG)'
+        required: false
+        default: 'cut'
+      release_src:
+        description: 'Релиз с исходными роликами'
+        required: false
+        default: 'f009-src'
+      release_out:
+        description: 'Релиз для результата'
+        required: false
+        default: 'f009-cuts'
+
+permissions:
+  contents: write
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            f009
+            .github/workflows
+
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-pil >/dev/null
+
+      - name: Вырезка / кадры
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: andrey6908-lgtm/vanga-transcribe
+        run: |
+          python3 f009/cut.py \
+            --spec '${{ github.event.inputs.spec }}' \
+            --mode "${{ github.event.inputs.mode }}" \
+            --release-src "${{ github.event.inputs.release_src }}" \
+            --release-out "${{ github.event.inputs.release_out }}"

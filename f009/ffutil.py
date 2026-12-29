@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Общие мелочи для f009: ffprobe, скачивание ассетов релиза, сборка контактных листов.
+F009 «Ельцин и Олбрайт» — инструменты контактных листов и вырезки (29.12.2026)."""
+import json
+import os
+import subprocess
+
+GH_REPO = os.environ.get('GH_REPO', 'andrey6908-lgtm/vanga-transcribe')
+
+
+def sh(cmd, **kw):
+    print('+', ' '.join(str(c) for c in cmd), flush=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode != 0:
+        print(r.stdout[-3000:])
+        print(r.stderr[-3000:])
+    return r
+
+
+def ffprobe_info(path):
+    """Возвращает (duration_sec, fps, width, height)."""
+    cmd = [
+        'ffprobe', '-v', 'error',
+        '-select_streams', 'v:0',
+        '-show_entries', 'stream=width,height,r_frame_rate',
+        '-show_entries', 'format=duration',
+        '-of', 'json', path,
+    ]
+    r = sh(cmd)
+    try:
+        data = json.loads(r.stdout or '{}')
+    except Exception:
+        data = {}
+    streams = data.get('streams') or [{}]
+    st = streams[0] if streams else {}
+    fmt = data.get('format') or {}
+    duration = 0.0
+    try:
+        duration = float(fmt.get('duration') or 0.0)
+    except Exception:
+        duration = 0.0
+    width = int(st.get('width') or 0)
+    height = int(st.get('height') or 0)
+    fps = 0.0
+    rfr = st.get('r_frame_rate') or '0/1'
+    try:
+        n, d = rfr.split('/')
+        fps = float(n) / float(d) if float(d) else 0.0
+    except Exception:
+        fps = 0.0
+    return duration, fps, width, height
+
+
+def download_asset(asset, release, cache_dir):
+    """Качает ассет релиза в cache_dir, если ещё не скачан. Возвращает путь к файлу."""
+    os.makedirs(cache_dir, exist_ok=True)
+    dest = os.path.join(cache_dir, asset)
+    if os.path.exists(dest) and os.path.getsize(dest) > 0:
+        return dest
+    r = sh(['gh', 'release', 'download', release, '-R', GH_REPO,
+            '-p', asset, '-D', cache_dir, '--clobber'])
+    if r.returncode != 0 or not os.path.exists(dest):
+        raise RuntimeError(f"не удалось скачать ассет {asset} из релиза {release}")
+    return dest
+
+
+def basename_noext(name):
+    for ext in ('.mp4', '.mkv', '.mov', '.ts', '.webm'):
+        if name.lower().endswith(ext):
+            return name[: -len(ext)]
+    return name
+
+
+def upload_release(release, files, repo=None):
+    """Загружает файлы в релиз (создаёт его при отсутствии), --clobber."""
+    repo = repo or GH_REPO
+    if not files:
+        return
+    r = sh(['gh', 'release', 'view', release, '-R', repo])
+    if r.returncode != 0:
+        sh(['gh', 'release', 'create', release, '-R', repo,
+            '--title', release, '--notes', 'f009 auto'])
+    sh(['gh', 'release', 'upload', release, '-R', repo, '--clobber', *files])
+
+
+def seconds_label(t):
+    return f"{t:.1f}"
+
+
+def build_contact_sheets(frame_paths, times, title, out_dir, name_prefix,
+                          cols=6, rows_max=8, fw=320, fh=180, quality=82):
+    """frame_paths[i] -> изображение, times[i] -> подпись времени (сек, таймкод источника).
+    Возвращает список имён созданных файлов (name_prefix_NN.jpg)."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    os.makedirs(out_dir, exist_ok=True)
+    per_sheet = cols * rows_max
+    header_h = 36
+    sheet_w = cols * fw
+    try:
+        font_h = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 22)
+        font_tc = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20)
+    except Exception:
+        font_h = font_tc = ImageFont.load_default()
+
+    names = []
+    sheet_num = 0
+    total = len(frame_paths)
+    for start in range(0, total, per_sheet):
+        sheet_num += 1
+        chunk_paths = frame_paths[start:start + per_sheet]
+        chunk_times = times[start:start + per_sheet]
+        rows = (len(chunk_paths) + cols - 1) // cols
+        sheet_h = header_h + rows * fh
+        sheet = Image.new('RGB', (sheet_w, sheet_h), 'black')
+        draw = ImageDraw.Draw(sheet)
+        draw.text((8, 6), f"{title}  [{sheet_num}]", fill='white', font=font_h)
+        for i, (fpath, t) in enumerate(zip(chunk_paths, chunk_times)):
+            row, col = divmod(i, cols)
+            x = col * fw
+            y = header_h + row * fh
+            try:
+                img = Image.open(fpath).convert('RGB').resize((fw, fh), Image.LANCZOS)
+                sheet.paste(img, (x, y))
+            except Exception as e:
+                print(f"  кадр {fpath} не вставлен: {e}")
+            label = seconds_label(t)
+            lx, ly = x + 6, y + fh - 28
+            for dx in (-2, -1, 0, 1, 2):
+                for dy in (-2, -1, 0, 1, 2):
+                    draw.text((lx + dx, ly + dy), label, fill='black', font=font_tc)
+            draw.text((lx, ly), label, fill='white', font=font_tc)
+        out_name = f"{name_prefix}_{sheet_num:02d}.jpg"
+        out_path = os.path.join(out_dir, out_name)
+        sheet.save(out_path, 'JPEG', quality=quality)
+        names.append(out_name)
+        print(f"  лист {out_name}: {os.path.getsize(out_path)/1024:.0f} КБ, кадров {len(chunk_paths)}")
+    return sheet_num
