@@ -1,0 +1,848 @@
+{
+ "planeta_001": {
+  "id": "planeta_001",
+  "raw_dur": 6.88,
+  "tail_silence_raw": 0.098,
+  "final_dur": 7.056
+ },
+ "planeta_002": {
+  "id": "planeta_002",
+  "raw_dur": 3.6,
+  "tail_silence_raw": 0.15,
+  "final_dur": 3.798
+ },
+ "planeta_003": {
+  "id": "planeta_003",
+  "raw_dur": 4.24,
+  "tail_silence_raw": 0.148,
+  "final_dur": 4.385
+ },
+ "planeta_004": {
+  "id": "planeta_004",
+  "raw_dur": 7.76,
+  "tail_silence_raw": 0.177,
+  "final_dur": 7.924
+ },
+ "planeta_005": {
+  "id": "planeta_005",
+  "raw_dur": 7.12,
+  "tail_silence_raw": 0.111,
+  "final_dur": 7.318
+ },
+ "planeta_006": {
+  "id": "planeta_006",
+  "raw_dur": 5.68,
+  "tail_silence_raw": 0.138,
+  "final_dur": 5.864
+ },
+ "planeta_007": {
+  "id": "planeta_007",
+  "raw_dur": 6.32,
+  "tail_silence_raw": 0.143,
+  "final_dur": 6.523
+ },
+ "planeta_008": {
+  "id": "planeta_008",
+  "raw_dur": 2.0,
+  "tail_silence_raw": 0.124,
+  "final_dur": 2.188
+ },
+ "planeta_009": {
+  "id": "planeta_009",
+  "raw_dur": 8.32,
+  "tail_silence_raw": 0.111,
+  "final_dur": 8.499
+ },
+ "planeta_010": {
+  "id": "planeta_010",
+  "raw_dur": 6.64,
+  "tail_silence_raw": 0.129,
+  "final_dur": 6.793
+ },
+ "planeta_011": {
+  "id": "planeta_011",
+  "raw_dur": 6.08,
+  "tail_silence_raw": 0.181,
+  "final_dur": 6.236
+ },
+ "planeta_012": {
+  "id": "planeta_012",
+  "raw_dur": 3.52,
+  "tail_silence_raw": 0.143,
+  "final_dur": 3.677
+ },
+ "planeta_013": {
+  "id": "planeta_013",
+  "raw_dur": 4.8,
+  "tail_silence_raw": 0.139,
+  "final_dur": 4.989
+ },
+ "planeta_014": {
+  "id": "planeta_014",
+  "raw_dur": 6.88,
+  "tail_silence_raw": 0.111,
+  "final_dur": 7.054
+ },
+ "planeta_015": {
+  "id": "planeta_015",
+  "raw_dur": 3.36,
+  "tail_silence_raw": 0.116,
+  "final_dur": 3.528
+ },
+ "planeta_016": {
+  "id": "planeta_016",
+  "raw_dur": 7.76,
+  "tail_silence_raw": 0.159,
+  "final_dur": 7.919
+ },
+ "planeta_017": {
+  "id": "planeta_017",
+  "raw_dur": 4.24,
+  "tail_silence_raw": 0.149,
+  "final_dur": 4.42
+ },
+ "planeta_018": {
+  "id": "planeta_018",
+  "raw_dur": 3.28,
+  "tail_silence_raw": 0.085,
+  "final_dur": 3.462
+ },
+ "planeta_019": {
+  "id": "planeta_019",
+  "raw_dur": 5.6,
+  "tail_silence_raw": 0.204,
+  "final_dur": 5.739
+ },
+ "planeta_020": {
+  "id": "planeta_020",
+  "raw_dur": 6.16,
+  "tail_silence_raw": 0.161,
+  "final_dur": 6.32
+ },
+ "planeta_021": {
+  "id": "planeta_021",
+  "raw_dur": 10.72,
+  "tail_silence_raw": 0.135,
+  "final_dur": 10.907
+ },
+ "planeta_022": {
+  "id": "planeta_022",
+  "raw_dur": 6.96,
+  "tail_silence_raw": 0.164,
+  "final_dur": 7.145
+ },
+ "planeta_023": {
+  "id": "planeta_023",
+  "raw_dur": 6.48,
+  "tail_silence_raw": 0.174,
+  "final_dur": 6.644
+ },
+ "planeta_024": {
+  "id": "planeta_024",
+  "raw_dur": 7.92,
+  "tail_silence_raw": 0.129,
+  "final_dur": 8.105
+ },
+ "planeta_025": {
+  "id": "planeta_025",
+  "raw_dur": 4.88,
+  "tail_silence_raw": 0.185,
+  "final_dur": 5.019
+ },
+ "planeta_026": {
+  "id": "planeta_026",
+  "raw_dur": 8.64,
+  "tail_silence_raw": 0.096,
+  "final_dur": 8.816
+ },
+ "planeta_027": {
+  "id": "planeta_027",
+  "raw_dur": 3.6,
+  "tail_silence_raw": 0.14,
+  "final_dur": 3.751
+ },
+ "planeta_028": {
+  "id": "planeta_028",
+  "raw_dur": 11.68,
+  "tail_silence_raw": 0.151,
+  "final_dur": 11.861
+ },
+ "planeta_029": {
+  "id": "planeta_029",
+  "raw_dur": 6.8,
+  "tail_silence_raw": 0.118,
+  "final_dur": 6.988
+ },
+ "planeta_030": {
+  "id": "planeta_030",
+  "raw_dur": 9.44,
+  "tail_silence_raw": 0.152,
+  "final_dur": 9.627
+ },
+ "planeta_031": {
+  "id": "planeta_031",
+  "raw_dur": 7.04,
+  "tail_silence_raw": 0.146,
+  "final_dur": 7.219
+ },
+ "planeta_032": {
+  "id": "planeta_032",
+  "raw_dur": 8.96,
+  "tail_silence_raw": 0.129,
+  "final_dur": 9.142
+ },
+ "planeta_033": {
+  "id": "planeta_033",
+  "raw_dur": 11.36,
+  "tail_silence_raw": 0.131,
+  "final_dur": 11.544
+ },
+ "planeta_034": {
+  "id": "planeta_034",
+  "raw_dur": 5.92,
+  "tail_silence_raw": 0.039,
+  "final_dur": 6.077
+ },
+ "planeta_035": {
+  "id": "planeta_035",
+  "raw_dur": 6.96,
+  "tail_silence_raw": 0.149,
+  "final_dur": 7.144
+ },
+ "planeta_036": {
+  "id": "planeta_036",
+  "raw_dur": 8.0,
+  "tail_silence_raw": 0.121,
+  "final_dur": 8.189
+ },
+ "planeta_037": {
+  "id": "planeta_037",
+  "raw_dur": 7.12,
+  "tail_silence_raw": 0.135,
+  "final_dur": 7.3
+ },
+ "planeta_038": {
+  "id": "planeta_038",
+  "raw_dur": 6.0,
+  "tail_silence_raw": 0.126,
+  "final_dur": 6.182
+ },
+ "planeta_039": {
+  "id": "planeta_039",
+  "raw_dur": 8.48,
+  "tail_silence_raw": 0.15,
+  "final_dur": 8.655
+ },
+ "planeta_040": {
+  "id": "planeta_040",
+  "raw_dur": 5.2,
+  "tail_silence_raw": 0.143,
+  "final_dur": 5.368
+ },
+ "planeta_041": {
+  "id": "planeta_041",
+  "raw_dur": 7.44,
+  "tail_silence_raw": 0.14,
+  "final_dur": 7.621
+ },
+ "planeta_042": {
+  "id": "planeta_042",
+  "raw_dur": 8.8,
+  "tail_silence_raw": 0.154,
+  "final_dur": 9.0
+ },
+ "planeta_043": {
+  "id": "planeta_043",
+  "raw_dur": 5.68,
+  "tail_silence_raw": 0.141,
+  "final_dur": 5.856
+ },
+ "planeta_044": {
+  "id": "planeta_044",
+  "raw_dur": 4.4,
+  "tail_silence_raw": 0.183,
+  "final_dur": 4.552
+ },
+ "planeta_045": {
+  "id": "planeta_045",
+  "raw_dur": 5.76,
+  "tail_silence_raw": 0.152,
+  "final_dur": 5.94
+ },
+ "planeta_046": {
+  "id": "planeta_046",
+  "raw_dur": 7.68,
+  "tail_silence_raw": 0.0,
+  "final_dur": 7.864
+ },
+ "planeta_047": {
+  "id": "planeta_047",
+  "raw_dur": 8.24,
+  "tail_silence_raw": 0.17,
+  "final_dur": 8.41
+ },
+ "planeta_048": {
+  "id": "planeta_048",
+  "raw_dur": 8.88,
+  "tail_silence_raw": 0.126,
+  "final_dur": 9.087
+ },
+ "planeta_049": {
+  "id": "planeta_049",
+  "raw_dur": 7.6,
+  "tail_silence_raw": 0.141,
+  "final_dur": 7.729
+ },
+ "planeta_050": {
+  "id": "planeta_050",
+  "raw_dur": 4.0,
+  "tail_silence_raw": 0.104,
+  "final_dur": 4.172
+ },
+ "planeta_051": {
+  "id": "planeta_051",
+  "raw_dur": 9.12,
+  "tail_silence_raw": 0.117,
+  "final_dur": 9.284
+ },
+ "planeta_052": {
+  "id": "planeta_052",
+  "raw_dur": 6.4,
+  "tail_silence_raw": 0.119,
+  "final_dur": 6.589
+ },
+ "planeta_053": {
+  "id": "planeta_053",
+  "raw_dur": 3.28,
+  "tail_silence_raw": 0.126,
+  "final_dur": 3.475
+ },
+ "planeta_054": {
+  "id": "planeta_054",
+  "raw_dur": 10.24,
+  "tail_silence_raw": 0.09,
+  "final_dur": 10.438
+ },
+ "planeta_055": {
+  "id": "planeta_055",
+  "raw_dur": 7.2,
+  "tail_silence_raw": 0.126,
+  "final_dur": 7.395
+ },
+ "planeta_056": {
+  "id": "planeta_056",
+  "raw_dur": 5.2,
+  "tail_silence_raw": 0.092,
+  "final_dur": 5.391
+ },
+ "planeta_057": {
+  "id": "planeta_057",
+  "raw_dur": 6.4,
+  "tail_silence_raw": 0.11,
+  "final_dur": 6.591
+ },
+ "planeta_058": {
+  "id": "planeta_058",
+  "raw_dur": 7.12,
+  "tail_silence_raw": 0.156,
+  "final_dur": 7.304
+ },
+ "planeta_059": {
+  "id": "planeta_059",
+  "raw_dur": 6.72,
+  "tail_silence_raw": 0.138,
+  "final_dur": 6.884
+ },
+ "planeta_060": {
+  "id": "planeta_060",
+  "raw_dur": 2.96,
+  "tail_silence_raw": 0.099,
+  "final_dur": 3.129
+ },
+ "planeta_061": {
+  "id": "planeta_061",
+  "raw_dur": 5.76,
+  "tail_silence_raw": 0.182,
+  "final_dur": 5.928
+ },
+ "planeta_062": {
+  "id": "planeta_062",
+  "raw_dur": 6.24,
+  "tail_silence_raw": 0.163,
+  "final_dur": 6.433
+ },
+ "planeta_063": {
+  "id": "planeta_063",
+  "raw_dur": 8.4,
+  "tail_silence_raw": 0.111,
+  "final_dur": 8.571
+ },
+ "planeta_064": {
+  "id": "planeta_064",
+  "raw_dur": 5.76,
+  "tail_silence_raw": 0.108,
+  "final_dur": 5.949
+ },
+ "planeta_065": {
+  "id": "planeta_065",
+  "raw_dur": 7.92,
+  "tail_silence_raw": 0.175,
+  "final_dur": 8.098
+ },
+ "planeta_066": {
+  "id": "planeta_066",
+  "raw_dur": 4.24,
+  "tail_silence_raw": 0.173,
+  "final_dur": 4.395
+ },
+ "planeta_067": {
+  "id": "planeta_067",
+  "raw_dur": 9.84,
+  "tail_silence_raw": 0.139,
+  "final_dur": 10.02
+ },
+ "planeta_068": {
+  "id": "planeta_068",
+  "raw_dur": 9.36,
+  "tail_silence_raw": 0.18,
+  "final_dur": 9.523
+ },
+ "planeta_069": {
+  "id": "planeta_069",
+  "raw_dur": 4.72,
+  "tail_silence_raw": 0.147,
+  "final_dur": 4.918
+ },
+ "planeta_070": {
+  "id": "planeta_070",
+  "raw_dur": 14.48,
+  "tail_silence_raw": 0.108,
+  "final_dur": 14.671
+ },
+ "planeta_071": {
+  "id": "planeta_071",
+  "raw_dur": 6.56,
+  "tail_silence_raw": 0.156,
+  "final_dur": 6.712
+ },
+ "planeta_072": {
+  "id": "planeta_072",
+  "raw_dur": 5.76,
+  "tail_silence_raw": 0.154,
+  "final_dur": 5.951
+ },
+ "planeta_073": {
+  "id": "planeta_073",
+  "raw_dur": 4.88,
+  "tail_silence_raw": 0.119,
+  "final_dur": 5.078
+ },
+ "planeta_074": {
+  "id": "planeta_074",
+  "raw_dur": 6.88,
+  "tail_silence_raw": 0.137,
+  "final_dur": 7.075
+ },
+ "planeta_075": {
+  "id": "planeta_075",
+  "raw_dur": 5.36,
+  "tail_silence_raw": 0.187,
+  "final_dur": 5.518
+ },
+ "planeta_076": {
+  "id": "planeta_076",
+  "raw_dur": 6.48,
+  "tail_silence_raw": 0.101,
+  "final_dur": 6.666
+ },
+ "planeta_077": {
+  "id": "planeta_077",
+  "raw_dur": 14.4,
+  "tail_silence_raw": 0.131,
+  "final_dur": 14.593
+ },
+ "planeta_078": {
+  "id": "planeta_078",
+  "raw_dur": 6.24,
+  "tail_silence_raw": 0.172,
+  "final_dur": 6.414
+ },
+ "planeta_079": {
+  "id": "planeta_079",
+  "raw_dur": 4.56,
+  "tail_silence_raw": 0.006,
+  "final_dur": 4.752
+ },
+ "planeta_080": {
+  "id": "planeta_080",
+  "raw_dur": 5.36,
+  "tail_silence_raw": 0.2,
+  "final_dur": 5.475
+ },
+ "planeta_081": {
+  "id": "planeta_081",
+  "raw_dur": 2.64,
+  "tail_silence_raw": 0.05,
+  "final_dur": 2.825
+ },
+ "planeta_082": {
+  "id": "planeta_082",
+  "raw_dur": 6.24,
+  "tail_silence_raw": 0.095,
+  "final_dur": 6.426
+ },
+ "planeta_083": {
+  "id": "planeta_083",
+  "raw_dur": 8.4,
+  "tail_silence_raw": 0.164,
+  "final_dur": 8.577
+ },
+ "planeta_084": {
+  "id": "planeta_084",
+  "raw_dur": 5.04,
+  "tail_silence_raw": 0.149,
+  "final_dur": 5.217
+ },
+ "planeta_085": {
+  "id": "planeta_085",
+  "raw_dur": 6.24,
+  "tail_silence_raw": 0.153,
+  "final_dur": 6.426
+ },
+ "planeta_086": {
+  "id": "planeta_086",
+  "raw_dur": 9.76,
+  "tail_silence_raw": 0.161,
+  "final_dur": 9.935
+ },
+ "planeta_087": {
+  "id": "planeta_087",
+  "raw_dur": 3.68,
+  "tail_silence_raw": 0.155,
+  "final_dur": 3.86
+ },
+ "planeta_088": {
+  "id": "planeta_088",
+  "raw_dur": 8.0,
+  "tail_silence_raw": 0.155,
+  "final_dur": 8.164
+ },
+ "planeta_089": {
+  "id": "planeta_089",
+  "raw_dur": 5.04,
+  "tail_silence_raw": 0.142,
+  "final_dur": 5.229
+ },
+ "planeta_090": {
+  "id": "planeta_090",
+  "raw_dur": 6.4,
+  "tail_silence_raw": 0.111,
+  "final_dur": 6.585
+ },
+ "planeta_091": {
+  "id": "planeta_091",
+  "raw_dur": 9.04,
+  "tail_silence_raw": 0.119,
+  "final_dur": 9.236
+ },
+ "planeta_092": {
+  "id": "planeta_092",
+  "raw_dur": 9.52,
+  "tail_silence_raw": 0.076,
+  "final_dur": 9.696
+ },
+ "planeta_093": {
+  "id": "planeta_093",
+  "raw_dur": 3.36,
+  "tail_silence_raw": 0.135,
+  "final_dur": 3.529
+ },
+ "planeta_094": {
+  "id": "planeta_094",
+  "raw_dur": 8.8,
+  "tail_silence_raw": 0.121,
+  "final_dur": 8.983
+ },
+ "planeta_095": {
+  "id": "planeta_095",
+  "raw_dur": 1.84,
+  "tail_silence_raw": 0.122,
+  "final_dur": 1.95
+ },
+ "planeta_096": {
+  "id": "planeta_096",
+  "raw_dur": 10.24,
+  "tail_silence_raw": 0.103,
+  "final_dur": 10.424
+ },
+ "planeta_097": {
+  "id": "planeta_097",
+  "raw_dur": 9.36,
+  "tail_silence_raw": 0.164,
+  "final_dur": 9.531
+ },
+ "planeta_098": {
+  "id": "planeta_098",
+  "raw_dur": 4.48,
+  "tail_silence_raw": 0.158,
+  "final_dur": 4.661
+ },
+ "planeta_099": {
+  "id": "planeta_099",
+  "raw_dur": 2.4,
+  "tail_silence_raw": 0.121,
+  "final_dur": 2.557
+ },
+ "planeta_100": {
+  "id": "planeta_100",
+  "raw_dur": 9.76,
+  "tail_silence_raw": 0.151,
+  "final_dur": 9.943
+ },
+ "planeta_101": {
+  "id": "planeta_101",
+  "raw_dur": 7.84,
+  "tail_silence_raw": 0.111,
+  "final_dur": 8.021
+ },
+ "planeta_102": {
+  "id": "planeta_102",
+  "raw_dur": 6.64,
+  "tail_silence_raw": 0.155,
+  "final_dur": 6.815
+ },
+ "planeta_103": {
+  "id": "planeta_103",
+  "raw_dur": 8.96,
+  "tail_silence_raw": 0.167,
+  "final_dur": 9.116
+ },
+ "planeta_104": {
+  "id": "planeta_104",
+  "raw_dur": 3.52,
+  "tail_silence_raw": 0.125,
+  "final_dur": 3.694
+ },
+ "planeta_105": {
+  "id": "planeta_105",
+  "raw_dur": 3.84,
+  "tail_silence_raw": 0.141,
+  "final_dur": 4.036
+ },
+ "planeta_106": {
+  "id": "planeta_106",
+  "raw_dur": 4.4,
+  "tail_silence_raw": 0.121,
+  "final_dur": 4.588
+ },
+ "planeta_107": {
+  "id": "planeta_107",
+  "raw_dur": 4.56,
+  "tail_silence_raw": 0.174,
+  "final_dur": 4.724
+ },
+ "planeta_108": {
+  "id": "planeta_108",
+  "raw_dur": 8.24,
+  "tail_silence_raw": 0.166,
+  "final_dur": 8.409
+ },
+ "planeta_109": {
+  "id": "planeta_109",
+  "raw_dur": 11.92,
+  "tail_silence_raw": 0.121,
+  "final_dur": 12.083
+ },
+ "planeta_110": {
+  "id": "planeta_110",
+  "raw_dur": 9.76,
+  "tail_silence_raw": 0.141,
+  "final_dur": 9.941
+ },
+ "planeta_111": {
+  "id": "planeta_111",
+  "raw_dur": 1.52,
+  "tail_silence_raw": 0.026,
+  "final_dur": 1.711
+ },
+ "planeta_112": {
+  "id": "planeta_112",
+  "raw_dur": 9.28,
+  "tail_silence_raw": 0.214,
+  "final_dur": 9.386
+ },
+ "planeta_113": {
+  "id": "planeta_113",
+  "raw_dur": 6.56,
+  "tail_silence_raw": 0.129,
+  "final_dur": 6.727
+ },
+ "planeta_114": {
+  "id": "planeta_114",
+  "raw_dur": 3.76,
+  "tail_silence_raw": 0.156,
+  "final_dur": 3.91
+ },
+ "planeta_115": {
+  "id": "planeta_115",
+  "raw_dur": 10.88,
+  "tail_silence_raw": 0.078,
+  "final_dur": 11.065
+ },
+ "planeta_116": {
+  "id": "planeta_116",
+  "raw_dur": 7.2,
+  "tail_silence_raw": 0.132,
+  "final_dur": 7.403
+ },
+ "planeta_117": {
+  "id": "planeta_117",
+  "raw_dur": 11.76,
+  "tail_silence_raw": 0.182,
+  "final_dur": 11.912
+ },
+ "planeta_118": {
+  "id": "planeta_118",
+  "raw_dur": 16.08,
+  "tail_silence_raw": 0.198,
+  "final_dur": 16.202
+ },
+ "planeta_119": {
+  "id": "planeta_119",
+  "raw_dur": 13.12,
+  "tail_silence_raw": 0.119,
+  "final_dur": 13.318
+ },
+ "planeta_120": {
+  "id": "planeta_120",
+  "raw_dur": 9.44,
+  "tail_silence_raw": 0.166,
+  "final_dur": 9.625
+ },
+ "planeta_121": {
+  "id": "planeta_121",
+  "raw_dur": 4.48,
+  "tail_silence_raw": 0.176,
+  "final_dur": 4.634
+ },
+ "planeta_122": {
+  "id": "planeta_122",
+  "raw_dur": 4.0,
+  "tail_silence_raw": 0.179,
+  "final_dur": 4.124
+ },
+ "planeta_123": {
+  "id": "planeta_123",
+  "raw_dur": 6.24,
+  "tail_silence_raw": 0.111,
+  "final_dur": 6.539
+ },
+ "planeta_124": {
+  "id": "planeta_124",
+  "raw_dur": 6.96,
+  "tail_silence_raw": 0.088,
+  "final_dur": 7.123
+ },
+ "planeta_125": {
+  "id": "planeta_125",
+  "raw_dur": 7.68,
+  "tail_silence_raw": 0.147,
+  "final_dur": 7.873
+ },
+ "planeta_126": {
+  "id": "planeta_126",
+  "raw_dur": 3.68,
+  "tail_silence_raw": 0.186,
+  "final_dur": 3.826
+ },
+ "planeta_127": {
+  "id": "planeta_127",
+  "raw_dur": 3.92,
+  "tail_silence_raw": 0.141,
+  "final_dur": 4.074
+ },
+ "planeta_128": {
+  "id": "planeta_128",
+  "raw_dur": 8.56,
+  "tail_silence_raw": 0.071,
+  "final_dur": 8.751
+ },
+ "olga_01": {
+  "id": "olga_01",
+  "raw_dur": 4.24,
+  "tail_silence_raw": 0.034,
+  "final_dur": 4.539
+ },
+ "olga_02": {
+  "id": "olga_02",
+  "raw_dur": 2.72,
+  "tail_silence_raw": 0.122,
+  "final_dur": 3.019
+ },
+ "olga_03": {
+  "id": "olga_03",
+  "raw_dur": 6.4,
+  "tail_silence_raw": 0.132,
+  "final_dur": 6.577
+ },
+ "olga_04": {
+  "id": "olga_04",
+  "raw_dur": 5.04,
+  "tail_silence_raw": 0.173,
+  "final_dur": 5.162
+ },
+ "olga_05": {
+  "id": "olga_05",
+  "raw_dur": 4.48,
+  "tail_silence_raw": 0.084,
+  "final_dur": 4.78
+ },
+ "olga_06": {
+  "id": "olga_06",
+  "raw_dur": 1.44,
+  "tail_silence_raw": 0.186,
+  "final_dur": 1.592
+ },
+ "olga_07": {
+  "id": "olga_07",
+  "raw_dur": 1.52,
+  "tail_silence_raw": 0.172,
+  "final_dur": 1.685
+ },
+ "olga_08": {
+  "id": "olga_08",
+  "raw_dur": 2.4,
+  "tail_silence_raw": 0.129,
+  "final_dur": 2.53
+ },
+ "olga_09": {
+  "id": "olga_09",
+  "raw_dur": 1.92,
+  "tail_silence_raw": 0.205,
+  "final_dur": 2.039
+ },
+ "olga_10": {
+  "id": "olga_10",
+  "raw_dur": 10.0,
+  "tail_silence_raw": 0.093,
+  "final_dur": 10.165
+ },
+ "olga_11": {
+  "id": "olga_11",
+  "raw_dur": 3.44,
+  "tail_silence_raw": 0.026,
+  "final_dur": 3.618
+ },
+ "olga_12": {
+  "id": "olga_12",
+  "raw_dur": 1.84,
+  "tail_silence_raw": 0.129,
+  "final_dur": 2.054
+ },
+ "olga_13": {
+  "id": "olga_13",
+  "raw_dur": 5.36,
+  "tail_silence_raw": 0.098,
+  "final_dur": 5.66
+ }
+}
