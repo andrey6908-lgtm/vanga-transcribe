@@ -1,0 +1,43 @@
+name: f006_foto_yandex
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в f006/"
+        default: "yandex_plan_dobor1.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "dobor1"
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f006/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f006
+          python3 sbor_yandex.py ${{ inputs.plan }}
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f006/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f006
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          import sbor_yandex as s
+          s.sheets(s.ROOT)
+          EOF
+      - run: |
+          cd f006
+          tar cf f006_yandex_${{ inputs.tag }}.tar sbor_out_${{ inputs.tag }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          gh release view f006-foto -R ${{ github.repository }} || gh release create f006-foto -R ${{ github.repository }} --title f006-foto --notes "F006 Лимонов — фото (Яндекс)"
+          gh release upload f006-foto f006_yandex_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
