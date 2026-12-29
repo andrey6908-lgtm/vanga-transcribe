@@ -29,6 +29,14 @@
     "anim": "puls",
     "at": 0.3,
     "until": 3.8
+   },
+   {
+    "type": "caption",
+    "who": "Борис Ельцин",
+    "year": "1996",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": [
@@ -114,6 +122,14 @@
     "type": "puzyr",
     "zone": "tl",
     "at": 3.2,
+    "until": 4.0
+   },
+   {
+    "type": "caption",
+    "who": "Мадлен Олбрайт",
+    "year": "2000",
+    "source": "АП",
+    "at": 0.0,
     "until": 4.0
    }
   ],
@@ -296,6 +312,14 @@
     "active": 2,
     "at": 2.4,
     "until": 3.8
+   },
+   {
+    "type": "caption",
+    "who": "Хроника",
+    "year": "2000",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": [
@@ -380,6 +404,14 @@
     "effect": "podsvetka",
     "at": 0.0,
     "until": 3.5
+   },
+   {
+    "type": "caption",
+    "who": "Борис Ельцин",
+    "year": "1996",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": [
@@ -416,6 +448,14 @@
     "pos": "right",
     "at": 0.3,
     "until": 3.5
+   },
+   {
+    "type": "caption",
+    "who": "Москва",
+    "year": "1996",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": [
@@ -451,6 +491,14 @@
     "pos": "right",
     "at": 0.3,
     "until": 3.5
+   },
+   {
+    "type": "caption",
+    "who": "Крым",
+    "year": "1996",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": [
@@ -485,6 +533,14 @@
     ],
     "at": 0.0,
     "until": 4.0
+   },
+   {
+    "type": "caption",
+    "who": "Сенат США",
+    "year": "1997",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": [
@@ -514,6 +570,14 @@
     "zone": "center",
     "at": 0.2,
     "until": 3.5
+   },
+   {
+    "type": "caption",
+    "who": "Борис Ельцин",
+    "year": "1998",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": []
@@ -536,6 +600,14 @@
     "text": "Подпишись",
     "at": 0.2,
     "until": 3.5
+   },
+   {
+    "type": "caption",
+    "who": "Хроника",
+    "year": "2000",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.0
    }
   ],
   "sounds": [
@@ -562,6 +634,14 @@
     "type": "diagramma",
     "asset": "-w_KH6Rl6fw",
     "s0": 8,
+    "at": 0.0,
+    "until": 3.0
+   },
+   {
+    "type": "caption",
+    "who": "Борис Ельцин",
+    "year": "1999",
+    "source": "АП",
     "at": 0.0,
     "until": 3.0
    }
@@ -594,6 +674,129 @@
     "type": "split",
     "left": "РОССИЯ",
     "right": "США",
+    "at": 0.2,
+    "until": 2.8
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "T21",
+  "t0": 78.0,
+  "t1": 82.5,
+  "block": 0,
+  "kind": "deystvie",
+  "base": {
+   "type": "video",
+   "asset": "QgbHhx2pfb8",
+   "s0": 45,
+   "motion": "zoom_out"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "Отказ",
+     "Раскол",
+     "Уход"
+    ],
+    "highlight_index": 1,
+    "effect": "rassypka",
+    "scatter_at": 1.8,
+    "at": 0.0,
+    "until": 4.3
+   },
+   {
+    "type": "caption",
+    "who": "Борис Ельцин",
+    "year": "1999",
+    "source": "АП",
+    "at": 0.0,
+    "until": 4.3
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "T22",
+  "t0": 82.5,
+  "t1": 86.5,
+  "block": 0,
+  "kind": "golos",
+  "base": {
+   "type": "video",
+   "asset": "golos_60",
+   "s0": 0.0,
+   "motion": "slow:0.6"
+  },
+  "overlays": [
+   {
+    "type": "diagramma",
+    "asset": "golos_60",
+    "s0": 0.0,
+    "at": 0.0,
+    "until": 4.0
+   },
+   {
+    "type": "caption",
+    "who": "Борис Ельцин",
+    "year": "подлинная запись",
+    "source": "ОРТ",
+    "at": 0.0,
+    "until": 4.0
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "T23",
+  "t0": 86.5,
+  "t1": 89.5,
+  "block": 0,
+  "kind": "split",
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "video",
+    "asset": "1ENivw9AxFk",
+    "s0": 22,
+    "motion": "zoom_in"
+   },
+   "right": {
+    "type": "photo",
+    "asset": "1992_Boris_Yeltsin_Spectators_in_trees_for_his_speech_i_34.jpg",
+    "motion": "zoom_in"
+   }
+  },
+  "overlays": [
+   {
+    "type": "split",
+    "left": "РОССИЯ",
+    "right": "США",
+    "at": 0.2,
+    "until": 2.8
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "T24",
+  "t0": 89.5,
+  "t1": 92.5,
+  "block": 0,
+  "kind": "foto",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "foto",
+    "asset": "1994_Boris_Yeltsin_Chak_chak_kremlin_shaped_cake_welcom_36.jpg",
+    "direction": "left",
+    "size": "third",
+    "who": "Борис Ельцин",
+    "year": "1991",
+    "source": "АП",
     "at": 0.2,
     "until": 2.8
    }

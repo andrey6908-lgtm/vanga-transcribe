@@ -9,8 +9,9 @@ sys.path.insert(0, HERE)
 import shot9 as S
 
 TECH_RE = re.compile(r"(Traceback|/[A-Za-z0-9_\-./]+\.(py|mp4|mkv|jpg|jpeg|png|json|txt|wav)\b|File \"|f009/|archiv/|\\\\|\.png\b|\.mp4\b|\bNone\b|\bError\b|KINO_ARCHIV|[A-Za-z]{2,6}\d[A-Za-z0-9]{1,6}\b)")
-TEXT_TYPES = {"plashka", "slovo", "chislo", "dokument", "karta", "foto", "ramka", "split", "kartochki", "shkala", "titry", "prizyv"}
-CAPTION_EXEMPT = {"foto", "karta", "ramka"}   # подпись кто/что·год·источник — исключение ≥32px (не 44px)
+TEXT_TYPES = {"plashka", "slovo", "chislo", "dokument", "karta", "foto", "ramka", "split", "kartochki", "shkala", "titry", "prizyv", "caption"}
+CAPTION_EXEMPT = {"foto", "karta", "ramka", "caption"}   # подпись кто/что·год·источник — исключение ≥32px (не 44px)
+CAPTION_REQUIRED_TYPES = {"caption", "foto", "ramka"}   # любой из них закрывает обязательную подпись
 TEXT_ONLY_KINDS = {"slovo", "chislo", "dokument"}
 INSERT_TYPES = {"karta", "dokument", "chislo"}   # «вставка» — по составу наложений (как у f011 INSERT_TYPES), не по полю kind
 MAX_RUN_DUR = 20.0
@@ -55,8 +56,8 @@ def gate_ap_logo(frames, bad):
 # кегль ПО УМОЛЧАНИЮ, который реально рисует shot9.py для каждого типа (его слово 29.12: гейт должен
 # проверять размер шрифта каждой надписи, а не только наличие явного ov["px"]). Цифры синхронизированы
 # с кодом рендера — если меняется дефолт в shot9.py, менять и здесь.
-DEFAULT_PX = {"plashka": 44, "slovo": 150, "titry": 44, "prizyv": 70, "kartochki": 44, "shkala": 44,
-              "ramka": 32, "foto": 32, "karta": 32, "split": 46}
+DEFAULT_PX = {"plashka": 44, "slovo": 150, "titry": 44, "prizyv": 64, "kartochki": 48, "shkala": 44,
+              "ramka": 32, "foto": 32, "karta": 32, "split": 46, "caption": 32}
 # chislo: дефолт зависит от mode (schetchik=220, lenta=150, listki=36→44 после правки 29.12) — считаем отдельно
 
 
@@ -93,15 +94,26 @@ def gate_textwidth(frames, bad):
 
 def _rect_for(ov, frame):
     """грубый прямоугольник наложения для гейтов «текст на текст» / «поля» — по зоне/позиции."""
+    typ = ov["type"]
+    if typ == "caption":   # позиция реально считает ov_caption (bl, или tl если занято снизу) — не по zone/pos
+        bottom_busy = S.has_diagramma(frame) or any(o.get("type") in ("plashka", "prizyv") for o in frame.get("overlays", []))
+        x0 = S.SAFE_X + 10; y1 = (S.SAFE_Y + 70) if bottom_busy else (S.H - S.SAFE_Y - 40)
+        y0 = y1 - 44 if bottom_busy else y1 - 44
+        return (x0, y0, x0 + 520, y0 + 44)
+    if typ == "kartochki":   # ряд центрирован по формуле ov_kartochki (360×200, gap 30), не zone_xy
+        n = max(1, len(ov.get("items", [])))
+        tw = n * 360 + (n - 1) * 30
+        return (S.W / 2 - tw / 2, S.H / 2 - 100, S.W / 2 + tw / 2, S.H / 2 + 100)
+    if typ == "prizyv":   # нижняя треть по формуле ov_prizyv — не центр кадра
+        return (S.W / 2 - 500, S.H * 0.78 - 140, S.W / 2 + 500, S.H * 0.78 + 140)
     zone = ov.get("zone") or ov.get("pos")
     x, y = S.zone_xy(zone)
-    typ = ov["type"]
     if typ == "ikonka":
         sz = int(ov.get("size", 200)); w, h = sz, sz
     else:
         sizes = {"plashka": (900, 90), "slovo": (900, 220), "chislo": (700, 260), "dokument": (900, 620),
                  "foto": (760, 740), "karta": (int(S.W * 0.58), S.H - 108), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
-                 "kartochki": (1800, 200), "shkala": (1600, 140), "titry": (S.W, S.H), "prizyv": (700, 400),
+                 "shkala": (1600, 140), "titry": (560, S.H - 2 * S.SAFE_Y),
                  "puzyr": (220, 150), "split": (S.W, 90)}
         w, h = sizes.get(typ, (400, 140))
     if ov["type"] in ("dokument", "karta", "foto") and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
@@ -255,6 +267,22 @@ def gate_empty_frame(frames, bad):
             bad.append("ПУСТОЙ КАДР: план %s — средняя яркость %.1f%% < 4%% (base=none, наложение не видно)" % (f["id"], br * 100))
 
 
+def gate_caption_required(frames, bad):
+    """подпись под фото/хроникой обязательна всегда (п.6, 29.12): любой план с base.type в
+    (photo, video) должен нести caption/foto/ramka; исключение — no_caption (1с тишины после
+    вставки, рукопожатие), и тогда подпись обязана идти плашкой."""
+    for f in frames:
+        if f.get("base", {}).get("type") not in ("photo", "video"): continue
+        ovs = f.get("overlays", [])
+        has_caption = any(ov.get("type") in S.CAPTION_TYPES for ov in ovs)
+        if has_caption: continue
+        if f.get("no_caption"):
+            if any(ov.get("type") == "plashka" for ov in ovs): continue
+            bad.append("ПОДПИСЬ: план %s — no_caption без плашки с «кто·где·когда»" % f["id"])
+            continue
+        bad.append("ФОТО/ВИДЕО БЕЗ ПОДПИСИ: план %s (нет caption/foto/ramka, нет no_caption)" % f["id"])
+
+
 def run(path, block=None):
     frames_all = S.load(path)
     frames = S.block_frames(frames_all, block) if block is not None else frames_all
@@ -262,6 +290,7 @@ def run(path, block=None):
     gate_tech_text(frames, bad)
     gate_files(frames, bad)
     if not bad: gate_empty_frame(frames, bad)   # только когда файлы на месте — иначе compose() упадёт раньше времени
+    gate_caption_required(frames, bad)
     gate_ap_logo(frames, bad)
     gate_min_px(frames, bad)
     gate_textwidth(frames, bad)

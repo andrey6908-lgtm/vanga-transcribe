@@ -117,7 +117,7 @@ def _door_leaf(im, x0, y0, x1, y1, open_deg=0.0, hinge="left", nato=False):
     return nw
 
 
-def _floor_and_light(im, fx0, fy0, fx1, fy1, leak):
+def _floor_and_light(im, fx0, fy0, fx1, fy1, leak, long_shadow=False):
     """пол (горизонт на 2/3 высоты зоны) + тёплый свет из-под двери конусом ~40°, затухающий; две
     вытянутые тени людей по обе стороны полосы света (видны, когда leak > 0). Полоса пола под дверью
     (fy1..H) узкая — свет/тени считаются в ЕЁ реальных границах, а не фиксированным шагом (его слово
@@ -141,14 +141,20 @@ def _floor_and_light(im, fx0, fy0, fx1, fy1, leak):
     strip = Image.new("RGBA", im.size, (0, 0, 0, 0)); std = ImageDraw.Draw(strip)
     std.rectangle([cx - (fx1 - fx0) * 0.46, cy - 3, cx + (fx1 - fx0) * 0.46, cy + 10], fill=WARM + (int(230 * leak),))
     im.alpha_composite(strip.filter(ImageFilter.GaussianBlur(2)))
-    for sgn in (-1, 1):   # силуэты лежат по обе стороны полосы света, вытянуты наружу, в границах avail
+    # тени людей перед дверью: длиннее/темнее на zakryta_svet — до 45% высоты зоны (п.8, 29.12, 3-й
+    # круг); зона = вся высота кадра (дверь на всю треть по ширине), поэтому длина меряется от H, а
+    # не от узкой полосы пола (тень лежит плашмя, вертикальная глубина ей не нужна).
+    shadow_a = 235 if long_shadow else 200
+    for sgn in (-1, 1):
         ox = cx + sgn * (fx1 - fx0) * 0.5
-        by = cy + min(avail * 0.35, 18); L = min(avail * 0.75, 95)
+        by = cy + min(avail * 0.35, 18)
+        L = H * 0.45 if long_shadow else min(avail * 0.75, 95)
+        depth = max(16.0, avail * 0.5) if not long_shadow else max(30.0, avail * 0.9)
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sdd = ImageDraw.Draw(sh)
-        body = [(ox, by), (ox + sgn * L * 0.55, by + avail * 0.18), (ox + sgn * L, by + avail * 0.12),
-                (ox + sgn * L, by + avail * 0.5), (ox, by + avail * 0.42)]
-        sdd.polygon(body, fill=(10, 8, 7, int(200 * leak)))
-        sdd.ellipse([ox + sgn * L - 18, by - avail * 0.05, ox + sgn * L + 18, by + avail * 0.28], fill=(10, 8, 7, int(200 * leak)))
+        body = [(ox, by), (ox + sgn * L * 0.55, by + depth * 0.36), (ox + sgn * L, by + depth * 0.24),
+                (ox + sgn * L, by + depth), (ox, by + depth * 0.84)]
+        sdd.polygon(body, fill=(8, 6, 6, int(shadow_a * leak)))
+        sdd.ellipse([ox + sgn * L - 20, by - depth * 0.1, ox + sgn * L + 20, by + depth * 0.56], fill=(8, 6, 6, int(shadow_a * leak)))
         im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
 
 
@@ -181,18 +187,19 @@ def _key_light(im, fx0, fy0, fx1, fy1):
 
 
 def _journalists_and_flashes(im, side, fx0, fx1, fy1, t):
-    """5-7 силуэтов журналистов разного роста с камерой на плече, СНАРУЖИ у косяка (его слово 29.12:
-    были в чужой трети кадра — не видны вообще); мягкий свет на кучке, иначе чёрным по чёрному."""
+    """5-7 силуэтов журналистов разного роста (высота 35-40% высоты двери, п.8, 29.12, 3-й круг) с
+    камерой на плече, СНАРУЖИ у косяка; мягкий свет на кучке, иначе чёрным по чёрному."""
     rng_seed = 0 if side == "right" else 1
     n = 7
-    outside_x = fx0 - JAMB - 20 if side == "right" else fx1 + JAMB + 20
-    step = -34 if side == "right" else 34
+    h_min, h_max = DOOR_H * 0.35, DOOR_H * 0.40
+    outside_x = fx0 - JAMB - 30 if side == "right" else fx1 + JAMB + 30
+    step = -42 if side == "right" else 42
     lit = Image.new("RGBA", im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lit)
     cx = outside_x + step * n / 2
-    ld.ellipse([cx - 220, fy1 - 260, cx + 220, fy1 + 30], fill=(210, 200, 190, 42))
+    ld.ellipse([cx - 260, fy1 - h_max - 40, cx + 260, fy1 + 30], fill=(210, 200, 190, 46))
     im.alpha_composite(lit.filter(ImageFilter.GaussianBlur(28)))
     for i in range(n):
-        hh = 92 + (i % 3) * 24
+        hh = h_min + (h_max - h_min) * ((i % 3) / 2.0)
         jx = outside_x + i * step
         if -40 < jx < W + 40: _journalist(im, jx, fy1 + 4, hh, flip=(side == "right"))
     frame_i = int(t * 25)
@@ -200,7 +207,7 @@ def _journalists_and_flashes(im, side, fx0, fx1, fy1, t):
         seed = (frame_i // 3 + i * 17 + rng_seed * 5) % 17   # по 2-3 кадра, случайно, не слишком редко
         if seed == 0:
             jx = outside_x + i * step + 12
-            _flash_disc(im, jx, fy1 - 60 - (i % 3) * 20, 16, 1.0)
+            _flash_disc(im, jx, fy1 - h_min * 0.75 - (i % 3) * 20, 16, 1.0)
 
 
 def dver(state, side, t, dur, word=None, text=None):
@@ -213,7 +220,7 @@ def dver(state, side, t, dur, word=None, text=None):
     word_show = None; text_show = None; shake = 0.0; journal = None
 
     if state == 1:   # zakryta_svet
-        _floor_and_light(im, fx0, fy0, fx1, fy1, 1.0)
+        _floor_and_light(im, fx0, fy0, fx1, fy1, 1.0, long_shadow=True)
         _jamb(im, fx0, fy0, fx1, fy1)
         _door_leaf(im, fx0, fy0, fx1, fy1, 0.0, hinge)
     elif state == 2:   # palata — приоткрыта на 20°, лампа внутри, свет растёт

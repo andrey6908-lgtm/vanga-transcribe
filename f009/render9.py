@@ -57,6 +57,30 @@ def do_probe(frames, block, step, out_dir=OUT):
     return paths
 
 
+def do_icon_sheet(out_dir=OUT):
+    """лист всех иконок (п.9, 29.12, 3-й круг): сетка 7×6, 240×240 на тёмно-сером, имя под ней 28px
+    → out/ikonki.jpg."""
+    import ikon9 as I
+    names = sorted(I.ICONS.keys())
+    cols, cell, lab_h = 7, 240, 44
+    rows = math.ceil(len(names) / cols)
+    sheet = Image.new("RGB", (cols * cell, rows * (cell + lab_h)), (28, 28, 30))
+    for i, name in enumerate(names):
+        r, c = divmod(i, cols)
+        sp = I.sprite(name, 160)
+        x0 = c * cell + (cell - sp.size[0]) // 2; y0 = r * (cell + lab_h) + (cell - sp.size[1]) // 2
+        sheet.paste(sp, (x0, y0), sp)
+        d = ImageDraw.Draw(sheet)
+        f = S.C.font("head_l", 28 * S.SS)
+        tw = S.C.text_w(d, name, f, 0.02) / S.SS
+        d.text((c * cell + cell / 2 - tw / 2, r * (cell + lab_h) + cell + 6), name, font=S.C.font("head_l", 28), fill=(220, 220, 224))
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "ikonki.jpg")
+    sheet.save(out_path, quality=92)
+    print("ЛИСТ ИКОНОК: %d штук, %s" % (len(names), out_path))
+    return out_path
+
+
 def do_probe_big(frames, block, tile=960, out_dir=OUT):
     """проба КРУПНЕЕ (его слово 29.12, второй круг — «по мелким плиткам судить нельзя»): одна плитка
     tile×tile*9/16 на КАЖДЫЙ план (не через равный шаг времени), в середине плана; 2 плитки в ряд ×
@@ -190,6 +214,7 @@ def finish_block(frames, block, t0, t1, raw, voice_wav, out_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--block", default=None)
+    ap.add_argument("--icon-sheet", action="store_true", help="лист всех иконок → out/ikonki.jpg (без гейтов/раскадровки)")
     ap.add_argument("--probe", type=float, default=None)
     ap.add_argument("--probe-big", action="store_true", help="один кадр на КАЖДЫЙ план (середина), крупные плитки (--tile)")
     ap.add_argument("--tile", type=int, default=960)
@@ -198,6 +223,9 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--chunks", default=None, help="N:i (рендер чанка i из N) или N:assemble (склейка+звук+лист)")
     a = ap.parse_args()
+    if a.icon_sheet:
+        do_icon_sheet()
+        return
     path = a.raskadrovka or os.path.join(HERE, "raskadrovka.json")
     if a.block is None: raise SystemExit("--block обязателен")
     block = a.block if a.block == "all" else int(a.block)

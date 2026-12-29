@@ -30,6 +30,10 @@ on:
         description: "1 — только скачать/распаковать архив и вывести listing в лог (без рендера)"
         required: false
         default: "0"
+      icon_sheet:
+        description: "1 — лист всех иконок → f009-proba/ikonki.jpg (без материалов/гейтов)"
+        required: false
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -41,6 +45,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install numpy pillow
       - name: материалы — f009-src (хроника/фото/сканы/врезки/звук)
+        if: ${{ inputs.icon_sheet != '1' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -56,6 +61,8 @@ jobs:
           find archiv -type f | sort > ../out_asset_listing.txt || true
           mkdir -p voice
           gh release download f009-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан — рендер будет без голоса"
+          for i in 1 2 3; do gh release download f009-cuts -R ${{ github.repository }} -p "golos_*.mp4" -D archiv --clobber && break; echo "повтор $i"; sleep 15; done
+          echo "golos-кусков в архиве: $(ls archiv/golos_*.mp4 2>/dev/null | wc -l)"
       - name: только listing (без рендера)
         if: ${{ inputs.list_only == '1' }}
         run: |
@@ -64,7 +71,7 @@ jobs:
           echo "=== archiv/vrezki ==="; ls -la f009/archiv/vrezki 2>/dev/null | head -80
           echo "=== archiv/audio ==="; ls -la f009/archiv/audio 2>/dev/null | head -80
           echo "=== archiv корень (хроника) ==="; ls -la f009/archiv | head -120
-      - name: гейты + проба/рендер
+      - name: гейты + проба/рендер/лист иконок
         if: ${{ inputs.list_only != '1' }}
         env:
           BLOCK: ${{ inputs.block }}
@@ -73,9 +80,12 @@ jobs:
           BIG: ${{ inputs.big }}
           TILE: ${{ inputs.tile }}
           RASK: ${{ inputs.raskadrovka }}
+          ICONS: ${{ inputs.icon_sheet }}
         run: |
           cd f009
-          if [ "$BIG" = "1" ]; then
+          if [ "$ICONS" = "1" ]; then
+            python3 render9.py --icon-sheet
+          elif [ "$BIG" = "1" ]; then
             python3 render9.py --block "$BLOCK" --probe-big --tile "$TILE" --raskadrovka "$RASK"
           elif [ "$FULL" = "1" ]; then
             python3 render9.py --block "$BLOCK" --raskadrovka "$RASK"
