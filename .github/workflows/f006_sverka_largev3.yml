@@ -1,0 +1,97 @@
+name: f006_sverka_largev3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: s1_1zWmuAMQEoY
+            id: 1zWmuAMQEoY
+            windows: '[{"n":"a","s":0.0,"e":3.5,"exp":"Вы даёте себе отчёт, что будет завтра на Украине?"},{"n":"b","s":52.0,"e":54.2,"exp":"Вот то же самое будет и на Украине"},{"n":"c","s":69.0,"e":75.2,"exp":"Почему им должен принадлежать Крым? Почему им должна принадлежать Харьковская область? Почему им должен принадлежать Донбасс?"},{"n":"d","s":54.2,"e":58.0,"exp":"Будет? Я вам говорю. Кто хочет этого? Никто не хочет"},{"n":"e","s":15.9,"e":19.7,"exp":"Завтра будет и за Крым. Каждый раз это эскалация эмоций"}]'
+          - key: s2_lUwbvqh8C-g
+            id: lUwbvqh8C-g
+            windows: '[{"n":"a","s":123.4,"e":133.0,"exp":"Мы же сидели фактически за намерение начать такую освободительную борьбу, такая, которая началась на Украине"},{"n":"b","s":46.5,"e":57.2,"exp":"Вот этот парень наш, погибший Илья… У него двое детей осталось"},{"n":"c","s":75.4,"e":83.0,"exp":"Я всецело ответственен за те идеи, которые распространяю, пропагандирую"}]'
+          - key: s3_bsPabPUf_Xk
+            id: bsPabPUf_Xk
+            windows: '[{"n":"a","s":1949.6,"e":1954.6,"exp":"За попытку организовать Крым в Казахстане, но раньше времени"},{"n":"b","s":1679.7,"e":1685.6,"exp":"Вы сожалеете о том, что рухнул СССР? — Как государство, да, я сожалею"},{"n":"c","s":2508.6,"e":2519.2,"exp":"Что бы вы предпочли забыть? — Да так, я не вижу, честно говоря"}]'
+          - key: s4_OAPnigcSI8I
+            id: OAPnigcSI8I
+            windows: '[{"n":"a","s":298.7,"e":302.7,"exp":"Нужно было ввести миротворческие силы, в данном случае российские войска"},{"n":"b","s":379.1,"e":381.7,"exp":"Он даёт погибнуть нашим братьям"},{"n":"c","s":408.5,"e":414.6,"exp":"Когда столько крови, никогда народы, вот эти территории не будут жить друг с другом"}]'
+          - key: s5_Xli9DiZro9k
+            id: Xli9DiZro9k
+            windows: '[{"n":"a","s":98.9,"e":102.2,"exp":"Это восемь областей русскоязычных, не будем считать уже Крым, он ушёл"}]'
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U yt-dlp openai-whisper
+      - name: download audio
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          for client in android web ios; do
+            yt-dlp -f "bestaudio/best" -x --audio-format mp3 \
+              --extractor-args "youtube:player_client=${client}" \
+              -o "audio.%(ext)s" "https://www.youtube.com/watch?v=${ID}" && break
+            sleep 5
+          done
+          ls -la audio.mp3
+      - name: cut windows and transcribe each with large-v3
+        env:
+          WINDOWS: ${{ matrix.windows }}
+          KEY: ${{ matrix.key }}
+          VID: ${{ matrix.id }}
+        run: |
+          mkdir -p out clips
+          python - <<'PYTHON_EOF'
+          import os, json, subprocess, whisper
+
+          windows = json.loads(os.environ["WINDOWS"])
+          key = os.environ["KEY"]
+          vid = os.environ["VID"]
+          model = whisper.load_model("large-v3", device="cpu")
+
+          report = []
+          for w in windows:
+              n = w["n"]
+              s0 = max(0.0, w["s"] - 2.0)
+              e0 = w["e"] + 2.0
+              clip = f"clips/{key}_{n}.mp3"
+              subprocess.run(["ffmpeg", "-y", "-ss", str(s0), "-to", str(e0),
+                               "-i", "audio.mp3", "-acodec", "copy", clip],
+                              check=True, capture_output=True)
+              r = whisper.transcribe(model, clip, language="ru", word_timestamps=False,
+                                      condition_on_previous_text=False, verbose=False)
+              text = r["text"].strip()
+              report.append({
+                  "file": vid, "window_key": n,
+                  "start": w["s"], "end": w["e"],
+                  "cut_start": round(s0, 2), "cut_end": round(e0, 2),
+                  "expected": w["exp"], "largev3_text": text,
+              })
+              print(f"=== {vid} [{n}] {s0:.1f}-{e0:.1f} ===")
+              print("ожидалось:", w["exp"])
+              print("large-v3:", text)
+              print()
+
+          json.dump(report, open(f"out/{key}_report.json", "w", encoding="utf-8"),
+                     ensure_ascii=False, indent=1)
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ matrix.key }}
+        run: |
+          mkdir -p f006/results/sverka_vrezok
+          cp out/${KEY}_report.json f006/results/sverka_vrezok/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/results/sverka_vrezok/${KEY}_report.json
+          git commit -m "F006: сверка large-v3 врезки ${KEY}" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done

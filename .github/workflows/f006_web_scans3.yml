@@ -1,0 +1,154 @@
+name: f006_web_scans3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: scans (блок 3 задания 7)
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import json
+          from playwright.sync_api import sync_playwright
+
+          report = []
+
+          def crop_by_text(page, needle, pad_top=10, pad_bottom=400, key="crop", report=None, exact=False):
+              try:
+                  loc = page.locator(f":text('{needle}')").first
+                  loc.wait_for(timeout=8000)
+                  loc.scroll_into_view_if_needed()
+                  box = loc.bounding_box()
+                  clip = {"x": 0, "y": max(0, box["y"] - pad_top),
+                          "width": 1200, "height": box["height"] + pad_top + pad_bottom}
+                  page.screenshot(path=f"out/{key}.png", clip=clip)
+                  report.append({"key": key, "status": "OK", "needle": needle})
+              except Exception as e:
+                  report.append({"key": key, "status": f"FAIL: {e}", "needle": needle})
+
+          def close_popups(page):
+              # try a battery of generic close-button / overlay-dismiss strategies
+              selectors = [
+                  "button[aria-label='Close']", "button[aria-label='close']",
+                  "[class*='close']", "[class*='Close']",
+                  "[id*='close']", "[class*='popup'] button", "[class*='modal'] button",
+                  "[class*='subscribe'] [class*='close']",
+              ]
+              for sel in selectors:
+                  try:
+                      els = page.locator(sel)
+                      n = els.count()
+                      for i in range(min(n, 5)):
+                          try:
+                              els.nth(i).click(timeout=1000, force=True)
+                          except Exception:
+                              pass
+                  except Exception:
+                      pass
+              try:
+                  page.keyboard.press("Escape")
+              except Exception:
+                  pass
+              # last resort: remove fixed/absolute full-screen overlays via JS
+              try:
+                  page.evaluate("""
+                  () => {
+                      document.querySelectorAll('*').forEach(el => {
+                          const st = getComputedStyle(el);
+                          if ((st.position === 'fixed' || st.position === 'sticky') &&
+                              parseInt(st.zIndex || '0') > 100 &&
+                              el.offsetWidth > window.innerWidth * 0.5 &&
+                              el.offsetHeight > window.innerHeight * 0.3) {
+                              el.remove();
+                          }
+                      });
+                      document.body.style.overflow = 'auto';
+                  }
+                  """)
+              except Exception:
+                  pass
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+
+              # 1) rusvesna.su: close popup, resnap full page, crop two answers
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://rusvesna.su/news/1578071543", timeout=30000, wait_until="load")
+                  page.wait_for_timeout(2000)
+                  close_popups(page)
+                  page.wait_for_timeout(1000)
+                  page.screenshot(path="out/rusvesna_su_01_nopopup.png", full_page=True)
+                  report.append({"key": "rusvesna_su_01_nopopup", "status": "OK"})
+                  crop_by_text(page, "скучно и долго", pad_top=200, pad_bottom=50,
+                               key="rusvesna_su_01_crop_skuchno", report=report)
+                  crop_by_text(page, "Отвратительное впечатление", pad_top=200, pad_bottom=200,
+                               key="rusvesna_su_01_crop_otvratitelno", report=report)
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "rusvesna_su_01_nopopup", "status": f"FAIL: {e}"})
+
+              # 2) lgz.ru: новый кроп "девять областей"
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://lgz.ru/article/eduard-limonov-ya-vsegda-byl-gosudarstvennikom-",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(1500)
+                  crop_by_text(page, "девять областей", pad_top=150, pad_bottom=150,
+                               key="lgz_ru_01_crop_9oblastey", report=report)
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "lgz_ru_01_crop_9oblastey", "status": f"FAIL: {e}"})
+
+              # 3) svoboda.org: кроп слов об областях (цитата Дония про Лимонова) + кроп ответа Лимонова Донию
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://www.svoboda.org/a/25202137/lbl0lbi16944.html",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(1500)
+                  crop_by_text(page, "откола некоторых областей", pad_top=150, pad_bottom=150,
+                               key="svoboda_org_01_crop_oblasti", report=report)
+                  crop_by_text(page, "Кто это такой гражданин Украины", pad_top=20, pad_bottom=250,
+                               key="svoboda_org_01_crop_otvet_doniyu", report=report)
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "svoboda_org_01_crop_oblasti", "status": f"FAIL: {e}"})
+
+              # 4) nvo.ng.ru: заголовок + абзац про башню
+              try:
+                  page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=2)
+                  page.goto("https://nvo.ng.ru/events/1999-09-04/limonovcy.html",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(1500)
+                  crop_by_text(page, "Лимоновцы посягнули", pad_top=20, pad_bottom=100,
+                               key="nvo_ng_ru_01_crop_zagolovok", report=report)
+                  crop_by_text(page, "крышу башни Клуба моряков", pad_top=150, pad_bottom=150,
+                               key="nvo_ng_ru_01_crop_bashnya", report=report)
+                  page.close()
+              except Exception as e:
+                  report.append({"key": "nvo_ng_ru_01_crop_zagolovok", "status": f"FAIL: {e}"})
+
+              browser.close()
+
+          json.dump(report, open("out/_report3.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(report, ensure_ascii=False, indent=1))
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/scans
+          cp out/*.png f006/scans/ 2>/dev/null || true
+          cp out/_report3.json f006/scans/scans_report3.json 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/scans/
+          git commit -m "F006: снимки блока 3 задания 7 (rusvesna без попапа, lgz/svoboda/nvo новые кропы)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
