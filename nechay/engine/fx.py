@@ -298,6 +298,28 @@ def cursor(x, y, h=48, t=0.0, w=4, period=1.0, color=C.WHITE):
     return C.done(im)
 
 
+# ── «СКАЗАНО → СБЫЛОСЬ» (СТИЛЬ-ПАСПОРТ.md п.5, профиль prorok): постоянный знак — две колонки
+# (год слева «сказано», год справа «сбылось»), между ними янтарная стрелка. Добавлена по заданию
+# 29.12.2026; в проб К1 (первая минута) НЕ вставлена — вставка нового элемента меняла бы
+# монтаж/тайминг куска, а это запрещено («звук, монтаж, тайминг — не трогать»); готова для
+# следующего шага по его команде (куда в раскадровке поставить).
+def skazano_sbylos(k=1.0, left="", right="", y=H * 0.5, px=72, gap=260):
+    """k — доля появления (0..1); left/right — текст года/подписи слева и справа от стрелки."""
+    if k <= 0:
+        return None
+    im = C.layer(); d = ImageDraw.Draw(im); a = int(255 * C.smoother(k))
+    f_lbl = C.font("head_l", int(28 * SS)); f_val = C.font("serif_b", int(px * SS))
+    cx = W / 2
+    C.tracked(d, (cx - gap) * SS, (y - px * 0.7) * SS, "СКАЗАНО", f_lbl, C.INK + (a,), 0.18, "ms")
+    C.tracked(d, (cx - gap) * SS, y * SS, left.upper(), f_val, C.INK + (a,), 0.0, "ms")
+    C.tracked(d, (cx + gap) * SS, (y - px * 0.7) * SS, "СБЫЛОСЬ", f_lbl, C.INK + (a,), 0.18, "ms")
+    C.tracked(d, (cx + gap) * SS, y * SS, right.upper(), f_val, C.INK + (a,), 0.0, "ms")
+    ax0, ax1 = (cx - gap * 0.45) * SS, (cx + gap * 0.45) * SS
+    d.line([(ax0, y * SS), (ax1, y * SS)], fill=C.RED + (a,), width=5 * SS)
+    d.polygon([(ax1, y * SS), (ax1 - 22 * SS, y * SS - 14 * SS), (ax1 - 22 * SS, y * SS + 14 * SS)], fill=C.RED + (a,))
+    return C.done(im)
+
+
 def typed(text, k, kind="head_r", px=46, color=C.WHITE, x=96, y=H - 150, track=0.02, cur=True, t=0.0):
     """текст печатается по буквам до доли k; за последней буквой — курсор"""
     n = int(round(len(text) * C.clamp(k)))

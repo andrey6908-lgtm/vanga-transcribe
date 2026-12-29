@@ -14,6 +14,9 @@ on:
         default: ""
       workers:
         default: "4"
+      profile:
+        description: "профиль оформления: dosye (по умолчанию, нынешний) | prorok (проба «свеча и книга»)"
+        default: "dosye"
 permissions:
   contents: write
 jobs:
@@ -41,8 +44,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PROBE: ${{ inputs.probe }}
+          KINO_PROFILE: ${{ inputs.profile }}
         run: |
           cd nechay && P=$(echo ${{ inputs.piece }} | tr a-z A-Z) && mkdir -p probe
+          [ "$KINO_PROFILE" != "dosye" ] && P="${P}_$(echo $KINO_PROFILE | tr a-z A-Z)"
           case "$PROBE" in *,*) ARG="--frames $PROBE";; *) ARG="--step $PROBE";; esac
           python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt || python3 render_${{ inputs.piece }}.py $ARG --out probe 2>&1 | tee probe/log_$P.txt
           cp probe/NECHAY_${P}_probe.jpg NECHAY_${P}_probe.jpg && gh release upload nechay NECHAY_${P}_probe.jpg -R ${{ github.repository }} --clobber
@@ -53,8 +58,10 @@ jobs:
         if: ${{ inputs.probe == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          KINO_PROFILE: ${{ inputs.profile }}
         run: |
           cd nechay && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)
+          [ "$KINO_PROFILE" != "dosye" ] && P="${P}_$(echo $KINO_PROFILE | tr a-z A-Z)"
           CH="${{ inputs.chunks }}"
           echo "=== до рендера ==="; df -h . ; free -m
           if [ -n "$CH" ] && [ "$CH" != "assemble" ]; then

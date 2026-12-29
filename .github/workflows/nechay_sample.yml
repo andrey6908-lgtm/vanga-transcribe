@@ -1,0 +1,51 @@
+name: nechay_sample
+# Обрезка готового куска до образца первых N секунд — ТОЛЬКО в облаке (его правило: на ПК ничего
+# не считать, даже ffmpeg). Задание 29.12.2026: образец первой минуты в новом стиле «свеча и книга»
+# (профиль prorok) для НЕЧАЙ K1, видеофайлом, не листом.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "исходный файл в релизе nechay (без .mp4), напр. NECHAY_K1_PROROK"
+        required: true
+      seconds:
+        description: "сколько секунд от начала вырезать"
+        default: "70"
+      out:
+        description: "имя итогового файла в релизе (без .mp4)"
+        default: "NECHAY_SAMPLE"
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow
+      - name: скачать, обрезать, снять лист
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download nechay -R ${{ github.repository }} -p "${{ inputs.name }}.mp4" --clobber
+          ffmpeg -y -loglevel error -i "${{ inputs.name }}.mp4" -t ${{ inputs.seconds }} -c:v libx264 -crf 18 -preset veryfast -c:a aac -b:a 192k "${{ inputs.out }}.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "${{ inputs.out }}.mp4"
+          mkdir -p sheet_frames
+          ffmpeg -y -loglevel error -i "${{ inputs.out }}.mp4" -vf "fps=1/5" sheet_frames/f_%03d.jpg
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          files = sorted(glob.glob("sheet_frames/f_*.jpg"))
+          if files:
+              ims = [Image.open(f) for f in files]
+              w, h = ims[0].size
+              sw = 480
+              sh = int(h * sw / w)
+              ims = [im.resize((sw, sh)) for im in ims]
+              cols = 4
+              rows = (len(ims) + cols - 1) // cols
+              sheet = Image.new("RGB", (sw * cols, sh * rows), (20, 20, 20))
+              for i, im in enumerate(ims):
+                  sheet.paste(im, ((i % cols) * sw, (i // cols) * sh))
+              sheet.save("${{ inputs.out }}_sheet.jpg", quality=85)
+          PY
+          gh release upload nechay "${{ inputs.out }}.mp4" "${{ inputs.out }}_sheet.jpg" -R ${{ github.repository }} --clobber

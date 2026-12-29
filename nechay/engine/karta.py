@@ -145,28 +145,38 @@ _base_cache = {}
 
 
 def base(okno=UA, hot="Ukraine", size=(W, H), relief=True):
-    """подложка: море, суша, Украина чуть светлее, границы, рельеф"""
-    key = (okno.lon, okno.lat, size, hot)
+    """подложка: море, суша, Украина чуть светлее, границы, рельеф.
+    Профиль prorok (СТИЛЬ-ПАСПОРТ.md п.5) — «старый атлас»: бумажная фактура вместо графита,
+    тонкий контур чернил вместо серой линии, нужная страна — лёгкая янтарная заливка."""
+    key = (okno.lon, okno.lat, size, hot, C.PROFILE)
     if key in _base_cache:
         return _base_cache[key].copy()
     w, h = size
     s = 2
-    im = Image.new("RGB", (w * s, h * s), (12, 12, 15))
-    d = ImageDraw.Draw(im)
+    sea = (24, 17, 12) if C.PROFILE == "prorok" else (12, 12, 15)
+    land = (0, 0, 0)
+    land_hot = C.RED + (90,) if C.PROFILE == "prorok" else None
+    outline = C.INK if C.PROFILE == "prorok" else (66, 67, 72)
+    im = (C.paper(w * s, h * s, seed=4, dark=0.08) if C.PROFILE == "prorok"
+          else Image.new("RGB", (w * s, h * s), sea))
+    d = ImageDraw.Draw(im, "RGBA" if C.PROFILE == "prorok" else "RGB")
     o = Okno(okno.lon, okno.lat, w, h)
     for ft in feats():
-        land = (40, 41, 45) if name_of(ft) == hot else (28, 29, 33)
+        if C.PROFILE == "prorok":
+            fill = land_hot if name_of(ft) == hot else None
+        else:
+            fill = (40, 41, 45) if name_of(ft) == hot else (28, 29, 33)
         for ring in rings(ft):
             pts = o.pts(ring, s)
-            if len(pts) > 2:
-                d.polygon(pts, fill=land)
+            if len(pts) > 2 and fill is not None:
+                d.polygon(pts, fill=fill)
     for ft in feats():
         for ring in rings(ft):
             pts = o.pts(ring, s)
             if len(pts) > 2:
-                d.line(pts + [pts[0]], fill=(66, 67, 72), width=2)
-    im = im.resize((w, h), Image.LANCZOS)
-    if relief:
+                d.line(pts + [pts[0]], fill=outline, width=2)
+    im = im.convert("RGB").resize((w, h), Image.LANCZOS)
+    if relief and C.PROFILE != "prorok":
         a = np.asarray(im, np.float32)
         # маска суши: всё, что не море
         mask = (a[:, :, 0] > 20).astype(np.float32)

@@ -455,6 +455,40 @@ def _neutral_bg():
     for y in range(H): g[y, 0] = (12 + int(16 * y / H), 12 + int(16 * y / H), 15 + int(20 * y / H))
     return Image.fromarray(g, "RGB").resize((W, H))
 
+def _stamp_layer_prorok(tt_stamp, text, year, pos, k, is_est):
+    """профиль prorok (СТИЛЬ-ПАСПОРТ.md, запрет на красные штампы): вместо наклонной рамки-печати —
+    карточка пергамента с чернильным текстом и янтарным подчёркиванием-росчерком пером (сохраняет
+    текст читаемым — второй вариант задания, «янтарное подчёркивание пером под словом»), падение
+    то же (масштаб 1.6→1.0 с перелётом), без поворота (росчерк пера не наклоняют)."""
+    sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
+    px_text = 118 if len(text.strip()) <= 2 else 78
+    f = C.font("serif_b", int(px_text * SS))
+    _probe = Image.new("RGBA", (4, 4)); _pd = ImageDraw.Draw(_probe)
+    text_w_px = C.text_w(_pd, text, f, 0.0) / SS
+    while px_text > 44 and text_w_px + 2 * 80 > W - 120:
+        px_text -= 4
+        f = C.font("serif_b", int(px_text * SS))
+        text_w_px = C.text_w(_pd, text, f, 0.0) / SS
+    sw_ = max(620, int(text_w_px) + 2 * 80); sh_ = 200
+    card = Image.new("RGBA", (sw_ * SS, sh_ * SS), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(card)
+    a = int(235 * C.smoother(C.seg(tt_stamp, 0.0, 0.16)))
+    dd.rounded_rectangle([0, 0, card.size[0], card.size[1]], radius=10 * SS, fill=C.PAPER + (int(222 * (a / 235.0)),))
+    C.tracked(dd, card.size[0] / 2, card.size[1] * 0.42, text, f, C.INK + (a,), 0.0, "ms")
+    # росчерк пера — волнистая янтарная линия под текстом
+    uy = card.size[1] * 0.60
+    pts = [(card.size[0] * 0.5 + (i - 8) / 8.0 * text_w_px / 2 * SS,
+            uy + math.sin(i * 0.9) * 3 * SS) for i in range(17)]
+    dd.line(pts, fill=C.RED + (a,), width=4 * SS, joint="curve")
+    if year:
+        f2 = C.font("serif_i", int(36 * SS)); C.tracked(dd, card.size[0] / 2, card.size[1] * 0.82, str(year), f2, C.INK + (a,), 0.0, "ms")
+    card = card.resize((max(1, int(sw_ * sc)), max(1, int(sh_ * sc))), Image.LANCZOS)
+    cx_pos, cy_pos = {"niz": (W / 2, H * 0.78), "levyi_ugol": (W * 0.24, H * 0.24), "pravyi_ugol": (W * 0.76, H * 0.24)}.get(pos, (W / 2, H * 0.78))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(card, (int(cx_pos - card.size[0] / 2), int(cy_pos - card.size[1] / 2)), card)
+    return lay
+
+
 def _stamp_layer(tt_stamp, text, year=None, pos="niz"):
     """штамп «В ЗАПИСИ ЕСТЬ/НЕТ» как ОТДЕЛЬНЫЙ слой (круг 17, его слово 26.12: печать должна лечь
     НА ТОТ ЖЕ кадр doc/vid, а не отдельным кадром — altorder() вправе разлучить doc/vid и
@@ -464,6 +498,8 @@ def _stamp_layer(tt_stamp, text, year=None, pos="niz"):
         return None
     k = C.seg(tt_stamp, 0.0, 0.25)
     is_est = "ЕСТЬ" in text.upper()
+    if C.PROFILE == "prorok":
+        return _stamp_layer_prorok(tt_stamp, text, year, pos, k, is_est)
     border_col = RED if is_est else (56, 56, 60); text_col = RED if is_est else WHITE
     sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
     ang = (5.5 if (hash(text) % 2 == 0) else -5.5) * C.out_back(min(1.0, k))
@@ -583,7 +619,12 @@ def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, vers
     date — ТОЛЬКО если передан явно (по умолчанию дата не рисуется)."""
     groups = set(parts) if parts else {"zakarp", "galich", "bukov", "vostok_yug"}
     k = C.out_cubic(C.seg(tt, 0.1, min(d - 0.1, 2.2)))
-    im = Image.new("RGB", (W, H), (120, 138, 156)); d_ = ImageDraw.Draw(im)
+    # профиль prorok (СТИЛЬ-ПАСПОРТ.md п.5, «старый атлас»): бумажное море вместо сине-серого,
+    # оторванная часть — янтарная заливка с чернильным контуром вместо красной.
+    sea_col = (58, 66, 54) if C.PROFILE == "prorok" else (120, 138, 156)
+    torn_fill = C.RED if C.PROFILE == "prorok" else (190, 60, 56)
+    torn_outline = C.INK if C.PROFILE == "prorok" else (90, 46, 44)
+    im = Image.new("RGB", (W, H), sea_col); d_ = ImageDraw.Draw(im)
     fade_out = C.seg(tt, d - 1.4, d) if mode == "pustaya" else 0.0
     for i, (g, pts) in enumerate(_ua1_polys()):
         if mode == "pustaya":
@@ -597,7 +638,7 @@ def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, vers
             vx, vy = cx - UA1_CENTER[0], cy - UA1_CENTER[1]; n_ = math.hypot(vx, vy) or 1.0
             off = (vx / n_ * amp, vy / n_ * amp)
             pts2 = [(x + off[0], y + off[1]) for x, y in _rotate_pts(pts, cx, cy, ang_off)]
-            d_.polygon(pts2, fill=(190, 60, 56), outline=(90, 46, 44))
+            d_.polygon(pts2, fill=torn_fill, outline=torn_outline)
         else:
             d_.polygon(pts, fill=(226, 219, 203), outline=(165, 158, 145))
     if mode == "versii":
@@ -611,7 +652,7 @@ def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, vers
         im = Image.alpha_composite(im.convert("RGBA"), lay_v).convert("RGB")
     base = C.vignette(im.filter(ImageFilter.GaussianBlur(0.4)), 0.3)
     img = C.kb(base, min(tt, 6.0) / 6.0, 0.14, 0.5, 0.5)
-    if mode == "pustaya": img = Image.blend(img, Image.new("RGB", (W, H), (120, 138, 156)), fade_out)
+    if mode == "pustaya": img = Image.blend(img, Image.new("RGB", (W, H), sea_col), fade_out)
     top = []
     if date: top.append(C.text_layer([date.upper()], "head", 54, (28, 28, 32), W - SAFE_X, SAFE_Y + 60, "rs", 0.08, a=C.seg(tt, 0.05, 0.5)))
     if label and len(label.strip()) <= 2:
@@ -1079,6 +1120,11 @@ def sheet(frames_dir, out_path, cols=4, w=480):
         d.text((x + 6, y + h + 4), os.path.basename(f)[:-4], fill=(255, 220, 0))
     sh.save(out_path, quality=86)
 def run(spec, name, music=None, extra=0.0, max_insert_share=None):
+    # профиль оформления (KINO_PROFILE=prorok и т.п.) — суффикс к имени файлов, чтобы ПРОБА
+    # не перезаписала принятый рендер «dosye» в том же релизе (его слово 29.12.2026, проба профиля
+    # «свеча и книга», кусок НЕЧАЙ K1).
+    if C.PROFILE and C.PROFILE != "dosye":
+        name = "%s_%s" % (name, C.PROFILE.upper())
     ap = argparse.ArgumentParser(); ap.add_argument("--frames", default=""); ap.add_argument("--step", type=float, default=0.0); ap.add_argument("--out", default="out"); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--gates", action="store_true"); ap.add_argument("--nchunks", type=int, default=0); ap.add_argument("--chunks", default=""); ap.add_argument("--assemble", action="store_true")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     if a.gates:

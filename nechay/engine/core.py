@@ -18,6 +18,12 @@ W, H = 1920, 1080
 FPS = 30
 SS = 2                                   # суперсэмплинг текстовых слоёв
 
+# ── профиль оформления (его решение 29.12.2026, «переделать надо будет пророков»):
+# dosye (по умолчанию) — нынешний графит/красный, НИЧЕГО не меняется; prorok — «свеча и книга»
+# (СТИЛЬ-ПАСПОРТ.md): янтарь вместо красного, тёмно-коричневый фон/виньетка вместо графита,
+# тёплый светлый вместо холодного белого (акценты на тёмном фоне), бумага (PAPER) не меняется.
+PROFILE = os.environ.get("KINO_PROFILE", "dosye")
+
 # ── палитра
 BG = (18, 18, 21)            # графит, фон карт и залов архива
 BG2 = (28, 28, 32)
@@ -31,6 +37,13 @@ GREY3 = (62, 62, 66)
 RED = (204, 34, 30)          # линия и числа — больше ничего
 RED2 = (150, 26, 24)
 
+if PROFILE == "prorok":
+    BG = (28, 20, 14)            # тёмно-коричневая виньетка/фон вместо графита
+    BG2 = (38, 28, 20)
+    WHITE = (236, 226, 204)      # тёплый светлый — акценты на тёмном фоне (паспорт п.3)
+    RED = (214, 160, 60)         # ЯНТАРЬ вместо красного — цифры, годы, линии, подчёркивания
+    RED2 = (168, 122, 42)
+
 FONTS = os.path.join(HERE, "fonts")
 ARCHIV = os.environ.get("KINO_ARCHIV", os.path.join(HERE, "archiv"))
 
@@ -39,18 +52,26 @@ _fc = {}
 
 def font(kind, size):
     """kind: head (Oswald Bold) · head_r (Oswald Regular) · head_l (Light) ·
-    serif · serif_b · serif_i · sans_b · black"""
+    serif · serif_b · serif_i · sans_b · black.
+    Профиль prorok: head-виды — антиква (PT Serif) вместо гротеска (Oswald); капс-логика
+    не меняется (остаётся там, где задана в render-файлах/kino.py — текст не переводим в нижний
+    регистр автоматически)."""
     size = max(4, int(round(size)))
     k = (kind, size)
     if k in _fc:
         return _fc[k]
     if kind in ("head", "head_r", "head_l", "head_m"):
-        f = ImageFont.truetype(os.path.join(FONTS, "Oswald-VF.ttf"), size)
-        try:
-            f.set_variation_by_name({"head": "Bold", "head_r": "Regular",
-                                     "head_l": "Light", "head_m": "Medium"}[kind])
-        except Exception:
-            pass
+        if PROFILE == "prorok":
+            name = {"head": "PTSerif-Bold.ttf", "head_r": "PTSerif-Regular.ttf",
+                    "head_l": "PTSerif-Regular.ttf", "head_m": "PTSerif-Bold.ttf"}[kind]
+            f = ImageFont.truetype(os.path.join(FONTS, name), size)
+        else:
+            f = ImageFont.truetype(os.path.join(FONTS, "Oswald-VF.ttf"), size)
+            try:
+                f.set_variation_by_name({"head": "Bold", "head_r": "Regular",
+                                         "head_l": "Light", "head_m": "Medium"}[kind])
+            except Exception:
+                pass
     else:
         name = {"serif": "PTSerif-Regular.ttf", "serif_b": "PTSerif-Bold.ttf",
                 "serif_i": "PTSerif-Italic.ttf", "sans_b": "Arimo-Bold.ttf",
