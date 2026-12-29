@@ -43,15 +43,15 @@ jobs:
               print("OK state_kyiv_1998_qa, top =", qa_top, "height =", qa_height)
 
           def shoot_albright2022(page):
+              # correct slug is putin-ukraine.html (brief's guess putin-ukraine-russia.html does not exist)
               candidates = [
-                  "https://archive.ph/newest/https://www.nytimes.com/2022/02/23/opinion/putin-ukraine-russia.html",
-                  "https://archive.ph/https://www.nytimes.com/2022/02/23/opinion/putin-ukraine-russia.html",
+                  "http://web.archive.org/web/20260115212943if_/https://www.nytimes.com/2022/02/23/opinion/putin-ukraine.html",
               ]
               for url in candidates:
                   try:
                       page.goto(url, timeout=30000, wait_until="load")
                       body = page.inner_text("body")
-                      if "historic mistake" in body.lower() or "albright" in body.lower() and "putin" in body.lower():
+                      if "historic mistake" in body.lower() and "albright" in body.lower():
                           page.screenshot(path="out/nyt_albright_2022.png", full_page=False)
                           print("OK nyt_albright_2022 via", url)
                           return
