@@ -151,61 +151,7 @@
     "f001/zvuk/topass.mp3"
    ],
    "character_guess_by_name": "«To Pass» — движение вперёд, решительный марш"
-  },
-  {
-   "name": "click",
-   "path": "f001/zvuk/click.mp3",
-   "size_bytes": 2133,
-   "duration_s": 0.06,
-   "sha256": "3e221db40436d77e35ea8401830fafa78a0eaf9f1ad8b1b2ec6f7caa9837a391",
-   "also_at": [],
-   "character_guess_by_name": "?"
-  },
-  {
-   "name": "scribble",
-   "path": "f001/zvuk/scribble.mp3",
-   "size_bytes": 12164,
-   "duration_s": 0.7,
-   "sha256": "6cd35d4aa553328a57a244da0ce7e7df364c39c30b1863eb4bf1f88f29a3712f",
-   "also_at": [],
-   "character_guess_by_name": "?"
-  },
-  {
-   "name": "swoosh",
-   "path": "f001/zvuk/swoosh.mp3",
-   "size_bytes": 7567,
-   "duration_s": 0.4,
-   "sha256": "74e430e26df00e0216abbf08cae1e442f818419d57109072db3a3a01699f2a88",
-   "also_at": [],
-   "character_guess_by_name": "?"
-  },
-  {
-   "name": "thud",
-   "path": "f001/zvuk/thud.mp3",
-   "size_bytes": 8403,
-   "duration_s": 0.45,
-   "sha256": "1d660f38bf3d96d6e345f1c2309d1ef9398ff8539e2f29bdef0ef5447583aad8",
-   "also_at": [],
-   "character_guess_by_name": "?"
-  },
-  {
-   "name": "tick",
-   "path": "f001/zvuk/tick.mp3",
-   "size_bytes": 2133,
-   "duration_s": 0.07,
-   "sha256": "bffd4826b5582f695c2b1ff4d99c4828c965dc22a7084fa7d0f79e32ab1368f0",
-   "also_at": [],
-   "character_guess_by_name": "?"
-  },
-  {
-   "name": "whoosh",
-   "path": "f001/zvuk/whoosh.mp3",
-   "size_bytes": 12164,
-   "duration_s": 0.7,
-   "sha256": "15adc9176b47aa1f46a3ec73f32e4b310196f86a2abb6822ff753189d673a8bb",
-   "also_at": [],
-   "character_guess_by_name": "?"
   }
  ],
- "note": "треки НЕ назначены на блоки — решение режиссёра. Найдено уникальных треков: 12 (библиотека одна и та же в f011/music и f001/zvuk, по sha256; f001/zvuk дополнительно содержит короткие звуки склеек click/scribble/swoosh/thud/tick/whoosh, 2-12 КБ — это не музыка, в опись не включены). Проверка на дубль по байтовому размеру: 2502045 байт: calm, mystery, tense — разные файлы (sha256 разный), совпадение размера случайно; 2133 байт: click, tick — разные файлы (sha256 разный), совпадение размера случайно; 12164 байт: scribble, whoosh — разные файлы (sha256 разный), совпадение размера случайно. Схема подключения — f005/f5.py run(music, music_start, music_vol=0.08, duck_vol=0.03): музыка одна на всё, с дакингом (duck_vol во время подлинных врезок golos, music_vol — везде ещё, включая под диктором)."
+ "note": "треки НЕ назначены на блоки — решение режиссёра. Найдено уникальных музыкальных треков: 6 (библиотека одна и та же в f011/music и f001/zvuk, по sha256; f001/zvuk дополнительно содержит короткие звуки склеек click/scribble/swoosh/thud/tick/whoosh, 2-12 КБ — это не музыка, в опись не включены). Проверка на дубль по байтовому размеру: 2502045 байт: calm, mystery, tense — разные файлы (sha256 разный), совпадение размера случайно; 2133 байт: click, tick — разные файлы (sha256 разный), совпадение размера случайно; 12164 байт: scribble, whoosh — разные файлы (sha256 разный), совпадение размера случайно. Схема подключения — f005/f5.py run(music, music_start, music_vol=0.08, duck_vol=0.03): музыка одна на всё, с дакингом (duck_vol во время подлинных врезок golos, music_vol — везде ещё, включая под диктором)."
 }

@@ -69,6 +69,8 @@ def main():
         for p in sorted(glob.glob(os.path.join(d, "*.mp3"))):
             name = os.path.basename(p)
             key = name.rsplit(".", 1)[0].lower()
+            if key not in CHARACTER_BY_NAME:
+                continue  # короткие звуки склеек (click/scribble/swoosh/thud/tick/whoosh) — не музыка
             h = hashlib.sha256(open(p, "rb").read()).hexdigest()
             rel = os.path.relpath(p, REPO)
             dup_of = seen_by_hash.get(h)
