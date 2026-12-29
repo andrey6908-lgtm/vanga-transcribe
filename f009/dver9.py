@@ -22,7 +22,7 @@ NATO_BLUE = (24, 46, 108)
 
 DOOR_W_FRAC = 0.62     # доля своей трети, которую занимает сама створка (остальное — косяк)
 DOOR_H = H * 0.76      # высота двери — 70-80% кадра
-DOOR_BOTTOM = H * 0.90
+DOOR_BOTTOM = H * 0.84   # оставляет видимую полосу пола под дверью (его слово 29.12: свет/тени не читались — некуда было их класть)
 DOOR_TOP = DOOR_BOTTOM - DOOR_H
 JAMB = 26.0            # глубина косяка, px
 
@@ -119,27 +119,37 @@ def _door_leaf(im, x0, y0, x1, y1, open_deg=0.0, hinge="left", nato=False):
 
 def _floor_and_light(im, fx0, fy0, fx1, fy1, leak):
     """пол (горизонт на 2/3 высоты зоны) + тёплый свет из-под двери конусом ~40°, затухающий; две
-    вытянутые тени людей по обе стороны полосы света (видны, когда leak > 0)."""
+    вытянутые тени людей по обе стороны полосы света (видны, когда leak > 0). Полоса пола под дверью
+    (fy1..H) узкая — свет/тени считаются в ЕЁ реальных границах, а не фиксированным шагом (его слово
+    29.12: «свет/тени не читались» — раньше они почти целиком уезжали за нижний край кадра)."""
     horizon_y = H * (2.0 / 3.0)
     floor = Image.new("RGBA", im.size, (0, 0, 0, 0)); fd = ImageDraw.Draw(floor)
-    fd.polygon([(fx0 - 60, horizon_y), (fx1 + 60, horizon_y), (fx1 + 140, H), (fx0 - 140, H)], fill=(30, 28, 30, 90))
+    fd.polygon([(fx0 - 60, horizon_y), (fx1 + 60, horizon_y), (fx1 + 140, H), (fx0 - 140, H)], fill=(34, 30, 28, 120))
     im.alpha_composite(floor)
+    avail = max(24.0, H - fy1)   # сколько пола реально видно под дверью
     if leak <= 0.01: return
-    cx = (fx0 + fx1) / 2; cy = fy1
+    cx = (fx0 + fx1) / 2; cy = fy1; nsteps = 5; step = avail / nsteps
     cone = Image.new("RGBA", im.size, (0, 0, 0, 0)); cdd = ImageDraw.Draw(cone)
-    for i in range(6):   # конус ~40° раскрытия, затухает с удалением от двери
-        frac = 1 - i / 6
-        spread = (fx1 - fx0) * 0.5 + i * 24
-        yy = cy + i * 32
-        cdd.ellipse([cx - spread, yy - 16, cx + spread, yy + 16], fill=WARM + (int(70 * frac * leak),))
-    im.alpha_composite(cone.filter(ImageFilter.GaussianBlur(18)))
-    for sgn in (-1, 1):   # силуэты лежат по обе стороны полосы света, вытянуты наружу
-        ox = cx + sgn * (fx1 - fx0) * 0.55
+    for i in range(nsteps):   # конус ~40° раскрытия (spread растёт), затухает с удалением от двери
+        frac = 1 - i / nsteps
+        spread = (fx1 - fx0) * (0.42 + 0.22 * i / nsteps)
+        yy = cy + i * step
+        hh = max(10.0, step * 0.9)
+        cdd.ellipse([cx - spread, yy - hh * 0.4, cx + spread, yy + hh], fill=WARM + (int(205 * frac * leak),))
+    im.alpha_composite(cone.filter(ImageFilter.GaussianBlur(10)))
+    # прямо у порога — яркая узкая полоса без блюра (жёсткая кромка света из-под двери)
+    strip = Image.new("RGBA", im.size, (0, 0, 0, 0)); std = ImageDraw.Draw(strip)
+    std.rectangle([cx - (fx1 - fx0) * 0.46, cy - 3, cx + (fx1 - fx0) * 0.46, cy + 10], fill=WARM + (int(230 * leak),))
+    im.alpha_composite(strip.filter(ImageFilter.GaussianBlur(2)))
+    for sgn in (-1, 1):   # силуэты лежат по обе стороны полосы света, вытянуты наружу, в границах avail
+        ox = cx + sgn * (fx1 - fx0) * 0.5
+        by = cy + min(avail * 0.35, 18); L = min(avail * 0.75, 95)
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sdd = ImageDraw.Draw(sh)
-        body = [(ox, cy + 10), (ox + sgn * 90, cy + 28), (ox + sgn * 150, cy + 24), (ox + sgn * 150, cy + 50), (ox, cy + 46)]
-        sdd.polygon(body, fill=(8, 6, 6, int(170 * leak)))
-        sdd.ellipse([ox + sgn * 165 - 20, cy + 16, ox + sgn * 165 + 20, cy + 56], fill=(8, 6, 6, int(170 * leak)))
-        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
+        body = [(ox, by), (ox + sgn * L * 0.55, by + avail * 0.18), (ox + sgn * L, by + avail * 0.12),
+                (ox + sgn * L, by + avail * 0.5), (ox, by + avail * 0.42)]
+        sdd.polygon(body, fill=(10, 8, 7, int(200 * leak)))
+        sdd.ellipse([ox + sgn * L - 18, by - avail * 0.05, ox + sgn * L + 18, by + avail * 0.28], fill=(10, 8, 7, int(200 * leak)))
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
 
 
 def _flash_disc(im, x, y, r, a):
@@ -170,20 +180,27 @@ def _key_light(im, fx0, fy0, fx1, fy1):
     im.alpha_composite(key.filter(ImageFilter.GaussianBlur(40)))
 
 
-def _journalists_and_flashes(im, side, fy1, t):
+def _journalists_and_flashes(im, side, fx0, fx1, fy1, t):
+    """5-7 силуэтов журналистов разного роста с камерой на плече, СНАРУЖИ у косяка (его слово 29.12:
+    были в чужой трети кадра — не видны вообще); мягкий свет на кучке, иначе чёрным по чёрному."""
     rng_seed = 0 if side == "right" else 1
-    base_x = fy1 and (W / 3 - 70 if side == "right" else W * 2 / 3 + 70)   # толпа СНАРУЖИ, в соседней трети
-    step = -16 if side == "right" else 16
-    for i in range(6):
-        hh = 90 + (i % 3) * 22
-        jx = base_x + i * step
-        if 0 < jx < W: _journalist(im, jx, fy1 + 4, hh, flip=(side == "right"))
+    n = 7
+    outside_x = fx0 - JAMB - 20 if side == "right" else fx1 + JAMB + 20
+    step = -34 if side == "right" else 34
+    lit = Image.new("RGBA", im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lit)
+    cx = outside_x + step * n / 2
+    ld.ellipse([cx - 220, fy1 - 260, cx + 220, fy1 + 30], fill=(210, 200, 190, 42))
+    im.alpha_composite(lit.filter(ImageFilter.GaussianBlur(28)))
+    for i in range(n):
+        hh = 92 + (i % 3) * 24
+        jx = outside_x + i * step
+        if -40 < jx < W + 40: _journalist(im, jx, fy1 + 4, hh, flip=(side == "right"))
     frame_i = int(t * 25)
-    for i in range(6):
-        seed = (frame_i // 3 + i * 17 + rng_seed * 5) % 23
+    for i in range(n):
+        seed = (frame_i // 3 + i * 17 + rng_seed * 5) % 17   # по 2-3 кадра, случайно, не слишком редко
         if seed == 0:
-            jx = base_x + i * step + 10
-            _flash_disc(im, jx, fy1 - 60 - (i % 3) * 20, 14, 1.0)
+            jx = outside_x + i * step + 12
+            _flash_disc(im, jx, fy1 - 60 - (i % 3) * 20, 16, 1.0)
 
 
 def dver(state, side, t, dur, word=None, text=None):
@@ -271,7 +288,7 @@ def dver(state, side, t, dur, word=None, text=None):
     _key_light(im, fx0, fy0, fx1, fy1)
 
     if journal:
-        _journalists_and_flashes(im, side, fy1, t)
+        _journalists_and_flashes(im, side, fx0, fx1, fy1, t)
 
     if word_show:   # «УКРАИНА» — крупно (≥56px), отрывается от листа и остаётся ПО ЭТУ сторону порога
         midx = (fx0 + fx1) / 2
