@@ -13422,7 +13422,13 @@
    "asset": "VCjl_3gHCwM",
    "s0": 46,
    "motion": "zoom_in",
-   "crop_y": 0.0
+   "crop_y": 0.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.88
+   }
   },
   "overlays": [
    {
@@ -13474,7 +13480,8 @@
      1997,
      1999
     ],
-    "active": 0
+    "active": 0,
+    "zone": "bottom"
    },
    {
     "type": "caption",
@@ -13518,7 +13525,8 @@
      1997,
      1999
     ],
-    "active": 1
+    "active": 1,
+    "zone": "bottom"
    },
    {
     "type": "caption",
@@ -13562,7 +13570,8 @@
      1997,
      1999
     ],
-    "active": 2
+    "active": 2,
+    "zone": "bottom"
    },
    {
     "type": "caption",
@@ -13746,38 +13755,29 @@
    },
    {
     "type": "karta",
-    "style": "zakras",
-    "pos": "left",
+    "style": "zona",
+    "pos": "tl",
     "scale": "country",
-    "zones": [
-     {
-      "name": "",
-      "coords": [
-       {
-        "name": "",
-        "lon": 14.0,
-        "lat": 56.0
-       },
-       {
-        "name": "",
-        "lon": 30.0,
-        "lat": 56.0
-       },
-       {
-        "name": "",
-        "lon": 30.0,
-        "lat": 45.0
-       },
-       {
-        "name": "",
-        "lon": 14.0,
-        "lat": 45.0
-       }
-      ]
-     }
-    ],
     "date": "1999-2024 · карта условная",
-    "size": "small"
+    "size": "small",
+    "countries": [
+     "POL",
+     "CZE",
+     "HUN",
+     "SVK",
+     "SVN",
+     "HRV",
+     "ROU",
+     "BGR",
+     "EST",
+     "LVA",
+     "LTU",
+     "ALB",
+     "MNE",
+     "MKD",
+     "FIN",
+     "SWE"
+    ]
    },
    {
     "type": "caption",
@@ -13905,8 +13905,9 @@
     "type": "slovo",
     "text": "ПОДПИСАЛ САМ",
     "style": "pechat",
-    "zone": "bl",
-    "px": 150
+    "zone": "bottom",
+    "px": 150,
+    "allow_overlap": true
    },
    {
     "type": "caption",
@@ -14036,7 +14037,13 @@
    "asset": "VCjl_3gHCwM",
    "s0": 48,
    "motion": "slow:0.7",
-   "crop_y": 0.0
+   "crop_y": 0.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.88
+   }
   },
   "overlays": [
    {
