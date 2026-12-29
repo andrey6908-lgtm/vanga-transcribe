@@ -40,7 +40,9 @@ def _door_leaf(d, x0, y0, x1, y1, open_deg=0.0, hinge="left"):
 def dver(state, side, t, dur, word=None, text=None, ang_ps=None):
     """слой W×H (RGBA) с дверью в своей трети кадра; t — секунда внутри показа (0..dur)."""
     x0, y0, x1, y1 = _panel_rect(side)
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    # холст в SS (супersampling) — координаты ниже уже умножаются на SS везде по файлу;
+    # I.ikon()/C.text_layer() отдают слой (W,H) — C.over() сам подгонит размер при компоновке.
+    im = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     k = C.clamp(t / max(dur, 0.1))
     frame_in = (x0 + (x1 - x0) * 0.1, y0 + H * 0.06, x1 - (x1 - x0) * 0.1, y1 - H * 0.04)
     fx0, fy0, fx1, fy1 = frame_in
@@ -130,6 +132,8 @@ def dver(state, side, t, dur, word=None, text=None, ang_ps=None):
     else:
         raise SystemExit("DVER9: неизвестное состояние двери %r (допустимо 1..8)" % state)
 
+    im = im.resize((W, H), Image.LANCZOS)   # вниз с SS к нативному W×H (иначе compose() падает:
+    # alpha_composite требует одинаковый размер у базы и наложения)
     a_in = C.clamp(t / 0.3); a_out = C.clamp((dur - t) / 0.3) if dur > 0.3 else 1.0
     return C.alpha(im, min(a_in, a_out))
 

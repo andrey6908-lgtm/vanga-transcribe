@@ -380,13 +380,14 @@ def ov_dokument(ov, t, dur, frame):
     cardc.putalpha(int(255 * C.clamp(k * 3)))
     im.alpha_composite(cardc, (x0 * SS, y0 * SS))
     out = C.done(im)
-    if style == "fonar":   # пятно фонаря ходит по документу
+    if style == "fonar":   # пятно фонаря ходит по документу (fx.lampa отдаёт RGB — возвращаем RGBA,
+        # иначе дальше compose() падает на alpha_composite «images do not match», режим, не размер)
         lx = x0 + cw * (0.3 + 0.4 * C.smoother(C.clamp(t / max(dur, 0.1))))
-        out = fx.lampa(out, lx, y0 + ch * 0.4, r=900, dark=0.1, cone=0.85)
+        out = fx.lampa(out, lx, y0 + ch * 0.4, r=900, dark=0.1, cone=0.85).convert("RGBA")
     if word:
         lay = C.text_layer([word.upper()], "head", 70, C.WHITE, x0 + cw // 2, y0 - 50, "ms", 0.06, a=C.clamp(t / 0.3))
-        out = C.over(out, lay).convert("RGB")
-    return out
+        out = C.over(out, lay)
+    return out.convert("RGBA")
 
 
 # ───────────────────────────────────────── foto (отпечаток: full|third, слева/справа)
@@ -662,7 +663,7 @@ def ov_titry(ov, t, dur, frame):
 def ov_prizyv(ov, t, dur, frame):
     text = ov.get("text", "ПОДПИШИСЬ").upper(); k = _fade_k(t, dur)
     lay = C.text_layer([text], "head", 70, C.WHITE, W / 2, H * 0.42, "ms", 0.05, a=k)
-    im = C.over(C.layer(), lay)
+    im = C.over(Image.new("RGBA", (W, H), (0, 0, 0, 0)), lay)
     bounce = 10 * abs(math.sin(t * 4))
     c1 = I.ikon("comment_bubble", C.clamp(t / 0.3), W / 2 - 140, H * 0.58 - bounce, size=120, t=t, anim="pryzhok")
     c2 = I.ikon("bell", C.clamp(t / 0.3), W / 2 + 140, H * 0.58 - bounce, size=120, t=t, anim="pryzhok")
