@@ -4071,11 +4071,10 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
-   "s": 130.0,
-   "e": 133.0,
-   "crop": "nasa_ring",
-   "brighten": 1.8
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 145.0,
+   "e": 148.0,
+   "crop": "nasa_ring"
   },
   "overlays": [
    {
@@ -4121,11 +4120,10 @@
   "base": {
    "type": "video",
    "motion": "push",
-   "file": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
-   "s": 134.0,
-   "e": 137.0,
+   "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+   "s": 150.0,
+   "e": 153.0,
    "crop": "nasa_ring",
-   "brighten": 1.8,
    "hole": true
   },
   "note": "golyi_ok"
@@ -4139,8 +4137,8 @@
    "type": "video",
    "motion": "zoom_in",
    "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
-   "s": 138.0,
-   "e": 140.5,
+   "s": 156.0,
+   "e": 158.5,
    "crop": "nasa_ring"
   },
   "overlays": [
@@ -4200,8 +4198,8 @@
    "type": "video",
    "motion": "push",
    "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
-   "s": 141.5,
-   "e": 144.0,
+   "s": 162.0,
+   "e": 164.5,
    "crop": "nasa_ring",
    "hole": true
   },
@@ -4216,8 +4214,8 @@
    "type": "video",
    "motion": "push",
    "file": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
-   "s": 145.0,
-   "e": 147.5,
+   "s": 170.0,
+   "e": 172.5,
    "crop": "nasa_ring",
    "hole": true
   },

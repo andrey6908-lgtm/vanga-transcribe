@@ -526,6 +526,26 @@ def gate_ntv_early_forbidden(frames, bad):
                 bad.append("НТВ ПОЗЖЕ 48:02: кадр %s e=%.2f с (за пределами записи, запрещено)" % (f["id"], e_val))
 
 
+NASA_ANNULARITY_FILE = "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4"
+NASA_ANNULARITY_MIN_START = 143.0   # режиссёр 29.12 (пробный лист probe 52442576393): до 143,0с —
+                                     # плашка KERRVILLE внизу слева, запрещено; ring_of_fire для NASA
+                                     # не используется вообще (убран из ALIAS_MAP build_rask2.py).
+
+
+def gate_nasa_annularity_window(frames, bad):
+    """режиссёр 29.12 (пробный лист, кроп nasa_ring): окна annularity_live ТОЛЬКО ≥143,0 с —
+    раньше на кадре плашка LIVE KERRVILLE/TX (счётчик ANNULARITY, бегущая строка, логотип)."""
+    for f in frames:
+        b = f.get("base") or {}
+        if b.get("file") != NASA_ANNULARITY_FILE:
+            continue
+        if "s" not in b:
+            continue
+        if float(b["s"]) < NASA_ANNULARITY_MIN_START:
+            bad.append("NASA annularity_live РАНЬШЕ 143,0с: кадр %s s=%.2f (плашка KERRVILLE, запрещено)" %
+                        (f["id"], float(b["s"])))
+
+
 def gate_ntv_crop_required(frames, bad):
     for f in frames:
         for b in _ntv_bases(f.get("base")):
@@ -571,6 +591,7 @@ def run(path, block=None):
     gate_series_repeat(frames_all, bad)   # повтор по series (four_words/credits/kolodec) — по всему фильму
     gate_ruler_names(frames_all, bad)     # имена правителей — не больше 1 раза на фильм
     gate_voice_slots(frames_all, bad)
+    gate_nasa_annularity_window(frames_all, bad)  # режиссёр 29.12: annularity_live только ≥143,0с
     gate_ntv_crop_required(frames_all, bad)     # координатор 28.12: НТВ-кадр без crop — блокер
     gate_ntv_danger_windows(frames_all, warn)   # координатор 28.12: Порошенко/дисклеймер — предупреждение
     gate_ntv_plate_required(frames_all, warn)   # координатор 28.12 п.9 — заставка/плашка/титры без ntv_plate

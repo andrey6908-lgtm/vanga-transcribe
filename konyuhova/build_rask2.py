@@ -42,8 +42,11 @@ ALIAS_MAP = {
     "meteor_lyrids": "meteor_lyrids_earth_night_nasa_archiveorg.mp4",
     "moskva_1973": "moskva_1973_dokfilm_yt_4z9EqIREnuQ.mp4",
     "moskva_pandemiya": "moskva_pandemiya_2020_yt_aUnF-In3xTw.mp4",
-    "nasa_zatmenie": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
-    "nasa_zatmenie_2023_ring_of_fire_oficial": "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4",
+    # режиссёр 29.12 (пробный лист probe 52442576393, кроп nasa_ring): ring_of_fire ГОДИТСЯ только
+    # 135-137с, дальше лого/студия — для NASA БОЛЬШЕ НЕ ИСПОЛЬЗУЕТСЯ; оба алиаса и старый токен
+    # перенаправлены на annularity_live (чисто с 143,0с до 199с, см. ALIAS_DEFAULT_WINDOW ниже).
+    "nasa_zatmenie": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
+    "nasa_zatmenie_2023_ring_of_fire_oficial": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
     "nasa_zatmenie_2023_annularity_live": "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4",
     "newyork_1980_night": "newyork_1980_night_archival_yt_OCoNgKSDnJk.mp4",
     "poezd_zhd": "poezd_zhd_transport_dokfilm1985_yt_sJUJGdHmb6A.mp4",
@@ -99,13 +102,23 @@ ALIAS_DEFAULT_WINDOW = {
     # режиссёр 29.12 (реплика 67/2): дрон/разрушения, окно по DOBOR.tsv (трим первых секунд не
     # нужен — вшитый текст только на donetsk2014_2, этот файл комплекта Мариуполь-2022 чист).
     "vojna_hronika_mariupol2022_2.mkv": (12.0, 15.0),
-    # режиссёр 29.12 (просмотр контрольных кадров, G181-187): 00:00-02:08 на обоих NASA-файлах —
-    # эфирная оболочка (карточка «JOIN US LIVE», счётчик ANNULARITY, бегущая строка, PIP с толпой,
-    # плашка LIVE KERRVILLE/TX, логотип NASA, оранжевая панель) — само кольцо неподвижно в кадре
-    # (телескоп на штативе) только с 02:08 (128с), окно НИКОГДА раньше 02:10 (130с), crop=nasa_ring
-    # (crop_for) дополнительно срезает остаток оболочки по краям.
-    "nasa_zatmenie_2023_ring_of_fire_oficial_yt_LlY79zjud-Q.mp4": (130.0, 133.0),
-    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": (138.0, 140.5),
+    # режиссёр 29.12 (решение по пробному листу probe 52442576393, кроп nasa_ring): ring_of_fire
+    # больше НЕ ИСПОЛЬЗУЕТСЯ для NASA (годно только 135-137с, дальше лого «Heliophysics Big Year»
+    # и студия) — убран из ALIAS_MAP выше. annularity_live чисто с 143,0с до 199с (плашка
+    # KERRVILLE исчезла, крупная дуга кольца); до 143,0с — плашка внизу слева, запрещено (см.
+    # gate_nasa_annularity_window в gates.py). База ниже — первое окно G181; G182/G183/G186/G187
+    # идут по точному списку DEFAULT_WINDOW_SEQUENCE (next_default_window), не по формуле база+шаг.
+    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": (145.0, 148.0),
+}
+
+# режиссёр 29.12: пять окон NASA (G181 explicit, G182/G186/G187 hole-фолбэк, G183 explicit) — по
+# порядку обращения к next_default_window для этого файла, точные секунды из пробного листа,
+# без повторов и без ring_of_fire. Список исчерпан — next_default_window сам продолжает тем же
+# шагом (span+1) от последнего окна списка.
+DEFAULT_WINDOW_SEQUENCE = {
+    "nasa_zatmenie_2023_annularity_live_yt_LlY79zjud-Q.mp4": [
+        (145.0, 148.0), (150.0, 153.0), (156.0, 158.5), (162.0, 164.5), (170.0, 172.5),
+    ],
 }
 
 # «группа 13» из СТАРОГО DOBOR.tsv (не DOBOR2) — единственный РЕАЛЬНО годный файл той группы
@@ -317,9 +330,18 @@ class Builder:
         """координатор 28.12 п.4 (гейт ПОВТОР ОКНА ВИДЕО — ошибка): один и тот же алиас-файл без
         собственного пула окон (старый ALIAS_MAP, не DOBOR2) при многократном упоминании раньше
         ВСЕГДА давал тот же дефолт — гарантированный повтор. Каждое следующее обращение к тому же
-        файлу сдвигает окно на (длина+1) с вперёд от исходного — разные секунды, не выдуманный файл."""
+        файлу сдвигает окно на (длина+1) с вперёд от исходного — разные секунды, не выдуманный файл.
+        режиссёр 29.12 (NASA annularity_live): точный список DEFAULT_WINDOW_SEQUENCE — приоритет
+        над формулой база+шаг, для случаев, когда нужны конкретные непересекающиеся секунды, а не
+        равномерный сдвиг; список исчерпан — формула продолжает тем же шагом от последнего окна."""
         i = self.default_win_use.get(fn, 0)
         self.default_win_use[fn] = i + 1
+        seq = DEFAULT_WINDOW_SEQUENCE.get(fn)
+        if seq:
+            if i < len(seq):
+                return seq[i]
+            base_s, base_e = seq[-1]
+            i = i - len(seq) + 1
         if i == 0:
             return base_s, base_e
         span = max(1.0, base_e - base_s)
