@@ -1,0 +1,54 @@
+name: f006_dud2018_predtecha_largev3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: download audio asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download f006-dud2018 --repo ${{ github.repository }} -p "dud2018.m4a" -O audio.m4a
+      - name: cut window around "притеча, пророк" (582.9-710.5, medium range + 60s each side) and transcribe large-v3
+        run: |
+          mkdir -p out
+          ffmpeg -y -ss 582.9 -to 710.6 -i audio.m4a -acodec libmp3lame -q:a 2 clip.mp3
+          ls -la clip.mp3
+          python - <<'PYTHON_EOF'
+          import json, whisper
+          m = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(m, "clip.mp3", language="ru", word_timestamps=True,
+                                  condition_on_previous_text=False, verbose=False)
+          words = [{"start": round(w["start"], 3), "end": round(w["end"], 3),
+                    "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                   for s in r["segments"] for w in s.get("words", [])]
+          json.dump(words, open("out/dud2018_predtecha_largev3_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump(r["segments"], open("out/dud2018_predtecha_largev3_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = sec % 60
+              return f"{h:02d}:{mm:02d}:{s:06.3f}"
+          with open("out/dud2018_predtecha_largev3_text.txt", "w", encoding="utf-8") as o:
+              o.write("окно в исходном файле: 582.9-710.6 с (центр фразы ~644.8-650.5)\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print(r["text"])
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/results
+          cp out/dud2018_predtecha_largev3_words.json out/dud2018_predtecha_largev3_segments.json out/dud2018_predtecha_largev3_text.txt f006/results/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/results/dud2018_predtecha_largev3_words.json f006/results/dud2018_predtecha_largev3_segments.json f006/results/dud2018_predtecha_largev3_text.txt
+          git commit -m "F006: large-v3 сверка фрагмента про предтечу/пророка (Дудь 2018)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
