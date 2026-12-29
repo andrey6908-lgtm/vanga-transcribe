@@ -413,6 +413,12 @@ def ov_slovo(ov, t, dur, frame):
     text = ov["text"].upper(); style = ov.get("style", "vspyshka"); zone = ov.get("zone", "center")
     color = {"white": C.WHITE, "red": C.RED}.get(ov.get("color"), C.WHITE)
     px = int(ov.get("px", 150)); x, y = zone_xy(zone)
+    if zone in ("tl", "tr", "top"):   # клампинг по вертикали для зон-краёв — «АЛЯСКА» резалась
+        # сверху (текст поднимается над базовой линией почти на весь px), 6-й круг
+        y = max(y, SAFE_Y + px * 0.85)
+    if zone in ("top", "center") and any(o.get("type") == "ramka" for o in frame.get("overlays", [])):
+        y = max(y, KARTA_TOP + 130 + 70)   # ramka держит верхнюю левую зону — slovo не заезжает на
+        # неё, даже с allow_overlap (визуально плохо, не только гейт), B02_020_1, 6-й круг
     k = _fade_k(t, dur, 0.3, 0.25)
     im = C.layer(); d = ImageDraw.Draw(im)
     yy = y + drift(t, 3.0, 0.5)
@@ -459,10 +465,14 @@ def ov_slovo(ov, t, dur, frame):
         line_x0 = xd if anchor == "ls" else (xd - tw if anchor == "rs" else xd - tw / 2)
         d.line([line_x0 * SS, yy * SS, (line_x0 + lx) * SS, yy * SS], fill=C.RED + (int(255 * k),), width=8 * SS)
         return C.done(im)
-    if style == "otpechatok":   # оттиск: двойная экспозиция чуть смещённой копии (эффект печати)
+    if style == "otpechatok":   # оттиск: двойная экспозиция чуть смещённой копии (эффект печати);
+        # всегда с тёмной подложкой 60% — без неё текст терялся на пёстром/жёлто-красном фоне
+        # (B04_042_2 «С 1949 ГОДА» на заборе, 6-й круг, п.9)
         f = C.font("head", px * SS)
         tw = C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), text, f, 0.08) / SS
         anchor, xd = _slovo_anchor_and_x(zone, x, tw)
+        bx0 = xd if anchor == "ls" else (xd - tw if anchor == "rs" else xd - tw / 2)
+        d.rectangle([(bx0 - 20) * SS, (yy - px * 0.9) * SS, (bx0 + tw + 20) * SS, (yy + px * 0.25) * SS], fill=(8, 8, 10, int(255 * 0.6 * k)))
         C.tracked(d, xd * SS + 3 * SS, yy * SS + 3 * SS, text, f, color + (int(110 * k),), 0.08, anchor)
         C.tracked(d, xd * SS, yy * SS, text, f, color + (int(255 * k),), 0.08, anchor)
         return C.done(im)
@@ -506,7 +516,14 @@ def ov_chislo(ov, t, dur, frame):
     # дата ≥64px, красная полоса сверху (была «крошечная карточка» 180×120/36px, п.4, 6-й круг)
     items = ov.get("items") or ov.get("years", []); n = max(1, len(items))
     tile_w, tile_h, gap = 320, 240, 24; stripe_h = 44
-    total_w = n * tile_w + (n - 1) * gap; x_start = max(SAFE_X + 20, (W - total_w) / 2); y_mid = H * 0.42
+    total_w = n * tile_w + (n - 1) * gap
+    zone = ov.get("zone", "center")   # уважать зону (была всегда в центре, падала на лицо — B03_028_2, 6-й круг)
+    if zone in ("tl", "bl", "left"): x_start = SAFE_X + 20
+    elif zone in ("tr", "br", "right"): x_start = W - SAFE_X - 20 - total_w
+    else: x_start = max(SAFE_X + 20, (W - total_w) / 2)
+    if zone in ("tl", "tr", "top"): y_mid = SAFE_Y + 180
+    elif zone in ("bl", "br", "bottom"): y_mid = H - SAFE_Y - 220
+    else: y_mid = H * 0.42
     im = C.layer(); d = ImageDraw.Draw(im)
     step = float(ov.get("stagger", min(0.22, max(0.06, dur / (n + 1)))))
     for i, it in enumerate(items):
@@ -528,8 +545,43 @@ def ov_chislo(ov, t, dur, frame):
 
 
 # ───────────────────────────────────────── dokument (podlet | razvorot | fonar)
+def _ov_dokument_citata(ov, t, dur, frame):
+    """цитата без скана (нет документа, только перевод) — карточка по размеру текста, не полный
+    скан-формат (была «почти пустая карточка», B04_039_1, 6-й круг, п.3). perevod: "EN — RU"."""
+    k = C.clamp(t / 0.45)
+    quote = ov.get("perevod", "")
+    q_en, _, q_ru = quote.partition(" — ")
+    pad = 40; maxw = int(W * 0.5) - 2 * pad
+    lines_en = C.wrap(q_en, "serif_i", 48, maxw) if q_en else []
+    lines_ru = C.wrap(q_ru, "serif", 44, maxw) if q_ru else []
+    lh_en, lh_ru = 48 * 1.3, 44 * 1.3
+    text_h = len(lines_en) * lh_en + (24 if lines_ru else 0) + len(lines_ru) * lh_ru
+    cw, ch = int(W * 0.5), int(text_h + 2 * pad)
+    card = Image.new("RGB", (cw, ch), (225, 219, 203)); cd = ImageDraw.Draw(card)
+    yy_ = pad
+    for ln in lines_en:
+        cd.text((pad, yy_), ln, font=C.font("serif_i", 48), fill=(40, 34, 26)); yy_ += lh_en
+    if lines_ru: yy_ += 24
+    for ln in lines_ru:
+        cd.text((pad, yy_), ln, font=C.font("serif", 44), fill=(70, 64, 54)); yy_ += lh_ru
+    pos = ov.get("pos", "center")
+    if pos in ("left", "right"):
+        x0 = SAFE_X + 20 if pos == "left" else W - SAFE_X - 20 - cw; y0 = H // 2 - ch // 2
+    else:
+        x, y = zone_xy(pos); x0, y0 = x - cw // 2, y - ch // 2
+    shadow, pad_s = C.shadow_box((cw, ch), blur=24, a=170)
+    im = C.layer()
+    shadow_ss = shadow.resize((shadow.size[0] * SS, shadow.size[1] * SS), Image.LANCZOS)
+    im.alpha_composite(shadow_ss.convert("RGBA"), ((x0 - pad_s) * SS, (y0 - pad_s) * SS))
+    cardc = card.resize((cw * SS, ch * SS), Image.LANCZOS).convert("RGBA")
+    cardc.putalpha(int(255 * C.clamp(k * 3)))
+    im.alpha_composite(cardc, (x0 * SS, y0 * SS))
+    return C.done(im)
+
+
 def ov_dokument(ov, t, dur, frame):
     style = ov.get("style", "podlet"); k = C.clamp(t / 0.45)
+    if not ov.get("asset") and ov.get("perevod"): return _ov_dokument_citata(ov, t, dur, frame)
     word = ov.get("word", "")
     if len(word) > 8: raise SystemExit("ДВИЖОК: dokument.word длиннее 8 букв (%r) — кадр %s" % (word, frame.get("id")))
     pos = ov.get("pos", "right"); half = ov.get("size") == "half"
@@ -569,10 +621,15 @@ def ov_dokument(ov, t, dur, frame):
     cardc.putalpha(int(255 * C.clamp(k * 3)))
     im.alpha_composite(cardc, (x0 * SS, y0 * SS))
     out = C.done(im)
-    if style == "fonar":   # пятно фонаря ходит по документу (fx.lampa отдаёт RGB — возвращаем RGBA,
-        # иначе дальше compose() падает на alpha_composite «images do not match», режим, не размер)
+    if style == "fonar":   # пятно фонаря ходит по документу. БЫЛ КРИТИЧНЫЙ БАГ (блоки 5-6, 6-й
+        # круг): fx.lampa() возвращает RGB (теряет альфу прозрачного фона), а голый .convert("RGBA")
+        # делает альфу =255 ВЕЗДЕ — весь кадр покрывался непрозрачным «фонарным» чёрным поверх base
+        # photo/video. Теперь переносим ИСХОДНУЮ альфу (прозрачно всюду, кроме карточки) обратно.
+        orig_alpha = out.split()[3]
         lx = x0 + cw * (0.3 + 0.4 * C.smoother(C.clamp(t / max(dur, 0.1))))
-        out = fx.lampa(out, lx, y0 + ch * 0.4, r=900, dark=0.1, cone=0.85).convert("RGBA")
+        lit = fx.lampa(out, lx, y0 + ch * 0.4, r=900, dark=0.1, cone=0.85).convert("RGBA")
+        lit.putalpha(orig_alpha)
+        out = lit
     if word:
         lay = C.text_layer([word.upper()], "head", 70, C.WHITE, x0 + cw // 2, y0 - 50, "ms", 0.06, a=C.clamp(t / 0.3))
         out = C.over(out, lay)
@@ -617,6 +674,14 @@ KM_PER_DEG = 111.0
 NAMED_SEAS = [("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5), ("ЧЁРНОЕ МОРЕ", 34.5, 43.0), ("БАРЕНЦЕВО МОРЕ", 40.0, 72.0),
               ("СРЕДИЗЕМНОЕ МОРЕ", 18.0, 36.0), ("КАСПИЙСКОЕ МОРЕ", 50.5, 42.0),
               ("СЕВЕРНЫЙ ЛЕДОВИТЫЙ ОКЕАН", 60.0, 78.0), ("ТИХИЙ ОКЕАН", 160.0, 50.0), ("АТЛАНТИЧЕСКИЙ ОКЕАН", -30.0, 40.0)]
+SHORT_COUNTRY = {   # длинные официальные названия NAME_RU сокращены для подписи карты (особенно
+    # тесно на small-панели 520×380, п.«а», блок 1, 6-й круг)
+    "КИТАЙСКАЯ НАРОДНАЯ РЕСПУБЛИКА": "КИТАЙ", "РОССИЙСКАЯ ФЕДЕРАЦИЯ": "РОССИЯ",
+    "СОЕДИНЁННЫЕ ШТАТЫ АМЕРИКИ": "США", "СОЕДИНЕННЫЕ ШТАТЫ АМЕРИКИ": "США",
+    "ИСЛАМСКАЯ РЕСПУБЛИКА ИРАН": "ИРАН", "РЕСПУБЛИКА КОРЕЯ": "ЮЖНАЯ КОРЕЯ",
+    "КОРЕЙСКАЯ НАРОДНО-ДЕМОКРАТИЧЕСКАЯ РЕСПУБЛИКА": "СЕВЕРНАЯ КОРЕЯ",
+    "СОЕДИНЁННОЕ КОРОЛЕВСТВО": "ВЕЛИКОБРИТАНИЯ", "ФЕДЕРАТИВНАЯ РЕСПУБЛИКА ГЕРМАНИЯ": "ГЕРМАНИЯ",
+}
 _OKNO_CACHE = {}
 
 
@@ -634,6 +699,26 @@ def _window_feature_count(okno):
                 if nm: names.add(nm)
     has_sea = any(okno.lon[0] <= slon <= okno.lon[1] and okno.lat[0] <= slat <= okno.lat[1] for _, slon, slat in NAMED_SEAS)
     return len(names), has_sea
+
+
+def _ne_feat_match(props, codes, name):
+    if codes and props.get("ISO_A3") in codes: return True
+    if name:
+        nm = name.strip().lower()
+        for key in ("ADMIN", "NAME", "NAME_EN", "NAME_RU"):
+            v = props.get(key)
+            if v and str(v).strip().lower() == nm: return True
+    return False
+
+
+def _country_rings(codes=None, name=None):
+    """полигоны стран из ne50 по ISO_A3 (countries: ["UKR",...]) или имени (region: "Bosnia and
+    Herzegovina") — зона/линия как настоящий контур региона, не прямоугольник (6-й круг)."""
+    out = []
+    for ft in K.feats():
+        if _ne_feat_match(ft.get("properties", {}), codes, name):
+            out.extend(K.rings(ft))
+    return out
 
 
 def _okno_for_points(points, zones=None, scale="city", lines=None):
@@ -668,8 +753,14 @@ def _okno_for_points(points, zones=None, scale="city", lines=None):
 
 
 def ov_karta(ov, t, dur, frame):
-    style = ov.get("style", "kolco"); points = ov.get("points", []); zones = ov.get("zones", []); lines = ov.get("lines", [])
+    style = ov.get("style", "kolco"); points = ov.get("points", []); zones = list(ov.get("zones", []) or []); lines = ov.get("lines", [])
     scale = ov.get("scale", "city")
+    region_rings = []
+    if ov.get("countries"): region_rings += _country_rings(codes=set(ov["countries"]))
+    if ov.get("region"): region_rings += _country_rings(name=ov["region"])
+    if ov.get("region_poly"): region_rings.append([(p["lon"], p["lat"]) for p in ov["region_poly"]])
+    if region_rings:
+        zones = zones + [{"name": "", "coords": [{"lon": lo, "lat": la} for (lo, la) in ring]} for ring in region_rings]
     small = ov.get("size") == "small"   # панель 520×380 в углу, подписи 32/28px (п.11, 6-й круг)
     pw, ph = (520, 380) if small else (int(W * 0.58), H - KARTA_TOP - (SAFE_Y + 50))
     okno_geo = _okno_for_points(points, zones, scale, lines)
@@ -717,6 +808,15 @@ def ov_karta(ov, t, dur, frame):
         pts = okno.pts([(p["lon"], p["lat"]) for p in z.get("coords", [])])
         if not pts: continue
         za = 60 * kk
+        if style == "liniya":   # зона/регион обводкой 8px со свечением (countries/region/region_poly,
+            # не заливкой) — настоящий контур страны/области, 6-й круг
+            glow_poly = Image.new("RGBA", lay.size, (0, 0, 0, 0)); gpd = ImageDraw.Draw(glow_poly)
+            ppts = [(px_ * SS, py_ * SS) for px_, py_ in pts]
+            gpd.polygon(ppts, outline=line_col + (200,), width=16 * SS)
+            lay.alpha_composite(glow_poly.filter(ImageFilter.GaussianBlur(int(6 * SS))))
+            dl = ImageDraw.Draw(lay)
+            dl.polygon(ppts, outline=line_col + (255,), width=8 * SS)
+            continue
         if style == "znachki":   # 5-7 пульсирующих красных точек по периметру зоны (вместо заливки
             # квадратом «войска у границы», п.7в, 6-й круг) — вместо розового квадрата
             n_dots = 6; peri = [(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
@@ -765,18 +865,25 @@ def ov_karta(ov, t, dur, frame):
         dl.ellipse([(x - 5) * SS, (y - 5) * SS, (x + 5) * SS, (y + 5) * SS], fill=C.WHITE + (255,))
         C.tracked(dl, (x + 16) * SS, (y - 12) * SS, p.get("name", "").upper(), C.font("head_l", (32 if small else 44) * SS),
                   (40, 40, 40, 255), 0.08, "ls", stroke_width=2 * SS, stroke_fill=C.WHITE + (255,))
-    # подпись страны/моря мелким серым 28px для 2-3 ориентиров — автоматически из geojson (п.7, 29.12)
+    # подпись страны/моря мелким серым 28px для 2-3 ориентиров — автоматически из geojson (п.7, 29.12);
+    # на small-панели — не больше 1 страны + 1 моря, длинные названия сокращены (были «в кучу» на
+    # 520×380, п.«а», блок 1, 6-й круг)
     label_cands.sort(key=lambda c: -c[0])
     seen_names = set(); dedup = []
     for cand in label_cands:
-        if cand[3] in seen_names: continue
-        seen_names.add(cand[3]); dedup.append(cand)
-    for _area, lx, ly, lname in dedup[:3]:   # тёмно-серые жирные с белой обводкой — были бледно-серые (п.7б, 6-й круг)
+        nm = SHORT_COUNTRY.get(cand[3], cand[3])
+        if nm in seen_names: continue
+        seen_names.add(nm); dedup.append((cand[0], cand[1], cand[2], nm))
+    max_country = 1 if small else 3
+    for _area, lx, ly, lname in dedup[:max_country]:   # тёмно-серые жирные с белой обводкой (п.7б, 6-й круг)
         C.tracked(dl, lx * SS, ly * SS, lname, C.font("head_l", 28 * SS), (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
+    sea_drawn = 0; max_sea = 1 if small else 3
     for sname, slon, slat in NAMED_SEAS:
+        if sea_drawn >= max_sea: break
         if okno.lon[0] <= slon <= okno.lon[1] and okno.lat[0] <= slat <= okno.lat[1]:
             sx, sy = okno.xy(slon, slat)
             C.tracked(dl, sx * SS, sy * SS, sname, C.font("head_l", 28 * SS), (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
+            sea_drawn += 1
     date = ov.get("date"); sub = " · ".join(v for v in (date, "карта условная") if v)
     C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (210,), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
@@ -872,6 +979,39 @@ def has_diagramma(frame):
     return any(ov.get("type") == "diagramma" for ov in frame.get("overlays", []))
 
 
+# ───────────────────────────────────────── подпись по имени файла (реестр sources*.tsv — на H:,
+# в облаке его нет; разбор имени — страховка, чтобы НИКОГДА не показывать «архив·источник см.
+# титры», его слово 29.12, 6-й круг): "1994_Boris_Yeltsin_With_President..." → "БОРИС ЕЛЬЦИН · 1994"
+CAPTION_NAME_RU = {"yeltsin": "Борис Ельцин", "albright": "Мадлен Олбрайт", "clinton": "Билл Клинтон",
+                   "putin": "Владимир Путин", "gore": "Альберт Гор", "kennan": "Джордж Кеннан",
+                   "primakov": "Евгений Примаков", "gorbachev": "Михаил Горбачёв", "yuriev": "Юрьев"}
+
+
+def _caption_from_filename(asset):
+    if not asset: return None, None
+    m = re.search(r"(19|20)\d{2}", asset)
+    year = m.group(0) if m else None
+    low = asset.lower()
+    who = None
+    for key, ru in CAPTION_NAME_RU.items():
+        if key in low: who = ru; break
+    return who, year
+
+
+def resolve_caption_fallback(frame):
+    """who/year не заданы явно в overlay — ищем ассет (foto/dokument оверлей или base.photo) и
+    разбираем имя файла; источник помечаем «по реестру» (не технической заглушкой)."""
+    asset = None
+    for ov in frame.get("overlays", []):
+        if ov.get("type") in ("foto", "dokument") and ov.get("asset"):
+            asset = ov["asset"]; break
+    if not asset and frame.get("base", {}).get("type") == "photo":
+        asset = frame["base"].get("asset")
+    who, year = _caption_from_filename(asset)
+    if not who and not year: return None, None, None
+    return who, year, ("по реестру" if (who or year) else None)
+
+
 def ov_diagramma(ov, t, dur, frame):
     """полоса 96px (y 960-1056), подложка 55% чёрная, красные столбики-огибающая зеркально вверх-вниз
     от средней линии (ширина 6px, шаг 9px) в окне ±3с вокруг «сейчас» (белая черта по центру), слева
@@ -925,10 +1065,15 @@ def ov_ramka(ov, t, dur, frame):
     k = _fade_k(t, dur)
     x0 = SAFE_X + 10; y0 = KARTA_TOP
     d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    tw = C.text_w(d0, label, C.font("head_l", MIN_PX * SS), 0.1) / SS
-    bw = min(W - 2 * SAFE_X, tw + 32); bh = MIN_PX + 20
+    maxw = W * 0.72   # не шире 72% кадра — иначе длинная строка доходила до знака АП и «резалась
+    # логотипом» (B01_001_1, 6-й круг, доклад по блоку 1) — переносим на 2 строки
+    lines = C.wrap(label, "head_l", MIN_PX, maxw, 0.1)[:2]
+    tw = max(C.text_w(d0, ln, C.font("head_l", MIN_PX * SS), 0.1) / SS for ln in lines)
+    bw = min(maxw, tw + 32); line_h = MIN_PX * 1.3; bh = int(line_h * len(lines) + 16)
     d.rectangle([x0 * SS, y0 * SS, (x0 + bw) * SS, (y0 + bh) * SS], fill=(8, 8, 10, int(255 * 0.6 * k)))
-    C.tracked(d, (x0 + 16) * SS, (y0 + bh * 0.72) * SS, label, C.font("head_l", MIN_PX * SS), C.WHITE + (int(240 * k),), 0.1)
+    for i, ln in enumerate(lines):
+        yy = y0 + (i + 1) * line_h - line_h * 0.28
+        C.tracked(d, (x0 + 16) * SS, yy * SS, ln, C.font("head_l", MIN_PX * SS), C.WHITE + (int(240 * k),), 0.1)
     return C.done(im)
 
 
@@ -1303,9 +1448,14 @@ def ov_caption(ov, t, dur, frame):
     """«кто/что · год · источник», 32px, слева внизу (или слева вверху, если внизу занято диаграммой
     или plashka), тёмная полупрозрачная подложка под строкой. На golos-планах подпись несёт ramka —
     caption здесь не рисуем вообще (решение режиссёра 29.12, 6-й круг, п.2: техническую заглушку
-    «архив · источник см. титры» никогда не показывать — если подписи нет, об этом говорит гейт)."""
+    «архив · источник см. титры» никогда не показывать — если подписи нет, об этом говорит гейт).
+    Если who/year не заданы явно — пробуем разобрать имя файла фото (реестр sources*.tsv лежит на
+    H:, в облаке его нет) через resolve_caption_fallback()."""
     if frame.get("kind") == "golos": return None
     parts = [v for v in (ov.get("who"), ov.get("year"), ov.get("source")) if v]
+    if not parts:
+        who, year, src = resolve_caption_fallback(frame)
+        parts = [v for v in (who, year, src) if v]
     text = " · ".join(parts).upper()
     if not text: return None
     k = _fade_k(t, dur)

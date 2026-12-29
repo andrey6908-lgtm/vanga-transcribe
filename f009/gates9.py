@@ -141,18 +141,25 @@ def _rect_for(ov, frame):
         # отсюда 62 ложных «текст на текст» — chislo реально в центре/верху, не внизу)
         mode = ov.get("mode", "schetchik")
         if mode == "lenta": return (S.SAFE_X, S.H / 2 - 110, S.W - S.SAFE_X, S.H / 2 + 110)
-        if mode == "listki":   # плитки 320×240 (было 180×120 — «крошечные карточки», п.4, 6-й круг)
+        if mode == "listki":   # плитки 320×240 (было 180×120 — «крошечные карточки», п.4, 6-й круг);
+            # уважает zone (было всегда в центре — падало на лицо, B03_028_2, 6-й круг)
             n = max(1, len(ov.get("items") or ov.get("years", [])))
             tw = n * 320 + (n - 1) * 24
-            cy = S.H * 0.42
-            return (S.W / 2 - tw / 2, cy - 160, S.W / 2 + tw / 2, cy + 160)
+            zn = ov.get("zone", "center")
+            if zn in ("tl", "bl", "left"): x0 = S.SAFE_X + 20
+            elif zn in ("tr", "br", "right"): x0 = S.W - S.SAFE_X - 20 - tw
+            else: x0 = S.W / 2 - tw / 2
+            if zn in ("tl", "tr", "top"): cy = S.SAFE_Y + 180
+            elif zn in ("bl", "br", "bottom"): cy = S.H - S.SAFE_Y - 220
+            else: cy = S.H * 0.42
+            return (x0, cy - 160, x0 + tw, cy + 160)
         return (S.W / 2 - 320, S.H / 2 - 150, S.W / 2 + 320, S.H / 2 + 220)   # schetchik
     if typ == "split":   # подписи половин — верх каждой половины, не низ (ov_split, 5-й круг)
         return (S.W * 0.08, S.SAFE_Y + 20, S.W * 0.92, S.SAFE_Y + 120)
     if typ == "ramka":   # подпись ov_ramka теперь в верхней левой зоне, не внизу под диаграммой
-        # (была коллизия с полосой 96px, п.2, 6-й круг)
+        # (была коллизия с полосой 96px, п.2, 6-й круг); до 2 строк, не шире 72% кадра (блок 1)
         x0, y0 = S.SAFE_X + 10, S.KARTA_TOP
-        return (x0, y0, x0 + 700, y0 + 64)
+        return (x0, y0, x0 + S.W * 0.72, y0 + 130)
     if typ == "dokument":   # ov_dokument ровно: pos left|right — у своего края (SAFE_X), не по
         # центру zone_xy (там card шириной ~0.46 кадра уходила за край — баг был всегда, не
         # только у size="half", нашёлся по пути к п.11, 6-й круг); pos=center — по центру кадра.
@@ -294,7 +301,10 @@ def _karta_key(ov):
     for ln in ov.get("lines", []) or []:
         for p in ln.get("points", []) or []:
             coords.append((round(p.get("lon", 0.0), 1), round(p.get("lat", 0.0), 1)))
-    return (ov.get("style"), tuple(sorted(names)), tuple(sorted(coords)))
+    countries = tuple(sorted(ov.get("countries", []) or []))
+    region = ov.get("region")
+    region_poly = tuple(sorted((round(p.get("lon", 0.0), 1), round(p.get("lat", 0.0), 1)) for p in (ov.get("region_poly") or [])))
+    return (ov.get("style"), tuple(sorted(names)), tuple(sorted(coords)), countries, region, region_poly)
 
 
 def gate_repeat(frames, bad):
@@ -369,10 +379,15 @@ def gate_empty_frame(frames, bad):
     Рендерим середину плана по-настоящему (это и есть «наложение видно или нет») и меряем среднюю
     яркость; < 4% — падение. Единственный гейт, которому нужен реальный рендер кадра, а не только
     текст JSON — иначе эту дыру нечем поймать до прогона."""
+    PARTIAL_OVERLAY_TYPES = {"dokument", "karta", "foto"}   # занимают часть кадра — вокруг них
+    # base=none даёт чёрный фон вместо живой картинки (B02_025_1/B05_046_1 и т.п., блоки 5-6, 6-й круг)
     for f in frames:
         if f.get("base", {}).get("type") != "none": continue
         if f.get("final_black") or f.get("note") == "allow_bare" or f.get("allow_bare"): continue   # намеренный
         # чёрный кадр в конце фильма (final_black) или иной разрешённый голый план — не брак (6-й круг)
+        if any(ov.get("type") in PARTIAL_OVERLAY_TYPES for ov in f.get("overlays", [])):
+            bad.append("ПУСТОЙ КАДР: план %s — base=none под dokument/karta/foto (чёрный фон вокруг карточки, нужна база video/photo)" % f["id"])
+            continue
         tmid = (float(f["t0"]) + float(f["t1"])) / 2.0
         img = S.compose(f, tmid)
         br = S.frame_brightness(img)
@@ -391,7 +406,14 @@ def gate_caption_required(frames, bad):
         if f.get("base", {}).get("type") not in ("photo", "video"): continue
         ovs = f.get("overlays", [])
         golos = f.get("kind") == "golos"
-        has_caption = any(ov.get("type") in S.CAPTION_TYPES and not (golos and ov.get("type") == "caption") for ov in ovs)
+        def _counts(ov):
+            if ov.get("type") not in S.CAPTION_TYPES: return False
+            if golos and ov.get("type") == "caption": return False
+            if ov.get("type") == "caption":   # пустой caption (ни полей, ни разборчивого имени файла) не защитывается
+                parts = [v for v in (ov.get("who"), ov.get("year"), ov.get("source")) if v]
+                if not parts and not any(S.resolve_caption_fallback(f)): return False
+            return True
+        has_caption = any(_counts(ov) for ov in ovs)
         if has_caption: continue
         if f.get("no_caption"):
             if any(ov.get("type") == "plashka" for ov in ovs): continue
