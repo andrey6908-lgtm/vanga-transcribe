@@ -359,25 +359,52 @@ def _fade_k(t, dur, fi=0.3, fo=0.25):
     return min(C.clamp(t / fi), C.clamp((dur - t) / fo) if dur > fo else 1.0)
 
 
+def _slovo_anchor_and_x(zone, x, tw):
+    """leftanchor/rightanchor/center по зоне + жёсткий клампинг внутрь полей 96/54 — слово никогда
+    не обрезается об край кадра ни в одном кадре анимации (otpechatok/pechat центрировались в
+    zone_xy("bl") — зоне, задуманной как ЛЕВЫЙ край, из-за чего левая половина слова уходила за
+    x<0; решение режиссёра 29.12, 6-й круг, п.5)."""
+    if zone in ("bl", "tl", "left"):
+        return "ls", C.clamp(x, SAFE_X, W - SAFE_X - tw)
+    if zone in ("br", "tr", "right"):
+        return "rs", C.clamp(x, SAFE_X + tw, W - SAFE_X)
+    return "ms", C.clamp(x, SAFE_X + tw / 2, W - SAFE_X - tw / 2)
+
+
 # ───────────────────────────────────────── plashka («кто · где · когда»)
 def ov_plashka(ov, t, dur, frame):
+    """«кто · где · когда» — ВЕСЬ текст, многострочно, если не влезает в поля 96/54 (была беда:
+    рисовалась только lines[0] от fit_lines — отсюда «БУДАПЕШТ»/«БИЛЛ» вместо полной строки, п.1,
+    6-й круг). На golos-планах (там всегда диаграмма на нижних 96px) зона bl/br/bottom принудительно
+    переносится в tl/tr, чтобы не пересекаться с полосой (п.12, 6-й круг)."""
     text = " · ".join(v for v in (ov.get("who"), ov.get("where"), ov.get("when")) if v) or ov.get("text", "")
     text = text.upper()
-    zone = ov.get("zone", "bl"); k = _fade_k(t, dur)
-    x0, y0 = zone_xy(zone); bh = 90
-    if zone in ("bl", "br", "bottom") and has_diagramma(frame):   # п.2, 29.12: плашка не пересекает полосу диаграммы — ставим НАД ней
-        y0 = min(y0, VOICE_BAND_Y0 - bh - 14)
+    zone = ov.get("zone", "bl")
+    if frame.get("kind") == "golos" and zone in ("bl", "br", "bottom"):
+        zone = "tr" if zone == "br" else "tl"
+    k = _fade_k(t, dur)
+    x0, y0 = zone_xy(zone)
     pad_x = 30
-    lines, px = C.fit_lines([text], "head_r", MIN_PX, W - 2 * SAFE_X - 2 * pad_x, "ls", 0.08)
+    maxw = W - 2 * SAFE_X - 2 * pad_x
+    px = MIN_PX
     d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    tw = C.text_w(d0, lines[0], C.font("head_r", px * SS), 0.08) / SS
+    lines = C.wrap(text, "head_r", px, maxw, 0.08)
+    if len(lines) > 3:
+        px = max(32, int(px * 0.8)); lines = C.wrap(text, "head_r", px, maxw, 0.08)
+    line_h = px * 1.3
+    bh = int(line_h * len(lines) + 24)
+    if zone in ("bl", "br", "bottom") and has_diagramma(frame):   # запасной путь, если зона всё же осталась снизу
+        y0 = min(y0, VOICE_BAND_Y0 - bh - 14)
+    tw = max(C.text_w(d0, ln, C.font("head_r", px * SS), 0.08) / SS for ln in lines)
     bw = min(W - 2 * SAFE_X, tw + 2 * pad_x)
     if zone in ("br", "tr"): x0 -= bw
     yoff = drift(t, 2.0, 0.5)
     im = C.layer(); d = ImageDraw.Draw(im)
     d.rectangle([x0 * SS, (y0 + yoff) * SS, (x0 + bw) * SS, (y0 + yoff + bh) * SS], fill=(8, 8, 10, int(255 * 0.62 * k)))
     d.rectangle([x0 * SS, (y0 + yoff) * SS, (x0 + 6) * SS, (y0 + yoff + bh) * SS], fill=C.RED + (int(255 * k),))
-    C.tracked(d, (x0 + pad_x) * SS, (y0 + yoff + bh * 0.66) * SS, lines[0], C.font("head_r", px * SS), C.WHITE + (int(255 * k),), 0.08)
+    for i, ln in enumerate(lines):
+        yy = y0 + yoff + (i + 1) * line_h - line_h * 0.3
+        C.tracked(d, (x0 + pad_x) * SS, yy * SS, ln, C.font("head_r", px * SS), C.WHITE + (int(255 * k),), 0.08)
     return C.done(im)
 
 
@@ -404,7 +431,9 @@ def ov_slovo(ov, t, dur, frame):
                 C.tracked(d, xx * SS, yy_r * SS, text, f, color + (255,), 0.08, "ls")
                 xx -= period
         return C.done(im)
-    if style == "pechat":   # штамп: удар сверху с перелётом, рамка контуром (как f005 stamp())
+    if style == "pechat":   # штамп: удар сверху с перелётом, рамка контуром (как f005 stamp());
+        # въезд ≤0,3с (kk из out_back за k≤0,3 почти 1), карта клампится в поля целиком (не только
+        # центр), а не центрируется в zone_xy — отсюда обрезанные «ПРЕДИЛА» на зоне bl (п.5, 6-й круг)
         kk = C.out_back(C.clamp(k)); ang = -6 * (1 - kk)
         f = C.font("head", int(px * SS))
         tw = C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), text, f, 0.1) / SS
@@ -414,24 +443,35 @@ def ov_slovo(ov, t, dur, frame):
         C.tracked(cd, (20 + w / 2) * SS, (20 + h * 0.78) * SS, text, f, color + (255,), 0.1, "ms")
         card = card.rotate(ang, Image.BICUBIC, expand=True)
         card = card.resize((max(2, int(card.size[0] / SS)), max(2, int(card.size[1] / SS))), Image.LANCZOS)
-        im.alpha_composite(card.convert("RGBA"), (int(x - card.size[0] / 2), int(yy - card.size[1] / 2)))
+        cw_, ch_ = card.size
+        if zone in ("bl", "tl", "left"): x0 = x
+        elif zone in ("br", "tr", "right"): x0 = x - cw_
+        else: x0 = x - cw_ / 2
+        x0 = C.clamp(x0, SAFE_X, W - SAFE_X - cw_)
+        im.alpha_composite(card.convert("RGBA"), (int(x0), int(yy - ch_ / 2)))
         return C.alpha(im, C.clamp(k * 3))
     if style == "zacherknuto":   # слово перечёркнуто красной чертой, дочерчивается
         kk = C.out_cubic(C.clamp(t / max(dur * 0.5, 0.2)))
-        C.tracked(d, x * SS, yy * SS, text, C.font("head", px * SS), color + (int(255 * k),), 0.08, "ms")
         tw = C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), text, C.font("head", px * SS), 0.08) / SS
+        anchor, xd = _slovo_anchor_and_x(zone, x, tw)
+        C.tracked(d, xd * SS, yy * SS, text, C.font("head", px * SS), color + (int(255 * k),), 0.08, anchor)
         lx = tw * kk
-        d.line([(x - tw / 2) * SS, yy * SS, (x - tw / 2 + lx) * SS, yy * SS], fill=C.RED + (int(255 * k),), width=8 * SS)
+        line_x0 = xd if anchor == "ls" else (xd - tw if anchor == "rs" else xd - tw / 2)
+        d.line([line_x0 * SS, yy * SS, (line_x0 + lx) * SS, yy * SS], fill=C.RED + (int(255 * k),), width=8 * SS)
         return C.done(im)
     if style == "otpechatok":   # оттиск: двойная экспозиция чуть смещённой копии (эффект печати)
         f = C.font("head", px * SS)
-        C.tracked(d, x * SS + 3 * SS, yy * SS + 3 * SS, text, f, color + (int(110 * k),), 0.08, "ms")
-        C.tracked(d, x * SS, yy * SS, text, f, color + (int(255 * k),), 0.08, "ms")
+        tw = C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), text, f, 0.08) / SS
+        anchor, xd = _slovo_anchor_and_x(zone, x, tw)
+        C.tracked(d, xd * SS + 3 * SS, yy * SS + 3 * SS, text, f, color + (int(110 * k),), 0.08, anchor)
+        C.tracked(d, xd * SS, yy * SS, text, f, color + (int(255 * k),), 0.08, anchor)
         return C.done(im)
     # vspyshka (по умолчанию): въезжает снизу с масштабом + белая вспышка на старте
     kk = C.out_cubic(C.clamp(k))
     f = C.font("head", int(px * (0.82 + 0.18 * kk)) * SS)
-    C.tracked(d, x * SS, (yy + (1 - kk) * 60) * SS, text, f, color + (int(255 * C.smoother(k)),), 0.1, "ms")
+    tw = C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), text, f, 0.1) / SS
+    anchor, xd = _slovo_anchor_and_x(zone, x, tw)
+    C.tracked(d, xd * SS, (yy + (1 - kk) * 60) * SS, text, f, color + (int(255 * C.smoother(k)),), 0.1, anchor)
     out = C.done(im)
     if t < 0.12:
         flash = Image.new("RGBA", (W, H), (255, 255, 255, int(160 * (1 - t / 0.12))))
@@ -447,18 +487,23 @@ def ov_chislo(ov, t, dur, frame):
         kk = C.clamp(t / max(dur * 0.92, 0.3)); cur = int(round(a + (b - a) * kk))
         k = _fade_k(t, dur, 0.25, 0.25)
         return C.text_layer([str(cur)], "head", 220, C.RED, W / 2, H / 2 + 70 + drift(t, 4, 0.4), "ms", 0.02, a=k)
-    if mode == "lenta":   # лента годов едет
+    if mode == "lenta":   # лента годов едет; ни одна надпись не выходит за поля 96/54 ни в одном
+        # кадре — клампим позицию отрисовки (была обрезана правым краем кадра, п.4, 6-й круг)
         years = ov.get("years", []); speed = float(ov.get("speed", 260.0))
         im = C.layer(); d = ImageDraw.Draw(im); y = H / 2
+        f = C.font("head", 150 * SS); dmeas = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
         x = W - speed * t + 200
         for yr in years:
+            txt = str(yr); tw = C.text_w(dmeas, txt, f, 0.04) / SS
             if -200 < x < W + 200:
-                C.tracked(d, x * SS, y * SS, str(yr), C.font("head", 150 * SS), C.WHITE + (230,), 0.04, "ms")
+                xi = C.clamp(x, SAFE_X + tw / 2, W - SAFE_X - tw / 2)
+                C.tracked(d, xi * SS, y * SS, txt, f, C.WHITE + (230,), 0.04, "ms")
             x += 420
         return C.done(im)
-    # listki — листки календаря срываются по одному (как f011 ov_date_strip)
+    # listki — листки календаря срываются по одному (как f011 ov_date_strip); плитка ≥320×240,
+    # дата ≥64px, красная полоса сверху (была «крошечная карточка» 180×120/36px, п.4, 6-й круг)
     items = ov.get("items") or ov.get("years", []); n = max(1, len(items))
-    tile_w, tile_h, gap = 180, 120, 16
+    tile_w, tile_h, gap = 320, 240, 24; stripe_h = 44
     total_w = n * tile_w + (n - 1) * gap; x_start = max(SAFE_X + 20, (W - total_w) / 2); y_mid = H * 0.42
     im = C.layer(); d = ImageDraw.Draw(im)
     step = float(ov.get("stagger", min(0.22, max(0.06, dur / (n + 1)))))
@@ -469,9 +514,12 @@ def ov_chislo(ov, t, dur, frame):
         drop = (1 - kk) * -220; rot = (1 - kk) * (-10 if i % 2 else 10)
         x = x_start + i * (tile_w + gap); y = y_mid + drop
         tile = Image.new("RGBA", (tile_w * SS, tile_h * SS), (0, 0, 0, 0)); td = ImageDraw.Draw(tile)
-        td.rectangle([2 * SS, 2 * SS, (tile_w - 2) * SS, (tile_h - 2) * SS], fill=(235, 230, 214, a), outline=(60, 55, 40, a), width=2 * SS)
+        td.rectangle([2 * SS, 2 * SS, (tile_w - 2) * SS, (tile_h - 2) * SS], fill=(235, 230, 214, a), outline=(60, 55, 40, a), width=3 * SS)
+        td.rectangle([2 * SS, 2 * SS, (tile_w - 2) * SS, stripe_h * SS], fill=C.RED + (a,))
         txt = str(it).upper()
-        C.tracked(td, tile_w * SS // 2, tile_h * SS // 2 + 14 * SS, txt, C.font("head_r", 36 * SS), (30, 26, 18, a), 0.04, "ms")
+        f = C.font("head_r", 64 * SS); dd0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+        while C.text_w(dd0, txt, f, 0.03) / SS > tile_w - 30 and f.size > 36 * SS: f = C.font("head_r", f.size - 4)
+        C.tracked(td, tile_w * SS // 2, (stripe_h + (tile_h - stripe_h) / 2 + 24) * SS, txt, f, (30, 26, 18, a), 0.03, "ms")
         tile = tile.rotate(rot, expand=True, resample=Image.BICUBIC)
         im.alpha_composite(tile, (int(x * SS - tile.size[0] / 2), int(y * SS - tile.size[1] / 2)))
     return C.done(im)
@@ -482,8 +530,8 @@ def ov_dokument(ov, t, dur, frame):
     style = ov.get("style", "podlet"); k = C.clamp(t / 0.45)
     word = ov.get("word", "")
     if len(word) > 8: raise SystemExit("ДВИЖОК: dokument.word длиннее 8 букв (%r) — кадр %s" % (word, frame.get("id")))
-    pos = ov.get("pos", "right")
-    cw = int(W * 0.46); ch = int(cw * 440 / 640)
+    pos = ov.get("pos", "right"); half = ov.get("size") == "half"
+    cw = int(W * (0.44 if half else 0.46)); ch = int(cw * 440 / 640)
     card = Image.new("RGB", (cw, ch), (225, 219, 203)); cd = ImageDraw.Draw(card)
     asset = ov.get("asset")
     if asset:
@@ -499,7 +547,12 @@ def ov_dokument(ov, t, dur, frame):
     if ov.get("perevod"):   # подпись-перевод — как подпись хроники/фото, кегль 32 (документированное исключение)
         for i, ln in enumerate(C.wrap(ov["perevod"], "serif_i", 32, cw - 90)[:2]):
             cd.text((45, ch - 74 + i * 36), ln, font=C.font("serif_i", 32), fill=(90, 86, 78))
-    x0, y0 = zone_xy(pos); x0 -= cw // 2; y0 -= ch // 2
+    if half:   # size="half" — у своего края, не по центру зоны: два документа left+right не
+        # пересекаются (была общая центровка в zone_xy("left"/"right"), п.11, 6-й круг)
+        x0 = SAFE_X + 20 if pos == "left" else W - SAFE_X - 20 - cw
+        y0 = H // 2 - ch // 2
+    else:
+        x0, y0 = zone_xy(pos); x0 -= cw // 2; y0 -= ch // 2
     if style == "podlet": x0 += int((1 - C.out_cubic(k)) * (W * 0.4 if pos in ("left",) else -W * 0.4))
     card_img = card
     if style == "razvorot":
@@ -579,12 +632,18 @@ def _window_feature_count(okno):
     return len(names), has_sea
 
 
-def _okno_for_points(points, zones=None, scale="city"):
-    """автомасштаб: окно подбирается так, чтобы попали точка/зона И ≥2-3 страны И ≥1 море/озеро;
-    минимальный охват — 1500км (city) / 3000км (country) по ширине (п.2, 29.12, 4-й круг)."""
-    key = (tuple((round(p["lon"], 2), round(p["lat"], 2)) for p in points), scale)
+def _okno_for_points(points, zones=None, scale="city", lines=None):
+    """автомасштаб: окно подбирается так, чтобы попали точка/зона/линия И ≥2-3 страны И ≥1 море/озеро;
+    минимальный охват — 1500км (city) / 3000км (country) по ширине (п.2, 29.12, 4-й круг). БЫЛО:
+    учитывались только points — у zona/liniya/punktir/ogon/zakras/treschina/znachki points всегда
+    пуст, окно падало на дефолт [20,40]×[40,60] (Европа) — «Сибирь» показывала Чёрное море (п.7а,
+    6-й круг). Теперь окно строится по ВСЕМ переданным координатам — точкам, зонам и линиям."""
+    all_pts = list(points or [])
+    for z in (zones or []): all_pts.extend(z.get("coords", []) or [])
+    for ln in (lines or []): all_pts.extend(ln.get("points", []) or [])
+    key = (tuple((round(p["lon"], 2), round(p["lat"], 2)) for p in all_pts), scale)
     if key in _OKNO_CACHE: return _OKNO_CACHE[key]
-    lons = [p["lon"] for p in points] or [20, 40]; lats = [p["lat"] for p in points] or [40, 60]
+    lons = [p["lon"] for p in all_pts] or [20, 40]; lats = [p["lat"] for p in all_pts] or [40, 60]
     lon0, lon1 = min(lons), max(lons); lat0, lat1 = min(lats), max(lats)
     cx, cy = (lon0 + lon1) / 2, (lat0 + lat1) / 2
     min_km = 3000.0 if scale == "country" else 1500.0
@@ -609,7 +668,7 @@ def ov_karta(ov, t, dur, frame):
     scale = ov.get("scale", "city")
     small = ov.get("size") == "small"   # панель 520×380 в углу, подписи 32/28px (п.11, 6-й круг)
     pw, ph = (520, 380) if small else (int(W * 0.58), H - KARTA_TOP - (SAFE_Y + 50))
-    okno_geo = _okno_for_points(points, zones, scale)
+    okno_geo = _okno_for_points(points, zones, scale, lines)
     okno = K.Okno(lon=okno_geo.lon, lat=okno_geo.lat, w=pw, h=ph)
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
     kk = C.clamp(t / 0.6)
@@ -631,6 +690,9 @@ def ov_karta(ov, t, dur, frame):
                 label_cands.append((bw_ * bh_, sum(xs) / len(xs), sum(ys) / len(ys), nm_ru.upper()))
     panel = panel.filter(ImageFilter.GaussianBlur(0.4))   # снять «лесенку» после даунсемпла (видна на крупной пробе)
     lay = Image.new("RGBA", (pw * SS, ph * SS), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    line_col = C.RED if ov.get("color", "red") != "blue" else (50, 110, 220)   # п.7б, 6-й круг:
+    # толщина 6px со свечением (была почти не видна — 4px, B01_003_1), цвет синий/красный
+    glow = Image.new("RGBA", lay.size, (0, 0, 0, 0)); gld = ImageDraw.Draw(glow)
     for ln in lines:
         pts = okno.pts([(p["lon"], p["lat"]) for p in ln.get("points", [])])
         dash = (style == "punktir")
@@ -640,13 +702,34 @@ def ov_karta(ov, t, dur, frame):
                 frac = C.clamp(t / max(dur, 0.1))
                 lit = i / max(1, len(pts) - 1) <= frac
                 col = (255, 150, 40) if lit else (90, 70, 40)
-                dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=col + (255,), width=5 * SS)
+                gld.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=col + (200,), width=14 * SS)
+                dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=col + (255,), width=6 * SS)
             else:
-                dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=C.RED + (int(230 * kk),), width=4 * SS)
+                gld.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=line_col + (180,), width=16 * SS)
+                dl.line([(pts[i][0] * SS, pts[i][1] * SS), (pts[i + 1][0] * SS, pts[i + 1][1] * SS)], fill=line_col + (int(230 * kk),), width=6 * SS)
+    lay.alpha_composite(glow.filter(ImageFilter.GaussianBlur(int(6 * SS))))
+    dl = ImageDraw.Draw(lay)
     for z in zones:
         pts = okno.pts([(p["lon"], p["lat"]) for p in z.get("coords", [])])
         if not pts: continue
         za = 60 * kk
+        if style == "znachki":   # 5-7 пульсирующих красных точек по периметру зоны (вместо заливки
+            # квадратом «войска у границы», п.7в, 6-й круг) — вместо розового квадрата
+            n_dots = 6; peri = [(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
+            seg_len = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in peri]; total = sum(seg_len) or 1.0
+            for i in range(n_dots):
+                dpos = (i / n_dots) * total; acc = 0.0
+                for (a, b), L in zip(peri, seg_len):
+                    if dpos <= acc + L or L == 0:
+                        u = 0 if L == 0 else (dpos - acc) / L
+                        px_, py_ = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
+                        break
+                    acc += L
+                phase = (t * 1.6 + i * 0.35) % 1.0
+                rr = 7 + 5 * (0.5 + 0.5 * math.sin(2 * math.pi * phase))
+                dl.ellipse([(px_ - rr) * SS, (py_ - rr) * SS, (px_ + rr) * SS, (py_ + rr) * SS], outline=C.RED + (220,), width=3 * SS)
+                dl.ellipse([(px_ - 4) * SS, (py_ - 4) * SS, (px_ + 4) * SS, (py_ + 4) * SS], fill=C.RED + (255,))
+            continue
         if style == "treschina":
             rng = np.random.default_rng(abs(hash(str(z.get("coords")))) % (2 ** 31))
             cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
@@ -661,7 +744,7 @@ def ov_karta(ov, t, dur, frame):
         x, y = okno.xy(p["lon"], p["lat"])
         # тёплое свечение с пульсом у КАЖДОЙ названной точки (его команда 29.12, п.4) — радиус 20→34px за 1с
         gr = 20 + 14 * (0.5 + 0.5 * math.sin(2 * math.pi * t / 1.0))
-        dl.ellipse([(x - gr) * SS, (y - gr) * SS, (x + gr) * SS, (y + gr) * SS], outline=WARM_GLOW + (200,), width=3 * SS)
+        dl.ellipse([(x - gr) * SS, (y - gr) * SS, (x + gr) * SS, (y + gr) * SS], outline=(255, 150, 20, 230), width=6 * SS)
         glow_dot = Image.new("RGBA", lay.size, (0, 0, 0, 0)); gdd = ImageDraw.Draw(glow_dot)
         gdd.ellipse([(x - gr) * SS, (y - gr) * SS, (x + gr) * SS, (y + gr) * SS], fill=WARM_GLOW + (70,))
         lay.alpha_composite(glow_dot.filter(ImageFilter.GaussianBlur(int(6 * SS))))
@@ -676,19 +759,20 @@ def ov_karta(ov, t, dur, frame):
             if hand is not None: lay = C.over(lay, hand.crop((0, 0, pw, ph)) if hand.size == (W, H) else hand)
             dl = ImageDraw.Draw(lay)
         dl.ellipse([(x - 5) * SS, (y - 5) * SS, (x + 5) * SS, (y + 5) * SS], fill=C.WHITE + (255,))
-        C.tracked(dl, (x + 16) * SS, (y - 12) * SS, p.get("name", "").upper(), C.font("head_l", (32 if small else 44) * SS), C.WHITE + (230,), 0.08)
+        C.tracked(dl, (x + 16) * SS, (y - 12) * SS, p.get("name", "").upper(), C.font("head_l", (32 if small else 44) * SS),
+                  (40, 40, 40, 255), 0.08, "ls", stroke_width=2 * SS, stroke_fill=C.WHITE + (255,))
     # подпись страны/моря мелким серым 28px для 2-3 ориентиров — автоматически из geojson (п.7, 29.12)
     label_cands.sort(key=lambda c: -c[0])
     seen_names = set(); dedup = []
     for cand in label_cands:
         if cand[3] in seen_names: continue
         seen_names.add(cand[3]); dedup.append(cand)
-    for _area, lx, ly, lname in dedup[:3]:
-        C.tracked(dl, lx * SS, ly * SS, lname, C.font("head_l", 28 * SS), (190, 188, 184, 200), 0.06, "ms")
+    for _area, lx, ly, lname in dedup[:3]:   # тёмно-серые жирные с белой обводкой — были бледно-серые (п.7б, 6-й круг)
+        C.tracked(dl, lx * SS, ly * SS, lname, C.font("head_l", 28 * SS), (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
     for sname, slon, slat in NAMED_SEAS:
         if okno.lon[0] <= slon <= okno.lon[1] and okno.lat[0] <= slat <= okno.lat[1]:
             sx, sy = okno.xy(slon, slat)
-            C.tracked(dl, sx * SS, sy * SS, sname, C.font("head_l", 28 * SS), (210, 212, 216, 190), 0.06, "ms")
+            C.tracked(dl, sx * SS, sy * SS, sname, C.font("head_l", 28 * SS), (40, 40, 40, 235), 0.06, "ms", stroke_width=2 * SS, stroke_fill=C.WHITE + (235,))
     date = ov.get("date"); sub = " · ".join(v for v in (date, "карта условная") if v)
     C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (210,), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
@@ -826,12 +910,21 @@ def ov_diagramma(ov, t, dur, frame):
 
 # ───────────────────────────────────────── ramka (окно записи — подлинная или чужая съёмка)
 def ov_ramka(ov, t, dur, frame):
+    """подпись (кто·где·дата·«подлинная запись») — в верхней левой зоне, ниже знака AP, 44px, с
+    тёмной подложкой; раньше рисовалась под полосой диаграммы (96px) и перекрывалась ею на
+    golos-планах — B01_001_1 (п.2, 6-й круг)."""
     im = C.layer(); d = ImageDraw.Draw(im)
     d.rectangle([(SAFE_X - 24) * SS, (SAFE_Y - 16) * SS, (W - SAFE_X + 24) * SS, (H - SAFE_Y + 16) * SS], outline=(236, 236, 240, 230), width=3 * SS)
     parts = [v for v in (ov.get("who"), ov.get("where"), ov.get("when")) if v]
     label = (" · ".join(parts) + (" · «подлинная запись»" if ov.get("original") else "")) if not ov.get("source") else ov["source"]
+    label = label.upper()
     k = _fade_k(t, dur)
-    C.tracked(d, (SAFE_X - 10) * SS, (H - SAFE_Y + 14) * SS, label.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (int(230 * k),), 0.14)
+    x0 = SAFE_X + 10; y0 = KARTA_TOP
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    tw = C.text_w(d0, label, C.font("head_l", MIN_PX * SS), 0.1) / SS
+    bw = min(W - 2 * SAFE_X, tw + 32); bh = MIN_PX + 20
+    d.rectangle([x0 * SS, y0 * SS, (x0 + bw) * SS, (y0 + bh) * SS], fill=(8, 8, 10, int(255 * 0.6 * k)))
+    C.tracked(d, (x0 + 16) * SS, (y0 + bh * 0.72) * SS, label, C.font("head_l", MIN_PX * SS), C.WHITE + (int(240 * k),), 0.1)
     return C.done(im)
 
 
@@ -1204,7 +1297,10 @@ def ov_prizyv(ov, t, dur, frame):
 # ───────────────────────────────────────── caption (подпись под фото/хроникой — обязательна, п.6)
 def ov_caption(ov, t, dur, frame):
     """«кто/что · год · источник», 32px, слева внизу (или слева вверху, если внизу занято диаграммой
-    или plashka), тёмная полупрозрачная подложка под строкой."""
+    или plashka), тёмная полупрозрачная подложка под строкой. На golos-планах подпись несёт ramka —
+    caption здесь не рисуем вообще (решение режиссёра 29.12, 6-й круг, п.2: техническую заглушку
+    «архив · источник см. титры» никогда не показывать — если подписи нет, об этом говорит гейт)."""
+    if frame.get("kind") == "golos": return None
     parts = [v for v in (ov.get("who"), ov.get("year"), ov.get("source")) if v]
     text = " · ".join(parts).upper()
     if not text: return None

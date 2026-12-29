@@ -10,7 +10,8 @@ import shot9 as S
 
 TECH_RE = re.compile(r"(Traceback|/[A-Za-z0-9_\-./]+\.(py|mp4|mkv|jpg|jpeg|png|json|txt|wav)\b|File \"|f009/|archiv/|\\\\|\.png\b|\.mp4\b|\bNone\b|\bError\b|KINO_ARCHIV|[A-Za-z]{2,6}\d[A-Za-z0-9]{1,6}\b)")
 TEXT_TYPES = {"plashka", "slovo", "chislo", "dokument", "karta", "foto", "ramka", "split", "kartochki", "shkala", "titry", "prizyv", "caption", "bloknot"}
-CAPTION_EXEMPT = {"foto", "karta", "ramka", "caption"}   # подпись кто/что·год·источник — исключение ≥32px (не 44px)
+CAPTION_EXEMPT = {"foto", "karta", "caption"}   # подпись кто/что·год·источник — исключение ≥32px (не 44px);
+# ramka ушла отсюда — её подпись теперь 44px, не техническая мелочь (п.2, 6-й круг)
 CAPTION_REQUIRED_TYPES = {"caption", "foto", "ramka"}   # любой из них закрывает обязательную подпись
 TEXT_ONLY_KINDS = {"slovo", "chislo", "dokument"}
 INSERT_TYPES = {"karta", "dokument", "chislo"}   # «вставка» — по составу наложений (как у f011 INSERT_TYPES), не по полю kind
@@ -63,7 +64,7 @@ def gate_ap_logo(frames, bad):
 # проверять размер шрифта каждой надписи, а не только наличие явного ov["px"]). Цифры синхронизированы
 # с кодом рендера — если меняется дефолт в shot9.py, менять и здесь.
 DEFAULT_PX = {"plashka": 44, "slovo": 150, "titry": 44, "prizyv": 64, "kartochki": 48, "shkala": 44,
-              "ramka": 32, "foto": 32, "karta": 32, "split": 56, "caption": 32}
+              "ramka": 44, "foto": 32, "karta": 32, "split": 56, "caption": 32}
 # chislo: дефолт зависит от mode (schetchik=220, lenta=150, listki=36→44 после правки 29.12) — считаем отдельно
 
 
@@ -138,26 +139,43 @@ def _rect_for(ov, frame):
         # отсюда 62 ложных «текст на текст» — chislo реально в центре/верху, не внизу)
         mode = ov.get("mode", "schetchik")
         if mode == "lenta": return (S.SAFE_X, S.H / 2 - 110, S.W - S.SAFE_X, S.H / 2 + 110)
-        if mode == "listki":
+        if mode == "listki":   # плитки 320×240 (было 180×120 — «крошечные карточки», п.4, 6-й круг)
             n = max(1, len(ov.get("items") or ov.get("years", [])))
-            tw = n * 180 + (n - 1) * 16
+            tw = n * 320 + (n - 1) * 24
             cy = S.H * 0.42
-            return (S.W / 2 - tw / 2, cy - 140, S.W / 2 + tw / 2, cy + 140)
+            return (S.W / 2 - tw / 2, cy - 160, S.W / 2 + tw / 2, cy + 160)
         return (S.W / 2 - 320, S.H / 2 - 150, S.W / 2 + 320, S.H / 2 + 220)   # schetchik
     if typ == "split":   # подписи половин — верх каждой половины, не низ (ov_split, 5-й круг)
         return (S.W * 0.08, S.SAFE_Y + 20, S.W * 0.92, S.SAFE_Y + 120)
+    if typ == "ramka":   # подпись ov_ramka теперь в верхней левой зоне, не внизу под диаграммой
+        # (была коллизия с полосой 96px, п.2, 6-й круг)
+        x0, y0 = S.SAFE_X + 10, S.KARTA_TOP
+        return (x0, y0, x0 + 700, y0 + 64)
+    if typ == "dokument":   # ov_dokument ровно: size="half" — 44% ширины у своего края, не по
+        # центру зоны (чтобы два документа left+right не пересекались, п.11, 6-й круг)
+        pos = ov.get("pos", "right")
+        if ov.get("size") == "half":
+            cw = int(S.W * 0.44); ch = int(cw * 440 / 640)
+            x0 = S.SAFE_X + 20 if pos == "left" else S.W - S.SAFE_X - 20 - cw
+            y0 = S.H / 2 - ch / 2
+            return (x0, y0, x0 + cw, y0 + ch)
+        cw = int(S.W * 0.46); ch = int(cw * 440 / 640)
+        x, y = S.zone_xy(pos)
+        return (x - cw / 2, y - ch / 2, x + cw / 2, y + ch / 2)
     zone = ov.get("zone") or ov.get("pos")
+    if typ == "plashka" and frame.get("kind") == "golos" and zone in ("bl", "br", "bottom"):   # п.12, 6-й круг
+        zone = "tr" if zone == "br" else "tl"
     x, y = S.zone_xy(zone)
     if typ == "ikonka":
         sz = int(ov.get("size", 200)); w, h = sz, sz
     else:
-        sizes = {"plashka": (900, 90), "slovo": (900, 220), "dokument": (900, 620),
-                 "foto": (760, 740), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
+        sizes = {"plashka": (900, 195), "slovo": (900, 220),   # plashka: до 3 строк (п.1, 6-й круг)
+                 "foto": (760, 740), "ramka": (700, 64),
                  "shkala": (1600, 140), "titry": (560, S.H - 2 * S.SAFE_Y),
                  "puzyr": (220, 150)}
         w, h = sizes.get(typ, (400, 140))
-    if ov["type"] in ("dokument", "foto") and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
-    elif ov["type"] in ("dokument", "foto"): x = S.W - S.SAFE_X - w / 2
+    if ov["type"] == "foto" and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
+    elif ov["type"] == "foto": x = S.W - S.SAFE_X - w / 2
     x0, y0, x1, y1 = x - w / 2, y - h / 2, x + w / 2, y + h / 2
     x0 = max(S.SAFE_X, x0); y0 = max(S.SAFE_Y, y0); x1 = min(S.W - S.SAFE_X, x1); y1 = min(S.H - S.SAFE_Y, y1)
     return (x0, y0, x1, y1)
@@ -180,11 +198,12 @@ def gate_text_on_text(frames, bad):
         for ov in f.get("overlays", []):
             if ov["type"] not in TEXT_TYPES: continue
             at = t0 + float(ov.get("at", 0.0)); until = t0 + float(ov.get("until", float(f["t1"]) - t0))
-            active.append((at, until, _rect_for(ov, f), ov["type"]))
+            active.append((at, until, _rect_for(ov, f), ov["type"], bool(ov.get("allow_overlap"))))
         for i in range(len(active)):
             for j in range(i + 1, len(active)):
                 a, b = active[i], active[j]
                 if a[1] <= b[0] or b[1] <= a[0]: continue
+                if a[4] or b[4]: continue   # allow_overlap — намеренный текст поверх карты (п.10, 6-й круг)
                 if overlap(a[2], b[2]): bad.append("ТЕКСТ НА ТЕКСТ: план %s — %s и %s пересекаются" % (f["id"], a[3], b[3]))
 
 
@@ -240,11 +259,14 @@ def gate_static(frames, bad):
 
 
 def gate_bare(frames, bad):
+    """caption — техническая подпись, не приём (его слово 29.12, 6-й круг: план только с caption
+    прошёл гейт как «не голый») — считаем план голым, если ВСЕ наложения, кроме caption, отсутствуют."""
     for f in frames:
         base = f.get("base", {})
-        if base.get("type") == "video" and f.get("kind") == "hronika" and not f.get("overlays"):
-            if not (f.get("note") == "allow_bare" or f.get("allow_bare")):
-                bad.append("ГОЛЫЙ ПЛАН ХРОНИКИ без наложения: план %s (нет allow_bare)" % f["id"])
+        if base.get("type") == "video" and f.get("kind") == "hronika":
+            real_ovs = [ov for ov in f.get("overlays", []) if ov.get("type") != "caption"]
+            if not real_ovs and not (f.get("note") == "allow_bare" or f.get("allow_bare")):
+                bad.append("ГОЛЫЙ ПЛАН ХРОНИКИ без наложения: план %s (нет allow_bare; caption не считается приёмом)" % f["id"])
 
 
 def gate_word_len(frames, bad):
@@ -359,11 +381,15 @@ def gate_empty_frame(frames, bad):
 def gate_caption_required(frames, bad):
     """подпись под фото/хроникой обязательна всегда (п.6, 29.12): любой план с base.type в
     (photo, video) должен нести caption/foto/ramka; исключение — no_caption (1с тишины после
-    вставки, рукопожатие), и тогда подпись обязана идти плашкой."""
+    вставки, рукопожатие), и тогда подпись обязана идти плашкой. На golos-планах ov_caption больше
+    не рисуется (его несёт ramka) — caption-оверлей там не засчитывается как подпись: если на
+    golos-плане нет ramka/foto, это настоящая дыра, а не заглушка «архив · источник см. титры»
+    (решение режиссёра 29.12, 6-й круг, п.2)."""
     for f in frames:
         if f.get("base", {}).get("type") not in ("photo", "video"): continue
         ovs = f.get("overlays", [])
-        has_caption = any(ov.get("type") in S.CAPTION_TYPES for ov in ovs)
+        golos = f.get("kind") == "golos"
+        has_caption = any(ov.get("type") in S.CAPTION_TYPES and not (golos and ov.get("type") == "caption") for ov in ovs)
         if has_caption: continue
         if f.get("no_caption"):
             if any(ov.get("type") == "plashka" for ov in ovs): continue

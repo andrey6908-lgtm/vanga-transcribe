@@ -141,15 +141,16 @@ def text_w(d, text, fnt, track=0.0):
         track * fnt.size * max(0, len(text) - 1)
 
 
-def tracked(d, x, y, text, fnt, fill, track=0.0, anchor="ls"):
-    """текст с разрядкой; anchor: ls / ms / rs (низ строки)"""
+def tracked(d, x, y, text, fnt, fill, track=0.0, anchor="ls", stroke_width=0, stroke_fill=None):
+    """текст с разрядкой; anchor: ls / ms / rs (низ строки); stroke_width/stroke_fill — обводка
+    (читаемые подписи карты поверх разного фона, его слово 29.12, 6-й круг)."""
     tw = text_w(d, text, fnt, track)
     if anchor[0] == "m":
         x -= tw / 2
     elif anchor[0] == "r":
         x -= tw
     for ch in text:
-        d.text((x, y), ch, font=fnt, fill=fill, anchor="ls")
+        d.text((x, y), ch, font=fnt, fill=fill, anchor="ls", stroke_width=stroke_width, stroke_fill=stroke_fill)
         x += d.textlength(ch, font=fnt) + track * fnt.size
     return tw
 
