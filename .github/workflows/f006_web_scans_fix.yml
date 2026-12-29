@@ -1,0 +1,91 @@
+name: f006_web_scans_fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: retry failed pages + wider crop for novayagazeta answer
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import json
+          from playwright.sync_api import sync_playwright
+
+          report = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+
+              # 1) retry rusvesna.su and livejournal with longer timeout / domcontentloaded
+              retry_pages = [
+                  {"key": "rusvesna_su_01", "url": "https://rusvesna.su/news/1578071543", "needle": "Донецк"},
+                  {"key": "livejournal_limonov_01", "url": "https://limonov-eduard.livejournal.com/1016932.html", "needle": "стрельбищ"},
+              ]
+              for item in retry_pages:
+                  key, url, needle = item["key"], item["url"], item["needle"]
+                  rec = {"key": key, "url": url}
+                  try:
+                      page = browser.new_page(viewport={"width": 1280, "height": 1600})
+                      page.goto(url, timeout=60000, wait_until="domcontentloaded")
+                      page.wait_for_timeout(3000)
+                      page.screenshot(path=f"out/{key}.png", full_page=True)
+                      rec["full_page"] = "OK"
+                  except Exception as e:
+                      rec["full_page"] = f"FAIL: {e}"
+                      report.append(rec)
+                      try: page.close()
+                      except Exception: pass
+                      continue
+                  try:
+                      loc = page.locator(f":text('{needle}')").first
+                      loc.wait_for(timeout=8000)
+                      loc.scroll_into_view_if_needed()
+                      loc.screenshot(path=f"out/{key}_crop.png")
+                      rec["crop"] = "OK"
+                  except Exception as e:
+                      rec["crop"] = f"FAIL: {e}"
+                  try: page.close()
+                  except Exception: pass
+                  report.append(rec)
+
+              # 2) novayagazeta: crop the ANSWER paragraph that follows the "погиб" question
+              try:
+                  page = browser.new_page(viewport={"width": 1280, "height": 1600})
+                  page.goto("https://novayagazeta.ru/articles/2017/03/12/71752-puteshestvie-natsbolov-k-putinu-i-obratno",
+                            timeout=30000, wait_until="load")
+                  page.wait_for_timeout(1500)
+                  loc = page.locator(":text('погиб')").first
+                  loc.wait_for(timeout=8000)
+                  box = loc.bounding_box()
+                  y0 = max(0, box["y"] - 10)
+                  clip = {"x": 0, "y": y0, "width": 1280, "height": box["height"] + 500}
+                  page.screenshot(path="out/novayagazeta_01_answer_crop.png", clip=clip)
+                  rec = {"key": "novayagazeta_01_answer_crop", "status": "OK", "box": box}
+              except Exception as e:
+                  rec = {"key": "novayagazeta_01_answer_crop", "status": f"FAIL: {e}"}
+              try: page.close()
+              except Exception: pass
+              report.append(rec)
+
+              browser.close()
+          json.dump(report, open("out/_report_fix.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(report, ensure_ascii=False, indent=1))
+          PYTHON_EOF
+          ls -la out/
+      - name: commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f006/scans
+          cp out/*.png f006/scans/ 2>/dev/null || true
+          cp out/_report_fix.json f006/scans/scans_report_fix.json 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add f006/scans/
+          git commit -m "F006: повтор rusvesna/livejournal + кроп ответа novayagazeta" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
