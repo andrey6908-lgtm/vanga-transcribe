@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Общие мелочи для f009: ffprobe, скачивание ассетов релиза, сборка контактных листов.
 F009 «Ельцин и Олбрайт» — инструменты контактных листов и вырезки (29.12.2026)."""
+import functools
 import json
 import os
+import re
 import subprocess
 
 GH_REPO = os.environ.get('GH_REPO', 'andrey6908-lgtm/vanga-transcribe')
+
+_RAW_PREFIX_RE = re.compile(r'^raw\d+_')
 
 
 def sh(cmd, **kw):
@@ -51,6 +55,53 @@ def ffprobe_info(path):
     return duration, fps, width, height
 
 
+def basename_noext(name):
+    for ext in ('.mp4', '.mkv', '.mov', '.ts', '.webm'):
+        if name.lower().endswith(ext):
+            return name[: -len(ext)]
+    return name
+
+
+def extract_id(asset_name):
+    """YouTube id (11 симв.) из имени ассета вида rawN_<id>.ext или rawN_<id>_Title.ext
+    (координатор 29.12: загрузка идёт с исходными именами, не <id>.mp4).
+    Для не-YouTube роликов (sibir_2021_pobeda, crimea2014_1, kremlin_...) id = имя без расширения."""
+    base = basename_noext(asset_name)
+    m = _RAW_PREFIX_RE.match(base)
+    if not m:
+        return base
+    rest = base[m.end():]
+    if len(rest) >= 11:
+        candidate = rest[:11]
+        after = rest[11:12]
+        if after in ('', '_'):
+            return candidate
+    return rest or base
+
+
+@functools.lru_cache(maxsize=16)
+def list_release_assets(release, repo=None):
+    repo = repo or GH_REPO
+    r = sh(['gh', 'release', 'view', release, '-R', repo, '--json', 'assets',
+            '--jq', '.assets[].name'])
+    names = tuple(n for n in (r.stdout or '').splitlines() if n.strip())
+    return names
+
+
+def resolve_asset(asset_or_id, release, repo=None):
+    """Находит реальное имя файла ассета в релизе по точному имени, по id или по подстроке."""
+    names = list_release_assets(release, repo)
+    if asset_or_id in names:
+        return asset_or_id
+    for n in names:
+        if extract_id(n) == asset_or_id:
+            return n
+    for n in names:
+        if asset_or_id in n:
+            return n
+    raise RuntimeError(f"ассет/id '{asset_or_id}' не найден в релизе {release}: {names}")
+
+
 def download_asset(asset, release, cache_dir):
     """Качает ассет релиза в cache_dir, если ещё не скачан. Возвращает путь к файлу."""
     os.makedirs(cache_dir, exist_ok=True)
@@ -62,13 +113,6 @@ def download_asset(asset, release, cache_dir):
     if r.returncode != 0 or not os.path.exists(dest):
         raise RuntimeError(f"не удалось скачать ассет {asset} из релиза {release}")
     return dest
-
-
-def basename_noext(name):
-    for ext in ('.mp4', '.mkv', '.mov', '.ts', '.webm'):
-        if name.lower().endswith(ext):
-            return name[: -len(ext)]
-    return name
 
 
 def upload_release(release, files, repo=None):

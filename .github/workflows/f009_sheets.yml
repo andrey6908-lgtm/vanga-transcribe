@@ -118,10 +118,10 @@ jobs:
                   existing = json.load(open(path, encoding='utf-8'))
               except Exception:
                   existing = []
-          by_asset = {e['asset']: e for e in existing}
+          by_id = {e.get('id', e.get('asset')): e for e in existing}
           for e in entries:
-              by_asset[e['asset']] = e
-          out = sorted(by_asset.values(), key=lambda x: x['asset'])
+              by_id[e.get('id', e.get('asset'))] = e
+          out = sorted(by_id.values(), key=lambda x: x.get('id', x.get('asset')))
           json.dump(out, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
           print(f"каталог: {len(out)} роликов")
           PY

@@ -17,7 +17,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ffutil import ffprobe_info, download_asset, upload_release, build_contact_sheets, sh
+from ffutil import (ffprobe_info, download_asset, upload_release, build_contact_sheets,
+                     sh, resolve_asset)
 
 
 def load_spec(spec_arg):
@@ -39,7 +40,8 @@ def cut_one(item, release_src, cache_dir, work_dir):
     speed = float(item.get('speed', 1.0) or 1.0)
     dur = max(0.04, end - start)
 
-    src = download_asset(asset, release_src, cache_dir)
+    resolved = resolve_asset(asset, release_src)
+    src = download_asset(resolved, release_src, cache_dir)
     out_mp4 = os.path.join(work_dir, f"{name}.mp4")
 
     vf = 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=black,fps=25'
@@ -87,7 +89,8 @@ def frame_one(item, release_src, cache_dir, work_dir):
     asset = item['asset']
     sec = float(item['sec'])
     name = item['name']
-    src = download_asset(asset, release_src, cache_dir)
+    resolved = resolve_asset(asset, release_src)
+    src = download_asset(resolved, release_src, cache_dir)
     out_png = os.path.join(work_dir, f"{name}.png")
     cmd = ['ffmpeg', '-y', '-ss', f'{sec:.3f}', '-i', src,
            '-frames:v', '1', '-q:v', '2', out_png]

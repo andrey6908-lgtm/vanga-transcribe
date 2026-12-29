@@ -13,7 +13,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ffutil import ffprobe_info, download_asset, basename_noext, upload_release, build_contact_sheets, sh
+from ffutil import (ffprobe_info, download_asset, basename_noext, upload_release,
+                     build_contact_sheets, sh, extract_id, resolve_asset)
 
 # ролики длиннее 10 минут -> шаг 10 с (имена по заданию, сверяются подстрокой в имени ассета)
 LONG_STEP10 = {
@@ -22,11 +23,9 @@ LONG_STEP10 = {
 }
 
 
-def step_for(asset_name, duration):
-    base = basename_noext(asset_name)
-    for key in LONG_STEP10:
-        if key in base:
-            return 10.0
+def step_for(video_id, duration):
+    if video_id in LONG_STEP10:
+        return 10.0
     if duration > 600:
         return 10.0
     return 5.0
@@ -55,30 +54,32 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         cache = os.path.join(tmp, 'in')
-        video_path = download_asset(args.asset, args.release, cache)
+        resolved = resolve_asset(args.asset, args.release)
+        video_id = extract_id(resolved)
+        video_path = download_asset(resolved, args.release, cache)
         duration, fps, width, height = ffprobe_info(video_path)
-        step = step_for(args.asset, duration)
-        print(f"{args.asset}: duration={duration:.1f}s fps={fps:.2f} {width}x{height} step={step}")
+        step = step_for(video_id, duration)
+        print(f"{video_id} ({resolved}): duration={duration:.1f}s fps={fps:.2f} {width}x{height} step={step}")
 
         frames_dir = os.path.join(tmp, 'frames')
         frames = extract_frames(video_path, step, frames_dir)
-        base = basename_noext(args.asset)
         times = [i * step for i in range(len(frames))]
 
         out_dir = os.path.join(tmp, 'sheets')
         n_sheets = 0
         if frames:
             n_sheets = build_contact_sheets(
-                frames, times, title=args.asset, out_dir=out_dir,
-                name_prefix=f"sheet_{base}",
+                frames, times, title=video_id, out_dir=out_dir,
+                name_prefix=f"sheet_{video_id}",
             )
             sheet_files = [os.path.join(out_dir, f) for f in sorted(os.listdir(out_dir))]
             upload_release(args.out_release, sheet_files)
         else:
-            print(f"!! кадры не извлечены для {args.asset}")
+            print(f"!! кадры не извлечены для {resolved}")
 
         info = {
-            'asset': args.asset,
+            'id': video_id,
+            'asset': resolved,
             'duration_sec': round(duration, 2),
             'fps': round(fps, 3),
             'width': width,
