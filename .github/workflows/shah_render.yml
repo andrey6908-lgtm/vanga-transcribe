@@ -8,6 +8,9 @@ on:
       smoke:
         description: "1 = только контактный лист планов, без видео"
         default: "0"
+      only_concat:
+        description: "1 = пропустить plan/render, куски уже в релизе shah — только склейка+звук+выгрузка"
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -46,7 +49,7 @@ jobs:
   # ДЕЛА 3–8 (задание kod п.5): границы кусков — старт реплик 1,9,19,28,40,51,60,70,80,93 и конец (10 кусков,
   # резать строго по старту реплики — переходы S_case_switch целиком внутри куска).
   plan:
-    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' }}
+    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' && inputs.only_concat != '1' }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
@@ -62,7 +65,7 @@ jobs:
 
   render:
     needs: plan
-    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' }}
+    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' && inputs.only_concat != '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -95,7 +98,7 @@ jobs:
 
   concat:
     needs: render
-    if: ${{ inputs.smoke == '0' && inputs.concept == 'b' }}
+    if: ${{ always() && inputs.smoke == '0' && inputs.concept == 'b' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -122,10 +125,21 @@ jobs:
           cd shah
           python3 delo1_b.py --out out_b --mux --mux-video out_piece/video_concat.mp4
           ls -la out_b
-      - name: выгрузка целого в релиз shah
+      - name: выгрузка целого в релиз shah (ассет релиза ≤2 ГБ — большие файлы режем на части)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd shah/out_b
-          for f in *.jpg *.mp4; do [ -f "$f" ] || continue; gh release upload shah "$f" -R ${{ github.repository }} --clobber; done
+          for f in *.jpg *.mp4; do
+            [ -f "$f" ] || continue
+            sz=$(stat -c%s "$f")
+            if [ "$sz" -gt 1900000000 ]; then
+              split -b 1900m -d -a 2 "$f" "$f.part"
+              for p in "$f".part*; do gh release upload shah "$p" -R ${{ github.repository }} --clobber; done
+              echo "$f разрезан на части (cat ${f}.part00 ${f}.part01 ... > ${f})" > "$f.СКЛЕИТЬ.txt"
+              gh release upload shah "$f.СКЛЕИТЬ.txt" -R ${{ github.repository }} --clobber
+            else
+              gh release upload shah "$f" -R ${{ github.repository }} --clobber
+            fi
+          done
           ls
