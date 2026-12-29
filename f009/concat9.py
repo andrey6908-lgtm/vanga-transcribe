@@ -261,7 +261,7 @@ def _ebur128_momentary(wav_path):
     """(время, momentary LUFS) по всему файлу — для таблицы уровней по блокам/окнам. Строки ffmpeg
     вида «[Parsed_ebur128_0 @ ...] t: 1.8 TARGET:... M: -20.3 S: ... I: ... LRA: ...» — «t:»/«M:» не в
     начале строки, искать по всей строке, не по префиксу (это и не сработало при первой попытке)."""
-    res = subprocess.run([C.ffmpeg(), "-nostdin", "-loglevel", "info", "-i", wav_path,
+    res = subprocess.run([C.ffmpeg(), "-nostdin", "-loglevel", "verbose", "-i", wav_path,
                            "-af", "ebur128=metadata=1:framelog=verbose:peak=true",
                            "-f", "null", "-"], capture_output=True, text=True)
     out = res.stderr
