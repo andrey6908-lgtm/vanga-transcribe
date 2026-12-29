@@ -343,7 +343,7 @@ def money(n):
         out = ch + out
         c += 1
         if c % 3 == 0 and c < len(s):
-            out = " " + out
+            out = "," + out
     return out
 
 
