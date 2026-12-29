@@ -16,19 +16,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ffutil import (ffprobe_info, download_asset, basename_noext, upload_release,
                      build_contact_sheets, sh, extract_id, resolve_asset)
 
-# ролики длиннее 10 минут -> шаг 10 с (имена по заданию, сверяются подстрокой в имени ассета)
-LONG_STEP10 = {
-    'ipQsnI38pUk', 'sibir_2021_pobeda', 'q0Zb8QqXo0A', 'XptkGHmfIWg',
-    '8zVhvfjuGB0', 'WkxX76XAF4I', 'FI5Bb_zSZhE', 'hBBMEV_3hbs',
-}
 
-
-def step_for(video_id, duration):
-    if video_id in LONG_STEP10:
-        return 10.0
-    if duration > 600:
-        return 10.0
-    return 5.0
+def step_for(duration):
+    # координатор 29.12: шаг 10 с — для роликов длиннее 10 минут строго по ffprobe,
+    # не по заранее заданному списку
+    return 10.0 if duration > 600 else 5.0
 
 
 def extract_frames(video_path, step, out_dir):
@@ -58,7 +50,7 @@ def main():
         video_id = extract_id(resolved)
         video_path = download_asset(resolved, args.release, cache)
         duration, fps, width, height = ffprobe_info(video_path)
-        step = step_for(video_id, duration)
+        step = step_for(duration)
         print(f"{video_id} ({resolved}): duration={duration:.1f}s fps={fps:.2f} {width}x{height} step={step}")
 
         frames_dir = os.path.join(tmp, 'frames')

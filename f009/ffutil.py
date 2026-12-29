@@ -11,6 +11,26 @@ GH_REPO = os.environ.get('GH_REPO', 'andrey6908-lgtm/vanga-transcribe')
 
 _RAW_PREFIX_RE = re.compile(r'^raw\d+_')
 
+# Псевдонимы «особых» ассетов — реальное имя в релизе f009-src отличается от
+# ключей, которыми их называют в golosa.json и в задании (координатор 29.12).
+ASSET_ALIASES = {
+    'sibir_2021_pobeda': 'kremlin_2021_pobeda_committee.mp4',
+    'sibir_2021_pobeda.mp4': 'kremlin_2021_pobeda_committee.mp4',
+    'sib21': 'kremlin_2021_pobeda_committee.mp4',
+    'crimea1': 'hronika_crimea2014_1.mkv',
+    'crimea2014_1': 'hronika_crimea2014_1.mkv',
+    'crimea2014_1.mkv': 'hronika_crimea2014_1.mkv',
+    'krymG1': 'hronika_crimea2014_1.mkv',
+    'crimea2': 'hronika_crimea2014_2.mkv',
+    'crimea2014_2': 'hronika_crimea2014_2.mkv',
+    'crimea2014_2.mkv': 'hronika_crimea2014_2.mkv',
+    'krymG2': 'hronika_crimea2014_2.mkv',
+    'crimea3': 'hronika_crimea2014_3.mkv',
+    'crimea2014_3': 'hronika_crimea2014_3.mkv',
+    'crimea2014_3.mkv': 'hronika_crimea2014_3.mkv',
+    'krymG3': 'hronika_crimea2014_3.mkv',
+}
+
 
 def sh(cmd, **kw):
     print('+', ' '.join(str(c) for c in cmd), flush=True)
@@ -89,7 +109,9 @@ def list_release_assets(release, repo=None):
 
 
 def resolve_asset(asset_or_id, release, repo=None):
-    """Находит реальное имя файла ассета в релизе по точному имени, по id или по подстроке."""
+    """Находит реальное имя файла ассета в релизе: псевдоним -> точное имя -> id -> подстрока."""
+    if asset_or_id in ASSET_ALIASES:
+        asset_or_id = ASSET_ALIASES[asset_or_id]
     names = list_release_assets(release, repo)
     if asset_or_id in names:
         return asset_or_id
