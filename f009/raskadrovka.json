@@ -13884,17 +13884,9 @@
   "overlays": [
    {
     "type": "slovo",
-    "text": "ПРОТИВ",
-    "style": "pechat",
-    "zone": "br",
-    "px": 150,
-    "series": true
-   },
-   {
-    "type": "slovo",
     "text": "ПОДПИСАЛ САМ",
     "style": "pechat",
-    "zone": "bl",
+    "zone": "bottom",
     "px": 150
    },
    {
