@@ -9,7 +9,7 @@ sys.path.insert(0, HERE)
 import shot9 as S
 
 TECH_RE = re.compile(r"(Traceback|/[A-Za-z0-9_\-./]+\.(py|mp4|mkv|jpg|jpeg|png|json|txt|wav)\b|File \"|f009/|archiv/|\\\\|\.png\b|\.mp4\b|\bNone\b|\bError\b|KINO_ARCHIV|[A-Za-z]{2,6}\d[A-Za-z0-9]{1,6}\b)")
-TEXT_TYPES = {"plashka", "slovo", "chislo", "dokument", "karta", "foto", "ramka", "split", "kartochki", "shkala", "titry", "prizyv", "caption"}
+TEXT_TYPES = {"plashka", "slovo", "chislo", "dokument", "karta", "foto", "ramka", "split", "kartochki", "shkala", "titry", "prizyv", "caption", "bloknot"}
 CAPTION_EXEMPT = {"foto", "karta", "ramka", "caption"}   # подпись кто/что·год·источник — исключение ≥32px (не 44px)
 CAPTION_REQUIRED_TYPES = {"caption", "foto", "ramka"}   # любой из них закрывает обязательную подпись
 TEXT_ONLY_KINDS = {"slovo", "chislo", "dokument"}
@@ -21,7 +21,7 @@ MAX_STATIC_DUR = 2.0
 def _ov_texts(frame):
     out = []
     for ov in frame.get("overlays", []):
-        for k in ("text", "who", "where", "when", "word", "perevod", "left", "right", "source"):
+        for k in ("text", "who", "where", "when", "word", "perevod", "left", "right", "source", "line_en", "line_ru", "podpis"):
             if ov.get(k): out.append((ov["type"], str(ov[k])))
         for it in ov.get("items", []) or []: out.append((ov["type"], str(it if isinstance(it, str) else it.get("text", ""))))
         for p in ov.get("points", []) or []:
@@ -118,14 +118,18 @@ def _rect_for(ov, frame):
     if typ == "prizyv":   # нижняя треть по формуле ov_prizyv — не центр кадра
         return (S.W / 2 - 500, S.H * 0.78 - 140, S.W / 2 + 500, S.H * 0.78 + 140)
     if typ == "karta":   # геометрия ov_karta ровно (KARTA_TOP — ниже зоны знака АП, 29.12, 4-й круг);
-        # size=small — панель 520×380 в углу (п. «к», 5-й круг)
+        # size=small — панель 520×380 в углу tl|tr|bl|br (решение режиссёра 29.12, 6-й круг, п.11)
         if ov.get("size") == "small":
-            pw, ph = 520, 380
-            x0 = S.SAFE_X + 40 if ov.get("pos", "right") == "left" else S.W - S.SAFE_X - 40 - pw
-            return (x0, S.KARTA_TOP, x0 + pw, S.KARTA_TOP + ph)
+            pw, ph = 520, 380; corner = ov.get("pos", "br")
+            x0 = S.SAFE_X + 40 if corner in ("tl", "bl") else S.W - S.SAFE_X - 40 - pw
+            y0 = S.KARTA_TOP if corner in ("tl", "tr") else S.H - S.SAFE_Y - 40 - ph
+            return (x0, y0, x0 + pw, y0 + ph)
         pw = int(S.W * 0.58); ph = S.H - S.KARTA_TOP - (S.SAFE_Y + 50)
         x0 = S.SAFE_X + 40 if ov.get("pos", "right") == "left" else S.W - S.SAFE_X - 40 - pw
         return (x0, S.KARTA_TOP, x0 + pw, S.KARTA_TOP + ph)
+    if typ == "bloknot":   # ov_bloknot ровно: 900×600 по центру-справа (решение режиссёра, п.6)
+        pw, ph = 900, 600; cx, cy = S.W - S.SAFE_X - pw / 2 - 40, S.H / 2
+        return (cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2)
     if typ == "chislo":   # геометрия ov_chislo РОВНО по mode (5-й круг, 29.12: была заглушка «bottom»,
         # отсюда 62 ложных «текст на текст» — chislo реально в центре/верху, не внизу)
         mode = ov.get("mode", "schetchik")

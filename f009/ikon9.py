@@ -105,6 +105,24 @@ def _chessboard():
         for c in range(4):
             if (r + c) % 2 == 0: cells.append(("poly", [(0.1 + c * 0.2, 0.1 + r * 0.2), (0.3 + c * 0.2, 0.1 + r * 0.2), (0.3 + c * 0.2, 0.3 + r * 0.2), (0.1 + c * 0.2, 0.3 + r * 0.2)]))
     return cells + [("polyR", [(0.42, 0.42), (0.58, 0.42), (0.6, 0.58), (0.4, 0.58)])]
+FLAG_PALETTE = [(204, 34, 30), (40, 92, 200), (230, 190, 40), (46, 140, 70), (230, 120, 30), (180, 180, 186)]
+def _flags_row():
+    """ряд из 6 вымпелов разных цветов на флагштоках (решение режиссёра 29.12, 6-й круг, п.1)."""
+    shapes = []
+    for i in range(6):
+        cx = 0.05 + i * 0.173
+        shapes.append(("line", [(cx, 0.08), (cx, 0.92)], 0.02))
+        shapes.append(("polyF%d" % i, [(cx, 0.12), (cx + 0.13, 0.26), (cx, 0.4)]))
+    return shapes
+def _people_row():
+    """4 силуэта в костюмах в ряд (решение режиссёра 29.12, 6-й круг, п.1)."""
+    shapes = []
+    for i in range(4):
+        cx = 0.15 + i * 0.233
+        shapes.append(("circle", (cx, 0.2), 0.085))
+        shapes.append(("poly", [(cx - 0.09, 0.32), (cx + 0.09, 0.32), (cx + 0.12, 0.88), (cx - 0.12, 0.88)]))
+        shapes.append(("lineR", [(cx, 0.32), (cx, 0.5)], 0.018))
+    return shapes
 def _archive_box():
     return [("poly", [(0.1, 0.35), (0.9, 0.35), (0.9, 0.9), (0.1, 0.9)]), ("polyD", [(0.04, 0.2), (0.96, 0.2), (0.9, 0.35), (0.1, 0.35)]),
             ("lineR", [(0.42, 0.55), (0.58, 0.55)], 0.05)]
@@ -168,7 +186,8 @@ ICONS = {"flag_rf": _flag_rf, "flag_usa": _flag_usa, "arrow_hand": _arrow_hand, 
          "typewriter": _typewriter, "book": _book, "calendar": _calendar, "mic": _mic, "dial_face": _dial_face,
          "weapons_crate": _weapons_crate, "wall": _wall, "vote_against": _vote_against, "newspaper_line": _newspaper_line,
          "weights": _weights, "head_silhouette": _head_silhouette, "person_rising": _person_rising,
-         "nameplate_empty": _nameplate_empty, "lock": _lock, "bell": _bell, "comment_bubble": _comment_bubble}
+         "nameplate_empty": _nameplate_empty, "lock": _lock, "bell": _bell, "comment_bubble": _comment_bubble,
+         "flags_row": _flags_row, "people_row": _people_row}
 
 
 def _star(cx, cy, r, s):
@@ -192,7 +211,11 @@ def sprite(name, size=64, color=C.WHITE, accent=C.RED, ang=0.0):
     def P(x, y): return ((pad + x * size) * s, (pad + y * size) * s)
     for item in ICONS[name]():
         if len(item) < 2 or not item[1]: continue
-        kind = item[0]; col = accent if kind.endswith("R") else ((60, 60, 66) if kind.endswith("D") else color); base = kind.rstrip("RD")
+        kind = item[0]
+        if len(kind) >= 2 and kind[-2] == "F" and kind[-1].isdigit():   # F0..F5 — палитра flags_row (п.1, 6-й круг)
+            col = FLAG_PALETTE[int(kind[-1]) % len(FLAG_PALETTE)]; base = kind[:-2]
+        else:
+            col = accent if kind.endswith("R") else ((60, 60, 66) if kind.endswith("D") else color); base = kind.rstrip("RD")
         if base == "poly": d.polygon([P(*p) for p in item[1]], fill=col + (255,))
         elif base == "circle": cx, cy = P(*item[1]); r = item[2] * size * s; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (255,))
         elif base == "ring": cx, cy = P(*item[1]); r = item[2] * size * s; d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (255,), width=max(1, int(item[3] * size * s)))
@@ -207,12 +230,37 @@ def sprite(name, size=64, color=C.WHITE, accent=C.RED, ang=0.0):
     out = out.resize((out.size[0] // s, out.size[1] // s), Image.LANCZOS); _cache[key] = out; return out
 
 
+def _chessboard_regroup(x, y, size, t, k):
+    """фигуры двух цветов за 1с переставляются на одну сторону доски (решение режиссёра 29.12,
+    6-й круг, п.10) — не кэшируемый спрайт (живая покадровая перестановка), своя отрисовка."""
+    s = SS; box = max(8, int(size))
+    im = Image.new("RGBA", (box * s, box * s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cell = box * s / 4.0
+    for r in range(4):
+        for c in range(4):
+            if (r + c) % 2 == 0: d.rectangle([c * cell, r * cell, (c + 1) * cell, (r + 1) * cell], fill=(60, 60, 66, 255))
+    frac = C.out_cubic(C.clamp(t / 1.0))
+    whites = [(0, 0), (0, 2), (1, 1), (1, 3)]; blacks = [(2, 0), (2, 2), (3, 1), (3, 3)]
+    for group, col, outl in ((whites, (240, 238, 234, 255), (20, 20, 22, 255)), (blacks, (30, 28, 26, 255), C.RED + (255,))):
+        side_c = 0 if group is whites else 3
+        for i, (r0, c0) in enumerate(group):
+            rr = r0 + (i - r0) * frac; cc = c0 + (side_c - c0) * frac
+            cx, cy = (cc + 0.5) * cell, (rr + 0.5) * cell
+            d.ellipse([cx - cell * 0.32, cy - cell * 0.32, cx + cell * 0.32, cy + cell * 0.32], fill=col, outline=outl, width=max(1, int(2 * s)))
+    im = im.resize((box, box), Image.LANCZOS)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.alpha_composite(C.alpha(im, k), (int(x - box / 2), int(y - box / 2)))
+    return lay
+
+
 # ── движение: duga (дуга-перелёт на месте), posadka (посадка/приземление), puls (пульс), pryzhok
 # (подскок), padenie (падение сверху) — п.1 задания; плюс arc/march/land, как у f005/f011 (перелёт
 # между точками карты, колонна, высадка)
 def ikon(name, k, x, y, size=120, color=C.WHITE, accent=C.RED, ang=0.0, anim="puls", t=0.0):
     """иконка в точке (x, y), k — появление 0→1. anim определяет движение В КАЖДОМ кадре (п.1: «с движением»)."""
     if k <= 0: return None
+    if name == "chessboard" and anim == "regroup":
+        return _chessboard_regroup(x, y, size, t, C.clamp(k))
     kk = C.out_back(C.clamp(k))
     if anim == "duga":
         dy = -40 * math.sin(t * 2.3)

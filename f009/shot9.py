@@ -122,13 +122,18 @@ ALIAS_CANDIDATES = {
     "krymG2": ["*hronika_crimea2014_2.*"],
     "krymG3": ["*hronika_crimea2014_3.*"],
 }
+SCANS_WEB = os.path.join(HERE, "scans_web")   # сканы/снимки лежат прямо в репозитории (не в тарболе
+# f009-src/f009-foto) — в checkout Actions они уже есть рядом с кодом (его слово 29.12, 6-й круг:
+# svoboda_417216.png и прочие f009/scans_web/*.png).
 _ASSET_INDEX = None
 def _asset_index():
     global _ASSET_INDEX
     if _ASSET_INDEX is None:
         _ASSET_INDEX = []
-        for root, _d, files in os.walk(ARCHIV):
-            for fn in files: _ASSET_INDEX.append(os.path.join(root, fn))
+        for root_dir in (ARCHIV, SCANS_WEB):
+            if not os.path.isdir(root_dir): continue
+            for root, _d, files in os.walk(root_dir):
+                for fn in files: _ASSET_INDEX.append(os.path.join(root, fn))
     return _ASSET_INDEX
 
 
@@ -384,6 +389,20 @@ def ov_slovo(ov, t, dur, frame):
     k = _fade_k(t, dur, 0.3, 0.25)
     im = C.layer(); d = ImageDraw.Draw(im)
     yy = y + drift(t, 3.0, 0.5)
+    if style == "beguschaya":   # бегущая строка, 1-3 ряда с разной скоростью, кегль 64 (решение
+        # режиссёра 29.12, 6-й круг, п.5) — движение само по себе, без появления/затухания
+        rows = max(1, min(3, int(ov.get("rows", 1)))); speed = float(ov.get("speed", 260))
+        f = C.font("head", 64 * SS); dmeas = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+        tw = C.text_w(dmeas, text, f, 0.08) / SS; period = tw + 100.0
+        for r in range(rows):
+            row_speed = speed * (1.0 + 0.3 * r)
+            yy_r = y + (r - (rows - 1) / 2.0) * 90
+            off = (t * row_speed) % period
+            xx = W + SAFE_X - off
+            while xx > -tw - 100:
+                C.tracked(d, xx * SS, yy_r * SS, text, f, color + (255,), 0.08, "ls")
+                xx -= period
+        return C.done(im)
     if style == "pechat":   # штамп: удар сверху с перелётом, рамка контуром (как f005 stamp())
         kk = C.out_back(C.clamp(k)); ang = -6 * (1 - kk)
         f = C.font("head", int(px * SS))
@@ -587,7 +606,9 @@ def _okno_for_points(points, zones=None, scale="city"):
 def ov_karta(ov, t, dur, frame):
     style = ov.get("style", "kolco"); points = ov.get("points", []); zones = ov.get("zones", []); lines = ov.get("lines", [])
     scale = ov.get("scale", "city")
-    pw, ph = int(W * 0.58), H - KARTA_TOP - (SAFE_Y + 50); okno_geo = _okno_for_points(points, zones, scale)
+    small = ov.get("size") == "small"   # панель 520×380 в углу, подписи 32/28px (п.11, 6-й круг)
+    pw, ph = (520, 380) if small else (int(W * 0.58), H - KARTA_TOP - (SAFE_Y + 50))
+    okno_geo = _okno_for_points(points, zones, scale)
     okno = K.Okno(lon=okno_geo.lon, lat=okno_geo.lat, w=pw, h=ph)
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
     kk = C.clamp(t / 0.6)
@@ -654,7 +675,7 @@ def ov_karta(ov, t, dur, frame):
             if hand is not None: lay = C.over(lay, hand.crop((0, 0, pw, ph)) if hand.size == (W, H) else hand)
             dl = ImageDraw.Draw(lay)
         dl.ellipse([(x - 5) * SS, (y - 5) * SS, (x + 5) * SS, (y + 5) * SS], fill=C.WHITE + (255,))
-        C.tracked(dl, (x + 16) * SS, (y - 12) * SS, p.get("name", "").upper(), C.font("head_l", 44 * SS), C.WHITE + (230,), 0.08)
+        C.tracked(dl, (x + 16) * SS, (y - 12) * SS, p.get("name", "").upper(), C.font("head_l", (32 if small else 44) * SS), C.WHITE + (230,), 0.08)
     # подпись страны/моря мелким серым 28px для 2-3 ориентиров — автоматически из geojson (п.7, 29.12)
     label_cands.sort(key=lambda c: -c[0])
     seen_names = set(); dedup = []
@@ -671,8 +692,13 @@ def ov_karta(ov, t, dur, frame):
     C.tracked(dl, (pw - 20) * SS, (ph - 16) * SS, sub.upper(), C.font("head_l", CAPTION_MIN_PX * SS), C.GREY + (210,), 0.1, "rs")
     panel_rgba = Image.alpha_composite(panel.convert("RGBA"), lay.resize((pw, ph), Image.LANCZOS))
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    x0 = SAFE_X + 40 if ov.get("pos", "right") == "left" else W - SAFE_X - 40 - pw
-    y0 = KARTA_TOP
+    if small:   # pos — угол tl|tr|bl|br (по умолчанию br)
+        corner = ov.get("pos", "br")
+        x0 = SAFE_X + 40 if corner in ("tl", "bl") else W - SAFE_X - 40 - pw
+        y0 = KARTA_TOP if corner in ("tl", "tr") else H - SAFE_Y - 40 - ph
+    else:
+        x0 = SAFE_X + 40 if ov.get("pos", "right") == "left" else W - SAFE_X - 40 - pw
+        y0 = KARTA_TOP
     kin = C.clamp(t / 0.35)
     shadow, pad = C.shadow_box((pw, ph), blur=20, a=170)   # тень 20px (п.7, 29.12)
     out.alpha_composite(shadow.convert("RGBA"), (x0 - pad, y0 - pad))
@@ -683,9 +709,47 @@ def ov_karta(ov, t, dur, frame):
 
 # ───────────────────────────────────────── ikonka
 def ov_ikonka(ov, t, dur, frame):
+    """name/zone/size/anim; count(1-6)+layout row|column — N копий, появление по одной со сдвигом
+    0,15с; head_silhouette с inner_text — бегущая строка кеглем 40 внутри маски силуэта (решение
+    режиссёра 29.12, 6-й круг, п.2, п.9)."""
     name = ov["name"]; anim = ov.get("anim", "puls"); zone = ov.get("zone", "br"); size = int(ov.get("size", 200))
-    x, y = zone_xy(zone); k = C.clamp(t / 0.5)
-    return I.ikon(name, k, x, y, size=size, t=t, anim=anim)
+    x, y = zone_xy(zone)
+    if name == "head_silhouette" and ov.get("inner_text"):
+        k = C.clamp(t / 0.5)
+        return _head_silhouette_ticker(x, y, size, t, ov["inner_text"], k)
+    count = max(1, min(6, int(ov.get("count", 1))))
+    if count == 1:
+        k = C.clamp(t / 0.5)
+        return I.ikon(name, k, x, y, size=size, t=t, anim=anim)
+    layout = ov.get("layout", "row"); gap = size * 1.15; total = (count - 1) * gap
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for i in range(count):
+        ki = C.clamp((t - i * 0.15) / 0.5)
+        if ki <= 0: continue
+        if layout == "column": xi, yi = x, y - total / 2 + i * gap
+        else: xi, yi = x - total / 2 + i * gap, y
+        lay = I.ikon(name, ki, xi, yi, size=size, t=t, anim=anim)
+        if lay is not None: im.alpha_composite(lay)
+    return im
+
+
+def _head_silhouette_ticker(x, y, size, t, text, k):
+    """силуэт head_silhouette как маска, внутри — бегущая строка кеглем 40 (п.9, 6-й круг)."""
+    sp = I.sprite("head_silhouette", size, C.WHITE, C.RED)
+    bw, bh = sp.size; s = SS
+    txt_layer = Image.new("RGBA", (bw * s, bh * s), (0, 0, 0, 0)); d = ImageDraw.Draw(txt_layer)
+    f = C.font("head_r", 40 * s)
+    tw = C.text_w(d, text.upper(), f, 0.04); period = tw + 60 * s
+    off = (t * 150 * s) % period; xx = bw * s - off
+    while xx > -tw - 60 * s:
+        C.tracked(d, xx, bh * s * 0.58, text.upper(), f, (24, 20, 18, 255), 0.04, "ls")
+        xx -= period
+    txt_layer = txt_layer.resize((bw, bh), Image.LANCZOS)
+    bgfill = Image.new("RGBA", (bw, bh), (235, 230, 220, 255)); bgfill.alpha_composite(txt_layer)
+    out = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); out.paste(bgfill, (0, 0), sp.split()[3])
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.alpha_composite(C.alpha(out, k), (int(x - bw / 2), int(y - bh / 2)))
+    return lay
 
 
 # ───────────────────────────────────────── diagramma (красная осциллограмма, только kind=golos)
@@ -874,12 +938,160 @@ def ov_kartochki(ov, t, dur, frame):
 
 
 # ───────────────────────────────────────── puzyr (пустой пузырь речи у точки/зоны)
+def _point_from_spec(spec):
+    """from/to у puzyr — зона ("zone") ИЛИ прямоугольник долями кадра ("rect": {x,y,w,h})."""
+    if "zone" in spec: return zone_xy(spec["zone"])
+    r = spec.get("rect", spec)
+    return (r["x"] * W + r.get("w", 0.0) * W / 2, r["y"] * H + r.get("h", 0.0) * H / 2)
+
+
+def _bubble_img(w, h):
+    s = SS; w = max(2, w); h = max(2, h)
+    im = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w * s - 1, h * s - 1], radius=24 * s, fill=(250, 250, 252, 235), outline=(40, 40, 44, 235), width=3 * s)
+    d.polygon([(w * 0.3 * s, (h - 4) * s), (w * 0.55 * s, (h - 4) * s), (w * 0.4 * s, (h + 30) * s)], fill=(250, 250, 252, 235))
+    return im.resize((w, h), Image.LANCZOS)
+
+
 def ov_puzyr(ov, t, dur, frame):
-    zone = ov.get("zone", "tr"); x, y = zone_xy(zone); k = C.out_back(C.clamp(t / 0.4))
-    w, h = 220, 150; y += drift(t, 3.0, 0.5)
+    """пустой пузырь речи у точки/зоны; from/to (зона или rect) — перелёт по дуге за 0,8с; pop —
+    лопается на 10 осколков в конце показа (решение режиссёра 29.12, 6-й круг, п.7)."""
+    w, h = 220, 150
+    frm, to = ov.get("from"), ov.get("to")
+    if frm and to:
+        p0 = _point_from_spec(frm); p1 = _point_from_spec(to)
+        kk = C.smoother(C.clamp(t / 0.8))
+        bul = -130 * 4 * kk * (1 - kk)
+        x = p0[0] + (p1[0] - p0[0]) * kk; y = p0[1] + (p1[1] - p0[1]) * kk + bul
+        k = C.out_back(C.clamp(t / 0.3))
+    else:
+        zone = ov.get("zone", "tr"); x, y = zone_xy(zone); y += drift(t, 3.0, 0.5)
+        k = C.out_back(C.clamp(t / 0.4))
+    if k <= 0: return None
+    if ov.get("pop"):
+        pop_start = max(0.4, dur - 0.8)
+        if t >= pop_start:
+            frac = C.clamp((t - pop_start) / 0.8)
+            if frac >= 1.0: return None
+            card = _bubble_img(int(w * k), int(h * k))
+            out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            _scatter_card(out, card, x, y, frac)
+            return out
+    card = _bubble_img(int(w * k), int(h * k))
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(card, (int(x - card.size[0] / 2), int(y - card.size[1] / 2)))
+    return out
+
+
+# ───────────────────────────────────────── obvodka (красный карандаш обводит слово/подпись)
+def ov_obvodka(ov, t, dur, frame):
+    """обводка рисуется за 0,6с, линия 8px, лёгкое дрожание руки (решение режиссёра 29.12, 6-й
+    круг, п.3). rect — доли кадра {x,y,w,h}, shape ellipse|rect."""
+    r = ov["rect"]; x0 = r["x"] * W; y0 = r["y"] * H; w = r["w"] * W; h = r["h"] * H
+    x1, y1 = x0 + w, y0 + h
+    shape = ov.get("shape", "ellipse"); col = C.RED if ov.get("color", "red") == "red" else C.WHITE
+    frac = C.clamp(t / 0.6)
+    if frac <= 0: return None
+    jig = 1.4 * math.sin(t * 26.0)
+    im = C.layer(); d = ImageDraw.Draw(im); lw = int(8 * SS)
+    if shape == "ellipse":
+        d.arc([(x0 + jig) * SS, (y0 - jig) * SS, (x1 + jig) * SS, (y1 - jig) * SS], -90, -90 + 360 * frac, fill=col + (255,), width=lw)
+    else:
+        peri = 2 * (w + h); drawn = peri * frac
+        sides = [((x0, y0), (x1, y0), w), ((x1, y0), (x1, y1), h), ((x1, y1), (x0, y1), w), ((x0, y1), (x0, y0), h)]
+        acc = 0.0
+        for (p0, p1, L) in sides:
+            if drawn <= acc: break
+            seg = min(L, drawn - acc)
+            ux, uy = (p1[0] - p0[0]) / max(1.0, L), (p1[1] - p0[1]) / max(1.0, L)
+            ex, ey = p0[0] + ux * seg + jig, p0[1] + uy * seg - jig
+            d.line([(p0[0] + jig) * SS, (p0[1] - jig) * SS, ex * SS, ey * SS], fill=col + (255,), width=lw, joint="curve")
+            acc += L
+    return C.done(im)
+
+
+# ───────────────────────────────────────── volna (волнистая линия под словом)
+def ov_volna(ov, t, dur, frame):
+    """волнистая линия слева направо за 0,5с под текстом (решение режиссёра 29.12, 6-й круг, п.4).
+    rect — доли кадра {x,y,w,h}."""
+    r = ov["rect"]; x0 = r["x"] * W; y0 = r["y"] * H; w = r["w"] * W; h = r["h"] * H
+    col = C.WHITE if ov.get("color", "white") == "white" else C.RED
+    frac = C.clamp(t / 0.5)
+    if frac <= 0: return None
     im = C.layer(); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([(x - w * k / 2) * SS, (y - h * k / 2) * SS, (x + w * k / 2) * SS, (y + h * k / 2) * SS], radius=24 * SS, fill=(250, 250, 252, int(235 * k)), outline=(40, 40, 44, int(235 * k)), width=3 * SS)
-    d.polygon([((x - 10) * SS, (y + h * k / 2 - 4) * SS), ((x + 24) * SS, (y + h * k / 2 - 4) * SS), ((x - 4) * SS, (y + h * k / 2 + 34) * SS)], fill=(250, 250, 252, int(235 * k)))
+    n = 64; pts = []
+    for i in range(n + 1):
+        u = i / n
+        if u > frac: break
+        x = x0 + u * w; y = y0 + h / 2 + math.sin(u * 4 * math.pi + t * 2.0) * h / 2
+        pts.append((x * SS, y * SS))
+    if len(pts) >= 2:
+        d.line(pts, fill=col + (255,), width=max(1, int(6 * SS)), joint="curve")
+    return C.done(im)
+
+
+# ───────────────────────────────────────── dve_ramki (две рамки сходятся с краёв на два лица/объекта)
+def ov_dve_ramki(ov, t, dur, frame):
+    """две рамки сходятся с краёв кадра на два прямоугольника за 0,8с, тонкая белая линия 4px с
+    тёплым свечением (решение режиссёра 29.12, 6-й круг, п.8)."""
+    r1 = ov["rect1"]; r2 = ov["rect2"]
+    kk = C.out_cubic(C.clamp(t / 0.8))
+    boxes = []
+    for r, edge in ((r1, "l"), (r2, "r")):
+        tx0, ty0 = r["x"] * W, r["y"] * H; tx1, ty1 = tx0 + r["w"] * W, ty0 + r["h"] * H
+        sx0, sx1 = (-80, -20) if edge == "l" else (W + 80, W + 20)
+        x0 = sx0 + (tx0 - sx0) * kk; x1 = sx1 + (tx1 - sx1) * kk
+        boxes.append((x0, ty0, x1, ty1))
+    glow = C.layer(); gd = ImageDraw.Draw(glow)
+    for (x0, y0, x1, y1) in boxes: gd.rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], outline=(230, 196, 120, 220), width=14 * SS)
+    im = C.alpha(glow.filter(ImageFilter.GaussianBlur(8 * SS)), 0.6)
+    d = ImageDraw.Draw(im)
+    for (x0, y0, x1, y1) in boxes: d.rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], outline=C.WHITE + (255,), width=4 * SS)
+    return C.done(im)
+
+
+# ───────────────────────────────────────── bloknot (блокнот — рукописная строка/перевод/подпись)
+def ov_bloknot(ov, t, dur, frame):
+    """блокнот 900×600 по центру-справа; state=open — раскрывается за 0,5с, line_en пишется по
+    буквам курсивом (serif_i, 60px, floor 44), под ней line_ru 44px, podpis 32px, word (если есть)
+    проступает 110px; state=close — захлопывается, на обложке иконка замка (решение режиссёра
+    29.12, 6-й круг, п.6). Курсивный шрифт в движке один — PTSerif-Italic (ближайшая замена
+    выделенному «engine/fonts» рукописному — его в комплекте нет, см. доклад)."""
+    state = ov.get("state", "open"); pw, ph = 900, 600
+    cx, cy = W - SAFE_X - pw / 2 - 40, H / 2
+    im = C.layer(); d = ImageDraw.Draw(im)
+    if state == "close":
+        frac = C.clamp(t / 0.5); w_now = max(10, pw * (1 - 0.92 * frac))
+        d.rounded_rectangle([(cx - w_now / 2) * SS, (cy - ph / 2) * SS, (cx + w_now / 2) * SS, (cy + ph / 2) * SS],
+                             radius=14 * SS, fill=(40, 32, 26, 255), outline=(14, 10, 8, 255), width=4 * SS)
+        out = C.done(im)
+        if frac > 0.6:
+            lk = C.clamp((frac - 0.6) / 0.4)
+            sp = I.sprite("lock", int(60 + 100 * lk), C.WHITE, C.RED)
+            out.alpha_composite(sp, (int(cx - sp.size[0] / 2), int(cy - sp.size[1] / 2)))
+        return out
+    frac = C.clamp(t / 0.5); w_now = max(10, pw * frac)
+    d.rounded_rectangle([(cx - w_now / 2) * SS, (cy - ph / 2) * SS, (cx + w_now / 2) * SS, (cy + ph / 2) * SS],
+                         radius=14 * SS, fill=(250, 246, 232, 255), outline=(40, 32, 26, 255), width=4 * SS)
+    if frac < 0.99: return C.done(im)
+    x0 = cx - pw / 2 + 60; y0 = cy - ph / 2 + 90
+    en = ov.get("line_en", ""); ru = ov.get("line_ru", ""); pod = ov.get("podpis", ""); word = ov.get("word")
+    avail = pw - 120; size_en = 60; f_en = C.font("serif_i", size_en * SS)
+    while C.text_w(d, en, f_en, 0.02) / SS > avail and size_en > 44:
+        size_en -= 4; f_en = C.font("serif_i", size_en * SS)
+    t2 = max(0.0, t - 0.5); speed = 16.0; nshow = int(t2 * speed); shown = en[:nshow]
+    C.tracked(d, x0 * SS, y0 * SS, shown, f_en, (30, 28, 26, 255), 0.02, "ls")
+    if nshow >= len(en):
+        f_ru = C.font("serif", 44 * SS)
+        C.tracked(d, x0 * SS, (y0 + 70) * SS, ru, f_ru, (70, 66, 60, 255), 0.0, "ls")
+        if pod:
+            f_p = C.font("serif", 32 * SS)
+            C.tracked(d, x0 * SS, (cy + ph / 2 - 50) * SS, pod, f_p, (110, 104, 96, 255), 0.0, "ls")
+        if word:
+            kw = C.clamp((t2 - len(en) / speed - 0.3) / 0.4)
+            if kw > 0:
+                f_w = C.font("head", int(110 * SS))
+                C.tracked(d, cx * SS, (cy + 150) * SS, word.upper(), f_w, (30, 28, 26, int(255 * kw)), 0.02, "ms")
     return C.done(im)
 
 
@@ -1008,11 +1220,12 @@ OVERLAY = {
     "karta": ov_karta, "ikonka": ov_ikonka, "diagramma": ov_diagramma, "ramka": ov_ramka, "split": ov_split,
     "obraz_dver": ov_obraz_dver, "kartochki": ov_kartochki, "puzyr": ov_puzyr, "strelki": ov_strelki,
     "shkala": ov_shkala, "titry": ov_titry, "prizyv": ov_prizyv, "caption": ov_caption,
+    "obvodka": ov_obvodka, "volna": ov_volna, "dve_ramki": ov_dve_ramki, "bloknot": ov_bloknot,
 }
 
 CAPTION_TYPES = {"caption", "foto", "ramka"}   # любой из них закрывает обязательную подпись (гейт gates9)
 
-DIM_BY_TYPE = {"obraz_dver": 0.6, "karta": 0.25, "dokument": 0.15, "titry": 0.4}
+DIM_BY_TYPE = {"obraz_dver": 0.6, "karta": 0.25, "dokument": 0.15, "titry": 0.4, "bloknot": 0.5}
 MAX_BASE_DIM = 0.65
 
 
