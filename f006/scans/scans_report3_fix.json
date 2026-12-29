@@ -1,0 +1,16 @@
+[
+ {
+  "key": "rusvesna_su_01_nopopup",
+  "status": "OK"
+ },
+ {
+  "key": "rusvesna_su_01_crop_skuchno",
+  "status": "OK",
+  "needle": "скучно и долго"
+ },
+ {
+  "key": "rusvesna_su_01_crop_otvratitelno",
+  "status": "OK",
+  "needle": "Отвратительное впечатление"
+ }
+]
