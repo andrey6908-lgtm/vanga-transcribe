@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""F009 «Ельцин и Олбрайт» — ГЕЙТЫ СБОРКИ (п.5 задания, по образцу f011/gates.py). Запускается
+render9.py ДО рендера каждого блока (--block N) и перед склейкой (весь фильм). Падает (exit 1) с
+понятным текстом И НОМЕРОМ ПЛАНА, пишет f009/out/gates_report.json. Ничего не рендерит."""
+import os, sys, re, json, argparse, collections
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import shot9 as S
+
+TECH_RE = re.compile(r"(Traceback|/[A-Za-z0-9_\-./]+\.(py|mp4|mkv|jpg|jpeg|png|json|txt|wav)\b|File \"|f009/|archiv/|\\\\|\.png\b|\.mp4\b|\bNone\b|\bError\b|KINO_ARCHIV|[A-Za-z]{2,6}\d[A-Za-z0-9]{1,6}\b)")
+TEXT_TYPES = {"plashka", "slovo", "chislo", "dokument", "karta", "foto", "ramka", "split", "kartochki", "shkala", "titry", "prizyv"}
+CAPTION_EXEMPT = {"foto", "karta", "ramka"}   # подпись кто/что·год·источник — исключение ≥32px (не 44px)
+TEXT_ONLY_KINDS = {"slovo", "chislo", "dokument"}
+INSERT_KINDS = {"karta", "dokument", "chislo"}
+MAX_RUN_DUR = 20.0
+MAX_STATIC_DUR = 2.0
+
+
+def _ov_texts(frame):
+    out = []
+    for ov in frame.get("overlays", []):
+        for k in ("text", "who", "where", "when", "word", "perevod", "left", "right", "source"):
+            if ov.get(k): out.append((ov["type"], str(ov[k])))
+        for it in ov.get("items", []) or []: out.append((ov["type"], str(it if isinstance(it, str) else it.get("text", ""))))
+        for p in ov.get("points", []) or []:
+            if isinstance(p, dict) and p.get("name"): out.append((ov["type"], str(p["name"])))
+    return out
+
+
+def gate_tech_text(frames, bad):
+    for f in frames:
+        for typ, txt in _ov_texts(f):
+            if TECH_RE.search(txt): bad.append("ТЕХТЕКСТ: план %s (%s): %r" % (f["id"], typ, txt[:80]))
+        asset = f.get("base", {}).get("asset")
+        if asset and any(ch in asset for ch in ("/", "\\")): bad.append("ТЕХТЕКСТ: план %s — путь в asset %r" % (f["id"], asset))
+
+
+def gate_files(frames, bad):
+    for f in frames:
+        for a in S.used_files(f):
+            if not S.resolve_asset(a): bad.append("НЕТ ФАЙЛА: план %s — asset %r не найден в архиве (падение, не заглушка)" % (f["id"], a))
+        for ov in f.get("overlays", []):
+            if ov["type"] in ("foto", "dokument") and "asset" in ov and not ov.get("asset"):
+                bad.append("ПУСТОЕ ПОЛЕ asset: план %s, наложение %s" % (f["id"], ov["type"]))
+
+
+def gate_ap_logo(frames, bad):
+    for f in frames:
+        if not S.has_ap_logo(f.get("base", {})): continue
+        for ov in f.get("overlays", []):
+            if ov.get("zone") == "tr": bad.append("ЗОНА ЛОГОТИПА AP: план %s — наложение %s стоит в tr поверх ролика AP" % (f["id"], ov["type"]))
+
+
+def gate_min_px(frames, bad):
+    for f in frames:
+        for ov in f.get("overlays", []):
+            px = ov.get("px")
+            if px is None: continue
+            floor = 32 if ov["type"] in CAPTION_EXEMPT else S.MIN_PX
+            if px < floor: bad.append("КЕГЛЬ < %dpx: план %s, наложение %s (px=%s)" % (floor, f["id"], ov["type"], px))
+
+
+def gate_textwidth(frames, bad):
+    from PIL import ImageDraw, Image
+    d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    maxw = S.W - 2 * S.SAFE_X
+    for f in frames:
+        for ov in f.get("overlays", []):
+            if ov["type"] not in ("plashka", "slovo"): continue
+            text = (ov.get("text") or " · ".join(v for v in (ov.get("who"), ov.get("where"), ov.get("when")) if v) or "").upper()
+            if not text: continue
+            px = int(ov.get("px", 150 if ov["type"] == "slovo" else S.MIN_PX))
+            w = S.C.text_w(d, text, S.C.font("head" if ov["type"] == "slovo" else "head_r", px * S.SS), 0.08) / S.SS
+            if w > maxw: bad.append("СТРОКА ШИРЕ ПОЛЯ: план %s, наложение %s (%.0fpx > %.0fpx)" % (f["id"], ov["type"], w, maxw))
+
+
+def _rect_for(ov, frame):
+    """грубый прямоугольник наложения для гейтов «текст на текст» / «поля» — по зоне/позиции."""
+    zone = ov.get("zone") or ov.get("pos")
+    x, y = S.zone_xy(zone)
+    sizes = {"plashka": (900, 90), "slovo": (900, 220), "chislo": (700, 260), "dokument": (900, 620),
+             "foto": (760, 740), "karta": (int(S.W * 0.58), S.H - 108), "ramka": (S.W - 2 * (S.SAFE_X - 24), S.H - 2 * (S.SAFE_Y - 16)),
+             "kartochki": (1800, 200), "shkala": (1600, 140), "titry": (S.W, S.H), "prizyv": (700, 400),
+             "puzyr": (220, 150), "ikonka": (int(ov.get("size", 200)),) * 2, "split": (S.W, 90)}
+    w, h = sizes.get(ov["type"], (400, 140))
+    if ov["type"] in ("dokument", "karta", "foto") and ov.get("pos") in ("left",): x = S.SAFE_X + w / 2
+    elif ov["type"] in ("dokument", "karta", "foto"): x = S.W - S.SAFE_X - w / 2
+    x0, y0, x1, y1 = x - w / 2, y - h / 2, x + w / 2, y + h / 2
+    x0 = max(S.SAFE_X, x0); y0 = max(S.SAFE_Y, y0); x1 = min(S.W - S.SAFE_X, x1); y1 = min(S.H - S.SAFE_Y, y1)
+    return (x0, y0, x1, y1)
+
+
+def gate_margins(frames, bad):
+    for f in frames:
+        for ov in f.get("overlays", []):
+            if ov["type"] not in TEXT_TYPES: continue
+            x0, y0, x1, y1 = _rect_for(ov, f)
+            if x0 < S.SAFE_X - 30 or y0 < S.SAFE_Y - 30 or x1 > S.W - S.SAFE_X + 30 or y1 > S.H - S.SAFE_Y + 30:
+                bad.append("ПОЛЯ 96/54: план %s, наложение %s выходит за безопасную зону" % (f["id"], ov["type"]))
+
+
+def gate_text_on_text(frames, bad):
+    def overlap(a, b):
+        return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+    for f in frames:
+        t0 = float(f["t0"]); active = []
+        for ov in f.get("overlays", []):
+            if ov["type"] not in TEXT_TYPES: continue
+            at = t0 + float(ov.get("at", 0.0)); until = t0 + float(ov.get("until", float(f["t1"]) - t0))
+            active.append((at, until, _rect_for(ov, f), ov["type"]))
+        for i in range(len(active)):
+            for j in range(i + 1, len(active)):
+                a, b = active[i], active[j]
+                if a[1] <= b[0] or b[1] <= a[0]: continue
+                if overlap(a[2], b[2]): bad.append("ТЕКСТ НА ТЕКСТ: план %s — %s и %s пересекаются" % (f["id"], a[3], b[3]))
+
+
+def gate_zone_conflict(frames, bad):
+    for f in frames:
+        seen = {}
+        for ov in f.get("overlays", []):
+            z = ov.get("zone")
+            if not z: continue
+            at = float(ov.get("at", 0.0)); until = float(ov.get("until", float(f["t1"]) - float(f["t0"])))
+            for (z2, a0, a1, typ2) in seen.get(z, []):
+                if not (until <= a0 or a1 <= at): bad.append("ДВЕ НАДПИСИ В ОДНОЙ ЗОНЕ (%s): план %s — %s и %s" % (z, f["id"], typ2, ov["type"]))
+            seen.setdefault(z, []).append((z, at, until, ov["type"]))
+
+
+def gate_two_text_frames(frames, bad):
+    frames = sorted(frames, key=lambda f: f["t0"])
+    prev_textonly = False
+    for f in frames:
+        is_textonly = f.get("kind") in TEXT_ONLY_KINDS and f.get("base", {}).get("type") not in ("video", "photo")
+        if is_textonly and prev_textonly: bad.append("ДВА ТЕКСТОВЫХ ПЛАНА ПОДРЯД: до плана %s включительно" % f["id"])
+        prev_textonly = is_textonly
+
+
+def gate_insert_runs(frames, bad):
+    frames = sorted(frames, key=lambda f: f["t0"])
+    run = 0; run_dur = 0.0; run_start_id = None
+    for f in frames:
+        is_insert = f.get("kind") in INSERT_KINDS or f.get("base", {}).get("type") == "none"
+        dur = float(f["t1"]) - float(f["t0"])
+        if is_insert:
+            if run == 0: run_start_id = f["id"]
+            run += 1; run_dur += dur
+            if run >= 3: bad.append("ТРИ ВСТАВКИ ПОДРЯД БЕЗ ЖИВОГО КАДРА: план %s..%s" % (run_start_id, f["id"]))
+            if run_dur > MAX_RUN_DUR: bad.append("СЕРИЯ ВСТАВОК ДОЛЬШЕ %gс: план %s..%s (%.1fс)" % (MAX_RUN_DUR, run_start_id, f["id"], run_dur))
+        else:
+            run = 0; run_dur = 0.0
+
+
+def gate_static(frames, bad):
+    for f in frames:
+        base = f.get("base", {}); dur = float(f["t1"]) - float(f["t0"])
+        if base.get("type") not in ("video", "photo"): continue
+        if dur <= MAX_STATIC_DUR: continue
+        if base.get("motion"): continue
+        if f.get("overlays"): continue   # у наложений своя анимация — не статика
+        bad.append("СТАТИКА %.1fс (>%.1fс) без motion и без наложений: план %s" % (dur, MAX_STATIC_DUR, f["id"]))
+
+
+def gate_bare(frames, bad):
+    for f in frames:
+        base = f.get("base", {})
+        if base.get("type") == "video" and f.get("kind") == "hronika" and not f.get("overlays"):
+            if not (f.get("note") == "allow_bare" or f.get("allow_bare")):
+                bad.append("ГОЛЫЙ ПЛАН ХРОНИКИ без наложения: план %s (нет allow_bare)" % f["id"])
+
+
+def gate_word_len(frames, bad):
+    for f in frames:
+        for ov in f.get("overlays", []):
+            if ov["type"] == "dokument" and len(ov.get("word", "")) > 8:
+                bad.append("СЛОВО У ДОКУМЕНТА ДЛИННЕЕ 8 БУКВ: план %s (%r)" % (f["id"], ov["word"]))
+
+
+def gate_repeat(frames, bad):
+    cnt = collections.defaultdict(collections.Counter)
+    photo_cnt = collections.Counter(); clip_cnt = collections.Counter()
+    for f in frames:
+        base = f.get("base", {})
+        if base.get("type") == "photo" and base.get("asset"): photo_cnt[base["asset"]] += 1
+        if base.get("type") == "video" and base.get("asset"):
+            key = (base["asset"], round(float(base.get("s0", 0.0)) / 2.0))   # ±2с — бакет по 2с
+            clip_cnt[key] += 1
+        for ov in f.get("overlays", []):
+            t = ov["type"]
+            if t == "obraz_dver": continue   # исключение — его слово/п.3: разрешено больше 2 раз
+            if t == "plashka": cnt["plashka"][ov.get("text") or (ov.get("who"), ov.get("where"), ov.get("when"))] += 1
+            elif t == "slovo": cnt["slovo"][ov.get("text")] += 1
+            elif t == "ikonka": cnt["ikonka"][ov.get("name")] += 1
+            elif t == "karta": cnt["karta"][ov.get("date")] += 1
+            elif t == "foto" and ov.get("asset"): photo_cnt[ov["asset"]] += 1
+    for bucket, c in cnt.items():
+        for ident, n in c.items():
+            if ident and n > 2: bad.append("ПОВТОР ≤2 (%s): %r — %d раз на фильм" % (bucket, ident, n))
+    for fn, n in photo_cnt.items():
+        if fn and n > 1: bad.append("ФОТО ≤1 РАЗ: %r — %d раз на фильм" % (fn, n))
+    for (asset, bucket2s), n in clip_cnt.items():
+        if n > 2: bad.append("ОДИН И ТОТ ЖЕ КУСОК ЗАПИСИ ≤2 РАЗ: %r около s0≈%gс — %d раз" % (asset, bucket2s * 2.0, n))
+
+
+def gate_voice_slots(frames, bad):
+    """два голоса одновременно — проверяет сборщик дорожки (другой агент); здесь — только то, что
+    планы kind=golos совпадают со слотами golosa.json, ЕСЛИ этот файл уже сдан (иначе пропускаем —
+    не наша часть и ещё не готова)."""
+    gol = S.golosa()
+    if not gol: return
+    for f in frames:
+        if f.get("kind") != "golos": continue
+        has_diag = any(ov["type"] == "diagramma" for ov in f.get("overlays", []))
+        if has_diag and f.get("n") is not None and f.get("n") not in gol and not any(ov.get("asset") for ov in f.get("overlays", []) if ov["type"] == "diagramma"):
+            bad.append("ДИАГРАММА НЕ НА ПОДЛИННОМ ГОЛОСЕ: план %s, n=%r" % (f["id"], f.get("n")))
+
+
+def run(path, block=None):
+    frames_all = S.load(path)
+    frames = S.block_frames(frames_all, block) if block is not None else frames_all
+    bad, warn = [], []
+    gate_tech_text(frames, bad)
+    gate_files(frames, bad)
+    gate_ap_logo(frames, bad)
+    gate_min_px(frames, bad)
+    gate_textwidth(frames, bad)
+    gate_margins(frames, bad)
+    gate_text_on_text(frames, bad)
+    gate_zone_conflict(frames, bad)
+    gate_two_text_frames(frames, bad)
+    gate_insert_runs(frames, bad)
+    gate_static(frames, bad)
+    gate_bare(frames, bad)
+    gate_word_len(frames, bad)
+    gate_repeat(frames_all, bad)
+    gate_voice_slots(frames_all, bad)
+    report = {"block": block, "frames_checked": len(frames), "frames_total": len(frames_all), "bad": bad, "warn": warn}
+    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+    json.dump(report, open(os.path.join(HERE, "out", "gates_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for w in warn: print("ПРЕДУПРЕЖДЕНИЕ:", w)
+    if bad:
+        print("ГЕЙТЫ: %d нарушений" % len(bad))
+        for b in bad: print("  -", b)
+        sys.exit(1)
+    print("ГЕЙТЫ: чисто (%d планов из %d проверено)" % (len(frames), len(frames_all)))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raskadrovka", default=None)
+    ap.add_argument("--block", type=int, default=None)
+    a = ap.parse_args()
+    path = a.raskadrovka or os.path.join(HERE, "raskadrovka.json")
+    run(path, a.block)

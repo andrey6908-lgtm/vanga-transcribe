@@ -1,0 +1,60 @@
+name: f009_concat
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку (K1,K2,...)"
+        required: true
+        default: "K1"
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka.json"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: скачать куски + voice.wav + архив (гейтам нужен archiv/ для file-existence по всей раскадровке)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          cd f009 && mkdir -p out voice archiv
+          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download f009-proba -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
+          gh release download f009-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан"
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "raw*.mp4" -D archiv --clobber && break; sleep 15; done
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_media.tar" -D . --clobber && break; sleep 15; done
+          [ -f f009_media.tar ] && tar xf f009_media.tar -C archiv && rm -f f009_media.tar
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_src_batch1.tar" -D . --clobber && break; sleep 15; done
+          [ -f f009_src_batch1.tar ] && tar xf f009_src_batch1.tar -C archiv && rm -f f009_src_batch1.tar
+      - name: склейка
+        env:
+          PIECES: ${{ inputs.pieces }}
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd f009 && python3 concat9.py --pieces "$PIECES" --raskadrovka "$RASK"
+      - name: публикация (части ≤1,9ГБ — лимит ассета релиза 2ГБ)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f009
+          SIZE=$(stat -c%s out/F009_CELIKOM.mp4)
+          echo "размер целого: $SIZE байт"
+          if [ "$SIZE" -gt 1900000000 ]; then
+            split -b 1900m -d -a 2 out/F009_CELIKOM.mp4 out/F009_CELIKOM.part
+            gh release view f009-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f009-final -R ${{ github.repository }} -t "F009 — целое" -n "«Ельцин и Олбрайт» — части целого"
+            gh release upload f009-final out/F009_CELIKOM.part* out/F009_sheet.jpg -R ${{ github.repository }} --clobber
+          else
+            gh release view f009-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f009-final -R ${{ github.repository }} -t "F009 — целое" -n "«Ельцин и Олбрайт» — части целого"
+            gh release upload f009-final out/F009_CELIKOM.mp4 out/F009_sheet.jpg -R ${{ github.repository }} --clobber
+          fi
+          mkdir -p ../results/f009 && cp out/F009_sheet.jpg ../results/f009/
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f009 && git commit -m "F009: целое — контактный лист" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done

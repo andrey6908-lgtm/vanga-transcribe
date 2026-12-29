@@ -1,0 +1,99 @@
+name: f009_render
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "номер блока (0 — тестовая раскадровка raskadrovka_test.json; all — весь фильм)"
+        required: true
+        default: "0"
+      smoke:
+        description: "проба: кадр каждые N секунд → лист в релиз f009-proba (пусто = полный рендер)"
+        required: false
+        default: "2"
+      full:
+        description: "1 — полный рендер блока (в 2 потока), игнорирует smoke"
+        required: false
+        default: "0"
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka_test.json"
+      list_only:
+        description: "1 — только скачать/распаковать архив и вывести listing в лог (без рендера)"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы — f009-src (хроника/фото/сканы/врезки/звук)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f009
+          mkdir -p archiv
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "raw*.mp4" -D archiv --clobber && break; echo "повтор $i"; sleep 15; done
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_media.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
+          [ -f f009_media.tar ] && tar xf f009_media.tar -C archiv && rm -f f009_media.tar
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_src_batch1.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
+          [ -f f009_src_batch1.tar ] && tar xf f009_src_batch1.tar -C archiv && rm -f f009_src_batch1.tar
+          echo "--- archiv listing (верх дерева) ---"; find archiv -maxdepth 2 -type d | sort
+          echo "--- archiv файлов всего: $(find archiv -type f | wc -l) ---"
+          find archiv -type f | sort > ../out_asset_listing.txt || true
+          mkdir -p voice
+          gh release download f009-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан — рендер будет без голоса"
+      - name: только listing (без рендера)
+        if: ${{ inputs.list_only == '1' }}
+        run: |
+          echo "=== archiv/photo ==="; ls -la f009/archiv/photo 2>/dev/null | head -80
+          echo "=== archiv/scans ==="; ls -la f009/archiv/scans 2>/dev/null | head -80
+          echo "=== archiv/vrezki ==="; ls -la f009/archiv/vrezki 2>/dev/null | head -80
+          echo "=== archiv/audio ==="; ls -la f009/archiv/audio 2>/dev/null | head -80
+          echo "=== archiv корень (хроника) ==="; ls -la f009/archiv | head -120
+      - name: гейты + проба/рендер
+        if: ${{ inputs.list_only != '1' }}
+        env:
+          BLOCK: ${{ inputs.block }}
+          SMOKE: ${{ inputs.smoke }}
+          FULL: ${{ inputs.full }}
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd f009
+          if [ "$FULL" = "1" ]; then
+            python3 render9.py --block "$BLOCK" --raskadrovka "$RASK"
+          elif [ -n "$SMOKE" ]; then
+            python3 render9.py --block "$BLOCK" --probe "$SMOKE" --raskadrovka "$RASK"
+          else
+            python3 render9.py --block "$BLOCK" --raskadrovka "$RASK"
+          fi
+          ls -la out
+      - name: публикация
+        if: ${{ inputs.list_only != '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCK: ${{ inputs.block }}
+        run: |
+          cd f009
+          gh release view f009-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f009-proba -R ${{ github.repository }} -t "F009 — пробы/рендер" -n "Пробные листы и готовые куски «Ельцин и Олбрайт»"
+          FILES=$(ls out/*.jpg out/*.mp4 2>/dev/null || true)
+          [ -n "$FILES" ] && gh release upload f009-proba $FILES -R ${{ github.repository }} --clobber
+          mkdir -p ../results/f009 && cp out/*.jpg ../results/f009/ 2>/dev/null || true
+          cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
+          git add results/f009 2>/dev/null || true
+          git commit -m "F009: блок ${BLOCK} — листы/гейты" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done
+      - name: гейты (даже при падении) — артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f009-gates-block${{ inputs.block }}
+          path: |
+            f009/out/gates_report.json
+            out_asset_listing.txt
+          if-no-files-found: ignore
