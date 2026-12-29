@@ -3,13 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       pieces:
-        description: "куски по порядку (K1,K2,...)"
-        required: true
-        default: "K1"
+        description: "куски по порядку (K1,K2,...) — пусто для audio_only"
+        required: false
+        default: ""
       raskadrovka:
         description: "файл раскадровки"
         required: false
         default: "raskadrovka.json"
+      audio_only:
+        description: "1 — только звук (голос+музыка, без видео) → mix_test.wav + таблица уровней"
+        required: false
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -20,7 +24,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install numpy pillow
-      - name: скачать куски + voice.wav + архив (гейтам нужен archiv/ для file-existence по всей раскадровке)
+      - name: материалы (общие — voice.wav/timing.json уже в репо f009/voice, музыка в f011/music — полный checkout их уже принёс)
+        if: ${{ inputs.audio_only != '1' }}
         env:
           GH_TOKEN: ${{ github.token }}
           PIECES: ${{ inputs.pieces }}
@@ -33,13 +38,36 @@ jobs:
           [ -f f009_media.tar ] && tar xf f009_media.tar -C archiv && rm -f f009_media.tar
           for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_src_batch1.tar" -D . --clobber && break; sleep 15; done
           [ -f f009_src_batch1.tar ] && tar xf f009_src_batch1.tar -C archiv && rm -f f009_src_batch1.tar
-      - name: склейка
+      - name: voice.wav для audio_only
+        if: ${{ inputs.audio_only == '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f009 && mkdir -p out voice
+          gh release download f009-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber
+          ls -la voice ../f011/music
+      - name: звук (только проверка музыки/дакинга)
+        if: ${{ inputs.audio_only == '1' }}
+        run: |
+          cd f009 && python3 concat9.py --audio-only
+          ls -la out
+      - name: склейка (видео+звук)
+        if: ${{ inputs.audio_only != '1' }}
         env:
           PIECES: ${{ inputs.pieces }}
           RASK: ${{ inputs.raskadrovka }}
         run: |
           cd f009 && python3 concat9.py --pieces "$PIECES" --raskadrovka "$RASK"
-      - name: публикация (части ≤1,9ГБ — лимит ассета релиза 2ГБ)
+      - name: публикация — audio_only (mix_test.wav + таблица уровней → f009-proba)
+        if: ${{ inputs.audio_only == '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f009
+          gh release view f009-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f009-proba -R ${{ github.repository }} -t "F009 — пробы/рендер" -n "Пробные листы и готовые куски «Ельцин и Олбрайт»"
+          gh release upload f009-proba out/mix_test.wav out/mix_test_levels.txt -R ${{ github.repository }} --clobber
+      - name: публикация — целое (части ≤1,9ГБ — лимит ассета релиза 2ГБ)
+        if: ${{ inputs.audio_only != '1' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
