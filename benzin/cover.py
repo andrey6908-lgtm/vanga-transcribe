@@ -41,7 +41,7 @@ def cover_a():
     def draw(d):
         d.text((960 * S, 150 * S), u"НЕФТЬ ДЕШЕВЕЕТ", font=font(60, 800), anchor="mm", fill=CYAN + (255,))
         d.text((960 * S, 260 * S), u"А БЕНЗИН ДОРОЖАЕТ", font=font(78, 800), anchor="mm", fill=RED + (255,))
-        SC.layered_litre(d, 700, 640, 300, 460, 10.0, 5, 245)
+        SC.layered_litre(d, 700, 640, 300, 460, 10.0, 2, 245)
         SC.nozzle(d, 1560, 560, 1.6, 245, 0.4)
         plate(d, u"ПОЧЕМУ — ПРОСТЫМИ СЛОВАМИ", 1000, GOLD)
     render(draw, "oblozhka_A.jpg")
