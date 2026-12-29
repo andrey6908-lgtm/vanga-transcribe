@@ -1,0 +1,8 @@
+[
+ {"slug":"reykjavik1972","what":"Рейкьявик 1972 матч века зал Лаугардалсхёлль","q":["Рейкьявик 1972 матч века зал фото","Reykjavik 1972 Fischer Spassky match hall photo","Laugardalsholl 1972 chess match photo"],"need":10,"minw":800},
+ {"slug":"spassky1972","what":"Борис Спасский 1972 Рейкьявик","q":["Борис Спасский 1972 Рейкьявик фото","Boris Spassky 1972 Reykjavik photo"],"need":10,"minw":800},
+ {"slug":"fischer1972","what":"Бобби Фишер 1972 Рейкьявик","q":["Бобби Фишер 1972 Рейкьявик фото","Bobby Fischer 1972 Reykjavik photo"],"need":10,"minw":800},
+ {"slug":"spassky_fischer1972","what":"Спасский и Фишер за доской 1972","q":["Спасский Фишер за доской 1972 фото","Spassky Fischer 1972 board photo"],"need":10,"minw":800},
+ {"slug":"schmid","what":"Лотар Шмид главный арбитр 1972","q":["Lothar Schmid chess arbiter 1972 photo","Лотар Шмид арбитр 1972 фото"],"need":10,"minw":600},
+ {"slug":"sealed_move","what":"конверт отложенной партии, запечатанный ход, бланк, арбитр","q":["конверт отложенная партия шахматы бланк фото","sealed move chess envelope adjourned game photo"],"need":10,"minw":800}
+]

@@ -1,0 +1,8 @@
+[
+ {"slug":"kasparov1994","what":"Гарри Каспаров 1994, Линарес, за доской","q":["Каспаров 1994 Линарес фото за доской","Garry Kasparov 1994 Linares tournament photo","Каспаров Линарес 1994 партия фото"],"need":10,"minw":800},
+ {"slug":"polgar1994","what":"Юдит Полгар 1994, 17 лет, за доской","q":["Юдит Полгар 1994 за доской фото","Judit Polgar 1994 Linares chess photo","Judit Polgar 17 years old chess 1994"],"need":10,"minw":800},
+ {"slug":"linares1994","what":"турнир Линарес 1994, зал, сцена","q":["турнир Линарес 1994 зал сцена фото","Linares 1994 chess tournament hall photo","Linares chess tournament 1994 stage"],"need":10,"minw":900},
+ {"slug":"kasparov_polgar","what":"Каспаров и Полгар за доской, Линарес 1994","q":["Каспаров Полгар за доской 1994 фото","Kasparov Polgar 1994 game photo board","Kasparov vs Polgar Linares 1994"],"need":10,"minw":800},
+ {"slug":"falcon","what":"Карлос Фалькон, директор турнира Линарес","q":["Carlos Falcon Linares tournament director photo","Карлос Фалькон директор турнира Линарес фото"],"need":10,"minw":600},
+ {"slug":"tv1994","what":"телекамера 1990-х на шахматном турнире, оператор снимает партию","q":["телекамера 1990-е шахматный турнир оператор фото","TV camera 1990s chess tournament cameraman photo"],"need":10,"minw":800}
+]
