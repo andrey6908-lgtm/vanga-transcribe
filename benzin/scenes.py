@@ -36,8 +36,10 @@ def plate(d, cx, cy, txt, w=460, h=104, col=(16, 26, 54), accent=CYAN, a=255, si
 def glass(d, cx, cy, w, h, fill_to=1.0, a=255, liquid=(90, 140, 220)):
     """Мерный стакан с топливом."""
     rr(d, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 18, outline=(170, 200, 240, a), width=6)
-    top = cy + h / 2 - h * clamp(fill_to)
-    rr(d, (cx - w / 2 + 8, top, cx + w / 2 - 8, cy + h / 2 - 8), 14, fill=liquid + (int(a * 0.85),))
+    lvl = h * clamp(fill_to)
+    if lvl > 14:
+        top = cy + h / 2 - lvl
+        rr(d, (cx - w / 2 + 8, top, cx + w / 2 - 8, cy + h / 2 - 8), 14, fill=liquid + (int(a * 0.85),))
     for i in range(1, 5):
         y = cy + h / 2 - h * i / 5.0
         line(d, (cx + w / 2 - 34, y), (cx + w / 2 - 8, y), (170, 200, 240, int(a * 0.8)), 3)
