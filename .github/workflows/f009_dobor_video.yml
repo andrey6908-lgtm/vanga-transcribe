@@ -1,0 +1,34 @@
+name: F009 Dobor Video (не-YouTube источники)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: kremlin.ru — Путин и Си Цзиньпин, церемония встречи 20.03.2023
+        run: |
+          curl -L -A "Mozilla/5.0" --retry 5 --retry-delay 5 \
+            -o raw7_kremlin_putin_xi_20032023.mp4 \
+            "http://static.kremlin.ru/media/events/video/ru/video_high/XRB4kqlm6qQUukJAABCHhH0Jc1pA2Kkr.mp4"
+          ls -la raw7_kremlin_putin_xi_20032023.mp4
+
+      - name: UN Web TV — голосование ГА ООН по Украине 24.02.2025
+        run: |
+          pip install -q -U yt-dlp
+          yt-dlp "kaltura:2503451:1_nflh4vg1" \
+            -f 'bv*[height<=1080]+ba/b' \
+            -o "raw7_un_ga_ukraine_vote_24022025.%(ext)s"
+          ls -la raw7_un_ga_ukraine_vote_24022025.*
+
+      - name: Загрузить в релиз f009-src
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload f009-src raw7_kremlin_putin_xi_20032023.mp4 raw7_un_ga_ukraine_vote_24022025.* --clobber
