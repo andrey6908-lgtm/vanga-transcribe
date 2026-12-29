@@ -413,6 +413,11 @@ def ov_slovo(ov, t, dur, frame):
     text = ov["text"].upper(); style = ov.get("style", "vspyshka"); zone = ov.get("zone", "center")
     color = {"white": C.WHITE, "red": C.RED}.get(ov.get("color"), C.WHITE)
     px = int(ov.get("px", 150)); x, y = zone_xy(zone)
+    if zone in ("left", "right") and any(o.get("type") == "strelki" for o in frame.get("overlays", [])):
+        x = W / 2 - 420 if zone == "left" else W / 2 + 420   # вилка-стрелка: подписи у концов
+        # веток (±420px от центра), текст уходит НАРУЖУ от центра (anchor зеркалим), не внутрь —
+        # «ПРОГНОНАЖИМ» сливались («ПРОГНОЗ»/«НАЖИМ» на B04_043_1, 6-й круг)
+        zone = "right" if zone == "left" else "left"
     if zone in ("tl", "tr", "top"):   # клампинг по вертикали для зон-краёв — «АЛЯСКА» резалась
         # сверху (текст поднимается над базовой линией почти на весь px), 6-й круг
         y = max(y, SAFE_Y + px * 0.85)
@@ -547,15 +552,20 @@ def ov_chislo(ov, t, dur, frame):
 # ───────────────────────────────────────── dokument (podlet | razvorot | fonar)
 def _ov_dokument_citata(ov, t, dur, frame):
     """цитата без скана (нет документа, только перевод) — карточка по размеру текста, не полный
-    скан-формат (была «почти пустая карточка», B04_039_1, 6-й круг, п.3). perevod: "EN — RU"."""
+    скан-формат (была «почти пустая карточка», B04_039_1, 6-й круг, п.3). Поля en/ru/podpis (как у
+    bloknot) — БЫЛО: код читал только старое "perevod": "EN — RU", кодировщик уже переехал на
+    раздельные поля, карточка выходила пустой (п.2, 2-я волна 6-го круга). "perevod" — запасной путь."""
     k = C.clamp(t / 0.45)
-    quote = ov.get("perevod", "")
-    q_en, _, q_ru = quote.partition(" — ")
+    q_en = ov.get("en", ""); q_ru = ov.get("ru", ""); podpis = ov.get("podpis", "")
+    if not q_en and not q_ru:
+        q_en, _, q_ru = ov.get("perevod", "").partition(" — ")
     pad = 40; maxw = int(W * 0.5) - 2 * pad
     lines_en = C.wrap(q_en, "serif_i", 48, maxw) if q_en else []
     lines_ru = C.wrap(q_ru, "serif", 44, maxw) if q_ru else []
-    lh_en, lh_ru = 48 * 1.3, 44 * 1.3
-    text_h = len(lines_en) * lh_en + (24 if lines_ru else 0) + len(lines_ru) * lh_ru
+    lines_pod = C.wrap(podpis, "serif", 32, maxw) if podpis else []
+    lh_en, lh_ru, lh_pod = 48 * 1.3, 44 * 1.3, 32 * 1.3
+    text_h = (len(lines_en) * lh_en + (24 if lines_ru else 0) + len(lines_ru) * lh_ru
+              + (24 if lines_pod else 0) + len(lines_pod) * lh_pod)
     cw, ch = int(W * 0.5), int(text_h + 2 * pad)
     card = Image.new("RGB", (cw, ch), (225, 219, 203)); cd = ImageDraw.Draw(card)
     yy_ = pad
@@ -564,6 +574,9 @@ def _ov_dokument_citata(ov, t, dur, frame):
     if lines_ru: yy_ += 24
     for ln in lines_ru:
         cd.text((pad, yy_), ln, font=C.font("serif", 44), fill=(70, 64, 54)); yy_ += lh_ru
+    if lines_pod: yy_ += 24
+    for ln in lines_pod:
+        cd.text((pad, yy_), ln, font=C.font("serif", 32), fill=(120, 114, 102)); yy_ += lh_pod
     pos = ov.get("pos", "center")
     if pos in ("left", "right"):
         x0 = SAFE_X + 20 if pos == "left" else W - SAFE_X - 20 - cw; y0 = H // 2 - ch // 2
@@ -581,7 +594,7 @@ def _ov_dokument_citata(ov, t, dur, frame):
 
 def ov_dokument(ov, t, dur, frame):
     style = ov.get("style", "podlet"); k = C.clamp(t / 0.45)
-    if not ov.get("asset") and ov.get("perevod"): return _ov_dokument_citata(ov, t, dur, frame)
+    if not ov.get("asset") and (ov.get("en") or ov.get("ru") or ov.get("perevod")): return _ov_dokument_citata(ov, t, dur, frame)
     word = ov.get("word", "")
     if len(word) > 8: raise SystemExit("ДВИЖОК: dokument.word длиннее 8 букв (%r) — кадр %s" % (word, frame.get("id")))
     pos = ov.get("pos", "right"); half = ov.get("size") == "half"
@@ -834,13 +847,31 @@ def ov_karta(ov, t, dur, frame):
                 dl.ellipse([(px_ - rr) * SS, (py_ - rr) * SS, (px_ + rr) * SS, (py_ + rr) * SS], outline=C.RED + (220,), width=3 * SS)
                 dl.ellipse([(px_ - 4) * SS, (py_ - 4) * SS, (px_ + 4) * SS, (py_ + 4) * SS], fill=C.RED + (255,))
             continue
-        if style == "treschina":
+        if style == "treschina":   # трещина (рваная линия с севера на юг) — БЫЛ БАГ: после линий-
+            # трещин код проваливался дальше и ВСЁ РАВНО заливал зону сплошным розовым прямоугольником
+            # (не было continue) — «розовый прямоугольник» на B02_025_1/B02_026_1, 6-й круг
             rng = np.random.default_rng(abs(hash(str(z.get("coords")))) % (2 ** 31))
-            cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
-            n = int(C.clamp(t / max(dur, 0.1)) * 10)
-            for i in range(n):
-                ang = rng.uniform(0, 2 * math.pi); L = rng.uniform(20, pw * 0.25)
-                dl.line([(cx * SS, cy * SS), ((cx + math.cos(ang) * L) * SS, (cy + math.sin(ang) * L) * SS)], fill=C.WHITE + (200,), width=2 * SS)
+            ys = sorted(pts, key=lambda p: p[1]); y_top, y_bot = ys[0][1], ys[-1][1]
+            cx0 = sum(p[0] for p in pts) / len(pts)
+            n_seg = max(4, int(C.clamp(t / max(dur, 0.1)) * 10))
+            prev = (cx0, y_top)
+            for i in range(1, n_seg + 1):
+                yy_ = y_top + (y_bot - y_top) * i / n_seg
+                xx_ = cx0 + rng.uniform(-pw * 0.06, pw * 0.06)
+                dl.line([(prev[0] * SS, prev[1] * SS), (xx_ * SS, yy_ * SS)], fill=C.WHITE + (220,), width=6 * SS)
+                prev = (xx_, yy_)
+            continue
+        if style == "lastik":   # границы между countries «стираются» слева направо (B05_046_1, 6-й
+            # круг, п.4) — обводка стран с горизонтальной шторкой-прогрессом вместо заливки
+            frac = C.clamp(t / max(dur, 0.1))
+            xs_all = [p[0] for p in pts]; x_lo, x_hi = min(xs_all), max(xs_all)
+            wipe_x = x_lo + (x_hi - x_lo) * frac
+            ppts = [(px_ * SS, py_ * SS) for px_, py_ in pts]
+            for i in range(len(pts)):
+                a, b = pts[i], pts[(i + 1) % len(pts)]
+                if min(a[0], b[0]) > wipe_x: continue   # ещё не "стёрто" — сегмент не рисуем
+                dl.line([(a[0] * SS, a[1] * SS), (b[0] * SS, b[1] * SS)], fill=line_col + (220,), width=5 * SS)
+            continue
         era = C.clamp(t / max(dur, 0.1)) if style == "zakras" else 1.0
         dl.polygon([(x * SS, y * SS) for x, y in pts], fill=C.RED + (int(za * era),), outline=C.RED + (int(180 * kk),))
     WARM_GLOW = (255, 176, 86)
