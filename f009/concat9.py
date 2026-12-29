@@ -244,7 +244,23 @@ def build_full_audio(music_plan_path=MUSIC_PLAN_PATH, timing_path=TIMING_PATH, v
         snd = _decode_mono(path) * vol
         i0 = max(0, int(round(at * SR))); i1 = min(total_n, i0 + len(snd))
         if i1 > i0: mix[i0:i1] += snd[:i1 - i0]
-    return mix, total_dur, golos
+    return mix, total_dur, golos, music
+
+
+def music_silence_check(music_only, windows, sr=SR):
+    """проверка «окна тишины» — ПО ИЗОЛИРОВАННОЙ музыке, не по общему миксу (в эти моменты диктор, как
+    правило, говорит — это и есть смысл окна: музыка уходит под его реплику, а не под тишину вообще;
+    гейт по общему mix ebur128 там всегда покажет голос, а не −60 LUFS — проверено, другое не годится)."""
+    out = []
+    for a, b in windows:
+        i0 = max(0, int(round(a * sr))); i1 = min(len(music_only), int(round(b * sr)))
+        if i1 <= i0:
+            out.append((a, b, None, "OK"))
+            continue
+        peak = float(np.max(np.abs(music_only[i0:i1])))
+        dbfs = 20 * math.log10(peak) if peak > 1e-9 else -120.0
+        out.append((a, b, dbfs, "OK" if dbfs <= -60 else "ПРЕВЫШЕНО"))
+    return out
 
 
 def _loudnorm(in_wav, out_wav):
@@ -279,27 +295,30 @@ def _ebur128_momentary(wav_path):
     return pts
 
 
-def levels_table(wav_path, plan_blocks, golos_windows, silence_windows):
+def levels_table(wav_path, plan_blocks, golos_windows, silence_windows, music_only=None, sr=SR):
     pts = _ebur128_momentary(wav_path)
-    if not pts: return "(ebur128: нет точек — ffmpeg не выдал метаданные)"
-
-    def window_minmax(t0, t1):
-        vs = [v for t, v in pts if t0 <= t <= t1 and v > -120]
-        return (min(vs), max(vs)) if vs else (None, None)
-
-    lines = ["=== уровни по блокам (momentary LUFS) ==="]
-    for b in _flatten_blocks(plan_blocks):
-        lo, hi = window_minmax(b["t0"] + 1.0, b["t1"] - 1.0)
-        lines.append("блок t=%.1f-%.1f трек=%s: M min=%s max=%s" % (b["t0"], b["t1"], b.get("track"), lo, hi))
-    lines.append("=== под подлинными врезками (должно быть тише фона) ===")
-    for a, bnd in golos_windows:
-        lo, hi = window_minmax(a + 0.3, bnd - 0.3)
-        lines.append("golos %.1f-%.1f: M min=%s max=%s" % (a, bnd, lo, hi))
-    lines.append("=== окна тишины (должно быть <= -60 LUFS) ===")
-    for a, bnd in silence_windows:
-        lo, hi = window_minmax(a + 0.1, bnd - 0.1)
-        ok = "OK" if (hi is None or hi <= -60) else "ПРЕВЫШЕНО"
-        lines.append("тишина %.1f-%.1f: M max=%s [%s]" % (a, bnd, hi, ok))
+    lines = []
+    if not pts:
+        lines.append("(ebur128 по общему миксу: нет точек — ffmpeg не выдал метаданные)")
+    else:
+        def window_minmax(t0, t1):
+            vs = [v for t, v in pts if t0 <= t <= t1 and v > -120]
+            return (min(vs), max(vs)) if vs else (None, None)
+        lines.append("=== уровни по блокам (momentary LUFS, общий микс голос+музыка) ===")
+        for b in _flatten_blocks(plan_blocks):
+            lo, hi = window_minmax(b["t0"] + 1.0, b["t1"] - 1.0)
+            lines.append("блок t=%.1f-%.1f трек=%s: M min=%s max=%s" % (b["t0"], b["t1"], b.get("track"), lo, hi))
+        lines.append("=== под подлинными врезками (общий микс — тут и голос врезки, это нормально) ===")
+        for a, bnd in golos_windows:
+            lo, hi = window_minmax(a + 0.3, bnd - 0.3)
+            lines.append("golos %.1f-%.1f: M min=%s max=%s" % (a, bnd, lo, hi))
+    lines.append("=== окна тишины МУЗЫКИ (по изолированной дорожке музыки, не по миксу — в эти секунды,"
+                  " как правило, говорит диктор, так что в общем миксе тишины не будет и не должно быть) ===")
+    if music_only is not None:
+        for a, bnd, dbfs, ok in music_silence_check(music_only, silence_windows, sr):
+            lines.append("тишина музыки %.1f-%.1f: пик=%s дБFS [%s]" % (a, bnd, ("%.1f" % dbfs) if dbfs is not None else "?", ok))
+    else:
+        lines.append("(музыка отдельно не передана — пропущено)")
     return "\n".join(lines)
 
 
@@ -315,14 +334,14 @@ def collect_silence_windows(plan_blocks):
 # ───────────────────────────────────────── CLI: только звук (проверка) и видео+звук (целое)
 def cmd_audio_only(a):
     plan = json.load(open(a.music_plan, encoding="utf-8"))
-    mix, total_dur, golos = build_full_audio(a.music_plan, a.timing, a.voice, sfx_events=None, total_dur=a.dur)
+    mix, total_dur, golos, music_only = build_full_audio(a.music_plan, a.timing, a.voice, sfx_events=None, total_dur=a.dur)
     tmp = os.path.join(a.indir, "_mix_raw.wav"); os.makedirs(a.indir, exist_ok=True)
     _write_wav(tmp, mix)
     out_wav = os.path.join(a.indir, "mix_test.wav")
     _loudnorm(tmp, out_wav)
     os.remove(tmp)
     print("ЗВУК (без видео): %s, %.1f с" % (out_wav, total_dur))
-    table = levels_table(out_wav, plan["blocks"], golos, collect_silence_windows(plan["blocks"]))
+    table = levels_table(out_wav, plan["blocks"], golos, collect_silence_windows(plan["blocks"]), music_only=music_only)
     table_path = os.path.join(a.indir, "mix_test_levels.txt")
     open(table_path, "w", encoding="utf-8").write(table)
     print(table)
@@ -342,7 +361,7 @@ def cmd_concat(a):
     subprocess.run([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-an", "-c", "copy", video_only], check=True)
     vdur = ffprobe_dur(video_only)
     plan = json.load(open(a.music_plan, encoding="utf-8"))
-    mix, total_dur, golos = build_full_audio(a.music_plan, a.timing, a.voice, sfx_events=None, total_dur=vdur)
+    mix, total_dur, golos, music_only = build_full_audio(a.music_plan, a.timing, a.voice, sfx_events=None, total_dur=vdur)
     tmp = os.path.join(a.indir, "_mix_raw.wav")
     _write_wav(tmp, mix)
     mix_wav = os.path.join(a.indir, "mix.wav")
