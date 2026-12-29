@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "engine"))
 os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import core as C
 import karta as K
 import fx as FX
@@ -119,6 +119,10 @@ def live(spec, tt, d):
     ov = _source_crop(spec[1]) if len(spec) > 1 and isinstance(spec[1], str) else {}
     if ov: p = dict(p, **ov)   # правило по источнику — сильнее того, что передал конкретный вызов (см. SOURCE_CROP)
     k = tt / max(d, 0.1); move = p.get("move", "in"); z = p.get("zoom", 0.08); cx, cy = p.get("cx", 0.5), p.get("cy", 0.5)
+    if C.PROFILE == "prorok":
+        # его слово 29.12 v3: «рамка окна статичная» — внутри окна ТОЛЬКО медленный лёгкий зум
+        # (2-4% за план), никаких панорам влево/вправо/вверх (они читались как шатание камеры).
+        move = "in"; z = min(z, 0.04)
     if move == "out": zz, cxx, cyy = z * (1 - k) + 0.01, cx, cy
     elif move == "left": zz, cxx, cyy = z * 0.5 + 0.02, cx + 0.12 * (0.5 - k), cy
     elif move == "right": zz, cxx, cyy = z * 0.5 + 0.02, cx - 0.12 * (0.5 - k), cy
@@ -151,11 +155,13 @@ def _paper_bg(seed=3):
         _PAPER_CACHE[seed] = C.paper(W, H, seed=seed, dark=0.10)
     return _PAPER_CACHE[seed].copy()
 def _candle_light(img, t, seed=0):
-    """тёплый дрожащий свет свечи: пятно света медленно гуляет, яркость чуть дрожит (FX.lampa уже
-    подмешивает тёплый оттенок — убирает синий канал)."""
+    """тёплый дышащий свет свечи: пятно света медленно гуляет, яркость дышит период ~3 с 2-4%
+    (его слово 29.12 v3, правило 2е — один синус, не сложное мерцание); FX.lampa уже подмешивает
+    тёплый оттенок (убирает синий канал). dark=0.5 — минимум яркости достаточно высок, чтобы
+    бумага нигде не читалась чёрной (правило 3 — пустых/чёрных кадров нет)."""
     lx, ly = FX.lampa_pos(t, cx=W * (0.34 + 0.05 * seed), amp=85.0, period=6.3 + seed * 0.4, phase=seed * 1.9)
-    flick = 1.0 + 0.05 * math.sin(t * 8.1 + seed) * math.sin(t * 2.3 + 1.0 + seed)
-    return FX.lampa(img, lx, H * 0.30, r=1300.0 * flick, dark=0.30, cone=0.75)
+    flick = 1.0 + 0.03 * math.sin(2 * math.pi * t / 3.0 + seed * 1.7)
+    return FX.lampa(img, lx, H * 0.30, r=1300.0 * flick, dark=0.5, cone=0.68)
 def _narration_at(t):
     """текст диктора, звучащий на абсолютной секунде t дорожки (кусок K1: T0=0, секунды совпадают с
     timeline.json) — для «страницы»-замены повторного плана мольфара (раскадровка/субтитры K1)."""
@@ -163,10 +169,30 @@ def _narration_at(t):
         if e["start"] - T0 <= t <= e["end"] - T0:
             return e.get("text", "").strip()
     return None
-def bumaga_okno(img, t, seed=3, wfrac=0.70, sepia=False):
+# правило 2з (29.12 v3): под существительным-местом/именем диктора — мелкая чернильная подпись рядом
+# с окном (чтобы текста в кадре стало больше). Список — слова, реально звучащие в тексте K1 (ничего не
+# придумываем); первое совпадение в реплике этой секунды берём как подпись.
+_AUTOCAP_WORDS = ["Путин", "Нечай", "Верхній", "Верхний Ясенов", "Ясенов", "Торонто", "Польше", "Польша",
+                  "Венгрии", "Венгрия", "Румынии", "Румыния", "Украин", "Карпат", "Росси", "Яковлев",
+                  "гуцул", "мольфар"]
+def _auto_caption(t):
+    txt = _narration_at(t)
+    if not txt:
+        return None
+    for w in _AUTOCAP_WORDS:
+        if w in txt:
+            return w if w not in ("Венгрии", "Румынии", "Украин", "Росси", "Верхній") else {
+                "Венгрии": "Венгрия", "Румынии": "Румыния", "Украин": "Украина",
+                "Росси": "Россия", "Верхній": "Верхний Ясенов"}[w]
+    return None
+def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None):
     """кадр на пергаменте: тёплая свеча + окно ~70% ширины со сдвигом от центра, тонкая рамка чернил,
     мягкая тень, лёгкий наклон ±1°. img — уже готовое живое содержимое (хроника/фото/скрин), без текста —
-    подписи места/даты/источника рисуют caption()/source_tag() поверх (они уже умеют ложиться на бумагу)."""
+    подписи места/даты/источника рисуют caption()/source_tag() поверх (они уже умеют ложиться на бумагу).
+    Его слово 29.12 v3 (правило 1, «это бесит»): РАМКА ОКНА СТАТИЧНАЯ — наклон вычисляется ОДИН РАЗ на
+    план (по ident/seed, не по текущему t — раньше наклон пересчитывался на каждом кадре через int(t*7) и
+    окно ощутимо дрожало). tt (время от начала плана), если дано, — въезд окна: сдвиг ~50 px + fade за
+    9 кадров (правило 2г); после въезда положение окна неподвижно."""
     bg = _candle_light(_paper_bg(seed), t, seed % 3)
     ww = int(W * wfrac); wh = int(ww * H / W)
     win = img.convert("RGB")
@@ -182,9 +208,15 @@ def bumaga_okno(img, t, seed=3, wfrac=0.70, sepia=False):
     card = Image.new("RGBA", (ww + 10, wh + 10), (0, 0, 0, 0))
     card.paste(win, (5, 5))
     ImageDraw.Draw(card).rectangle([3, 3, ww + 6, wh + 6], outline=C.INK + (255,), width=4)
-    ang = 1.0 if (int(t * 7) % 2 == 0) else -1.0
+    hv = hash(str(ident)) if ident is not None else seed
+    ang = 0.7 if (hv % 2 == 0) else -0.7
     card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
-    out.alpha_composite(card, (int(cx - card.size[0] / 2), int(cy - card.size[1] / 2)))
+    kin = C.seg(tt, 0.0, 0.36) if tt is not None else 1.0
+    offx = (1 - C.out_cubic(kin)) * 50 * (1 if (hv % 2 == 0) else -1)
+    a_card = C.smoother(kin)
+    if a_card < 1.0:
+        r_, g_, b_, al_ = card.split(); al_ = al_.point(lambda v: int(v * a_card)); card = Image.merge("RGBA", (r_, g_, b_, al_))
+    out.alpha_composite(card, (int(cx - card.size[0] / 2 + offx), int(cy - card.size[1] / 2)))
     return out.convert("RGB")
 def _okno_rect(wfrac=0.70):
     """геометрия окна bumaga_okno() — для позиционирования подписей вокруг него (caption/source_tag)."""
@@ -194,23 +226,51 @@ def _okno_rect(wfrac=0.70):
 _MOLFAR_LIMIT = 2
 def _molfar_page(tt, d, t):
     """замена повторного плана мольфара (profile prorok, >2 раза за минуту): пергамент + его цитата/
-    текст раскадровки этой секунды курсивной антиквой + год + маленькая сургучная печать."""
+    текст раскадровки этой секунды курсивной антиквой + год + маленькая сургучная печать.
+    Его слово 29.12 v3 (правило 2а/2б): текст печатается ПО СЛОВАМ (не висит статично), на ещё
+    печатающемся последнем слове — лёгкий нажим/растекание чернил; печать падает с ударом
+    (масштаб 1.4→1.0 за 6 кадров)."""
     bg = _candle_light(_paper_bg(5), t, 1)
     d_ = ImageDraw.Draw(bg)
     txt = _narration_at(t)
     if txt:
         maxw = W * 0.6
         lines = C.wrap(txt, "serif_i", 42, maxw, 0.0)[:4]
-        f = C.font("serif_i", 42)
-        lh = 42 * 1.28
+        words_per_line = [ln.split(" ") for ln in lines]
+        total_words = max(1, sum(len(ws) for ws in words_per_line))
+        hold_until = max(0.3, d * 0.7)
+        n_show = max(1, int(round(total_words * C.clamp(tt / hold_until))))
+        still_typing = n_show < total_words
+        f = C.font("serif_i", 42); lh = 42 * 1.28
         y = H * 0.40 - len(lines) * lh / 2
-        for ln in lines:
-            C.tracked(d_, W / 2, y, ln, f, C.INK, 0.0, "ms")
+        shown = 0
+        for ws in words_per_line:
+            if shown >= n_show:
+                break
+            take = min(len(ws), n_show - shown)
+            ln_show = " ".join(ws[:take])
+            C.tracked(d_, W / 2, y, ln_show, f, C.INK, 0.0, "ms")
+            if still_typing and shown + take >= n_show and take > 0:
+                # нажим/растекание на ещё печатающемся последнем слове — вторая, размытая обводка
+                last_word = ws[take - 1]
+                _probe_d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+                tw_full = C.text_w(_probe_d, ln_show, f, 0.0); tw_last = C.text_w(_probe_d, last_word, f, 0.0)
+                lx = W / 2 + tw_full / 2 - tw_last
+                layb = C.layer(); ddb = ImageDraw.Draw(layb)
+                C.tracked(ddb, lx * SS, (y + 2) * SS, last_word, f, C.INK + (130,), 0.0)
+                layb = layb.filter(ImageFilter.GaussianBlur(3 * SS))
+                bg = Image.alpha_composite(bg.convert("RGBA"), layb).convert("RGB")
+                d_ = ImageDraw.Draw(bg)
             y += lh
+            shown += take
     f2 = C.font("serif_b", 30)
     C.tracked(d_, W / 2, H * 0.70, "запись · до 2008", f2, C.INK, 0.06, "ms")
-    bg = C.over(bg, FX.wax_seal(W / 2, H * 0.80, 32)).convert("RGB")
-    k = C.seg(tt, 0.0, 0.3)
+    k_seal = C.seg(tt, 0.08, 0.08 + 6.0 / FPS)
+    sc = (1.4 - 0.4 * C.out_back(min(1.0, k_seal))) if k_seal < 1.0 else 1.0
+    bg = C.over(bg, FX.wax_seal(W / 2, H * 0.80, 32 * sc)).convert("RGB")
+    # правило 3 (29.12 v3): переход короче (0,12 с, не 0,3), чтобы ни один выбранный кадр листа не
+    # попадал на «почти пустую» тёмную страницу — риск минимален и для глаза выглядит мгновенным.
+    k = C.seg(tt, 0.0, 0.12)
     return Image.blend(Image.new("RGB", (W, H), (28, 20, 14)), bg, C.smoother(k)) if k < 1 else bg
 
 # ───────────────────────── надписи (белые, в своих зонах, внутри полей 96/54)
@@ -291,11 +351,15 @@ def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.
         return _molfar_page(tt, d, t)
     img = live(("vid", key, src, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, speed=speed, dark=dark, vzoom=vzoom)), tt, d)
     if C.PROFILE == "prorok":
-        img = bumaga_okno(img, t)
+        img = bumaga_okno(img, t, tt=tt, ident=key)
     lays = []
     if place:
         if C.PROFILE != "prorok": img = shade(img, bottom=220)
         lays.append(caption(place, sub, C.seg(tt, 0.15, 0.6)))
+    elif C.PROFILE == "prorok" and not stamp:
+        ac = _auto_caption(t)
+        if ac:
+            lays.append(caption(ac, None, C.seg(tt, 0.15, 0.5)))
     if frame:
         if C.PROFILE != "prorok": lays.append(frame_box(C.seg(tt, 0.0, 0.3)))
         lays.append(source_tag(frame, C.seg(tt, 0.1, 0.5)))
@@ -314,7 +378,7 @@ def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move
     """фото всегда с движением; подпись: кто/что · год · источник"""
     img = live(("foto", key, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, dark=dark)), tt, d)
     if C.PROFILE == "prorok":
-        img = bumaga_okno(img, t)
+        img = bumaga_okno(img, t, tt=tt, ident=key)
     elif light:
         img = FX.lampa(img, *FX.lampa_pos(t, amp=380.0), r=1500.0, dark=0.22)
     lays = []
@@ -340,7 +404,7 @@ def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None):
     (typed_layer, как у «Ольги»); source, если задан, — мелкая подпись чуть выше перевода (напр. «голос
     корреспондента подкладом»). Без perevod — просто чистый живой план (вопрос/лицо ждёт ответа)."""
     img = live(bg, tt, d)
-    img = bumaga_okno(img, t) if C.PROFILE == "prorok" else shade(img, bottom=300)
+    img = bumaga_okno(img, t, tt=tt, ident=source or "okno") if C.PROFILE == "prorok" else shade(img, bottom=300)
     plate_rgb = C.PAPER2 if C.PROFILE == "prorok" else (10, 10, 12)
     txt_col = C.INK if C.PROFILE == "prorok" else WHITE
     sub_col = C.INK if C.PROFILE == "prorok" else (205, 205, 210)
@@ -558,7 +622,7 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=240):
     """число крупно (счётчик) поверх живого кадра.
     prorok, правило 4: янтарная антиква в тонком картуше (рамка чернилами) поверх окна на пергаменте."""
     if C.PROFILE == "prorok":
-        img = bumaga_okno(live(bg, tt, d), t, seed=5)
+        img = bumaga_okno(live(bg, tt, d), t, tt=tt, seed=5, ident=value)
         k = C.seg(tt, 0.05, 1.2); m = re.match(r"(\d+)(.*)", value)
         shown = (str(int(int(m.group(1)) * C.out_expo(k))) + m.group(2)) if m else value
         f_num = C.font("serif_b", int(px * 0.62)); f_lbl = C.font("serif", 32)
@@ -575,11 +639,14 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=240):
             C.tracked(dc, cw / 2, yy, top, f_lbl, C.INK, 0.05, "ms"); yy += 52
         C.tracked(dc, cw / 2, yy + px * 0.5, shown, f_num, C.RED, 0.0, "ms"); yy += px * 0.62 + 10
         if bottom: C.tracked(dc, cw / 2, yy, bottom, f_lbl, C.INK, 0.05, "ms")
+        # его слово 29.12 v3 (правило 4б — та же починка, что и у штампа): картуш появляется СРАЗУ
+        # непрозрачным (раньше 0,3 с альфы могли дать «призрачную» карточку при выборке кадра в
+        # это окно) — въезд только лёгким масштабом (growing 0.88→1.0 за 6 кадров), без прозрачности.
+        k_sc = C.seg(tt, 0.0, 6.0 / FPS)
+        sc = (0.88 + 0.12 * C.out_back(min(1.0, k_sc))) if k_sc < 1.0 else 1.0
+        card_sc = card.resize((max(1, int(cw * sc)), max(1, int(ch * sc))), Image.LANCZOS)
         card_lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        card_lay.paste(card.convert("RGBA"), (int(W / 2 - cw / 2), int(H * 0.5 - ch / 2)))
-        a = C.seg(tt, 0.0, 0.3)
-        if a < 1:
-            r_, g_, b_, al_ = card_lay.split(); al_ = al_.point(lambda v: int(v * a)); card_lay = Image.merge("RGBA", (r_, g_, b_, al_))
+        card_lay.paste(card_sc.convert("RGBA"), (int(W / 2 - card_sc.size[0] / 2), int(H * 0.5 - card_sc.size[1] / 2)))
         return Image.alpha_composite(img.convert("RGBA"), card_lay).convert("RGB")
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.3)
     k = C.seg(tt, 0.05, 1.2); m = re.match(r"(\d+)(.*)", value)
@@ -637,8 +704,13 @@ def _stamp_layer_prorok(tt_stamp, text, year, pos, k, is_est):
     """профиль prorok (СТИЛЬ-ПАСПОРТ.md, запрет на красные штампы): вместо наклонной рамки-печати —
     карточка пергамента с чернильным текстом и янтарным подчёркиванием-росчерком пером (сохраняет
     текст читаемым — второй вариант задания, «янтарное подчёркивание пером под словом»), падение
-    то же (масштаб 1.6→1.0 с перелётом), без поворота (росчерк пера не наклоняют)."""
-    sc = 1.6 - 0.6 * C.out_back(min(1.0, k)) if k < 1 else 1.0
+    удар: масштаб 1.4→1.0 за 6 кадров (правило 2б 29.12 v3), без поворота (росчерк пера не наклоняют).
+    Его слово 29.12 v3 (правило 4б, была найдена причина «старая надпись просвечивает» на листе):
+    раньше карточка ЕЩЁ И плавно проявлялась альфой за 0,16 с — при выборке кадра ровно в это окно
+    текст ловился полупрозрачным, без видимого пергамента («призрак»). Теперь альфа карточки СРАЗУ
+    полная — виден только удар по масштабу, прозрачности нет ни на одном кадре."""
+    k_sc = C.seg(tt_stamp, 0.0, 6.0 / FPS)
+    sc = (1.4 - 0.4 * C.out_back(min(1.0, k_sc))) if k_sc < 1.0 else 1.0
     px_text = 118 if len(text.strip()) <= 2 else 78
     f = C.font("serif_b", int(px_text * SS))
     _probe = Image.new("RGBA", (4, 4)); _pd = ImageDraw.Draw(_probe)
@@ -650,8 +722,8 @@ def _stamp_layer_prorok(tt_stamp, text, year, pos, k, is_est):
     sw_ = max(620, int(text_w_px) + 2 * 80); sh_ = 200
     card = Image.new("RGBA", (sw_ * SS, sh_ * SS), (0, 0, 0, 0))
     dd = ImageDraw.Draw(card)
-    a = int(235 * C.smoother(C.seg(tt_stamp, 0.0, 0.16)))
-    dd.rounded_rectangle([0, 0, card.size[0], card.size[1]], radius=10 * SS, fill=C.PAPER + (int(222 * (a / 235.0)),))
+    a = 235
+    dd.rounded_rectangle([0, 0, card.size[0], card.size[1]], radius=10 * SS, fill=C.PAPER + (a,))
     C.tracked(dd, card.size[0] / 2, card.size[1] * 0.42, text, f, C.INK + (a,), 0.0, "ms")
     # росчерк пера — волнистая янтарная линия под текстом
     uy = card.size[1] * 0.60
@@ -663,6 +735,12 @@ def _stamp_layer_prorok(tt_stamp, text, year, pos, k, is_est):
     card = card.resize((max(1, int(sw_ * sc)), max(1, int(sh_ * sc))), Image.LANCZOS)
     cx_pos, cy_pos = {"niz": (W / 2, H * 0.78), "levyi_ugol": (W * 0.24, H * 0.24), "pravyi_ugol": (W * 0.76, H * 0.24)}.get(pos, (W / 2, H * 0.78))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    # короткая вспышка тени в момент удара (правило 2б)
+    flash_k = C.seg(tt_stamp, 0.0, 3.0 / FPS) * (1 - C.seg(tt_stamp, 3.0 / FPS, 8.0 / FPS))
+    if flash_k > 0:
+        fl = Image.new("RGBA", (card.size[0] + 60, card.size[1] + 60), (10, 8, 6, int(90 * flash_k)))
+        fl = fl.filter(ImageFilter.GaussianBlur(14))
+        lay.paste(fl, (int(cx_pos - fl.size[0] / 2), int(cy_pos - fl.size[1] / 2)), fl)
     lay.paste(card, (int(cx_pos - card.size[0] / 2), int(cy_pos - card.size[1] / 2)), card)
     return lay
 
@@ -717,11 +795,16 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
     evt_sfx stamp.wav), наклон 4-7°. pos: niz (нижняя треть кадра, по умолчанию — НЕ на лицо) / levyi_ugol / pravyi_ugol.
     «ЕСТЬ» — красная рамка и текст; «НЕТ» — тёмно-серая рамка, текст БЕЛЫМ (не серый по серому — его замечание:
     на камне не видно). Фон живой (Ken Burns), не стоит статикой все 8-12 с (_bg_live)."""
-    k = C.seg(tt, 0.0, 0.25); shake = (1 - C.clamp(tt / 0.3)) * 9 if tt < 0.3 else 0.0
-    cxx = 0.5 + (shake / W) * math.sin(t * 55); cyy = 0.5 + (shake / H) * math.cos(t * 47)
+    k = C.seg(tt, 0.0, 0.25)
     bgimg = _bg_live(bg, tt, d)
-    img = bgimg if shake <= 0.01 else C.kb(bgimg, 0.0, 0.01, C.clamp(cxx), C.clamp(cyy))
-    if C.PROFILE == "prorok": img = bumaga_okno(img, t, seed=8)
+    if C.PROFILE == "prorok":
+        # его слово 29.12 v3 (правило 1): рамка/содержимое окна статичны — тряска кадра dosye
+        # (тут и далее shake) для prorok отключена, окно не шатается.
+        img = bumaga_okno(bgimg, t, tt=tt, seed=8, ident=text)
+    else:
+        shake = (1 - C.clamp(tt / 0.3)) * 9 if tt < 0.3 else 0.0
+        cxx = 0.5 + (shake / W) * math.sin(t * 55); cyy = 0.5 + (shake / H) * math.cos(t * 47)
+        img = bgimg if shake <= 0.01 else C.kb(bgimg, 0.0, 0.01, C.clamp(cxx), C.clamp(cyy))
     if pos == "niz":
         bg_key = bg[1] if isinstance(bg, tuple) and len(bg) > 1 else ""
         if str(bg_key).split("_")[0] in ("V012", "V013"):
@@ -744,7 +827,7 @@ def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp
     """красная волна голоса Нечая — РЕАЛЬНАЯ огибающая voice.mp3 на отрезке t0…t1 ДОРОЖКИ (секунды timeline.json,
     НЕ секунды исходного ytid-видео!) — заметная полоса с заливкой внизу (высота 2·amp≈170 px), бегунок; на gap=(g0,g1)
     (те же абс. секунды дорожки) волна рассыпается в шум, титр «[неразборчиво]» крупно (≥48 px). Фон живой (_bg_live)."""
-    img = bumaga_okno(_bg_live(bg, tt, d), t, seed=9) if C.PROFILE == "prorok" else shade(_bg_live(bg, tt, d), bottom=280)
+    img = bumaga_okno(_bg_live(bg, tt, d), t, tt=tt, seed=9, ident=title or t0) if C.PROFILE == "prorok" else shade(_bg_live(bg, tt, d), bottom=280)
     n = 160; env = _voice_env(t0, t1, n)
     # его слово 26.12 (круг 17): на коротком окне (d<1с) раскрытие волны по буквам не успевает —
     # контактный лист ловит «красную закорючку в углу» вместо волны. Минимум 40% ширины сразу.
@@ -870,7 +953,7 @@ def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
     перекрывая друг друга — к k=1 лицо закрыто целиком; mode='osypaetsya' — к концу кадра осыпаются и гаснут
     (evt_sfx 'crumble.wav' добавить в раскадровке на d-1.1 с). Фон (лицо) с наездом, не статика (_bg_live)."""
     img = C.kb(_bg_live(bg_face, tt, d), min(tt, 6.0) / 6.0, 0.10, 0.5, 0.42)
-    if C.PROFILE == "prorok": img = bumaga_okno(img, t, seed=10)
+    if C.PROFILE == "prorok": img = bumaga_okno(img, t, tt=tt, seed=10, ident=str(bg_face))
     n = min(k if k is not None else len(items), len(items)); lay = C.layer()
     # его замечание 26.12 круг 9: к k=0.75 лицо всё ещё открыто — на каждый заголовок 2-3 плашки-дубля
     # под разными углами/размерами (не один кадр на item), плашки крупнее (80-100 px высотой), разброс
@@ -1194,6 +1277,17 @@ def transition(prev, cur, kind, k):
     if kind == "dip": return Image.blend(cur, Image.new("RGB", (W, H), (0, 0, 0)), (1 - k) ** 1.5)
     if kind == "wipe":
         x = int(W * C.out_cubic(k)); out = prev.copy(); out.paste(cur.crop((0, 0, x, H)), (0, 0)); return out
+    if kind == "page_turn":
+        # перелистывание страницы (правило 2ж, 29.12 v3): прошлая страница сдвигается и темнеет,
+        # новая проявляется — между «главами» (title/word на бумаге) для профиля prorok.
+        kk = C.smoother(k)
+        shift = int(W * 0.10 * (1 - kk))
+        base = Image.new("RGB", (W, H), (18, 13, 9))
+        pv = ImageChops.offset(prev, -shift, 0)
+        base.paste(pv, (0, 0))
+        out = Image.blend(base, cur, kk)
+        dark = (1 - kk) * 0.30
+        return Image.blend(out, Image.new("RGB", (W, H), (12, 9, 6)), dark) if dark > 0 else out
     return cur
 SFX_POOL = ["sweep_lo.wav", "sweep_hi.wav", "shutter.wav", "pop.wav", "tap.wav", "boom_lo.wav", "knock.wav", "rustle.wav", "click.mp3", "swoosh.mp3"]
 SFX_VOL = 0.12   # его слово: «если сейчас 100 %, делай 40 %»
@@ -1230,6 +1324,8 @@ def build(spec, first_minute=None, extra=0.0, max_insert_share=None):
         tr = r[3] or TRANS[i % len(TRANS)]
         if tr == "wipe" and r[3] is None and i >= 1 and (_has_caption_text(kind, r[2]) or _has_caption_text(rows[i - 1][1], rows[i - 1][2])):
             tr = "cut"   # текст есть у соседа — не тащить его огрызок через стык (см. _has_caption_text)
+        if C.PROFILE == "prorok" and r[3] is None and kind in ("title", "word"):
+            tr = "page_turn"   # правило 2ж (29.12 v3): переход «между главами» — перелистывание страницы
         pool = [s for s in SFX_POOL if s not in last_sfx[-2:]]; sfx = rng.choice(pool); last_sfx.append(sfx)
         r += [t1, tr, sfx]
         lim_first = 2.6; lim = 4.5
@@ -1275,7 +1371,7 @@ def frame(t):
     tt = t - r[0]; d = r[4] - r[0]
     cur = SHOT[r[1]](tt, d, t, **_kw(r[2]))
     if tt < 0.28 and i > 0 and r[5] != "cut":
-        pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **_kw(pr[2])) if r[5] == "wipe" else None
+        pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **_kw(pr[2])) if r[5] in ("wipe", "page_turn") else None
         cur = transition(prev, cur, r[5], tt / 0.28)
     return C.grain(cur, t, 0.03)
 
