@@ -1,0 +1,63 @@
+name: f009_track
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "посчитать words_track.py только для этих id реплик (через запятую); пусто = все недостающие"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy openai-whisper
+
+      - name: подлинные врезки из релиза f009-cuts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f009/golos_cuts
+          cd f009/golos_cuts
+          for n in 1 17 20 29 34b 60 62 83 85 92 100 103 108; do
+            gh release download f009-cuts -R ${{ github.repository }} -p "golos_${n}.mp4" --clobber
+          done
+          ls -la
+
+      - name: пословная разметка реплик диктора (если ещё не посчитана)
+        run: |
+          cd f009
+          python3 words_track.py "${{ inputs.only }}"
+
+      - name: сборка дорожки (voice.wav + timing.json + track_report.tsv)
+        run: |
+          cd f009
+          python3 voice_build9.py voice/sequence.json
+
+      - name: план музыки по 14 блокам (черновик, треки не назначаются)
+        run: |
+          cd f009
+          python3 build_music_plan.py
+
+      - name: обратная расшифровка всей дорожки и сверка слово в слово
+        run: |
+          cd f009
+          python3 track_check.py
+
+      - name: выгрузка voice.wav в релиз f009-voice и коммит
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f009
+          gh release create f009-voice -R ${{ github.repository }} --notes "F009: дорожка диктора+врезок, этап Б5-Б7" || true
+          gh release upload f009-voice -R ${{ github.repository }} --clobber voice/voice.wav
+          cd ..
+          git config user.name f009-track && git config user.email f009-track@users.noreply.github.com
+          git add f009/voice/sequence.json f009/voice/timing.json f009/voice/track_report.tsv \
+                  f009/voice/track_check.tsv f009/voice/track_check_redo.txt f009/voice/music_plan.json \
+                  f009/voice/golos_words_map.json f009/voice/rep_words \
+                  f009/voice_build9.py f009/words_track.py f009/build_music_plan.py f009/track_check.py
+          git commit -qm "F009: дорожка voice.wav + timing.json, этап Б5-Б7 (сборка, сверка Whisper'ом, план музыки)" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
