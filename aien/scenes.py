@@ -117,7 +117,13 @@ def prob_bars(d, cx, y0, items, p=1.0, w=640, bh=52, gap=16, hl=0, a=255, show_v
         rr(d, (cx - w / 2, y - bh / 2, cx + w / 2, y + bh / 2), bh / 2, fill=(14, 46, 35, int(a * 0.85)))
         bw = w * (v / mx) * pi
         rr(d, (cx - w / 2, y - bh / 2, cx - w / 2 + max(bh, bw), y + bh / 2), bh / 2, fill=col + (a,))
-        d.text(((cx - w / 2 + 26) * S, y * S), name, font=f, anchor="lm", fill=ink + (a,))
+        # подпись не должна пересекаться краем полосы: если она шире полосы — пишем её сразу за краем
+        bar_px = max(bh, bw)
+        tw = d.textlength(name, font=f) / S
+        if tw + 44 <= bar_px:
+            d.text(((cx - w / 2 + 26) * S, y * S), name, font=f, anchor="lm", fill=ink + (a,))
+        else:
+            d.text(((cx - w / 2 + bar_px + 22) * S, y * S), name, font=f, anchor="lm", fill=WHITE + (a,))
         if show_val:
             d.text(((cx + w / 2 + 26) * S, y * S), "%g %%" % round(v, 1), font=fv, anchor="lm",
                    fill=(GOLD if i == hl else GREY) + (int(a * pi),))

@@ -403,7 +403,7 @@ def s08(d, t, D):
         for i in range(int(round(was))):
             coin(d, 1400 + i * 86, floor - 120, 40, int(255 * pt))
     if t > 2.6:
-        big_line(d, 760, T["nobody_richer"], t - 2.6, 64, WHITE, RED)
+        big_line(d, 270, T["nobody_richer"], t - 2.6, 64, WHITE, RED)
     if t > 3.6:
         k = ease_io(seg(t, 3.6, 5.0))
         coin(d, 700, 1000, 60 * (1 - 0.5 * k), 255)
@@ -487,7 +487,7 @@ def s11(d, t, D):
         a_out = ease_in(seg(lt, step - 0.3, step + 0.05), 2) if i < 2 else 0.0
         if 1 - a_out < 0.02:
             continue
-        compare(d, lt, lw, ln, 560, "", T["price_same"] if i == 0 else "", dl, dr, CYAN, RED)
+        compare(d, lt, lw, ln, 560, "", "", dl, dr, CYAN, RED)
         if lt > 0.9:
             badge(d, 1360, 800, T["price_same"], GOLD, seg(lt, 0.9, 1.3))
     for i in range(3):
@@ -629,7 +629,7 @@ def s16(d, t, D):
         d.text((cx * S, (cy + 260) * S), "YOU WIN", font=font(40, 800), anchor="mm",
                fill=MINT + (int(235 * seg(k, 0.6, 0.85)),))
     if t > 1.2:
-        big_line(d, 840, T["other_side"], t - 1.2, 72, WHITE, MINT)
+        big_line(d, 910, T["other_side"], t - 1.2, 72, WHITE, MINT)
     DUST.draw(d, t, 0.4)
     fx["flash"] = 0.2 * max(0.0, 1 - abs(t - 0.6) / 0.1)
     return fx
