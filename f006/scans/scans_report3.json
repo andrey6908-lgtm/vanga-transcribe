@@ -1,0 +1,31 @@
+[
+ {
+  "key": "rusvesna_su_01_nopopup",
+  "status": "FAIL: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://rusvesna.su/news/1578071543\", waiting until \"load\"\n"
+ },
+ {
+  "key": "lgz_ru_01_crop_9oblastey",
+  "status": "OK",
+  "needle": "девять областей"
+ },
+ {
+  "key": "svoboda_org_01_crop_oblasti",
+  "status": "OK",
+  "needle": "откола некоторых областей"
+ },
+ {
+  "key": "svoboda_org_01_crop_otvet_doniyu",
+  "status": "OK",
+  "needle": "Кто это такой гражданин Украины"
+ },
+ {
+  "key": "nvo_ng_ru_01_crop_zagolovok",
+  "status": "OK",
+  "needle": "Лимоновцы посягнули"
+ },
+ {
+  "key": "nvo_ng_ru_01_crop_bashnya",
+  "status": "OK",
+  "needle": "крышу башни Клуба моряков"
+ }
+]
