@@ -2593,8 +2593,7 @@
    {
     "type": "caption",
     "who": "Ельцин и Клинтон",
-    "year": "Будапешт, 5 декабря 1994",
-    "source": "по реестру"
+    "year": "Будапешт, 5 декабря 1994"
    }
   ],
   "sounds": [
@@ -3743,8 +3742,7 @@
    },
    {
     "type": "caption",
-    "who": "Джордж Кеннан",
-    "source": "по реестру добора"
+    "who": "Джордж Кеннан"
    }
   ],
   "sounds": [
@@ -4799,8 +4797,7 @@
    {
     "type": "caption",
     "who": "Ельцин и Клинтон",
-    "year": "1995",
-    "source": "по реестру"
+    "year": "1995"
    }
   ],
   "sounds": [
@@ -5883,8 +5880,7 @@
    {
     "type": "caption",
     "who": "Мадлен Олбрайт",
-    "year": "1997",
-    "source": "по реестру"
+    "year": "1997"
    }
   ],
   "sounds": [
@@ -9605,7 +9601,7 @@
   "overlays": [
    {
     "type": "slovo",
-    "text": "ПРЕДУПРЕЖДЕНИЕ → ЖЕЛАНИЕ",
+    "text": "ПРЕДУПРЕЖДЕНИЕ ИЛИ ЖЕЛАНИЕ",
     "style": "zacherknuto",
     "zone": "center",
     "px": 90
@@ -9678,8 +9674,7 @@
     "direction": "right",
     "size": "third",
     "who": "Владимир Путин",
-    "year": "осень 1999",
-    "source": "по реестру добора"
+    "year": "осень 1999"
    },
    {
     "type": "slovo",
@@ -9714,13 +9709,6 @@
     "pos": "left",
     "asset": "istanbul_p6_democrat_west.png",
     "perevod": "He's a democrat, and he knows the West"
-   },
-   {
-    "type": "ikonka",
-    "name": "folder",
-    "anim": "posadka",
-    "zone": "br",
-    "size": 200
    },
    {
     "type": "caption",
@@ -9852,7 +9840,7 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "tl",
-    "px": 150,
+    "px": 100,
     "at": 1.956,
     "until": 4.0,
     "series": true,
@@ -9891,7 +9879,7 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150,
+    "px": 100,
     "series": true
    }
   ],
@@ -9926,7 +9914,7 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150,
+    "px": 100,
     "series": true
    },
    {
@@ -9934,7 +9922,7 @@
     "text": "ВСЕГДА",
     "style": "vspyshka",
     "zone": "right",
-    "px": 150,
+    "px": 100,
     "at": 1.476,
     "until": 4.0,
     "series": true
@@ -9972,7 +9960,7 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150,
+    "px": 100,
     "series": true
    },
    {
@@ -9980,7 +9968,7 @@
     "text": "ВСЕГДА",
     "style": "vspyshka",
     "zone": "right",
-    "px": 150,
+    "px": 100,
     "series": true
    }
   ],
@@ -10005,7 +9993,7 @@
     "text": "НИКОГДА",
     "style": "vspyshka",
     "zone": "left",
-    "px": 150,
+    "px": 100,
     "series": true
    },
    {
@@ -10013,7 +10001,7 @@
     "text": "ВСЕГДА",
     "style": "vspyshka",
     "zone": "right",
-    "px": 150,
+    "px": 100,
     "series": true
    },
    {
@@ -10479,7 +10467,8 @@
      "ОБНАРОДОВАНО: 2018"
     ],
     "at": 1.9,
-    "until": 3.7999999999999545
+    "until": 3.7999999999999545,
+    "zone": "bl"
    },
    {
     "type": "caption",
@@ -10640,7 +10629,8 @@
     "mode": "listki",
     "items": [
      "14 ЛЕТ СПУСТЯ"
-    ]
+    ],
+    "zone": "tl"
    },
    {
     "type": "caption",
@@ -13093,7 +13083,7 @@
    {
     "type": "slovo",
     "text": "СДЕЛАЛИ",
-    "style": "pechat",
+    "style": "otpechatok",
     "zone": "tl",
     "px": 150
    },
@@ -13756,7 +13746,7 @@
    {
     "type": "karta",
     "style": "zona",
-    "pos": "tl",
+    "pos": "tr",
     "scale": "country",
     "date": "1999-2024 · карта условная",
     "size": "small",
@@ -13905,9 +13895,8 @@
     "type": "slovo",
     "text": "ПОДПИСАЛ САМ",
     "style": "pechat",
-    "zone": "bottom",
-    "px": 150,
-    "allow_overlap": true
+    "zone": "tl",
+    "px": 150
    },
    {
     "type": "caption",
