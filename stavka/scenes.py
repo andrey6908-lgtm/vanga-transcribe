@@ -58,8 +58,8 @@ def pipe(d, x0, y, x1, t, a=255, flow=1.0, r=26, col=(60, 96, 170)):
 def valve(d, cx, cy, r, ang, a=255, col=(150, 180, 230), hot=0.0):
     """Вентиль на трубе: четыре спицы, поворачивается."""
     if hot > 0.01:
-        circle(d, cx, cy, r + 10, fill=GOLD + (int(70 * hot),))
-    circle(d, cx, cy, r, outline=col + (a,), width=11)
+        circle(d, cx, cy, r + 14, outline=GOLD + (int(150 * hot),), width=6)
+    circle(d, cx, cy, r, outline=(col if hot < 0.3 else GOLD) + (a,), width=11)
     for i in range(4):
         b = ang + i * math.pi / 2
         line(d, (cx + math.cos(b) * r * 0.18, cy + math.sin(b) * r * 0.18),
@@ -145,18 +145,29 @@ def chart(d, x0, y0, w, h, pts, t, a=255, col=CYAN, marks=()):
 
 
 def scales(d, cx, cy, tilt, left, right, t, a=255):
-    """Весы: кто платит."""
-    ang = tilt * 0.17
-    line(d, (cx, cy + 170), (cx, cy - 40), (130, 160, 210, a), 10)
-    x1 = cx - 320 * math.cos(ang); y1 = cy - 40 + 320 * math.sin(ang)
-    x2 = cx + 320 * math.cos(ang); y2 = cy - 40 - 320 * math.sin(ang)
-    line(d, (x1, y1), (x2, y2), (150, 180, 230, a), 9)
-    for (x, y, txt, col) in ((x1, y1, left, RED), (x2, y2, right, MINT)):
-        line(d, (x, y), (x, y + 64), (110, 140, 190, a), 4)
-        rr(d, (x - 200, y + 64, x + 200, y + 150), 16, fill=(16, 26, 54, int(a * 0.95)))
-        rr(d, (x - 200, y + 64, x - 192, y + 150), 4, fill=col + (a,))
-        d.text((x * S, (y + 107) * S), txt, font=fit_font(d, txt, 360, 38, 800), anchor="mm", fill=WHITE + (a,))
-    rr(d, (cx - 110, cy + 170, cx + 110, cy + 190), 10, fill=(110, 140, 190, a))
+    """Весы: кто платит. На одной чаше — долг, на другой — монеты."""
+    ang = tilt * 0.15
+    poly(d, [(cx - 90, cy + 250), (cx + 90, cy + 250), (cx + 34, cy - 40), (cx - 34, cy - 40)],
+         fill=(60, 86, 140, a))
+    line(d, (cx, cy + 240), (cx, cy - 60), (150, 180, 230, a), 14)
+    x1 = cx - 420 * math.cos(ang); y1 = cy - 60 + 420 * math.sin(ang)
+    x2 = cx + 420 * math.cos(ang); y2 = cy - 60 - 420 * math.sin(ang)
+    line(d, (x1, y1), (x2, y2), (170, 200, 240, a), 12)
+    circle(d, cx, cy - 60, 20, fill=(200, 220, 250, a))
+    for side, (x, y, txt, col) in enumerate(((x1, y1, left, RED), (x2, y2, right, MINT))):
+        for s_ in (-1, 1):
+            line(d, (x, y), (x + s_ * 120, y + 120), (120, 150, 200, a), 4)
+        poly(d, [(x - 150, y + 120), (x + 150, y + 120), (x + 110, y + 190), (x - 110, y + 190)],
+             fill=(40, 60, 104, a))
+        if side == 0:
+            rr(d, (x - 86, y + 60, x + 86, y + 118), 10, fill=(206, 188, 142, a))
+            d.text((x * S, (y + 89) * S), "ДОЛГ", font=font(32, 800), anchor="mm", fill=(80, 60, 20, a))
+        else:
+            for i in range(4):
+                coin(d, x - 66 + i * 44, y + 92, 24, a)
+        rr(d, (x - 230, y + 212, x + 230, y + 300), 16, fill=(16, 26, 54, int(a * 0.95)))
+        rr(d, (x - 230, y + 212, x - 222, y + 300), 5, fill=col + (a,))
+        d.text((x * S, (y + 256) * S), txt, font=fit_font(d, txt, 420, 44, 800), anchor="mm", fill=WHITE + (a,))
 
 
 # ───────────────────────── сцены ─────────────────────────
@@ -170,10 +181,11 @@ def s01(d, t, D):
     # стол и фигуры
     p = ease_out(seg(t, 0.3, 1.0))
     if p > 0.01:
-        rr(d, (560, 700, 1360, 760), 30, fill=(40, 60, 108, int(235 * p)))
         for i in range(6):
             x = 620 + i * 148
-            human(d, x, 700, 150, (190, 205, 235), int(235 * p))
+            human(d, x, 806, 170, (190, 205, 235), int(235 * p))
+        rr(d, (520, 790, 1400, 870), 24, fill=(40, 60, 108, int(240 * p)))
+        rr(d, (520, 790, 1400, 804), 10, fill=(66, 92, 150, int(240 * p)))
     # табло с числом
     if t > 1.6:
         ps = spring(seg(t, 1.6, 2.3))
@@ -221,9 +233,9 @@ def s03(d, t, D):
         d.text((960 * S, 460 * S), T["one_number"], font=font(44, 700), anchor="mm",
                fill=WHITE + (int(255 * ease_out(seg(t, 0.8, 1.3))),))
     # карта-страна из точек, по ней расходится волна
-    if t > 1.2:
+    if t > 0.5:
         rng = random.Random(3)
-        wave = ((t - 1.2) * 0.5) % 1.2
+        wave = ((t - 0.5) * 0.5) % 1.2
         for i in range(150):
             x = 300 + rng.uniform(0, 1320)
             y = 600 + rng.uniform(0, 330)
@@ -462,10 +474,23 @@ def s14(d, t, D):
            anchor="mm", fill=WHITE + (int(255 * clamp(p0)),))
     pl = ease_out(seg(t, 0.4, 1.1))
     rr(d, (960 - 460 * pl, 490, 960 + 460 * pl, 498), 4, fill=RED + (235,))
-    if t > 0.9:
-        p = ease_out(seg(t, 0.9, 1.6))
+    if t > 0.7:
+        p = ease_out(seg(t, 0.7, 1.3))
         d.text((960 * S, 600 * S), "И ПЛАТЯТ ЕЁ НЕ ТЕ, КТО ПРИДУМАЛ", font=font(44, 700), anchor="mm",
                fill=GREY + (int(255 * p),))
+    # раскалённый тормоз с искрами
+    if t > 0.3:
+        pb = ease_out(seg(t, 0.3, 0.9))
+        brake(d, 520, 780, 150, 1.0, int(245 * pb))
+        rng = random.Random(21)
+        for i in range(18):
+            u = ((t * 1.4) + i / 18.0) % 1.0
+            ang = -2.2 + rng.uniform(0, 2.4)
+            r0 = 150 + u * 150
+            circle(d, 520 + math.cos(ang) * r0, 780 + math.sin(ang) * r0 * 0.7,
+                   5 * (1 - u) + 2, fill=(255, 190 - int(90 * u), 80, int(220 * (1 - u) * pb)))
+        factory(d, 1420, 820, 300, (44, 62, 104), int(200 * pb))
+        cross(d, 1420, 720, 92, RED, seg(t, 1.1, 1.8), 10)
     DUST.draw(d, t, 0.5)
     return fx
 
@@ -485,8 +510,13 @@ def s15(d, t, D):
             crane(d, x, 700, 330, a)
             house(d, x + 130, 700, 200, (52, 74, 126), a, True, (90, 110, 150))
         else:
-            rr(d, (x - 150, 520, x + 150, 700), 12, fill=(56, 80, 134, a))
-            rr(d, (x - 60, 600, x + 60, 700), 8, fill=(30, 46, 86, a))
+            rr(d, (x - 165, 500, x + 165, 700), 12, fill=(56, 80, 134, a))
+            rr(d, (x - 165, 500, x + 165, 552), 8, fill=(86, 118, 186, a))
+            d.text((x * S, 526 * S), "МАГАЗИН", font=font(26, 800), anchor="mm", fill=WHITE + (a,))
+            rr(d, (x - 120, 576, x - 10, 700), 6, fill=(26, 40, 78, a))
+            rr(d, (x + 10, 576, x + 120, 700), 6, fill=(26, 40, 78, a))
+            rr(d, (x - 34, 614, x + 34, 672), 10, fill=(190, 160, 70, a))
+            circle(d, x, 614, 22, outline=(190, 160, 70, a), width=8)
         if p > 0.6:
             cross(d, x, 610, 110, RED, seg(p, 0.6, 1.0), 12)
         d.text((x * S, 800 * S), txt, font=fit_font(d, txt, 420, 36, 800), anchor="mm",
@@ -605,12 +635,14 @@ def s21(d, t, D):
     thermo(d, 960, 600, 540, clamp(val), t, int(255 * ease_out(seg(t, 0.2, 0.8))))
     if t > 0.9:
         p = ease_out(seg(t, 0.9, 1.5))
-        d.text((520 * S, 420 * S), T["too_hot"], font=font(42, 800), anchor="mm", fill=RED + (int(255 * p),))
-        arrow(d, (660, 470), (860, 420), RED, 6, 22, p)
+        d.text((470 * S, 400 * S), T["too_hot"], font=fit_font(d, T["too_hot"], 520, 42, 800),
+               anchor="mm", fill=RED + (int(255 * p),))
+        arrow(d, (470, 460), (830, 400), RED, 6, 22, p)
     if t > 1.6:
         p = ease_out(seg(t, 1.6, 2.2))
-        d.text((1420 * S, 790 * S), T["too_cold"], font=font(42, 800), anchor="mm", fill=CYAN + (int(255 * p),))
-        arrow(d, (1280, 760), (1070, 800), CYAN, 6, 22, p)
+        d.text((1470 * S, 820 * S), T["too_cold"], font=fit_font(d, T["too_cold"], 520, 42, 800),
+               anchor="mm", fill=CYAN + (int(255 * p),))
+        arrow(d, (1470, 760), (1100, 820), CYAN, 6, 22, p)
     return fx
 
 
@@ -669,10 +701,10 @@ def s25(d, t, D):
     d.text((960 * S, 230 * S), T["who_pays"], font=font(56, 800), anchor="mm",
            fill=GOLD + (int(255 * ease_out(seg(t, 0.3, 0.8))),))
     tilt = math.sin(min(t, 3.0) * 1.7) * (1 - clamp(seg(t, 1.8, 3.2))) * 0.9
-    scales(d, 960, 560, tilt, T["debtor"], T["saver"], t, int(255 * ease_out(seg(t, 0.4, 0.9))))
+    scales(d, 960, 470, tilt, T["debtor"], T["saver"], t, int(255 * ease_out(seg(t, 0.3, 0.8))))
     if t / D > 0.76:
         p = ease_out(seg(t / D, 0.76, 0.97))
-        d.text((960 * S, 980 * S), "ОДИН ВЫИГРЫВАЕТ РОВНО СТОЛЬКО, СКОЛЬКО ТЕРЯЕТ ДРУГОЙ",
+        d.text((960 * S, 1010 * S), "ОДИН ВЫИГРЫВАЕТ РОВНО СТОЛЬКО, СКОЛЬКО ТЕРЯЕТ ДРУГОЙ",
                font=fit_font(d, "ОДИН ВЫИГРЫВАЕТ РОВНО СТОЛЬКО, СКОЛЬКО ТЕРЯЕТ ДРУГОЙ", 1600, 40, 800),
                anchor="mm", fill=WHITE + (int(255 * p),))
     DUST.draw(d, t, 0.5)
@@ -691,9 +723,12 @@ def s26(d, t, D):
         d.text((960 * S, 580 * S), T["next_topic"], font=fit_font(d, T["next_topic"], 1500, 46, 800),
                anchor="mm", fill=GOLD + (int(255 * pp),))
         d.text((960 * S, 650 * S), T["next_sub"], font=font(32, 700), anchor="mm", fill=GREY + (int(255 * pp),))
-    if t / D > 0.6:
-        rocket(d, 1540, 860, 0.6, int(200 * seg(t / D, 0.6, 0.9)), RED, 0.6)
-        coin(d, 420, 860, 46, int(220 * seg(t / D, 0.6, 0.9)))
+    if t / D > 0.55:
+        pz = seg(t / D, 0.55, 0.85)
+        rocket(d, 1560, 830, 1.0, int(220 * pz), RED, 0.8)
+        for i in range(5):
+            coin(d, 320 + i * 70, 840, 40, int(230 * pz))
+        thermo(d, 960, 840, 210, 0.55 + 0.2 * math.sin(t * 1.6), t, int(220 * pz))
     DUST.draw(d, t, 0.6)
     return fx
 
