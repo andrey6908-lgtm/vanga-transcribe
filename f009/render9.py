@@ -215,10 +215,16 @@ def finish_block(frames, block, t0, t1, raw, voice_wav, out_dir):
     mp4 = os.path.join(out_dir, "K%s.mp4" % block)
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", raw, "-i", wav_out, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], check=True)
     os.remove(raw); os.remove(wav_out)
+    if isinstance(block, int) or (isinstance(block, str) and block.isdigit()):   # полный рендер
+        # блока по его номеру — отдельное имя BLOCK_NN.mp4 для сдачи в f009-out (его слово 29.12,
+        # 6-й круг), K{block}.mp4 остаётся для внутренней склейки (f009_concat.yml ждёт это имя)
+        block_mp4 = os.path.join(out_dir, "BLOCK_%02d.mp4" % int(block))
+        import shutil; shutil.copyfile(mp4, block_mp4)
     sheet_imgs = []; t = t0
     while t < t1 - 1e-6:
-        sheet_imgs.append((S.compose(frame_at(frames, t), t), "%.0fс" % t)); t += 10.0
-    sheet_from_frames(sheet_imgs, os.path.join(out_dir, "K%s_sheet.jpg" % block), rows_per_sheet=100)
+        sheet_imgs.append((S.compose(frame_at(frames, t), t), "%.0fс" % t)); t += 3.0   # лист каждые
+        # 3с (было 10с), имя full_bN — доклад/контроль полного рендера (6-й круг)
+    sheet_from_frames(sheet_imgs, os.path.join(out_dir, "full_b%s.jpg" % block), rows_per_sheet=24)
     print("РЕНДЕР K%s: %s (%.1f с)" % (block, mp4, dur))
 
 

@@ -23,7 +23,7 @@
 """
 import os, sys, math, json, glob, re, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
@@ -784,6 +784,8 @@ def ov_karta(ov, t, dur, frame):
     okno_geo = _okno_for_points(points, zones, scale, lines)
     okno = K.Okno(lon=okno_geo.lon, lat=okno_geo.lat, w=pw, h=ph)
     panel = Image.new("RGB", (pw, ph), SEA); d = ImageDraw.Draw(panel)
+    land_mask = Image.new("L", (pw, ph), 0); dm = ImageDraw.Draw(land_mask)   # суша=255, море=0 —
+    # для zakras (красим ТОЛЬКО сушу, не прямоугольником по всему, включая море, п.1, 6-й круг)
     kk = C.clamp(t / 0.6)
     label_cands = []   # (bbox_area, cx, cy, name) — для подписи 2-3 ориентиров мелким серым (п.7)
     for ft in K.feats():
@@ -795,6 +797,7 @@ def ov_karta(ov, t, dur, frame):
             pts = okno.pts(ring)
             if not pts: continue
             d.polygon(pts, fill=LAND)
+            dm.polygon(pts, fill=255)
             for i in range(len(pts)): d.line([pts[i], pts[(i + 1) % len(pts)]], fill=COAST, width=2)
             xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
             bw_, bh_ = max(xs) - min(xs), max(ys) - min(ys)
@@ -887,8 +890,18 @@ def ov_karta(ov, t, dur, frame):
                 if min(a[0], b[0]) > wipe_x: continue   # ещё не "стёрто" — сегмент не рисуем
                 dl.line([(a[0] * SS, a[1] * SS), (b[0] * SS, b[1] * SS)], fill=line_col + (220,), width=5 * SS)
             continue
-        era = C.clamp(t / max(dur, 0.1)) if style == "zakras" else 1.0
-        dl.polygon([(x * SS, y * SS) for x, y in pts], fill=C.RED + (int(za * era),), outline=C.RED + (int(180 * kk),))
+        if style == "zakras":   # красим ТОЛЬКО сушу внутри зоны, не прямоугольник целиком (вода
+            # не красится, п.1, 6-й круг) — маска land_mask, собранная при отрисовке суши панели
+            era = C.clamp(t / max(dur, 0.1))
+            fill_layer = Image.new("RGBA", lay.size, (0, 0, 0, 0)); fld = ImageDraw.Draw(fill_layer)
+            fld.polygon([(px_ * SS, py_ * SS) for px_, py_ in pts], fill=C.RED + (int(za * era),))
+            lm = land_mask.resize(lay.size, Image.NEAREST)
+            _, _, _, af = fill_layer.split()
+            fill_layer.putalpha(ImageChops.multiply(af, lm))
+            lay.alpha_composite(fill_layer)
+            dl = ImageDraw.Draw(lay)
+            continue
+        dl.polygon([(x * SS, y * SS) for x, y in pts], fill=C.RED + (int(za),), outline=C.RED + (int(180 * kk),))
     WARM_GLOW = (255, 176, 86)
     for p in points:
         x, y = okno.xy(p["lon"], p["lat"])

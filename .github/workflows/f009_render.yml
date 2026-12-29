@@ -106,8 +106,13 @@ jobs:
         run: |
           cd f009
           gh release view f009-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f009-proba -R ${{ github.repository }} -t "F009 — пробы/рендер" -n "Пробные листы и готовые куски «Ельцин и Олбрайт»"
-          FILES=$(ls out/*.jpg out/*.mp4 2>/dev/null || true)
+          FILES=$(ls out/*.jpg out/*.mp4 2>/dev/null | grep -v '/BLOCK_' || true)
           [ -n "$FILES" ] && gh release upload f009-proba $FILES -R ${{ github.repository }} --clobber
+          BLOCKFILES=$(ls out/BLOCK_*.mp4 2>/dev/null || true)
+          if [ -n "$BLOCKFILES" ]; then
+            gh release view f009-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f009-out -R ${{ github.repository }} -t "F009 — полные куски" -n "Полный рендер блоков «Ельцин и Олбрайт»"
+            gh release upload f009-out $BLOCKFILES -R ${{ github.repository }} --clobber
+          fi
           mkdir -p ../results/f009 && cp out/*.jpg ../results/f009/ 2>/dev/null || true
           cd .. && git config user.email "actions@users.noreply.github.com" && git config user.name "github-actions"
           git add results/f009 2>/dev/null || true
