@@ -492,12 +492,14 @@ def ov_chislo(ov, t, dur, frame):
         years = ov.get("years", []); speed = float(ov.get("speed", 260.0))
         im = C.layer(); d = ImageDraw.Draw(im); y = H / 2
         f = C.font("head", 150 * SS); dmeas = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-        x = W - speed * t + 200
+        x = W - speed * t + 200; prev_right = -1e9
         for yr in years:
             txt = str(yr); tw = C.text_w(dmeas, txt, f, 0.04) / SS
             if -200 < x < W + 200:
                 xi = C.clamp(x, SAFE_X + tw / 2, W - SAFE_X - tw / 2)
+                xi = min(W - SAFE_X - tw / 2, max(xi, prev_right + tw / 2 + 24))   # не наезжает на предыдущую (была «19942022»)
                 C.tracked(d, xi * SS, y * SS, txt, f, C.WHITE + (230,), 0.04, "ms")
+                prev_right = xi + tw / 2
             x += 420
         return C.done(im)
     # listki — листки календаря срываются по одному (как f011 ov_date_strip); плитка ≥320×240,
