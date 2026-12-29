@@ -38,10 +38,29 @@ def gate_tech_text(frames, bad):
         if asset and any(ch in asset for ch in ("/", "\\")): bad.append("ТЕХТЕКСТ: план %s — путь в asset %r" % (f["id"], asset))
 
 
+_IMG_OK_CACHE = {}
+def _image_opens(path):
+    """файл есть, но может быть битым/HTML-заглушкой под .jpg — проверяем, что PIL реально decode'ит
+    (было UnidentifiedImageError в середине полного рендера блока 9 — гейт файла не ловил, т.к.
+    проверял только наличие, 6-й круг)."""
+    if path in _IMG_OK_CACHE: return _IMG_OK_CACHE[path]
+    ok = True
+    try:
+        from PIL import Image
+        Image.open(path).convert("RGB")
+    except Exception:
+        ok = False
+    _IMG_OK_CACHE[path] = ok
+    return ok
+
+
 def gate_files(frames, bad):
     for f in frames:
         for a in S.used_files(f):
-            if not S.resolve_asset(a): bad.append("НЕТ ФАЙЛА: план %s — asset %r не найден в архиве (падение, не заглушка)" % (f["id"], a))
+            path = S.resolve_asset(a)
+            if not path: bad.append("НЕТ ФАЙЛА: план %s — asset %r не найден в архиве (падение, не заглушка)" % (f["id"], a))
+            elif path.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and not _image_opens(path):
+                bad.append("БИТЫЙ ФАЙЛ: план %s — asset %r не открывается как изображение (%s)" % (f["id"], a, path))
         for ov in f.get("overlays", []):
             if ov["type"] in ("foto", "dokument") and "asset" in ov and not ov.get("asset"):
                 bad.append("ПУСТОЕ ПОЛЕ asset: план %s, наложение %s" % (f["id"], ov["type"]))
