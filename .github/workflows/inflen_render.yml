@@ -14,6 +14,12 @@ on:
       glyph:
         description: "стиль «всё из цифр»: 1 = включить"
         default: "1"
+      step:
+        description: "шаг сетки символов, пиксели"
+        default: "11"
+      gsize:
+        description: "кегль символа"
+        default: "13"
 permissions:
   contents: write
 jobs:
@@ -50,6 +56,8 @@ jobs:
       - name: рендер ${{ matrix.k }}
         env:
           GLYPH_STYLE: ${{ inputs.glyph }}
+          GLYPH_STEP: ${{ inputs.step }}
+          GLYPH_SIZE: ${{ inputs.gsize }}
         run: |
           cd inflen
           case "${{ inputs.mode }}" in
