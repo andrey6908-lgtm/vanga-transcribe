@@ -8,15 +8,18 @@
 на весь экран наездом 0,3 с (зум+резкость), после смены кадра сетка снова на экране (следующий кадр
 опять начинает свой наезд) — ритм пульсации держится сам собой на монтажных склейках K1 (раскадровка
 общая для всех десяти вариантов, common.CUTS_60).
-Упрощение (неоднозначность брифа — честная причина в отчёте координатору): «другие мониторы» показывают
-РЕАЛЬНЫЕ кадры архива (не синтетику), но для них берётся ОДИН кадр на ключ (кэш), не непрерывное
-декодирование восьми видео параллельно на каждый кадр — так развязывается от восьми лишних ffmpeg-
-пайпов на каждый ключ каждого vid-плана (их в окне 24), что рисковало временем рендера в облаке.
-Движение на чужих мониторах — синтетический Кен-Бёрнс + мерцание по кадру; «движение в каждом кадре»
-требование брифа выполняется им и настоящим движением главного монитора."""
+ИСПРАВЛЕНИЕ (первый full-прогон упал за 51 мин — см. отчёт координатору): «другие мониторы» сперва
+тянули ЛЮБОЙ ключ архива из всего окна через CM.live() — это лениво докачивало ПОЛНЫЕ исходники
+(cut_cache.fetch_src, десятки/сотни МБ на id) для ключей, которых у этого воркера/чанка иначе не было
+бы, плюс давило кэш archiv/_src (лимит 12 файлов) до перескачки по кругу. Чинится без новых скачиваний
+вообще: «чужие мониторы» показывают кадры, которые и БЕЗ decor уже декодируются настоящими vid-планами
+этого же куска (sh_vid кладёт каждый свой кадр в маленький кольцевой кэш _RECENT) — ни одного лишнего
+ffmpeg/gh release download сверх того, что и так нужно основному монтажу. Движение на чужих мониторах —
+синтетический Кен-Бёрнс + мерцание по уже декодированному кадру."""
 import math
 import os
 import sys
+from collections import OrderedDict
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -32,8 +35,7 @@ CAPTION_PX = 32   # самая мелкая строчная буква подп
 GC, GR = 3, 3
 CW, CH = W // GC, H // GR
 NAEZD = 0.3
-
-POOL = sorted({p.get("key") for (_, k, p) in CM.SPEC70 if k == "vid" and p.get("key")})
+RECENT_MAX = 10
 
 
 def _cell_rect(i):
@@ -46,27 +48,30 @@ def _cell_center(i):
     return (x0 + x1) / 2.0, (y0 + y1) / 2.0
 
 
-_STILL = {}
+_RECENT = OrderedDict()   # key -> последний РЕАЛЬНО декодированный кадр sh_vid (ничего нового не качаем)
 
 
-def _still(key):
-    if key not in _STILL:
-        try:
-            im = CM.live(("vid", key, 0.0, {}), 0.4, 1.2)
-        except Exception:
-            im = Image.new("RGB", (W, H), (16, 18, 22))
-        _STILL[key] = im.convert("RGB")
-    return _STILL[key]
+def _remember(key, img):
+    _RECENT[key] = img.copy()
+    _RECENT.move_to_end(key)
+    while len(_RECENT) > RECENT_MAX:
+        _RECENT.popitem(last=False)
 
 
-def _decor_keys(t, exclude, n=8):
-    pool = [k for k in POOL if k != exclude] or POOL or ["_none"]
-    off = int(t // 2.0)
+def _decor_keys(exclude, n=8):
+    pool = [k for k in _RECENT if k != exclude]
+    if not pool:
+        return []
+    off = len(_RECENT)
     return [pool[(off + i) % len(pool)] for i in range(n)]
 
 
 def _decor_tile(key, t, idx):
-    base = _still(key)
+    base = _RECENT.get(key)
+    if base is None:
+        # пусто (самое начало чанка — ещё ни одного vid-плана не декодировано в этом процессе):
+        # не качаем ничего нового — просто тихий «нет сигнала», это доли секунды на старте чанка
+        return Image.new("RGB", (CW, CH), (14, 16, 20))
     z = 0.03 + 0.02 * math.sin(t * 0.6 + idx * 1.1)
     cx = 0.5 + 0.05 * math.sin(t * 0.3 + idx * 1.3)
     cy = 0.5 + 0.05 * math.cos(t * 0.25 + idx * 1.7)
@@ -117,11 +122,12 @@ def _show(tt, d, t, main_img, seed, corner=None):
         return full_chrome
     idx = abs(hash(seed)) % (GC * GR) if seed else int(t * 3) % (GC * GR)
     k = C.out_cubic(C.clamp(tt / NAEZD))
-    decor = _decor_keys(t, seed if isinstance(seed, str) else None)
+    decor = _decor_keys(seed if isinstance(seed, str) else None)
     grid = Image.new("RGB", (W, H), (8, 10, 14))
     for i in range(GC * GR):
         x0, y0, _, _ = _cell_rect(i)
-        tile = full.resize((CW, CH), Image.LANCZOS) if i == idx else _decor_tile(decor[i % len(decor)], t, i)
+        dk = decor[i % len(decor)] if decor else None
+        tile = full.resize((CW, CH), Image.LANCZOS) if i == idx else _decor_tile(dk, t, i)
         grid.paste(tile, (x0, y0))
     grid = _chrome(grid, t, grid=True)
     ccx, ccy = _cell_center(idx)
@@ -141,6 +147,7 @@ def _bg(p, tt, d):
 
 def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, move="in", vzoom=0.0, cx=0.5, cy=0.5, **kw):
     img = CM.live(("vid", key, src, dict(move=move, vzoom=vzoom, cx=cx, cy=cy)), tt, d)
+    _remember(key, img)
     return _show(tt, d, t, img, key, corner=place)
 
 
