@@ -495,6 +495,7 @@ def apply_round3_point_fixes(frames, notes):
         (57, 1, "-jLuKCP341c", 112, None),
         (11, 1, "duCguu-Y33c", 209, "li_03 — люди, не башня"),
         (16, 2, "duCguu-Y33c", 636, None),
+        (89, 2, "duCguu-Y33c", 973.5, "запретная зона рассказчика — было 970, вне разрешённой вставки 972-990"),
         (79, 1, "duCguu-Y33c", 212, None),
         (79, 2, "gbrkffSNBGY", 66, None),
         (163, 2, "-rK2ge5L_4Q", 30, "трещины остаются"),
