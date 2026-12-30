@@ -47,13 +47,25 @@ def main():
         frames_all = S.close_gaps(S.load(path))
         imgs = []
         dark_hits = []
-        for fr in sorted(frames_all, key=lambda x: x["t0"]):
+        used_now = set()
+        frames_sorted = sorted(frames_all, key=lambda x: x["t0"])
+        for i, fr in enumerate(frames_sorted):
             tmid = (float(fr["t0"]) + float(fr["t1"])) / 2.0
             im = S.compose(fr, tmid)
+            used_now |= set(S.used_files(fr))
+            if i % 8 == 0:   # держать открытыми декодеры видео на все 373 плана — так уронило
+                # раннер по памяти (run 52666690613, 49 мин, упал без явного шага); закрываем
+                # неиспользуемые декодеры, как это делает render9._render_range на полном рендере
+                S.close_unused(used_now)
+                used_now = set()
             br = S.frame_brightness(im)
             if fr["base"].get("type") != "none" and br < 0.08:
                 dark_hits.append((fr["id"], round(tmid, 2)))
-            imgs.append((im, "%s %.1fс" % (fr["id"], tmid)))
+            # сразу уменьшаем до размера плитки — 373 полных кадра 1920x1080 одновременно в памяти
+            # (~2+ ГБ) вперемешку с открытыми видео-декодерами, похоже, и уронили раннер на run
+            # 52666690613 (49 мин, без явного шага); плитка всё равно именно такого размера
+            im_small = im.resize((320, 180))
+            imgs.append((im_small, "%s %.1fс" % (fr["id"], tmid)))
         os.makedirs(OUT, exist_ok=True)
         paths = render9.sheet_from_frames(imgs, os.path.join(OUT, "overlays_check.jpg"), cols=6, rows_per_sheet=6, tile_w=320, tile_h=180)
         print("ПРОВЕРКА НАЛОЖЕНИЙ: %d планов, лист(ы): %s" % (len(imgs), ", ".join(paths)))

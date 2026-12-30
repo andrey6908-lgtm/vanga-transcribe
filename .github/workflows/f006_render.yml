@@ -86,6 +86,7 @@ jobs:
 
       - name: проверка наложений (373 плана, все 12 блоков)
         if: ${{ inputs.check_overlays == '1' }}
+        timeout-minutes: 30
         run: |
           cd f006
           python3 render6.py --check-overlays
