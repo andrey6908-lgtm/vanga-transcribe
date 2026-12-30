@@ -73,10 +73,16 @@ jobs:
             -c:v copy -c:a aac -b:a 192k -shortest out/STYLE_${V}.mp4
           ls -la out/STYLE_${V}.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 out/STYLE_${V}.mp4
+      - name: контактный лист кадров
+        run: |
+          cd enstyle
+          V=$(echo "${{ matrix.st }}" | tr 'abc' 'ABC')
+          ffmpeg -y -v error -i out/STYLE_${V}.mp4 -vf "fps=12/30,scale=640:-1,tile=4x3" -frames:v 1 out/sheet_${V}.jpg
+          ls -la out/sheet_${V}.jpg
       - name: в релиз
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd enstyle
           gh release view enstyle -R ${{ github.repository }} >/dev/null 2>&1 || gh release create enstyle -R ${{ github.repository }} -t "Пробы стиля английского канала" -n "три стиля по 30 секунд" || true
-          for f in out/STYLE_*.mp4; do [ -e "$f" ] && gh release upload enstyle "$f" -R ${{ github.repository }} --clobber; done
+          for f in out/STYLE_*.mp4 out/sheet_*.jpg; do [ -e "$f" ] && gh release upload enstyle "$f" -R ${{ github.repository }} --clobber; done

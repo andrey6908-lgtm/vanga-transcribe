@@ -24,7 +24,7 @@ def bg(t):
     base = np.zeros((H, W, 3), dtype=np.float32) + np.array(INK, dtype=np.float32)
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
     g = (0.10 + 0.22 * (1 - y)) ** 1.5
-    base += (g * np.array([16, 26, 20], dtype=np.float32)[None, None, :])
+    base += g[..., None] * np.array([16, 26, 20], dtype=np.float32)[None, None, :]
     return base
 
 
