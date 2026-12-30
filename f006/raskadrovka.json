@@ -100,7 +100,13 @@
    "asset": "t9u3_TjBCRY",
    "s0": 40,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -138,7 +144,13 @@
    "asset": "t9u3_TjBCRY",
    "s0": 30,
    "motion": "pan_r",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -715,7 +727,7 @@
     "type": "foto",
     "asset": "limonov_portrety_01.jpg",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv",
+    "source": "i.pinimg.com",
     "size": "half",
     "direction": "left"
    },
@@ -745,7 +757,7 @@
   "base": {
    "type": "video",
    "asset": "7O3EUw8WqCE",
-   "s0": 190,
+   "s0": 198,
    "motion": "zoom_in",
    "cut_logo": "tr"
   },
@@ -755,7 +767,7 @@
     "who": "Эдуард Лимонов",
     "where": "писатель",
     "when": "1943–2020",
-    "zone": "br"
+    "zone": "bottom"
    },
    {
     "type": "caption",
@@ -781,12 +793,9 @@
   "kind": "planeta",
   "n": 7,
   "base": {
-   "type": "video",
-   "asset": "7O3EUw8WqCE",
-   "s0": 250,
-   "motion": "zoom_out",
-   "cut_logo": "tr",
-   "blur": "auto_flags"
+   "type": "photo",
+   "asset": "limonov_portrety_05.jpg",
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -798,9 +807,7 @@
    },
    {
     "type": "caption",
-    "who": "Москва · демонстрация",
-    "year": "1990-е",
-    "source": "Первый канал"
+    "who": "Эдуард Лимонов"
    }
   ],
   "sounds": [
@@ -1511,7 +1518,7 @@
     "type": "caption",
     "who": "Донецк",
     "year": "июнь 2019",
-    "source": "photo/sources.tsv"
+    "source": "avatars.dzeninfra.ru"
    }
   ],
   "sounds": [
@@ -1546,7 +1553,7 @@
     "type": "caption",
     "who": "Москва · Троекуровское кладбище",
     "year": "2020",
-    "source": "photo/sources.tsv"
+    "source": "avatars.mds.yandex.net"
    }
   ],
   "sounds": [
@@ -1739,7 +1746,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "mf.b37mrtl.ru"
    }
   ],
   "sounds": [
@@ -1967,7 +1974,13 @@
    "asset": "t9u3_TjBCRY",
    "s0": 50,
    "motion": "pan_r",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -2038,7 +2051,13 @@
    "asset": "t9u3_TjBCRY",
    "s0": 15,
    "motion": "pan_l",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -2257,7 +2276,13 @@
    "asset": "t9u3_TjBCRY",
    "s0": 32,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -2373,7 +2398,13 @@
    "s0": 42,
    "motion": "zoom_in",
    "cut_logo": "tr",
-   "darken": 0.5
+   "darken": 0.5,
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -2847,7 +2878,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "mf.b37mrtl.ru"
    }
   ],
   "sounds": [
@@ -3873,7 +3904,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "pravilamag.ru"
    }
   ],
   "sounds": [
@@ -4224,7 +4255,7 @@
     "type": "foto",
     "asset": "gordon_02.jpg",
     "who": "Дмитрий Гордон · журналист",
-    "source": "photo/sources.tsv",
+    "source": "i.otzyvru.com",
     "size": "half",
     "direction": "left"
    }
@@ -5135,7 +5166,7 @@
     "type": "caption",
     "who": "Москва · улица",
     "year": "1990-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -5623,7 +5654,7 @@
    {
     "type": "caption",
     "who": "Луганск",
-    "source": "photo/sources.tsv"
+    "source": "cdn.readovka.ru"
    }
   ],
   "sounds": [
@@ -5716,7 +5747,7 @@
     "type": "caption",
     "who": "Харьков",
     "year": "1950–60-е",
-    "source": "photo/sources.tsv"
+    "source": "transphoto.org"
    }
   ],
   "sounds": [
@@ -5948,7 +5979,7 @@
     "type": "caption",
     "who": "Ялта",
     "year": "1990-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -6024,7 +6055,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "forbes.ru"
    }
   ],
   "sounds": [
@@ -6058,7 +6089,7 @@
     "type": "caption",
     "who": "Крым · Севастополь",
     "year": "1990-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -6231,7 +6262,7 @@
     "type": "caption",
     "who": "Ялта · набережная",
     "year": "1990-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -6288,7 +6319,7 @@
     "type": "caption",
     "who": "Ялта",
     "year": "1990-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -6312,7 +6343,13 @@
    "asset": "t9u3_TjBCRY",
    "s0": 52,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -6531,7 +6568,13 @@
    "asset": "t9u3_TjBCRY",
    "s0": 60,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -6579,7 +6622,7 @@
     "type": "caption",
     "who": "Севастополь",
     "year": "1990-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -6709,7 +6752,13 @@
    "s0": 17,
    "motion": "pan_l",
    "cut_logo": "tr",
-   "darken": 0.5
+   "darken": 0.5,
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -6829,7 +6878,7 @@
     "type": "caption",
     "who": "Фидель Кастро в горах",
     "year": "1950-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс"
    }
   ],
   "sounds": [
@@ -6867,7 +6916,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "gazetametro.ru"
    }
   ],
   "sounds": [
@@ -6945,7 +6994,13 @@
    "s0": 62,
    "motion": "zoom_in",
    "cut_logo": "tr",
-   "darken": 0.4
+   "darken": 0.4,
+   "crop": {
+    "x": 0.04,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -6997,7 +7052,7 @@
     "type": "caption",
     "who": "Севастополь · Графская пристань",
     "year": "1990-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -7562,7 +7617,7 @@
    {
     "type": "chislo",
     "mode": "polosa_rastet",
-    "text": "15 СУТОК → ДО 10 ЛЕТ",
+    "text": "15 СУТОК — ДО 10 ЛЕТ",
     "zone": "top"
    },
    {
@@ -7619,7 +7674,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "userapi.com"
    }
   ],
   "sounds": [
@@ -7707,7 +7762,7 @@
    {
     "type": "caption",
     "who": "башня Клуба моряков · современный вид",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс"
    }
   ],
   "sounds": [
@@ -7908,7 +7963,7 @@
     "type": "caption",
     "who": "Харьков · двор",
     "year": "1950–60-е",
-    "source": "photo/sources.tsv"
+    "source": "stroyobzor.ua"
    }
   ],
   "sounds": [
@@ -7945,7 +8000,7 @@
     "type": "caption",
     "who": "Харьков",
     "year": "1950–60-е",
-    "source": "photo/sources.tsv"
+    "source": "s8.hostingkartinok.com"
    }
   ],
   "sounds": [
@@ -9454,7 +9509,7 @@
    {
     "type": "caption",
     "who": "Николаев · набережная",
-    "source": "photo/sources.tsv"
+    "source": "domophoto.ru"
    }
   ],
   "sounds": [
@@ -9490,7 +9545,7 @@
    {
     "type": "caption",
     "who": "Одесса · лестница к морю",
-    "source": "photo/sources.tsv"
+    "source": "fs.tonkosti.ru"
    }
   ],
   "sounds": [
@@ -9760,7 +9815,7 @@
    {
     "type": "caption",
     "who": "Одесса",
-    "source": "photo/sources.tsv"
+    "source": "i.artfile.ru"
    }
   ],
   "sounds": [
@@ -10063,7 +10118,7 @@
     "type": "caption",
     "who": "Донецк · улица",
     "year": "2019",
-    "source": "photo/sources.tsv"
+    "source": "avatars.dzeninfra.ru"
    },
    {
     "type": "ramka",
@@ -10373,7 +10428,7 @@
     "asset": "putin_2014_03.jpg",
     "who": "Владимир Путин",
     "year": "2014",
-    "source": "photo/sources.tsv",
+    "source": "Яндекс",
     "size": "half",
     "direction": "left"
    },
@@ -10690,7 +10745,7 @@
    {
     "type": "caption",
     "who": "Луганск · центр",
-    "source": "photo/sources.tsv"
+    "source": "s2.fotokto.ru"
    }
   ],
   "sounds": [
@@ -10756,7 +10811,7 @@
    {
     "type": "caption",
     "who": "Херсон · набережная",
-    "source": "photo/sources.tsv"
+    "source": "avatars.dzeninfra.ru"
    }
   ],
   "sounds": [
@@ -10789,7 +10844,7 @@
    {
     "type": "caption",
     "who": "Днепр · мост",
-    "source": "photo/sources.tsv"
+    "source": "must-see.top"
    }
   ],
   "sounds": [
@@ -11067,7 +11122,7 @@
    {
     "type": "caption",
     "who": "Одесса · порт",
-    "source": "photo/sources.tsv"
+    "source": "domophoto.ru"
    }
   ],
   "sounds": [
@@ -11139,7 +11194,13 @@
    "s0": 0,
    "motion": "zoom_in",
    "cut_logo": "tl",
-   "darken": 0.35
+   "darken": 0.35,
+   "crop": {
+    "x": 0.14,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -11180,7 +11241,13 @@
    "s0": 2,
    "motion": "zoom_in",
    "cut_logo": "tl",
-   "darken": 0.5
+   "darken": 0.5,
+   "crop": {
+    "x": 0.14,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -11226,7 +11293,13 @@
    "s0": 250,
    "motion": "slow:0.6",
    "cut_logo": "tl",
-   "darken": 0.65
+   "darken": 0.65,
+   "crop": {
+    "x": 0.14,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -11281,7 +11354,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "rbk.ru"
    }
   ],
   "sounds": [],
@@ -11353,7 +11426,7 @@
     "type": "caption",
     "who": "Донецк",
     "year": "2019",
-    "source": "photo/sources.tsv"
+    "source": "avatars.dzeninfra.ru"
    }
   ],
   "sounds": [],
@@ -11431,7 +11504,7 @@
     "type": "caption",
     "who": "Донецк",
     "year": "2019",
-    "source": "photo/sources.tsv"
+    "source": "avatars.dzeninfra.ru"
    }
   ],
   "sounds": [
@@ -11658,7 +11731,7 @@
     "type": "caption",
     "who": "Донецк",
     "year": "2019",
-    "source": "photo/sources.tsv"
+    "source": "avatars.dzeninfra.ru"
    },
    {
     "type": "ramka",
@@ -11984,7 +12057,7 @@
     "type": "caption",
     "who": "Донецк",
     "year": "2019",
-    "source": "photo/sources.tsv"
+    "source": "avatars.dzeninfra.ru"
    }
   ],
   "sounds": [
@@ -12117,7 +12190,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "anticvarium.ru"
    }
   ],
   "sounds": [
@@ -12456,7 +12529,7 @@
     "type": "caption",
     "who": "Харьков · площадь Свободы",
     "year": "2020-е",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс"
    }
   ],
   "sounds": [
@@ -12489,7 +12562,7 @@
    {
     "type": "caption",
     "who": "Одесса",
-    "source": "photo/sources.tsv"
+    "source": "od.vgorode.ua"
    }
   ],
   "sounds": [
@@ -12560,7 +12633,7 @@
    {
     "type": "caption",
     "who": "Николаев",
-    "source": "photo/sources.tsv"
+    "source": "aif-s3.aif.ru"
    }
   ],
   "sounds": [
@@ -12663,7 +12736,13 @@
    "s0": 4,
    "motion": "zoom_in",
    "cut_logo": "tl",
-   "darken": 0.5
+   "darken": 0.5,
+   "crop": {
+    "x": 0.14,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -12709,7 +12788,13 @@
    "s0": 252,
    "motion": "slow:0.6",
    "cut_logo": "tl",
-   "darken": 0.65
+   "darken": 0.65,
+   "crop": {
+    "x": 0.14,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -13057,7 +13142,7 @@
     "type": "caption",
     "who": "Харьков",
     "year": "1950–60-е",
-    "source": "photo/sources.tsv"
+    "source": "img-fotki.yandex.ru"
    }
   ],
   "sounds": [
@@ -13218,7 +13303,7 @@
    {
     "type": "chislo",
     "mode": "polosa",
-    "text": "запись 2018 → эфир 30.03.2020",
+    "text": "запись 2018 — эфир 30.03.2020",
     "zone": "bottom"
    },
    {
@@ -13468,7 +13553,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "dzeninfra.ru"
    }
   ],
   "sounds": [
@@ -14099,7 +14184,7 @@
    {
     "type": "caption",
     "who": "Троекуровское кладбище",
-    "source": "photo/sources.tsv"
+    "source": "img.gazeta.ru"
    }
   ],
   "sounds": [
@@ -14399,7 +14484,7 @@
    {
     "type": "caption",
     "who": "могила Эдуарда Лимонова",
-    "source": "photo/sources.tsv"
+    "source": "avatars.mds.yandex.net"
    }
   ],
   "sounds": [],
@@ -14877,7 +14962,7 @@
     "type": "caption",
     "who": "Харьков",
     "year": "1950–60-е",
-    "source": "photo/sources.tsv"
+    "source": "transphoto.org"
    }
   ],
   "sounds": [
@@ -15228,6 +15313,18 @@
    "darken": 0.5
   },
   "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "1992",
+     "2018"
+    ],
+    "highlight": [
+     1
+    ],
+    "effect": "podsvetka",
+    "zone": "center"
+   },
    {
     "type": "caption",
     "who": "программа «Познер»",
@@ -15611,7 +15708,7 @@
    {
     "type": "caption",
     "who": "башня Клуба моряков · современный вид",
-    "source": "photo/sources.tsv"
+    "source": "Яндекс"
    }
   ],
   "sounds": [
@@ -15815,7 +15912,13 @@
    "asset": "Xli9DiZro9k",
    "s0": 30,
    "motion": "zoom_in",
-   "cut_logo": "tl"
+   "cut_logo": "tl",
+   "crop": {
+    "x": 0.14,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.84
+   }
   },
   "overlays": [
    {
@@ -15914,7 +16017,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "photo/sources.tsv"
+    "source": "dzeninfra.ru"
    }
   ],
   "sounds": [
