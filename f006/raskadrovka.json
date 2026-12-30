@@ -5188,7 +5188,7 @@
   "base": {
    "type": "video",
    "asset": "duCguu-Y33c",
-   "s0": 1676,
+   "s0": 284,
    "motion": "zoom_in",
    "cut_logo": "tr",
    "blur": "auto_flags"
@@ -5227,7 +5227,7 @@
   "base": {
    "type": "video",
    "asset": "duCguu-Y33c",
-   "s0": 282,
+   "s0": 286,
    "motion": "zoom_in",
    "cut_logo": "tr",
    "darken": 0.4,
@@ -7122,8 +7122,7 @@
    "asset": "duCguu-Y33c",
    "s0": 196,
    "motion": "zoom_in",
-   "cut_logo": "tr",
-   "blur": "auto_flags"
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -7200,8 +7199,7 @@
    "asset": "duCguu-Y33c",
    "s0": 200,
    "motion": "zoom_in",
-   "cut_logo": "tr",
-   "blur": "auto_flags"
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -7275,11 +7273,10 @@
   "n": 87,
   "base": {
    "type": "video",
-   "asset": "duCguu-Y33c",
-   "s0": 201,
+   "asset": "gbrkffSNBGY",
+   "s0": 64,
    "motion": "zoom_in",
-   "cut_logo": "tr",
-   "blur": "auto_flags"
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -7291,8 +7288,8 @@
    },
    {
     "type": "caption",
-    "who": "крыша башни",
-    "year": "1999",
+    "who": "Севастополь и флот",
+    "year": "1990-е",
     "source": "архив"
    }
   ],
@@ -7357,7 +7354,6 @@
    "s0": 197,
    "motion": "zoom_out",
    "cut_logo": "tr",
-   "blur": "auto_flags",
    "darken": 0.5
   },
   "overlays": [
@@ -12388,7 +12384,14 @@
    "s0": 206,
    "motion": "zoom_in",
    "cut_logo": "tr",
-   "blur": "auto_flags"
+   "blur": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.4,
+     "h": 0.28
+    }
+   ]
   },
   "overlays": [
    {
@@ -13456,7 +13459,7 @@
   "base": {
    "type": "video",
    "asset": "duCguu-Y33c",
-   "s0": 1694,
+   "s0": 1693,
    "motion": "pan_l",
    "cut_logo": "tr"
   },
@@ -15610,7 +15613,14 @@
    "s0": 203,
    "motion": "zoom_in",
    "cut_logo": "tr",
-   "blur": "auto_flags"
+   "blur": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.4,
+     "h": 0.28
+    }
+   ]
   },
   "overlays": [
    {
