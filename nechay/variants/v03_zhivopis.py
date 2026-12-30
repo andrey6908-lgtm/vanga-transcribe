@@ -50,7 +50,10 @@ def _paint(im):
     arr = arr * 0.55 + g * 0.45
     tone = np.array([1.06, 0.92, 0.66], np.float32)
     arr = np.clip(arr * tone[None, None, :], 0, 255)
-    tex = (np.asarray(_TEX, np.float32) - 128.0) * 9.0
+    # круг 1 (проба t=3с показала изображение, целиком съеденное шумом): "128"-центрирование
+    # C.noise() верно (0..255, среднее ~127.5), но множитель 9.0 давал размах до +-1140 — холст
+    # топил картинку в соль-перец. Текстура должна быть СЛАБОЙ фактурой, не шумом поверх сигнала.
+    tex = (np.asarray(_TEX, np.float32) - 128.0) * 0.07
     arr = np.clip(arr + tex[:, :, None], 0, 255)
     return Image.fromarray(arr.astype(np.uint8), "RGB")
 
