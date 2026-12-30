@@ -735,6 +735,17 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
     # окно просмотра страницы: при box — центр на строке
     if box:
         bx = (box[0] + box[2]) / 2 / w; by = (box[1] + box[3]) / 2 / h
+        # 30.12 v6 (доклад координатора по образцу v6: «Еспресо» — подпись видна, окна нет дольше
+        # 0,4с): box в SPEC render_k1.py передан через box_px(ПИКСЕЛИ, (1600,900)) — box_px() трактует
+        # первый аргумент как ДОЛИ 0-1 и умножает на size, поэтому здесь приходят пиксели вместо долей
+        # (например 280 вместо 0.175), bx/by получаются в сотни раз больше 1. kk=seg(tt,0.6,1.6) тянет
+        # ccx/ccy к такому bx/by и карточка документа улетает за кадр и не возвращается до конца плана
+        # (не переход ≤0,4с — пропажа держится весь остаток плана). SPEC — общий код для dosye и prorok
+        # (box вычисляется один раз при импорте, до ветвления профиля), поэтому правим только здесь,
+        # внутри уже существующей ветки prorok: если bx/by получились не долей (вне [0,1]) — зум на
+        # невалидную точку отключаем, карточка остаётся на штатном cx/cy (как при box=None).
+        if C.PROFILE == "prorok" and not (0.0 <= bx <= 1.0 and 0.0 <= by <= 1.0):
+            bx, by = cx, cy
         kk = C.seg(tt, 0.6, 1.6); ccx = cx + (bx - cx) * kk; ccy = cy + (by - cy) * kk
     else: ccx, ccy = cx, cy
     x0 = int(W / 2 - pw * ccx); y0 = int(H * 0.5 - ph * ccy) if ph > H else (H - ph) // 2
@@ -1666,7 +1677,6 @@ def frame(t):
     """кадр куска на секунде t"""
     i = max(0, max((j for j, r in enumerate(SHOTS) if r[0] <= t), default=0)); r = SHOTS[i]
     tt = t - r[0]; d = r[4] - r[0]
-    print("[dbg] t=%.2f i=%d kind=%s tt=%.3f d=%.3f place=%r key=%r" % (t, i, r[1], tt, d, r[2].get("place"), r[2].get("key")))
     cur = SHOT[r[1]](tt, d, t, **_kw(r[2]))
     if tt < 0.28 and i > 0 and r[5] != "cut":
         pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **_kw(pr[2])) if r[5] in ("wipe", "page_turn") else None
