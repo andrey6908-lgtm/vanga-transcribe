@@ -70,10 +70,10 @@ def main():
             if i % 8 == 0:
                 S.close_unused(used_now)
                 used_now = set()
-            imgs.append((before.resize((320, 180)), "%s ДО" % fr["id"]))
-            imgs.append((after.resize((320, 180)), "%s ПОСЛЕ" % fr["id"]))
+            imgs.append((before.resize((480, 270)), "%s ДО" % fr["id"]))
+            imgs.append((after.resize((480, 270)), "%s ПОСЛЕ" % fr["id"]))
         os.makedirs(OUT, exist_ok=True)
-        paths = render9.sheet_from_frames(imgs, os.path.join(OUT, "blur_sheet.jpg"), cols=6, rows_per_sheet=6, tile_w=320, tile_h=180)
+        paths = render9.sheet_from_frames(imgs, os.path.join(OUT, "blur_sheet.jpg"), cols=4, rows_per_sheet=4, tile_w=480, tile_h=270)
         print("ПРОВЕРКА РАЗМЫТИЯ: %d планов (x2 до/после), лист(ы): %s" % (len(candidates), ", ".join(paths)))
         return
     if a.karta_sheet:

@@ -614,18 +614,22 @@ import numpy as _np
 
 
 def _red_flag_mask(img):
+    """по листу blur_sheet.jpg (320x180, без видимой разницы ДО/ПОСЛЕ на части планов с явно
+    красными флагами) — узкая полоса ±14° от чистого красного и порог насыщенности s>90/255 не
+    ловили архивные/аналоговые цвета (выцветший/сжатый красный уходит в оранжевый и/или теряет
+    насыщенность). Расширено: ±28° по оттенку, насыщенность и яркость понижены."""
     hsv = _np.asarray(img.convert("HSV"))
     h, s, v = hsv[..., 0].astype(_np.int16), hsv[..., 1], hsv[..., 2]
-    red = ((h < 10) | (h > 245)) & (s > 90) & (v > 60)
+    red = ((h < 20) | (h > 235)) & (s > 60) & (v > 40)
     return red
 
 
-def _blur_by_mask_bool(img, mask_bool, amount=30):
+def _blur_by_mask_bool(img, mask_bool, amount=35):
     if not mask_bool.any():
         return img, False
     mask = Image.fromarray((mask_bool * 255).astype("uint8"), "L")
-    mask = mask.filter(ImageFilter.MaxFilter(15))        # разрастить маску на края полотнища
-    mask = mask.filter(ImageFilter.GaussianBlur(10))      # сгладить границу размытия
+    mask = mask.filter(ImageFilter.MaxFilter(31))        # разрастить маску на края полотнища (с запасом)
+    mask = mask.filter(ImageFilter.GaussianBlur(14))      # сгладить границу размытия
     blurred = img.filter(ImageFilter.GaussianBlur(amount))
     out = img.copy()
     out.paste(blurred, (0, 0), mask)
