@@ -129,7 +129,10 @@ def _gradient():
     g = bot[None, None, :] * y[..., None] + top[None, None, :] * (1 - y[..., None])
     r = np.sqrt((x - 0.5) ** 2 * 1.4 + (y - 0.42) ** 2)
     halo = np.clip(1 - r / 0.75, 0, 1) ** 2.2
-    g = g + halo[..., None] * np.array([70, 48, 18], dtype=np.float32)
+    if GLYPH:
+        g = g + halo[..., None] * np.array([10, 26, 24], dtype=np.float32)
+    else:
+        g = g + halo[..., None] * np.array([70, 48, 18], dtype=np.float32)
     _bg_cache["g"] = g
     return g
 
@@ -258,12 +261,30 @@ class SplitDraw:
     def __init__(self, ds, dt):
         self._s, self._t = ds, dt
 
+    @staticmethod
+    def _is_small_plate(name, args):
+        """Плашка под надпись: невысокий прямоугольник. Всё крупное — объект сцены."""
+        if name not in ("rectangle", "rounded_rectangle"):
+            return False
+        box = args[0] if args else None
+        if not isinstance(box, (list, tuple)) or len(box) < 4:
+            return False
+        try:
+            x0, y0, x1, y1 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
+        except (TypeError, ValueError):
+            return False
+        h = abs(y1 - y0) / S
+        w = abs(x1 - x0) / S
+        return h <= 110 and w <= 900
+
     def _call(self, name, args, kw):
         fill = kw.get("fill")
         out = kw.get("outline")
         light = False
         if isinstance(fill, (tuple, list)) and len(fill) >= 3:
-            light = (0.299 * fill[0] + 0.587 * fill[1] + 0.114 * fill[2]) > 185 and (len(fill) < 4 or fill[3] > 120)
+            light = ((0.299 * fill[0] + 0.587 * fill[1] + 0.114 * fill[2]) > 185
+                     and (len(fill) < 4 or fill[3] > 120)
+                     and self._is_small_plate(name, args))
         if fill is not None:
             kw["fill"] = _snap(tuple(fill)) if isinstance(fill, (tuple, list)) else fill
         if out is not None:
