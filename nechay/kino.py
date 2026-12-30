@@ -350,14 +350,17 @@ def _window_card(win_src, wfrac, crop=None, sepia=False):
     card.paste(win, (5, 5))
     ImageDraw.Draw(card).rectangle([3, 3, ww + 6, wh + 6], outline=C.INK + (255,), width=4)
     return card, ww, wh
-def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None, d=None):
+def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None, d=None, force_layout=None):
     """кадр на пергаменте, ТРЁХСЛОЙНЫЙ (30.12 v4): фон-видео тускло сквозь бумагу → свеча/пыль/лучи →
     окно(а) хроники статичной рамкой с лёгким зумом; раскладка меняется по номеру плана (_LAYOUTS).
     img — уже готовое живое содержимое текущего плана (используется и как фон слоя 0, и в окне).
+    force_layout — для видов со своими наложениями поверх ВСЕГО кадра независимо от окна (дорожка
+    голоса sh_golos_dorozhka, нарост sh_narost — их оверлеи рисуются по фиксированным координатам
+    кадра, не по rect окна) — держим «center70», чтобы оверлей не расходился с окном по месту/размеру.
     Его слово 29.12 v3 (правило 1): РАМКА ОКНА СТАТИЧНАЯ — наклон вычисляется ОДИН РАЗ на план (по
     ident/seed); tt (время от начала плана), если дано, — въезд окна (сдвиг + fade за 9 кадров)."""
     _zone_reset()
-    layout = _LAYOUT_DEFS[_LAYOUTS[_shot_idx_at(t) % len(_LAYOUTS)]]
+    layout = _LAYOUT_DEFS[force_layout or _LAYOUTS[_shot_idx_at(t) % len(_LAYOUTS)]]
     out = _three_layer_base(seed, t, tt=tt or 0.0, d=d or 3.0, fg_for_bg=img).convert("RGBA")
     hv = hash(str(ident)) if ident is not None else seed
     ang = 0.7 if (hv % 2 == 0) else -0.7
@@ -605,7 +608,7 @@ def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None):
     (typed_layer, как у «Ольги»); source, если задан, — мелкая подпись чуть выше перевода (напр. «голос
     корреспондента подкладом»). Без perevod — просто чистый живой план (вопрос/лицо ждёт ответа)."""
     img = live(bg, tt, d)
-    img = bumaga_okno(img, t, tt=tt, ident=source or "okno", d=d) if C.PROFILE == "prorok" else shade(img, bottom=300)
+    img = bumaga_okno(img, t, tt=tt, ident=source or "okno", d=d, force_layout="center70") if C.PROFILE == "prorok" else shade(img, bottom=300)
     plate_rgb = C.PAPER2 if C.PROFILE == "prorok" else (10, 10, 12)
     txt_col = C.INK if C.PROFILE == "prorok" else WHITE
     sub_col = C.INK if C.PROFILE == "prorok" else (205, 205, 210)
@@ -1036,7 +1039,7 @@ def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp
     """красная волна голоса Нечая — РЕАЛЬНАЯ огибающая voice.mp3 на отрезке t0…t1 ДОРОЖКИ (секунды timeline.json,
     НЕ секунды исходного ytid-видео!) — заметная полоса с заливкой внизу (высота 2·amp≈170 px), бегунок; на gap=(g0,g1)
     (те же абс. секунды дорожки) волна рассыпается в шум, титр «[неразборчиво]» крупно (≥48 px). Фон живой (_bg_live)."""
-    img = bumaga_okno(_bg_live(bg, tt, d), t, tt=tt, seed=9, ident=title or t0, d=d) if C.PROFILE == "prorok" else shade(_bg_live(bg, tt, d), bottom=280)
+    img = bumaga_okno(_bg_live(bg, tt, d), t, tt=tt, seed=9, ident=title or t0, d=d, force_layout="center70") if C.PROFILE == "prorok" else shade(_bg_live(bg, tt, d), bottom=280)
     n = 160; env = _voice_env(t0, t1, n)
     # его слово 26.12 (круг 17): на коротком окне (d<1с) раскрытие волны по буквам не успевает —
     # контактный лист ловит «красную закорючку в углу» вместо волны. Минимум 40% ширины сразу.
@@ -1162,7 +1165,7 @@ def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
     перекрывая друг друга — к k=1 лицо закрыто целиком; mode='osypaetsya' — к концу кадра осыпаются и гаснут
     (evt_sfx 'crumble.wav' добавить в раскадровке на d-1.1 с). Фон (лицо) с наездом, не статика (_bg_live)."""
     img = C.kb(_bg_live(bg_face, tt, d), min(tt, 6.0) / 6.0, 0.10, 0.5, 0.42)
-    if C.PROFILE == "prorok": img = bumaga_okno(img, t, tt=tt, seed=10, ident=str(bg_face), d=d)
+    if C.PROFILE == "prorok": img = bumaga_okno(img, t, tt=tt, seed=10, ident=str(bg_face), d=d, force_layout="center70")
     n = min(k if k is not None else len(items), len(items)); lay = C.layer()
     # его замечание 26.12 круг 9: к k=0.75 лицо всё ещё открыто — на каждый заголовок 2-3 плашки-дубля
     # под разными углами/размерами (не один кадр на item), плашки крупнее (80-100 px высотой), разброс
