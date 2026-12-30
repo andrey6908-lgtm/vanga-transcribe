@@ -10,7 +10,7 @@ RGBA поверх, в конце — зерно, виньетка и лёгка�
 ЦВЕТ (английская версия). Тёмно-угольная тёплая база, акценты: бирюза (нейтральный факт),
 золото (деньги и главное слово), алый (запрет, «не считается»), мята (рост).
 """
-import math, os, random
+import colorsys, math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -154,10 +154,7 @@ def _rays():
 
 def background(t, tone=None, energy=1.0):
     if GLYPH:
-        g = _gradient().copy()
-        if tone is not None:
-            g += np.array(tone, dtype=np.float32) * 0.03
-        return g
+        return _gradient()
 
     """Живой фон: градиент + свечение + уезжающая перспективная сетка."""
     g = _gradient().copy()
@@ -217,17 +214,62 @@ def finish(arr, img=None, t=0.0, shake=0.0, chroma=0.0, flash=0.0, grain=7.0):
 # Надписи не трогаются — они должны читаться. Существующие сцены при этом не
 # переписываются: подмена происходит на уровне холста.
 GLYPH = os.environ.get("GLYPH_STYLE", "0") == "1"
-GLYPH_STEP = int(os.environ.get("GLYPH_STEP", "20"))      # шаг сетки, пиксели кадра
-GLYPH_SIZE = int(os.environ.get("GLYPH_SIZE", "19"))      # кегль символа
+GLYPH_STEP = int(os.environ.get("GLYPH_STEP", "19"))      # шаг сетки, пиксели кадра
+GLYPH_SIZE = int(os.environ.get("GLYPH_SIZE", "23"))      # кегль символа
 _DIGITS = "0123456789"
 _CURR = "$€£¥"
 
 
+def _snap(col):
+    """Приведение любого цвета сцены к палитре канала.
+    В этом стиле гамма строгая: лайм — факт, янтарь — деньги, алый — потеря,
+    бирюза — рост, белый и серый — служебное. Светлое остаётся светлым."""
+    if col is None or isinstance(col, str):
+        return col
+    a = col[3] if len(col) > 3 else 255
+    r, g, b = col[0], col[1], col[2]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    if lum > 185:
+        return WHITE + (a,)
+    if max(r, g, b) - min(r, g, b) < 26:
+        return (GREY if lum < 150 else WHITE) + (a,)
+    h, sat, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    hd = h * 360.0
+    if hd < 22 or hd >= 330:
+        base = RED
+    elif hd < 70:
+        base = GOLD
+    elif hd < 170:
+        base = MINT
+    else:
+        base = CYAN
+    k = 0.55 + 0.45 * v
+    return (int(base[0] * k), int(base[1] * k), int(base[2] * k), a)
+
+
 class SplitDraw:
-    """Прокси: .text() уходит в слой надписей, всё остальное — в слой форм."""
+    """Прокси: .text() уходит в слой надписей, всё остальное — в слой форм.
+    Светлые заливки (подложки под текст) тоже идут в слой надписей — иначе
+    на них нечего читать: цифры съедают плашку."""
+
+    _SHAPES = ("rectangle", "rounded_rectangle", "ellipse", "polygon", "line", "arc",
+               "chord", "pieslice", "regular_polygon")
 
     def __init__(self, ds, dt):
         self._s, self._t = ds, dt
+
+    def _call(self, name, args, kw):
+        fill = kw.get("fill")
+        out = kw.get("outline")
+        light = False
+        if isinstance(fill, (tuple, list)) and len(fill) >= 3:
+            light = (0.299 * fill[0] + 0.587 * fill[1] + 0.114 * fill[2]) > 185 and (len(fill) < 4 or fill[3] > 120)
+        if fill is not None:
+            kw["fill"] = _snap(tuple(fill)) if isinstance(fill, (tuple, list)) else fill
+        if out is not None:
+            kw["outline"] = _snap(tuple(out)) if isinstance(out, (tuple, list)) else out
+        target = self._t if light else self._s
+        return getattr(target, name)(*args, **kw)
 
     def text(self, *a, **kw):
         return self._t.text(*a, **kw)
@@ -239,6 +281,8 @@ class SplitDraw:
         return self._t.textbbox(*a, **kw)
 
     def __getattr__(self, name):
+        if name in self._SHAPES:
+            return lambda *a, **kw: self._call(name, a, kw)
         return getattr(self._s, name)
 
 
@@ -262,12 +306,12 @@ class Frame:
         if len(ys) and len(xs):
             grid = a[np.ix_(ys, xs)]
             al = grid[..., 3].astype(np.int32)
-            yy, xx = np.nonzero(al > 48)
+            yy, xx = np.nonzero(al > 36)
             f = font(GLYPH_SIZE, 700, mono=True)
             for k in range(len(yy)):
                 iy, ix = yy[k], xx[k]
                 col = (int(grid[iy, ix, 0]), int(grid[iy, ix, 1]), int(grid[iy, ix, 2]),
-                       min(255, int(al[iy, ix] * 1.25)))
+                       min(255, int(al[iy, ix] * 1.6 + 40)))
                 h = ((ix * 73856093) ^ (iy * 19349663)) % 997
                 ch = _CURR[h % 4] if h < 70 else _DIGITS[(h + ix + iy) % 10]
                 d.text((float(xs[ix]), float(ys[iy])), ch, font=f, anchor="mm", fill=col)
