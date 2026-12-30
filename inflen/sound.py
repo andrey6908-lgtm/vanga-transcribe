@@ -6,6 +6,7 @@
 Музыка собирается по «карте секций»: у каждой секции свой характер (спокойно, драйв,
 темно, подъём, финал), а не одна петля на весь ролик — иначе под картинку не ляжет."""
 import json, os, subprocess, sys
+import math
 import numpy as np
 from timeline import build
 
@@ -198,6 +199,54 @@ def rumble(dur=4.0):
 
 # ───────────────────────── музыка ─────────────────────────
 # (t0, уровень, характер)
+
+
+# ─────────── звуковой пакет стиля «всё из цифр» (английский канал) ───────────
+def flap(dur=0.085):
+    """Щелчок перекидного табло: сухой удар пластины с коротким деревянным призвуком."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(5)
+    body = rng.normal(0, 1, n).astype(np.float32) * np.exp(-t * 180)
+    body = hp(lp(body, 5200), 900)
+    knock = np.sin(2 * np.pi * 320 * t).astype(np.float32) * np.exp(-t * 90) * 0.5
+    return (body + knock) * env(n, 0.001, 0.05, 0.0, 0.02)
+
+
+def digits_roll(dur=1.0, density=70.0, seed=0):
+    """Поле цифр живёт: россыпь микрощелчков, как механическое табло под стеклом."""
+    n = int(SR * dur)
+    buf = np.zeros(n, dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    count = max(1, int(dur * density))
+    click_len = int(SR * 0.012)
+    tt = np.arange(click_len) / SR
+    for _ in range(count):
+        at = int(rng.uniform(0, max(1, n - click_len)))
+        f = rng.uniform(1800, 4800)
+        amp = rng.uniform(0.25, 1.0)
+        click = (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 420)).astype(np.float32) * amp
+        buf[at:at + click_len] += click
+    return hp(buf, 1200) * 0.5
+
+
+def coins_pour(dur=1.6, seed=1):
+    """Россыпь монет: много мелких ударов металла, плотность спадает к концу."""
+    n = int(SR * dur)
+    buf = np.zeros(n, dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    k = 0
+    while True:
+        frac = k / max(1, dur * 34)
+        if frac >= 1.0:
+            break
+        at = rng.uniform(0, dur * 0.92) ** 0.8 * dur
+        x = coin_s(rng.uniform(0.18, 0.34)) * rng.uniform(0.3, 0.9)
+        place(buf, x, at, 1.0)
+        k += 1
+    return buf * 0.45
+
+
 def sections(tl, total):
     """Характер музыки по ходу ролика: тревога в прологе, светлый «остров», давление
     на шринкфляции и налоге, подъём на второй стороне, темнота на дефляции, финал."""
@@ -305,7 +354,26 @@ def sfx(total, tl):
           (st[24] + 2.4, "coin", 0.6),
           (st[25] + 0.05, "impact", 0.7), (st[25] + 0.5, "coin", 0.6)]
     mk = {"impact": impact, "riser": riser, "tick": tick, "coin": coin_s, "pop": pop, "rumble": rumble,
-          "whoosh": lambda: whoosh(0.6)}
+          "whoosh": lambda: whoosh(0.6), "flap": flap, "pour": coins_pour}
+    # непрерывный слой: цифры в кадре всё время перещёлкиваются
+    roll_block = 2.0
+    pos = 0.0
+    bi = 0
+    while pos < total:
+        d_ = min(roll_block, total - pos)
+        # у сцен с деньгами поле «гуще»
+        dens = 55.0 + 45.0 * (0.5 + 0.5 * math.sin(pos * 0.21))
+        place(buf, digits_roll(d_, dens, seed=bi), pos, 0.13)
+        pos += d_
+        bi += 1
+    # щелчок табло на каждой смене сцены и на числах
+    for i, s_ in enumerate(st):
+        place(buf, flap(), s_ + 0.06, 0.26)
+        place(buf, flap(), s_ + 0.14, 0.18)
+    # россыпь монет там, где в кадре деньги
+    for i in (6, 16, 24, 25):
+        if i < len(st):
+            place(buf, coins_pour(1.5, seed=i), st[i] + 0.4, 0.34)
     for at, kind, g in ev:
         x = mk[kind]()
         off = -1.5 if kind == "riser" else (-1.0 if kind == "rumble" else 0.0)
