@@ -8,6 +8,9 @@ from PIL import Image, ImageDraw, ImageFilter
 import core as C
 from core import W, H, SS
 
+STYLE = "outline"   # "outline" — тонкий контур без заливки (его слово 30.12); "fill" — прежние силуэты
+FILLED = {"flag_rf", "flag_usa", "flags_row", "nato_star"}   # флаги и знак НАТО — всегда заливкой
+
 # ── силуэты в единичном квадрате (x вправо, y вниз): ("poly"|"circle"|"ring"|"line"|"star", pts, …)
 # суффикс R — красный акцент, D — тёмная деталь (контраст), без суффикса — основной белый цвет
 def _flag_rf():
@@ -234,6 +237,7 @@ def sprite(name, size=64, color=C.WHITE, accent=C.RED, ang=0.0):
     if name not in ICONS: raise SystemExit("IKON9: нет такой иконки %r (см. ICONS в ikon9.py)" % name)
     s = SS; pad = int(size * 0.35); box = (size + 2 * pad) * s
     im = Image.new("RGBA", (box, box), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    outline = (STYLE == "outline" and name not in FILLED); lw = max(2, int(size * 0.055 * s))
     def P(x, y): return ((pad + x * size) * s, (pad + y * size) * s)
     for item in ICONS[name]():
         if len(item) < 2 or not item[1]: continue
@@ -242,11 +246,26 @@ def sprite(name, size=64, color=C.WHITE, accent=C.RED, ang=0.0):
             col = FLAG_PALETTE[int(kind[-1]) % len(FLAG_PALETTE)]; base = kind[:-2]
         else:
             col = accent if kind.endswith("R") else ((60, 60, 66) if kind.endswith("D") else color); base = kind.rstrip("RD")
-        if base == "poly": d.polygon([P(*p) for p in item[1]], fill=col + (255,))
-        elif base == "circle": cx, cy = P(*item[1]); r = item[2] * size * s; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (255,))
-        elif base == "ring": cx, cy = P(*item[1]); r = item[2] * size * s; d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (255,), width=max(1, int(item[3] * size * s)))
-        elif base == "line": d.line([P(*p) for p in item[1]], fill=col + (255,), width=max(1, int(item[2] * size * s)), joint="curve")
-        elif base == "star": cx, cy = item[1]; d.polygon(_star(pad + cx * size, pad + cy * size, item[2] * size, s), fill=col + (255,))
+        if outline and kind.endswith("D") and not (len(kind) >= 2 and kind[-2] == "F" and kind[-1].isdigit()):
+            continue   # тёмные детали-контрасты (поверх заливки) в режиме контур пропускаем — тёмная линия на тёмном фоне не видна
+        if base == "poly":
+            if outline: pts = [P(*pp) for pp in item[1]]; d.line(pts + [pts[0]], fill=col + (255,), width=lw, joint="curve")
+            else: d.polygon([P(*pp) for pp in item[1]], fill=col + (255,))
+        elif base == "circle":
+            cx, cy = P(*item[1]); r = item[2] * size * s
+            if outline: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (255,), width=lw)
+            else: d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (255,))
+        elif base == "ring":
+            cx, cy = P(*item[1]); r = item[2] * size * s
+            w_ring = max(lw, int(item[3] * size * s)) if outline else max(1, int(item[3] * size * s))
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col + (255,), width=w_ring)
+        elif base == "line":
+            w_line = max(lw, int(item[2] * size * s)) if outline else max(1, int(item[2] * size * s))
+            d.line([P(*p) for p in item[1]], fill=col + (255,), width=w_line, joint="curve")
+        elif base == "star":
+            cx, cy = item[1]; pts = _star(pad + cx * size, pad + cy * size, item[2] * size, s)
+            if outline: d.line(pts + [pts[0]], fill=col + (255,), width=lw, joint="curve")
+            else: d.polygon(pts, fill=col + (255,))
     bbox = im.getbbox()   # многие силуэты рисуются не на весь квадрат (флаги/папка/весы/гиря и
     # т.п. занимали по факту 45-65% высоты «size») — иконка выглядела мельче заявленного size на
     # пробах (жалоба повторялась 4 круга подряд — предыдущая версия этого фикса сама была с багом:
