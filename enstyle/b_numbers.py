@@ -11,20 +11,20 @@ import lib as L
 from lib import W, H, S, font, text, seg, clamp, ease_out, ease_io
 
 DUR = 30.0
-INK = (6, 8, 10)
+INK = (10, 14, 16)
 LIME = (190, 255, 70)
 AMBER = (255, 176, 46)
 RED = (255, 86, 86)
 WHITE = (228, 236, 232)
 DIM = (92, 110, 104)
-STEP = 26          # шаг сетки символов, пиксели экрана
+STEP = 21          # шаг сетки символов, пиксели экрана
 
 
 def bg(t):
     base = np.zeros((H, W, 3), dtype=np.float32) + np.array(INK, dtype=np.float32)
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
     g = (0.10 + 0.22 * (1 - y)) ** 1.5
-    base += g[..., None] * np.array([16, 26, 20], dtype=np.float32)[None, None, :]
+    base += g[..., None] * np.array([22, 36, 28], dtype=np.float32)[None, None, :]
     return base
 
 
@@ -61,13 +61,16 @@ def glyphs(d, pts, t, size, color, seedbase=0, scatter=0.0, alpha=255, chars=Non
             ang = (i * 2.399) + t * 0.6
             dx = math.cos(ang) * scatter
             dy = math.sin(ang) * scatter
-        a = int(alpha * (0.55 + 0.45 * math.sin(i * 0.7 + t * 3.0)))
+        a = int(alpha * (0.80 + 0.20 * math.sin(i * 0.7 + t * 3.0)))
         text(d, (x + dx, y + dy), ch, f, color + (max(0, min(255, a)),))
 
 
 def loaf_mask(d, cx, cy, s):
-    d.ellipse([(cx - 300 * s), (cy - 120 * s), (cx + 300 * s), (cy + 150 * s)], fill=255)
-    d.ellipse([(cx - 300 * s), (cy - 160 * s), (cx + 300 * s), (cy + 110 * s)], fill=255)
+    d.ellipse([(cx - 430 * s), (cy - 170 * s), (cx + 430 * s), (cy + 215 * s)], fill=255)
+    d.ellipse([(cx - 430 * s), (cy - 230 * s), (cx + 430 * s), (cy + 160 * s)], fill=255)
+    for i in range(4):   # надрезы на корке — читаемость силуэта
+        x = cx + (i - 1.5) * 160 * s
+        d.line([x, cy - 150 * s, x + 60 * s, cy + 30 * s], fill=0, width=int(26 * s))
 
 
 def ring_mask(d, cx, cy, r, w):
@@ -77,9 +80,9 @@ def ring_mask(d, cx, cy, r, w):
 
 def bars_mask(d, cx, cy, n, p):
     for i in range(n):
-        h = (40 + i * 34) * p
-        x = cx - (n * 56) / 2 + i * 56
-        d.rectangle([x, cy - h, x + 40, cy], fill=255)
+        h = (70 + i * 62) * p
+        x = cx - (n * 92) / 2 + i * 92
+        d.rectangle([x, cy - h, x + 70, cy], fill=255)
 
 
 def frame(t):
@@ -92,7 +95,7 @@ def frame(t):
         grow = ease_io(seg(t, 2.0, 7.0))
         s = 0.62 + 0.55 * grow
         pts = shape_points(("loaf", round(s, 2)), lambda dd: loaf_mask(dd, W / 2, H / 2 - 30, s))
-        glyphs(d, pts, t, 17, AMBER, scatter=1.2 * grow, alpha=a)
+        glyphs(d, pts, t, 22, AMBER, scatter=1.2 * grow, alpha=a)
         price = int(250e6 * (800 ** grow))
         text(d, (W / 2, H / 2 + 230), "{:,}".format(price), font(int(46 + 22 * grow), 800, "mono"), LIME + (a,))
         text(d, (W / 2, H / 2 + 285), "MARKS  ·  ONE LOAF  ·  GERMANY 1923", font(19, 600, "mono"), DIM + (a,))
@@ -104,7 +107,7 @@ def frame(t):
         r = 300 - 70 * shrink
         wdt = 110 - 74 * shrink
         pts = shape_points(("ring", int(r), int(wdt)), lambda dd: ring_mask(dd, W / 2, H / 2 - 20, r, wdt))
-        glyphs(d, pts, t, 16, AMBER if shrink < 0.5 else RED, alpha=a)
+        glyphs(d, pts, t, 21, AMBER if shrink < 0.5 else RED, alpha=a)
         text(d, (W / 2, H / 2 - 20), "%d%%" % int(100 - 88 * shrink), font(74, 800, "mono"), WHITE + (a,))
         text(d, (W / 2, H / 2 + 58), "of what it could buy", font(20, 600, "mono"), DIM + (a,))
         if shrink > 0.25:
@@ -116,8 +119,8 @@ def frame(t):
     if t > 17.5:
         a = int(255 * seg(t, 17.5, 19.0))
         p = ease_out(seg(t, 19.0, 27.0))
-        pts = shape_points(("bars", round(p, 2)), lambda dd: bars_mask(dd, W / 2, H - 260, 9, max(0.03, p)))
-        glyphs(d, pts, t, 16, LIME, alpha=a)
+        pts = shape_points(("bars", round(p, 2)), lambda dd: bars_mask(dd, W / 2, H - 150, 9, max(0.03, p)))
+        glyphs(d, pts, t, 21, LIME, alpha=a)
         text(d, (W / 2, 180), "PRICE OF ONE LOAF", font(44, 800, "mono"), WHITE + (a,))
         text(d, (W / 2, 240), "1914  →  1923", font(22, 600, "mono"), DIM + (a,))
         if p > 0.8:
@@ -130,7 +133,7 @@ def frame(t):
     text(d, (46, 70), "INFLATION / 01", f, DIM + (190,), anchor="lm")
     text(d, (W - 46, 44), "%05.2f" % t, f, DIM + (190,), anchor="rm")
 
-    out = L.finish(L.vignette(arr, 0.5), im)
+    out = L.finish(L.vignette(arr, 0.38), im)
     return L.grain(out.astype(np.float32), 3.0, int(t * 30)).clip(0, 255).astype(np.uint8)
 
 

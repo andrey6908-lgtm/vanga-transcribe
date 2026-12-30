@@ -46,15 +46,15 @@ def path(t):
     """Маршрут камеры: из нутра монеты — наружу — вдоль прилавка — в печь — на стену."""
     if t < 6.0:            # отъезд из монеты
         p = ease_io(t / 6.0)
-        return (0, 0, 60 + (1900 - 60) * p)
+        return (0, 0, 90 + (1500 - 90) * p)
     if t < 12.0:           # проезд вправо к прилавку и ценнику
         p = ease_io((t - 6.0) / 6.0)
-        return (0 + 2300 * p, 0 + 120 * p, 1900 + 400 * p)
+        return (0 + 2300 * p, 0 + 120 * p, 1500 + 330 * p)
     if t < 20.0:           # к печи
         p = ease_io((t - 12.0) / 8.0)
-        return (2300 + 2600 * p, 120 + 60 * p, 2300 - 500 * p)
+        return (2300 + 2600 * p, 120 + 60 * p, 1830 - 480 * p)
     p = ease_io((t - 20.0) / 10.0)   # вверх, на стену из купюр
-    return (4900 + 2400 * p, 180 - 900 * p, 1800 + 900 * p)
+    return (4900 + 2400 * p, 180 - 900 * p, 1350 + 700 * p)
 
 
 def bg(t):
@@ -71,7 +71,7 @@ def bg(t):
 def coin_world(d, t):
     """Монета — точка отсчёта мира, лежит в начале координат."""
     sx, sy = CAM.to_screen(0, 0)
-    R = 150 * CAM.k
+    R = 230 * CAM.k
     if R < 2 or sx < -600 or sx > W + 600:
         return
     circle(d, sx, sy, R, fill=(176, 140, 64, 255))
@@ -176,14 +176,45 @@ def wall_world(d, t):
         line(d, (W / 2 - 150, H - 118), (W / 2 + 150, H - 118), GOLD + (a,), 3)
 
 
+def dust(d, t):
+    """Пыль в луче: даёт воздуху объём и не даёт кадру казаться пустым."""
+    rng = np.random.default_rng(3)
+    for i in range(90):
+        bx, by, sp, rr_ = rng.random(4)
+        x = (bx * 2400 - 240 + math.sin(t * 0.35 + i) * 50 - CAM.x * 0.12) % 2200 - 140
+        y = (by * 1300 - 110 + t * (6 + sp * 16)) % 1260 - 90
+        a = int(60 + 110 * sp)
+        circle(d, x, y, 1.0 + rr_ * 2.2, fill=(236, 214, 170, a))
+
+
+def haze(d, t):
+    """Дальний план: силуэты домов, чтобы в кадре была глубина."""
+    k = CAM.k
+    base = H * 0.62
+    for i in range(14):
+        X = i * 760 - 1200
+        sx, sy = CAM.to_screen(X, 520)
+        hgt = (160 + (i % 5) * 95) * k
+        wdt = 190 * k
+        if -500 < sx < W + 500 and hgt > 2:
+            rr(d, (sx - wdt / 2, sy - hgt, sx + wdt / 2, sy + 400 * k), 2,
+               fill=(26, 23, 24, 210))
+            if hgt > 40:
+                for r_ in range(int(hgt / (42 * k)) if k > 0 else 0):
+                    yy = sy - hgt + 24 * k + r_ * 42 * k
+                    rr(d, (sx - wdt * 0.26, yy, sx - wdt * 0.1, yy + 16 * k), 1, fill=(92, 72, 40, 190))
+
+
 def frame(t):
     CAM.set(*path(t))
     arr = bg(t)
     im, d = L.layer()
+    haze(d, t)
     coin_world(d, t)
     counter_world(d, t)
     stove_world(d, t)
     wall_world(d, t)
+    dust(d, t)
     # титр входит и уходит, не разрывая кадр
     if t < 5.5:
         a = int(255 * min(seg(t, 0.4, 1.4), 1 - seg(t, 4.3, 5.4)))

@@ -25,15 +25,16 @@ JAR = (W / 2 - 330, 250, W / 2 + 330, FLOOR)     # сосуд
 class Sand:
     """Монеты как частицы: падают, отскакивают, слёживаются в кучу."""
 
-    def __init__(self, n=900, seed=7):
+    def __init__(self, n=2600, seed=7):
         rng = np.random.default_rng(seed)
         self.x = rng.uniform(JAR[0] + 40, JAR[2] - 40, n)
         self.y = rng.uniform(-2400, -60, n)
         self.vx = rng.normal(0, 8, n)
         self.vy = rng.uniform(40, 150, n)
-        self.r = rng.uniform(7, 13, n)
-        self.born = np.sort(rng.uniform(0.2, 16.0, n))
+        self.r = rng.uniform(6, 11, n)
+        self.born = np.sort(rng.uniform(0.2, 21.0, n))
         self.rest = np.zeros(n)
+        self.just = np.zeros(n, dtype=bool)
 
     def step(self, t, dt, level_fn):
         live = t >= self.born
@@ -53,10 +54,11 @@ class Sand:
         self.y[hit] = top[hit] - self.r[hit]
         self.vy[hit] *= -0.18
         self.vx[hit] *= 0.72
-        slow = hit & (np.abs(self.vy) < 60)
+        slow = hit & (np.abs(self.vy) < 60) & (self.rest < 0.01)
         self.vy[slow] = 0
         self.vx[slow] *= 0.5
-        self.rest[slow] = np.minimum(1.0, self.rest[slow] + dt * 2)
+        self.rest[slow] = 1.0
+        self.just = slow            # осели именно в этом кадре
 
 
 SAND = Sand()
@@ -75,14 +77,15 @@ def update_heap():
     inside[int(JAR[0]):int(JAR[2])] = True
     k = np.ones(9) / 9.0
     sm = np.convolve(HEAP, k, mode="same")
-    HEAP = np.where(inside, np.minimum(HEAP, sm + 1.2), HEAP)
+    HEAP = np.where(inside, np.maximum(np.minimum(HEAP, sm + 1.2), JAR[1] + 40), HEAP)
 
 
 def settle(x, r):
-    """Осевшая монета поднимает поверхность кучи."""
+    """Осевшая монета поднимает поверхность ровно на свой объём — один раз."""
     a, b = int(max(0, x - r)), int(min(W - 1, x + r))
-    HEAP[a:b] = np.minimum(HEAP[a:b], float(FLOOR) - 0.0001)
-    HEAP[a:b] -= r * 0.55
+    if b <= a:
+        return
+    HEAP[a:b] -= (math.pi * r * r * 0.52) / max(1.0, (b - a))
 
 
 def bg(t):
@@ -111,7 +114,7 @@ def draw_heap(d):
 
 
 def draw_coins(d, t):
-    live = (t >= SAND.born) & (SAND.rest < 0.98)
+    live = (t >= SAND.born)
     for x, y, r in zip(SAND.x[live], SAND.y[live], SAND.r[live]):
         if -40 < y < H + 40:
             circle(d, x, y, r, fill=GOLD + (255,))
@@ -131,9 +134,9 @@ def draw_goods(d, t):
 
 def frame(t, dt):
     SAND.step(t, dt, level_fn)
-    rested = (SAND.rest > 0.5)
-    for x, r in zip(SAND.x[rested], SAND.r[rested]):
+    for x, r in zip(SAND.x[SAND.just], SAND.r[SAND.just]):
         settle(x, r)
+    SAND.just[:] = False
     update_heap()
 
     arr = bg(t)
