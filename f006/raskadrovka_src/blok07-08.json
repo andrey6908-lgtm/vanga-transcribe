@@ -1,0 +1,1968 @@
+{
+"block": "7-8",
+"title": "Сценарий · Башня",
+"ritm": "ПИК 2: книга — строки загораются по одной, срок «август 1999» → врезка Дудя встык → часы на башне идут два часа, пункты сценария гаснут один за другим. Документы действуют (фонарь, строка загорается), ни одного кадра без живой подложки",
+"items": [
+{
+"n": 67,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "photo",
+"asset": "yalta_1990s_01",
+"motion": "pan_r",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "book",
+"anim": "listaetsya_k_koncu",
+"zone": "right",
+"size": 260
+},
+{
+"type": "caption",
+"who": "Ялта",
+"year": "1990-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_stranic"
+}
+],
+"note": "книга-иконка — показ 1 из 2 (второй n 157)"
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "gbrkffSNBGY",
+"s0": 10,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"darken": 0.55
+},
+"overlays": [
+{
+"type": "dokument",
+"ru": "Сценарий вооружённого восстания",
+"podpis": "глава книги «Анатомия героя» · 1998 · текст по публикации",
+"style": "pechataetsya"
+},
+{
+"type": "caption",
+"who": "Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "pechatnaya_mashinka"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "photo",
+"asset": "limonov_portrety_10.jpg",
+"motion": "zoom_in",
+"darken": 0.3
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "1998",
+"zone": "left",
+"px": 130,
+"color": "red",
+"style": "koreshok"
+},
+{
+"type": "caption",
+"who": "Эдуард Лимонов",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_stranic"
+}
+]
+}
+]
+},
+{
+"n": 68,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "photo",
+"asset": "krim_sevastopol_1990s_02",
+"motion": "zoom_in",
+"darken": 0.6
+},
+"overlays": [
+{
+"type": "fonar",
+"target": "top"
+},
+{
+"type": "caption",
+"who": "Крым · Севастополь",
+"year": "1990-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok_fonarya"
+}
+],
+"note": "фонарь — показ 1 из 2 (второй n 77)"
+}
+]
+},
+{
+"n": 69,
+"plans": [
+{
+"d": 4.2,
+"base": {
+"type": "video",
+"asset": "gbrkffSNBGY",
+"s0": 12,
+"motion": "slow:0.6",
+"cut_logo": "tr",
+"darken": 0.65
+},
+"overlays": [
+{
+"type": "dokument",
+"ru": "Прежде всего саму вспышку восстания следует вынести за пределы России",
+"word": "за пределы",
+"podpis": "«Анатомия героя» · 1998 · текст по публикации",
+"style": "stroka_zagoraetsya",
+"fonar": true
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+],
+"note": "слова «за пределы России» загораются по голосу"
+}
+]
+},
+{
+"n": 70,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "gbrkffSNBGY",
+"s0": 24,
+"motion": "pan_r",
+"cut_logo": "tr",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "wide",
+"region": "Россия",
+"arrow_out": true,
+"date": "1998"
+},
+{
+"type": "caption",
+"who": "Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "svist"
+}
+]
+}
+]
+},
+{
+"n": 71,
+"plans": [
+{
+"d": 4.2,
+"base": {
+"type": "photo",
+"asset": "krim_sevastopol_1990s_03",
+"motion": "zoom_in",
+"darken": 0.6
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "left",
+"scale": "region",
+"region_key": "krym",
+"points": [
+{
+"name": "Севастополь",
+"lon": 33.52,
+"lat": 44.61
+}
+],
+"arrow_in": true,
+"date": "план 1998 года"
+},
+{
+"type": "dokument",
+"ru": "Так что Крым, и только Крым. И только Севастополь. Другого варианта нет",
+"podpis": "«Анатомия героя» · 1998 · текст по публикации",
+"style": "tri_stroki",
+"pos": "right"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+},
+{
+"t": 2.6,
+"name": "ukol"
+}
+]
+}
+]
+},
+{
+"n": 72,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "photo",
+"asset": "yalta_1990s_02",
+"motion": "pan_l"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "chemodan_panama",
+"anim": "listovka_vyglyadyvaet",
+"zone": "right",
+"size": 220
+},
+{
+"type": "caption",
+"who": "Ялта · набережная",
+"year": "1990-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "photo",
+"asset": "yalta_1990s_03",
+"motion": "zoom_out",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "right",
+"scale": "wide",
+"lines": [
+{
+"from": {
+"lon": 37.62,
+"lat": 55.75
+},
+"to": {
+"lon": 34.1,
+"lat": 44.95
+},
+"style": "punktir_polzet"
+}
+],
+"date": "по книге · карта условная"
+},
+{
+"type": "ikonka",
+"name": "poezd",
+"anim": "po_linii",
+"zone": "right",
+"size": 120
+},
+{
+"type": "caption",
+"who": "Ялта",
+"year": "1990-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "stuk_kolyos"
+}
+],
+"note": "поезд — показ 2 из 2"
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "t9u3_TjBCRY",
+"s0": 52,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "СРОК",
+"zone": "center",
+"px": 190,
+"style": "podcherk2",
+"color": "red"
+},
+{
+"type": "caption",
+"who": "Севастополь · митинг",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "glukhoy_udar"
+}
+]
+}
+]
+},
+{
+"n": 73,
+"plans": [
+{
+"d": 5.0,
+"base": {
+"type": "photo",
+"asset": "krim_sevastopol_1990s_04",
+"motion": "slow_zoom",
+"darken": 0.65
+},
+"overlays": [
+{
+"type": "dokument",
+"ru": "Важно затащить в город к августу 1999 года наибольшее количество молодёжи",
+"word": "к августу",
+"word_color": "red",
+"podpis": "«Анатомия героя» · 1998 · текст по публикации",
+"style": "stroka_zagoraetsya"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+},
+{
+"t": 2.0,
+"name": "glukhoy_udar"
+}
+],
+"note": "слова «к августу 1999 года» загораются красным"
+}
+]
+},
+{
+"n": 74,
+"plans": [
+{
+"d": 2.4,
+"base": {
+"type": "video",
+"asset": "X2gALEgKXt0.f616",
+"s0": 40,
+"motion": "zoom_in",
+"crop_y": 0.5
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "years",
+"years": [
+"1998",
+"2018"
+],
+"text": "20 ЛЕТ",
+"zone": "top",
+"style": "duga"
+},
+{
+"type": "plashka",
+"who": "Эдуард Лимонов",
+"where": "интервью Юрию Дудю",
+"when": "август 2018",
+"zone": "bottom"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "peremotka"
+}
+]
+}
+]
+},
+{
+"n": 75,
+"plans": [
+{
+"d": 4.4,
+"base": {
+"type": "video",
+"asset": "golos_75",
+"s0": 0.0
+},
+"overlays": [
+{
+"type": "diagramma"
+},
+{
+"type": "ramka",
+"who": "Эдуард Лимонов",
+"where": "интервью Юрию Дудю",
+"when": "август 2018",
+"original": true
+},
+{
+"type": "slovo",
+"text": "НЕ НАЗЫВАЕТ ГОДА",
+"zone": "bottom",
+"px": 100,
+"style": "prostupaet",
+"from_word": "называет"
+}
+],
+"sounds": []
+}
+]
+},
+{
+"n": 76,
+"plans": [
+{
+"d": 2.4,
+"base": {
+"type": "video",
+"asset": "X2gALEgKXt0.f616",
+"s0": 130,
+"motion": "zoom_in",
+"crop_y": 0.5,
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "kartochki",
+"items": [
+"ПРОРОК",
+"АВТОР СЦЕНАРИЯ · август 1999"
+],
+"highlight": [
+1
+],
+"effect": "podsvetka",
+"zone": "center"
+},
+{
+"type": "plashka",
+"who": "Эдуард Лимонов",
+"when": "2018",
+"zone": "bottom"
+}
+],
+"sounds": [
+{
+"t": 0.2,
+"name": "shelchok"
+},
+{
+"t": 1.0,
+"name": "shelchok"
+}
+]
+}
+]
+},
+{
+"n": 77,
+"plans": [
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "t9u3_TjBCRY",
+"s0": 60,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "telekamera",
+"anim": "lampa_zapisi",
+"zone": "right",
+"size": 220
+},
+{
+"type": "caption",
+"who": "дорожный знак · Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 2.4,
+"base": {
+"type": "photo",
+"asset": "krim_sevastopol_1990s_05",
+"motion": "slow_zoom",
+"darken": 0.65
+},
+"overlays": [
+{
+"type": "fonar",
+"target": "down_stop"
+},
+{
+"type": "caption",
+"who": "Севастополь",
+"year": "1990-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "nizkaya_nota"
+}
+],
+"note": "фонарь — показ 2 из 2; музыка уходит"
+}
+]
+},
+{
+"n": 78,
+"plans": [
+{
+"d": 4.2,
+"base": {
+"type": "photo",
+"asset": "krim_sevastopol_1990s_06",
+"motion": "slow_zoom",
+"darken": 0.7
+},
+"overlays": [
+{
+"type": "dokument",
+"ru": "50–100 трупов более или менее молодых людей",
+"podpis": "1998 год · книга · о Севастополе · текст по публикации",
+"style": "medlenno"
+}
+],
+"sounds": [],
+"note": "без музыки; кадр почти стоит — разрешено только лёгкое движение наезда"
+}
+]
+},
+{
+"n": 79,
+"plans": [
+{
+"d": 2.2,
+"base": {
+"type": "photo",
+"asset": "li_07.jpg",
+"motion": "zoom_out",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "БУМАГА. 1998",
+"zone": "right",
+"px": 110,
+"style": "shtamp",
+"color": "red"
+},
+{
+"type": "caption",
+"who": "Севастополь · башня Клуба моряков",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "glukhoy_udar"
+}
+]
+},
+{
+"d": 2.2,
+"base": {
+"type": "photo",
+"asset": "li_04.jpg",
+"motion": "zoom_in",
+"crop_y": 0.15
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "НЕ СЛУЧИЛОСЬ",
+"zone": "top",
+"px": 120,
+"style": "perecherk"
+},
+{
+"type": "caption",
+"who": "башня Клуба моряков",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.6,
+"name": "vydoh"
+}
+]
+}
+]
+},
+{
+"n": 80,
+"plans": [
+{
+"d": 2.4,
+"base": {
+"type": "video",
+"asset": "t9u3_TjBCRY",
+"s0": 17,
+"motion": "pan_l",
+"cut_logo": "tr",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "right",
+"scale": "wide",
+"region_key": "krym",
+"arrow": {
+"from": {
+"lon": 33.52,
+"lat": 44.61
+},
+"to": {
+"lon": 37.62,
+"lat": 55.75
+},
+"anim": "razvorot"
+},
+"date": "по книге"
+},
+{
+"type": "caption",
+"who": "корабли · Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "skrip_strelki"
+}
+]
+}
+]
+},
+{
+"n": 81,
+"plans": [
+{
+"d": 5.0,
+"base": {
+"type": "video",
+"asset": "gbrkffSNBGY",
+"s0": 44,
+"motion": "slow:0.6",
+"cut_logo": "tr",
+"darken": 0.65
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "left",
+"scale": "wide",
+"arrow": {
+"from": {
+"lon": 33.52,
+"lat": 44.61
+},
+"to": {
+"lon": 37.62,
+"lat": 55.75
+},
+"anim": "rastet"
+},
+"date": "по книге · карта условная"
+},
+{
+"type": "dokument",
+"ru": "Крым будет нашей Сьерра-Маэстрой, откуда мы придём в нашу Гавану, в Москву",
+"word": "в Москву",
+"podpis": "«Анатомия героя» · 1998 · текст по публикации",
+"style": "stroka_zagoraetsya",
+"pos": "right"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+]
+}
+]
+},
+{
+"n": 82,
+"plans": [
+{
+"d": 4.0,
+"base": {
+"type": "photo",
+"asset": "castro_sierramaestra_03.jpg",
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "plashka",
+"who": "Сьерра-Маэстра",
+"where": "Куба",
+"when": "1950-е",
+"zone": "bl"
+},
+{
+"type": "caption",
+"who": "Фидель Кастро в горах",
+"year": "1950-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 4.0,
+"base": {
+"type": "photo",
+"asset": "limonov_portrety_12.jpg",
+"motion": "pan_r",
+"darken": 0.45
+},
+"overlays": [
+{
+"type": "stupeni",
+"items": [
+"КРЫМ",
+"МОСКВА"
+],
+"anim": "lesenka",
+"icon_top": "kreml"
+},
+{
+"type": "caption",
+"who": "Эдуард Лимонов",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.3,
+"name": "shagi"
+},
+{
+"t": 1.1,
+"name": "shagi"
+}
+]
+}
+]
+},
+{
+"n": 83,
+"plans": [
+{
+"d": 2.4,
+"base": {
+"type": "video",
+"asset": "faX4epBtE9s",
+"s0": 212,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"darken": 0.45
+},
+"overlays": [
+{
+"type": "poisk",
+"query": "Донбасс",
+"result": "0"
+},
+{
+"type": "chislo",
+"mode": "text",
+"text": "0 РАЗ",
+"zone": "tr",
+"px": 110,
+"color": "red"
+},
+{
+"type": "caption",
+"who": "Донецк",
+"year": "2014",
+"source": "Радио Свобода"
+}
+],
+"sounds": [
+{
+"t": 0.2,
+"name": "klavisha"
+},
+{
+"t": 1.2,
+"name": "pustoy_signal"
+}
+],
+"note": "окошко поиска — показ 1 из 2 (второй n 164)"
+}
+]
+},
+{
+"n": 84,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "t9u3_TjBCRY",
+"s0": 62,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "АВГУСТ 1999",
+"zone": "center",
+"px": 130,
+"color": "red",
+"style": "list_kalendarya"
+},
+{
+"type": "caption",
+"who": "Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "photo",
+"asset": "krim_sevastopol_1990s_07",
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "chasy",
+"anim": "strelka_k_utru",
+"zone": "right",
+"size": 200
+},
+{
+"type": "caption",
+"who": "Севастополь · Графская пристань",
+"year": "1990-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "tikanie"
+}
+],
+"note": "часы — показ 1 из 2 (второй n 89)"
+}
+]
+},
+{
+"n": 85,
+"plans": [
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "gbrkffSNBGY",
+"s0": 22,
+"motion": "pan_r",
+"cut_logo": "tr",
+"darken": 0.45
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "right",
+"scale": "city",
+"points": [
+{
+"name": "башня Клуба моряков",
+"lon": 33.525,
+"lat": 44.615
+}
+],
+"date": "24 августа 1999"
+},
+{
+"type": "caption",
+"who": "Севастополь · корабль у причала",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "orkestr_gluho"
+}
+]
+},
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 196,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"blur": "auto_flags"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "24.08.1999",
+"zone": "left",
+"px": 100,
+"color": "red"
+},
+{
+"type": "caption",
+"who": "башня Клуба моряков · Севастополь",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+],
+"note": "башня общий план по каталогу ~195–199; фото li_03 остаётся в n 11"
+}
+]
+},
+{
+"n": 86,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "photo",
+"asset": "li_05.jpg",
+"motion": "pan_r"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "15 ЧЕЛОВЕК",
+"zone": "right",
+"px": 110,
+"color": "red",
+"style": "figurki_po_etazham"
+},
+{
+"type": "caption",
+"who": "башня Клуба моряков",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shagi_zhelezo"
+}
+],
+"note": "li_04 уже в n 79 — заменить здесь на li_05 либо в n 79 на li_06; счёт фото один раз — конвертер валит, править по месту"
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 200,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"blur": "auto_flags"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "lestnica",
+"anim": "stupeni_k_shpilyu",
+"zone": "right",
+"size": 220
+},
+{
+"type": "caption",
+"who": "человек у окна башни · Севастополь",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shagi_zhelezo"
+}
+]
+}
+]
+},
+{
+"n": 87,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 189,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"blur": "auto_flags"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "cep",
+"anim": "zvenya",
+"zone": "right",
+"size": 200
+},
+{
+"type": "caption",
+"who": "башня · Севастополь",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "cep_lyazg"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 201,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"blur": "auto_flags"
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "СЕВАСТОПОЛЬ — РУССКИЙ ГОРОД",
+"zone": "center",
+"px": 90,
+"style": "polotnishche"
+},
+{
+"type": "caption",
+"who": "крыша башни",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shoroh_tkani"
+}
+],
+"note": "флаг размыть — гейт"
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 1692,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "listovki",
+"anim": "syplyutsya",
+"zone": "center",
+"size": 160,
+"count": 6
+},
+{
+"type": "caption",
+"who": "листовка",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shoroh_bumagi"
+}
+]
+}
+]
+},
+{
+"n": 88,
+"plans": [
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 197,
+"motion": "zoom_out",
+"cut_logo": "tr",
+"blur": "auto_flags",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "kartochki",
+"items": [
+"толпы отдыхающих",
+"жертвы",
+"восстание"
+],
+"effect": "gasnut_po_odnoy",
+"zone": "center",
+"size": "small"
+},
+{
+"type": "caption",
+"who": "башня · Севастополь",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.3,
+"name": "pustoy_shelchok"
+},
+{
+"t": 0.9,
+"name": "pustoy_shelchok"
+},
+{
+"t": 1.5,
+"name": "pustoy_shelchok"
+}
+],
+"note": "li_06 стоит в n 16; здесь башня из ролика"
+},
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 632,
+"motion": "pan_l",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "НИ ОДНОГО ПУНКТА",
+"zone": "top",
+"px": 110,
+"style": "ottisk",
+"color": "red"
+},
+{
+"type": "caption",
+"who": "башня · Севастополь",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shtamp"
+}
+]
+}
+]
+},
+{
+"n": 89,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 634,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "chasy",
+"anim": "dva_oborota",
+"zone": "right",
+"size": 260
+},
+{
+"type": "chislo",
+"mode": "text",
+"text": "2 ЧАСА",
+"zone": "left",
+"px": 120,
+"color": "red"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "boy_chasov"
+}
+],
+"note": "часы — показ 2 из 2"
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 970,
+"motion": "pan_r",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "plashka",
+"who": "Севастополь",
+"when": "тот же день",
+"zone": "bl"
+},
+{
+"type": "caption",
+"who": "задержанных ведут",
+"year": "1999",
+"source": "архив НТВ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "boy_chasov"
+}
+]
+}
+]
+},
+{
+"n": 90,
+"plans": [
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 1380,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "dokument",
+"asset": "nvo_ng_ru_01_crop_zagolovok.png",
+"word": "1999",
+"podpis": "«Независимая газета» · 4 сентября 1999",
+"pos": "right",
+"style": "podlet"
+},
+{
+"type": "caption",
+"who": "конвой",
+"year": "1999",
+"source": "архив НТВ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+]
+},
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 982,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "dokument",
+"asset": "nvo_ng_ru_01_crop_bashnya.png",
+"word": "статья",
+"podpis": "та же заметка · абзац о башне",
+"pos": "right",
+"style": "stroka_zagoraetsya"
+},
+{
+"type": "caption",
+"who": "начальник райотдела",
+"year": "1999",
+"source": "архив НТВ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "7O3EUw8WqCE",
+"s0": 290,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "polosa_rastet",
+"text": "15 СУТОК → ДО 10 ЛЕТ",
+"zone": "top"
+},
+{
+"type": "caption",
+"who": "за решёткой",
+"year": "1990-е",
+"source": "Первый канал"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "lyazg_dveri"
+}
+]
+}
+]
+},
+{
+"n": 91,
+"plans": [
+{
+"d": 2.2,
+"base": {
+"type": "photo",
+"asset": "limonov_portrety_14.jpg",
+"motion": "zoom_in",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "wide",
+"points": [
+{
+"name": "Москва",
+"lon": 37.62,
+"lat": 55.75,
+"figure": true
+},
+{
+"name": "Севастополь",
+"lon": 33.52,
+"lat": 44.61,
+"icon": "bashnya"
+}
+],
+"date": "август 1999"
+},
+{
+"type": "caption",
+"who": "Эдуард Лимонов",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 972,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "«МИРНАЯ»",
+"zone": "top",
+"px": 120,
+"style": "vspyshka",
+"sub": "его слово"
+},
+{
+"type": "caption",
+"who": "Севастополь",
+"year": "1999",
+"source": "архив НТВ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+}
+]
+},
+{
+"n": 92,
+"plans": [
+{
+"d": 2.2,
+"base": {
+"type": "photo",
+"asset": "bashnya_klubа_morayakov_sevastopol_sovremenny_01.jpg",
+"motion": "zoom_in",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "dve_ramki",
+"rect1": {
+"x": 120,
+"y": 200,
+"w": 760,
+"h": 640
+},
+"rect2": {
+"x": 1040,
+"y": 200,
+"w": 760,
+"h": 640
+},
+"labels": [
+"страница 1998",
+"башня 1999"
+],
+"mismatch": true
+},
+{
+"type": "caption",
+"who": "башня Клуба моряков · современный вид",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+],
+"note": "«книга и башня: строки не совпадают» — две рамки"
+},
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 1382,
+"motion": "pan_l",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "ОКОЛО 6 МЕСЯЦЕВ",
+"zone": "right",
+"px": 100,
+"color": "red",
+"style": "shest_listkov"
+},
+{
+"type": "caption",
+"who": "конвой",
+"year": "1999",
+"source": "архив НТВ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "glukhoy_udar"
+},
+{
+"t": 0.3,
+"name": "glukhoy_udar"
+},
+{
+"t": 0.6,
+"name": "glukhoy_udar"
+},
+{
+"t": 0.9,
+"name": "glukhoy_udar"
+},
+{
+"t": 1.2,
+"name": "glukhoy_udar"
+},
+{
+"t": 1.5,
+"name": "glukhoy_udar"
+}
+]
+}
+]
+},
+{
+"n": 93,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 984,
+"motion": "zoom_in",
+"cut_logo": "tr",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "stamp_forbidden",
+"anim": "udar",
+"zone": "center",
+"size": 300,
+"inner_text": "ВЪЕЗД ЗАКРЫТ"
+}
+],
+"sounds": [
+{
+"t": 0.3,
+"name": "shtamp"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "gbrkffSNBGY",
+"s0": 32,
+"motion": "pan_r",
+"cut_logo": "tr",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "right",
+"scale": "region",
+"points": [
+{
+"name": "Харьков",
+"lon": 36.23,
+"lat": 49.99
+}
+],
+"border": "RUS-UKR",
+"border_red": true,
+"date": "1999"
+},
+{
+"type": "caption",
+"who": "Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shtamp"
+}
+]
+}
+]
+},
+{
+"n": 94,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "photo",
+"asset": "harkov_1950_60_02.jpg",
+"motion": "zoom_out",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "right",
+"scale": "region",
+"points": [
+{
+"name": "Харьков",
+"lon": 36.23,
+"lat": 49.99
+}
+],
+"border": "RUS-UKR",
+"border_red": true,
+"date": "2004"
+},
+{
+"type": "ikonka",
+"name": "barrier",
+"anim": "opuskaetsya",
+"zone": "right",
+"size": 180
+},
+{
+"type": "caption",
+"who": "Харьков · двор",
+"year": "1950–60-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.3,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "photo",
+"asset": "harkov_1950_60_03.jpg",
+"motion": "zoom_out"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "25 МАРТА 2004",
+"zone": "left",
+"px": 100,
+"color": "red"
+},
+{
+"type": "caption",
+"who": "Харьков",
+"year": "1950–60-е",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "kolokol_odin"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "1w-CT3rQgkI",
+"s0": 240,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "plashka",
+"who": "Вениамин Савенко",
+"where": "отец · военный",
+"when": "1918–2004",
+"zone": "bl"
+},
+{
+"type": "caption",
+"who": "Харьков · кинохроника",
+"year": "1960-е",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+}
+]
+},
+{
+"n": 95,
+"plans": [
+{
+"d": 2.4,
+"base": {
+"type": "video",
+"asset": "rFFcSs-8LEQ",
+"s0": 2,
+"motion": "pan_l",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "wide",
+"lines": [
+{
+"from": {
+"lon": 37.62,
+"lat": 55.75
+},
+"to": {
+"lon": 36.23,
+"lat": 49.99
+},
+"style": "nit_obryv"
+}
+],
+"date": "2004"
+},
+{
+"type": "caption",
+"who": "Харьков · фонтан",
+"year": "1960-е",
+"source": "кинохроника"
+}
+],
+"sounds": []
+}
+]
+},
+{
+"n": 96,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "Ms45UdK3wbY",
+"s0": 240,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "ЦЕНА",
+"zone": "right",
+"px": 170,
+"style": "ottisk",
+"color": "red"
+},
+{
+"type": "caption",
+"who": "Харьков · кинохроника",
+"year": "1960-е",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shtamp"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "w8ajxdoNVX0",
+"s0": 390,
+"motion": "zoom_in",
+"crop": {
+"x": 0.06,
+"y": 0.08,
+"w": 0.88,
+"h": 0.84
+},
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "karta",
+"size": "half",
+"pos": "right",
+"scale": "region",
+"points": [
+{
+"name": "Алтай",
+"lon": 85.9,
+"lat": 51.9
+}
+],
+"border": "RUS-KAZ",
+"date": "2001"
+},
+{
+"type": "caption",
+"who": "Алтай",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "veter"
+},
+{
+"t": 1.0,
+"name": "narastanie"
+}
+],
+"note": "кроп срезает водяной знак канала"
+}
+]
+}
+]
+}

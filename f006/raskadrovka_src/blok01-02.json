@@ -1,0 +1,1591 @@
+{
+"block": "1-2",
+"title": "Что будет завтра на Украине · Пять фактов",
+"ritm": "БЫСТРО всю первую минуту (1–2 с, ≥40 планов до 60 с), блок 2 — пять ударов по 4–6 с, счётчик фактов каждый раз в другом углу",
+"items": [
+{
+"n": 1,
+"plans": [
+{
+"d": 1.5,
+"base": {
+"type": "video",
+"asset": "golos_1",
+"s0": 0.0,
+"motion": "slow:1.0"
+},
+"overlays": [
+{
+"type": "plenka",
+"state": 1,
+"asset": "1zWmuAMQEoY",
+"s0": 0.0
+},
+{
+"type": "diagramma"
+},
+{
+"type": "ramka",
+"who": "Журналист и Эдуард Лимонов",
+"where": "Москва · уличная съёмка",
+"when": "1992",
+"original": true
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "proektor"
+}
+],
+"note": "первый кадр фильма — уже картинка, чёрного нет"
+},
+{
+"d": 1.7,
+"base": {
+"type": "video",
+"asset": "golos_1",
+"s0": 1.5,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "plenka",
+"state": 1,
+"asset": "1zWmuAMQEoY",
+"s0": 1.5
+},
+{
+"type": "diagramma"
+},
+{
+"type": "slovo",
+"text": "ЗАВТРА",
+"zone": "top",
+"px": 170,
+"style": "vspyshka",
+"color": "red",
+"from_word": "завтра"
+}
+],
+"sounds": [
+{
+"t": 0.1,
+"name": "shelchok"
+}
+]
+}
+]
+},
+{
+"n": 2,
+"plans": [
+{
+"d": 1.4,
+"base": {
+"type": "video",
+"asset": "t9u3_TjBCRY",
+"s0": 40,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "1992",
+"zone": "center",
+"style": "hlopushka"
+},
+{
+"type": "caption",
+"who": "Штаб ВМС Украины · Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "hlopok"
+}
+]
+},
+{
+"d": 1.4,
+"base": {
+"type": "video",
+"asset": "t9u3_TjBCRY",
+"s0": 30,
+"motion": "pan_r",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "serp_molot",
+"anim": "padenie",
+"zone": "tr",
+"size": 180
+},
+{
+"type": "caption",
+"who": "Борис Ельцин",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.3,
+"name": "glukhoy_udar"
+}
+]
+},
+{
+"d": 1.5,
+"base": {
+"type": "video",
+"asset": "1zWmuAMQEoY",
+"s0": 4.4,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "plashka",
+"who": "Эдуард Лимонов",
+"where": "Москва · уличная съёмка",
+"when": "1992",
+"zone": "bl"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "zatvor_foto"
+},
+{
+"t": 0.45,
+"name": "zatvor_foto"
+},
+{
+"t": 0.9,
+"name": "zatvor_foto"
+}
+]
+}
+]
+},
+{
+"n": 3,
+"plans": [
+{
+"d": 2.3,
+"base": {
+"type": "video",
+"asset": "golos_3",
+"s0": 0.0
+},
+"overlays": [
+{
+"type": "diagramma"
+},
+{
+"type": "ramka",
+"who": "Эдуард Лимонов",
+"where": "Москва",
+"when": "1992",
+"original": true
+},
+{
+"type": "slovo",
+"text": "ТО ЖЕ САМОЕ",
+"zone": "bottom",
+"px": 120,
+"style": "prostupaet",
+"at": 0.5
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "proektor"
+}
+]
+}
+]
+},
+{
+"n": 4,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "uhxHAHOAUes",
+"s0": 0,
+"motion": "pan_l"
+},
+"overlays": [
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "europe",
+"points": [
+{
+"name": "Вуковар",
+"lon": 18.99,
+"lat": 45.35
+}
+],
+"lines": [
+{
+"from": {
+"lon": 18.99,
+"lat": 45.35
+},
+"to": {
+"lon": 31.2,
+"lat": 49.0
+},
+"style": "punktir"
+}
+],
+"date": "1992",
+"pulse": true
+},
+{
+"type": "caption",
+"who": "Вуковар",
+"year": "1991",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "nizkiy_gul"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "jCNfvxJDiiY",
+"s0": 210,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "plamya",
+"anim": "pryzhok",
+"zone": "tr",
+"size": 160
+},
+{
+"type": "caption",
+"who": "Сараево",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.2,
+"name": "metronom"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "1zWmuAMQEoY",
+"s0": 66.0,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "3",
+"zone": "right",
+"style": "rakord",
+"color": "red"
+},
+{
+"type": "plashka",
+"who": "три места",
+"zone": "bl"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "metronom"
+},
+{
+"t": 0.5,
+"name": "metronom"
+},
+{
+"t": 1.0,
+"name": "metronom"
+}
+]
+}
+]
+},
+{
+"n": 5,
+"plans": [
+{
+"d": 2.1,
+"base": {
+"type": "video",
+"asset": "golos_5",
+"s0": 0.0
+},
+"overlays": [
+{
+"type": "diagramma"
+},
+{
+"type": "ramka",
+"who": "Эдуард Лимонов",
+"where": "Москва",
+"when": "1992",
+"original": true
+},
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "country",
+"region": "Украина",
+"zones": [
+{
+"name": "Крым",
+"key": "krym",
+"lit": true
+}
+],
+"date": "1992"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "glukhoy_udar"
+}
+]
+},
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "golos_5",
+"s0": 2.1
+},
+"overlays": [
+{
+"type": "diagramma"
+},
+{
+"type": "ramka",
+"who": "Эдуард Лимонов",
+"where": "Москва",
+"when": "1992",
+"original": true
+},
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "country",
+"region": "Украина",
+"zones": [
+{
+"name": "Крым",
+"key": "krym",
+"lit": true
+},
+{
+"name": "Харьков",
+"key": "harkov",
+"lit": true
+}
+],
+"date": "1992"
+},
+{
+"type": "slovo",
+"text": "ХАРЬКОВ",
+"zone": "left",
+"px": 110,
+"style": "vspyshka",
+"from_word": "Харьковская"
+}
+],
+"sounds": [
+{
+"t": 0.1,
+"name": "glukhoy_udar"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "golos_5",
+"s0": 4.3,
+"motion": "freeze_end"
+},
+"overlays": [
+{
+"type": "diagramma"
+},
+{
+"type": "ramka",
+"who": "Эдуард Лимонов",
+"where": "Москва",
+"when": "1992",
+"original": true
+},
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "country",
+"region": "Украина",
+"zones": [
+{
+"name": "Крым",
+"key": "krym",
+"lit": true
+},
+{
+"name": "Харьков",
+"key": "harkov",
+"lit": true
+},
+{
+"name": "Донбасс",
+"key": "donbass",
+"lit": true
+}
+],
+"date": "1992",
+"pulse": true
+},
+{
+"type": "slovo",
+"text": "ДОНБАСС",
+"zone": "left",
+"px": 110,
+"style": "vspyshka",
+"from_word": "Донбасс"
+}
+],
+"sounds": [
+{
+"t": 0.1,
+"name": "glukhoy_udar"
+}
+],
+"note": "на слове «Донбасс» кадр замирает"
+}
+]
+},
+{
+"n": 6,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "yTOnNYLZtMQ",
+"s0": 0,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "years",
+"years": [
+"1992",
+"2014"
+],
+"text": "22 ГОДА",
+"zone": "top"
+},
+{
+"type": "caption",
+"who": "Харьков",
+"year": "март 2014",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "pereshchyolk"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "faX4epBtE9s",
+"s0": 80,
+"motion": "pan_l",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "calendar",
+"anim": "veer",
+"zone": "tr",
+"size": 170
+},
+{
+"type": "caption",
+"who": "Донецк",
+"year": "2014",
+"source": "Радио Свобода"
+}
+],
+"sounds": [
+{
+"t": 0.1,
+"name": "shelest_bumagi"
+}
+]
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "QgdQgY8o8Ls",
+"s0": 0,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "years",
+"years": [
+"1992",
+"2022"
+],
+"text": "30 ЛЕТ",
+"zone": "top"
+},
+{
+"type": "caption",
+"who": "Харьков",
+"year": "март 2022",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "pereshchyolk"
+},
+{
+"t": 0.9,
+"name": "glukhoy_udar"
+}
+]
+}
+]
+},
+{
+"n": 7,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "rFFcSs-8LEQ",
+"s0": 0,
+"motion": "pan_r",
+"darken": 0.35
+},
+"overlays": [
+{
+"type": "foto",
+"asset": "limonov_portrety_01.jpg",
+"who": "Эдуард Лимонов",
+"source": "photo/sources.tsv",
+"size": "half",
+"direction": "left"
+},
+{
+"type": "caption",
+"who": "Харьков",
+"year": "1960-е",
+"source": "кинохроника"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "7O3EUw8WqCE",
+"s0": 190,
+"motion": "zoom_in",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "plashka",
+"who": "Эдуард Лимонов",
+"where": "писатель",
+"when": "1943–2020",
+"zone": "bl"
+},
+{
+"type": "caption",
+"who": "Франция",
+"year": "1986",
+"source": "Первый канал"
+}
+],
+"sounds": [
+{
+"t": 0.2,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "7O3EUw8WqCE",
+"s0": 250,
+"motion": "zoom_out",
+"cut_logo": "tr",
+"blur": "auto_flags"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "pen_sign",
+"anim": "morph:megafon",
+"zone": "tr",
+"size": 170
+},
+{
+"type": "caption",
+"who": "Москва · демонстрация",
+"year": "1990-е",
+"source": "Первый канал"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "gul_tolpy"
+}
+]
+}
+]
+},
+{
+"n": 8,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "X2gALEgKXt0.f616",
+"s0": 660,
+"motion": "zoom_in",
+"crop_y": 0.5
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "ПРОРОК?",
+"zone": "right",
+"px": 150,
+"style": "ottisk",
+"color": "red"
+},
+{
+"type": "plashka",
+"who": "Эдуард Лимонов",
+"where": "интервью",
+"when": "2018",
+"zone": "bl"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shtamp"
+}
+]
+},
+{
+"d": 2.2,
+"base": {
+"type": "video",
+"asset": "jCNfvxJDiiY",
+"s0": 300,
+"motion": "slow:0.7",
+"darken": 0.55,
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "plenka",
+"state": 2,
+"asset": "1zWmuAMQEoY",
+"s0": 58.0
+},
+{
+"type": "caption",
+"who": "Сараево",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "plenka_ryvok"
+},
+{
+"t": 0.6,
+"name": "nizkaya_nota"
+}
+],
+"note": "sar92 секунда 300 — дневная улица без техники ООН; если каталог даёт бронемашину ООН — заменить s0"
+}
+]
+},
+{
+"n": 9,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "bNyg0doiN44",
+"s0": 0,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "karta",
+"size": "small",
+"pos": "right",
+"scale": "city",
+"points": [
+{
+"name": "Сараево",
+"lon": 18.41,
+"lat": 43.86
+}
+],
+"style": "kolco_szhim",
+"date": "1992"
+},
+{
+"type": "caption",
+"who": "Радован Караджич",
+"year": "1992",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "nizkiy_gul"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "PlDQaHGX-1k",
+"s0": 200,
+"motion": "pan_l"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "pritsel",
+"anim": "polzet:tr>center",
+"zone": "center",
+"size": 220
+},
+{
+"type": "caption",
+"who": "Сараево · до войны",
+"year": "1990",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "tikanie"
+}
+]
+},
+{
+"d": 1.2,
+"base": {
+"type": "video",
+"asset": "PlDQaHGX-1k",
+"s0": 211,
+"motion": "zoom_in",
+"darken": 0.45
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "СТРЕЛЯЛ",
+"zone": "center",
+"px": 190,
+"style": "vspyshka",
+"color": "red"
+},
+{
+"type": "kolonki",
+"left": "СКАЗАЛ",
+"right": "СДЕЛАЛ",
+"items_left": [],
+"items_right": [
+"1992 · стрелял"
+],
+"at": 0.3
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "zatvor_suhoy"
+}
+],
+"note": "счётчик фактов 1 — колонка СДЕЛАЛ, справа"
+}
+]
+},
+{
+"n": 10,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "zol2GsuMjng",
+"s0": 0,
+"motion": "zoom_in",
+"crop": {
+"x": 0.08,
+"y": 0.1,
+"w": 0.84,
+"h": 0.8
+},
+"darken": 0.35
+},
+"overlays": [
+{
+"type": "foto",
+"asset": "book_anatomiya_geroya_1998.jpg",
+"who": "«Анатомия героя»",
+"year": "1998",
+"size": "half",
+"direction": "right",
+"anim": "raskryt"
+},
+{
+"type": "caption",
+"who": "Крым · Ялта",
+"year": "1990-е",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "hlopok_perepleta"
+}
+],
+"note": "кроп обязан срезать таймкод; подтвердить пробой, иначе база — фото yalta_1990s"
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "gbrkffSNBGY",
+"s0": 50,
+"motion": "pan_r",
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "karta",
+"size": "small",
+"pos": "left",
+"scale": "region",
+"points": [
+{
+"name": "Севастополь",
+"lon": 33.52,
+"lat": 44.61
+}
+],
+"style": "krug_krasny",
+"date": "1998"
+},
+{
+"type": "caption",
+"who": "Севастополь",
+"year": "1992",
+"source": "AP"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "photo",
+"asset": "krim_sevastopol_1990s_01",
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "ЛЕТО 1999",
+"zone": "top",
+"style": "mashinka"
+},
+{
+"type": "kolonki",
+"left": "СКАЗАЛ",
+"right": "СДЕЛАЛ",
+"items_left": [
+"1998 · сценарий"
+],
+"items_right": [
+"1992 · стрелял"
+],
+"at": 0.4
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "pechatnaya_mashinka"
+}
+],
+"note": "фото из добора krym (Яндекс); счётчик фактов 2 — колонка СКАЗАЛ, слева"
+}
+]
+},
+{
+"n": 11,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "photo",
+"asset": "li_03.jpg",
+"motion": "zoom_in",
+"crop_y": 0.2
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "bashnya",
+"anim": "vyrastaet",
+"zone": "br",
+"size": 220
+},
+{
+"type": "caption",
+"who": "Башня Клуба моряков · Севастополь",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "boy_chasov"
+}
+],
+"note": "часов на башне в ролике нет — фото башни с наездом на верх"
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "duCguu-Y33c",
+"s0": 630,
+"motion": "zoom_in",
+"cut_logo": "tl"
+},
+"overlays": [
+{
+"type": "plashka",
+"who": "Севастополь",
+"when": "24 августа 1999",
+"zone": "tr"
+},
+{
+"type": "chislo",
+"mode": "text",
+"text": "ФАКТ 3",
+"zone": "bl",
+"px": 60,
+"style": "birka"
+},
+{
+"type": "caption",
+"who": "Севастополь · башня",
+"year": "1999",
+"source": "архив НТВ"
+}
+],
+"sounds": [
+{
+"t": 0.2,
+"name": "cep_lyazg"
+}
+],
+"note": "счётчик фактов 3 — бирка слева внизу"
+}
+]
+},
+{
+"n": 12,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "faX4epBtE9s",
+"s0": 0,
+"motion": "zoom_in",
+"darken": 0.5,
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "dokument",
+"asset": "ura_news_01_crop_8oblastey.png",
+"word": "области",
+"podpis": "«URA.Ru» · 27 мая 2014",
+"pos": "right",
+"style": "podlet"
+},
+{
+"type": "caption",
+"who": "Донецк",
+"year": "2014",
+"source": "Радио Свобода"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+]
+},
+{
+"d": 1.8,
+"base": {
+"type": "video",
+"asset": "faX4epBtE9s",
+"s0": 82,
+"motion": "slow:0.6",
+"darken": 0.6,
+"cut_logo": "tr"
+},
+"overlays": [
+{
+"type": "karta",
+"size": "full",
+"scale": "country",
+"region": "Украина",
+"zones": [
+{
+"key": "doneck"
+},
+{
+"key": "lugansk"
+},
+{
+"key": "harkov"
+},
+{
+"key": "zaporozhe"
+},
+{
+"key": "herson"
+},
+{
+"key": "nikolaev"
+},
+{
+"key": "odessa"
+},
+{
+"key": "dnepr",
+"mig": true
+}
+],
+"style": "po_odnoy",
+"date": "список 27.05.2014"
+},
+{
+"type": "chislo",
+"mode": "text",
+"text": "8",
+"zone": "tr",
+"px": 220,
+"color": "red"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+},
+{
+"t": 0.2,
+"name": "shelchok"
+},
+{
+"t": 0.4,
+"name": "shelchok"
+},
+{
+"t": 0.6,
+"name": "shelchok"
+},
+{
+"t": 0.8,
+"name": "shelchok"
+},
+{
+"t": 1.0,
+"name": "shelchok"
+},
+{
+"t": 1.2,
+"name": "shelchok"
+},
+{
+"t": 1.4,
+"name": "shelchok"
+}
+],
+"note": "ГЛАВНАЯ КАРТА фильма, показ 1 из 2 (второй — n 180); счётчик фактов 4 — цифра 8 справа вверху"
+}
+]
+},
+{
+"n": 13,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "-YUOZOAGWXk",
+"s0": 70,
+"motion": "pan_l"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "people_row",
+"anim": "uhodyat",
+"zone": "br",
+"size": 160,
+"count": 5,
+"layout": "row"
+},
+{
+"type": "caption",
+"who": "Донецк",
+"year": "2014",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shagi"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "video",
+"asset": "lUwbvqh8C-g",
+"s0": 0,
+"motion": "zoom_in",
+"crop": {
+"x": 0.1,
+"y": 0.12,
+"w": 0.8,
+"h": 0.78
+}
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "НЕ ВЕРНУЛИСЬ",
+"zone": "top",
+"px": 120,
+"style": "gasnut",
+"color": "white"
+},
+{
+"type": "plashka",
+"who": "Эдуард Лимонов",
+"where": "встреча с читателями",
+"when": "2014",
+"zone": "bl"
+}
+],
+"sounds": [
+{
+"t": 0.9,
+"name": "tishina"
+}
+],
+"note": "кроп срезает БУКВОЕД/PITER.TV; счётчик фактов 5 — слово вверху"
+}
+]
+},
+{
+"n": 14,
+"plans": [
+{
+"d": 1.6,
+"base": {
+"type": "photo",
+"asset": "donetsk_2019_01.jpg",
+"motion": "zoom_in",
+"darken": 0.45
+},
+"overlays": [
+{
+"type": "dokument",
+"asset": "rusvesna_su_01_crop_skuchno.png",
+"word": "скучно",
+"podpis": "«Русская весна» · 3 января 2020",
+"pos": "right",
+"style": "zagoraetsya"
+},
+{
+"type": "caption",
+"who": "Донецк",
+"year": "июнь 2019",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest_bumagi"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "photo",
+"asset": "troekurovskoe_01.jpg",
+"motion": "zoom_out"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "polosa",
+"text": "3.01.2020 — 17.03.2020",
+"zone": "bottom"
+},
+{
+"type": "caption",
+"who": "Москва · Троекуровское кладбище",
+"year": "2020",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "nizkaya_nota"
+}
+],
+"note": "в poh читаемой таблички нет — фото могилы"
+}
+]
+},
+{
+"n": 15,
+"plans": [
+{
+"d": 1.5,
+"base": {
+"type": "video",
+"asset": "AaYLop9CPXs",
+"s0": 0,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "chislo",
+"mode": "text",
+"text": "24.02.2022",
+"zone": "center",
+"px": 150,
+"color": "red",
+"style": "udar"
+},
+{
+"type": "caption",
+"who": "Харьков",
+"year": "2022",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "glukhoy_udar"
+}
+]
+},
+{
+"d": 1.5,
+"base": {
+"type": "video",
+"asset": "4xBc3PPd8A8",
+"s0": 0,
+"motion": "zoom_out"
+},
+"overlays": [
+{
+"type": "ikonka",
+"name": "sirena",
+"anim": "krugi",
+"zone": "tr",
+"size": 170
+},
+{
+"type": "caption",
+"who": "Харьков · съёмка с дрона",
+"year": "2022",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "sirena_daleko"
+}
+]
+}
+]
+},
+{
+"n": 16,
+"plans": [
+{
+"d": 1.5,
+"base": {
+"type": "video",
+"asset": "1zWmuAMQEoY",
+"s0": 6.0,
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "ПРЕДВИДЕЛ?",
+"zone": "left",
+"px": 120,
+"style": "vspyshka"
+},
+{
+"type": "plashka",
+"who": "Москва · уличная съёмка",
+"when": "1992",
+"zone": "br"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 1.5,
+"base": {
+"type": "photo",
+"asset": "li_06.jpg",
+"motion": "pan_r"
+},
+"overlays": [
+{
+"type": "slovo",
+"text": "ЗВАЛ?",
+"zone": "br",
+"px": 120,
+"style": "vspyshka",
+"color": "red"
+},
+{
+"type": "caption",
+"who": "Башня Клуба моряков",
+"year": "1999",
+"source": "архив"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelchok"
+}
+]
+},
+{
+"d": 1.6,
+"base": {
+"type": "photo",
+"asset": "limonov_portrety_07.jpg",
+"motion": "zoom_in",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "vesy",
+"labels": [
+"ПРЕДВИДЕЛ",
+"ЗВАЛ"
+],
+"state": "kachayutsya"
+},
+{
+"type": "caption",
+"who": "Эдуард Лимонов",
+"source": "photo/sources.tsv"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "zvon"
+}
+],
+"note": "весы — показ 1 из 2 (второй n 195)"
+}
+]
+},
+{
+"n": 17,
+"plans": [
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "pozner_bsPabPUf_Xk",
+"s0": 100,
+"motion": "zoom_in",
+"darken": 0.4
+},
+"overlays": [
+{
+"type": "kolonki",
+"left": "СКАЗАЛ",
+"right": "СДЕЛАЛ",
+"items_left": [],
+"items_right": [],
+"anim": "vstayut"
+},
+{
+"type": "plashka",
+"who": "Эдуард Лимонов",
+"where": "программа «Познер»",
+"when": "запись 2018",
+"zone": "bottom"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "glukhoy_udar"
+},
+{
+"t": 0.5,
+"name": "glukhoy_udar"
+}
+],
+"note": "колонки пустые — петля «предвидел или звал» открывается"
+},
+{
+"d": 2.0,
+"base": {
+"type": "video",
+"asset": "1zWmuAMQEoY",
+"s0": 8.0,
+"motion": "reverse",
+"darken": 0.5
+},
+"overlays": [
+{
+"type": "plenka",
+"state": 3,
+"asset": "1zWmuAMQEoY",
+"s0": 10.0
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "otmotka"
+}
+]
+}
+]
+}
+]
+}
