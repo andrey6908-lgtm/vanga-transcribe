@@ -1,21 +1,3 @@
 КУСОК K1: 127.9 с, кадров 65 · живая картинка 116.9 с (91%) · вставки 10.7 с (8%) · самый долгий кадр 4.25 с (okna4 @84.9)
-[dbg] t=12.00 i=6 kind=vid tt=1.596 d=1.607 place=None key='V001_5815p0.mp4'
-[dbg] t=12.20 i=7 kind=doc tt=0.189 d=1.607 place='Еспресо' key=None
-[dbg] t=12.40 i=7 kind=doc tt=0.389 d=1.607 place='Еспресо' key=None
-[dbg] t=12.60 i=7 kind=doc tt=0.589 d=1.607 place='Еспресо' key=None
-[dbg] t=12.80 i=7 kind=doc tt=0.789 d=1.607 place='Еспресо' key=None
-[dbg] t=13.00 i=7 kind=doc tt=0.989 d=1.607 place='Еспресо' key=None
-[dbg] t=13.20 i=7 kind=doc tt=1.189 d=1.607 place='Еспресо' key=None
-[dbg] t=13.40 i=7 kind=doc tt=1.389 d=1.607 place='Еспресо' key=None
-[dbg] t=13.60 i=7 kind=doc tt=1.589 d=1.607 place='Еспресо' key=None
-[dbg] t=41.00 i=23 kind=vid tt=0.890 d=1.646 place=None key='V001_5860p0.mp4'
-[dbg] t=41.50 i=23 kind=vid tt=1.390 d=1.646 place=None key='V001_5860p0.mp4'
-[dbg] t=42.00 i=24 kind=word tt=0.244 d=1.865 place=None key=None
-[dbg] t=42.50 i=24 kind=word tt=0.744 d=1.865 place=None key=None
-[dbg] t=43.00 i=24 kind=word tt=1.244 d=1.865 place=None key=None
-[dbg] t=43.50 i=24 kind=word tt=1.744 d=1.865 place=None key=None
-[dbg] t=44.00 i=25 kind=vid tt=0.379 d=1.756 place=None key='V001_5900p0.mp4'
-[dbg] t=44.50 i=25 kind=vid tt=0.879 d=1.756 place=None key='V001_5900p0.mp4'
-[dbg] t=45.00 i=25 kind=vid tt=1.379 d=1.756 place=None key='V001_5900p0.mp4'
-проб: 18
-ЗОНЫ: срабатываний пересечения 2
+проб: 14
+ЗОНЫ: срабатываний пересечения 5
