@@ -32,17 +32,20 @@ CAPTION_PX = 44   # кегль рукописной строки (гейт 3); �
 _BW = 44
 
 
-def _canvas_tex():
-    return C.noise(W, H, seed=11, scale=2.4)
+_TEX_CACHE = {}
 
 
-_TEX = None
+def _canvas_tex(w, h):
+    # круг 2 (full-рендер v03 упал: _paint() вызывается и на карточках документа — размер МЕНЬШЕ
+    # полного кадра WxH, не только на фоне во весь экран) — текстура кэшируется по фактическому
+    # размеру картинки, а не всегда WxH.
+    key = (w, h)
+    if key not in _TEX_CACHE:
+        _TEX_CACHE[key] = C.noise(w, h, seed=11, scale=max(1.0, 2.4 * w / W))
+    return _TEX_CACHE[key]
 
 
 def _paint(im):
-    global _TEX
-    if _TEX is None:
-        _TEX = _canvas_tex()
     im = im.filter(ImageFilter.GaussianBlur(1.3))
     im = ImageOps.posterize(im.convert("RGB"), 4)
     arr = np.asarray(im, np.float32)
@@ -53,7 +56,8 @@ def _paint(im):
     # круг 1 (проба t=3с показала изображение, целиком съеденное шумом): "128"-центрирование
     # C.noise() верно (0..255, среднее ~127.5), но множитель 9.0 давал размах до +-1140 — холст
     # топил картинку в соль-перец. Текстура должна быть СЛАБОЙ фактурой, не шумом поверх сигнала.
-    tex = (np.asarray(_TEX, np.float32) - 128.0) * 0.07
+    tex_im = _canvas_tex(im.size[0], im.size[1])
+    tex = (np.asarray(tex_im, np.float32) - 128.0) * 0.07
     arr = np.clip(arr + tex[:, :, None], 0, 255)
     return Image.fromarray(arr.astype(np.uint8), "RGB")
 
