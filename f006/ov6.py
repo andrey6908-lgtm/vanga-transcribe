@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import shot9 as S
 
 C = S.C
+K = S.K   # engine/karta.py — Okno и т.п., нужен для _okno_for_points_f006
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -668,14 +669,14 @@ S.render_base = render_base_f006
 
 
 # ═══════════════════════════════════════════════════════ karta: зоны по ключу (п.8 разбора
-# режиссёра). Данные F006 задают зону региона строкой {"zones":[{"key":"krym"}]} / "region_key" —
-# shot9.ov_karta понимает только буквальные координаты ("coords":[{lon,lat},...]), ключ ей
-# незнаком → zone.get("coords",[]) пусто → область не подсвечивается вообще (вся Украина одним
-# цветом, его слово точно про это). Разворачиваем ключ в условный прямоугольник lon/lat САМИ, ДО
-# вызова оригинальной ov_karta (это «карта условная», как и подписано на каждой карте — грубый
-# бокс, не точная граница региона, у нас нет областного geojson, только страновой в f009). Заодно
-# на size="small" отключаем подписи морей (двигать их некуда, "ЧЁРНОЕ МОРЕ" накладывалась на дату) —
-# временно обнуляем S.NAMED_SEAS только на время вызова, список тот же объект, не копия.
+# режиссёра 30.12; переделано в разборе v2, п.1 — прежний грубый bbox красил область размером
+# «почти вся страна», это и читалось как «закрашен весь регион». Теперь — настоящие полигоны
+# областей Украины/Казахстана из Natural Earth 10m admin-1 (f006/geo/oblasti.json, строится
+# geo_build6.py в облаке, см. workflow mode=build_geo). Составные ключи (donbass, devyat_oblastey
+# и т.п.) — это НЕСКОЛЬКО колец (несколько областей), не один полигон: разворачиваем в несколько
+# zone-записей, каждая со своим кольцом, а не склеиваем координаты в одно кольцо (это дало бы
+# самопересекающийся полигон через всю карту). Если geo/oblasti.json ещё не собран — старый грубый
+# bbox как запасной путь (не падать, показать хоть что-то).
 REGION_KEY_BBOX = {
     "krym": (32.5, 44.4, 36.6, 46.2),
     "sevastopol": (33.4, 44.5, 33.75, 44.7),
@@ -697,10 +698,26 @@ REGION_KEY_BBOX = {
     "pridnestrovie": (29.0, 46.3, 29.9, 47.8),
 }
 
+_OBLASTI_PATH = os.path.join(HERE, "geo", "oblasti.json")
+try:
+    OBLASTI = json.load(open(_OBLASTI_PATH, encoding="utf-8")) if os.path.exists(_OBLASTI_PATH) else {}
+except Exception:
+    OBLASTI = {}
+
 
 def _bbox_coords(bbox):
     lon0, lat0, lon1, lat1 = bbox
     return [{"lon": lon0, "lat": lat0}, {"lon": lon1, "lat": lat0}, {"lon": lon1, "lat": lat1}, {"lon": lon0, "lat": lat1}]
+
+
+def _rings_for_key(key):
+    """кольца (список колец, список точек {lon,lat}) для ключа — реальные (OBLASTI), иначе
+    запасной bbox-прямоугольник одним кольцом."""
+    rings = OBLASTI.get(key)
+    if rings:
+        return rings
+    bbox = REGION_KEY_BBOX.get(key)
+    return [_bbox_coords(bbox)] if bbox else []
 
 
 def ov_karta_f006(ov, t, dur, frame):
@@ -711,16 +728,21 @@ def ov_karta_f006(ov, t, dur, frame):
         for z in zones:
             z = dict(z)
             if z.get("key") and not z.get("coords"):
-                bbox = REGION_KEY_BBOX.get(z["key"])
-                if bbox:
-                    z["coords"] = _bbox_coords(bbox)
+                rings = _rings_for_key(z["key"])
+                if rings:
+                    z["coords"] = rings[0]
                     z.setdefault("name", "")
+                    new_zones.append(z)
+                    for extra in rings[1:]:   # составной ключ — остальные кольца своими зонами
+                        z2 = dict(z); z2["coords"] = extra
+                        new_zones.append(z2)
+                    continue
             new_zones.append(z)
         ov2["zones"] = new_zones
     elif ov2.get("region_key") and not ov2.get("region"):
-        bbox = REGION_KEY_BBOX.get(ov2["region_key"])
-        if bbox:
-            ov2["zones"] = [{"coords": _bbox_coords(bbox), "name": ""}]
+        rings = _rings_for_key(ov2["region_key"])
+        if rings:
+            ov2["zones"] = [{"coords": r, "name": ""} for r in rings]
     small = ov2.get("size") == "small"
     if small:
         saved = list(S.NAMED_SEAS)
@@ -730,6 +752,52 @@ def ov_karta_f006(ov, t, dur, frame):
         finally:
             S.NAMED_SEAS[:] = saved
     return S.ov_karta(ov2, t, dur, frame)
+
+
+# ═══════════════════════════════════════════════════════ разбор v2, п.1а: окно маленьких карт
+# показывало «весь мир» — f009._okno_for_points ищет окно по правилу «≥2 страны + 1 море», это
+# расширяется до огромного масштаба, когда зона region-scoped (одна область Украины/Казахстана) —
+# ей не нужны «2 страны и море», ей нужно окно ПО НЕЙ САМОЙ. Меняем алгоритм целиком для F006:
+# окно — прямая bbox всех переданных координат (points/zones/lines) + отступ 25% по каждой
+# стороне, без итеративного поиска «набрать 2 страны». Это и есть прямое требование режиссёра
+# («окно считать прямо по bbox страны/региона/точек + 25% отступ, а не искать 2 страны+море»).
+_OKNO_CACHE_F006 = {}
+
+
+def _okno_for_points_f006(points, zones=None, scale="city", lines=None):
+    all_pts = list(points or [])
+    for z in (zones or []):
+        all_pts.extend(z.get("coords", []) or [])
+    for ln in (lines or []):
+        all_pts.extend(ln.get("points", []) or [])
+    key = (tuple((round(p["lon"], 2), round(p["lat"], 2)) for p in all_pts), scale)
+    if key in _OKNO_CACHE_F006:
+        return _OKNO_CACHE_F006[key]
+    lons = [p["lon"] for p in all_pts] or [20, 40]
+    lats = [p["lat"] for p in all_pts] or [40, 60]
+    lon0, lon1 = min(lons), max(lons)
+    lat0, lat1 = min(lats), max(lats)
+    span_lon, span_lat = max(lon1 - lon0, 0.3), max(lat1 - lat0, 0.3)
+    pad_lon, pad_lat = span_lon * 0.25, span_lat * 0.25
+    # минимальный разумный охват, чтобы точка/крошечная область не разворачивалась в кадр
+    # размером с пиксель — не меньше ~2° (сопоставимо с областью среднего размера)
+    min_half = 1.0
+    half_lon = max(span_lon / 2 + pad_lon, min_half)
+    half_lat = max(span_lat / 2 + pad_lat, min_half * 0.68)
+    cx, cy = (lon0 + lon1) / 2, (lat0 + lat1) / 2
+    okno = K.Okno(lon=(cx - half_lon, cx + half_lon), lat=(cy - half_lat, cy + half_lat))
+    _OKNO_CACHE_F006[key] = okno
+    return okno
+
+
+S._okno_for_points = _okno_for_points_f006
+
+# разбор v2, п.1б: палитра карты — графит/чёрный силуэт суши, море темнее суши и БЕЗ синевы
+# (было LAND бежевым, SEA синевато-серым — читалось как «обычная синяя физическая карта»).
+# C.RED уже (204,34,30) — пульсирующая зона (п.1) ничего менять не нужно.
+S.LAND = (54, 54, 58)     # графит
+S.SEA = (21, 21, 23)      # темнее суши, нейтральный тон — без синего оттенка
+S.COAST = (92, 92, 97)    # граница чуть светлее суши — видна, но не выделяется
 
 
 NEW_OVERLAYS = {

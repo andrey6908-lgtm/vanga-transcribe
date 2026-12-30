@@ -338,6 +338,57 @@ def replace_volna_with_kartochki(frames, notes):
                 notes.append("ЗАМЕНА: план %s (n185, volna two/labels) — kartochki 1992/2018 (резервный вариант, не две диаграммы — не хватило времени)" % f["id"])
 
 
+# решения режиссёра 30.12, разбор v2 (п.3): точечные секунды/база/blur по конкретным планам.
+ROUND2_S0_FIX = {58: ("duCguu-Y33c", 1676, 284), 59: ("duCguu-Y33c", 282, 286), 163: ("duCguu-Y33c", 1694, 1693)}
+ROUND2_BLUR_REMOVE = {85: ("duCguu-Y33c", 196), 86: ("duCguu-Y33c", 200), 88: ("duCguu-Y33c", 197)}
+ROUND2_BLUR_RECT = {147: ("duCguu-Y33c", 206), 188: ("duCguu-Y33c", 203)}
+ROUND2_BLUR_RECT_VAL = [{"x": 0.0, "y": 0.0, "w": 0.4, "h": 0.28}]
+
+
+def apply_round2_fixes(frames, notes):
+    for f in frames:
+        base = f.get("base") or {}
+        n = f.get("n")
+        if n in ROUND2_S0_FIX:
+            asset, old_s0, new_s0 = ROUND2_S0_FIX[n]
+            if base.get("asset") == asset and base.get("s0") == old_s0:
+                base["s0"] = new_s0
+                notes.append("ПЛАН: %s (n%s) — s0 %s->%s (запретная зона рассказчика/листовка)" % (f["id"], n, old_s0, new_s0))
+        if n in ROUND2_BLUR_REMOVE:
+            asset, s0 = ROUND2_BLUR_REMOVE[n]
+            if base.get("asset") == asset and base.get("s0") == s0 and base.get("blur"):
+                base.pop("blur", None)
+                notes.append("БЛЮР: план %s (n%s) — ложное срабатывание (флага нет), blur убран" % (f["id"], n))
+        if n in ROUND2_BLUR_RECT:
+            asset, s0 = ROUND2_BLUR_RECT[n]
+            if base.get("asset") == asset and base.get("s0") == s0:
+                base["blur"] = [dict(ROUND2_BLUR_RECT_VAL[0])]
+                notes.append("БЛЮР: план %s (n%s) — auto_flags не ловит (крыша/флаг вверху), явная зона {x:0,y:0,w:0.4,h:0.28}" % (f["id"], n))
+        if n == 87 and base.get("asset") == "duCguu-Y33c" and base.get("s0") == 201:
+            f["base"] = {"type": "video", "asset": "gbrkffSNBGY", "s0": 64, "motion": "zoom_in", "cut_logo": "tr"}
+            for o in f["overlays"]:
+                if o.get("type") == "caption":
+                    o.clear()
+                    o.update({"type": "caption", "who": "Севастополь и флот", "year": "1990-е", "source": "архив"})
+            notes.append("ПЛАН: %s (n87, 2-й план) — база заменена на gbrkffSNBGY s0=64 (эмблема на повязке), полотнище-слово оставлено" % f["id"])
+
+
+# п.4 разбора v2: домены-CDN в подписи — заменить на обобщённый источник (не технический id, но и
+# не придуманный конкретный сайт).
+CDN_DOMAINS = ("i.pinimg.com", "avatars.mds.yandex.net", "googleusercontent.com", "userapi.com")
+
+
+def fix_cdn_caption_sources(frames, notes):
+    for f in frames:
+        for o in f["overlays"]:
+            if o.get("type") not in ("caption", "foto"):
+                continue
+            src = o.get("source")
+            if isinstance(src, str) and any(d in src for d in CDN_DOMAINS):
+                notes.append("ПОДПИСЬ: план %s — source %r -> 'фото из открытых источников' (CDN-домен)" % (f["id"], src))
+                o["source"] = "фото из открытых источников"
+
+
 def auto_captions_and_plashka(frames, katalog6, photo_sources, notes):
     """решение режиссёра 30.12, п.1: конвертер сам добавляет caption к каждому плану с базой
     video/photo/split без явной подписи (caption/foto/ramka); plashka НЕ считается подписью.
@@ -754,6 +805,8 @@ def convert(verbose=True):
     drop_overlays_missing_required(frames, notes)                        # наложения без обязательных полей движка — нереализуемо буквально
     replace_volna_with_kartochki(frames, notes)                           # п.9 — n185 резерв: kartochki вместо volna
     apply_director_single_plan_fixes(frames, notes)                       # пп.5,6 — n7 точечные решения режиссёра
+    apply_round2_fixes(frames, notes)                                     # разбор v2, п.3 — секунды/база/blur точечно
+    fix_cdn_caption_sources(frames, notes)                                # разбор v2, п.4 — CDN-домены в подписи
     apply_side_logo_crops(frames, notes)                                  # п.4 — t9u3_TjBCRY/Xli9DiZro9k боковые плашки
     fix_literal_tsv_source(frames, photo_sources, notes)                  # п.2 — caption печатала буквально "photo/sources.tsv"
     replace_arrows_in_text(frames, notes)                                 # п.3 — «→»/«←» пустым квадратом, нет глифа

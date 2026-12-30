@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--block", default=None)
     ap.add_argument("--probe", type=float, default=None)
     ap.add_argument("--probe-big", action="store_true")
+    ap.add_argument("--probe-big-filtered", action="store_true",
+                     help="крупная проба ТОЛЬКО для планов с karta/dokument/konvert/plenka (разбор v2, финал) -> out/bigN.jpg")
     ap.add_argument("--tile", type=int, default=960)
     ap.add_argument("--raskadrovka", default=None)
     ap.add_argument("--voice", default=None)
@@ -141,6 +143,24 @@ def main():
     render9.OUT = OUT
     if a.probe_big:
         render9.do_probe_big(frames, block, tile=a.tile, out_dir=OUT)
+        return
+    if a.probe_big_filtered:
+        BIG_TYPES = {"karta", "dokument", "konvert", "plenka"}
+        filtered = [f for f in frames if any(o.get("type") in BIG_TYPES for o in f.get("overlays", []))]
+        if not filtered:
+            print("БОЛЬШАЯ ПРОБА (фильтр): в блоке %s нет планов с karta/dokument/konvert/plenka" % block)
+            return
+        tile_h = int(a.tile * 9 / 16)
+        imgs = []
+        for fr in sorted(filtered, key=lambda f: f["t0"]):
+            tmid = (float(fr["t0"]) + float(fr["t1"])) / 2.0
+            im = S.compose(fr, tmid)
+            imgs.append((im, "%s %.1fс" % (fr["id"], tmid)))
+        os.makedirs(OUT, exist_ok=True)
+        out_path = os.path.join(OUT, "big%s.jpg" % block)
+        paths = render9.sheet_from_frames(imgs, out_path, cols=2, rows_per_sheet=2, tile_w=a.tile, tile_h=tile_h)
+        print("БОЛЬШАЯ ПРОБА (фильтр karta/dokument/konvert/plenka): %d из %d планов блока, лист(ы): %s"
+              % (len(filtered), len(frames), ", ".join(paths)))
         return
     if a.probe:
         render9.do_probe(frames, block, a.probe, out_dir=OUT)

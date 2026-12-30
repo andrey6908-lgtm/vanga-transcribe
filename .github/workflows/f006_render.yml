@@ -24,11 +24,15 @@ on:
         required: false
         default: "0"
       mode:
-        description: "доп. режим: пусто / icon_sheet / blur_check / karta_sheet (игнорирует check_overlays/smoke/full/big)"
+        description: "доп. режим: пусто / icon_sheet / blur_check / karta_sheet / build_geo (игнорирует check_overlays/smoke/full/big)"
         required: false
         default: ""
       big:
         description: "1 — крупная проба: один кадр на каждый план блока (середина), плитка --tile (игнорирует smoke/full/check_overlays)"
+        required: false
+        default: "0"
+      big_filtered:
+        description: "1 — крупная проба ТОЛЬКО для планов с karta/dokument/konvert/plenka -> out/bigN.jpg (игнорирует big/smoke/full/check_overlays)"
         required: false
         default: "0"
       tile:
@@ -104,17 +108,28 @@ jobs:
           python3 render6.py --check-overlays
           ls -la out || true
 
-      - name: доп. режим (icon_sheet / blur_check / karta_sheet)
+      - name: доп. режим (icon_sheet / blur_check / karta_sheet / build_geo)
         if: ${{ inputs.mode != '' }}
         timeout-minutes: 30
         env:
           MODE: ${{ inputs.mode }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd f006
           case "$MODE" in
             icon_sheet) python3 render6.py --icon-sheet ;;
             blur_check) python3 render6.py --blur-check ;;
             karta_sheet) python3 render6.py --karta-sheet ;;
+            build_geo)
+              python3 geo_build6.py
+              cd ..
+              git config user.email "actions@users.noreply.github.com"
+              git config user.name "github-actions"
+              git add f006/geo/oblasti.json
+              git diff --cached --quiet || { git commit -m "F006: geo/oblasti.json — реальные полигоны областей (Natural Earth 10m admin-1)"; \
+                for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done; }
+              cd f006
+              ;;
             *) echo "неизвестный mode: $MODE"; exit 1 ;;
           esac
           ls -la out || true
@@ -126,10 +141,13 @@ jobs:
           SMOKE: ${{ inputs.smoke }}
           FULL: ${{ inputs.full }}
           BIG: ${{ inputs.big }}
+          BIG_FILTERED: ${{ inputs.big_filtered }}
           TILE: ${{ inputs.tile }}
         run: |
           cd f006
-          if [ "$BIG" = "1" ]; then
+          if [ "$BIG_FILTERED" = "1" ]; then
+            python3 render6.py --block "$BLOCK" --probe-big-filtered --tile "$TILE"
+          elif [ "$BIG" = "1" ]; then
             python3 render6.py --block "$BLOCK" --probe-big --tile "$TILE"
           elif [ "$FULL" = "1" ]; then
             python3 render6.py --block "$BLOCK"

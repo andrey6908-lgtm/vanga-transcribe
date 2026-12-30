@@ -39,10 +39,28 @@ SYMBOL_RANGES = {
     "duCguu-Y33c": [(200, 205)],                # bash, крыша башни
 }
 
-# duCguu-Y33c 00:40-33:10 — лицо/голос неизвестного человека (не Лимонова) не показываем; гейтом
-# (без распознавания лиц) не проверяется — список использованных секунд в этом окне для ручной
-# сверки режиссёром
-DUCGUU_FACE_BAN = (40.0, 1990.0)
+# duCguu-Y33c — лицо/голос неизвестного рассказчика (не Лимонова) не показываем; разбор v2 (его
+# слово 30.12): реальная запретная зона — 00:40-23:35 (40-1415 с), внутри неё разрешён список
+# архивных вставок (без лица рассказчика — газетная полоса/листовка/флаг на крыше и т.п.).
+# Нижняя граница первого диапазона сдвинута 195->185: план n87 (B09_87_1, тот же эпизод, что и
+# 196/197/200/201 рядом) стоял на 189 с — та же вставка, что и соседние, граница 195 обрубала её
+# по чистой случайности (не содержание, секунда).
+DUCGUU_FACE_BAN = (40.0, 1415.0)
+DUCGUU_ALLOWED_INSERTS = [(185, 215), (282, 290), (630, 640), (970, 990), (1380, 1390), (1690, 1700)]
+
+
+def gate_ducguu_face(frames, bad):
+    for f in frames:
+        base = f.get("base") or {}
+        if base.get("asset") != "duCguu-Y33c":
+            continue
+        s0 = base.get("s0")
+        if s0 is None:
+            continue
+        s0 = float(s0)
+        if DUCGUU_FACE_BAN[0] <= s0 <= DUCGUU_FACE_BAN[1]:
+            if not any(a <= s0 <= b for a, b in DUCGUU_ALLOWED_INSERTS):
+                bad.append("ЗАПРЕТНАЯ ЗОНА: план %s — duCguu-Y33c s0=%s внутри 00:40-23:35, не в списке разрешённых вставок" % (f["id"], s0))
 
 
 def _norm_json(x):
@@ -131,21 +149,6 @@ def gate_caption_tech_text(frames, bad):
                     bad.append("ТЕХТЕКСТ В ПОДПИСИ: план %s — %s.%s=%r" % (f["id"], ov["type"], k, v))
 
 
-def note_ducguu_face_window(frames, notes):
-    hits = []
-    for f in frames:
-        base = f.get("base") or {}
-        if base.get("asset") != "duCguu-Y33c":
-            continue
-        s0 = float(base.get("s0", 0.0))
-        if DUCGUU_FACE_BAN[0] <= s0 <= DUCGUU_FACE_BAN[1]:
-            hits.append((f["id"], s0))
-    if hits:
-        notes.append("duCguu-Y33c внутри окна 00:40-33:10 (неизвестный человек, не Лимонов) использован "
-                      "%d раз — лицо/голос гейтом не проверяются, нужна его сверка глазами: %s"
-                      % (len(hits), hits))
-
-
 def run(path=None, block=None):
     path = path or os.path.join(HERE, "raskadrovka.json")
     gates9.run(path, block)   # падает сам (sys.exit(1)), если там есть нарушения — идём дальше
@@ -156,7 +159,7 @@ def run(path=None, block=None):
     gate_banned_assets(frames, bad)
     gate_symbol_blur(frames, bad)
     gate_caption_tech_text(frames, bad)
-    note_ducguu_face_window(frames_all, notes)
+    gate_ducguu_face(frames, bad)
     report_path = os.path.join(HERE, "out", "gates6_report.json")
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
     json.dump({"block": block, "bad": bad, "notes": notes}, open(report_path, "w", encoding="utf-8"),
