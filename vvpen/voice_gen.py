@@ -12,6 +12,7 @@ SRC = os.path.join(HERE, "voice"); CLIPS = os.path.join(SRC, "clips")
 URL = os.environ.get("VOICEGEN_API_URL", "https://api.qw1voicegencore.pro").rstrip("/")
 KEY = os.environ.get("VOICEGEN_API_KEY", "")
 TEMPLATE = "ПЛАНЕТА"            # осталось от первой версии; английская линия звучит голосом ниже
+SPEED = 105.0                   # скорость речи английского канала, проценты (его слово 30.12)
 EL_VOICE = "UHtKhv2fcg9KFkCkqRi1"  # голос английского канала (ElevenLabs), закреплён 29.12.2026
 
 # В английской версии аббревиатура GDP читается движком правильно — замен не требуется.
@@ -52,6 +53,7 @@ def one(n, text, tpl_id, force=False):
             if EL_VOICE:
                 body["elevenlabs_voice_id"] = EL_VOICE
                 body["voice_engine"] = "elevenlabs"
+                body["voice_engine_settings"] = {"speed": SPEED}
             else:
                 body["template_id"] = tpl_id
             ans = req("POST", "/api/v1/client/tasks", body)
