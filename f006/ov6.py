@@ -16,6 +16,7 @@ stroka_zagoraetsya, pechataetsya, zagoraetsya, и т.д.) — НЕ переоп�
 import os
 import json
 import math
+import re
 import random as _random
 import datetime as _dt
 from PIL import Image, ImageDraw, ImageFilter
@@ -80,8 +81,19 @@ def _band_rect(d, x0, y0, x1, y1, scroll):
             x += step
 
 
+_STATE_DIGITS = re.compile(r"\d+")
+
+
+def _plenka_state_num(raw):
+    """состояние иногда приходит как «4a»/«5b»/«10b»/«11b» (под-показы внутри показа Г2, п.4а/4б/
+    4в и т.п.) — берём ведущее число, буква-суффикс не меняет выбор ветки отрисовки (та же базовая
+    анимация показа, только с другой биркой/текстом — это и есть «ближайшее простое»)."""
+    m = _STATE_DIGITS.search(str(raw))
+    return int(m.group()) if m else 1
+
+
 def ov_plenka(ov, t, dur, frame):
-    state = int(ov.get("state", 1))
+    state = _plenka_state_num(ov.get("state", 1))
     asset = ov.get("asset")
     s0 = float(ov.get("s0", 0.0))
     text = ov.get("text")
