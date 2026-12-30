@@ -1,0 +1,63 @@
+name: voice_tempo
+on:
+  workflow_dispatch:
+    inputs:
+      proj:
+        description: "тема (inflen | aien | vvpen)"
+        default: "inflen"
+      tempo:
+        description: "во сколько раз быстрее (1.05 = на пять процентов)"
+        default: "1.05"
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: готовая озвучка из релиза
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ${{ inputs.proj }}
+          gh release download ${{ inputs.proj }}-voice -R ${{ github.repository }} -p voice_clips.tar --clobber
+          tar xf voice_clips.tar && rm voice_clips.tar
+          gh release download ${{ inputs.proj }}-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+          ls voice/clips | wc -l
+      - name: ускорение без смены тембра
+        run: |
+          cd ${{ inputs.proj }}
+          python3 - <<'PY'
+          import json, os, subprocess
+          T = float("${{ inputs.tempo }}")
+          CL = "voice/clips"
+          reps = json.load(open("voice/replicas.json", encoding="utf-8"))
+          def dur(p):
+              out = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p],
+                                   capture_output=True, text=True).stdout.strip()
+              return round(float(out), 3) if out else 0.0
+          было = sum(r["dur"] for r in reps)
+          for r in reps:
+              p = os.path.join(CL, "seg_%03d.mp3" % r["n"])
+              if not os.path.exists(p):
+                  continue
+              tmp = p + ".fast.mp3"
+              # atempo меняет только темп: высота и тембр остаются прежними
+              subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-filter:a","atempo=%.4f" % T,
+                              "-b:a","192k",tmp], check=True)
+              os.replace(tmp, p)
+              r["dur"] = dur(p)
+          стало = sum(r["dur"] for r in reps)
+          json.dump(reps, open("voice/replicas.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
+          print("голос был %.1f с, стал %.1f с (−%.1f с, %.1f %%)" % (было, стало, было-стало, 100*(было-стало)/было))
+          PY
+      - name: обратно в релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ${{ inputs.proj }}
+          tar cf voice_clips.tar voice/clips
+          gh release upload ${{ inputs.proj }}-voice voice_clips.tar voice/replicas.json -R ${{ github.repository }} --clobber
+          echo "озвучка ускорена и выгружена"
