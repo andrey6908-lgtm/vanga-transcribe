@@ -178,13 +178,16 @@ def _zoom_img(im, s):
     return big.crop((x0, y0, x0 + w, y0 + h))
 def _bg_video_frame(fg_img, s=1.0):
     """слой 0: тот же живой кадр, что и в окне (или соседний план — см. _neighbor_live_frame) —
-    растянут на весь кадр, размыт, обесцвечен на ~65%, затемнён до ~30% яркости."""
+    растянут на весь кадр, размыт, обесцвечен на ~65%, затемнён до ~30% яркости, тёплый оттенок
+    (под свечу — без этого зелёная/холодная хроника даёт грязновато-серый фон, а не пергамент)."""
     m = 1.14
     bw, bh = int(W * m), int(H * m)
     big = fg_img.convert("RGB").resize((bw, bh), Image.LANCZOS).filter(ImageFilter.GaussianBlur(20))
     g = big.convert("L").convert("RGB")
     big = Image.blend(big, g, 0.65)
-    big = Image.eval(big, lambda v: int(v * 0.30))
+    arr = np.asarray(big, np.float32) * 0.30
+    arr[:, :, 0] *= 1.12; arr[:, :, 1] *= 1.00; arr[:, :, 2] *= 0.82   # тёплый оттенок свечи
+    big = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
     big = _zoom_img(big, s)
     x0, y0 = (big.size[0] - W) // 2, (big.size[1] - H) // 2
     return big.crop((x0, y0, x0 + W, y0 + H))
@@ -226,16 +229,18 @@ def _dust_in_light(img, t, seed=3):
         dd.ellipse([bx * SS - r, by * SS - r, bx * SS + r, by * SS + r], fill=(236, 226, 204, int(255 * C.clamp(a))))
     return C.over(img, C.done(lay)).convert("RGB")
 def _light_rays(img, t, seed=0, n=2):
-    """1-2 мягких луча света от верхнего угла, альфа ≤0.12 (правило 1, 30.12 v4)."""
+    """1-2 мягких луча света от верхнего угла, альфа ≤0.12 (правило 1, 30.12 v4); угол/сторона — по
+    seed (разные планы — разный рисунок лучей, не одна и та же решётка в каждом кадре)."""
     lay = C.layer(); dd = ImageDraw.Draw(lay); side = 1 if seed % 2 == 0 else -1
+    ang0 = 12 + (seed % 5) * 6
     for i in range(min(n, 2)):
-        ox = (W * 0.10 if side > 0 else W * 0.90) + i * side * W * 0.28
-        wtop = 70 + i * 20; ang = math.radians((16 + i * 10) * side)
+        ox = (W * 0.10 if side > 0 else W * 0.90) + i * side * W * 0.30
+        wtop = 60 + i * 16; ang = math.radians((ang0 + i * 14) * side)
         ex = ox + H * 1.3 * math.tan(ang)
-        a = int(255 * 0.10)
-        poly = [(ox * SS, 0), ((ox + side * wtop) * SS, 0), ((ex + side * 150) * SS, H * SS), ((ex - side * 60) * SS, H * SS)]
+        a = int(255 * 0.07)
+        poly = [(ox * SS, 0), ((ox + side * wtop) * SS, 0), ((ex + side * 130) * SS, H * SS), ((ex - side * 50) * SS, H * SS)]
         dd.polygon(poly, fill=(236, 226, 204, a))
-    lay = lay.filter(ImageFilter.GaussianBlur(36 * SS))
+    lay = lay.filter(ImageFilter.GaussianBlur(46 * SS))
     return C.over(img, C.done(lay)).convert("RGB")
 def _three_layer_base(seed, t, tt=0.0, d=3.0, fg_for_bg=None):
     """слои 0+1: фон-видео тускло сквозь полупрозрачную бумагу + свеча + пыль + лучи — база, на
