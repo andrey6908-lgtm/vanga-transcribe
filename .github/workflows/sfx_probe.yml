@@ -1,0 +1,63 @@
+name: sfx_probe
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "описание звука"
+        default: "a handful of gold coins falling onto a wooden table, close up, dry, no music"
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: умеет ли движок делать звуковые эффекты
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+          PROMPT: ${{ inputs.prompt }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          URL = (os.environ.get("VOICEGEN_API_URL") or "https://api.qw1voicegencore.pro").rstrip("/")
+          KEY = os.environ["VOICEGEN_API_KEY"]; P = os.environ["PROMPT"]
+
+          def req(method, path, body=None, raw=False):
+              r = urllib.request.Request(URL + path, data=json.dumps(body).encode() if body is not None else None, method=method)
+              r.add_header("X-API-Key", KEY)
+              if body is not None: r.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(r, timeout=120) as resp:
+                  b = resp.read()
+              return b if raw else json.loads(b.decode())
+
+          # 1) есть ли отдельный раздел под звуки
+          for path in ("/api/v1/client/sound-effects", "/api/v1/client/sfx", "/api/v1/client/sounds",
+                       "/api/v1/client/music", "/api/v1/client/generate/sound"):
+              try:
+                  print("GET %-36s → %s" % (path, str(req("GET", path))[:140]))
+              except urllib.error.HTTPError as e:
+                  print("GET %-36s → HTTP %s" % (path, e.code))
+              except Exception as e:
+                  print("GET %-36s → %s" % (path, str(e)[:80]))
+
+          # 2) задача со звуковым типом
+          bodies = [
+            ("tasks + type=sound_effect", {"text": P, "type": "sound_effect", "auto_start": True}),
+            ("tasks + kind=sfx",          {"text": P, "kind": "sfx", "auto_start": True}),
+            ("sound-effects POST",        None),
+          ]
+          for name, body in bodies:
+              try:
+                  if body is None:
+                      ans = req("POST", "/api/v1/client/sound-effects", {"text": P, "duration_seconds": 3})
+                  else:
+                      ans = req("POST", "/api/v1/client/tasks", body)
+                  print("%-28s ПРИНЯТО: %s" % (name, str(ans)[:200]))
+              except urllib.error.HTTPError as e:
+                  print("%-28s HTTP %s %s" % (name, e.code, e.read().decode("utf-8","replace")[:200]))
+              except Exception as e:
+                  print("%-28s %s" % (name, str(e)[:160]))
+          PY

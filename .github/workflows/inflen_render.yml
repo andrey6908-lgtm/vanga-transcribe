@@ -22,7 +22,7 @@ on:
         default: "13"
       zoom:
         description: "укрупнение объектов (1.0 = как есть)"
-        default: "1.45"
+        default: "1.25"
 permissions:
   contents: write
 jobs:
