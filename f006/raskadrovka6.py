@@ -516,6 +516,30 @@ def fix_malformed_dict_fields(frames, notes):
                     o.pop(field, None)
 
 
+# движок (f009/shot9.py) читает эти поля БЕЗ .get()-дефолта — их отсутствие ронет рендер KeyError'ом.
+REQUIRED_FIELDS_BY_TYPE = {"slovo": ["text"], "foto": ["asset"], "ikonka": ["name"],
+                            "obraz_dver": ["state"], "kartochki": ["items"], "volna": ["rect"],
+                            "dve_ramki": ["rect1", "rect2"], "shkala": ["years"], "titry": ["items"]}
+
+
+def drop_overlays_missing_required(frames, notes):
+    """наложение без обязательного поля нереализуемо буквально (напр. volna без rect — в данных
+    вместо rect стоят совсем другие поля "two"/"labels"/"mismatch", которых движок не понимает —
+    явно другая задумка автора, не просто опечатка). Нереализуемо = убрать целиком (не рендерить
+    случайный дефолт), решение — за режиссёром (список в докладе Д)."""
+    for f in frames:
+        keep = []
+        for o in f["overlays"]:
+            req = REQUIRED_FIELDS_BY_TYPE.get(o.get("type"))
+            if req and any(field not in o for field in req):
+                missing = [field for field in req if field not in o]
+                notes.append("НАЛОЖЕНИЕ УБРАНО: план %s — %s без обязательных полей %s (данные: %s) — нереализуемо буквально, нужно решение"
+                              % (f["id"], o["type"], missing, {k: v for k, v in o.items() if k != "type"}))
+                continue
+            keep.append(o)
+        f["overlays"] = keep
+
+
 def apply_dokument_word_fix(frames, notes):
     for f in frames:
         for o in f["overlays"]:
@@ -614,6 +638,7 @@ def convert(verbose=True):
     katalog6 = load_katalog6()
     photo_sources = load_photo_sources()
     fix_malformed_dict_fields(frames, notes)                             # поля-словари, пришедшие строкой — движок иначе падает
+    drop_overlays_missing_required(frames, notes)                        # наложения без обязательных полей движка — нереализуемо буквально
     auto_captions_and_plashka(frames, katalog6, photo_sources, notes)   # п.1 — подписи + plashka из bl
     rezone_text_conflicts(frames, notes)                                 # п.2 — текст-на-текст
     escalate_karta_size(frames, notes)                                   # п.2 — добивка: half/full-карта -> small
