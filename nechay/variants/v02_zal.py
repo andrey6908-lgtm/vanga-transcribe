@@ -87,8 +87,8 @@ def _bezel(frame_im, w, h):
     im = frame_im.resize((w, h), Image.LANCZOS).convert("RGB")
     a = np.asarray(im, np.float32)
     rows = np.arange(h)
-    sl = 1.0 - 0.05 * (rows % 3 == 0)[:, None]
-    a *= sl
+    sl = (1.0 - 0.05 * (rows % 3 == 0)).astype(np.float32)[:, None, None]
+    a = a * sl
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
     canvas = Image.new("RGB", (w + 16, h + 16), (40, 46, 50))
     canvas.paste(im, (8, 8))
