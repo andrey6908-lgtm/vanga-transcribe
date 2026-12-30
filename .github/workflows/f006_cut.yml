@@ -15,6 +15,14 @@ on:
         description: 'Релиз для результата'
         required: false
         default: 'f006-cuts'
+      mode:
+        description: 'cut (нарезка) / frames (по кадру) / sheet_from_frames (лист из готовых кадров релиза)'
+        required: false
+        default: 'cut'
+      out_name:
+        description: 'имя файла листа (только для sheet_from_frames)'
+        required: false
+        default: 'sheet.jpg'
 
 permissions:
   contents: write
@@ -36,13 +44,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg python3-pil >/dev/null
 
-      - name: Вырезка врезок (golos_<n>.mp4, без звука источника — звук только в voice.wav)
+      - name: Вырезка/кадры/лист
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: andrey6908-lgtm/vanga-transcribe
         run: |
           python3 f009/cut.py \
             --spec "${{ github.event.inputs.spec }}" \
-            --mode cut \
+            --mode "${{ github.event.inputs.mode }}" \
             --release-src "${{ github.event.inputs.release_src }}" \
-            --release-out "${{ github.event.inputs.release_out }}"
+            --release-out "${{ github.event.inputs.release_out }}" \
+            --out-name "${{ github.event.inputs.out_name }}"

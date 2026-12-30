@@ -27,6 +27,7 @@ id,t0,t1,block,kind,n,base,overlays,sounds,note). Чистый Python, без ff
  - "items": "FROM_SCENARIO" (у titры) заменяется на настоящий список раздела «Титры источников»
    сценария (25 пунктов, см. TITRY_ISTOCHNIKOV ниже)."""
 import os
+import re
 import glob
 import json
 
@@ -223,6 +224,118 @@ def build_caption_for_base(base, katalog6, photo_sources, notes):
             return None
         return {"who": " / ".join(parts)}
     return None
+
+
+def fix_literal_tsv_source(frames, photo_sources, notes):
+    """решение режиссёра 30.12, п.2: подпись печатала буквально «photo/sources.tsv» (так в самой
+    raskadrovka — автор оставил имя файла-реестра вместо значения из него). Заменяем на настоящий
+    домен из колонки «сайт» photo_sources.tsv, по имени фото в той же caption/foto (foto — по
+    своему asset; caption — по asset базы фото того же плана)."""
+    for f in frames:
+        base = f.get("base") or {}
+        for o in f["overlays"]:
+            if o.get("type") not in ("caption", "foto"):
+                continue
+            if o.get("source") != "photo/sources.tsv":
+                continue
+            asset = o.get("asset") if o.get("type") == "foto" else (base.get("asset") if base.get("type") == "photo" else None)
+            rec = None
+            if asset:
+                base_name = os.path.basename(asset)
+                rec = photo_sources.get(base_name)
+                if not rec:
+                    stem = os.path.splitext(base_name)[0]
+                    idx = _photo_sources_stem_index(photo_sources)
+                    fn2 = idx.get(stem) or idx.get(base_name)
+                    if fn2:
+                        rec = photo_sources.get(fn2)
+            new_source = (rec[2] if rec and rec[2] else None) or "архив"
+            notes.append("ТЕХТЕКСТ: план %s — %s.source 'photo/sources.tsv' -> %r (asset %r)"
+                          % (f["id"], o["type"], new_source, asset))
+            o["source"] = new_source
+
+
+_ARROW_RE = re.compile(r"\s*[→←]\s*")
+
+
+def replace_arrows_in_text(frames, notes):
+    """решение режиссёра 30.12, п.3: «→»/«←» рисуются пустым квадратом (нет глифа в шрифте) —
+    заменяем на тире «—» во ВСЕХ текстовых полях наложений (не трогаем служебные числовые/
+    координатные поля)."""
+    text_fields = ("text", "who", "where", "when", "word", "source", "podpis", "sub", "left",
+                   "right", "label", "query", "result", "left_text", "right_text", "line_en",
+                   "line_ru", "counter_text")
+    for f in frames:
+        for o in f["overlays"]:
+            for k in text_fields:
+                v = o.get(k)
+                if isinstance(v, str) and ("→" in v or "←" in v):
+                    new_v = _ARROW_RE.sub(" — ", v).strip()
+                    notes.append("СИМВОЛ: план %s — %s.%s %r -> %r (нет глифа стрелки в шрифте)"
+                                  % (f["id"], o["type"], k, v, new_v))
+                    o[k] = new_v
+            items = o.get("items")
+            if isinstance(items, list):
+                o["items"] = [(_ARROW_RE.sub(" — ", it).strip() if isinstance(it, str) and
+                                ("→" in it or "←" in it) else it) for it in items]
+
+
+# п.4 разбора режиссёра: t9u3_TjBCRY несёт вертикальную плашку по правому краю — cut_logo (только
+# зум+якорь по низу, НЕ режет бок) её не срезает; crop убирает боковые поля целиком.
+T9U3_CROP = {"x": 0.04, "y": 0.06, "w": 0.82, "h": 0.84}
+# Xli9DiZro9k (b-ролл, не врезка) — слева виден красный флажок/лого (возможно NEWS FRONT) по
+# В3-КАТАЛОГ; cut_logo=tl той же природы, бок не режет — убираем левое поле.
+XLI9_CROP = {"x": 0.14, "y": 0.06, "w": 0.82, "h": 0.84}
+
+
+def apply_side_logo_crops(frames, notes):
+    for f in frames:
+        base = f.get("base") or {}
+        if base.get("asset") == "t9u3_TjBCRY" and not base.get("crop"):
+            base["crop"] = dict(T9U3_CROP)
+            notes.append("ЧУЖОЙ ЗНАК: план %s — t9u3_TjBCRY, добавлен crop (вертикальная плашка по правому краю)" % f["id"])
+        elif base.get("asset") == "Xli9DiZro9k" and f.get("kind") != "golos" and not base.get("crop"):
+            base["crop"] = dict(XLI9_CROP)
+            notes.append("ЧУЖОЙ ЗНАК: план %s — Xli9DiZro9k (б-ролл), добавлен crop (флажок слева)" % f["id"])
+
+
+def apply_director_single_plan_fixes(frames, notes):
+    """три точечных решения режиссёра 30.12 по конкретным планам (не правила, разовые случаи)."""
+    for f in frames:
+        base = f.get("base") or {}
+        if f.get("n") == 7 and base.get("asset") == "7O3EUw8WqCE" and base.get("s0") == 190:
+            # п.6: план показывает картину с танком, а не Лимонова — другая секунда; плашка
+            # идентификации переносится в zone=bottom, чтобы закрыть титр источника «Франция»
+            # (сама по себе историческая подпись caption не меняется — year/source остаются).
+            base["s0"] = 198
+            for o in f["overlays"]:
+                if o.get("type") == "plashka" and o.get("zone") == "bl":
+                    o["zone"] = "bottom"
+            notes.append("ПЛАН: %s (n7, 2-й план) — s0 190->198, plashka bl->bottom (закрыть титр «Франция»)" % f["id"])
+        if f.get("n") == 7 and base.get("asset") == "7O3EUw8WqCE" and base.get("s0") == 250:
+            # п.5: символика партии (флаг+круг+лозунги) не размыта auto_flags — база заменена на
+            # чистый портретный кадр; иконка pen_sign остаётся, подпись упрощена до имени.
+            f["base"] = {"type": "photo", "asset": "limonov_portrety_05.jpg", "motion": "zoom_in"}
+            for o in f["overlays"]:
+                if o.get("type") == "caption":
+                    o.clear()
+                    o.update({"type": "caption", "who": "Эдуард Лимонов"})
+            notes.append("ПЛАН: %s (n7, 3-й план) — база заменена на фото limonov_portrety_05.jpg (символика партии не размывалась)" % f["id"])
+
+
+def replace_volna_with_kartochki(frames, notes):
+    """п.9 разбора режиссёра: n185 план 2 (volna two/labels/mismatch, нереализуемо буквально,
+    наложение было убрано drop_overlays_missing_required) — по его резервному варианту (если нет
+    времени на две диаграммы) заменяется на kartochki с теми же подписями 1992/2018, 2018
+    подсвечен (это и есть «несовпадение», mismatch)."""
+    for f in frames:
+        base = f.get("base") or {}
+        if f.get("n") == 185 and base.get("asset") == "pozner_bsPabPUf_Xk" and base.get("s0") == 2107:
+            has_overlay = bool(f["overlays"])
+            if not has_overlay:
+                f["overlays"].append({"type": "kartochki", "items": ["1992", "2018"], "highlight": [1],
+                                       "effect": "podsvetka", "zone": "center"})
+                notes.append("ЗАМЕНА: план %s (n185, volna two/labels) — kartochki 1992/2018 (резервный вариант, не две диаграммы — не хватило времени)" % f["id"])
 
 
 def auto_captions_and_plashka(frames, katalog6, photo_sources, notes):
@@ -639,6 +752,11 @@ def convert(verbose=True):
     photo_sources = load_photo_sources()
     fix_malformed_dict_fields(frames, notes)                             # поля-словари, пришедшие строкой — движок иначе падает
     drop_overlays_missing_required(frames, notes)                        # наложения без обязательных полей движка — нереализуемо буквально
+    replace_volna_with_kartochki(frames, notes)                           # п.9 — n185 резерв: kartochki вместо volna
+    apply_director_single_plan_fixes(frames, notes)                       # пп.5,6 — n7 точечные решения режиссёра
+    apply_side_logo_crops(frames, notes)                                  # п.4 — t9u3_TjBCRY/Xli9DiZro9k боковые плашки
+    fix_literal_tsv_source(frames, photo_sources, notes)                  # п.2 — caption печатала буквально "photo/sources.tsv"
+    replace_arrows_in_text(frames, notes)                                 # п.3 — «→»/«←» пустым квадратом, нет глифа
     auto_captions_and_plashka(frames, katalog6, photo_sources, notes)   # п.1 — подписи + plashka из bl
     rezone_text_conflicts(frames, notes)                                 # п.2 — текст-на-текст
     escalate_karta_size(frames, notes)                                   # п.2 — добивка: half/full-карта -> small

@@ -19,6 +19,7 @@ os.environ.setdefault("KINO_ARCHIV", os.path.join(HERE, "archiv"))
 import shot9 as S          # noqa: E402
 import render9             # noqa: E402
 import gates6               # noqa: E402  — сам тянет gates9 + ov6/ikon6/zvuk6 (регистрация наложений)
+import ov6                  # noqa: E402  — уже в sys.modules через gates6, нужен для blur-check (_orig_render_base)
 
 RASK_PATH = os.path.join(HERE, "raskadrovka.json")
 VOICE_PATH = os.path.join(HERE, "voice", "voice.wav")
@@ -40,8 +41,63 @@ def main():
                      help="ПРОВЕРКА наложений: один кадр (середина плана) на КАЖДЫЙ план всей раскадровки "
                           "(все 12 блоков, 373 плана) -> лист(ы) out/overlays_check*.jpg. Не рендер (без звука/ffmpeg-кодирования видео) — "
                           "только PIL-кадры, как контактный лист. Гейты по всем блокам прогоняются перед этим как обычно.")
+    ap.add_argument("--icon-sheet", action="store_true", help="лист всех иконок ikon9+ikon6 -> out/ikonki.jpg")
+    ap.add_argument("--blur-check", action="store_true",
+                     help="план Р5: лист ДО/ПОСЛЕ размытия для всех планов с base.blur -> out/blur_sheet.jpg")
+    ap.add_argument("--karta-sheet", action="store_true",
+                     help="план П8: один кадр (последняя секунда плана) на каждый план с наложением karta -> out/karty_sheet.jpg")
     a = ap.parse_args()
     path = a.raskadrovka or RASK_PATH
+    if a.icon_sheet:
+        render9.OUT = OUT
+        render9.do_icon_sheet(out_dir=OUT)
+        return
+    if a.blur_check:
+        gates6.run(path, None)
+        frames_all = S.close_gaps(S.load(path))
+        candidates = [f for f in sorted(frames_all, key=lambda x: x["t0"]) if (f.get("base") or {}).get("blur")]
+        if not candidates:
+            print("ПРОВЕРКА РАЗМЫТИЯ: ни одного плана с base.blur не найдено")
+            return
+        imgs = []
+        used_now = set()
+        for i, fr in enumerate(candidates):
+            tmid = (float(fr["t0"]) + float(fr["t1"])) / 2.0
+            trel, durrel = tmid - float(fr["t0"]), float(fr["t1"]) - float(fr["t0"])
+            before = ov6._orig_render_base(fr["base"], trel, durrel, fr)
+            after = S.render_base(fr["base"], trel, durrel, fr)
+            used_now |= set(S.used_files(fr))
+            if i % 8 == 0:
+                S.close_unused(used_now)
+                used_now = set()
+            imgs.append((before.resize((320, 180)), "%s ДО" % fr["id"]))
+            imgs.append((after.resize((320, 180)), "%s ПОСЛЕ" % fr["id"]))
+        os.makedirs(OUT, exist_ok=True)
+        paths = render9.sheet_from_frames(imgs, os.path.join(OUT, "blur_sheet.jpg"), cols=6, rows_per_sheet=6, tile_w=320, tile_h=180)
+        print("ПРОВЕРКА РАЗМЫТИЯ: %d планов (x2 до/после), лист(ы): %s" % (len(candidates), ", ".join(paths)))
+        return
+    if a.karta_sheet:
+        gates6.run(path, None)
+        frames_all = S.close_gaps(S.load(path))
+        candidates = [f for f in sorted(frames_all, key=lambda x: x["t0"])
+                      if any(o.get("type") == "karta" for o in f.get("overlays", []))]
+        if not candidates:
+            print("ПРОВЕРКА КАРТ: ни одного плана с karta не найдено")
+            return
+        imgs = []
+        used_now = set()
+        for i, fr in enumerate(candidates):
+            tlast = max(0.0, float(fr["t1"]) - float(fr["t0"]) - 0.08)   # последняя секунда плана — всё уже загорелось
+            im = S.compose(fr, float(fr["t0"]) + tlast)
+            used_now |= set(S.used_files(fr))
+            if i % 8 == 0:
+                S.close_unused(used_now)
+                used_now = set()
+            imgs.append((im.resize((320, 180)), "%s" % fr["id"]))
+        os.makedirs(OUT, exist_ok=True)
+        paths = render9.sheet_from_frames(imgs, os.path.join(OUT, "karty_sheet.jpg"), cols=6, rows_per_sheet=6, tile_w=320, tile_h=180)
+        print("ПРОВЕРКА КАРТ: %d планов, лист(ы): %s" % (len(candidates), ", ".join(paths)))
+        return
     if a.check_overlays:
         gates6.run(path, None)
         frames_all = S.close_gaps(S.load(path))

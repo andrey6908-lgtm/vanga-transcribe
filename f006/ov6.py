@@ -45,6 +45,9 @@ _orig_resolve_asset = S.resolve_asset
 _ASSET_ALIASES_F006 = {"2018_pozner_2130": "pozner_stopframe_2130.png"}
 
 
+_GOLOS_ID_RE = re.compile(r"^golos_(\d+)$")
+
+
 def _resolve_asset_f006(asset_id):
     if asset_id == _VOICE_SENTINEL:
         p = os.path.join(HERE, "voice", "voice.wav")
@@ -53,6 +56,17 @@ def _resolve_asset_f006(asset_id):
         p2 = _orig_resolve_asset(_ASSET_ALIASES_F006[asset_id])
         if p2:
             return p2
+    if _GOLOS_ID_RE.match(asset_id):
+        # НАСТОЯЩИЙ БАГ, найден по докладу режиссёра (проба блока 1, n1/n5 показывали не ту
+        # врезку): f009.resolve_asset ищет по ПОДСТРОКЕ (basename.startswith(asset_id)) — "golos_1"
+        # является префиксом "golos_117"/"golos_119"/.../"golos_197" (ЛЮБОЙ golos_1XX), "golos_5"
+        # префикс "golos_50". Поиск по каталогу архива (os.walk, порядок файловой системы, не
+        # алфавитный) мог взять ЛЮБОЙ из них первым — отсюда НЕ ТА врезка под plenka. Для golos_<n>
+        # нужно ТОЧНОЕ совпадение имени файла (без расширения), не префикс.
+        for p in S._asset_index():
+            if os.path.splitext(os.path.basename(p))[0] == asset_id:
+                return p
+        return None
     return _orig_resolve_asset(asset_id)
 
 
@@ -563,7 +577,7 @@ def ov_chislo_ext(ov, t, dur, frame):
         years = ov.get("years", [])
         extra = ov.get("text", "")
         f = C.font("head_r", 56)
-        yrs_txt = " → ".join(str(y_) for y_ in years)
+        yrs_txt = " — ".join(str(y_) for y_ in years)
         d.text((x, y - 50), yrs_txt, font=f, fill=(240, 238, 234, int(230 * k)), anchor="mm")
         if extra:
             f2 = C.font("head", 70)
@@ -586,9 +600,132 @@ def ov_chislo_ext(ov, t, dur, frame):
         f = C.font("head", 160)
         d.text((x, y), str(cur), font=f, fill=(204, 34, 30, int(255 * k)), anchor="mm")
         f2 = C.font("head_r", 34)
-        sub = " → ".join(v for v in (a_, b_) if v)
+        sub = " — ".join(v for v in (a_, b_) if v)
         d.text((x, y + 110), sub, font=f2, fill=(200, 200, 204, int(220 * k)), anchor="mm")
     return im
+
+
+# ═══════════════════════════════════════════════════════ НАСТОЯЩИЙ БАГ (п.5 разбора режиссёра):
+# base.blur НИГДЕ не читался — ни в f009/shot9.py, ни в f006/ov6.py (поле просто игнорировалось).
+# «auto_flags не сработал», потому что его не было вообще. Детектор — по HSV (красный насыщенный
+# тон), размытие 30px только по найденной маске (растянутой/сглаженной), либо явный список зон
+# {x,y,w,h} (доли кадра), если автоопределение не нужно/не найдёт.
+import numpy as _np
+
+
+def _red_flag_mask(img):
+    hsv = _np.asarray(img.convert("HSV"))
+    h, s, v = hsv[..., 0].astype(_np.int16), hsv[..., 1], hsv[..., 2]
+    red = ((h < 10) | (h > 245)) & (s > 90) & (v > 60)
+    return red
+
+
+def _blur_by_mask_bool(img, mask_bool, amount=30):
+    if not mask_bool.any():
+        return img, False
+    mask = Image.fromarray((mask_bool * 255).astype("uint8"), "L")
+    mask = mask.filter(ImageFilter.MaxFilter(15))        # разрастить маску на края полотнища
+    mask = mask.filter(ImageFilter.GaussianBlur(10))      # сгладить границу размытия
+    blurred = img.filter(ImageFilter.GaussianBlur(amount))
+    out = img.copy()
+    out.paste(blurred, (0, 0), mask)
+    return out, True
+
+
+def _blur_by_zones(img, zones):
+    w, h = img.size
+    mask = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(mask)
+    for z in zones:
+        x0, y0 = int(z.get("x", 0.0) * w), int(z.get("y", 0.0) * h)
+        x1, y1 = x0 + int(z.get("w", 0.1) * w), y0 + int(z.get("h", 0.1) * h)
+        d.rectangle([x0, y0, x1, y1], fill=255)
+    blurred = img.filter(ImageFilter.GaussianBlur(30))
+    out = img.copy()
+    out.paste(blurred, (0, 0), mask)
+    return out
+
+
+_orig_render_base = S.render_base
+
+
+def render_base_f006(base, t, dur, frame, size=None):
+    img = _orig_render_base(base, t, dur, frame, size=size)
+    blur_spec = base.get("blur")
+    if blur_spec == "auto_flags":
+        mask_bool = _red_flag_mask(img)
+        img, _hit = _blur_by_mask_bool(img, mask_bool)
+    elif isinstance(blur_spec, list):
+        img = _blur_by_zones(img, blur_spec)
+    return img
+
+
+S.render_base = render_base_f006
+
+
+# ═══════════════════════════════════════════════════════ karta: зоны по ключу (п.8 разбора
+# режиссёра). Данные F006 задают зону региона строкой {"zones":[{"key":"krym"}]} / "region_key" —
+# shot9.ov_karta понимает только буквальные координаты ("coords":[{lon,lat},...]), ключ ей
+# незнаком → zone.get("coords",[]) пусто → область не подсвечивается вообще (вся Украина одним
+# цветом, его слово точно про это). Разворачиваем ключ в условный прямоугольник lon/lat САМИ, ДО
+# вызова оригинальной ov_karta (это «карта условная», как и подписано на каждой карте — грубый
+# бокс, не точная граница региона, у нас нет областного geojson, только страновой в f009). Заодно
+# на size="small" отключаем подписи морей (двигать их некуда, "ЧЁРНОЕ МОРЕ" накладывалась на дату) —
+# временно обнуляем S.NAMED_SEAS только на время вызова, список тот же объект, не копия.
+REGION_KEY_BBOX = {
+    "krym": (32.5, 44.4, 36.6, 46.2),
+    "sevastopol": (33.4, 44.5, 33.75, 44.7),
+    "harkov": (35.0, 49.0, 38.0, 50.6),
+    "donbass": (37.0, 47.0, 40.3, 49.4),
+    "doneck": (36.5, 46.9, 38.9, 49.0),
+    "lugansk": (38.0, 48.0, 40.3, 49.9),
+    "zaporozhe": (34.5, 46.6, 37.0, 48.0),
+    "herson": (32.0, 45.9, 34.9, 47.4),
+    "nikolaev": (30.8, 46.3, 33.5, 48.0),
+    "odessa": (28.3, 45.2, 31.0, 47.8),
+    "dnepr": (33.5, 47.5, 36.5, 49.2),
+    "levoberezhie": (33.5, 46.6, 40.3, 50.6),
+    "donbass_tret": (38.5, 47.8, 40.3, 49.0),
+    "donbass_dve_treti": (37.0, 47.0, 38.5, 49.4),
+    "devyat_oblastey": (28.3, 45.2, 40.3, 50.6),
+    "sev_kazahstan": (66.0, 52.5, 72.0, 55.5),
+    "kazahstan_sever_zapad": (60.0, 50.5, 68.0, 53.5),
+    "pridnestrovie": (29.0, 46.3, 29.9, 47.8),
+}
+
+
+def _bbox_coords(bbox):
+    lon0, lat0, lon1, lat1 = bbox
+    return [{"lon": lon0, "lat": lat0}, {"lon": lon1, "lat": lat0}, {"lon": lon1, "lat": lat1}, {"lon": lon0, "lat": lat1}]
+
+
+def ov_karta_f006(ov, t, dur, frame):
+    ov2 = dict(ov)
+    zones = ov2.get("zones")
+    if zones:
+        new_zones = []
+        for z in zones:
+            z = dict(z)
+            if z.get("key") and not z.get("coords"):
+                bbox = REGION_KEY_BBOX.get(z["key"])
+                if bbox:
+                    z["coords"] = _bbox_coords(bbox)
+                    z.setdefault("name", "")
+            new_zones.append(z)
+        ov2["zones"] = new_zones
+    elif ov2.get("region_key") and not ov2.get("region"):
+        bbox = REGION_KEY_BBOX.get(ov2["region_key"])
+        if bbox:
+            ov2["zones"] = [{"coords": _bbox_coords(bbox), "name": ""}]
+    small = ov2.get("size") == "small"
+    if small:
+        saved = list(S.NAMED_SEAS)
+        S.NAMED_SEAS[:] = []
+        try:
+            return S.ov_karta(ov2, t, dur, frame)
+        finally:
+            S.NAMED_SEAS[:] = saved
+    return S.ov_karta(ov2, t, dur, frame)
 
 
 NEW_OVERLAYS = {
@@ -597,7 +734,7 @@ NEW_OVERLAYS = {
     "prozhektor": ov_prozhektor, "poisk": ov_poisk, "begunok": ov_begunok, "lupa": ov_lupa,
     "shtorka": ov_shtorka, "sklon": ov_sklon, "shtampy_v_kadr": ov_shtampy_v_kadr,
     "gazeta_polosa": ov_gazeta_polosa, "kletki": ov_kletki, "treshchiny": ov_treshchiny,
-    "formulyar": ov_formulyar, "chislo": ov_chislo_ext,
+    "formulyar": ov_formulyar, "chislo": ov_chislo_ext, "karta": ov_karta_f006,
 }
 
 S.OVERLAY.update(NEW_OVERLAYS)

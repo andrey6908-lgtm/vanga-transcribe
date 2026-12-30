@@ -112,6 +112,25 @@ def gate_symbol_blur(frames, bad):
                             % (f["id"], asset, s0, a, b))
 
 
+# п.2 разбора режиссёра 30.12: подпись печатала буквально «photo/sources.tsv» — gates9.TECH_RE не
+# ловит .tsv (список расширений там без него) и не ловит «/»/«_» сами по себе. Отдельный, более
+# жёсткий гейт именно для caption/foto (там читаемый текст на экране, не служебный id/путь нигде
+# больше не должен быть виден) — техтекст в остальных типах по-прежнему ловит gates9.gate_tech_text.
+import re as _re
+CAPTION_TECH_RE = _re.compile(r"\.(tsv|json|jpg|jpeg|png|py|mp4|webm|mkv|wav|txt)\b|[/_]")
+
+
+def gate_caption_tech_text(frames, bad):
+    for f in frames:
+        for ov in f.get("overlays", []):
+            if ov.get("type") not in ("caption", "foto"):
+                continue
+            for k in ("who", "source", "year"):
+                v = ov.get(k)
+                if isinstance(v, str) and CAPTION_TECH_RE.search(v):
+                    bad.append("ТЕХТЕКСТ В ПОДПИСИ: план %s — %s.%s=%r" % (f["id"], ov["type"], k, v))
+
+
 def note_ducguu_face_window(frames, notes):
     hits = []
     for f in frames:
@@ -136,6 +155,7 @@ def run(path=None, block=None):
     bad, notes = [], []
     gate_banned_assets(frames, bad)
     gate_symbol_blur(frames, bad)
+    gate_caption_tech_text(frames, bad)
     note_ducguu_face_window(frames_all, notes)
     report_path = os.path.join(HERE, "out", "gates6_report.json")
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
