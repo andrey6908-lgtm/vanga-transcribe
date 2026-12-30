@@ -1,0 +1,82 @@
+name: enstyle_proba
+on:
+  workflow_dispatch:
+    inputs:
+      styles:
+        description: "какие пробы считать: a,b,c"
+        default: "a,b,c"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        run: echo "list=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split(',')))" "${{ inputs.styles }}")" >> $GITHUB_OUTPUT
+  s:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        st: ${{ fromJson(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - name: шрифты
+        run: bash enstyle/fonts.sh
+      - name: голос английского канала — первые реплики
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd enstyle && mkdir -p out voice
+          gh release download inflen-voice -R ${{ github.repository }} -p voice_clips.tar --clobber
+          tar xf voice_clips.tar && rm voice_clips.tar
+          ls voice/clips | head -4
+      - name: дорожка на тридцать секунд
+        run: |
+          cd enstyle
+          python3 - <<'PY'
+          import subprocess, os
+          # пауза между репликами как в боевом таймлайне, плюс полторы секунды холодного старта
+          parts, pauses = [], {1: 0.42, 2: 0.60, 3: 0.46}
+          with open("list.txt", "w") as f:
+              f.write("file 'sil.wav'\n")
+              subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi","-i","anullsrc=r=44100:cl=mono","-t","1.5","voice/sil.wav"],check=True)
+              for n in (1,2,3):
+                  p = "voice/clips/seg_%03d.mp3" % n
+                  if not os.path.exists(p): continue
+                  w = "voice/s%d.wav" % n
+                  subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-ar","44100","-ac","1",w],check=True)
+                  f.write("file 's%d.wav'\n" % n)
+                  g = "voice/p%d.wav" % n
+                  subprocess.run(["ffmpeg","-y","-v","error","-f","lavfi","-i","anullsrc=r=44100:cl=mono","-t",str(pauses[n]),g],check=True)
+                  f.write("file 'p%d.wav'\n" % n)
+          PY
+          sed -i "s|file '|file 'voice/|g; s|file 'voice/voice/|file 'voice/|g" list.txt
+          cat list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -af "loudnorm=I=-16:TP=-1.5:LRA=11" -t 30 out/voice30.wav
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/voice30.wav
+      - name: проба ${{ matrix.st }}
+        run: |
+          cd enstyle
+          case "${{ matrix.st }}" in
+            a) python3 a_oneshot.py out/A_video.mp4; V=A ;;
+            b) python3 b_numbers.py out/B_video.mp4; V=B ;;
+            c) python3 c_physics.py out/C_video.mp4; V=C ;;
+          esac
+          ffmpeg -y -v error -i out/${V}_video.mp4 -i out/voice30.wav -map 0:v:0 -map 1:a:0 \
+            -c:v copy -c:a aac -b:a 192k -shortest out/STYLE_${V}.mp4
+          ls -la out/STYLE_${V}.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/STYLE_${V}.mp4
+      - name: в релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd enstyle
+          gh release view enstyle -R ${{ github.repository }} >/dev/null 2>&1 || gh release create enstyle -R ${{ github.repository }} -t "Пробы стиля английского канала" -n "три стиля по 30 секунд" || true
+          for f in out/STYLE_*.mp4; do [ -e "$f" ] && gh release upload enstyle "$f" -R ${{ github.repository }} --clobber; done
