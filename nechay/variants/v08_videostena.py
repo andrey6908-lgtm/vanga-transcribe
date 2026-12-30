@@ -30,7 +30,7 @@ import common as CM          # noqa: E402
 import core as C              # noqa: E402
 from kino import W, H         # noqa: E402
 
-CAPTION_PX = 32   # самая мелкая строчная буква подписи в этом варианте (гейт 3)
+CAPTION_PX = 46   # самая мелкая строчная буква подписи в этом варианте (гейт 3; «правило масштаба» 31.12 — подписи >=40px)
 
 GC, GR = 3, 3
 CW, CH = W // GC, H // GR
@@ -107,10 +107,42 @@ def _chrome(canvas, t, grid):
 
 
 def _caption(full, text):
+    # ДОПОЛНЕНИЕ 31.12 («правило масштаба»): подписи >=40px — берём с запасом 46
     if not text:
         return full
-    lay = C.text_layer([text.upper()], "head_l", 30, (210, 235, 225), 96, H - 70, "ls", 0.10)
+    lay = C.text_layer([text.upper()], "head_l", 46, (210, 235, 225), 96, H - 70, "ls", 0.10)
     return C.over(full, lay).convert("RGB")
+
+
+def _text_block(canvas, items, cy, track=0.08, pad=34, bg_rgb=(8, 10, 12), bg_a=195):
+    """items: [(text, px, color), ...] — стопка строк с ОБЩЕЙ плашкой-подложкой (не на весь кадр —
+    фон вокруг остаётся живым видео, не «пустым полем»); items уже не обрезаются (fit_lines только
+    переносит строки/уменьшает кегль, никогда не режет слово/букву — гейт 7)."""
+    probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    fitted = []
+    widths = []
+    total_h = 0.0
+    for text, px, color in items:
+        lines, px2 = C.fit_lines([text.upper()], "head", px, W / 2, "ms", track)
+        fitted.append((lines, px2, color))
+        for ln in lines:
+            f = C.font("head", int(px2 * C.SS))
+            widths.append(C.text_w(probe, ln, f, track) / C.SS)
+        total_h += px2 * 1.25 * len(lines)
+    w = max(widths) if widths else 10
+    y0, y1 = cy - total_h / 2 - pad, cy + total_h / 2 + pad
+    x0, x1 = W / 2 - w / 2 - pad * 1.4, W / 2 + w / 2 + pad * 1.4
+    plate = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(plate).rounded_rectangle([x0, y0, x1, y1], radius=22, fill=bg_rgb + (bg_a,))
+    canvas = C.over(canvas, plate).convert("RGB")
+    yy = y0 + pad
+    for lines, px2, color in fitted:
+        for ln in lines:
+            yy += px2 * 1.0
+            lay = C.text_layer([ln], "head", px2, color, W / 2, yy, "ms", track)
+            canvas = C.over(canvas, lay).convert("RGB")
+            yy += px2 * 0.25
+    return canvas
 
 
 def _show(tt, d, t, main_img, seed, corner=None):
@@ -152,16 +184,19 @@ def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, move="in", vzoom=0.0, c
 
 
 def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, plate=None, **kw):
-    bgimg = CM.Kn.shade(_bg(dict(bg=bg), tt, d), top=0, bottom=H)
+    # «правило масштаба» 31.12: главный элемент (карточка документа) >=60% площади кадра,
+    # фон вокруг — живое видео (не затемнено в плоское поле, лишь лёгкая нижняя подсветка под подпись)
+    bgimg = CM.Kn.shade(_bg(dict(bg=bg), tt, d), bottom=int(H * 0.3))
     try:
         page_im = CM.Kn.doc_img(page).convert("RGB")
     except Exception:
         page_im = Image.new("RGB", (1200, 700), (40, 42, 46))
-    cw = int(W * 0.52)
-    ch = int(cw * page_im.size[1] / max(1, page_im.size[0]))
+    maxw, maxh = int(W * 0.9), int(H * 0.82)
+    s = min(maxw / max(1, page_im.size[0]), maxh / max(1, page_im.size[1]))
+    cw, ch = max(1, int(page_im.size[0] * s)), max(1, int(page_im.size[1] * s))
     card = page_im.resize((cw, ch), Image.LANCZOS)
     canvas = bgimg.copy()
-    px0, py0 = (W - cw) // 2, int(H * 0.5 - ch / 2) - 20
+    px0, py0 = (W - cw) // 2, int(H * 0.46 - ch / 2)
     canvas.paste(card, (px0, py0))
     d_ = ImageDraw.Draw(canvas)
     d_.rectangle([px0 - 3, py0 - 3, px0 + cw + 3, py0 + ch + 3], outline=(110, 200, 190), width=3)
@@ -175,75 +210,78 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, plate=None, **kw):
     canvas = _caption(canvas, sub_txt) if sub_txt else canvas
     if plate:
         was, now = plate
-        lay = C.text_layer(["%s → %s" % (was, now)], "head_l", 26, (150, 220, 205), W - 96, 70, "rs", 0.10)
+        lay = C.text_layer(["%s → %s" % (was, now)], "head_l", 46, (150, 220, 205), W - 96, 70, "rs", 0.10)
         canvas = C.over(canvas, lay).convert("RGB")
     return _show(tt, d, t, canvas, page, corner=None)
 
 
 def sh_title(tt, d, t, bg, name, sub=None, px=92, **kw):
-    bgimg = CM.Kn.shade(_bg(dict(bg=bg), tt, d), bottom=H)
-    lay = C.text_layer([name.upper()], "head", 56, (205, 235, 225), W / 2, H * 0.47, "ms", 0.06)
-    canvas = C.over(bgimg, lay).convert("RGB")
+    # ДОПОЛНЕНИЕ 31.12: заголовок >=120px по высоте прописной — держим кегль 170 (с запасом),
+    # плашка под текст, а не затемнение всего кадра — фон остаётся живым видео
+    bgimg = _bg(dict(bg=bg), tt, d)
+    items = [(name, 170, (205, 235, 225))]
     if sub:
-        lay2 = C.text_layer([sub.upper()], "head_l", 32, (140, 185, 175), W / 2, H * 0.47 + 58, "ms", 0.10)
-        canvas = C.over(canvas, lay2).convert("RGB")
+        items.append((sub, 50, (150, 195, 185)))
+    canvas = _text_block(bgimg, items, H * 0.5, track=0.06)
     return _show(tt, d, t, canvas, name, corner=None)
 
 
 def sh_word(tt, d, t, bg, text, px=150, **kw):
-    bgimg = CM.Kn.shade(_bg(dict(bg=bg), tt, d), top=H, bottom=H)
-    txt = text.upper()
-    reveal = C.clamp(tt / 0.35)
-    n = max(1, int(round(len(txt) * reveal)))
-    shown = txt[:n] + ("▌" if reveal < 1.0 else "")
-    sz = min(px, 92)
-    lay = C.text_layer([shown], "head", sz, (130, 255, 180), W / 2, H * 0.55, "ms", 0.10)
-    canvas = C.over(bgimg, lay).convert("RGB")
+    # ИСПРАВЛЕНИЕ 31.12 (гейт 7 «нет обрезанных слов»): раньше слово печаталось по буквам
+    # (reveal) — в момент пробы могла попасть НЕДОПИСАННАЯ строка, это и есть обрезка. Текст
+    # теперь выходит ЦЕЛИКОМ сразу (движение — быстрый всплеск масштаба/прозрачности, не обрезка).
+    bgimg = _bg(dict(bg=bg), tt, d)
+    a = C.clamp(tt / 0.12)
+    canvas = _text_block(bgimg, [(text, max(px, 170), (130, 255, 180))], H * 0.52, track=0.08)
+    if a < 1.0:
+        canvas = Image.blend(bgimg, canvas, a)
     return _show(tt, d, t, canvas, text, corner=None)
 
 
 def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **kw):
-    bgimg = CM.Kn.shade(_bg(dict(bg=bg), tt, d), top=H, bottom=H)
-    lay = C.text_layer([str(value).upper()], "head", min(px, 160), (255, 205, 120), W / 2, H * 0.52, "ms", 0.04)
-    canvas = C.over(bgimg, lay).convert("RGB")
+    bgimg = _bg(dict(bg=bg), tt, d)
+    items = []
     if top:
-        lay2 = C.text_layer([top.upper()], "head_l", 34, (205, 205, 210), W / 2, H * 0.52 - 150, "ms", 0.08)
-        canvas = C.over(canvas, lay2).convert("RGB")
+        items.append((top, 46, (205, 205, 210)))
+    items.append((str(value), max(px, 170), (255, 205, 120)))
     if bottom:
-        lay3 = C.text_layer([bottom.upper()], "head_l", 34, (205, 205, 210), W / 2, H * 0.52 + 70, "ms", 0.08)
-        canvas = C.over(canvas, lay3).convert("RGB")
+        items.append((bottom, 46, (205, 205, 210)))
+    canvas = _text_block(bgimg, items, H * 0.52, track=0.04)
     return _show(tt, d, t, canvas, str(value), corner=None)
 
 
 def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, **kw):
+    # ДОПОЛНЕНИЕ 31.12: карта — главный элемент >=60% площади (было — три мелкие плашки в чёрном
+    # поле); теперь области — полосы почти во весь кадр, пустого поля по краям <=35%.
     canvas = Image.new("RGB", (W, H), (10, 13, 16))
     parts = sorted(parts or [])
     names = {"galich": "ГАЛИЧИНА", "bukov": "БУКОВИНА", "zakarp": "ЗАКАРПАТЬЕ"}
-    cols = [(70, 150, 150), (150, 110, 70), (110, 150, 90)]
+    cols = [(60, 140, 140), (150, 108, 64), (96, 140, 84)]
     n = max(1, len(parts))
-    seg_w = int(W * 0.6 / n)
-    x0 = int(W * 0.2)
-    k = C.clamp(tt / max(0.6, d * 0.6))
-    gap = int(40 * k)
+    gap = 14
+    seg_w = int((W * 0.94 - gap * (n - 1)) / n)
+    x0 = int(W * 0.03)
+    y0, y1 = int(H * 0.16), int(H * 0.88)
+    k = C.clamp(tt / max(0.4, d * 0.5))
     d_ = ImageDraw.Draw(canvas)
     for i, p in enumerate(parts):
-        off = gap * (i - (n - 1) / 2.0)
-        x = x0 + i * seg_w + int(off)
-        d_.rectangle([x, int(H * 0.3), x + seg_w - 10, int(H * 0.7)], fill=cols[i % len(cols)])
-        C.tracked(d_, x + seg_w // 2, int(H * 0.52), names.get(p, p.upper()), C.font("head_l", 26), (18, 20, 22, 255), 0.04, "ms")
+        spread = int(26 * k * (i - (n - 1) / 2.0))
+        x = x0 + i * (seg_w + gap) + spread
+        d_.rectangle([x, y0, x + seg_w, y1], fill=cols[i % len(cols)])
+        lines, px2 = C.fit_lines([names.get(p, p.upper())], "head", 70, x + seg_w // 2, "ms", 0.04)
+        yy = (y0 + y1) / 2 + px2 / 2
+        for ln in lines:
+            C.tracked(d_, x + seg_w // 2, yy, ln, C.font("head", px2), (16, 18, 20, 255), 0.04, "ms")
+            yy += px2 * 1.2
     title = "РАЗДЕЛ ПО ОБЛАСТЯМ" if mode == "rezhem" else "КАРТА"
-    lay = C.text_layer([title], "head_l", 34, (160, 220, 205), W / 2, int(H * 0.24), "ms", 0.12)
-    canvas = C.over(canvas, lay).convert("RGB")
+    canvas = _text_block(canvas, [(title, 50, (200, 235, 225))], int(H * 0.08), track=0.12, pad=20)
     return _show(tt, d, t, canvas, "karta_ua", corner=None)
 
 
 def sh_narost(tt, d, t, bg_face, items, k=None, mode=None, **kw):
-    bgimg = CM.Kn.shade(_bg(dict(bg=bg_face), tt, d), top=int(H * 0.5))
-    lines = []
-    for it in items:
-        lines.append("> " + str(it).upper())
-    lay = C.text_layer(lines, "head_l", 32, (150, 230, 190), W - 96, 150, "rs", 0.08, lead=1.5)
-    canvas = C.over(bgimg, lay).convert("RGB")
+    bgimg = _bg(dict(bg=bg_face), tt, d)
+    lines_items = [("> " + str(it), 46, (150, 230, 190)) for it in items]
+    canvas = _text_block(bgimg, lines_items, H * 0.24, track=0.06, pad=26)
     return _show(tt, d, t, canvas, "narost", corner=None)
 
 
@@ -255,38 +293,37 @@ def _wave(w, h, seed, k):
 
 
 def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, **kw):
-    bgimg = CM.Kn.shade(_bg(dict(bg=bg), tt, d), top=H, bottom=H)
+    # оконные линии осциллографа — на ЖИВОМ ярком кадре (не на затемнённом в плоское поле);
+    # сами линии широкие и во весь кадр по ширине — это и есть «главный элемент», не мелочь на пустоте
+    bgimg = _bg(dict(bg=bg), tt, d)
     canvas = bgimg.copy()
     dr = ImageDraw.Draw(canvas)
-    for row, (y0, col) in enumerate([(int(H * 0.42), (110, 230, 210)), (int(H * 0.58), (230, 190, 110))]):
-        ys = _wave(W - 192, 90, 3 + row, min(1.0, tt / 0.6 + 0.3))
+    for row, (y0, col) in enumerate([(int(H * 0.40), (110, 230, 210)), (int(H * 0.60), (230, 190, 110))]):
+        ys = _wave(W - 192, 160, 3 + row, min(1.0, tt / 0.6 + 0.3))
         pts = [(96 + i, y0 + yy) for i, yy in enumerate(ys)]
-        dr.line(pts, fill=col, width=2)
+        dr.line(pts, fill=col, width=5)
     if gap:
         g0, g1 = gap
         span = max(0.01, t1 - t0)
         x0 = 96 + int((g0 - t0) / span * (W - 192))
         x1 = 96 + int((g1 - t0) / span * (W - 192))
-        dr.rectangle([x0, int(H * 0.36), x1, int(H * 0.64)], outline=(230, 90, 70), width=3)
+        dr.rectangle([x0, int(H * 0.30), x1, int(H * 0.70)], outline=(230, 90, 70), width=4)
         if title:
-            lay = C.text_layer([title.upper()], "head_l", 30, (230, 120, 100), (x0 + x1) / 2, int(H * 0.64) + 44, "ms", 0.10)
-            canvas = C.over(canvas, lay).convert("RGB")
-    lay2 = C.text_layer(["СВЕРКА ДОРОЖЕК ПО СЕКУНДАМ"], "head_l", 32, (150, 190, 185), 96, int(H * 0.24), "ls", 0.10)
-    canvas = C.over(canvas, lay2).convert("RGB")
+            canvas = _text_block(canvas, [(title, 48, (230, 150, 130))], int(H * 0.78), track=0.08, pad=22)
+    canvas = _text_block(canvas, [("СВЕРКА ДОРОЖЕК ПО СЕКУНДАМ", 46, (170, 215, 205))], int(H * 0.14), track=0.10, pad=22)
     return _show(tt, d, t, canvas, "golos", corner=None)
 
 
 def sh_pechat(tt, d, t, bg, text, year=None, **kw):
-    bgimg = CM.Kn.shade(_bg(dict(bg=bg), tt, d), top=H, bottom=H)
-    flash = max(0.0, 0.16 - tt) / 0.16
-    lay = C.text_layer([text.upper()], "head", 56, (255, 140, 110), W / 2, H * 0.52, "ms", 0.06)
-    canvas = C.over(bgimg, lay).convert("RGB")
-    if flash > 0:
-        a = np.asarray(canvas, np.float32) + flash * 160
-        canvas = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    bgimg = _bg(dict(bg=bg), tt, d)
+    flash = max(0.0, 0.14 - tt) / 0.14
+    items = [(text, 170, (255, 140, 110))]
     if year:
-        lay2 = C.text_layer([str(year)], "head_l", 32, (200, 200, 205), W / 2, H * 0.52 + 60, "ms", 0.10)
-        canvas = C.over(canvas, lay2).convert("RGB")
+        items.append((str(year), 46, (200, 200, 205)))
+    canvas = _text_block(bgimg, items, H * 0.52, track=0.06)
+    if flash > 0:
+        a = np.asarray(canvas, np.float32) + flash * 90
+        canvas = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
     return _show(tt, d, t, canvas, "pechat", corner=None)
 
 
