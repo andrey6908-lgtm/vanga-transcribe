@@ -777,14 +777,24 @@ def _okno_for_points_f006(points, zones=None, scale="city", lines=None):
     lats = [p["lat"] for p in all_pts] or [40, 60]
     lon0, lon1 = min(lons), max(lons)
     lat0, lat1 = min(lats), max(lats)
-    span_lon, span_lat = max(lon1 - lon0, 0.3), max(lat1 - lat0, 0.3)
-    pad_lon, pad_lat = span_lon * 0.25, span_lat * 0.25
-    # минимальный разумный охват, чтобы точка/крошечная область не разворачивалась в кадр
-    # размером с пиксель — не меньше ~2° (сопоставимо с областью среднего размера)
-    min_half = 1.0
-    half_lon = max(span_lon / 2 + pad_lon, min_half)
-    half_lat = max(span_lat / 2 + pad_lat, min_half * 0.68)
+    raw_span_lon, raw_span_lat = lon1 - lon0, lat1 - lat0
+    # настоящая зона/регион (bbox шире, чем пара соседних точек) — окно прямо по её bbox +25% (его
+    # прямое требование). Одна точка/кучка точек БЕЗ zone/region (просто город-маркер на карте) —
+    # так не считаем: окно в 2° (222км) вокруг одной точки почти всегда плоский безликий прямоугольник
+    # без берега/соседней страны (проверено по karty_sheet: Вуковар/Алтай/Сараево — голый прямоугольник).
+    # Для точек даём контекст побольше (как раньше у f009: ≥1500км «город», ≥3000км «страна»), но БЕЗ
+    # итеративного поиска «2 страны+море» — тот и разворачивал маленькие области до масштаба мира.
+    has_region = raw_span_lon > 0.5 or raw_span_lat > 0.5
     cx, cy = (lon0 + lon1) / 2, (lat0 + lat1) / 2
+    if has_region:
+        span_lon, span_lat = max(raw_span_lon, 0.3), max(raw_span_lat, 0.3)
+        pad_lon, pad_lat = span_lon * 0.25, span_lat * 0.25
+        half_lon = max(span_lon / 2 + pad_lon, 0.5)
+        half_lat = max(span_lat / 2 + pad_lat, 0.34)
+    else:
+        min_km = 3000.0 if scale == "country" else 1500.0
+        half_lon = (min_km / S.KM_PER_DEG) / 2
+        half_lat = half_lon * 0.68
     okno = K.Okno(lon=(cx - half_lon, cx + half_lon), lat=(cy - half_lat, cy + half_lat))
     _OKNO_CACHE_F006[key] = okno
     return okno
