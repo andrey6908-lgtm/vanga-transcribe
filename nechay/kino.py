@@ -186,7 +186,8 @@ def _bg_video_frame(fg_img, s=1.0):
     g = big.convert("L").convert("RGB")
     big = Image.blend(big, g, 0.65)
     arr = np.asarray(big, np.float32) * 0.30
-    arr[:, :, 0] *= 1.12; arr[:, :, 1] *= 1.00; arr[:, :, 2] *= 0.82   # тёплый оттенок свечи
+    # его слово 30.12 v5 («бумага ушла в грязно-серый»): тон ещё теплее — ближе к цвету свечи
+    arr[:, :, 0] *= 1.28; arr[:, :, 1] *= 0.92; arr[:, :, 2] *= 0.58   # тёплый оттенок свечи, сильнее
     big = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
     big = _zoom_img(big, s)
     x0, y0 = (big.size[0] - W) // 2, (big.size[1] - H) // 2
@@ -250,7 +251,9 @@ def _three_layer_base(seed, t, tt=0.0, d=3.0, fg_for_bg=None):
     paper_img = _zoom_img(_paper_bg(seed), 1.0 + base_zoom * 0.7 * k)
     if bgv is not None:
         bgv = _bg_video_frame(bgv, 1.0 + base_zoom * 0.4 * k)
-        base = Image.blend(bgv, paper_img, 0.60)   # бумага 60% поверх фона — фон просвечивает тускло
+        # его слово 30.12 v5 («бумага ушла в грязно-серый, фон просвечивает слишком сильно»): альфа
+        # бумаги 0.60 -> 0.80 — фон виден лишь намёком (~20%), бумага читается как плотный пергамент
+        base = Image.blend(bgv, paper_img, 0.80)
     else:
         base = paper_img
     base = _candle_light(base, t, seed % 3)
@@ -318,28 +321,45 @@ def _auto_caption(t):
                 "Венгрии": "Венгрия", "Румынии": "Румыния", "Украин": "Украина",
                 "Росси": "Россия", "Верхній": "Верхний Ясенов"}[w]
     return None
-# ───────────────────────── РАСКЛАДКИ ОКНА (правило 2, 30.12 v4): не одно окно по центру — набор
-# компоновок, чередуется по номеру плана раскадровки (здесь — через КАЖДЫЙ план, т.е. чаще, чем
-# «не реже чем через 2»). Второе окно (right_small/dual45) — тот же план другим кадрированием
-# (другой crop того же живого кадра) — заданием разрешено «того же плана/соседнего».
+# ───────────────────────── РАСКЛАДКИ ОКНА (правило 2, 30.12 v4; уточнение Андрея 30.12 v5 — «каша»
+# была не от двух ОКОН, а от двух ОДИНАКОВЫХ видео: второе окно только с ДРУГИМ материалом — другой
+# vid/foto-план раскадровки, не тот же кадр другим кропом). Компоновка чередуется по номеру плана
+# раскадровки. Если для second-раскладки не нашлось другого материала — план молча получает один из
+# одиночных видов (center70/left_text/wide85), второго окна не бывает (его слово 30.12 v5, п.1).
 _LAYOUTS = ["center70", "left_text", "right_small", "dual45", "wide85"]
+_SINGLE_LAYOUTS = ["center70", "left_text", "wide85"]
 _LAYOUT_DEFS = {
     "center70":    dict(wfrac=0.70, cx=0.47, cy=0.46, second=None),
-    "left_text":   dict(wfrac=0.55, cx=0.30, cy=0.46, second=None),
-    "right_small": dict(wfrac=0.55, cx=0.66, cy=0.44, second=dict(wfrac=0.26, cx=0.15, cy=0.80, crop=(0.30, 0.18, 0.74, 0.62))),
-    "dual45":      dict(wfrac=0.45, cx=0.27, cy=0.46, second=dict(wfrac=0.45, cx=0.74, cy=0.46, crop=(0.45, 0.08, 0.95, 0.80))),
+    "left_text":   dict(wfrac=0.62, cx=0.34, cy=0.46, second=None),   # его слово 30.12 v5: окно нигде не меньше 60%
+    "right_small": dict(wfrac=0.62, cx=0.64, cy=0.44, second=dict(wfrac=0.28, cx=0.15, cy=0.80)),
+    "dual45":      dict(wfrac=0.46, cx=0.27, cy=0.46, second=dict(wfrac=0.46, cx=0.74, cy=0.46)),
     "wide85":      dict(wfrac=0.85, cx=0.50, cy=0.47, second=None),
 }
 _LAST_OKNO_RECT = [(W * 0.47 - W * 0.35, H * 0.46 - H * 0.35, W * 0.47 + W * 0.35, H * 0.46 + H * 0.35)]
-def _window_card(win_src, wfrac, crop=None, sepia=False):
-    """готовит прямоугольную карточку окна (рамка чернилами) — без позиционирования/поворота."""
+def _other_live_frame(t, exclude_key):
+    """ближайший ДРУГОЙ живой план (vid/foto) из раскадровки — для второго окна (правило 1, 30.12 v5,
+    уточнение: второе окно — ДРУГОЙ материал, не кроп того же кадра). exclude_key — ключ текущего
+    плана (тот самый, что в archiv/video или archiv/foto) — планы с ТЕМ ЖЕ ключом не годятся."""
+    try:
+        cands = [r for r in SHOTS if r[1] in ("vid", "foto") and r[2].get("key") != exclude_key]
+    except Exception:
+        cands = []
+    if not cands:
+        return None
+    best = min(cands, key=lambda r: abs((r[0] + r[4]) / 2 - t))
+    kind, p = best[1], best[2]
+    dloc = max(0.1, best[4] - best[0]); tt_local = C.clamp(t - best[0], 0.0, dloc)
+    try:
+        if kind == "vid":
+            return live(("vid", p["key"], p.get("src", 0.0), dict(cx=p.get("cx", 0.5), cy=p.get("cy", 0.5), zoom=p.get("zoom", 0.06), move=p.get("move", "in"), bw=p.get("bw_"), speed=p.get("speed", 1.0), dark=p.get("dark", 0.0), vzoom=p.get("vzoom", 0.0))), tt_local, dloc)
+        return live(("foto", p["key"], dict(cx=p.get("cx", 0.5), cy=p.get("cy", 0.5), zoom=p.get("zoom", 0.10), move=p.get("move", "in"), bw=p.get("bw_"), dark=p.get("dark", 0.0))), tt_local, dloc)
+    except Exception:
+        return None
+def _window_card(win_src, wfrac, sepia=False):
+    """готовит прямоугольную карточку окна (рамка чернилами) — без позиционирования/поворота.
+    30.12 v5: кроп убран — второе окно теперь всегда ДРУГОЙ кадр целиком, не часть этого же."""
     ww = int(W * wfrac); wh = int(ww * H / W)
     win = win_src.convert("RGB")
-    if crop:
-        cw, ch = win.size
-        x0, y0, x1, y1 = int(crop[0] * cw), int(crop[1] * ch), int(crop[2] * cw), int(crop[3] * ch)
-        x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(cw, x1), min(ch, y1)
-        if x1 - x0 > 20 and y1 - y0 > 20: win = win.crop((x0, y0, x1, y1))
     if sepia:
         g = win.convert("L")
         win = Image.merge("RGB", (g.point(lambda v: min(255, int(v * 1.05 + 20))),
@@ -350,25 +370,35 @@ def _window_card(win_src, wfrac, crop=None, sepia=False):
     card.paste(win, (5, 5))
     ImageDraw.Draw(card).rectangle([3, 3, ww + 6, wh + 6], outline=C.INK + (255,), width=4)
     return card, ww, wh
-def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None, d=None, force_layout=None):
+def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None, d=None, force_layout=None, content_key=None):
     """кадр на пергаменте, ТРЁХСЛОЙНЫЙ (30.12 v4): фон-видео тускло сквозь бумагу → свеча/пыль/лучи →
     окно(а) хроники статичной рамкой с лёгким зумом; раскладка меняется по номеру плана (_LAYOUTS).
     img — уже готовое живое содержимое текущего плана (используется и как фон слоя 0, и в окне).
     force_layout — для видов со своими наложениями поверх ВСЕГО кадра независимо от окна (дорожка
     голоса sh_golos_dorozhka, нарост sh_narost — их оверлеи рисуются по фиксированным координатам
     кадра, не по rect окна) — держим «center70», чтобы оверлей не расходился с окном по месту/размеру.
+    content_key — ключ живого содержимого img (для сравнения с «другим» планом второго окна); по
+    умолчанию берётся str(ident) (у sh_vid/sh_foto ident и есть ключ).
     Его слово 29.12 v3 (правило 1): РАМКА ОКНА СТАТИЧНАЯ — наклон вычисляется ОДИН РАЗ на план (по
     ident/seed); tt (время от начала плана), если дано, — въезд окна (сдвиг + fade за 9 кадров)."""
     _zone_reset()
-    layout = _LAYOUT_DEFS[force_layout or _LAYOUTS[_shot_idx_at(t) % len(_LAYOUTS)]]
+    idx = _shot_idx_at(t)
+    layout_name = force_layout or _LAYOUTS[idx % len(_LAYOUTS)]
+    layout = _LAYOUT_DEFS[layout_name]
+    second_src = None
+    if layout.get("second") and force_layout is None:
+        excl = content_key if content_key is not None else str(ident)
+        second_src = _other_live_frame(t, excl)
+        if second_src is None:   # нет другого материала — молча одиночная раскладка (его слово 30.12 v5)
+            layout = _LAYOUT_DEFS[_SINGLE_LAYOUTS[idx % len(_SINGLE_LAYOUTS)]]
     out = _three_layer_base(seed, t, tt=tt or 0.0, d=d or 3.0, fg_for_bg=img).convert("RGBA")
     hv = hash(str(ident)) if ident is not None else seed
     ang = 0.7 if (hv % 2 == 0) else -0.7
     kin = C.seg(tt, 0.0, 0.36) if tt is not None else 1.0
     a_card = C.smoother(kin)
     main_rect = [None]
-    def _place(wd, flip, label_hv):
-        card, ww, wh = _window_card(img, wd["wfrac"], wd.get("crop"), sepia)
+    def _place(src_img, wd, flip, label_hv):
+        card, ww, wh = _window_card(src_img, wd["wfrac"], sepia)
         cx, cy = W * wd["cx"], H * wd["cy"]
         dx, dy = _zone_claim(cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
         cx, cy = cx + dx, cy + dy
@@ -383,9 +413,9 @@ def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None, d=
             r_, g_, b_, al_ = card_draw.split(); al_ = al_.point(lambda v: int(v * a_card)); card_draw = Image.merge("RGBA", (r_, g_, b_, al_))
         out.alpha_composite(card_draw, (int(cx - card_draw.size[0] / 2 + offx), int(cy - card_draw.size[1] / 2)))
         return (cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
-    main_rect[0] = _place(layout, 1, hv)
-    if layout.get("second"):
-        _place(layout["second"], -1, hv + 1)
+    main_rect[0] = _place(img, layout, 1, hv)
+    if layout.get("second") and second_src is not None:
+        _place(second_src, layout["second"], -1, hv + 1)
     _LAST_OKNO_RECT[0] = main_rect[0]
     return out.convert("RGB")
 def _okno_rect():
@@ -395,9 +425,9 @@ def _okno_rect():
     return _LAST_OKNO_RECT[0]
 _MOLFAR_LIMIT = 2
 def _molfar_text_portions(t0_abs, d):
-    """делит слова диктора, звучащие в окне [t0_abs, t0_abs+d) секунд куска, на порции по 6-9 слов
-    (правило 3, 30.12 v4: «порциями, темп ≤2,5 слова/с, держится до конца реплики»). Возвращает
-    список [rel_start, rel_end, text] — rel_* относительно t0_abs."""
+    """делит слова диктора, звучащие в окне [t0_abs, t0_abs+d) секунд куска, на порции ЦЕЛЫМИ ФРАЗАМИ
+    по 6-9 слов, минимум 5 (правило 3, 30.12 v5: короче 5 слов — объединять со следующей/предыдущей,
+    порция держится до конца своих слов). Возвращает список [rel_start, rel_end, text] — rel_* от t0_abs."""
     ws = sorted((w for w in WORDS if t0_abs - 0.05 <= w["start"] - T0 < t0_abs + d + 0.05), key=lambda w: w["start"])
     if not ws: return []
     groups, cur = [], []
@@ -406,7 +436,9 @@ def _molfar_text_portions(t0_abs, d):
         if len(cur) >= 7:
             groups.append(cur); cur = []
     if cur:
-        if groups and len(cur) < 4: groups[-1].extend(cur)
+        # его слово 30.12 v5 (правило 3): хвост короче 5 слов — присоединить к предыдущей порции
+        # (следующей у хвоста нет); если это единственная порция плана — остаётся как есть.
+        if groups and len(cur) < 5: groups[-1].extend(cur)
         else: groups.append(cur)
     out = [[g[0]["start"] - T0 - t0_abs, None, " ".join(w["word"] for w in g)] for g in groups]
     for i in range(len(out) - 1): out[i][1] = out[i + 1][0]
@@ -414,49 +446,40 @@ def _molfar_text_portions(t0_abs, d):
     return out
 def _molfar_page(tt, d, t):
     """замена повторного плана мольфара (profile prorok, >2 раза за минуту): фон слоя 0 — соседний
-    живой план (_three_layer_base без fg_for_bg); его цитата/текст раскадровки — порциями по словам,
-    синхронно с реальным таймингом диктора (WORDS), предыдущие порции остаются чуть бледнее выше
-    текущей (правило 3, 30.12 v4); год + маленькая сургучная печать."""
+    живой план (_three_layer_base без fg_for_bg); его цитата/текст раскадровки — ОДНОЙ порцией целой
+    фразой (6-9 слов), кегль ≥60px, одна-две строки по центру; держится до конца своих слов, прежние
+    порции НЕ показываются (правило 3, 30.12 v5 — «пусто и мелко» было в v4, чисто и крупно теперь)."""
     t0_abs = t - tt
     _zone_reset()
     bg = _three_layer_base(5, t, tt=tt, d=d, fg_for_bg=None)
     d_ = ImageDraw.Draw(bg)
-    maxw = W * 0.62; f = C.font("serif_i", 42); lh = 42 * 1.28
+    PX = 60; maxw = W * 0.72; f = C.font("serif_i", PX); lh = PX * 1.3
     portions = _molfar_text_portions(t0_abs, d)
     if portions:
         cur_idx = 0
         for i, (rs, re_, _txt) in enumerate(portions):
             if tt >= rs: cur_idx = i
-        blocks = []
-        for off in range(min(2, cur_idx), 0, -1):
-            idx = cur_idx - off
-            lines_p = C.wrap(portions[idx][2], "serif_i", 42, maxw, 0.0)[:2]
-            blocks.append([lines_p, 0.18 if off > 1 else 0.38, None, None])
         rs, re_, text_cur = portions[cur_idx]
         words_cur = text_cur.split(" ")
         pace_cap = max(0.1, len(words_cur) / 2.5)   # темп показа ≤2,5 слова/с
         hold = max(pace_cap, re_ - rs)
         local_tt = C.clamp(tt - rs, 0.0, hold)
         n_show = max(1, int(round(len(words_cur) * C.clamp(local_tt / max(hold, 0.2)))))
-        lines_cur = C.wrap(text_cur, "serif_i", 42, maxw, 0.0)
-        blocks.append([lines_cur, 1.0, n_show, len(words_cur)])
-        total_lines = sum(len(b[0]) for b in blocks)
-        y = H * 0.40 - total_lines * lh / 2
+        lines_cur = C.wrap(text_cur, "serif_i", PX, maxw, 0.0)[:2]
+        y = H * 0.40 - len(lines_cur) * lh / 2
         tb_x0, tb_y0 = W / 2 - maxw / 2, y - 10
-        for lines_b, alpha_b, n_show_b, total_words_b in blocks:
-            shown = 0
-            for ln in lines_b:
-                ws_ln = ln.split(" ")
-                take = min(len(ws_ln), max(0, (n_show_b if n_show_b is not None else len(ws_ln)) - shown))
-                if take > 0:
-                    ln_show = " ".join(ws_ln[:take])
-                    C.tracked(d_, W / 2, y, ln_show, f, C.INK + (int(255 * alpha_b),), 0.0, "ms")
-                y += lh; shown += len(ws_ln)
+        shown = 0
+        for ln in lines_cur:
+            ws_ln = ln.split(" ")
+            take = min(len(ws_ln), max(0, n_show - shown))
+            if take > 0:
+                C.tracked(d_, W / 2, y, " ".join(ws_ln[:take]), f, C.INK, 0.0, "ms")
+            y += lh; shown += len(ws_ln)
         _zone_claim(tb_x0, tb_y0, tb_x0 + maxw, y + 10)
     else:
         txt = _narration_at(t)
         if txt:
-            lines = C.wrap(txt, "serif_i", 42, maxw, 0.0)[:4]
+            lines = C.wrap(txt, "serif_i", PX, maxw, 0.0)[:2]
             y = H * 0.40 - len(lines) * lh / 2
             for ln in lines:
                 C.tracked(d_, W / 2, y, ln, f, C.INK, 0.0, "ms"); y += lh
@@ -831,7 +854,8 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=240):
     """число крупно (счётчик) поверх живого кадра.
     prorok, правило 4: янтарная антиква в тонком картуше (рамка чернилами) поверх окна на пергаменте."""
     if C.PROFILE == "prorok":
-        img = bumaga_okno(live(bg, tt, d), t, tt=tt, seed=5, ident=value, d=d)
+        bg_key = bg[1] if isinstance(bg, tuple) and len(bg) > 1 else None
+        img = bumaga_okno(live(bg, tt, d), t, tt=tt, seed=5, ident=value, d=d, content_key=bg_key)
         k = C.seg(tt, 0.05, 1.2); m = re.match(r"(\d+)(.*)", value)
         shown = (str(int(int(m.group(1)) * C.out_expo(k))) + m.group(2)) if m else value
         f_num = C.font("serif_b", int(px * 0.62)); f_lbl = C.font("serif", 32)
