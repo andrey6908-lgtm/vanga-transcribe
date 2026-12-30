@@ -9,6 +9,7 @@ import os, wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "zvuk_gen"); SR = 44100
+SERVICE_DIR = os.path.join(HERE, "zvuk_service")
 
 
 def _w(name, x):
@@ -47,7 +48,11 @@ def ensure():
 
 
 def path(name):
-    ensure(); return os.path.join(OUT, name)
+    # звуки из сервиса озвучки (VoiceGen /media/sfx), его слово 30.12; синтетика — запасной путь
+    base = name[:-4] if name.endswith(".wav") else name
+    svc = os.path.join(SERVICE_DIR, base + ".mp3")
+    if os.path.exists(svc): return svc
+    ensure(); return os.path.join(OUT, base + ".wav")
 
 
 NAMES = ["shelchok.wav", "glukhoy_udar.wav", "shelest_bumagi.wav", "skrip_petel.wav", "stuk_dveri.wav",

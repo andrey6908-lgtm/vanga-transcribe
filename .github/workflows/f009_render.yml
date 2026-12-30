@@ -66,6 +66,9 @@ jobs:
           gh release download f009-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан — рендер будет без голоса"
           for i in 1 2 3; do gh release download f009-cuts -R ${{ github.repository }} -p "golos_*.mp4" -D archiv --clobber && break; echo "повтор $i"; sleep 15; done
           echo "golos-кусков в архиве: $(ls archiv/golos_*.mp4 2>/dev/null | wc -l)"
+          for i in 1 2 3; do gh release download f009-src -R ${{ github.repository }} -p "f009_sfx_service.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
+          mkdir -p zvuk_service && [ -f f009_sfx_service.tar ] && tar xf f009_sfx_service.tar -C zvuk_service && rm -f f009_sfx_service.tar
+          echo "звуков сервиса: $(ls zvuk_service/*.mp3 2>/dev/null | wc -l)"
       - name: только listing (без рендера)
         if: ${{ inputs.list_only == '1' }}
         run: |
