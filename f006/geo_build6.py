@@ -25,7 +25,10 @@ ISO = {
     "UA-43": "krym", "UA-40": "sevastopol_adm", "UA-63": "harkov_adm", "UA-14": "doneck_adm",
     "UA-09": "lugansk_adm", "UA-23": "zaporozhe_adm", "UA-65": "herson_adm", "UA-48": "nikolaev_adm",
     "UA-51": "odessa_adm", "UA-12": "dnepr_adm",
-    "KZ-15": "kz_sever", "KZ-19": "kz_kostanay", "KZ-27": "kz_aktobe", "KZ-32": "kz_zapad",
+    # разбор v3 режиссёра: прежние KZ-15/19/27/32 были ошибкой (выдуманы, не сверены с источником) —
+    # настоящие iso_3166_2 этого датасета (сверено запросом к самому geojson): KZ-SEV=North
+    # Kazakhstan, KZ-KUS=Qostanay/Kostanay, KZ-AKT=Aqtöbe/Aktobe, KZ-ZAP=West Kazakhstan.
+    "KZ-SEV": "kz_sever", "KZ-KUS": "kz_kostanay", "KZ-AKT": "kz_aktobe", "KZ-ZAP": "kz_zapad",
 }
 
 # tolerance в градусах — «карта условная», не картография (его слово по всем картам фильма)

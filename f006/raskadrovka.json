@@ -597,7 +597,8 @@
    "type": "video",
    "asset": "yTOnNYLZtMQ",
    "s0": 0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -831,7 +832,13 @@
    "asset": "X2gALEgKXt0.f616",
    "s0": 660,
    "motion": "zoom_in",
-   "crop_y": 0.5
+   "crop_y": 0.5,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -875,10 +882,10 @@
   "base": {
    "type": "video",
    "asset": "jCNfvxJDiiY",
-   "s0": 300,
+   "s0": 236,
    "motion": "slow:0.7",
-   "darken": 0.55,
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "darken": 0.55
   },
   "overlays": [
    {
@@ -918,7 +925,8 @@
    "type": "video",
    "asset": "bNyg0doiN44",
    "s0": 0,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -1185,10 +1193,18 @@
   "kind": "planeta",
   "n": 11,
   "base": {
-   "type": "photo",
-   "asset": "li_03.jpg",
+   "type": "video",
+   "asset": "duCguu-Y33c",
+   "s0": 209,
    "motion": "zoom_in",
-   "crop_y": 0.2
+   "blur": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.4,
+     "h": 0.28
+    }
+   ]
   },
   "overlays": [
    {
@@ -1239,8 +1255,8 @@
     "type": "chislo",
     "mode": "text",
     "text": "ФАКТ 3",
-    "zone": "bl",
-    "px": 60,
+    "zone": "center",
+    "px": 494,
     "style": "birka"
    },
    {
@@ -1355,7 +1371,7 @@
     "mode": "text",
     "text": "8",
     "zone": "tl",
-    "px": 220,
+    "px": 3316,
     "color": "red"
    },
    {
@@ -1692,8 +1708,9 @@
   "kind": "planeta",
   "n": 16,
   "base": {
-   "type": "photo",
-   "asset": "li_06.jpg",
+   "type": "video",
+   "asset": "duCguu-Y33c",
+   "s0": 636,
    "motion": "pan_r"
   },
   "overlays": [
@@ -1768,7 +1785,7 @@
   "base": {
    "type": "video",
    "asset": "pozner_bsPabPUf_Xk",
-   "s0": 100,
+   "s0": 1690,
    "motion": "zoom_in",
    "darken": 0.4
   },
@@ -1905,9 +1922,10 @@
     "type": "chislo",
     "mode": "text",
     "text": "76 СЕКУНД",
-    "zone": "tr",
+    "zone": "center",
     "style": "schetchik_stop",
-    "color": "red"
+    "color": "red",
+    "px": 325
    },
    {
     "type": "caption",
@@ -2456,7 +2474,8 @@
    "type": "video",
    "asset": "K479lkA6U8c",
    "s0": 230,
-   "motion": "pan_l"
+   "motion": "pan_l",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -2615,7 +2634,7 @@
   "base": {
    "type": "video",
    "asset": "pozner_bsPabPUf_Xk",
-   "s0": 300,
+   "s0": 2110,
    "motion": "zoom_in"
   },
   "overlays": [
@@ -2799,7 +2818,7 @@
     "mode": "text",
     "text": "ДЕКАБРЬ 1991",
     "zone": "left",
-    "px": 90,
+    "px": 86,
     "color": "red"
    },
    {
@@ -3134,7 +3153,8 @@
    "asset": "bNyg0doiN44",
    "s0": 60,
    "motion": "pan_r",
-   "darken": 0.55
+   "darken": 0.55,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -3358,11 +3378,9 @@
   "kind": "planeta",
   "n": 36,
   "base": {
-   "type": "video",
-   "asset": "jCNfvxJDiiY",
-   "s0": 305,
-   "motion": "pan_l",
-   "cut_logo": "tr"
+   "type": "photo",
+   "asset": "sarajevo_1992_gorod_03.jpg",
+   "motion": "pan_l"
   },
   "overlays": [
    {
@@ -3399,7 +3417,8 @@
    "type": "video",
    "asset": "bNyg0doiN44",
    "s0": 30,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -3522,7 +3541,8 @@
    "asset": "bNyg0doiN44",
    "s0": 2,
    "motion": "zoom_in",
-   "darken": 0.35
+   "darken": 0.35,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -3561,7 +3581,8 @@
    "asset": "bNyg0doiN44",
    "s0": 62,
    "motion": "pan_l",
-   "darken": 0.35
+   "darken": 0.35,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -3600,7 +3621,8 @@
    "type": "video",
    "asset": "bNyg0doiN44",
    "s0": 64,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -3742,7 +3764,7 @@
   "base": {
    "type": "video",
    "asset": "PlDQaHGX-1k",
-   "s0": 0,
+   "s0": 12,
    "motion": "zoom_in",
    "darken": 0.4
   },
@@ -3877,7 +3899,7 @@
   "n": 42,
   "base": {
    "type": "photo",
-   "asset": "limonov_portrety_02.jpg",
+   "asset": "2007_-jLuKCP341c_402.jpg",
    "motion": "zoom_in",
    "darken": 0.4
   },
@@ -3904,7 +3926,7 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "pravilamag.ru"
+    "source": "YouTube-релиз f006-sheets5 (stops.tar)"
    }
   ],
   "sounds": [
@@ -4363,7 +4385,7 @@
   "base": {
    "type": "video",
    "asset": "jCNfvxJDiiY",
-   "s0": 306,
+   "s0": 234,
    "motion": "slow:0.7",
    "cut_logo": "tr"
   },
@@ -4678,7 +4700,7 @@
   "base": {
    "type": "video",
    "asset": "PlDQaHGX-1k",
-   "s0": 2,
+   "s0": 14,
    "motion": "zoom_in",
    "darken": 0.6
   },
@@ -4896,7 +4918,7 @@
     "mode": "text",
     "text": "ОКОЛО 628 М",
     "zone": "right",
-    "px": 120,
+    "px": 91,
     "color": "red",
     "sub": "высота по разбору"
    },
@@ -5057,7 +5079,7 @@
   "base": {
    "type": "video",
    "asset": "-jLuKCP341c",
-   "s0": 202,
+   "s0": 112,
    "motion": "zoom_in",
    "cut_logo": "tr",
    "darken": 0.45
@@ -5104,12 +5126,9 @@
   "kind": "planeta",
   "n": 57,
   "base": {
-   "type": "video",
-   "asset": "7O3EUw8WqCE",
-   "s0": 252,
-   "motion": "pan_l",
-   "cut_logo": "tr",
-   "blur": "auto_flags"
+   "type": "photo",
+   "asset": "moskva_1990s_ulica_02.jpg",
+   "motion": "pan_l"
   },
   "overlays": [
    {
@@ -5227,7 +5246,7 @@
   "base": {
    "type": "video",
    "asset": "duCguu-Y33c",
-   "s0": 286,
+   "s0": 283,
    "motion": "zoom_in",
    "cut_logo": "tr",
    "darken": 0.4,
@@ -5574,7 +5593,8 @@
    "asset": "yTOnNYLZtMQ",
    "s0": 2,
    "motion": "zoom_in",
-   "darken": 0.5
+   "darken": 0.5,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -5771,7 +5791,13 @@
    "asset": "X2gALEgKXt0.f616",
    "s0": 70,
    "motion": "zoom_in",
-   "crop_y": 0.5
+   "crop_y": 0.5,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -6429,7 +6455,13 @@
    "asset": "X2gALEgKXt0.f616",
    "s0": 40,
    "motion": "zoom_in",
-   "crop_y": 0.5
+   "crop_y": 0.5,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -6476,7 +6508,13 @@
   "base": {
    "type": "video",
    "asset": "golos_75",
-   "s0": 0.0
+   "s0": 0.0,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -6515,7 +6553,13 @@
    "s0": 130,
    "motion": "zoom_in",
    "crop_y": 0.5,
-   "darken": 0.4
+   "darken": 0.4,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -6672,10 +6716,19 @@
   "kind": "planeta",
   "n": 79,
   "base": {
-   "type": "photo",
-   "asset": "li_07.jpg",
+   "type": "video",
+   "asset": "duCguu-Y33c",
+   "s0": 212,
    "motion": "zoom_out",
-   "darken": 0.4
+   "darken": 0.4,
+   "blur": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.4,
+     "h": 0.28
+    }
+   ]
   },
   "overlays": [
    {
@@ -6710,10 +6763,10 @@
   "kind": "planeta",
   "n": 79,
   "base": {
-   "type": "photo",
-   "asset": "li_04.jpg",
-   "motion": "zoom_in",
-   "crop_y": 0.15
+   "type": "video",
+   "asset": "gbrkffSNBGY",
+   "s0": 66,
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -6957,8 +7010,8 @@
     "type": "chislo",
     "mode": "text",
     "text": "0 РАЗ",
-    "zone": "tr",
-    "px": 110,
+    "zone": "center",
+    "px": 622,
     "color": "red"
    },
    {
@@ -7167,13 +7220,14 @@
     "mode": "text",
     "text": "15 ЧЕЛОВЕК",
     "zone": "right",
-    "px": 110,
+    "px": 103,
     "color": "red",
     "style": "figurki_po_etazham"
    },
    {
     "type": "caption",
-    "who": "башня Клуба моряков",
+    "who": "участник акции",
+    "where": "Севастополь",
     "year": "1999",
     "source": "архив"
    }
@@ -7702,7 +7756,8 @@
    "asset": "duCguu-Y33c",
    "s0": 972,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "blur": "auto_flags"
   },
   "overlays": [
    {
@@ -7798,7 +7853,7 @@
     "mode": "text",
     "text": "ОКОЛО 6 МЕСЯЦЕВ",
     "zone": "right",
-    "px": 100,
+    "px": 65,
     "color": "red",
     "style": "shest_listkov"
    },
@@ -7997,7 +8052,7 @@
     "mode": "text",
     "text": "25 МАРТА 2004",
     "zone": "left",
-    "px": 100,
+    "px": 80,
     "color": "red"
    },
    {
@@ -8217,7 +8272,7 @@
     "mode": "text",
     "text": "АПРЕЛЬ 2001",
     "zone": "left",
-    "px": 100,
+    "px": 93,
     "color": "red"
    },
    {
@@ -8247,7 +8302,13 @@
    "asset": "81bqxP4x56g",
    "s0": 230,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.78
+   }
   },
   "overlays": [
    {
@@ -8377,7 +8438,13 @@
    "asset": "81bqxP4x56g",
    "s0": 50,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.78
+   }
   },
   "overlays": [
    {
@@ -8610,7 +8677,13 @@
    "asset": "ITRwUDqEekQ",
    "s0": 20,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.78
+   }
   },
   "overlays": [
    {
@@ -8687,7 +8760,13 @@
    "asset": "ITRwUDqEekQ",
    "s0": 40,
    "motion": "pan_l",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "crop": {
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.78
+   }
   },
   "overlays": [
    {
@@ -8732,7 +8811,7 @@
     "mode": "text",
     "text": "30 ИЮНЯ 2003",
     "zone": "left",
-    "px": 100,
+    "px": 83,
     "color": "red"
    },
    {
@@ -8916,7 +8995,13 @@
    "s0": 110,
    "motion": "zoom_in",
    "cut_logo": "tr",
-   "darken": 0.4
+   "darken": 0.4,
+   "crop": {
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.78
+   }
   },
   "overlays": [
    {
@@ -9140,7 +9225,7 @@
  {
   "id": "B09_107_1",
   "t0": 684.823,
-  "t1": 694.355,
+  "t1": 689.887,
   "block": 9,
   "kind": "planeta",
   "n": 107,
@@ -9180,6 +9265,37 @@
   "music": null
  },
  {
+  "id": "B09_107_2",
+  "t0": 689.887,
+  "t1": 694.355,
+  "block": 9,
+  "kind": "planeta",
+  "n": 107,
+  "base": {
+   "type": "video",
+   "asset": "w8ajxdoNVX0",
+   "s0": 92,
+   "motion": "slow:0.7"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "text",
+    "text": "8 ОКТЯБРЯ 2015",
+    "zone": "left",
+    "px": 75
+   },
+   {
+    "type": "caption",
+    "who": "Алтай",
+    "source": "архив"
+   }
+  ],
+  "sounds": [],
+  "note": "",
+  "music": null
+ },
+ {
   "id": "B09_108_1",
   "t0": 694.355,
   "t1": 698.683,
@@ -9192,23 +9308,20 @@
    "s0": 40,
    "motion": "zoom_in",
    "cut_logo": "tr",
-   "darken": 0.55
+   "darken": 0.55,
+   "crop": {
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.78
+   }
   },
   "overlays": [
    {
     "type": "dokument",
-    "asset": "mk_futurologiya_2015.png",
-    "rect": {
-     "x": 0,
-     "y": 0,
-     "w": 1,
-     "h": 0.06
-    },
-    "word": "Крыма",
-    "podpis": "«Московский комсомолец» · 08.10.2015",
-    "pos": "center",
-    "size": "full",
-    "style": "podlet_vo_ves_kadr"
+    "ru": "«Нам мало Крыма»",
+    "podpis": "«Московский комсомолец» · 08.10.2015 · заголовок · текст по публикации",
+    "style": "pechataetsya"
    },
    {
     "type": "caption",
@@ -9237,7 +9350,8 @@
    "asset": "K479lkA6U8c",
    "s0": 0,
    "motion": "zoom_in",
-   "darken": 0.45
+   "darken": 0.45,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -9325,7 +9439,7 @@
     "mode": "text",
     "text": "ДЕКАБРЬ 2013",
     "zone": "left",
-    "px": 100,
+    "px": 85,
     "color": "red"
    },
    {
@@ -9356,7 +9470,8 @@
    "asset": "K479lkA6U8c",
    "s0": 2,
    "motion": "zoom_in",
-   "darken": 0.5
+   "darken": 0.5,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -9607,7 +9722,8 @@
    "asset": "K479lkA6U8c",
    "s0": 260,
    "motion": "zoom_in",
-   "darken": 0.55
+   "darken": 0.55,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -9651,11 +9767,20 @@
    {
     "type": "dokument",
     "asset": "svoboda_org_01_crop_otvet_doniyu.png",
-    "word": "вмешат.",
     "podpis": "в пересказе Лимонова",
     "pos": "center",
     "size": "full",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "obvodka",
+    "rect": {
+     "x": 540,
+     "y": 570,
+     "w": 840,
+     "h": 56
+    },
+    "shape": "rect"
    },
    {
     "type": "caption",
@@ -9721,7 +9846,8 @@
    "asset": "yTOnNYLZtMQ",
    "s0": 250,
    "motion": "pan_l",
-   "darken": 0.45
+   "darken": 0.45,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -9850,7 +9976,8 @@
    "type": "video",
    "asset": "yTOnNYLZtMQ",
    "s0": 600,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -10374,7 +10501,8 @@
    "type": "video",
    "asset": "K479lkA6U8c",
    "s0": 170,
-   "motion": "slow:0.7"
+   "motion": "slow:0.7",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -10424,7 +10552,8 @@
    "asset": "K479lkA6U8c",
    "s0": 155,
    "motion": "zoom_in",
-   "darken": 0.4
+   "darken": 0.4,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -10600,7 +10729,8 @@
    "type": "video",
    "asset": "K479lkA6U8c",
    "s0": 232,
-   "motion": "pan_l"
+   "motion": "pan_l",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -10648,7 +10778,8 @@
    "asset": "K479lkA6U8c",
    "s0": 100,
    "motion": "zoom_in",
-   "darken": 0.5
+   "darken": 0.5,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -10985,7 +11116,8 @@
    "type": "video",
    "asset": "yTOnNYLZtMQ",
    "s0": 252,
-   "motion": "pan_r"
+   "motion": "pan_r",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -10993,7 +11125,7 @@
     "mode": "text",
     "text": "27 МАЯ 2014",
     "zone": "left",
-    "px": 100,
+    "px": 98,
     "color": "red"
    },
    {
@@ -11031,11 +11163,20 @@
    {
     "type": "dokument",
     "asset": "ura_news_01_crop_nato.png",
-    "word": "торопит.",
     "podpis": "«URA.Ru» · 27.05.2014 · текст по публикации",
     "pos": "center",
     "size": "full",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "obvodka",
+    "rect": {
+     "x": 540,
+     "y": 570,
+     "w": 840,
+     "h": 56
+    },
+    "shape": "rect"
    },
    {
     "type": "caption",
@@ -11064,7 +11205,8 @@
    "type": "video",
    "asset": "K479lkA6U8c",
    "s0": 190,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -11157,7 +11299,7 @@
     "mode": "text",
     "text": "2014 · 2015 · 2016",
     "zone": "right",
-    "px": 100,
+    "px": 68,
     "color": "red",
     "style": "stolbik_padaet"
    },
@@ -11309,17 +11451,10 @@
    {
     "type": "dokument",
     "asset": "novayagazeta_01_answer_crop.png",
-    "rect": {
-     "x": 0,
-     "y": 0,
-     "w": 1,
-     "h": 0.5
-    },
-    "word": "погибли",
     "podpis": "«Новая газета» · 12.03.2017",
     "pos": "center",
     "size": "full",
-    "style": "stroka_zagoraetsya"
+    "style": "stroka_za_strokoy"
    },
    {
     "type": "caption",
@@ -11383,12 +11518,6 @@
    {
     "type": "dokument",
     "asset": "novayagazeta_01_answer_crop.png",
-    "rect": {
-     "x": 0,
-     "y": 0.45,
-     "w": 1,
-     "h": 0.55
-    },
     "podpis": "«Новая газета» · 12.03.2017",
     "pos": "center",
     "size": "full",
@@ -11414,7 +11543,7 @@
   "n": "133-tishina",
   "base": {
    "type": "photo",
-   "asset": "donetsk_2019_03.jpg",
+   "asset": "donetsk_2019_04.jpg",
    "motion": "slow_zoom"
   },
   "overlays": [
@@ -11484,8 +11613,9 @@
   "kind": "planeta",
   "n": 134,
   "base": {
-   "type": "photo",
-   "asset": "donetsk_2019_04.jpg",
+   "type": "video",
+   "asset": "zfhuBuZvBC8",
+   "s0": 26,
    "motion": "pan_r",
    "darken": 0.5
   },
@@ -11508,7 +11638,7 @@
     "type": "caption",
     "who": "Донецк",
     "year": "2019",
-    "source": "avatars.dzeninfra.ru"
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12218,7 +12348,13 @@
    "asset": "X2gALEgKXt0.f616",
    "s0": 480,
    "motion": "zoom_in",
-   "crop_y": 0.5
+   "crop_y": 0.5,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -12263,7 +12399,13 @@
    "asset": "X2gALEgKXt0.f616",
    "s0": 482,
    "motion": "pan_r",
-   "crop_y": 0.5
+   "crop_y": 0.5,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -12306,7 +12448,13 @@
   "base": {
    "type": "video",
    "asset": "golos_145",
-   "s0": 0.0
+   "s0": 0.0,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -12346,7 +12494,13 @@
    "s0": 132,
    "motion": "zoom_in",
    "crop_y": 0.5,
-   "darken": 0.4
+   "darken": 0.4,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -12436,7 +12590,8 @@
    "asset": "K479lkA6U8c",
    "s0": 50,
    "motion": "zoom_in",
-   "darken": 0.5
+   "darken": 0.5,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -12974,7 +13129,8 @@
    "asset": "yTOnNYLZtMQ",
    "s0": 602,
    "motion": "zoom_in",
-   "darken": 0.55
+   "darken": 0.55,
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -13025,7 +13181,7 @@
      "8"
     ],
     "zone": "tl",
-    "px": 160,
+    "px": 340,
     "color": "red"
    },
    {
@@ -13090,10 +13246,16 @@
   "n": 157,
   "base": {
    "type": "video",
-   "asset": "gwQATclkyLs",
-   "s0": 60,
+   "asset": "X2gALEgKXt0.f616",
+   "s0": 490,
    "motion": "zoom_in",
-   "darken": 0.4
+   "darken": 0.4,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -13466,8 +13628,8 @@
   "n": 163,
   "base": {
    "type": "video",
-   "asset": "duCguu-Y33c",
-   "s0": 1693,
+   "asset": "-rK2ge5L_4Q",
+   "s0": 30,
    "motion": "pan_l",
    "cut_logo": "tr"
   },
@@ -13551,7 +13713,7 @@
   "n": 164,
   "base": {
    "type": "photo",
-   "asset": "limonov_portrety_18.jpg",
+   "asset": "2003_ITRwUDqEekQ_42.jpg",
    "motion": "zoom_in",
    "darken": 0.4
   },
@@ -13564,7 +13726,10 @@
    {
     "type": "caption",
     "who": "Эдуард Лимонов",
-    "source": "dzeninfra.ru"
+    "source": "YouTube-релиз f006-sheets5 (stops.tar)"
+   },
+   {
+    "type": "ramka"
    }
   ],
   "sounds": [
@@ -13589,7 +13754,13 @@
    "s0": 484,
    "motion": "zoom_in",
    "crop_y": 0.5,
-   "darken": 0.35
+   "darken": 0.35,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -13635,7 +13806,13 @@
    "asset": "X2gALEgKXt0.f616",
    "s0": 42,
    "motion": "zoom_in",
-   "crop_y": 0.5
+   "crop_y": 0.5,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -13675,7 +13852,13 @@
   "base": {
    "type": "video",
    "asset": "golos_167",
-   "s0": 0.0
+   "s0": 0.0,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -13715,7 +13898,13 @@
    "s0": 662,
    "motion": "zoom_in",
    "crop_y": 0.5,
-   "darken": 0.35
+   "darken": 0.35,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -13751,7 +13940,13 @@
   "base": {
    "type": "video",
    "asset": "golos_169",
-   "s0": 0.0
+   "s0": 0.0,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -13827,7 +14022,13 @@
   "base": {
    "type": "video",
    "asset": "golos_169",
-   "s0": 9.6
+   "s0": 9.6,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -13873,7 +14074,7 @@
     "type": "ikonka",
     "name": "tolpy_licom",
     "anim": "dve_tolpy_licom",
-    "zone": "center",
+    "zone": "bottom",
     "size": 160,
     "count": 6,
     "layout": "two_groups"
@@ -14041,7 +14242,7 @@
     "mode": "text",
     "text": "3 ЯНВАРЯ 2020",
     "zone": "left",
-    "px": 90,
+    "px": 78,
     "color": "red"
    },
    {
@@ -14284,7 +14485,8 @@
    "type": "video",
    "asset": "K479lkA6U8c",
    "s0": 102,
-   "motion": "zoom_in"
+   "motion": "zoom_in",
+   "cut_logo": "tr"
   },
   "overlays": [
    {
@@ -14393,11 +14595,9 @@
   "kind": "planeta",
   "n": 176,
   "base": {
-   "type": "video",
-   "asset": "6O8i5z0tpOI",
-   "s0": 80,
-   "motion": "zoom_in",
-   "cut_logo": "tr"
+   "type": "photo",
+   "asset": "troekurovskoe_04.jpg",
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -14445,7 +14645,7 @@
     "mode": "text",
     "text": "17 МАРТА 2020",
     "zone": "left",
-    "px": 100,
+    "px": 82,
     "color": "red"
    },
    {
@@ -14814,10 +15014,17 @@
   "kind": "planeta",
   "n": 180,
   "base": {
-   "type": "photo",
-   "asset": "2014_lUwbvqh8C-g_2.jpg",
+   "type": "video",
+   "asset": "lUwbvqh8C-g",
+   "s0": 3,
    "motion": "slow_zoom",
-   "darken": 0.6
+   "darken": 0.6,
+   "crop": {
+    "x": 0.18,
+    "y": 0.12,
+    "w": 0.72,
+    "h": 0.78
+   }
   },
   "overlays": [
    {
@@ -15161,9 +15368,8 @@
   "n": 183,
   "base": {
    "type": "photo",
-   "asset": "pozner_stopframe_2130.png",
-   "motion": "zoom_in",
-   "darken": 0.45
+   "asset": "2018_pozner_2107.jpg",
+   "motion": "zoom_in"
   },
   "overlays": [
    {
@@ -15399,7 +15605,7 @@
   "n": 185,
   "base": {
    "type": "photo",
-   "asset": "2018_pozner_2130",
+   "asset": "2018_pozner_2107.jpg",
    "motion": "slow_zoom",
    "darken": 0.55
   },
@@ -15666,7 +15872,13 @@
   "base": {
    "type": "video",
    "asset": "golos_189",
-   "s0": 0.0
+   "s0": 0.0,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -15748,7 +15960,13 @@
   "base": {
    "type": "video",
    "asset": "golos_191",
-   "s0": 0.0
+   "s0": 0.0,
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.76
+   }
   },
   "overlays": [
    {
@@ -16181,9 +16399,10 @@
     "type": "chislo",
     "mode": "text",
     "text": "1992",
-    "zone": "br",
+    "zone": "center",
     "style": "hlopushka",
-    "color": "red"
+    "color": "red",
+    "px": 780
    },
    {
     "type": "ramka",
@@ -16260,7 +16479,13 @@
     "asset": "X2gALEgKXt0.f616",
     "s0": 70,
     "motion": "slow:0.5",
-    "crop_y": 0.5
+    "crop_y": 0.5,
+    "crop": {
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.76
+    }
    }
   },
   "overlays": [

@@ -1,3142 +1,3159 @@
 {
-"block": "9-10",
-"title": "Алтай и Казахстан · Четырнадцатый год",
-"ritm": "блок 9 плотно, суд держится на его признании голосом (104, 106); блок 10 — ПИК 3: вопрос о погибших → ответ строкой по словам → 1,0 с тишины без музыки → число ООН; перед ответом музыка уходит (n 132), после числа возвращается другой (n 135)",
-"items": [
-{
-"n": 97,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "w8ajxdoNVX0",
-"s0": 0,
-"motion": "pan_r",
-"crop": {
-"x": 0.06,
-"y": 0.08,
-"w": 0.88,
-"h": 0.84
-}
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "АПРЕЛЬ 2001",
-"zone": "left",
-"px": 100,
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Алтай · горная река",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "hrust_snega"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "81bqxP4x56g",
-"s0": 230,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "naruchniki",
-"anim": "zashchelk",
-"zone": "right",
-"size": 200
-},
-{
-"type": "caption",
-"who": "Алтайский край · задержание",
-"year": "2001",
-"source": "архив ТВ"
-}
-],
-"sounds": [
-{
-"t": 0.5,
-"name": "shelchok_zamka"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "BczQl1MNe9c",
-"s0": 80,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "оперативная съёмка",
-"where": "из сюжета ТВС",
-"when": "2001",
-"zone": "bl"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 98,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "BczQl1MNe9c",
-"s0": 100,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.45
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "region",
-"zones": [
-{
-"key": "sev_kazahstan",
-"lit": true
-}
-],
-"arrow": {
-"from": {
-"lon": 85.9,
-"lat": 51.9
-},
-"to": {
-"lon": 76.9,
-"lat": 52.3
-}
-},
-"date": "2001 · по обвинению"
-},
-{
-"type": "caption",
-"who": "оружие на столе · вещественное доказательство",
-"year": "2001",
-"source": "архив ТВ"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "81bqxP4x56g",
-"s0": 50,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "14 ЛЕТ",
-"zone": "right",
-"px": 170,
-"color": "red",
-"sub": "просит прокурор"
-},
-{
-"type": "caption",
-"who": "начальник управления ФСБ",
-"year": "2001",
-"source": "архив ТВ"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-]
-},
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "BczQl1MNe9c",
-"s0": 20,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "ОБВИНЕНИЕ",
-"zone": "top",
-"px": 120,
-"style": "papka_zahlop"
-},
-{
-"type": "caption",
-"who": "Эдуард Лимонов за решёткой",
-"year": "2001",
-"source": "архив ТВ"
-}
-],
-"sounds": [
-{
-"t": 0.6,
-"name": "udar_papki"
-}
-]
-}
-]
-},
-{
-"n": 99,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "w8ajxdoNVX0",
-"s0": 60,
-"motion": "zoom_in",
-"crop": {
-"x": 0.06,
-"y": 0.08,
-"w": 0.88,
-"h": 0.84
-},
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "gazeta_polosa",
-"text": "Нарва, Севастополь, Луганск, Харьков, Семипалатинск",
-"lit_word": "Семипалатинск",
-"podpis": "«Лимонка» № 26 · 1995"
-},
-{
-"type": "caption",
-"who": "Алтай",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_gazety"
-}
-],
-"note": "газетная полоса 1995 — второй и последний показ этого элемента"
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "w8ajxdoNVX0",
-"s0": 64,
-"motion": "pan_l",
-"crop": {
-"x": 0.06,
-"y": 0.08,
-"w": 0.88,
-"h": 0.84
-},
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "region",
-"points": [
-{
-"name": "Алтай",
-"lon": 85.9,
-"lat": 51.9
-},
-{
-"name": "Семипалатинск",
-"lon": 80.25,
-"lat": 50.41
-}
-],
-"lines": [
-{
-"from": {
-"lon": 85.9,
-"lat": 51.9
-},
-"to": {
-"lon": 80.25,
-"lat": 50.41
-},
-"style": "punktir_polzet"
-}
-],
-"border": "RUS-KAZ",
-"date": "2001"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 100,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "photo",
-"asset": "kom_05.jpg",
-"motion": "zoom_in",
-"darken": 0.35
-},
-"overlays": [
-{
-"type": "karta",
-"size": "small",
-"pos": "right",
-"scale": "wide",
-"points": [
-{
-"name": "Саратов",
-"lon": 46.03,
-"lat": 51.53
-}
-],
-"date": "2002–2003"
-},
-{
-"type": "caption",
-"who": "Лимонова вводят в зал суда · Саратов",
-"year": "2003",
-"source": "Коммерсантъ"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "gul_zala"
-}
-]
-}
-]
-},
-{
-"n": 101,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "ITRwUDqEekQ",
-"s0": 20,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "Саратов",
-"when": "15 апреля 2003",
-"zone": "bl"
-},
-{
-"type": "caption",
-"who": "судья читает приговор",
-"year": "2003",
-"source": "архив ТВ"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "kom_08.jpg",
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "years",
-"years": [
-"14",
-"4"
-],
-"text": "ГОДА",
-"zone": "right",
-"style": "padaet"
-},
-{
-"type": "caption",
-"who": "Лимонов слушает приговор",
-"year": "2003",
-"source": "Коммерсантъ"
-}
-],
-"sounds": [
-{
-"t": 0.4,
-"name": "glukhoy_udar"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "ITRwUDqEekQ",
-"s0": 40,
-"motion": "pan_l",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "НЕ ДОКАЗАНО",
-"zone": "center",
-"px": 120,
-"style": "shtamp_na_slove:КАЗАХСТАН",
-"color": "red"
-},
-{
-"type": "caption",
-"who": "клетка, охрана",
-"year": "2003",
-"source": "архив ТВ"
-}
-],
-"sounds": [
-{
-"t": 0.3,
-"name": "udar_molotka_tihо"
-}
-]
-}
-]
-},
-{
-"n": 102,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "kom_14.jpg",
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "30 ИЮНЯ 2003",
-"zone": "left",
-"px": 100,
-"color": "red"
-},
-{
-"type": "caption",
-"who": "выход из колонии",
-"year": "2003",
-"source": "Коммерсантъ"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "skrip_vorot"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "kom_16.jpg",
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "tochka",
-"anim": "migaet",
-"zone": "br",
-"size": 120
-},
-{
-"type": "caption",
-"who": "пресс-конференция после освобождения",
-"year": "2003",
-"source": "Коммерсантъ"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 103,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "pozner_bsPabPUf_Xk",
-"s0": 102,
-"motion": "zoom_in",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "foto",
-"asset": "wiki_pozner_01.jpg",
-"who": "Владимир Познер",
-"source": "Wikimedia Commons",
-"size": "half",
-"direction": "left"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 1.8,
-"base": {
-"type": "video",
-"asset": "pozner_bsPabPUf_Xk",
-"s0": 302,
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "years",
-"years": [
-"2003",
-"2018"
-],
-"text": "15 ЛЕТ",
-"zone": "top",
-"style": "duga"
-},
-{
-"type": "plashka",
-"who": "программа «Познер»",
-"when": "запись 2018 года",
-"zone": "bl"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "peremotka"
-}
-]
-}
-]
-},
-{
-"n": 104,
-"plans": [
-{
-"d": 5.4,
-"base": {
-"type": "video",
-"asset": "golos_104",
-"s0": 0.0
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "программа «Познер»",
-"when": "запись 2018",
-"original": true
-},
-{
-"type": "slovo",
-"text": "РАНЬШЕ ВРЕМЕНИ",
-"zone": "bottom",
-"px": 110,
-"style": "vspyshka",
-"from_word": "раньше"
-}
-],
-"sounds": []
-}
-]
-},
-{
-"n": 105,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "ITRwUDqEekQ",
-"s0": 110,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "kartochki",
-"items": [
-"НЕ ДОКАЗАНО",
-"ПОДТВЕРЖДАЕТ САМ"
-],
-"highlight": [
-1
-],
-"effect": "shtamp",
-"zone": "center"
-},
-{
-"type": "caption",
-"who": "подсудимые за решёткой",
-"year": "2003",
-"source": "архив ТВ"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-},
-{
-"t": 0.8,
-"name": "glukhoy_udar"
-}
-]
-},
-{
-"d": 1.6,
-"base": {
-"type": "video",
-"asset": "lUwbvqh8C-g",
-"s0": 160,
-"motion": "zoom_in",
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "2014",
-"zone": "left",
-"px": 130,
-"color": "red"
-},
-{
-"type": "plashka",
-"who": "Эдуард Лимонов",
-"where": "встреча с читателями",
-"when": "2014",
-"zone": "br"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 106,
-"plans": [
-{
-"d": 3.0,
-"base": {
-"type": "video",
-"asset": "golos_106",
-"s0": 0.0,
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "встреча с читателями",
-"when": "2014",
-"original": true
-}
-],
-"sounds": []
-},
-{
-"d": 3.0,
-"base": {
-"type": "video",
-"asset": "w8ajxdoNVX0",
-"s0": 450,
-"motion": "slow:0.7",
-"crop": {
-"x": 0.06,
-"y": 0.08,
-"w": 0.88,
-"h": 0.84
-}
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "slovo",
-"text": "ЗА НАМЕРЕНИЕ",
-"zone": "top",
-"px": 110,
-"style": "visit",
-"from_word": "намерение"
-},
-{
-"type": "caption",
-"who": "Алтай · слияние рек",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 3.5,
-"base": {
-"type": "video",
-"asset": "golos_106",
-"s0": 6.0,
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "встреча с читателями",
-"when": "2014",
-"original": true
-},
-{
-"type": "slovo",
-"text": "ПОДТВЕРЖДАЕТ САМ",
-"zone": "top",
-"px": 90,
-"style": "shtamp",
-"color": "red",
-"at": 1.5
-}
-],
-"sounds": [
-{
-"t": 1.5,
-"name": "shtamp"
-}
-]
-}
-]
-},
-{
-"n": 107,
-"plans": [
-{
-"d": 3.4,
-"base": {
-"type": "video",
-"asset": "w8ajxdoNVX0",
-"s0": 90,
-"motion": "slow:0.7",
-"crop": {
-"x": 0.06,
-"y": 0.08,
-"w": 0.88,
-"h": 0.84
-},
-"darken": 0.6
-},
-"overlays": [
-{
-"type": "dokument",
-"ru": "«Вероятнее всего, мы бы погибли»",
-"podpis": "«Московский комсомолец» · 8 октября 2015 · текст по публикации",
-"style": "pechataetsya"
-},
-{
-"type": "caption",
-"who": "Алтай · скалы",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "stuk_klavish"
-}
-]
-}
-]
-},
-{
-"n": 108,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "81bqxP4x56g",
-"s0": 40,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.55
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "mk_futurologiya_2015.png",
-"rect": {
-"x": 0,
-"y": 0,
-"w": 1,
-"h": 0.06
-},
-"word": "Крыма",
-"podpis": "«Московский комсомолец» · 08.10.2015",
-"pos": "center",
-"size": "full",
-"style": "podlet_vo_ves_kadr"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shtamp"
-}
-],
-"note": "rect — верх страницы с заголовком «Нам мало Крыма», подобрать пробой"
-}
-]
-},
-{
-"n": 109,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 0,
-"motion": "zoom_in",
-"darken": 0.45
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "2014",
-"zone": "center",
-"px": 320,
-"color": "red",
-"style": "vyrastaet"
-},
-{
-"type": "caption",
-"who": "Харьков · митинг",
-"year": "март 2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-],
-"note": "«2014» во весь кадр — второй и последний показ этого числа крупно"
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 31.0,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "plenka",
-"state": 7,
-"asset": "1zWmuAMQEoY",
-"s0": 31.0
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "stuk_schetchika"
-},
-{
-"t": 1.6,
-"name": "glukhoy_udar"
-}
-]
-}
-]
-},
-{
-"n": 110,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "SoMlwXYKnf4",
-"s0": 10,
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "ДЕКАБРЬ 2013",
-"zone": "left",
-"px": 100,
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Одесса",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "gul_ploshchadi"
-}
-],
-"note": "od2 вместо od1 450–455 (мемориал); секунда по каталогу — здание/улица"
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 2,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "country",
-"region": "Украина",
-"style": "odin_cvet",
-"date": "декабрь 2013"
-},
-{
-"type": "caption",
-"who": "Харьков",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 111,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "wiki_obama_01.jpg",
-"motion": "zoom_in",
-"darken": 0.3
-},
-"overlays": [
-{
-"type": "puzyr",
-"zone": "tr",
-"text": "я киевлянин?",
-"podpis": "условие Лимонова"
-},
-{
-"type": "caption",
-"who": "Барак Обама",
-"year": "2013",
-"source": "Wikimedia Commons"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "nikolaev_vidy_03.jpg",
-"motion": "pan_r",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "full",
-"scale": "country",
-"region": "Украина",
-"zones": [
-{
-"key": "harkov"
-},
-{
-"key": "levoberezhie"
-},
-{
-"key": "krym"
-},
-{
-"key": "odessa"
-},
-{
-"key": "nikolaev"
-}
-],
-"style": "zalivka_po_ocheredi",
-"date": "по записи декабря 2013"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-},
-{
-"t": 0.4,
-"name": "glukhoy_udar"
-},
-{
-"t": 0.8,
-"name": "glukhoy_udar"
-},
-{
-"t": 1.2,
-"name": "glukhoy_udar"
-},
-{
-"t": 1.6,
-"name": "glukhoy_udar"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "nikolaev_vidy_04.jpg",
-"motion": "pan_l"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "ruka_sgrebaet",
-"anim": "k_vostoku",
-"zone": "right",
-"size": 220
-},
-{
-"type": "caption",
-"who": "Николаев · набережная",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shoroh"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "odessa_vidy_01.jpg",
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "ЕСЛИ",
-"zone": "top",
-"px": 150,
-"style": "podcherk",
-"sub": "«Свобода» · декабрь 2013"
-},
-{
-"type": "caption",
-"who": "Одесса · лестница к морю",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-]
-}
-]
-},
-{
-"n": 112,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "wiki_doniy_01.jpg",
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "Олесь Доний",
-"where": "депутат Верховной рады",
-"zone": "bl"
-},
-{
-"type": "caption",
-"who": "Олесь Доний",
-"source": "Wikimedia Commons"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 260,
-"motion": "zoom_in",
-"darken": 0.55
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "svoboda_org_01_crop_otvet_doniyu.png",
-"word": "Доний",
-"podpis": "запись Лимонова на сайте «Свобода» · 16.12.2013",
-"pos": "right",
-"style": "podlet"
-},
-{
-"type": "caption",
-"who": "Харьков · митинг",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-]
-},
-{
-"d": 4.0,
-"base": {
-"type": "photo",
-"asset": "wiki_doniy_02.JPG",
-"motion": "slow_zoom",
-"darken": 0.65
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "svoboda_org_01_crop_otvet_doniyu.png",
-"word": "вмешат.",
-"podpis": "в пересказе Лимонова",
-"pos": "center",
-"size": "full",
-"style": "stroka_zagoraetsya"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-},
-{
-"t": 2.6,
-"name": "glukhoy_udar"
-}
-],
-"note": "слово ≤8 букв: обводка строки «вмешательства в наши внутренние дела» через rect по пробе, не через word"
-}
-]
-},
-{
-"n": 113,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "wiki_obama_02.jpg",
-"motion": "zoom_out"
-},
-"overlays": [
-{
-"type": "puzyr",
-"zone": "tr",
-"pop": true
-},
-{
-"type": "caption",
-"who": "Барак Обама",
-"source": "Wikimedia Commons"
-}
-],
-"sounds": [
-{
-"t": 1.4,
-"name": "hlopok"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "yTOnNYLZtMQ",
-"s0": 250,
-"motion": "pan_l",
-"darken": 0.45
-},
-"overlays": [
-{
-"type": "kartochki",
-"items": [
-"Харьков",
-"Левобережье",
-"Крым",
-"Одесса",
-"Николаев"
-],
-"effect": "list_na_stole",
-"zone": "center",
-"size": "small"
-},
-{
-"type": "caption",
-"who": "Харьков",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-]
-}
-]
-},
-{
-"n": 114,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 2,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "plenka",
-"state": 8,
-"asset": "uhxHAHOAUes",
-"s0": 2
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "proektor"
-},
-{
-"t": 0.8,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "odessa_vidy_04.jpg",
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "ЯНВАРЬ — МАРТ 2014",
-"zone": "top",
-"px": 100,
-"color": "red",
-"style": "tri_listka"
-},
-{
-"type": "caption",
-"who": "Одесса",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-},
-{
-"t": 0.5,
-"name": "shelest_bumagi"
-},
-{
-"t": 1.0,
-"name": "shelest_bumagi"
-}
-]
-}
-]
-},
-{
-"n": 115,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "yTOnNYLZtMQ",
-"s0": 600,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "ПРИЗЫВ",
-"zone": "tr",
-"px": 100,
-"style": "yarlyk",
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Харьков · площадь",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shtamp"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "SoMlwXYKnf4",
-"s0": 0,
-"motion": "pan_l",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "region",
-"region_key": "krym",
-"style": "smena_cveta",
-"date": "март 2014"
-},
-{
-"type": "caption",
-"who": "Одесса · ночь, баррикада",
-"year": "апрель 2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "gul"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "faX4epBtE9s",
-"s0": 72,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.45
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "region",
-"points": [
-{
-"name": "Донецк",
-"lon": 37.8,
-"lat": 48.0
-},
-{
-"name": "Луганск",
-"lon": 39.3,
-"lat": 48.57
-}
-],
-"style": "krugi",
-"date": "апрель 2014"
-},
-{
-"type": "caption",
-"who": "Донецк · щиты и толпа",
-"year": "апрель 2014",
-"source": "Радио Свобода"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-]
-}
-]
-},
-{
-"n": 116,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "faX4epBtE9s",
-"s0": 330,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "karta",
-"size": "small",
-"pos": "right",
-"scale": "wide",
-"lines": [
-{
-"from": {
-"lon": 37.62,
-"lat": 55.75
-},
-"to": {
-"lon": 37.8,
-"lat": 48.0
-},
-"style": "figurki"
-}
-],
-"date": "2014"
-},
-{
-"type": "caption",
-"who": "Донецк · ночь",
-"year": "2014",
-"source": "Радио Свобода"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shagi"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "lUwbvqh8C-g",
-"s0": 190,
-"motion": "zoom_in",
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "Эдуард Лимонов",
-"where": "встреча с читателями",
-"when": "2014",
-"zone": "bl"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "zatvor_foto"
-},
-{
-"t": 0.5,
-"name": "zatvor_foto"
-}
-]
-}
-]
-},
-{
-"n": 117,
-"plans": [
-{
-"d": 3.5,
-"base": {
-"type": "video",
-"asset": "golos_117",
-"s0": 0.0,
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "встреча с читателями",
-"when": "2014",
-"original": true
-}
-],
-"sounds": []
-},
-{
-"d": 4.0,
-"base": {
-"type": "photo",
-"asset": "donetsk_2019_02.jpg",
-"motion": "slow_zoom"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "slovo",
-"text": "ИЛЬЯ",
-"zone": "center",
-"px": 170,
-"style": "prostupaet"
-},
-{
-"type": "caption",
-"who": "Донецк · улица",
-"year": "2019",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [],
-"note": "вместо чужого мемориала — тихая улица Донецка и одно имя"
-},
-{
-"d": 4.0,
-"base": {
-"type": "video",
-"asset": "golos_117",
-"s0": 7.5,
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "встреча с читателями",
-"when": "2014",
-"original": true
-},
-{
-"type": "slovo",
-"text": "двое детей",
-"zone": "bottom",
-"px": 70,
-"style": "melko",
-"from_word": "двое"
-}
-],
-"sounds": []
-}
-]
-},
-{
-"n": 118,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "ykSESohO3oU",
-"s0": 100,
-"motion": "slow:0.7",
-"darken": 0.45
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "people_row",
-"anim": "stoyat",
-"zone": "center",
-"size": 160,
-"count": 2
-},
-{
-"type": "caption",
-"who": "Одесса · палатки",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [],
-"note": "нейтральная секунда od1 (палатки, без плакатов с именами) — проверить пробой; тишина"
-}
-]
-},
-{
-"n": 119,
-"plans": [
-{
-"d": 4.0,
-"base": {
-"type": "video",
-"asset": "golos_119",
-"s0": 0.0,
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "встреча с читателями",
-"when": "2014",
-"original": true
-},
-{
-"type": "slovo",
-"text": "ОТВЕТСТВЕНЕН",
-"zone": "top",
-"px": 110,
-"style": "vspyshka",
-"from_word": "ответственен"
-}
-],
-"sounds": []
-},
-{
-"d": 4.6,
-"base": {
-"type": "video",
-"asset": "-YUOZOAGWXk",
-"s0": 45,
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "karta",
-"size": "small",
-"pos": "right",
-"scale": "wide",
-"lines": [
-{
-"from": {
-"lon": 37.62,
-"lat": 55.75
-},
-"to": {
-"lon": 37.8,
-"lat": 48.0
-},
-"style": "stroki_bloga"
-}
-],
-"date": "2014"
-},
-{
-"type": "caption",
-"who": "Донецк · у здания прокуратуры",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 120,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "OAPnigcSI8I",
-"s0": 0,
-"motion": "zoom_in",
-"crop": {
-"x": 0.08,
-"y": 0.1,
-"w": 0.84,
-"h": 0.8
-}
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "телеканал «Дождь»",
-"when": "май 2014",
-"zone": "bl"
-},
-{
-"type": "ikonka",
-"name": "trubka",
-"anim": "liniya_v_studiyu",
-"zone": "right",
-"size": 180
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "gudok"
-}
-],
-"note": "кроп срезает TVRAIN"
-}
-]
-},
-{
-"n": 121,
-"plans": [
-{
-"d": 4.7,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 170,
-"motion": "slow:0.7"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "plashka",
-"who": "голос Лимонова",
-"where": "по телефону · «Дождь»",
-"when": "подлинная запись · май 2014",
-"zone": "tl"
-},
-{
-"type": "slovo",
-"text": "ВОЙСКА",
-"zone": "bottom",
-"px": 150,
-"style": "vspyshka",
-"color": "red",
-"from_word": "войска"
-},
-{
-"type": "caption",
-"who": "Харьков · оцепление",
-"year": "март 2014",
-"source": "архив"
-}
-],
-"sounds": []
-}
-]
-},
-{
-"n": 122,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 155,
-"motion": "zoom_in",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "foto",
-"asset": "putin_2014_03.jpg",
-"who": "Владимир Путин",
-"year": "2014",
-"source": "photo/sources.tsv",
-"size": "half",
-"direction": "left"
-},
-{
-"type": "ikonka",
-"name": "pesochnye",
-"anim": "syplyutsya",
-"zone": "right",
-"size": 200
-},
-{
-"type": "caption",
-"who": "Харьков · человек с мегафоном",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shoroh_peska"
-}
-],
-"note": "песочные часы — показ 1 из 2 (второй n 165)"
-}
-]
-},
-{
-"n": 123,
-"plans": [
-{
-"d": 3.2,
-"base": {
-"type": "video",
-"asset": "faX4epBtE9s",
-"s0": 214,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "plashka",
-"who": "голос Лимонова",
-"where": "«Дождь»",
-"when": "май 2014",
-"zone": "tl"
-},
-{
-"type": "plenka",
-"state": "4b",
-"label": "УПРЁК",
-"pos": "br",
-"size": "small"
-},
-{
-"type": "caption",
-"who": "Донецк",
-"year": "2014",
-"source": "Радио Свобода"
-}
-],
-"sounds": [
-{
-"t": 0.3,
-"name": "shtamp"
-}
-],
-"note": "ярлык «УПРЁК» — второй и последний показ (тот же, что на плёнке)"
-}
-]
-},
-{
-"n": 124,
-"plans": [
-{
-"d": 1.8,
-"base": {
-"type": "video",
-"asset": "SoMlwXYKnf4",
-"s0": 2,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "barometr",
-"anim": "strelka:burya",
-"zone": "right",
-"size": 220
-},
-{
-"type": "caption",
-"who": "Одесса",
-"year": "апрель 2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "skrip_strelki"
-}
-],
-"note": "барометр — показ 2 из 2"
-}
-]
-},
-{
-"n": 125,
-"plans": [
-{
-"d": 3.2,
-"base": {
-"type": "video",
-"asset": "ykSESohO3oU",
-"s0": 2,
-"motion": "slow:0.7"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "plashka",
-"who": "голос Лимонова",
-"where": "«Дождь»",
-"when": "май 2014",
-"zone": "tl"
-},
-{
-"type": "caption",
-"who": "Одесса · палаточный лагерь у церкви",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [],
-"note": "секунда без плакатов — по каталогу/пробе"
-},
-{
-"d": 3.3,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 232,
-"motion": "pan_l"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "slovo",
-"text": "НИКОГДА",
-"zone": "center",
-"px": 170,
-"style": "vspyshka",
-"color": "red",
-"from_word": "никогда"
-},
-{
-"type": "caption",
-"who": "Харьков · площадь с флагами",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-]
-}
-]
-},
-{
-"n": 126,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 100,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "ura_news_01.png",
-"rect": {
-"x": 0,
-"y": 0,
-"w": 1,
-"h": 0.12
-},
-"word": "2014",
-"podpis": "«URA.Ru» · 27 мая 2014",
-"pos": "right",
-"style": "podlet"
-},
-{
-"type": "ikonka",
-"name": "diktofon",
-"anim": "katushki",
-"zone": "bl",
-"size": 160
-},
-{
-"type": "caption",
-"who": "Харьков · женщина с плакатом",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok_zapisi"
-}
-]
-}
-]
-},
-{
-"n": 127,
-"plans": [
-{
-"d": 3.0,
-"base": {
-"type": "video",
-"asset": "faX4epBtE9s",
-"s0": 4,
-"motion": "slow:0.7",
-"cut_logo": "tr",
-"darken": 0.65
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "ura_news_01_crop_8oblastey.png",
-"podpis": "«URA.Ru» · 27.05.2014",
-"pos": "center",
-"size": "full",
-"style": "stroka_po_slovam"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-],
-"note": "второй и последний показ скана 8 областей; названия загораются по мере чтения"
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "lugansk_vidy_01.jpg",
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "ЛУГАНСКАЯ",
-"zone": "bl"
-},
-{
-"type": "caption",
-"who": "Луганск · центр",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "wiki_zaporizhzhia_01.jpg",
-"motion": "pan_l"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "ЗАПОРОЖСКАЯ",
-"zone": "br"
-},
-{
-"type": "caption",
-"who": "Запорожье · плотина",
-"source": "Wikimedia Commons"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "herson_vidy_01.jpg",
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "ХЕРСОНСКАЯ",
-"zone": "bl"
-},
-{
-"type": "caption",
-"who": "Херсон · набережная",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "photo",
-"asset": "dnepr_vidy_01.jpg",
-"motion": "pan_l"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "ДНЕПРОПЕТРОВСКАЯ?",
-"zone": "br"
-},
-{
-"type": "caption",
-"who": "Днепр · мост",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 3.0,
-"base": {
-"type": "video",
-"asset": "faX4epBtE9s",
-"s0": 6,
-"motion": "slow:0.6",
-"cut_logo": "tr",
-"darken": 0.6
-},
-"overlays": [
-{
-"type": "karta",
-"size": "full",
-"scale": "country",
-"region": "Украина",
-"zones": [
-{
-"key": "doneck"
-},
-{
-"key": "lugansk"
-},
-{
-"key": "harkov"
-},
-{
-"key": "zaporozhe"
-},
-{
-"key": "herson"
-},
-{
-"key": "nikolaev"
-},
-{
-"key": "odessa"
-},
-{
-"key": "dnepr",
-"mig": true
-}
-],
-"style": "vse_goryat",
-"date": "список 27 мая 2014 года"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-],
-"note": "карта восьми — та же главная карта: это её ВТОРОЙ показ? НЕТ: главная карта (n 12 и n 180) — «список загорается поимённо» и «четыре остаются». Здесь — другой рисунок: карта-панель с восемью плашками-названиями по контуру (style vse_goryat), не повтор."
-}
-]
-},
-{
-"n": 128,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "faX4epBtE9s",
-"s0": 72,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "ura_news_01_crop_nato.png",
-"word": "НАТО",
-"podpis": "«URA.Ru» · 27.05.2014",
-"pos": "right",
-"style": "podlet"
-},
-{
-"type": "ikonka",
-"name": "nato_star",
-"anim": "katitsya_k_granice",
-"zone": "bl",
-"size": 160
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "yTOnNYLZtMQ",
-"s0": 252,
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "27 МАЯ 2014",
-"zone": "left",
-"px": 100,
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Харьков",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "tikanie"
-}
-]
-},
-{
-"d": 4.0,
-"base": {
-"type": "video",
-"asset": "faX4epBtE9s",
-"s0": 74,
-"motion": "slow:0.6",
-"cut_logo": "tr",
-"darken": 0.65
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "ura_news_01_crop_nato.png",
-"word": "торопит.",
-"podpis": "«URA.Ru» · 27.05.2014 · текст по публикации",
-"pos": "center",
-"size": "full",
-"style": "stroka_zagoraetsya"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "tikanie_bystree"
-}
-],
-"note": "второй и последний показ скана НАТО; слово через rect на строке «нужно сейчас торопиться»"
-}
-]
-},
-{
-"n": 129,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 190,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "ЧТО ПОСЛЕ?",
-"zone": "top",
-"px": 130,
-"style": "ottisk",
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Харьков · человек с мегафоном",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shtamp"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "odessa_vidy_02.jpg",
-"motion": "zoom_out",
-"darken": 0.45
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "country",
-"region": "Украина",
-"zones": [
-{
-"key": "harkov",
-"fade_back": true
-},
-{
-"key": "odessa",
-"fade_back": true
-}
-],
-"date": "2014"
-},
-{
-"type": "caption",
-"who": "Одесса · порт",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "-YUOZOAGWXk",
-"s0": 72,
-"motion": "pan_l"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "2014 · 2015 · 2016",
-"zone": "right",
-"px": 100,
-"color": "red",
-"style": "stolbik_padaet"
-},
-{
-"type": "caption",
-"who": "Донецк · баррикада",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-},
-{
-"t": 0.6,
-"name": "glukhoy_udar"
-},
-{
-"t": 1.2,
-"name": "glukhoy_udar"
-}
-]
-}
-]
-},
-{
-"n": 130,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "Xli9DiZro9k",
-"s0": 0,
-"motion": "zoom_in",
-"cut_logo": "tl",
-"darken": 0.35
-},
-"overlays": [
-{
-"type": "foto",
-"asset": "wiki_azar_01.png",
-"who": "Илья Азар · «Новая газета»",
-"source": "Wikimedia Commons",
-"size": "half",
-"direction": "left"
-},
-{
-"type": "plashka",
-"who": "Илья Азар",
-"where": "«Новая газета»",
-"when": "март 2017",
-"zone": "br"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 1.6,
-"base": {
-"type": "video",
-"asset": "Xli9DiZro9k",
-"s0": 2,
-"motion": "zoom_in",
-"cut_logo": "tl",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "novayagazeta_01.png",
-"rect": {
-"x": 0,
-"y": 0,
-"w": 1,
-"h": 0.1
-},
-"word": "2017",
-"podpis": "«Новая газета» · 12 марта 2017",
-"pos": "right",
-"style": "podlet"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-]
-}
-]
-},
-{
-"n": 131,
-"plans": [
-{
-"d": 3.0,
-"base": {
-"type": "video",
-"asset": "Xli9DiZro9k",
-"s0": 250,
-"motion": "slow:0.6",
-"cut_logo": "tl",
-"darken": 0.65
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "novayagazeta_01_answer_crop.png",
-"rect": {
-"x": 0,
-"y": 0,
-"w": 1,
-"h": 0.5
-},
-"word": "погибли",
-"podpis": "«Новая газета» · 12.03.2017",
-"pos": "center",
-"size": "full",
-"style": "stroka_zagoraetsya"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-]
-}
-]
-},
-{
-"n": 132,
-"plans": [
-{
-"d": 1.6,
-"base": {
-"type": "photo",
-"asset": "limonov_portrety_16.jpg",
-"motion": "slow_zoom",
-"darken": 0.55
-},
-"overlays": [
-{
-"type": "obvodka",
-"target": "doc_line2",
-"shape": "rect"
-},
-{
-"type": "caption",
-"who": "Эдуард Лимонов",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [],
-"music": "uhodit",
-"note": "музыка уходит здесь; обводка второй строки (фонарь уже 2 раза)"
-}
-]
-},
-{
-"n": 133,
-"plans": [
-{
-"d": 7.0,
-"base": {
-"type": "video",
-"asset": "ykSESohO3oU",
-"s0": 102,
-"motion": "slow:0.5",
-"darken": 0.7
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "novayagazeta_01_answer_crop.png",
-"rect": {
-"x": 0,
-"y": 0.45,
-"w": 1,
-"h": 0.55
-},
-"podpis": "«Новая газета» · 12.03.2017",
-"pos": "center",
-"size": "full",
-"style": "stroka_za_strokoy"
-}
-],
-"sounds": [],
-"music": "net",
-"note": "без музыки; ответ загорается строка за строкой по словам голоса; второй и последний показ вырезки"
-}
-]
-},
-{
-"n": "133-tishina",
-"plans": [
-{
-"d": 1.0,
-"base": {
-"type": "photo",
-"asset": "donetsk_2019_03.jpg",
-"motion": "slow_zoom"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "не оцениваются количеством смертей",
-"zone": "center",
-"px": 60,
-"style": "gasnet",
-"color": "white"
-},
-{
-"type": "caption",
-"who": "Донецк",
-"year": "2019",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [],
-"music": "net",
-"note": "ТИШИНА 1,0 с — исключение из гейта «голый план»: кадр почти стоит, строка ответа гаснет"
-}
-]
-},
-{
-"n": 134,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "zfhuBuZvBC8",
-"s0": 20,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "schetchik",
-"a": 0,
-"b": 2000,
-"prefix": "более ",
-"text": "мирные жители · апрель 2014 — май 2017 · данные ООН",
-"zone": "center"
-},
-{
-"type": "caption",
-"who": "Харьков · дом с пробитой крышей",
-"year": "2022",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "nizkaya_nota"
-}
-],
-"music": "novaya"
-},
-{
-"d": 2.4,
-"base": {
-"type": "photo",
-"asset": "donetsk_2019_04.jpg",
-"motion": "pan_r",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "un_ohchr_2017.png",
-"rect": {
-"x": 0,
-"y": 0,
-"w": 1,
-"h": 0.1
-},
-"word": "2017",
-"podpis": "Управление ООН по правам человека · доклад 2017",
-"pos": "right",
-"style": "zagoraetsya"
-},
-{
-"type": "caption",
-"who": "Донецк",
-"year": "2019",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-],
-"note": "rect — шапка и строка с числом, подобрать пробой"
-}
-]
-},
-{
-"n": 135,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "pozner_bsPabPUf_Xk",
-"s0": 2105,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "ЖАЛЕЛ?",
-"zone": "left",
-"px": 130,
-"style": "vspyshka"
-},
-{
-"type": "plashka",
-"who": "Эдуард Лимонов",
-"where": "программа «Познер»",
-"when": "запись 2018",
-"zone": "br"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 136,
-"plans": [
-{
-"d": 6.4,
-"base": {
-"type": "video",
-"asset": "golos_136",
-"s0": 0.0
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Владимир Познер и Эдуард Лимонов",
-"where": "«Познер» · эфир 30 марта 2020",
-"when": "запись 2018",
-"original": true
-},
-{
-"type": "ikonka",
-"name": "gerb_sssr",
-"anim": "rassypaetsya",
-"zone": "br",
-"size": 200,
-"at": 3.0
-}
-],
-"sounds": [
-{
-"t": 3.0,
-"name": "tresk"
-}
-]
-}
-]
-},
-{
-"n": 137,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "-jLuKCP341c",
-"s0": 402,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "stopka_plenok_gazet",
-"anim": "perelistyvaetsya",
-"zone": "right",
-"size": 260
-},
-{
-"type": "caption",
-"who": "Эдуард Лимонов",
-"year": "2007",
-"source": "студия Гордона"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "lUwbvqh8C-g",
-"s0": 162,
-"motion": "zoom_in",
-"crop": {
-"x": 0.1,
-"y": 0.12,
-"w": 0.8,
-"h": 0.78
-}
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "НЕ НАШЛИ",
-"zone": "tl",
-"px": 70,
-"style": "melko"
-},
-{
-"type": "caption",
-"who": "Эдуард Лимонов",
-"year": "2014",
-"source": "встреча с читателями"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelest_bumagi"
-}
-]
-}
-]
-},
-{
-"n": 138,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "golos_138",
-"s0": 0.0
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Познер и Лимонов",
-"where": "«Познер»",
-"when": "запись 2018",
-"original": true
-}
-],
-"sounds": []
-},
-{
-"d": 1.8,
-"base": {
-"type": "photo",
-"asset": "donetsk_2019_05.jpg",
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "slovo",
-"text": "ЗАБЫТЬ?",
-"zone": "top",
-"px": 130,
-"style": "vspyshka"
-},
-{
-"type": "caption",
-"who": "Донецк",
-"year": "2019",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "golos_138",
-"s0": 4.2
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "«Познер»",
-"when": "запись 2018",
-"original": true
-},
-{
-"type": "slovo",
-"text": "НЕ ВИЖУ",
-"zone": "bottom",
-"px": 110,
-"style": "vspyshka",
-"from_word": "вижу"
-}
-],
-"sounds": []
-}
-]
-},
-{
-"n": 139,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "-YUOZOAGWXk",
-"s0": 47,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "region",
-"zones": [
-{
-"key": "donbass_tret",
-"lit": true
-}
-],
-"lines": [
-{
-"style": "front_2015"
-}
-],
-"date": "2015"
-},
-{
-"type": "slovo",
-"text": "ДОВОЛЕН?",
-"zone": "left",
-"px": 130,
-"style": "vspyshka"
-},
-{
-"type": "caption",
-"who": "Донецк",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "narastanie"
-}
-]
-}
-]
-}
-]
+ "block": "9-10",
+ "title": "Алтай и Казахстан · Четырнадцатый год",
+ "ritm": "блок 9 плотно, суд держится на его признании голосом (104, 106); блок 10 — ПИК 3: вопрос о погибших → ответ строкой по словам → 1,0 с тишины без музыки → число ООН; перед ответом музыка уходит (n 132), после числа возвращается другой (n 135)",
+ "items": [
+  {
+   "n": 97,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "w8ajxdoNVX0",
+      "s0": 0,
+      "motion": "pan_r",
+      "crop": {
+       "x": 0.06,
+       "y": 0.08,
+       "w": 0.88,
+       "h": 0.84
+      }
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "АПРЕЛЬ 2001",
+       "zone": "left",
+       "px": 100,
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Алтай · горная река",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "hrust_snega"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "81bqxP4x56g",
+      "s0": 230,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "naruchniki",
+       "anim": "zashchelk",
+       "zone": "right",
+       "size": 200
+      },
+      {
+       "type": "caption",
+       "who": "Алтайский край · задержание",
+       "year": "2001",
+       "source": "архив ТВ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.5,
+       "name": "shelchok_zamka"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "BczQl1MNe9c",
+      "s0": 80,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "оперативная съёмка",
+       "where": "из сюжета ТВС",
+       "when": "2001",
+       "zone": "bl"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "BczQl1MNe9c",
+      "s0": 100,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.45
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "region",
+       "zones": [
+        {
+         "key": "sev_kazahstan",
+         "lit": true
+        }
+       ],
+       "arrow": {
+        "from": {
+         "lon": 85.9,
+         "lat": 51.9
+        },
+        "to": {
+         "lon": 76.9,
+         "lat": 52.3
+        }
+       },
+       "date": "2001 · по обвинению"
+      },
+      {
+       "type": "caption",
+       "who": "оружие на столе · вещественное доказательство",
+       "year": "2001",
+       "source": "архив ТВ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "81bqxP4x56g",
+      "s0": 50,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "14 ЛЕТ",
+       "zone": "right",
+       "px": 170,
+       "color": "red",
+       "sub": "просит прокурор"
+      },
+      {
+       "type": "caption",
+       "who": "начальник управления ФСБ",
+       "year": "2001",
+       "source": "архив ТВ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ]
+    },
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "BczQl1MNe9c",
+      "s0": 20,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "ОБВИНЕНИЕ",
+       "zone": "top",
+       "px": 120,
+       "style": "papka_zahlop"
+      },
+      {
+       "type": "caption",
+       "who": "Эдуард Лимонов за решёткой",
+       "year": "2001",
+       "source": "архив ТВ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.6,
+       "name": "udar_papki"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 99,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "w8ajxdoNVX0",
+      "s0": 60,
+      "motion": "zoom_in",
+      "crop": {
+       "x": 0.06,
+       "y": 0.08,
+       "w": 0.88,
+       "h": 0.84
+      },
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "gazeta_polosa",
+       "text": "Нарва, Севастополь, Луганск, Харьков, Семипалатинск",
+       "lit_word": "Семипалатинск",
+       "podpis": "«Лимонка» № 26 · 1995"
+      },
+      {
+       "type": "caption",
+       "who": "Алтай",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_gazety"
+      }
+     ],
+     "note": "газетная полоса 1995 — второй и последний показ этого элемента"
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "w8ajxdoNVX0",
+      "s0": 64,
+      "motion": "pan_l",
+      "crop": {
+       "x": 0.06,
+       "y": 0.08,
+       "w": 0.88,
+       "h": 0.84
+      },
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "region",
+       "points": [
+        {
+         "name": "Алтай",
+         "lon": 85.9,
+         "lat": 51.9
+        },
+        {
+         "name": "Семипалатинск",
+         "lon": 80.25,
+         "lat": 50.41
+        }
+       ],
+       "lines": [
+        {
+         "from": {
+          "lon": 85.9,
+          "lat": 51.9
+         },
+         "to": {
+          "lon": 80.25,
+          "lat": 50.41
+         },
+         "style": "punktir_polzet"
+        }
+       ],
+       "border": "RUS-KAZ",
+       "date": "2001"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "photo",
+      "asset": "kom_05.jpg",
+      "motion": "zoom_in",
+      "darken": 0.35
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "small",
+       "pos": "right",
+       "scale": "wide",
+       "points": [
+        {
+         "name": "Саратов",
+         "lon": 46.03,
+         "lat": 51.53
+        }
+       ],
+       "date": "2002–2003"
+      },
+      {
+       "type": "caption",
+       "who": "Лимонова вводят в зал суда · Саратов",
+       "year": "2003",
+       "source": "Коммерсантъ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "gul_zala"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "ITRwUDqEekQ",
+      "s0": 20,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "Саратов",
+       "when": "15 апреля 2003",
+       "zone": "bl"
+      },
+      {
+       "type": "caption",
+       "who": "судья читает приговор",
+       "year": "2003",
+       "source": "архив ТВ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "kom_08.jpg",
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "years",
+       "years": [
+        "14",
+        "4"
+       ],
+       "text": "ГОДА",
+       "zone": "right",
+       "style": "padaet"
+      },
+      {
+       "type": "caption",
+       "who": "Лимонов слушает приговор",
+       "year": "2003",
+       "source": "Коммерсантъ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.4,
+       "name": "glukhoy_udar"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "ITRwUDqEekQ",
+      "s0": 40,
+      "motion": "pan_l",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "НЕ ДОКАЗАНО",
+       "zone": "center",
+       "px": 120,
+       "style": "shtamp_na_slove:КАЗАХСТАН",
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "клетка, охрана",
+       "year": "2003",
+       "source": "архив ТВ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.3,
+       "name": "udar_molotka_tihо"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "kom_14.jpg",
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "30 ИЮНЯ 2003",
+       "zone": "left",
+       "px": 100,
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "выход из колонии",
+       "year": "2003",
+       "source": "Коммерсантъ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "skrip_vorot"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "kom_16.jpg",
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "tochka",
+       "anim": "migaet",
+       "zone": "br",
+       "size": 120
+      },
+      {
+       "type": "caption",
+       "who": "пресс-конференция после освобождения",
+       "year": "2003",
+       "source": "Коммерсантъ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "pozner_bsPabPUf_Xk",
+      "s0": 102,
+      "motion": "zoom_in",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "foto",
+       "asset": "wiki_pozner_01.jpg",
+       "who": "Владимир Познер",
+       "source": "Wikimedia Commons",
+       "size": "half",
+       "direction": "left"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 1.8,
+     "base": {
+      "type": "video",
+      "asset": "pozner_bsPabPUf_Xk",
+      "s0": 302,
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "years",
+       "years": [
+        "2003",
+        "2018"
+       ],
+       "text": "15 ЛЕТ",
+       "zone": "top",
+       "style": "duga"
+      },
+      {
+       "type": "plashka",
+       "who": "программа «Познер»",
+       "when": "запись 2018 года",
+       "zone": "bl"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "peremotka"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 104,
+   "plans": [
+    {
+     "d": 5.4,
+     "base": {
+      "type": "video",
+      "asset": "golos_104",
+      "s0": 0.0
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "программа «Познер»",
+       "when": "запись 2018",
+       "original": true
+      },
+      {
+       "type": "slovo",
+       "text": "РАНЬШЕ ВРЕМЕНИ",
+       "zone": "bottom",
+       "px": 110,
+       "style": "vspyshka",
+       "from_word": "раньше"
+      }
+     ],
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "n": 105,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "ITRwUDqEekQ",
+      "s0": 110,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "kartochki",
+       "items": [
+        "НЕ ДОКАЗАНО",
+        "ПОДТВЕРЖДАЕТ САМ"
+       ],
+       "highlight": [
+        1
+       ],
+       "effect": "shtamp",
+       "zone": "center"
+      },
+      {
+       "type": "caption",
+       "who": "подсудимые за решёткой",
+       "year": "2003",
+       "source": "архив ТВ"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 0.8,
+       "name": "glukhoy_udar"
+      }
+     ]
+    },
+    {
+     "d": 1.6,
+     "base": {
+      "type": "video",
+      "asset": "lUwbvqh8C-g",
+      "s0": 160,
+      "motion": "zoom_in",
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "2014",
+       "zone": "left",
+       "px": 130,
+       "color": "red"
+      },
+      {
+       "type": "plashka",
+       "who": "Эдуард Лимонов",
+       "where": "встреча с читателями",
+       "when": "2014",
+       "zone": "br"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 106,
+   "plans": [
+    {
+     "d": 3.0,
+     "base": {
+      "type": "video",
+      "asset": "golos_106",
+      "s0": 0.0,
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "встреча с читателями",
+       "when": "2014",
+       "original": true
+      }
+     ],
+     "sounds": []
+    },
+    {
+     "d": 3.0,
+     "base": {
+      "type": "video",
+      "asset": "w8ajxdoNVX0",
+      "s0": 450,
+      "motion": "slow:0.7",
+      "crop": {
+       "x": 0.06,
+       "y": 0.08,
+       "w": 0.88,
+       "h": 0.84
+      }
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "slovo",
+       "text": "ЗА НАМЕРЕНИЕ",
+       "zone": "top",
+       "px": 110,
+       "style": "visit",
+       "from_word": "намерение"
+      },
+      {
+       "type": "caption",
+       "who": "Алтай · слияние рек",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 3.5,
+     "base": {
+      "type": "video",
+      "asset": "golos_106",
+      "s0": 6.0,
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "встреча с читателями",
+       "when": "2014",
+       "original": true
+      },
+      {
+       "type": "slovo",
+       "text": "ПОДТВЕРЖДАЕТ САМ",
+       "zone": "top",
+       "px": 90,
+       "style": "shtamp",
+       "color": "red",
+       "at": 1.5
+      }
+     ],
+     "sounds": [
+      {
+       "t": 1.5,
+       "name": "shtamp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 107,
+   "plans": [
+    {
+     "d": 3.4,
+     "base": {
+      "type": "video",
+      "asset": "w8ajxdoNVX0",
+      "s0": 90,
+      "motion": "slow:0.7",
+      "crop": {
+       "x": 0.06,
+       "y": 0.08,
+       "w": 0.88,
+       "h": 0.84
+      },
+      "darken": 0.6
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "ru": "«Вероятнее всего, мы бы погибли»",
+       "podpis": "«Московский комсомолец» · 8 октября 2015 · текст по публикации",
+       "style": "pechataetsya"
+      },
+      {
+       "type": "caption",
+       "who": "Алтай · скалы",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "stuk_klavish"
+      }
+     ]
+    },
+    {
+     "d": 3.0,
+     "base": {
+      "type": "video",
+      "asset": "w8ajxdoNVX0",
+      "s0": 92,
+      "motion": "slow:0.7"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "8 ОКТЯБРЯ 2015",
+       "zone": "left"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 108,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "81bqxP4x56g",
+      "s0": 40,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.55
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "mk_futurologiya_2015.png",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.06
+       },
+       "word": "Крыма",
+       "podpis": "«Московский комсомолец» · 08.10.2015",
+       "pos": "center",
+       "size": "full",
+       "style": "podlet_vo_ves_kadr"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shtamp"
+      }
+     ],
+     "note": "rect — верх страницы с заголовком «Нам мало Крыма», подобрать пробой"
+    }
+   ]
+  },
+  {
+   "n": 109,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 0,
+      "motion": "zoom_in",
+      "darken": 0.45
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "2014",
+       "zone": "center",
+       "px": 320,
+       "color": "red",
+       "style": "vyrastaet"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · митинг",
+       "year": "март 2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ],
+     "note": "«2014» во весь кадр — второй и последний показ этого числа крупно"
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 31.0,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": 7,
+       "asset": "1zWmuAMQEoY",
+       "s0": 31.0
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "stuk_schetchika"
+      },
+      {
+       "t": 1.6,
+       "name": "glukhoy_udar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 110,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "SoMlwXYKnf4",
+      "s0": 10,
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "ДЕКАБРЬ 2013",
+       "zone": "left",
+       "px": 100,
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Одесса",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "gul_ploshchadi"
+      }
+     ],
+     "note": "od2 вместо od1 450–455 (мемориал); секунда по каталогу — здание/улица"
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 2,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "country",
+       "region": "Украина",
+       "style": "odin_cvet",
+       "date": "декабрь 2013"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 111,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_obama_01.jpg",
+      "motion": "zoom_in",
+      "darken": 0.3
+     },
+     "overlays": [
+      {
+       "type": "puzyr",
+       "zone": "tr",
+       "text": "я киевлянин?",
+       "podpis": "условие Лимонова"
+      },
+      {
+       "type": "caption",
+       "who": "Барак Обама",
+       "year": "2013",
+       "source": "Wikimedia Commons"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "nikolaev_vidy_03.jpg",
+      "motion": "pan_r",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "full",
+       "scale": "country",
+       "region": "Украина",
+       "zones": [
+        {
+         "key": "harkov"
+        },
+        {
+         "key": "levoberezhie"
+        },
+        {
+         "key": "krym"
+        },
+        {
+         "key": "odessa"
+        },
+        {
+         "key": "nikolaev"
+        }
+       ],
+       "style": "zalivka_po_ocheredi",
+       "date": "по записи декабря 2013"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 0.4,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 0.8,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 1.2,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 1.6,
+       "name": "glukhoy_udar"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "nikolaev_vidy_04.jpg",
+      "motion": "pan_l"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "ruka_sgrebaet",
+       "anim": "k_vostoku",
+       "zone": "right",
+       "size": 220
+      },
+      {
+       "type": "caption",
+       "who": "Николаев · набережная",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shoroh"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "odessa_vidy_01.jpg",
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "ЕСЛИ",
+       "zone": "top",
+       "px": 150,
+       "style": "podcherk",
+       "sub": "«Свобода» · декабрь 2013"
+      },
+      {
+       "type": "caption",
+       "who": "Одесса · лестница к морю",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 112,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_doniy_01.jpg",
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "Олесь Доний",
+       "where": "депутат Верховной рады",
+       "zone": "bl"
+      },
+      {
+       "type": "caption",
+       "who": "Олесь Доний",
+       "source": "Wikimedia Commons"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 260,
+      "motion": "zoom_in",
+      "darken": 0.55
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "svoboda_org_01_crop_otvet_doniyu.png",
+       "word": "Доний",
+       "podpis": "запись Лимонова на сайте «Свобода» · 16.12.2013",
+       "pos": "right",
+       "style": "podlet"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · митинг",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    },
+    {
+     "d": 4.0,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_doniy_02.JPG",
+      "motion": "slow_zoom",
+      "darken": 0.65
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "svoboda_org_01_crop_otvet_doniyu.png",
+       "word": "вмешат.",
+       "podpis": "в пересказе Лимонова",
+       "pos": "center",
+       "size": "full",
+       "style": "stroka_zagoraetsya"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      },
+      {
+       "t": 2.6,
+       "name": "glukhoy_udar"
+      }
+     ],
+     "note": "слово ≤8 букв: обводка строки «вмешательства в наши внутренние дела» через rect по пробе, не через word"
+    }
+   ]
+  },
+  {
+   "n": 113,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_obama_02.jpg",
+      "motion": "zoom_out"
+     },
+     "overlays": [
+      {
+       "type": "puzyr",
+       "zone": "tr",
+       "pop": true
+      },
+      {
+       "type": "caption",
+       "who": "Барак Обама",
+       "source": "Wikimedia Commons"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 1.4,
+       "name": "hlopok"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "yTOnNYLZtMQ",
+      "s0": 250,
+      "motion": "pan_l",
+      "darken": 0.45
+     },
+     "overlays": [
+      {
+       "type": "kartochki",
+       "items": [
+        "Харьков",
+        "Левобережье",
+        "Крым",
+        "Одесса",
+        "Николаев"
+       ],
+       "effect": "list_na_stole",
+       "zone": "center",
+       "size": "small"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 114,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 2,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": 8,
+       "asset": "uhxHAHOAUes",
+       "s0": 2
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "proektor"
+      },
+      {
+       "t": 0.8,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "odessa_vidy_04.jpg",
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "ЯНВАРЬ — МАРТ 2014",
+       "zone": "top",
+       "px": 100,
+       "color": "red",
+       "style": "tri_listka"
+      },
+      {
+       "type": "caption",
+       "who": "Одесса",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      },
+      {
+       "t": 0.5,
+       "name": "shelest_bumagi"
+      },
+      {
+       "t": 1.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 115,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "yTOnNYLZtMQ",
+      "s0": 600,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "ПРИЗЫВ",
+       "zone": "tr",
+       "px": 100,
+       "style": "yarlyk",
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · площадь",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shtamp"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "SoMlwXYKnf4",
+      "s0": 0,
+      "motion": "pan_l",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "region",
+       "region_key": "krym",
+       "style": "smena_cveta",
+       "date": "март 2014"
+      },
+      {
+       "type": "caption",
+       "who": "Одесса · ночь, баррикада",
+       "year": "апрель 2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "gul"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "faX4epBtE9s",
+      "s0": 72,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.45
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "region",
+       "points": [
+        {
+         "name": "Донецк",
+         "lon": 37.8,
+         "lat": 48.0
+        },
+        {
+         "name": "Луганск",
+         "lon": 39.3,
+         "lat": 48.57
+        }
+       ],
+       "style": "krugi",
+       "date": "апрель 2014"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк · щиты и толпа",
+       "year": "апрель 2014",
+       "source": "Радио Свобода"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 116,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "faX4epBtE9s",
+      "s0": 330,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "small",
+       "pos": "right",
+       "scale": "wide",
+       "lines": [
+        {
+         "from": {
+          "lon": 37.62,
+          "lat": 55.75
+         },
+         "to": {
+          "lon": 37.8,
+          "lat": 48.0
+         },
+         "style": "figurki"
+        }
+       ],
+       "date": "2014"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк · ночь",
+       "year": "2014",
+       "source": "Радио Свобода"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shagi"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "lUwbvqh8C-g",
+      "s0": 190,
+      "motion": "zoom_in",
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "Эдуард Лимонов",
+       "where": "встреча с читателями",
+       "when": "2014",
+       "zone": "bl"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "zatvor_foto"
+      },
+      {
+       "t": 0.5,
+       "name": "zatvor_foto"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 117,
+   "plans": [
+    {
+     "d": 3.5,
+     "base": {
+      "type": "video",
+      "asset": "golos_117",
+      "s0": 0.0,
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "встреча с читателями",
+       "when": "2014",
+       "original": true
+      }
+     ],
+     "sounds": []
+    },
+    {
+     "d": 4.0,
+     "base": {
+      "type": "photo",
+      "asset": "donetsk_2019_02.jpg",
+      "motion": "slow_zoom"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "slovo",
+       "text": "ИЛЬЯ",
+       "zone": "center",
+       "px": 170,
+       "style": "prostupaet"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк · улица",
+       "year": "2019",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [],
+     "note": "вместо чужого мемориала — тихая улица Донецка и одно имя"
+    },
+    {
+     "d": 4.0,
+     "base": {
+      "type": "video",
+      "asset": "golos_117",
+      "s0": 7.5,
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "встреча с читателями",
+       "when": "2014",
+       "original": true
+      },
+      {
+       "type": "slovo",
+       "text": "двое детей",
+       "zone": "bottom",
+       "px": 70,
+       "style": "melko",
+       "from_word": "двое"
+      }
+     ],
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "n": 118,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "ykSESohO3oU",
+      "s0": 100,
+      "motion": "slow:0.7",
+      "darken": 0.45
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "people_row",
+       "anim": "stoyat",
+       "zone": "center",
+       "size": 160,
+       "count": 2
+      },
+      {
+       "type": "caption",
+       "who": "Одесса · палатки",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [],
+     "note": "нейтральная секунда od1 (палатки, без плакатов с именами) — проверить пробой; тишина"
+    }
+   ]
+  },
+  {
+   "n": 119,
+   "plans": [
+    {
+     "d": 4.0,
+     "base": {
+      "type": "video",
+      "asset": "golos_119",
+      "s0": 0.0,
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "встреча с читателями",
+       "when": "2014",
+       "original": true
+      },
+      {
+       "type": "slovo",
+       "text": "ОТВЕТСТВЕНЕН",
+       "zone": "top",
+       "px": 110,
+       "style": "vspyshka",
+       "from_word": "ответственен"
+      }
+     ],
+     "sounds": []
+    },
+    {
+     "d": 4.6,
+     "base": {
+      "type": "video",
+      "asset": "-YUOZOAGWXk",
+      "s0": 45,
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "karta",
+       "size": "small",
+       "pos": "right",
+       "scale": "wide",
+       "lines": [
+        {
+         "from": {
+          "lon": 37.62,
+          "lat": 55.75
+         },
+         "to": {
+          "lon": 37.8,
+          "lat": 48.0
+         },
+         "style": "stroki_bloga"
+        }
+       ],
+       "date": "2014"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк · у здания прокуратуры",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 120,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "OAPnigcSI8I",
+      "s0": 0,
+      "motion": "zoom_in",
+      "crop": {
+       "x": 0.08,
+       "y": 0.1,
+       "w": 0.84,
+       "h": 0.8
+      }
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "телеканал «Дождь»",
+       "when": "май 2014",
+       "zone": "bl"
+      },
+      {
+       "type": "ikonka",
+       "name": "trubka",
+       "anim": "liniya_v_studiyu",
+       "zone": "right",
+       "size": 180
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "gudok"
+      }
+     ],
+     "note": "кроп срезает TVRAIN"
+    }
+   ]
+  },
+  {
+   "n": 121,
+   "plans": [
+    {
+     "d": 4.7,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 170,
+      "motion": "slow:0.7"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "plashka",
+       "who": "голос Лимонова",
+       "where": "по телефону · «Дождь»",
+       "when": "подлинная запись · май 2014",
+       "zone": "tl"
+      },
+      {
+       "type": "slovo",
+       "text": "ВОЙСКА",
+       "zone": "bottom",
+       "px": 150,
+       "style": "vspyshka",
+       "color": "red",
+       "from_word": "войска"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · оцепление",
+       "year": "март 2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "n": 122,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 155,
+      "motion": "zoom_in",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "foto",
+       "asset": "putin_2014_03.jpg",
+       "who": "Владимир Путин",
+       "year": "2014",
+       "source": "photo/sources.tsv",
+       "size": "half",
+       "direction": "left"
+      },
+      {
+       "type": "ikonka",
+       "name": "pesochnye",
+       "anim": "syplyutsya",
+       "zone": "right",
+       "size": 200
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · человек с мегафоном",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shoroh_peska"
+      }
+     ],
+     "note": "песочные часы — показ 1 из 2 (второй n 165)"
+    }
+   ]
+  },
+  {
+   "n": 123,
+   "plans": [
+    {
+     "d": 3.2,
+     "base": {
+      "type": "video",
+      "asset": "faX4epBtE9s",
+      "s0": 214,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "plashka",
+       "who": "голос Лимонова",
+       "where": "«Дождь»",
+       "when": "май 2014",
+       "zone": "tl"
+      },
+      {
+       "type": "plenka",
+       "state": "4b",
+       "label": "УПРЁК",
+       "pos": "br",
+       "size": "small"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк",
+       "year": "2014",
+       "source": "Радио Свобода"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.3,
+       "name": "shtamp"
+      }
+     ],
+     "note": "ярлык «УПРЁК» — второй и последний показ (тот же, что на плёнке)"
+    }
+   ]
+  },
+  {
+   "n": 124,
+   "plans": [
+    {
+     "d": 1.8,
+     "base": {
+      "type": "video",
+      "asset": "SoMlwXYKnf4",
+      "s0": 2,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "barometr",
+       "anim": "strelka:burya",
+       "zone": "right",
+       "size": 220
+      },
+      {
+       "type": "caption",
+       "who": "Одесса",
+       "year": "апрель 2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "skrip_strelki"
+      }
+     ],
+     "note": "барометр — показ 2 из 2"
+    }
+   ]
+  },
+  {
+   "n": 125,
+   "plans": [
+    {
+     "d": 3.2,
+     "base": {
+      "type": "video",
+      "asset": "ykSESohO3oU",
+      "s0": 2,
+      "motion": "slow:0.7"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "plashka",
+       "who": "голос Лимонова",
+       "where": "«Дождь»",
+       "when": "май 2014",
+       "zone": "tl"
+      },
+      {
+       "type": "caption",
+       "who": "Одесса · палаточный лагерь у церкви",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [],
+     "note": "секунда без плакатов — по каталогу/пробе"
+    },
+    {
+     "d": 3.3,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 232,
+      "motion": "pan_l"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "slovo",
+       "text": "НИКОГДА",
+       "zone": "center",
+       "px": 170,
+       "style": "vspyshka",
+       "color": "red",
+       "from_word": "никогда"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · площадь с флагами",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 126,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 100,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "ura_news_01.png",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.12
+       },
+       "word": "2014",
+       "podpis": "«URA.Ru» · 27 мая 2014",
+       "pos": "right",
+       "style": "podlet"
+      },
+      {
+       "type": "ikonka",
+       "name": "diktofon",
+       "anim": "katushki",
+       "zone": "bl",
+       "size": 160
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · женщина с плакатом",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok_zapisi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 127,
+   "plans": [
+    {
+     "d": 3.0,
+     "base": {
+      "type": "video",
+      "asset": "faX4epBtE9s",
+      "s0": 4,
+      "motion": "slow:0.7",
+      "cut_logo": "tr",
+      "darken": 0.65
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "ura_news_01_crop_8oblastey.png",
+       "podpis": "«URA.Ru» · 27.05.2014",
+       "pos": "center",
+       "size": "full",
+       "style": "stroka_po_slovam"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ],
+     "note": "второй и последний показ скана 8 областей; названия загораются по мере чтения"
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "lugansk_vidy_01.jpg",
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "ЛУГАНСКАЯ",
+       "zone": "bl"
+      },
+      {
+       "type": "caption",
+       "who": "Луганск · центр",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_zaporizhzhia_01.jpg",
+      "motion": "pan_l"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "ЗАПОРОЖСКАЯ",
+       "zone": "br"
+      },
+      {
+       "type": "caption",
+       "who": "Запорожье · плотина",
+       "source": "Wikimedia Commons"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "herson_vidy_01.jpg",
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "ХЕРСОНСКАЯ",
+       "zone": "bl"
+      },
+      {
+       "type": "caption",
+       "who": "Херсон · набережная",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "photo",
+      "asset": "dnepr_vidy_01.jpg",
+      "motion": "pan_l"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "ДНЕПРОПЕТРОВСКАЯ?",
+       "zone": "br"
+      },
+      {
+       "type": "caption",
+       "who": "Днепр · мост",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 3.0,
+     "base": {
+      "type": "video",
+      "asset": "faX4epBtE9s",
+      "s0": 6,
+      "motion": "slow:0.6",
+      "cut_logo": "tr",
+      "darken": 0.6
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "full",
+       "scale": "country",
+       "region": "Украина",
+       "zones": [
+        {
+         "key": "doneck"
+        },
+        {
+         "key": "lugansk"
+        },
+        {
+         "key": "harkov"
+        },
+        {
+         "key": "zaporozhe"
+        },
+        {
+         "key": "herson"
+        },
+        {
+         "key": "nikolaev"
+        },
+        {
+         "key": "odessa"
+        },
+        {
+         "key": "dnepr",
+         "mig": true
+        }
+       ],
+       "style": "vse_goryat",
+       "date": "список 27 мая 2014 года"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ],
+     "note": "карта восьми — та же главная карта: это её ВТОРОЙ показ? НЕТ: главная карта (n 12 и n 180) — «список загорается поимённо» и «четыре остаются». Здесь — другой рисунок: карта-панель с восемью плашками-названиями по контуру (style vse_goryat), не повтор."
+    }
+   ]
+  },
+  {
+   "n": 128,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "faX4epBtE9s",
+      "s0": 72,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "ura_news_01_crop_nato.png",
+       "word": "НАТО",
+       "podpis": "«URA.Ru» · 27.05.2014",
+       "pos": "right",
+       "style": "podlet"
+      },
+      {
+       "type": "ikonka",
+       "name": "nato_star",
+       "anim": "katitsya_k_granice",
+       "zone": "bl",
+       "size": 160
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "yTOnNYLZtMQ",
+      "s0": 252,
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "27 МАЯ 2014",
+       "zone": "left",
+       "px": 100,
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "tikanie"
+      }
+     ]
+    },
+    {
+     "d": 4.0,
+     "base": {
+      "type": "video",
+      "asset": "faX4epBtE9s",
+      "s0": 74,
+      "motion": "slow:0.6",
+      "cut_logo": "tr",
+      "darken": 0.65
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "ura_news_01_crop_nato.png",
+       "word": "торопит.",
+       "podpis": "«URA.Ru» · 27.05.2014 · текст по публикации",
+       "pos": "center",
+       "size": "full",
+       "style": "stroka_zagoraetsya"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "tikanie_bystree"
+      }
+     ],
+     "note": "второй и последний показ скана НАТО; слово через rect на строке «нужно сейчас торопиться»"
+    }
+   ]
+  },
+  {
+   "n": 129,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 190,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "ЧТО ПОСЛЕ?",
+       "zone": "top",
+       "px": 130,
+       "style": "ottisk",
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · человек с мегафоном",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shtamp"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "odessa_vidy_02.jpg",
+      "motion": "zoom_out",
+      "darken": 0.45
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "country",
+       "region": "Украина",
+       "zones": [
+        {
+         "key": "harkov",
+         "fade_back": true
+        },
+        {
+         "key": "odessa",
+         "fade_back": true
+        }
+       ],
+       "date": "2014"
+      },
+      {
+       "type": "caption",
+       "who": "Одесса · порт",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "-YUOZOAGWXk",
+      "s0": 72,
+      "motion": "pan_l"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "2014 · 2015 · 2016",
+       "zone": "right",
+       "px": 100,
+       "color": "red",
+       "style": "stolbik_padaet"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк · баррикада",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 0.6,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 1.2,
+       "name": "glukhoy_udar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 130,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "Xli9DiZro9k",
+      "s0": 0,
+      "motion": "zoom_in",
+      "cut_logo": "tl",
+      "darken": 0.35
+     },
+     "overlays": [
+      {
+       "type": "foto",
+       "asset": "wiki_azar_01.png",
+       "who": "Илья Азар · «Новая газета»",
+       "source": "Wikimedia Commons",
+       "size": "half",
+       "direction": "left"
+      },
+      {
+       "type": "plashka",
+       "who": "Илья Азар",
+       "where": "«Новая газета»",
+       "when": "март 2017",
+       "zone": "br"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 1.6,
+     "base": {
+      "type": "video",
+      "asset": "Xli9DiZro9k",
+      "s0": 2,
+      "motion": "zoom_in",
+      "cut_logo": "tl",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "novayagazeta_01.png",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.1
+       },
+       "word": "2017",
+       "podpis": "«Новая газета» · 12 марта 2017",
+       "pos": "right",
+       "style": "podlet"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 131,
+   "plans": [
+    {
+     "d": 3.0,
+     "base": {
+      "type": "video",
+      "asset": "Xli9DiZro9k",
+      "s0": 250,
+      "motion": "slow:0.6",
+      "cut_logo": "tl",
+      "darken": 0.65
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "novayagazeta_01_answer_crop.png",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.5
+       },
+       "word": "погибли",
+       "podpis": "«Новая газета» · 12.03.2017",
+       "pos": "center",
+       "size": "full",
+       "style": "stroka_zagoraetsya"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 132,
+   "plans": [
+    {
+     "d": 1.6,
+     "base": {
+      "type": "photo",
+      "asset": "limonov_portrety_16.jpg",
+      "motion": "slow_zoom",
+      "darken": 0.55
+     },
+     "overlays": [
+      {
+       "type": "obvodka",
+       "target": "doc_line2",
+       "shape": "rect"
+      },
+      {
+       "type": "caption",
+       "who": "Эдуард Лимонов",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [],
+     "music": "uhodit",
+     "note": "музыка уходит здесь; обводка второй строки (фонарь уже 2 раза)"
+    }
+   ]
+  },
+  {
+   "n": 133,
+   "plans": [
+    {
+     "d": 7.0,
+     "base": {
+      "type": "video",
+      "asset": "ykSESohO3oU",
+      "s0": 102,
+      "motion": "slow:0.5",
+      "darken": 0.7
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "novayagazeta_01_answer_crop.png",
+       "rect": {
+        "x": 0,
+        "y": 0.45,
+        "w": 1,
+        "h": 0.55
+       },
+       "podpis": "«Новая газета» · 12.03.2017",
+       "pos": "center",
+       "size": "full",
+       "style": "stroka_za_strokoy"
+      }
+     ],
+     "sounds": [],
+     "music": "net",
+     "note": "без музыки; ответ загорается строка за строкой по словам голоса; второй и последний показ вырезки"
+    }
+   ]
+  },
+  {
+   "n": "133-tishina",
+   "plans": [
+    {
+     "d": 1.0,
+     "base": {
+      "type": "photo",
+      "asset": "donetsk_2019_03.jpg",
+      "motion": "slow_zoom"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "не оцениваются количеством смертей",
+       "zone": "center",
+       "px": 60,
+       "style": "gasnet",
+       "color": "white"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк",
+       "year": "2019",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [],
+     "music": "net",
+     "note": "ТИШИНА 1,0 с — исключение из гейта «голый план»: кадр почти стоит, строка ответа гаснет"
+    }
+   ]
+  },
+  {
+   "n": 134,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "zfhuBuZvBC8",
+      "s0": 20,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "schetchik",
+       "a": 0,
+       "b": 2000,
+       "prefix": "более ",
+       "text": "мирные жители · апрель 2014 — май 2017 · данные ООН",
+       "zone": "center"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · дом с пробитой крышей",
+       "year": "2022",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "nizkaya_nota"
+      }
+     ],
+     "music": "novaya"
+    },
+    {
+     "d": 2.4,
+     "base": {
+      "type": "photo",
+      "asset": "donetsk_2019_04.jpg",
+      "motion": "pan_r",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "un_ohchr_2017.png",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.1
+       },
+       "word": "2017",
+       "podpis": "Управление ООН по правам человека · доклад 2017",
+       "pos": "right",
+       "style": "zagoraetsya"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк",
+       "year": "2019",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ],
+     "note": "rect — шапка и строка с числом, подобрать пробой"
+    }
+   ]
+  },
+  {
+   "n": 135,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "pozner_bsPabPUf_Xk",
+      "s0": 2105,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "ЖАЛЕЛ?",
+       "zone": "left",
+       "px": 130,
+       "style": "vspyshka"
+      },
+      {
+       "type": "plashka",
+       "who": "Эдуард Лимонов",
+       "where": "программа «Познер»",
+       "when": "запись 2018",
+       "zone": "br"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 136,
+   "plans": [
+    {
+     "d": 6.4,
+     "base": {
+      "type": "video",
+      "asset": "golos_136",
+      "s0": 0.0
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Владимир Познер и Эдуард Лимонов",
+       "where": "«Познер» · эфир 30 марта 2020",
+       "when": "запись 2018",
+       "original": true
+      },
+      {
+       "type": "ikonka",
+       "name": "gerb_sssr",
+       "anim": "rassypaetsya",
+       "zone": "br",
+       "size": 200,
+       "at": 3.0
+      }
+     ],
+     "sounds": [
+      {
+       "t": 3.0,
+       "name": "tresk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 137,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "-jLuKCP341c",
+      "s0": 402,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "stopka_plenok_gazet",
+       "anim": "perelistyvaetsya",
+       "zone": "right",
+       "size": 260
+      },
+      {
+       "type": "caption",
+       "who": "Эдуард Лимонов",
+       "year": "2007",
+       "source": "студия Гордона"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "lUwbvqh8C-g",
+      "s0": 162,
+      "motion": "zoom_in",
+      "crop": {
+       "x": 0.1,
+       "y": 0.12,
+       "w": 0.8,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "НЕ НАШЛИ",
+       "zone": "tl",
+       "px": 70,
+       "style": "melko"
+      },
+      {
+       "type": "caption",
+       "who": "Эдуард Лимонов",
+       "year": "2014",
+       "source": "встреча с читателями"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelest_bumagi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 138,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "golos_138",
+      "s0": 0.0
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Познер и Лимонов",
+       "where": "«Познер»",
+       "when": "запись 2018",
+       "original": true
+      }
+     ],
+     "sounds": []
+    },
+    {
+     "d": 1.8,
+     "base": {
+      "type": "photo",
+      "asset": "donetsk_2019_05.jpg",
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "slovo",
+       "text": "ЗАБЫТЬ?",
+       "zone": "top",
+       "px": 130,
+       "style": "vspyshka"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк",
+       "year": "2019",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "golos_138",
+      "s0": 4.2
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "«Познер»",
+       "when": "запись 2018",
+       "original": true
+      },
+      {
+       "type": "slovo",
+       "text": "НЕ ВИЖУ",
+       "zone": "bottom",
+       "px": 110,
+       "style": "vspyshka",
+       "from_word": "вижу"
+      }
+     ],
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "n": 139,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "-YUOZOAGWXk",
+      "s0": 47,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "region",
+       "zones": [
+        {
+         "key": "donbass_tret",
+         "lit": true
+        }
+       ],
+       "lines": [
+        {
+         "style": "front_2015"
+        }
+       ],
+       "date": "2015"
+      },
+      {
+       "type": "slovo",
+       "text": "ДОВОЛЕН?",
+       "zone": "left",
+       "px": 130,
+       "style": "vspyshka"
+      },
+      {
+       "type": "caption",
+       "who": "Донецк",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "narastanie"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

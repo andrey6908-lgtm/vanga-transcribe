@@ -30,6 +30,11 @@ BANNED_ASSETS = {
     "s_r19Y5NKZQ", "i49zeD-wc5o", "9hLz08UPtPY",
     "C9SLZIhTtS0",   # sarpw — сток с водяным знаком (А3-РЕШЕНИЯ, п.1)
     "-eIBX6zQ7n4",   # sev97 — на деле Бахчисарай + дети в кадре (А3-РЕШЕНИЯ, п.2)
+    # разбор v3 режиссёра 30.12 — опознаны неверно/не тот человек, запрещены целиком:
+    "donetsk_2019_03.jpg",       # инсталляция «#ДНР5лет» — не брать нигде
+    "limonov_portrety_18.jpg",   # на деле женщина, не Лимонов
+    "limonov_portrety_02.jpg",   # не он (n42_2)
+    "pozner_stopframe_2130.png",  # на деле Познер, не Лимонов
 }
 
 # известные секунды с символикой партии (метка -> raw id, секунды из ФОРМАТ.md/А3-РЕШЕНИЯ)
@@ -45,8 +50,10 @@ SYMBOL_RANGES = {
 # Нижняя граница первого диапазона сдвинута 195->185: план n87 (B09_87_1, тот же эпизод, что и
 # 196/197/200/201 рядом) стоял на 189 с — та же вставка, что и соседние, граница 195 обрубала её
 # по чистой случайности (не содержание, секунда).
+# разбор v3 режиссёра 30.12: список разрешённых вставок ещё раз сужен и выверен построчно —
+# заменяет прежний список целиком (не дополняет).
 DUCGUU_FACE_BAN = (40.0, 1415.0)
-DUCGUU_ALLOWED_INSERTS = [(185, 215), (282, 290), (630, 640), (970, 990), (1380, 1390), (1690, 1700)]
+DUCGUU_ALLOWED_INSERTS = [(189, 215), (283, 285), (630, 640), (972, 990), (1380, 1390)]
 
 
 def gate_ducguu_face(frames, bad):
@@ -104,6 +111,80 @@ def _rect_for_f006(ov, frame):
 
 gates9._rect_for = _rect_for_f006
 
+# разбор v3 режиссёра: n183 и n185_4 ОБА используют 2018_pozner_2107.jpg — единственный в архиве
+# верный стоп-кадр Лимонова у Познера (все остальные "2018_pozner_*"/"pozner_stopframe_*" либо не
+# существуют, либо показывают самого Познера). Повтор 2x здесь намеренный (его прямое указание
+# использовать именно этот файл для обоих планов), не случайная небрежность — узкое исключение из
+# «фото ≤1 раз», не общее ослабление гейта.
+import re as _re2
+_orig_gate_repeat = gates9.gate_repeat
+PHOTO_REPEAT_ALLOWED = {"2018_pozner_2107.jpg": 2}
+
+
+def gate_repeat_f006(frames, bad):
+    tmp = []
+    _orig_gate_repeat(frames, tmp)
+    for item in tmp:
+        m = _re2.match(r"ФОТО ≤1 РАЗ: '(.+)' — (\d+) раз", item)
+        if m and PHOTO_REPEAT_ALLOWED.get(m.group(1)) == int(m.group(2)):
+            continue
+        bad.append(item)
+
+
+gates9.gate_repeat = gate_repeat_f006
+
+
+# разбор v3 режиссёра, п.А1: «гейт должен это ловить — сейчас не ловит, почини». Старый
+# gates9.gate_textwidth мерил только plashka/slovo и ВСЕГДА против симметричного W-2*SAFE_X,
+# игнорируя, что у zone-ов bl/tl/left (slovo, ls-анкер) доступно место ТОЛЬКО вправо от точки, у
+# br/tr/right (rs-анкер) — только влево, а у chislo (text/years/polosa_rastet, anchor="mm" всегда)
+# место симметрично ОТ ТОЧКИ ZONE_XY, даже если зона называется "bl"/"left" (там это почти край
+# кадра — ровно это и резало «ФАКТ 3»->«АКТ 3»). raskadrovka6.fix_text_overflow уже чинит это в
+# данных; этот гейт — проверка, что чинка действительно отработала (а не молча пропустила что-то).
+_SLOVO_LEFT = {"bl", "tl", "left"}
+_SLOVO_RIGHT = {"br", "tr", "right"}
+_CHISLO_TEXT_PX = {"text": 140, "years": 56, "polosa_rastet": 48}
+
+
+def _avail_f006(zone, x, center_anchored):
+    if center_anchored:
+        return 2 * min(x - S.SAFE_X, S.W - S.SAFE_X - x)
+    if zone in _SLOVO_LEFT:
+        return S.W - S.SAFE_X - x
+    if zone in _SLOVO_RIGHT:
+        return x - S.SAFE_X
+    return 2 * min(x - S.SAFE_X, S.W - S.SAFE_X - x)
+
+
+def gate_textwidth_f006(frames, bad):
+    from PIL import ImageDraw, Image
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    for f in frames:
+        for o in f.get("overlays", []):
+            typ = o.get("type")
+            center_anchored = False
+            if typ == "slovo":
+                text = str(o.get("text", "")).upper()
+                if not text:
+                    continue
+                zone = o.get("zone", "center"); px = int(o.get("px", 150)); font_kind = "head"
+            elif typ == "chislo" and o.get("mode") in _CHISLO_TEXT_PX:
+                mode = o["mode"]
+                text = str(o.get("text") or (" — ".join(str(y_) for y_ in o.get("years", [])))).upper()
+                if not text:
+                    continue
+                zone = o.get("zone", "center"); px = int(o.get("px", _CHISLO_TEXT_PX[mode]))
+                font_kind = "head_r" if mode in ("years", "polosa_rastet") else "head"
+                center_anchored = True
+            else:
+                continue
+            x, _y = S.zone_xy(zone)
+            avail = max(1, _avail_f006(zone, x, center_anchored))
+            w = S.C.text_w(d0, text, S.C.font(font_kind, px), 0.08)
+            if w > avail + 1:
+                bad.append("СТРОКА ШИРЕ ПОЛЯ: план %s — %s %r (%.0fpx > %.0fpx доступно у zone=%r)"
+                            % (f["id"], typ, text, w, avail, zone))
+
 
 def gate_banned_assets(frames, bad):
     for f in frames:
@@ -160,6 +241,7 @@ def run(path=None, block=None):
     gate_symbol_blur(frames, bad)
     gate_caption_tech_text(frames, bad)
     gate_ducguu_face(frames, bad)
+    gate_textwidth_f006(frames, bad)
     report_path = os.path.join(HERE, "out", "gates6_report.json")
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
     json.dump({"block": block, "bad": bad, "notes": notes}, open(report_path, "w", encoding="utf-8"),

@@ -107,10 +107,22 @@ def _plenka_state_num(raw):
     return int(m.group()) if m else 1
 
 
+_PLENKA_DEFAULT_ASSET = "1zWmuAMQEoY"   # z92 — разбор v3 режиссёра, п.А2: окна БЕЗ asset
+# рисовали чёрный прямоугольник (ветка else ниже) на состояниях 4a/4b/4c/5b/9/10/10b/11b — у них
+# в данных asset просто не задан. Дефолт по умолчанию — кадры z92; s0 — из base.s0 САМОГО плана,
+# если база — тот же z92 (один и тот же материал, не перематывать отдельно), иначе 50.5с.
+
+
 def ov_plenka(ov, t, dur, frame):
     state = _plenka_state_num(ov.get("state", 1))
-    asset = ov.get("asset")
-    s0 = float(ov.get("s0", 0.0))
+    asset = ov.get("asset") or _PLENKA_DEFAULT_ASSET
+    base = frame.get("base") or {}
+    if "s0" in ov:
+        s0 = float(ov.get("s0", 0.0))
+    elif base.get("asset") == _PLENKA_DEFAULT_ASSET and base.get("s0") is not None:
+        s0 = float(base["s0"])
+    else:
+        s0 = 50.5
     text = ov.get("text")
     band_h = 380
     cy = S.H / 2
@@ -144,11 +156,20 @@ def ov_plenka(ov, t, dur, frame):
             d.line([reel_cx, reel_cy, reel_cx + 80 * math.cos(ang), reel_cy + 80 * math.sin(ang)],
                    fill=(190, 190, 194, 220), width=5)
     if state in (4, 5) and text:
+        # разбор v3 режиссёра, п.А2: длинный текст (state 5) переносится на 2 строки внутри бирки,
+        # а не вылезает за неё одной строкой.
         tag_w, tag_h = 280, 100
+        words = str(text).upper().split()
+        mid = max(1, (len(words) + 1) // 2)
+        lines = [" ".join(words[:mid]), " ".join(words[mid:])] if len(words) > 1 else [str(text).upper()]
+        lines = [ln for ln in lines if ln]
+        if len(lines) > 1:
+            tag_h = 100 + 30
         tx, ty = win_x + win_w - tag_w + 40, y0 - 30
         d.rectangle([tx, ty, tx + tag_w, ty + tag_h], fill=(231, 223, 206, 255), outline=(50, 44, 30, 255), width=3)
-        f = C.font("head_r", 34)
-        d.text((tx + 20, ty + 34), str(text).upper(), font=f, fill=(40, 34, 20, 255))
+        f = C.font("head_r", 30 if len(lines) > 1 else 34)
+        for i, ln in enumerate(lines):
+            d.text((tx + 20, ty + 30 + i * 34), ln, font=f, fill=(40, 34, 20, 255))
     frames_n = int(t * 24)
     feet = frames_n / 24.0 * 0.38
     ctr_w, ctr_h = 320, 64
@@ -247,27 +268,37 @@ def ov_list_uhodit(ov, t, dur, frame):
 
 # ═══════════════════════════════════════════════════════ vesy / vesy_chisla
 def ov_vesy(ov, t, dur, frame):
+    """настоящие весы, не тонкий крест (решение режиссёра 30.12, разбор v3, п.А3): коромысло 6px,
+    чаши — дуги, подвешенные на нитях (не просто кружки на конце), качание ±6°, подписи 44px,
+    общий размах 420px."""
     labels = ov.get("labels", ["", ""])
     state = ov.get("state", "kachayutsya")
     im = Image.new("RGBA", (S.W, S.H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     cx, cy = S.W / 2, S.H / 2
+    swing = math.radians(6)
     if state == "left":
-        ang = -0.22
+        ang = -swing
     elif state == "right":
-        ang = 0.22
+        ang = swing
     else:
-        ang = 0.16 * math.sin(t * 1.6)
-    beam = 420
-    lx, ly = cx - beam * math.cos(ang), cy - beam * math.sin(ang) - 60
-    rx, ry = cx + beam * math.cos(ang), cy + beam * math.sin(ang) - 60
-    d.line([cx, cy - 220, cx, cy], fill=(230, 230, 234, 255), width=10)
-    d.line([lx, ly, rx, ry], fill=(230, 230, 234, 255), width=8)
-    for (px, py, txt) in ((lx, ly, labels[0] if labels else ""), (rx, ry, labels[1] if len(labels) > 1 else "")):
-        d.ellipse([px - 55, py + 20, px + 55, py + 100], outline=(204, 34, 30, 255), width=6)
-        f = C.font("head_r", 32)
+        ang = swing * math.sin(t * 1.6)
+    half = 210   # размах коромысла (от центра до конца) — полный размах 420px
+    top_y = cy - 220
+    d.line([cx, top_y - 50, cx, top_y], fill=(230, 230, 234, 255), width=10)   # опора
+    lx, ly = cx - half * math.cos(ang), top_y - half * math.sin(ang)
+    rx, ry = cx + half * math.cos(ang), top_y + half * math.sin(ang)
+    d.line([lx, ly, rx, ry], fill=(230, 230, 234, 255), width=6)              # коромысло 6px
+    pan_drop, pan_w = 150, 100
+    for (bx, by, txt) in ((lx, ly, labels[0] if labels else ""), (rx, ry, labels[1] if len(labels) > 1 else "")):
+        hx, hy = bx, by + pan_drop   # центр чаши (дуги)
+        d.line([bx, by, hx - pan_w * 0.75, hy], fill=(230, 230, 234, 220), width=3)   # нить слева
+        d.line([bx, by, hx + pan_w * 0.75, hy], fill=(230, 230, 234, 220), width=3)   # нить справа
+        d.arc([hx - pan_w, hy - pan_w * 0.45, hx + pan_w, hy + pan_w * 0.55], 15, 165,
+              fill=(204, 34, 30, 255), width=7)   # чаша — дуга (не кружок)
         if txt:
-            d.text((px, py + 130), str(txt).upper(), font=f, fill=(240, 238, 234, 255), anchor="ma")
+            f = C.font("head_r", 44)
+            d.text((hx, hy + pan_w * 0.55 + 16), str(txt).upper(), font=f, fill=(240, 238, 234, 255), anchor="ma")
     return im
 
 
@@ -302,14 +333,25 @@ def ov_stupeni(ov, t, dur, frame):
 
 # ═══════════════════════════════════════════════════════ fonar / prozhektor (свет поверх кадра)
 def ov_fonar(ov, t, dur, frame):
+    """тёплый конус света с мягким краем + затемнение вокруг 0,6 — решение режиссёра 30.12, разбор
+    v3, п.А6 (было: серое, еле видное пятно — низкая альфа 90/255 плюс сильное размытие 60px)."""
     zone = ov.get("target", "center")
     x, y = S.zone_xy(zone) if zone in ("tl", "tr", "bl", "br", "top", "bottom", "center", "left", "right") else (S.W / 2, S.H / 2)
-    r = 420
+    r = 300
+    k = C.clamp(t / 0.4)
+    dark = Image.new("RGBA", (S.W, S.H), (0, 0, 0, int(255 * 0.6 * k)))
+    cut = Image.new("L", (S.W, S.H), 255)
+    cd = ImageDraw.Draw(cut)
+    cd.ellipse([x - r, y - r, x + r, y + r], fill=0)
+    cut = cut.filter(ImageFilter.GaussianBlur(70))
+    _r, _g, _b, a = dark.split()
+    a2 = _np.minimum(_np.asarray(a), _np.asarray(cut))
+    dark.putalpha(Image.fromarray(a2.astype("uint8")))
     glow = Image.new("RGBA", (S.W, S.H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    k = C.clamp(t / 0.4)
-    gd.ellipse([x - r, y - r, x + r, y + r], fill=(255, 240, 200, int(90 * k)))
-    return glow.filter(ImageFilter.GaussianBlur(60))
+    gd.ellipse([x - r * 0.8, y - r * 0.8, x + r * 0.8, y + r * 0.8], fill=(255, 220, 150, int(150 * k)))
+    glow = glow.filter(ImageFilter.GaussianBlur(55))
+    return Image.alpha_composite(dark, glow)
 
 
 def ov_prozhektor(ov, t, dur, frame):
@@ -387,16 +429,28 @@ def ov_lupa(ov, t, dur, frame):
 
 # ═══════════════════════════════════════════════════════ shtorka
 def ov_shtorka(ov, t, dur, frame):
+    """закрывается 0,5с, держит закрытой ≤1,0с, открывается обратно на тот же кадр — решение
+    режиссёра 30.12, разбор v3, п.А4 (было: закрывается и остаётся закрытой на всю длительность
+    плана — «чёрный с текстом дольше 1с»)."""
     text = ov.get("text", "")
-    frac = C.clamp(t / 0.5)
+    close_d, open_d = 0.5, 0.5
+    hold = max(0.0, min(1.0, dur - close_d - open_d))
+    t_close_end = close_d
+    t_hold_end = close_d + hold
+    if t <= t_close_end:
+        frac = C.clamp(t / close_d)
+    elif t <= t_hold_end:
+        frac = 1.0
+    else:
+        frac = C.clamp(1.0 - (t - t_hold_end) / open_d)
     im = Image.new("RGBA", (S.W, S.H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     h = int(S.H * frac * 0.5)
     d.rectangle([0, 0, S.W, h], fill=(6, 6, 8, 235))
     d.rectangle([0, S.H - h, S.W, S.H], fill=(6, 6, 8, 235))
-    if text and frac > 0.6:
+    if text and frac > 0.9:
         f = C.font("head", 60)
-        kk = C.clamp((frac - 0.6) / 0.4)
+        kk = C.clamp((frac - 0.9) / 0.1)
         d.text((S.W / 2, S.H / 2), str(text).upper(), font=f, fill=(240, 238, 234, int(255 * kk)), anchor="mm")
     return im
 
@@ -572,20 +626,20 @@ def ov_chislo_ext(ov, t, dur, frame):
     if mode == "text":
         text = str(ov.get("text", "")).upper()
         kk = C.out_back(k) if ov.get("style") == "hlopushka" else k
-        f = C.font("head", 140)
+        f = C.font("head", int(ov.get("px", 140)))   # px переопределим из конвертера, если текст широкий (разбор v3, п.А1)
         d.text((x, y), text, font=f, fill=(204, 34, 30, int(255 * C.clamp(kk))), anchor="mm")
     elif mode == "years":
         years = ov.get("years", [])
         extra = ov.get("text", "")
-        f = C.font("head_r", 56)
+        f = C.font("head_r", int(ov.get("px", 56)))
         yrs_txt = " — ".join(str(y_) for y_ in years)
         d.text((x, y - 50), yrs_txt, font=f, fill=(240, 238, 234, int(230 * k)), anchor="mm")
         if extra:
-            f2 = C.font("head", 70)
+            f2 = C.font("head", int(ov.get("px_sub", 70)))
             d.text((x, y + 40), str(extra).upper(), font=f2, fill=(204, 34, 30, int(255 * k)), anchor="mm")
     elif mode == "polosa_rastet":
         text = str(ov.get("text", "")).upper()
-        f = C.font("head_r", 48)
+        f = C.font("head_r", int(ov.get("px", 48)))
         d.text((x, y - 40), text, font=f, fill=(240, 238, 234, int(230 * k)), anchor="mm")
         frac = C.clamp(t / max(dur, 0.1))
         bw = 700
@@ -786,7 +840,17 @@ def _okno_for_points_f006(points, zones=None, scale="city", lines=None):
     # итеративного поиска «2 страны+море» — тот и разворачивал маленькие области до масштаба мира.
     has_region = raw_span_lon > 0.5 or raw_span_lat > 0.5
     cx, cy = (lon0 + lon1) / 2, (lat0 + lat1) / 2
-    if has_region:
+    if scale == "wide":
+        # разбор v3 режиссёра, п.А5: scale="wide" (несколько разнесённых точек/меток по стране,
+        # не одна область) — окно строго по bbox точек/зон +15% отступ, даже если точек всего пара
+        # (ветка has_region ниже эту "пару точек" не считала бы регионом < 0.5° и давала бы city/
+        # country-минимум в 1500-3000км, а тут нужно именно облегание — n60/n66/n91 показывали
+        # буквально весь мир из-за старого поиска «2 страны+море», до него — из-за city-минимума).
+        span_lon, span_lat = max(raw_span_lon, 0.5), max(raw_span_lat, 0.5)
+        pad_lon, pad_lat = span_lon * 0.15, span_lat * 0.15
+        half_lon = max(span_lon / 2 + pad_lon, 1.0)
+        half_lat = max(span_lat / 2 + pad_lat, 0.68)
+    elif has_region:
         span_lon, span_lat = max(raw_span_lon, 0.3), max(raw_span_lat, 0.3)
         pad_lon, pad_lat = span_lon * 0.25, span_lat * 0.25
         half_lon = max(span_lon / 2 + pad_lon, 0.5)

@@ -28,6 +28,7 @@ id,t0,t1,block,kind,n,base,overlays,sounds,note). Чистый Python, без ff
    сценария (25 пунктов, см. TITRY_ISTOCHNIKOV ниже)."""
 import os
 import re
+import sys
 import glob
 import json
 
@@ -35,6 +36,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(HERE, "raskadrovka_src")
 TIMING_PATH = os.path.join(HERE, "voice", "timing.json")
 OUT_PATH = os.path.join(HERE, "raskadrovka.json")
+
+# разбор v3 режиссёра (п.А1): проверка ширины надписи честно нужна РЕАЛЬНАЯ метрика шрифта (не
+# счёт символов) — импортируем f009/shot9.py только за zone_xy()/W/SAFE_X и C.font()/text_w()
+# (чистые функции, без доступа к archiv/voice на момент импорта — проверено отдельно). Это
+# единственное исключение из «чистый Python без PIL» в этом файле; ffmpeg по-прежнему не трогаем,
+# видео/кадры не рендерим — только меряем глифы шрифта, это не тяжёлая операция.
+_F009 = os.path.join(HERE, "..", "f009")
+try:
+    sys.path.insert(0, os.path.join(_F009, "engine"))
+    sys.path.insert(0, _F009)
+    import shot9 as _S9
+    _HAVE_SHOT9 = True
+except Exception:
+    _HAVE_SHOT9 = False
 
 TITRY_ISTOCHNIKOV = [
     "Съёмка 1992 года", "«Сербский эпос», 1992, режиссёр Павел Павликовский", "«Време», 23.08.1993",
@@ -349,7 +364,10 @@ def replace_volna_with_kartochki(frames, notes):
 
 
 # решения режиссёра 30.12, разбор v2 (п.3): точечные секунды/база/blur по конкретным планам.
-ROUND2_S0_FIX = {58: ("duCguu-Y33c", 1676, 284), 59: ("duCguu-Y33c", 282, 286), 163: ("duCguu-Y33c", 1694, 1693)}
+ROUND2_S0_FIX = {58: ("duCguu-Y33c", 1676, 284), 59: ("duCguu-Y33c", 282, 283)}
+# n59 283 (не 286): разбор v3 сузил список разрешённых вставок duCguu-Y33c до (189-215, 283-285,
+# 630-640, 972-990, 1380-1390) — 286 из него выпал. n163 убран отсюда — разбор v3 меняет его 2-й
+# план целиком на другой ассет (см. ROUND3_BASE_SWAP), а не просто секунду.
 ROUND2_BLUR_REMOVE = {85: ("duCguu-Y33c", 196), 88: ("duCguu-Y33c", 197)}
 # n86 (duCguu-Y33c@200s) снят из ROUND2_BLUR_REMOVE: 200с входит в SYMBOL_RANGES["duCguu-Y33c"]
 # (200-205, «bash, крыша башни», А3-РЕШЕНИЯ-РЕЖИССЁРА.md) — gates6.gate_symbol_blur жёстко требует
@@ -386,6 +404,230 @@ def apply_round2_fixes(frames, notes):
                     o.clear()
                     o.update({"type": "caption", "who": "Севастополь и флот", "year": "1990-е", "source": "архив"})
             notes.append("ПЛАН: %s (n87, 2-й план) — база заменена на gbrkffSNBGY s0=64 (эмблема на повязке), полотнище-слово оставлено" % f["id"])
+
+
+def _nth_plan_for_n(frames, n, idx):
+    """idx (1-based) — план с данным n по счёту появления (frames на этом этапе ещё в исходном
+    порядке файлов, финальная сортировка по t0 — в самом конце convert())."""
+    count = 0
+    for f in frames:
+        if f.get("n") == n:
+            count += 1
+            if count == idx:
+                return f
+    return None
+
+
+# разбор v3 режиссёра 30.12 (следующий после v2): правки А7 (кропы чужих знаков/бегущих строк) и
+# Б (точечные замены базы/подписей по конкретным планам). Крупный, но однотипный список — делаю
+# одной функцией с таблицей источника правды в комментариях у каждого пункта (не распыляю на 30
+# мелких функций — тот же принцип, что у ROUND2_*).
+ROUND3_CROP_BY_ASSET = [
+    (lambda a: a == "X2gALEgKXt0.f616", {"x": 0.08, "y": 0.06, "w": 0.84, "h": 0.76}),            # ДУДЬ — вшитые субтитры/плашка внизу
+    (lambda a: a in ("81bqxP4x56g", "ITRwUDqEekQ"), {"x": 0.05, "y": 0.05, "w": 0.9, "h": 0.78}),  # «Вести»/РТР — бегущая строка
+    (lambda a: a == "lUwbvqh8C-g", {"x": 0.18, "y": 0.12, "w": 0.72, "h": 0.78}),                  # PITER.TV — рамка записи
+    (lambda a: a == "OAPnigcSI8I", {"x": 0.15, "y": 0.0, "w": 0.85, "h": 1.0}),                    # TVRAIN — знак слева
+]
+ROUND3_CUT_LOGO_TR = {"K479lkA6U8c", "yTOnNYLZtMQ", "bNyg0doiN44"}   # АТН/AP — знак в правом верхнем
+ROUND3_GOLOS_CROP_X2G = {75, 145, 167, 169, 189, 191}   # golos_<n>-куски из X2gALEgKXt0.f616
+ROUND3_GOLOS_CROP_PITER = {106, 117, 119}                # golos_<n>-куски из lUwbvqh8C-g
+
+
+def apply_round3_crops(frames, notes):
+    for f in frames:
+        base = f.get("base") or {}
+        n = f.get("n")
+        targets = []
+        if base.get("type") == "split":
+            for side in ("left", "right"):
+                if base.get(side):
+                    targets.append(base[side])
+        else:
+            targets.append(base)
+        for b in targets:
+            asset = b.get("asset")
+            if b.get("crop"):
+                continue
+            for test, crop in ROUND3_CROP_BY_ASSET:
+                if test(asset):
+                    b["crop"] = dict(crop)
+                    notes.append("КРОП: план %s — %s, добавлен crop %s (разбор v3, п.А7)" % (f["id"], asset, crop))
+                    break
+            else:
+                if asset and asset.startswith("golos_"):
+                    if n in ROUND3_GOLOS_CROP_X2G:
+                        b["crop"] = dict(ROUND3_CROP_BY_ASSET[0][1])
+                        notes.append("КРОП: план %s — %s (кусок X2gALEgKXt0.f616), добавлен crop" % (f["id"], asset))
+                    elif n in ROUND3_GOLOS_CROP_PITER:
+                        b["crop"] = dict(ROUND3_CROP_BY_ASSET[2][1])
+                        notes.append("КРОП: план %s — %s (кусок lUwbvqh8C-g), добавлен crop" % (f["id"], asset))
+            if asset in ROUND3_CUT_LOGO_TR and not b.get("cut_logo"):
+                b["cut_logo"] = "tr"
+                notes.append("ЗНАК: план %s — %s, cut_logo=tr (разбор v3, п.А7)" % (f["id"], asset))
+
+
+def apply_round3_point_fixes(frames, notes):
+    def set_video(f, asset, s0, keep=("motion", "cut_logo", "crop", "darken"), **extra):
+        old = f.get("base") or {}
+        nb = {"type": "video", "asset": asset, "s0": s0}
+        for k in keep:
+            if k in old and k not in extra:
+                nb[k] = old[k]
+        nb.update(extra)
+        f["base"] = nb
+
+    def set_photo(f, asset, keep=("motion", "darken"), **extra):
+        old = f.get("base") or {}
+        nb = {"type": "photo", "asset": asset, "motion": old.get("motion", "zoom_in")}
+        for k in keep:
+            if k in old and k not in extra:
+                nb[k] = old[k]
+        nb.update(extra)
+        f["base"] = nb
+
+    fixes_video = [
+        (8, 2, "jCNfvxJDiiY", 236, "300 — аппаратная, не улица"),
+        (48, 2, "jCNfvxJDiiY", 234, None),
+        (39, 3, "PlDQaHGX-1k", 12, "титр-карточка SARAJEVO Sept.1990 на 0-10с"),
+        (52, 1, "PlDQaHGX-1k", 14, "титр-карточка SARAJEVO Sept.1990 на 0-10с"),
+        (17, 1, "pozner_bsPabPUf_Xk", 1690, "в кадре Познер, не Лимонов"),
+        (27, 2, "pozner_bsPabPUf_Xk", 2110, "в кадре Познер, не Лимонов"),
+        (57, 1, "-jLuKCP341c", 112, None),
+        (11, 1, "duCguu-Y33c", 209, "li_03 — люди, не башня"),
+        (16, 2, "duCguu-Y33c", 636, None),
+        (79, 1, "duCguu-Y33c", 212, None),
+        (79, 2, "gbrkffSNBGY", 66, None),
+        (163, 2, "-rK2ge5L_4Q", 30, "трещины остаются"),
+        (157, 1, "X2gALEgKXt0.f616", 490, "в телесюжете чужая книга крупно"),
+        (180, 1, "lUwbvqh8C-g", 3, None),
+        (134, 2, "zfhuBuZvBC8", 26, "_04 теперь занят 133-tishina, избежать повтора кадр-в-кадр"),
+    ]
+    for (n, idx, asset, s0, why) in fixes_video:
+        f = _nth_plan_for_n(frames, n, idx)
+        if f is None:
+            notes.append("РАЗБОР v3: план n=%s (%s-й) не найден — пропущено" % (n, idx))
+            continue
+        set_video(f, asset, s0)
+        notes.append("ПЛАН: %s (n%s, %s-й план) — база -> %s s0=%s%s" % (f["id"], n, idx, asset, s0, (" (%s)" % why) if why else ""))
+
+    # n11_1/n79_1 — явная зона blur сверху (та же, что у 86/147/188 — крыша/флаг наверху кадра)
+    for (n, idx) in ((11, 1), (79, 1)):
+        f = _nth_plan_for_n(frames, n, idx)
+        if f is not None:
+            f["base"]["blur"] = [dict(ROUND2_BLUR_RECT_VAL[0])]
+            notes.append("БЛЮР: план %s (n%s) — явная зона {x:0,y:0,w:0.4,h:0.28} сверху" % (f["id"], n))
+
+    # n91_2 — blur auto_flags (повязка с эмблемой)
+    f = _nth_plan_for_n(frames, 91, 2)
+    if f is not None:
+        f["base"]["blur"] = "auto_flags"
+        notes.append("БЛЮР: план %s (n91, 2-й план) — auto_flags (повязка с эмблемой)" % f["id"])
+
+    # n36_1 -> photo (гражданская сцена вместо жёлто-зелёного знака)
+    f = _nth_plan_for_n(frames, 36, 1)
+    if f is not None:
+        set_photo(f, "sarajevo_1992_gorod_03.jpg", keep=("darken",))
+        notes.append("ПЛАН: %s (n36, 1-й план) — база -> фото sarajevo_1992_gorod_03.jpg" % f["id"])
+
+    # n42_2 -> photo (portrety_02 запрещён — не он)
+    f = _nth_plan_for_n(frames, 42, 2)
+    if f is not None:
+        set_photo(f, "2007_-jLuKCP341c_402.jpg")
+        notes.append("ПЛАН: %s (n42, 2-й план) — база -> фото 2007_-jLuKCP341c_402.jpg (portrety_02 — не он)" % f["id"])
+
+    # n57_2 -> photo (символика не размывалась, проще уйти на нейтральный план улицы)
+    f = _nth_plan_for_n(frames, 57, 2)
+    if f is not None:
+        set_photo(f, "moskva_1990s_ulica_02.jpg", keep=())
+        notes.append("ПЛАН: %s (n57, 2-й план) — база -> фото moskva_1990s_ulica_02.jpg" % f["id"])
+
+    # n176_3 -> photo (графика чужого канала «Смерч-инфо»)
+    f = _nth_plan_for_n(frames, 176, 3)
+    if f is not None:
+        set_photo(f, "troekurovskoe_04.jpg", keep=())
+        notes.append("ПЛАН: %s (n176, 3-й план) — база -> фото troekurovskoe_04.jpg (была графика «Смерч-инфо»)" % f["id"])
+
+    # 133-tishina -> фото _04 (было _03 — запрещённая инсталляция «#ДНР5лет»)
+    for f in frames:
+        if f.get("n") == "133-tishina":
+            set_photo(f, "donetsk_2019_04.jpg")
+            notes.append("ПЛАН: %s (133-tishina) — база -> фото donetsk_2019_04.jpg (была _03, запрещённая инсталляция)" % f["id"])
+
+    # n183, n185_4 -> правильный стоп-кадр Лимонова (pozner_stopframe_2130.png был Познером)
+    for (n, idx) in ((183, 1), (185, 4)):
+        f = _nth_plan_for_n(frames, n, idx)
+        if f is not None:
+            keep = () if n == 183 else ("darken",)
+            set_photo(f, "2018_pozner_2107.jpg", keep=keep)
+            notes.append("ПЛАН: %s (n%s) — база -> фото 2018_pozner_2107.jpg (верный стоп-кадр Лимонова)" % (f["id"], n))
+
+    # n164_2 -> photo (portrety_18 — женщина, не он), рамка окна записи уже должна быть — добавим, если нет
+    f = _nth_plan_for_n(frames, 164, 2)
+    if f is not None:
+        set_photo(f, "2003_ITRwUDqEekQ_42.jpg")
+        if not any(o.get("type") == "ramka" for o in f["overlays"]):
+            f["overlays"].append({"type": "ramka"})
+        notes.append("ПЛАН: %s (n164, 2-й план) — база -> фото 2003_ITRwUDqEekQ_42.jpg, рамка окна записи (portrety_18 — не он)" % f["id"])
+
+    # n170_1 — иконка tolpy_licom (уже переименована apply_icon_renames) зона center -> bottom (не на лицо)
+    f = _nth_plan_for_n(frames, 170, 1)
+    if f is not None:
+        for o in f["overlays"]:
+            if o.get("type") == "ikonka" and o.get("zone") == "center":
+                o["zone"] = "bottom"
+                notes.append("ПЛАН: %s (n170, 1-й план) — иконка zone center -> bottom (не на лицо)" % f["id"])
+
+    # n86_1 — подпись уточнена (была «башня Клуба моряков», хотя это портрет человека)
+    f = _nth_plan_for_n(frames, 86, 1)
+    if f is not None:
+        for o in f["overlays"]:
+            if o.get("type") == "caption":
+                o.clear()
+                o.update({"type": "caption", "who": "участник акции", "where": "Севастополь", "year": "1999", "source": "архив"})
+        notes.append("ПОДПИСЬ: %s (n86, 1-й план) — caption -> «участник акции · Севастополь · 1999 · архив»" % f["id"])
+
+    # n107 — chislo у уже существующего 2-го плана (сам план добавлен в raskadrovka_src вручную,
+    # см. ЗАДАНИЕ): если он появился, проверим наложение; иначе — заметка для контроля.
+    f2 = _nth_plan_for_n(frames, 107, 2)
+    if f2 is None:
+        notes.append("РАЗБОР v3: n107 2-й план (w8ajxdoNVX0 s0=92, chislo «8 ОКТЯБРЯ 2015») — не найден в источнике, проверить raskadrovka_src/blok09-10.json")
+
+    # n108 — документ был сканом шапки сайта, не текста цитаты; заменяем на цитату-текст
+    f = _nth_plan_for_n(frames, 108, 1)
+    if f is not None:
+        for o in f["overlays"]:
+            if o.get("type") == "dokument":
+                o.clear()
+                o.update({"type": "dokument", "ru": "«Нам мало Крыма»",
+                          "podpis": "«Московский комсомолец» · 08.10.2015 · заголовок · текст по публикации",
+                          "style": "pechataetsya"})
+        notes.append("ДОКУМЕНТ: %s (n108) — скан шапки сайта -> цитата-текст «Нам мало Крыма»" % f["id"])
+
+    # n112_3, n128_3 — word режет длинные слова («ВМЕШАТ.»/«ТОРОПИТ.»); убираем word, добавляем
+    # obvodka по строке (приблизительный прямоугольник внутри карточки pos=center/size=full —
+    # без визуальной сверки, см. доклад; "ближайшее простое").
+    OBVODKA_RECT = {"x": 540, "y": 570, "w": 840, "h": 56}
+    for (n, idx) in ((112, 3), (128, 3)):
+        f = _nth_plan_for_n(frames, n, idx)
+        if f is None:
+            continue
+        for o in f["overlays"]:
+            if o.get("type") == "dokument" and "word" in o:
+                del o["word"]
+        f["overlays"].append({"type": "obvodka", "rect": dict(OBVODKA_RECT), "shape": "rect"})
+        notes.append("ДОКУМЕНТ: %s (n%s, %s-й план) — word убран, добавлена обводка по строке (приблизительный rect, без визуальной сверки)" % (f["id"], n, idx))
+
+    # n131, n133 — документ целиком (без rect), подсветка по времени (stroka_za_strokoy)
+    for (n, idx) in ((131, 1), (133, 1)):
+        f = _nth_plan_for_n(frames, n, idx)
+        if f is None:
+            continue
+        for o in f["overlays"]:
+            if o.get("type") == "dokument":
+                o.pop("rect", None)
+                o.pop("word", None)
+                o["style"] = "stroka_za_strokoy"
+        notes.append("ДОКУМЕНТ: %s (n%s) — показан целиком (rect убран), подсветка строк по времени" % (f["id"], n))
 
 
 # п.4 разбора v2: домены-CDN в подписи — заменить на обобщённый источник (не технический id, но и
@@ -728,6 +970,91 @@ def apply_dokument_word_fix(frames, notes):
                 o["word"] = new_word
 
 
+# разбор v3 режиссёра, п.А1: slovo/chislo(text|years|polosa_rastet) рисуются БЕЗ учёта реальной
+# ширины у якоря зоны (ov_slovo клэмпит позицию, но не ужимает кегль; ov_chislo_ext писал
+# фиксированным кеглем вообще без проверки) — отсюда обрезанные по краю кадра надписи («ФАКТ 3»
+# вместо «АКТ 3» и т.п., его список). Каскад как он сказал: 1) кегль до 44px, 2) перенос на 2
+# строки (для plashka это уже умеет сам движок — его не трогаем), 3) сдвиг зоны к центру. Для
+# slovo/chislo перенос на 2 строки движок не умеет ни в одном стиле (один вызов tracked/d.text на
+# всю строку) — шаг 2 пропускаем, делаем 1 (ужать) и 3 (центр) — ближайшее простое, честно
+# документировано, а не молчаливая недоделка.
+_SLOVO_LEFT = {"bl", "tl", "left"}
+_SLOVO_RIGHT = {"br", "tr", "right"}
+_CHISLO_TEXT_PX = {"text": 140, "years": 56, "polosa_rastet": 48}
+
+
+def _avail_for_zone(zone, x):
+    if zone in _SLOVO_LEFT:
+        return _S9.W - _S9.SAFE_X - x
+    if zone in _SLOVO_RIGHT:
+        return x - _S9.SAFE_X
+    return 2 * min(x - _S9.SAFE_X, _S9.W - _S9.SAFE_X - x)
+
+
+def fix_text_overflow(frames, notes):
+    if not _HAVE_SHOT9:
+        notes.append("ПОЛЯ ТЕКСТА: проверка ширины пропущена — shot9 недоступен для импорта (будет применена в облаке)")
+        return
+    from PIL import ImageDraw as _ID, Image as _Im
+    d0 = _ID.Draw(_Im.new("RGBA", (4, 4)))
+
+    def tw(text, kind, px):
+        return _S9.C.text_w(d0, text, _S9.C.font(kind, px), 0.08)
+
+    def avail_for(zone, x, center_anchored):
+        # chislo (text/years/polosa_rastet) рисуется ВСЕГДА anchor="mm" (центр в точке zone_xy),
+        # а не ls/rs как slovo — доступное место всегда симметричное от этой точки, а НЕ «от точки
+        # и до дальнего края», даже если zone называется "bl"/"left" (там это буквально почти край
+        # кадра — отсюда «ФАКТ 3»->«АКТ 3»: центр текста стоял в 10px от левого поля).
+        if center_anchored:
+            return 2 * min(x - _S9.SAFE_X, _S9.W - _S9.SAFE_X - x)
+        return _avail_for_zone(zone, x)
+
+    for f in frames:
+        for o in f["overlays"]:
+            typ = o.get("type")
+            center_anchored = False
+            if typ == "slovo":
+                text = str(o.get("text", "")).upper()
+                if not text:
+                    continue
+                zone = o.get("zone", "center")
+                px = int(o.get("px", 150))
+                font_kind = "head"
+            elif typ == "chislo" and o.get("mode") in _CHISLO_TEXT_PX:
+                mode = o["mode"]
+                text = str(o.get("text") or (" — ".join(str(y_) for y_ in o.get("years", [])))).upper()
+                if not text:
+                    continue
+                zone = o.get("zone", "center")
+                px = int(o.get("px", _CHISLO_TEXT_PX[mode]))
+                font_kind = "head_r" if mode in ("years", "polosa_rastet") else "head"
+                center_anchored = True
+            else:
+                continue
+            x, _y = _S9.zone_xy(zone)
+            avail = max(1, avail_for(zone, x, center_anchored))
+            w = tw(text, font_kind, px)
+            if w <= avail + 1:
+                continue
+            px2 = max(44, int(px * avail / max(w, 1)))
+            w2 = tw(text, font_kind, px2)
+            new_zone = zone
+            if w2 > avail + 1 and zone != "center":
+                new_zone = "center"
+                x2, _ = _S9.zone_xy("center")
+                avail = max(1, avail_for("center", x2, center_anchored))
+                px2 = max(44, int(px * avail / max(w, 1)))
+                w2 = tw(text, font_kind, px2)
+            o["px"] = px2
+            if new_zone != zone:
+                o["zone"] = new_zone
+            ok = w2 <= avail + 1
+            notes.append("%s: план %s — %r %spx->%spx%s (%.0f > %.0fpx доступно)"
+                         % ("ПОЛЯ ТЕКСТА" if ok else "ПОЛЯ ТЕКСТА (не влезло даже так, нужна ручная правка)",
+                            f["id"], text, px, px2, " + zone->center" if new_zone != zone else "", w, avail))
+
+
 def convert(verbose=True):
     by_n = load_timing()
     windows = compute_windows(by_n)
@@ -821,11 +1148,16 @@ def convert(verbose=True):
     replace_volna_with_kartochki(frames, notes)                           # п.9 — n185 резерв: kartochki вместо volna
     apply_director_single_plan_fixes(frames, notes)                       # пп.5,6 — n7 точечные решения режиссёра
     apply_round2_fixes(frames, notes)                                     # разбор v2, п.3 — секунды/база/blur точечно
+    apply_round3_point_fixes(frames, notes)                               # разбор v3 — точечные базы/подписи/overlay-правки (п.Б)
+    apply_round3_crops(frames, notes)                                     # разбор v3, п.А7 — кропы чужих знаков/бегущих строк
     fix_cdn_caption_sources(frames, notes)                                # разбор v2, п.4 — CDN-домены в подписи
     apply_side_logo_crops(frames, notes)                                  # п.4 — t9u3_TjBCRY/Xli9DiZro9k боковые плашки
     fix_literal_tsv_source(frames, photo_sources, notes)                  # п.2 — caption печатала буквально "photo/sources.tsv"
     replace_arrows_in_text(frames, notes)                                 # п.3 — «→»/«←» пустым квадратом, нет глифа
     auto_captions_and_plashka(frames, katalog6, photo_sources, notes)   # п.1 — подписи + plashka из bl
+    fix_text_overflow(frames, notes)                                      # разбор v3, п.А1 — slovo/chislo за полями
+    # (ДО rezone_text_conflicts: recenter в zone="center" здесь иногда сталкивает chislo с уже
+    # стоящей там картой/kartochki — следующий шаг это видит и разводит по зонам как обычный конфликт)
     rezone_text_conflicts(frames, notes)                                 # п.2 — текст-на-текст
     escalate_karta_size(frames, notes)                                   # п.2 — добивка: half/full-карта -> small
     dedupe_plashka_repeats(frames, notes)                                 # п.3 — повтор plashka >2
