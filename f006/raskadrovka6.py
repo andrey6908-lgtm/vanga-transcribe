@@ -340,8 +340,13 @@ def replace_volna_with_kartochki(frames, notes):
 
 # решения режиссёра 30.12, разбор v2 (п.3): точечные секунды/база/blur по конкретным планам.
 ROUND2_S0_FIX = {58: ("duCguu-Y33c", 1676, 284), 59: ("duCguu-Y33c", 282, 286), 163: ("duCguu-Y33c", 1694, 1693)}
-ROUND2_BLUR_REMOVE = {85: ("duCguu-Y33c", 196), 86: ("duCguu-Y33c", 200), 88: ("duCguu-Y33c", 197)}
-ROUND2_BLUR_RECT = {147: ("duCguu-Y33c", 206), 188: ("duCguu-Y33c", 203)}
+ROUND2_BLUR_REMOVE = {85: ("duCguu-Y33c", 196), 88: ("duCguu-Y33c", 197)}
+# n86 (duCguu-Y33c@200s) снят из ROUND2_BLUR_REMOVE: 200с входит в SYMBOL_RANGES["duCguu-Y33c"]
+# (200-205, «bash, крыша башни», А3-РЕШЕНИЯ-РЕЖИССЁРА.md) — gates6.gate_symbol_blur жёстко требует
+# blur в этом диапазоне, снятие размытия валит гейт (его слово «гейты должны падать» важнее моей
+# догадки про «ложное срабатывание» в разборе v2). Перевожу в ROUND2_BLUR_RECT — та же логика, что
+# у 147/188: держим обязательное размытие, но явным прямоугольником, а не кривым auto_flags-боксом.
+ROUND2_BLUR_RECT = {86: ("duCguu-Y33c", 200), 147: ("duCguu-Y33c", 206), 188: ("duCguu-Y33c", 203)}
 ROUND2_BLUR_RECT_VAL = [{"x": 0.0, "y": 0.0, "w": 0.4, "h": 0.28}]
 
 
