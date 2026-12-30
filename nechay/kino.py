@@ -224,7 +224,7 @@ def _dust_in_light(img, t, seed=3):
         if a <= 0.01: continue
         r = (1 + (i % 3)) * SS
         dd.ellipse([bx * SS - r, by * SS - r, bx * SS + r, by * SS + r], fill=(236, 226, 204, int(255 * C.clamp(a))))
-    return C.over(img, C.done(lay))
+    return C.over(img, C.done(lay)).convert("RGB")
 def _light_rays(img, t, seed=0, n=2):
     """1-2 мягких луча света от верхнего угла, альфа ≤0.12 (правило 1, 30.12 v4)."""
     lay = C.layer(); dd = ImageDraw.Draw(lay); side = 1 if seed % 2 == 0 else -1
@@ -236,7 +236,7 @@ def _light_rays(img, t, seed=0, n=2):
         poly = [(ox * SS, 0), ((ox + side * wtop) * SS, 0), ((ex + side * 150) * SS, H * SS), ((ex - side * 60) * SS, H * SS)]
         dd.polygon(poly, fill=(236, 226, 204, a))
     lay = lay.filter(ImageFilter.GaussianBlur(36 * SS))
-    return C.over(img, C.done(lay))
+    return C.over(img, C.done(lay)).convert("RGB")
 def _three_layer_base(seed, t, tt=0.0, d=3.0, fg_for_bg=None):
     """слои 0+1: фон-видео тускло сквозь полупрозрачную бумагу + свеча + пыль + лучи — база, на
     которую окно(а) ложатся слоем 2 (см. bumaga_okno/_molfar_page/_chapter_heading)."""
