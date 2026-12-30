@@ -7199,7 +7199,15 @@
    "asset": "duCguu-Y33c",
    "s0": 200,
    "motion": "zoom_in",
-   "cut_logo": "tr"
+   "cut_logo": "tr",
+   "blur": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "w": 0.4,
+     "h": 0.28
+    }
+   ]
   },
   "overlays": [
    {
