@@ -172,6 +172,16 @@ def _clamp_x_only(x0, ww, out_w, out_h, pad=CHROME_PAD):
     return x0
 
 
+def _entry_shift(t, dur_in=0.35, px=24.0):
+    """ПРАВКА 30.12.2026 (гейт «почти чёрный кадр» на старте планов): главный элемент раскладки
+    должен быть на экране с t=0 в ПОЛНОЙ непрозрачности — появление даёт не alpha (чёрный/пустой
+    кадр, пока окно прозрачно), а лёгкое движение: окно уже видно целиком, но въезжает со сдвигом
+    24px, гасящим к нулю за 0,35с (ease out). Возвращает текущую величину сдвига (px, убывает к 0)."""
+    k = C.clamp(t / dur_in)
+    ek = C.out_cubic(k)
+    return (1.0 - ek) * px
+
+
 def _win_rect(out_w, out_h, frac_w, cx_frac, cy=None, pad=CHROME_PAD):
     ww = out_w * frac_w
     wh = ww * 9.0 / 16.0
@@ -246,7 +256,7 @@ def _backplate(bg_src, t, dur, out_w, out_h, crop_y, cache_key=None, dim=0.0):
             _BG_CACHE[cache_key] = big
     # дыхание — медленный наезд 1,00→1,04 за dur (C.kb, как велено читать)
     out = C.kb(big, t, zoom=0.04 / max(dur, 0.1), cx=0.5, cy=0.5, size=(out_w, out_h))
-    a = np.asarray(out, np.float32) * 0.30   # затемнение до 0,30 яркости
+    a = np.asarray(out, np.float32) * 0.37   # затемнение до 0,37 яркости (было 0,30 — гейт чёрного кадра 30.12)
     if dim > 0:   # доп. темнение ПЛАНА (base.darken — karta/dokument/bloknot/…) — только подложка, не окна
         a *= (1.0 - min(dim, 0.65))
     yy, xx = np.mgrid[0:out_h, 0:out_w]
@@ -266,6 +276,7 @@ def _layout_ekran(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_h, c
     ww, wh, cx0, cy, x0, y0 = _win_rect(out_w, out_h, 0.64, 0.5, cy=cy_in)
     cx = cx0 + 14 * math.sin(t / max(dur, 0.1) * 2 * math.pi)
     x0 = _clamp_x_only(cx - ww / 2, ww, out_w, out_h)
+    y0 = y0 + _entry_shift(t)   # окно уже в полной яркости — въезд сдвигом, не alpha (гейт чёрного кадра)
     content = _kb_win(src_img_fn(0.0), t, dur, ww, wh, zoom=0.10, crop_y=crop_y)
     canvas = bg.convert("RGBA")
     canvas = Image.alpha_composite(canvas, _shadow_layer(out_w, out_h, (x0, y0, x0 + ww, y0 + wh)))
@@ -301,6 +312,7 @@ def _layout_naklon(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_h, 
     straight = Image.alpha_composite(straight, _shadow_layer(iw, ih, (0, 0, iw, ih)))
     _paste_rgb(straight, content, 0, 0)   # окно в полной яркости — тень уже легла ПОД ним
     straight = Image.alpha_composite(straight, _frame_layer(iw, ih, (0, 0, iw, ih)))
+    y0 = y0 + _entry_shift(t)   # окно уже в полной яркости — въезд сдвигом, не alpha (гейт чёрного кадра)
     far = 0.07 * wh / 2.0   # дальняя сторона на 7% короче ближней
     if side == "left":   # дальняя (короче) сторона — ближе к центру/тексту, т.е. правая
         pa = [(x0, y0), (x0 + ww, y0 + far), (x0 + ww, y0 + wh - far), (x0, y0 + wh)]
@@ -353,6 +365,7 @@ def _photo_fragment(im, idx):
 def _layout_tri_okna(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_h, crop_y, is_video):
     cy_in = SAFE_Y if _forced_top(frame) else None
     main_w, main_h, mcx, mcy, mx0, my0 = _win_rect(out_w, out_h, 0.60, 0.30, cy=cy_in)
+    my0 = my0 + _entry_shift(t)   # окно уже в полной яркости — въезд сдвигом, не alpha (гейт чёрного кадра)
     content_main = _kb_win(src_img_fn(0.0), t, dur, main_w, main_h, zoom=0.10, crop_y=crop_y)
     canvas = bg.convert("RGBA")
     canvas = Image.alpha_composite(canvas, _shadow_layer(out_w, out_h, (mx0, my0, mx0 + main_w, my0 + main_h)))
@@ -389,7 +402,7 @@ def _layout_tri_okna(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_h
         _paste_rgb(lay, win, sx_eff, sy0)   # окно в полной яркости — тень уже легла ПОД ним
         lay = Image.alpha_composite(lay, _frame_layer(out_w, out_h, rect, border=2, glow=False))
         a = np.asarray(lay, np.float32)
-        a[:, :, 3] *= (0.9 * k)   # малые окна почти в полной яркости (было 0,7, его слово 30.12) + fade-in
+        a[:, :, 3] *= (0.9 * (0.5 + 0.5 * k))   # alpha стартует с 0,5, не с 0 (гейт чёрного кадра 30.12)
         lay = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
         canvas = Image.alpha_composite(canvas, lay)
     return canvas.convert("RGB")
@@ -400,6 +413,7 @@ def _layout_televizor(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_
     cy_in = SAFE_Y if _forced_top(frame) else None
     pad_tv = 36.0 + 40.0   # запас под корпус (36 по бокам/сверху) и индикатор (ещё 40 снизу)
     ww, wh, cx, cy, x0, y0 = _win_rect(out_w, out_h, 0.58, 0.5, cy=cy_in, pad=pad_tv)   # корпус у́же, его слово 30.12
+    y0 = y0 + _entry_shift(t)   # корпус+экран уже в полной яркости — въезд сдвигом, не alpha (гейт чёрного кадра)
     pad = 36.0
     body_rect = (x0 - pad, y0 - pad, x0 + ww + pad, y0 + wh + pad + 40.0)
     canvas = bg.convert("RGBA")
@@ -440,7 +454,7 @@ def _layout_polosa(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_h, 
     x0b, y0b, strip_w, strip_h = _fit_rect(x0b, y0b, strip_w0, strip_h0, out_w, out_h)
     s = strip_w / strip_w0
     frame_w, frame_h, gap = frame_w0 * s, frame_h0 * s, gap0 * s
-    cy = y0b + strip_h / 2.0
+    cy = y0b + strip_h / 2.0 + _entry_shift(t)   # лента (все три кадра) уже в полной яркости — въезд сдвигом
     drift_px = (t / max(dur, 0.1)) * 60.0 * s
     cx = x0b + strip_w / 2.0 - drift_px + 30.0 * s
     x0 = _clamp_x_only(cx - strip_w / 2.0, strip_w, out_w, out_h)
@@ -448,7 +462,7 @@ def _layout_polosa(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_h, 
 
     strip_bg = Image.new("RGBA", (out_w, out_h), (0, 0, 0, 0))
     sd = ImageDraw.Draw(strip_bg)
-    sd.rectangle([x0 - 20, cy - strip_h / 2, x0 + strip_w + 20, cy + strip_h / 2], fill=(14, 14, 16, 235))
+    sd.rectangle([x0 - 20, cy - strip_h / 2, x0 + strip_w + 20, cy + strip_h / 2], fill=(26, 26, 29, 235))   # чуть светлее (было 14,14,16) — запас к гейту чёрного кадра
     step = 40.0   # перфорация крупнее — 22×14 px шаг 40 (было 18×12 шаг 36, его слово 30.12)
     xx = x0 - 20
     while xx < x0 + strip_w + 20:
@@ -459,7 +473,7 @@ def _layout_polosa(bg, frame, base, src_img_fn, src_size, t, dur, out_w, out_h, 
 
     for i, dt in enumerate((-4.0, 0.0, 4.0)):   # кадры −4/0/+4с, не −2/0/+2 (его слово 30.12)
         fx0 = x0 + i * (frame_w + gap)
-        bright = 1.0 if i == 1 else 0.75
+        bright = 1.0 if i == 1 else 0.95   # боковые кадры светлее (было 0,75) — запас к гейту чёрного кадра
         win = _kb_win(src_img_fn(dt), t, dur, frame_w, frame_h, zoom=0.05, crop_y=crop_y)
         a = np.asarray(win, np.float32) * bright
         win = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
