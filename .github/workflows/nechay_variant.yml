@@ -1,0 +1,107 @@
+name: nechay_variant
+# ДЕСЯТЬ ВАРИАНТОВ ПЕРВОЙ МИНУТЫ «НЕЧАЙ» (БРИФ-10-ВАРИАНТОВ.md, 30.12.2026). Общий слой —
+# nechay/variants/common.py поверх render_k1.py/kino.py (вход один: раскадровка K1, обрезанная
+# до 70 с; звук K1 не меняется — просто обрезан вместе с окном). Каждый вариант — nechay/variants/
+# vNN_<имя>.py, свой рисовальщик на 9 видов. На ПК ничего не считать — всё здесь.
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "номер варианта, 01..10 (файл nechay/variants/vNN_*.py)"
+        required: true
+      mode:
+        description: "proba (4 кадра t=3,20,45,69.8 в артефакт) | full (полный рендер + релиз)"
+        default: "proba"
+      workers:
+        default: "3"
+permissions:
+  contents: read
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy pillow
+      - name: модуль варианта по номеру
+        id: mod
+        run: |
+          cd nechay/variants
+          F=$(ls v${{ inputs.variant }}_*.py 2>/dev/null | head -1)
+          if [ -z "$F" ]; then echo "нет файла v${{ inputs.variant }}_*.py в nechay/variants/"; exit 1; fi
+          echo "file=$F" >> "$GITHUB_OUTPUT"
+          echo "mod=${F%.py}" >> "$GITHUB_OUTPUT"
+          echo "вариант: $F"
+      - name: архив (фото/сканы/звук K1; хроника — ленивая нарезка cut_cache.py при рендере)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && mkdir -p archiv/video archiv/foto archiv/doc archiv/_src voice
+          for a in foto_ok.tar scans_ok.tar; do gh release download nechay -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"; done
+          for a in voice.mp3 timeline.json words.json; do gh release download nechay-voice -R ${{ github.repository }} -p "$a" --clobber || echo "нет $a"; done
+          [ -f foto_ok.tar ] && tar xf foto_ok.tar -C archiv/foto
+          [ -f scans_ok.tar ] && tar xf scans_ok.tar -C archiv/doc
+          mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
+          echo "фото: $(ls archiv/foto | wc -l), документы: $(ls archiv/doc | wc -l)"
+      - name: содержательные гейты движка (kino.build, без рендера)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd nechay && python3 variants/${{ steps.mod.outputs.mod }}.py --gates
+      - name: проба — 4 кадра t=3,20,45,69.8
+        if: ${{ inputs.mode == 'proba' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && mkdir -p ../proba_${{ inputs.variant }}
+          python3 variants/${{ steps.mod.outputs.mod }}.py --frames "3,20,45,69.8" --out ../proba_${{ inputs.variant }}
+          cd ../proba_${{ inputs.variant }}
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          for f in glob.glob("*.png"):
+              Image.open(f).convert("RGB").save(f[:-4] + ".jpg", quality=90)
+          PY
+          ls -la
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.mode == 'proba' }}
+        with:
+          name: nechay-proba-var${{ inputs.variant }}
+          path: proba_${{ inputs.variant }}/*.jpg
+          retention-days: 14
+      - name: полный рендер — 3 чанка параллельно (один раннер) → конкат → mp4 со звуком K1
+        if: ${{ inputs.mode == 'full' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && mkdir -p out
+          echo "=== до рендера ==="; df -h . ; free -m
+          python3 variants/${{ steps.mod.outputs.mod }}.py --workers ${{ inputs.workers }} --nchunks 3 --out out
+          echo "=== после рендера ==="; df -h . ; free -m
+          ls -la out
+      - name: проверка 69.8с + контрольный лист шагом 2с → релиз nechay
+        if: ${{ inputs.mode == 'full' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay/out
+          NAME=NECHAY_VAR_${{ inputs.variant }}
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$NAME.mp4"
+          ffmpeg -y -loglevel error -ss 69.8 -i "$NAME.mp4" -vframes 1 "${NAME}_t69_8.jpg"
+          mkdir -p list_frames
+          ffmpeg -y -loglevel error -i "$NAME.mp4" -vf "fps=1/2" list_frames/f_%03d.jpg
+          python3 - <<PY
+          import glob
+          from PIL import Image
+          files = sorted(glob.glob("list_frames/f_*.jpg"))
+          ims = [Image.open(f) for f in files]
+          w, h = ims[0].size
+          sw = 320; sh = int(h * sw / w)
+          ims = [im.resize((sw, sh)) for im in ims]
+          cols = 6; rows = (len(ims) + cols - 1) // cols
+          sheet = Image.new("RGB", (sw * cols, sh * rows), (15, 15, 15))
+          for i, im in enumerate(ims):
+              sheet.paste(im, ((i % cols) * sw, (i // cols) * sh))
+          sheet.save("${NAME}_list.jpg", quality=86)
+          PY
+          gh release upload nechay "$NAME.mp4" "${NAME}_list.jpg" "${NAME}_t69_8.jpg" "${NAME}_sheet.jpg" -R ${{ github.repository }} --clobber
+          echo "залито в релиз nechay: $NAME.mp4 + ${NAME}_list.jpg"
