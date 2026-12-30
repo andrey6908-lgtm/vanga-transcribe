@@ -495,6 +495,27 @@ def apply_icon_renames(frames, notes):
                     o["name"] = new_name
 
 
+# поля, которые движок (f009/shot9.py, не правим) ожидает СЛОВАРЁМ ({x,y,...} / {overlay,word_index}
+# / {from,to}) — в части планов туда попала строка-подсказка автора (напр. dokument.rect =
+# "auto:Yes, I did fire" — просьба «само найди эту фразу на скане и наведи рамку», которую движок
+# не умеет; obvodka.target = "doc_line2" — ссылка на несуществующий id). Дословно это нереализуемо
+# (движок ждёт готовые координаты, не текст для поиска) — не падение, а «ближайшее простое»: поле
+# убирается, рисуется дефолт (dokument — центр скана; obvodka без rect/target просто не рисуется).
+DICT_FIELDS_BY_TYPE = {"dokument": ["rect"], "puzyr": ["from", "to"], "obvodka": ["rect", "target"],
+                        "volna": ["rect"], "dve_ramki": ["rect1", "rect2"], "konvert": ["stamps"]}
+
+
+def fix_malformed_dict_fields(frames, notes):
+    for f in frames:
+        for o in f["overlays"]:
+            for field in DICT_FIELDS_BY_TYPE.get(o.get("type"), []):
+                val = o.get(field)
+                if val is not None and not isinstance(val, dict):
+                    notes.append("ПОЛЕ: план %s — %s.%s=%r не словарь (движок не умеет «само найди») — убрано, рисуется дефолт"
+                                  % (f["id"], o["type"], field, val))
+                    o.pop(field, None)
+
+
 def apply_dokument_word_fix(frames, notes):
     for f in frames:
         for o in f["overlays"]:
@@ -592,6 +613,7 @@ def convert(verbose=True):
     # над полным плоским списком планов:
     katalog6 = load_katalog6()
     photo_sources = load_photo_sources()
+    fix_malformed_dict_fields(frames, notes)                             # поля-словари, пришедшие строкой — движок иначе падает
     auto_captions_and_plashka(frames, katalog6, photo_sources, notes)   # п.1 — подписи + plashka из bl
     rezone_text_conflicts(frames, notes)                                 # п.2 — текст-на-текст
     escalate_karta_size(frames, notes)                                   # п.2 — добивка: half/full-карта -> small

@@ -40,6 +40,19 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: pip install -q numpy pillow
 
+      - name: конвертер raskadrovka6.py (пересобрать raskadrovka.json, закоммитить, если изменился)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          python3 raskadrovka6.py
+          cd ..
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git add f006/raskadrovka.json
+          git diff --cached --quiet || { git commit -m "F006: raskadrovka.json пересобран конвертером (облако)"; \
+            for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*5)); done; }
+
       - name: материалы — видео/врезки/фото/сканы/дорожка
         if: ${{ inputs.gates_only != '1' }}
         env:
