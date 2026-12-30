@@ -38,11 +38,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _VOICE_SENTINEL = "__f006_voice_wav__"
 _orig_resolve_asset = S.resolve_asset
 
+# имя в raskadrovka ("2018_pozner_2130") не совпадает с именем файла, который В1 реально положил
+# в f006/scans ("pozner_stopframe_2130.png" — стоп-кадр «Познера» на секунде 2130, см. докс
+# В1-В2-ОТЧЁТ-ДОБОР.md) — техническая нестыковка имён, не отсутствие материала; алиас, а не замена.
+_ASSET_ALIASES_F006 = {"2018_pozner_2130": "pozner_stopframe_2130.png"}
+
 
 def _resolve_asset_f006(asset_id):
     if asset_id == _VOICE_SENTINEL:
         p = os.path.join(HERE, "voice", "voice.wav")
         return p if os.path.exists(p) else None
+    if asset_id in _ASSET_ALIASES_F006:
+        p2 = _orig_resolve_asset(_ASSET_ALIASES_F006[asset_id])
+        if p2:
+            return p2
     return _orig_resolve_asset(asset_id)
 
 
