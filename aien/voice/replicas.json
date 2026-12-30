@@ -7,22 +7,22 @@
  {
   "n": 2,
   "text": "It guessed. After the words \"two plus two equals\", the word that usually comes next is \"four\". So that is the word it put down.",
-  "dur": 8.32
+  "dur": 7.76
  },
  {
   "n": 3,
   "text": "There is no formula for addition anywhere inside. There is a machine that can do exactly one thing: guess what comes next.",
-  "dur": 7.28
+  "dur": 7.68
  },
  {
   "n": 4,
   "text": "In two minutes you will understand how it works better than nine people out of ten. And you will know why it lies with such confidence.",
-  "dur": 7.92
+  "dur": 7.84
  },
  {
   "n": 5,
   "text": "Start here: it does not see words at all. Any sentence is first chopped into pieces.",
-  "dur": 5.44
+  "dur": 5.36
  },
  {
   "n": 6,
@@ -32,101 +32,101 @@
  {
   "n": 7,
   "text": "Then it gets stranger. Each number becomes a long row of numbers, and that row is an address in a space of meanings.",
-  "dur": 7.92
+  "dur": 7.6
  },
  {
   "n": 8,
   "text": "Words with close meanings sit close together. King and queen are neighbours. King and stool are at opposite ends.",
-  "dur": 7.36
+  "dur": 7.12
  },
  {
   "n": 9,
   "text": "And in that space, arithmetic works. King, minus man, plus woman, lands you right where queen is standing. That is a measured fact.",
-  "dur": 9.44
+  "dur": 9.2
  },
  {
   "n": 10,
   "text": "Now the heart of it. The network looks at everything said so far and produces a list: which word could come next, and with what probability.",
-  "dur": 8.16
+  "dur": 7.84
  },
  {
   "n": 11,
   "text": "\"The cat sat on the\" — mat, forty one percent. Roof, twenty two. Windowsill, nine. And below that, thousands of options with fractions of a percent.",
-  "dur": 11.68
+  "dur": 11.92
  },
  {
   "n": 12,
   "text": "It picks one. Sticks it onto the sentence. And counts all over again. Word by word, that is how any answer is built.",
-  "dur": 7.84
+  "dur": 8.0
  },
  {
   "n": 13,
   "text": "To pick the right one, it has to work out which word matters most right now. This is called attention.",
-  "dur": 6.4
+  "dur": 6.24
  },
  {
   "n": 14,
   "text": "\"Money in the bank\" and \"sat on the river bank\". Same word, different meaning, and the meaning is set entirely by the neighbours.",
-  "dur": 8.0
+  "dur": 8.24
  },
  {
   "n": 15,
   "text": "Now, where did all this come from. Nobody wrote the rules of grammar for it. Not a single one.",
-  "dur": 5.92
+  "dur": 5.68
  },
  {
   "n": 16,
   "text": "A word in a text was covered up, and the machine was forced to guess it. Then it was shown the right answer.",
-  "dur": 6.32
+  "dur": 6.64
  },
  {
   "n": 17,
   "text": "The error was measured as a number and pushed backwards through every setting at once, nudging each one a tiny bit.",
-  "dur": 6.56
+  "dur": 6.8
  },
  {
   "n": 18,
   "text": "There are hundreds of billions of those settings inside. And there have been trillions of those attempts.",
-  "dur": 6.0
+  "dur": 5.76
  },
  {
   "n": 19,
   "text": "Picture a ball rolling down a slope towards the lowest point. The lower it goes, the fewer mistakes it makes. The network rolls downhill, step by step.",
-  "dur": 9.44
+  "dur": 9.92
  },
  {
   "n": 20,
   "text": "And that is the entire design. No knowledge, no rules, no understanding. Only numbers, tuned to make the error smaller.",
-  "dur": 9.68
+  "dur": 10.08
  },
  {
   "n": 21,
   "text": "Which brings its central illness. It does not know what it does not know.",
-  "dur": 4.56
+  "dur": 4.4
  },
  {
   "n": 22,
   "text": "If the facts are not in there, it will finish the sentence anyway. That is the only thing it can do. The result comes out smooth, confident and false.",
-  "dur": 9.44
+  "dur": 9.28
  },
  {
   "n": 23,
   "text": "People call this a hallucination. But it is not lying. It is continuing the pattern, exactly as it always does.",
-  "dur": 7.68
+  "dur": 7.28
  },
  {
   "n": 24,
   "text": "And here is the paradox people still argue about. No understanding inside, and yet the problems get solved.",
-  "dur": 6.88
+  "dur": 6.72
  },
  {
   "n": 25,
   "text": "Artificial intelligence does not think the way you think. It guesses the next step so precisely that, from the outside, it is already indistinguishable from thought.",
-  "dur": 10.08
+  "dur": 10.56
  },
  {
   "n": 26,
   "text": "One last thing. This script was written by a neural network. It has just taken itself apart. Subscribe, and send this to the one person who still calls it magic.",
-  "dur": 9.92
+  "dur": 10.16
  }
 ]
