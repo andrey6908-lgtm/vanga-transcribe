@@ -1255,8 +1255,8 @@
     "type": "chislo",
     "mode": "text",
     "text": "ФАКТ 3",
-    "zone": "center",
-    "px": 494,
+    "zone": "left",
+    "px": 60,
     "style": "birka"
    },
    {
@@ -1370,8 +1370,8 @@
     "type": "chislo",
     "mode": "text",
     "text": "8",
-    "zone": "tl",
-    "px": 3316,
+    "zone": "left",
+    "px": 220,
     "color": "red"
    },
    {
@@ -1922,10 +1922,10 @@
     "type": "chislo",
     "mode": "text",
     "text": "76 СЕКУНД",
-    "zone": "center",
+    "zone": "right",
     "style": "schetchik_stop",
     "color": "red",
-    "px": 325
+    "px": 112
    },
    {
     "type": "caption",
@@ -2646,8 +2646,9 @@
      "2018"
     ],
     "text": "26 ЛЕТ",
-    "zone": "bl",
-    "style": "strelka_vdol_lenty"
+    "zone": "left",
+    "style": "strelka_vdol_lenty",
+    "px": 56
    },
    {
     "type": "plashka",
@@ -4676,8 +4677,8 @@
     "type": "chislo",
     "mode": "text",
     "text": "14 ЯНВАРЯ 2017",
-    "zone": "tr",
-    "px": 90,
+    "zone": "right",
+    "px": 76,
     "color": "red"
    }
   ],
@@ -6472,8 +6473,9 @@
      "2018"
     ],
     "text": "20 ЛЕТ",
-    "zone": "br",
-    "style": "duga"
+    "zone": "right",
+    "style": "duga",
+    "px": 56
    },
    {
     "type": "plashka",
@@ -7010,8 +7012,8 @@
     "type": "chislo",
     "mode": "text",
     "text": "0 РАЗ",
-    "zone": "center",
-    "px": 622,
+    "zone": "right",
+    "px": 110,
     "color": "red"
    },
    {
@@ -8921,8 +8923,9 @@
      "2018"
     ],
     "text": "15 ЛЕТ",
-    "zone": "bl",
-    "style": "duga"
+    "zone": "left",
+    "style": "duga",
+    "px": 56
    },
    {
     "type": "plashka",
@@ -13180,8 +13183,8 @@
      "5",
      "8"
     ],
-    "zone": "tl",
-    "px": 340,
+    "zone": "left",
+    "px": 118,
     "color": "red"
    },
    {
@@ -15626,7 +15629,7 @@
     "type": "chislo",
     "mode": "text",
     "text": "26 ЛЕТ",
-    "zone": "tr",
+    "zone": "bottom",
     "px": 90,
     "color": "red"
    },
@@ -16399,10 +16402,10 @@
     "type": "chislo",
     "mode": "text",
     "text": "1992",
-    "zone": "center",
+    "zone": "left",
     "style": "hlopushka",
     "color": "red",
-    "px": 780
+    "px": 140
    },
    {
     "type": "ramka",

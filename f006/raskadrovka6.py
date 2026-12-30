@@ -629,6 +629,28 @@ def apply_round3_point_fixes(frames, notes):
                 o["style"] = "stroka_za_strokoy"
         notes.append("ДОКУМЕНТ: %s (n%s) — показан целиком (rect убран), подсветка строк по времени" % (f["id"], n))
 
+    # n12_2, n155_1 — chislo у zone='tr' конфликтовал с картой (size=full, pos по умолчанию "right" —
+    # занимает ПРАВУЮ половину кадра целиком, не только угол); fix_text_overflow потом гонял его по
+    # кругу (center/top тоже внутри правой половины). Левая половина свободна — зона "left" сразу,
+    # без автоматического перебора.
+    for (n, idx) in ((12, 2), (155, 1)):
+        f = _nth_plan_for_n(frames, n, idx)
+        if f is None:
+            continue
+        for o in f["overlays"]:
+            if o.get("type") == "chislo":
+                o["zone"] = "left"
+        notes.append("ПЛАН: %s (n%s) — chislo zone -> left (карта занимает правую половину кадра)" % (f["id"], n))
+
+    # n185_4 — chislo "26 ЛЕТ" (zone=top) конфликтовал с kartochki (zone=center); зона "bottom" ниже
+    # карточек, свободна.
+    f = _nth_plan_for_n(frames, 185, 4)
+    if f is not None:
+        for o in f["overlays"]:
+            if o.get("type") == "chislo":
+                o["zone"] = "bottom"
+        notes.append("ПЛАН: %s (n185, 4-й план) — chislo zone -> bottom (конфликт с kartochki в center)" % f["id"])
+
 
 # п.4 разбора v2: домены-CDN в подписи — заменить на обобщённый источник (не технический id, но и
 # не придуманный конкретный сайт).
@@ -1037,14 +1059,27 @@ def fix_text_overflow(frames, notes):
             w = tw(text, font_kind, px)
             if w <= avail + 1:
                 continue
-            px2 = max(44, int(px * avail / max(w, 1)))
+            # px2 никогда не больше исходного px — это защита от обрезания, а не способ раздуть
+            # текст, чтобы заполнить освободившееся место (баг круга 1: "8" на 220px после переноса
+            # в center считался как "давай шире" и улетал на 3316px).
+            px2 = min(px, max(44, int(px * avail / max(w, 1))))
             w2 = tw(text, font_kind, px2)
             new_zone = zone
             if w2 > avail + 1 and zone != "center":
-                new_zone = "center"
-                x2, _ = _S9.zone_xy("center")
-                avail = max(1, avail_for("center", x2, center_anchored))
-                px2 = max(44, int(px * avail / max(w, 1)))
+                # угол/край с тесным анкером (обычно так получается ИМЕННО потому, что rezone_text_
+                # conflicts уже проверил — противоположная половина кадра занята чем-то крупным,
+                # отсюда и угол) — целимся в "left"/"right" той же стороны, а не сразу в "center":
+                # там симметричный запас куда больше (проверено: B02_12_2 с картой справа — "center"
+                # тоже внутри прямоугольника карты, только "left" реально свободен).
+                if zone in ("tl", "bl", "left"):
+                    new_zone = "left"
+                elif zone in ("tr", "br", "right"):
+                    new_zone = "right"
+                else:
+                    new_zone = "center"
+                x2, _ = _S9.zone_xy(new_zone)
+                avail = max(1, avail_for(new_zone, x2, center_anchored))
+                px2 = min(px, max(44, int(px * avail / max(w, 1))))
                 w2 = tw(text, font_kind, px2)
             o["px"] = px2
             if new_zone != zone:
@@ -1052,7 +1087,7 @@ def fix_text_overflow(frames, notes):
             ok = w2 <= avail + 1
             notes.append("%s: план %s — %r %spx->%spx%s (%.0f > %.0fpx доступно)"
                          % ("ПОЛЯ ТЕКСТА" if ok else "ПОЛЯ ТЕКСТА (не влезло даже так, нужна ручная правка)",
-                            f["id"], text, px, px2, " + zone->center" if new_zone != zone else "", w, avail))
+                            f["id"], text, px, px2, (" + zone->%s" % new_zone) if new_zone != zone else "", w, avail))
 
 
 def convert(verbose=True):
@@ -1155,14 +1190,17 @@ def convert(verbose=True):
     fix_literal_tsv_source(frames, photo_sources, notes)                  # п.2 — caption печатала буквально "photo/sources.tsv"
     replace_arrows_in_text(frames, notes)                                 # п.3 — «→»/«←» пустым квадратом, нет глифа
     auto_captions_and_plashka(frames, katalog6, photo_sources, notes)   # п.1 — подписи + plashka из bl
-    fix_text_overflow(frames, notes)                                      # разбор v3, п.А1 — slovo/chislo за полями
-    # (ДО rezone_text_conflicts: recenter в zone="center" здесь иногда сталкивает chislo с уже
-    # стоящей там картой/kartochki — следующий шаг это видит и разводит по зонам как обычный конфликт)
+    fix_text_overflow(frames, notes)                                      # разбор v3, п.А1 — 1-й проход (до разводки зон)
     rezone_text_conflicts(frames, notes)                                 # п.2 — текст-на-текст
     escalate_karta_size(frames, notes)                                   # п.2 — добивка: half/full-карта -> small
     dedupe_plashka_repeats(frames, notes)                                 # п.3 — повтор plashka >2
     apply_icon_renames(frames, notes)                                     # п.3 — people_row -> tolpy_licom (n170)
     apply_dokument_word_fix(frames, notes)                                # п.4 — слово у документа >8 букв
+    # 2-й проход ПОСЛЕ rezone_text_conflicts: тот иногда перекладывает chislo/slovo в другую зону по
+    # СВОЕЙ логике (коробки из generic-таблицы размеров, без учёта реального текста/кегля) — назад в
+    # зону вплотную к краю (B02_12_2: "center" -> "tl", где по факту всего 20px вместо 1728). Без
+    # повторного прохода текст снова резался бы краем кадра — гейт это и поймал.
+    fix_text_overflow(frames, notes)                                      # разбор v3, п.А1 — 2-й проход (после разводки зон)
     for f in frames:
         for o in f["overlays"]:
             o.pop("_protect", None)
