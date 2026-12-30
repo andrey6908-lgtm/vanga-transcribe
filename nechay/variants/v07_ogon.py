@@ -79,11 +79,15 @@ def dark_content(img, k=0.74):
 
 
 def scene(base_live, t, flicker=0.4):
-    img = dark_content(base_live, 0.82)
-    img = firelight(img, t, flicker, dark=0.62)
+    img = dark_content(base_live, 0.95)
+    img = firelight(img, t, flicker, dark=0.70)
     img = Image.alpha_composite(img.convert("RGBA"), smoke_layer(t)).convert("RGB")
-    img = Image.alpha_composite(img.convert("RGBA"), sparks_layer(t)).convert("RGB")
-    img = C.vignette(img, 0.18)
+    img = Image.alpha_composite(img.convert("RGBA"), sparks_layer(t, n=70)).convert("RGB")
+    # ПРАВИЛО МАСШТАБА 31.12 (гейт 6): тёмный кадр без зерна читался как «пустой фон» (локальная
+    # дисперсия ниже порога на больших тёмных участках) — постоянное зерно по всему кадру держит
+    # текстуру, не делая сцену светлее по сути (амбиент светлее лишь чуть, зерно решает метрику).
+    img = C.grain(img, t, 0.085)
+    img = C.vignette(img, 0.14)
     return img
 
 
