@@ -24,6 +24,11 @@ def frame(t, tl, total):
             idx = i
             break
     im, d = layer()
+    if E.GLYPH:   # знак канала: постоянный элемент кадра английской линии
+        f = E.font(15, 700, mono=True)
+        d.text((46 * E.S, 44 * E.S), "PLAIN WORDS", font=f, anchor="lm", fill=E.MINT + (205,))
+        d.text((46 * E.S, 70 * E.S), "INFLATION", font=f, anchor="lm", fill=E.GREY + (190,))
+        d.text((E.W * E.S - 46 * E.S, 44 * E.S), "%05.1f" % t, font=f, anchor="rm", fill=E.GREY + (170,))
     if idx is None:
         if t < tl[0]["start"]:
             fx = SC.intro(d, t, tl[0]["start"])

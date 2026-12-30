@@ -11,6 +11,9 @@ on:
       probe:
         description: "для mode=probe: секунды через запятую"
         default: "1.0,5.0,20.0"
+      glyph:
+        description: "стиль «всё из цифр»: 1 = включить"
+        default: "1"
 permissions:
   contents: write
 jobs:
@@ -45,6 +48,8 @@ jobs:
       - name: таймлайн
         run: cd inflen && python3 timeline.py
       - name: рендер ${{ matrix.k }}
+        env:
+          GLYPH_STYLE: ${{ inputs.glyph }}
         run: |
           cd inflen
           case "${{ inputs.mode }}" in

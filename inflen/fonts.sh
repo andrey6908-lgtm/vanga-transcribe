@@ -15,7 +15,8 @@ get() {  # имя → пробуем несколько зеркал по нес
 }
 get Montserrat "ofl/montserrat/Montserrat%5Bwght%5D.ttf" || exit 1
 get Oswald     "ofl/oswald/Oswald%5Bwght%5D.ttf"         || exit 1
-for f in Montserrat Oswald; do
+get Mono       "ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf" || exit 1
+for f in Montserrat Oswald Mono; do
   sz=$(stat -c%s "$D/$f.ttf"); echo "$f.ttf: $sz байт"
   [ "$sz" -gt 100000 ] || { echo "шрифт $f не скачался"; exit 1; }
 done

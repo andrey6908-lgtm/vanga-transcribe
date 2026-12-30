@@ -29,17 +29,29 @@ VIOLET = (200, 120, 250)
 WHITE = (255, 248, 238)
 GREY = (172, 146, 118)
 
+if os.environ.get("GLYPH_STYLE", "0") == "1":
+    # палитра английского канала: тёмное поле данных, лайм и янтарь
+    INK, INK2 = (9, 13, 15), (14, 22, 24)
+    CYAN = (96, 230, 210)
+    GOLD = (255, 176, 46)
+    RED = (255, 86, 86)
+    MINT = (190, 255, 70)
+    VIOLET = (150, 220, 205)
+    WHITE = (226, 236, 232)
+    GREY = (96, 116, 110)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "fonts")
 _fc = {}
 
 
-def font(size, weight=800, narrow=False):
+def font(size, weight=800, narrow=False, mono=False):
     """Montserrat/Oswald (variable) с подстановкой веса; запасной — DejaVu."""
-    key = (size, weight, narrow)
+    key = (size, weight, narrow, mono)
     if key in _fc:
         return _fc[key]
-    cands = ([os.path.join(FONTS, "Oswald.ttf")] if narrow else []) + [
+    cands = ([os.path.join(FONTS, "Mono.ttf")] if mono else []) + \
+            ([os.path.join(FONTS, "Oswald.ttf")] if narrow else []) + [
         os.path.join(FONTS, "Montserrat.ttf"),
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -141,6 +153,12 @@ def _rays():
 
 
 def background(t, tone=None, energy=1.0):
+    if GLYPH:
+        g = _gradient().copy()
+        if tone is not None:
+            g += np.array(tone, dtype=np.float32) * 0.03
+        return g
+
     """Живой фон: градиент + свечение + уезжающая перспективная сетка."""
     g = _gradient().copy()
     hor = int(H * 0.62)
@@ -191,7 +209,76 @@ def finish(arr, img=None, t=0.0, shake=0.0, chroma=0.0, flash=0.0, grain=7.0):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 
 
+
+# ─────────────────────────────────────────────────────────────────────────────
+# СТИЛЬ АНГЛИЙСКОГО КАНАЛА — «ВСЁ ИЗ ЦИФР» (выбран им 30.12.2026)
+# Формы и надписи рисуются в РАЗНЫЕ слои. Слой форм перед сведением заменяется
+# полем цифр: в каждой ячейке сетки ставится символ цветом исходной формы.
+# Надписи не трогаются — они должны читаться. Существующие сцены при этом не
+# переписываются: подмена происходит на уровне холста.
+GLYPH = os.environ.get("GLYPH_STYLE", "0") == "1"
+GLYPH_STEP = int(os.environ.get("GLYPH_STEP", "20"))      # шаг сетки, пиксели кадра
+GLYPH_SIZE = int(os.environ.get("GLYPH_SIZE", "19"))      # кегль символа
+_DIGITS = "0123456789"
+_CURR = "$€£¥"
+
+
+class SplitDraw:
+    """Прокси: .text() уходит в слой надписей, всё остальное — в слой форм."""
+
+    def __init__(self, ds, dt):
+        self._s, self._t = ds, dt
+
+    def text(self, *a, **kw):
+        return self._t.text(*a, **kw)
+
+    def textlength(self, *a, **kw):
+        return self._t.textlength(*a, **kw)
+
+    def textbbox(self, *a, **kw):
+        return self._t.textbbox(*a, **kw)
+
+    def __getattr__(self, name):
+        return getattr(self._s, name)
+
+
+class Frame:
+    """Пара слоёв; compose() превращает формы в цифры и кладёт сверху надписи."""
+
+    def __init__(self):
+        self.shapes = Image.new("RGBA", (WS, HS), (0, 0, 0, 0))
+        self.texts = Image.new("RGBA", (WS, HS), (0, 0, 0, 0))
+
+    def resize(self, size, resample=None):
+        return self.compose().resize(size, resample or Image.LANCZOS)
+
+    def compose(self, t=0.0):
+        step = GLYPH_STEP * S
+        a = np.asarray(self.shapes, dtype=np.uint8)
+        out = Image.new("RGBA", (WS, HS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(out)
+        ys = np.arange(step // 2, HS, step)
+        xs = np.arange(step // 2, WS, step)
+        if len(ys) and len(xs):
+            grid = a[np.ix_(ys, xs)]
+            al = grid[..., 3].astype(np.int32)
+            yy, xx = np.nonzero(al > 48)
+            f = font(GLYPH_SIZE, 700, mono=True)
+            for k in range(len(yy)):
+                iy, ix = yy[k], xx[k]
+                col = (int(grid[iy, ix, 0]), int(grid[iy, ix, 1]), int(grid[iy, ix, 2]),
+                       min(255, int(al[iy, ix] * 1.25)))
+                h = ((ix * 73856093) ^ (iy * 19349663)) % 997
+                ch = _CURR[h % 4] if h < 70 else _DIGITS[(h + ix + iy) % 10]
+                d.text((float(xs[ix]), float(ys[iy])), ch, font=f, anchor="mm", fill=col)
+        out.alpha_composite(self.texts)
+        return out
+
+
 def layer():
+    if GLYPH:
+        fr = Frame()
+        return fr, SplitDraw(ImageDraw.Draw(fr.shapes), ImageDraw.Draw(fr.texts))
     im = Image.new("RGBA", (WS, HS), (0, 0, 0, 0))
     return im, ImageDraw.Draw(im)
 
