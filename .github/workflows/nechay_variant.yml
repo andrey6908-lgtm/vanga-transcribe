@@ -15,7 +15,7 @@ on:
       workers:
         default: "3"
 permissions:
-  contents: read
+  contents: write
 jobs:
   v:
     runs-on: ubuntu-latest
