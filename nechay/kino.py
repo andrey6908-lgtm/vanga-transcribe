@@ -1666,6 +1666,7 @@ def frame(t):
     """кадр куска на секунде t"""
     i = max(0, max((j for j, r in enumerate(SHOTS) if r[0] <= t), default=0)); r = SHOTS[i]
     tt = t - r[0]; d = r[4] - r[0]
+    print("[dbg] t=%.2f i=%d kind=%s tt=%.3f d=%.3f place=%r key=%r" % (t, i, r[1], tt, d, r[2].get("place"), r[2].get("key")))
     cur = SHOT[r[1]](tt, d, t, **_kw(r[2]))
     if tt < 0.28 and i > 0 and r[5] != "cut":
         pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **_kw(pr[2])) if r[5] in ("wipe", "page_turn") else None
