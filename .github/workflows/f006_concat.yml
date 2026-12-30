@@ -1,0 +1,111 @@
+name: f006_concat
+
+on:
+  workflow_dispatch:
+    inputs:
+      blocks:
+        description: "список блоков по порядку (через запятую)"
+        required: false
+        default: "1,2,3,4,5,6,7,8,9,10,11,12"
+      step:
+        description: "шаг листа целого, секунды"
+        required: false
+        default: "5"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            f006
+            f009
+            .github/workflows
+
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q numpy pillow
+
+      - name: куски блоков из релиза f006-proba
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCKS: ${{ inputs.blocks }}
+        run: |
+          cd f006 && mkdir -p out
+          for b in $(echo "$BLOCKS" | tr ',' ' '); do
+            gh release download f006-proba -R andrey6908-lgtm/vanga-transcribe -p "K${b}.mp4" -D out --clobber
+          done
+          ls -la out
+
+      - name: склейка + лист целого + громкость
+        env:
+          BLOCKS: ${{ inputs.blocks }}
+          STEP: ${{ inputs.step }}
+        run: |
+          cd f006
+          python3 concat6.py --blocks "$BLOCKS" --step "$STEP"
+          cat out/celoe_report.json
+
+      - name: аудио для расшифровки
+        run: |
+          cd f006
+          ffmpeg -y -loglevel error -i out/Limonov_CELIKOM.mp4 -ac 1 -ar 16000 out/celoe_audio.wav
+          ls -la out/celoe_audio.wav
+
+      - name: расшифровка (whisper medium) + сверка с текстом
+        run: |
+          cd f006
+          pip install -q -U openai-whisper
+          python3 - <<'PYEOF'
+          import json, re, difflib, whisper
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, "out/celoe_audio.wav", language="ru", verbose=False,
+                                  condition_on_previous_text=False)
+          text_whisper = r["text"]
+          open("out/celoe_whisper_text.txt", "w", encoding="utf-8").write(text_whisper)
+          json.dump(r["segments"], open("out/celoe_whisper_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+          orig_lines = []
+          with open("voice/src/tekst_planeta.txt", encoding="utf-8") as f:
+              for line in f:
+                  parts = line.rstrip("\n").split("\t", 1)
+                  if len(parts) == 2:
+                      orig_lines.append(parts[1])
+          text_orig = " ".join(orig_lines)
+
+          def norm(s):
+              s = s.lower()
+              s = re.sub(r"[^a-zа-яё0-9 ]+", " ", s)
+              return re.sub(r"\s+", " ", s).strip()
+
+          a, b = norm(text_orig), norm(text_whisper)
+          ratio = difflib.SequenceMatcher(None, a.split(), b.split()).ratio()
+          report = {"orig_words": len(a.split()), "whisper_words": len(b.split()),
+                    "word_match_ratio": round(ratio, 4)}
+          json.dump(report, open("out/celoe_sverka.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print("СВЕРКА РАСШИФРОВКИ: совпадение слов %.1f%% (ориг. слов=%d, whisper слов=%d)" % (ratio * 100, len(a.split()), len(b.split())))
+          PYEOF
+          cat out/celoe_sverka.json
+
+      - name: публикация — целое (части ≤1,9ГБ, лимит ассета релиза 2ГБ)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          REPO=andrey6908-lgtm/vanga-transcribe
+          gh release view f006-final -R $REPO >/dev/null 2>&1 || gh release create f006-final -R $REPO -t "F006 — целое" -n "«Лимонов» — части целого"
+          if [ -f out/Limonov_CELIKOM.mp4 ]; then
+            SIZE=$(stat -c%s out/Limonov_CELIKOM.mp4)
+            echo "размер целого: $SIZE байт"
+            if [ "$SIZE" -gt 1900000000 ]; then
+              split -b 1900m -d -a 2 out/Limonov_CELIKOM.mp4 out/Limonov_CELIKOM.part
+              gh release upload f006-final out/Limonov_CELIKOM.part* -R $REPO --clobber
+            else
+              gh release upload f006-final out/Limonov_CELIKOM.mp4 -R $REPO --clobber
+            fi
+          fi
+          FILES=$(ls out/celoe_*.jpg out/celoe_report.json out/celoe_whisper_text.txt out/celoe_whisper_segments.json out/celoe_sverka.json 2>/dev/null || true)
+          [ -n "$FILES" ] && gh release upload f006-final $FILES -R $REPO --clobber || echo "нет доп. файлов"
