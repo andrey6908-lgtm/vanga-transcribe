@@ -23,6 +23,14 @@ on:
         description: "1 — ПРОВЕРКА наложений: 1 кадр (середина плана) на КАЖДЫЙ план всех 12 блоков (373 шт.) -> лист(ы) в f006-proba, без рендера видео/звука"
         required: false
         default: "0"
+      big:
+        description: "1 — крупная проба: один кадр на каждый план блока (середина), плитка --tile (игнорирует smoke/full/check_overlays)"
+        required: false
+        default: "0"
+      tile:
+        description: "размер плитки крупной пробы, px"
+        required: false
+        default: "960"
 permissions:
   contents: write
 jobs:
@@ -98,9 +106,13 @@ jobs:
           BLOCK: ${{ inputs.block }}
           SMOKE: ${{ inputs.smoke }}
           FULL: ${{ inputs.full }}
+          BIG: ${{ inputs.big }}
+          TILE: ${{ inputs.tile }}
         run: |
           cd f006
-          if [ "$FULL" = "1" ]; then
+          if [ "$BIG" = "1" ]; then
+            python3 render6.py --block "$BLOCK" --probe-big --tile "$TILE"
+          elif [ "$FULL" = "1" ]; then
             python3 render6.py --block "$BLOCK"
           elif [ -n "$SMOKE" ]; then
             python3 render6.py --block "$BLOCK" --probe "$SMOKE"
