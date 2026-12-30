@@ -36,8 +36,30 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--chunks", default=None)
     ap.add_argument("--gates-only", action="store_true", help="только гейты (все блоки или --block), без рендера")
+    ap.add_argument("--check-overlays", action="store_true",
+                     help="ПРОВЕРКА наложений: один кадр (середина плана) на КАЖДЫЙ план всей раскадровки "
+                          "(все 12 блоков, 373 плана) -> лист(ы) out/overlays_check*.jpg. Не рендер (без звука/ffmpeg-кодирования видео) — "
+                          "только PIL-кадры, как контактный лист. Гейты по всем блокам прогоняются перед этим как обычно.")
     a = ap.parse_args()
     path = a.raskadrovka or RASK_PATH
+    if a.check_overlays:
+        gates6.run(path, None)
+        frames_all = S.close_gaps(S.load(path))
+        imgs = []
+        dark_hits = []
+        for fr in sorted(frames_all, key=lambda x: x["t0"]):
+            tmid = (float(fr["t0"]) + float(fr["t1"])) / 2.0
+            im = S.compose(fr, tmid)
+            br = S.frame_brightness(im)
+            if fr["base"].get("type") != "none" and br < 0.08:
+                dark_hits.append((fr["id"], round(tmid, 2)))
+            imgs.append((im, "%s %.1fс" % (fr["id"], tmid)))
+        os.makedirs(OUT, exist_ok=True)
+        paths = render9.sheet_from_frames(imgs, os.path.join(OUT, "overlays_check.jpg"), cols=6, rows_per_sheet=6, tile_w=320, tile_h=180)
+        print("ПРОВЕРКА НАЛОЖЕНИЙ: %d планов, лист(ы): %s" % (len(imgs), ", ".join(paths)))
+        if dark_hits:
+            print("ПРЕДУПРЕЖДЕНИЕ: почти чёрные кадры —", dark_hits)
+        return
     if a.block is None:
         raise SystemExit("--block обязателен (номер 1..12 или all)")
     block = a.block if a.block == "all" else int(a.block)

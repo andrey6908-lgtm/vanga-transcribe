@@ -45,6 +45,48 @@ SYMBOL_RANGES = {
 DUCGUU_FACE_BAN = (40.0, 1990.0)
 
 
+def _norm_json(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=False, default=str)
+
+
+def _karta_key_f006(ov):
+    """решение режиссёра 30.12: ключ повтора карты — ПОЛНЫЙ спек (region/region_key/zones/points/
+    lines/arrow/style/date), не обрезанный, как было в gates9._karta_key (там zones читались как
+    coords-список, а в данных F006 это {"key": "donbass_tret", ...} — пустой список; lines читались
+    как {"points":[...]}, а в данных это {"from":..,"to":..} — тоже пустой; отсюда ложные «14 раз» и
+    «Харьков 4 раза» на пустом/обрезанном ключе). Добавлен date — у разных по смыслу карт он почти
+    всегда разный."""
+    return (ov.get("style"), ov.get("region"), ov.get("region_key"), _norm_json(ov.get("region_poly")),
+            _norm_json(ov.get("countries")), _norm_json(ov.get("zones")), _norm_json(ov.get("points")),
+            _norm_json(ov.get("lines")), _norm_json(ov.get("arrow")), ov.get("date"))
+
+
+gates9._karta_key = _karta_key_f006
+
+# gates9._rect_for не знает про 4 новых режима chislo (text/years/polosa_rastet/schetchik_dney,
+# ov6.py) — для них он проваливается в дефолтную ветку «schetchik» (фиксированный прямоугольник
+# ВСЕГДА по центру кадра, без учёта zone), хотя ov6.ov_chislo_ext реально рисует их у zone_xy(zone).
+# Это рассинхрон гейта с рендером (ложные «не пересекается»/«пересекается» и бесполезный перенос
+# zone при автоперезонировании Д — zone у geometрии не менялась). Чиним только для этих 4 режимов,
+# остальные (schetchik/polosa/lenta/listki) — как было, через оригинальную _rect_for.
+_orig_rect_for = gates9._rect_for
+_CHISLO_EXT_SIZE = {"text": (560, 280), "years": (760, 220), "polosa_rastet": (760, 140),
+                     "schetchik_dney": (600, 300)}
+
+
+def _rect_for_f006(ov, frame):
+    if ov.get("type") == "chislo" and ov.get("mode") in _CHISLO_EXT_SIZE:
+        w, h = _CHISLO_EXT_SIZE[ov["mode"]]
+        x, y = S.zone_xy(ov.get("zone", "center"))
+        x0, y0, x1, y1 = x - w / 2, y - h / 2, x + w / 2, y + h / 2
+        x0 = max(S.SAFE_X, x0); y0 = max(S.SAFE_Y, y0); x1 = min(S.W - S.SAFE_X, x1); y1 = min(S.H - S.SAFE_Y, y1)
+        return (x0, y0, x1, y1)
+    return _orig_rect_for(ov, frame)
+
+
+gates9._rect_for = _rect_for_f006
+
+
 def gate_banned_assets(frames, bad):
     for f in frames:
         asset = (f.get("base") or {}).get("asset")

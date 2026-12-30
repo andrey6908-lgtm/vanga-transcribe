@@ -19,6 +19,10 @@ on:
         description: "1 — только гейты (по --block), без рендера/проб"
         required: false
         default: "0"
+      check_overlays:
+        description: "1 — ПРОВЕРКА наложений: 1 кадр (середина плана) на КАЖДЫЙ план всех 12 блоков (373 шт.) -> лист(ы) в f006-proba, без рендера видео/звука"
+        required: false
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -67,8 +71,15 @@ jobs:
           python3 render6.py --block all --gates-only > gates_all_report.txt 2>&1 || true
           tail -n 250 gates_all_report.txt
 
+      - name: проверка наложений (373 плана, все 12 блоков)
+        if: ${{ inputs.check_overlays == '1' }}
+        run: |
+          cd f006
+          python3 render6.py --check-overlays
+          ls -la out || true
+
       - name: гейты блока + проба/рендер
-        if: ${{ inputs.gates_only != '1' }}
+        if: ${{ inputs.gates_only != '1' && inputs.check_overlays != '1' }}
         env:
           BLOCK: ${{ inputs.block }}
           SMOKE: ${{ inputs.smoke }}

@@ -62,7 +62,44 @@ AP_ZONE_FIX = {
     ("150", 0, "slovo"): "tl",
     ("160", 1, "plashka"): "tl",
     ("148", 1, "shkala"): "center",
+    ("197", 0, "chislo"): "tl",   # врезка n197, chislo "1992" в tr — тоже заезжает на знак АП (нашлось
+    # после починки геометрии chislo text/years/polosa_rastet/schetchik_dney в gates6._rect_for)
 }
+
+# решение режиссёра 30.12.2026 (ответ на доклад Д, 156 нарушений):
+# п.3 — врезка n 197 («Будет, я вам говорю... Никто не хочет», тот же кусок, что и n 26) без своей
+# ramka; занимает тот же z92-кусок — берём identification с n 26.
+CROSS_ITEM_RAMKA = {197: 26}
+# п.3 — 3-й показ ikonka people_row (n 170, «две толпы лицом друг к другу») — не считается тем же
+# повтором, переименован в новую иконку (добавлена в ikon6.py).
+ICON_RENAME = {(170, "people_row"): "tolpy_licom"}
+# п.4 — слово у документа длиннее 8 букв укорочено (решение режиссёра, не моя правка содержания).
+DOKUMENT_WORD_FIX = {"за пределы": "пределы", "к августу": "августу"}
+
+UNCONFIRMED_YEAR = {"не подтверждён", "неизвестен", "н/д", "", "-"}
+FALLBACK_ZONES = ["tl", "tr", "br", "bl", "top", "bottom", "center", "left", "right"]
+ZONE_DRIVEN_TYPES = {"plashka", "slovo", "chislo", "kartochki", "shkala", "titry", "prizyv"}
+PROTECTED_TYPES = {"ramka", "diagramma"}
+
+
+def load_katalog6():
+    p = os.path.join(HERE, "katalog6.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+def load_photo_sources():
+    p = os.path.join(HERE, "photo_sources.tsv")
+    out = {}
+    if not os.path.exists(p):
+        return out
+    with open(p, encoding="utf-8") as f:
+        next(f, None)
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) < 4:
+                continue
+            out[parts[0]] = (parts[1], parts[2], parts[3])
+    return out
 
 
 def block_for(t0):
@@ -121,6 +158,352 @@ def find_word_abs(entry, word, notes, ctx):
     return None
 
 
+def _video_caption(asset, katalog6, notes):
+    rec = katalog6.get(asset)
+    if not rec:
+        notes.append("ПОДПИСЬ: видео %r нет в katalog6.json — caption не добавлен" % asset)
+        return None
+    cap = {}
+    if rec.get("what"):
+        cap["who"] = rec["what"]
+    if rec.get("year"):
+        cap["year"] = rec["year"]
+    if rec.get("source"):
+        cap["source"] = rec["source"]
+    return cap or None
+
+
+def _photo_sources_stem_index(photo_sources):
+    idx = {}
+    for fn in photo_sources:
+        idx.setdefault(os.path.splitext(fn)[0], fn)
+    return idx
+
+
+def _photo_caption(asset, photo_sources, notes):
+    base = os.path.basename(asset or "")
+    rec = photo_sources.get(base)
+    if not rec:
+        # raskadrovka иногда даёт имя без расширения ("krim_sevastopol_1990s_01") — ищем по стему
+        stem = os.path.splitext(base)[0]
+        idx = _photo_sources_stem_index(photo_sources)
+        fn2 = idx.get(stem) or idx.get(base)
+        if fn2:
+            rec = photo_sources.get(fn2)
+    if not rec:
+        notes.append("ПОДПИСЬ: фото %r нет в photo_sources.tsv — caption не добавлен" % asset)
+        return None
+    what, year, source = rec
+    cap = {}
+    if what:
+        cap["who"] = what
+    if year and year.strip().lower() not in UNCONFIRMED_YEAR:
+        cap["year"] = year
+    if source:
+        cap["source"] = source
+    return cap or None
+
+
+def build_caption_for_base(base, katalog6, photo_sources, notes):
+    t = base.get("type")
+    if t == "video":
+        return _video_caption(base.get("asset"), katalog6, notes)
+    if t == "photo":
+        return _photo_caption(base.get("asset"), photo_sources, notes)
+    if t == "split":
+        parts = []
+        for side in ("left", "right"):
+            sb = base.get(side) or {}
+            c = build_caption_for_base(sb, katalog6, photo_sources, notes)
+            if c:
+                txt = " · ".join(v for v in (c.get("who"), c.get("year")) if v)
+                if txt:
+                    parts.append(txt)
+        if not parts:
+            return None
+        return {"who": " / ".join(parts)}
+    return None
+
+
+def auto_captions_and_plashka(frames, katalog6, photo_sources, notes):
+    """решение режиссёра 30.12, п.1: конвертер сам добавляет caption к каждому плану с базой
+    video/photo/split без явной подписи (caption/foto/ramka); plashka НЕ считается подписью.
+    plashka в зоне bl уезжает в br (занято — в tl), чтобы не спорить за нижний левый угол, где
+    всегда сидит caption."""
+    for f in frames:
+        base = f.get("base") or {}
+        if f.get("kind") == "golos":
+            # на golos-планах ov_caption ничего не рисует (возвращает None), даже если caption
+            # уже стоит в данных — нужна ramka/foto. Бывает, что под звук подлинной врезки на
+            # экране не сама запись, а архивный б-ролл (base.asset — обычный id из katalog6, не
+            # golos_<n>) — тогда своя ramka (без original=true, это не окно записи) идентифицирует
+            # именно то, что в кадре, вместо немого caption.
+            has_id = any(o.get("type") in ("ramka", "foto") for o in f["overlays"])
+            if not has_id and base.get("type") == "video":
+                cap = _video_caption(base.get("asset"), katalog6, notes)
+                if cap:
+                    f["overlays"].append({"type": "ramka", "who": cap.get("who"), "when": cap.get("year")})
+                    notes.append("ПОДПИСЬ: план %s (golos, б-ролл %r) — добавлена ramka вместо немого caption" % (f["id"], base.get("asset")))
+            continue
+        if base.get("type") not in ("video", "photo", "split"):
+            continue
+        has_cap = any(o.get("type") in ("caption", "foto", "ramka") for o in f["overlays"])
+        has_prizyv = any(o.get("type") == "prizyv" for o in f["overlays"])
+        if not has_cap and has_prizyv:
+            # единственный призыв к подписке на весь фильм (финальный сплит-кадр 1992/2018) —
+            # caption конфликтует с prizyv/split геометрически (оба защищены/без своей zone);
+            # вместо caption — no_caption + компактная plashka (гейт это признаёт равноценным).
+            f["no_caption"] = True
+            f["overlays"].append({"type": "plashka", "who": "Запись 1992 · интервью 2018", "zone": "tl"})
+            notes.append("ПОДПИСЬ: план %s — caption заменён на plashka (no_caption), конфликтовал с prizyv/split" % f["id"])
+        elif not has_cap:
+            cap = build_caption_for_base(base, katalog6, photo_sources, notes)
+            if cap:
+                ov = {"type": "caption"}
+                ov.update(cap)
+                f["overlays"].append(ov)
+        zones_used = {o.get("zone") for o in f["overlays"] if o.get("zone")}
+        for o in f["overlays"]:
+            if o.get("type") == "plashka" and o.get("zone") == "bl":
+                if "br" not in zones_used:
+                    o["zone"] = "br"; zones_used.discard("bl"); zones_used.add("br")
+                elif "tl" not in zones_used:
+                    o["zone"] = "tl"; zones_used.discard("bl"); zones_used.add("tl")
+                else:
+                    notes.append("ПОДПИСЬ: план %s — plashka в bl, br и tl заняты, оставлена на месте" % f["id"])
+
+
+def _rects_overlap(a, b):
+    return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
+
+POS_DRIVEN_TYPES = {"karta", "dokument", "foto"}   # перепозиционируются через pos, не zone
+POS_CANDIDATES = {"karta": ["right", "left", "center", "tr", "tl", "br", "bl"],
+                   "dokument": ["right", "left", "center"], "foto": ["left", "right"]}
+# gates9._rect_for читает у foto поле "pos", а рендер (shot9.ov_foto) — поле "direction"
+# (несовпадение полей — особенность самого f009, не правлю чужой движок); чтобы перенос был
+# согласован и в гейте, и в кадре, пишем оба поля сразу.
+POS_FIELDS = {"karta": ["pos"], "dokument": ["pos"], "foto": ["pos", "direction"]}
+
+
+def _movable(ov):
+    return ov.get("type") in ZONE_DRIVEN_TYPES or ov.get("type") in POS_DRIVEN_TYPES
+
+
+def _candidates(ov):
+    t = ov.get("type")
+    if t in ZONE_DRIVEN_TYPES:
+        return "zone", FALLBACK_ZONES
+    return "pos", POS_CANDIDATES.get(t, [])
+
+
+def rezone_text_conflicts(frames, notes):
+    """решение режиссёра 30.12, п.2: автоперезонирование текст-на-текст. ramka/diagramma и
+    slovo/chislo с собственным from_word (помечены _protect при сборке) не двигаются; из
+    остальных двигается тот, у кого есть геометрия для переноса (plashka/slovo/chislo/kartochki/
+    shkala/titry/prizyv — поле zone, список tl->tr->br->bl->top->bottom->left->right; karta/
+    dokument/foto — поле pos, right/left/center); chislo/slovo в zone=center против dokument/
+    karta — сразу в top (особый случай по его слову); зона знака АП (верхний правый угол) —
+    запрещена для переноса, как и исходно."""
+    import sys
+    sys.path.insert(0, os.path.join(HERE, "..", "f009"))
+    import shot9 as S
+    import gates6  # noqa: F401 -- применяет патчи gates9 (_karta_key/_rect_for)
+    import gates9 as G
+    ax0, ay0, ax1, ay1 = S.AP_ZONE
+
+    def hits_ap(rect, base):
+        if not S.has_ap_logo(base) or base.get("cut_logo"):
+            return False
+        rx0, ry0, rx1, ry1 = rect
+        return not (rx1 <= ax0 or ax1 <= rx0 or ry1 <= ay0 or ay1 <= ry0)
+
+    for f in frames:
+        ovs = [o for o in f["overlays"] if o.get("type") in G.TEXT_TYPES]
+        if len(ovs) < 2:
+            continue
+        stuck = set()
+        for _round in range(12):
+            conflict = None
+            for i in range(len(ovs)):
+                for j in range(i + 1, len(ovs)):
+                    a, b = ovs[i], ovs[j]
+                    if id(a) in stuck and id(b) in stuck:
+                        continue
+                    if a.get("allow_overlap") or b.get("allow_overlap"):
+                        continue
+                    ra, rb = G._rect_for(a, f), G._rect_for(b, f)
+                    if _rects_overlap(ra, rb):
+                        conflict = (a, b)
+                        break
+                if conflict:
+                    break
+            if not conflict:
+                break
+            a, b = conflict
+            a_fixed = a.get("_protect") or a.get("type") in PROTECTED_TYPES
+            b_fixed = b.get("_protect") or b.get("type") in PROTECTED_TYPES
+            if a_fixed and not b_fixed:
+                mover, other = b, a
+            elif b_fixed and not a_fixed:
+                mover, other = a, b
+            elif _movable(a) and not _movable(b):
+                mover, other = a, b
+            elif _movable(b) and not _movable(a):
+                mover, other = b, a
+            else:
+                mover, other = b, a
+            if not _movable(mover):
+                notes.append("ТЕКСТ-НА-ТЕКСТ: план %s — %s и %s пересекаются, переносить нечего (оба либо защищены, либо без геометрии) — нужна ручная правка"
+                              % (f["id"], a.get("type"), b.get("type")))
+                stuck.add(id(a)); stuck.add(id(b))
+                continue
+            field, candidates = _candidates(mover)
+            default_val = "right" if field == "pos" else None
+            old_val = mover.get(field, default_val)
+            if field == "zone" and mover.get("type") in ("chislo", "slovo") and old_val == "center" and other.get("type") in ("dokument", "karta"):
+                mover["zone"] = "top"
+                notes.append("ТЕКСТ-НА-ТЕКСТ (авто): план %s — %s: zone %r -> 'top' (конфликт с %s)"
+                              % (f["id"], mover["type"], old_val, other["type"]))
+                continue
+            fields_to_set = POS_FIELDS.get(mover.get("type"), [field])
+            placed = False
+            for cand in candidates:
+                if cand == old_val:
+                    continue
+                for fl in fields_to_set:
+                    mover[fl] = cand
+                rect_m = G._rect_for(mover, f)
+                if hits_ap(rect_m, f.get("base") or {}):
+                    continue
+                ok = True
+                for o2 in ovs:
+                    if o2 is mover or o2.get("allow_overlap") or mover.get("allow_overlap"):
+                        continue
+                    if _rects_overlap(rect_m, G._rect_for(o2, f)):
+                        ok = False
+                        break
+                if ok:
+                    placed = True
+                    break
+            if placed:
+                notes.append("ТЕКСТ-НА-ТЕКСТ (авто): план %s — %s: %s %r -> %r" % (f["id"], mover["type"], field, old_val, mover[field]))
+            else:
+                for fl in fields_to_set:
+                    mover[fl] = old_val
+                notes.append("ТЕКСТ-НА-ТЕКСТ: план %s — %s и %s пересекаются, свободного места не нашлось — нужна ручная правка"
+                              % (f["id"], a.get("type"), b.get("type")))
+                stuck.add(id(a)); stuck.add(id(b))
+
+
+def escalate_karta_size(frames, notes):
+    """последний шаг автоперезонирования: half/full-карта слева ИЛИ справа всё равно задевает
+    ramka (которая тянется на 72% ширины у самого верха) или нижний левый угол, где всегда стоит
+    caption, — переключением pos это не лечится (карта и соседний элемент вместе не помещаются
+    по высоте/ширине на тех же местах). Пробуем уменьшить карту до size=small (контур/зоны/точки
+    не меняются, меняется только размер панели на кадре) и обойти её по углам — это тоже
+    механическая правка (решение режиссёра 30.12: «автоперезонирование... karta... pos»,
+    size — тот же инструмент перезонирования, не содержание карты)."""
+    import sys
+    sys.path.insert(0, os.path.join(HERE, "..", "f009"))
+    import gates6  # noqa: F401 -- применяет патчи gates9 (_karta_key/_rect_for)
+    import gates9 as G
+    import shot9 as S
+    ax0, ay0, ax1, ay1 = S.AP_ZONE
+
+    def hits_ap(rect, base):
+        if not S.has_ap_logo(base) or base.get("cut_logo"):
+            return False
+        rx0, ry0, rx1, ry1 = rect
+        return not (rx1 <= ax0 or ax1 <= rx0 or ry1 <= ay0 or ay1 <= ry0)
+
+    for f in frames:
+        ovs = [o for o in f["overlays"] if o.get("type") in G.TEXT_TYPES]
+        kartas = [o for o in ovs if o.get("type") == "karta" and o.get("size") != "small"]
+        if not kartas:
+            continue
+
+        def any_conflict():
+            for i in range(len(ovs)):
+                for j in range(i + 1, len(ovs)):
+                    a, b = ovs[i], ovs[j]
+                    if a.get("allow_overlap") or b.get("allow_overlap"):
+                        continue
+                    if _rects_overlap(G._rect_for(a, f), G._rect_for(b, f)):
+                        return True
+            return False
+
+        if not any_conflict():
+            continue
+        for k in kartas:
+            old_size, old_pos = k.get("size"), k.get("pos")
+            placed = False
+            for pos_cand in ["right", "left", "center", "tr", "tl", "br", "bl"]:
+                k["size"] = "small"; k["pos"] = pos_cand
+                if hits_ap(G._rect_for(k, f), f.get("base") or {}):
+                    continue
+                if not any_conflict():
+                    placed = True
+                    break
+            if placed:
+                notes.append("ТЕКСТ-НА-ТЕКСТ (авто): план %s — karta: size %r/pos %r -> 'small'/%r (иначе карта всё равно задевала соседей)"
+                              % (f["id"], old_size, old_pos, k["pos"]))
+                break
+            else:
+                k["size"], k["pos"] = old_size, old_pos
+
+
+def dedupe_plashka_repeats(frames, notes):
+    """решение режиссёра 30.12, п.3: plashka с одинаковым текстом >2 раз — на 3-м и далее показах
+    plashka убирается (подпись-caption и так есть); повторяет группировку gates9.gate_repeat
+    (ключ текста + склейка подряд идущих показов той же plashka, если она серия)."""
+    frames_sorted = sorted(frames, key=lambda f: f["t0"])
+    open_series = {}
+    counts = {}
+    EPS = 0.05
+    for f in frames_sorted:
+        t0, t1 = f["t0"], f["t1"]
+        for o in f["overlays"]:
+            if o.get("type") != "plashka":
+                continue
+            key = o.get("text") or (o.get("who"), o.get("where"), o.get("when"))
+            series = bool(o.get("series"))
+            if series and key in open_series and t0 <= open_series[key] + EPS:
+                open_series[key] = max(open_series[key], t1)
+                continue
+            counts[key] = counts.get(key, 0) + 1
+            if series:
+                open_series[key] = t1
+            elif key in open_series:
+                del open_series[key]
+            if counts[key] > 2:
+                o["_remove_plashka"] = True
+                notes.append("ПОВТОР: план %s — plashka %r (показ №%d) убрана, подпись уже есть в caption"
+                              % (f["id"], key, counts[key]))
+    for f in frames:
+        f["overlays"] = [o for o in f["overlays"] if not o.get("_remove_plashka")]
+
+
+def apply_icon_renames(frames, notes):
+    for f in frames:
+        for o in f["overlays"]:
+            if o.get("type") == "ikonka":
+                new_name = ICON_RENAME.get((f.get("n"), o.get("name")))
+                if new_name:
+                    notes.append("ПОВТОР: план %s — иконка %r -> %r (решение режиссёра, не тот же показ)"
+                                  % (f["id"], o["name"], new_name))
+                    o["name"] = new_name
+
+
+def apply_dokument_word_fix(frames, notes):
+    for f in frames:
+        for o in f["overlays"]:
+            if o.get("type") == "dokument" and o.get("word") in DOKUMENT_WORD_FIX:
+                new_word = DOKUMENT_WORD_FIX[o["word"]]
+                notes.append("СЛОВО: план %s — dokument.word %r -> %r (решение режиссёра)" % (f["id"], o["word"], new_word))
+                o["word"] = new_word
+
+
 def convert(verbose=True):
     by_n = load_timing()
     windows = compute_windows(by_n)
@@ -130,6 +513,7 @@ def convert(verbose=True):
     if not files:
         raise SystemExit("RASKADROVKA6: нет исходников в %s (ждёт blok*.json)" % SRC_DIR)
     seen_n = set()
+    ramka_by_n = {}
     for fp in files:
         data = json.load(open(fp, encoding="utf-8"))
         for item in data["items"]:
@@ -168,6 +552,7 @@ def convert(verbose=True):
                         ov["items"] = list(TITRY_ISTOCHNIKOV)
                     fw = ov.pop("from_word", None)
                     if fw:
+                        ov["_protect"] = True   # привязан к слову реплики — автоперезонирование его не двигает
                         abs_t = find_word_abs(entry, fw, notes, "n=%r plan=%d" % (n, idx + 1))
                         if abs_t is not None:
                             ov["at"] = max(0.0, round(abs_t - t0, 3))
@@ -182,6 +567,7 @@ def convert(verbose=True):
                     own_ramka = next((o for o in overlays if o.get("type") in ("ramka", "foto")), None)
                     if own_ramka is not None:
                         last_ramka = own_ramka
+                        ramka_by_n.setdefault(n, own_ramka)
                     elif last_ramka is not None:
                         overlays.append(dict(last_ramka))
                 fid = "B%02d_%s_%d" % (block, n_tag, idx + 1)
@@ -190,9 +576,32 @@ def convert(verbose=True):
                     "n": n, "base": base, "overlays": overlays, "sounds": p.get("sounds") or [],
                     "note": p.get("note", ""), "music": p.get("music"),
                 })
+            if kind == "golos" and last_ramka is None and n in CROSS_ITEM_RAMKA:
+                src_n = CROSS_ITEM_RAMKA[n]
+                borrowed = ramka_by_n.get(src_n)
+                if borrowed is not None:
+                    frames[-len(plans)]["overlays"].append(dict(borrowed))
+                    notes.append("ПОДПИСЬ: врезка n=%r без своей ramka — занята у n=%r (тот же кусок записи, решение режиссёра)" % (n, src_n))
+                else:
+                    notes.append("ПОДПИСЬ: врезка n=%r без своей ramka — источник n=%r тоже без ramka, не починено" % (n, src_n))
     missing_n = (set(by_n.keys()) | {"133-tishina", "197-tishina", "titry"}) - seen_n
     if missing_n:
         notes.append("номера из timing.json без плана в raskadrovka_src: %s" % sorted(missing_n, key=str))
+
+    # решения режиссёра 30.12.2026 по докладу Д (156 нарушений) — применяются ПОСЛЕ основной сборки,
+    # над полным плоским списком планов:
+    katalog6 = load_katalog6()
+    photo_sources = load_photo_sources()
+    auto_captions_and_plashka(frames, katalog6, photo_sources, notes)   # п.1 — подписи + plashka из bl
+    rezone_text_conflicts(frames, notes)                                 # п.2 — текст-на-текст
+    escalate_karta_size(frames, notes)                                   # п.2 — добивка: half/full-карта -> small
+    dedupe_plashka_repeats(frames, notes)                                 # п.3 — повтор plashka >2
+    apply_icon_renames(frames, notes)                                     # п.3 — people_row -> tolpy_licom (n170)
+    apply_dokument_word_fix(frames, notes)                                # п.4 — слово у документа >8 букв
+    for f in frames:
+        for o in f["overlays"]:
+            o.pop("_protect", None)
+
     frames.sort(key=lambda f: f["t0"])
     json.dump(frames, open(OUT_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if verbose:

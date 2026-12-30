@@ -206,6 +206,17 @@ def _shar():
     return [("circle", (0.5, 0.5), 0.35), ("circleD", (0.42, 0.42), 0.08)]
 
 
+def _tolpy_licom():
+    """две группы силуэтов лицом друг к другу (решение режиссёра 30.12 — замена 3-му показу
+    people_row на n 170 «две толпы», чтобы не считать это тем же повтором)."""
+    shapes = []
+    for cx in (0.22, 0.78):
+        shapes.append(("circle", (cx, 0.22), 0.09))
+        shapes.append(("poly", [(cx - 0.1, 0.34), (cx + 0.1, 0.34), (cx + 0.13, 0.9), (cx - 0.13, 0.9)]))
+    shapes.append(("lineR", [(0.4, 0.6), (0.6, 0.6)], 0.03))
+    return shapes
+
+
 def _strelka_lomanaya():
     return [("line", [(0.1, 0.8), (0.4, 0.5)], 0.06), ("line", [(0.4, 0.5), (0.55, 0.68)], 0.06),
             ("line", [(0.55, 0.68), (0.9, 0.2)], 0.06), ("polyR", [(0.78, 0.14), (0.96, 0.18), (0.84, 0.32)])]
@@ -221,6 +232,7 @@ ICONS_F006 = {
     "cep": _cep, "listovki": _listovki, "naruchniki": _naruchniki, "tochka": _tochka, "trubka": _trubka,
     "diktofon": _diktofon, "gerb_sssr": _gerb_sssr, "stopka_plenok_gazet": _stopka_plenok_gazet,
     "nozhnicy": _nozhnicy, "mishen": _mishen, "shar": _shar, "strelka_lomanaya": _strelka_lomanaya,
+    "tolpy_licom": _tolpy_licom,
 }
 
 I.ICONS.update(ICONS_F006)

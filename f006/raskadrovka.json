@@ -65,7 +65,7 @@
    {
     "type": "slovo",
     "text": "ЗАВТРА",
-    "zone": "top",
+    "zone": "br",
     "px": 170,
     "style": "vspyshka",
     "color": "red",
@@ -183,7 +183,13 @@
     "who": "Эдуард Лимонов",
     "where": "Москва · уличная съёмка",
     "when": "1992",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -365,7 +371,13 @@
    {
     "type": "plashka",
     "who": "три места",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -411,7 +423,7 @@
    {
     "type": "karta",
     "size": "small",
-    "pos": "right",
+    "pos": "br",
     "scale": "country",
     "region": "Украина",
     "zones": [
@@ -459,7 +471,7 @@
    {
     "type": "karta",
     "size": "small",
-    "pos": "right",
+    "pos": "br",
     "scale": "country",
     "region": "Украина",
     "zones": [
@@ -521,7 +533,7 @@
    {
     "type": "karta",
     "size": "small",
-    "pos": "right",
+    "pos": "br",
     "scale": "country",
     "region": "Украина",
     "zones": [
@@ -743,7 +755,7 @@
     "who": "Эдуард Лимонов",
     "where": "писатель",
     "when": "1943–2020",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -828,7 +840,13 @@
     "who": "Эдуард Лимонов",
     "where": "интервью",
     "when": "2018",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -996,6 +1014,12 @@
      "1992 · стрелял"
     ],
     "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1990",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -1130,6 +1154,11 @@
      "1992 · стрелял"
     ],
     "at": 0.4
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь, архивное фото",
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -1318,9 +1347,15 @@
     "type": "chislo",
     "mode": "text",
     "text": "8",
-    "zone": "tr",
+    "zone": "tl",
     "px": 220,
     "color": "red"
+   },
+   {
+    "type": "caption",
+    "who": "Донецк",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -1422,7 +1457,7 @@
    {
     "type": "slovo",
     "text": "НЕ ВЕРНУЛИСЬ",
-    "zone": "top",
+    "zone": "bl",
     "px": 120,
     "style": "gasnut",
     "color": "white"
@@ -1432,7 +1467,13 @@
     "who": "Эдуард Лимонов",
     "where": "встреча с читателями",
     "when": "2014",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "разговор о погибшем",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -1619,6 +1660,12 @@
     "who": "Москва · уличная съёмка",
     "when": "1992",
     "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -1733,6 +1780,12 @@
     "where": "программа «Познер»",
     "when": "запись 2018",
     "zone": "bottom"
+   },
+   {
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -1768,6 +1821,12 @@
     "state": 3,
     "asset": "1zWmuAMQEoY",
     "s0": 10.0
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -1799,6 +1858,12 @@
     "state": 4,
     "asset": "1zWmuAMQEoY",
     "s0": 10.3
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -1982,7 +2047,7 @@
    {
     "type": "karta",
     "size": "small",
-    "pos": "right",
+    "pos": "br",
     "scale": "region",
     "region_key": "krym",
     "style": "punktir_obvod",
@@ -2163,6 +2228,12 @@
     "state": "4b",
     "label": "УПРЁК",
     "pos": "center"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -2326,6 +2397,12 @@
      }
     ],
     "date": "границы 1991 года"
+   },
+   {
+    "type": "caption",
+    "who": "Хроника, флот",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -2396,6 +2473,12 @@
      "br"
     ],
     "result": "pusto"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -2473,7 +2556,13 @@
    {
     "type": "plashka",
     "who": "запомним",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -2507,7 +2596,7 @@
      "2018"
     ],
     "text": "26 ЛЕТ",
-    "zone": "top",
+    "zone": "bl",
     "style": "strelka_vdol_lenty"
    },
    {
@@ -2515,7 +2604,13 @@
     "who": "Эдуард Лимонов",
     "where": "программа «Познер»",
     "when": "запись 2018",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -2552,7 +2647,13 @@
     "type": "plashka",
     "who": "Москва · уличная съёмка",
     "when": "1992",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -2741,7 +2842,7 @@
     "who": "Эдуард Лимонов",
     "where": "военный корреспондент",
     "when": "1991",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -2816,6 +2917,12 @@
     "asset": "1zWmuAMQEoY",
     "s0": 44.3,
     "text": "«в декабре прошлого года был в Югославии» · его слова, 1992"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -2967,6 +3074,12 @@
      "lat": 45.35
     },
     "date": "ноябрь 1991"
+   },
+   {
+    "type": "caption",
+    "who": "Вуковар",
+    "year": "1991",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -3096,6 +3209,12 @@
     "color": "red",
     "style": "medlenno",
     "sub": "по документам трибунала"
+   },
+   {
+    "type": "caption",
+    "who": "Вуковар",
+    "year": "1991",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -3183,6 +3302,12 @@
     "zone": "right",
     "px": 110,
     "style": "vspyshka"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -3290,7 +3415,13 @@
     "who": "Сараево",
     "where": "лето 1992",
     "when": "съёмка AP",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -3415,7 +3546,7 @@
     "type": "plashka",
     "who": "Радован Караджич",
     "where": "лидер боснийских сербов",
-    "zone": "bl"
+    "zone": "tl"
    }
   ],
   "sounds": [
@@ -3553,6 +3684,12 @@
     "anim": "saditsya_na_liniyu",
     "zone": "center",
     "size": 180
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1990",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -3674,7 +3811,13 @@
     "who": "Эдуард Лимонов",
     "where": "«В гостях у Дмитрия Гордона»",
     "when": "2007",
-    "zone": "tl"
+    "zone": "tr"
+   },
+   {
+    "type": "caption",
+    "who": "интервью Дмитрию Гордону",
+    "year": "2007",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -3807,7 +3950,7 @@
    {
     "type": "karta",
     "size": "half",
-    "pos": "left",
+    "pos": "right",
     "scale": "city",
     "points": [
      {
@@ -3849,6 +3992,12 @@
     ],
     "open_style": "nozh",
     "pos": "right"
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -3984,6 +4133,12 @@
     "perevod": "перевод наш",
     "podpis": "«Време» · 23.08.1993",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4032,7 +4187,13 @@
     "who": "Эдуард Лимонов",
     "where": "студия Гордона",
     "when": "2007",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "интервью Дмитрию Гордону",
+    "year": "2007",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4116,7 +4277,13 @@
     "type": "plashka",
     "who": "«В гостях у Дмитрия Гордона»",
     "when": "2007",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "интервью Дмитрию Гордону",
+    "year": "2007",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4177,7 +4344,7 @@
    {
     "type": "slovo",
     "text": "ЩЕКОТЛИВЫЕ",
-    "zone": "top",
+    "zone": "br",
     "px": 120,
     "style": "visit",
     "at": 1.944
@@ -4273,7 +4440,13 @@
     "type": "plashka",
     "who": "Эдуард Лимонов слушает",
     "when": "2007",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "интервью Дмитрию Гордону",
+    "year": "2007",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4358,6 +4531,12 @@
      "1": "МОЛЧИТ. 2007"
     },
     "pos": "right"
+   },
+   {
+    "type": "caption",
+    "who": "интервью Дмитрию Гордону",
+    "year": "2007",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4445,7 +4624,7 @@
     "type": "chislo",
     "mode": "text",
     "text": "14 ЯНВАРЯ 2017",
-    "zone": "top",
+    "zone": "tr",
     "px": 90,
     "color": "red"
    }
@@ -4588,6 +4767,12 @@
     "ru": "Разбор места съёмки по крышам и домам на горизонте",
     "podpis": "публикация на Medium · разбор автора под псевдонимом · текст по публикации",
     "style": "zagolovok_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4644,6 +4829,12 @@
      }
     ],
     "date": "по разбору · карта условная"
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1990",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4729,6 +4920,12 @@
     "style": "vspyshka",
     "color": "red",
     "at": 1.2
+   },
+   {
+    "type": "caption",
+    "who": "Сараево",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4844,6 +5041,12 @@
      "2017"
     ],
     "step": 0.5
+   },
+   {
+    "type": "caption",
+    "who": "интервью Дмитрию Гордону",
+    "year": "2007",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -4927,7 +5130,7 @@
     "type": "plashka",
     "who": "Москва",
     "when": "1995",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -5042,7 +5245,7 @@
   "overlays": [
    {
     "type": "karta",
-    "size": "full",
+    "size": "small",
     "scale": "wide",
     "points": [
      {
@@ -5072,13 +5275,15 @@
      }
     ],
     "style": "po_slovam",
-    "date": "1995"
+    "date": "1995",
+    "pos": "left"
    },
    {
     "type": "dokument",
     "ru": "Нарва, Севастополь, Луганск, Харьков, Семипалатинск — русские города!",
     "podpis": "«Лимонка» № 26 · ноябрь 1995 · текст по публикации",
-    "style": "po_slovam"
+    "style": "po_slovam",
+    "pos": "right"
    },
    {
     "type": "caption",
@@ -5139,6 +5344,12 @@
     ],
     "style": "obvod_po_ocheredi",
     "date": "1995"
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь и флот",
+    "year": "1990-е",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -5575,6 +5786,11 @@
     "state": 6,
     "asset": "1zWmuAMQEoY",
     "s0": 70.0
+   },
+   {
+    "type": "caption",
+    "who": "Харьков, хроника",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -5874,10 +6090,16 @@
    {
     "type": "dokument",
     "ru": "Прежде всего саму вспышку восстания следует вынести за пределы России",
-    "word": "за пределы",
+    "word": "пределы",
     "podpis": "«Анатомия героя» · 1998 · текст по публикации",
     "style": "stroka_zagoraetsya",
     "fonar": true
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь и флот",
+    "year": "1990-е",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -5946,7 +6168,7 @@
   "overlays": [
    {
     "type": "karta",
-    "size": "half",
+    "size": "small",
     "pos": "left",
     "scale": "region",
     "region_key": "krym",
@@ -5966,6 +6188,11 @@
     "podpis": "«Анатомия героя» · 1998 · текст по публикации",
     "style": "tri_stroki",
     "pos": "right"
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь, архивное фото",
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -6130,10 +6357,15 @@
    {
     "type": "dokument",
     "ru": "Важно затащить в город к августу 1999 года наибольшее количество молодёжи",
-    "word": "к августу",
+    "word": "августу",
     "word_color": "red",
     "podpis": "«Анатомия героя» · 1998 · текст по публикации",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь, архивное фото",
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [
@@ -6172,7 +6404,7 @@
      "2018"
     ],
     "text": "20 ЛЕТ",
-    "zone": "top",
+    "zone": "br",
     "style": "duga"
    },
    {
@@ -6181,6 +6413,12 @@
     "where": "интервью Юрию Дудю",
     "when": "август 2018",
     "zone": "bottom"
+   },
+   {
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -6261,6 +6499,12 @@
     "who": "Эдуард Лимонов",
     "when": "2018",
     "zone": "bottom"
+   },
+   {
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -6367,6 +6611,11 @@
     "ru": "50–100 трупов более или менее молодых людей",
     "podpis": "1998 год · книга · о Севастополе · текст по публикации",
     "style": "medlenno"
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь, архивное фото",
+    "source": "Яндекс.Картинки"
    }
   ],
   "sounds": [],
@@ -6517,7 +6766,7 @@
   "overlays": [
    {
     "type": "karta",
-    "size": "half",
+    "size": "small",
     "pos": "left",
     "scale": "wide",
     "arrow": {
@@ -6540,6 +6789,12 @@
     "podpis": "«Анатомия героя» · 1998 · текст по публикации",
     "style": "stroka_zagoraetsya",
     "pos": "right"
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь и флот",
+    "year": "1990-е",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -6569,7 +6824,7 @@
     "who": "Сьерра-Маэстра",
     "where": "Куба",
     "when": "1950-е",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -7156,6 +7411,12 @@
     "zone": "left",
     "px": 120,
     "color": "red"
+   },
+   {
+    "type": "caption",
+    "who": "башня Клуба моряков, Севастополь",
+    "year": "1999",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -7186,7 +7447,7 @@
     "type": "plashka",
     "who": "Севастополь",
     "when": "тот же день",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -7542,6 +7803,12 @@
     "zone": "center",
     "size": 300,
     "inner_text": "ВЪЕЗД ЗАКРЫТ"
+   },
+   {
+    "type": "caption",
+    "who": "башня Клуба моряков, Севастополь",
+    "year": "1999",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -7710,7 +7977,7 @@
     "who": "Вениамин Савенко",
     "where": "отец · военный",
     "when": "1918–2004",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -7968,7 +8235,12 @@
     "who": "оперативная съёмка",
     "where": "из сюжета ТВС",
     "when": "2001",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "следственный изолятор",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -8208,6 +8480,11 @@
     ],
     "border": "RUS-KAZ",
     "date": "2001"
+   },
+   {
+    "type": "caption",
+    "who": "Алтай",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -8282,7 +8559,7 @@
     "type": "plashka",
     "who": "Саратов",
     "when": "15 апреля 2003",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -8507,14 +8784,20 @@
      "2018"
     ],
     "text": "15 ЛЕТ",
-    "zone": "top",
+    "zone": "bl",
     "style": "duga"
    },
    {
     "type": "plashka",
     "who": "программа «Познер»",
     "when": "запись 2018 года",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -8644,6 +8927,12 @@
     "where": "встреча с читателями",
     "when": "2014",
     "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "разговор о погибшем",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -8715,7 +9004,7 @@
    {
     "type": "slovo",
     "text": "ЗА НАМЕРЕНИЕ",
-    "zone": "top",
+    "zone": "br",
     "px": 110,
     "style": "visit",
     "at": 0.0
@@ -8774,7 +9063,7 @@
    {
     "type": "slovo",
     "text": "ПОДТВЕРЖДАЕТ САМ",
-    "zone": "top",
+    "zone": "br",
     "px": 90,
     "style": "shtamp",
     "color": "red",
@@ -8862,6 +9151,11 @@
     "pos": "center",
     "size": "full",
     "style": "podlet_vo_ves_kadr"
+   },
+   {
+    "type": "caption",
+    "who": "суд, Саратов",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -8933,6 +9227,12 @@
     "state": 7,
     "asset": "1zWmuAMQEoY",
     "s0": 31.0
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -9100,6 +9400,11 @@
     ],
     "style": "zalivka_po_ocheredi",
     "date": "по записи декабря 2013"
+   },
+   {
+    "type": "caption",
+    "who": "Николаев, вид города",
+    "source": "avatars.mds.yandex.net"
    }
   ],
   "sounds": [
@@ -9215,7 +9520,7 @@
     "type": "plashka",
     "who": "Олесь Доний",
     "where": "депутат Верховной рады",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -9293,6 +9598,11 @@
     "pos": "center",
     "size": "full",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Олесь Доний",
+    "source": "Wikimedia Commons (добор)"
    }
   ],
   "sounds": [
@@ -9405,6 +9715,12 @@
     "state": 8,
     "asset": "uhxHAHOAUes",
     "s0": 2
+   },
+   {
+    "type": "caption",
+    "who": "Вуковар",
+    "year": "1991",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -9668,11 +9984,10 @@
   },
   "overlays": [
    {
-    "type": "plashka",
-    "who": "Эдуард Лимонов",
-    "where": "встреча с читателями",
-    "when": "2014",
-    "zone": "bl"
+    "type": "caption",
+    "who": "разговор о погибшем",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -9871,7 +10186,7 @@
    {
     "type": "slovo",
     "text": "ОТВЕТСТВЕНЕН",
-    "zone": "top",
+    "zone": "br",
     "px": 110,
     "style": "vspyshka",
     "at": 2.34
@@ -9901,7 +10216,7 @@
    {
     "type": "karta",
     "size": "small",
-    "pos": "right",
+    "pos": "br",
     "scale": "wide",
     "lines": [
      {
@@ -9965,7 +10280,7 @@
     "type": "plashka",
     "who": "телеканал «Дождь»",
     "when": "май 2014",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "ikonka",
@@ -9973,6 +10288,12 @@
     "anim": "liniya_v_studiyu",
     "zone": "right",
     "size": 180
+   },
+   {
+    "type": "caption",
+    "who": "телеканал «Дождь»",
+    "year": "май 2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -10006,7 +10327,7 @@
     "who": "голос Лимонова",
     "where": "по телефону · «Дождь»",
     "when": "подлинная запись · май 2014",
-    "zone": "tl"
+    "zone": "center"
    },
    {
     "type": "slovo",
@@ -10022,6 +10343,11 @@
     "who": "Харьков · оцепление",
     "year": "март 2014",
     "source": "архив"
+   },
+   {
+    "type": "ramka",
+    "who": "Харьков",
+    "when": "2014"
    }
   ],
   "sounds": [],
@@ -10098,7 +10424,7 @@
     "who": "голос Лимонова",
     "where": "«Дождь»",
     "when": "май 2014",
-    "zone": "tl"
+    "zone": "center"
    },
    {
     "type": "plenka",
@@ -10112,6 +10438,11 @@
     "who": "Донецк",
     "year": "2014",
     "source": "Радио Свобода"
+   },
+   {
+    "type": "ramka",
+    "who": "Донецк",
+    "when": "2014"
    }
   ],
   "sounds": [
@@ -10182,13 +10513,18 @@
     "who": "голос Лимонова",
     "where": "«Дождь»",
     "when": "май 2014",
-    "zone": "tl"
+    "zone": "center"
    },
    {
     "type": "caption",
     "who": "Одесса · палаточный лагерь у церкви",
     "year": "2014",
     "source": "архив"
+   },
+   {
+    "type": "ramka",
+    "who": "Одесса",
+    "when": "2014"
    }
   ],
   "sounds": [],
@@ -10226,6 +10562,11 @@
     "who": "Харьков · площадь с флагами",
     "year": "2014",
     "source": "архив"
+   },
+   {
+    "type": "ramka",
+    "who": "Харьков",
+    "when": "2014"
    }
   ],
   "sounds": [
@@ -10312,6 +10653,12 @@
     "pos": "center",
     "size": "full",
     "style": "stroka_po_slovam"
+   },
+   {
+    "type": "caption",
+    "who": "Донецк",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -10339,7 +10686,7 @@
    {
     "type": "plashka",
     "who": "ЛУГАНСКАЯ",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -10405,7 +10752,7 @@
    {
     "type": "plashka",
     "who": "ХЕРСОНСКАЯ",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -10505,6 +10852,12 @@
     ],
     "style": "vse_goryat",
     "date": "список 27 мая 2014 года"
+   },
+   {
+    "type": "caption",
+    "who": "Донецк",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -10546,6 +10899,12 @@
     "anim": "katitsya_k_granice",
     "zone": "bl",
     "size": 160
+   },
+   {
+    "type": "caption",
+    "who": "Донецк",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -10619,6 +10978,12 @@
     "pos": "center",
     "size": "full",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Донецк",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -10791,7 +11156,7 @@
     "who": "Илья Азар",
     "where": "«Новая газета»",
     "when": "март 2017",
-    "zone": "br"
+    "zone": "tl"
    }
   ],
   "sounds": [
@@ -10832,6 +11197,12 @@
     "podpis": "«Новая газета» · 12 марта 2017",
     "pos": "right",
     "style": "podlet"
+   },
+   {
+    "type": "caption",
+    "who": "встреча с читателями",
+    "year": "2017",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -10873,6 +11244,12 @@
     "pos": "center",
     "size": "full",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "встреча с читателями",
+    "year": "2017",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -10941,6 +11318,12 @@
     "pos": "center",
     "size": "full",
     "style": "stroka_za_strokoy"
+   },
+   {
+    "type": "caption",
+    "who": "Одесса",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [],
@@ -11084,11 +11467,10 @@
     "style": "vspyshka"
    },
    {
-    "type": "plashka",
-    "who": "Эдуард Лимонов",
-    "where": "программа «Познер»",
-    "when": "запись 2018",
-    "zone": "br"
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -11270,7 +11652,7 @@
    {
     "type": "slovo",
     "text": "ЗАБЫТЬ?",
-    "zone": "top",
+    "zone": "br",
     "px": 130,
     "style": "vspyshka"
    },
@@ -11413,7 +11795,13 @@
     "type": "plashka",
     "who": "радио «РСН»",
     "when": "октябрь 2014",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "радио",
+    "year": "октябрь 2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -11540,7 +11928,7 @@
    },
    {
     "type": "karta",
-    "size": "full",
+    "size": "small",
     "scale": "region",
     "zones": [
      {
@@ -11552,7 +11940,8 @@
       "lit": false
      }
     ],
-    "date": "2015–2022"
+    "date": "2015–2022",
+    "pos": "br"
    },
    {
     "type": "ramka",
@@ -11682,6 +12071,12 @@
     "zone": "right",
     "size": 220,
     "inner_text": "Минск"
+   },
+   {
+    "type": "caption",
+    "who": "радио",
+    "year": "октябрь 2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -11764,6 +12159,12 @@
     "where": "интервью Юрию Дудю",
     "when": "август 2018",
     "zone": "bottom"
+   },
+   {
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -11803,6 +12204,12 @@
     "type": "plashka",
     "who": "Юрий Дудь спрашивает",
     "zone": "bottom"
+   },
+   {
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -11880,6 +12287,12 @@
     "who": "Эдуард Лимонов",
     "when": "2018",
     "zone": "bottom"
+   },
+   {
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12184,6 +12597,12 @@
     "coast": "chernoe_more",
     "style": "bereg_percherk_stiraetsya",
     "date": "2017"
+   },
+   {
+    "type": "caption",
+    "who": "Одесса",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12297,7 +12716,7 @@
   "overlays": [
    {
     "type": "karta",
-    "size": "half",
+    "size": "small",
     "pos": "left",
     "scale": "country",
     "region": "Украина",
@@ -12316,6 +12735,12 @@
     "podpis": "«Литературная газета» · 13.09.2017",
     "pos": "right",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "встреча с читателями",
+    "year": "2017",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12387,6 +12812,12 @@
     "pos": "center",
     "size": "full",
     "style": "stroka_zagoraetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Донецк",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12499,9 +12930,15 @@
      "5",
      "8"
     ],
-    "zone": "tr",
+    "zone": "tl",
     "px": 160,
     "color": "red"
+   },
+   {
+    "type": "caption",
+    "who": "Харьков",
+    "year": "2014",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12695,7 +13132,7 @@
    {
     "type": "karta",
     "size": "half",
-    "pos": "left",
+    "pos": "right",
     "scale": "country",
     "region": "Казахстан",
     "zones": [
@@ -12748,7 +13185,13 @@
     "type": "plashka",
     "who": "программа «Познер»",
     "when": "запись 2018",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12783,7 +13226,13 @@
    {
     "type": "plashka",
     "who": "эфир после его смерти",
-    "zone": "tl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -12814,7 +13263,7 @@
     "type": "plashka",
     "who": "Игорь Эйдман",
     "where": "социолог · критик Лимонова",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "foto",
@@ -12822,7 +13271,8 @@
     "who": "Игорь Эйдман",
     "source": "Wikimedia Commons",
     "size": "small",
-    "direction": "right"
+    "direction": "left",
+    "pos": "left"
    },
    {
     "type": "caption",
@@ -12858,6 +13308,12 @@
     "ru": "«В Донбассе Путин пунктуально реализовал крымский сценарий Лимонова»",
     "podpis": "Игорь Эйдман · 3 ноября 2014 · мнение · текст по публикации",
     "style": "pechataetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Игорь Эйдман (дубль того же файла)",
+    "year": "2024, совр.",
+    "source": "Wikimedia Commons (добор)"
    }
   ],
   "sounds": [
@@ -13058,10 +13514,10 @@
     "color": "white"
    },
    {
-    "type": "plashka",
-    "who": "Эдуард Лимонов",
-    "when": "2018",
-    "zone": "tl"
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -13098,6 +13554,12 @@
     "who": "интервью Юрию Дудю",
     "when": "август 2018",
     "zone": "bottom"
+   },
+   {
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -13170,10 +13632,10 @@
     "size": 240
    },
    {
-    "type": "plashka",
-    "who": "Эдуард Лимонов",
-    "when": "2018",
-    "zone": "bl"
+    "type": "caption",
+    "who": "«вДудь»",
+    "year": "2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -13233,7 +13695,7 @@
    {
     "type": "slovo",
     "text": "СЕРЬЁЗНО",
-    "zone": "top",
+    "zone": "br",
     "px": 130,
     "style": "vspyshka",
     "at": 3.07
@@ -13315,7 +13777,7 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "people_row",
+    "name": "tolpy_licom",
     "anim": "dve_tolpy_licom",
     "zone": "center",
     "size": 160,
@@ -13374,6 +13836,12 @@
     "zone": "right",
     "px": 170,
     "color": "red"
+   },
+   {
+    "type": "caption",
+    "who": "Кремль",
+    "year": "30.09.2022",
+    "source": "kremlin.ru"
    }
   ],
   "sounds": [
@@ -13481,6 +13949,12 @@
     "zone": "left",
     "px": 90,
     "color": "red"
+   },
+   {
+    "type": "caption",
+    "who": "похороны",
+    "year": "2020",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -13514,6 +13988,12 @@
     "pos": "center",
     "size": "full",
     "style": "dva_slova_zagorayutsya"
+   },
+   {
+    "type": "caption",
+    "who": "Харьков",
+    "year": "2022",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -13596,7 +14076,7 @@
   "overlays": [
    {
     "type": "karta",
-    "size": "half",
+    "size": "small",
     "pos": "left",
     "scale": "wide",
     "zones": [
@@ -13907,7 +14387,7 @@
     "type": "plashka",
     "who": "Москва",
     "where": "Троекуровское кладбище",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "chislo",
@@ -13996,6 +14476,12 @@
      }
     ],
     "date": "24 февраля 2022"
+   },
+   {
+    "type": "caption",
+    "who": "Харьков",
+    "year": "2022",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -14025,7 +14511,7 @@
     "type": "plashka",
     "who": "Харьков",
     "when": "март 2022",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -14098,7 +14584,7 @@
     "type": "plashka",
     "who": "Кремль",
     "when": "30 сентября 2022",
-    "zone": "bl"
+    "zone": "br"
    },
    {
     "type": "caption",
@@ -14197,6 +14683,12 @@
     "style": "chetyre",
     "date": "30 сентября 2022",
     "podpis": "объявлено Россией · большинством стран не признано"
+   },
+   {
+    "type": "caption",
+    "who": "Кремль",
+    "year": "30.09.2022",
+    "source": "kremlin.ru"
    }
   ],
   "sounds": [
@@ -14236,7 +14728,7 @@
   "overlays": [
    {
     "type": "karta",
-    "size": "full",
+    "size": "small",
     "scale": "country",
     "region": "Украина",
     "zones": [
@@ -14275,7 +14767,8 @@
      }
     ],
     "style": "glavnaya_2",
-    "date": "список 2014 · 30 сентября 2022"
+    "date": "список 2014 · 30 сентября 2022",
+    "pos": "br"
    },
    {
     "type": "ramka",
@@ -14504,6 +14997,12 @@
     "ru": "Я лично ещё в 1992 предупреждал, что за Крым и Донбасс придётся воевать",
     "podpis": "блог Эдуарда Лимонова · 14 января 2017 · текст по публикации",
     "style": "pechataetsya"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -14533,7 +15032,7 @@
    {
     "type": "slovo",
     "text": "ПРЕДУПРЕЖДАЛ",
-    "zone": "top",
+    "zone": "bl",
     "px": 130,
     "style": "vspyshka",
     "color": "red"
@@ -14541,7 +15040,13 @@
    {
     "type": "plashka",
     "who": "слово из блога · над стоп-кадром плёнки",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -14639,7 +15144,7 @@
    {
     "type": "slovo",
     "text": "ПРИДЁТСЯ ВОЕВАТЬ",
-    "zone": "top",
+    "zone": "br",
     "px": 120,
     "style": "vspyshka",
     "color": "red",
@@ -14648,7 +15153,7 @@
    {
     "type": "plashka",
     "who": "по его словам · Манежная площадь",
-    "zone": "bl"
+    "zone": "center"
    },
    {
     "type": "caption",
@@ -14689,6 +15194,12 @@
     "asset": "1zWmuAMQEoY",
     "s0": 0.0,
     "text": "придётся воевать"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -14727,6 +15238,12 @@
      "2018"
     ],
     "mismatch": true
+   },
+   {
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -14761,10 +15278,10 @@
     "color": "red"
    },
    {
-    "type": "plashka",
-    "who": "Москва · уличная съёмка",
-    "when": "1992",
-    "zone": "bl"
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -14806,7 +15323,7 @@
     "type": "chislo",
     "mode": "text",
     "text": "26 ЛЕТ",
-    "zone": "top",
+    "zone": "tr",
     "px": 90,
     "color": "red"
    },
@@ -14855,7 +15372,13 @@
     "who": "Эдуард Лимонов",
     "where": "«Познер»",
     "when": "2018",
-    "zone": "bl"
+    "zone": "br"
+   },
+   {
+    "type": "caption",
+    "who": "программа «Познер»",
+    "year": "запись 2018",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -14930,7 +15453,7 @@
    {
     "type": "slovo",
     "text": "НАБЛЮДАТЕЛЬНЫЙ ЧЕЛОВЕК",
-    "zone": "top",
+    "zone": "br",
     "px": 100,
     "style": "vspyshka",
     "at": 1.073
@@ -14979,7 +15502,7 @@
    {
     "type": "slovo",
     "text": "школа в Сербии",
-    "zone": "tl",
+    "zone": "br",
     "px": 60,
     "style": "melko"
    }
@@ -15070,7 +15593,7 @@
      1
     ],
     "effect": "ravnye",
-    "zone": "top",
+    "zone": "center",
     "size": "small",
     "at": 3.0
    }
@@ -15172,10 +15695,10 @@
     "color": "red"
    },
    {
-    "type": "plashka",
-    "who": "Москва · уличная съёмка",
-    "when": "1992",
-    "zone": "bl"
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -15214,7 +15737,7 @@
    {
     "type": "slovo",
     "text": "на самом деле 22 года",
-    "zone": "tl",
+    "zone": "br",
     "px": 60,
     "style": "melko",
     "at": 1.5
@@ -15354,6 +15877,12 @@
      "будет",
      "необходимо"
     ]
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -15498,6 +16027,12 @@
     "asset": "1zWmuAMQEoY",
     "s0": 24.0,
     "phase": "k_koncu"
+   },
+   {
+    "type": "caption",
+    "who": "Уличная съёмка, подлинная запись",
+    "year": "1992",
+    "source": "архив"
    }
   ],
   "sounds": [
@@ -15536,9 +16071,16 @@
     "type": "chislo",
     "mode": "text",
     "text": "1992",
-    "zone": "tr",
+    "zone": "br",
     "style": "hlopushka",
     "color": "red"
+   },
+   {
+    "type": "ramka",
+    "who": "Эдуард Лимонов",
+    "where": "Москва",
+    "when": "1992",
+    "original": true
    }
   ],
   "sounds": [
@@ -15572,6 +16114,11 @@
     "type": "plenka",
     "state": "11b",
     "phase": "hvost_hlopaet_svet_gasnet"
+   },
+   {
+    "type": "caption",
+    "who": "Харьков 1950-60-е (детство и юность Лимонова)",
+    "source": "avatars.dzeninfra.ru"
    }
   ],
   "sounds": [
@@ -15630,6 +16177,11 @@
     "zone": "br",
     "size": 140,
     "at": 0.6
+   },
+   {
+    "type": "plashka",
+    "who": "Запись 1992 · интервью 2018",
+    "zone": "center"
    }
   ],
   "sounds": [
@@ -15639,7 +16191,8 @@
    }
   ],
   "note": "призыв ДО титров; других призывов в фильме нет",
-  "music": "tiho"
+  "music": "tiho",
+  "no_caption": true
  },
  {
   "id": "B12_titry_1",
@@ -15686,6 +16239,11 @@
      "Управление ООН по правам человека"
     ],
     "pos": "center"
+   },
+   {
+    "type": "caption",
+    "who": "Харьков, хроника",
+    "source": "архив"
    }
   ],
   "sounds": [],
@@ -15739,6 +16297,12 @@
     ],
     "pos": "center",
     "continue": true
+   },
+   {
+    "type": "caption",
+    "who": "Севастополь и флот",
+    "year": "1990-е",
+    "source": "архив"
    }
   ],
   "sounds": [],
