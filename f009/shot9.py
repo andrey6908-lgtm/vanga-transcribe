@@ -40,6 +40,7 @@ from core import SS
 
 W, H = 1920, 1080
 FPS = 25
+SCENE_LAST = False   # гейт чёрного кадра в render9.py: True, если последний render_base ушёл в СЦЕНУ (30.12)
 SAFE_X, SAFE_Y = 96, 54
 CAP_Y = H - 230          # подпись хроники/фото — выше полосы диаграммы (поля не пересекаются, ГЕЙТЫ)
 VOICE_Y = H - 60
@@ -311,6 +312,8 @@ def motion_img(base_img_fn, t, dur, motion, cx0=0.5, cy0=0.5, size=None):
 # ───────────────────────────────────────── БАЗА (video | photo | none) — п.1 (29.12, 3-й круг): кадр
 # заполняется ЦЕЛИКОМ (cover_fit), split — cover в каждой половине отдельно.
 def render_base(base, t, dur, frame, size=None):
+    global SCENE_LAST
+    SCENE_LAST = False
     out_w, out_h = size or (W, H)
     typ = base.get("type", "none")
     cut_logo = bool(base.get("cut_logo"))
@@ -332,6 +335,7 @@ def render_base(base, t, dur, frame, size=None):
             def _src_img_fn(dt, _im=im):
                 return _crop_src(_im, base.get("crop"))
             dk = float(base.get("darken", 0.0))   # ложится ТОЛЬКО на подложку сцены, не на окна (его слово 30.12)
+            SCENE_LAST = True
             return SC.scena(frame, base, _src_img_fn, im.size, t, dur, out_w, out_h, dim=dk)
         im = _crop_src(im, base.get("crop"))
         covered = cover_fit(im, out_w, out_h, crop_y=crop_y, t_seed=t, trim=False, zoom_extra=zoom_extra)   # фото не леттербоксим
@@ -359,6 +363,7 @@ def render_base(base, t, dur, frame, size=None):
                     r = vv.at(t)
                 return _crop_src(r, base.get("crop"))
             dk = float(base.get("darken", 0.0))   # ложится ТОЛЬКО на подложку сцены, не на окна (его слово 30.12)
+            SCENE_LAST = True
             return SC.scena(frame, base, _src_img_fn, raw.size, t, dur, out_w, out_h, dim=dk)
         raw = _crop_src(raw, base.get("crop"))
         covered = cover_fit(raw, out_w, out_h, crop_y=crop_y, t_seed=t, trim=True, zoom_extra=zoom_extra)

@@ -168,7 +168,10 @@ def _render_range(frames, t0, t1, raw_path):
         used_now |= set(S.used_files(fr))
         img = S.compose(fr, t)
         if fr["base"].get("type") != "none":
-            if S.frame_brightness(img) < 0.08:
+            # сцена: окно на тёмной подложке — средняя яркость законно низкая (7-й круг, 30.12)
+            is_titry = fr.get("kind") in ("titry", "credits") or str(fr["id"]).startswith("B14_titry")
+            dark_thresh = 0.025 if (getattr(S, "SCENE_LAST", False) or is_titry) else 0.08
+            if S.frame_brightness(img) < dark_thresh:
                 dark_streak += 1.0 / S.FPS
                 if dark_streak > 0.5:
                     proc.stdin.close(); proc.kill()
