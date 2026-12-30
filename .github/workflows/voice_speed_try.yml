@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: какой вид параметра скорости примет движок
         env:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
@@ -39,9 +40,10 @@ jobs:
 
           base = {"text": TEXT, "elevenlabs_voice_id": V, "voice_engine": "elevenlabs", "auto_start": True}
           variants = [
-            ("voice_engine_settings.speed", dict(base, voice_engine_settings={"speed": SP})),
-            ("speed в корне",               dict(base, speed=SP)),
-            ("settings.speed",              dict(base, settings={"speed": SP})),
+            ("эталон 1.0",      dict(base)),
+            ("ves 1.05",        dict(base, voice_engine_settings={"speed": 1.05})),
+            ("vs 1.05",         dict(base, voice_settings={"speed": 1.05})),
+            ("корень 1.05",     dict(base, speed=1.05)),
           ]
           ok = []
           for name, body in variants:
@@ -65,9 +67,12 @@ jobs:
                   time.sleep(3)
               try:
                   audio = req("GET", "/api/v1/client/tasks/%s/download" % tid, raw=True)
-                  fn = "eltry/speed_%s.mp3" % name.split(".")[0].replace(" ", "_")
+                  fn = "eltry/speed_%s.mp3" % name.replace(" ", "_").replace(".", "_")
                   open(fn, "wb").write(audio)
-                  print("  %s → %s, %.1f КБ" % (name, fn, len(audio)/1024))
+                  import subprocess
+                  d = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",fn],
+                                     capture_output=True, text=True).stdout.strip()
+                  print("  %-14s длительность %s с" % (name, d))
               except Exception as e:
                   print("  скачать не вышло:", str(e)[:120])
           print("баланс:", req("GET", "/api/v1/client/balance").get("available"))
