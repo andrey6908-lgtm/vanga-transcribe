@@ -1,0 +1,82 @@
+name: voice_speed_try
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "ID голоса"
+        default: "UHtKhv2fcg9KFkCkqRi1"
+      speed:
+        description: "скорость, проценты"
+        default: "105"
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: какой вид параметра скорости примет движок
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+          VOICE: ${{ inputs.voice }}
+          SPEED: ${{ inputs.speed }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          URL = (os.environ.get("VOICEGEN_API_URL") or "https://api.qw1voicegencore.pro").rstrip("/")
+          KEY = os.environ["VOICEGEN_API_KEY"]; V = os.environ["VOICE"]; SP = float(os.environ["SPEED"])
+          TEXT = "Inflation is not prices going up: it is money going down. The cat sat on the mat."
+
+          def req(method, path, body=None, raw=False):
+              r = urllib.request.Request(URL + path, data=json.dumps(body).encode() if body is not None else None, method=method)
+              r.add_header("X-API-Key", KEY)
+              if body is not None: r.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(r, timeout=120) as resp:
+                  b = resp.read()
+              return b if raw else json.loads(b.decode())
+
+          base = {"text": TEXT, "elevenlabs_voice_id": V, "voice_engine": "elevenlabs", "auto_start": True}
+          variants = [
+            ("voice_engine_settings.speed", dict(base, voice_engine_settings={"speed": SP})),
+            ("speed в корне",               dict(base, speed=SP)),
+            ("settings.speed",              dict(base, settings={"speed": SP})),
+          ]
+          ok = []
+          for name, body in variants:
+              try:
+                  ans = req("POST", "/api/v1/client/tasks", body)
+                  tid = (ans.get("task") or {}).get("task_id") or (ans.get("task") or {}).get("id")
+                  print("%-30s ПРИНЯТ, задача %s" % (name, tid))
+                  ok.append((name, tid))
+              except urllib.error.HTTPError as e:
+                  print("%-30s HTTP %s %s" % (name, e.code, e.read().decode("utf-8","replace")[:160]))
+              except Exception as e:
+                  print("%-30s %s" % (name, str(e)[:160]))
+          os.makedirs("eltry", exist_ok=True)
+          for name, tid in ok:
+              deadline = time.time() + 420
+              while time.time() < deadline:
+                  st = req("GET", "/api/v1/client/tasks/%s/state" % tid)
+                  s = (st.get("status") or "").lower()
+                  if s in ("completed","done","finished","success"): break
+                  if s in ("failed","error","cancelled","canceled"): print("  не удалась:", st.get("error_message")); break
+                  time.sleep(3)
+              try:
+                  audio = req("GET", "/api/v1/client/tasks/%s/download" % tid, raw=True)
+                  fn = "eltry/speed_%s.mp3" % name.split(".")[0].replace(" ", "_")
+                  open(fn, "wb").write(audio)
+                  print("  %s → %s, %.1f КБ" % (name, fn, len(audio)/1024))
+              except Exception as e:
+                  print("  скачать не вышло:", str(e)[:120])
+          print("баланс:", req("GET", "/api/v1/client/balance").get("available"))
+          PY
+      - name: в релиз
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls eltry/ 2>/dev/null || exit 0
+          gh release view voice-timbre -R ${{ github.repository }} >/dev/null 2>&1 || gh release create voice-timbre -R ${{ github.repository }} -t "Пробы голоса" -n "пробы" || true
+          for f in eltry/speed_*.mp3; do [ -e "$f" ] && gh release upload voice-timbre "$f" -R ${{ github.repository }} --clobber; done
