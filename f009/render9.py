@@ -126,7 +126,7 @@ def collect_sfx_events(frames, block_t0):
             if last[-MAX_GAP_SFX:].count(name) > 0:
                 print("ПРЕДУПРЕЖДЕНИЕ: звук %r на плане %s повторяется раньше, чем через %d других" % (name, f["id"], MAX_GAP_SFX))
             last.append(name)
-            ev.append((zvuk9.path(fn), max(0.0, float(f["t0"]) + float(s["t"]) - block_t0), 0.40))
+            ev.append((zvuk9.path(fn), max(0.0, float(f["t0"]) + float(s["t"]) - block_t0), 0.20))  # 0.20: его слово 30.12 — звуки вдвое тише
     return ev
 
 
