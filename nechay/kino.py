@@ -389,7 +389,9 @@ def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None, d=
     if layout.get("second") and force_layout is None:
         excl = content_key if content_key is not None else str(ident)
         second_src = _other_live_frame(t, excl)
-        if second_src is None:   # нет другого материала — молча одиночная раскладка (его слово 30.12 v5)
+        if second_src is not None and C._is_dark(second_src, thresh=18.0):
+            second_src = None   # тёмный/чёрный кадр другого плана — не годится (правило 6: без чёрных кадров)
+        if second_src is None:   # нет другого (годного) материала — молча одиночная раскладка (его слово 30.12 v5)
             layout = _LAYOUT_DEFS[_SINGLE_LAYOUTS[idx % len(_SINGLE_LAYOUTS)]]
     out = _three_layer_base(seed, t, tt=tt or 0.0, d=d or 3.0, fg_for_bg=img).convert("RGBA")
     hv = hash(str(ident)) if ident is not None else seed
