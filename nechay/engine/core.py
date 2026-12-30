@@ -257,7 +257,7 @@ def paper(w=W, h=H, seed=2, tone=PAPER, dark=0.0):
     a += (f + s)[:, :, None]
     yy, xx = np.mgrid[0:h, 0:w]
     r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
-    v = 1.0 - 0.06 * np.clip(r - 0.55, 0, 1) ** 1.5 - dark
+    v = 1.0 - 0.025 * np.clip(r - 0.55, 0, 1) ** 1.5 - dark   # 30.12 v6 круг 2: ещё слабее (0.06->0.025)
     vb = np.clip(v, 0.0, 1.0) ** 1.8
     a[:, :, 0] *= v; a[:, :, 1] *= v; a[:, :, 2] *= vb
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")

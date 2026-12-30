@@ -172,7 +172,7 @@ def _candle_light(img, t, seed=0):
     xxg, yyg = np.mgrid[0:H, 0:W][::-1]  # xx, yy как в FX._grid
     xx = xxg.astype(np.float32); yy = yyg.astype(np.float32)
     d2 = ((xx - lx) / r) ** 2 + ((yy - H * 0.30) / (r * 1.25)) ** 2
-    dark = 0.95
+    dark = 0.975   # 30.12 v6 круг 2: ещё выше пол (было 0.95) — измеренный гейт 1 показал корпус слишком тёмным
     g = dark + (1 - dark) * np.exp(-d2 * 0.68)
     gb = np.clip(g, 0.0, 1.0) ** 2.2
     a = np.asarray(img.convert("RGB"), np.float32)
@@ -203,7 +203,7 @@ def _bg_video_frame(fg_img, s=1.0):
     arr = np.asarray(big, np.float32)
     tone = np.array([231.0, 223.0, 206.0], np.float32) / 255.0   # C.PAPER/255 — тонируем в цвет пергамента
     arr = arr * tone[None, None, :]
-    arr *= 0.55   # не темнее 0.5 (его слово), было 0.30 — слишком тёмно для требуемого гейта бумаги
+    arr *= 0.68   # круг 2: 0.55->0.68 (ещё заметно темнее оригинала, но измеренный гейт 1 показал нехватку яркости)
     big = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
     big = _zoom_img(big, s)
     x0, y0 = (big.size[0] - W) // 2, (big.size[1] - H) // 2
@@ -267,9 +267,10 @@ def _three_layer_base(seed, t, tt=0.0, d=3.0, fg_for_bg=None):
     paper_img = _zoom_img(_paper_bg(seed), 1.0 + base_zoom * 0.7 * k)
     if bgv is not None:
         bgv = _bg_video_frame(bgv, 1.0 + base_zoom * 0.4 * k)
-        # его слово 30.12 v6 (гейт 1): альфа бумаги 0.80 -> 0.90 — фон виден лишь намёком (~10%),
-        # бумага читается плотным тёплым пергаментом, а не серо-оливковым (требование ≥0.85)
-        base = Image.blend(bgv, paper_img, 0.90)
+        # его слово 30.12 v6 (гейт 1): альфа бумаги 0.80 -> 0.93 (круг 2, было 0.90 в круге 1 —
+        # измерение показало ещё недобор) — фон виден лишь намёком (~7%), бумага читается плотным
+        # тёплым пергаментом, а не серо-оливковым (требование ≥0.85)
+        base = Image.blend(bgv, paper_img, 0.93)
     else:
         base = paper_img
     base = _candle_light(base, t, seed % 3)
@@ -1667,8 +1668,11 @@ def frame(t):
         pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **_kw(pr[2])) if r[5] in ("wipe", "page_turn") else None
         cur = transition(prev, cur, r[5], tt / 0.28, t=t)
     if C.PROFILE == "prorok":
-        # правило 5, 30.12 v4: зерно 0,03-0,04 и лёгкая виньетка кино поверх ВСЕХ слоёв
-        return C.vignette(C.grain(cur, t, 0.035), 0.16)
+        # правило 5, 30.12 v4: зерно 0,03-0,04 и лёгкая виньетка кино поверх ВСЕХ слоёв.
+        # 30.12 v6 (гейт 1): эта финальная виньетка (была k=0.16) накладывалась ПОВЕРХ уже своей
+        # виньетки бумаги/свечи в том же дальнем углу, который меряет гейт, — и вместе с ними топила
+        # тёплый пергамент в серость; ослаблена до k=0.07 (по его слову «лёгкая», не плотная).
+        return C.vignette(C.grain(cur, t, 0.035), 0.07)
     return C.grain(cur, t, 0.03)
 
 # ───────────────────────── рендер: пробы и полный
