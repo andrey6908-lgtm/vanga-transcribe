@@ -122,7 +122,7 @@ def caption_ember(place, sub, t, a=1.0):
     if a <= 0 or not place:
         return None
     lines = [place] + ([sub] if sub else [])
-    return ember_text([l.upper() for l in lines], 36, H - 110, t, t - 0.3, dur=0.35, kind="head_l")
+    return ember_text([l.upper() for l in lines], 44, H - 110, t, t - 0.3, dur=0.35, kind="head_l")
 
 
 # ───────────────────────── рисовальщики по видам
@@ -147,7 +147,7 @@ def draw_doc(tt, d, t, bg=None, page=None, place=None, sub=None, box=None, **p):
                                    g.point(lambda v: int(v * 0.74 + 12)),
                                    g.point(lambda v: int(v * 0.42 + 4))))
         w, h = sep.size
-        ph = int(H * 0.54)
+        ph = int(H * 0.78)   # ПРАВИЛО МАСШТАБА 31.12: главный элемент >=60% площади кадра
         pw = int(w * ph / h)
         card = sep.resize((pw, ph), Image.LANCZOS).convert("RGBA")
         y0 = int(H * 0.5 - ph / 2 + H * 0.7 * (1 - C.out_cubic(k_in)))
@@ -165,16 +165,16 @@ def draw_doc(tt, d, t, bg=None, page=None, place=None, sub=None, box=None, **p):
 def draw_title(tt, d, t, bg=None, name="", sub=None, px=92, **p):
     base = _bg_base(bg, tt, d)
     img = scene(base, t, flicker=0.55)
-    lays = [ember_text([name.upper()], 66, H * 0.48, t, t + 0.0, dur=0.55, kind="black")]
+    lays = [ember_text([name.upper()], 130, H * 0.48, t, t + 0.0, dur=0.55, kind="black")]
     if sub:
-        lays.append(ember_text([sub.upper()], 30, H * 0.48 + 70, t, t + 0.15, dur=0.5, kind="head_l", color=(220, 190, 150)))
+        lays.append(ember_text([sub.upper()], 44, H * 0.48 + 86, t, t + 0.15, dur=0.5, kind="head_l", color=(220, 190, 150)))
     return C.over(img, *lays).convert("RGB")
 
 
 def draw_word(tt, d, t, bg=None, text="", px=150, **p):
     base = _bg_base(bg, tt, d)
     img = scene(base, t, flicker=0.6)
-    px_show = max(50, min(100, int(1400 / max(6, len(text)))))
+    px_show = 140   # ПРАВИЛО МАСШТАБА 31.12: слово-удар >=120 px, перенос строк (не обрезка)
     lays = [ember_text([text.upper()], px_show, H * 0.55, t, t + 0.0, dur=0.6, kind="black")]
     return C.over(img, *lays).convert("RGB")
 
@@ -187,10 +187,10 @@ def draw_number(tt, d, t, bg=None, value="", top=None, bottom=None, px=220, **p)
     shown = (str(int(int(m.group(1)) * C.out_expo(k))) + m.group(2)) if m else value
     lays = []
     if top:
-        lays.append(ember_text([top.upper()], 34, H * 0.5 - 110, t, t + 0.0, dur=0.4, kind="head_l", color=(220, 190, 150)))
-    lays.append(ember_text([shown], 130, H * 0.5 + 20, t, t + 0.1, dur=0.5, kind="black"))
+        lays.append(ember_text([top.upper()], 44, H * 0.5 - 120, t, t + 0.0, dur=0.4, kind="head_l", color=(220, 190, 150)))
+    lays.append(ember_text([shown], 140, H * 0.5 + 20, t, t + 0.1, dur=0.5, kind="black"))
     if bottom:
-        lays.append(ember_text([bottom.upper()], 34, H * 0.5 + 110, t, t + 0.3, dur=0.4, kind="head_l", color=(220, 190, 150)))
+        lays.append(ember_text([bottom.upper()], 44, H * 0.5 + 120, t, t + 0.3, dur=0.4, kind="head_l", color=(220, 190, 150)))
     return C.over(img, *lays).convert("RGB")
 
 
@@ -199,7 +199,7 @@ def draw_pechat(tt, d, t, bg=None, text="", year=None, **p):
     img = scene(base, t, flicker=0.7)
     k = C.seg(tt, 0.0, 0.25)
     lines = [text.upper()] + ([str(year)] if year else [])
-    lays = [ember_text(lines, 46, H * 0.78, t, t, dur=0.3, kind="black")]
+    lays = [ember_text(lines, 90, H * 0.78, t, t, dur=0.3, kind="black")]   # ПРАВИЛО МАСШТАБА: цитата >=60px
     return C.over(img, *lays).convert("RGB")
 
 
@@ -221,7 +221,7 @@ def draw_golos_dorozhka(tt, d, t, bg=None, t0=0.0, t1=0.0, gap=None, title=None,
     if gap and title:
         tt_ = title.strip().upper()
         disp = tt_ if tt_.startswith("[") and tt_.endswith("]") else "[%s]" % tt_
-        lays.append(ember_text([disp], 44, y - 150, t, t, dur=0.3, kind="black"))
+        lays.append(ember_text([disp], 70, y - 150, t, t, dur=0.3, kind="black"))   # >=60px цитата
     return C.over(img, *lays).convert("RGB")
 
 
@@ -241,10 +241,10 @@ def draw_narost(tt, d, t, bg_face=None, items=None, k=None, mode=None, **p):
         rx = (CM.Kn._pseudo(i, 1) - 0.5) * 2 * spread
         ry = (CM.Kn._pseudo(i, 2) - 0.5) * 2 * spread * 0.7
         ang = (CM.Kn._pseudo(i, 3) - 0.5) * 20
-        card = Image.new("RGBA", (560, 90), (12, 10, 9, int(215 * ti)))
+        card = Image.new("RGBA", (700, 112), (12, 10, 9, int(215 * ti)))
         cdd = ImageDraw.Draw(card)
-        cdd.rectangle([2, 2, 557, 87], outline=EMBER + (int(255 * ti),), width=3)
-        C.tracked(cdd, 18, 58, items[i].upper(), C.font("head_l", 36), (255, 214, 160, int(255 * ti)), 0.02)
+        cdd.rectangle([2, 2, 697, 109], outline=EMBER + (int(255 * ti),), width=3)
+        C.tracked(cdd, 20, 74, items[i].upper(), C.font("head_l", 46), (255, 214, 160, int(255 * ti)), 0.02)   # >=40px подпись
         card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
         lay.paste(card, (int(cxc + rx - card.size[0] / 2), int(cyc + ry - card.size[1] / 2)), card)
     return C.over(img, lay).convert("RGB")
@@ -271,9 +271,9 @@ def draw_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, **
     if label and len(label.strip()) <= 2:
         lays.append(ember_text([label.upper()], 160, H / 2, t, t, dur=0.4, kind="black"))
     elif label:
-        lays.append(ember_text([label.upper()], 30, H - 70, t, t, dur=0.4, kind="head_l"))
+        lays.append(ember_text([label.upper()], 44, H - 70, t, t, dur=0.4, kind="head_l"))
     if date:
-        lays.append(ember_text([date.upper()], 30, 90, t, t, dur=0.3, kind="head_l"))
+        lays.append(ember_text([date.upper()], 44, 90, t, t, dur=0.3, kind="head_l"))
     return C.over(img, *lays).convert("RGB")
 
 
