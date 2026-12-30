@@ -35,6 +35,7 @@ import fx
 import ikon9 as I
 import zvuk9
 import dver9
+import scena9 as SC   # слой «СЦЕНА» — контейнеры для источников низкого разрешения (30.12.2026)
 from core import SS
 
 W, H = 1920, 1080
@@ -326,6 +327,14 @@ def render_base(base, t, dur, frame, size=None):
         path = resolve_asset(asset)
         if not path: raise SystemExit("ДВИЖОК: нет файла фото/документа %r (кадр %s)" % (asset, frame.get("id")))
         im = Image.open(path).convert("RGB")
+        low = im.size[0] < 1600   # слой «СЦЕНА» (30.12.2026): фото ниже 1600px — не растягиваем на весь кадр
+        if low and not base.get("full") and frame.get("kind") not in ("golos", "split"):
+            def _src_img_fn(dt, _im=im):
+                return _crop_src(_im, base.get("crop"))
+            scene_img = SC.scena(frame, base, _src_img_fn, im.size, t, dur, out_w, out_h)
+            dk = float(base.get("darken", 0.0))
+            if dk > 0: scene_img = C.fade(scene_img, 1 - min(dk, 0.65))
+            return scene_img
         im = _crop_src(im, base.get("crop"))
         covered = cover_fit(im, out_w, out_h, crop_y=crop_y, t_seed=t, trim=False, zoom_extra=zoom_extra)   # фото не леттербоксим
         img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.5, size=(out_w, out_h))
@@ -341,6 +350,20 @@ def render_base(base, t, dur, frame, size=None):
         fps_read = FPS * (slow_factor if kind == "slow" else 1.0)
         v = vid(asset, path, src_start=s0, fps_read=max(1.0, fps_read))
         raw = v.at(t)
+        low = raw.size[0] < 1000   # слой «СЦЕНА» (30.12.2026): видео ниже 1000px — не растягиваем на весь кадр
+        if low and not base.get("full") and frame.get("kind") not in ("golos", "split"):
+            fps_r = max(1.0, fps_read)
+            def _src_img_fn(dt, _v=v, _asset=asset, _path=path, _s0=s0, _fps=fps_r):
+                if dt == 0.0:
+                    r = _v.at(t)
+                else:
+                    vv = vid(_asset, _path, src_start=max(0.0, _s0 + dt), fps_read=_fps)
+                    r = vv.at(t)
+                return _crop_src(r, base.get("crop"))
+            scene_img = SC.scena(frame, base, _src_img_fn, raw.size, t, dur, out_w, out_h)
+            dk = float(base.get("darken", 0.0))
+            if dk > 0: scene_img = C.fade(scene_img, 1 - min(dk, 0.65))
+            return scene_img
         raw = _crop_src(raw, base.get("crop"))
         covered = cover_fit(raw, out_w, out_h, crop_y=crop_y, t_seed=t, trim=True, zoom_extra=zoom_extra)
         img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.5, size=(out_w, out_h))
@@ -1049,7 +1072,9 @@ def ov_karta(ov, t, dur, frame):
 def ov_ikonka(ov, t, dur, frame):
     """name/zone/size/anim; count(1-6)+layout row|column — N копий, появление по одной со сдвигом
     0,15с; head_silhouette с inner_text — бегущая строка кеглем 40 внутри маски силуэта (решение
-    режиссёра 29.12, 6-й круг, п.2, п.9)."""
+    режиссёра 29.12, 6-й круг, п.2, п.9).
+    Иконки сняты с фильма — его слово 30.12 (кукольный театр); вернуть при новом стиле."""
+    return None
     name = ov["name"]; anim = ov.get("anim", "puls"); zone = ov.get("zone", "br"); size = int(ov.get("size", 200))
     if name == "head_silhouette" and ov.get("inner_text"): size = max(size, 420)   # силуэт с бегущей
     # строкой внутри — читаемо только крупно, 420px минимум (B08_079_3, 6-й круг)
