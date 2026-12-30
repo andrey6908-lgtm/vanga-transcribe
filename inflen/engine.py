@@ -219,6 +219,7 @@ def finish(arr, img=None, t=0.0, shake=0.0, chroma=0.0, flash=0.0, grain=7.0):
 GLYPH = os.environ.get("GLYPH_STYLE", "0") == "1"
 GLYPH_STEP = int(os.environ.get("GLYPH_STEP", "19"))      # шаг сетки, пиксели кадра
 GLYPH_SIZE = int(os.environ.get("GLYPH_SIZE", "23"))      # кегль символа
+GLYPH_ZOOM = float(os.environ.get("GLYPH_ZOOM", "1.0"))   # укрупнение объектов в кадре
 _DIGITS = "0123456789"
 _CURR = "$€£¥"
 
@@ -319,7 +320,16 @@ class Frame:
 
     def compose(self, t=0.0):
         step = GLYPH_STEP * S
-        a = np.asarray(self.shapes, dtype=np.uint8)
+        src = self.shapes
+        if GLYPH_ZOOM > 1.001:
+            # объекты крупнее, кадр плотнее: масштабируем ТОЛЬКО слой форм,
+            # от центра кадра. Надписи не трогаются — они остаются на местах.
+            z = GLYPH_ZOOM
+            big = src.resize((int(WS * z), int(HS * z)), Image.BILINEAR)
+            ox = (big.width - WS) // 2
+            oy = (big.height - HS) // 2
+            src = big.crop((ox, oy, ox + WS, oy + HS))
+        a = np.asarray(src, dtype=np.uint8)
         out = Image.new("RGBA", (WS, HS), (0, 0, 0, 0))
         d = ImageDraw.Draw(out)
         ys = np.arange(step // 2, HS, step)

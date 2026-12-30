@@ -20,6 +20,9 @@ on:
       gsize:
         description: "кегль символа"
         default: "13"
+      zoom:
+        description: "укрупнение объектов (1.0 = как есть)"
+        default: "1.45"
 permissions:
   contents: write
 jobs:
@@ -58,6 +61,7 @@ jobs:
           GLYPH_STYLE: ${{ inputs.glyph }}
           GLYPH_STEP: ${{ inputs.step }}
           GLYPH_SIZE: ${{ inputs.gsize }}
+          GLYPH_ZOOM: ${{ inputs.zoom }}
         run: |
           cd inflen
           case "${{ inputs.mode }}" in
