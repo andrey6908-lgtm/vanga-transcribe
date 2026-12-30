@@ -4127,7 +4127,6 @@
    {
     "type": "dokument",
     "asset": "rutgers_serbiandigest_01.png",
-    "rect": "auto:Yes, I did fire",
     "en": "Yes, I did fire, but on the armed bandits",
     "ru": "Да, я стрелял, но по вооружённым бандитам",
     "perevod": "перевод наш",
@@ -11277,7 +11276,6 @@
   "overlays": [
    {
     "type": "obvodka",
-    "target": "doc_line2",
     "shape": "rect"
    },
    {
