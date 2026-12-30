@@ -1,0 +1,44 @@
+[
+ {
+  "asset": "X2gALEgKXt0.f616",
+  "start": 1543.48,
+  "end": 1547.91,
+  "name": "golos_75",
+  "audio": false
+ },
+ {
+  "asset": "X2gALEgKXt0.f616",
+  "start": 3717.01,
+  "end": 3719.3,
+  "name": "golos_145",
+  "audio": false
+ },
+ {
+  "asset": "X2gALEgKXt0.f616",
+  "start": 4237.99,
+  "end": 4240.72,
+  "name": "golos_167",
+  "audio": false
+ },
+ {
+  "asset": "X2gALEgKXt0.f616",
+  "start": 4248.71,
+  "end": 4263.76,
+  "name": "golos_169",
+  "audio": false
+ },
+ {
+  "asset": "X2gALEgKXt0.f616",
+  "start": 642.58,
+  "end": 648.05,
+  "name": "golos_189",
+  "audio": false
+ },
+ {
+  "asset": "X2gALEgKXt0.f616",
+  "start": 655.7,
+  "end": 660.23,
+  "name": "golos_191",
+  "audio": false
+ }
+]

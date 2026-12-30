@@ -1,0 +1,107 @@
+name: f006_render
+
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "номер блока 1..12, или all"
+        required: true
+        default: "1"
+      smoke:
+        description: "проба: кадр каждые N секунд → лист в релиз f006-proba (пусто = полный рендер)"
+        required: false
+        default: "2"
+      full:
+        description: "1 — полный рендер блока (2 потока), игнорирует smoke"
+        required: false
+        default: "0"
+      gates_only:
+        description: "1 — только гейты (по --block), без рендера/проб"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            f006
+            f009
+            .github/workflows
+
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q numpy pillow
+
+      - name: материалы — видео/врезки/фото/сканы/дорожка
+        if: ${{ inputs.gates_only != '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          mkdir -p archiv archiv/photo voice
+          REPO=andrey6908-lgtm/vanga-transcribe
+          for i in 1 2 3; do gh release download f006-video-src -R $REPO -p "*.mp4" -p "*.webm" -p "*.mkv" -D archiv --clobber && break; echo "повтор $i"; sleep 15; done
+          for i in 1 2 3; do gh release download f006-video-src2 -R $REPO -p "*.mp4" -p "*.webm" -p "*.mkv" -D archiv --clobber && break; echo "повтор $i"; sleep 15; done
+          for i in 1 2 3; do gh release download f006-cuts -R $REPO -p "golos_*.mp4" -D archiv --clobber && break; echo "golos-кусков ещё нет ($i)"; sleep 15; done
+          echo "golos-кусков в архиве: $(ls archiv/golos_*.mp4 2>/dev/null | wc -l)"
+          for i in 1 2 3; do gh release download f006-material -R $REPO -p "*.tar" -D . --clobber && break; sleep 15; done
+          for t in f006_material.tar f006_material2.tar; do [ -f "$t" ] && tar xf "$t" -C archiv && rm -f "$t"; done
+          for i in 1 2 3; do gh release download f006-foto -R $REPO -p "*.tar" -D . --clobber && break; sleep 15; done
+          for t in f006_yandex_dobor.tar f006_yandex_dobor1.tar f006_yandex_krym.tar; do [ -f "$t" ] && tar xf "$t" -C archiv/photo && rm -f "$t"; done
+          gh release download f006-assets -R $REPO -D archiv/photo --clobber 2>/dev/null || echo "f006-assets: нечего скачивать"
+          (cd archiv/photo && for f in *__*; do [ -f "$f" ] && mv -n "$f" "${f#*__}"; done) || true
+          cp -r scans archiv/scans 2>/dev/null || true
+          gh release download f006-voice -R $REPO -p "voice.wav" -D voice --clobber
+          echo "--- archiv: $(find archiv -type f | wc -l) файлов ---"
+          find archiv -maxdepth 1 -type f | wc -l
+
+      - name: гейты (все 12 блоков) — диагностика, не блокирует пробу
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          python3 render6.py --block all --gates-only > gates_all_report.txt 2>&1 || true
+          tail -n 250 gates_all_report.txt
+
+      - name: гейты блока + проба/рендер
+        if: ${{ inputs.gates_only != '1' }}
+        env:
+          BLOCK: ${{ inputs.block }}
+          SMOKE: ${{ inputs.smoke }}
+          FULL: ${{ inputs.full }}
+        run: |
+          cd f006
+          if [ "$FULL" = "1" ]; then
+            python3 render6.py --block "$BLOCK"
+          elif [ -n "$SMOKE" ]; then
+            python3 render6.py --block "$BLOCK" --probe "$SMOKE"
+          else
+            python3 render6.py --block "$BLOCK"
+          fi
+          ls -la out || true
+
+      - name: публикация
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f006
+          REPO=andrey6908-lgtm/vanga-transcribe
+          gh release view f006-proba -R $REPO >/dev/null 2>&1 || gh release create f006-proba -R $REPO -t "F006 — пробы/рендер" -n "Пробные листы и готовые куски «Лимонов»"
+          FILES=$(ls out/*.jpg out/*.mp4 2>/dev/null | grep -v '/BLOCK_' || true)
+          [ -n "$FILES" ] && gh release upload f006-proba $FILES -R $REPO --clobber || echo "нет файлов для публикации (гейты, видимо, упали раньше рендера)"
+
+      - name: гейты — артефакт (даже при падении)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f006-gates-block${{ inputs.block }}
+          path: |
+            f006/gates_all_report.txt
+            f006/out/gates_report.json
+            f006/out/gates6_report.json
+          if-no-files-found: ignore
