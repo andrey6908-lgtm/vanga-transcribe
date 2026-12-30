@@ -59,7 +59,10 @@ SPEC += seq(5, [
     ("vid", lambda w: V(w, "V001", 1, None, None, evt_sfx=[(0.05, "rustle.wav", Kn.SFX_VOL)]), 1.8),
     ("title", lambda w: T(w, '«Мудрость карпатского мольфара»', 'Ярослав Яковлев', bg_v("V001", 34)), 1.7),
     ("vid", lambda w: V(w, "V001", 540, None, None), 1.7),
-    ("number", lambda w: N(w, '12', '12 тем · последняя — «Пророчество»', bg_v("V001", 3420), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
+    # его слово 30.12 v4 (правило 6): карточка «12» — тёмный источник под картушем (V001@3420) подменён
+    # на соседний светлый план этого же ролика (V001@3870 — следующий план по раскадровке, уже проверен
+    # живым на листах K1, не чёрный/не смазанный).
+    ("number", lambda w: N(w, '12', '12 тем · последняя — «Пророчество»', bg_v("V001", 3870), evt_sfx=[(0.05, "click_tape.wav", Kn.SFX_VOL)]), 1.7),
     ("vid", lambda w: V(w, "V001", 3870, None, None), 1.7),
     ("doc", lambda w: D(w, "S001_unian_2008_view.png", 'УНИАН', '12.04.2008', bg_v("carpathians_drone_cf4IBzeZO3g", 16, move='left'), box=None), 1.7),
     ("number", lambda w: N(w, 'март 2008', 'диск продавали · март 2008', bg_v("V001", 30), evt_sfx=[(0.03, "tap.wav", Kn.SFX_VOL)]), 2.0),

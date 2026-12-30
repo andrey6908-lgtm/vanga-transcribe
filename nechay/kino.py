@@ -145,10 +145,14 @@ def shade(img, top=0, bottom=0):
         img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, m.point(lambda v: int(v * 0.8)))
     return img
 
-# ───────────────────────── ПРОФИЛЬ PROROK v2 (задание 29.12.2026, его вердикт «та же хрень»):
-# компоновка кадра меняется — ВЕЗДЕ пергамент с тёплым дрожащим светом свечи, хроника/фото/скрины —
-# в окне ~70% ширины со сдвигом от центра, мольфар тем же планом ≤2 раз за минуту (остальное — «страница»
-# с цитатой и сургучной печатью). Включается только при C.PROFILE=="prorok"; dosye не трогается.
+# ───────────────────────── ПРОФИЛЬ PROROK v4 (задание 30.12.2026, его вердикт по v3 «очень бедно,
+# четыре с минусом»): кадр ТРЁХСЛОЙНЫЙ — фон (слой 0, тусклый размытый дрейфующий видеоряд того же
+# плана, или соседнего по раскадровке — если текущий план сам «страница»/заголовок без живого
+# содержимого) → бумага со свечой, пылью и лучами (слой 1, альфа 0.55-0.65 поверх фона — фон
+# просвечивает тускло) → окно/окна хроники (слой 2, статичная рамка, лёгкий зум). Параллакс: фон
+# двигается в 0.4 раза медленнее условного хода окна, бумага — в 0.7. Компоновка (раскладка окна)
+# чередуется по счётчику плана раскадровки (не реже чем через 2 плана — здесь чаще, через план).
+# Включается только при C.PROFILE=="prorok"; dosye не трогается.
 _PAPER_CACHE = {}
 def _paper_bg(seed=3):
     if seed not in _PAPER_CACHE:
@@ -162,6 +166,130 @@ def _candle_light(img, t, seed=0):
     lx, ly = FX.lampa_pos(t, cx=W * (0.34 + 0.05 * seed), amp=85.0, period=6.3 + seed * 0.4, phase=seed * 1.9)
     flick = 1.0 + 0.03 * math.sin(2 * math.pi * t / 3.0 + seed * 1.7)
     return FX.lampa(img, lx, H * 0.30, r=1300.0 * flick, dark=0.5, cone=0.68)
+def _lampa_xy(t, seed=0):
+    return FX.lampa_pos(t, cx=W * (0.34 + 0.05 * (seed % 3)), amp=85.0, period=6.3 + (seed % 3) * 0.4, phase=(seed % 3) * 1.9)
+def _zoom_img(im, s):
+    """лёгкий центровой зум (для параллакса слоя бумаги/фона — коэффициент относительно условного
+    хода окна, см. _three_layer_base)."""
+    if abs(s - 1.0) < 1e-4: return im
+    w, h = im.size; nw, nh = max(1, int(w * s)), max(1, int(h * s))
+    big = im.resize((nw, nh), Image.LANCZOS)
+    x0, y0 = (nw - w) // 2, (nh - h) // 2
+    return big.crop((x0, y0, x0 + w, y0 + h))
+def _bg_video_frame(fg_img, s=1.0):
+    """слой 0: тот же живой кадр, что и в окне (или соседний план — см. _neighbor_live_frame) —
+    растянут на весь кадр, размыт, обесцвечен на ~65%, затемнён до ~30% яркости."""
+    m = 1.14
+    bw, bh = int(W * m), int(H * m)
+    big = fg_img.convert("RGB").resize((bw, bh), Image.LANCZOS).filter(ImageFilter.GaussianBlur(20))
+    g = big.convert("L").convert("RGB")
+    big = Image.blend(big, g, 0.65)
+    big = Image.eval(big, lambda v: int(v * 0.30))
+    big = _zoom_img(big, s)
+    x0, y0 = (big.size[0] - W) // 2, (big.size[1] - H) // 2
+    return big.crop((x0, y0, x0 + W, y0 + H))
+def _neighbor_live_frame(t):
+    """ближайший живой план (vid/foto) из уже построенной раскадровки куска (SHOTS) — фон слоя 0
+    для планов без своего живого содержимого (страница цитаты, заголовок главы). Правило 1, 30.12
+    v4: «тот же клип плана (или предыдущий/следующий план из раскадровки)»."""
+    try:
+        cands = [r for r in SHOTS if r[1] in ("vid", "foto")]
+    except Exception:
+        cands = []
+    if not cands: return None
+    before = [r for r in cands if r[4] <= t]; after = [r for r in cands if r[0] >= t]
+    r = before[-1] if before else (after[0] if after else None)
+    if r is None: return None
+    kind, p = r[1], r[2]; tt_local = C.clamp(t - r[0], 0.0, max(0.1, r[4] - r[0])); dloc = max(0.1, r[4] - r[0])
+    try:
+        if kind == "vid":
+            return live(("vid", p["key"], p.get("src", 0.0), dict(cx=p.get("cx", 0.5), cy=p.get("cy", 0.5), zoom=p.get("zoom", 0.06), move=p.get("move", "in"), bw=p.get("bw_"), speed=p.get("speed", 1.0), dark=p.get("dark", 0.0), vzoom=p.get("vzoom", 0.0))), tt_local, dloc)
+        return live(("foto", p["key"], dict(cx=p.get("cx", 0.5), cy=p.get("cy", 0.5), zoom=p.get("zoom", 0.10), move=p.get("move", "in"), bw=p.get("bw_"), dark=p.get("dark", 0.0))), tt_local, dloc)
+    except Exception:
+        return None
+def _dust_in_light(img, t, seed=3):
+    """пыль в луче свечи: 50-75 частиц, медленно всплывают, альфа 0.15-0.35, 1-3 px, видны только
+    в тёплой зоне света (правило 1, 30.12 v4)."""
+    n = 50 + (seed % 3) * 8
+    lx, ly = _lampa_xy(t, seed); cy0 = H * 0.30
+    lay = C.layer(); dd = ImageDraw.Draw(lay)
+    for i in range(n):
+        life = ((t * 0.045) + i / float(n)) % 1.0
+        rx = ((i * 97 + seed * 31) % 1000) / 1000.0
+        bx = lx + (rx - 0.5) * 820; by = H * 0.86 - life * H * 0.60
+        dd2 = ((bx - lx) / 460.0) ** 2 + ((by - cy0) / 560.0) ** 2
+        warmth = max(0.0, 1.0 - dd2)
+        if warmth < 0.05: continue
+        a = (0.15 + 0.20 * warmth) * math.sin(life * math.pi)
+        if a <= 0.01: continue
+        r = (1 + (i % 3)) * SS
+        dd.ellipse([bx * SS - r, by * SS - r, bx * SS + r, by * SS + r], fill=(236, 226, 204, int(255 * C.clamp(a))))
+    return C.over(img, C.done(lay))
+def _light_rays(img, t, seed=0, n=2):
+    """1-2 мягких луча света от верхнего угла, альфа ≤0.12 (правило 1, 30.12 v4)."""
+    lay = C.layer(); dd = ImageDraw.Draw(lay); side = 1 if seed % 2 == 0 else -1
+    for i in range(min(n, 2)):
+        ox = (W * 0.10 if side > 0 else W * 0.90) + i * side * W * 0.28
+        wtop = 70 + i * 20; ang = math.radians((16 + i * 10) * side)
+        ex = ox + H * 1.3 * math.tan(ang)
+        a = int(255 * 0.10)
+        poly = [(ox * SS, 0), ((ox + side * wtop) * SS, 0), ((ex + side * 150) * SS, H * SS), ((ex - side * 60) * SS, H * SS)]
+        dd.polygon(poly, fill=(236, 226, 204, a))
+    lay = lay.filter(ImageFilter.GaussianBlur(36 * SS))
+    return C.over(img, C.done(lay))
+def _three_layer_base(seed, t, tt=0.0, d=3.0, fg_for_bg=None):
+    """слои 0+1: фон-видео тускло сквозь полупрозрачную бумагу + свеча + пыль + лучи — база, на
+    которую окно(а) ложатся слоем 2 (см. bumaga_okno/_molfar_page/_chapter_heading)."""
+    k = C.clamp((tt or 0.0) / max(d, 0.1)); base_zoom = 0.05
+    bgv = fg_for_bg if fg_for_bg is not None else _neighbor_live_frame(t)
+    paper_img = _zoom_img(_paper_bg(seed), 1.0 + base_zoom * 0.7 * k)
+    if bgv is not None:
+        bgv = _bg_video_frame(bgv, 1.0 + base_zoom * 0.4 * k)
+        base = Image.blend(bgv, paper_img, 0.60)   # бумага 60% поверх фона — фон просвечивает тускло
+    else:
+        base = paper_img
+    base = _candle_light(base, t, seed % 3)
+    base = _dust_in_light(base, t, seed)
+    base = _light_rays(base, t, seed)
+    return base
+# ───────────────────────── ЗОНЫ КАДРА (правило 4, 30.12 v4): сетка 12×12 — каждый элемент (окно,
+# подпись, картуш, ярлык, заголовок) регистрирует занятые клетки; новый элемент при пересечении
+# сдвигается на целую клетку (вниз → вправо → влево → вверх), пока не найдёт свободное место или не
+# исчерпает попытки (тогда рисуется как есть — пересечение остаётся, но сосчитано). _zone_reset()
+# вызывается в начале КАЖДОГО кадра (сборки одного plana) — зоны не копятся между планами.
+_ZONE_GRID = 12
+_ZONE_OCC = set()
+_ZONE_HITS = [0]
+def _zone_reset():
+    _ZONE_OCC.clear()
+def _zone_cells(x0, y0, x1, y1):
+    cw, ch = W / _ZONE_GRID, H / _ZONE_GRID
+    c0, r0 = max(0, int(x0 // cw)), max(0, int(y0 // ch))
+    c1, r1 = min(_ZONE_GRID - 1, int(x1 // cw)), min(_ZONE_GRID - 1, int(y1 // ch))
+    return {(c, r) for c in range(c0, c1 + 1) for r in range(r0, r1 + 1)}
+def _zone_claim(x0, y0, x1, y1, allow_shift=True):
+    """регистрирует прямоугольник элемента; при пересечении с уже занятыми клетками сдвигает его
+    на целые клетки сетки (кандидаты по очереди) и считает срабатывание в _ZONE_HITS. Возвращает
+    (dx, dy) — смещение, которое нужно прибавить к координатам элемента перед отрисовкой."""
+    cw, ch = W / _ZONE_GRID, H / _ZONE_GRID
+    dx = dy = 0.0; cells = _zone_cells(x0, y0, x1, y1)
+    if cells & _ZONE_OCC:
+        _ZONE_HITS[0] += 1
+        if allow_shift:
+            for sdy, sdx in ((1, 0), (2, 0), (0, 1), (0, -1), (-1, 0)):
+                ndx, ndy = sdx * cw, sdy * ch
+                nx0, ny0, nx1, ny1 = x0 + ndx, y0 + ndy, x1 + ndx, y1 + ndy
+                if nx0 < 0 or ny0 < 0 or nx1 > W or ny1 > H: continue
+                ncells = _zone_cells(nx0, ny0, nx1, ny1)
+                if not (ncells & _ZONE_OCC):
+                    dx, dy, cells = ndx, ndy, ncells; break
+    _ZONE_OCC.update(cells)
+    return dx, dy
+def _shot_idx_at(t):
+    try:
+        return max(0, max((j for j, r in enumerate(SHOTS) if r[0] <= t), default=0))
+    except Exception:
+        return 0
 def _narration_at(t):
     """текст диктора, звучащий на абсолютной секунде t дорожки (кусок K1: T0=0, секунды совпадают с
     timeline.json) — для «страницы»-замены повторного плана мольфара (раскадровка/субтитры K1)."""
@@ -185,97 +313,153 @@ def _auto_caption(t):
                 "Венгрии": "Венгрия", "Румынии": "Румыния", "Украин": "Украина",
                 "Росси": "Россия", "Верхній": "Верхний Ясенов"}[w]
     return None
-def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None):
-    """кадр на пергаменте: тёплая свеча + окно ~70% ширины со сдвигом от центра, тонкая рамка чернил,
-    мягкая тень, лёгкий наклон ±1°. img — уже готовое живое содержимое (хроника/фото/скрин), без текста —
-    подписи места/даты/источника рисуют caption()/source_tag() поверх (они уже умеют ложиться на бумагу).
-    Его слово 29.12 v3 (правило 1, «это бесит»): РАМКА ОКНА СТАТИЧНАЯ — наклон вычисляется ОДИН РАЗ на
-    план (по ident/seed, не по текущему t — раньше наклон пересчитывался на каждом кадре через int(t*7) и
-    окно ощутимо дрожало). tt (время от начала плана), если дано, — въезд окна: сдвиг ~50 px + fade за
-    9 кадров (правило 2г); после въезда положение окна неподвижно."""
-    bg = _candle_light(_paper_bg(seed), t, seed % 3)
+# ───────────────────────── РАСКЛАДКИ ОКНА (правило 2, 30.12 v4): не одно окно по центру — набор
+# компоновок, чередуется по номеру плана раскадровки (здесь — через КАЖДЫЙ план, т.е. чаще, чем
+# «не реже чем через 2»). Второе окно (right_small/dual45) — тот же план другим кадрированием
+# (другой crop того же живого кадра) — заданием разрешено «того же плана/соседнего».
+_LAYOUTS = ["center70", "left_text", "right_small", "dual45", "wide85"]
+_LAYOUT_DEFS = {
+    "center70":    dict(wfrac=0.70, cx=0.47, cy=0.46, second=None),
+    "left_text":   dict(wfrac=0.55, cx=0.30, cy=0.46, second=None),
+    "right_small": dict(wfrac=0.55, cx=0.66, cy=0.44, second=dict(wfrac=0.26, cx=0.15, cy=0.80, crop=(0.30, 0.18, 0.74, 0.62))),
+    "dual45":      dict(wfrac=0.45, cx=0.27, cy=0.46, second=dict(wfrac=0.45, cx=0.74, cy=0.46, crop=(0.45, 0.08, 0.95, 0.80))),
+    "wide85":      dict(wfrac=0.85, cx=0.50, cy=0.47, second=None),
+}
+_LAST_OKNO_RECT = [(W * 0.47 - W * 0.35, H * 0.46 - H * 0.35, W * 0.47 + W * 0.35, H * 0.46 + H * 0.35)]
+def _window_card(win_src, wfrac, crop=None, sepia=False):
+    """готовит прямоугольную карточку окна (рамка чернилами) — без позиционирования/поворота."""
     ww = int(W * wfrac); wh = int(ww * H / W)
-    win = img.convert("RGB")
+    win = win_src.convert("RGB")
+    if crop:
+        cw, ch = win.size
+        x0, y0, x1, y1 = int(crop[0] * cw), int(crop[1] * ch), int(crop[2] * cw), int(crop[3] * ch)
+        x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(cw, x1), min(ch, y1)
+        if x1 - x0 > 20 and y1 - y0 > 20: win = win.crop((x0, y0, x1, y1))
     if sepia:
         g = win.convert("L")
         win = Image.merge("RGB", (g.point(lambda v: min(255, int(v * 1.05 + 20))),
                                   g.point(lambda v: int(v * 0.90 + 10)),
                                   g.point(lambda v: int(v * 0.68 + 4))))
     win = win.resize((ww, wh), Image.LANCZOS)
-    cx, cy = W * 0.47, H * 0.46
-    out = bg.convert("RGBA")
     card = Image.new("RGBA", (ww + 10, wh + 10), (0, 0, 0, 0))
     card.paste(win, (5, 5))
     ImageDraw.Draw(card).rectangle([3, 3, ww + 6, wh + 6], outline=C.INK + (255,), width=4)
+    return card, ww, wh
+def bumaga_okno(img, t, tt=None, seed=3, wfrac=0.70, sepia=False, ident=None, d=None):
+    """кадр на пергаменте, ТРЁХСЛОЙНЫЙ (30.12 v4): фон-видео тускло сквозь бумагу → свеча/пыль/лучи →
+    окно(а) хроники статичной рамкой с лёгким зумом; раскладка меняется по номеру плана (_LAYOUTS).
+    img — уже готовое живое содержимое текущего плана (используется и как фон слоя 0, и в окне).
+    Его слово 29.12 v3 (правило 1): РАМКА ОКНА СТАТИЧНАЯ — наклон вычисляется ОДИН РАЗ на план (по
+    ident/seed); tt (время от начала плана), если дано, — въезд окна (сдвиг + fade за 9 кадров)."""
+    _zone_reset()
+    layout = _LAYOUT_DEFS[_LAYOUTS[_shot_idx_at(t) % len(_LAYOUTS)]]
+    out = _three_layer_base(seed, t, tt=tt or 0.0, d=d or 3.0, fg_for_bg=img).convert("RGBA")
     hv = hash(str(ident)) if ident is not None else seed
     ang = 0.7 if (hv % 2 == 0) else -0.7
-    card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
     kin = C.seg(tt, 0.0, 0.36) if tt is not None else 1.0
-    offx = (1 - C.out_cubic(kin)) * 50 * (1 if (hv % 2 == 0) else -1)
     a_card = C.smoother(kin)
-    # его слово 29.12 v3 (правило 3, починка листа): тень раньше рисовалась ВСЕГДА в полную силу, ДО
-    # фейда карточки — на первых кадрах въезда был виден «тёмный блик без окна» (тень уже есть, карточка
-    # ещё прозрачная). Тень теперь проявляется той же кривой, что и карточка — пустого силуэта нет.
-    if a_card > 0.02:
-        sh_lay, sx, sy = FX.shadow_of((ww, wh), W * 0.30, H * 0.08, cx, cy, blur=22, a=int(120 * a_card), depth=0.04)
-        out.alpha_composite(sh_lay, (sx, sy))
-    if a_card < 1.0:
-        r_, g_, b_, al_ = card.split(); al_ = al_.point(lambda v: int(v * a_card)); card = Image.merge("RGBA", (r_, g_, b_, al_))
-    out.alpha_composite(card, (int(cx - card.size[0] / 2 + offx), int(cy - card.size[1] / 2)))
+    main_rect = [None]
+    def _place(wd, flip, label_hv):
+        card, ww, wh = _window_card(img, wd["wfrac"], wd.get("crop"), sepia)
+        cx, cy = W * wd["cx"], H * wd["cy"]
+        dx, dy = _zone_claim(cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
+        cx, cy = cx + dx, cy + dy
+        local_ang = ang if flip > 0 else -ang
+        card_r = card.rotate(local_ang, resample=Image.BICUBIC, expand=True)
+        offx = (1 - C.out_cubic(kin)) * 50 * (1 if (label_hv % 2 == 0) else -1)
+        if a_card > 0.02:
+            sh_lay, sx, sy = FX.shadow_of((ww, wh), W * 0.30, H * 0.08, cx, cy, blur=22, a=int(120 * a_card), depth=0.04)
+            out.alpha_composite(sh_lay, (sx, sy))
+        card_draw = card_r
+        if a_card < 1.0:
+            r_, g_, b_, al_ = card_draw.split(); al_ = al_.point(lambda v: int(v * a_card)); card_draw = Image.merge("RGBA", (r_, g_, b_, al_))
+        out.alpha_composite(card_draw, (int(cx - card_draw.size[0] / 2 + offx), int(cy - card_draw.size[1] / 2)))
+        return (cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2)
+    main_rect[0] = _place(layout, 1, hv)
+    if layout.get("second"):
+        _place(layout["second"], -1, hv + 1)
+    _LAST_OKNO_RECT[0] = main_rect[0]
     return out.convert("RGB")
-def _okno_rect(wfrac=0.70):
-    """геометрия окна bumaga_okno() — для позиционирования подписей вокруг него (caption/source_tag)."""
-    ww = int(W * wfrac); wh = int(ww * H / W)
-    cx, cy = W * 0.47, H * 0.46
-    return cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2
+def _okno_rect():
+    """геометрия ГЛАВНОГО окна последнего вызова bumaga_okno() — для позиционирования подписей
+    (caption()/source_tag()); раскладка плавает (_LAYOUTS), поэтому берём фактический rect, а не
+    фиксированную геометрию center70."""
+    return _LAST_OKNO_RECT[0]
 _MOLFAR_LIMIT = 2
+def _molfar_text_portions(t0_abs, d):
+    """делит слова диктора, звучащие в окне [t0_abs, t0_abs+d) секунд куска, на порции по 6-9 слов
+    (правило 3, 30.12 v4: «порциями, темп ≤2,5 слова/с, держится до конца реплики»). Возвращает
+    список [rel_start, rel_end, text] — rel_* относительно t0_abs."""
+    ws = sorted((w for w in WORDS if t0_abs - 0.05 <= w["start"] - T0 < t0_abs + d + 0.05), key=lambda w: w["start"])
+    if not ws: return []
+    groups, cur = [], []
+    for w in ws:
+        cur.append(w)
+        if len(cur) >= 7:
+            groups.append(cur); cur = []
+    if cur:
+        if groups and len(cur) < 4: groups[-1].extend(cur)
+        else: groups.append(cur)
+    out = [[g[0]["start"] - T0 - t0_abs, None, " ".join(w["word"] for w in g)] for g in groups]
+    for i in range(len(out) - 1): out[i][1] = out[i + 1][0]
+    out[-1][1] = d
+    return out
 def _molfar_page(tt, d, t):
-    """замена повторного плана мольфара (profile prorok, >2 раза за минуту): пергамент + его цитата/
-    текст раскадровки этой секунды курсивной антиквой + год + маленькая сургучная печать.
-    Его слово 29.12 v3 (правило 2а/2б): текст печатается ПО СЛОВАМ (не висит статично), на ещё
-    печатающемся последнем слове — лёгкий нажим/растекание чернил; печать падает с ударом
-    (масштаб 1.4→1.0 за 6 кадров)."""
-    bg = _candle_light(_paper_bg(5), t, 1)
+    """замена повторного плана мольфара (profile prorok, >2 раза за минуту): фон слоя 0 — соседний
+    живой план (_three_layer_base без fg_for_bg); его цитата/текст раскадровки — порциями по словам,
+    синхронно с реальным таймингом диктора (WORDS), предыдущие порции остаются чуть бледнее выше
+    текущей (правило 3, 30.12 v4); год + маленькая сургучная печать."""
+    t0_abs = t - tt
+    _zone_reset()
+    bg = _three_layer_base(5, t, tt=tt, d=d, fg_for_bg=None)
     d_ = ImageDraw.Draw(bg)
-    txt = _narration_at(t)
-    if txt:
-        maxw = W * 0.6
-        lines = C.wrap(txt, "serif_i", 42, maxw, 0.0)[:4]
-        words_per_line = [ln.split(" ") for ln in lines]
-        total_words = max(1, sum(len(ws) for ws in words_per_line))
-        hold_until = max(0.3, d * 0.7)
-        n_show = max(1, int(round(total_words * C.clamp(tt / hold_until))))
-        still_typing = n_show < total_words
-        f = C.font("serif_i", 42); lh = 42 * 1.28
-        y = H * 0.40 - len(lines) * lh / 2
-        shown = 0
-        for ws in words_per_line:
-            if shown >= n_show:
-                break
-            take = min(len(ws), n_show - shown)
-            ln_show = " ".join(ws[:take])
-            C.tracked(d_, W / 2, y, ln_show, f, C.INK, 0.0, "ms")
-            if still_typing and shown + take >= n_show and take > 0:
-                # нажим/растекание на ещё печатающемся последнем слове — вторая, размытая обводка
-                last_word = ws[take - 1]
-                _probe_d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-                tw_full = C.text_w(_probe_d, ln_show, f, 0.0); tw_last = C.text_w(_probe_d, last_word, f, 0.0)
-                lx = W / 2 + tw_full / 2 - tw_last
-                layb = C.layer(); ddb = ImageDraw.Draw(layb)
-                C.tracked(ddb, lx * SS, (y + 2) * SS, last_word, f, C.INK + (130,), 0.0)
-                layb = C.done(layb.filter(ImageFilter.GaussianBlur(3 * SS)))
-                bg = Image.alpha_composite(bg.convert("RGBA"), layb).convert("RGB")
-                d_ = ImageDraw.Draw(bg)
-            y += lh
-            shown += take
+    maxw = W * 0.62; f = C.font("serif_i", 42); lh = 42 * 1.28
+    portions = _molfar_text_portions(t0_abs, d)
+    if portions:
+        cur_idx = 0
+        for i, (rs, re_, _txt) in enumerate(portions):
+            if tt >= rs: cur_idx = i
+        blocks = []
+        for off in range(min(2, cur_idx), 0, -1):
+            idx = cur_idx - off
+            lines_p = C.wrap(portions[idx][2], "serif_i", 42, maxw, 0.0)[:2]
+            blocks.append([lines_p, 0.18 if off > 1 else 0.38, None, None])
+        rs, re_, text_cur = portions[cur_idx]
+        words_cur = text_cur.split(" ")
+        pace_cap = max(0.1, len(words_cur) / 2.5)   # темп показа ≤2,5 слова/с
+        hold = max(pace_cap, re_ - rs)
+        local_tt = C.clamp(tt - rs, 0.0, hold)
+        n_show = max(1, int(round(len(words_cur) * C.clamp(local_tt / max(hold, 0.2)))))
+        lines_cur = C.wrap(text_cur, "serif_i", 42, maxw, 0.0)
+        blocks.append([lines_cur, 1.0, n_show, len(words_cur)])
+        total_lines = sum(len(b[0]) for b in blocks)
+        y = H * 0.40 - total_lines * lh / 2
+        tb_x0, tb_y0 = W / 2 - maxw / 2, y - 10
+        for lines_b, alpha_b, n_show_b, total_words_b in blocks:
+            shown = 0
+            for ln in lines_b:
+                ws_ln = ln.split(" ")
+                take = min(len(ws_ln), max(0, (n_show_b if n_show_b is not None else len(ws_ln)) - shown))
+                if take > 0:
+                    ln_show = " ".join(ws_ln[:take])
+                    C.tracked(d_, W / 2, y, ln_show, f, C.INK + (int(255 * alpha_b),), 0.0, "ms")
+                y += lh; shown += len(ws_ln)
+        _zone_claim(tb_x0, tb_y0, tb_x0 + maxw, y + 10)
+    else:
+        txt = _narration_at(t)
+        if txt:
+            lines = C.wrap(txt, "serif_i", 42, maxw, 0.0)[:4]
+            y = H * 0.40 - len(lines) * lh / 2
+            for ln in lines:
+                C.tracked(d_, W / 2, y, ln, f, C.INK, 0.0, "ms"); y += lh
+            _zone_claim(W / 2 - maxw / 2, H * 0.40 - len(lines) * lh / 2 - 10, W / 2 + maxw / 2, y + 10)
     f2 = C.font("serif_b", 30)
-    C.tracked(d_, W / 2, H * 0.70, "запись · до 2008", f2, C.INK, 0.06, "ms")
+    lab_dx, lab_dy = _zone_claim(W / 2 - 160, H * 0.70 - 28, W / 2 + 160, H * 0.70 + 10)
+    C.tracked(d_, W / 2 + lab_dx, H * 0.70 + lab_dy, "запись · до 2008", f2, C.INK, 0.06, "ms")
     k_seal = C.seg(tt, 0.08, 0.08 + 6.0 / FPS)
     sc = (1.4 - 0.4 * C.out_back(min(1.0, k_seal))) if k_seal < 1.0 else 1.0
-    bg = C.over(bg, FX.wax_seal(W / 2, H * 0.80, 32 * sc)).convert("RGB")
-    # его слово 29.12 v3 (правило 3, вторая проба листа): даже 0,12 с затемнения ловились выбором
-    # кадра как «почти пустая тёмная страница» — убрано совсем, страница сразу полная (печатающийся
-    # текст и так даёт ощущение «не висит статично», доп. затемнение не нужно).
+    seal_dx, seal_dy = _zone_claim(W / 2 - 40, H * 0.80 - 40, W / 2 + 40, H * 0.80 + 40)
+    bg = C.over(bg, FX.wax_seal(W / 2 + seal_dx, H * 0.80 + seal_dy, 32 * sc)).convert("RGB")
     return bg
 
 # ───────────────────────── надписи (белые, в своих зонах, внутри полей 96/54)
@@ -305,10 +489,15 @@ def caption(place, sub=None, k=1.0, y=H - 92, x=SAFE_X):
             ysub += p2 * 1.2
     return C.done(im)
 def _caption_ink(place, sub, k):
-    """prorok (правило 2/8): подпись места/даты серифом, чернилами, у нижнего края окна (bumaga_okno)."""
+    """prorok (правило 2/8): подпись места/даты серифом, чернилами, у нижнего края окна (bumaga_okno);
+    правило 4 (30.12 v4) — зона подписи регистрируется и сдвигается, если пересекает окно/другой
+    элемент (окно теперь не всегда по центру — раскладки _LAYOUTS)."""
     im = C.layer(); d = ImageDraw.Draw(im); a = int(255 * C.smoother(k))
     x0, y0 = SAFE_X, H - 92
     pl, p1 = C.fit_lines([place], "serif_b", 32, x0, "ls", 0.0)
+    lines_n = len(pl) + (1 if sub else 0)
+    dx, dy = _zone_claim(x0, y0 - 40 - lines_n * 34, x0 + 560, y0 + 10)
+    x0 += dx; y0 += dy
     yy = y0 - 4
     for ln in pl:
         C.tracked(d, x0 * SS, yy * SS, ln, C.font("serif_b", p1 * SS), C.INK + (a,), 0.0)
@@ -321,11 +510,13 @@ def _caption_ink(place, sub, k):
     return C.done(im)
 def source_tag(text, k=1.0, x=W - SAFE_X, y=SAFE_Y + 40):
     """источник чужого видео — верхний правый угол (один угол — одна надпись).
-    prorok (правило 8): серифом мелко под окном по центру."""
+    prorok (правило 8): серифом мелко под окном по центру; правило 4 (30.12 v4) — зона."""
     if k <= 0 or not text: return None
     if C.PROFILE == "prorok":
         ox0, oy0, ox1, oy1 = _okno_rect()
-        return C.text_layer([text], "serif", 22, C.INK, int((ox0 + ox1) / 2), int(oy1 + 36), "ms", 0.0, a=C.smoother(k))
+        tx, ty = int((ox0 + ox1) / 2), int(oy1 + 36)
+        dx, dy = _zone_claim(tx - 220, ty - 10, tx + 220, ty + 30)
+        return C.text_layer([text], "serif", 22, C.INK, tx + int(dx), ty + int(dy), "ms", 0.0, a=C.smoother(k))
     return C.text_layer([text.upper()], "head_l", 24, (225, 225, 228), x, y, "rs", 0.14, a=C.smoother(k))
 def frame_box(k=1.0, pad=40):
     """тонкая белая рамка чужого видео"""
@@ -356,7 +547,7 @@ def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.
         return _molfar_page(tt, d, t)
     img = live(("vid", key, src, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, speed=speed, dark=dark, vzoom=vzoom)), tt, d)
     if C.PROFILE == "prorok":
-        img = bumaga_okno(img, t, tt=tt, ident=key)
+        img = bumaga_okno(img, t, tt=tt, ident=key, d=d)
     lays = []
     if place:
         if C.PROFILE != "prorok": img = shade(img, bottom=220)
@@ -383,7 +574,7 @@ def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move
     """фото всегда с движением; подпись: кто/что · год · источник"""
     img = live(("foto", key, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, dark=dark)), tt, d)
     if C.PROFILE == "prorok":
-        img = bumaga_okno(img, t, tt=tt, ident=key)
+        img = bumaga_okno(img, t, tt=tt, ident=key, d=d)
     elif light:
         img = FX.lampa(img, *FX.lampa_pos(t, amp=380.0), r=1500.0, dark=0.22)
     lays = []
@@ -409,7 +600,7 @@ def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None):
     (typed_layer, как у «Ольги»); source, если задан, — мелкая подпись чуть выше перевода (напр. «голос
     корреспондента подкладом»). Без perevod — просто чистый живой план (вопрос/лицо ждёт ответа)."""
     img = live(bg, tt, d)
-    img = bumaga_okno(img, t, tt=tt, ident=source or "okno") if C.PROFILE == "prorok" else shade(img, bottom=300)
+    img = bumaga_okno(img, t, tt=tt, ident=source or "okno", d=d) if C.PROFILE == "prorok" else shade(img, bottom=300)
     plate_rgb = C.PAPER2 if C.PROFILE == "prorok" else (10, 10, 12)
     txt_col = C.INK if C.PROFILE == "prorok" else WHITE
     sub_col = C.INK if C.PROFILE == "prorok" else (205, 205, 210)
@@ -465,7 +656,8 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
     газетная вырезка (сепия), приколота на бумагу. plate=(год_сказано, год_сбылось) — правило 6,
     плашка «СКАЗАНО → СБЫЛОСЬ» поверх, без изменения длительности плана."""
     if C.PROFILE == "prorok":
-        img = _candle_light(_paper_bg(4), t, 2)
+        _zone_reset()
+        img = _three_layer_base(4, t, tt=tt, d=d, fg_for_bg=live(bg, tt, d))
     else:
         img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.5)
     k_in = C.seg(tt, 0.0, 0.5); k_out = C.seg(tt, d - 0.45, d - 0.05)
@@ -484,6 +676,7 @@ def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, 
     x0 = int(W / 2 - pw * ccx); y0 = int(H * 0.5 - ph * ccy) if ph > H else (H - ph) // 2
     y0 += int(H * 0.9 * (1 - C.out_cubic(k_in))) - int(H * 1.1 * C.in_out(k_out))
     ang = -5.0 * (1 - C.out_cubic(k_in))
+    if C.PROFILE == "prorok": _zone_claim(x0, y0, x0 + pw, y0 + ph)   # правило 4: зона карточки документа
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); card = page_im.convert("RGBA")
     # его слово 26.12 круг 12: снимок слегка полупрозрачный — живое видео чуть проступает под ним
     # (не замазывает снимок, 90% непрозрачности достаточно, чтобы текст страницы оставался читаемым)
@@ -585,10 +778,12 @@ def sh_map(tt, d, t, ok=EU, wedges=(), donau=True, points=(), date="", sub="ка
     if label: top.append(C.text_layer([label.upper()], "head_r", 30, (28, 28, 32), SAFE_X, H - SAFE_Y - 12, "ls", 0.12, a=C.seg(tt, 0.2, 0.7)))
     if word_: top.append(word_layer(word_, C.seg(tt, t_word, t_word + 0.6), color=(28, 28, 32)))
     return C.over(img, *top).convert("RGB")
-def _chapter_heading(text, sub, t, seed=6):
+def _chapter_heading(text, sub, t, seed=6, tt=0.0, d=3.0):
     """prorok, правило 5: заголовок главы как в книге — буквица крупно, остальное строчными антиквой,
-    тонкая янтарная линия под словом; фон — бумага со свечой (без живого плана)."""
-    bg = _candle_light(_paper_bg(seed), t, 0)
+    тонкая янтарная линия под словом; фон — трёхслойный (соседний живой план тускло сквозь бумагу со
+    свечой, без живого плана СВОЕГО — правило 1, 30.12 v4). Зона заголовка регистрируется (правило 4)."""
+    _zone_reset()
+    bg = _three_layer_base(seed, t, tt=tt, d=d, fg_for_bg=None)
     dd = ImageDraw.Draw(bg)
     words = text.strip().split(" ", 1)
     drop = words[0][:1]; rest = words[0][1:] + (" " + words[1] if len(words) > 1 else "")
@@ -596,6 +791,7 @@ def _chapter_heading(text, sub, t, seed=6):
     lines = C.wrap(rest.lower(), "serif", 62, W * 0.62, 0.02) or [rest.lower()]
     dw = C.text_w(dd, drop, f_drop, 0.0); first_rw = C.text_w(dd, lines[0], f_rest, 0.02)
     x0 = W / 2 - (dw + 14 + first_rw) / 2; y_base = H * 0.44
+    _zone_claim(x0 - 20, y_base - 70, x0 + dw + 14 + first_rw + 20, y_base + 20 + len(lines) * 62 * 1.25 + 60)
     C.tracked(dd, x0, y_base + 54, drop, f_drop, C.INK, 0.0, "ls")
     yy = y_base + 20
     for i, ln in enumerate(lines):
@@ -607,7 +803,7 @@ def _chapter_heading(text, sub, t, seed=6):
 def sh_title(tt, d, t, bg, name, sub=None, px=190):
     """титр блока поверх живого кадра — не дольше 2 с"""
     if C.PROFILE == "prorok":
-        return _chapter_heading(name, sub, t, seed=6)
+        return _chapter_heading(name, sub, t, seed=6, tt=tt, d=d)
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.35); k = C.seg(tt, 0.0, 0.6)
     lays = [word_layer(name, k, H * 0.52, px, 0.14)]
     if sub: lays.append(C.text_layer([sub.upper()], "head_l", 34, (225, 225, 228), W / 2, H * 0.52 + px * 0.75, "ms", 0.2, a=C.seg(tt, 0.3, 0.8)))
@@ -617,7 +813,7 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None):
     (напр. «ПОЛЬШЕ · ВЕНГРИИ · РУМЫНИИ» на лице Путина) — тёмная подложка dark=0.35 ВСЕГДА, не только
     когда есть place."""
     if C.PROFILE == "prorok":
-        return _chapter_heading(text, sub, t, seed=7)
+        return _chapter_heading(text, sub, t, seed=7, tt=tt, d=d)
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.35)
     img = shade(img, bottom=200) if place else img
     lays = [word_layer(text, C.seg(tt, 0.05, 0.6), y, px)]
@@ -627,7 +823,7 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=240):
     """число крупно (счётчик) поверх живого кадра.
     prorok, правило 4: янтарная антиква в тонком картуше (рамка чернилами) поверх окна на пергаменте."""
     if C.PROFILE == "prorok":
-        img = bumaga_okno(live(bg, tt, d), t, tt=tt, seed=5, ident=value)
+        img = bumaga_okno(live(bg, tt, d), t, tt=tt, seed=5, ident=value, d=d)
         k = C.seg(tt, 0.05, 1.2); m = re.match(r"(\d+)(.*)", value)
         shown = (str(int(int(m.group(1)) * C.out_expo(k))) + m.group(2)) if m else value
         f_num = C.font("serif_b", int(px * 0.62)); f_lbl = C.font("serif", 32)
@@ -650,8 +846,9 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=240):
         k_sc = C.seg(tt, 0.0, 6.0 / FPS)
         sc = (0.88 + 0.12 * C.out_back(min(1.0, k_sc))) if k_sc < 1.0 else 1.0
         card_sc = card.resize((max(1, int(cw * sc)), max(1, int(ch * sc))), Image.LANCZOS)
+        cdx, cdy = _zone_claim(W / 2 - cw / 2, H * 0.5 - ch / 2, W / 2 + cw / 2, H * 0.5 + ch / 2)   # правило 4
         card_lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        card_lay.paste(card_sc.convert("RGBA"), (int(W / 2 - card_sc.size[0] / 2), int(H * 0.5 - card_sc.size[1] / 2)))
+        card_lay.paste(card_sc.convert("RGBA"), (int(W / 2 + cdx - card_sc.size[0] / 2), int(H * 0.5 + cdy - card_sc.size[1] / 2)))
         return Image.alpha_composite(img.convert("RGBA"), card_lay).convert("RGB")
     img = Image.blend(live(bg, tt, d), Image.new("RGB", (W, H), (0, 0, 0)), 0.3)
     k = C.seg(tt, 0.05, 1.2); m = re.match(r"(\d+)(.*)", value)
@@ -739,6 +936,8 @@ def _stamp_layer_prorok(tt_stamp, text, year, pos, k, is_est):
         f2 = C.font("serif_i", int(36 * SS)); C.tracked(dd, card.size[0] / 2, card.size[1] * 0.82, str(year), f2, C.INK + (a,), 0.0, "ms")
     card = card.resize((max(1, int(sw_ * sc)), max(1, int(sh_ * sc))), Image.LANCZOS)
     cx_pos, cy_pos = {"niz": (W / 2, H * 0.78), "levyi_ugol": (W * 0.24, H * 0.24), "pravyi_ugol": (W * 0.76, H * 0.24)}.get(pos, (W / 2, H * 0.78))
+    zdx, zdy = _zone_claim(cx_pos - sw_ / 2, cy_pos - sh_ / 2, cx_pos + sw_ / 2, cy_pos + sh_ / 2)   # правило 4
+    cx_pos += zdx; cy_pos += zdy
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # короткая вспышка тени в момент удара (правило 2б)
     flash_k = C.seg(tt_stamp, 0.0, 3.0 / FPS) * (1 - C.seg(tt_stamp, 3.0 / FPS, 8.0 / FPS))
@@ -805,7 +1004,7 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
     if C.PROFILE == "prorok":
         # его слово 29.12 v3 (правило 1): рамка/содержимое окна статичны — тряска кадра dosye
         # (тут и далее shake) для prorok отключена, окно не шатается.
-        img = bumaga_okno(bgimg, t, tt=tt, seed=8, ident=text)
+        img = bumaga_okno(bgimg, t, tt=tt, seed=8, ident=text, d=d)
     else:
         shake = (1 - C.clamp(tt / 0.3)) * 9 if tt < 0.3 else 0.0
         cxx = 0.5 + (shake / W) * math.sin(t * 55); cyy = 0.5 + (shake / H) * math.cos(t * 47)
@@ -832,7 +1031,7 @@ def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp
     """красная волна голоса Нечая — РЕАЛЬНАЯ огибающая voice.mp3 на отрезке t0…t1 ДОРОЖКИ (секунды timeline.json,
     НЕ секунды исходного ytid-видео!) — заметная полоса с заливкой внизу (высота 2·amp≈170 px), бегунок; на gap=(g0,g1)
     (те же абс. секунды дорожки) волна рассыпается в шум, титр «[неразборчиво]» крупно (≥48 px). Фон живой (_bg_live)."""
-    img = bumaga_okno(_bg_live(bg, tt, d), t, tt=tt, seed=9, ident=title or t0) if C.PROFILE == "prorok" else shade(_bg_live(bg, tt, d), bottom=280)
+    img = bumaga_okno(_bg_live(bg, tt, d), t, tt=tt, seed=9, ident=title or t0, d=d) if C.PROFILE == "prorok" else shade(_bg_live(bg, tt, d), bottom=280)
     n = 160; env = _voice_env(t0, t1, n)
     # его слово 26.12 (круг 17): на коротком окне (d<1с) раскрытие волны по буквам не успевает —
     # контактный лист ловит «красную закорючку в углу» вместо волны. Минимум 40% ширины сразу.
@@ -958,7 +1157,7 @@ def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
     перекрывая друг друга — к k=1 лицо закрыто целиком; mode='osypaetsya' — к концу кадра осыпаются и гаснут
     (evt_sfx 'crumble.wav' добавить в раскадровке на d-1.1 с). Фон (лицо) с наездом, не статика (_bg_live)."""
     img = C.kb(_bg_live(bg_face, tt, d), min(tt, 6.0) / 6.0, 0.10, 0.5, 0.42)
-    if C.PROFILE == "prorok": img = bumaga_okno(img, t, tt=tt, seed=10, ident=str(bg_face))
+    if C.PROFILE == "prorok": img = bumaga_okno(img, t, tt=tt, seed=10, ident=str(bg_face), d=d)
     n = min(k if k is not None else len(items), len(items)); lay = C.layer()
     # его замечание 26.12 круг 9: к k=0.75 лицо всё ещё открыто — на каждый заголовок 2-3 плашки-дубля
     # под разными углами/размерами (не один кадр на item), плашки крупнее (80-100 px высотой), разброс
@@ -1276,7 +1475,27 @@ def _has_caption_text(kind, params):
     класс: не ставить wipe на стык, где текст есть у любой из двух сторон."""
     if kind in TEXTY: return True
     return bool(params.get("place") or params.get("sub"))
-def transition(prev, cur, kind, k):
+_LEAK_STATE = {"active": False, "last_t": -999.0}
+def _leak_active(t, k):
+    """light leak на переходе между главами — 1-2 раза за минуту (правило 5, 30.12 v4): решение
+    принимается один раз на событие перехода (в его первом кадре, k≈0) и держится все его кадры."""
+    if k < 0.05:
+        eligible = (t - _LEAK_STATE["last_t"]) > 25.0
+        _LEAK_STATE["active"] = eligible
+        if eligible: _LEAK_STATE["last_t"] = t
+    return _LEAK_STATE["active"]
+def _apply_light_leak(img, k, corner=(0.0, 0.0)):
+    a = (1 - abs(2 * k - 1)) * 0.32
+    if a <= 0.01: return img
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    cx, cy = corner[0] * W, corner[1] * H
+    dd = np.sqrt(((xx - cx) / (W * 0.95)) ** 2 + ((yy - cy) / (H * 0.95)) ** 2)
+    g = np.clip(1.0 - dd, 0, 1) ** 1.6
+    arr = np.asarray(img.convert("RGB"), np.float32)
+    warm = np.array([255, 214, 150], np.float32)
+    arr = arr * (1 - g[:, :, None] * a) + warm[None, None, :] * (g[:, :, None] * a)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+def transition(prev, cur, kind, k, t=None):
     if prev is None or k >= 1: return cur
     if kind == "flash": return Image.blend(cur, Image.new("RGB", (W, H), (255, 255, 255)), 0.6 * (1 - k) ** 2)
     if kind == "dip": return Image.blend(cur, Image.new("RGB", (W, H), (0, 0, 0)), (1 - k) ** 1.5)
@@ -1292,7 +1511,10 @@ def transition(prev, cur, kind, k):
         base.paste(pv, (0, 0))
         out = Image.blend(base, cur, kk)
         dark = (1 - kk) * 0.30
-        return Image.blend(out, Image.new("RGB", (W, H), (12, 9, 6)), dark) if dark > 0 else out
+        out = Image.blend(out, Image.new("RGB", (W, H), (12, 9, 6)), dark) if dark > 0 else out
+        if t is not None and _leak_active(t, k):   # правило 5, 30.12 v4: light leak 1-2 раза за минуту
+            out = _apply_light_leak(out, k, corner=(0.0 if int(t) % 2 == 0 else 1.0, 0.0))
+        return out
     return cur
 SFX_POOL = ["sweep_lo.wav", "sweep_hi.wav", "shutter.wav", "pop.wav", "tap.wav", "boom_lo.wav", "knock.wav", "rustle.wav", "click.mp3", "swoosh.mp3"]
 SFX_VOL = 0.12   # его слово: «если сейчас 100 %, делай 40 %»
@@ -1382,7 +1604,10 @@ def frame(t):
     cur = SHOT[r[1]](tt, d, t, **_kw(r[2]))
     if tt < 0.28 and i > 0 and r[5] != "cut":
         pr = SHOTS[i - 1]; prev = SHOT[pr[1]](pr[4] - pr[0] - 0.01, pr[4] - pr[0], pr[0] + (pr[4] - pr[0]) - 0.01, **_kw(pr[2])) if r[5] in ("wipe", "page_turn") else None
-        cur = transition(prev, cur, r[5], tt / 0.28)
+        cur = transition(prev, cur, r[5], tt / 0.28, t=t)
+    if C.PROFILE == "prorok":
+        # правило 5, 30.12 v4: зерно 0,03-0,04 и лёгкая виньетка кино поверх ВСЕХ слоёв
+        return C.vignette(C.grain(cur, t, 0.035), 0.16)
     return C.grain(cur, t, 0.03)
 
 # ───────────────────────── рендер: пробы и полный
@@ -1390,7 +1615,10 @@ def _chunk(args):
     i, a, b, out = args; n = int(round((b - a) * FPS)); path = os.path.join(out, "chunk_%03d.mp4" % i)
     p = subprocess.Popen([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
     for j in range(n): p.stdin.write(frame(a + j / FPS).tobytes())
-    p.stdin.close(); p.wait(); return path
+    p.stdin.close(); p.wait()
+    if C.PROFILE == "prorok":
+        print("ЗОНЫ: чанк %d (%.1f-%.1f с) — срабатываний пересечения %d" % (i, a, b, _ZONE_HITS[0]))
+    return path
 def audio_mix(out_wav, music=None, music_vol=0.07, extra=0.0):
     SR = 48000
     def load(path, ss=0.0, dur=None):
@@ -1439,7 +1667,9 @@ def run(spec, name, music=None, extra=0.0, max_insert_share=None):
     if a.frames or a.step:
         ts = [float(x) for x in a.frames.split(",") if x] if a.frames else list(np.arange(0.5, DUR + extra, a.step))
         for t in ts: frame(t).save(os.path.join(a.out, "%s_%07.2f.png" % (name, t)))
-        sheet(a.out, os.path.join(a.out, "%s_probe.jpg" % name)); print("проб:", len(ts)); return
+        sheet(a.out, os.path.join(a.out, "%s_probe.jpg" % name)); print("проб:", len(ts))
+        if C.PROFILE == "prorok": print("ЗОНЫ: срабатываний пересечения %d" % _ZONE_HITS[0])
+        return
     total = DUR + extra; n = a.nchunks or max(1, a.workers * 2); edges = [total * i / n for i in range(n + 1)]
     import multiprocessing as mp   # Python 3.14: по умолчанию forkserver — глобальные SHOTS не наследуются; нужен fork
     if a.assemble:   # чанки уже отрендерены отдельными прогонами и лежат в out/
