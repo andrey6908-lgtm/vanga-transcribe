@@ -15229,15 +15229,6 @@
   },
   "overlays": [
    {
-    "type": "volna",
-    "two": true,
-    "labels": [
-     "1992",
-     "2018"
-    ],
-    "mismatch": true
-   },
-   {
     "type": "caption",
     "who": "программа «Познер»",
     "year": "запись 2018",
