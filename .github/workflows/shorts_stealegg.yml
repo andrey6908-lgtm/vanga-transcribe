@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: shorts/stealegg
-      - run: sudo apt-get install -y -q fonts-dejavu-core >/dev/null && ffmpeg -version | head -1
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null && ffmpeg -version | head -1
       - run: gh release download shorts-stealegg -p src.mp4 -D shorts/stealegg -R ${{ github.repository }}
       - run: cd shorts/stealegg && python3 stealegg_variants.py src.mp4 "${{ inputs.only }}"
       - run: gh release upload shorts-stealegg shorts/stealegg/out/* --clobber -R ${{ github.repository }}
