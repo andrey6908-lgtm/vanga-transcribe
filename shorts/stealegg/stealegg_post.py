@@ -79,8 +79,8 @@ def voice(n, text):
     # срезаем тишину в начале и в конце клипа, иначе фразы «длиннее», чем звучат
     wav = mp3[:-4] + ".wav"
     run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
-         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05:"
-         "stop_periods=1:stop_threshold=-45dB:stop_silence=0.12", "-ar", "48000", wav])
+         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
+         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse", "-ar", "48000", wav])
     print("voice", n, "%.1f КБ, %.2f с" % (len(audio) / 1024, dur(wav)), flush=True)
     return wav
 
