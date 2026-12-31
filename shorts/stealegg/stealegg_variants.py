@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Пять перемонтажей шортса «me regalan un HUEVO RARO» (17 с, 608x1080) — каждый с бешеным стартом.
+Вход: src.mp4. Выход: out/<имя>.mp4 1080x1920 30fps, звук -14 LUFS."""
+import os, subprocess, sys, shutil
+
+SRC = sys.argv[1] if len(sys.argv) > 1 else "src.mp4"
+OUT = "out"; TMP = "tmp"
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+W, H, FPS = 1080, 1920, 30
+END = 16.70
+
+def run(cmd):
+    print(" ".join(cmd[:6]), "...", flush=True)
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=sys.stderr)
+
+def seg(idx, a, b, speed=1.0, zoom=(1.0, 1.0), text=None, flash=False, rev=False,
+        hold=0.0, shake=False, size=84, ypos=0.17):
+    """Один сегмент: кусок a..b исходника. hold>0 — стоп-кадр с кадра a длиной hold."""
+    p = f"{TMP}/s{idx:02d}.mp4"
+    dur = hold if hold else (b - a) / speed
+    n = max(2, int(round(dur * FPS)))
+    vf = []
+    if hold:
+        inp = ["-ss", f"{a:.3f}", "-t", "0.04", "-i", SRC]
+        vf.append(f"tpad=stop_mode=clone:stop_duration={hold:.3f}")
+    else:
+        inp = ["-ss", f"{a:.3f}", "-t", f"{b-a:.3f}", "-i", SRC]
+        if rev:
+            vf.append("reverse")
+        if speed != 1.0:
+            vf.append(f"setpts=PTS/{speed}")
+    vf.append(f"fps={FPS}")
+    vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}")
+    z0, z1 = zoom
+    if (z0, z1) != (1.0, 1.0) or shake:
+        z0 = max(z0, 1.0); z1 = max(z1, 1.0)
+        vf.append(f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s={W}x{H}:fps={FPS}")
+    if shake:
+        vf.append(f"scale={W+80}:{H+142},crop={W}:{H}:x='40+36*sin(n*3.1)':y='71+30*cos(n*2.3)'")
+    if text:
+        tf = f"{TMP}/t{idx:02d}.txt"
+        open(tf, "w", encoding="utf-8").write(text)
+        vf.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:"
+                  f"borderw=7:bordercolor=black:x=(w-text_w)/2:y=h*{ypos}:"
+                  f"box=1:boxcolor=0xE6007E@0.75:boxborderw=22")
+    if flash:
+        vf.append("fade=t=in:st=0:d=0.12:color=white")
+    vf.append("setsar=1,format=yuv420p")
+    # звук
+    if hold:
+        af = f"aevalsrc=0:d={hold:.3f}:s=48000:c=stereo"
+        acmd = ["-f", "lavfi", "-i", af]
+        amap = "1:a"
+    else:
+        acmd = []; amap = "0:a"
+        afl = []
+        if rev: afl.append("areverse")
+        s = speed
+        while s > 2.0: afl.append("atempo=2.0"); s /= 2.0
+        while s < 0.5: afl.append("atempo=0.5"); s /= 0.5
+        if abs(s - 1.0) > 1e-3: afl.append(f"atempo={s:.4f}")
+        afl.append("aresample=48000")
+        af = ",".join(afl)
+    cmd = ["ffmpeg", "-y", "-v", "error"] + inp + acmd + ["-vf", ",".join(vf)]
+    if not hold:
+        cmd += ["-af", af]
+    cmd += ["-map", "0:v", "-map", amap, "-t", f"{dur:.3f}", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+            "-ar", "48000", "-ac", "2", p]
+    run(cmd)
+    return p, dur
+
+# ---- звуки: синтез своим кодом, без стока ----
+def sfx(name, expr):
+    p = f"{TMP}/sfx_{name}.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", expr, "-ac", "2", "-ar", "48000", p])
+    return p
+
+SFX = {}
+def make_sfx():
+    SFX["bass"]  = sfx("bass",  "sine=f=52:d=0.45,afade=t=out:st=0.05:d=0.4,volume=1.6")
+    SFX["hit"]   = sfx("hit",   "anoisesrc=d=0.12:c=white:a=0.7,lowpass=f=900,afade=t=out:st=0:d=0.12")
+    SFX["whoosh"]= sfx("whoosh","anoisesrc=d=0.45:c=pink:a=0.8,highpass=f=600,afade=t=in:st=0:d=0.15,afade=t=out:st=0.2:d=0.25")
+    SFX["click"] = sfx("click", "sine=f=1800:d=0.05,afade=t=out:st=0:d=0.05,volume=0.6")
+    SFX["rise"]  = sfx("rise",  "sine=f='200+1400*t/0.6':d=0.6,afade=t=in:st=0:d=0.1,afade=t=out:st=0.4:d=0.2,volume=0.5")
+    SFX["cash"]  = sfx("cash",  "sine=f=1320:d=0.35,afade=t=out:st=0.02:d=0.33,volume=0.5")
+
+def build(name, plan):
+    """plan: список кортежей (kwargs сегмента, список имён sfx на его старте)."""
+    paths, times, t = [], [], 0.0
+    for i, (kw, hits) in enumerate(plan):
+        p, d = seg(i, **kw)
+        paths.append(p); times.append((t, hits)); t += d
+    lst = f"{TMP}/list.txt"
+    open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in paths))
+    base = f"{TMP}/base.mp4"
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+    # накладываем удары
+    inputs = ["-i", base]; fc = []; k = 1; labels = ["[0:a]"]
+    for t0, hits in times:
+        for h in hits:
+            inputs += ["-i", SFX[h]]
+            ms = int(t0 * 1000)
+            fc.append(f"[{k}:a]adelay={ms}|{ms}[h{k}]"); labels.append(f"[h{k}]"); k += 1
+    fc.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,"
+              "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    out = f"{OUT}/{name}.mp4"
+    run(["ffmpeg", "-y", "-v", "error"] + inputs + ["-filter_complex", ";".join(fc),
+         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out])
+    print("OK", out, f"{t:.1f}s", flush=True)
+
+def S(**kw): return kw
+
+# --------- ПЛАНЫ (исходник: 0–3 дорожка, 3–5.5 бег, 5.5–11.5 яйцо, 11.5 захват, 12–12.5 вспышка,
+# 12.5–14.5 взрыв, 15–16.7 итог «Épico Zorro $387/s») ---------
+VARIANTS = {
+ "A_rezultat_pervym": [
+  (S(a=15.3, b=16.3, speed=0.7, zoom=(1.0, 1.45), text="¡$387 POR SEGUNDO!", flash=True), ["bass", "cash"]),
+  (S(a=12.3, b=13.3, speed=1.5, zoom=(1.25, 1.0), flash=True), ["hit"]),
+  (S(a=15.5, b=0, hold=0.8, zoom=(1.3, 1.7), text="¿DE DÓNDE SALIÓ?"), ["click"]),
+  (S(a=3.0, b=11.5, speed=4.0, rev=True, text="REBOBINANDO", size=70), ["whoosh"]),
+  (S(a=3.0, b=5.5, speed=1.6, shake=True, text="CORRO A LA BASE"), ["whoosh"]),
+  (S(a=5.5, b=6.6, zoom=(1.0, 1.3), text="UN HUEVO RARO", flash=True), ["rise"]),
+  (S(a=10.8, b=11.6, zoom=(1.1, 1.2), text="ROBAR"), ["click"]),
+  (S(a=11.6, b=12.4, flash=True), ["hit"]),
+  (S(a=12.4, b=14.6, zoom=(1.0, 1.15)), ["bass"]),
+  (S(a=14.6, b=END, speed=0.8, zoom=(1.0, 1.25), text="ZORRO ÉPICO · $387/s", size=72), ["cash"]),
+ ],
+ "B_tri_dva_odin": [
+  (S(a=6.5, b=6.8, zoom=(1.5, 1.5), text="3", size=220, ypos=0.35, flash=True), ["hit"]),
+  (S(a=11.0, b=11.3, zoom=(1.5, 1.5), text="2", size=220, ypos=0.35, flash=True), ["hit"]),
+  (S(a=12.5, b=12.8, zoom=(1.3, 1.3), text="1", size=220, ypos=0.35, flash=True), ["hit"]),
+  (S(a=0.0, b=1.0, speed=2.0, shake=True, text="+24 POR PASO", flash=True), ["bass", "whoosh"]),
+  (S(a=3.0, b=5.5, speed=2.2, shake=True, text="¡A ROBAR!"), ["whoosh"]),
+  (S(a=5.5, b=7.0, zoom=(1.0, 1.3), text="ESTE HUEVO...", flash=True), ["rise"]),
+  (S(a=10.6, b=11.6, speed=1.2, zoom=(1.1, 1.2), text="ROBAR"), ["click"]),
+  (S(a=11.6, b=12.6, flash=True, text="¡ROBADO!"), ["hit", "bass"]),
+  (S(a=12.6, b=15.0, zoom=(1.0, 1.15)), ["whoosh"]),
+  (S(a=15.0, b=END, speed=0.6, zoom=(1.0, 1.35), text="$387/s", size=120), ["cash"]),
+ ],
+ "C_stakkato": [
+  (S(a=0.5, b=0.75, zoom=(1.2, 1.2), flash=True), ["click"]),
+  (S(a=3.5, b=3.75, zoom=(1.2, 1.2), flash=True), ["click"]),
+  (S(a=5.8, b=6.05, zoom=(1.2, 1.2), flash=True), ["click"]),
+  (S(a=11.0, b=11.25, zoom=(1.3, 1.3), flash=True), ["click"]),
+  (S(a=11.8, b=12.05, flash=True), ["hit"]),
+  (S(a=12.6, b=12.85, zoom=(1.2, 1.2), flash=True), ["hit"]),
+  (S(a=15.5, b=15.75, zoom=(1.3, 1.3), flash=True), ["hit"]),
+  (S(a=16.2, b=16.45, zoom=(1.4, 1.4), flash=True, text="$387/s", size=120, ypos=0.35), ["bass", "cash"]),
+  (S(a=5.5, b=6.6, zoom=(1.0, 1.3), text="MIRA ESTE HUEVO", flash=True), ["rise"]),
+  (S(a=10.8, b=12.6, zoom=(1.1, 1.0), text="ROBAR"), ["click", "hit"]),
+  (S(a=12.6, b=14.0, speed=1.3, zoom=(1.0, 1.2)), ["bass"]),
+  (S(a=14.0, b=END, speed=0.6, zoom=(1.0, 1.3), text="ZORRO ÉPICO · $387/s", size=72), ["cash"]),
+ ],
+ "D_zadom_napered": [
+  (S(a=12.0, b=END, speed=2.5, rev=True, zoom=(1.3, 1.0), text="¿CÓMO CONSEGUÍ ESTO?", size=70, flash=True), ["bass", "whoosh"]),
+  (S(a=3.0, b=12.0, speed=4.0, rev=True, shake=True, text="REBOBINANDO", size=70), ["whoosh"]),
+  (S(a=0.0, b=0.7, zoom=(1.0, 1.2), text="TODO EMPEZÓ AQUÍ", size=70, flash=True), ["hit"]),
+  (S(a=3.0, b=5.5, speed=2.0, shake=True, text="A LA BASE"), ["whoosh"]),
+  (S(a=5.5, b=6.6, zoom=(1.0, 1.3), text="UN HUEVO RARO", flash=True), ["rise"]),
+  (S(a=10.8, b=12.4, zoom=(1.1, 1.0), text="ROBAR"), ["click", "hit"]),
+  (S(a=12.4, b=END, zoom=(1.0, 1.2), text="ZORRO ÉPICO · $387/s", size=72), ["bass", "cash"]),
+ ],
+ "E_vopros": [
+  (S(a=15.6, b=0, hold=1.0, zoom=(1.0, 1.5), text="¿ROBAR O NO ROBAR?", size=70, flash=True), ["bass"]),
+  (S(a=6.0, b=6.4, zoom=(1.3, 1.3), flash=True), ["hit"]),
+  (S(a=11.0, b=11.4, zoom=(1.3, 1.3), flash=True), ["hit"]),
+  (S(a=0.0, b=3.0, speed=3.0, shake=True, text="ENTRENANDO"), ["whoosh"]),
+  (S(a=3.0, b=5.5, speed=2.0, shake=True, text="A LA BASE"), ["whoosh"]),
+  (S(a=5.5, b=6.6, zoom=(1.0, 1.3), text="ESTE HUEVO", flash=True), ["rise"]),
+  (S(a=10.8, b=12.4, zoom=(1.1, 1.0), text="¡ROBAR!"), ["click", "hit"]),
+  (S(a=12.4, b=15.0, zoom=(1.0, 1.15)), ["bass"]),
+  (S(a=15.0, b=END, speed=0.7, zoom=(1.0, 1.3), text="$387/s", size=120), ["cash"]),
+ ],
+}
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    only = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else list(VARIANTS)
+    for name in only:
+        shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
+        make_sfx()
+        build(name, VARIANTS[name])
+    # контактный лист каждого варианта по полсекунды
+    for name in only:
+        run(["ffmpeg", "-y", "-v", "error", "-i", f"{OUT}/{name}.mp4",
+             "-vf", "fps=2,scale=180:-1,tile=8x5:padding=2:margin=2", "-frames:v", "1", f"{OUT}/{name}_list.jpg"])
