@@ -20,7 +20,7 @@ WHITE = (240, 240, 244)
 SPLIT_X = 960
 
 DECLARED_PX = {"T1": 54, "T2": 96, "T3": 220}
-TEXT_BOX_T2 = (150, 780, 850, 985)
+TEXT_BOX_T2 = (50, 780, 900, 985)
 TEXT_COLOR_T2 = WHITE
 
 
@@ -38,16 +38,20 @@ def _cold(im):
     return Image.fromarray(a.astype(np.uint8), "RGB")
 
 
-def _diptych(left_im, right_im):
+def _diptych(left_im, right_im, cx_left=0.5, cx_right=0.5):
+    # круг 2 (его слово 31.12): (а) C.cover() по умолчанию берёт ЦЕНТР картинки — для карты это
+    # вырезало западные области (они левее центра), поэтому «не залиты»: добавлен cx_left для
+    # левого кадра; (б) линия света была в коде и раньше, но, похоже, терялась на светлом фоне —
+    # усилена (глубже альфа, уже и резче блюр).
     canvas = Image.new("RGB", (W, H), (0, 0, 0))
-    left = C.cover(left_im, (958, H))
-    right = C.cover(right_im, (958, H))
+    left = C.cover(left_im, (958, H), cx=cx_left)
+    right = C.cover(right_im, (958, H), cx=cx_right)
     canvas.paste(left, (0, 0))
     canvas.paste(right, (962, 0))
     canvas = canvas.convert("RGBA")
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).rectangle([SPLIT_X - 15, 0, SPLIT_X + 15, H], fill=(255, 255, 255, 120))
-    glow = glow.filter(ImageFilter.GaussianBlur(20))
+    ImageDraw.Draw(glow).rectangle([SPLIT_X - 15, 0, SPLIT_X + 15, H], fill=(255, 255, 255, 190))
+    glow = glow.filter(ImageFilter.GaussianBlur(16))
     line = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(line).rectangle([SPLIT_X - 2, 0, SPLIT_X + 2, H], fill=(255, 255, 255, 255))
     out = C.over(canvas, glow, line)
@@ -70,15 +74,16 @@ def frame_T1():
 
 
 def frame_T2():
-    left = _sepia(S.frame_src(S.MOLFAR_A, vzoom=0.2, cy=0.35))
+    # круг 2 (его слово 31.12): стена/затылок — тесный кроп на лицо (как в v01 T2 круг 3, тот же план)
+    left = _sepia(S.frame_src(S.MOLFAR_A, vzoom=0.7, cx=0.58, cy=0.15))
     right = S.frame_src(S.YASENOV)
     canvas = _diptych(left, right)
     canvas = _headers(canvas)
     canvas = canvas.convert("RGBA")
-    # круг 2 (найдено при проверке, не координатором): полная фраза в 2 строки по 96px НЕ влезает в
-    # половину экрана (958px) — ширина строк 1582-1611px при бюджете «половина минус поля» ~800px;
-    # оставлена ключевая часть цитаты (называет мольфара — то, ради чего кадр), без обрезки по буквам.
-    lines = ["карпатского", "мольфара…"]
+    # круг 2 (его слово 31.12: «не два слова, 5+ слов в 2 строки 96px»): полная фраза (8 слов) не
+    # влезает в половину экрана ни при каком кегле ±10% (проверено числами) — взят связный отрезок
+    # ровно в 5 слов, начало цитаты, обе строки умещаются на 96px без обрезки.
+    lines = ["…сети под именем", "совсем другого"]
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=30)   # гейт контраста (его слово 31.12)
     lays = [S.text_layer_px(ln.upper(), "head", 96, WHITE, 479, 860 + i * 110, anchor="ms", track=0.01)
             for i, ln in enumerate(lines)]
@@ -89,8 +94,9 @@ def frame_T2():
 def frame_T3():
     left_map = S.ua_map(size=(W, H), west_fill=(150, 108, 56), west_outline=(70, 46, 20),
                          other_fill=(70, 56, 38), other_outline=(140, 120, 90), sea_fill=(48, 40, 30))
-    right = S.frame_src(S.DEATH)
-    canvas = _diptych(left_map, right)
+    # круг 2 (его слово 31.12: «кружка на стене, слабый план» — заменено на чёткий план хроники)
+    right = S.frame_src(S.PUTIN_A)
+    canvas = _diptych(left_map, right, cx_left=0.05)   # круг 2: cx=0.5 (по умолчанию) резал западные области — теперь видны
     canvas = _headers(canvas)
     canvas = canvas.convert("RGBA")
     l1 = S.text_layer_px("РАЗ", "head", 220, AMBER, 479, H * 0.5 + 70, anchor="ms", track=0.02)
