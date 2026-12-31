@@ -47,7 +47,7 @@ MACRO_PX = {
 
 # пары непересекающихся областей (x0,y0,x1,y1), где по макету должны стоять РАЗНЫЕ планы архива
 ROI_CHECK = {
-    "v02": {"T1": [(0, 300, 170, 750), (1750, 300, 1920, 750)]},     # левый/правый экран из трёх (v02_styl.LEFT_BOX/RIGHT_BOX, круг 3)
+    "v02": {"T1": [(0, 340, 135, 680), (1785, 340, 1920, 680)]},     # левый/правый экран из трёх (v02_styl.LEFT_BOX/RIGHT_BOX, круг 4)
     "v05": {"T1": [(0, 0, 958, 1080), (962, 0, 1920, 1080)]},        # лево/право диптиха
     "v08": {"T1": [(5, 5, 475, 355), (485, 5, 955, 355)]},           # два монитора сетки 4x3 (v08_styl.cell_box(0,0)/(0,1))
 }
@@ -124,33 +124,52 @@ def _bg_color(arr):
     return min(cols, key=lambda c: c.sum())
 
 
-def _largest_component(mask):
-    """крупнейшая связная компонента True-клеток сетки mask (BFS, 4-связность, без scipy)."""
-    h, w = mask.shape
-    seen = np.zeros_like(mask, dtype=bool)
+def _dilate(mask, iters=4):
+    """раздувает True-клетки на iters шагов (4-связность, без scipy) — склеивает один визуальный
+    план через случайные тёмные пятна ВНУТРИ него (тёмный китель, тень, чёрный костюм на архивной
+    хронике — это один план, не дыра «пустого фона»); большие настоящие разрывы (комната вокруг
+    маленькой вставки) шире iters*block и не склеиваются."""
+    m = mask.copy()
+    for _ in range(iters):
+        m2 = m.copy()
+        m2[1:, :] |= m[:-1, :]
+        m2[:-1, :] |= m[1:, :]
+        m2[:, 1:] |= m[:, :-1]
+        m2[:, :-1] |= m[:, 1:]
+        m = m2
+    return m
+
+
+def _largest_component_area(conn_mask, area_mask):
+    """крупнейшая связная компонента (BFS, 4-связность, без scipy) по conn_mask (со склейкой через
+    _dilate), площадь считается по area_mask (БЕЗ раздутия — не завышаем реальную площадь контента)."""
+    h, w = conn_mask.shape
+    seen = np.zeros_like(conn_mask, dtype=bool)
     best = 0
     for y0 in range(h):
         for x0 in range(w):
-            if mask[y0, x0] and not seen[y0, x0]:
+            if conn_mask[y0, x0] and not seen[y0, x0]:
                 stack = [(y0, x0)]
                 seen[y0, x0] = True
-                size = 0
+                comp = []
                 while stack:
                     y, x = stack.pop()
-                    size += 1
+                    comp.append((y, x))
                     for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                         ny, nx = y + dy, x + dx
-                        if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                        if 0 <= ny < h and 0 <= nx < w and conn_mask[ny, nx] and not seen[ny, nx]:
                             seen[ny, nx] = True
                             stack.append((ny, nx))
-                best = max(best, size)
+                area = sum(1 for (y, x) in comp if area_mask[y, x])
+                best = max(best, area)
     return best
 
 
 def measure(path, color_thresh=30.0, block=24):
     """«пустой фон» = блоки, чей средний цвет близок к цвету фона (самый тёмный угол — полосы/зал/
     виньетка); «главный элемент» = крупнейшая связная область блоков, ОТЛИЧНЫХ от фона (это и видео-
-    план, и сплошная карта/стена во весь кадр, и текст — всё, что не фон, см. _bg_color)."""
+    план, и сплошная карта/стена во весь кадр, и текст — всё, что не фон, см. _bg_color); связность —
+    по раздутой маске _dilate (один план не рвётся тёмными пятнами ВНУТРИ себя), площадь — по исходной."""
     im = Image.open(path).convert("RGB")
     arr = np.asarray(im, np.float32)
     h, w, _ = arr.shape
@@ -162,7 +181,7 @@ def measure(path, color_thresh=30.0, block=24):
     flat_mask = dist < color_thresh
     empty_frac = float(flat_mask.mean())
     content_mask = ~flat_mask
-    comp = _largest_component(content_mask)
+    comp = _largest_component_area(_dilate(content_mask), content_mask)
     main_frac = comp / content_mask.size
     return empty_frac, main_frac
 
