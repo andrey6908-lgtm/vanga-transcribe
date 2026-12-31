@@ -16,7 +16,10 @@ W, H = S.W, S.H
 
 FOG = (170, 185, 200)
 WHITE = (240, 244, 248)
-WINDOW_BOX = (360, 190, 1560, 890)   # эллипс 1200x700, центр (960,540)
+WINDOW_BOX = (80, 60, 1840, 1020)   # эллипс 1760x960, центр (960,540); круг 2 (гейт «главный
+# элемент» 37%): эллипс вписан в прямоугольник => площадь ~ pi/4 от box'а — прежний 1200x700 давал
+# лишь ~34% кадра, меньше порога 60% НИКАКИМ контрастом внутри не докрыть; окно увеличено так, чтобы
+# самого эллипса хватало на >=60% (макет не называл точный px, см. отчёт координатору)
 
 DECLARED_PX = {"T1": 56, "T2": 100, "T3": 200}
 TEXT_BOX_T2 = (300, 110, 1620, 320)
@@ -49,13 +52,22 @@ def _window_mask():
 
 
 def _through_fog(im):
-    foggy = _tint(im, FOG, 0.65)
-    clear = _tint(im, FOG, 0.10, warm=True)
+    """круг 2 (гейты поймали T1/T2 на грани, T3 — главный элемент 37% вместо 60%): три слоя тумана
+    раньше ложились НА ВЕСЬ кадр поверх уже смешанного окна — внутри окна контраст «чистое/тёплое
+    против холодного снаружи» (макет) смывался тем же туманом, что и снаружи, и гейт «главный
+    элемент» не находил связной не-фоновой области нужного размера. Теперь слои тумана маскируются
+    (1-mask) — копятся СНАРУЖИ окна (как и задумано макетом), внутри окна кадр остаётся чистым."""
+    foggy = _tint(im, FOG, 0.70)
+    clear = _tint(im, FOG, 0.04, warm=True)
     mask = _window_mask()
-    out = Image.composite(clear, foggy, mask)
-    for seed, scale, alpha in ((1, 220.0, 0.22), (2, 90.0, 0.16), (3, 40.0, 0.12)):
-        out = Image.alpha_composite(out.convert("RGBA"), S.fog_layer(seed, scale, alpha, FOG)).convert("RGB")
-    return out
+    out = Image.composite(clear, foggy, mask).convert("RGBA")
+    mask_arr = np.asarray(mask, np.float32) / 255.0
+    for seed, scale, alpha in ((1, 220.0, 0.32), (2, 90.0, 0.24), (3, 40.0, 0.18)):
+        lay = S.fog_layer(seed, scale, alpha, FOG)
+        lay_arr = np.asarray(lay).copy()
+        lay_arr[:, :, 3] = (lay_arr[:, :, 3].astype(np.float32) * (1.0 - mask_arr)).astype(np.uint8)
+        out = Image.alpha_composite(out, Image.fromarray(lay_arr, "RGBA"))
+    return out.convert("RGB")
 
 
 def _dissolve_bottom(layer, y_start_frac=0.5):
