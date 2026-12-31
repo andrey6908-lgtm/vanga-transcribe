@@ -27,5 +27,5 @@ jobs:
         if: always()
         run: |
           gh release view vvp2-proba -R "$R" >/dev/null 2>&1 || gh release create vvp2-proba -R "$R" -t "ВВП-2 — проба" -n "блок 1: лист + минута со звуком"
-          FILES=$(ls vvp2/out/proba_b1.jpg vvp2/out/KUSOK_0-60.mp4 vvp2/out/proverki.json 2>/dev/null || true)
+          FILES=$(ls vvp2/out/proba_b1*.jpg vvp2/out/KUSOK_0-60.mp4 vvp2/out/proverki.json 2>/dev/null || true)
           if [ -n "$FILES" ]; then gh release upload vvp2-proba $FILES -R "$R" --clobber; fi

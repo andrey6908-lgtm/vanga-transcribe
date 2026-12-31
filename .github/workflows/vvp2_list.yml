@@ -1,0 +1,21 @@
+name: vvp2_list
+# ВВП-2: лист по секундам из уже готового KUSOK_0-60.mp4 (релиз vvp2-proba) — без пересчёта рендера.
+on: workflow_dispatch
+permissions:
+  contents: write
+env:
+  R: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: gh release download vvp2-proba -R "$R" -p KUSOK_0-60.mp4 --clobber
+      - run: |
+          ffmpeg -nostdin -loglevel error -i KUSOK_0-60.mp4 \
+            -vf "fps=1,scale=320:-1,drawtext=text='%{n}s':x=6:y=4:fontsize=20:fontcolor=yellow:box=1:boxcolor=black@0.5,tile=6x10" \
+            -frames:v 1 LIST_0-60_small.jpg
+          ffmpeg -nostdin -loglevel error -i LIST_0-60_small.jpg -vf "scale=1920:-1" LIST_0-60.jpg
+      - run: gh release upload vvp2-proba LIST_0-60.jpg -R "$R" --clobber
