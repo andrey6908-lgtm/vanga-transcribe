@@ -34,7 +34,9 @@ Kn = CM.Kn
 W, H = CM.W, CM.H
 SS = C.SS
 
-T_MOMENTS = {"T1": 3.0, "T2": 23.0, "T3": 45.0}
+T_MOMENTS = {"T1": 3.0, "T2": 23.0, "T3": 45.0, "T4": 52.5}   # T4 добавлен 31.12.2026 для v11_miks
+# (БРИФ-МИКС.md, раздел 3) — builders остальных vNN_styl.py несут только T1..T3, цикл run_styl() ниже
+# идёт по ключам builders, а не по --only, так что для них ничего не меняется.
 
 # ───────────────────────── текстовое содержание, общее для всех десяти (брифу важен СМЫСЛ момента,
 # не секунда другого плана раскадровки — см. docstring выше): T1 — подпись «конец июля 2026»;
@@ -296,7 +298,8 @@ def run_styl(variant_tag, builders):
     """variant_tag — 'v01'…'v10'; builders — {'T1':fn()->PIL.Image, 'T2':fn, 'T3':fn}."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=".")
-    ap.add_argument("--only", default="T1,T2,T3")
+    ap.add_argument("--only", default="T1,T2,T3,T4")   # T4 добавлен для v11_miks; для v01..v10 builders
+    # несёт только T1..T3, так что T4 в этом списке на них не влияет (см. T_MOMENTS выше)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     only = set(x.strip() for x in args.only.split(","))

@@ -19,8 +19,19 @@
      ОБЯЗАТЕЛЬНЫЙ гейт для T2 всех вариантов): контраст по WCAG (относительная яркость текста против
      фона в его же зоне) >=4.5:1. Зона и цвет текста — TEXT_BOX_T2/TEXT_COLOR_T2 в исходнике
      vNN_styl.py (ast, БЕЗ импорта/исполнения, как DECLARED_PX).
+  6) ДОБАВЛЕНО 31.12.2026 для v11 (БРИФ-МИКС.md, раздел 3 — четыре кадра T1..T4, его правило «одной
+     строкой», «безопасная зона 96 px», «ни одного пикселя зерна/сепии»), только когда исходник
+     vNN_styl.py декларирует соответствующую константу (для v01..v10 её нет — поведение не меняется):
+       • ОДНА СТРОКА — LINES = {"Tn": [(текст, px), ...]} — нет переноса \n и ширина строки на этом
+         кегле (Arimo-Bold, тот же файл, что и в движке) <= 1920-2*96 px;
+       • БЕЗОПАСНАЯ ЗОНА — ELEMENT_BOXES = {"Tn": [(x0,y0,x1,y1), ...]} — каждый бокс внутри
+         [96,96,1824,984];
+       • НЕТ ЗЕРНА/СЕПИИ — по всему кадру доля пикселей с «жёлтым» оттенком (HSV hue 20-65°,
+         saturation>0.35) — простая эвристика сепии/тёплой киноплёнки, не полноценный спектральный
+         анализ (см. отчёт координатору); зерно (шум) числом не меряется — проверяется по коду
+         (nechay/variants/v11_miks_styl.py не вызывает grain_rgb/letterbox нигде).
 Координатор принимает кадр глазами — эти числа лишь не пускают явный брак дальше (брифу соответствует).
-Запуск: python3 styl_gates.py vNN T1.png T2.png T3.png
+Запуск: python3 styl_gates.py vNN T1.png T2.png T3.png [T4.png]
 """
 import ast
 import hashlib
@@ -28,7 +39,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -45,18 +56,24 @@ MACRO_PX = {
     "v08": {"T1": 22, "T2": 84, "T3": 200},
     "v09": {"T1": 180, "T2": 90, "T3": 240},
     "v10": {"T1": 56, "T2": 100, "T3": 200},
+    "v11": {"T1": 44, "T2": 140, "T3": 220, "T4": 80},   # БРИФ-МИКС.md раздел 2: план №2 (подпись),
+    # №14 (ЗНАХАРЬ/КОЛДУН), №27 (ВОЙНА), №30 (теги «одной строкой (80 px)»)
 }
 
 # порог площади «главного элемента» — его слово 31.12 круг 5: v02/v04/v06/v08 собраны по макету
 # как НЕСКОЛЬКО примерно равных элементов (три экрана в зале, лента+соседние кадры, карточка на
 # карте+таблички, сетка 12 мониторов) — макет для них главнее гейта «>=60% одним элементом»
-MAIN_FRAC_MIN = {"v02": 0.35, "v04": 0.35, "v06": 0.35, "v08": 0.35}
+MAIN_FRAC_MIN = {"v02": 0.35, "v04": 0.35, "v06": 0.35, "v08": 0.35,
+                  "v11": {"T4": 0.35}}   # ДОБАВЛЕНО 31.12.2026: T4 v11 — план №30 «стек тегов», тоже
+                  # МНОЖЕСТВО элементов (2 тега + 2 живых фона), T1-T3 v11 остаются на дефолте 0.60
+                  # (значение-словарь по моментам — не ломает v02/v04/v06/v08, те остаются float)
 # зеркально к MAIN_FRAC_MIN (вывод механика, не дословная правка координатора): у этих же четырёх
 # фон — часть стиля (тёмный зал, ночная лента, зелёно-коричневый рельеф, видеостена) и по размеру он
 # больше, чем у «одного видео во весь кадр» вариантов — жёсткие 35% пустого поля для них несовместимы
 # с 35%-порогом главного элемента (вместе с несколькими мелкими элементами арифметика не сходится
 # в 1.0) — порог пустого фона расширен симметрично
-EMPTY_FRAC_MAX = {"v02": 0.60, "v04": 0.60, "v06": 0.60, "v08": 0.60}
+EMPTY_FRAC_MAX = {"v02": 0.60, "v04": 0.60, "v06": 0.60, "v08": 0.60,
+                   "v11": {"T4": 0.60}}   # см. MAIN_FRAC_MIN["v11"] выше
 
 # пары непересекающихся областей (x0,y0,x1,y1), где по макету должны стоять РАЗНЫЕ планы архива
 ROI_CHECK = {
@@ -204,19 +221,77 @@ def roi_hash(path, box):
     return hashlib.sha1(np.asarray(im).tobytes()).hexdigest()
 
 
+# ───────────────────────── ДОБАВЛЕНО 31.12.2026 для v11 (см. docstring модуля, пункт 6) — включаются
+# только если vNN_styl.py декларирует LINES/ELEMENT_BOXES (для v01..v10 их нет, ничего не меняется).
+SAFE_MARGIN = 96
+_FONT_PATH = os.path.join(HERE, "..", "engine", "fonts", "Arimo-Bold.ttf")   # тот же шрифт, что и в
+# движке у kind "sans_b" (core.py font()) — единственный некондeнс/несерифный гротеск в репозитории
+
+
+def _text_width_px(text, px):
+    f = ImageFont.truetype(_FONT_PATH, max(4, int(px)))
+    bbox = f.getbbox(text)
+    return bbox[2] - bbox[0]
+
+
+def check_lines(py_path):
+    """одна строка (нет \\n) + ширина на заявленном кегле <= 1920-2*96 px."""
+    lines = _declared_const(py_path, "LINES")
+    out = []
+    if not lines:
+        return out
+    for mom, items in lines.items():
+        for text, px in items:
+            no_wrap = "\n" not in text
+            w = _text_width_px(text, px)
+            fits = w <= (1920 - 2 * SAFE_MARGIN)
+            out.append((mom, text, px, w, no_wrap, fits))
+    return out
+
+
+def check_safe_zone(py_path):
+    """каждый задекларированный элемент — целиком внутри безопасной зоны 96 px."""
+    boxes = _declared_const(py_path, "ELEMENT_BOXES")
+    out = []
+    if not boxes:
+        return out
+    lo, hi = SAFE_MARGIN, 1920 - SAFE_MARGIN
+    lo_y, hi_y = SAFE_MARGIN, 1080 - SAFE_MARGIN
+    for mom, bxs in boxes.items():
+        for b in bxs:
+            x0, y0, x1, y1 = b
+            ok = (x0 >= lo and x1 <= hi and y0 >= lo_y and y1 <= hi_y)
+            out.append((mom, tuple(b), ok))
+    return out
+
+
+def sepia_frac(path, hue_lo=20.0, hue_hi=65.0, sat_min=0.35):
+    """доля пикселей со «съехавшим в жёлтый» оттенком (эвристика сепии/тёплой плёнки, не спектральный
+    анализ — см. docstring модуля)."""
+    im = Image.open(path).convert("HSV")
+    arr = np.asarray(im)
+    hue = arr[:, :, 0].astype(np.float32) * 360.0 / 255.0
+    sat = arr[:, :, 1].astype(np.float32) / 255.0
+    mask = (hue >= hue_lo) & (hue <= hue_hi) & (sat > sat_min)
+    return float(mask.mean())
+
+
 def main():
-    if len(sys.argv) != 5:
-        print("использование: styl_gates.py vNN T1.png T2.png T3.png", file=sys.stderr)
+    if len(sys.argv) not in (5, 6):
+        print("использование: styl_gates.py vNN T1.png T2.png T3.png [T4.png]", file=sys.stderr)
         return 2
     tag = sys.argv[1]
-    paths = dict(T1=sys.argv[2], T2=sys.argv[3], T3=sys.argv[4])
+    frame_paths = sys.argv[2:]
+    paths = dict(zip(["T1", "T2", "T3", "T4"][:len(frame_paths)], frame_paths))
     declared = _declared_px(os.path.join(HERE, "%s_styl.py" % tag))
     ok = True
     print("=== ГЕЙТЫ СТИЛЬ-КАДРОВ %s ===" % tag)
     for mom, p in paths.items():
         empty_frac, main_frac = measure(p)
-        main_min = MAIN_FRAC_MIN.get(tag, 0.60)
-        empty_max = EMPTY_FRAC_MAX.get(tag, 0.35)
+        main_min_raw = MAIN_FRAC_MIN.get(tag, 0.60)
+        empty_max_raw = EMPTY_FRAC_MAX.get(tag, 0.35)
+        main_min = main_min_raw.get(mom, 0.60) if isinstance(main_min_raw, dict) else main_min_raw
+        empty_max = empty_max_raw.get(mom, 0.35) if isinstance(empty_max_raw, dict) else empty_max_raw
         g_empty = empty_frac <= empty_max
         g_main = main_frac >= main_min
         ok = ok and g_empty and g_main
@@ -238,7 +313,9 @@ def main():
         ok = ok and g_roi
         print("%s %-3s разные источники в разных областях: %s" % (tag, mom, "OK" if g_roi else "БРАК (хэши совпали)"))
     py_path = os.path.join(HERE, "%s_styl.py" % tag)
-    for mom in ("T1", "T2", "T3"):
+    for mom in ("T1", "T2", "T3", "T4"):
+        if mom not in paths:
+            continue
         text_box = _declared_const(py_path, "TEXT_BOX_%s" % mom)
         text_color = _declared_const(py_path, "TEXT_COLOR_%s" % mom)
         if text_box and text_color:
@@ -252,6 +329,22 @@ def main():
         elif mom == "T2":
             ok = False
             print("%s T2  контраст текста: нет TEXT_BOX_T2/TEXT_COLOR_T2 в %s_styl.py — ОБЯЗАТЕЛЬНЫЙ гейт (его слово 31.12) БРАК" % (tag, tag))
+    # ДОБАВЛЕНО 31.12.2026 для v11 (см. docstring модуля, пункт 6) — молчат для v01..v10 (нет LINES/
+    # ELEMENT_BOXES в их исходниках).
+    for mom, text, px, w, no_wrap, fits in check_lines(py_path):
+        g = no_wrap and fits
+        ok = ok and g
+        print("%s %s  одна строка «%s» %dpx: перенос=%s ширина=%.0f px (<=%d) %s" %
+              (tag, mom, text, px, "нет" if no_wrap else "ЕСТЬ", w, 1920 - 2 * SAFE_MARGIN, "OK" if g else "БРАК"))
+    for mom, box, g in check_safe_zone(py_path):
+        ok = ok and g
+        print("%s %s  элемент %s в безопасной зоне 96px: %s" % (tag, mom, box, "OK" if g else "БРАК"))
+    if _declared_const(py_path, "LINES") or _declared_const(py_path, "ELEMENT_BOXES"):
+        for mom, p in paths.items():
+            sf = sepia_frac(p)
+            g_sf = sf <= 0.05
+            ok = ok and g_sf
+            print("%s %s  доля жёлтого/сепии фона=%5.1f%% (<=5.0%%) %s" % (tag, mom, sf * 100, "OK" if g_sf else "БРАК"))
     print("ИТОГ %s: %s" % (tag, "ВСЕ ГЕЙТЫ OK" if ok else "ЕСТЬ ПРОВАЛЫ"))
     return 0 if ok else 1
 
