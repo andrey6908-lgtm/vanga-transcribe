@@ -1,0 +1,31 @@
+name: vvp2_proba
+# ВВП-2: проба блока 1 — лист раз в секунду + окно 0:60 со звуком → релиз vvp2-proba.
+on: workflow_dispatch
+permissions:
+  contents: write
+env:
+  KINO_PROEKT: vvp2/proekt.json
+  R: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+      - run: bash yadro/kanaly/prosto/fonts.sh
+      - run: gh release download vvp2-voice -R "$R" -p voice.wav -p timing.json -D vvp2/voice --clobber
+      - run: python3 vvp2/build_raskadrovka.py
+      - run: python3 -m yadro.imena
+      - run: python3 -m yadro.materialy
+      - run: python3 -m yadro.proverki
+      - run: python3 vvp2/klassy.py
+      - run: python3 -m yadro.render --blok 1 --proba 1
+      - run: python3 -m yadro.render --okno 0:60 --zvuk
+      - name: релиз vvp2-proba
+        if: always()
+        run: |
+          gh release view vvp2-proba -R "$R" >/dev/null 2>&1 || gh release create vvp2-proba -R "$R" -t "ВВП-2 — проба" -n "блок 1: лист + минута со звуком"
+          FILES=$(ls vvp2/out/proba_b1.jpg vvp2/out/KUSOK_0-60.mp4 vvp2/out/proverki.json 2>/dev/null || true)
+          if [ -n "$FILES" ]; then gh release upload vvp2-proba $FILES -R "$R" --clobber; fi

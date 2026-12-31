@@ -18,13 +18,22 @@ jobs:
       - name: скачать, перекодировать, измерить, гейт качества
         run: python3 vvp2/fetch.py
       - name: контактный лист для кульминаций (сцены 3 пекарня/Каир, 12 ураган) — по секундам, глазами
+        # имя листа НЕ должно содержать «_<id>» ни одного ассета — иначе resolve_asset() в архиве
+        # может перепутать лист с самим клипом (у них общий стебель имени); префикс kontaktlist без
+        # подчёркивания перед номером это гарантированно исключает.
         run: |
           mkdir -p sverka_kulm
+          n=0
           for a in hronika_pekarnya hronika_prodazha_kaira hronika_uragan_navodnenie; do
-            ffmpeg -nostdin -loglevel error -i vvp2/archiv/$a.mp4 -vf "fps=1,scale=320:-1,tile=8x6" -frames:v 1 sverka_kulm/$a.jpg
+            n=$((n+1))
+            ffmpeg -nostdin -loglevel error -i vvp2/archiv/$a.mp4 -vf "fps=1,scale=320:-1,tile=8x6" -frames:v 1 sverka_kulm/kontaktlist$n.jpg
           done
-      - name: релиз vvp2-archiv
+          echo "1=hronika_pekarnya 2=hronika_prodazha_kaira 3=hronika_uragan_navodnenie" > sverka_kulm/kontaktlist-kluch.txt
+      - name: релиз vvp2-archiv (материал отдельно от контактных листов — не по маске «*», листы не должны попасть в archiv/)
         run: |
           gh release view vvp2-archiv -R "$R" >/dev/null 2>&1 || gh release create vvp2-archiv -R "$R" -t "ВВП-2 — архив материала" -n "материал по assets.json"
           gh release upload vvp2-archiv $(ls vvp2/archiv/*) vvp2/katalog_video.json -R "$R" --clobber
-          gh release upload vvp2-archiv sverka_kulm/*.jpg -R "$R" --clobber
+      - name: релиз vvp2-kontakt (контактные листы — отдельно, их yadro.materialy не трогает)
+        run: |
+          gh release view vvp2-kontakt -R "$R" >/dev/null 2>&1 || gh release create vvp2-kontakt -R "$R" -t "ВВП-2 — контактные листы" -n "кульминации по секундам"
+          gh release upload vvp2-kontakt sverka_kulm/* -R "$R" --clobber

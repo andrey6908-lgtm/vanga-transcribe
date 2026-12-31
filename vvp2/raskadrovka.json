@@ -3,8 +3,8 @@
   "id": "S01_1",
   "n": 1,
   "block": 1,
-  "t0": 1.96,
-  "t1": 3.312,
+  "t0": 1.66,
+  "t1": 2.952,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
@@ -14,7 +14,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: хроника Нью-Йорк, план города"
+   "s0": 0.5,
+   "note": "хроника Нью-Йорк"
   },
   "overlays": [
    {
@@ -31,7 +32,13 @@
     "type": "caption",
     "who": "Нью-Йорк",
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
    }
   ]
  },
@@ -39,18 +46,18 @@
   "id": "S01_2",
   "n": 1,
   "block": 1,
-  "t0": 3.312,
-  "t1": 4.664,
+  "t0": 2.952,
+  "t1": 4.244,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_shanhay",
+   "type": "photo",
+   "asset": "foto_shanhay",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: хроника Шанхай, план города"
+   "class": "foto",
+   "note": "фото Шанхай",
+   "full": true
   },
   "overlays": [
    {
@@ -67,7 +74,13 @@
     "type": "caption",
     "who": "Шанхай",
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
    }
   ]
  },
@@ -75,18 +88,18 @@
   "id": "S01_3",
   "n": 1,
   "block": 1,
-  "t0": 4.664,
-  "t1": 6.017,
+  "t0": 4.244,
+  "t1": 5.537,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_dubay",
+   "type": "photo",
+   "asset": "foto_dubay",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: хроника Дубай, план города"
+   "class": "foto",
+   "note": "фото Дубай",
+   "full": true
   },
   "overlays": [
    {
@@ -103,7 +116,13 @@
     "type": "caption",
     "who": "Дубай",
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
    }
   ]
  },
@@ -111,8 +130,8 @@
   "id": "S01_4",
   "n": 1,
   "block": 1,
-  "t0": 6.017,
-  "t1": 7.369,
+  "t0": 5.537,
+  "t1": 6.829,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
@@ -122,7 +141,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: хроника Берлин, план города"
+   "s0": 0.5,
+   "note": "хроника Берлин"
   },
   "overlays": [
    {
@@ -139,7 +159,13 @@
     "type": "caption",
     "who": "Берлин",
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
    }
   ]
  },
@@ -147,18 +173,18 @@
   "id": "S01_5",
   "n": 1,
   "block": 1,
-  "t0": 7.369,
-  "t1": 8.721,
+  "t0": 6.829,
+  "t1": 8.121,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_san_paulu",
+   "type": "photo",
+   "asset": "foto_san_paulu",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: хроника Сан-Паулу, план города"
+   "class": "foto",
+   "note": "фото Сан-Паулу",
+   "full": true
   },
   "overlays": [
    {
@@ -176,7 +202,13 @@
     "type": "caption",
     "who": "Сан-Паулу",
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
    }
   ]
  },
@@ -184,18 +216,18 @@
   "id": "S02",
   "n": 2,
   "block": 1,
-  "t0": 8.721,
-  "t1": 15.89,
+  "t0": 8.121,
+  "t1": 14.99,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_kassa_chek",
+   "type": "photo",
+   "asset": "foto_kassa_chek",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: касса/чек крупным планом"
+   "class": "foto",
+   "note": "касса супермаркета (Норвегия)",
+   "full": true
   },
   "overlays": [
    {
@@ -215,16 +247,22 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "hlopok",
+    "t": 0.6
    }
   ]
  },
  {
-  "id": "S03",
+  "id": "S03_1",
   "n": 3,
   "block": 1,
-  "t0": 15.89,
-  "t1": 23.281,
+  "t0": 14.99,
+  "t1": 18.585,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -234,7 +272,35 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: пекарня: руки, хлеб, продажа — кульминация на «продал»"
+   "s0": 6.0,
+   "note": "выпечка хлеба, Армения"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "Wikimedia Commons, Армения"
+   }
+  ]
+ },
+ {
+  "id": "S03_2",
+  "n": 3,
+  "block": 1,
+  "t0": 18.585,
+  "t1": 22.18,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_prodazha_kaira",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "s0": 40.0,
+   "note": "уличные торговцы Каира — передача товара"
   },
   "overlays": [
    {
@@ -242,14 +308,20 @@
     "text_key": "pekar_plus",
     "from": "left",
     "to": "right",
-    "at": 3.0,
+    "at": 0.3,
     "class": "2d"
    },
    {
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons, Каир"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.3
    }
   ]
  },
@@ -257,8 +329,8 @@
   "id": "S04_1",
   "n": 4,
   "block": 1,
-  "t0": 23.281,
-  "t1": 25.104,
+  "t0": 22.18,
+  "t1": 23.929,
   "kind": "hronika",
   "no_caption": true,
   "allow_bare": false,
@@ -268,7 +340,10 @@
    "motion": "slow:0.6",
    "class": "konteyner",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: клип parikmakher, контейнер"
+   "s0": 2.0,
+   "note": "контейнер: prof_parikmakher",
+   "force_container": true,
+   "layout": "okno"
   },
   "overlays": [
    {
@@ -293,8 +368,8 @@
   "id": "S04_2",
   "n": 4,
   "block": 1,
-  "t0": 25.104,
-  "t1": 26.928,
+  "t0": 23.929,
+  "t1": 25.678,
   "kind": "hronika",
   "no_caption": true,
   "allow_bare": false,
@@ -304,7 +379,10 @@
    "motion": "slow:0.6",
    "class": "konteyner",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: клип vrach, контейнер"
+   "s0": 2.0,
+   "note": "контейнер: prof_vrach",
+   "force_container": true,
+   "layout": "naklon"
   },
   "overlays": [
    {
@@ -329,8 +407,8 @@
   "id": "S04_3",
   "n": 4,
   "block": 1,
-  "t0": 26.928,
-  "t1": 28.752,
+  "t0": 25.678,
+  "t1": 27.426,
   "kind": "hronika",
   "no_caption": true,
   "allow_bare": false,
@@ -340,7 +418,10 @@
    "motion": "slow:0.6",
    "class": "konteyner",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: клип programmist, контейнер"
+   "s0": 1.0,
+   "note": "контейнер: prof_programmist",
+   "force_container": true,
+   "layout": "dva_okna"
   },
   "overlays": [
    {
@@ -365,8 +446,8 @@
   "id": "S04_4",
   "n": 4,
   "block": 1,
-  "t0": 28.752,
-  "t1": 30.575,
+  "t0": 27.426,
+  "t1": 29.175,
   "kind": "hronika",
   "no_caption": true,
   "allow_bare": false,
@@ -376,7 +457,10 @@
    "motion": "slow:0.6",
    "class": "konteyner",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: клип zavod, контейнер"
+   "s0": 4.0,
+   "note": "контейнер: prof_zavod",
+   "force_container": true,
+   "layout": "okno"
   },
   "overlays": [
    {
@@ -401,20 +485,30 @@
   "id": "S05_1",
   "n": 5,
   "block": 1,
-  "t0": 30.575,
-  "t1": 35.566,
+  "t0": 29.175,
+  "t1": 34.016,
   "kind": "hronika",
   "no_caption": false,
-  "allow_bare": false,
+  "allow_bare": true,
   "base": {
-   "type": "video",
-   "asset": "hronika_proizvodstvo_montazh",
-   "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: быстрый монтаж из планов сцены 4"
+   "type": "none",
+   "class": "2d"
   },
   "overlays": [
+   {
+    "type": "mozaika",
+    "assets": [
+     "hronika_parikmakher",
+     "hronika_vrach",
+     "hronika_programmist",
+     "hronika_zavod"
+    ],
+    "n": 32,
+    "cell": 110,
+    "assemble": 0.8,
+    "class": "2d",
+    "at": 0.0
+   },
    {
     "type": "chislo",
     "mode": "schetchik",
@@ -423,13 +517,13 @@
     "px": 90,
     "pos": "center",
     "class": "2d",
-    "at": 0.3
-   },
+    "at": 0.95
+   }
+  ],
+  "sounds": [
    {
-    "type": "caption",
-    "who": null,
-    "year": null,
-    "source": "условно"
+    "name": "svush",
+    "t": 0.0
    }
   ]
  },
@@ -437,18 +531,18 @@
   "id": "S05_2",
   "n": 5,
   "block": 1,
-  "t0": 35.566,
-  "t1": 40.556,
+  "t0": 34.016,
+  "t1": 38.856,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_bankovskoe_hranilishche",
+   "type": "photo",
+   "asset": "foto_bankovskoe_hranilishche",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: банковское хранилище"
+   "class": "foto",
+   "note": "хранилище ФРБ Кливленда",
+   "full": true
   },
   "overlays": [
    {
@@ -462,7 +556,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "udar",
+    "t": 0.2
    }
   ]
  },
@@ -470,13 +570,18 @@
   "id": "S06",
   "n": 6,
   "block": 1,
-  "t0": 40.556,
-  "t1": 47.056,
+  "t0": 38.856,
+  "t1": 45.056,
   "kind": null,
-  "no_caption": false,
-  "allow_bare": true,
+  "no_caption": true,
+  "allow_bare": false,
   "base": {
-   "type": "none"
+   "type": "photo",
+   "asset": "generation_podlozhka",
+   "generation": true,
+   "class": "generaciya",
+   "full": true,
+   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"
   },
   "overlays": [
    {
@@ -511,14 +616,20 @@
     "at": 1.1,
     "class": "2d"
    }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.3
+   }
   ]
  },
  {
   "id": "S07",
   "n": 7,
   "block": 2,
-  "t0": 47.056,
-  "t1": 54.18,
+  "t0": 45.056,
+  "t1": 51.96,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -527,7 +638,7 @@
    "asset": "foto_staryy_velosiped",
    "motion": "zoom_in",
    "class": "foto",
-   "note": "УСЛОВНО: старый велосипед, фото ≥1600px",
+   "note": "винтажный велосипед Schwinn 1950",
    "full": true
   },
   "overlays": [
@@ -551,7 +662,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.5
    }
   ]
  },
@@ -559,17 +676,17 @@
   "id": "S08",
   "n": 8,
   "block": 2,
-  "t0": 54.18,
-  "t1": 62.52,
+  "t0": 51.96,
+  "t1": 59.999,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "foto_staryy_velosiped",
+   "asset": "foto_1950e_zhenschina",
    "motion": "zoom_in",
    "class": "foto",
-   "note": "УСЛОВНО: тот же велосипед — продолжение сделки",
+   "note": "портрет, 1950-е (Fortepan)",
    "full": true
   },
   "overlays": [
@@ -593,7 +710,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Fortepan / Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.2
    }
   ]
  },
@@ -601,8 +724,8 @@
   "id": "S09",
   "n": 9,
   "block": 2,
-  "t0": 62.52,
-  "t1": 71.164,
+  "t0": 59.999,
+  "t1": 68.383,
   "kind": "split",
   "no_caption": false,
   "allow_bare": false,
@@ -610,19 +733,20 @@
    "type": "split",
    "left": {
     "type": "photo",
-    "asset": "foto_domashnyaya_kuhnya",
+    "asset": "foto_kuhnya_1952",
     "motion": "zoom_in",
     "class": "konteyner",
-    "note": "УСЛОВНО: домашняя кухня, контейнер слева",
+    "note": "кухня 1952, контейнер слева",
     "full": false
    },
    "right": {
     "type": "video",
-    "asset": "hronika_domashnyaya_kuhnya_b",
+    "asset": "hronika_prodazha_kaira",
     "motion": "zoom_in",
     "class": "hronika",
     "crop_y": 0.35,
-    "note": "УСЛОВНО: та же кухня — правая половина пока зеркалит левую"
+    "s0": 120.0,
+    "note": "рынок/лоток, тот же источник, другая минута"
    }
   },
   "overlays": [
@@ -650,14 +774,20 @@
     "class": "2d",
     "at": 0.2
    }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.2
+   }
   ]
  },
  {
   "id": "S10",
   "n": 10,
   "block": 2,
-  "t0": 71.164,
-  "t1": 77.192,
+  "t0": 68.383,
+  "t1": 74.111,
   "kind": "split",
   "no_caption": false,
   "allow_bare": false,
@@ -665,19 +795,20 @@
    "type": "split",
    "left": {
     "type": "photo",
-    "asset": "foto_domashnyaya_kuhnya",
+    "asset": "foto_kuhnya_1952",
     "motion": "zoom_in",
     "class": "konteyner",
-    "note": "УСЛОВНО: та же кухня — левая половина статична",
+    "note": "та же кухня — статична",
     "full": false
    },
    "right": {
     "type": "video",
-    "asset": "hronika_rynok_lotok",
+    "asset": "hronika_prodazha_kaira",
     "motion": "zoom_in",
     "class": "hronika",
     "crop_y": 0.35,
-    "note": "УСЛОВНО: рынок/лоток с выпечкой"
+    "s0": 124.0,
+    "note": "рынок/лоток — продолжение"
    }
   },
   "overlays": [
@@ -698,23 +829,29 @@
     "class": "2d",
     "at": 0.2
    }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.2
+   }
   ]
  },
  {
   "id": "S11",
   "n": 11,
   "block": 2,
-  "t0": 77.192,
-  "t1": 88.318,
+  "t0": 74.111,
+  "t1": 84.938,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "foto_1950e_chb",
+   "asset": "foto_1950e_domashnyaya_rabota",
    "motion": "zoom_in",
    "class": "konteyner",
-   "note": "УСЛОВНО: чёрно-белое фото 1950-х, обязателен контейнер",
+   "note": "домашняя работа, ок.1942 (NARA, PD) — другой кадр",
    "full": false
   },
   "overlays": [
@@ -727,7 +864,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "NARA (общественное достояние)"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "hlopok",
+    "t": 0.3
    }
   ]
  },
@@ -735,8 +878,8 @@
   "id": "S12",
   "n": 12,
   "block": 2,
-  "t0": 88.318,
-  "t1": 94.126,
+  "t0": 84.938,
+  "t1": 90.505,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -746,7 +889,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: ураган/затопленные улицы (NOAA/FEMA/USGS), кульминация на «снёс»"
+   "s0": 10.0,
+   "note": "волны урагана Ирма, Сент-Люсия"
   },
   "overlays": [
    {
@@ -761,7 +905,7 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "NOAA/FEMA, условно"
+    "source": "Wikimedia Commons"
    }
   ]
  },
@@ -769,8 +913,8 @@
   "id": "S13_1",
   "n": 13,
   "block": 3,
-  "t0": 94.126,
-  "t1": 99.096,
+  "t0": 90.505,
+  "t1": 95.325,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -780,7 +924,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: стройка, бетон, краны"
+   "s0": 2.0,
+   "note": "стройка, Чикаго"
   },
   "overlays": [
    {
@@ -793,7 +938,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "podyom",
+    "t": 0.3
    }
   ]
  },
@@ -801,8 +952,8 @@
   "id": "S13_2",
   "n": 13,
   "block": 3,
-  "t0": 99.096,
-  "t1": 104.065,
+  "t0": 95.325,
+  "t1": 100.145,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -812,7 +963,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: тысячи рабочих, новые дома — второй клип"
+   "s0": 2.0,
+   "note": "стройка с рабочими, Лондон"
   },
   "overlays": [
    {
@@ -824,7 +976,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "podyom",
+    "t": 0.1
    }
   ]
  },
@@ -832,8 +990,8 @@
   "id": "S14",
   "n": 14,
   "block": 3,
-  "t0": 104.065,
-  "t1": 109.279,
+  "t0": 100.145,
+  "t1": 105.059,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -843,7 +1001,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.3,
-   "note": "УСЛОВНО: стоп-кадр стройки, затемнён",
+   "s0": 8.0,
+   "note": "стоп-кадр стройки, затемнён",
    "darken": 0.35
   },
   "overlays": [
@@ -856,7 +1015,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "gul",
+    "t": 0.3
    }
   ]
  },
@@ -864,8 +1029,8 @@
   "id": "S15",
   "n": 15,
   "block": 3,
-  "t0": 109.279,
-  "t1": 114.093,
+  "t0": 105.059,
+  "t1": 109.633,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -875,7 +1040,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: хроника толпы/улицы"
+   "s0": 5.0,
+   "note": "пешеходы, Глазго"
   },
   "overlays": [
    {
@@ -889,7 +1055,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.3
    }
   ]
  },
@@ -897,19 +1069,19 @@
   "id": "S16",
   "n": 16,
   "block": 3,
-  "t0": 114.093,
-  "t1": 121.693,
+  "t0": 109.633,
+  "t1": 116.933,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "generation_pirog_tolpa",
+   "asset": "generation_pirog",
    "generation": true,
    "class": "generaciya",
    "full": true,
    "motion": "zoom_in",
-   "note": "ГЕНЕРАЦИЯ №1 (Codex) — следующий круг"
+   "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)"
   },
   "overlays": [
    {
@@ -942,7 +1114,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "генерация, условно"
+    "source": "генерация Codex"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.3
    }
   ]
  },
@@ -950,31 +1128,47 @@
   "id": "S17",
   "n": 17,
   "block": 3,
-  "t0": 121.693,
-  "t1": 131.135,
+  "t0": 116.933,
+  "t1": 126.075,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_shanhay_ulica",
+   "type": "photo",
+   "asset": "foto_shanhay_ulica",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: улицы Шанхая — общий план"
+   "class": "foto",
+   "note": "улицы Шанхая",
+   "full": true
   },
   "overlays": [
    {
     "type": "karta",
+    "countries": [
+     [
+      "CHN",
+      [
+       255,
+       197,
+       61
+      ]
+     ],
+     [
+      "LUX",
+      [
+       92,
+       224,
+       170
+      ]
+     ]
+    ],
     "points": [
      {
-      "x": 0.28,
-      "y": 0.4,
+      "iso": "CHN",
       "name": "kitay"
      },
      {
-      "x": 0.74,
-      "y": 0.42,
+      "iso": "LUX",
       "name": "lyuksemburg"
      }
     ],
@@ -1001,7 +1195,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "Всемирный банк 2024, проверить (poisk)"
+    "source": "Natural Earth · Всемирный банк 2024"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.3
    }
   ]
  },
@@ -1009,18 +1209,18 @@
   "id": "S18",
   "n": 18,
   "block": 3,
-  "t0": 131.135,
-  "t1": 137.812,
+  "t0": 126.075,
+  "t1": 132.512,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_polki_magazina",
+   "type": "photo",
+   "asset": "foto_polki_magazina",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: полки магазина (не российский), ценники"
+   "class": "foto",
+   "note": "полки магазина, Вермонт (не российский)",
+   "full": true
   },
   "overlays": [
    {
@@ -1038,7 +1238,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.3
    }
   ]
  },
@@ -1046,18 +1252,18 @@
   "id": "S19",
   "n": 19,
   "block": 4,
-  "t0": 137.812,
-  "t1": 147.088,
+  "t0": 132.512,
+  "t1": 141.819,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_polki_magazina",
+   "type": "photo",
+   "asset": "foto_polki_magazina",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: тот же кадр полок"
+   "class": "foto",
+   "note": "тот же кадр полок",
+   "full": true
   },
   "overlays": [
    {
@@ -1070,7 +1276,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.3
    }
   ]
  },
@@ -1078,18 +1290,13 @@
   "id": "S20",
   "n": 20,
   "block": 4,
-  "t0": 147.088,
-  "t1": 152.187,
+  "t0": 141.819,
+  "t1": 146.698,
   "kind": null,
   "no_caption": true,
-  "allow_bare": false,
+  "allow_bare": true,
   "base": {
-   "type": "photo",
-   "asset": "podlozhka_stol_ekonomista",
-   "generation": true,
-   "class": "generaciya",
-   "full": true,
-   "note": "ГЕНЕРАЦИЯ №2 (Codex) — подложка ВСЕХ контейнеров ролика, п.1.2 брифа"
+   "type": "none"
   },
   "overlays": [
    {
@@ -1101,34 +1308,40 @@
     "at": 0.0
    },
    {
-    "type": "chislo",
-    "mode": "schetchik",
+    "type": "spidometr",
     "value": 2.1,
-    "suffix": " %",
-    "pos": "center",
-    "px": 140,
+    "maxv": 5.0,
+    "zone": "center",
+    "size": 620,
+    "text_key": "spidometr_cifra",
+    "px": 56,
     "class": "3d",
-    "at": 0.3,
-    "note": "УСЛОВНО: 3D-спидометр — внешний рендер Blender/karta-brifing, здесь заглушка-гейт класса 3D"
+    "at": 0.3
+   }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.3
    }
   ]
  },
  {
-  "id": "S21",
+  "id": "S21_22",
   "n": 21,
   "block": 4,
-  "t0": 152.187,
-  "t1": 159.126,
-  "kind": null,
+  "t0": 146.698,
+  "t1": 160.352,
+  "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "video",
-   "asset": "hronika_gorod_na_zakate",
+   "type": "photo",
+   "asset": "foto_gorod_zakat",
    "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: хроника города на закате"
+   "class": "foto",
+   "note": "Шанхай, скайлайн на закате",
+   "full": true
   },
   "overlays": [
    {
@@ -1141,33 +1354,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
    }
-  ]
- },
- {
-  "id": "S22",
-  "n": 22,
-  "block": 4,
-  "t0": 159.126,
-  "t1": 166.441,
-  "kind": "hronika",
-  "no_caption": false,
-  "allow_bare": true,
-  "base": {
-   "type": "video",
-   "asset": "hronika_gorod_na_zakate",
-   "motion": "zoom_in",
-   "class": "hronika",
-   "crop_y": 0.35,
-   "note": "УСЛОВНО: продолжение заката"
-  },
-  "overlays": [
+  ],
+  "sounds": [
    {
-    "type": "caption",
-    "who": null,
-    "year": null,
-    "source": "условно"
+    "name": "schelchok",
+    "t": 0.2
    }
   ]
  },
@@ -1175,18 +1368,19 @@
   "id": "S23",
   "n": 23,
   "block": 4,
-  "t0": 166.441,
-  "t1": 173.191,
+  "t0": 160.352,
+  "t1": 167.102,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
    "type": "video",
-   "asset": "hronika_gorod_noch_ogni",
+   "asset": "hronika_gorod_noch",
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "note": "УСЛОВНО: финальный план — город ночью, другой кусок"
+   "s0": 0.5,
+   "note": "таймлапс заката/ночи — другой кусок"
   },
   "overlays": [
    {
@@ -1198,7 +1392,13 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "условно"
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "podyom",
+    "t": 0.3
    }
   ]
  }

@@ -15,10 +15,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def proverit(raskadrovka):
-    naydeno = set(); stikmeny = []
+    naydeno = set(); stikmeny = []; generacii = set()
     for f in raskadrovka:
         b = f.get("base", {})
         if b.get("class"): naydeno.add(b["class"])
+        if b.get("generation") and b.get("asset"): generacii.add(b["asset"])
         for ov in f.get("overlays", []):
             if ov.get("class"): naydeno.add(ov["class"])
             if ov.get("type") == "ikonka" and ov.get("name") in STIKMEN_IMENA:
@@ -29,6 +30,8 @@ def proverit(raskadrovka):
         bad.append("КЛАССОВ %d из 6 нужных %s (найдено на ролике: %s)" % (len(nashlos), sorted(KLASSY), sorted(naydeno)))
     if stikmeny:
         bad.append("СТИКМЕН В ПЛАНЕ (запрещён, п.1.2.2): %s" % stikmeny)
+    if len(generacii) != 2:
+        bad.append("ГЕНЕРАЦИЯ: на всём фильме %d разных картинок (%s), нужно ровно 2 (п.1.2.4)" % (len(generacii), sorted(generacii)))
     chuzhie = naydeno - KLASSY
     return naydeno, bad, chuzhie
 

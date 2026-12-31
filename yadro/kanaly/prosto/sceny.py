@@ -469,7 +469,7 @@ def _karta_osnova(pw, ph, countries):
     if key not in _KARTA_CACHE:
         base = K.world_base(pw, ph, sea=(16, 24, 46), land=(58, 72, 108))
         for iso, col in countries:
-            K.highlight(base, iso, fill=col, outline=WHITE, width=2)
+            K.highlight(base, iso, fill=tuple(col), outline=WHITE, width=2)
         _KARTA_CACHE[key] = base.convert("RGBA")
     return _KARTA_CACHE[key]
 
@@ -524,8 +524,13 @@ def ov_prizyv(ov, t, dur, frame):
 
 
 def ov_spidometr(ov, t, dur, frame):
-    """3D-спидометр (решение режиссёра п.1, круг 2) — SP.render(), не chislo-заглушка."""
+    """3D-спидометр (решение режиссёра п.1, круг 2) — SP.render(), не chislo-заглушка. Подложка —
+    та же генерация №2 (KO.backdrop), что и у контейнеров; кладётся overlay'ем, не base-фото, —
+    иначе один и тот же файл фигурировал бы базой в двух планах (сцены 6 и 20) и падал гейт
+    «фото ≤1 раз» (он знает только base.type==photo, не наш приём подложки контейнеров)."""
     im = C.layer()
+    bg = KO.backdrop(W, H).convert("RGBA")
+    im.alpha_composite(bg.resize((W * SS, H * SS), Image.LANCZOS), (0, 0))
     target = float(ov.get("value", 2.1)); maxv = float(ov.get("maxv", 5.0))
     p = C.clamp(C.out_back(C.seg(t, 0.0, 0.5)))
     vgrow = C.out_cubic(C.seg(t, 0.25, max(0.6, dur - 0.3)))
