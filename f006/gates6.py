@@ -17,6 +17,7 @@ import os
 import sys
 import json
 import argparse
+import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -230,6 +231,56 @@ def gate_caption_tech_text(frames, bad):
                     bad.append("ТЕХТЕКСТ В ПОДПИСИ: план %s — %s.%s=%r" % (f["id"], ov["type"], k, v))
 
 
+# ошибка поймана дважды (два прогона блока 10 упали на «ПОЧТИ ЧЁРНЫЙ КАДР», потому что план заходил
+# за конец реального файла клипа) → гейт: план с base.type=="video" не должен читать за концом файла.
+# Файл резолвится тем же способом, каким его находит движок при рендере (S.resolve_asset) — длительность
+# берёт ffprobe (не внутренний _probe_video шота, чтобы не зависеть от его побочных эффектов/кэша).
+_DUR_CACHE = {}
+
+
+def _ffprobe_duration(path):
+    if path in _DUR_CACHE:
+        return _DUR_CACHE[path]
+    dur = None
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=nw=1:nk=1", path],
+            capture_output=True, text=True, timeout=30,
+        )
+        dur = float(out.stdout.strip())
+    except Exception:
+        dur = None
+    _DUR_CACHE[path] = dur
+    return dur
+
+
+def gate_clip_end_f006(frames, bad):
+    for f in frames:
+        base = f.get("base") or {}
+        if base.get("type") != "video":
+            continue
+        asset = base.get("asset")
+        if not asset or asset.startswith("golos_"):
+            continue
+        s0 = base.get("s0")
+        if s0 is None:
+            continue
+        try:
+            d = float(f["t1"]) - float(f["t0"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        path = S.resolve_asset(asset)
+        if not path or not os.path.exists(path):
+            continue   # гейт наличия файла — отдельный (gate_nalichie.py), здесь молча пропускаем
+        dur = _ffprobe_duration(path)
+        if dur is None:
+            continue
+        if float(s0) + d > dur - 0.5:
+            bad.append("ЗА КОНЦОМ КЛИПА: план %s — %s s0=%s d=%.2f > длительность %.2f"
+                       % (f["id"], asset, s0, d, dur))
+
+
 def run(path=None, block=None):
     path = path or os.path.join(HERE, "raskadrovka.json")
     gates9.run(path, block)   # падает сам (sys.exit(1)), если там есть нарушения — идём дальше
@@ -242,6 +293,7 @@ def run(path=None, block=None):
     gate_caption_tech_text(frames, bad)
     gate_ducguu_face(frames, bad)
     gate_textwidth_f006(frames, bad)
+    gate_clip_end_f006(frames, bad)
     report_path = os.path.join(HERE, "out", "gates6_report.json")
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
     json.dump({"block": block, "bad": bad, "notes": notes}, open(report_path, "w", encoding="utf-8"),

@@ -1234,7 +1234,7 @@
      "base": {
       "type": "video",
       "asset": "K479lkA6U8c",
-      "s0": 260,
+      "s0": 210,
       "motion": "zoom_in",
       "darken": 0.55
      },
@@ -1259,7 +1259,8 @@
        "t": 0.0,
        "name": "shelest_bumagi"
       }
-     ]
+     ],
+     "note": "s0 260→210 (31.12: за концом клипа, чёрный кадр)"
     },
     {
      "d": 4.0,
@@ -1555,7 +1556,7 @@
      "base": {
       "type": "video",
       "asset": "faX4epBtE9s",
-      "s0": 330,
+      "s0": 305,
       "motion": "zoom_in",
       "cut_logo": "tr",
       "darken": 0.4
@@ -1593,7 +1594,8 @@
        "t": 0.0,
        "name": "shagi"
       }
-     ]
+     ],
+     "note": "s0 330→305 (31.12: за концом клипа, чёрный кадр)"
     },
     {
      "d": 2.2,
@@ -2095,7 +2097,7 @@
      "base": {
       "type": "video",
       "asset": "K479lkA6U8c",
-      "s0": 232,
+      "s0": 200,
       "motion": "pan_l"
      },
      "overlays": [
@@ -2123,7 +2125,8 @@
        "t": 0.0,
        "name": "glukhoy_udar"
       }
-     ]
+     ],
+     "note": "s0 232→200 (31.12: за концом клипа, чёрный кадр)"
     }
    ]
   },
@@ -2547,7 +2550,7 @@
      "base": {
       "type": "video",
       "asset": "-YUOZOAGWXk",
-      "s0": 72,
+      "s0": 30,
       "motion": "pan_l"
      },
      "overlays": [
@@ -2580,7 +2583,8 @@
        "t": 1.2,
        "name": "glukhoy_udar"
       }
-     ]
+     ],
+     "note": "s0 72→30 (31.12: за концом клипа, чёрный кадр)"
     }
    ]
   },
