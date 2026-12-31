@@ -6,7 +6,7 @@ import os, subprocess, sys, shutil
 SRC = sys.argv[1] if len(sys.argv) > 1 else "src.mp4"
 OUT = "out"; TMP = "tmp"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, 60
 END = 16.70
 
 def run(cmd):
@@ -30,13 +30,17 @@ def seg(idx, a, b, speed=1.0, zoom=(1.0, 1.0), text=None, flash=False, rev=False
         if speed != 1.0:
             vf.append(f"setpts=PTS/{speed}")
     vf.append(f"fps={FPS}")
-    vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}")
+    # наезд режется из ПОЛНОГО кадра 2160x3840, масштаб вниз делается один раз — без мыла
     z0, z1 = zoom
-    if (z0, z1) != (1.0, 1.0) or shake:
-        z0 = max(z0, 1.0); z1 = max(z1, 1.0)
-        vf.append(f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s={W}x{H}:fps={FPS}")
     if shake:
-        vf.append(f"scale={W+80}:{H+142},crop={W}:{H}:x='40+36*sin(n*3.1)':y='71+30*cos(n*2.3)'")
+        vf.append(f"scale={W+80}:{H+142}:force_original_aspect_ratio=increase,crop={W+80}:{H+142}")
+        if (z0, z1) != (1.0, 1.0):
+            vf.append(f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s={W+80}x{H+142}:fps={FPS}")
+        vf.append(f"crop={W}:{H}:x='40+36*sin(n*3.1)':y='71+30*cos(n*2.3)'")
+    elif (z0, z1) != (1.0, 1.0):
+        vf.append(f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s={W}x{H}:fps={FPS}")
+    else:
+        vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}")
     if text:
         tf = f"{TMP}/t{idx:02d}.txt"
         open(tf, "w", encoding="utf-8").write(text)
