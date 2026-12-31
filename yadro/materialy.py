@@ -58,6 +58,7 @@ def komplekt():
             for p in kor: tar.add(p, os.path.relpath(p, P.papka))
         out.append(t)
     relizy.vylozhit(P.reliz("komplekt"), out, "Материал фильма для кусков рендера")
+    relizy.ubrat_lishnie(P.reliz("komplekt"), "komplekt_*.tar", [os.path.basename(t) for t in out])
     for t in out: os.remove(t)
     print("КОМПЛЕКТ: %d файлов, %d тарболов" % (len(puti), len(out)))
 

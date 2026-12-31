@@ -46,6 +46,12 @@ def vylozhit(reliz, fayly, opisanie=""):
     gh("release", "upload", reliz, *fayly, "--clobber")
 
 
+def ubrat_lishnie(reliz, maska, ostavit):
+    """стереть из релиза файлы под маску, которых нет в списке: остатки прошлого, более длинного набора."""
+    for n in spisok(reliz):
+        if fnmatch.fnmatch(n, maska) and n not in ostavit: gh("release", "delete-asset", reliz, n, "-y")
+
+
 def razrezat(path, predel=PREDEL):
     """файл больше предела → части path.part00, part01…; собрать обратно: cat path.part* > path."""
     if os.path.getsize(path) <= predel: return [path]
