@@ -19,12 +19,15 @@ BRASS_DARK = (140, 112, 56)
 WHITE = (236, 236, 240)
 
 RIBBON_Y = 820
-MAIN_BOX = (340, 90, 1580, 790)      # 1240x700, низ на y=790
-LEFT_BOX = (-500, 195, 300, 645)     # 800x450, почти целиком за краем
-RIGHT_BOX = (1620, 195, 2420, 645)
+# круг 2 (его слово 31.12): год лежал ПОВЕРХ видео — кадр сдвинут влево, год встал в освободившийся
+# промежуток справа (между правым краем кадра и правым краем экрана, y~700-790)
+MAIN_BOX = (200, 90, 1440, 790)      # 1240x700, низ на y=790, сдвинут влево (было 340..1580)
+YEAR_X = (MAIN_BOX[2] + W) / 2.0     # центр промежутка справа от кадра
+LEFT_BOX = (-600, 195, 200, 645)     # 800x450, примыкает к новому левому краю кадра — предыдущий план
+RIGHT_BOX = (1440, 195, 2240, 645)   # 800x450, примыкает к новому правому краю кадра — следующий план
 
 DECLARED_PX = {"T1": 200, "T2": 64, "T3": 160}
-TEXT_BOX_T2 = (153, 900, 1766, 960)   # (гейт читает это ast.literal_eval — числа, не выражения)
+TEXT_BOX_T2 = (280, 875, 1640, 985)   # круг 2: подложка сдвинута под новую позицию строки (RIBBON_Y+130)
 TEXT_COLOR_T2 = WHITE
 
 
@@ -46,13 +49,25 @@ def _ribbon(canvas):
     return canvas
 
 
-def _year_marks(canvas):
+def _year_marks(canvas, alpha=1.0, active=None):
+    """круг 2 (его слово 31.12): (а) строка годов гасится до alpha при активной цитате — не стоит
+    текстом на тексте под бегущей строкой; (б) активный год ярче/крупнее + точка-маркер под кадром."""
     years = [2005, 2008, 2011, 2015, 2020, 2026]
+    canvas = canvas.convert("RGBA")
     for i, x in enumerate(range(80, W, 160)):
-        if i < len(years):
-            lay = S.text_layer_px(str(years[i]), "head_l", 40, BRASS, x + 2, RIBBON_Y + 70, anchor="ms", track=0.02)
-            canvas = Image.alpha_composite(canvas.convert("RGBA"), lay).convert("RGB")
-    return canvas
+        if i >= len(years):
+            continue
+        is_active = years[i] == active
+        px = 56 if is_active else 40
+        col = (255, 235, 190) if is_active else BRASS
+        a = 1.0 if is_active else alpha
+        lay = S.text_layer_px(str(years[i]), "head_l" if not is_active else "head", px, col, x + 2,
+                               RIBBON_Y + 70, anchor="ms", track=0.02, a=a)
+        canvas = Image.alpha_composite(canvas, lay)
+        if is_active:
+            d = ImageDraw.Draw(canvas)
+            d.ellipse([x - 9, RIBBON_Y - 24, x + 11, RIBBON_Y - 4], fill=(255, 235, 190, 255))
+    return canvas.convert("RGB")
 
 
 def _place_main(canvas, content):
@@ -96,9 +111,13 @@ def _place_side(canvas, box, content, label=None, year=None):
 def frame_T1():
     canvas = _bg_gradient()
     canvas = _place_main(canvas, S.frame_src(S.PUTIN_B, size=(MAIN_BOX[2] - MAIN_BOX[0], MAIN_BOX[3] - MAIN_BOX[1])))
+    # круг 2 (его слово 31.12): соседние кадры 800x450 слева/справа, уходящие за край — дают движение ленты
+    canvas = _place_side(canvas, LEFT_BOX, S.frame_src(S.UZHHOROD, size=(LEFT_BOX[2] - LEFT_BOX[0], LEFT_BOX[3] - LEFT_BOX[1])))
+    canvas = _place_side(canvas, RIGHT_BOX, S.frame_src(S.LVIV, size=(RIGHT_BOX[2] - RIGHT_BOX[0], RIGHT_BOX[3] - RIGHT_BOX[1])))
     canvas = _ribbon(canvas)
-    canvas = _year_marks(canvas)
-    year = S.text_layer_px("2026", "head", 200, BRASS, W / 2, 800, anchor="ms", track=0.02)
+    canvas = _year_marks(canvas, active=2026)
+    # круг 2: год ПОВЕРХ видео — перенесён в промежуток справа от кадра (между x=1440 и правым краем)
+    year = S.text_layer_px("2026", "head", 200, BRASS, YEAR_X - 28, 760, anchor="ms", track=0.02)
     out = C.over(canvas.convert("RGBA"), year)
     return out.convert("RGB")
 
@@ -107,13 +126,16 @@ def frame_T2():
     canvas = _bg_gradient()
     canvas = _place_main(canvas, S.frame_src(S.MOLFAR_A, size=(MAIN_BOX[2] - MAIN_BOX[0], MAIN_BOX[3] - MAIN_BOX[1]),
                                               vzoom=0.2, cy=0.35))
+    canvas = _place_side(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=(LEFT_BOX[2] - LEFT_BOX[0], LEFT_BOX[3] - LEFT_BOX[1])))
+    canvas = _place_side(canvas, RIGHT_BOX, S.frame_src(S.YASENOV, size=(RIGHT_BOX[2] - RIGHT_BOX[0], RIGHT_BOX[3] - RIGHT_BOX[1])))
     canvas = _ribbon(canvas)
-    canvas = _year_marks(canvas)
-    year = S.text_layer_px("2008", "head", 200, BRASS, W / 2, 800, anchor="ms", track=0.02)
-    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=24)   # гейт контраста (его слово 31.12)
+    # круг 2: строка годов гасится до 0.22, пока идёт бегущая цитата (была текст-на-тексте, гейт 5)
+    canvas = _year_marks(canvas, alpha=0.22, active=2008)
+    year = S.text_layer_px("2008", "head", 200, BRASS, YEAR_X - 28, 760, anchor="ms", track=0.02)
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.6, pad=24)   # гейт контраста (его слово 31.12)
     ticker = S.text_layer_px("…СЕТИ ПОД ИМЕНЕМ СОВСЕМ ДРУГОГО ЧЕЛОВЕКА…", "head_r", 64, WHITE,
-                              W / 2, RIBBON_Y + 110, anchor="ms", track=0.03)
-    out = C.over(canvas.convert("RGBA"), year, backing, ticker)
+                              W / 2, RIBBON_Y + 130, anchor="ms", track=0.03)
+    out = C.over(canvas.convert("RGBA"), backing, ticker, year)
     return out.convert("RGB")
 
 
@@ -130,7 +152,8 @@ def frame_T3():
     canvas = canvas.convert("RGB")
     canvas = _place_side(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=(LEFT_BOX[2] - LEFT_BOX[0], LEFT_BOX[3] - LEFT_BOX[1])),
                           label="СКАЗАНО", year=2008)
-    canvas = _place_side(canvas, RIGHT_BOX, S.frame_src(S.MAIDAN, size=(RIGHT_BOX[2] - RIGHT_BOX[0], RIGHT_BOX[3] - RIGHT_BOX[1])),
+    # круг 2 (его слово: «сбылось» — розовое размытие — заменить на чистый план хроники)
+    canvas = _place_side(canvas, RIGHT_BOX, S.frame_src(S.PUTIN_A, size=(RIGHT_BOX[2] - RIGHT_BOX[0], RIGHT_BOX[3] - RIGHT_BOX[1])),
                           label="СБЫЛОСЬ", year=2026)
     word = S.text_layer_px(S.WORD_T3, "head", 160, WHITE, W / 2, 250, anchor="ms", track=0.02)  # круг 2: запас от верхней безопасной зоны
     out = C.over(canvas.convert("RGBA"), word)
