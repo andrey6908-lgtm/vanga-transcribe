@@ -25,7 +25,7 @@ FACE = [
 VOICE = [
     (0.15, "Watch this."),
     (5.00, "He gave me a rare egg. For free."),
-    (8.70, "Two hours? Nope."),
+    (8.30, "Two hours? Nope."),
     (9.75, "Epic fox! 387 a second!"),
 ]
 
@@ -50,8 +50,8 @@ def req(method, path, body=None, raw=False, timeout=240):
 
 def voice(n, text):
     mp3 = f"voice/v{n}.mp3"
-    if os.path.exists(mp3) and os.path.getsize(mp3) > 1000:
-        return mp3
+    if os.path.exists(mp3[:-4] + ".wav"):
+        return mp3[:-4] + ".wav"
     body = {"text": text, "include_timestamps": False, "auto_start": True,
             "elevenlabs_voice_id": EL_VOICE, "voice_engine": "elevenlabs",
             "voice_engine_settings": {"speed": SPEED}}
@@ -76,8 +76,13 @@ def voice(n, text):
     except Exception:
         audio = req("GET", st.get("result_download_url"), raw=True)
     open(mp3, "wb").write(audio)
-    print("voice", n, "%.1f КБ" % (len(audio) / 1024), flush=True)
-    return mp3
+    # срезаем тишину в начале и в конце клипа, иначе фразы «длиннее», чем звучат
+    wav = mp3[:-4] + ".wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
+         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05:"
+         "stop_periods=1:stop_threshold=-45dB:stop_silence=0.12", "-ar", "48000", wav])
+    print("voice", n, "%.1f КБ, %.2f с" % (len(audio) / 1024, dur(wav)), flush=True)
+    return wav
 
 def main():
     os.makedirs("voice", exist_ok=True)
