@@ -13,8 +13,8 @@ jobs:
           python - <<'EOF'
           import subprocess, whisper
           subprocess.run(["ffmpeg","-y","-v","error","-i","src.mp4","-vn","-ac","1","-ar","16000","a.wav"],check=True)
-          m = whisper.load_model("small", device="cpu")
-          r = whisper.transcribe(m, "a.wav", language="es", word_timestamps=True)
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, "a.wav", language="en", word_timestamps=True)
           for s in r["segments"]:
               print("SEG %.2f-%.2f %s" % (s["start"], s["end"], s["text"].strip()))
               for w in s.get("words", []):
