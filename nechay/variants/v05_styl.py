@@ -20,7 +20,7 @@ WHITE = (240, 240, 244)
 SPLIT_X = 960
 
 DECLARED_PX = {"T1": 54, "T2": 96, "T3": 220}
-TEXT_BOX_T2 = (60, 780, 898, 985)
+TEXT_BOX_T2 = (150, 780, 850, 985)
 TEXT_COLOR_T2 = WHITE
 
 
@@ -75,7 +75,10 @@ def frame_T2():
     canvas = _diptych(left, right)
     canvas = _headers(canvas)
     canvas = canvas.convert("RGBA")
-    lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
+    # круг 2 (найдено при проверке, не координатором): полная фраза в 2 строки по 96px НЕ влезает в
+    # половину экрана (958px) — ширина строк 1582-1611px при бюджете «половина минус поля» ~800px;
+    # оставлена ключевая часть цитаты (называет мольфара — то, ради чего кадр), без обрезки по буквам.
+    lines = ["карпатского", "мольфара…"]
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=30)   # гейт контраста (его слово 31.12)
     lays = [S.text_layer_px(ln.upper(), "head", 96, WHITE, 479, 860 + i * 110, anchor="ms", track=0.01)
             for i, ln in enumerate(lines)]
