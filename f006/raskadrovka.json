@@ -9723,7 +9723,7 @@
   "base": {
    "type": "video",
    "asset": "K479lkA6U8c",
-   "s0": 260,
+   "s0": 210,
    "motion": "zoom_in",
    "darken": 0.55,
    "cut_logo": "tr"
@@ -9750,7 +9750,7 @@
     "name": "shelest_bumagi"
    }
   ],
-  "note": "",
+  "note": "s0 260→210 (31.12: за концом клипа, чёрный кадр)",
   "music": null
  },
  {
@@ -10108,7 +10108,7 @@
   "base": {
    "type": "video",
    "asset": "faX4epBtE9s",
-   "s0": 330,
+   "s0": 305,
    "motion": "zoom_in",
    "cut_logo": "tr",
    "darken": 0.4
@@ -10147,7 +10147,7 @@
     "name": "shagi"
    }
   ],
-  "note": "",
+  "note": "s0 330→305 (31.12: за концом клипа, чёрный кадр)",
   "music": null
  },
  {
@@ -10730,7 +10730,7 @@
   "base": {
    "type": "video",
    "asset": "K479lkA6U8c",
-   "s0": 232,
+   "s0": 200,
    "motion": "pan_l",
    "cut_logo": "tr"
   },
@@ -10765,7 +10765,7 @@
     "name": "glukhoy_udar"
    }
   ],
-  "note": "",
+  "note": "s0 232→200 (31.12: за концом клипа, чёрный кадр)",
   "music": null
  },
  {
@@ -11292,7 +11292,7 @@
   "base": {
    "type": "video",
    "asset": "-YUOZOAGWXk",
-   "s0": 72,
+   "s0": 30,
    "motion": "pan_l"
   },
   "overlays": [
@@ -11326,7 +11326,7 @@
     "name": "glukhoy_udar"
    }
   ],
-  "note": "",
+  "note": "s0 72→30 (31.12: за концом клипа, чёрный кадр)",
   "music": null
  },
  {
