@@ -27,9 +27,14 @@ TEXT_BOX_T2 = (1119, 420, 1841, 636)
 TEXT_COLOR_T2 = (40, 30, 20)
 
 
-def _hillshade(im, seed=31, strength=0.3):
-    """круг 2 (его слово 31.12 — «карта плоская»): hillshade из шума — мягкие тени/светлые долины."""
-    n = S.perlin_bands(seed=seed, scale=34.0)
+def _hillshade(im, seed=31, strength=0.3, blur_radius=28):
+    """круг 3 (его слово 31.12 — «рельеф крупными пиксельными квадратами»): шум C.noise() — грубая
+    сетка, увеличенная BILINEAR (кусочно-линейно, без сглаживания) — на np.gradient() это читалось
+    гранями/квадратами. Шум теперь размывается GaussianBlur(28) ДО вычисления градиента — тени
+    становятся непрерывными мягкими пятнами, не плитками."""
+    n_img = Image.fromarray((S.perlin_bands(seed=seed, scale=34.0) * 255).astype(np.uint8), "L")
+    n_img = n_img.filter(ImageFilter.GaussianBlur(blur_radius))
+    n = np.asarray(n_img, np.float32) / 255.0
     gy, gx = np.gradient(n)
     shade = np.clip(0.5 - (gx + gy) * 7.0, 0.0, 1.0)
     a = np.asarray(im, np.float32)

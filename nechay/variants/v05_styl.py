@@ -31,6 +31,20 @@ def _sepia(im, amount=0.85):
     return S.grain_rgb(out, 0.4, 0.045)
 
 
+def _molfar_face_left():
+    """круг 3 (его слово 31.12, точный рецепт): ТОТ ЖЕ кадр, что слева в v05_T1 (полный, без vzoom-
+    кропа — там лицо видно у правого края), кроп по x от 52% до 100% ширины исходника, y 0-100%,
+    высота уже 1080 (без масштабирования), центрируется в левой половине (958 px)."""
+    full = _sepia(S.frame_src(S.MOLFAR_A))   # тот же вызов, что в frame_T1
+    w, h = full.size
+    x0 = int(round(0.52 * w))
+    crop = full.crop((x0, 0, w, h))
+    canvas = Image.new("RGB", (958, H), (0, 0, 0))
+    cw, ch = crop.size
+    canvas.paste(crop, ((958 - cw) // 2, (H - ch) // 2))
+    return canvas
+
+
 def _cold(im):
     a = np.asarray(im.convert("RGB"), np.float32)
     a[:, :, 2] = np.clip(a[:, :, 2] * 1.08, 0, 255)
@@ -49,8 +63,9 @@ def _diptych(left_im, right_im, cx_left=0.5, cx_right=0.5):
     canvas.paste(left, (0, 0))
     canvas.paste(right, (962, 0))
     canvas = canvas.convert("RGBA")
+    # круг 3 (его слово 31.12 — «линию усилить до видимой: белая 4px + свечение 30px, альфа 0.8»)
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).rectangle([SPLIT_X - 15, 0, SPLIT_X + 15, H], fill=(255, 255, 255, 190))
+    ImageDraw.Draw(glow).rectangle([SPLIT_X - 15, 0, SPLIT_X + 15, H], fill=(255, 255, 255, 204))
     glow = glow.filter(ImageFilter.GaussianBlur(16))
     line = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(line).rectangle([SPLIT_X - 2, 0, SPLIT_X + 2, H], fill=(255, 255, 255, 255))
@@ -74,8 +89,8 @@ def frame_T1():
 
 
 def frame_T2():
-    # круг 2 (его слово 31.12): стена/затылок — тесный кроп на лицо (как в v01 T2 круг 3, тот же план)
-    left = _sepia(S.frame_src(S.MOLFAR_A, vzoom=0.5, cx=0.5, cy=0.22))
+    # круг 3 (его слово 31.12): точный рецепт кропа лица — см. _molfar_face_left()
+    left = _molfar_face_left()
     right = S.frame_src(S.YASENOV)
     canvas = _diptych(left, right)
     canvas = _headers(canvas)
