@@ -27,12 +27,13 @@ jobs:
           sparse-checkout: |
             f006
             f009
+            f011/music
             .github/workflows
 
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: pip install -q numpy pillow
 
-      - name: куски блоков из релиза f006-proba
+      - name: куски блоков из релиза f006-proba + voice.wav из f006-voice
         env:
           GH_TOKEN: ${{ github.token }}
           BLOCKS: ${{ inputs.blocks }}
@@ -42,6 +43,8 @@ jobs:
             gh release download f006-proba -R andrey6908-lgtm/vanga-transcribe -p "K${b}.mp4" -D out --clobber
           done
           ls -la out
+          gh release download f006-voice -R andrey6908-lgtm/vanga-transcribe -p "voice.wav" -D voice --clobber
+          ls -la voice/voice.wav voice/timing.json
 
       - name: склейка + лист целого + громкость
         env:
