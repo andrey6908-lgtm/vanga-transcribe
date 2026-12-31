@@ -195,6 +195,18 @@ VARIANTS = {
   # 4. итог
   (S(a=14.9, b=END, speed=0.75, zoom=(1.0, 1.3), text="¡ZORRO ÉPICO!\n$387 por segundo", size=74, flash=True), ["bass", "cash"]),
  ],
+ "G_linejnyj": [
+  # ТОТ ЖЕ РОЛИК ПО ПОРЯДКУ: мёртвые места ускорены и с наездом, ничего не переставлено
+  (S(a=0.0, b=3.0, speed=3.0, zoom=(1.0, 1.15)), ["whoosh"]),                       # дорожка 3 с -> 1 с
+  (S(a=3.0, b=5.5, speed=1.5, zoom=(1.0, 1.1)), ["whoosh"]),                        # бег к базе
+  (S(a=5.5, b=6.6, zoom=(1.0, 1.2), text="Forest me REGALÓ\nun huevo raro", size=70), ["rise"]),
+  (S(a=6.6, b=10.8, speed=4.0, zoom=(1.2, 1.45), text="Forest me REGALÓ\nun huevo raro", size=70), ["whoosh"]),  # стояние 4 с -> 1 с
+  (S(a=10.8, b=11.6, zoom=(1.3, 1.2)), ["click"]),                                   # забираю
+  (S(a=11.6, b=12.4, flash=True), ["hit"]),                                          # «Has robado un huevo»
+  (S(a=12.4, b=14.0, zoom=(1.0, 1.1)), ["bass"]),                                    # взрыв
+  (S(a=14.0, b=14.9, zoom=(1.2, 1.45), text="¿Esperar 2 HORAS? No.", size=66), ["click"]),
+  (S(a=14.9, b=END, speed=0.85, zoom=(1.0, 1.25), text="¡ZORRO ÉPICO!\n$387 por segundo", size=70, flash=True), ["bass", "cash"]),
+ ],
 }
 
 if __name__ == "__main__":
