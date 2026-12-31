@@ -1,0 +1,30 @@
+name: vvp2_fetch
+# ВВП-2: материал по vvp2/assets.json (Commons + 2 находки агента kod) → перекодировка, измерение,
+# гейт качества (п.1.2.1 брифа), релиз vvp2-archiv + katalog_video.json. Генерации (pirog.png,
+# podlozhka.png) сюда не входят — их кладёт отдельный шаг gh release upload с H:.
+on: workflow_dispatch
+permissions:
+  contents: write
+env:
+  R: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+      - name: скачать, перекодировать, измерить, гейт качества
+        run: python3 vvp2/fetch.py
+      - name: контактный лист для кульминаций (сцены 3 пекарня/Каир, 12 ураган) — по секундам, глазами
+        run: |
+          mkdir -p sverka_kulm
+          for a in hronika_pekarnya hronika_prodazha_kaira hronika_uragan_navodnenie; do
+            ffmpeg -nostdin -loglevel error -i vvp2/archiv/$a.mp4 -vf "fps=1,scale=320:-1,tile=8x6" -frames:v 1 sverka_kulm/$a.jpg
+          done
+      - name: релиз vvp2-archiv
+        run: |
+          gh release view vvp2-archiv -R "$R" >/dev/null 2>&1 || gh release create vvp2-archiv -R "$R" -t "ВВП-2 — архив материала" -n "материал по assets.json"
+          gh release upload vvp2-archiv $(ls vvp2/archiv/*) vvp2/katalog_video.json -R "$R" --clobber
+          gh release upload vvp2-archiv sverka_kulm/*.jpg -R "$R" --clobber

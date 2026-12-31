@@ -15,6 +15,9 @@ from yadro.proekt import P
 from yadro.media import W, H, FPS, resolve_asset, vid, cover_fit, _parse_motion, _crop_src, motion_img, razmer
 import konteyner as KO
 import texts as T
+import karta as K
+import spidometr as SP
+import mozaika as MZ
 
 SS = C.SS
 SAFE_X, SAFE_Y = 96, 54
@@ -34,22 +37,32 @@ GREY = (160, 174, 204)
 CAPTION_TYPES = {"caption"}   # чем закрывается обязательная подпись под фото/хроникой
 
 
-# ───────────────────────────────────────── шрифт (системный DejaVu — простейшее прочтение,
-# бренд-шрифт в брифе не назван; см. доклад) и примитивы рисования поверх супер-сэмплинга C.SS
+# ───────────────────────────────────────── шрифт (Montserrat/Oswald — как в версии 1, решение
+# режиссёра п.5 круг 2) и примитивы рисования поверх супер-сэмплинга C.SS
 _fc = {}
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")   # fonts.sh кладёт сюда
 
 
-def font(px, bold=True):
+def font(px, bold=True, narrow=False):
+    """Montserrat/Oswald — те же, что в версии 1 (vvp/fonts.sh, решение режиссёра п.5, круг 2);
+    если fonts.sh ещё не прогнан (шрифтов нет на диске) — системный DejaVu, чтобы код не падал."""
     px = max(6, int(round(px)))
-    key = (px, bold)
+    key = (px, bold, narrow)
     if key in _fc:
         return _fc[key]
-    for p in (("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else
-               "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),):
-        if os.path.exists(p):
-            _fc[key] = ImageFont.truetype(p, px)
-            return _fc[key]
-    _fc[key] = ImageFont.load_default()
+    name = "Oswald" if narrow else "Montserrat"
+    p = os.path.join(FONTS, name + ".ttf")
+    if os.path.exists(p):
+        f = ImageFont.truetype(p, px)
+        try:
+            f.set_variation_by_axes([800.0 if bold else 400.0])
+        except Exception:
+            pass
+        _fc[key] = f
+        return f
+    dp = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else
+          "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    _fc[key] = ImageFont.truetype(dp, px) if os.path.exists(dp) else ImageFont.load_default()
     return _fc[key]
 
 
@@ -176,11 +189,12 @@ def render_base(base, t, dur, frame, size=None):
             raise RuntimeError("ДВИЖОК: нет файла фото %r (кадр %s)" % (asset, frame.get("id")))
         im = Image.open(path).convert("RGB")
         low = im.size[0] < 1600
-        if low and not base.get("full") and frame.get("kind") not in ("golos", "split"):
+        if (low or base.get("force_container")) and not base.get("full") and frame.get("kind") not in ("golos", "split"):
             def _src_img_fn(dt, _im=im):
                 return _crop_src(_im, base.get("crop"))
             TEMNO_MOZHNO = True
-            return KO.okno(_src_img_fn, im.size, t, dur, out_w, out_h, dim=float(base.get("darken", 0.0)))
+            layout = base.get("layout", "okno")
+            return KO.render(layout, _src_img_fn, im.size, t, dur, out_w, out_h, dim=float(base.get("darken", 0.0)))
         im = _crop_src(im, base.get("crop"))
         covered = cover_fit(im, out_w, out_h, crop_y=float(base.get("crop_y", 0.35)), t_seed=t, trim=False)
         img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.42, size=(out_w, out_h))
@@ -197,13 +211,14 @@ def render_base(base, t, dur, frame, size=None):
         v = vid(asset, path, src_start=s0, fps_read=max(1.0, fps_read))
         raw = v.at(t)
         low = raw.size[0] < 1000
-        if low and not base.get("full") and frame.get("kind") not in ("golos", "split"):
+        if (low or base.get("force_container")) and not base.get("full") and frame.get("kind") not in ("golos", "split"):
             fps_r = max(1.0, fps_read)
             def _src_img_fn(dt, _v=v, _asset=asset, _path=path, _s0=s0, _fps=fps_r):
                 r = _v.at(t) if dt == 0.0 else vid(_asset, _path, src_start=max(0.0, _s0 + dt), fps_read=_fps).at(t)
                 return _crop_src(r, base.get("crop"))
             TEMNO_MOZHNO = True
-            return KO.okno(_src_img_fn, raw.size, t, dur, out_w, out_h, dim=float(base.get("darken", 0.0)))
+            layout = base.get("layout", "okno")
+            return KO.render(layout, _src_img_fn, raw.size, t, dur, out_w, out_h, dim=float(base.get("darken", 0.0)))
         raw = _crop_src(raw, base.get("crop"))
         covered = cover_fit(raw, out_w, out_h, crop_y=float(base.get("crop_y", 0.35)), t_seed=t, trim=True)
         img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.42, size=(out_w, out_h))
@@ -446,24 +461,54 @@ def ov_chislo(ov, t, dur, frame):
     return C.done(im)
 
 
+_KARTA_CACHE = {}
+
+
+def _karta_osnova(pw, ph, countries):
+    key = (pw, ph, tuple(iso for iso, _ in countries))
+    if key not in _KARTA_CACHE:
+        base = K.world_base(pw, ph, sea=(16, 24, 46), land=(58, 72, 108))
+        for iso, col in countries:
+            K.highlight(base, iso, fill=col, outline=WHITE, width=2)
+        _KARTA_CACHE[key] = base.convert("RGBA")
+    return _KARTA_CACHE[key]
+
+
 def ov_karta(ov, t, dur, frame):
-    """карта — схематичная (две страны-метки на силуэте мира), не геодвижок politiki (п.1.2.10:
-    ничего из kanaly/politiki не копируется; настоящая картография — материал следующих кругов)."""
+    """НАСТОЯЩАЯ карта (решение режиссёра п.2, круг 2): страны Natural Earth (karta.py), не схема.
+    Люксембург — с выноской-лупой (крошечный на карте мира)."""
     im = C.layer(); d = ImageDraw.Draw(im)
     p = C.smoother(C.seg(t, 0, 0.45))
     if p <= 0.02:
         return C.done(im)
     pw, ph = 900, 420
     x0, y0 = W / 2 - pw / 2, SAFE_Y + 80
-    rr(d, (x0, y0, x0 + pw, y0 + ph), 16, fill=INK + (int(220 * p),))
-    points = ov.get("points") or [{"x": 0.28, "y": 0.4, "name": "kitay"}, {"x": 0.74, "y": 0.42, "name": "lyuksemburg"}]
-    for i, pt in enumerate(points):
-        pi = C.smoother(C.seg(t, 0.2 + i * 0.25, 0.65 + i * 0.25))
+    countries = ov.get("countries") or [("CHN", GOLD), ("LUX", MINT)]
+    osnova = C.alpha(_karta_osnova(pw, ph, countries), p)
+    im.alpha_composite(osnova.resize((pw * SS, ph * SS), Image.LANCZOS), (int(x0 * SS), int(y0 * SS)))
+    rr(d, (x0 - 4, y0 - 4, x0 + pw + 4, y0 + ph + 4), 16, outline=WHITE + (int(200 * p),), width=4)
+    labels = ov.get("points") or [{"iso": "CHN", "name": "kitay"}, {"iso": "LUX", "name": "lyuksemburg"}]
+    lux_lx, lux_ly, lux_pi = None, None, 0.0
+    for i, pt in enumerate(labels):
+        pi = C.smoother(C.seg(t, 0.25 + i * 0.3, 0.7 + i * 0.3))
         if pi <= 0.02:
             continue
-        x = x0 + pw * float(pt["x"]); y = y0 + ph * float(pt["y"])
-        circle(d, x, y, 12, fill=GOLD + (int(255 * pi),))
-        txt(d, x, y - 30, T.get(pt["name"]) if pt.get("name") in T.TXT else str(pt.get("name", "")), 26, WHITE + (int(255 * pi),), anchor="mm")
+        iso = pt.get("iso", "CHN")
+        mx, my = K.marker_xy(iso, pw, ph)
+        x, y = x0 + mx, y0 + my
+        circle(d, x, y, 9, fill=GOLD + (int(255 * pi),))
+        label = T.get(pt["name"]) if pt.get("name") in T.TXT else str(pt.get("name", ""))
+        if iso == "LUX":   # Люксембург крошечный — подпись и лупа выносятся в сторону (решение режиссёра п.2)
+            lux_lx, lux_ly, lux_pi = x0 + pw + 140, y0 + ph * 0.62, pi
+            line(d, (x, y), (lux_lx - 125, lux_ly), MINT + (int(255 * pi),), 3)
+            txt(d, lux_lx, lux_ly - 150, label, 30, MINT + (int(255 * pi),), anchor="mm")
+        else:
+            txt(d, x, y - 26, label, 28, GOLD + (int(255 * pi),), anchor="mm")
+    if lux_pi > 0.2:
+        size = 220
+        lup = C.alpha(K.lupa("LUX", size, fill=MINT), lux_pi)
+        lx, ly = int((lux_lx - size / 2) * SS), int((lux_ly - size / 2 - 95) * SS)
+        im.alpha_composite(lup.resize((size * SS, size * SS), Image.LANCZOS), (lx, ly))
     return C.done(im)
 
 
@@ -478,10 +523,63 @@ def ov_prizyv(ov, t, dur, frame):
     return C.done(im)
 
 
+def ov_spidometr(ov, t, dur, frame):
+    """3D-спидометр (решение режиссёра п.1, круг 2) — SP.render(), не chislo-заглушка."""
+    im = C.layer()
+    target = float(ov.get("value", 2.1)); maxv = float(ov.get("maxv", 5.0))
+    p = C.clamp(C.out_back(C.seg(t, 0.0, 0.5)))
+    vgrow = C.out_cubic(C.seg(t, 0.25, max(0.6, dur - 0.3)))
+    size = int(ov.get("size", 620))
+    gauge = SP.render(target * vgrow, maxv, size=560)
+    s = max(0.03, p)
+    tw = max(1, int(size * s))
+    gauge = gauge.resize((tw, tw), Image.LANCZOS)
+    gauge = C.alpha(gauge, C.clamp(p * 1.3))
+    cx, cy = zone_xy(ov.get("zone", "center"))
+    im.alpha_composite(gauge.resize((tw * SS, tw * SS), Image.LANCZOS), (int(cx * SS - tw * SS / 2), int(cy * SS - tw * SS / 2)))
+    label = _text_of(ov)
+    if label and vgrow > 0.4:
+        d = ImageDraw.Draw(im)
+        txt(d, cx, cy + size * 0.42, label, int(ov.get("px", 70)), GOLD + (int(255 * C.seg(vgrow, 0.4, 0.8)),), anchor="mm")
+    return C.done(im)
+
+
+def ov_mozaika(ov, t, dur, frame):
+    """мозаика из плиток-стоп-кадров (решение режиссёра п.3, круг 2): сборка в сетку за `assemble`
+    секунд, дальше (если план длиннее) — схлопывание к центру."""
+    assets = ov.get("assets") or []
+    if not assets:
+        return None
+    n = int(ov.get("n", 28))
+    cell = int(ov.get("cell", 110))
+    assemble = float(ov.get("assemble", 0.8))
+    tiles = MZ.build(assets, n, max(10, cell - 10))
+    grid = MZ.grid_positions(n, cell)
+    scatter = MZ.scatter_positions(n, spread=cell * 6)
+    cx, cy = W / 2, int(H * 0.46)
+    if t < assemble:
+        k = C.out_cubic(C.seg(t, 0, assemble)); collapse = 1.0
+    else:
+        k = 1.0; collapse = 1.0 - C.out_cubic(C.seg(t, assemble, min(dur, assemble + 0.45)))
+    a_all = C.clamp(t / 0.15)
+    flat = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for (gx, gy), (sx, sy), tile in zip(grid, scatter, tiles):
+        x = cx + (sx + (gx - sx) * k) * collapse
+        y = cy + (sy + (gy - sy) * k) * collapse
+        sc = max(0.02, collapse)
+        tw = max(1, int(tile.width * sc))
+        tsm = tile if sc >= 0.98 else tile.resize((tw, tw), Image.LANCZOS)
+        if a_all < 1:
+            tsm = C.alpha(tsm, a_all)
+        flat.alpha_composite(tsm, (int(x - tw / 2), int(y - tw / 2)))
+    return flat
+
+
 OVERLAY = {
     "plashka": ov_plashka, "strelka": ov_strelka, "ikonka": ov_ikonka, "chislo": ov_chislo,
     "grafik": ov_grafik, "vesy": ov_vesy, "chek": ov_chek, "karta": ov_karta, "citata": ov_citata,
-    "prizyv": ov_prizyv, "caption": ov_caption, "zapret": ov_zapret,
+    "prizyv": ov_prizyv, "caption": ov_caption, "zapret": ov_zapret, "spidometr": ov_spidometr,
+    "mozaika": ov_mozaika,
 }
 
 DIM_BY_TYPE = {"karta": 0.25, "chek": 0.3, "citata": 0.3}

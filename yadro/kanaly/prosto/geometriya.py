@@ -8,13 +8,13 @@ from PIL import Image, ImageDraw
 import sceny as S
 
 # наложения, которые несут текст (гейты полей/кегля/текст-на-текст)
-TEXT_TYPES = {"plashka", "strelka", "chislo", "vesy", "chek", "karta", "citata", "prizyv", "caption", "zapret", "grafik"}
+TEXT_TYPES = {"plashka", "strelka", "chislo", "vesy", "chek", "karta", "citata", "prizyv", "caption", "zapret", "grafik", "spidometr"}
 CAPTION_EXEMPT = {"caption"}          # подпись кто/что·год·источник — от 32px, не 44px
 PODPIS = S.CAPTION_TYPES              # чем закрывается обязательная подпись под фото/хроникой
 POLYA = (S.SAFE_X, S.SAFE_Y)
 
 DEFAULT_PX = {"plashka": 44, "strelka": 44, "vesy": 44, "chek": 44, "karta": 44, "citata": 44,
-              "prizyv": 64, "caption": 32, "zapret": 44, "grafik": 44}
+              "prizyv": 64, "caption": 32, "zapret": 44, "grafik": 44, "spidometr": 70}
 
 VSTAVKI = {"karta", "chek"}                    # закрывают живой кадр собой целиком — не больше двух подряд
 NE_NA_CHYORNOM = {"karta", "chek", "citata"}   # занимают часть/весь кадр — нужна живая база под ними
@@ -103,6 +103,9 @@ def rect_for(ov, frame):
         pw, ph = int(S.W * 0.6), 260
         x0 = S.SAFE_X + 60
         return (x0, S.H * 0.58 - ph, x0 + pw, S.H * 0.58)
+    if typ == "spidometr":
+        cx, cy = S.zone_xy(ov.get("zone", "center")); r = int(ov.get("size", 620)) / 2
+        return (cx - r, cy - r, cx + r, cy + r + 80)
     if typ == "prizyv":
         pw, ph = 900, 220
         return (S.W / 2 - pw / 2, S.H * 0.74 - ph / 2, S.W / 2 + pw / 2, S.H * 0.74 + ph / 2)

@@ -1,0 +1,254 @@
+[
+ {
+  "id": "hronika_nyu_york",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_views_of_Downtown_Manhattan%2C_New_York_City%2C_USA_in_the_morning_including_Freedom_Tower%2C_One_World_Trade%2C_Manhattan_Skyline.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 3.0",
+  "scena": 1,
+  "chto": "Нью-Йорк, аэросъёмка Манхэттена (утро)",
+  "s0": 0.0
+ },
+ {
+  "id": "foto_shanhay",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Shanghai%2C_China_skyline.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 4.0",
+  "scena": 1,
+  "chto": "Шанхай, скайлайн, фото высокого разрешения вариант 2"
+ },
+ {
+  "id": "hronika_berlin",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/BERLIN_VIA_DRONE_by_STUDIO_K.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 3.0",
+  "scena": 1,
+  "chto": "Берлин, облёт дроном вариант 2",
+  "s0": 0.0
+ },
+ {
+  "id": "foto_san_paulu",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Sao_Paulo_Brazil_Skyline_Aerial%2C_December_2024.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC0",
+  "scena": 1,
+  "chto": "Сан-Паулу, фото скайлайна (дрон, декабрь 2024)"
+ },
+ {
+  "id": "foto_dubay",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/A_view_of_Dubai%27s_skyline.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 4.0 (Chatax902)",
+  "scena": 1,
+  "chto": "Дубай, вид на скайлайн (найдено агентом kod взамен спутникового таймлапса)"
+ },
+ {
+  "id": "foto_kassa_chek",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/REMA_1000_Supermarket_interior_grocery_store_T%C3%B8nsberg%2C_Norway_2017-11-03_cashier_checkout_a.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 4.0",
+  "scena": 2,
+  "chto": "Касса супермаркета крупным планом (Норвегия)"
+ },
+ {
+  "id": "hronika_pekarnya",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Making_bread_in_Armenia.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 2.0",
+  "scena": 3,
+  "chto": "Выпечка хлеба, Армения (ручной труд, крупные планы рук/хлеба)",
+  "s0": 6.0
+ },
+ {
+  "id": "hronika_prodazha_kaira",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Street_Vendors_of_Cairo.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 4.0",
+  "scena": 3,
+  "chto": "Уличные торговцы Каира (обмен товар-деньги) вариант 2",
+  "s0": 40.0
+ },
+ {
+  "id": "hronika_parikmakher",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/A_barbing_Salon.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 4.0",
+  "scena": 4,
+  "chto": "Парикмахерская/барбершоп (контейнер)",
+  "s0": 2.0,
+  "force_container": true
+ },
+ {
+  "id": "hronika_vrach",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Donning_PPE-_Put_on_Surgical_Hood_CDC10.webm",
+  "istochnik": "Wikimedia Commons (источник — CDC)",
+  "licenziya": "CC BY-SA 4.0",
+  "scena": 4,
+  "chto": "Врач/медицинская защита (контейнер)",
+  "s0": 2.0,
+  "force_container": true
+ },
+ {
+  "id": "hronika_programmist",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Writing_to_Files_in_Python.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 3.0",
+  "scena": 4,
+  "chto": "Программист, код на экране (контейнер)",
+  "s0": 1.0,
+  "force_container": true
+ },
+ {
+  "id": "hronika_zavod",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Smithy-_steel_forging_%282%29.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 3.0",
+  "scena": 4,
+  "chto": "Литьё/ковка стали, завод (контейнер)",
+  "s0": 4.0,
+  "force_container": true
+ },
+ {
+  "id": "foto_bankovskoe_hranilishche",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Cleveland_FRB_Vault_Door.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 2.5",
+  "scena": 5,
+  "chto": "Хранилище Федерального резервного банка Кливленда (дверь хранилища)"
+ },
+ {
+  "id": "foto_staryy_velosiped",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/1950_Schwinn_Spitfire.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 2.0",
+  "scena": 7,
+  "chto": "Винтажный велосипед Schwinn Spitfire 1950"
+ },
+ {
+  "id": "foto_1950e_zhenschina",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Portrait%2C_lady%2C_posture%2C_smile%2C_summer_dresses%2C_earring%2C_belt_Fortepan_22370.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 3.0",
+  "scena": 8,
+  "chto": "Портрет женщины, 1950-е (Fortepan, архив)"
+ },
+ {
+  "id": "foto_kuhnya_1952",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kitchen_and_Living_Room%2C_Dr._Charles_and_Judith_Heidelberger_House%2C_1952.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC0",
+  "scena": 9,
+  "chto": "Кухня, 1952, архивное фото (ч/б)"
+ },
+ {
+  "id": "hronika_uragan_navodnenie",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/St._Lucia_Irma_Waves.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 3.0",
+  "scena": 12,
+  "chto": "Волны урагана Ирма у Сент-Люсии (кульминация удара)",
+  "s0": 10.0
+ },
+ {
+  "id": "hronika_stroyka_krany",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Chicago_Apple_Store_Construction_Timelapse_2017-03-13_through_2017-03-24_4K.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 3.0",
+  "scena": 13,
+  "chto": "Таймлапс стройки, Чикаго (краны, бетон)",
+  "s0": 2.0
+ },
+ {
+  "id": "hronika_tysyachi_rabochih",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_16.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 4.0",
+  "scena": 13,
+  "chto": "Стройка с рабочими, Лондон (много людей на площадке)",
+  "s0": 2.0
+ },
+ {
+  "id": "hronika_tolpa_ulica",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Pedestrians_in_Buchanan_Street%2C_Glasgow.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 3.0",
+  "scena": 15,
+  "chto": "Пешеходы на Бьюкенен-стрит, Глазго (толпа)",
+  "s0": 5.0
+ },
+ {
+  "id": "foto_shanhay_ulica",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Streets_of_Shanghai%2C_China%2C_East_Asia-2.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 3.0",
+  "scena": 17,
+  "chto": "Улицы Шанхая (архив фото)"
+ },
+ {
+  "id": "foto_lyuksemburg_ulica",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Grund%2C_Luxembourg_City_%2854540538196%29.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC0",
+  "scena": 17,
+  "chto": "Улицы Люксембурга, квартал Грунд (архив фото)"
+ },
+ {
+  "id": "foto_polki_magazina",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Grocery_Store_Aisle%2C_vermont.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 4.0",
+  "scena": 18,
+  "chto": "Полки продуктового магазина, Вермонт США (не российский)"
+ },
+ {
+  "id": "foto_gorod_zakat",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Shanghai_-_Skyline_Sunset_0057.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY-SA 3.0",
+  "scena": 21,
+  "chto": "Шанхай, скайлайн на закате (фото)"
+ },
+ {
+  "id": "hronika_gorod_noch",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Time_Lapse_Sunset_4K_4096x2304.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 3.0",
+  "scena": 21,
+  "chto": "Таймлапс заката (небо, универсальный фон) вариант 2",
+  "s0": 0.0
+ },
+ {
+  "id": "foto_1950e_domashnyaya_rabota",
+  "type": "photo",
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Demonstrating_to_each_other_correct_posture_in_housework_-_NARA_-_197185.tif?width=1600",
+  "istochnik": "Wikimedia Commons (NARA)",
+  "licenziya": "Public domain",
+  "scena": 11,
+  "chto": "Демонстрация правильной осанки при домашней работе (ок. 1942, NARA) — другой кадр, не портрет сцены 8",
+  "kontejner": true
+ }
+]
