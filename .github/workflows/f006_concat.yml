@@ -11,6 +11,10 @@ on:
         description: "шаг листа целого, секунды"
         required: false
         default: "5"
+      whisper:
+        description: "расшифровка целого whisper: 1/0"
+        required: false
+        default: "1"
 permissions:
   contents: write
 jobs:
@@ -49,12 +53,14 @@ jobs:
           cat out/celoe_report.json
 
       - name: аудио для расшифровки
+        if: ${{ inputs.whisper == '1' }}
         run: |
           cd f006
           ffmpeg -y -loglevel error -i out/Limonov_CELIKOM.mp4 -ac 1 -ar 16000 out/celoe_audio.wav
           ls -la out/celoe_audio.wav
 
       - name: расшифровка (whisper medium) + сверка с текстом
+        if: ${{ inputs.whisper == '1' }}
         run: |
           cd f006
           pip install -q -U openai-whisper
@@ -81,11 +87,14 @@ jobs:
               return re.sub(r"\s+", " ", s).strip()
 
           a, b = norm(text_orig), norm(text_whisper)
-          ratio = difflib.SequenceMatcher(None, a.split(), b.split()).ratio()
-          report = {"orig_words": len(a.split()), "whisper_words": len(b.split()),
-                    "word_match_ratio": round(ratio, 4)}
+          a_words, b_words = a.split(), b.split()
+          coverage = (len(set(a_words) & set(b_words)) / len(set(a_words))) if a_words else 0.0
+          seq_ratio = difflib.SequenceMatcher(None, a_words, b_words).ratio()
+          report = {"orig_words": len(a_words), "whisper_words": len(b_words),
+                    "word_coverage": round(coverage, 4), "seq_ratio": round(seq_ratio, 4)}
           json.dump(report, open("out/celoe_sverka.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-          print("СВЕРКА РАСШИФРОВКИ: совпадение слов %.1f%% (ориг. слов=%d, whisper слов=%d)" % (ratio * 100, len(a.split()), len(b.split())))
+          print("СВЕРКА РАСШИФРОВКИ: покрытие слов ориг. %.1f%%, seq_ratio %.1f%% (ориг. слов=%d, whisper слов=%d)" %
+                (coverage * 100, seq_ratio * 100, len(a_words), len(b_words)))
           PYEOF
           cat out/celoe_sverka.json
 

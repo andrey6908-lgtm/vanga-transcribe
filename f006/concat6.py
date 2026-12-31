@@ -86,7 +86,21 @@ def check_loudness(path):
             lra = line.split()[1]
         elif line.startswith("Peak:") and "dBFS" in line:
             true_peak = line.split()[1]
-    return {"integrated_lufs": integrated, "lra": lra, "true_peak_dbfs": true_peak, "raw_tail": log[-2000:]}
+    return {"integrated_lufs": integrated, "lra": lra, "true_peak_dbfs": true_peak}
+
+
+TARGET_LUFS = -14.0
+
+
+def apply_gain(path, gain_db):
+    """видео копией, звук заново: volume + alimiter (лимитер держит пик <= -1 dBTP), затем
+    заменяет исходный файл результатом (os.replace)."""
+    tmp = path + ".loud_tmp.mp4"
+    af = "volume=%.2fdB,alimiter=limit=0.891:attack=5:release=50:level=false" % gain_db
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", path,
+                    "-c:v", "copy", "-af", af,
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", tmp], check=True)
+    os.replace(tmp, path)
 
 
 def main():
@@ -104,14 +118,30 @@ def main():
     print("СКЛЕЙКА: %d кусков -> %s" % (len(parts), a.out))
     concat_blocks(parts, a.out)
     dur = ffprobe_duration(a.out)
+    print("ЦЕЛОЕ: %.1f с" % dur)
+
+    loud_before = check_loudness(a.out)
+    print("ГРОМКОСТЬ ДО: integrated=%s LUFS, LRA=%s, true_peak=%s dBFS" %
+          (loud_before["integrated_lufs"], loud_before["lra"], loud_before["true_peak_dbfs"]))
+    gain_db = TARGET_LUFS - float(loud_before["integrated_lufs"])
+    gain_db = max(-20.0, min(20.0, gain_db))
+    print("ГРОМКОСТЬ: цель %.1f LUFS, gain=%.2f дБ" % (TARGET_LUFS, gain_db))
+    apply_gain(a.out, gain_db)
     size = os.path.getsize(a.out)
-    print("ЦЕЛОЕ: %.1f с, %d байт" % (dur, size))
+    loud_after = check_loudness(a.out)
+    print("ГРОМКОСТЬ ПОСЛЕ: integrated=%s LUFS, LRA=%s, true_peak=%s dBFS" %
+          (loud_after["integrated_lufs"], loud_after["lra"], loud_after["true_peak_dbfs"]))
+    out_of_norm = abs(float(loud_after["integrated_lufs"]) - TARGET_LUFS) > 1.0
+
     sheets = make_sheet(a.out, os.path.join(OUT, "celoe"), step=a.step)
     print("ЛИСТ ЦЕЛОГО: %d листов -> %s" % (len(sheets), ", ".join(sheets)))
-    loud = check_loudness(a.out)
-    print("ГРОМКОСТЬ: integrated=%s LUFS, LRA=%s, true_peak=%s dBFS" % (loud["integrated_lufs"], loud["lra"], loud["true_peak_dbfs"]))
-    report = {"duration_s": dur, "size_bytes": size, "sheets": sheets, "loudness": loud}
+
+    report = {"duration_s": dur, "size_bytes": size, "sheets": sheets,
+              "loudness_before": loud_before, "gain_db": round(gain_db, 2), "loudness": loud_after}
     json.dump(report, open(os.path.join(OUT, "celoe_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if out_of_norm:
+        print("ГРОМКОСТЬ: вне нормы")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
