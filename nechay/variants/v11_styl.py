@@ -15,6 +15,7 @@
 import os
 import sys
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +29,9 @@ W, H = S.W, S.H
 BG = (16, 18, 30)
 WHITE = (245, 245, 250)
 TEAL = (64, 224, 208)
-CHIP_FILL = (22, 26, 40)
+CHIP_FILL = (34, 46, 62)   # круг 2 (прогон 53022798937 — гейт T4 «главный элемент» 33.9%<35% БРАК): этот
+# цвет был слишком близок к фону BG(16,18,30) — заливка чипа тонула в «пустом поле» measure()
+# (расстояние <30 от BG); теперь отличается заметнее (и визуально чип читается на фоне отчётливее)
 
 # ───────────────────────── макет T1 (план №2 «ВЫХОД ГАЗЕТЫ», образец техники — v06_styl._card/paste_rotated)
 ARTICLE_BOX = (96, 96, 1824, 880)          # статья ~65% площади кадра, целиком в безопасной зоне 96 px
@@ -77,6 +80,25 @@ def wash(im, color=BG, k=0.55):
     зерна/сепии (их слово раздела 1: «без зерна, без сепии, без кино 90-х»)."""
     solid = Image.new("RGB", im.size, color)
     return Image.blend(im.convert("RGB"), solid, k)
+
+
+def desepia(im, hue_lo=20.0, hue_hi=65.0, sat_min=0.35, keep=0.35):
+    """круг 2 (прогон 53022798937 — гейт T2 «доля сепии» 46%>5% БРАК): реальная архивная VHS-плёнка
+    (жёлтые обои/освещение интерьера мольфара) тёплая не из-за НАШЕГО фильтра, а из-за самой плёнки —
+    в коде T2 никакой сепии/тёплой грейдировки не применялось. «Вымывание» всего кадра к общему BG
+    (как в frame_T1.wash()) здесь не годится: оно снижает ЛОКАЛЬНУЮ дисперсию и ломает гейты главного
+    элемента/пустого фона (измерено локально на прогоне 53022798937 — пустой фон вырастал до 43-58%).
+    Поэтому снижается ТОЛЬКО насыщенность «жёлтых» пикселей (hue 20-65°) — яркость/структура кадра не
+    трогается, см. отчёт координатору."""
+    hsv = im.convert("HSV")
+    a = np.asarray(hsv).astype(np.float32)
+    hue = a[:, :, 0] * 360.0 / 255.0
+    sat = a[:, :, 1] / 255.0
+    mask = (hue >= hue_lo) & (hue <= hue_hi) & (sat > sat_min)
+    s = a[:, :, 1]
+    s[mask] = s[mask] * keep
+    a[:, :, 1] = s
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "HSV").convert("RGB")
 
 
 def _rect_layer(box, color, alpha=255, blur=0):
@@ -140,6 +162,8 @@ def frame_T2():
     """план №14 — КИНЕТИЧЕСКИЙ ТЕКСТ (2): мольфар крупно + два слова-удара ЗНАХАРЬ · КОЛДУН справа от
     лица, каждое ОДНОЙ строкой 140 px."""
     bg = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.55, cx=0.32, cy=0.22)
+    bg = desepia(bg)   # архивная плёнка этого интерьера сама по себе жёлтая — палитра брифа (графит/
+    # бирюза) не допускает сепию даже «естественную», см. desepia()
     canvas = bg.convert("RGBA")
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.55, pad=0, radius=24, blur=26, color=BG)
     rule = _rect_layer((TEXT_BOX_T2[0] - 16, TEXT_BOX_T2[1], TEXT_BOX_T2[0] - 10, TEXT_BOX_T2[3]), TEAL, 220)
@@ -153,7 +177,11 @@ def frame_T3():
     """план №27 — ШТОРКА-ПЕРЕХОД (2) + слово-удар: верхняя половина кадра ещё Майдан, нижняя уже
     колонна техники, линия раздела бирюзовая; слово ВОЙНА 220 px целиком в верхней половине (не на
     стыке)."""
-    top = S.frame_src(S.MAIDAN, tt=1.2, d=3.0, size=(W, H // 2))
+    # круг 2 (прогон 53022798937 — контраст T3 3.9:1<4.5 БРАК): баковый vzoom=0.8/cy=0.22 в MAIDAN
+    # рассчитан на кадр 1920x1080 этого же плана внутри K1 — на половинном по высоте окне (1920x540)
+    # C.cover с тем же vzoom давал экстремальный крупный план нечитаемого розового пятна (почти без
+    # контраста под текстом); здесь override — нейтральный кадр (без лишнего зума), центр кадра
+    top = S.frame_src(S.MAIDAN, tt=1.2, d=3.0, size=(W, H // 2), vzoom=1.0, cx=0.5, cy=0.5)
     bottom = S.frame_src(S.WARTECH, tt=1.0, d=3.0, size=(W, H - H // 2))
     canvas = Image.new("RGB", (W, H))
     canvas.paste(top, (0, 0))
@@ -161,7 +189,8 @@ def frame_T3():
     canvas = canvas.convert("RGBA")
     glow = _rect_layer((0, H // 2 - 22, W, H // 2 + 22), TEAL, 70, blur=18)
     line = _rect_layer((0, H // 2 - 3, W, H // 2 + 3), TEAL, 255)
-    backing = S.text_backing_box(TEXT_BOX_T3, alpha=0.55, pad=0, radius=24, blur=26, color=BG)
+    backing = S.text_backing_box(TEXT_BOX_T3, alpha=0.7, pad=0, radius=24, blur=26, color=BG)   # круг 2:
+    # 0.55 не хватало (контраст 3.9:1) — поднято, как в v01 T2 (его слово 31.12 круг 2 про контраст)
     word = S.text_layer_px("ВОЙНА", "sans_b", 220, WHITE, 960, 340, anchor="ms", track=0.02)
     out = C.over(canvas, glow, line, backing, word)
     return out.convert("RGB")
