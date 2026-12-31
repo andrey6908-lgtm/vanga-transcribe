@@ -60,11 +60,16 @@ def _declared_px(py_path):
     return None
 
 
-def _block_variance(gray, block=24):
-    h, w = gray.shape
-    bh, bw = h // block, w // block
-    cropped = gray[:bh * block, :bw * block].reshape(bh, block, bw, block)
-    return cropped.std(axis=(1, 3))
+def _bg_color(arr):
+    """цвет фона — средний цвет самого тёмного из четырёх углов (кадры этого задания почти всегда
+    несут чёрные полосы/тёмную комнату/виньетку по углам; простая локальная дисперсия подводит на
+    стилизованной ПОЛНОЭКРАННОЙ графике одного цвета — карта/стена/зал и т.п. тоже «плоские» по
+    дисперсии, хотя брифу это и есть «главный элемент» — см. отчёт координатору)."""
+    h, w, _ = arr.shape
+    p = 40
+    corners = [arr[:p, :p], arr[:p, w - p:], arr[h - p:, :p], arr[h - p:, w - p:]]
+    cols = [c.reshape(-1, 3).mean(axis=0) for c in corners]
+    return min(cols, key=lambda c: c.sum())
 
 
 def _largest_component(mask):
@@ -90,11 +95,19 @@ def _largest_component(mask):
     return best
 
 
-def measure(path, flat_thresh=10.0):
-    im = Image.open(path).convert("L")
-    gray = np.asarray(im, np.float32)
-    var = _block_variance(gray, 24)
-    flat_mask = var < flat_thresh
+def measure(path, color_thresh=30.0, block=24):
+    """«пустой фон» = блоки, чей средний цвет близок к цвету фона (самый тёмный угол — полосы/зал/
+    виньетка); «главный элемент» = крупнейшая связная область блоков, ОТЛИЧНЫХ от фона (это и видео-
+    план, и сплошная карта/стена во весь кадр, и текст — всё, что не фон, см. _bg_color)."""
+    im = Image.open(path).convert("RGB")
+    arr = np.asarray(im, np.float32)
+    h, w, _ = arr.shape
+    bg = _bg_color(arr)
+    bh, bw = h // block, w // block
+    cropped = arr[:bh * block, :bw * block].reshape(bh, block, bw, block, 3)
+    block_mean = cropped.mean(axis=(1, 3))
+    dist = np.sqrt(((block_mean - bg) ** 2).sum(axis=2))
+    flat_mask = dist < color_thresh
     empty_frac = float(flat_mask.mean())
     content_mask = ~flat_mask
     comp = _largest_component(content_mask)

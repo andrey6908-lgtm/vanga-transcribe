@@ -49,10 +49,10 @@ def frame_T1():
 
 
 def frame_T2():
-    bg = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.35, cx=0.5, cy=0.32)
+    bg = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.45, cx=0.5, cy=0.18)
     canvas = _finish(bg).convert("RGBA")
     xs = (-60, 0, 60)
-    ys = (470, 540, 610)
+    ys = (390, 570, 750)   # круг 1: строки 150px накладывались друг на друга при шаге 70px — разнесены на 180px
     lays = []
     for (ln, dx, y) in zip(S.QUOTE_T2_LINES, xs, ys):
         lays.append(S.text_layer_px(ln.upper(), "head", 150 if len(ln) < 18 else 118, AMBER,
