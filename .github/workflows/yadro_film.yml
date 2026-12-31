@@ -5,6 +5,7 @@ on:
     inputs:
       proekt: {description: "путь к proekt.json", required: true}
       chastey: {description: "на сколько кусков делить", default: "8"}
+      kuski: {description: "пересчитать только эти куски, например [7]; пусто — все", default: ""}
 permissions:
   contents: write
 env:
@@ -25,7 +26,7 @@ jobs:
       - run: python3 -m yadro.skleyka --zvuk
       - run: python3 -m yadro.materialy --komplekt
       - id: k
-        run: python3 -c "import json; print('kuski=' + json.dumps(list(range(int('${{ inputs.chastey }}')))))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json; print('kuski=' + json.dumps(json.loads('${{ inputs.kuski }}' or '0') or list(range(int('${{ inputs.chastey }}')))))" >> "$GITHUB_OUTPUT"
       - run: python3 -m yadro.relizy vylozhit chasti out/zvuk.wav out/urovni.txt
   kusok:
     needs: podgotovka

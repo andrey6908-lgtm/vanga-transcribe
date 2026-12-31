@@ -15,6 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy pillow && python3 -m yadro.imena
+      - name: строка титров, уходящая за верх кадра, рисуется (пробел при y ≈ −3 ронял рендер)
+        run: |
+          python3 - <<'E'
+          from PIL import Image, ImageDraw
+          from yadro import kanal
+          C = kanal.S.C
+          d = ImageDraw.Draw(Image.new("RGBA", (400, 200))); f = C.font("head_r", 88); y = -3 + 1e-12
+          try: d.text((10, y), " ", font=f, anchor="ls"); print("голый пробел: рисуется")
+          except ValueError as e: print("голый пробел: падает —", e)
+          C.tracked(d, 10, y, "а б", f, (255,) * 4); print("строка с пробелом: рисуется")
+          E
   kadry:
     needs: kod
     runs-on: ubuntu-latest

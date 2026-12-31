@@ -102,7 +102,10 @@ def tracked(d, x, y, text, fnt, fill, track=0.0, anchor="ls", stroke_width=0, st
     elif anchor[0] == "r":
         x -= tw
     for ch in text:
-        d.text((x, y), ch, font=fnt, fill=fill, anchor="ls", stroke_width=stroke_width, stroke_fill=stroke_fill)
+        # пробел не рисуем: у него нулевая высота, и при y чуть больше целого отрицательного (строка титров
+        # уходит за верх кадра) Pillow округляет её до −1 и падает «bad image size»
+        if not ch.isspace():
+            d.text((x, y), ch, font=fnt, fill=fill, anchor="ls", stroke_width=stroke_width, stroke_fill=stroke_fill)
         x += d.textlength(ch, font=fnt) + track * fnt.size
     return tw
 
