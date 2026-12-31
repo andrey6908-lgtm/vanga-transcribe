@@ -14,7 +14,7 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "s0": 1.0,
+   "s0": 2.0,
    "note": "хроника города"
   },
   "overlays": [
@@ -145,7 +145,7 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "s0": 1.0,
+   "s0": 3.0,
    "note": "хроника города"
   },
   "overlays": [

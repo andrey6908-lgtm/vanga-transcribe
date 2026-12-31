@@ -106,9 +106,11 @@ def build(timing):
 
     # 1 — пять городов (круг 3 п.Б: подписи городов УБРАНЫ — счётчик крупнее и так несёт смысл;
     # Берлин заменён на цветной дрон Темпельхофер Фельд, дОбор координатора 31.12 — ч/б STUDIO K
-    # подтверждён стоп-кадрами как брак на всём протяжении, снят совсем).
-    cities = [("hronika_nyu_york", "video", 1.0), ("foto_shanhay", "photo", None),
-              ("foto_dubay", "photo", None), ("hronika_berlin", "video", 1.0), ("foto_san_paulu", "photo", None)]
+    # подтверждён стоп-кадрами как брак на всём протяжении, снят совсем). s0 Нью-Йорка — починка
+    # (прогон 53022949579 упал: «почти чёрный кадр» на s0=1.0, круг 2 уже находил тёмный интро-кадр
+    # 0-1с у этого исходника — вернул проверенные 2.0); Берлин — новый исходник, s0 с запасом.
+    cities = [("hronika_nyu_york", "video", 2.0), ("foto_shanhay", "photo", None),
+              ("foto_dubay", "photo", None), ("hronika_berlin", "video", 3.0), ("foto_san_paulu", "photo", None)]
     for i, (asset, typ, s0) in enumerate(cities):
         a, b = sub(1, 1, i, 5, g)
         val = 110 * (i + 1) / 5.0
