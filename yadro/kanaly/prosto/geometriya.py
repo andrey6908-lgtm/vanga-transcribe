@@ -104,25 +104,26 @@ def rect_for(ov, frame):
         pw, ph = (S.W - 2 * S.SAFE_X - 20, S.H - 2 * S.SAFE_Y - 20) if full else (900, 420)
         y0 = S.H / 2 - ph / 2 if full else S.SAFE_Y + 80
         return (S.W / 2 - pw / 2, y0, S.W / 2 + pw / 2, y0 + ph)
-    if typ == "citata":
-        pw, ph = 820, 300
+    if typ == "citata":   # круг 4 п.2 S11: ≥50% ширины кадра, кегль 44, 2-3 строки (ov_citata ровно)
+        pw, ph = 1020, 420
         return (S.W / 2 - pw / 2, S.H / 2 - ph / 2, S.W / 2 + pw / 2, S.H / 2 + ph / 2)
-    if typ == "vesy":
-        pw, ph = 1100, 420
+    if typ == "vesy":   # круг 4: чаши (±230 от конца коромысла beam_w=880) торчат за прежний бокс 1100 — расширено
+        pw, ph = 1380, 460
         return (S.W / 2 - pw / 2, S.H * 0.5 - ph / 2, S.W / 2 + pw / 2, S.H * 0.5 + ph / 2)
-    if typ == "grafik":
-        pw, ph = int(S.W * 0.6), 260
-        x0 = S.SAFE_X + 60
-        return (x0, S.H * 0.58 - ph, x0 + pw, S.H * 0.58)
+    if typ == "grafik":   # круг 4: график — СПРАВА, 1/3 высоты кадра (ov_grafik ровно)
+        pw, ph = int(S.W * 0.32), int(S.H / 3)
+        x0 = S.W - S.SAFE_X - 60 - pw
+        return (x0, S.H * 0.62 - ph, x0 + pw, S.H * 0.62)
     if typ == "spidometr":
         cx, cy = S.zone_xy(ov.get("zone", "center")); r = int(ov.get("size", 620)) / 2
         return (cx - r, cy - r, cx + r, cy + r + 80)
     if typ == "prizyv":
         pw, ph = 900, 220
         return (S.W / 2 - pw / 2, S.H * 0.74 - ph / 2, S.W / 2 + pw / 2, S.H * 0.74 + ph / 2)
-    if typ == "zapret":
+    if typ == "zapret":   # круг 4: подпись под крестом теперь кегль ≥64 в коробке 840 шириной (sceny.py ровно)
         r = 160; cx, cy = S.zone_xy(ov.get("zone", "center"))
-        return (cx - r, cy - r, cx + r, cy + r + 60)
+        px = int(ov.get("px", 64))
+        return (cx - max(r, 420), cy - r, cx + max(r, 420), cy + r + 20 + px * 1.5 + 10)
     if typ == "cennik":   # круг 4 п.2 S18-19: ряд ценников (ov_cennik ровно: bw=220, зазор 20, y0=0,2H)
         n = max(1, len(ov.get("items", [])))
         bw = 220; tw = n * bw + (n - 1) * 20
@@ -149,9 +150,15 @@ def rect_for(ov, frame):
         # сильно — фиксированный ±360 то даёт ложный зазор, то скрывает настоящий заход за край),
         # минимум 180 на сторону, чтобы короткие «0» не схлопывали бокс в точку
         px = int(ov.get("px", _chislo_default_px(ov)))
-        txt = ov.get("prefix", "") + S.money(float(ov.get("value", 100))) + ov.get("suffix", "") if mode == "schetchik" else _resolved_text(ov) or "0"
+        if mode == "schetchik":
+            txt = ov.get("prefix", "") + S.money(float(ov.get("value", 100))) + ov.get("suffix", "")
+        elif mode == "delitel" and px >= 120 and not ov.get("text"):
+            txt = S.T.get("delitel_korotko")   # круг 4: короткая форма крупным кеглем (ov_chislo ровно)
+        else:
+            txt = _resolved_text(ov) or "0"
         hw = max(180, S._line_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), txt, px) / 2.0 + 30)
-        bottom = px * 0.72 + (40 if _resolved_text(ov) else 0)   # под цифрой бывает ещё подпись (label)
+        extra_label = (mode == "delitel" and px >= 120) or _resolved_text(ov)
+        bottom = px * 0.72 + (40 if extra_label else 0)   # под цифрой бывает ещё подпись (label)
         return (cx - hw, cy - px * 0.72, cx + hw, cy + bottom)
     if typ == "strelka":   # подпись стрелки встаёт у её «to»-конца (ov_strelka ровно) — не у «zone»,
         # если zone не задан отдельно (бывает и то и другое, zone в приоритете — явный выбор автора);

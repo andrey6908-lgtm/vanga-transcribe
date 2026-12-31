@@ -50,7 +50,14 @@ def rezat(n, g, doli):
     """круг 3 п.А1 (режиссёр 31.12 ~18:40, «ни один план не длиннее 3,0с без смены кадра»): режет
     окно реплики `n` на куски с длительностями, пропорциональными весам `doli` (приблизительные
     секунды одного дубля — нормируются под реальное окно из timing.json, не берутся as is)."""
-    t0, t1 = g[n]; dur = t1 - t0; s = sum(doli)
+    t0, t1 = g[n]
+    return rezat_abs(t0, t1, doli)
+
+
+def rezat_abs(t0, t1, doli):
+    """как rezat(), но границы окна — явные секунды, не g[n] (для сцен, которые забирают хвост/
+    начало соседней реплики — круг 4, S06→S07)."""
+    dur = t1 - t0; s = sum(doli)
     bounds = []; acc = t0
     for w in doli:
         nt = acc + dur * w / s
@@ -152,8 +159,12 @@ def build(timing):
     # точная секунда продажи хлеба на рынке (materialy-dobor.json «3/10», Borough/Greenwich Market,
     # 17-82 мин видео) НЕ найдена дОбором — остаётся ДОПУЩЕНИЕ до досмотра длинного ролика.
     p3 = rezat(3, g, [2.4, 2.4, 2.39])
-    add(3, hronika("hronika_pekarnya", "руки и тесто, крупный кроп", motion="detail_out", s0=6.0),
-        [zagolovok_video("pekarnya_zagolovok")], sid="S03_1", no_caption=True, t0=p3[0][0], t1=p3[0][1])
+    # круг 4 (повторная жалоба): этот кроп всё ещё показывал НОГИ пекаря — crop_y тянул общую рамку
+    # к центру кадра, а в кадре видно и ноги, и руки (съёмка сверху) — явный crop режет нижнюю часть
+    # (ноги) физически, оставляя верх (руки, тесто).
+    ruki = hronika("hronika_pekarnya", "руки и тесто, крупный кроп сверху", motion="detail_out", s0=6.0)
+    ruki["crop"] = {"x": 0.1, "y": 0.0, "w": 0.8, "h": 0.6}
+    add(3, ruki, [zagolovok_video("pekarnya_zagolovok")], sid="S03_1", no_caption=True, t0=p3[0][0], t1=p3[0][1])
     add(3, hronika("hronika_pekarnya", "хлеб из печи, другая секунда", s0=14.0),
         [zagolovok_video("pekarnya_zagolovok")], sid="S03_2", no_caption=True, t0=p3[1][0], t1=p3[1][1])
     add(3, hronika("hronika_pekarnya", "продажа — ДОПУЩЕНИЕ, нужен досмотр рынка (materialy-dobor п.4)", s0=24.0),
@@ -176,6 +187,11 @@ def build(timing):
             base = hronika(asset, "контейнер: " + key, motion="slow:0.6", s0=s0, force_container=True)
         else:
             base = foto(asset, "контейнер: " + key, force_container=True)
+        if asset == "hronika_programmist":
+            # круг 4 (повторная жалоба): это скринкаст с ПОСТОЯННОЙ мелкой веб-камерой лектора в
+            # углу кадра — смена s0 её не убирает (она на всём ролике); кроп режет именно угол с
+            # лицом, оставляя код на весь контейнер.
+            base["crop"] = {"x": 0.22, "y": 0.0, "w": 0.78, "h": 1.0}
         base["layout"] = next(LAYOUTS)
         add(4, base, [{"type": "ikonka", "name": ikon, "text_key": "prof_plus", "zone": "bl", "class": "ikonka", "at": 0.1},
                       plashka(key, zone="tl")],
@@ -189,9 +205,11 @@ def build(timing):
     # реально пустеет. Гейт прав — база теперь не none, а кадр сцены 4 (hronika_zavod, другая секунда,
     # ≤2 раза на фильм допустимо), плитки влетают поверх уже светлого фона.
     p5 = rezat(5, g, [2.6, 2.2, 2.0, 2.88])
-    mozaika_ov = [{"type": "mozaika", "assets": scene4_assets, "cols": 8, "n": 32, "assemble": 0.8, "class": "2d", "at": 0.0},
+    # круг 4: сетка теперь держится собранной 0,9с (hold) перед схлопыванием — цифра всплывает
+    # ровно на начале схлопывания (assemble+hold=1,7), не раньше
+    mozaika_ov = [{"type": "mozaika", "assets": scene4_assets, "cols": 8, "n": 32, "assemble": 0.8, "hold": 0.9, "class": "2d", "at": 0.0},
                   {"type": "chislo", "mode": "schetchik", "value": 112, "suffix": " ТРЛН $", "px": 220,
-                   "pos": "center", "class": "2d", "at": 1.3}]
+                   "pos": "center", "class": "2d", "at": 1.7}]
     base5 = lambda m: hronika("hronika_zavod", "мозаика — фон, кадр сцены 4" + m, motion="zoom_in", s0=8.0)
     add(5, base5(""), mozaika_ov + [zagolovok_video("summa_zagolovok")],
         kind="hronika", sid="S05_1", no_caption=True, t0=p5[0][0], t1=p5[0][1])
@@ -211,56 +229,61 @@ def build(timing):
         [{"type": "zapret", "text_key": "ne_dengi_v_banke", "zone": "center", "class": "2d", "at": 0.0},
          kapt(source="Wikimedia Commons")], sid="S05_4", t0=p5[3][0], t1=p5[3][1])
 
-    # 6 — три ловушки на подложке генерации №2 (круг 3 п.Б.6: максимум 3с на кусок — 3 плана при
-    # окне 6,2с; круг 4 п.2 S06: три колонки ФИКСИРОВАННОЙ геометрии col_l/col_c/col_r — раньше
-    # «ТОЛЬКО НОВОЕ»/«ТОЛЬКО ПРОДАННОЕ» были в соседних zone bl/bottom и налезали друг на друга;
-    # п.1.1 — кроп подложки меняется на каждом куске, иначе один и тот же кадр генерации 6,2с подряд).
-    p6 = rezat(6, g, [1, 1, 1])
+    # 6 — три ловушки (круг 4 повторная жалоба: «после 42с три секунды пустой подложки с одной
+    # шапкой» — три арелки реально показываются только в первом куске 0,25-0,85 локального
+    # времени, дальше 2 куска ПОДРЯД несли только заголовок без движения = та самая пустота). Фикс:
+    # ОДИН план ровно 3,0с со всеми тремя стрелками (сцена ≤3с по брифу), «сразу переход» —
+    # ОСТАВШЕЕСЯ время окна реплики 6 отдаётся сцене 7 (велосипед), это не портит синхронизацию
+    # звука (голос — отдельная дорожка, монтажная точка видео может быть раньше конца реплики).
+    s06_t0 = g[6][0]; s06_t1 = min(g[6][1], s06_t0 + 3.0)
     gen6_note = "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"
-    crops6 = [{"x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"x": 0.08, "y": 0.06, "w": 0.84, "h": 0.88},
-              {"x": 0.04, "y": 0.0, "w": 0.9, "h": 0.94}]
-    base6_0 = {"type": "photo", "asset": "generation_podlozhka", "generation": True, "class": "generaciya",
-               "full": True, "note": gen6_note, "crop": crops6[0]}
-    add(6, base6_0,
+    add(6, {"type": "photo", "asset": "generation_podlozhka", "generation": True, "class": "generaciya",
+            "full": True, "note": gen6_note},
         [plashka("lovushka_zagolovok", zone="top", px=56),
-         {"type": "strelka", "text_key": "lovushka_1_korotko", "from": "left", "to": "col_l", "at": 0.2, "px": 44, "class": "2d"},
-         {"type": "strelka", "text_key": "lovushka_2_korotko", "from": "center", "to": "col_c", "at": 0.45, "px": 44, "class": "2d"},
-         {"type": "strelka", "text_key": "lovushka_3_korotko", "from": "right", "to": "col_r", "at": 0.7, "px": 44, "class": "2d"}],
-        no_caption=True, sid="S06_1", t0=p6[0][0], t1=p6[0][1])
-    for i in (1, 2):
-        base6_i = {"type": "photo", "asset": "generation_podlozhka", "generation": True, "class": "generaciya", "full": True,
-                   "motion": ["zoom_in", "zoom_out"][i - 1], "note": gen6_note, "crop": crops6[i]}
-        add(6, base6_i,
-            [plashka("lovushka_zagolovok", zone="top", px=56, series=True)],
-            no_caption=True, sid="S06_%d" % (i + 1), t0=p6[i][0], t1=p6[i][1])
+         {"type": "strelka", "text_key": "lovushka_1_korotko", "from": "left", "to": "col_l", "at": 0.15, "px": 44, "class": "2d"},
+         {"type": "strelka", "text_key": "lovushka_2_korotko", "from": "center", "to": "col_c", "at": 0.35, "px": 44, "class": "2d"},
+         {"type": "strelka", "text_key": "lovushka_3_korotko", "from": "right", "to": "col_r", "at": 0.55, "px": 44, "class": "2d"}],
+        no_caption=True, sid="S06_1", t0=s06_t0, t1=s06_t1)
 
     # 7 — велосипед: деталь → общий план с ДВУМЯ людьми (круг 3 п.Б.7-8, дОбор координатора 31.12,
-    # пара Б: фон «не важен», по пояс в круглые контейнеры) → счётчик ВВП «0».
-    p7 = rezat(7, g, [1.7, 2.6, 2.6])
-    # круг 4 п.1.1: S07-S08 — 14,94с одного кадра склеены гейтом в один план (деталь→общий ранее не
-    # менял реальное окно кадра, только виртуальный Кен Бёрнс) — у КАЖДОГО из 6 кусков (S07×3+S08×3)
-    # на этом фото теперь свой crop, это и разные окна для гейта, и разная композиция для глаза.
+    # пара Б: фон «не важен», по пояс в круглые контейнеры) → счётчик ВВП «0». Начинается РАНЬШЕ
+    # g[7][0] — забирает хвост реплики 6 (см. правку S06 выше), окно шире, доли пересчитаны.
+    # окно выросло (забрало хвост реплики 6) — 3 смысловых куска растянуты по 5 физическим планам
+    # ≤3,0с (детали / общий×2 / счётчик×2), иначе общий/счётчик вышли по 3,81с (круг 4 п.1.1 опять).
+    p7 = rezat_abs(s06_t1, g[7][1], [1, 1.3, 1.3, 1.3, 1.3])
     velo1 = foto("foto_staryy_velosiped", "деталь — руль/колесо, крупный кроп", motion="detail_out", full=True)
     velo1["crop"] = {"x": 0.0, "y": 0.28, "w": 0.55, "h": 0.72}
     add(7, velo1, [kapt(source="Wikimedia Commons")], sid="S07_1", t0=p7[0][0], t1=p7[0][1])
     # portret — на самых краях (edge_left/edge_right), чтобы не пересекаться со стрелкой/счётчиком
     # по центру (гейт «текст на текст», найдено на первой пробе круга 3)
     # круг 4 п.1.5: кружки «сосед/ты» ≥1/4 ширины кадра — size=480 явно (не дефолт функции)
-    lyudi_ov = [{"type": "portret", "asset": "foto_sosed", "zone": "edge_left", "text_key": "chelovek_sosed", "size": 480, "class": "foto", "at": 0.1},
-                {"type": "portret", "asset": "foto_ty", "zone": "edge_right", "text_key": "chelovek_ty", "size": 480, "class": "foto", "at": 0.3}]
+    lyudi_ov = [{"type": "portret", "asset": "foto_sosed", "zone": "edge_left", "text_key": "chelovek_sosed", "size": 480, "class": "foto", "at": -1.0},
+                {"type": "portret", "asset": "foto_ty", "zone": "edge_right", "text_key": "chelovek_ty", "size": 480, "class": "foto", "at": -1.0}]
+    velo_crops = [{"x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}, {"x": 0.02, "y": 0.0, "w": 0.96, "h": 1.0},
+                  {"x": 0.03, "y": 0.0, "w": 0.94, "h": 1.0}, {"x": 0.0, "y": 0.02, "w": 1.0, "h": 0.96}]
     velo2 = foto("foto_staryy_velosiped", "общий план с людьми", motion="zoom_out", full=True)
-    velo2["crop"] = {"x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}
+    velo2["crop"] = velo_crops[0]
     add(7, velo2,
         [plashka("lovushka_1", zone="tl", px=44),   # длинная строка — px пониже (п.А3: 64px — минимум для коротких ярлыков)
-         {"type": "strelka", "text_key": "velosiped_summa", "from": "left", "to": "bottom", "at": 0.5, "class": "2d"},
+         {"type": "strelka", "text_key": "velosiped_summa", "from": "left", "to": "bottom", "at": 0.3, "class": "2d"},
          kapt(source="Wikimedia Commons")] + lyudi_ov,
         sid="S07_2", t0=p7[1][0], t1=p7[1][1])
+    velo2b = foto("foto_staryy_velosiped", "общий план с людьми, держим", motion="zoom_in", full=True)
+    velo2b["crop"] = velo_crops[1]
+    add(7, velo2b, [plashka("lovushka_1", zone="tl", px=44, series=True), kapt(source="Wikimedia Commons")] + lyudi_ov,
+        sid="S07_3", t0=p7[2][0], t1=p7[2][1])
     velo3 = foto("foto_staryy_velosiped", "общий план — счётчик ВВП не шелохнулся", full=True)
-    velo3["crop"] = {"x": 0.03, "y": 0.0, "w": 0.94, "h": 1.0}
+    velo3["crop"] = velo_crops[2]
     add(7, velo3,
         [{"type": "chislo", "mode": "schetchik", "value": 0, "px": 200, "pos": "center", "class": "2d", "at": 0.2},
          kapt(source="Wikimedia Commons")] + lyudi_ov,
-        sid="S07_3", t0=p7[2][0], t1=p7[2][1])
+        sid="S07_4", t0=p7[3][0], t1=p7[3][1])
+    velo3b = foto("foto_staryy_velosiped", "общий план — держим «0»", motion="pan_l", full=True)
+    velo3b["crop"] = velo_crops[3]
+    add(7, velo3b,
+        [{"type": "chislo", "mode": "schetchik", "value": 0, "px": 200, "pos": "center", "class": "2d", "at": -1.0},
+         kapt(source="Wikimedia Commons")] + lyudi_ov,
+        sid="S07_5", t0=p7[4][0], t1=p7[4][1])
 
     # 8 — круг 4 (портрет Fortepan убран целиком — в сценарии его нет, п.2 S07-S08): ТОТ ЖЕ велосипед,
     # деньги идут ОБРАТНО (стрелка развёрнута), сосед/ты меняются местами (круги зеркально к S07),
@@ -294,23 +317,35 @@ def build(timing):
            {"type": "plashka", "text_key": "doma_ne_schitaetsya", "zone": "bl", "class": "2d", "at": 0.2, "series": True}]
     for i, (a, b) in enumerate(p9):
         add(9, split9(i, 14.0 + i), ov9, kind="split", sid="S09_%d" % (i + 1), t0=a, t1=b)
+    # круг 4 п.2 S09-S10: заглушка «1 · РАСТЁТ» (технический суффикс мимо texts.py) убрана —
+    # счётчик просто тикает вверх в деньгах (симметрично нулю слева в S09), подпись несёт plashka.
     p10 = rezat(10, g, [1, 1])
-    ov10 = [{"type": "chislo", "mode": "schetchik", "value": 1, "suffix": " · РАСТЁТ", "pos": "right", "px": 120,
+    ov10 = [{"type": "chislo", "mode": "schetchik", "value": 350, "prefix": "+", "suffix": " $", "pos": "right", "px": 140,
              "class": "2d", "at": 0.2},
             {"type": "plashka", "text_key": "na_rynke_schitaetsya", "zone": "br", "class": "2d", "at": 0.2, "series": True}]
     for i, (a, b) in enumerate(p10):
         add(10, split9(i, 17.0 + i), ov10, kind="split", sid="S10_%d" % (i + 1), t0=a, t1=b)
 
-    # 11 — шутка про домработницу — ДРУГОЙ кадр 1950-х (круг 3: было 10,8с одного плана — фото
-    # держится, карточка-цитата появляется и держится отдельными планами, крупнее).
-    p11 = rezat(11, g, [1, 1, 1, 1])
-    base11 = lambda m: foto("foto_1950e_domashnyaya_rabota", "домашняя работа, ок.1942 (NARA, PD)" + m, klass="konteyner")
-    add(11, base11(""), [kapt(source="NARA (общественное достояние)")], sid="S11_1", t0=p11[0][0], t1=p11[0][1])
-    for i in (1, 2, 3):
+    # 11 — шутка про домработницу (круг 4 п.2 S11: было 10с одного фото, цитата нечитаема — фото
+    # 3с(×2 с разным crop, гейт glued) → карточка-цитата ≥50% ширины кеглем 44 3с(×2) → счётчик ВВП
+    # падает на «0» 2с.
+    p11 = rezat(11, g, [1, 1, 1, 1, 1.33])
+    foto11 = foto("foto_1950e_domashnyaya_rabota", "домашняя работа, ок.1942 (NARA, PD)", klass="konteyner")
+    foto11a = dict(foto11); foto11a["crop"] = {"x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}
+    add(11, foto11a, [kapt(source="NARA (общественное достояние)")], sid="S11_1", t0=p11[0][0], t1=p11[0][1])
+    foto11b = dict(foto11); foto11b["crop"] = {"x": 0.03, "y": 0.0, "w": 0.94, "h": 1.0}
+    add(11, foto11b, [kapt(source="NARA (общественное достояние)")], sid="S11_2", t0=p11[1][0], t1=p11[1][1])
+    for i, idx in ((2, 1), (3, 2)):
         a, b = p11[i]
-        add(11, base11(" — %d" % (i + 1)), [{"type": "citata", "class": "2d", "at": 0.1},
-                                             kapt(source="NARA (общественное достояние)")],
+        foto11c = dict(foto11); foto11c["crop"] = {"x": 0.0, "y": 0.02, "w": 1.0, "h": 0.96}
+        add(11, foto11c, [{"type": "citata", "class": "2d", "at": -1.0},
+                          kapt(source="NARA (общественное достояние)")],
             sid="S11_%d" % (i + 1), t0=a, t1=b)
+    a, b = p11[4]
+    foto11d = dict(foto11); foto11d["darken"] = 0.4; foto11d["crop"] = {"x": 0.05, "y": 0.0, "w": 0.9, "h": 1.0}
+    add(11, foto11d, [{"type": "chislo", "mode": "schetchik", "value": 0, "px": 200, "pos": "center",
+                       "text_key": "cifra_net", "class": "2d", "at": 0.1},
+                      kapt(source="NARA (общественное достояние)")], sid="S11_5", t0=a, t1=b)
 
     # 12 — ураган: ДВА клипа (круг 3 + дОбор координатора 31.12 — решение «брать оба»): крыша под
     # тайфуном Mangkhut (VOA, «снёс половину города») → затопленная улица Хьюстона («люди в беде»),
@@ -332,9 +367,10 @@ def build(timing):
         pk = [(round(a0 + (b0 - a0) * i / 2, 3), round(a0 + (b0 - a0) * (i + 1) / 2, 3)) for i in range(2)]
         pk[-1] = (pk[-1][0], round(b0, 3))
         for i, (a, b) in enumerate(pk):
-            ov = [zagolovok_video("stroyka_zagolovok")]
-            if i == 1:
-                ov.append({"type": "grafik", "text_key": "vvp_rastyot" if half == 0 else None, "class": "2d", "at": 0.1})
+            ov = [zagolovok_video("stroyka_zagolovok"),
+                  # круг 4 (повторная жалоба «графика поверх нет»): на ВСЕХ 4 кусках, не только на
+                  # одном — иначе лист по секунде может ни разу не попасть в единственное окно показа
+                  {"type": "grafik", "text_key": "vvp_rastyot" if (half == 0 and i == 1) else None, "class": "2d", "at": 0.0}]
             add(13, hronika(asset, "стройка, план %d.%d" % (half + 1, i + 1), s0=s0_base + i * 2.0),
                 ov, no_caption=True, sid="S13_%d_%d" % (half + 1, i + 1), t0=a, t1=b)
 
@@ -353,7 +389,8 @@ def build(timing):
     for i, (a, b) in enumerate(p15):
         ov = [zagolovok_video("lyudi_zagolovok")]
         if i == 1:
-            ov.append({"type": "chislo", "mode": "delitel", "text_key": "delitel", "class": "2d", "at": 0.2})
+            # круг 4 (повторная жалоба «делитель мелкий внизу»): кегль 90 → 160, по центру
+            ov.append({"type": "chislo", "mode": "delitel", "text_key": "delitel", "px": 160, "class": "2d", "at": 0.2})
         add(15, hronika("hronika_tolpa_ulica", "пешеходы, Глазго, план %d" % (i + 1), s0=5.0 + i * 1.5),
             ov, no_caption=True, sid="S15_%d" % (i + 1), t0=a, t1=b)
 

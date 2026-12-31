@@ -342,19 +342,44 @@ def ov_plashka(ov, t, dur, frame):
     return C.done(im)
 
 
+def _wrap_lines(d, text, px, max_w, max_lines=3, track=0.0):
+    """перенос по словам в ≤max_lines строк (не обрезая слова); круг 4 п.2 S11: карточка-цитата
+    должна читаться целиком — раньше была одна строка кеглем 30 на всю фразу, вылезала за карточку."""
+    words = text.split(" ")
+    lines = []; cur = ""
+    for w in words:
+        cand = (cur + " " + w).strip()
+        if _line_w(d, cand, px, track) <= max_w or not cur:
+            cur = cand
+        else:
+            lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    if len(lines) <= max_lines:
+        return lines
+    # не влезло в max_lines строк — уменьшаем кегль и пробуем снова (рекурсивно, до разумного пола)
+    if px <= 28:
+        return lines[:max_lines]
+    return _wrap_lines(d, text, px - 2, max_w, max_lines, track)
+
+
 def ov_citata(ov, t, dur, frame):
     im = C.layer(); d = ImageDraw.Draw(im)
     p = C.smoother(C.seg(t, 0, 0.5))
     if p <= 0.02:
         return C.done(im)
-    w, h = 820, 300
+    w, h = 1020, 420   # круг 4 п.2 S11: ≥50% ширины кадра (было 820 = 43%)
     x0, y0 = W / 2 - w / 2, H / 2 - h / 2
     rr(d, (x0, y0, x0 + w, y0 + h), 18, fill=(246, 244, 236, int(248 * p)))
     if p > 0.4:
         a = int(255 * C.seg(t, 0.25, 0.7))
-        txt(d, W / 2, y0 + 60, "«", 90, (30, 28, 24, a), anchor="mm")
-        txt(d, W / 2, y0 + 155, _text_of({"text_key": "citata_tekst"}), 30, (40, 36, 32, a), anchor="mm")
-        txt(d, W / 2, y0 + h - 44, "— " + _text_of({"text_key": "citata_istochnik"}), 24, (120, 110, 60, a), anchor="mm")
+        txt(d, W / 2, y0 + 56, "«", 90, (30, 28, 24, a), anchor="mm")
+        tekst = _text_of({"text_key": "citata_tekst"})
+        lines = _wrap_lines(d, tekst, 44, w - 100, max_lines=3)
+        lh = 54
+        ly0 = y0 + h / 2 - lh * (len(lines) - 1) / 2.0 - 10
+        for li, ln in enumerate(lines):
+            txt(d, W / 2, ly0 + li * lh, ln, 44, (40, 36, 32, a), anchor="mm")
+        txt(d, W / 2, y0 + h - 44, "— " + _text_of({"text_key": "citata_istochnik"}), 26, (120, 110, 60, a), anchor="mm")
     return C.done(im)
 
 
@@ -487,7 +512,11 @@ def ov_zapret(ov, t, dur, frame):
     if a2 > 0: line(d, (cx + r, cy - r), (cx + r - 2 * r * a2, cy - r + 2 * r * a2), col, 16)
     label = _text_of(ov)
     if label and p > 0.6:
-        txt(d, cx, cy + r + 50, label, 30, RED + (int(255 * C.seg(p, 0.6, 1.0)),), anchor="mm")
+        # круг 4 (повторная жалоба «подпись мелкая красная») — кегль ≥64 (DEFAULT_PX["zapret"]
+        # и так требовал 44, код рисовал 30 — рассинхрон), подложка под текстом для контраста
+        px = int(ov.get("px", 64)); a = int(255 * C.seg(p, 0.6, 1.0))
+        rr(d, (cx - 420, cy + r + 20, cx + 420, cy + r + 20 + px * 1.5), 12, fill=(10, 10, 14, int(160 * C.seg(p, 0.6, 1.0))))
+        txt(d, cx, cy + r + 20 + px * 0.75, label, px, WHITE + (a,), anchor="mm")
     return C.done(im)
 
 
@@ -495,14 +524,17 @@ def ov_grafik(ov, t, dur, frame):
     im = C.layer(); d = ImageDraw.Draw(im)
     pts = ov.get("points") or [(0.0, 0.1), (0.3, 0.2), (0.6, 0.45), (1.0, 0.85)]
     k = C.clamp(C.seg(t, 0.1, dur - 0.1) if dur > 0.2 else 1.0)
-    pw, ph = int(W * 0.6), 260
-    x0, y0 = SAFE_X + 60, H * 0.58
+    # круг 4 (повторная жалоба «графика ВВП поверх нет»): брифу нужно СПРАВА и 1/3 высоты кадра —
+    # было слева и 260px (0,24H); ширина линии и свечение увеличены для видимости на пёстром фоне
+    pw, ph = int(W * 0.32), int(H / 3)
+    x0, y0 = W - SAFE_X - 60 - pw, H * 0.62
     n = max(2, int(len(pts) * k))
     sc = [(x0 + pw * px, y0 - ph * py) for px, py in pts[:n]]
     if len(sc) > 1:
-        poly(d, sc + [(sc[-1][0], y0), (x0, y0)], fill=MINT + (36,))
-        d.line([(a * SS, b * SS) for a, b in sc], fill=MINT + (255,), width=int(7 * SS), joint="curve")
-        circle(d, sc[-1][0], sc[-1][1], 12, fill=WHITE + (255,))
+        poly(d, sc + [(sc[-1][0], y0), (x0, y0)], fill=MINT + (90,))   # заливка под линией плотнее — видна на пёстром фоне
+        d.line([(a * SS, b * SS) for a, b in sc], fill=(10, 14, 10, 220), width=int(15 * SS), joint="curve")  # тёмная обводка-подложка
+        d.line([(a * SS, b * SS) for a, b in sc], fill=MINT + (255,), width=int(9 * SS), joint="curve")
+        circle(d, sc[-1][0], sc[-1][1], 16, fill=WHITE + (255,), outline=(10, 14, 10, 255), width=4)
     line(d, (x0, y0), (x0 + pw, y0), GREY + (170,), 3)
     label = _text_of(ov)
     if label and k > 0.3:
@@ -518,18 +550,20 @@ def ov_vesy(ov, t, dur, frame):
     cx, cy = W / 2, H * 0.5
     beam_w = 880   # круг 4 п.1.5: весы ≥1/2 ширины кадра целиком (чаши на концах) — совпадает с G.rect_for("vesy")
     tilt = 10 * math.sin(t * 1.1) * (1 - p) + 0
-    line(d, (cx, cy - 170), (cx, cy + 60), GREY + (int(230 * p),), 10)
-    rr(d, (cx - 60, cy + 40, cx + 60, cy + 90), 10, fill=GREY + (int(230 * p),))
+    line(d, (cx, cy - 170), (cx, cy + 60), GREY + (int(230 * p),), 14)
+    rr(d, (cx - 80, cy + 40, cx + 80, cy + 100), 12, fill=GREY + (int(230 * p),))
     y_l = cy - 170 - beam_w / 2 * math.sin(math.radians(tilt))
     y_r = cy - 170 + beam_w / 2 * math.sin(math.radians(tilt))
-    line(d, (cx - beam_w / 2, y_l), (cx + beam_w / 2, y_r), GOLD + (int(240 * p),), 8)
+    # круг 4 (повторная жалоба «весы мелкие»): коромысло и чаши визуально тяжелее (толще линия,
+    # крупнее подписи — кегль ≥48 для «созидание/беда», ≥64 для сумм, брифу так и нужно)
+    line(d, (cx - beam_w / 2, y_l), (cx + beam_w / 2, y_r), GOLD + (int(240 * p),), 14)
     for x, yb, key_label in ((cx - beam_w / 2, y_l, "vesy_sozidanie"), (cx + beam_w / 2, y_r, "vesy_beda")):
-        line(d, (x, yb), (x, yb + 90), GREY + (int(200 * p),), 3)
-        rr(d, (x - 110, yb + 90, x + 110, yb + 150), 10, outline=GOLD + (int(230 * p),), width=5)
+        line(d, (x, yb), (x, yb + 90), GREY + (int(200 * p),), 5)
+        rr(d, (x - 230, yb + 90, x + 230, yb + 220), 14, outline=GOLD + (int(230 * p),), width=6)
         if p > 0.4:
             a = int(255 * C.seg(p, 0.4, 1.0))
-            txt(d, x, yb + 70, T.get(key_label), 26, WHITE + (a,), anchor="mm")
-            txt(d, x, yb + 120, T.get("vesy_summa"), 24, GOLD + (a,), anchor="mm")
+            txt(d, x, yb + 125, T.get(key_label), 48, WHITE + (a,), anchor="mm")
+            txt(d, x, yb + 185, T.get("vesy_summa"), 64, GOLD + (a,), anchor="mm")
     return C.done(im)
 
 
@@ -546,7 +580,13 @@ def ov_chislo(ov, t, dur, frame):
         if p <= 0.02:
             return C.done(im)
         a = int(255 * C.clamp(p))
-        txt(d, cx, cy, _text_of(ov) or T.get("delitel"), int(ov.get("px", 70)), CYAN + (a,), anchor="mm")
+        px = int(ov.get("px", 70))
+        # круг 4 (повторная жалоба «делитель мелкий»): на кегле 160 «÷ 8 МЛРД ЧЕЛОВЕК» целиком не
+        # влезает ни в один кадр (1834px) — крупно только короткую часть, «ЧЕЛОВЕК» мельче снизу
+        main = T.get("delitel_korotko") if px >= 120 and not ov.get("text") else (_text_of(ov) or T.get("delitel"))
+        txt(d, cx, cy, main, px, CYAN + (a,), anchor="mm")
+        if px >= 120:
+            txt(d, cx, cy + px * 0.62, "ЧЕЛОВЕК", int(px * 0.35), CYAN + (a,), anchor="mm")
         return C.done(im)
     if mode == "sharik":
         # круг 4 п.2 S19: надувается (3с) → сдувается (3с) — два ОТДЕЛЬНЫХ плана (гейт ≤3,0с на
@@ -574,7 +614,14 @@ def ov_chislo(ov, t, dur, frame):
                 x = x0 + col * (tw + gap); y = y0 + row * (th + gap)
                 dy = (1 - p) * 50
                 rr(d, (x, y - th / 2 + dy, x + tw, y + th / 2 + dy), 12, fill=INK + (int(220 * p),))
-                txt(d, x + tw / 2, y + dy, label, 44, WHITE + (int(255 * p),), anchor="mm")
+                # круг 4 (повторная жалоба «слова слипаются» — «ТОЛЬКО НОВОЕТОЛЬКО ПРОДАННОЕ»):
+                # текст плитки теперь тоже через fit_text — перенос/уменьшение внутри своей плитки,
+                # не вылезает на соседнюю (раньше был безусловный одностроч txt() без проверки ширины)
+                lines, real_px = fit_text(d, label, 44, tw - 30, max_h=th - 20)
+                lh = real_px * 1.15
+                ly0 = y + dy - lh * (len(lines) - 1) / 2.0
+                for li, ln in enumerate(lines):
+                    txt(d, x + tw / 2, ly0 + li * lh, ln, real_px, WHITE + (int(255 * p),), anchor="mm")
             final_y = y0 + (th + gap) * 1.5 + final_px * 0.65
         else:
             tw = n * 300 + (n - 1) * 24
@@ -752,6 +799,10 @@ def ov_mozaika(ov, t, dur, frame):
     n = int(ov.get("n", 32))
     cell = int(ov.get("cell", int(W * 0.92 / cols)))
     assemble = float(ov.get("assemble", 0.8))
+    # круг 4 (повторная жалоба «сетка мелкая»): collapse начинался СРАЗУ на t=assemble — собранная
+    # сетка была видна один кадр, не держалась; листы по секунде почти никогда её не ловили (только
+    # разлёт или уже схлопывание). hold — сколько секунд сетка стоит собранной и неподвижной.
+    hold = float(ov.get("hold", 0.9))
     tiles = MZ.build(assets, n, max(10, cell - 10))
     grid = MZ.grid_positions(n, cell, cols=cols)
     scatter = MZ.scatter_positions(n, spread=cell * 6)
@@ -760,8 +811,10 @@ def ov_mozaika(ov, t, dur, frame):
     cx, cy = W / 2, int(H * 0.46)
     if t < assemble:
         k = C.out_cubic(C.seg(t, 0, assemble)); collapse = 1.0
+    elif t < assemble + hold:
+        k = 1.0; collapse = 1.0
     else:
-        k = 1.0; collapse = 1.0 - C.out_cubic(C.seg(t, assemble, min(dur, assemble + 0.45)))
+        k = 1.0; collapse = 1.0 - C.out_cubic(C.seg(t, assemble + hold, min(dur, assemble + hold + 0.45)))
     a_all = C.clamp(t / 0.15)
     flat = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for (gx, gy), (sx, sy), tile in zip(grid, scatter, tiles):

@@ -352,7 +352,13 @@
    "class": "hronika",
    "crop_y": 0.35,
    "s0": 6.0,
-   "note": "руки и тесто, крупный кроп"
+   "note": "руки и тесто, крупный кроп сверху",
+   "crop": {
+    "x": 0.1,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 0.6
+   }
   },
   "overlays": [
    {
@@ -571,6 +577,12 @@
    "s0": 1.0,
    "note": "контейнер: prof_programmist",
    "force_container": true,
+   "crop": {
+    "x": 0.22,
+    "y": 0.0,
+    "w": 0.78,
+    "h": 1.0
+   },
    "layout": "dva_okna"
   },
   "overlays": [
@@ -681,6 +693,7 @@
     "cols": 8,
     "n": 32,
     "assemble": 0.8,
+    "hold": 0.9,
     "class": "2d",
     "at": 0.0
    },
@@ -692,7 +705,7 @@
     "px": 220,
     "pos": "center",
     "class": "2d",
-    "at": 1.3
+    "at": 1.7
    },
    {
     "type": "plashka",
@@ -711,7 +724,7 @@
    },
    {
     "name": "schelchok",
-    "t": 1.3
+    "t": 1.7
    },
    {
     "name": "svush",
@@ -749,6 +762,7 @@
     "cols": 8,
     "n": 32,
     "assemble": 0.8,
+    "hold": 0.9,
     "class": "2d",
     "at": 0.0
    },
@@ -760,7 +774,7 @@
     "px": 220,
     "pos": "center",
     "class": "2d",
-    "at": 1.3
+    "at": 1.7
    },
    {
     "type": "plashka",
@@ -779,7 +793,7 @@
    },
    {
     "name": "schelchok",
-    "t": 1.3
+    "t": 1.7
    },
    {
     "name": "svush",
@@ -882,7 +896,7 @@
   "n": 6,
   "block": 1,
   "t0": 38.856,
-  "t1": 40.923,
+  "t1": 41.856,
   "kind": null,
   "no_caption": true,
   "allow_bare": false,
@@ -892,13 +906,7 @@
    "generation": true,
    "class": "generaciya",
    "full": true,
-   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)",
-   "crop": {
-    "x": 0.0,
-    "y": 0.0,
-    "w": 1.0,
-    "h": 1.0
-   }
+   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"
   },
   "overlays": [
    {
@@ -914,7 +922,7 @@
     "text_key": "lovushka_1_korotko",
     "from": "left",
     "to": "col_l",
-    "at": 0.2,
+    "at": 0.15,
     "px": 44,
     "class": "2d"
    },
@@ -923,7 +931,7 @@
     "text_key": "lovushka_2_korotko",
     "from": "center",
     "to": "col_c",
-    "at": 0.45,
+    "at": 0.35,
     "px": 44,
     "class": "2d"
    },
@@ -932,7 +940,7 @@
     "text_key": "lovushka_3_korotko",
     "from": "right",
     "to": "col_r",
-    "at": 0.7,
+    "at": 0.55,
     "px": 44,
     "class": "2d"
    }
@@ -944,99 +952,15 @@
    },
    {
     "name": "svush",
-    "t": 0.2
+    "t": 0.15
    },
    {
     "name": "svush",
-    "t": 0.45
+    "t": 0.35
    },
    {
     "name": "svush",
-    "t": 0.7
-   }
-  ]
- },
- {
-  "id": "S06_2",
-  "n": 6,
-  "block": 1,
-  "t0": 40.923,
-  "t1": 42.989,
-  "kind": null,
-  "no_caption": true,
-  "allow_bare": false,
-  "base": {
-   "type": "photo",
-   "asset": "generation_podlozhka",
-   "generation": true,
-   "class": "generaciya",
-   "full": true,
-   "motion": "zoom_in",
-   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)",
-   "crop": {
-    "x": 0.08,
-    "y": 0.06,
-    "w": 0.84,
-    "h": 0.88
-   }
-  },
-  "overlays": [
-   {
-    "type": "plashka",
-    "text_key": "lovushka_zagolovok",
-    "zone": "top",
-    "px": 56,
-    "class": "2d",
-    "at": 0.0,
-    "series": true
-   }
-  ],
-  "sounds": [
-   {
-    "name": "svush",
-    "t": 0.0
-   }
-  ]
- },
- {
-  "id": "S06_3",
-  "n": 6,
-  "block": 1,
-  "t0": 42.989,
-  "t1": 45.056,
-  "kind": null,
-  "no_caption": true,
-  "allow_bare": false,
-  "base": {
-   "type": "photo",
-   "asset": "generation_podlozhka",
-   "generation": true,
-   "class": "generaciya",
-   "full": true,
-   "motion": "zoom_out",
-   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)",
-   "crop": {
-    "x": 0.04,
-    "y": 0.0,
-    "w": 0.9,
-    "h": 0.94
-   }
-  },
-  "overlays": [
-   {
-    "type": "plashka",
-    "text_key": "lovushka_zagolovok",
-    "zone": "top",
-    "px": 56,
-    "class": "2d",
-    "at": 0.0,
-    "series": true
-   }
-  ],
-  "sounds": [
-   {
-    "name": "svush",
-    "t": 0.0
+    "t": 0.55
    }
   ]
  },
@@ -1044,8 +968,8 @@
   "id": "S07_1",
   "n": 7,
   "block": 2,
-  "t0": 45.056,
-  "t1": 46.757,
+  "t0": 41.856,
+  "t1": 43.486,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -1076,8 +1000,8 @@
   "id": "S07_2",
   "n": 7,
   "block": 2,
-  "t0": 46.757,
-  "t1": 49.358,
+  "t0": 43.486,
+  "t1": 45.604,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -1109,7 +1033,7 @@
     "text_key": "velosiped_summa",
     "from": "left",
     "to": "bottom",
-    "at": 0.5,
+    "at": 0.3,
     "class": "2d"
    },
    {
@@ -1125,7 +1049,7 @@
     "text_key": "chelovek_sosed",
     "size": 480,
     "class": "foto",
-    "at": 0.1
+    "at": -1.0
    },
    {
     "type": "portret",
@@ -1134,7 +1058,7 @@
     "text_key": "chelovek_ty",
     "size": 480,
     "class": "foto",
-    "at": 0.3
+    "at": -1.0
    }
   ],
   "sounds": [
@@ -1144,15 +1068,15 @@
    },
    {
     "name": "svush",
-    "t": 0.5
-   },
-   {
-    "name": "svush",
-    "t": 0.1
-   },
-   {
-    "name": "svush",
     "t": 0.3
+   },
+   {
+    "name": "svush",
+    "t": -1.0
+   },
+   {
+    "name": "svush",
+    "t": -1.0
    }
   ]
  },
@@ -1160,8 +1084,81 @@
   "id": "S07_3",
   "n": 7,
   "block": 2,
-  "t0": 49.358,
-  "t1": 51.96,
+  "t0": 45.604,
+  "t1": 47.723,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_staryy_velosiped",
+   "motion": "zoom_in",
+   "class": "foto",
+   "note": "общий план с людьми, держим",
+   "full": true,
+   "crop": {
+    "x": 0.02,
+    "y": 0.0,
+    "w": 0.96,
+    "h": 1.0
+   }
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "lovushka_1",
+    "zone": "tl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0,
+    "series": true
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "Wikimedia Commons"
+   },
+   {
+    "type": "portret",
+    "asset": "foto_sosed",
+    "zone": "edge_left",
+    "text_key": "chelovek_sosed",
+    "size": 480,
+    "class": "foto",
+    "at": -1.0
+   },
+   {
+    "type": "portret",
+    "asset": "foto_ty",
+    "zone": "edge_right",
+    "text_key": "chelovek_ty",
+    "size": 480,
+    "class": "foto",
+    "at": -1.0
+   }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.0
+   },
+   {
+    "name": "svush",
+    "t": -1.0
+   },
+   {
+    "name": "svush",
+    "t": -1.0
+   }
+  ]
+ },
+ {
+  "id": "S07_4",
+  "n": 7,
+  "block": 2,
+  "t0": 47.723,
+  "t1": 49.841,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -1202,7 +1199,7 @@
     "text_key": "chelovek_sosed",
     "size": 480,
     "class": "foto",
-    "at": 0.1
+    "at": -1.0
    },
    {
     "type": "portret",
@@ -1211,7 +1208,7 @@
     "text_key": "chelovek_ty",
     "size": 480,
     "class": "foto",
-    "at": 0.3
+    "at": -1.0
    }
   ],
   "sounds": [
@@ -1221,11 +1218,84 @@
    },
    {
     "name": "svush",
-    "t": 0.1
+    "t": -1.0
    },
    {
     "name": "svush",
-    "t": 0.3
+    "t": -1.0
+   }
+  ]
+ },
+ {
+  "id": "S07_5",
+  "n": 7,
+  "block": 2,
+  "t0": 49.841,
+  "t1": 51.96,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_staryy_velosiped",
+   "motion": "pan_l",
+   "class": "foto",
+   "note": "общий план — держим «0»",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.02,
+    "w": 1.0,
+    "h": 0.96
+   }
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 0,
+    "px": 200,
+    "pos": "center",
+    "class": "2d",
+    "at": -1.0
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "Wikimedia Commons"
+   },
+   {
+    "type": "portret",
+    "asset": "foto_sosed",
+    "zone": "edge_left",
+    "text_key": "chelovek_sosed",
+    "size": 480,
+    "class": "foto",
+    "at": -1.0
+   },
+   {
+    "type": "portret",
+    "asset": "foto_ty",
+    "zone": "edge_right",
+    "text_key": "chelovek_ty",
+    "size": 480,
+    "class": "foto",
+    "at": -1.0
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": -1.0
+   },
+   {
+    "name": "svush",
+    "t": -1.0
+   },
+   {
+    "name": "svush",
+    "t": -1.0
    }
   ]
  },
@@ -1712,10 +1782,11 @@
    {
     "type": "chislo",
     "mode": "schetchik",
-    "value": 1,
-    "suffix": " · РАСТЁТ",
+    "value": 350,
+    "prefix": "+",
+    "suffix": " $",
     "pos": "right",
-    "px": 120,
+    "px": 140,
     "class": "2d",
     "at": 0.2
    },
@@ -1772,10 +1843,11 @@
    {
     "type": "chislo",
     "mode": "schetchik",
-    "value": 1,
-    "suffix": " · РАСТЁТ",
+    "value": 350,
+    "prefix": "+",
+    "suffix": " $",
     "pos": "right",
-    "px": 120,
+    "px": 140,
     "class": "2d",
     "at": 0.2
    },
@@ -1804,7 +1876,7 @@
   "n": 11,
   "block": 2,
   "t0": 74.111,
-  "t1": 76.818,
+  "t1": 76.142,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -1814,7 +1886,13 @@
    "motion": "zoom_in",
    "class": "konteyner",
    "note": "домашняя работа, ок.1942 (NARA, PD)",
-   "full": false
+   "full": false,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -1829,8 +1907,8 @@
   "id": "S11_2",
   "n": 11,
   "block": 2,
-  "t0": 76.818,
-  "t1": 79.525,
+  "t0": 76.142,
+  "t1": 78.174,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -1839,26 +1917,21 @@
    "asset": "foto_1950e_domashnyaya_rabota",
    "motion": "zoom_in",
    "class": "konteyner",
-   "note": "домашняя работа, ок.1942 (NARA, PD) — 2",
-   "full": false
+   "note": "домашняя работа, ок.1942 (NARA, PD)",
+   "full": false,
+   "crop": {
+    "x": 0.03,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 1.0
+   }
   },
   "overlays": [
-   {
-    "type": "citata",
-    "class": "2d",
-    "at": 0.1
-   },
    {
     "type": "caption",
     "who": null,
     "year": null,
     "source": "NARA (общественное достояние)"
-   }
-  ],
-  "sounds": [
-   {
-    "name": "hlopok",
-    "t": 0.1
    }
   ]
  },
@@ -1866,8 +1939,8 @@
   "id": "S11_3",
   "n": 11,
   "block": 2,
-  "t0": 79.525,
-  "t1": 82.231,
+  "t0": 78.174,
+  "t1": 80.205,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -1876,14 +1949,20 @@
    "asset": "foto_1950e_domashnyaya_rabota",
    "motion": "zoom_in",
    "class": "konteyner",
-   "note": "домашняя работа, ок.1942 (NARA, PD) — 3",
-   "full": false
+   "note": "домашняя работа, ок.1942 (NARA, PD)",
+   "full": false,
+   "crop": {
+    "x": 0.0,
+    "y": 0.02,
+    "w": 1.0,
+    "h": 0.96
+   }
   },
   "overlays": [
    {
     "type": "citata",
     "class": "2d",
-    "at": 0.1
+    "at": -1.0
    },
    {
     "type": "caption",
@@ -1895,7 +1974,7 @@
   "sounds": [
    {
     "name": "hlopok",
-    "t": 0.1
+    "t": -1.0
    }
   ]
  },
@@ -1903,7 +1982,50 @@
   "id": "S11_4",
   "n": 11,
   "block": 2,
-  "t0": 82.231,
+  "t0": 80.205,
+  "t1": 82.236,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_1950e_domashnyaya_rabota",
+   "motion": "zoom_in",
+   "class": "konteyner",
+   "note": "домашняя работа, ок.1942 (NARA, PD)",
+   "full": false,
+   "crop": {
+    "x": 0.0,
+    "y": 0.02,
+    "w": 1.0,
+    "h": 0.96
+   }
+  },
+  "overlays": [
+   {
+    "type": "citata",
+    "class": "2d",
+    "at": -1.0
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "NARA (общественное достояние)"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "hlopok",
+    "t": -1.0
+   }
+  ]
+ },
+ {
+  "id": "S11_5",
+  "n": 11,
+  "block": 2,
+  "t0": 82.236,
   "t1": 84.938,
   "kind": null,
   "no_caption": false,
@@ -1913,12 +2035,24 @@
    "asset": "foto_1950e_domashnyaya_rabota",
    "motion": "zoom_in",
    "class": "konteyner",
-   "note": "домашняя работа, ок.1942 (NARA, PD) — 4",
-   "full": false
+   "note": "домашняя работа, ок.1942 (NARA, PD)",
+   "full": false,
+   "darken": 0.4,
+   "crop": {
+    "x": 0.05,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
-    "type": "citata",
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 0,
+    "px": 200,
+    "pos": "center",
+    "text_key": "cifra_net",
     "class": "2d",
     "at": 0.1
    },
@@ -1931,7 +2065,7 @@
   ],
   "sounds": [
    {
-    "name": "hlopok",
+    "name": "schelchok",
     "t": 0.1
    }
   ]
@@ -2041,11 +2175,21 @@
     "class": "2d",
     "at": 0.0,
     "series": true
+   },
+   {
+    "type": "grafik",
+    "text_key": null,
+    "class": "2d",
+    "at": 0.0
    }
   ],
   "sounds": [
    {
     "name": "svush",
+    "t": 0.0
+   },
+   {
+    "name": "podyom",
     "t": 0.0
    }
   ]
@@ -2082,7 +2226,7 @@
     "type": "grafik",
     "text_key": "vvp_rastyot",
     "class": "2d",
-    "at": 0.1
+    "at": 0.0
    }
   ],
   "sounds": [
@@ -2092,7 +2236,7 @@
    },
    {
     "name": "podyom",
-    "t": 0.1
+    "t": 0.0
    }
   ]
  },
@@ -2123,11 +2267,21 @@
     "class": "2d",
     "at": 0.0,
     "series": true
+   },
+   {
+    "type": "grafik",
+    "text_key": null,
+    "class": "2d",
+    "at": 0.0
    }
   ],
   "sounds": [
    {
     "name": "svush",
+    "t": 0.0
+   },
+   {
+    "name": "podyom",
     "t": 0.0
    }
   ]
@@ -2164,7 +2318,7 @@
     "type": "grafik",
     "text_key": null,
     "class": "2d",
-    "at": 0.1
+    "at": 0.0
    }
   ],
   "sounds": [
@@ -2174,7 +2328,7 @@
    },
    {
     "name": "podyom",
-    "t": 0.1
+    "t": 0.0
    }
   ]
  },
@@ -2329,6 +2483,7 @@
     "type": "chislo",
     "mode": "delitel",
     "text_key": "delitel",
+    "px": 160,
     "class": "2d",
     "at": 0.2
    }
