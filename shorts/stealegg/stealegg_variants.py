@@ -82,7 +82,7 @@ def make_sfx():
     SFX["hit"]   = sfx("hit",   "anoisesrc=d=0.12:c=white:a=0.7,lowpass=f=900,afade=t=out:st=0:d=0.12")
     SFX["whoosh"]= sfx("whoosh","anoisesrc=d=0.45:c=pink:a=0.8,highpass=f=600,afade=t=in:st=0:d=0.15,afade=t=out:st=0.2:d=0.25")
     SFX["click"] = sfx("click", "sine=f=1800:d=0.05,afade=t=out:st=0:d=0.05,volume=0.6")
-    SFX["rise"]  = sfx("rise",  "sine=f='200+1400*t/0.6':d=0.6,afade=t=in:st=0:d=0.1,afade=t=out:st=0.4:d=0.2,volume=0.5")
+    SFX["rise"]  = sfx("rise",  "aevalsrc='0.5*sin(2*PI*(200*t+1166*t*t))':d=0.6:s=48000,afade=t=in:st=0:d=0.1,afade=t=out:st=0.4:d=0.2")
     SFX["cash"]  = sfx("cash",  "sine=f=1320:d=0.35,afade=t=out:st=0.02:d=0.33,volume=0.5")
 
 def build(name, plan):
