@@ -37,11 +37,13 @@ CHIP_FILL = (34, 46, 62)   # круг 2 (прогон 53022798937 — гейт T
 ARTICLE_BOX = (96, 96, 1824, 880)          # статья ~65% площади кадра, целиком в безопасной зоне 96 px
 TEXT_BOX_T1 = (600, 900, 1320, 965)        # подпись-строка под статьёй (не на стыке: ниже ARTICLE_BOX)
 
-# ───────────────────────── макет T2 (план №14 «КИНЕТИЧЕСКИЙ ТЕКСТ (2)»: ЗНАХАРЬ · КОЛДУН слева,
-# лицо мольфара ЦЕЛИКОМ в правой трети — круг 3, его слово: было обрезано правым краем)
-FACE_BOX_T2 = (1280, 96, 1824, 984)         # правая треть кадра, целиком в безопасной зоне 96px
-TEXT_BOX_T2 = (300, 290, 1020, 710)         # слова слева от лица (с запасом до FACE_BOX_T2[0]=1280)
-TEXT_CX_T2 = 660
+# ───────────────────────── макет T2 (план №14 «КИНЕТИЧЕСКИЙ ТЕКСТ (2)»: круг 8, его выбор по листу
+# кандидатов — V001@1805 (мольфар лицом в камеру, лицо в ЛЕВОЙ половине кадра, справа свободная
+# стена) целиком во весь кадр нативно; слова ЗНАХАРЬ · КОЛДУН — столбиком в ПРАВОЙ трети (свободная
+# от лица), бирюзовая черта слева от слов)
+V001_SEC_T2 = 1805
+TEXT_BOX_T2 = (1140, 290, 1820, 710)        # слова в правой трети, центр x=1480 (≈1500)
+TEXT_CX_T2 = 1480
 TEXT_Y1_T2 = 460
 TEXT_Y2_T2 = 640
 
@@ -77,7 +79,7 @@ LINES = {
 }
 ELEMENT_BOXES = {
     "T1": [(96, 96, 1824, 880), (600, 900, 1320, 965)],
-    "T2": [(300, 290, 1020, 710), (1280, 96, 1824, 984)],
+    "T2": [(1140, 290, 1820, 710)],
     "T3": [(540, 160, 1380, 420)],
     "T4": [(96, 170, 974, 510), (96, 570, 974, 910), (1004, 280, 1824, 740), (1164, 758, 1664, 816)],
 }
@@ -186,52 +188,28 @@ def frame_T1():
     return out.convert("RGB")
 
 
-def _out_dir():
-    """тот же --out, что получает run_styl() (свой лёгкий разбор sys.argv — не трогает argparse
-    run_styl(), просто читает тот же флаг)."""
-    if "--out" in sys.argv:
-        i = sys.argv.index("--out")
-        if i + 1 < len(sys.argv):
-            return sys.argv[i + 1]
-    return "."
-
-
-T2_CANDIDATE_SECS = [1400, 1403, 1805, 2440, 2443, 560, 740, 2600]
-
-
 def frame_T2():
-    """круг 7 (его слово — круги 3-6 дали «бедную» узкую панель 544x888 на 77% пустого поля, это
-    «окно», запрещённое по тому же правилу, что и «досье»): вместо кадрирования мольфара в треть
-    кадра — ЛИСТ КАНДИДАТОВ, 8 секунд V001 во ВЕСЬ кадр (без vzoom/cx/cy, т.е. нативная рамка — у
-    V001 нет записи в SOURCE_CROP, так что это буквально сырое видео), 4x2, плитка 960x540, подпись
-    секунды 36px. Сохраняется ОТДЕЛЬНЫМ файлом v11_T2_kandidaty.png (путь — тот же --out, что и у
-    run_styl(), см. _out_dir()) в обход авто-ресайза run_styl() до 1920x1080 (4x2 по 960x540 — это
-    3840x1080, сплющилось бы вдвое по ширине при обычном сохранении). В стандартный слот T2.png
-    уходит временная заглушка — реальная компоновка T2 вернётся сюда следующим кругом, после его
-    выбора секунды."""
-    tile_w, tile_h = 960, 540
-    sheet = Image.new("RGB", (tile_w * 4, tile_h * 2), (40, 0, 0))
-    captions = []
-    for i, sec in enumerate(T2_CANDIDATE_SECS):
-        x, y = (i % 4) * tile_w, (i // 4) * tile_h
-        try:
-            spec = ("vid", S._k("V001", sec), 0.0, {})
-            im = S.frame_src(spec, tt=1.0, d=3.0, size=(tile_w, tile_h))
-            sheet.paste(im, (x, y))
-            captions.append((x, y, str(sec)))
-        except Exception as e:
-            captions.append((x, y, "%s FAIL: %s" % (sec, str(e)[:50])))
-    draw = ImageDraw.Draw(sheet)
-    f = C.font("sans_b", 36)
-    for x, y, txt in captions:
-        draw.rectangle([x, y, x + 14 + draw.textlength(txt, font=f) + 10, y + 52], fill=(0, 0, 0))
-        draw.text((x + 14, y + 44), txt, font=f, fill=WHITE, anchor="ls")
-    sheet.save(os.path.join(_out_dir(), "v11_T2_kandidaty.png"))
-    print("лист кандидатов T2 записан: v11_T2_kandidaty.png")
-    stub = Image.new("RGB", (W, H), BG)
-    ImageDraw.Draw(stub).text((W // 2 - 300, H // 2), "T2 — см. v11_T2_kandidaty.png (ждёт выбора)",
-                               font=C.font("sans_b", 36), fill=WHITE)
-    return stub
+    """круг 8, его выбор по листу кандидатов (прогон 53030804738): V001@1805 — мольфар лицом в
+    камеру, лицо в ЛЕВОЙ половине кадра, во ВЕСЬ кадр нативно (без vzoom/cx/cy — у V001 нет записи в
+    SOURCE_CROP, т.е. буквально сырое видео, никакой «панели»/«окна»). Слова ЗНАХАРЬ · КОЛДУН —
+    столбиком в ПРАВОЙ трети (свободная от лица, центр x=1480≈1500), 140px, под каждым — радиальное
+    затемнение 55% (radius=0,65×ширины строки, видимый диаметр ≈1,3×ширины), бирюзовая вертикальная
+    черта слева от слов. Гейты — без релакса (см. styl_gates.py — релакс v11.T2 убран в круге 7):
+    полный кадр живого видео сам по себе даёт главный элемент/пустой фон в норме."""
+    full = S.frame_src(("vid", S._k("V001", V001_SEC_T2), 0.0, {}), tt=1.0, d=3.0)
+    canvas = full.convert("RGBA")
+    w1_text, w2_text = "ЗНАХАРЬ", "КОЛДУН"
+    _dmy = ImageDraw.Draw(Image.new("L", (4, 4)))
+    w1_w = _dmy.textlength(w1_text, font=C.font("sans_b", 140))
+    w2_w = _dmy.textlength(w2_text, font=C.font("sans_b", 140))
+    glow1 = radial_dark((TEXT_CX_T2, TEXT_Y1_T2 - 40), w1_w * 0.65, alpha=0.55)
+    glow2 = radial_dark((TEXT_CX_T2, TEXT_Y2_T2 - 40), w2_w * 0.65, alpha=0.55)
+    divider_x = TEXT_BOX_T2[0] - 26
+    divider = _rect_layer((divider_x, 0, divider_x + 6, H), TEAL, 255)
+    w1 = S.text_layer_px(w1_text, "sans_b", 140, WHITE, TEXT_CX_T2, TEXT_Y1_T2, anchor="ms", track=0.02)
+    w2 = S.text_layer_px(w2_text, "sans_b", 140, WHITE, TEXT_CX_T2, TEXT_Y2_T2, anchor="ms", track=0.02)
+    out = C.over(canvas, glow1, glow2, divider, w1, w2)
+    return out.convert("RGB")
 
 
 def _yellow_frac(im):
@@ -245,58 +223,94 @@ def _yellow_frac(im):
     return float(mask.mean())
 
 
-# круг 7 (его слово): war_ua_2022 — такого кода НЕТ в архиве (полный список video-id см. отчёт
-# координатору: carpathians_drone/crimea_2014b/deforestation_carpathians/donetsk_drone/elections_2007/
-# lviv_drone/moliar_1992/nechay_death_2011/odesa_drone/prisoners_dec_2026/putin_july_2026/rada_2007/
-# uzhhorod_drone/verkhniy_yasenov/war_pvo_night/war_tech_column/yanukovich_2010 — ни одного «war_ua»);
-# crimea_2014b_fmxPY5rUWBs НЕ в BANNED_CODES (gate_ban.py) — пробуем его первым, 3 секунды.
-BOTTOM_CANDIDATES = [
-    ("crimea_2014b_fmxPY5rUWBs", 20),
-    ("crimea_2014b_fmxPY5rUWBs", 50),
-    ("crimea_2014b_fmxPY5rUWBs", 80),
-    ("war_tech_column_Q9I0RlxaqhA", 10),   # резерв — единственный проверенно рабочий (start=40 падал)
-]
+def _laplacian_var(im):
+    """резкость кадра — дисперсия дискретного лапласиана (без scipy — та же дисциплина, что и BFS в
+    styl_gates.py: свёртка через np.roll). Высокая дисперсия = чёткие грани/детали, низкая = смаз."""
+    g = np.asarray(im.convert("L"), np.float32)
+    lap = (-4.0 * g + np.roll(g, 1, axis=0) + np.roll(g, -1, axis=0)
+           + np.roll(g, 1, axis=1) + np.roll(g, -1, axis=1))
+    return float(lap.var())
+
+
+# круг 9, его слово: crimea_2014b@20 — смаз движения, лица в мыле; гейт резкости — лапласиан нижней
+# половины >=2x значения на @20, пробуем 5/10/15/25/30/40/50/60 (war_ua_2022 в архиве нет вообще —
+# см. отчёт координатору круга 7). war_tech_column@10 — резерв, если ни одна секунда crimea_2014b
+# не дотягивает (SOURCE_CROP форсит vzoom=1.2/cx=0.75/cy=0.2 для него в любом случае).
+BOTTOM_PROBE_SECS = [5, 10, 15, 25, 30, 40, 50, 60]
+BOTTOM_BASELINE_SEC = 20
 
 
 def _pick_bottom():
-    """автовыбор нижней половины шторки по гейту читаемости: без жёлтых линий, не чёрное/плоское."""
+    """автовыбор нижней половины шторки: резкость (лапласиан) >=2x базовой @20, без жёлтых линий,
+    не чёрное/плоское — среди прошедших берём САМУЮ резкую."""
+    def _load(vid_id, sec):
+        spec = ("vid", S._k(vid_id, sec), 0.0, {})
+        return S.frame_src(spec, tt=1.0, d=3.0, size=(W, H - H // 2))
+
+    try:
+        base_im = _load("crimea_2014b_fmxPY5rUWBs", BOTTOM_BASELINE_SEC)
+        base_var = _laplacian_var(base_im)
+    except Exception as e:
+        base_var = None
+        print("T3 низ: базовый @20 не загрузился (%s), гейт резкости не относительный" % str(e)[:60])
+    print("T3 низ: базовая резкость @20 = %s" % (("%.0f" % base_var) if base_var else "н/д"))
+
+    survivors = []
     fallback = None
-    for vid_id, sec in BOTTOM_CANDIDATES:
+    for sec in BOTTOM_PROBE_SECS:
+        vid_id = "crimea_2014b_fmxPY5rUWBs"
         try:
-            spec = ("vid", S._k(vid_id, sec), 0.0, {})
-            im = S.frame_src(spec, tt=1.0, d=3.0, size=(W, H - H // 2))
+            im = _load(vid_id, sec)
         except Exception as e:
             print("T3 низ: %s@%s не загрузился: %s" % (vid_id, sec, str(e)[:80]))
             continue
         yf = _yellow_frac(im)
-        arr = np.asarray(im.convert("L"), np.float32)
-        mean_b, std_b = float(arr.mean()), float(arr.std())
-        ok = yf < 0.02 and mean_b > 15 and std_b > 10
-        print("T3 низ кандидат %s@%s: жёлтый=%.1f%% яркость=%.0f std=%.0f %s" %
-              (vid_id, sec, yf * 100, mean_b, std_b, "OK — выбран" if ok else "мимо"))
+        var = _laplacian_var(im)
+        ratio = var / base_var if base_var else None
+        sharp_ok = (ratio is not None and ratio >= 2.0)
+        ok = sharp_ok and yf < 0.02
+        print("T3 низ кандидат %s@%s: резкость=%.0f (x%.2f база) жёлтый=%.1f%% %s" %
+              (vid_id, sec, var, ratio or 0, yf * 100, "OK" if ok else "мимо"))
         if ok:
-            return im, "%s@%s" % (vid_id, sec)
+            survivors.append((var, im, "%s@%s" % (vid_id, sec)))
         if fallback is None:
             fallback = (im, "%s@%s" % (vid_id, sec))
-    print("T3 низ: ни один кандидат не прошёл гейт читаемости целиком, беру первый загрузившийся: %s" % (fallback[1] if fallback else "НИЧЕГО"))
+    if survivors:
+        survivors.sort(key=lambda t: -t[0])
+        var, im, label = survivors[0]
+        print("T3 низ: выбран самый резкий из прошедших — %s (резкость=%.0f)" % (label, var))
+        return im, label
+    # резерв: war_tech_column без жёлтых линий — ни одна tt/second не убирала их (круг 7), но пробуем ещё раз
+    try:
+        wt = _load("war_tech_column_Q9I0RlxaqhA", 10)
+        yf = _yellow_frac(wt)
+        print("T3 низ: резерв war_tech_column@10 — жёлтый=%.1f%% (без вариантов в архиве без линий)" % (yf * 100))
+        return wt, "war_tech_column_Q9I0RlxaqhA@10 (резерв, с жёлтыми линиями)"
+    except Exception:
+        pass
+    print("T3 низ: ничего не прошло гейт, беру первый загрузившийся кандидат: %s" % (fallback[1] if fallback else "НИЧЕГО"))
     return fallback
 
 
 def frame_T3():
-    """план №27 — ШТОРКА-ПЕРЕХОД (2) + слово-удар (круг 7, его слово — в верхней половине была чужая
-    плашка «КРЕЩЕНСКИЙ МАЙДАН» + вертикальная «atv.odessa.ua»: категорически запрещено): та же секунда
-    70 maidan_2014, но с кропом исходника — обрезаны левые 9% ширины (вертикальная надпись была у
-    самого левого края) и нижние 16% высоты (там шёл чирон), остаток докадрирован (C.cover, сохраняя
-    пропорции — чистый stretch исказил бы кадр 1747x907 под 1920x540 почти вдвое по X) под половину
-    кадра — горящий автобус и толпа читаются. Нижняя половина — автовыбор _pick_bottom() (гейт «нет
-    жёлтых линий», лог — в выводе прогона). Слово ВОЙНА 220px целиком в верхней половине, не на стыке."""
+    """план №27 — ШТОРКА-ПЕРЕХОД (2) + слово-удар. Верх принят (круг 8): maidan_2014@70, кроп левых
+    9% ширины + нижних 16% высоты исходника; дополнительно круг 9 — верхний правый угол проверяется
+    на жёлтый остаток графики (_yellow_frac по угловому региону), при превышении порога кроп сверху
+    расширяется на 6% (см. лог прогона — решение автоматическое по факту проверки, не вслепую).
+    Низ — круг 9: автовыбор по резкости (лапласиан) среди секунд crimea_2014b, см. _pick_bottom().
+    Слово ВОЙНА 220px целиком в верхней половине, не на стыке."""
     full_top = S.frame_src(("vid", S._k("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), tt=0.3, d=3.0)
     x0 = round(0.09 * W)
     y1 = round(H * (1 - 0.16))
-    cropped_top = full_top.crop((x0, 0, W, y1))
+    corner = full_top.crop((x0 + round(0.85 * (W - x0)), 0, W, round(0.20 * H)))
+    yf_corner = _yellow_frac(corner)
+    extra_top = round(0.06 * H) if yf_corner > 0.03 else 0
+    print("T3 верх, угол сверху-справа: жёлтый=%.1f%% -> доп.кроп сверху=%dpx (%s)" %
+          (yf_corner * 100, extra_top, "расширяем" if extra_top else "не требуется"))
+    cropped_top = full_top.crop((x0, extra_top, W, y1))
     top = C.cover(cropped_top, (W, H // 2), cx=0.5, cy=0.5)
     bottom, bottom_label = _pick_bottom()
-    print("T3 итог: верх maidan_2014@70 (кроп), низ %s" % bottom_label)
+    print("T3 итог: верх maidan_2014@70 (кроп, доп.верх=%dpx), низ %s" % (extra_top, bottom_label))
     canvas = Image.new("RGB", (W, H))
     canvas.paste(top, (0, 0))
     canvas.paste(bottom, (0, H // 2))
