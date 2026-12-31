@@ -1205,6 +1205,13 @@ def convert(verbose=True):
     for f in frames:
         for o in f["overlays"]:
             o.pop("_protect", None)
+    # ГЕЙТ 31.12: технический текст в подписях (имя релиза/тарбола/tsv/код f006) — брак в кадре (блок 5, n42_2)
+    TECH = ("релиз", "f006", ".tar", ".tsv", "sheets", "stops")
+    tech_ids = sorted({str(f["id"]) for f in frames for o in f.get("overlays", []) if o.get("type") in ("caption", "foto", "ramka", "plashka")
+                       for v in o.values() if isinstance(v, str) and any(w in v.lower() for w in TECH)})
+    if tech_ids:
+        raise SystemExit("ГЕЙТ F006: технический текст в подписи планов: " + ", ".join(tech_ids))
+
 
     # ГЕЙТ 31.12: пустая ramka (без who/where/when/source) роняла ov_ramka (max() пустого списка)
     empty_ramka_ids = [
