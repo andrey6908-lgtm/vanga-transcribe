@@ -91,15 +91,18 @@ def build(timing):
     add(2, foto("foto_kassa_chek", "касса супермаркета (Норвегия)", full=True),
         [plashka("vvp_eto_chek", zone="bl"), {"type": "chek", "at": 0.6, "class": "2d"}, kapt(source="Wikimedia Commons")])
 
-    # 3 — пекарь: выпечка (Армения) на «испёк», торговцы Каира на «продал» — кульминация передачи
-    # товара из рук в руки (решение режиссёра; секунды — по контактному листу vvp2_fetch.yml).
+    # 3 — пекарь: выпечка (Армения) на «испёк»/«продал» — ДОПУЩЕНИЕ (контактный лист kontaktlist2.jpg
+    # вскрыл: заявленное «Уличные торговцы Каира» — субтитрированное интервью (горящий английский
+    # текст в кадре, ни одной секунды реальной передачи товара) — материал не годится вообще, не
+    # только кульминация; убран отовсюду (сцены 3,9,10), держит и «испёк», и «продал» один и тот же
+    # чистый клип пекарни на разных секундах. Нужен новый поиск клипа «продажа/рынок» без субтитров.
     a, b = sub(3, 3, 0, 2, g)
     add(3, hronika("hronika_pekarnya", "выпечка хлеба, Армения", s0=6.0),
         [kapt(source="Wikimedia Commons, Армения")], sid="S03_1", t0=a, t1=b)
     a, b = sub(3, 3, 1, 2, g)
-    add(3, hronika("hronika_prodazha_kaira", "уличные торговцы Каира — передача товара", s0=40.0),
+    add(3, hronika("hronika_pekarnya", "та же выпечка, другая секунда — ДОПУЩЕНИЕ, см. доклад", s0=24.0),
         [{"type": "strelka", "text_key": "pekar_plus", "from": "left", "to": "right", "at": 0.3, "class": "2d"},
-         kapt(source="Wikimedia Commons, Каир")], sid="S03_2", t0=a, t1=b)
+         kapt(source="Wikimedia Commons, Армения")], sid="S03_2", t0=a, t1=b)
 
     # 4 — четыре профессии в контейнерах, три раскладки по кругу (решение режиссёра п.4)
     profs = [("hronika_parikmakher", "scissors", "prof_parikmakher", 2.0), ("hronika_vrach", "med", "prof_vrach", 2.0),
@@ -147,14 +150,14 @@ def build(timing):
     # 9-10 — пирожки, экран пополам: кухня 1952 слева (контейнер), рынок Каира справа
     add(9, {"type": "split",
             "left": foto("foto_kuhnya_1952", "кухня 1952, контейнер слева", klass="konteyner"),
-            "right": hronika("hronika_prodazha_kaira", "рынок/лоток, тот же источник, другая минута", s0=120.0)},
+            "right": hronika("hronika_pekarnya", "ДОПУЩЕНИЕ — замена рынка Каира (см. доклад)", s0=14.0)},
         [plashka("lovushka_2", zone="top"),
          {"type": "chislo", "mode": "schetchik", "value": 0, "pos": "left", "px": 90, "class": "2d", "at": 0.2},
          {"type": "plashka", "text_key": "doma_ne_schitaetsya", "zone": "bl", "class": "2d", "at": 0.2}],
         kind="split")
     add(10, {"type": "split",
              "left": foto("foto_kuhnya_1952", "та же кухня — статична", klass="konteyner"),
-             "right": hronika("hronika_prodazha_kaira", "рынок/лоток — продолжение", s0=124.0)},
+             "right": hronika("hronika_pekarnya", "ДОПУЩЕНИЕ — продолжение замены", s0=16.0)},
         [{"type": "chislo", "mode": "schetchik", "value": 1, "suffix": " · РАСТЁТ", "pos": "right", "px": 80,
           "class": "2d", "at": 0.2},
          {"type": "plashka", "text_key": "na_rynke_schitaetsya", "zone": "br", "class": "2d", "at": 0.2}],
@@ -215,7 +218,7 @@ def build(timing):
     # 20 — 3D-спидометр СВОИМ рендером (решение режиссёра п.1, путь Б) — подложка приходит overlay'ем
     # (KO.backdrop внутри ov_spidometr), base=none, чтобы не плодить второй «base=generation_podlozhka»
     add(20, {"type": "none"},
-        [plashka("spidometr_zagolovok", zone="top"),
+        [plashka("spidometr_zagolovok", zone="tl"),   # не "top" — пересекался с рамкой спидометра (гейт «текст на текст»)
          {"type": "spidometr", "value": 2.1, "maxv": 5.0, "zone": "center", "size": 620,
           "text_key": "spidometr_cifra", "px": 56, "class": "3d", "at": 0.3}],
         no_caption=True, allow_bare=True)

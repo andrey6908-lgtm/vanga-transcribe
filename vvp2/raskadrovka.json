@@ -295,12 +295,12 @@
   "allow_bare": false,
   "base": {
    "type": "video",
-   "asset": "hronika_prodazha_kaira",
+   "asset": "hronika_pekarnya",
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "s0": 40.0,
-   "note": "уличные торговцы Каира — передача товара"
+   "s0": 24.0,
+   "note": "та же выпечка, другая секунда — ДОПУЩЕНИЕ, см. доклад"
   },
   "overlays": [
    {
@@ -315,7 +315,7 @@
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "Wikimedia Commons, Каир"
+    "source": "Wikimedia Commons, Армения"
    }
   ],
   "sounds": [
@@ -741,12 +741,12 @@
    },
    "right": {
     "type": "video",
-    "asset": "hronika_prodazha_kaira",
+    "asset": "hronika_pekarnya",
     "motion": "zoom_in",
     "class": "hronika",
     "crop_y": 0.35,
-    "s0": 120.0,
-    "note": "рынок/лоток, тот же источник, другая минута"
+    "s0": 14.0,
+    "note": "ДОПУЩЕНИЕ — замена рынка Каира (см. доклад)"
    }
   },
   "overlays": [
@@ -803,12 +803,12 @@
    },
    "right": {
     "type": "video",
-    "asset": "hronika_prodazha_kaira",
+    "asset": "hronika_pekarnya",
     "motion": "zoom_in",
     "class": "hronika",
     "crop_y": 0.35,
-    "s0": 124.0,
-    "note": "рынок/лоток — продолжение"
+    "s0": 16.0,
+    "note": "ДОПУЩЕНИЕ — продолжение замены"
    }
   },
   "overlays": [
@@ -1302,7 +1302,7 @@
    {
     "type": "plashka",
     "text_key": "spidometr_zagolovok",
-    "zone": "top",
+    "zone": "tl",
     "px": 44,
     "class": "2d",
     "at": 0.0
