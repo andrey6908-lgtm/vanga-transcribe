@@ -24,7 +24,8 @@ def sekundy(frames):
 def snyat(kadr_na, frames, assets, papka):
     os.makedirs(papka, exist_ok=True)
     json.dump(assets, open(papka + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    for t in sekundy(frames):
+    for k, t in enumerate(sekundy(frames)):
+        if k % 25 == 0: print("КАДР %d, %.1f с фильма" % (k, t), flush=True)
         try: kadr_na(t).convert("RGB").save(os.path.join(papka, "%09.3f.png" % t), compress_level=1)
         except (Exception, SystemExit) as e: open(os.path.join(papka, "%09.3f.txt" % t), "w").write(repr(e))
 
@@ -48,6 +49,7 @@ def staroe():
                                                total_dur=max(float(f["t1"]) for f in frames))
     os.makedirs(KUDA, exist_ok=True)
     concat9._write_wav(os.path.join(KUDA, "_s.wav"), mix); concat9._loudnorm(os.path.join(KUDA, "_s.wav"), os.path.join(KUDA, "staroe.wav"))
+    del mix, _d, _g, _m; os.remove(os.path.join(KUDA, "_s.wav"))
 
     def kadr_na(t):
         fr = render9.frame_at(frames, t); im = S.compose(fr, t); S.close_unused(set(S.used_files(fr))); return im

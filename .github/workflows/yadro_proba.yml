@@ -9,43 +9,69 @@ env:
   KINO_PROEKT: yadro/proby/eltsin/proekt.json
   R: ${{ github.repository }}
 jobs:
-  proba:
+  kadry:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        kod: [staroe, novoe]
     steps:
       - uses: actions/checkout@v4
-      - run: pip install numpy pillow pyflakes
+      - run: pip install -q numpy pillow pyflakes && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
       - name: код — неизвестные имена
         run: |
           python3 -m compileall -q yadro
           python3 -m pyflakes yadro | grep -E "undefined name '|redefinition" && exit 1 || true
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: материалы
+      - run: python3 -m yadro.materialy
+      - name: проверки и звук новым кодом
+        if: matrix.kod == 'novoe'
         run: |
-          python3 -m yadro.materialy
-          df -h / | tail -1
-      - name: проверки фильма новым кодом
-        run: python3 -m yadro.proverki || echo "::warning::проверки нашли нарушения"
-      - name: звук нового кода
-        run: python3 -m yadro.skleyka --zvuk && cat f009/out/urovni.txt
-      - name: кадры старым и новым кодом
-        run: |
-          python3 yadro/proby/eltsin/sverka.py staroe > s.log 2>&1 & A=$!
-          python3 yadro/proby/eltsin/sverka.py novoe > n.log 2>&1 & B=$!
-          wait $A || { tail -30 s.log; exit 1; }
-          wait $B || { tail -30 n.log; exit 1; }
-          python3 yadro/proby/eltsin/sverka.py itog
+          python3 -m yadro.proverki || echo "::warning::проверки нашли нарушения"
+          python3 -m yadro.skleyka --zvuk && cat f009/out/urovni.txt
+      - name: кадры
+        run: bash yadro/proby/storozh.sh python3 yadro/proby/eltsin/sverka.py ${{ matrix.kod }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kadry-${{ matrix.kod }}
+          path: |
+            sverka
+            f009/out/zvuk.wav
+            f009/out/urovni.txt
+            f009/out/proverki.json
+          retention-days: 1
+          compression-level: 0
+  itog:
+    needs: kadry
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {pattern: "kadry-*", path: ., merge-multiple: true}
+      - run: python3 yadro/proby/eltsin/sverka.py itog
+      - run: |
+          gh release view yadro-proba -R "$R" >/dev/null 2>&1 || gh release create yadro-proba -R "$R" -t "Ядро — сверка" -n "Сверка" || true
+          gh release upload yadro-proba $(ls sverka/itog.txt sverka/otlichiya.jpg f009/out/urovni.txt f009/out/proverki.json 2>/dev/null) -R "$R" --clobber
+  minuta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+      - run: python3 -m yadro.materialy
       - name: минута видео новым кодом против сданного куска
         run: |
-          time python3 -m yadro.render --okno 0:60 --zvuk
+          time bash yadro/proby/storozh.sh python3 -m yadro.render --okno 0:60 --zvuk
           for i in 1 2 3; do gh release download f009-out -R "$R" -p BLOCK_01.mp4 -D . --clobber && break; sleep 15; done
-          ffmpeg -nostdin -hide_banner -t 60 -i f009/out/KUSOK_0-60.mp4 -t 60 -i BLOCK_01.mp4 -lavfi "[0:v][1:v]ssim" -an -f null - 2>&1 | grep SSIM | tee -a sverka/itog.txt
+          ffmpeg -nostdin -hide_banner -t 60 -i f009/out/KUSOK_0-60.mp4 -t 60 -i BLOCK_01.mp4 -lavfi "[0:v][1:v]ssim" -an -f null - 2>&1 | grep SSIM | tee minuta.txt
           python3 -m yadro.render --okno 0:60 --proba 1
       - name: публикация
         if: always()
         run: |
-          gh release view yadro-proba -R "$R" >/dev/null 2>&1 || gh release create yadro-proba -R "$R" -t "Ядро — сверка" -n "Общий движок фильмов: сверка с готовым фильмом"
-          FILES=$(ls sverka/itog.txt sverka/otlichiya.jpg f009/out/*.jpg f009/out/KUSOK_*.mp4 f009/out/urovni.txt f009/out/proverki.json 2>/dev/null || true)
+          gh release view yadro-proba -R "$R" >/dev/null 2>&1 || gh release create yadro-proba -R "$R" -t "Ядро — сверка" -n "Сверка" || true
+          FILES=$(ls minuta.txt f009/out/*.jpg f009/out/KUSOK_*.mp4 2>/dev/null || true)
           if [ -n "$FILES" ]; then gh release upload yadro-proba $FILES -R "$R" --clobber; fi
   golos_i_gotovoe:
     runs-on: ubuntu-latest

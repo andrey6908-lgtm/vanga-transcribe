@@ -7,6 +7,7 @@
   python3 -m yadro.materialy --komplekt   то же + собрать в тарболы и выложить: куски рендера берут их
   python3 -m yadro.materialy --iz-komplekta"""
 import argparse
+import json
 import os
 import tarfile
 
@@ -21,8 +22,15 @@ def nuzhnye():
     return a | {g["src_asset"] for g in kadr.golosa().values() if g.get("src_asset") not in (None, "голос")}
 
 
+def ishodniki_vrezok():
+    """ролики, из которых голос берёт подлинные реплики: нужны дорожке, кускам рендера — нет."""
+    p = P.path("voice/sequence.json")
+    if not os.path.exists(p): return set()
+    return {e["src_asset"] for e in json.load(open(p, encoding="utf-8")) if e.get("src_asset")}
+
+
 def zabrat():
-    nado = nuzhnye()
+    nado = nuzhnye() | ishodniki_vrezok()
     for m in P.get("materialy", []):
         kuda = P.path(m.get("kuda", "archiv")); est = relizy.spisok(m["reliz"]); imena = []
         for mask in m["fayly"]:
