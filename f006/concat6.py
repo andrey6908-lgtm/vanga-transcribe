@@ -140,7 +140,6 @@ def main():
     vdur = ffprobe_duration(video_only)
     print("ЦЕЛОЕ (видео): %.1f с" % vdur)
 
-    gates6.run(a.raskadrovka, None)
     frames_all = S.close_gaps(S.load(a.raskadrovka))
     sfx = render9.collect_sfx_events(frames_all, 0.0)
     print("ЗВУКИ ПЛАНОВ В ЦЕЛОЕ: %d" % len(sfx))
