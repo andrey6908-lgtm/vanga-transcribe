@@ -108,10 +108,12 @@ def frame_T2():
     # круг 2 (гейт контраста, его слово 31.12 — обязателен для T2 всех вариантов): «экраны за текстом
     # притемнены на 40%» по макету относилось ко ВСЕМ трём экранам, не только боковым — центральный
     # не был притемнён, текст терялся на светлом интерьере.
+    # круг 5: dim=0.4 топил слишком много блоков экрана в цвет фона (пустой фон 36.7%>35%) — ослаблено
+    # (контраст текста и так 13.7:1, запас большой, можно светлее)
     canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.MOLFAR_A, size=_box_size(CENTER_BOX), vzoom=0.25, cy=0.3),
-                            trapezoid=True, dim=0.4)
-    canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=_box_size(LEFT_BOX)), angle=6, dim=0.4)
-    canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.YASENOV, size=_box_size(RIGHT_BOX)), angle=-6, dim=0.4)
+                            trapezoid=True, dim=0.22)
+    canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=_box_size(LEFT_BOX)), angle=6, dim=0.22)
+    canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.YASENOV, size=_box_size(RIGHT_BOX)), angle=-6, dim=0.22)
     canvas = canvas.convert("RGBA")
     lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=36)
