@@ -63,17 +63,17 @@ MACRO_PX = {
 # порог площади «главного элемента» — его слово 31.12 круг 5: v02/v04/v06/v08 собраны по макету
 # как НЕСКОЛЬКО примерно равных элементов (три экрана в зале, лента+соседние кадры, карточка на
 # карте+таблички, сетка 12 мониторов) — макет для них главнее гейта «>=60% одним элементом»
-MAIN_FRAC_MIN = {"v02": 0.35, "v04": 0.35, "v06": 0.35, "v08": 0.35,
-                  "v11": {"T4": 0.35}}   # ДОБАВЛЕНО 31.12.2026: T4 v11 — план №30 «стек тегов», тоже
-                  # МНОЖЕСТВО элементов (2 тега + 2 живых фона), T1-T3 v11 остаются на дефолте 0.60
-                  # (значение-словарь по моментам — не ломает v02/v04/v06/v08, те остаются float)
+MAIN_FRAC_MIN = {"v02": 0.35, "v04": 0.35, "v06": 0.35, "v08": 0.35}
+# круг 3 (его слово — T4 v11 переделан на живой фон во весь кадр, «пустой фон <=35%, главный элемент
+# >=60% — БЕЗ РЕЛАКСА»): релакс v11.T4 0.35/0.60, введённый в круге 2, УБРАН — новый макет (полноэкранная
+# хроника с окном) сам по себе не нуждается в поблажке, см. support для словаря-по-моментам выше всё
+# равно оставлен (не ломает v02/v04/v06/v08: они по-прежнему float, не dict)
 # зеркально к MAIN_FRAC_MIN (вывод механика, не дословная правка координатора): у этих же четырёх
 # фон — часть стиля (тёмный зал, ночная лента, зелёно-коричневый рельеф, видеостена) и по размеру он
 # больше, чем у «одного видео во весь кадр» вариантов — жёсткие 35% пустого поля для них несовместимы
 # с 35%-порогом главного элемента (вместе с несколькими мелкими элементами арифметика не сходится
 # в 1.0) — порог пустого фона расширен симметрично
-EMPTY_FRAC_MAX = {"v02": 0.60, "v04": 0.60, "v06": 0.60, "v08": 0.60,
-                   "v11": {"T4": 0.60}}   # см. MAIN_FRAC_MIN["v11"] выше
+EMPTY_FRAC_MAX = {"v02": 0.60, "v04": 0.60, "v06": 0.60, "v08": 0.60}
 
 # пары непересекающихся областей (x0,y0,x1,y1), где по макету должны стоять РАЗНЫЕ планы архива
 ROI_CHECK = {
@@ -267,13 +267,36 @@ def check_safe_zone(py_path):
 
 def sepia_frac(path, hue_lo=20.0, hue_hi=65.0, sat_min=0.35):
     """доля пикселей со «съехавшим в жёлтый» оттенком (эвристика сепии/тёплой плёнки, не спектральный
-    анализ — см. docstring модуля)."""
+    анализ — см. docstring модуля). КРУГ 3 (его слово — «гейт сепии для живой VHS-хроники не
+    применять, тёплая плёнка не наш фильтр, оставить только для нашей графики/титров»): теперь
+    считается ТОЛЬКО если vNN_styl.py явно декларирует SEPIA_CHECK_MOMENTS = ["Tn", ...] — список
+    моментов, где фон ЕСТЬ наша графика (не архивное видео). Без этой декларации гейт молчит
+    (для v01..v10 и для v11 по умолчанию — не объявлен нигде)."""
     im = Image.open(path).convert("HSV")
     arr = np.asarray(im)
     hue = arr[:, :, 0].astype(np.float32) * 360.0 / 255.0
     sat = arr[:, :, 1].astype(np.float32) / 255.0
     mask = (hue >= hue_lo) & (hue <= hue_hi) & (sat > sat_min)
     return float(mask.mean())
+
+
+def half_readability(path, box, flat_thresh=25.0, block=24, pink_hue_lo=300.0, pink_hue_hi=345.0, pink_sat_min=0.15):
+    """ДОБАВЛЕНО (его слово, круг 3) — «читаемость половины» шторки T3 (или любой декларированный
+    под-регион): доля блоков с низкой локальной дисперсией внутри box (кадр внутри box «размыт в
+    одно пятно» — не читается как сцена) + средний тон box не «розовый» (эвристика motion-blur/
+    пересвета — hue 300-345°, т.е. розово-пурпурный, при заметной насыщенности)."""
+    im = Image.open(path).convert("RGB").crop(box)
+    arr = np.asarray(im, np.float32)
+    h, w, _ = arr.shape
+    bh, bw = max(1, h // block), max(1, w // block)
+    cropped = arr[:bh * block, :bw * block].reshape(bh, block, bw, block, 3)
+    block_std = cropped.std(axis=(1, 3)).mean(axis=2)   # локальная дисперсия яркости/цвета по блоку
+    flat_frac = float((block_std < flat_thresh).mean())
+    hsv = np.asarray(im.convert("HSV"), np.float32)
+    hue = hsv[:, :, 0].mean() * 360.0 / 255.0
+    sat = (hsv[:, :, 1] / 255.0).mean()
+    is_pink = (pink_hue_lo <= hue <= pink_hue_hi) and sat > pink_sat_min
+    return flat_frac, hue, sat, is_pink
 
 
 def main():
@@ -339,12 +362,24 @@ def main():
     for mom, box, g in check_safe_zone(py_path):
         ok = ok and g
         print("%s %s  элемент %s в безопасной зоне 96px: %s" % (tag, mom, box, "OK" if g else "БРАК"))
-    if _declared_const(py_path, "LINES") or _declared_const(py_path, "ELEMENT_BOXES"):
-        for mom, p in paths.items():
-            sf = sepia_frac(p)
-            g_sf = sf <= 0.05
-            ok = ok and g_sf
-            print("%s %s  доля жёлтого/сепии фона=%5.1f%% (<=5.0%%) %s" % (tag, mom, sf * 100, "OK" if g_sf else "БРАК"))
+    sepia_moments = _declared_const(py_path, "SEPIA_CHECK_MOMENTS") or []
+    for mom in sepia_moments:
+        if mom not in paths:
+            continue
+        sf = sepia_frac(paths[mom])
+        g_sf = sf <= 0.05
+        ok = ok and g_sf
+        print("%s %s  доля жёлтого/сепии фона=%5.1f%% (<=5.0%%) %s" % (tag, mom, sf * 100, "OK" if g_sf else "БРАК"))
+    half_boxes = _declared_const(py_path, "HALF_READ_BOXES") or {}
+    for mom, boxes in half_boxes.items():
+        if mom not in paths:
+            continue
+        for label, box in zip(("верх", "низ", "лево", "право")[:len(boxes)], boxes):
+            flat_frac, hue, sat, is_pink = half_readability(paths[mom], tuple(box))
+            g_half = (flat_frac <= 0.20) and not is_pink
+            ok = ok and g_half
+            print("%s %s  читаемость половины «%s»: размыто=%5.1f%% (<=20%%) тон=%.0f° нас=%.2f розовый=%s %s" %
+                  (tag, mom, label, flat_frac * 100, hue, sat, "да" if is_pink else "нет", "OK" if g_half else "БРАК"))
     print("ИТОГ %s: %s" % (tag, "ВСЕ ГЕЙТЫ OK" if ok else "ЕСТЬ ПРОВАЛЫ"))
     return 0 if ok else 1
 
