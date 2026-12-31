@@ -42,11 +42,13 @@ def seg(idx, a, b, speed=1.0, zoom=(1.0, 1.0), text=None, flash=False, rev=False
     else:
         vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}")
     if text:
-        tf = f"{TMP}/t{idx:02d}.txt"
-        open(tf, "w", encoding="utf-8").write(text)
-        vf.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:"
-                  f"borderw=7:bordercolor=black:x=(w-text_w)/2:y=h*{ypos}:"
-                  f"box=1:boxcolor=0xE6007E@0.75:boxborderw=22")
+        # каждая строка — свой drawtext: перенос через textfile рисует пустой квадрат
+        for li, line in enumerate(text.split("\n")):
+            tf = f"{TMP}/t{idx:02d}_{li}.txt"
+            open(tf, "w", encoding="utf-8").write(line)
+            vf.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontsize={size}:fontcolor=white:"
+                      f"borderw=7:bordercolor=black:x=(w-text_w)/2:y=h*{ypos}+{li}*{int(size*1.55)}:"
+                      f"box=1:boxcolor=0xE6007E@0.75:boxborderw=22")
     if flash:
         vf.append("fade=t=in:st=0:d=0.12:color=white")
     vf.append("setsar=1,format=yuv420p")
