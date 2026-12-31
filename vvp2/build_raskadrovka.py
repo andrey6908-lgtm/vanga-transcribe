@@ -322,7 +322,8 @@ def build(timing):
            {"type": "chislo", "mode": "schetchik", "value": 0, "pos": "left", "px": 140, "class": "2d", "at": 0.2},
            {"type": "plashka", "text_key": "doma_ne_schitaetsya", "zone": "bl", "class": "2d", "at": 0.2, "series": True}]
     for i, (a, b) in enumerate(p9):
-        add(9, split9(i, 20.0 + i * 2.0), ov9, kind="split", sid="S09_%d" % (i + 1), t0=a, t1=b)
+        # fetch.py режет исходник фрагментом 30 с (assets.json "fragment") — s0 обязан быть внутри [0;30)
+        add(9, split9(i, 2.0 + i * 2.0), ov9, kind="split", sid="S09_%d" % (i + 1), t0=a, t1=b)
     # круг 4 п.2 S09-S10: заглушка «1 · РАСТЁТ» (технический суффикс мимо texts.py) убрана —
     # счётчик просто тикает вверх в деньгах (симметрично нулю слева в S09), подпись несёт plashka.
     p10 = rezat(10, g, [1, 1])
@@ -330,7 +331,7 @@ def build(timing):
              "class": "2d", "at": 0.2},
             {"type": "plashka", "text_key": "na_rynke_schitaetsya", "zone": "br", "class": "2d", "at": 0.2, "series": True}]
     for i, (a, b) in enumerate(p10):
-        add(10, split9(i, 30.0 + i * 2.0), ov10, kind="split", sid="S10_%d" % (i + 1), t0=a, t1=b)
+        add(10, split9(i, 18.0 + i * 2.0), ov10, kind="split", sid="S10_%d" % (i + 1), t0=a, t1=b)
 
     # 11 — шутка про домработницу (круг 4 п.2 S11: было 10с одного фото, цитата нечитаема — фото
     # 3с(×2 с разным crop, гейт glued) → карточка-цитата ≥50% ширины кеглем 44 3с(×2) → счётчик ВВП

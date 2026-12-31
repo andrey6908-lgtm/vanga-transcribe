@@ -26,6 +26,17 @@ def ffprobe_size(path):
     raise RuntimeError("FETCH: ffmpeg не видит размер у %s" % path)
 
 
+def ffprobe_duration(path):
+    """длительность исходника в секундах (для гейта «длинный ролик — резать фрагмент»)."""
+    out = subprocess.run(["ffmpeg", "-nostdin", "-i", path], capture_output=True, text=True).stderr
+    import re
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", out)
+    if not m:
+        return None
+    hh, mm, ss = m.groups()
+    return int(hh) * 3600 + int(mm) * 60 + float(ss)
+
+
 def download(url, dest):
     req = urllib.request.Request(url, headers={"User-Agent": "vvp2-fetch/1.0 (kod agent; contact: cptand@gmail.com)"})
     with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as f:
@@ -44,10 +55,22 @@ def main():
         download(url, tmp)
         if typ == "video":
             out = os.path.join(ARCHIV, aid + ".mp4")
+            # гейт «длинный исходник не перекодировать целиком» (круг 5, после падения hronika_rynok_
+            # london: релиз GitHub не берёт ассет ≥2 ГБ, а полное перекодирование многоминутного 4K-
+            # ролика в 1080p25 легко превышает лимит): длиннее 120 с — режем фрагмент ДО кодирования
+            # (-ss/-t перед -i, быстрый seek); фрагмент берётся из assets.json "fragment": [старт,
+            # длительность], без него — первые 60 с.
+            dur0 = ffprobe_duration(tmp)
+            frag = a.get("fragment")
+            trim = []
+            if frag:
+                trim = ["-ss", str(frag[0]), "-t", str(frag[1])]
+            elif dur0 is not None and dur0 > 120:
+                trim = ["-ss", "0", "-t", "60"]
             # перекодировать в mp4 1080p25 (п.4а брифа): даже если источник уже mp4 — приводим к
             # единому fps/масштабу, декодер ядра читает любой контейнер, который понимает ffmpeg,
             # но ровный 1080p25 меньше весит и ведёт себя предсказуемо на всех воркерах рендера.
-            subprocess.run(["ffmpeg", "-y", "-nostdin", "-loglevel", "error", "-i", tmp,
+            subprocess.run(["ffmpeg", "-y", "-nostdin", "-loglevel", "error"] + trim + ["-i", tmp,
                             "-vf", "scale=-2:min(1080\\,ih):flags=lanczos", "-r", "25",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", out], check=True)
             os.remove(tmp)
