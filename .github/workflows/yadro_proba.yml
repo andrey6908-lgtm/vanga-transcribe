@@ -1,0 +1,58 @@
+name: yadro_proba
+# Сверка общего движка фильмов со старым кодом на готовом фильме: материал, кадры, звук, минута видео.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  KINO_PROEKT: yadro/proby/eltsin/proekt.json
+  R: ${{ github.repository }}
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pillow pyflakes
+      - name: код — неизвестные имена
+        run: |
+          python3 -m compileall -q yadro
+          python3 -m pyflakes yadro | grep -E 'undefined name|redefinition' | grep -v 'may be undefined' && exit 1 || true
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: материалы
+        run: |
+          cd f009; mkdir -p archiv/photo voice zvuk_service
+          skachat() { for i in 1 2 3; do gh release download "$@" -R "$R" --clobber && return 0; echo "повтор $i"; sleep 15; done; return 1; }
+          skachat f009-src -p "raw*.mp4" -p "raw*.webm" -p "raw*.mkv" -p "kremlin_2021_pobeda_committee.mp4" -p "hronika_crimea2014_*.mkv" -D archiv
+          skachat f009-src -p "f009_media.tar" -p "f009_src_batch1.tar" -p "f009_sfx_service.tar" -D .
+          skachat f009-foto -p "*.tar" -D .
+          skachat f009-voice -p "voice.wav" -D voice
+          skachat f009-cuts -p "golos_*.mp4" -D archiv
+          for t in f009_media.tar f009_src_batch1.tar; do tar xf $t -C archiv && rm $t; done
+          tar xf f009_sfx_service.tar -C zvuk_service && rm f009_sfx_service.tar
+          for t in f009_docs.tar f009_docs_retry.tar f009_foto_dobor1.tar; do [ -f $t ] && tar xf $t -C archiv/photo && rm $t; done
+          df -h / | tail -1
+      - name: проверки фильма новым кодом
+        run: python3 -m yadro.proverki || echo "::warning::проверки нашли нарушения"
+      - name: звук нового кода
+        run: python3 -m yadro.skleyka --zvuk && cat f009/out/urovni.txt
+      - name: кадры старым и новым кодом
+        run: |
+          python3 yadro/proby/eltsin/sverka.py staroe > s.log 2>&1 & A=$!
+          python3 yadro/proby/eltsin/sverka.py novoe > n.log 2>&1 & B=$!
+          wait $A || { tail -30 s.log; exit 1; }
+          wait $B || { tail -30 n.log; exit 1; }
+          python3 yadro/proby/eltsin/sverka.py itog
+      - name: минута видео новым кодом против сданного куска
+        run: |
+          time python3 -m yadro.render --okno 0:60 --zvuk
+          for i in 1 2 3; do gh release download f009-out -R "$R" -p BLOCK_01.mp4 -D . --clobber && break; sleep 15; done
+          ffmpeg -nostdin -hide_banner -t 60 -i f009/out/KUSOK_0-60.mp4 -t 60 -i BLOCK_01.mp4 -lavfi "[0:v][1:v]ssim" -an -f null - 2>&1 | grep SSIM | tee -a sverka/itog.txt
+          python3 -m yadro.render --okno 0:60 --proba 1
+      - name: публикация
+        if: always()
+        run: |
+          gh release view yadro-proba -R "$R" >/dev/null 2>&1 || gh release create yadro-proba -R "$R" -t "Ядро — сверка" -n "Общий движок фильмов: сверка с готовым фильмом"
+          FILES=$(ls sverka/itog.txt sverka/otlichiya.jpg f009/out/*.jpg f009/out/KUSOK_*.mp4 f009/out/urovni.txt f009/out/proverki.json 2>/dev/null || true)
+          [ -n "$FILES" ] && gh release upload yadro-proba $FILES -R "$R" --clobber

@@ -1,0 +1,19 @@
+{
+ "nazvanie": "Ельцин и Олбрайт",
+ "kanal": "politiki",
+ "papka": "f009",
+ "fps": 25,
+ "dop_papki": ["scans_web"],
+ "muzyka": "../f011/music",
+ "hvost_titrov": 7.1,
+ "gromkost": -16,
+ "psevdonimy": {
+  "sib21": ["*kremlin_2021_pobeda_committee*"],
+  "krymG1": ["*hronika_crimea2014_1.*"],
+  "krymG2": ["*hronika_crimea2014_2.*"],
+  "krymG3": ["*hronika_crimea2014_3.*"]
+ },
+ "net_znaka_ap": ["sib21", "kremlin_2021_pobeda_committee", "q0Zb8QqXo0A", "yvSpiFvPUP4", "bXNUvrm2VTs", "XptkGHmfIWg"],
+ "imena_v_failah": {"yeltsin": "Борис Ельцин", "albright": "Мадлен Олбрайт", "clinton": "Билл Клинтон", "putin": "Владимир Путин",
+  "gore": "Альберт Гор", "kennan": "Джордж Кеннан", "primakov": "Евгений Примаков", "gorbachev": "Михаил Горбачёв", "yuriev": "Юрьев"}
+}
