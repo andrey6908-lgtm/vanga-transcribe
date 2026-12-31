@@ -1,0 +1,24 @@
+name: shorts_stealegg_variants
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "имена вариантов через запятую (пусто = все)"
+        default: ""
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: shorts/stealegg
+      - run: sudo apt-get install -y -q fonts-dejavu-core >/dev/null && ffmpeg -version | head -1
+      - run: gh release download shorts-stealegg -p src.mp4 -D shorts/stealegg -R ${{ github.repository }}
+      - run: cd shorts/stealegg && python3 stealegg_variants.py src.mp4 "${{ inputs.only }}"
+      - run: gh release upload shorts-stealegg shorts/stealegg/out/* --clobber -R ${{ github.repository }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: stealegg_out, path: shorts/stealegg/out }
