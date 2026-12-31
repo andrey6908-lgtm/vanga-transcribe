@@ -375,7 +375,10 @@ ROUND2_BLUR_REMOVE = {85: ("duCguu-Y33c", 196), 88: ("duCguu-Y33c", 197)}
 # догадки про «ложное срабатывание» в разборе v2). Перевожу в ROUND2_BLUR_RECT — та же логика, что
 # у 147/188: держим обязательное размытие, но явным прямоугольником, а не кривым auto_flags-боксом.
 ROUND2_BLUR_RECT = {86: ("duCguu-Y33c", 200), 147: ("duCguu-Y33c", 206), 188: ("duCguu-Y33c", 203)}
-ROUND2_BLUR_RECT_VAL = [{"x": 0.0, "y": 0.0, "w": 0.4, "h": 0.28}]
+ROUND2_BLUR_RECT_VAL = [{"x": 0.0, "y": 0.0, "w": 0.4, "h": 0.38}]
+# h 0,28->0,38 (31.12, лист целого): после кропа низа 0,78 у duCguu-Y33c крыша башни (исходник
+# 0-0,28) занимает до 0,36 выхода — явные прямоугольники блюра подняты тем же классом, что и
+# apply_logo_rules ниже (там же дублируется для зон, уже лежащих в frames до этой точки).
 
 
 def apply_round2_fixes(frames, notes):
@@ -993,6 +996,56 @@ def apply_dokument_word_fix(frames, notes):
                 o["word"] = new_word
 
 
+# 31.12, лист целого — чужие знаки, тот же класс, что patch_logos.py (f006/raskadrovka_src правит
+# им blok*.json НАПРЯМУЮ; эта таблица — для планов, которые конвертер сам добавляет/заменяет уже
+# ПОСЛЕ чтения src, т.е. src-правки их не видят). Значения продублированы 1-в-1 с patch_logos.py —
+# при правке держать оба места в синхроне.
+LOGO_RULES = {
+    "duCguu-Y33c":        ("crop", {"x": 0.0, "y": 0.0, "w": 1.0, "h": 0.78}, "НТВ: логотип внизу слева + чужая нижняя плашка"),
+    "K479lkA6U8c":        ("crop", {"x": 0.0, "y": 0.0, "w": 1.0, "h": 0.78}, "АТН: логотип + плашка внизу"),
+    "pozner_bsPabPUf_Xk": ("cut_logo", "tr", "Первый канал «1 HD» справа вверху"),
+    "-rK2ge5L_4Q":        ("cut_logo", "tl", "LIFE слева вверху"),
+    "X2gALEgKXt0.f616":   ("crop", {"x": 0.08, "y": 0.06, "w": 0.84, "h": 0.70}, "вшитая строка Дудя стоит выше: видимая полоса до 0,76"),
+    "X2gALEgKXt0":        ("crop", {"x": 0.08, "y": 0.06, "w": 0.84, "h": 0.70}, "вшитая строка Дудя"),
+    "golos_141":          ("crop", {"x": 0.20, "y": 0.10, "w": 0.72, "h": 0.80}, "логотип радиостанции слева вверху"),
+}
+
+
+def apply_logo_rules(frames, notes):
+    """финальный проход классовых правил чужих знаков — ловит планы, которых src-правка
+    patch_logos.py не видит (конвертер сам подставляет/заменяет base ПОСЛЕ чтения src: round2/
+    round3 замены базы, kartochki-резерв и т.п.). ГЕЙТ ниже не даёт ни одному плану с asset из
+    LOGO_RULES остаться без нужного ключа."""
+    changed = 0
+    for f in frames:
+        base = f.get("base") or {}
+        asset = base.get("asset")
+        if asset in LOGO_RULES:
+            key, val, why = LOGO_RULES[asset]
+            if base.get(key) != val:
+                base[key] = val
+                changed += 1
+                notes.append("ЛОГОТИП (класс): план %s — %s=%s (%s)"
+                              % (f["id"], key, json.dumps(val, ensure_ascii=False) if isinstance(val, dict) else val, why))
+        if asset == "duCguu-Y33c" and isinstance(base.get("blur"), list):
+            for z in base["blur"]:
+                if isinstance(z, dict) and z.get("h", 0) < 0.38 and z.get("y", 0) == 0:
+                    z["h"] = 0.38
+                    changed += 1
+                    notes.append("ЛОГОТИП (класс): план %s — blur.h->0.38 (крыша башни после кропа низа 0,78)" % f["id"])
+    print("ЛОГОТИПЫ: %d планов приведены к правилам класса" % changed)
+    missing = []
+    for f in frames:
+        base = f.get("base") or {}
+        asset = base.get("asset")
+        if asset in LOGO_RULES:
+            key, val, _why = LOGO_RULES[asset]
+            if base.get(key) != val:
+                missing.append(f["id"])
+    if missing:
+        raise SystemExit("ГЕЙТ F006: логотип без правила класса в планах: " + ", ".join(missing))
+
+
 # разбор v3 режиссёра, п.А1: slovo/chislo(text|years|polosa_rastet) рисуются БЕЗ учёта реальной
 # ширины у якоря зоны (ov_slovo клэмпит позицию, но не ужимает кегль; ov_chislo_ext писал
 # фиксированным кеглем вообще без проверки) — отсюда обрезанные по краю кадра надписи («ФАКТ 3»
@@ -1205,6 +1258,7 @@ def convert(verbose=True):
     for f in frames:
         for o in f["overlays"]:
             o.pop("_protect", None)
+    apply_logo_rules(frames, notes)                                      # 31.12, лист целого — чужие знаки классом + гейт
     # ГЕЙТ 31.12: технический текст в подписях (имя релиза/тарбола/tsv/код f006) — брак в кадре (блок 5, n42_2)
     TECH = ("релиз", "f006", ".tar", ".tsv", "sheets", "stops")
     tech_ids = sorted({str(f["id"]) for f in frames for o in f.get("overlays", []) if o.get("type") in ("caption", "foto", "ramka", "plashka")

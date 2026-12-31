@@ -1,1337 +1,1345 @@
 {
-"block": "3-4",
-"title": "Плёнка по частям · Вуковар",
-"ritm": "плотно 2–3 с; три части записи — три разных места кадра и три разных приёма (бирка на ленте / барометр / карта-граница); дыхание только на Вуковаре",
-"items": [
-{
-"n": 18,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 10.3,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "plenka",
-"state": 4,
-"asset": "1zWmuAMQEoY",
-"s0": 10.3
-}
-],
-"sounds": [
-{
-"t": 0.3,
-"name": "nozhnicy_plenka"
-},
-{
-"t": 0.9,
-"name": "nozhnicy_plenka"
-}
-]
-},
-{
-"d": 1.8,
-"base": {
-"type": "video",
-"asset": "gbrkffSNBGY",
-"s0": 20,
-"motion": "pan_l",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "76 СЕКУНД",
-"zone": "tr",
-"style": "schetchik_stop",
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Черноморский флот · Севастополь",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 19,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "gbrkffSNBGY",
-"s0": 0,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "plenka",
-"state": "4a",
-"label": "ПРОГНОЗ",
-"pos": "tl"
-},
-{
-"type": "caption",
-"who": "передача флага · Севастополь",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shtamp"
-}
-],
-"note": "бирка 1 на первом куске ленты — слева вверху"
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "t9u3_TjBCRY",
-"s0": 50,
-"motion": "pan_r",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "barometr",
-"anim": "strelka:yasno>burya",
-"zone": "br",
-"size": 220
-},
-{
-"type": "caption",
-"who": "митинг · Севастополь",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.2,
-"name": "skrip_strelki"
-}
-],
-"note": "барометр — показ 1 из 2 (второй n 124)"
-}
-]
-},
-{
-"n": 20,
-"plans": [
-{
-"d": 1.8,
-"base": {
-"type": "video",
-"asset": "golos_20",
-"s0": 0.0
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "Москва",
-"when": "1992",
-"original": true
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "proektor"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "t9u3_TjBCRY",
-"s0": 15,
-"motion": "pan_l",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "karta",
-"size": "small",
-"pos": "right",
-"scale": "region",
-"region_key": "krym",
-"style": "punktir_obvod",
-"points": [
-{
-"name": "Севастополь",
-"lon": 33.52,
-"lat": 44.61
-}
-],
-"date": "1992"
-},
-{
-"type": "caption",
-"who": "корабли у причала · Севастополь",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 21,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "gbrkffSNBGY",
-"s0": 30,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "korabl",
-"anim": "raskol",
-"zone": "tr",
-"size": 220
-},
-{
-"type": "caption",
-"who": "строй на причале · Севастополь",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "gbrkffSNBGY",
-"s0": 40,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "strelki",
-"left_text": "",
-"right_text": "",
-"both": true,
-"anim": "po_ocheredi_bystree"
-},
-{
-"type": "caption",
-"who": "нашивка ВМС",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-},
-{
-"t": 0.7,
-"name": "glukhoy_udar"
-},
-{
-"t": 1.2,
-"name": "glukhoy_udar"
-},
-{
-"t": 1.5,
-"name": "glukhoy_udar"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "gbrkffSNBGY",
-"s0": 60,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "КТО НАЧАЛ?",
-"zone": "top",
-"px": 130,
-"style": "visit"
-},
-{
-"type": "caption",
-"who": "пресс-конференция · Севастополь",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-]
-}
-]
-},
-{
-"n": 22,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 13.0,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "plenka",
-"state": "4b",
-"label": "УПРЁК",
-"pos": "center"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shtamp"
-}
-],
-"note": "бирка 2 на втором куске — по центру"
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "t9u3_TjBCRY",
-"s0": 32,
-"motion": "zoom_in",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "schetchik",
-"a": 0,
-"b": 12000000,
-"text": "ЕГО СЧЁТ",
-"zone": "right"
-},
-{
-"type": "caption",
-"who": "Борис Ельцин",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "stuk_schetchika"
-}
-]
-}
-]
-},
-{
-"n": 23,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "Ms45UdK3wbY",
-"s0": 100,
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "schetchik",
-"a": 0,
-"b": 11400000,
-"text": "ПЕРЕПИСЬ 1989 ГОДА",
-"zone": "left"
-},
-{
-"type": "caption",
-"who": "Харьков · кинохроника",
-"year": "1960-е",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "stuk_schetchika"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "gbrkffSNBGY",
-"s0": 62,
-"motion": "zoom_out",
-"cut_logo": "tr",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "vesy_chisla",
-"left": "12 000 000",
-"right": "11 356 520",
-"state": "pochti_rovno"
-},
-{
-"type": "caption",
-"who": "Севастополь",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.3,
-"name": "shelchok"
-}
-]
-}
-]
-},
-{
-"n": 24,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "t9u3_TjBCRY",
-"s0": 42,
-"motion": "zoom_in",
-"cut_logo": "tr",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "full",
-"scale": "country",
-"region": "Украина",
-"style": "granica_obvod",
-"zones": [
-{
-"key": "krym",
-"glow": true
-},
-{
-"key": "harkov",
-"glow": true
-},
-{
-"key": "donbass",
-"glow": true
-}
-],
-"date": "границы 1991 года"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "K479lkA6U8c",
-"s0": 230,
-"motion": "pan_l"
-},
-"overlays": [
-{
-"type": "plenka",
-"state": "4c",
-"label": "ПРИТЯЗАНИЕ",
-"pos": "br"
-},
-{
-"type": "caption",
-"who": "Харьков",
-"year": "2014",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shtamp"
-}
-],
-"note": "бирка 3 — справа внизу"
-}
-]
-},
-{
-"n": 25,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 19.7,
-"motion": "zoom_in",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "lupa",
-"path": [
-"tl",
-"center",
-"br"
-],
-"result": "pusto"
-}
-],
-"sounds": [
-{
-"t": 1.9,
-"name": "shelchok"
-}
-],
-"note": "лупа идёт по трём кускам плёнки и ничего не находит; тишина до щелчка"
-}
-]
-},
-{
-"n": 26,
-"plans": [
-{
-"d": 3.6,
-"base": {
-"type": "video",
-"asset": "golos_26",
-"s0": 0.0
-},
-"overlays": [
-{
-"type": "diagramma"
-},
-{
-"type": "ramka",
-"who": "Эдуард Лимонов",
-"where": "Москва",
-"when": "1992",
-"original": true
-},
-{
-"type": "slovo",
-"text": "НИКТО НЕ ХОЧЕТ",
-"zone": "bottom",
-"px": 120,
-"style": "prostupaet",
-"from_word": "Никто"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "proektor"
-}
-]
-}
-]
-},
-{
-"n": 27,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 22.0,
-"motion": "zoom_in",
-"darken": 0.3
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "zakladka",
-"anim": "vtykaetsya",
-"zone": "right",
-"size": 200
-},
-{
-"type": "plashka",
-"who": "запомним",
-"zone": "bl"
-}
-],
-"sounds": [
-{
-"t": 0.2,
-"name": "shelest_bumagi"
-}
-]
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "pozner_bsPabPUf_Xk",
-"s0": 300,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "years",
-"years": [
-"1992",
-"2018"
-],
-"text": "26 ЛЕТ",
-"zone": "top",
-"style": "strelka_vdol_lenty"
-},
-{
-"type": "plashka",
-"who": "Эдуард Лимонов",
-"where": "программа «Познер»",
-"when": "запись 2018",
-"zone": "bl"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shoroh_lenty"
-}
-]
-}
-]
-},
-{
-"n": 28,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 28.5,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "glaz",
-"anim": "zrachok_v_tochku",
-"zone": "right",
-"size": 220
-},
-{
-"type": "plashka",
-"who": "Москва · уличная съёмка",
-"when": "1992",
-"zone": "bl"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "narastanie"
-}
-]
-},
-{
-"d": 1.6,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 40,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "ГДЕ?",
-"zone": "center",
-"px": 220,
-"style": "vspyshka",
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Вуковар",
-"year": "1991",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "glukhoy_udar"
-}
-]
-}
-]
-},
-{
-"n": 29,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 140,
-"motion": "pan_r",
-"darken": 0.45
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "region",
-"points": [
-{
-"name": "Вуковар",
-"lon": 18.99,
-"lat": 45.35
-}
-],
-"region": "Славония",
-"style": "kolco",
-"date": "декабрь 1991"
-},
-{
-"type": "caption",
-"who": "Вуковар · руины у Дуная",
-"year": "1991",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "veter"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "wiki_vukovar_02.jpg",
-"motion": "pan_r"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "ДЕКАБРЬ 1991",
-"zone": "left",
-"px": 90,
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Вуковар · разрушенная улица",
-"year": "1991",
-"source": "Wikimedia Commons"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "veter"
-}
-]
-}
-]
-},
-{
-"n": 30,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 130,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "bloknot_karandash",
-"anim": "punktir_k_tochke",
-"zone": "tr",
-"size": 180
-},
-{
-"type": "caption",
-"who": "Вуковар · руины у реки",
-"year": "1991",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shagi_kirpich"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "photo",
-"asset": "limonov_portrety_09.jpg",
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "plashka",
-"who": "Эдуард Лимонов",
-"where": "военный корреспондент",
-"when": "1991",
-"zone": "bl"
-},
-{
-"type": "caption",
-"who": "Эдуард Лимонов",
-"source": "photo/sources.tsv"
-}
-],
-"sounds": [
-{
-"t": 0.2,
-"name": "shelchok"
-}
-],
-"note": "снимок «Сербия» в сборе не подтверждён годом — портрет без года, год только в нашей плашке-должности"
-}
-]
-},
-{
-"n": 31,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 50,
-"motion": "zoom_out"
-},
-"overlays": [
-{
-"type": "slovo",
-"text": "ПО ЕГО СЛОВАМ",
-"zone": "tl",
-"px": 60,
-"style": "melko"
-},
-{
-"type": "caption",
-"who": "Вуковар · заводской корпус с воздуха",
-"year": "1991",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "nizkaya_nota"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 44.3,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "plenka",
-"state": 5,
-"asset": "1zWmuAMQEoY",
-"s0": 44.3,
-"text": "«в декабре прошлого года был в Югославии» · его слова, 1992"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "nizkaya_nota"
-}
-]
-}
-]
-},
-{
-"n": 32,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 52,
-"motion": "pan_l",
-"darken": 0.4
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "chemodan",
-"anim": "zahlop",
-"zone": "right",
-"size": 240,
-"inner_text": "то же самое ждёт Украину"
-},
-{
-"type": "caption",
-"who": "Вуковар",
-"year": "1991",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 1.2,
-"name": "shelchok_zamka"
-}
-]
-},
-{
-"d": 1.6,
-"base": {
-"type": "photo",
-"asset": "wiki_vukovar_03.jpg",
-"motion": "zoom_out"
-},
-"overlays": [
-{
-"type": "karta",
-"size": "small",
-"pos": "right",
-"scale": "europe",
-"lines": [
-{
-"from": {
-"lon": 18.99,
-"lat": 45.35
-},
-"to": {
-"lon": 37.62,
-"lat": 55.75
-},
-"style": "poezd"
-}
-],
-"date": "1992"
-},
-{
-"type": "ikonka",
-"name": "poezd",
-"anim": "po_linii",
-"zone": "right",
-"size": 120
-},
-{
-"type": "caption",
-"who": "Вуковар",
-"year": "1991",
-"source": "Wikimedia Commons"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "stuk_kolyos"
-}
-],
-"note": "поезд — показ 1 из 2 (второй n 72)"
-}
-]
-},
-{
-"n": 33,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 132,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "city",
-"points": [
-{
-"name": "Вуковар",
-"lon": 18.99,
-"lat": 45.35
-}
-],
-"lines": [
-{
-"from": {
-"lon": 18.9,
-"lat": 45.2
-},
-"to": {
-"lon": 19.05,
-"lat": 45.5
-},
-"style": "front"
-}
-],
-"figure": {
-"lon": 19.05,
-"lat": 45.35
-},
-"date": "ноябрь 1991"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "bNyg0doiN44",
-"s0": 60,
-"motion": "pan_r",
-"darken": 0.55
-},
-"overlays": [
-{
-"type": "prozhektor",
-"side": "left"
-},
-{
-"type": "slovo",
-"text": "ОДНА СТОРОНА",
-"zone": "left",
-"px": 100,
-"style": "vspyshka"
-},
-{
-"type": "caption",
-"who": "строй солдат",
-"year": "1992",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "rubilnik"
-}
-]
-}
-]
-},
-{
-"n": 34,
-"plans": [
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 42,
-"motion": "zoom_in",
-"darken": 0.5
-},
-"overlays": [
-{
-"type": "karta",
-"size": "half",
-"pos": "right",
-"scale": "city",
-"points": [
-{
-"name": "Вуковар",
-"lon": 18.99,
-"lat": 45.35
-},
-{
-"name": "Овчара",
-"lon": 19.03,
-"lat": 45.3,
-"late": true
-}
-],
-"date": "20 ноября 1991",
-"dark_half": "east"
-},
-{
-"type": "caption",
-"who": "Вуковар",
-"year": "1991",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 1.0,
-"name": "shelchok"
-}
-]
-},
-{
-"d": 2.2,
-"base": {
-"type": "video",
-"asset": "uhxHAHOAUes",
-"s0": 44,
-"motion": "zoom_in",
-"darken": 0.6
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "ОКОЛО 200",
-"zone": "center",
-"px": 170,
-"color": "red",
-"style": "medlenno",
-"sub": "по документам трибунала"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "nizkaya_nota"
-}
-]
-},
-{
-"d": 2.4,
-"base": {
-"type": "photo",
-"asset": "wiki_vukovar_01.jpg",
-"motion": "zoom_in",
-"darken": 0.55
-},
-"overlays": [
-{
-"type": "dokument",
-"asset": "icty_mrkic_ovchara.png",
-"rect": {
-"x": 0,
-"y": 0,
-"w": 1,
-"h": 0.22
-},
-"word": "Овчара",
-"podpis": "Международный трибунал по бывшей Югославии · дело Мркшича",
-"pos": "right",
-"style": "zagoraetsya"
-},
-{
-"type": "ikonka",
-"name": "gavel",
-"anim": "udar",
-"zone": "bl",
-"size": 150
-},
-{
-"type": "caption",
-"who": "Вуковар",
-"year": "1991",
-"source": "Wikimedia Commons"
-}
-],
-"sounds": [
-{
-"t": 1.4,
-"name": "udar_molotka"
-}
-],
-"note": "молоток — показ 1 из 2 (второй n 56); rect документа подобрать по пробе: шапка и строка с датой"
-}
-]
-},
-{
-"n": 35,
-"plans": [
-{
-"d": 2.4,
-"base": {
-"type": "video",
-"asset": "1zWmuAMQEoY",
-"s0": 46.5,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "plenka",
-"state": "5b",
-"razryv": "vertical"
-},
-{
-"type": "slovo",
-"text": "НАПОЛОВИНУ",
-"zone": "right",
-"px": 110,
-"style": "vspyshka"
-}
-],
-"sounds": [
-{
-"t": 0.2,
-"name": "tresk_plenki"
-}
-],
-"note": "кадр рвётся по вертикали: левая половина остаётся, правая пустая — состояние образа 5b"
-}
-]
-},
-{
-"n": 36,
-"plans": [
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "jCNfvxJDiiY",
-"s0": 305,
-"motion": "pan_l",
-"cut_logo": "tr"
-},
-"overlays": [
-{
-"type": "ikonka",
-"name": "paper_sheet",
-"anim": "padenie",
-"zone": "bl",
-"size": 160
-},
-{
-"type": "caption",
-"who": "Сараево · улица",
-"year": "1992",
-"source": "AP"
-}
-],
-"sounds": [
-{
-"t": 0.4,
-"name": "shelest_bumagi"
-}
-],
-"note": "замена sar92 1320–1325 (гробы): дневная улица, секунда уточнить по каталогу — без тел/похорон"
-},
-{
-"d": 2.0,
-"base": {
-"type": "video",
-"asset": "bNyg0doiN44",
-"s0": 30,
-"motion": "zoom_in"
-},
-"overlays": [
-{
-"type": "chislo",
-"mode": "text",
-"text": "ЛЕТО 1992",
-"zone": "left",
-"px": 90,
-"color": "red"
-},
-{
-"type": "caption",
-"who": "Радован Караджич среди военных",
-"year": "1992",
-"source": "архив"
-}
-],
-"sounds": [
-{
-"t": 0.0,
-"name": "narastanie"
-}
-]
-}
-]
-}
-]
+ "block": "3-4",
+ "title": "Плёнка по частям · Вуковар",
+ "ritm": "плотно 2–3 с; три части записи — три разных места кадра и три разных приёма (бирка на ленте / барометр / карта-граница); дыхание только на Вуковаре",
+ "items": [
+  {
+   "n": 18,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 10.3,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": 4,
+       "asset": "1zWmuAMQEoY",
+       "s0": 10.3
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.3,
+       "name": "nozhnicy_plenka"
+      },
+      {
+       "t": 0.9,
+       "name": "nozhnicy_plenka"
+      }
+     ]
+    },
+    {
+     "d": 1.8,
+     "base": {
+      "type": "video",
+      "asset": "gbrkffSNBGY",
+      "s0": 20,
+      "motion": "pan_l",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "76 СЕКУНД",
+       "zone": "tr",
+       "style": "schetchik_stop",
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Черноморский флот · Севастополь",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "gbrkffSNBGY",
+      "s0": 0,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": "4a",
+       "label": "ПРОГНОЗ",
+       "pos": "tl"
+      },
+      {
+       "type": "caption",
+       "who": "передача флага · Севастополь",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shtamp"
+      }
+     ],
+     "note": "бирка 1 на первом куске ленты — слева вверху"
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "t9u3_TjBCRY",
+      "s0": 50,
+      "motion": "pan_r",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "barometr",
+       "anim": "strelka:yasno>burya",
+       "zone": "br",
+       "size": 220
+      },
+      {
+       "type": "caption",
+       "who": "митинг · Севастополь",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.2,
+       "name": "skrip_strelki"
+      }
+     ],
+     "note": "барометр — показ 1 из 2 (второй n 124)"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "plans": [
+    {
+     "d": 1.8,
+     "base": {
+      "type": "video",
+      "asset": "golos_20",
+      "s0": 0.0
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "Москва",
+       "when": "1992",
+       "original": true
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "proektor"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "t9u3_TjBCRY",
+      "s0": 15,
+      "motion": "pan_l",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "karta",
+       "size": "small",
+       "pos": "right",
+       "scale": "region",
+       "region_key": "krym",
+       "style": "punktir_obvod",
+       "points": [
+        {
+         "name": "Севастополь",
+         "lon": 33.52,
+         "lat": 44.61
+        }
+       ],
+       "date": "1992"
+      },
+      {
+       "type": "caption",
+       "who": "корабли у причала · Севастополь",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "gbrkffSNBGY",
+      "s0": 30,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "korabl",
+       "anim": "raskol",
+       "zone": "tr",
+       "size": 220
+      },
+      {
+       "type": "caption",
+       "who": "строй на причале · Севастополь",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "gbrkffSNBGY",
+      "s0": 40,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "strelki",
+       "left_text": "",
+       "right_text": "",
+       "both": true,
+       "anim": "po_ocheredi_bystree"
+      },
+      {
+       "type": "caption",
+       "who": "нашивка ВМС",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 0.7,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 1.2,
+       "name": "glukhoy_udar"
+      },
+      {
+       "t": 1.5,
+       "name": "glukhoy_udar"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "gbrkffSNBGY",
+      "s0": 60,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "КТО НАЧАЛ?",
+       "zone": "top",
+       "px": 130,
+       "style": "visit"
+      },
+      {
+       "type": "caption",
+       "who": "пресс-конференция · Севастополь",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 13.0,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": "4b",
+       "label": "УПРЁК",
+       "pos": "center"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shtamp"
+      }
+     ],
+     "note": "бирка 2 на втором куске — по центру"
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "t9u3_TjBCRY",
+      "s0": 32,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "schetchik",
+       "a": 0,
+       "b": 12000000,
+       "text": "ЕГО СЧЁТ",
+       "zone": "right"
+      },
+      {
+       "type": "caption",
+       "who": "Борис Ельцин",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "stuk_schetchika"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "Ms45UdK3wbY",
+      "s0": 100,
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "schetchik",
+       "a": 0,
+       "b": 11400000,
+       "text": "ПЕРЕПИСЬ 1989 ГОДА",
+       "zone": "left"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков · кинохроника",
+       "year": "1960-е",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "stuk_schetchika"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "gbrkffSNBGY",
+      "s0": 62,
+      "motion": "zoom_out",
+      "cut_logo": "tr",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "vesy_chisla",
+       "left": "12 000 000",
+       "right": "11 356 520",
+       "state": "pochti_rovno"
+      },
+      {
+       "type": "caption",
+       "who": "Севастополь",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.3,
+       "name": "shelchok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "t9u3_TjBCRY",
+      "s0": 42,
+      "motion": "zoom_in",
+      "cut_logo": "tr",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "full",
+       "scale": "country",
+       "region": "Украина",
+       "style": "granica_obvod",
+       "zones": [
+        {
+         "key": "krym",
+         "glow": true
+        },
+        {
+         "key": "harkov",
+         "glow": true
+        },
+        {
+         "key": "donbass",
+         "glow": true
+        }
+       ],
+       "date": "границы 1991 года"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "K479lkA6U8c",
+      "s0": 230,
+      "motion": "pan_l",
+      "crop": {
+       "x": 0.0,
+       "y": 0.0,
+       "w": 1.0,
+       "h": 0.78
+      }
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": "4c",
+       "label": "ПРИТЯЗАНИЕ",
+       "pos": "br"
+      },
+      {
+       "type": "caption",
+       "who": "Харьков",
+       "year": "2014",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shtamp"
+      }
+     ],
+     "note": "бирка 3 — справа внизу; crop={\"x\": 0.0, \"y\": 0.0, \"w\": 1.0, \"h\": 0.78} (31.12, лист целого: АТН: логотип + плашка внизу)"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 19.7,
+      "motion": "zoom_in",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "lupa",
+       "path": [
+        "tl",
+        "center",
+        "br"
+       ],
+       "result": "pusto"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 1.9,
+       "name": "shelchok"
+      }
+     ],
+     "note": "лупа идёт по трём кускам плёнки и ничего не находит; тишина до щелчка"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "plans": [
+    {
+     "d": 3.6,
+     "base": {
+      "type": "video",
+      "asset": "golos_26",
+      "s0": 0.0
+     },
+     "overlays": [
+      {
+       "type": "diagramma"
+      },
+      {
+       "type": "ramka",
+       "who": "Эдуард Лимонов",
+       "where": "Москва",
+       "when": "1992",
+       "original": true
+      },
+      {
+       "type": "slovo",
+       "text": "НИКТО НЕ ХОЧЕТ",
+       "zone": "bottom",
+       "px": 120,
+       "style": "prostupaet",
+       "from_word": "Никто"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "proektor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 22.0,
+      "motion": "zoom_in",
+      "darken": 0.3
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "zakladka",
+       "anim": "vtykaetsya",
+       "zone": "right",
+       "size": 200
+      },
+      {
+       "type": "plashka",
+       "who": "запомним",
+       "zone": "bl"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.2,
+       "name": "shelest_bumagi"
+      }
+     ]
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "pozner_bsPabPUf_Xk",
+      "s0": 300,
+      "motion": "zoom_in",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "years",
+       "years": [
+        "1992",
+        "2018"
+       ],
+       "text": "26 ЛЕТ",
+       "zone": "top",
+       "style": "strelka_vdol_lenty"
+      },
+      {
+       "type": "plashka",
+       "who": "Эдуард Лимонов",
+       "where": "программа «Познер»",
+       "when": "запись 2018",
+       "zone": "bl"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shoroh_lenty"
+      }
+     ],
+     "note": "cut_logo=tr (31.12, лист целого: Первый канал «1 HD» справа вверху)"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 28.5,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "glaz",
+       "anim": "zrachok_v_tochku",
+       "zone": "right",
+       "size": 220
+      },
+      {
+       "type": "plashka",
+       "who": "Москва · уличная съёмка",
+       "when": "1992",
+       "zone": "bl"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "narastanie"
+      }
+     ]
+    },
+    {
+     "d": 1.6,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 40,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "ГДЕ?",
+       "zone": "center",
+       "px": 220,
+       "style": "vspyshka",
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар",
+       "year": "1991",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "glukhoy_udar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 140,
+      "motion": "pan_r",
+      "darken": 0.45
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "region",
+       "points": [
+        {
+         "name": "Вуковар",
+         "lon": 18.99,
+         "lat": 45.35
+        }
+       ],
+       "region": "Славония",
+       "style": "kolco",
+       "date": "декабрь 1991"
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар · руины у Дуная",
+       "year": "1991",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "veter"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_vukovar_02.jpg",
+      "motion": "pan_r"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "ДЕКАБРЬ 1991",
+       "zone": "left",
+       "px": 90,
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар · разрушенная улица",
+       "year": "1991",
+       "source": "Wikimedia Commons"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "veter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 130,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "bloknot_karandash",
+       "anim": "punktir_k_tochke",
+       "zone": "tr",
+       "size": 180
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар · руины у реки",
+       "year": "1991",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shagi_kirpich"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "photo",
+      "asset": "limonov_portrety_09.jpg",
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "plashka",
+       "who": "Эдуард Лимонов",
+       "where": "военный корреспондент",
+       "when": "1991",
+       "zone": "bl"
+      },
+      {
+       "type": "caption",
+       "who": "Эдуард Лимонов",
+       "source": "photo/sources.tsv"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.2,
+       "name": "shelchok"
+      }
+     ],
+     "note": "снимок «Сербия» в сборе не подтверждён годом — портрет без года, год только в нашей плашке-должности"
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 50,
+      "motion": "zoom_out"
+     },
+     "overlays": [
+      {
+       "type": "slovo",
+       "text": "ПО ЕГО СЛОВАМ",
+       "zone": "tl",
+       "px": 60,
+       "style": "melko"
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар · заводской корпус с воздуха",
+       "year": "1991",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "nizkaya_nota"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 44.3,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": 5,
+       "asset": "1zWmuAMQEoY",
+       "s0": 44.3,
+       "text": "«в декабре прошлого года был в Югославии» · его слова, 1992"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "nizkaya_nota"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 52,
+      "motion": "pan_l",
+      "darken": 0.4
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "chemodan",
+       "anim": "zahlop",
+       "zone": "right",
+       "size": 240,
+       "inner_text": "то же самое ждёт Украину"
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар",
+       "year": "1991",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 1.2,
+       "name": "shelchok_zamka"
+      }
+     ]
+    },
+    {
+     "d": 1.6,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_vukovar_03.jpg",
+      "motion": "zoom_out"
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "small",
+       "pos": "right",
+       "scale": "europe",
+       "lines": [
+        {
+         "from": {
+          "lon": 18.99,
+          "lat": 45.35
+         },
+         "to": {
+          "lon": 37.62,
+          "lat": 55.75
+         },
+         "style": "poezd"
+        }
+       ],
+       "date": "1992"
+      },
+      {
+       "type": "ikonka",
+       "name": "poezd",
+       "anim": "po_linii",
+       "zone": "right",
+       "size": 120
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар",
+       "year": "1991",
+       "source": "Wikimedia Commons"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "stuk_kolyos"
+      }
+     ],
+     "note": "поезд — показ 1 из 2 (второй n 72)"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 132,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "city",
+       "points": [
+        {
+         "name": "Вуковар",
+         "lon": 18.99,
+         "lat": 45.35
+        }
+       ],
+       "lines": [
+        {
+         "from": {
+          "lon": 18.9,
+          "lat": 45.2
+         },
+         "to": {
+          "lon": 19.05,
+          "lat": 45.5
+         },
+         "style": "front"
+        }
+       ],
+       "figure": {
+        "lon": 19.05,
+        "lat": 45.35
+       },
+       "date": "ноябрь 1991"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "bNyg0doiN44",
+      "s0": 60,
+      "motion": "pan_r",
+      "darken": 0.55
+     },
+     "overlays": [
+      {
+       "type": "prozhektor",
+       "side": "left"
+      },
+      {
+       "type": "slovo",
+       "text": "ОДНА СТОРОНА",
+       "zone": "left",
+       "px": 100,
+       "style": "vspyshka"
+      },
+      {
+       "type": "caption",
+       "who": "строй солдат",
+       "year": "1992",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "rubilnik"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "plans": [
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 42,
+      "motion": "zoom_in",
+      "darken": 0.5
+     },
+     "overlays": [
+      {
+       "type": "karta",
+       "size": "half",
+       "pos": "right",
+       "scale": "city",
+       "points": [
+        {
+         "name": "Вуковар",
+         "lon": 18.99,
+         "lat": 45.35
+        },
+        {
+         "name": "Овчара",
+         "lon": 19.03,
+         "lat": 45.3,
+         "late": true
+        }
+       ],
+       "date": "20 ноября 1991",
+       "dark_half": "east"
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар",
+       "year": "1991",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 1.0,
+       "name": "shelchok"
+      }
+     ]
+    },
+    {
+     "d": 2.2,
+     "base": {
+      "type": "video",
+      "asset": "uhxHAHOAUes",
+      "s0": 44,
+      "motion": "zoom_in",
+      "darken": 0.6
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "ОКОЛО 200",
+       "zone": "center",
+       "px": 170,
+       "color": "red",
+       "style": "medlenno",
+       "sub": "по документам трибунала"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "nizkaya_nota"
+      }
+     ]
+    },
+    {
+     "d": 2.4,
+     "base": {
+      "type": "photo",
+      "asset": "wiki_vukovar_01.jpg",
+      "motion": "zoom_in",
+      "darken": 0.55
+     },
+     "overlays": [
+      {
+       "type": "dokument",
+       "asset": "icty_mrkic_ovchara.png",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.22
+       },
+       "word": "Овчара",
+       "podpis": "Международный трибунал по бывшей Югославии · дело Мркшича",
+       "pos": "right",
+       "style": "zagoraetsya"
+      },
+      {
+       "type": "ikonka",
+       "name": "gavel",
+       "anim": "udar",
+       "zone": "bl",
+       "size": 150
+      },
+      {
+       "type": "caption",
+       "who": "Вуковар",
+       "year": "1991",
+       "source": "Wikimedia Commons"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 1.4,
+       "name": "udar_molotka"
+      }
+     ],
+     "note": "молоток — показ 1 из 2 (второй n 56); rect документа подобрать по пробе: шапка и строка с датой"
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "plans": [
+    {
+     "d": 2.4,
+     "base": {
+      "type": "video",
+      "asset": "1zWmuAMQEoY",
+      "s0": 46.5,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "plenka",
+       "state": "5b",
+       "razryv": "vertical"
+      },
+      {
+       "type": "slovo",
+       "text": "НАПОЛОВИНУ",
+       "zone": "right",
+       "px": 110,
+       "style": "vspyshka"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.2,
+       "name": "tresk_plenki"
+      }
+     ],
+     "note": "кадр рвётся по вертикали: левая половина остаётся, правая пустая — состояние образа 5b"
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "plans": [
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "jCNfvxJDiiY",
+      "s0": 305,
+      "motion": "pan_l",
+      "cut_logo": "tr"
+     },
+     "overlays": [
+      {
+       "type": "ikonka",
+       "name": "paper_sheet",
+       "anim": "padenie",
+       "zone": "bl",
+       "size": 160
+      },
+      {
+       "type": "caption",
+       "who": "Сараево · улица",
+       "year": "1992",
+       "source": "AP"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.4,
+       "name": "shelest_bumagi"
+      }
+     ],
+     "note": "замена sar92 1320–1325 (гробы): дневная улица, секунда уточнить по каталогу — без тел/похорон"
+    },
+    {
+     "d": 2.0,
+     "base": {
+      "type": "video",
+      "asset": "bNyg0doiN44",
+      "s0": 30,
+      "motion": "zoom_in"
+     },
+     "overlays": [
+      {
+       "type": "chislo",
+       "mode": "text",
+       "text": "ЛЕТО 1992",
+       "zone": "left",
+       "px": 90,
+       "color": "red"
+      },
+      {
+       "type": "caption",
+       "who": "Радован Караджич среди военных",
+       "year": "1992",
+       "source": "архив"
+      }
+     ],
+     "sounds": [
+      {
+       "t": 0.0,
+       "name": "narastanie"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
