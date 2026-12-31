@@ -3,6 +3,15 @@
  "kanal": "politiki",
  "papka": "f009",
  "fps": 25,
+ "reliz": "yadro-proba",
+ "golosa_shablony": {"planeta": "ПЛАНЕТА", "olga": "ОЛЬКА NEWS"},
+ "materialy": [
+  {"reliz": "f009-src", "fayly": ["raw*", "kremlin_2021_pobeda_committee.mp4", "hronika_crimea2014_*.mkv", "f009_media.tar", "f009_src_batch1.tar"], "kuda": "archiv"},
+  {"reliz": "f009-src", "fayly": ["f009_sfx_service.tar"], "kuda": "zvuk_service"},
+  {"reliz": "f009-foto", "fayly": ["f009_docs.tar", "f009_docs_retry.tar", "f009_foto_dobor1.tar"], "kuda": "archiv/photo"},
+  {"reliz": "f009-cuts", "fayly": ["golos_*.mp4"], "kuda": "archiv"},
+  {"reliz": "f009-voice", "fayly": ["voice.wav"], "kuda": "voice"}
+ ],
  "dop_papki": ["scans_web"],
  "muzyka": "../f011/music",
  "hvost_titrov": 7.1,

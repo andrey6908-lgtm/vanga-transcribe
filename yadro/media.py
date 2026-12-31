@@ -41,10 +41,10 @@ def _ves(path):
     return 0 if ext in VIDEO else 1 if ext in FOTO else 2
 
 
-def kandidaty(asset):
-    """все подходящие файлы, лучшие первыми: точное имя → «_<id>» с границей → начало имени с границей.
+def podhodyat(asset, puti):
+    """подходящие файлы из списка, лучшие первыми: точное имя → «_<id>» с границей → начало имени с границей.
     Граница обязательна: «golos_1» не должен находить «golos_10», «krym» — «krymG1»."""
-    names = [(p, os.path.basename(p)) for p in _index()]
+    names = [(p, os.path.basename(p)) for p in puti]
     pats = P.get("psevdonimy", {}).get(asset)
     if pats:
         return [p for pat in pats for p, n in names if fnmatch.fnmatch(n, pat)]
@@ -55,6 +55,10 @@ def kandidaty(asset):
         hit = sorted((p for p, n in names if test(n)), key=lambda p: (_ves(p), p))
         if hit: return hit
     return []
+
+
+def kandidaty(asset):
+    return podhodyat(asset, _index())
 
 
 def resolve_asset(asset):

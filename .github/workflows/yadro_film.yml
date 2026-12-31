@@ -1,0 +1,58 @@
+name: yadro_film
+# Фильм целиком на общем движке: материал → проверки → звук → куски параллельно → склейка → проверка готового.
+on:
+  workflow_dispatch:
+    inputs:
+      proekt: {description: "путь к proekt.json", required: true}
+      chastey: {description: "на сколько кусков делить", default: "8"}
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  KINO_PROEKT: ${{ inputs.proekt }}
+jobs:
+  podgotovka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      kuski: ${{ steps.k.outputs.kuski }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+      - run: python3 -m yadro.materialy
+      - run: python3 -m yadro.proverki
+      - run: python3 -m yadro.skleyka --zvuk
+      - run: python3 -m yadro.materialy --komplekt
+      - id: k
+        run: python3 -c "import json; print('kuski=' + json.dumps(list(range(int('${{ inputs.chastey }}')))))" >> "$GITHUB_OUTPUT"
+      - run: python3 -m yadro.relizy vylozhit chasti out/zvuk.wav out/urovni.txt
+  kusok:
+    needs: podgotovka
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.podgotovka.outputs.kuski) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python3 -m yadro.materialy --iz-komplekta
+      - run: python3 -m yadro.render --chast ${{ matrix.i }}:${{ inputs.chastey }}
+      - run: python3 -m yadro.relizy vylozhit chasti out/CHAST_$(printf %02d ${{ matrix.i }}).mp4
+  celoe:
+    needs: kusok
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow openai-whisper && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+      - run: python3 -m yadro.relizy skachat chasti out "CHAST_*.mp4" zvuk.wav
+      - run: python3 -m yadro.skleyka --chastey ${{ inputs.chastey }}
+      - name: выложить и проверить
+        run: |
+          python3 -m yadro.relizy vylozhit final out/CELIKOM.mp4 out/list_celogo.jpg
+          python3 -m yadro.gotovoe --slushat; K=$?
+          python3 -m yadro.relizy vylozhit final out/gotovoe.txt
+          exit $K
+        shell: bash {0}

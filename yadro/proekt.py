@@ -24,6 +24,10 @@ class Proekt:
     def get(self, key, default=None):
         return self.d.get(key, default)
 
+    def reliz(self, chto):
+        """имя релиза фильма: <reliz>-<chto>; reliz по умолчанию — имя папки фильма."""
+        return "%s-%s" % (self.d.get("reliz") or os.path.basename(self.papka), chto)
+
     # пути по умолчанию одинаковы у всех фильмов
     @property
     def raskadrovka(self): return self.path(self.get("raskadrovka", "raskadrovka.json"))

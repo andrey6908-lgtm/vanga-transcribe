@@ -11,6 +11,7 @@ import re
 import sys
 
 from yadro import kadr
+from yadro.bany import gate_bany
 from yadro.kanal import G, S
 from yadro.media import H, W, resolve_asset
 from yadro.proekt import P
@@ -257,7 +258,7 @@ def gate_caption_required(frames, bad):
             bad.append("ПОДПИСЬ: план %s — no_caption без плашки с «кто·где·когда»" % f["id"])
 
 
-PO_PLANAM = [gate_tech_text, gate_files, gate_empty_frame, gate_caption_required, gate_min_px, gate_textwidth, gate_margins,
+PO_PLANAM = [gate_bany, gate_tech_text, gate_files, gate_empty_frame, gate_caption_required, gate_min_px, gate_textwidth, gate_margins,
              gate_text_on_text, gate_zone_conflict, gate_two_text_frames, gate_insert_runs, gate_static, gate_bare]
 PO_FILMU = [gate_repeat, gate_voice_slots]      # повторы считаются только по целому фильму
 

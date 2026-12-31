@@ -358,7 +358,9 @@ def main():
     if a.zvuk: zvuk_filma(frames); return
     if not a.chastey: raise SystemExit("нужно --zvuk или --chastey N")
     video = os.path.join(P.out, "_video.mp4"); out = os.path.join(P.out, "CELIKOM.mp4")
-    sostavit([os.path.join(P.out, "CHAST_%02d.mp4" % i) for i in range(a.chastey)], video)
+    chasti = [os.path.join(P.out, "CHAST_%02d.mp4" % i) for i in range(a.chastey)]
+    sostavit(chasti, video)
+    for p in chasti: os.remove(p)       # фильм — 6 ГБ, тройной запас на диске не помещается
     ozvuchit(video, frames, out); os.remove(video)
     dur = dlina(out); total = max(float(f["t1"]) for f in frames)
     if abs(dur - total) > 1.0: raise RuntimeError("СКЛЕЙКА: вышло %.1f с вместо %.1f с" % (dur, total))
