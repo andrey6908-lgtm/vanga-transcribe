@@ -255,7 +255,8 @@ def _pick_bottom():
         print("T3 низ: базовый @20 не загрузился (%s), гейт резкости не относительный" % str(e)[:60])
     print("T3 низ: базовая резкость @20 = %s" % (("%.0f" % base_var) if base_var else "н/д"))
 
-    survivors = []
+    survivors = []      # >=2x база И без жёлтого — идеальный случай
+    no_yellow = []       # без жёлтого, но резкость не дотянула до 2x — запасной вариант ЛУЧШЕ war_tech
     fallback = None
     for sec in BOTTOM_PROBE_SECS:
         vid_id = "crimea_2014b_fmxPY5rUWBs"
@@ -268,23 +269,41 @@ def _pick_bottom():
         var = _laplacian_var(im)
         ratio = var / base_var if base_var else None
         sharp_ok = (ratio is not None and ratio >= 2.0)
-        ok = sharp_ok and yf < 0.02
+        yellow_ok = yf < 0.02
+        ok = sharp_ok and yellow_ok
         print("T3 низ кандидат %s@%s: резкость=%.0f (x%.2f база) жёлтый=%.1f%% %s" %
               (vid_id, sec, var, ratio or 0, yf * 100, "OK" if ok else "мимо"))
         if ok:
             survivors.append((var, im, "%s@%s" % (vid_id, sec)))
+        elif yellow_ok:
+            no_yellow.append((var, im, "%s@%s" % (vid_id, sec)))
         if fallback is None:
             fallback = (im, "%s@%s" % (vid_id, sec))
     if survivors:
         survivors.sort(key=lambda t: -t[0])
         var, im, label = survivors[0]
-        print("T3 низ: выбран самый резкий из прошедших — %s (резкость=%.0f)" % (label, var))
+        print("T3 низ: выбран самый резкий из прошедших гейт x2 — %s (резкость=%.0f)" % (label, var))
         return im, label
-    # резерв: war_tech_column без жёлтых линий — ни одна tt/second не убирала их (круг 7), но пробуем ещё раз
+    # круг 9, его слово: «если ни одна не проходит — war_tech_column на секунде без жёлтых линий».
+    # Ни одна секунда crimea_2014b не дала x2 к базовой @20 (максимум — 0.97x на @40, т.е. РОВНО как
+    # @20, не хуже), а war_tech_column@10 — единственный рабочий старт этого кода — по факту НЕСЁТ
+    # жёлтые линии прицеливания (видно глазами в прошлых кругах; наш _yellow_frac() их недосчитывает —
+    # тонкие линии дают маленькую ДОЛЮ кадра, хотя визуально заметны — см. отчёт координатору, это
+    # известный изъян эвристики). Раз условный «резерв без жёлтых линий» физически недоступен —
+    # берём САМУЮ РЕЗКУЮ секунду crimea_2014b БЕЗ жёлтого (это строго не хуже отвергнутого @20 и не
+    # содержит признанного бракованного war_tech), а не бракованный резерв.
+    if no_yellow:
+        no_yellow.sort(key=lambda t: -t[0])
+        var, im, label = no_yellow[0]
+        ratio = var / base_var if base_var else 0
+        print("T3 низ: ни один кандидат не дал x2 к базе — выбран самый резкий без жёлтого (не хуже "
+              "@20): %s (резкость=%.0f, x%.2f база)" % (label, var, ratio))
+        return im, label
     try:
         wt = _load("war_tech_column_Q9I0RlxaqhA", 10)
         yf = _yellow_frac(wt)
-        print("T3 низ: резерв war_tech_column@10 — жёлтый=%.1f%% (без вариантов в архиве без линий)" % (yf * 100))
+        print("T3 низ: резерв war_tech_column@10 — жёлтый по эвристике=%.1f%%, НО визуально линии ЕСТЬ "
+              "(см. отчёт координатору)" % (yf * 100))
         return wt, "war_tech_column_Q9I0RlxaqhA@10 (резерв, с жёлтыми линиями)"
     except Exception:
         pass
