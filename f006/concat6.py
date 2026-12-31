@@ -36,6 +36,19 @@ VOICE_WAV = os.path.join(HERE, "voice", "voice.wav")
 MUSIC_PLAN_PATH = os.path.join(HERE, "voice", "music_plan.json")
 TIMING_PATH = os.path.join(HERE, "voice", "timing.json")
 TARGET_LUFS = -14.0
+GAIN_LIMIT_DB = 6.0
+
+
+def _load_golos_windows_f006(timing_path):
+    """в f006/voice/timing.json подлинные врезки помечены полем "type":"golos" (не "kind", как у
+    f009) — обёртка поверх concat9.load_golos_windows с тем же интерфейсом."""
+    d = json.load(open(timing_path, encoding="utf-8"))
+    entries = d["entries"] if isinstance(d, dict) else d
+    return [(float(e["start"]), float(e["end"])) for e in entries
+            if e.get("kind") == "golos" or e.get("type") == "golos"]
+
+
+concat9.load_golos_windows = _load_golos_windows_f006  # build_full_audio зовёт по имени модуля в момент вызова
 
 
 def ffmpeg():
@@ -93,7 +106,7 @@ def make_sheet(path, out_prefix, step=5.0, cols=6, rows=4, tile_w=320, tile_h=18
 
 
 def check_loudness(path):
-    r = subprocess.run([ffmpeg(), "-i", path, "-af", "ebur128=framelog=verbose", "-f", "null", "-"],
+    r = subprocess.run([ffmpeg(), "-i", path, "-af", "ebur128=framelog=verbose:peak=true", "-f", "null", "-"],
                         capture_output=True, text=True)
     log = r.stderr
     integrated = true_peak = lra = None
@@ -113,6 +126,16 @@ def loudnorm14(in_wav, out_wav):
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", in_wav,
                      "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=summary",
                      "-ar", "48000", "-ac", "1", out_wav], check=True)
+
+
+def apply_gain(in_mp4, out_mp4, gain_db):
+    """добивка статическим усилением после loudnorm (loudnorm — одним проходом, без второго
+    замера, иногда недобирает/перебирает цель): видео копией, звук заново (volume+alimiter,
+    лимитер держит пик <= -1 dBTP), на уже смуксованном mp4."""
+    af = "volume=%.2fdB,alimiter=limit=0.891:attack=5:release=50:level=false" % gain_db
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", in_mp4,
+                     "-c:v", "copy", "-af", af,
+                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out_mp4], check=True)
 
 
 def main():
@@ -156,15 +179,26 @@ def main():
     loudnorm14(raw_wav, mix_wav)
     os.remove(raw_wav)
 
-    loud = check_loudness(mix_wav)
-    print("ГРОМКОСТЬ: integrated=%s LUFS, LRA=%s, true_peak=%s dBFS" %
-          (loud["integrated_lufs"], loud["lra"], loud["true_peak_dbfs"]))
-    out_of_norm = abs(float(loud["integrated_lufs"]) - TARGET_LUFS) > 1.0
-
     print("МУКС: видео + звук -> %s" % a.out)
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", video_only, "-i", mix_wav,
                      "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                      "-shortest", a.out], check=True)
+
+    loud_after_loudnorm = check_loudness(a.out)
+    print("ГРОМКОСТЬ (после loudnorm14): integrated=%s LUFS, LRA=%s, true_peak=%s dBFS" %
+          (loud_after_loudnorm["integrated_lufs"], loud_after_loudnorm["lra"], loud_after_loudnorm["true_peak_dbfs"]))
+    gain_db = TARGET_LUFS - float(loud_after_loudnorm["integrated_lufs"])
+    gain_db = max(-GAIN_LIMIT_DB, min(GAIN_LIMIT_DB, gain_db))
+    print("ДОБИВКА: gain=%.2f дБ" % gain_db)
+    out_gain = a.out + ".gain_tmp.mp4"
+    apply_gain(a.out, out_gain, gain_db)
+    os.replace(out_gain, a.out)
+
+    loud = check_loudness(a.out)
+    print("ГРОМКОСТЬ (итог): integrated=%s LUFS, LRA=%s, true_peak=%s dBFS" %
+          (loud["integrated_lufs"], loud["lra"], loud["true_peak_dbfs"]))
+    out_of_norm = abs(float(loud["integrated_lufs"]) - TARGET_LUFS) > 1.0
+
     dur = ffprobe_duration(a.out)
     size = os.path.getsize(a.out)
     print("ЦЕЛОЕ: %.1f с, %d байт" % (dur, size))
@@ -186,6 +220,7 @@ def main():
 
     report = {
         "duration_s": dur, "size_bytes": size, "sheets": sheets,
+        "loudness_after_loudnorm": loud_after_loudnorm, "gain_db": round(gain_db, 2),
         "loudness": loud, "music_plan": music_plan_summary,
         "sfx_events": len(sfx), "golos_windows": len(golos),
         "levels": levels,
