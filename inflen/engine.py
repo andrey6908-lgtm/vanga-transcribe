@@ -220,6 +220,29 @@ GLYPH = os.environ.get("GLYPH_STYLE", "0") == "1"
 GLYPH_STEP = int(os.environ.get("GLYPH_STEP", "19"))      # шаг сетки, пиксели кадра
 GLYPH_SIZE = int(os.environ.get("GLYPH_SIZE", "23"))      # кегль символа
 GLYPH_ZOOM = float(os.environ.get("GLYPH_ZOOM", "1.0"))   # укрупнение объектов в кадре
+# Номера сцен (с единицы), где картинка рассыпается в цифры. Пусто = весь ролик.
+GLYPH_AT = set(int(x) for x in os.environ.get("GLYPH_AT", "").replace(" ", "").split(",") if x)
+GLYPH_FADE = float(os.environ.get("GLYPH_FADE", "0.45"))  # секунды на рассыпание и сборку
+_GK = {"k": 1.0}
+
+
+def set_scene(idx, t_in, dur):
+    """Сколько в этом кадре «цифрового»: 0 — обычная картинка, 1 — поле цифр.
+    На краях сцены приём входит и выходит плавно, объект буквально рассыпается."""
+    if not GLYPH or not GLYPH_AT:
+        _GK["k"] = 1.0 if GLYPH else 0.0
+        return _GK["k"]
+    if idx is None or (idx + 1) not in GLYPH_AT:
+        _GK["k"] = 0.0
+        return 0.0
+    f = max(0.05, GLYPH_FADE)
+    k = min(1.0, max(0.0, t_in / f), max(0.0, (dur - t_in) / f))
+    _GK["k"] = k
+    return k
+
+
+def glyph_k():
+    return _GK["k"]
 _DIGITS = "0123456789"
 _CURR = "$€£¥"
 
@@ -346,6 +369,21 @@ class Frame:
                 h = ((ix * 73856093) ^ (iy * 19349663)) % 997
                 ch = _CURR[h % 4] if h < 70 else _DIGITS[(h + ix + iy) % 10]
                 d.text((float(xs[ix]), float(ys[iy])), ch, font=f, anchor="mm", fill=col)
+        k = _GK["k"]
+        if k < 0.999:
+            # обычная картинка под цифрами: при k=0 остаются только формы
+            base = Image.new("RGBA", (WS, HS), (0, 0, 0, 0))
+            sh = src if GLYPH_ZOOM > 1.001 else self.shapes
+            if k <= 0.001:
+                base.alpha_composite(sh)
+            else:
+                a_sh = np.asarray(sh, dtype=np.float32)
+                a_sh[..., 3] *= (1.0 - k)
+                base.alpha_composite(Image.fromarray(np.clip(a_sh, 0, 255).astype(np.uint8), "RGBA"))
+                a_gl = np.asarray(out, dtype=np.float32)
+                a_gl[..., 3] *= k
+                base.alpha_composite(Image.fromarray(np.clip(a_gl, 0, 255).astype(np.uint8), "RGBA"))
+            out = base
         out.alpha_composite(self.texts)
         return out
 

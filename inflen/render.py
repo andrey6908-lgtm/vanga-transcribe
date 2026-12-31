@@ -23,6 +23,11 @@ def frame(t, tl, total):
         if b["start"] <= t < b["start"] + b["dur"]:
             idx = i
             break
+    if E.GLYPH:
+        if idx is None:
+            E.set_scene(None, 0.0, 1.0)
+        else:
+            E.set_scene(idx, t - tl[idx]["start"], tl[idx]["dur"])
     im, d = layer()
     if E.GLYPH:   # знак канала: постоянный элемент кадра английской линии
         f = E.font(15, 700, mono=True)
