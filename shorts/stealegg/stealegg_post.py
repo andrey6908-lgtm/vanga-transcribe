@@ -25,8 +25,8 @@ FACE = [
 VOICE = [
     (0.15, "Watch this."),
     (5.00, "He gave me a rare egg. For free."),
-    (8.70, "Two hours? No way."),
-    (9.75, "An epic fox! Three hundred eighty-seven a second!"),
+    (8.70, "Two hours? Nope."),
+    (9.75, "Epic fox! 387 a second!"),
 ]
 
 def run(cmd):
@@ -84,24 +84,35 @@ def main():
     total = dur(SRC)
     clips = [voice(i, t) for i, (_, t) in enumerate(VOICE)]
     vd = [dur(c) for c in clips]
+    # фразы не наезжают друг на друга: следующая начинается не раньше конца предыдущей + 0.15 с
+    starts, prev_end = [], 0.0
+    for (t0, _), d in zip(VOICE, vd):
+        t0 = max(t0, prev_end + 0.15); starts.append(t0); prev_end = t0 + d
+    VOICE[:] = [(t0, txt) for t0, (_, txt) in zip(starts, VOICE)]
     for (t0, txt), d in zip(VOICE, vd):
         print("фраза %.2f–%.2f  %s" % (t0, t0 + d, txt), flush=True)
+    # если голос длиннее ролика — последний кадр держится, пока фраза не договорится
+    need = max(t0 + d for (t0, _), d in zip(VOICE, vd)) + 0.35
+    ext = max(0.0, need - total)
+    total = total + ext
 
     inputs = ["-i", SRC]
     fc, k = [], 1
     # --- видео: окна с лицом ---
-    last = "[0:v]"
+    fc.append(f"[0:v]tpad=stop_mode=clone:stop_duration={ext:.3f}[v0base]")
+    last = "[v0base]"
     for i, (t0, t1, f, off) in enumerate(FACE):
         inputs += ["-i", f]
+        if i == len(FACE) - 1: t1 = total
         d = min(t1, total) - t0
         fc.append(f"[{k}:v]trim=start={off:.3f}:duration={d:.3f},setpts=PTS-STARTPTS+{t0:.3f}/TB,"
-                  f"fps=60,crop=iw*0.68:ih*0.9:(iw-iw*0.68)/2:0,scale={FW}:{FH},"
+                  f"fps=60,crop=iw*0.86:ih*0.9:(iw-iw*0.86)/2:0,scale={FW}:{FH},"
                   f"pad={FW+2*BORDER}:{FH+2*BORDER}:{BORDER}:{BORDER}:white[f{i}]")
         fc.append(f"{last}[f{i}]overlay={FX}:{FY}:eof_action=pass:enable='between(t,{t0:.3f},{min(t1,total):.3f})'[v{i}]")
         last = f"[v{i}]"; k += 1
     # --- звук: приглушаем дорожку под фразы, подмешиваем голос ---
     cond = "+".join(f"between(t,{t0-0.1:.2f},{t0+d+0.1:.2f})" for (t0, _), d in zip(VOICE, vd))
-    fc.append(f"[0:a]volume='if({cond},0.4,1)':eval=frame[duck]")
+    fc.append(f"[0:a]apad=pad_dur={ext:.3f},volume='if({cond},0.4,1)':eval=frame[duck]")
     labels = ["[duck]"]
     for (t0, _), c in zip(VOICE, clips):
         inputs += ["-i", c]
