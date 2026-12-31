@@ -186,46 +186,117 @@ def frame_T1():
     return out.convert("RGB")
 
 
+def _out_dir():
+    """тот же --out, что получает run_styl() (свой лёгкий разбор sys.argv — не трогает argparse
+    run_styl(), просто читает тот же флаг)."""
+    if "--out" in sys.argv:
+        i = sys.argv.index("--out")
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return "."
+
+
+T2_CANDIDATE_SECS = [1400, 1403, 1805, 2440, 2443, 560, 740, 2600]
+
+
 def frame_T2():
-    """план №14 — КИНЕТИЧЕСКИЙ ТЕКСТ (2): мольфар крупно, лицо ЦЕЛИКОМ в правой трети кадра
-    (FACE_BOX_T2), слова ЗНАХАРЬ · КОЛДУН — СЛЕВА от лица (не поверх), каждое ОДНОЙ строкой 140 px, под
-    каждым — мягкое круглое затемнение 55% радиусом ~0,65 ширины строки (видимый диаметр ~1,3 ширины).
-    Круг 3 (его слово): desepia() убран целиком — гейт «сепия» для живой VHS-хроники больше не
-    применяется (см. SEPIA_CHECK_MOMENTS ниже — T2 в нём нет), тёплая плёнка — не наш фильтр.
-    Круги 4-5 (прогоны 53026678639, 53028865123) — центр (cx=0.5) и широкий правый срез (67%) оба
-    промахнулись мимо лица (видны только обои/книги, лицо срезано тонкой полоской у самого правого
-    края КАЖДЫЙ раз) — субъект в этом сыром кадре сидит не в центре, а у самого правого края кадра.
-    Круг 6: тот же кадр без vzoom, но cx=1.0 (крайняя правая часть источника) — лицо по всем трём
-    предыдущим попыткам стабильно «выглядывало» именно оттуда."""
-    canvas = Image.new("RGB", (W, H), BG).convert("RGBA")
-    full = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0)   # БЕЗ vzoom/cx/cy — нативная рамка К1, нативный WxH
-    face_w, face_h = FACE_BOX_T2[2] - FACE_BOX_T2[0], FACE_BOX_T2[3] - FACE_BOX_T2[1]
-    face_im = C.cover(full, (face_w, face_h), cx=1.0, cy=0.4)
-    face = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    face.paste(face_im.convert("RGBA"), (FACE_BOX_T2[0], FACE_BOX_T2[1]))
-    w1_text, w2_text = "ЗНАХАРЬ", "КОЛДУН"
-    _dmy = ImageDraw.Draw(Image.new("L", (4, 4)))
-    w1_w = _dmy.textlength(w1_text, font=C.font("sans_b", 140))
-    w2_w = _dmy.textlength(w2_text, font=C.font("sans_b", 140))
-    glow1 = radial_dark((TEXT_CX_T2, TEXT_Y1_T2 - 40), w1_w * 0.65, alpha=0.55)
-    glow2 = radial_dark((TEXT_CX_T2, TEXT_Y2_T2 - 40), w2_w * 0.65, alpha=0.55)
-    divider = _rect_layer((FACE_BOX_T2[0] - 26, 0, FACE_BOX_T2[0] - 20, H), TEAL, 255)
-    w1 = S.text_layer_px(w1_text, "sans_b", 140, WHITE, TEXT_CX_T2, TEXT_Y1_T2, anchor="ms", track=0.02)
-    w2 = S.text_layer_px(w2_text, "sans_b", 140, WHITE, TEXT_CX_T2, TEXT_Y2_T2, anchor="ms", track=0.02)
-    out = C.over(canvas, face, glow1, glow2, divider, w1, w2)
-    return out.convert("RGB")
+    """круг 7 (его слово — круги 3-6 дали «бедную» узкую панель 544x888 на 77% пустого поля, это
+    «окно», запрещённое по тому же правилу, что и «досье»): вместо кадрирования мольфара в треть
+    кадра — ЛИСТ КАНДИДАТОВ, 8 секунд V001 во ВЕСЬ кадр (без vzoom/cx/cy, т.е. нативная рамка — у
+    V001 нет записи в SOURCE_CROP, так что это буквально сырое видео), 4x2, плитка 960x540, подпись
+    секунды 36px. Сохраняется ОТДЕЛЬНЫМ файлом v11_T2_kandidaty.png (путь — тот же --out, что и у
+    run_styl(), см. _out_dir()) в обход авто-ресайза run_styl() до 1920x1080 (4x2 по 960x540 — это
+    3840x1080, сплющилось бы вдвое по ширине при обычном сохранении). В стандартный слот T2.png
+    уходит временная заглушка — реальная компоновка T2 вернётся сюда следующим кругом, после его
+    выбора секунды."""
+    tile_w, tile_h = 960, 540
+    sheet = Image.new("RGB", (tile_w * 4, tile_h * 2), (40, 0, 0))
+    captions = []
+    for i, sec in enumerate(T2_CANDIDATE_SECS):
+        x, y = (i % 4) * tile_w, (i // 4) * tile_h
+        try:
+            spec = ("vid", S._k("V001", sec), 0.0, {})
+            im = S.frame_src(spec, tt=1.0, d=3.0, size=(tile_w, tile_h))
+            sheet.paste(im, (x, y))
+            captions.append((x, y, str(sec)))
+        except Exception as e:
+            captions.append((x, y, "%s FAIL: %s" % (sec, str(e)[:50])))
+    draw = ImageDraw.Draw(sheet)
+    f = C.font("sans_b", 36)
+    for x, y, txt in captions:
+        draw.rectangle([x, y, x + 14 + draw.textlength(txt, font=f) + 10, y + 52], fill=(0, 0, 0))
+        draw.text((x + 14, y + 44), txt, font=f, fill=WHITE, anchor="ls")
+    sheet.save(os.path.join(_out_dir(), "v11_T2_kandidaty.png"))
+    print("лист кандидатов T2 записан: v11_T2_kandidaty.png")
+    stub = Image.new("RGB", (W, H), BG)
+    ImageDraw.Draw(stub).text((W // 2 - 300, H // 2), "T2 — см. v11_T2_kandidaty.png (ждёт выбора)",
+                               font=C.font("sans_b", 36), fill=WHITE)
+    return stub
+
+
+def _yellow_frac(im):
+    """доля пикселей-«прицельных линий» (жёлтый HUD/оверлей целеуказания: hue 45-65°, насыщенные и
+    яркие) — круг 7, его слово про war_tech_column: «нет жёлтых линий прицеливания»."""
+    hsv = np.asarray(im.convert("HSV"), np.float32)
+    hue = hsv[:, :, 0] * 360.0 / 255.0
+    sat = hsv[:, :, 1] / 255.0
+    val = hsv[:, :, 2] / 255.0
+    mask = (hue >= 45) & (hue <= 65) & (sat > 0.5) & (val > 0.5)
+    return float(mask.mean())
+
+
+# круг 7 (его слово): war_ua_2022 — такого кода НЕТ в архиве (полный список video-id см. отчёт
+# координатору: carpathians_drone/crimea_2014b/deforestation_carpathians/donetsk_drone/elections_2007/
+# lviv_drone/moliar_1992/nechay_death_2011/odesa_drone/prisoners_dec_2026/putin_july_2026/rada_2007/
+# uzhhorod_drone/verkhniy_yasenov/war_pvo_night/war_tech_column/yanukovich_2010 — ни одного «war_ua»);
+# crimea_2014b_fmxPY5rUWBs НЕ в BANNED_CODES (gate_ban.py) — пробуем его первым, 3 секунды.
+BOTTOM_CANDIDATES = [
+    ("crimea_2014b_fmxPY5rUWBs", 20),
+    ("crimea_2014b_fmxPY5rUWBs", 50),
+    ("crimea_2014b_fmxPY5rUWBs", 80),
+    ("war_tech_column_Q9I0RlxaqhA", 10),   # резерв — единственный проверенно рабочий (start=40 падал)
+]
+
+
+def _pick_bottom():
+    """автовыбор нижней половины шторки по гейту читаемости: без жёлтых линий, не чёрное/плоское."""
+    fallback = None
+    for vid_id, sec in BOTTOM_CANDIDATES:
+        try:
+            spec = ("vid", S._k(vid_id, sec), 0.0, {})
+            im = S.frame_src(spec, tt=1.0, d=3.0, size=(W, H - H // 2))
+        except Exception as e:
+            print("T3 низ: %s@%s не загрузился: %s" % (vid_id, sec, str(e)[:80]))
+            continue
+        yf = _yellow_frac(im)
+        arr = np.asarray(im.convert("L"), np.float32)
+        mean_b, std_b = float(arr.mean()), float(arr.std())
+        ok = yf < 0.02 and mean_b > 15 and std_b > 10
+        print("T3 низ кандидат %s@%s: жёлтый=%.1f%% яркость=%.0f std=%.0f %s" %
+              (vid_id, sec, yf * 100, mean_b, std_b, "OK — выбран" if ok else "мимо"))
+        if ok:
+            return im, "%s@%s" % (vid_id, sec)
+        if fallback is None:
+            fallback = (im, "%s@%s" % (vid_id, sec))
+    print("T3 низ: ни один кандидат не прошёл гейт читаемости целиком, беру первый загрузившийся: %s" % (fallback[1] if fallback else "НИЧЕГО"))
+    return fallback
 
 
 def frame_T3():
-    """план №27 — ШТОРКА-ПЕРЕХОД (2) + слово-удар (круг 4, по итогам пробной сетки 3x2, прогон
-    53026678639): верхняя половина — maidan_2014 на секунде 70 БЕЗ vzoom/cx/cy (горящий автобус,
-    толпа — читаемо и ярко; в кадре виден чужой телевизионный чирон «КРЕЩЕНСКИЙ МАЙДАН/YOUTUBE.COM»,
-    встроенный в саму хронику — не наша надпись, не отдельно кадрируется, см. отчёт координатору);
-    нижняя половина — war_tech_column start=10 (единственный неЗАБАНЕННЫЙ военный клип в архиве,
-    SOURCE_CROP форсит vzoom=1.2/cx=0.75/cy=0.2 — три опробованных tt дали одинаковый кадр, другой
-    контент в этом клипе недоступен). Слово ВОЙНА 220px целиком в верхней половине, не на стыке."""
-    top = S.frame_src(("vid", S._k("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), tt=0.3, d=3.0, size=(W, H // 2))
-    bottom = S.frame_src(S.WARTECH, tt=1.0, d=3.0, size=(W, H - H // 2))
+    """план №27 — ШТОРКА-ПЕРЕХОД (2) + слово-удар (круг 7, его слово — в верхней половине была чужая
+    плашка «КРЕЩЕНСКИЙ МАЙДАН» + вертикальная «atv.odessa.ua»: категорически запрещено): та же секунда
+    70 maidan_2014, но с кропом исходника — обрезаны левые 9% ширины (вертикальная надпись была у
+    самого левого края) и нижние 16% высоты (там шёл чирон), остаток докадрирован (C.cover, сохраняя
+    пропорции — чистый stretch исказил бы кадр 1747x907 под 1920x540 почти вдвое по X) под половину
+    кадра — горящий автобус и толпа читаются. Нижняя половина — автовыбор _pick_bottom() (гейт «нет
+    жёлтых линий», лог — в выводе прогона). Слово ВОЙНА 220px целиком в верхней половине, не на стыке."""
+    full_top = S.frame_src(("vid", S._k("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), tt=0.3, d=3.0)
+    x0 = round(0.09 * W)
+    y1 = round(H * (1 - 0.16))
+    cropped_top = full_top.crop((x0, 0, W, y1))
+    top = C.cover(cropped_top, (W, H // 2), cx=0.5, cy=0.5)
+    bottom, bottom_label = _pick_bottom()
+    print("T3 итог: верх maidan_2014@70 (кроп), низ %s" % bottom_label)
     canvas = Image.new("RGB", (W, H))
     canvas.paste(top, (0, 0))
     canvas.paste(bottom, (0, H // 2))
