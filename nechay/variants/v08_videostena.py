@@ -114,35 +114,44 @@ def _caption(full, text):
     return C.over(full, lay).convert("RGB")
 
 
-def _text_block(canvas, items, cy, track=0.08, pad=34, bg_rgb=(8, 10, 12), bg_a=195):
-    """items: [(text, px, color), ...] — стопка строк с ОБЩЕЙ плашкой-подложкой (не на весь кадр —
-    фон вокруг остаётся живым видео, не «пустым полем»); items уже не обрезаются (fit_lines только
-    переносит строки/уменьшает кегль, никогда не режет слово/букву — гейт 7)."""
-    probe = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+def _tracked_stroke(d, x, y, text, fnt, fill, stroke_fill, stroke_width, track=0.0, anchor="ls"):
+    """как core.tracked(), но с тёмной обводкой по контуру буквы — вместо сплошной плашки-
+    подложки. ИСПРАВЛЕНИЕ (круг 2, замер по готовому рендеру — см. отчёт координатору): сплошная
+    плашка под текстом САМА оказалась «пустым плоским полем» (правило масштаба, гейт 6) — заменено
+    на обводку, живой фон-видео остаётся виден и остаётся главным элементом кадра."""
+    tw = C.text_w(d, text, fnt, track)
+    if anchor[0] == "m":
+        x -= tw / 2
+    elif anchor[0] == "r":
+        x -= tw
+    for ch in text:
+        d.text((x, y), ch, font=fnt, fill=fill, stroke_width=stroke_width, stroke_fill=stroke_fill, anchor="ls")
+        x += d.textlength(ch, font=fnt) + track * fnt.size
+    return tw
+
+
+def _text_block(canvas, items, cy, track=0.08, pad=0):
+    """items: [(text, px, color), ...] — крупный текст с тёмной обводкой по контуру буквы (НЕ
+    плашкой — плашка сама читается как «пустое поле» по гейту 6); фон — живой кадр без затемнения,
+    остаётся главным визуальным элементом. fit_lines только переносит строки/уменьшает кегль,
+    никогда не режет слово/букву (гейт 7). pad — для совместимости вызовов, не используется."""
     fitted = []
-    widths = []
     total_h = 0.0
     for text, px, color in items:
         lines, px2 = C.fit_lines([text.upper()], "head", px, W / 2, "ms", track)
         fitted.append((lines, px2, color))
-        for ln in lines:
-            f = C.font("head", int(px2 * C.SS))
-            widths.append(C.text_w(probe, ln, f, track) / C.SS)
         total_h += px2 * 1.25 * len(lines)
-    w = max(widths) if widths else 10
-    y0, y1 = cy - total_h / 2 - pad, cy + total_h / 2 + pad
-    x0, x1 = W / 2 - w / 2 - pad * 1.4, W / 2 + w / 2 + pad * 1.4
-    plate = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(plate).rounded_rectangle([x0, y0, x1, y1], radius=22, fill=bg_rgb + (bg_a,))
-    canvas = C.over(canvas, plate).convert("RGB")
-    yy = y0 + pad
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    yy = cy - total_h / 2
     for lines, px2, color in fitted:
+        f = C.font("head", int(px2 * C.SS))
+        sw = max(3, int(px2 * 0.11)) * C.SS
         for ln in lines:
-            yy += px2 * 1.0
-            lay = C.text_layer([ln], "head", px2, color, W / 2, yy, "ms", track)
-            canvas = C.over(canvas, lay).convert("RGB")
+            yy += px2
+            _tracked_stroke(d, (W / 2) * C.SS, yy * C.SS, ln, f, color + (255,), (6, 8, 10, 235), sw, track, "ms")
             yy += px2 * 0.25
-    return canvas
+    return C.over(canvas, C.done(lay)).convert("RGB")
 
 
 def _show(tt, d, t, main_img, seed, corner=None):
