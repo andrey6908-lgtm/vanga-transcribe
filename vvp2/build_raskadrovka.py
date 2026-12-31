@@ -162,8 +162,10 @@ def build(timing):
     # круг 4 (повторная жалоба): этот кроп всё ещё показывал НОГИ пекаря — crop_y тянул общую рамку
     # к центру кадра, а в кадре видно и ноги, и руки (съёмка сверху) — явный crop режет нижнюю часть
     # (ноги) физически, оставляя верх (руки, тесто).
-    ruki = hronika("hronika_pekarnya", "руки и тесто, крупный кроп сверху", motion="detail_out", s0=6.0)
-    ruki["crop"] = {"x": 0.1, "y": 0.0, "w": 0.8, "h": 0.6}
+    # круг 4, 3-я итерация: ручной «crop» (доля кадра) и штатный crop_y (вертикальный якорь cover_fit,
+    # media.py) ПЕРЕМНОЖАЛИСЬ непредсказуемо — используем только штатный механизм, crop_y=0.05
+    # (почти верх кадра, media.py: 0=верх, 1=низ; по умолчанию в канале 0.35, тут сильнее к верху).
+    ruki = hronika("hronika_pekarnya", "руки и тесто, крупный кроп сверху", motion="detail_out", s0=6.0, crop_y=0.05)
     add(3, ruki, [zagolovok_video("pekarnya_zagolovok")], sid="S03_1", no_caption=True, t0=p3[0][0], t1=p3[0][1])
     add(3, hronika("hronika_pekarnya", "хлеб из печи, другая секунда", s0=14.0),
         [zagolovok_video("pekarnya_zagolovok")], sid="S03_2", no_caption=True, t0=p3[1][0], t1=p3[1][1])
@@ -207,7 +209,10 @@ def build(timing):
     p5 = rezat(5, g, [2.6, 2.2, 2.0, 2.88])
     # круг 4: сетка теперь держится собранной 0,9с (hold) перед схлопыванием — цифра всплывает
     # ровно на начале схлопывания (assemble+hold=1,7), не раньше
-    mozaika_ov = [{"type": "mozaika", "assets": scene4_assets, "cols": 8, "n": 32, "assemble": 0.8, "hold": 0.9, "class": "2d", "at": 0.0},
+    # круг 4, 3-я итерация (координатор: «мозаика не на весь кадр» — лист раз в секунду почти всегда
+    # ловил либо разлёт, либо схлопывание, ОКНО ДЕРЖИТ 0,9с из 2,2-2,6с плана — мало шансов): assemble
+    # короче, hold длиннее (сумма та же 1,7 — момент показа цифры не сдвигается).
+    mozaika_ov = [{"type": "mozaika", "assets": scene4_assets, "cols": 8, "n": 32, "assemble": 0.5, "hold": 1.2, "class": "2d", "at": 0.0},
                   {"type": "chislo", "mode": "schetchik", "value": 112, "suffix": " ТРЛН $", "px": 220,
                    "pos": "center", "class": "2d", "at": 1.7}]
     base5 = lambda m: hronika("hronika_zavod", "мозаика — фон, кадр сцены 4" + m, motion="zoom_in", s0=8.0)
@@ -215,16 +220,16 @@ def build(timing):
         kind="hronika", sid="S05_1", no_caption=True, t0=p5[0][0], t1=p5[0][1])
     add(5, base5(", план 2"), mozaika_ov + [zagolovok_video("summa_zagolovok")],
         kind="hronika", sid="S05_2", no_caption=True, t0=p5[1][0], t1=p5[1][1])
-    # круг 4 п.1.1: второго кадра хранилища (дверь/внутри) в архиве нет (materialy-dobor не нашёл) —
-    # вместо него РАЗНЫЙ кроп одного фото (деталь двери → общий план хранилища), это уже не «одно
-    # и то же окно» для гейта и для глаза (допущение, доклад).
+    # круг 4 п.1.1 (3-я итерация — координатор: «одно фото 5с», прошлый кроп был слишком похож на
+    # общий план после cover_fit — тот же центр, просто чуть уже): деталь теперь УЗКАЯ ВЕРХНЯЯ полоса
+    # (четверть кадра по высоте), после заливки в 16:9 она выглядит совсем другим кадром, не просто
+    # более тесным вариантом общего плана.
     bank1 = foto("foto_bankovskoe_hranilishche", "хранилище ФРБ Кливленда — деталь двери", full=True)
-    bank1["crop"] = {"x": 0.12, "y": 0.0, "w": 0.5, "h": 1.0}
+    bank1["crop"] = {"x": 0.15, "y": 0.0, "w": 0.55, "h": 0.3}
     add(5, bank1,
         [{"type": "zapret", "text_key": "ne_dengi_v_banke", "zone": "center", "class": "2d", "at": 0.1},
          kapt(source="Wikimedia Commons")], sid="S05_3", t0=p5[2][0], t1=p5[2][1])
     bank2 = foto("foto_bankovskoe_hranilishche", "хранилище — общий план, держим крест", motion="zoom_out", full=True)
-    bank2["crop"] = {"x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0}
     add(5, bank2,
         [{"type": "zapret", "text_key": "ne_dengi_v_banke", "zone": "center", "class": "2d", "at": 0.0},
          kapt(source="Wikimedia Commons")], sid="S05_4", t0=p5[3][0], t1=p5[3][1])
