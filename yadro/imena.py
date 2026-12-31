@@ -12,7 +12,16 @@ import os
 import sys
 import types
 
+from yadro.proekt import P
+
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def kanal_dir(put):
+    """набор сцен канала файла put, если put лежит в yadro/kanaly/<канал>/…, иначе None."""
+    baza = os.path.join(KOREN, "yadro", "kanaly") + os.sep
+    if not put.startswith(baza): return None
+    return put[len(baza):].split(os.sep, 1)[0]
 
 
 def obhod(kod):
@@ -36,6 +45,13 @@ def proverit(put):
 
 
 if __name__ == "__main__":
-    puti = [p for p in glob.glob(os.path.join(KOREN, "yadro", "**", "*.py"), recursive=True) if os.sep + "proby" + os.sep not in p]
+    vse = [p for p in glob.glob(os.path.join(KOREN, "yadro", "**", "*.py"), recursive=True) if os.sep + "proby" + os.sep not in p]
+    # набор сцен каждого канала держит свои «голые» модули под одинаковыми именами (sceny.py,
+    # geometriya.py, core.py…: см. yadro/kanal.py — sys.path у него получает путь только ТЕКУЩЕГО
+    # канала из KINO_PROEKT). Проверять чужой канал в этом же запуске нечем и незачем — его проверяли
+    # отдельным запуском, когда ОН был текущим; здесь смотрим общее ядро + набор сцен канала этого
+    # фильма (нашлось при вводе второго набора сцен, 31.12.2026, 7-й круг: второй канал либо не видел
+    # свои голые модули, либо получал чужие с тем же именем из другого набора).
+    puti = [p for p in vse if kanal_dir(p) in (None, P.kanal)]
     bad = sorted(b for p in puti for b in proverit(p))
     print("\n".join(bad)); print("ИМЕНА: файлов %d, нарушений %d" % (len(puti), len(bad))); sys.exit(bool(bad))

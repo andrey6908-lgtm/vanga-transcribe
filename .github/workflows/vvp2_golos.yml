@@ -1,0 +1,54 @@
+name: vvp2_golos
+# ВВП-2: озвучка 23 реплик голосом ПЛАНЕТА через yadro.golos — 21 клип берём готовыми из релиза
+# vvp-voice (версия 1), заново озвучиваем только две изменённые реплики (п.1.1 брифа ВВП-2),
+# сверяем на слух, собираем единую дорожку → релиз vvp2-voice (voice.wav, timing.json).
+on: workflow_dispatch
+permissions:
+  contents: write
+env:
+  KINO_PROEKT: vvp2/proekt.json
+  R: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  golos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow openai-whisper
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+      - name: 21 готовый клип из версии 1 (vvp-voice), переименованы seg_NNN → planeta_NNN; две изменённые реплики не копируем — их озвучит сервис заново
+        run: |
+          mkdir -p vvp2/voice/clips
+          gh release download vvp-voice -R "$R" -p voice_clips.tar -D /tmp
+          tar xf /tmp/voice_clips.tar -C /tmp
+          for f in /tmp/voice/clips/seg_*.mp3; do
+            n=$(basename "$f" .mp3 | sed 's/seg_//')
+            case "$n" in 003|019) continue ;; esac
+            cp "$f" "vvp2/voice/clips/planeta_${n}.mp3"
+          done
+          ls vvp2/voice/clips | wc -l
+      - name: озвучка двух новых реплик (сервис ПЛАНЕТА) + обрезка всех 23
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          python3 -m yadro.golos ozvuchit
+          python3 -m yadro.golos obrezat
+      - name: сверка на слух — только две новые реплики (остальные 21 уже сверены в версии 1)
+        run: python3 -m yadro.golos sverit --tolko planeta_003,planeta_019 --popytok 3
+      - name: единая дорожка с привязкой к словам
+        run: python3 -m yadro.golos dorozhka
+      - name: релиз vvp2-voice
+        run: |
+          gh release view vvp2-voice -R "$R" >/dev/null 2>&1 || gh release create vvp2-voice -R "$R" -t "ВВП-2 — голос" -n "озвучка версии 2 (ПЛАНЕТА, 23 реплики)"
+          gh release upload vvp2-voice vvp2/voice/voice.wav vvp2/voice/timing.json vvp2/voice/sverka.json -R "$R" --clobber
+      - name: итог в лог
+        run: |
+          python3 - <<'PY'
+          import json
+          t = json.load(open("vvp2/voice/timing.json", encoding="utf-8"))
+          print("записей:", len(t), "конец:", t[-1]["end"], "с")
+          for m in t:
+              print("%2s  %7.2f -> %7.2f  %s" % (m.get("n"), m["start"], m["end"], (m.get("text") or "")[:50]))
+          PY
