@@ -88,18 +88,26 @@ def _silhouette_mask(w, h, seed=7):
     явно разрешил): фигура в полный рост/по пояс, в шапке, с поднятой левой рукой (держит оберег/
     палку) — полигон построен руками по композиции кадра (кроп cx=0.6,cy=0.48,vzoom=0.12), затем
     край размыт и подёрган шумом (тот же приём, что в окне тумана v10 — рвано, не геометрически)."""
+    # «грубая» обводка — чуть шире тела (плечи/рукав/полы кожуха), не впритык по коже, чтобы
+    # оставалась узнаваемая силуэт-масса, а не тонкая полоска (координатор прямо разрешил грубость)
     pts_frac = [
-        (0.62, 0.0), (0.92, 0.0), (0.97, 0.10), (1.00, 0.20), (1.00, 1.00),
-        (0.50, 1.00), (0.56, 0.70), (0.50, 0.62), (0.50, 0.45), (0.58, 0.38),
-        (0.55, 0.22), (0.62, 0.10),
+        (0.55, 0.0), (0.95, 0.0), (1.00, 0.15), (1.00, 1.00), (0.35, 1.00),
+        (0.30, 0.65), (0.22, 0.50), (0.22, 0.35), (0.35, 0.25), (0.42, 0.12),
     ]
+    # круг 2 (на рендере видно «призрак» обоев слева от фигуры — шум ±0,6 добавлялся ПО ВСЕМУ полю,
+    # включая дальний экстерьер, где база была строго 0; теперь шум подмешивается ТОЛЬКО в полосе
+    # перехода блюра (не в чисто-внутренней и не в чисто-внешней зоне) — вне силуэта остаётся
+    # честный 0 (прозрачно), внутри — честные 255 (непрозрачно), рвано только на самой кромке
     pts = [(x * w, y * h) for x, y in pts_frac]
     base = Image.new("L", (w, h), 0)
     ImageDraw.Draw(base).polygon(pts, fill=255)
-    blurred = base.filter(ImageFilter.GaussianBlur(10))
-    noise = S.perlin_bands(seed=seed, scale=36.0, w=w, h=h)
-    arr = np.clip(np.asarray(blurred, np.float32) / 255.0 + (noise - 0.5) * 0.6, 0, 1)
-    return Image.fromarray((arr * 255).astype(np.uint8), "L")
+    blurred = base.filter(ImageFilter.GaussianBlur(22))
+    bn = np.asarray(blurred, np.float32) / 255.0
+    noise = S.perlin_bands(seed=seed, scale=30.0, w=w, h=h)
+    edge = (bn > 0.03) & (bn < 0.97)
+    out = bn.copy()
+    out[edge] = np.clip(out[edge] + (noise[edge] - 0.5) * 1.1, 0, 1)
+    return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "L")
 
 
 def _map_with_torn_west(size, west_fill=(205, 70, 40), west_outline=(90, 30, 20),
@@ -195,8 +203,14 @@ def frame_T2():
     mask = _silhouette_mask(1220, 1040, seed=5)
     figure = figure.convert("RGBA")
     figure.putalpha(mask)
-    sh, pad = C.shadow_box(figure.size, blur=16, a=140)
-    canvas.paste(sh, (0 - pad + 10, 20 - pad + 14), sh)
+    # круг 2 (на рендере — «призрак» прямоугольника за фигурой): тень раньше была ПРЯМОУГОЛЬНОЙ
+    # (C.shadow_box по figure.size), т.е. занимала всю старую рамку независимо от формы силуэта —
+    # теперь тень построена ПО ТОЙ ЖЕ маске (размыта/затемнена), повторяет контур
+    sh_alpha = mask.filter(ImageFilter.GaussianBlur(14))
+    sh_arr = np.zeros((*sh_alpha.size[::-1], 4), np.uint8)
+    sh_arr[:, :, 3] = (np.asarray(sh_alpha, np.float32) * (140 / 255.0)).astype(np.uint8)
+    sh = Image.fromarray(sh_arr, "RGBA")
+    canvas.paste(sh, (10, 34), sh)
     canvas.paste(figure, (0, 20), figure)
     canvas = _glue_row(canvas, ["…СЕТИ", "ПОД"], 1500, 400, seed=11, px_range=(68, 80))
     canvas = _glue_row(canvas, ["ИМЕНЕМ", "МОЛЬФАРА"], 1500, 570, seed=12, px_range=(62, 72))
