@@ -119,6 +119,28 @@ def _rail_with_card(frame_im, t):
     return _place_card(base, card, W / 2, RAIL_Y - 4)
 
 
+CARD_TOP = RAIL_Y - 4 - CARD_H   # верх карточки на рельсе — круг 3 (подпись над лентой и карточкой
+                                  # одновременно не помещалась в 96px безопасную зону сверху: 150px
+                                  # заголовок + 44px подпись шире отведённой полосы) — заголовок/года
+                                  # теперь тёмная плашка-шторка ВНУТРИ верхней части самой карточки
+                                  # (общий документальный приём, не отдельная зона над кадром)
+
+
+def _card_scrim_header(out, lines_main, lines_sub, tt, d, main_px=150, main_color=WHITE, sub_color=BRASS):
+    k = C.clamp(min(tt / 0.3, (d - tt) / 0.3, 1.0))
+    band_h = 230
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    for yy in range(band_h):
+        a = int(170 * k * (1.0 - yy / band_h))
+        dd.line([(0, (CARD_TOP + yy) * C.SS), (W * C.SS, (CARD_TOP + yy) * C.SS)], fill=(5, 6, 10, a))
+    out = C.over(out, C.done(lay))
+    out = _label(out, lines_main, tt, d, color=main_color, y=CARD_TOP + 150, px=main_px)
+    if lines_sub:
+        out = _label(out, lines_sub, tt, d, color=sub_color, y=CARD_TOP + 200, px=42)
+    return out
+
+
 def _label(im, lines, tt, d, color=WHITE, y=None, px=44):
     lines = [x for x in lines if x]
     if not lines:
@@ -148,7 +170,7 @@ def _ticker(text, t, d, px=60, y=RAIL_Y + 70, speed_words=2.2):
 def vid(tt, d, t, key, src=0.0, place=None, sub=None, **p):
     fr = CM.live(("vid", key, src, p), tt, d)
     out = _rail_with_card(fr, t)
-    out = _label(out, [place, sub], tt, d, y=H * 0.12)
+    out = _label(out, [place, sub], tt, d, y=150)
     return out
 
 
@@ -158,7 +180,7 @@ def doc(tt, d, t, bg, page, place, sub=None, box=None, cx=0.5, cy=0.15, plate=No
     pw, ph = page_im.size
     cover = C.kb(page_im, C.clamp(tt / max(d, 0.1)), zoom=0.08, cx=0.5, cy=0.3, size=(cw, ch))
     out = _rail_with_card(cover, t)
-    out = _label(out, [place, sub], tt, d, y=H * 0.12)
+    out = _label(out, [place, sub], tt, d, y=150)
     return out
 
 
@@ -172,23 +194,14 @@ def word(tt, d, t, bg, text, px=150, **p):
 def title(tt, d, t, bg, name, sub=None, px=92, **p):
     bgfr = CM.bg_frame(dict(bg=bg), tt, d)
     out = _rail_with_card(bgfr, t)
-    out = _label(out, [name], tt, d, y=H * 0.14, px=150)
-    if sub:
-        out = _label(out, [sub.upper()], tt, d, color=BRASS, y=H * 0.14 + 78, px=44)
+    out = _card_scrim_header(out, [name], [sub.upper()] if sub else None, tt, d)
     return out
 
 
 def number(tt, d, t, bg, value, top=None, bottom=None, px=220, **p):
     bgfr = CM.bg_frame(dict(bg=bg), tt, d) if bg else _nearby_frame(t)
     out = _rail_with_card(bgfr, t)
-    k = C.clamp(tt / 0.3)
-    lay = C.layer()
-    dd = ImageDraw.Draw(lay)
-    f = C.font("head", int(180 * C.SS))
-    C.tracked(dd, W / 2 * C.SS, H * 0.16 * C.SS, str(value), f, WHITE + (int(255 * k),), 0.02, "ms")
-    out = C.over(out, C.done(lay))
-    if top:
-        out = _label(out, [top.upper()], tt, d, color=BRASS, y=H * 0.16 + 60, px=44)
+    out = _card_scrim_header(out, [str(value)], [top.upper()] if top else None, tt, d, main_px=170)
     return out
 
 
@@ -220,7 +233,7 @@ def narost(tt, d, t, bg_face, items, k=None, mode=None, **p):
 def golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, **p):
     bgfr = CM.bg_frame(dict(bg=bg), tt, d) if bg else _nearby_frame(t)
     out = _rail_with_card(bgfr, t)
-    out = _label(out, [(title or "ГОЛОС НЕЧАЯ").upper()], tt, d, y=H * 0.12, px=64)
+    out = _label(out, [(title or "ГОЛОС НЕЧАЯ").upper()], tt, d, y=150, px=64)
     return out
 
 
@@ -230,8 +243,7 @@ _KUA_NAMES = {"galich": "Галичина", "bukov": "Буковина", "zakarp
 def karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, **p):
     out = _rail_with_card(_nearby_frame(t), t)
     txt = " · ".join(_KUA_NAMES.get(x, x).upper() for x in sorted(parts or []))
-    out = _label(out, [txt], tt, d, y=H * 0.14, px=120)
-    out = _label(out, ["РАЗДЕЛ ПО ОБЛАСТЯМ" if mode == "rezhem" else (mode or "")], tt, d, color=BRASS, y=H * 0.14 + 76, px=44)
+    out = _card_scrim_header(out, [txt], ["РАЗДЕЛ ПО ОБЛАСТЯМ" if mode == "rezhem" else (mode or "")], tt, d, main_px=120)
     return out
 
 
