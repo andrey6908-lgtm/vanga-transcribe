@@ -14,7 +14,7 @@ def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=sys.stderr)
 
 def seg(idx, a, b, speed=1.0, zoom=(1.0, 1.0), text=None, flash=False, rev=False,
-        hold=0.0, shake=False, size=84, ypos=0.17):
+        hold=0.0, shake=False, size=84, ypos=0.17, squeeze=0.0, mosaic=False):
     """Один сегмент: кусок a..b исходника. hold>0 — стоп-кадр с кадра a длиной hold."""
     p = f"{TMP}/s{idx:02d}.mp4"
     dur = hold if hold else (b - a) / speed
@@ -32,7 +32,13 @@ def seg(idx, a, b, speed=1.0, zoom=(1.0, 1.0), text=None, flash=False, rev=False
     vf.append(f"fps={FPS}")
     # наезд режется из ПОЛНОГО кадра 2160x3840, масштаб вниз делается один раз — без мыла
     z0, z1 = zoom
-    if shake:
+    if squeeze:
+        sw, sh = int(W*squeeze)//2*2, int(H*squeeze)//2*2
+        vf.append(f"scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh},pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:black")
+    elif mosaic:
+        vf.append(f"scale={W//3}:{H//3}:force_original_aspect_ratio=increase,crop={W//3}:{H//3},"
+                  f"split=3[m1][m2][m3];[m1][m2][m3]hstack=3,split=3[r1][r2][r3];[r1][r2][r3]vstack=3,scale={W}:{H}")
+    elif shake:
         vf.append(f"scale={W+80}:{H+142}:force_original_aspect_ratio=increase,crop={W+80}:{H+142}")
         if (z0, z1) != (1.0, 1.0):
             vf.append(f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s={W+80}x{H+142}:fps={FPS}")
@@ -102,12 +108,12 @@ def build(name, plan):
     base = f"{TMP}/base.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
     # накладываем удары
-    inputs = ["-i", base]; fc = []; k = 1; labels = ["[0:a]"]
+    inputs = ["-i", base, "-i", SRC]; fc = [f"[1:a]atrim=0:{t:.3f},asetpts=PTS-STARTPTS[orig]"]; k = 2; labels = ["[orig]"]
     for t0, hits in times:
         for h in hits:
             inputs += ["-i", SFX[h]]
             ms = int(t0 * 1000)
-            fc.append(f"[{k}:a]adelay={ms}|{ms}[h{k}]"); labels.append(f"[h{k}]"); k += 1
+            fc.append(f"[{k}:a]volume=0.5,adelay={ms}|{ms}[h{k}]"); labels.append(f"[h{k}]"); k += 1
     fc.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,"
               "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     out = f"{OUT}/{name}.mp4"
@@ -204,6 +210,25 @@ VARIANTS = {
   (S(a=10.8, b=11.6, zoom=(1.3, 1.2)), ["click"]),                                   # забираю
   (S(a=11.6, b=12.4, flash=True), ["hit"]),                                          # «Has robado un huevo»
   (S(a=12.4, b=14.0, zoom=(1.0, 1.1)), ["bass"]),                                    # взрыв
+  (S(a=14.0, b=14.9, zoom=(1.2, 1.45), text="¿Esperar 2 HORAS? No.", size=66), ["click"]),
+  (S(a=14.9, b=END, speed=0.85, zoom=(1.0, 1.25), text="¡ZORRO ÉPICO!\n$387 por segundo", size=70, flash=True), ["bass", "cash"]),
+ ],
+ "H_mozaika": [
+  # СТАРТ ПО ОБРАЗЦУ (EtJ4AklaTgQ): кадр -> сжат с полями -> мозаика 3x3 -> кадр -> наезд 1.6x -> кадр
+  (S(a=0.00, b=0.07), []),
+  (S(a=0.07, b=0.20, squeeze=0.62), ["click"]),
+  (S(a=0.20, b=0.55, mosaic=True), ["hit"]),
+  (S(a=0.55, b=0.60), []),
+  (S(a=0.60, b=0.73, zoom=(1.6, 1.6)), ["hit"]),
+  (S(a=0.73, b=1.00, zoom=(1.0, 1.08)), []),
+  # дальше ТОТ ЖЕ РОЛИК ПО ПОРЯДКУ, простои ускорены
+  (S(a=1.0, b=3.0, speed=3.0, zoom=(1.08, 1.15)), ["whoosh"]),
+  (S(a=3.0, b=5.5, speed=1.5, zoom=(1.0, 1.1)), ["whoosh"]),
+  (S(a=5.5, b=6.6, zoom=(1.0, 1.2), text="Forest me REGALÓ\nun huevo raro", size=70), ["rise"]),
+  (S(a=6.6, b=10.8, speed=4.0, zoom=(1.2, 1.45), text="Forest me REGALÓ\nun huevo raro", size=70), ["whoosh"]),
+  (S(a=10.8, b=11.6, zoom=(1.3, 1.2)), ["click"]),
+  (S(a=11.6, b=12.4, flash=True), ["hit"]),
+  (S(a=12.4, b=14.0, zoom=(1.0, 1.1)), ["bass"]),
   (S(a=14.0, b=14.9, zoom=(1.2, 1.45), text="¿Esperar 2 HORAS? No.", size=66), ["click"]),
   (S(a=14.9, b=END, speed=0.85, zoom=(1.0, 1.25), text="¡ZORRO ÉPICO!\n$387 por segundo", size=70, flash=True), ["bass", "cash"]),
  ],
