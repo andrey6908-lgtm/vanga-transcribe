@@ -195,13 +195,11 @@ def _largest_component_area(conn_mask, area_mask):
     return best
 
 
-def measure(path, color_thresh=30.0, block=24):
-    """«пустой фон» = блоки, чей средний цвет близок к цвету фона (самый тёмный угол — полосы/зал/
-    виньетка); «главный элемент» = крупнейшая связная область блоков, ОТЛИЧНЫХ от фона (это и видео-
-    план, и сплошная карта/стена во весь кадр, и текст — всё, что не фон, см. _bg_color); связность —
-    по раздутой маске _dilate (один план не рвётся тёмными пятнами ВНУТРИ себя), площадь — по исходной."""
-    im = Image.open(path).convert("RGB")
-    arr = np.asarray(im, np.float32)
+def _measure_arr(arr, color_thresh=30.0, block=24):
+    """тело measure() над готовым np-массивом (вынесено, чтобы half_readability() могло применить ТУ
+    ЖЕ логику к обрезанному под-региону — см. half_readability, круг 4: самодельная поблочная std()
+    путала «гладкое по компрессии видео» с «размыто/нечитаемо», эта логика (расстояние блока от
+    цвета своего же тёмного угла) уже откалибрована на всём кадре и даёт вменяемые числа."""
     h, w, _ = arr.shape
     bg = _bg_color(arr)
     bh, bw = h // block, w // block
@@ -214,6 +212,16 @@ def measure(path, color_thresh=30.0, block=24):
     comp = _largest_component_area(_dilate(content_mask), content_mask)
     main_frac = comp / content_mask.size
     return empty_frac, main_frac
+
+
+def measure(path, color_thresh=30.0, block=24):
+    """«пустой фон» = блоки, чей средний цвет близок к цвету фона (самый тёмный угол — полосы/зал/
+    виньетка); «главный элемент» = крупнейшая связная область блоков, ОТЛИЧНЫХ от фона (это и видео-
+    план, и сплошная карта/стена во весь кадр, и текст — всё, что не фон, см. _bg_color); связность —
+    по раздутой маске _dilate (один план не рвётся тёмными пятнами ВНУТРИ себя), площадь — по исходной."""
+    im = Image.open(path).convert("RGB")
+    arr = np.asarray(im, np.float32)
+    return _measure_arr(arr, color_thresh, block)
 
 
 def roi_hash(path, box):
@@ -280,18 +288,17 @@ def sepia_frac(path, hue_lo=20.0, hue_hi=65.0, sat_min=0.35):
     return float(mask.mean())
 
 
-def half_readability(path, box, flat_thresh=25.0, block=24, pink_hue_lo=300.0, pink_hue_hi=345.0, pink_sat_min=0.15):
+def half_readability(path, box, block=24, pink_hue_lo=300.0, pink_hue_hi=345.0, pink_sat_min=0.15):
     """ДОБАВЛЕНО (его слово, круг 3) — «читаемость половины» шторки T3 (или любой декларированный
-    под-регион): доля блоков с низкой локальной дисперсией внутри box (кадр внутри box «размыт в
-    одно пятно» — не читается как сцена) + средний тон box не «розовый» (эвристика motion-blur/
-    пересвета — hue 300-345°, т.е. розово-пурпурный, при заметной насыщенности)."""
+    под-регион): «пустой фон» этой половины по ТОЙ ЖЕ логике, что и measure() на целом кадре (круг 4:
+    самодельная поблочная std() яркости путала «гладкое по сжатию видео» с «размыто/нечитаемо» —
+    на заведомо ЧИТАЕМОМ кадре (горящий автобус, прогон 53027893967) она показывала 81-93% «плоско»;
+    расстояние блока от цвета своего тёмного угла (_measure_arr, как в measure()) на ТОМ ЖЕ кадре даёт
+    28%/17% — согласуется с глазами) + средний тон box не «розовый» (эвристика motion-blur/пересвета —
+    hue 300-345°, розово-пурпурный, при заметной насыщенности)."""
     im = Image.open(path).convert("RGB").crop(box)
     arr = np.asarray(im, np.float32)
-    h, w, _ = arr.shape
-    bh, bw = max(1, h // block), max(1, w // block)
-    cropped = arr[:bh * block, :bw * block].reshape(bh, block, bw, block, 3)
-    block_std = cropped.std(axis=(1, 3)).mean(axis=2)   # локальная дисперсия яркости/цвета по блоку
-    flat_frac = float((block_std < flat_thresh).mean())
+    flat_frac, _ = _measure_arr(arr, color_thresh=30.0, block=block)
     hsv = np.asarray(im.convert("HSV"), np.float32)
     hue = hsv[:, :, 0].mean() * 360.0 / 255.0
     sat = (hsv[:, :, 1] / 255.0).mean()
@@ -376,9 +383,10 @@ def main():
             continue
         for label, box in zip(("верх", "низ", "лево", "право")[:len(boxes)], boxes):
             flat_frac, hue, sat, is_pink = half_readability(paths[mom], tuple(box))
-            g_half = (flat_frac <= 0.20) and not is_pink
+            g_half = (flat_frac <= 0.35) and not is_pink   # круг 4: порог пересчитан под _measure_arr
+            # (та же логика, что и общий гейт «пустой фон» на целом кадре — 35% default, см. measure())
             ok = ok and g_half
-            print("%s %s  читаемость половины «%s»: размыто=%5.1f%% (<=20%%) тон=%.0f° нас=%.2f розовый=%s %s" %
+            print("%s %s  читаемость половины «%s»: размыто=%5.1f%% (<=35%%) тон=%.0f° нас=%.2f розовый=%s %s" %
                   (tag, mom, label, flat_frac * 100, hue, sat, "да" if is_pink else "нет", "OK" if g_half else "БРАК"))
     print("ИТОГ %s: %s" % (tag, "ВСЕ ГЕЙТЫ OK" if ok else "ЕСТЬ ПРОВАЛЫ"))
     return 0 if ok else 1
