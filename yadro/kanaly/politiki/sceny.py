@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Канал ПОЛИТИЧЕСКИЕ ПРЕДСКАЗАНИЯ — сцены: база кадра и все наложения. Отделено от f009/shot9.py
 31.12.2026; механика (файлы, декодер, вписывание, план) — в yadro/, здесь только вид."""
-import os, sys, math, json, glob, re, subprocess
+import os, sys, math, json, glob, re, subprocess, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
@@ -14,6 +14,7 @@ import scena9 as SC   # контейнеры для источников низ�
 from core import SS
 from yadro.proekt import P
 from yadro.media import (W, H, FPS, resolve_asset, vid, cover_fit, _parse_motion, _crop_src, motion_img, razmer)
+from yadro import kadr
 from yadro.kadr import golosa
 
 TEMNO_MOZHNO = False   # True, если последний кадр ушёл в СЦЕНУ: окно на тёмной подложке законно тёмное
@@ -712,7 +713,7 @@ def ov_karta(ov, t, dur, frame):
         if style == "treschina":   # трещина (рваная линия с севера на юг) — БЫЛ БАГ: после линий-
             # трещин код проваливался дальше и ВСЁ РАВНО заливал зону сплошным розовым прямоугольником
             # (не было continue) — «розовый прямоугольник» на B02_025_1/B02_026_1, 6-й круг
-            rng = np.random.default_rng(abs(hash(str(z.get("coords")))) % (2 ** 31))
+            rng = np.random.default_rng(zlib.crc32(str(z.get("coords")).encode()))   # hash() у каждого процесса свой
             ys = sorted(pts, key=lambda p: p[1]); y_top, y_bot = ys[0][1], ys[-1][1]
             cx0 = sum(p[0] for p in pts) / len(pts)
             n_seg = max(4, int(C.clamp(t / max(dur, 0.1)) * 10))
@@ -938,15 +939,15 @@ def ov_diagramma(ov, t, dur, frame):
     подпись «ПОДЛИННАЯ ЗАПИСЬ» 32px."""
     if frame.get("kind") != "golos":
         raise RuntimeError("ДВИЖОК: diagramma разрешена только на kind=golos (кадр %s)" % frame.get("id"))
-    src_path = None; src_start = 0.0; src_dur = dur
+    src_path = None; src_start = 0.0      # запись идёт через несколько планов: волна продолжается, а не начинается заново
     if ov.get("asset"):
         src_path = resolve_asset(ov["asset"]); src_start = float(ov.get("s0", 0.0))
     else:
         g = golosa().get(frame.get("n"))
         if g:
             src_path = resolve_asset(g.get("src_asset")); src_start = float(g.get("start", 0.0))
-            src_dur = max(0.2, float(g.get("end", src_start + dur)) - src_start)
-    if not src_path: return None
+            src_start += max(0.0, float(frame["t0"]) + float(ov.get("at", 0.0)) - kadr.nachalo_vrezki(frame["n"], frame["t0"]))
+    if not src_path: raise RuntimeError("МАТЕРИАЛ: нет исходника записи для волны, план %s" % frame.get("id"))
     decode_start = max(0.0, src_start + t - VOICE_WINDOW / 2 - 0.2)
     decode_len = VOICE_WINDOW + 0.4
     env = _decode_env(src_path, decode_start, decode_len)

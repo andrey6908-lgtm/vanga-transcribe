@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Раскадровка и сборка одного кадра. Порядок слоёв общий: база → затемнение под карточками →
 наложения → фактура. КАК они выглядят, решает набор сцен канала S (см. yadro/kanal.py)."""
+import functools
 import json
 import os
 
@@ -52,11 +53,17 @@ def golosa():
     return _GOL
 
 
+@functools.lru_cache(maxsize=1)
 def vrezki():
     """записи подлинных врезок из разметки дорожки."""
     if not os.path.exists(P.timing): return []
     d = json.load(open(P.timing, encoding="utf-8"))
     return [e for e in (d["entries"] if isinstance(d, dict) else d) if "golos" in (e.get("kind"), e.get("type"))]
+
+
+def nachalo_vrezki(n, inache):
+    """секунда фильма, на которой начинается подлинная запись n."""
+    return next((float(e["start"]) for e in vrezki() if e.get("n") == n), float(inache))
 
 
 def used_files(frame):

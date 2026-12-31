@@ -92,6 +92,10 @@ def proverit_yo(frames, bad):
             if hit: bad.append("БУКВА Ё: план %s (%s) — %s: %r" % (f["id"], typ, ", ".join(hit), t[:60]))
 
 
+CHISLO = re.compile(r"(тысяч|миллион|миллиард|сто$|ста$|сот|двест|трист|четырест|пятьс|шестьс|семьс|восемьс|девятьс|сорок|девяност|перв|втор|трет|"
+                    r"четверт|четыр|пят|шест|седьм|семь|сем|восьм|восем|девят|десят|один|одн|два|две|дву|три|тре|двадцат|тридцат)")
+
+
 def poslushat(wav, bad, otchet):
     import whisper
     a = np.fromfile(wav, np.int16).astype(np.float32) / 32768; m = [e for e in metki() if e.get("text")]
@@ -104,6 +108,8 @@ def poslushat(wav, bad, otchet):
     otchet.append("речь: слов в тексте %d, услышано %d, совпало %.3f" % (len(t), len(h), sm.ratio()))
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "delete" and i2 - i1 >= 3: bad.append("НЕ СЛЫШНО: «%s»" % " ".join(t[i1:i2]))
+        elif op == "replace" and any(re.search(r"\d", w) for w in h[j1:j2]) and 2 * sum(bool(CHISLO.match(w)) for w in t[i1:i2]) >= i2 - i1:
+            continue                            # число: в тексте прописью, в расшифровке цифрами
         elif op == "replace" and i2 - i1 >= 3 and j2 - j1 < (i2 - i1) / 2: bad.append("НЕ СЛЫШНО: «%s», слышно «%s»" % (" ".join(t[i1:i2]), " ".join(h[j1:j2])))
 
 

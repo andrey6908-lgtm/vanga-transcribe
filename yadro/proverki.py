@@ -59,6 +59,8 @@ def gate_files(frames, bad):
             if not path: bad.append("НЕТ ФАЙЛА: план %s — asset %r не найден в архиве (падение, не заглушка)" % (f["id"], a))
             elif path.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and not _image_opens(path):
                 bad.append("БИТЫЙ ФАЙЛ: план %s — asset %r не открывается как изображение (%s)" % (f["id"], a, path))
+        g = kadr.golosa().get(f.get("n"))
+        if g and not resolve_asset(g.get("src_asset")): bad.append("НЕТ ФАЙЛА: план %s — исходник подлинной записи %r" % (f["id"], g.get("src_asset")))
         for ov in f.get("overlays", []):
             if ov["type"] in ("foto", "dokument") and "asset" in ov and not ov.get("asset"):
                 bad.append("ПУСТОЕ ПОЛЕ asset: план %s, наложение %s" % (f["id"], ov["type"]))

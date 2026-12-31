@@ -69,7 +69,13 @@ jobs:
         run: |
           time bash yadro/proby/storozh.sh python3 -m yadro.render --okno 0:60 --zvuk
           for i in 1 2 3; do gh release download f009-out -R "$R" -p BLOCK_01.mp4 -D . --clobber && break; sleep 15; done
-          ffmpeg -nostdin -hide_banner -t 60 -i f009/out/KUSOK_0-60.mp4 -t 60 -i BLOCK_01.mp4 -lavfi "[0:v][1:v]ssim" -an -f null - 2>&1 | grep SSIM | tee minuta.txt
+          ffmpeg -nostdin -hide_banner -t 60 -i f009/out/KUSOK_0-60.mp4 -t 60 -i BLOCK_01.mp4 -lavfi "[0:v]split[a][c];[1:v]split[b][d];[a][b]ssim=f=s.log;[c]gblur=4[c1];[d]gblur=4[d1];[c1][d1]ssim=f=g.log" -an -f null - 2> /dev/null
+          python3 - <<'PY' | tee minuta.txt
+          import re
+          s, g = ([float(re.search(r"Y:([\d.]+)", l).group(1)) for l in open(f)] for f in ("s.log", "g.log"))
+          print("кадров", len(s), "сходство", round(sum(s) / len(s), 4), "без зерна", round(sum(g) / len(g), 4))
+          for k in range(0, len(s), 25): print("%2d с: %.4f  без зерна %.4f, худший %.4f" % (k // 25, sum(s[k:k+25]) / len(s[k:k+25]), sum(g[k:k+25]) / len(g[k:k+25]), min(g[k:k+25])))
+          PY
           python3 -m yadro.render --okno 0:60 --proba 1
       - name: публикация
         if: always()
@@ -96,7 +102,7 @@ jobs:
           python3 - <<'PY' | tee golos_itog.txt
           import json
           a = json.load(open("staraya.json")); b = json.load(open("f009/voice/timing.json"))
-          r = sorted(((abs(x["start"] - y["start"]), x["n"], x["start"], y["start"]) for x, y in zip(a, b)), reverse=True)
+          r = sorted(((abs(x["start"] - y["start"]), x["n"], x["start"], y["start"]) for x, y in zip(a, b)), key=lambda v: -v[0])
           print("записей", len(a), len(b), "конец", a[-1]["end"], b[-1]["end"], "худший сдвиг", r[:3])
           print("слова первой реплики", b[1]["words"])
           print("сверка", json.load(open("f009/voice/sverka.json")))
@@ -112,4 +118,4 @@ jobs:
         if: always()
         run: |
           gh release view yadro-proba -R "$R" >/dev/null 2>&1 || gh release create yadro-proba -R "$R" -t "Ядро — сверка" -n "Сверка" || true
-          for f in golos_itog.txt f009/out/gotovoe.txt; do if [ -f $f ]; then gh release upload yadro-proba $f -R "$R" --clobber; fi; done
+          for f in golos_itog.txt f009/out/gotovoe.txt; do if [ -s $f ]; then gh release upload yadro-proba $f -R "$R" --clobber; fi; done
