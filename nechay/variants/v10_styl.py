@@ -41,29 +41,61 @@ def _tint(im, color, amount, warm=False):
 
 
 def _window_mask():
+    """правка координатора (доп. круг, «порыв ветра» должен быть РВАНЫЙ, не ровный эллипс с мягким
+    градиентом): раньше край только ПОДЁРГИВАЛСЯ по альфе (+-0.35 на блюре 36px) — это читалось как
+    виньетка, не как сорванный ветром туман. Теперь край физически СМЕЩЁН доменным варпом по двум
+    слоям шума (крупный ~100px + мелкий ~30px, суммарно в заявленной координатором амплитуде
+    80-120px), а не просто «мутирован» по прозрачности."""
     cx, cy = (WINDOW_BOX[0] + WINDOW_BOX[2]) / 2, (WINDOW_BOX[1] + WINDOW_BOX[3]) / 2
     rx, ry = (WINDOW_BOX[2] - WINDOW_BOX[0]) / 2, (WINDOW_BOX[3] - WINDOW_BOX[1]) / 2
     ell = Image.new("L", (W, H), 0)
     ImageDraw.Draw(ell).ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=255)
-    ell = ell.filter(ImageFilter.GaussianBlur(36))
-    noise = S.perlin_bands(seed=50, scale=50.0)
-    arr = np.clip(np.asarray(ell, np.float32) / 255.0 + (noise - 0.5) * 0.35, 0, 1)
-    return Image.fromarray((arr * 255).astype(np.uint8), "L")
+    ell_arr = np.asarray(ell.filter(ImageFilter.GaussianBlur(4)))
+    yy, xx = np.mgrid[0:H, 0:W]
+    amp1 = 95.0
+    dx1 = (S.perlin_bands(seed=61, scale=210.0) - 0.5) * 2 * amp1
+    dy1 = (S.perlin_bands(seed=62, scale=210.0) - 0.5) * 2 * amp1
+    amp2 = 28.0
+    dx2 = (S.perlin_bands(seed=63, scale=48.0) - 0.5) * 2 * amp2
+    dy2 = (S.perlin_bands(seed=64, scale=48.0) - 0.5) * 2 * amp2
+    sx = np.clip((xx + dx1 + dx2).astype(np.int32), 0, W - 1)
+    sy = np.clip((yy + dy1 + dy2).astype(np.int32), 0, H - 1)
+    warped = ell_arr[sy, sx]
+    return Image.fromarray(warped, "L").filter(ImageFilter.GaussianBlur(5))
+
+
+def _warm_grade(im):
+    """внутри окна — ЧИСТЫЙ тёплый кадр БЕЗ подмеса блёклого тумана (координатор: «молочная пелена»
+    на T2 была потому, что даже «clear»-ветка раньше смешивалась с цветом тумана на 4-10%)."""
+    a = np.asarray(im.convert("RGB"), np.float32)
+    a[:, :, 0] = np.clip(a[:, :, 0] * 1.08, 0, 255)
+    a[:, :, 2] = np.clip(a[:, :, 2] * 0.90, 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGB")
+
+
+def _cloud_layer(seed, scale, alpha, contrast=1.7, gamma=1.35):
+    """правка координатора: «клубы тумана», не ровная серость — шум прогоняется через контраст+гамму,
+    чтобы получились выраженные плотные пятна с просветами, а не гладкий градиент."""
+    n = S.perlin_bands(seed=seed, scale=scale)
+    n = np.clip((n - 0.5) * contrast + 0.5, 0, 1) ** gamma
+    lay = np.zeros((H, W, 4), np.uint8)
+    lay[:, :, 0], lay[:, :, 1], lay[:, :, 2] = FOG
+    lay[:, :, 3] = (n * 255 * alpha).astype(np.uint8)
+    return Image.fromarray(lay, "RGBA")
 
 
 def _through_fog(im):
-    """круг 2 (гейты поймали T1/T2 на грани, T3 — главный элемент 37% вместо 60%): три слоя тумана
-    раньше ложились НА ВЕСЬ кадр поверх уже смешанного окна — внутри окна контраст «чистое/тёплое
-    против холодного снаружи» (макет) смывался тем же туманом, что и снаружи, и гейт «главный
-    элемент» не находил связной не-фоновой области нужного размера. Теперь слои тумана маскируются
-    (1-mask) — копятся СНАРУЖИ окна (как и задумано макетом), внутри окна кадр остаётся чистым."""
-    foggy = _tint(im, FOG, 0.70)
-    clear = _tint(im, FOG, 0.04, warm=True)
+    """круг 2 (окно читалось как серая виньетка): туман теперь (а) три слоя разного масштаба с
+    выраженной клубящейся текстурой вместо ровной дымки, (б) рваное окно (см. _window_mask), внутри
+    него — ЧИСТЫЙ тёплый кадр без подмеса тумана, снаружи — холодный, замыленный (блюр 6px) и
+    плотный (альфа 0,72 + слои облаков поверх)."""
     mask = _window_mask()
-    out = Image.composite(clear, foggy, mask).convert("RGBA")
     mask_arr = np.asarray(mask, np.float32) / 255.0
-    for seed, scale, alpha in ((1, 220.0, 0.32), (2, 90.0, 0.24), (3, 40.0, 0.18)):
-        lay = S.fog_layer(seed, scale, alpha, FOG)
+    clear = _warm_grade(im)
+    cold = _tint(im.convert("RGB").filter(ImageFilter.GaussianBlur(6)), FOG, 0.72)
+    out = Image.composite(clear, cold, mask).convert("RGBA")
+    for seed, scale, alpha in ((101, 600.0, 0.40), (102, 200.0, 0.30), (103, 60.0, 0.22)):
+        lay = _cloud_layer(seed, scale, alpha)
         lay_arr = np.asarray(lay).copy()
         lay_arr[:, :, 3] = (lay_arr[:, :, 3].astype(np.float32) * (1.0 - mask_arr)).astype(np.uint8)
         out = Image.alpha_composite(out, Image.fromarray(lay_arr, "RGBA"))

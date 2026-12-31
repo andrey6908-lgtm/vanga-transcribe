@@ -21,7 +21,7 @@ BLACK = (18, 16, 14)
 RED = (220, 60, 30)
 
 DECLARED_PX = {"T1": 190, "T2": 95, "T3": 240}
-TEXT_BOX_T2 = (1260, 380, 1920, 660)   # круг 2: две вырезки-слова справа от фигуры («ИМЕНЕМ»/«МОЛЬФАРА»)
+TEXT_BOX_T2 = (1200, 310, 1900, 830)   # доп. круг: 3 строки/>=5 слов вместо 2 слов (правка координатора)
 TEXT_COLOR_T2 = BLACK
 
 FONTS_CYCLE = [("head", BLACK), ("serif_b", BLACK), ("sans_b", RED), ("black", BLACK)]
@@ -82,6 +82,72 @@ def _scrap_token(token, kind, px, color, tone, angle):
     return paper.rotate(angle, expand=True, resample=Image.BICUBIC)
 
 
+def _silhouette_mask(w, h, seed=7):
+    """правка координатора (доп. круг): мольфар вырезан ПО КОНТУРУ ФИГУРЫ, не прямоугольником с
+    обоями. Нет сегментации/маттинга в движке — грубая рваная обводка силуэта (координатор это
+    явно разрешил): фигура в полный рост/по пояс, в шапке, с поднятой левой рукой (держит оберег/
+    палку) — полигон построен руками по композиции кадра (кроп cx=0.6,cy=0.48,vzoom=0.12), затем
+    край размыт и подёрган шумом (тот же приём, что в окне тумана v10 — рвано, не геометрически)."""
+    pts_frac = [
+        (0.62, 0.0), (0.92, 0.0), (0.97, 0.10), (1.00, 0.20), (1.00, 1.00),
+        (0.50, 1.00), (0.56, 0.70), (0.50, 0.62), (0.50, 0.45), (0.58, 0.38),
+        (0.55, 0.22), (0.62, 0.10),
+    ]
+    pts = [(x * w, y * h) for x, y in pts_frac]
+    base = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(base).polygon(pts, fill=255)
+    blurred = base.filter(ImageFilter.GaussianBlur(10))
+    noise = S.perlin_bands(seed=seed, scale=36.0, w=w, h=h)
+    arr = np.clip(np.asarray(blurred, np.float32) / 255.0 + (noise - 0.5) * 0.6, 0, 1)
+    return Image.fromarray((arr * 255).astype(np.uint8), "L")
+
+
+def _map_with_torn_west(size, west_fill=(205, 70, 40), west_outline=(90, 30, 20),
+                         other_fill=(205, 175, 130), other_outline=(110, 85, 55),
+                         sea_fill=(150, 160, 150), offset=40.0, seed=15):
+    """правка координатора (доп. круг): западные области не просто закрашены — вырваны ОТДЕЛЬНЫМ
+    куском (своя рваная обводка + тень) и сдвинуты на offset px от центра карты; на их прежнем месте
+    остаётся дыра цвета моря (эффект «вытащили кусок»). Геометрия — та же kino._ua1_polys(), что и
+    в S.ua_map(), здесь только разложена на два слоя вместо одной заливки offset_west."""
+    natW, natH = S.W, S.H
+    sx, sy = size[0] / natW, size[1] / natH
+    base = Image.new("RGB", size, sea_fill)
+    d = ImageDraw.Draw(base)
+    west_polys = []
+    for g, pts in S.Kn._ua1_polys():
+        pts_s = [(x * sx, y * sy) for x, y in pts]
+        if g in S.WEST_GROUPS:
+            west_polys.append(pts_s)
+        else:
+            d.polygon(pts_s, fill=other_fill, outline=other_outline, width=2)
+    west_layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    dw = ImageDraw.Draw(west_layer)
+    for poly in west_polys:
+        dw.polygon(poly, fill=west_fill, outline=west_outline, width=3)
+    allx = [p[0] for poly in west_polys for p in poly]
+    ally = [p[1] for poly in west_polys for p in poly]
+    pad = 20
+    bbox = (max(0, int(min(allx) - pad)), max(0, int(min(ally) - pad)),
+            min(size[0], int(max(allx) + pad)), min(size[1], int(max(ally) + pad)))
+    crop = west_layer.crop(bbox)
+    cw, ch = crop.size
+    alpha = crop.split()[3]
+    blurred = alpha.filter(ImageFilter.GaussianBlur(8))
+    noise = S.perlin_bands(seed=seed, scale=30.0, w=cw, h=ch)
+    ragged = np.clip(np.asarray(blurred, np.float32) / 255.0 + (noise - 0.5) * 0.55, 0, 1)
+    crop.putalpha(Image.fromarray((ragged * 255).astype(np.uint8), "L"))
+    sh, shp = C.shadow_box(crop.size, blur=14, a=150)
+    cxw, cyw = (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
+    vx, vy = cxw - size[0] / 2, cyw - size[1] / 2
+    n = (vx ** 2 + vy ** 2) ** 0.5 or 1.0
+    ox, oy = vx / n * offset, vy / n * offset
+    out = base.convert("RGBA")
+    px0, py0 = int(bbox[0] + ox), int(bbox[1] + oy)
+    out.paste(sh, (px0 - shp + 8, py0 - shp + 10), sh)
+    out.paste(crop, (px0, py0), crop)
+    return out.convert("RGB")
+
+
 def _glue_row(canvas, tokens, cx, cy, seed=1, px_range=(160, 200)):
     """круг 2 (гейты поймали: кегль квот T2 брифу 90px, а не 160-200 заголовка — та же функция
     использовалась для headline И quote с одним диапазоном; плюс правый край уезжал за безопасную
@@ -117,23 +183,24 @@ def frame_T1():
 
 
 def frame_T2():
-    # круг 2 (гейты поймали три провала разом: 1) кроп 640x900 cx=0.5 по умолчанию брал СЕРЕДИНУ
-    # кадра — стену между девочкой и мольфаром, самого мольфара (он справа в кадре, см. v04_T2.jpg,
-    # уже принятый координатором) не было видно вовсе; 2) кегль квот 160-200px вместо 90 по макету —
-    # строки уезжали за правый край и наезжали друг на друга; 3) главный элемент 42,2% — фигура
-    # занимала лишь ~28% кадра. Фикс: фигура укрупнена почти на весь левый край (1220x1040,
-    # ~61% кадра — гейт сам по себе закрыт), кроп сдвинут вправо (cx=0.6) к мольфару; цитата сведена
-    # к двум словам-вырезкам «ИМЕНЕМ»/«МОЛЬФАРА» по 90-100px в оставшейся безопасной полосе справа.
+    # круг 2 (гейты): кроп укрупнён на 1220x1040 (~61% кадра), сдвинут к мольфару (cx=0.6).
+    # доп. круг (координатор): вырез теперь ПО КОНТУРУ ФИГУРЫ (_silhouette_mask), не прямоугольником
+    # с обоями; цитата расширена до 3 строк/>=5 слов (было 2 слова) — при узкой полосе справа
+    # (1220..1824px, безопасная зона 96px) кегль уменьшен до 65-80px, иначе самая длинная строка
+    # не помещается (замер: «именем мольфара» на 95px — 585px, впритык; полный оригинал «сети под
+    # именем совсем другого человека карпатского мольфара» туда не ложится ни при каком разумном
+    # кегле — слова отобраны по смыслу так, чтобы было ровно 5, короче, чем полная цитата).
     canvas = _newsprint_bg().convert("RGBA")
     figure = S.frame_src(S.MOLFAR_A, size=(1220, 1040), vzoom=0.12, cx=0.6, cy=0.48)
-    mask = _torn_mask(1220, 1040, seed=5, jag=16, step=26)
+    mask = _silhouette_mask(1220, 1040, seed=5)
     figure = figure.convert("RGBA")
     figure.putalpha(mask)
     sh, pad = C.shadow_box(figure.size, blur=16, a=140)
     canvas.paste(sh, (0 - pad + 10, 20 - pad + 14), sh)
     canvas.paste(figure, (0, 20), figure)
-    canvas = _glue_row(canvas, ["ИМЕНЕМ"], 1560, 460, seed=11, px_range=(90, 100))
-    canvas = _glue_row(canvas, ["МОЛЬФАРА"], 1560, 600, seed=12, px_range=(90, 100))
+    canvas = _glue_row(canvas, ["…СЕТИ", "ПОД"], 1500, 400, seed=11, px_range=(68, 80))
+    canvas = _glue_row(canvas, ["ИМЕНЕМ", "МОЛЬФАРА"], 1500, 570, seed=12, px_range=(62, 72))
+    canvas = _glue_row(canvas, ["КАРПАТСКОГО"], 1500, 740, seed=13, px_range=(68, 78))
     return canvas.convert("RGB")
 
 
@@ -144,10 +211,10 @@ def frame_T3():
     # порога гейта «похож на фон бумаги» (225,218,200), гейт засчитал всю не-западную Украину как
     # пустое поле; цвет области сменён на песочный, заведомо далёкий от тона бумаги), offset_west
     # сохранён («западные области вырваны»)
+    # доп. круг (координатор): запад не просто залит другим цветом — вырван отдельным куском со
+    # сдвигом 40px и тенью (_map_with_torn_west), прежняя заливка offset_west заменена
     canvas = _newsprint_bg().convert("RGBA")
-    base_map = S.ua_map(size=(1500, 880), west_fill=(205, 70, 40), west_outline=(90, 30, 20),
-                         other_fill=(205, 175, 130), other_outline=(110, 85, 55), sea_fill=(150, 160, 150),
-                         offset_west=40.0)
+    base_map = _map_with_torn_west((1500, 880), offset=40.0)
     canvas = _fragment(canvas, base_map, (210, 100, 1710, 980), angle=0, seed=6)
     canvas = _glue_row(canvas, ["РАЗДЕЛ"], W / 2, 210, seed=20, px_range=(230, 250))   # круг 2: запас от верхнего края (кегль ~240px, безопасная зона 96px)
     return canvas.convert("RGB")

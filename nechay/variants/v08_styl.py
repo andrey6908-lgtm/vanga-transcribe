@@ -22,7 +22,7 @@ GX0 = (W - (COLS * CW + (COLS - 1) * GAP)) // 2
 GY0 = (H - (ROWS * CH + (ROWS - 1) * GAP)) // 2
 
 DECLARED_PX = {"T1": 22, "T2": 84, "T3": 200}
-TEXT_BOX_T2 = (100, 840, 1260, 960)
+TEXT_BOX_T2 = (100, 590, 1330, 960)   # правка координатора 31.12: фраза >=5 слов вместо 2 слов
 TEXT_COLOR_T2 = GREEN
 
 SOURCES_12 = [S.PUTIN_A, S.MOLFAR_A, S.MOLFAR_B, S.MOLFAR_C, S.LVIV, S.PUTIN_B,
@@ -75,9 +75,16 @@ def frame_T2():
     canvas = canvas.convert("RGBA")
     # гейт контраста (его слово 31.12) + сама терминальная эстетика: тёмная консольная плашка под строкой
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.65, pad=4, radius=6)
-    quote = S.mono_layer("КАРПАТСКОГО МОЛЬФАРА_", 84, GREEN, 120, H - 160, anchor="ls", bold=True)
+    # правка координатора (круг доп.): фраза диктора целиком (>=5 слов), не 2 слова. Строка
+    # «…сети под именем совсем другого человека.» на 84px mono НЕ влезает в кадр одной строкой
+    # (замер шрифта: 2067px против 1728px безопасной ширины) — перенесена на ДВЕ визуальные строки,
+    # «карпатского мольфара_» — третья, с курсор-блоком в конце (как просил координатор).
+    l1 = S.mono_layer("…СЕТИ ПОД ИМЕНЕМ", 84, GREEN, 120, H - 380, anchor="ls", bold=True)
+    l2 = S.mono_layer("СОВСЕМ ДРУГОГО ЧЕЛОВЕКА.", 84, GREEN, 120, H - 270, anchor="ls", bold=True)
+    l3 = S.mono_layer("КАРПАТСКОГО МОЛЬФАРА_", 84, GREEN, 120, H - 160, anchor="ls", bold=True)
     out = Image.alpha_composite(canvas, backing)
-    out = Image.alpha_composite(out, quote)
+    for lay in (l1, l2, l3):
+        out = Image.alpha_composite(out, lay)
     return out.convert("RGB")
 
 
