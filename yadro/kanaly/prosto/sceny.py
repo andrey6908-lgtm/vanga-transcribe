@@ -99,6 +99,42 @@ def txt(d, x, y, s, px, fill, anchor="mm", bold=True, track=0.0):
         d.text((x * SS, y * SS), s, font=f, anchor=anchor, fill=fill)
 
 
+def _line_w(d, s, px, track=0.0, bold=True):
+    return C.text_w(d, s, font(px * SS, bold), track) / SS
+
+
+def fit_text(d, text, px, max_w, max_h=None, min_px=MIN_PX, track=0.02):
+    """КРУГ-4 п.1.2 (гейт «текст целиком в полях»): надпись, которая не влезает в max_w по ширине,
+    переносится на 2 строки, а если и так не влезает — кегль уменьшается (не ниже min_px) — НИКОГДА
+    не обрезается молча. Возвращает ([строка,…], фактический px)."""
+    pad_w = max_w * 0.92   # небольшой запас от самого края box'а
+    if _line_w(d, text, px, track) <= pad_w:
+        return [text], px
+    words = text.split(" ")
+    two_lines = None
+    if len(words) > 1:
+        best = None
+        for i in range(1, len(words)):
+            l1, l2 = " ".join(words[:i]), " ".join(words[i:])
+            m = max(_line_w(d, l1, px, track), _line_w(d, l2, px, track))
+            if best is None or m < best[0]:
+                best = (m, [l1, l2])
+        if best and best[0] <= pad_w:
+            return best[1], px
+        two_lines = best[1] if best else None
+    lh = px * 1.18
+    cand_1line = [text]
+    cand = two_lines or cand_1line
+    p = px
+    while p > min_px:
+        p -= 2
+        w = max(_line_w(d, ln, p, track) for ln in cand)
+        h_ok = max_h is None or len(cand) * (p * 1.18) <= max_h
+        if w <= pad_w and h_ok:
+            return cand, p
+    return cand, min_px
+
+
 def arrow(d, p0, p1, color, width=7, head=22, p=1.0):
     x0, y0 = p0
     x1 = x0 + (p1[0] - x0) * p
@@ -127,7 +163,12 @@ def zone_xy(zone):
         "bl": (SAFE_X + 10, H - SAFE_Y - 160), "br": (W - SAFE_X - 10, H - SAFE_Y - 160),
         "bottom": (W // 2, H - SAFE_Y - 130), "top": (W // 2, SAFE_Y + 110),
         "center": (W // 2, H // 2), "left": (int(W * 0.27), H // 2), "right": (int(W * 0.73), H // 2),
-        "edge_left": (int(W * 0.16), H // 2), "edge_right": (int(W * 0.84), H // 2),   # круг 3 п.Б.7-8: portret по самым краям
+        # круг 4 п.1.5: кружки «сосед/ты» ≥1/4 ширины кадра (диаметр 480) — точки отодвинуты от края
+        # ровно настолько, чтобы круг+кольцо (+12) не вылезали за безопасные поля (SAFE_X=96)
+        "edge_left": (SAFE_X + 256, H // 2), "edge_right": (W - SAFE_X - 256, H // 2),
+        # круг 4 п.2 S06: три колонки ФИКСИРОВАННОЙ геометрии для «трёх ловушек» — разнесены
+        # достаточно, чтобы коробки-ярлыки (≤480px) не налезали друг на друга
+        "col_l": (int(W * 0.2), int(H * 0.8)), "col_c": (int(W * 0.5), int(H * 0.8)), "col_r": (int(W * 0.8), int(H * 0.8)),
     }.get(zone or "bottom", (W // 2, H // 2))
 
 
@@ -288,11 +329,16 @@ def ov_plashka(ov, t, dur, frame):
     w, h = (640, 130) if zone in ("tl", "tr", "bl", "br") else (900, 150)
     x, y = anchor_box_center(zone, w, h)
     dy = (1 - C.clamp(p * 1.4)) * 40
+    # КРУГ-4 п.1.2: перенос строки/уменьшение кегля вместо обрезки по краю кадра (fit_text)
+    lines, real_px = fit_text(d, text, px, w - 40, max_h=h - 30)
     rr(d, (x - w / 2, y - h / 2 + dy, x + w / 2, y + h / 2 + dy), 16, fill=INK + (int(226 * C.clamp(p)),))
     rr(d, (x - w / 2, y - h / 2 + dy, x - w / 2 + 6, y + h / 2 + dy), 4, fill=GOLD + (int(240 * C.clamp(p)),))
     if p > 0.3:
         a = int(255 * C.seg(p, 0.2, 0.7))
-        txt(d, x, y + dy, text, px, WHITE + (a,), anchor="mm", track=0.02)
+        lh = real_px * 1.18
+        y0 = y + dy - lh * (len(lines) - 1) / 2.0
+        for i, ln in enumerate(lines):
+            txt(d, x, y0 + i * lh, ln, real_px, WHITE + (a,), anchor="mm", track=0.02)
     return C.done(im)
 
 
@@ -366,6 +412,30 @@ def ov_kalendar(ov, t, dur, frame):
     return C.done(im)
 
 
+def ov_cennik(ov, t, dur, frame):
+    """круг 4 п.2 S18-19: «ценник» — наш элемент (не было в коде): ряд ценников над полкой, каждый
+    подскакивает со своей цифрой в $ (щелчок — в sounds плана, не здесь) по очереди. items — список
+    {"from","to"} (кегль ≥56, п.1.5)."""
+    im = C.layer(); d = ImageDraw.Draw(im)
+    items = ov.get("items") or [{"from": 1.2, "to": 1.8}] * 6
+    n = len(items); px = int(ov.get("px", 56))
+    bw, bh = 220, 110
+    tw = n * bw + (n - 1) * 20
+    x0 = W / 2 - tw / 2; y0 = int(H * 0.2)
+    step = 0.9 / max(1, n)
+    for i, it in enumerate(items):
+        p = C.smoother(C.seg(t, i * step, i * step + 0.35))
+        if p <= 0.02:
+            continue
+        x = x0 + i * (bw + 20)
+        jump = 1.0 + 0.25 * (1 - C.clamp(p * 1.4)) if p < 0.7 else 1.0   # подскок при появлении
+        bh2 = bh * min(1.0, jump)
+        rr(d, (x, y0 - bh2 / 2, x + bw, y0 + bh2 / 2), 10, fill=(236, 60, 60, int(235 * p)))
+        v = float(it.get("from", 1.0)) + (float(it.get("to", 2.0)) - float(it.get("from", 1.0))) * C.clamp(p * 1.6)
+        txt(d, x + bw / 2, y0, "$%.2f" % v, px, WHITE + (int(255 * p),), anchor="mm")
+    return C.done(im)
+
+
 def ov_ikonka(ov, t, dur, frame):
     im = C.layer(); d = ImageDraw.Draw(im)
     p = C.smoother(C.seg(t, 0, 0.4))
@@ -396,7 +466,11 @@ def ov_strelka(ov, t, dur, frame):
     if label and p > 0.5:
         a = int(255 * C.seg(p, 0.5, 1.0))
         rr(d, (lx - 280, ly - 54, lx + 280, ly + 54), 16, fill=INK + (int(220 * C.seg(p, 0.5, 1.0)),))
-        txt(d, lx, ly, label, int(ov.get("px", 64)), GOLD + (a,), anchor="mm")
+        lines, real_px = fit_text(d, label, int(ov.get("px", 64)), 560 - 40, max_h=108 - 20)
+        lh = real_px * 1.18
+        y0 = ly - lh * (len(lines) - 1) / 2.0
+        for i, ln in enumerate(lines):
+            txt(d, lx, y0 + i * lh, ln, real_px, GOLD + (a,), anchor="mm")
     return C.done(im)
 
 
@@ -442,7 +516,7 @@ def ov_vesy(ov, t, dur, frame):
     if p <= 0.02:
         return C.done(im)
     cx, cy = W / 2, H * 0.5
-    beam_w = 520
+    beam_w = 880   # круг 4 п.1.5: весы ≥1/2 ширины кадра целиком (чаши на концах) — совпадает с G.rect_for("vesy")
     tilt = 10 * math.sin(t * 1.1) * (1 - p) + 0
     line(d, (cx, cy - 170), (cx, cy + 60), GREY + (int(230 * p),), 10)
     rr(d, (cx - 60, cy + 40, cx + 60, cy + 90), 10, fill=GREY + (int(230 * p),))
@@ -463,7 +537,10 @@ def ov_chislo(ov, t, dur, frame):
     im = C.layer(); d = ImageDraw.Draw(im)
     mode = ov.get("mode", "schetchik")
     pos = ov.get("pos", "center")
-    cx, cy = zone_xy("left" if pos == "left" else "right" if pos == "right" else "center")
+    # «top» — отдельная точка (не общая zone_xy["top"], та — для мелких плашек-заголовков у самого
+    # края): крупный счётчик (кегль 200) по центру СВЕРХУ кадра должен весь влезать в поля (круг 4
+    # п.1.5, сцена 8 «ВВП 0» по центру сверху).
+    cx, cy = (W / 2, 300) if pos == "top" else zone_xy("left" if pos == "left" else "right" if pos == "right" else "center")
     if mode == "delitel":
         p = C.smoother(C.seg(t, 0, 0.4))
         if p <= 0.02:
@@ -472,28 +549,48 @@ def ov_chislo(ov, t, dur, frame):
         txt(d, cx, cy, _text_of(ov) or T.get("delitel"), int(ov.get("px", 70)), CYAN + (a,), anchor="mm")
         return C.done(im)
     if mode == "sharik":
-        p = C.clamp(t / max(dur, 0.1))
+        # круг 4 п.2 S19: надувается (3с) → сдувается (3с) — два ОТДЕЛЬНЫХ плана (гейт ≤3,0с на
+        # план), p_from/p_to растягивают общий прогресс 0..1 на кусок текущего плана
+        p0, p1 = float(ov.get("p_from", 0.0)), float(ov.get("p_to", 1.0))
+        p = p0 + (p1 - p0) * C.clamp(t / max(dur, 0.1))
         grow = C.out_cubic(C.seg(p, 0, 0.55)); shrink = C.seg(p, 0.55, 1.0)
-        r = 150 * (1 + 0.6 * grow) * (1 - 0.5 * shrink)
+        r = 220 * (1 + 0.6 * grow) * (1 - 0.5 * shrink)   # круг 4 п.1.5: шар ≥1/3 ширины кадра на пике
         circle(d, cx, cy, r, fill=GOLD + (210,))
         label = _text_of(ov) or (T.get("nadutyy_vozduh") if p < 0.55 else T.get("ochishcheno_ot_cen"))
         txt(d, cx, cy, label, 28, INK + (255,), anchor="mm")
         return C.done(im)
     if mode == "plitki":
         items = ov.get("items") or [T.get(k) for k in ("plitka_1", "plitka_2", "plitka_3", "plitka_4")]
-        n = len(items); tw = n * 300 + (n - 1) * 24
-        x0 = W / 2 - tw / 2; y0 = H * 0.42
-        for i, label in enumerate(items):
-            p = C.smoother(C.seg(t, 0.15 * i, 0.15 * i + 0.4))
-            if p <= 0.02:
-                continue
-            x = x0 + i * (300 + 24)
-            dy = (1 - p) * 50
-            rr(d, (x, y0 - 90 + dy, x + 300, y0 + 90 + dy), 12, fill=INK + (int(220 * p),))
-            txt(d, x + 150, y0 + dy, label, 28, WHITE + (int(255 * p),), anchor="mm")
+        n = len(items); final_px = int(ov.get("final_px", 220))
+        grid2x2 = ov.get("grid", n == 4)   # круг 4 п.2 S21-22: сетка 2×2 кеглем 44, не ряд из 4
+        if grid2x2 and n == 4:
+            tw, th = 440, 170; gap = 24
+            x0 = W / 2 - tw - gap / 2; y0 = H * 0.32
+            for i, label in enumerate(items):
+                p = C.smoother(C.seg(t, 0.15 * i, 0.15 * i + 0.4))
+                if p <= 0.02:
+                    continue
+                col, row = i % 2, i // 2
+                x = x0 + col * (tw + gap); y = y0 + row * (th + gap)
+                dy = (1 - p) * 50
+                rr(d, (x, y - th / 2 + dy, x + tw, y + th / 2 + dy), 12, fill=INK + (int(220 * p),))
+                txt(d, x + tw / 2, y + dy, label, 44, WHITE + (int(255 * p),), anchor="mm")
+            final_y = y0 + (th + gap) * 1.5 + final_px * 0.65
+        else:
+            tw = n * 300 + (n - 1) * 24
+            x0 = W / 2 - tw / 2; y0 = H * 0.42
+            for i, label in enumerate(items):
+                p = C.smoother(C.seg(t, 0.15 * i, 0.15 * i + 0.4))
+                if p <= 0.02:
+                    continue
+                x = x0 + i * (300 + 24)
+                dy = (1 - p) * 50
+                rr(d, (x, y0 - 90 + dy, x + 300, y0 + 90 + dy), 12, fill=INK + (int(220 * p),))
+                txt(d, x + 150, y0 + dy, label, 28, WHITE + (int(255 * p),), anchor="mm")
+            final_y = y0 + 220
         if t > dur - 0.8:
             pf = C.seg(t, dur - 0.8, dur)
-            txt(d, W / 2, y0 + 220, ov.get("final") or T.get("final_cifra"), 90, GOLD + (int(255 * pf),), anchor="mm")
+            txt(d, W / 2, final_y, ov.get("final") or T.get("final_cifra"), final_px, GOLD + (int(255 * pf),), anchor="mm")
         return C.done(im)
     # schetchik — большая цифра тикает до значения
     target = float(ov.get("value", 100))
@@ -501,7 +598,10 @@ def ov_chislo(ov, t, dur, frame):
     v = target * p
     label = _text_of(ov)
     px = int(ov.get("px", 200))
-    txt(d, cx, cy, ov.get("prefix", "") + money(v) + ov.get("suffix", ""),
+    dx = dy2 = 0.0
+    if ov.get("drozhit") and t > dur * 0.6:   # круг 4 S08: «не шелохнулся» — лёгкая дрожь цифры «0»
+        dx = math.sin(t * 46.0) * 5.0; dy2 = math.cos(t * 39.0) * 4.0
+    txt(d, cx + dx, cy + dy2, ov.get("prefix", "") + money(v) + ov.get("suffix", ""),
         px, GOLD + (int(255 * C.clamp(p * 1.3)),), anchor="mm")
     if label:
         txt(d, cx, cy + px * 0.62, label, 28, GREY + (int(255 * C.seg(p, 0.3, 0.8)),), anchor="mm")
@@ -528,8 +628,12 @@ def ov_karta(ov, t, dur, frame):
     p = C.smoother(C.seg(t, 0, 0.45))
     if p <= 0.02:
         return C.done(im)
-    pw, ph = 900, 420
-    x0, y0 = W / 2 - pw / 2, SAFE_Y + 80
+    # круг 4 п.1.5: карта — на ВЕСЬ кадр (не угол), по умолчанию прежний размер карточки — явный
+    # ov["full"]=True (S17) просит максимум в безопасных полях
+    full = bool(ov.get("full"))
+    pw, ph = (W - 2 * SAFE_X - 20, H - 2 * SAFE_Y - 20) if full else (900, 420)
+    x0 = W / 2 - pw / 2
+    y0 = H / 2 - ph / 2 if full else SAFE_Y + 80
     countries = ov.get("countries") or [("CHN", GOLD), ("LUX", MINT)]
     osnova = C.alpha(_karta_osnova(pw, ph, countries), p)
     im.alpha_composite(osnova.resize((pw * SS, ph * SS), Image.LANCZOS), (int(x0 * SS), int(y0 * SS)))
@@ -676,7 +780,7 @@ OVERLAY = {
     "plashka": ov_plashka, "strelka": ov_strelka, "ikonka": ov_ikonka, "chislo": ov_chislo,
     "grafik": ov_grafik, "vesy": ov_vesy, "chek": ov_chek, "karta": ov_karta, "citata": ov_citata,
     "prizyv": ov_prizyv, "caption": ov_caption, "zapret": ov_zapret, "spidometr": ov_spidometr,
-    "mozaika": ov_mozaika, "kalendar": ov_kalendar, "portret": ov_portret,
+    "mozaika": ov_mozaika, "kalendar": ov_kalendar, "portret": ov_portret, "cennik": ov_cennik,
 }
 
 DIM_BY_TYPE = {"karta": 0.25, "chek": 0.3, "citata": 0.3}

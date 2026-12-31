@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 import sceny as S
 
 # наложения, которые несут текст (гейты полей/кегля/текст-на-текст)
-TEXT_TYPES = {"plashka", "strelka", "chislo", "vesy", "chek", "karta", "citata", "prizyv", "caption", "zapret", "grafik", "spidometr", "kalendar", "portret"}
+TEXT_TYPES = {"plashka", "strelka", "chislo", "vesy", "chek", "karta", "citata", "prizyv", "caption", "zapret", "grafik", "spidometr", "kalendar", "portret", "cennik"}
 CAPTION_EXEMPT = {"caption"}          # подпись источника (ТОЛЬКО на архивных фото, круг 3 п.А4) — от 28px, не 64px
 PODPIS = S.CAPTION_TYPES              # чем закрывается обязательная подпись под фото/хроникой
 POLYA = (S.SAFE_X, S.SAFE_Y)
@@ -16,10 +16,10 @@ POLYA = (S.SAFE_X, S.SAFE_Y)
 # круг 3, п.А3: любой ярлык/стрелка/плашка — кегль ≥64px (было 44); подпись источника — 28px (было 32,
 # п.А4); счётчик/спидометр — крупнее, см. _chislo_default_px для «chislo».
 DEFAULT_PX = {"plashka": 64, "strelka": 64, "vesy": 44, "chek": 44, "karta": 44, "citata": 44,
-              "prizyv": 64, "caption": 28, "zapret": 44, "grafik": 44, "spidometr": 70, "kalendar": 64, "portret": 48}
+              "prizyv": 64, "caption": 28, "zapret": 44, "grafik": 44, "spidometr": 70, "kalendar": 64, "portret": 48, "cennik": 56}
 
 VSTAVKI = {"karta", "chek"}                    # закрывают живой кадр собой целиком — не больше двух подряд
-NE_NA_CHYORNOM = {"karta", "chek", "citata"}   # занимают часть/весь кадр — нужна живая база под ними
+NE_NA_CHYORNOM = {"karta", "chek", "citata", "mozaika"}   # занимают часть/весь кадр — нужна живая база под ними
 
 
 def _chislo_default_px(ov):
@@ -100,8 +100,10 @@ def rect_for(ov, frame):
         size = int(ov.get("size", 190)); cx, cy = S.zone_xy(ov.get("zone", "left"))
         return (cx - size / 2 - 12, cy - size / 2 - 12, cx + size / 2 + 12, cy + size / 2 + 90)
     if typ == "karta":
-        pw, ph = 900, 420
-        return (S.W / 2 - pw / 2, S.SAFE_Y + 80, S.W / 2 + pw / 2, S.SAFE_Y + 80 + ph)
+        full = bool(ov.get("full"))
+        pw, ph = (S.W - 2 * S.SAFE_X - 20, S.H - 2 * S.SAFE_Y - 20) if full else (900, 420)
+        y0 = S.H / 2 - ph / 2 if full else S.SAFE_Y + 80
+        return (S.W / 2 - pw / 2, y0, S.W / 2 + pw / 2, y0 + ph)
     if typ == "citata":
         pw, ph = 820, 300
         return (S.W / 2 - pw / 2, S.H / 2 - ph / 2, S.W / 2 + pw / 2, S.H / 2 + ph / 2)
@@ -121,15 +123,36 @@ def rect_for(ov, frame):
     if typ == "zapret":
         r = 160; cx, cy = S.zone_xy(ov.get("zone", "center"))
         return (cx - r, cy - r, cx + r, cy + r + 60)
+    if typ == "cennik":   # круг 4 п.2 S18-19: ряд ценников (ov_cennik ровно: bw=220, зазор 20, y0=0,2H)
+        n = max(1, len(ov.get("items", [])))
+        bw = 220; tw = n * bw + (n - 1) * 20
+        y0 = int(S.H * 0.2)
+        return (S.W / 2 - tw / 2, y0 - 70, S.W / 2 + tw / 2, y0 + 70)
     if typ == "chislo":
         mode = ov.get("mode", "schetchik")
         pos = ov.get("pos", "center")
-        cx, cy = S.zone_xy("left" if pos == "left" else "right" if pos == "right" else "center")
+        cx, cy = (S.W / 2, 300) if pos == "top" else S.zone_xy("left" if pos == "left" else "right" if pos == "right" else "center")
         if mode == "plitki":
             n = max(1, len(ov.get("items", [])))
+            final_px = int(ov.get("final_px", 220))
+            if ov.get("grid", n == 4) and n == 4:   # круг 4 п.2 S21-22: сетка 2×2 (ov_chislo ровно)
+                tw, th, gap = 440, 170, 24
+                x0, y0 = S.W / 2 - tw - gap / 2, S.H * 0.32
+                final_y = y0 + (th + gap) * 1.5 + final_px * 0.65
+                return (x0, y0 - th / 2, x0 + 2 * tw + gap, final_y + final_px * 0.6)
             tw = n * 300 + (n - 1) * 24
-            return (S.W / 2 - tw / 2, S.H * 0.42 - 140, S.W / 2 + tw / 2, S.H * 0.42 + 140)
-        return (cx - 360, cy - 170, cx + 360, cy + 170)
+            return (S.W / 2 - tw / 2, S.H * 0.42 - 140, S.W / 2 + tw / 2, S.H * 0.42 + 220 + final_px * 0.6)
+        if mode == "sharik":   # круг 4 п.1.5: шар ≥1/3 ширины кадра — совпадает с реальным max-радиусом в ov_chislo
+            r = 220 * 1.6
+            return (cx - r, cy - r, cx + r, cy + r + 40)
+        # schetchik/delitel: ширина по РЕАЛЬНОМУ тексту (круг 4: «0»/«22 ТРЛН $» различаются
+        # сильно — фиксированный ±360 то даёт ложный зазор, то скрывает настоящий заход за край),
+        # минимум 180 на сторону, чтобы короткие «0» не схлопывали бокс в точку
+        px = int(ov.get("px", _chislo_default_px(ov)))
+        txt = ov.get("prefix", "") + S.money(float(ov.get("value", 100))) + ov.get("suffix", "") if mode == "schetchik" else _resolved_text(ov) or "0"
+        hw = max(180, S._line_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), txt, px) / 2.0 + 30)
+        bottom = px * 0.72 + (40 if _resolved_text(ov) else 0)   # под цифрой бывает ещё подпись (label)
+        return (cx - hw, cy - px * 0.72, cx + hw, cy + bottom)
     if typ == "strelka":   # подпись стрелки встаёт у её «to»-конца (ov_strelka ровно) — не у «zone»,
         # если zone не задан отдельно (бывает и то и другое, zone в приоритете — явный выбор автора);
         # круг 3 п.А3: коробка крупнее (была 520×100) — кегль ярлыка теперь 64px, не 44px
@@ -175,4 +198,44 @@ def gate_max_plan_dur(frames, bad):
             bad.append("ПЛАН ДОЛЬШЕ %.1fС (%.2fс) БЕЗ СМЕНЫ КАДРА: план %s (круг 3, п.А1)" % (MAX_PLAN_DUR, dur, f["id"]))
 
 
-PROVERKI = [gate_generation_count, gate_no_stikmen, gate_max_plan_dur]
+def _glue_key(base):
+    """одно и то же «окно» на один и тот же асет — считаем планы одним (круг 4, п.1.1): для видео
+    окно — s0 (с какой секунды источника читаем), для фото — crop; split — свой ключ по обеим
+    половинам (бывает разное на каждой половине, но если обе совпали — тоже один план)."""
+    typ = base.get("type")
+    if typ == "split":
+        return ("split", _glue_key(base.get("left", {})), _glue_key(base.get("right", {})))
+    if typ not in ("video", "photo"):
+        return None
+    asset = base.get("asset")
+    if not asset:
+        return None
+    if typ == "video":
+        return (typ, asset, round(float(base.get("s0", 0.0)), 1))
+    return (typ, asset, json.dumps(base.get("crop"), sort_keys=True))
+
+
+def gate_glued_plan_dur(frames, bad):
+    """круг 4, п.1.1 (главный провал круга 3): соседние планы на одном и том же куске/окне исходника
+    считаются ОДНИМ планом зрителя, даже если формально раскадровка режет их на несколько sid — так
+    нашлись S18–S19 (14с одной фотографии магазина), S21–22 (12с ночного Шанхая), S11 (10с), S13
+    (10с таймлапса), S05_3–4 (5с хранилища), S17 (8с одной улицы)."""
+    frames = sorted(frames, key=lambda f: float(f["t0"]))
+    run_key = None; run_start = None; run_dur = 0.0
+    for f in frames:
+        # план под почти-непрозрачной карточкой (чек/карта/цитата — NE_NA_CHYORNOM) не копится в
+        # «один и тот же кадр»: база там — только фон-подложка под UI, зритель видит карточку, не фото
+        covering = any(ov.get("type") in NE_NA_CHYORNOM for ov in f.get("overlays", []))
+        key = None if covering else _glue_key(f.get("base", {}))
+        dur = float(f["t1"]) - float(f["t0"])
+        if key is not None and key == run_key:
+            run_dur += dur
+        else:
+            if run_key is not None and run_dur > MAX_PLAN_DUR + 0.02:
+                bad.append("СКЛЕЕННЫЙ ПЛАН ДОЛЬШЕ %.1fС (%.2fс, одно окно исходника): до плана %s (круг 4, п.1.1)" % (MAX_PLAN_DUR, run_dur, run_start))
+            run_key = key; run_start = f["id"]; run_dur = dur if key is not None else 0.0
+    if run_key is not None and run_dur > MAX_PLAN_DUR + 0.02:
+        bad.append("СКЛЕЕННЫЙ ПЛАН ДОЛЬШЕ %.1fС (%.2fс, одно окно исходника): до плана %s (круг 4, п.1.1)" % (MAX_PLAN_DUR, run_dur, run_start))
+
+
+PROVERKI = [gate_generation_count, gate_no_stikmen, gate_max_plan_dur, gate_glued_plan_dur]

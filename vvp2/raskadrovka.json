@@ -3,8 +3,8 @@
   "id": "S01_1",
   "n": 1,
   "block": 1,
-  "t0": 1.66,
-  "t1": 2.952,
+  "t0": 0.0,
+  "t1": 1.624,
   "kind": "hronika",
   "no_caption": true,
   "allow_bare": false,
@@ -52,8 +52,8 @@
   "id": "S01_2",
   "n": 1,
   "block": 1,
-  "t0": 2.952,
-  "t1": 4.244,
+  "t0": 1.624,
+  "t1": 3.248,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
@@ -93,8 +93,8 @@
   "id": "S01_3",
   "n": 1,
   "block": 1,
-  "t0": 4.244,
-  "t1": 5.537,
+  "t0": 3.248,
+  "t1": 4.873,
   "kind": "hronika",
   "no_caption": false,
   "allow_bare": false,
@@ -134,8 +134,8 @@
   "id": "S01_4",
   "n": 1,
   "block": 1,
-  "t0": 5.537,
-  "t1": 6.829,
+  "t0": 4.873,
+  "t1": 6.497,
   "kind": "hronika",
   "no_caption": true,
   "allow_bare": false,
@@ -183,7 +183,7 @@
   "id": "S01_5",
   "n": 1,
   "block": 1,
-  "t0": 6.829,
+  "t0": 6.497,
   "t1": 8.121,
   "kind": "hronika",
   "no_caption": false,
@@ -801,8 +801,14 @@
    "asset": "foto_bankovskoe_hranilishche",
    "motion": "zoom_in",
    "class": "foto",
-   "note": "хранилище ФРБ Кливленда — крест",
-   "full": true
+   "note": "хранилище ФРБ Кливленда — деталь двери",
+   "full": true,
+   "crop": {
+    "x": 0.12,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -840,8 +846,14 @@
    "asset": "foto_bankovskoe_hranilishche",
    "motion": "zoom_out",
    "class": "foto",
-   "note": "хранилище — держим крест",
-   "full": true
+   "note": "хранилище — общий план, держим крест",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -880,7 +892,13 @@
    "generation": true,
    "class": "generaciya",
    "full": true,
-   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"
+   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -895,24 +913,27 @@
     "type": "strelka",
     "text_key": "lovushka_1_korotko",
     "from": "left",
-    "to": "bl",
-    "at": 0.25,
+    "to": "col_l",
+    "at": 0.2,
+    "px": 44,
     "class": "2d"
    },
    {
     "type": "strelka",
     "text_key": "lovushka_2_korotko",
     "from": "center",
-    "to": "bottom",
-    "at": 0.55,
+    "to": "col_c",
+    "at": 0.45,
+    "px": 44,
     "class": "2d"
    },
    {
     "type": "strelka",
     "text_key": "lovushka_3_korotko",
     "from": "right",
-    "to": "br",
-    "at": 0.85,
+    "to": "col_r",
+    "at": 0.7,
+    "px": 44,
     "class": "2d"
    }
   ],
@@ -923,15 +944,15 @@
    },
    {
     "name": "svush",
-    "t": 0.25
+    "t": 0.2
    },
    {
     "name": "svush",
-    "t": 0.55
+    "t": 0.45
    },
    {
     "name": "svush",
-    "t": 0.85
+    "t": 0.7
    }
   ]
  },
@@ -951,7 +972,13 @@
    "class": "generaciya",
    "full": true,
    "motion": "zoom_in",
-   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"
+   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)",
+   "crop": {
+    "x": 0.08,
+    "y": 0.06,
+    "w": 0.84,
+    "h": 0.88
+   }
   },
   "overlays": [
    {
@@ -987,7 +1014,13 @@
    "class": "generaciya",
    "full": true,
    "motion": "zoom_out",
-   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"
+   "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)",
+   "crop": {
+    "x": 0.04,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 0.94
+   }
   },
   "overlays": [
    {
@@ -1022,7 +1055,13 @@
    "motion": "detail_out",
    "class": "foto",
    "note": "деталь — руль/колесо, крупный кроп",
-   "full": true
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.28,
+    "w": 0.55,
+    "h": 0.72
+   }
   },
   "overlays": [
    {
@@ -1048,7 +1087,13 @@
    "motion": "zoom_out",
    "class": "foto",
    "note": "общий план с людьми",
-   "full": true
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -1078,6 +1123,7 @@
     "asset": "foto_sosed",
     "zone": "edge_left",
     "text_key": "chelovek_sosed",
+    "size": 480,
     "class": "foto",
     "at": 0.1
    },
@@ -1086,6 +1132,7 @@
     "asset": "foto_ty",
     "zone": "edge_right",
     "text_key": "chelovek_ty",
+    "size": 480,
     "class": "foto",
     "at": 0.3
    }
@@ -1124,7 +1171,13 @@
    "motion": "zoom_in",
    "class": "foto",
    "note": "общий план — счётчик ВВП не шелохнулся",
-   "full": true
+   "full": true,
+   "crop": {
+    "x": 0.03,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -1147,6 +1200,7 @@
     "asset": "foto_sosed",
     "zone": "edge_left",
     "text_key": "chelovek_sosed",
+    "size": 480,
     "class": "foto",
     "at": 0.1
    },
@@ -1155,6 +1209,7 @@
     "asset": "foto_ty",
     "zone": "edge_right",
     "text_key": "chelovek_ty",
+    "size": 480,
     "class": "foto",
     "at": 0.3
    }
@@ -1185,41 +1240,74 @@
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "foto_1950e_zhenschina",
+   "asset": "foto_staryy_velosiped",
    "motion": "zoom_in",
    "class": "foto",
-   "note": "портрет, 1950-е (Fortepan), план 1",
-   "full": true
+   "note": "велосипед сменил хозяина, план 1",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.04,
+    "w": 1.0,
+    "h": 0.92
+   }
   },
   "overlays": [
+   {
+    "type": "strelka",
+    "text_key": "velosiped_summa",
+    "from": "right",
+    "to": "bottom",
+    "at": 0.2,
+    "class": "2d"
+   },
+   {
+    "type": "portret",
+    "asset": "foto_ty",
+    "zone": "edge_left",
+    "text_key": "chelovek_ty",
+    "size": 480,
+    "class": "foto",
+    "at": 0.1
+   },
+   {
+    "type": "portret",
+    "asset": "foto_sosed",
+    "zone": "edge_right",
+    "text_key": "chelovek_sosed",
+    "size": 480,
+    "class": "foto",
+    "at": 0.3
+   },
    {
     "type": "chislo",
     "mode": "schetchik",
     "value": 0,
     "px": 200,
-    "pos": "right",
+    "pos": "top",
     "class": "2d",
-    "at": 0.2
-   },
-   {
-    "type": "ikonka",
-    "name": "cart",
-    "zone": "left",
-    "class": "ikonka",
     "at": 0.2,
-    "series": true
+    "drozhit": false
    },
    {
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "Fortepan / Wikimedia Commons"
+    "source": "Wikimedia Commons"
    }
   ],
   "sounds": [
    {
-    "name": "schelchok",
+    "name": "svush",
     "t": 0.2
+   },
+   {
+    "name": "svush",
+    "t": 0.1
+   },
+   {
+    "name": "svush",
+    "t": 0.3
    },
    {
     "name": "schelchok",
@@ -1238,41 +1326,62 @@
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "foto_1950e_zhenschina",
-   "motion": "pan_l",
+   "asset": "foto_staryy_velosiped",
+   "motion": "pan_r",
    "class": "foto",
-   "note": "портрет, 1950-е (Fortepan), план 2",
-   "full": true
+   "note": "велосипед сменил хозяина, план 2",
+   "full": true,
+   "crop": {
+    "x": 0.04,
+    "y": 0.0,
+    "w": 0.92,
+    "h": 1.0
+   }
   },
   "overlays": [
+   {
+    "type": "portret",
+    "asset": "foto_ty",
+    "zone": "edge_left",
+    "text_key": "chelovek_ty",
+    "size": 480,
+    "class": "foto",
+    "at": 0.1
+   },
+   {
+    "type": "portret",
+    "asset": "foto_sosed",
+    "zone": "edge_right",
+    "text_key": "chelovek_sosed",
+    "size": 480,
+    "class": "foto",
+    "at": 0.3
+   },
    {
     "type": "chislo",
     "mode": "schetchik",
     "value": 0,
     "px": 200,
-    "pos": "right",
+    "pos": "top",
     "class": "2d",
-    "at": 0.2
-   },
-   {
-    "type": "ikonka",
-    "name": "cart",
-    "zone": "left",
-    "class": "ikonka",
     "at": 0.2,
-    "series": true
+    "drozhit": false
    },
    {
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "Fortepan / Wikimedia Commons"
+    "source": "Wikimedia Commons"
    }
   ],
   "sounds": [
    {
-    "name": "schelchok",
-    "t": 0.2
+    "name": "svush",
+    "t": 0.1
+   },
+   {
+    "name": "svush",
+    "t": 0.3
    },
    {
     "name": "schelchok",
@@ -1291,41 +1400,62 @@
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "foto_1950e_zhenschina",
+   "asset": "foto_staryy_velosiped",
    "motion": "detail_out",
    "class": "foto",
-   "note": "портрет, 1950-е (Fortepan), план 3",
-   "full": true
+   "note": "велосипед сменил хозяина, план 3",
+   "full": true,
+   "crop": {
+    "x": 0.08,
+    "y": 0.0,
+    "w": 0.84,
+    "h": 1.0
+   }
   },
   "overlays": [
+   {
+    "type": "portret",
+    "asset": "foto_ty",
+    "zone": "edge_left",
+    "text_key": "chelovek_ty",
+    "size": 480,
+    "class": "foto",
+    "at": 0.1
+   },
+   {
+    "type": "portret",
+    "asset": "foto_sosed",
+    "zone": "edge_right",
+    "text_key": "chelovek_sosed",
+    "size": 480,
+    "class": "foto",
+    "at": 0.3
+   },
    {
     "type": "chislo",
     "mode": "schetchik",
     "value": 0,
     "px": 200,
-    "pos": "right",
+    "pos": "top",
     "class": "2d",
-    "at": 0.2
-   },
-   {
-    "type": "ikonka",
-    "name": "cart",
-    "zone": "left",
-    "class": "ikonka",
     "at": 0.2,
-    "series": true
+    "drozhit": true
    },
    {
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "Fortepan / Wikimedia Commons"
+    "source": "Wikimedia Commons"
    }
   ],
   "sounds": [
    {
-    "name": "schelchok",
-    "t": 0.2
+    "name": "svush",
+    "t": 0.1
+   },
+   {
+    "name": "svush",
+    "t": 0.3
    },
    {
     "name": "schelchok",
@@ -1822,7 +1952,13 @@
    "class": "hronika",
    "crop_y": 0.35,
    "s0": 6.0,
-   "note": "тайфун Mangkhut — ветер срывает крышу"
+   "note": "тайфун Mangkhut — ветер срывает крышу (кроп без VOA)",
+   "crop": {
+    "x": 0.1,
+    "y": 0.1,
+    "w": 0.8,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -2224,7 +2360,13 @@
    "class": "generaciya",
    "full": true,
    "motion": "zoom_in",
-   "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)"
+   "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -2251,7 +2393,13 @@
    "class": "generaciya",
    "full": true,
    "motion": "pan_r",
-   "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)"
+   "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)",
+   "crop": {
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.92,
+    "h": 0.94
+   }
   },
   "overlays": [
    {
@@ -2278,7 +2426,13 @@
    "class": "generaciya",
    "full": true,
    "motion": "zoom_in",
-   "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)"
+   "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -2339,19 +2493,45 @@
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "photo",
-   "asset": "foto_shanhay_ulica",
-   "motion": "zoom_in",
-   "class": "foto",
-   "note": "улицы Шанхая, план 1",
-   "full": true
+   "type": "karta",
+   "full": true,
+   "countries": [
+    [
+     "CHN",
+     [
+      255,
+      197,
+      61
+     ]
+    ],
+    [
+     "LUX",
+     [
+      92,
+      224,
+      170
+     ]
+    ]
+   ],
+   "points": [
+    {
+     "iso": "CHN",
+     "name": "kitay"
+    },
+    {
+     "iso": "LUX",
+     "name": "lyuksemburg"
+    }
+   ],
+   "class": "2d",
+   "at": 0.1
   },
   "overlays": [
    {
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "Natural Earth · Всемирный банк 2024"
+    "source": "Natural Earth"
    }
   ]
  },
@@ -2367,17 +2547,30 @@
   "base": {
    "type": "photo",
    "asset": "foto_shanhay_ulica",
-   "motion": "pan_l",
+   "motion": "zoom_in",
    "class": "foto",
-   "note": "улицы Шанхая, план 2",
+   "note": "улицы Шанхая, на человека",
    "full": true
   },
   "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "na_cheloveka_kitay",
+    "zone": "bl",
+    "class": "2d",
+    "at": 0.2
+   },
    {
     "type": "caption",
     "who": null,
     "year": null,
     "source": "Natural Earth · Всемирный банк 2024"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.2
    }
   ]
  },
@@ -2392,18 +2585,37 @@
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "foto_shanhay_ulica",
-   "motion": "zoom_out",
+   "asset": "foto_lyuksemburg_ulica",
+   "motion": "zoom_in",
    "class": "foto",
-   "note": "улицы Шанхая, план 3",
-   "full": true
+   "note": "Люксембург, на человека, план 1",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "na_cheloveka_lyuks",
+    "zone": "br",
+    "class": "2d",
+    "at": 0.2
+   },
    {
     "type": "caption",
     "who": null,
     "year": null,
     "source": "Natural Earth · Всемирный банк 2024"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "svush",
+    "t": 0.2
    }
   ]
  },
@@ -2418,61 +2630,25 @@
   "allow_bare": false,
   "base": {
    "type": "photo",
-   "asset": "foto_shanhay_ulica",
-   "motion": "pan_r",
+   "asset": "foto_lyuksemburg_ulica",
+   "motion": "zoom_out",
    "class": "foto",
-   "note": "улицы Шанхая, план 4",
-   "full": true
+   "note": "Люксембург, на человека, план 2",
+   "full": true,
+   "crop": {
+    "x": 0.03,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 1.0
+   }
   },
   "overlays": [
-   {
-    "type": "karta",
-    "countries": [
-     [
-      "CHN",
-      [
-       255,
-       197,
-       61
-      ]
-     ],
-     [
-      "LUX",
-      [
-       92,
-       224,
-       170
-      ]
-     ]
-    ],
-    "points": [
-     {
-      "iso": "CHN",
-      "name": "kitay"
-     },
-     {
-      "iso": "LUX",
-      "name": "lyuksemburg"
-     }
-    ],
-    "class": "2d",
-    "at": 0.1
-   },
-   {
-    "type": "plashka",
-    "text_key": "na_cheloveka_kitay",
-    "zone": "bl",
-    "class": "2d",
-    "at": 1.2,
-    "allow_overlap": true
-   },
    {
     "type": "plashka",
     "text_key": "na_cheloveka_lyuks",
     "zone": "br",
     "class": "2d",
-    "at": 1.5,
-    "allow_overlap": true
+    "at": -1.0
    },
    {
     "type": "caption",
@@ -2483,16 +2659,8 @@
   ],
   "sounds": [
    {
-    "name": "schelchok",
-    "t": 0.1
-   },
-   {
     "name": "svush",
-    "t": 1.2
-   },
-   {
-    "name": "svush",
-    "t": 1.5
+    "t": -1.0
    }
   ]
  },
@@ -2501,17 +2669,23 @@
   "n": 18,
   "block": 3,
   "t0": 126.075,
-  "t1": 128.221,
+  "t1": 128.163,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
    "type": "photo",
    "asset": "foto_polki_magazina",
-   "motion": "zoom_in",
+   "motion": "detail_out",
    "class": "foto",
-   "note": "полки магазина, Вермонт, план 1",
-   "full": true
+   "note": "полки магазина, Вермонт — крупный кроп",
+   "full": true,
+   "crop": {
+    "x": 0.08,
+    "y": 0.1,
+    "w": 0.5,
+    "h": 0.8
+   }
   },
   "overlays": [
    {
@@ -2526,20 +2700,57 @@
   "id": "S18_2",
   "n": 18,
   "block": 3,
-  "t0": 128.221,
-  "t1": 130.366,
+  "t0": 128.163,
+  "t1": 130.878,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
   "base": {
    "type": "photo",
    "asset": "foto_polki_magazina",
-   "motion": "pan_l",
+   "motion": "zoom_in",
    "class": "foto",
-   "note": "полки магазина, Вермонт, план 2",
-   "full": true
+   "note": "общий план — ценники подскакивают",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
+   {
+    "type": "cennik",
+    "items": [
+     {
+      "from": 0.8,
+      "to": 1.3
+     },
+     {
+      "from": 1.2,
+      "to": 1.9
+     },
+     {
+      "from": 2.0,
+      "to": 3.1
+     },
+     {
+      "from": 0.5,
+      "to": 0.9
+     },
+     {
+      "from": 3.0,
+      "to": 4.5
+     },
+     {
+      "from": 1.5,
+      "to": 2.4
+     }
+    ],
+    "class": "2d",
+    "at": 0.0
+   },
    {
     "type": "caption",
     "who": null,
@@ -2552,8 +2763,8 @@
   "id": "S18_3",
   "n": 18,
   "block": 3,
-  "t0": 130.366,
-  "t1": 132.512,
+  "t0": 130.878,
+  "t1": 133.592,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -2562,20 +2773,46 @@
    "asset": "foto_polki_magazina",
    "motion": "zoom_out",
    "class": "foto",
-   "note": "полки магазина, Вермонт, план 3",
-   "full": true
+   "note": "общий план — ценники держатся",
+   "full": true,
+   "crop": {
+    "x": 0.02,
+    "y": 0.0,
+    "w": 0.96,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
-    "type": "chislo",
-    "mode": "schetchik",
-    "value": 6,
-    "suffix": " ЦЕННИКОВ",
-    "text_key": "ceny_rastut",
-    "pos": "center",
-    "px": 80,
+    "type": "cennik",
+    "items": [
+     {
+      "from": 1.3,
+      "to": 1.3
+     },
+     {
+      "from": 1.9,
+      "to": 1.9
+     },
+     {
+      "from": 3.1,
+      "to": 3.1
+     },
+     {
+      "from": 0.9,
+      "to": 0.9
+     },
+     {
+      "from": 4.5,
+      "to": 4.5
+     },
+     {
+      "from": 2.4,
+      "to": 2.4
+     }
+    ],
     "class": "2d",
-    "at": 0.2
+    "at": 0.0
    },
    {
     "type": "caption",
@@ -2583,46 +2820,14 @@
     "year": null,
     "source": "Wikimedia Commons"
    }
-  ],
-  "sounds": [
-   {
-    "name": "schelchok",
-    "t": 0.2
-   }
   ]
  },
  {
   "id": "S19_1",
   "n": 19,
   "block": 4,
-  "t0": 132.512,
-  "t1": 134.839,
-  "kind": null,
-  "no_caption": false,
-  "allow_bare": false,
-  "base": {
-   "type": "photo",
-   "asset": "foto_polki_magazina",
-   "motion": "pan_r",
-   "class": "foto",
-   "note": "тот же кадр полок, план 1",
-   "full": true
-  },
-  "overlays": [
-   {
-    "type": "caption",
-    "who": null,
-    "year": null,
-    "source": "Wikimedia Commons"
-   }
-  ]
- },
- {
-  "id": "S19_2",
-  "n": 19,
-  "block": 4,
-  "t0": 134.839,
-  "t1": 137.166,
+  "t0": 133.592,
+  "t1": 135.649,
   "kind": null,
   "no_caption": false,
   "allow_bare": false,
@@ -2631,67 +2836,23 @@
    "asset": "foto_polki_magazina",
    "motion": "zoom_in",
    "class": "foto",
-   "note": "тот же кадр полок, план 2",
-   "full": true
-  },
-  "overlays": [
-   {
-    "type": "caption",
-    "who": null,
-    "year": null,
-    "source": "Wikimedia Commons"
+   "note": "тот же кадр полок — шар, план 1",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
    }
-  ]
- },
- {
-  "id": "S19_3",
-  "n": 19,
-  "block": 4,
-  "t0": 137.166,
-  "t1": 139.492,
-  "kind": null,
-  "no_caption": false,
-  "allow_bare": false,
-  "base": {
-   "type": "photo",
-   "asset": "foto_polki_magazina",
-   "motion": "pan_l",
-   "class": "foto",
-   "note": "тот же кадр полок, план 3",
-   "full": true
-  },
-  "overlays": [
-   {
-    "type": "caption",
-    "who": null,
-    "year": null,
-    "source": "Wikimedia Commons"
-   }
-  ]
- },
- {
-  "id": "S19_4",
-  "n": 19,
-  "block": 4,
-  "t0": 139.492,
-  "t1": 141.819,
-  "kind": null,
-  "no_caption": false,
-  "allow_bare": false,
-  "base": {
-   "type": "photo",
-   "asset": "foto_polki_magazina",
-   "motion": "zoom_out",
-   "class": "foto",
-   "note": "тот же кадр полок, план 4",
-   "full": true
   },
   "overlays": [
    {
     "type": "chislo",
     "mode": "sharik",
+    "p_from": 0.0,
+    "p_to": 0.3,
     "class": "2d",
-    "at": 0.1
+    "at": 0.0
    },
    {
     "type": "caption",
@@ -2703,7 +2864,145 @@
   "sounds": [
    {
     "name": "schelchok",
-    "t": 0.1
+    "t": 0.0
+   }
+  ]
+ },
+ {
+  "id": "S19_2",
+  "n": 19,
+  "block": 4,
+  "t0": 135.649,
+  "t1": 137.706,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_polki_magazina",
+   "motion": "zoom_in",
+   "class": "foto",
+   "note": "тот же кадр полок — шар, план 2",
+   "full": true,
+   "crop": {
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.9
+   }
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "sharik",
+    "p_from": 0.3,
+    "p_to": 0.55,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
+   }
+  ]
+ },
+ {
+  "id": "S19_3",
+  "n": 19,
+  "block": 4,
+  "t0": 137.706,
+  "t1": 139.762,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_polki_magazina",
+   "motion": "zoom_in",
+   "class": "foto",
+   "note": "тот же кадр полок — шар, план 3",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "sharik",
+    "p_from": 0.55,
+    "p_to": 0.8,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
+   }
+  ]
+ },
+ {
+  "id": "S19_4",
+  "n": 19,
+  "block": 4,
+  "t0": 139.762,
+  "t1": 141.819,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_polki_magazina",
+   "motion": "zoom_in",
+   "class": "foto",
+   "note": "тот же кадр полок — шар, план 4",
+   "full": true,
+   "crop": {
+    "x": 0.05,
+    "y": 0.0,
+    "w": 0.9,
+    "h": 1.0
+   }
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "sharik",
+    "p_from": 0.8,
+    "p_to": 1.0,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
    }
   ]
  },
@@ -2811,8 +3110,14 @@
    "asset": "foto_gorod_zakat",
    "motion": "zoom_in",
    "class": "foto",
-   "note": "Шанхай, скайлайн на закате, план 1",
-   "full": true
+   "note": "ночной Шанхай, наезд",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -2835,17 +3140,36 @@
   "base": {
    "type": "photo",
    "asset": "foto_gorod_zakat",
-   "motion": "pan_l",
+   "motion": "zoom_out",
    "class": "foto",
-   "note": "Шанхай, скайлайн на закате, план 2",
-   "full": true
+   "note": "плитки-ярлыки собираются",
+   "full": true,
+   "crop": {
+    "x": 0.04,
+    "y": 0.04,
+    "w": 0.92,
+    "h": 0.92
+   },
+   "darken": 0.35
   },
   "overlays": [
+   {
+    "type": "chislo",
+    "mode": "plitki",
+    "class": "2d",
+    "at": 0.0
+   },
    {
     "type": "caption",
     "who": null,
     "year": null,
     "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.0
    }
   ]
  },
@@ -2861,17 +3185,36 @@
   "base": {
    "type": "photo",
    "asset": "foto_gorod_zakat",
-   "motion": "zoom_out",
+   "motion": "pan_l",
    "class": "foto",
-   "note": "Шанхай, скайлайн на закате, план 3",
-   "full": true
+   "note": "плитки — держим цифру",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.02,
+    "w": 1.0,
+    "h": 0.96
+   },
+   "darken": 0.35
   },
   "overlays": [
+   {
+    "type": "chislo",
+    "mode": "plitki",
+    "class": "2d",
+    "at": -2.0
+   },
    {
     "type": "caption",
     "who": null,
     "year": null,
     "source": "Wikimedia Commons"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": -2.0
    }
   ]
  },
@@ -2887,10 +3230,16 @@
   "base": {
    "type": "photo",
    "asset": "foto_gorod_zakat",
-   "motion": "pan_r",
+   "motion": "zoom_in",
    "class": "foto",
-   "note": "Шанхай, скайлайн на закате, план 4",
-   "full": true
+   "note": "закат над городом, план 1",
+   "full": true,
+   "crop": {
+    "x": 0.1,
+    "y": 0.0,
+    "w": 0.8,
+    "h": 1.0
+   }
   },
   "overlays": [
    {
@@ -2913,29 +3262,23 @@
   "base": {
    "type": "photo",
    "asset": "foto_gorod_zakat",
-   "motion": "zoom_in",
+   "motion": "pan_r",
    "class": "foto",
-   "note": "Шанхай, скайлайн на закате, план 5",
-   "full": true
+   "note": "закат над городом, план 2",
+   "full": true,
+   "crop": {
+    "x": 0.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.84
+   }
   },
   "overlays": [
-   {
-    "type": "chislo",
-    "mode": "plitki",
-    "class": "2d",
-    "at": 0.2
-   },
    {
     "type": "caption",
     "who": null,
     "year": null,
     "source": "Wikimedia Commons"
-   }
-  ],
-  "sounds": [
-   {
-    "name": "schelchok",
-    "t": 0.2
    }
   ]
  },
@@ -2955,7 +3298,13 @@
    "class": "hronika",
    "crop_y": 0.35,
    "s0": 78.0,
-   "note": "Найроби, закат над скайлайном, план 1"
+   "note": "Найроби, закат над скайлайном, план 1",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.86
+   }
   },
   "overlays": [
    {
@@ -2991,7 +3340,13 @@
    "class": "hronika",
    "crop_y": 0.35,
    "s0": 79.5,
-   "note": "Найроби, закат над скайлайном, план 2"
+   "note": "Найроби, закат над скайлайном, план 2",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.86
+   }
   },
   "overlays": [
    {
@@ -3027,7 +3382,13 @@
    "class": "hronika",
    "crop_y": 0.35,
    "s0": 81.0,
-   "note": "Найроби, закат над скайлайном, план 3"
+   "note": "Найроби, закат над скайлайном, план 3",
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.86
+   }
   },
   "overlays": [
    {
