@@ -1,0 +1,28 @@
+name: vvp2_kontakt
+# ВВП-2: контактные листы по секундам для трёх кульминаций (сцена 3 пекарня/Каир, сцена 12 ураган) —
+# отдельно от vvp2_fetch.yml, чтобы не гонять заново весь архив при повторном листе.
+on: workflow_dispatch
+permissions:
+  contents: write
+env:
+  R: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  kontakt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          mkdir -p vvp2/archiv sverka_kulm
+          n=0
+          for a in hronika_pekarnya hronika_prodazha_kaira hronika_uragan_navodnenie; do
+            n=$((n+1))
+            gh release download vvp2-archiv -R "$R" -p "$a.mp4" -D vvp2/archiv --clobber
+            ffmpeg -nostdin -loglevel error -i vvp2/archiv/$a.mp4 -vf "fps=1,scale=320:-1,tile=8x8" -frames:v 1 sverka_kulm/kontaktlist$n.jpg
+          done
+          echo "1=hronika_pekarnya 2=hronika_prodazha_kaira 3=hronika_uragan_navodnenie" > sverka_kulm/kontaktlist-kluch.txt
+      - run: |
+          gh release view vvp2-kontakt -R "$R" >/dev/null 2>&1 || gh release create vvp2-kontakt -R "$R" -t "ВВП-2 — контактные листы" -n "кульминации по секундам"
+          gh release upload vvp2-kontakt sverka_kulm/* -R "$R" --clobber
