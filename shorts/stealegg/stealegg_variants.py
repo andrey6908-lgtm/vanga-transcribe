@@ -99,8 +99,10 @@ def make_sfx():
 
 def build(name, plan):
     """plan: список кортежей (kwargs сегмента, список имён sfx на его старте)."""
-    paths, times, t = [], [], 0.0
+    paths, times, cuts, t = [], [], [(0.0, 0.0)], 0.0
     for i, (kw, hits) in enumerate(plan):
+        kw = dict(kw); acut = kw.pop("acut", None)
+        if acut is not None: cuts.append((t, acut))
         p, d = seg(i, **kw)
         paths.append(p); times.append((t, hits)); t += d
     lst = f"{TMP}/list.txt"
@@ -108,7 +110,13 @@ def build(name, plan):
     base = f"{TMP}/base.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
     # накладываем удары
-    inputs = ["-i", base, "-i", SRC]; fc = [f"[1:a]atrim=0:{t:.3f},asetpts=PTS-STARTPTS[orig]"]; k = 2; labels = ["[orig]"]
+    inputs = ["-i", base, "-i", SRC]; fc = []; k = 2; labels = ["[orig]"]
+    # оригинальная дорожка кусками 1x: на каждом acut звук перескакивает в нужное место оригинала
+    pl = []
+    for ci, (t0, s0) in enumerate(cuts):
+        t1 = cuts[ci + 1][0] if ci + 1 < len(cuts) else t
+        fc.append(f"[1:a]atrim=start={s0:.3f}:end={s0 + (t1 - t0):.3f},asetpts=PTS-STARTPTS[p{ci}]"); pl.append(f"[p{ci}]")
+    fc.append("".join(pl) + f"concat=n={len(pl)}:v=0:a=1[orig]")
     for t0, hits in times:
         for h in hits:
             inputs += ["-i", SFX[h]]
@@ -224,8 +232,8 @@ VARIANTS = {
   # дальше ТОТ ЖЕ РОЛИК ПО ПОРЯДКУ, простои ускорены
   (S(a=1.0, b=3.0, speed=3.0, zoom=(1.08, 1.15)), ["whoosh"]),
   (S(a=3.0, b=5.5, speed=1.5, zoom=(1.0, 1.1)), ["whoosh"]),
-  (S(a=5.5, b=6.6, zoom=(1.0, 1.2), text="Forest me REGALÓ\nun huevo raro", size=70), ["rise"]),
-  (S(a=6.6, b=10.8, speed=4.0, zoom=(1.2, 1.45), text="Forest me REGALÓ\nun huevo raro", size=70), ["whoosh"]),
+  (S(a=5.5, b=6.6, zoom=(1.0, 1.2), text="Forest me REGALÓ\nun huevo raro", size=70, acut=7.9), []),
+  (S(a=6.6, b=10.8, speed=4.0, zoom=(1.2, 1.45), text="Forest me REGALÓ\nun huevo raro", size=70), []),
   (S(a=10.8, b=11.6, zoom=(1.3, 1.2)), ["click"]),
   (S(a=11.6, b=12.4, flash=True), ["hit"]),
   (S(a=12.4, b=14.0, zoom=(1.0, 1.1)), ["bass"]),
