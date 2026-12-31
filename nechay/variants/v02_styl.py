@@ -21,9 +21,14 @@ WHITE = (240, 240, 244)
 BLUE_GLOW = (120, 200, 255)
 TURQ = (0, 220, 230)
 
-CENTER_BOX = (370, 140, 1550, 800)     # 1180x660 центр (960,470)
-LEFT_BOX = (-30, 255, 590, 605)        # 620x350 центр (280,430)
-RIGHT_BOX = (1330, 255, 1950, 605)     # 620x350 центр (1640,430)
+# круг 3 (его слово 31.12, гейт «главный элемент >=60%»): три равноправных экрана по макету ни один
+# не достаёт 60% в одиночку (центральный — только ~37%), а брифова же формула для v02 говорит делать
+# именно это: «на ключевом слове — наезд в один экран до полного кадра» — центральный экран увеличен
+# так, чтобы САМ (без боковых) закрывал кадр, боковые остались узкими полосками по краям (экран в
+# зале — «маленький по концепции» элемент, см. ДОПОЛНЕНИЕ 31.12.2026, он и обязан быть закрупнён).
+CENTER_BOX = (210, 70, 1710, 1000)    # 1500x930 = 67% кадра
+LEFT_BOX = (0, 300, 170, 750)         # узкая полоска слева (другой план той же сетки)
+RIGHT_BOX = (1750, 300, 1920, 750)    # узкая полоска справа
 
 DECLARED_PX = {"T1": 46, "T2": 96, "T3": 180}
 TEXT_BOX_T2 = (260, 420, 1660, 740)
@@ -84,14 +89,15 @@ def _base_room():
 
 def frame_T1():
     canvas = _base_room()
-    canvas = C.over(canvas, _dust_rays(960, 140))
+    canvas = C.over(canvas, _dust_rays(960, 120))
     canvas = canvas.convert("RGB")
     canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.PUTIN_B, size=_box_size(CENTER_BOX)), trapezoid=True)
     canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.UZHHOROD, size=_box_size(LEFT_BOX)), angle=6)
     canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.LVIV, size=_box_size(RIGHT_BOX)), angle=-6)
-    canvas = _floor_reflect(canvas)
-    cap = S.text_layer_px("конец июля 2026", "head_r", 46, WHITE, W / 2, 870, anchor="ms", track=0.08)
-    out = C.over(canvas.convert("RGBA"), cap)
+    canvas = canvas.convert("RGBA")
+    backing = S.text_backing_box((640, 900, 1280, 960), alpha=0.5, pad=20)
+    cap = S.text_layer_px("конец июля 2026", "head_r", 46, WHITE, W / 2, 955, anchor="ms", track=0.08)
+    out = C.over(canvas, backing, cap)
     return out.convert("RGB")
 
 
@@ -101,11 +107,10 @@ def frame_T2():
     # круг 2 (гейт контраста, его слово 31.12 — обязателен для T2 всех вариантов): «экраны за текстом
     # притемнены на 40%» по макету относилось ко ВСЕМ трём экранам, не только боковым — центральный
     # не был притемнён, текст терялся на светлом интерьере.
-    canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.MOLFAR_A, size=_box_size(CENTER_BOX), vzoom=0.25, cy=0.35),
+    canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.MOLFAR_A, size=_box_size(CENTER_BOX), vzoom=0.25, cy=0.3),
                             trapezoid=True, dim=0.4)
     canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=_box_size(LEFT_BOX)), angle=6, dim=0.4)
     canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.YASENOV, size=_box_size(RIGHT_BOX)), angle=-6, dim=0.4)
-    canvas = _floor_reflect(canvas)
     canvas = canvas.convert("RGBA")
     lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=36)

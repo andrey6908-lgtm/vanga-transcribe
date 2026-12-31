@@ -58,7 +58,7 @@ def frame_T2():
     canvas = _finish(bg).convert("RGBA")
     xs = (-60, 0, 60)
     ys = (390, 570, 750)   # круг 1: строки 150px накладывались друг на друга при шаге 70px — разнесены на 180px
-    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.55, pad=40)   # круг 2: контраст (его слово 31.12)
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.72, pad=40)   # круг 3: 0.55 давал 4.3:1 — мало (его слово 31.12: нужно >=4.5:1)
     lays = [backing]
     for (ln, dx, y) in zip(S.QUOTE_T2_LINES, xs, ys):
         lays.append(S.text_layer_px(ln.upper(), "head", 150 if len(ln) < 18 else 118, AMBER,
