@@ -651,6 +651,8 @@ def ov_mozaika(ov, t, dur, frame):
     tiles = MZ.build(assets, n, max(10, cell - 10))
     grid = MZ.grid_positions(n, cell, cols=cols)
     scatter = MZ.scatter_positions(n, spread=cell * 6)
+    if scatter:
+        scatter[0] = grid[0]   # круг 3 (починка): первая плитка стоит на месте с t=0, не летит
     cx, cy = W / 2, int(H * 0.46)
     if t < assemble:
         k = C.out_cubic(C.seg(t, 0, assemble)); collapse = 1.0

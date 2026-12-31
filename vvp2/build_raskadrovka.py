@@ -177,12 +177,19 @@ def build(timing):
     # 5 — мозаика 8×4 НА ВЕСЬ КАДР схлопывается в ОДНУ цифру (круг 3 п.Б.5 — были надписи
     # «N · ВСЁ ВМЕСТЕ» по плитке, убраны совсем) + «не деньги в банке» (максимум 2с, было статично
     # 4,8с); 4 плана вместо 2 — тот же диапазон реплики длиннее описанного ритма (речь длится 9,68с).
+    # круг 3 — починка (прогон 53021955586, проба упала): base=none ПОСЛЕ схлопывания мозаики (t>1,25с)
+    # даёт яркость 3,7% < 4% — collapse у ov_mozaika доводит плитки до почти нулевого размера, кадр
+    # реально пустеет. Гейт прав — база теперь не none, а кадр сцены 4 (hronika_zavod, другая секунда,
+    # ≤2 раза на фильм допустимо), плитки влетают поверх уже светлого фона.
     p5 = rezat(5, g, [2.6, 2.2, 2.0, 2.88])
     mozaika_ov = [{"type": "mozaika", "assets": scene4_assets, "cols": 8, "n": 32, "assemble": 0.8, "class": "2d", "at": 0.0},
                   {"type": "chislo", "mode": "schetchik", "value": 112, "suffix": " ТРЛН $", "px": 220,
                    "pos": "center", "class": "2d", "at": 1.3}]
-    add(5, {"type": "none", "class": "2d"}, mozaika_ov, kind="hronika", sid="S05_1", t0=p5[0][0], t1=p5[0][1])
-    add(5, {"type": "none", "class": "2d"}, mozaika_ov, kind="hronika", sid="S05_2", t0=p5[1][0], t1=p5[1][1])
+    base5 = lambda m: hronika("hronika_zavod", "мозаика — фон, кадр сцены 4" + m, motion="zoom_in", s0=8.0)
+    add(5, base5(""), mozaika_ov + [zagolovok_video("summa_zagolovok")],
+        kind="hronika", sid="S05_1", no_caption=True, t0=p5[0][0], t1=p5[0][1])
+    add(5, base5(", план 2"), mozaika_ov + [zagolovok_video("summa_zagolovok")],
+        kind="hronika", sid="S05_2", no_caption=True, t0=p5[1][0], t1=p5[1][1])
     add(5, foto("foto_bankovskoe_hranilishche", "хранилище ФРБ Кливленда — крест", full=True),
         [{"type": "zapret", "text_key": "ne_dengi_v_banke", "zone": "center", "class": "2d", "at": 0.1},
          kapt(source="Wikimedia Commons")], sid="S05_3", t0=p5[2][0], t1=p5[2][1])
