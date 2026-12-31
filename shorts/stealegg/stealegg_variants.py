@@ -238,7 +238,7 @@ VARIANTS = {
   (S(a=11.6, b=12.4, flash=True), ["hit"]),
   (S(a=12.4, b=14.0, zoom=(1.0, 1.1)), ["bass"]),
   (S(a=14.0, b=14.9, zoom=(1.2, 1.45), text="¿Esperar 2 HORAS? No.", size=66), ["click"]),
-  (S(a=14.9, b=END, speed=0.85, zoom=(1.0, 1.25), text="¡ZORRO ÉPICO!\n$387 por segundo", size=70, flash=True), ["bass", "cash"]),
+  (S(a=14.9, b=END, speed=0.6, zoom=(1.0, 1.25), text="¡ZORRO ÉPICO!\n$387 por segundo", size=70, flash=True), ["bass", "cash"]),
  ],
 }
 
