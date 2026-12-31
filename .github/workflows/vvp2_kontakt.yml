@@ -10,7 +10,7 @@ env:
 jobs:
   kontakt:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -23,6 +23,11 @@ jobs:
             ffmpeg -nostdin -loglevel error -i vvp2/archiv/$a.mp4 -vf "fps=1,scale=320:-1,tile=8x8" -frames:v 1 sverka_kulm/kontaktlist$n.jpg
           done
           echo "1=hronika_pekarnya 2=hronika_prodazha_kaira 3=hronika_uragan_navodnenie 4=hronika_rynok_london 5=hronika_rynok_grinvich" > sverka_kulm/kontaktlist-kluch.txt
+      - name: круг 5 — широкий скан сырого рынка Боро (фрагмент 60-90с попал на чёрнокожих поваров крупным планом — запрет feedback_no_black_people_stock, нужен другой отрезок), раз в 15 с по всему ролику
+        run: |
+          curl -sL "https://upload.wikimedia.org/wikipedia/commons/e/ee/Borough_Market_London_Is_OVERWHELMING_in_2026_-_Saturday_Food_Walk_4K.webm" -o rynok_raw.webm
+          ffmpeg -nostdin -loglevel error -i rynok_raw.webm -vf "fps=1/15,scale=240:-1,tile=10x8" -frames:v 1 sverka_kulm/skan_rynok.jpg
+          rm -f rynok_raw.webm
       - run: |
           gh release view vvp2-kontakt -R "$R" >/dev/null 2>&1 || gh release create vvp2-kontakt -R "$R" -t "ВВП-2 — контактные листы" -n "кульминации по секундам"
           gh release upload vvp2-kontakt sverka_kulm/* -R "$R" --clobber
