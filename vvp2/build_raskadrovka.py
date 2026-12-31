@@ -381,10 +381,15 @@ def build(timing):
     # человека — Всемирный банк 2024, уточнено).
     # 9,14с на 4 равных куска ≤3,0с (карта / Шанхай / Люксембург×2 — второй держит подпись дольше)
     p17 = rezat(17, g, [1, 1, 1, 1])
-    add(17, {"type": "karta", "full": True, "countries": [["CHN", [255, 197, 61]], ["LUX", [92, 224, 170]]],
-             "points": [{"iso": "CHN", "name": "kitay"}, {"iso": "LUX", "name": "lyuksemburg"}],
-             "class": "2d", "at": 0.1},
-        [kapt(source="Natural Earth")], sid="S17_1", t0=p17[0][0], t1=p17[0][1])
+    # «karta» — наложение (overlay), не тип базы (ДВИЖОК падал: «неизвестный тип базы karta»,
+    # S17_1) — живая база нужна и гейту «пустой кадр» (base=none под karta — брак, DIM_BY_TYPE
+    # сам притемнит фото под картой).
+    kapt_karta = kapt(source="Natural Earth"); kapt_karta["allow_overlap"] = True   # карта full=True сама занимает весь кадр
+    add(17, foto("foto_shanhay_ulica", "фон под картой (притемнён)", motion="zoom_in", full=True),
+        [{"type": "karta", "full": True, "countries": [["CHN", [255, 197, 61]], ["LUX", [92, 224, 170]]],
+          "points": [{"iso": "CHN", "name": "kitay"}, {"iso": "LUX", "name": "lyuksemburg"}],
+          "class": "2d", "at": 0.1},
+         kapt_karta], sid="S17_1", t0=p17[0][0], t1=p17[0][1])
     add(17, foto("foto_shanhay_ulica", "улицы Шанхая, на человека", motion="zoom_in", full=True),
         [{"type": "plashka", "text_key": "na_cheloveka_kitay", "zone": "bl", "class": "2d", "at": 0.2},
          kapt(source="Natural Earth · Всемирный банк 2024")], sid="S17_2", t0=p17[1][0], t1=p17[1][1])

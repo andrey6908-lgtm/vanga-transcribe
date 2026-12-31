@@ -2493,45 +2493,60 @@
   "no_caption": false,
   "allow_bare": false,
   "base": {
-   "type": "karta",
-   "full": true,
-   "countries": [
-    [
-     "CHN",
-     [
-      255,
-      197,
-      61
-     ]
-    ],
-    [
-     "LUX",
-     [
-      92,
-      224,
-      170
-     ]
-    ]
-   ],
-   "points": [
-    {
-     "iso": "CHN",
-     "name": "kitay"
-    },
-    {
-     "iso": "LUX",
-     "name": "lyuksemburg"
-    }
-   ],
-   "class": "2d",
-   "at": 0.1
+   "type": "photo",
+   "asset": "foto_shanhay_ulica",
+   "motion": "zoom_in",
+   "class": "foto",
+   "note": "фон под картой (притемнён)",
+   "full": true
   },
   "overlays": [
+   {
+    "type": "karta",
+    "full": true,
+    "countries": [
+     [
+      "CHN",
+      [
+       255,
+       197,
+       61
+      ]
+     ],
+     [
+      "LUX",
+      [
+       92,
+       224,
+       170
+      ]
+     ]
+    ],
+    "points": [
+     {
+      "iso": "CHN",
+      "name": "kitay"
+     },
+     {
+      "iso": "LUX",
+      "name": "lyuksemburg"
+     }
+    ],
+    "class": "2d",
+    "at": 0.1
+   },
    {
     "type": "caption",
     "who": null,
     "year": null,
-    "source": "Natural Earth"
+    "source": "Natural Earth",
+    "allow_overlap": true
+   }
+  ],
+  "sounds": [
+   {
+    "name": "schelchok",
+    "t": 0.1
    }
   ]
  },
