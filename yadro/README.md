@@ -12,10 +12,11 @@
 
 1. Голос: `python3 -m yadro.golos ozvuchit`, `obrezat`, `sverit`, `dorozhka` → `voice/voice.wav`, `voice/timing.json`.
 2. Раскадровка по `timing.json` — план начинается на слове, а не на реплике.
-3. Проверка без рендера: `python3 -m yadro.proverki [--blok N]`.
+3. Проверка без рендера: `python3 -m yadro.imena` (все имена в коде существуют), `python3 -m yadro.proverki [--blok N]`.
 4. Пробы: `python3 -m yadro.render --blok N --proba 1` (лист раз в секунду), `--krupno` (крупно по планам),
    `--okno 0:60 --zvuk` (минута со звуком).
 5. Целиком: `gh workflow run yadro_film.yml -f proekt=<путь> -f chastey=8` → релиз `<reliz>-final`.
+   Упал или исправлен один кусок — `-f kuski='[7]'`: остальные берутся из релиза `<reliz>-chasti`, число `chastey` то же.
 
 ## proekt.json
 
@@ -25,7 +26,7 @@
 | `fps` | 25 |
 | `papka` | папка фильма от корня репозитория; без неё — там, где лежит proekt.json |
 | `reliz` | начало имён релизов: `-komplekt`, `-chasti`, `-final`; без него — имя папки |
-| `materialy` | откуда брать материал, см. `materialy.py`; ролики не из раскадровки не качаются |
+| `materialy` | откуда брать материал, см. `materialy.py`; качаются ролики раскадровки и исходники подлинных записей из `voice/sequence.json` |
 | `golosa_shablony` | {голос: шаблон сервиса озвучки}; у канала свой голос, по умолчанию не берётся |
 | `osobye_slova`, `podskazka` | слова, которые обязаны быть услышаны; имена для распознавания |
 | `muzyka`, `plan_muzyki` | папка дорожек и план музыки |
