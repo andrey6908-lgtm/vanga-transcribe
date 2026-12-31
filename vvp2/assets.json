@@ -277,5 +277,23 @@
   "licenziya": "CC BY 2.0",
   "scena": 7,
   "chto": "«Ты» — женщина на ступеньках дома на колёсах, простой фон (круг 3, дОбор, пара Б)"
+ },
+ {
+  "id": "hronika_rynok_london",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Borough_Market_London_Is_OVERWHELMING_in_2026_-_Saturday_Food_Walk_4K.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 4.0",
+  "scena": 10,
+  "chto": "Боро-маркет, Лондон — прилавки с едой, прохождение покупателей и продавцов (круг 5, замена пекарни на рынок в S09-S10)"
+ },
+ {
+  "id": "hronika_rynok_grinvich",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Take_a_stroll_through_Greenwich_Market%2C_one_of_London%E2%80%99s_most_vibrant_street_markets%21.webm",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 3.0",
+  "scena": 10,
+  "chto": "Гринвич-маркет, Лондон — резерв, если в Боро-маркете не найдётся чистого плана (круг 5)"
  }
 ]

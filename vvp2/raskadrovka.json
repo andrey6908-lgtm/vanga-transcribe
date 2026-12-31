@@ -350,9 +350,9 @@
    "asset": "hronika_pekarnya",
    "motion": "detail_out",
    "class": "hronika",
-   "crop_y": 0.05,
-   "s0": 6.0,
-   "note": "руки и тесто, крупный кроп сверху"
+   "crop_y": 0.5,
+   "s0": 12.5,
+   "note": "руки и тесто, центр кадра (круг 5 — секунда+кроп)"
   },
   "overlays": [
    {
@@ -1542,12 +1542,12 @@
    },
    "right": {
     "type": "video",
-    "asset": "hronika_pekarnya",
+    "asset": "hronika_rynok_london",
     "motion": "zoom_in",
     "class": "hronika",
-    "crop_y": 0.35,
-    "s0": 14.0,
-    "note": "ДОПУЩЕНИЕ — замена рынка (см. доклад)"
+    "crop_y": 0.5,
+    "s0": 20.0,
+    "note": "рынок (Боро) — круг 5, замена пекарни"
    }
   },
   "overlays": [
@@ -1614,12 +1614,12 @@
    },
    "right": {
     "type": "video",
-    "asset": "hronika_pekarnya",
+    "asset": "hronika_rynok_london",
     "motion": "zoom_in",
     "class": "hronika",
-    "crop_y": 0.35,
-    "s0": 15.0,
-    "note": "ДОПУЩЕНИЕ — замена рынка (см. доклад)"
+    "crop_y": 0.5,
+    "s0": 22.0,
+    "note": "рынок (Боро) — круг 5, замена пекарни"
    }
   },
   "overlays": [
@@ -1686,12 +1686,12 @@
    },
    "right": {
     "type": "video",
-    "asset": "hronika_pekarnya",
+    "asset": "hronika_rynok_london",
     "motion": "zoom_in",
     "class": "hronika",
-    "crop_y": 0.35,
-    "s0": 16.0,
-    "note": "ДОПУЩЕНИЕ — замена рынка (см. доклад)"
+    "crop_y": 0.5,
+    "s0": 24.0,
+    "note": "рынок (Боро) — круг 5, замена пекарни"
    }
   },
   "overlays": [
@@ -1758,12 +1758,12 @@
    },
    "right": {
     "type": "video",
-    "asset": "hronika_pekarnya",
+    "asset": "hronika_rynok_london",
     "motion": "zoom_in",
     "class": "hronika",
-    "crop_y": 0.35,
-    "s0": 17.0,
-    "note": "ДОПУЩЕНИЕ — замена рынка (см. доклад)"
+    "crop_y": 0.5,
+    "s0": 30.0,
+    "note": "рынок (Боро) — круг 5, замена пекарни"
    }
   },
   "overlays": [
@@ -1819,12 +1819,12 @@
    },
    "right": {
     "type": "video",
-    "asset": "hronika_pekarnya",
+    "asset": "hronika_rynok_london",
     "motion": "zoom_in",
     "class": "hronika",
-    "crop_y": 0.35,
-    "s0": 18.0,
-    "note": "ДОПУЩЕНИЕ — замена рынка (см. доклад)"
+    "crop_y": 0.5,
+    "s0": 32.0,
+    "note": "рынок (Боро) — круг 5, замена пекарни"
    }
   },
   "overlays": [

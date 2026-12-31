@@ -27,6 +27,11 @@ jobs:
       - run: python3 -m yadro.render --blok 3 --proba 1
       - run: python3 -m yadro.render --blok 4 --proba 1
       - run: python3 -m yadro.render --okno 0:60 --zvuk
+      - name: три полноразмерных PNG-кадра (круг 5 п.1.3 — проверка ног пекаря/рынка/мозаики не по сжатому листу)
+        run: |
+          python3 -m yadro.render --kadr S03_1:0.5
+          python3 -m yadro.render --kadr S05_1:1.0
+          python3 -m yadro.render --kadr S10_1:1.0
       - name: релиз vvp2-proba
         if: always()
         run: |
@@ -37,5 +42,5 @@ jobs:
               cp "$f" "vvp2/out/LIST_B${n}_$(basename "$f")"
             done
           done
-          FILES=$(ls vvp2/out/LIST_B*.jpg vvp2/out/proba_b*.jpg vvp2/out/KUSOK_0-60.mp4 vvp2/out/proverki.json 2>/dev/null || true)
+          FILES=$(ls vvp2/out/LIST_B*.jpg vvp2/out/proba_b*.jpg vvp2/out/KUSOK_0-60.mp4 vvp2/out/proverki.json vvp2/out/KADR_*.png 2>/dev/null || true)
           if [ -n "$FILES" ]; then gh release upload vvp2-proba $FILES -R "$R" --clobber; fi

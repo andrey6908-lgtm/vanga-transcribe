@@ -106,6 +106,7 @@ def main():
     ap.add_argument("--blok", type=int); ap.add_argument("--okno", help="a:b, секунды фильма")
     ap.add_argument("--chast", help="i:N"); ap.add_argument("--proba", type=float); ap.add_argument("--krupno", action="store_true")
     ap.add_argument("--zvuk", action="store_true"); ap.add_argument("--potokov", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--kadr", help="SID:offset — один PNG кадр плана SID на +offset с от t0 плана (круг 5 п.1.3, полный размер, не лист)")
     a = ap.parse_args()
     os.makedirs(P.out, exist_ok=True)
     vse = kadr.close_gaps(kadr.load()); konec = max(float(f["t1"]) for f in vse)
@@ -125,6 +126,16 @@ def main():
         proba(vse, [(float(f["t0"]) + float(f["t1"])) / 2 for f in kusok], os.path.join(P.out, "krupno_%s.jpg" % imya), cols=2, rows=2, tile_w=960)
     elif a.proba:
         proba(vse, [t0 + k * a.proba for k in range(math.ceil((t1 - t0) / a.proba))], os.path.join(P.out, "proba_%s.jpg" % imya))
+    elif a.kadr:
+        sid, off_s = a.kadr.split(":"); off = float(off_s)
+        fr0 = next((f for f in vse if f["id"] == sid), None)
+        if fr0 is None: raise SystemExit("КАДР: нет плана с id %r в раскадровке" % sid)
+        tk = float(fr0["t0"]) + off
+        frk = kadr.frame_at(vse, tk)
+        img = kadr.sobrat(S, frk, tk)
+        out_png = os.path.join(P.out, "KADR_%s_t+%s.png" % (sid, off_s))
+        img.convert("RGB").save(out_png)
+        print("КАДР: %s (план %s, t=%.2fс)" % (out_png, frk["id"], tk))
     elif a.chast:
         render(vse, t0, t1, os.path.join(P.out, "CHAST_%02d.mp4" % i), a.potokov)
     else:
