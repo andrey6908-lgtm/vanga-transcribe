@@ -20,8 +20,8 @@ PAPER = (225, 218, 200)
 BLACK = (18, 16, 14)
 RED = (220, 60, 30)
 
-DECLARED_PX = {"T1": 200, "T2": 90, "T3": 240}
-TEXT_BOX_T2 = (900, 280, 1920, 560)   # первая строка-вырезка («…сети под именем») — на своей кремовой бумаге
+DECLARED_PX = {"T1": 190, "T2": 95, "T3": 240}
+TEXT_BOX_T2 = (1260, 380, 1920, 660)   # круг 2: две вырезки-слова справа от фигуры («ИМЕНЕМ»/«МОЛЬФАРА»)
 TEXT_COLOR_T2 = BLACK
 
 FONTS_CYCLE = [("head", BLACK), ("serif_b", BLACK), ("sans_b", RED), ("black", BLACK)]
@@ -82,13 +82,16 @@ def _scrap_token(token, kind, px, color, tone, angle):
     return paper.rotate(angle, expand=True, resample=Image.BICUBIC)
 
 
-def _glue_row(canvas, tokens, cx, cy, seed=1):
+def _glue_row(canvas, tokens, cx, cy, seed=1, px_range=(160, 200)):
+    """круг 2 (гейты поймали: кегль квот T2 брифу 90px, а не 160-200 заголовка — та же функция
+    использовалась для headline И quote с одним диапазоном; плюс правый край уезжал за безопасную
+    зону — теперь px_range параметризован на вызов)."""
     rng = np.random.default_rng(seed)
     scraps = []
     total_w = 0
     for i, token in enumerate(tokens):
         kind, color = FONTS_CYCLE[i % len(FONTS_CYCLE)]
-        px = int(rng.integers(160, 201))
+        px = int(rng.integers(px_range[0], px_range[1] + 1))
         ang = float(rng.uniform(-8, 8))
         tone = (238, 232, 216) if i % 2 == 0 else (224, 216, 196)
         sc = _scrap_token(token, kind, px, color, tone, ang)
@@ -103,37 +106,47 @@ def _glue_row(canvas, tokens, cx, cy, seed=1):
 
 
 def frame_T1():
+    # круг 2 (гейты поймали: пустой фон 39,2% > 35% — угловые фрагменты увеличены, придвинуты к краям)
     canvas = _newsprint_bg().convert("RGBA")
-    canvas = _fragment(canvas, S.frame_src(S.LVIV, size=(600, 360)), (60, 60, 660, 420), angle=-6, seed=2)
-    canvas = _fragment(canvas, S.frame_src(S.UZHHOROD, size=(560, 336)), (1280, 70, 1840, 406), angle=5, seed=3)
-    canvas = _fragment(canvas, S.frame_src(S.CARPATHIANS, size=(520, 312)), (120, 700, 640, 1012), angle=4, seed=4)
+    canvas = _fragment(canvas, S.frame_src(S.LVIV, size=(700, 420)), (20, 20, 720, 440), angle=-6, seed=2)
+    canvas = _fragment(canvas, S.frame_src(S.UZHHOROD, size=(700, 396)), (1200, 20, 1900, 416), angle=5, seed=3)
+    canvas = _fragment(canvas, S.frame_src(S.CARPATHIANS, size=(700, 372)), (20, 650, 720, 1022), angle=4, seed=4)
     canvas = _fragment(canvas, S.frame_src(S.PUTIN_B, size=(1100, 650)), (410, 230, 1510, 880), angle=-2, seed=1)
     canvas = _glue_row(canvas, ["ИЮЛЬ", "2026"], W / 2, 900, seed=9)   # круг 2: запас снизу (кегль 160-200px мог уходить за нижний край при 980)
     return canvas.convert("RGB")
 
 
 def frame_T2():
+    # круг 2 (гейты поймали три провала разом: 1) кроп 640x900 cx=0.5 по умолчанию брал СЕРЕДИНУ
+    # кадра — стену между девочкой и мольфаром, самого мольфара (он справа в кадре, см. v04_T2.jpg,
+    # уже принятый координатором) не было видно вовсе; 2) кегль квот 160-200px вместо 90 по макету —
+    # строки уезжали за правый край и наезжали друг на друга; 3) главный элемент 42,2% — фигура
+    # занимала лишь ~28% кадра. Фикс: фигура укрупнена почти на весь левый край (1220x1040,
+    # ~61% кадра — гейт сам по себе закрыт), кроп сдвинут вправо (cx=0.6) к мольфару; цитата сведена
+    # к двум словам-вырезкам «ИМЕНЕМ»/«МОЛЬФАРА» по 90-100px в оставшейся безопасной полосе справа.
     canvas = _newsprint_bg().convert("RGBA")
-    figure = S.frame_src(S.MOLFAR_A, size=(640, 900), vzoom=0.1, cy=0.4)
-    mask = _torn_mask(640, 900, seed=5, jag=10, step=20)
+    figure = S.frame_src(S.MOLFAR_A, size=(1220, 1040), vzoom=0.12, cx=0.6, cy=0.48)
+    mask = _torn_mask(1220, 1040, seed=5, jag=16, step=26)
     figure = figure.convert("RGBA")
     figure.putalpha(mask)
     sh, pad = C.shadow_box(figure.size, blur=16, a=140)
-    canvas.paste(sh, (300 - pad + 10, 90 - pad + 14), sh)
-    canvas.paste(figure, (300, 90), figure)
-    canvas = _glue_row(canvas, ["…СЕТИ", "ПОД", "ИМЕНЕМ"], 1420, 420, seed=11)
-    canvas = _glue_row(canvas, ["СОВСЕМ", "ДРУГОГО"], 1420, 560, seed=12)
-    canvas = _glue_row(canvas, ["МОЛЬФАРА…"], 1420, 700, seed=13)
+    canvas.paste(sh, (0 - pad + 10, 20 - pad + 14), sh)
+    canvas.paste(figure, (0, 20), figure)
+    canvas = _glue_row(canvas, ["ИМЕНЕМ"], 1560, 460, seed=11, px_range=(90, 100))
+    canvas = _glue_row(canvas, ["МОЛЬФАРА"], 1560, 600, seed=12, px_range=(90, 100))
     return canvas.convert("RGB")
 
 
 def frame_T3():
+    # круг 2 (гейты поймали: пустой фон 69,7%, главный элемент 30,3% — карта была мелкой, 1200x700
+    # на холсте 1920x1080 оставляла огромные поля бумаги); карта увеличена до 1500x880 (~61% кадра —
+    # гейт закрыт даже без учёта слова РАЗДЕЛ рядом), offset_west сохранён («западные области вырваны»)
     canvas = _newsprint_bg().convert("RGBA")
-    base_map = S.ua_map(size=(1200, 700), west_fill=(205, 70, 40), west_outline=(90, 30, 20),
+    base_map = S.ua_map(size=(1500, 880), west_fill=(205, 70, 40), west_outline=(90, 30, 20),
                          other_fill=(238, 230, 212), other_outline=(160, 150, 130), sea_fill=(150, 160, 150),
                          offset_west=40.0)
-    canvas = _fragment(canvas, base_map, (360, 190, 1560, 890), angle=0, seed=6)
-    canvas = _glue_row(canvas, ["РАЗДЕЛ"], W / 2, 220, seed=20)   # круг 2: запас от верхнего края (кегль 240px)
+    canvas = _fragment(canvas, base_map, (210, 100, 1710, 980), angle=0, seed=6)
+    canvas = _glue_row(canvas, ["РАЗДЕЛ"], W / 2, 210, seed=20, px_range=(230, 250))   # круг 2: запас от верхнего края (кегль ~240px, безопасная зона 96px)
     return canvas.convert("RGB")
 
 
