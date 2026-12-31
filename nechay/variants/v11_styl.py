@@ -191,12 +191,22 @@ def frame_T2():
     (FACE_BOX_T2), слова ЗНАХАРЬ · КОЛДУН — СЛЕВА от лица (не поверх), каждое ОДНОЙ строкой 140 px, под
     каждым — мягкое круглое затемнение 55% радиусом ~0,65 ширины строки (видимый диаметр ~1,3 ширины).
     Круг 3 (его слово): desepia() убран целиком — гейт «сепия» для живой VHS-хроники больше не
-    применяется (см. SEPIA_CHECK_MOMENTS ниже — T2 в нём нет), тёплая плёнка — не наш фильтр."""
+    применяется (см. SEPIA_CHECK_MOMENTS ниже — T2 в нём нет), тёплая плёнка — не наш фильтр.
+    Круг 4 (прогон 53026678639 — вторая правая треть вышла ПУСТОЙ, без лица вообще, только обои и
+    рука): frame_src(size=...) применяет cx=0.5 ДВАЖДЫ — сперва live() кадрирует зумом vzoom=0.5 у
+    V001@1400 (проверено в v01_styl.py: «лицо видно, крупнее»), ПОТОМ тот же cx=0.5 берёт ещё и
+    горизонтальную ЦЕНТРАЛЬНУЮ полосу уже кадрированного кадра — а лицо в этом кадре, судя по
+    результату, оказалось НЕ по центру. Вместо повторного подбора cx — берём кадр ЦЕЛИКОМ (без
+    второго кропа), затем вручную вырезаем широкую (67% кадра) правую часть обычным PIL.crop и
+    докадровываем её под FACE_BOX_T2 — так лицо остаётся в кадре при любом его реальном положении
+    правее трети ширины."""
     canvas = Image.new("RGB", (W, H), BG).convert("RGBA")
-    # vzoom=0.5/cx=0.5/cy=0.22 — проверенные координаты (v01_styl.py frame_T2, «лицо видно, крупнее»);
-    # второй C.cover (через size) берёт центральную по cx=0.5 вертикальную полосу уже кадрированного
-    # кадра — лицо, уже оказавшееся по центру первым кропом, остаётся в кадре целиком внутри полосы
-    face = _panel_layer(S.MOLFAR_A, FACE_BOX_T2, tt=1.0, d=3.0, vzoom=0.5, cx=0.5, cy=0.22)
+    full = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.5, cx=0.5, cy=0.22)   # нативный WxH, без второго кропа
+    face_w, face_h = FACE_BOX_T2[2] - FACE_BOX_T2[0], FACE_BOX_T2[3] - FACE_BOX_T2[1]
+    wide_slice = full.crop((int(W * 0.33), 0, W, H))
+    face_im = C.cover(wide_slice, (face_w, face_h), cx=0.5, cy=0.5)
+    face = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    face.paste(face_im.convert("RGBA"), (FACE_BOX_T2[0], FACE_BOX_T2[1]))
     w1_text, w2_text = "ЗНАХАРЬ", "КОЛДУН"
     _dmy = ImageDraw.Draw(Image.new("L", (4, 4)))
     w1_w = _dmy.textlength(w1_text, font=C.font("sans_b", 140))
@@ -211,34 +221,24 @@ def frame_T2():
 
 
 def frame_T3():
-    """ВРЕМЕННЫЙ ПРОБНЫЙ РЕЖИМ, круг 4 (круг 3 — war_tech_column@40 упал: «клип не прогружается
-    (чёрный/смаз)», видео короче — не экспериментируем с НОВЫМИ секундами забаненного по сути пустого
-    каталога военных клипов, только start=10 подтверждён рабочим; варьируем tt ВНУТРИ него): верхний
-    ряд maidan_2014 на секундах 40/70/100 БЕЗ vzoom/cx/cy, нижний ряд war_tech_column start=10 на
-    tt=0.2/1.5/2.8 (разные моменты уже подтверждённого клипа). Каждая плитка — try/except, чтобы
-    падение одного кандидата не роняло весь прогон (чёрная плитка + подпись FAIL)."""
-    top_cands = [("maidan_2014_OhWa4SW-prY", sec, 0.3) for sec in (40, 70, 100)]
-    bot_cands = [("war_tech_column_Q9I0RlxaqhA", 10, tt) for tt in (0.2, 1.5, 2.8)]
-    tile_w, tile_h = W // 3, H // 2
-    canvas = Image.new("RGB", (W, H), (40, 0, 0))
-    labels = []
-
-    def _tile(vid_id, sec, tt, x, y, tag):
-        spec = ("vid", S._k(vid_id, sec), 0.0, {})
-        try:
-            im = S.frame_src(spec, tt=tt, d=3.0, size=(tile_w, tile_h))
-            canvas.paste(im, (x, y))
-            txt = "%s@%s t%.1f" % (tag, sec, tt)
-        except Exception as e:
-            txt = "%s@%s t%.1f FAIL: %s" % (tag, sec, tt, str(e)[:40])
-        labels.append(S.text_layer_px(txt, "sans_b", 24, WHITE, x + 10, y + 30, anchor="ls"))
-
-    for i, (vid_id, sec, tt) in enumerate(top_cands):
-        _tile(vid_id, sec, tt, i * tile_w, 0, "MAIDAN")
-    for i, (vid_id, sec, tt) in enumerate(bot_cands):
-        _tile(vid_id, sec, tt, i * tile_w, tile_h, "WARTECH")
+    """план №27 — ШТОРКА-ПЕРЕХОД (2) + слово-удар (круг 4, по итогам пробной сетки 3x2, прогон
+    53026678639): верхняя половина — maidan_2014 на секунде 70 БЕЗ vzoom/cx/cy (горящий автобус,
+    толпа — читаемо и ярко; в кадре виден чужой телевизионный чирон «КРЕЩЕНСКИЙ МАЙДАН/YOUTUBE.COM»,
+    встроенный в саму хронику — не наша надпись, не отдельно кадрируется, см. отчёт координатору);
+    нижняя половина — war_tech_column start=10 (единственный неЗАБАНЕННЫЙ военный клип в архиве,
+    SOURCE_CROP форсит vzoom=1.2/cx=0.75/cy=0.2 — три опробованных tt дали одинаковый кадр, другой
+    контент в этом клипе недоступен). Слово ВОЙНА 220px целиком в верхней половине, не на стыке."""
+    top = S.frame_src(("vid", S._k("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), tt=0.3, d=3.0, size=(W, H // 2))
+    bottom = S.frame_src(S.WARTECH, tt=1.0, d=3.0, size=(W, H - H // 2))
+    canvas = Image.new("RGB", (W, H))
+    canvas.paste(top, (0, 0))
+    canvas.paste(bottom, (0, H // 2))
     canvas = canvas.convert("RGBA")
-    out = C.over(canvas, *labels)
+    glow = _rect_layer((0, H // 2 - 22, W, H // 2 + 22), TEAL, 70, blur=18)
+    line = _rect_layer((0, H // 2 - 3, W, H // 2 + 3), TEAL, 255)
+    backing = S.text_backing_box(TEXT_BOX_T3, alpha=0.7, pad=0, radius=24, blur=26, color=BG)
+    word = S.text_layer_px("ВОЙНА", "sans_b", 220, WHITE, 960, 340, anchor="ms", track=0.02)
+    out = C.over(canvas, glow, line, backing, word)
     return out.convert("RGB")
 
 
@@ -249,8 +249,11 @@ def frame_T4():
     подложка графит 0.75 + бирюзовая обводка 3px) + справа ОДНО окно 820x460 с живым кадром Путина
     (@2, тонкая бирюзовая рамка) и подписью под окном «приписали после 2011» 44px."""
     bg = S.frame_src(S.WARTECH, tt=1.0, d=3.0)
-    bg = Image.blend(bg.convert("RGB"), Image.new("RGB", (W, H), BG), 0.5)
-    bg = bg.filter(ImageFilter.GaussianBlur(6))
+    # круг 3 (прогон 53026678639 — главный элемент 54.7%<60%, пустой фон 45.3%>35%, БЕЗ РЕЛАКСА):
+    # затемнение 50%/блюр 6px гасило текстуру фона почти до «плоского» по measure() — снижено до
+    # 30%/3px (тот же приём, мягче), чтобы фон оставался «не пустым» и дотягивал главный элемент
+    bg = Image.blend(bg.convert("RGB"), Image.new("RGB", (W, H), BG), 0.3)
+    bg = bg.filter(ImageFilter.GaussianBlur(3))
     canvas = bg.convert("RGBA")
     chip1 = _chip(CHIP1_BOX)
     chip2 = _chip(CHIP2_BOX)
