@@ -52,7 +52,9 @@ def staroe():
     del mix, _d, _g, _m; os.remove(os.path.join(KUDA, "_s.wav"))
 
     def kadr_na(t):
-        fr = render9.frame_at(frames, t); im = S.compose(fr, t); S.close_unused(set(S.used_files(fr))); return im
+        fr = render9.frame_at(frames, t)
+        try: return S.compose(fr, t)
+        finally: S.close_unused(set(S.used_files(fr)))
     snyat(kadr_na, frames, {a: S.resolve_asset(a) for a in vse_assety(frames)}, os.path.join(KUDA, "staroe"))
 
 
@@ -63,7 +65,9 @@ def novoe():
     frames = kadr.close_gaps(kadr.load()); S.podgotovit(frames)
 
     def kadr_na(t):
-        fr = kadr.frame_at(frames, t); im = kadr.sobrat(S, fr, t); media.close_unused(kadr.used_files(fr)); return im
+        fr = kadr.frame_at(frames, t)
+        try: return kadr.sobrat(S, fr, t)
+        finally: media.close_unused(kadr.used_files(fr))
     snyat(kadr_na, frames, {a: media.resolve_asset(a) for a in vse_assety(frames)}, os.path.join(KUDA, "novoe"))
 
 

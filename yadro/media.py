@@ -54,7 +54,8 @@ def podhodyat(asset, puti):
                  re.compile(a + r"(?![A-Za-z0-9])").match):
         hit = sorted((p for p, n in names if test(n)), key=lambda p: (_ves(p), p))
         if hit: return hit
-    return []
+    ima, ext = os.path.splitext(asset)      # «<id>.mp4» в разметке — это «raw5_<id>_название.mp4» в релизе
+    return podhodyat(ima, puti) if ext.lower() in VIDEO else []
 
 
 def kandidaty(asset):

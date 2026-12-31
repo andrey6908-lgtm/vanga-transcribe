@@ -9,7 +9,14 @@ env:
   KINO_PROEKT: yadro/proby/eltsin/proekt.json
   R: ${{ github.repository }}
 jobs:
+  kod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && python3 -m yadro.imena
   kadry:
+    needs: kod
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -18,11 +25,7 @@ jobs:
         kod: [staroe, novoe]
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q numpy pillow pyflakes && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
-      - name: код — неизвестные имена
-        run: |
-          python3 -m compileall -q yadro
-          python3 -m pyflakes yadro | grep -E "undefined name '|redefinition" && exit 1 || true
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
       - run: python3 -m yadro.materialy
       - name: проверки и звук новым кодом
         if: matrix.kod == 'novoe'
@@ -55,6 +58,7 @@ jobs:
           gh release view yadro-proba -R "$R" >/dev/null 2>&1 || gh release create yadro-proba -R "$R" -t "Ядро — сверка" -n "Сверка" || true
           gh release upload yadro-proba $(ls sverka/itog.txt sverka/otlichiya.jpg f009/out/urovni.txt f009/out/proverki.json 2>/dev/null) -R "$R" --clobber
   minuta:
+    needs: kod
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -74,6 +78,7 @@ jobs:
           FILES=$(ls minuta.txt f009/out/*.jpg f009/out/KUSOK_*.mp4 2>/dev/null || true)
           if [ -n "$FILES" ]; then gh release upload yadro-proba $FILES -R "$R" --clobber; fi
   golos_i_gotovoe:
+    needs: kod
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+      - run: python3 -m yadro.imena
       - run: python3 -m yadro.materialy
       - run: python3 -m yadro.proverki
       - run: python3 -m yadro.skleyka --zvuk

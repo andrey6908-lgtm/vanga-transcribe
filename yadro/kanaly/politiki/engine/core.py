@@ -129,11 +129,12 @@ def paper(w=W, h=H, seed=2, tone=PAPER, dark=0.0):
 
 
 _grain_cache = {}
+ZERNO_FPS = 30               # смен зерна в секунду: своя величина, от частоты кадров фильма не зависит
 
 
 def grain(img, t, amount=0.045, seed_mod=97):
     """плёночное зерно: меняется каждый кадр"""
-    key = int(t * FPS) % seed_mod
+    key = int(t * ZERNO_FPS) % seed_mod
     if key not in _grain_cache:
         rng = np.random.default_rng(1000 + key)
         _grain_cache[key] = rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32)
