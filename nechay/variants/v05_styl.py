@@ -75,7 +75,7 @@ def frame_T1():
 
 def frame_T2():
     # круг 2 (его слово 31.12): стена/затылок — тесный кроп на лицо (как в v01 T2 круг 3, тот же план)
-    left = _sepia(S.frame_src(S.MOLFAR_A, vzoom=0.7, cx=0.58, cy=0.15))
+    left = _sepia(S.frame_src(S.MOLFAR_A, vzoom=0.5, cx=0.5, cy=0.22))
     right = S.frame_src(S.YASENOV)
     canvas = _diptych(left, right)
     canvas = _headers(canvas)
