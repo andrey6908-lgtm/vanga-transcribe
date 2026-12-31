@@ -1472,9 +1472,8 @@
      "base": {
       "type": "video",
       "asset": "SoMlwXYKnf4",
-      "s0": 0,
-      "motion": "pan_l",
-      "darken": 0.5
+      "s0": 60,
+      "motion": "pan_l"
      },
      "overlays": [
       {
@@ -1498,7 +1497,8 @@
        "t": 0.0,
        "name": "gul"
       }
-     ]
+     ],
+     "note": "; s0 0→60, darken снят (31.12, гейт чёрного кадра)"
     },
     {
      "d": 2.0,
@@ -2030,7 +2030,7 @@
      "base": {
       "type": "video",
       "asset": "SoMlwXYKnf4",
-      "s0": 2,
+      "s0": 30,
       "motion": "zoom_in"
      },
      "overlays": [
@@ -2054,7 +2054,7 @@
        "name": "skrip_strelki"
       }
      ],
-     "note": "барометр — показ 2 из 2"
+     "note": "барометр — показ 2 из 2; s0 2→30 (31.12, гейт чёрного кадра)"
     }
    ]
   },
