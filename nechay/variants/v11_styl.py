@@ -211,30 +211,33 @@ def frame_T2():
 
 
 def frame_T3():
-    """ВРЕМЕННЫЙ ПРОБНЫЙ РЕЖИМ (круг 3, его слово — кадр T3 брак: верхняя половина Майдана была
-    розовым пятном без текстуры, нижняя — дрон с жёлтыми линиями разметки): сетка 3x2 кандидатов —
-    верхний ряд maidan_2014 на секундах 40/70/100 БЕЗ vzoom/cx/cy (как велено), нижний ряд
-    war_tech_column на секундах 10/40/70 (единственный неЗАБАНЕННЫЙ военный клип в архиве —
-    SOURCE_CROP форсит vzoom=1.2/cx=0.75/cy=0.2 для него в любом случае, override тут не влияет).
-    После выбора — вернуть сюда финальную компоновку шторки, см. git history этого файла."""
-    cols = [40, 70, 100]
-    rows = [10, 40, 70]
+    """ВРЕМЕННЫЙ ПРОБНЫЙ РЕЖИМ, круг 4 (круг 3 — war_tech_column@40 упал: «клип не прогружается
+    (чёрный/смаз)», видео короче — не экспериментируем с НОВЫМИ секундами забаненного по сути пустого
+    каталога военных клипов, только start=10 подтверждён рабочим; варьируем tt ВНУТРИ него): верхний
+    ряд maidan_2014 на секундах 40/70/100 БЕЗ vzoom/cx/cy, нижний ряд war_tech_column start=10 на
+    tt=0.2/1.5/2.8 (разные моменты уже подтверждённого клипа). Каждая плитка — try/except, чтобы
+    падение одного кандидата не роняло весь прогон (чёрная плитка + подпись FAIL)."""
+    top_cands = [("maidan_2014_OhWa4SW-prY", sec, 0.3) for sec in (40, 70, 100)]
+    bot_cands = [("war_tech_column_Q9I0RlxaqhA", 10, tt) for tt in (0.2, 1.5, 2.8)]
     tile_w, tile_h = W // 3, H // 2
-    canvas = Image.new("RGB", (W, H))
-    for i, sec in enumerate(cols):
-        spec = ("vid", S._k("maidan_2014_OhWa4SW-prY", sec), 0.0, {})
-        im = S.frame_src(spec, tt=0.3, d=3.0, size=(tile_w, tile_h))
-        canvas.paste(im, (i * tile_w, 0))
-    for i, sec in enumerate(rows):
-        spec = ("vid", S._k("war_tech_column_Q9I0RlxaqhA", sec), 0.0, {})
-        im = S.frame_src(spec, tt=0.3, d=3.0, size=(tile_w, tile_h))
-        canvas.paste(im, (i * tile_w, tile_h))
-    canvas = canvas.convert("RGBA")
+    canvas = Image.new("RGB", (W, H), (40, 0, 0))
     labels = []
-    for i, sec in enumerate(cols):
-        labels.append(S.text_layer_px("MAIDAN@%d" % sec, "sans_b", 28, WHITE, i * tile_w + 10, 30, anchor="ls"))
-    for i, sec in enumerate(rows):
-        labels.append(S.text_layer_px("WARTECH@%d" % sec, "sans_b", 28, WHITE, i * tile_w + 10, tile_h + 30, anchor="ls"))
+
+    def _tile(vid_id, sec, tt, x, y, tag):
+        spec = ("vid", S._k(vid_id, sec), 0.0, {})
+        try:
+            im = S.frame_src(spec, tt=tt, d=3.0, size=(tile_w, tile_h))
+            canvas.paste(im, (x, y))
+            txt = "%s@%s t%.1f" % (tag, sec, tt)
+        except Exception as e:
+            txt = "%s@%s t%.1f FAIL: %s" % (tag, sec, tt, str(e)[:40])
+        labels.append(S.text_layer_px(txt, "sans_b", 24, WHITE, x + 10, y + 30, anchor="ls"))
+
+    for i, (vid_id, sec, tt) in enumerate(top_cands):
+        _tile(vid_id, sec, tt, i * tile_w, 0, "MAIDAN")
+    for i, (vid_id, sec, tt) in enumerate(bot_cands):
+        _tile(vid_id, sec, tt, i * tile_w, tile_h, "WARTECH")
+    canvas = canvas.convert("RGBA")
     out = C.over(canvas, *labels)
     return out.convert("RGB")
 
