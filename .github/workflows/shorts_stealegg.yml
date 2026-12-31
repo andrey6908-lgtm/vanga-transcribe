@@ -5,10 +5,15 @@ on:
       only:
         description: "имена вариантов через запятую (пусто = все)"
         default: ""
+      post:
+        description: "1 = после рендера наложить лицо в маске и английские фразы (вход out/H_mozaika.mp4)"
+        default: ""
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -18,6 +23,14 @@ jobs:
       - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null && ffmpeg -version | head -1
       - run: gh release download shorts-stealegg -p src.mp4 -D shorts/stealegg -R ${{ github.repository }}
       - run: cd shorts/stealegg && python3 stealegg_variants.py src.mp4 "${{ inputs.only }}"
+      - if: inputs.post == '1'
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd shorts/stealegg
+          gh release download shorts-stealegg -p facecam.tar -R ${{ github.repository }} && tar xf facecam.tar && rm facecam.tar
+          python3 stealegg_post.py out/H_mozaika.mp4
       - run: gh release upload shorts-stealegg shorts/stealegg/out/* --clobber -R ${{ github.repository }}
       - uses: actions/upload-artifact@v4
         if: always()
