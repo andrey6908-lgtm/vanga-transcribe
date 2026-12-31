@@ -9433,7 +9433,7 @@
   "base": {
    "type": "video",
    "asset": "SoMlwXYKnf4",
-   "s0": 10,
+   "s0": 38,
    "motion": "pan_r"
   },
   "overlays": [
@@ -9458,7 +9458,7 @@
     "name": "gul_ploshchadi"
    }
   ],
-  "note": "od2 вместо od1 450–455 (мемориал); секунда по каталогу — здание/улица",
+  "note": "od2 вместо od1 450–455 (мемориал); секунда по каталогу — здание/улица; s0 10→38 (31.12: секунда 10 почти чёрная, гейт)",
   "music": null
  },
  {
@@ -13732,7 +13732,11 @@
     "source": "YouTube-релиз f006-sheets5 (stops.tar)"
    },
    {
-    "type": "ramka"
+    "type": "ramka",
+    "who": "Эдуард Лимонов",
+    "where": "интервью",
+    "when": "2003",
+    "small": true
    }
   ],
   "sounds": [
