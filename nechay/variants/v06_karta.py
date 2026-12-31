@@ -30,7 +30,7 @@ import core as C                 # noqa: E402
 import karta as K                 # noqa: E402
 from kino import W, H            # noqa: E402
 
-CAPTION_PX = 34
+CAPTION_PX = 44
 
 SEA = (24, 42, 48)
 LAND_UA = (64, 92, 58)
@@ -138,45 +138,62 @@ def vignette_map(img, t):
     return C.grain(img, t, 0.02)
 
 
-# ───────────────────────── карточка-булавка
-def pin_card(img, screen_xy, content, label, tt, d, w=520, h=300, accent=CREAM, seed=0):
-    k_in = C.seg(tt, 0.0, 0.45)
-    k_out = C.seg(tt, max(0.0, d - 0.6), d)
+# ───────────────────────── карточка-булавка (ПРАВИЛО МАСШТАБА 31.12: раскрытая карточка >=60%
+# площади кадра — карта вокруг остаётся только тонким контекстом по краям, не «марка на поле»)
+def pin_card(img, screen_xy, content, label, tt, d, w=1560, h=878, accent=CREAM, seed=0):
+    k_in = C.seg(tt, 0.0, 0.4)
+    k_out = C.seg(tt, max(0.0, d - 0.5), d)
     rise = C.out_back(k_in) * (1 - k_out)
     if rise <= 0.01 and k_out <= 0.0:
         return img
-    ang = (CM.Kn._pseudo(seed, 5) - 0.5) * 10
+    ang = (CM.Kn._pseudo(seed, 5) - 0.5) * 3.0   # карточка огромная — наклон едва заметный
     sx, sy = screen_xy
     ground_y = sy
-    card_y = sy - 170 - 220 * rise + 260 * C.out_cubic(k_out)
-    scale = 0.3 + 0.7 * C.clamp(rise) * (1 - 0.7 * k_out)
+    scale = 0.20 + 0.80 * C.clamp(rise) * (1 - 0.55 * k_out)
     if scale <= 0.02:
         return img
-    cw, ch = int(w * scale), int(h * scale)
+    cw, ch = max(2, int(w * scale)), max(2, int(h * scale))
     if content is not None:
         thumb = content.resize((cw, int(cw * h / w)), Image.LANCZOS)
-        card = Image.new("RGBA", (cw + 16, thumb.size[1] + 16), (14, 14, 14, 235))
-        card.paste(thumb.convert("RGBA"), (8, 8))
+        card = Image.new("RGBA", (cw + 22, thumb.size[1] + 22), (14, 14, 14, 248))
+        card.paste(thumb.convert("RGBA"), (11, 11))
         dcd = ImageDraw.Draw(card)
-        dcd.rectangle([2, 2, card.size[0] - 3, card.size[1] - 3], outline=accent, width=4)
+        dcd.rectangle([3, 3, card.size[0] - 4, card.size[1] - 4], outline=accent, width=7)
     else:
         card = Image.new("RGBA", (cw, int(ch * 0.5)), (0, 0, 0, 0))
+    card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
+    target_y = H * 0.47
+    start_y = ground_y - card.size[1] * 0.15
+    card_y = C.lerp(start_y, target_y, C.clamp(rise))
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     dl = ImageDraw.Draw(lay)
     a_line = int(220 * C.clamp(rise))
-    dl.line([(sx, ground_y), (sx, card_y + card.size[1] / 2)], fill=accent + (a_line,), width=3)
-    dl.ellipse([sx - 7, ground_y - 7, sx + 7, ground_y + 7], fill=ORANGE + (a_line,))
-    card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
-    lay.alpha_composite(card, (int(sx - card.size[0] / 2), int(card_y - card.size[1] / 2)))
+    dl.line([(sx, ground_y), (W / 2, card_y + card.size[1] / 2)], fill=accent + (a_line,), width=4)
+    dl.ellipse([sx - 9, ground_y - 9, sx + 9, ground_y + 9], fill=ORANGE + (a_line,))
+    lay.alpha_composite(card, (int(W / 2 - card.size[0] / 2), int(card_y - card.size[1] / 2)))
     if label:
         lbl_a = int(230 * C.clamp(rise) * (1 - k_out))
         if lbl_a > 0:
-            tl = C.text_layer([label.upper()], "head_l", 30, (24, 20, 14), sx, card_y + card.size[1] / 2 + 36, "ms", 0.06, a=lbl_a / 255.0)
-            pw = max(1, int(C.text_w(ImageDraw.Draw(Image.new("RGBA", (4, 4))), label.upper(), C.font("head_l", 30), 0.06)))
-            plate = Image.new("RGBA", (pw + 56, 54), accent + (lbl_a,))
-            lay.alpha_composite(plate, (int(sx - plate.size[0] / 2), int(card_y + card.size[1] / 2 + 10)))
+            px_lbl = 60   # ПРАВИЛО МАСШТАБА: таблички-цитаты >=60px
+            tl = C.text_layer([label.upper()], "head_l", px_lbl, (24, 20, 14), W / 2, card_y + card.size[1] / 2 + 58, "ms", 0.05, a=lbl_a / 255.0)
+            dmy = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+            pw = max(1, int(C.text_w(dmy, label.upper(), C.font("head_l", px_lbl), 0.05)))
+            plate = Image.new("RGBA", (min(pw + 90, W - 40), int(px_lbl * 1.7)), accent + (lbl_a,))
+            lay.alpha_composite(plate, (int(W / 2 - plate.size[0] / 2), int(card_y + card.size[1] / 2 + 14)))
             lay = C.over(lay, tl)
     return C.over(img, lay).convert("RGB")
+
+
+def glow_border(size, polygons, color, width=30, blur=16, fill_alpha=46):
+    """широкая светящаяся полоса границы (ПРАВИЛО МАСШТАБА: «горят широкой полосой с дымом»)."""
+    lay = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    for pts in polygons:
+        if fill_alpha:
+            d.polygon(pts, fill=color + (fill_alpha,))
+        d.polygon(pts, outline=color + (255,), width=width)
+    glow = lay.filter(ImageFilter.GaussianBlur(blur))
+    return Image.alpha_composite(glow, lay)
 
 
 def road_sign(img, lines, tt, d, y=H * 0.56, px=46):
@@ -221,7 +238,7 @@ def _pin_xy(t, window, seed):
 
 # ───────────────────────── рисовальщики по видам
 def draw_vid(tt, d, t, key=None, src=0.0, place=None, sub=None, **p):
-    base, window = camera_crop(t, zoom=1.0)
+    base, window = camera_crop(t, zoom=1.35)   # ниже и ближе — рельеф виднее между карточками
     base = vignette_map(base, t)
     content = _live_base(key, src, p, tt, d)
     seed = int(abs(hash((key, round(src, 1)))) % 97)
@@ -231,7 +248,7 @@ def draw_vid(tt, d, t, key=None, src=0.0, place=None, sub=None, **p):
 
 
 def draw_doc(tt, d, t, bg=None, page=None, place=None, sub=None, box=None, **p):
-    base, window = camera_crop(t, zoom=1.15)
+    base, window = camera_crop(t, zoom=1.45)
     base = vignette_map(base, t)
     try:
         content = Kn.doc_img(page)
@@ -244,52 +261,77 @@ def draw_doc(tt, d, t, bg=None, page=None, place=None, sub=None, box=None, **p):
 
 
 def draw_title(tt, d, t, bg=None, name="", sub=None, px=92, **p):
-    base, window = camera_crop(t, zoom=0.92)
+    base, window = camera_crop(t, zoom=1.2)
     base = vignette_map(base, t)
-    lines = [name] + ([sub] if sub else [])
-    return road_sign(base, lines, tt, d, px=50)
+    img = road_sign(base, [name], tt, d, y=H * 0.46, px=130)   # ПРАВИЛО МАСШТАБА: заголовок >=120px
+    if sub:
+        img = road_sign(img, [sub], tt, d, y=H * 0.46 + 150, px=44)
+    return img
 
 
 def draw_word(tt, d, t, bg=None, text="", px=150, **p):
-    base, window = camera_crop(t, zoom=0.92)
+    base, window = camera_crop(t, zoom=1.2)
     base = vignette_map(base, t)
-    img = road_sign(base, [text], tt, d, px=52)
-    # границы, которые называет диктор, — загораются (контур страны оранжевым поверх карты)
+    # границы, которые называет диктор, — ШИРОКОЙ светящейся полосой С ДЫМОМ раньше текста (под ним)
     up = text.upper()
     countries = _BASE.get("countries", [])
     hits = [name for name, ru in NEIGHBOR_NAMES.items() if ru in up]
     if hits:
         x0, y0, cw, ch = window
-        lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        dl = ImageDraw.Draw(lay)
-        a = int(200 * C.seg(tt, 0.1, 0.6))
+        polys = []
         for cname, pts in countries:
             if cname in hits:
-                scr_pts = [((px_ - x0) * W / cw, (py_ - y0) * H / ch) for px_, py_ in pts]
-                dl.polygon(scr_pts, outline=ORANGE + (a,), width=6)
-        img = C.over(img, C.done(lay) if lay.size != img.size else lay).convert("RGB")
+                polys.append([((px_ - x0) * W / cw, (py_ - y0) * H / ch) for px_, py_ in pts])
+        if polys:
+            a = C.seg(tt, 0.1, 0.6)
+            glow = glow_border(base.size, polys, ORANGE, width=34, blur=20, fill_alpha=50)
+            glow = C.alpha(glow, a)
+            base = C.over(base, glow).convert("RGB")
+            base = Image.alpha_composite(base.convert("RGBA"), smoke_band(polys, base.size, t, a)).convert("RGB")
+    img = road_sign(base, [text], tt, d, px=130)   # ПРАВИЛО МАСШТАБА: слово-удар >=120px
     return img
 
 
+def smoke_band(polys, size, t, a):
+    """дым вдоль горящей границы — редкий шумовой слой поверх контура (ПРАВИЛО МАСШТАБА п.6)."""
+    lay = Image.new("RGBA", size, (0, 0, 0, 0))
+    d_ = ImageDraw.Draw(lay)
+    for pts in polys:
+        for i in range(0, len(pts), 3):
+            x, y = pts[i]
+            jx = (CM.Kn._pseudo(i, 21) - 0.5) * 40
+            jy = (CM.Kn._pseudo(i, 22) - 0.5) * 40 - 20 * (math.sin(t * 0.6 + i) * 0.5 + 0.5)
+            r = 26 + 18 * CM.Kn._pseudo(i, 23)
+            al = int(70 * a * (0.5 + 0.5 * CM.Kn._pseudo(i, 24)))
+            d_.ellipse([x + jx - r, y + jy - r, x + jx + r, y + jy + r], fill=(180, 175, 170, al))
+    return lay.filter(ImageFilter.GaussianBlur(10))
+
+
 def draw_number(tt, d, t, bg=None, value="", top=None, bottom=None, px=220, **p):
-    base, window = camera_crop(t, zoom=1.3)
+    base, window = camera_crop(t, zoom=1.5)
     base = vignette_map(base, t)
     m = re.match(r"(\d+)(.*)", value)
     k = C.seg(tt, 0.05, 1.0)
     shown = (str(int(int(m.group(1)) * C.out_expo(k))) + m.group(2)) if m else value
-    lines = ([top] if top else []) + [shown] + ([bottom] if bottom else [])
-    return road_sign(base, lines, tt, d, px=46)
+    img = base
+    y0 = H * 0.5
+    if top:
+        img = road_sign(img, [top], tt, d, y=y0 - 150, px=44)
+    img = road_sign(img, [shown], tt, d, y=y0, px=130)   # ПРАВИЛО МАСШТАБА: число-удар >=120px
+    if bottom:
+        img = road_sign(img, [bottom], tt, d, y=y0 + 150, px=44)
+    return img
 
 
 def draw_pechat(tt, d, t, bg=None, text="", year=None, **p):
-    base, window = camera_crop(t, zoom=1.08)
+    base, window = camera_crop(t, zoom=1.3)
     base = vignette_map(base, t)
     lines = [text] + ([str(year)] if year else [])
-    return road_sign(base, lines, tt, d, y=H * 0.78, px=42)
+    return road_sign(base, lines, tt, d, y=H * 0.78, px=64)
 
 
 def draw_golos_dorozhka(tt, d, t, bg=None, t0=0.0, t1=0.0, gap=None, title=None, **p):
-    base, window = camera_crop(t, zoom=1.0)
+    base, window = camera_crop(t, zoom=1.3)
     base = vignette_map(base, t)
     rp = _BASE.get("route", [])
     env = CM.Kn._voice_env(t0, t1, max(2, len(rp)))
@@ -306,26 +348,24 @@ def draw_golos_dorozhka(tt, d, t, bg=None, t0=0.0, t1=0.0, gap=None, title=None,
     if gap and title:
         tt_ = title.strip().upper()
         disp = tt_ if tt_.startswith("[") and tt_.endswith("]") else "[%s]" % tt_
-        img = road_sign(img, [disp], tt, d, y=H * 0.2, px=42)
+        img = road_sign(img, [disp], tt, d, y=H * 0.2, px=64)
     return img
 
 
 def draw_narost(tt, d, t, bg_face=None, items=None, k=None, mode=None, **p):
     items = items or []
-    base, window = camera_crop(t, zoom=1.1)
+    base, window = camera_crop(t, zoom=1.25)
     base = vignette_map(base, t)
     content = _bg_base(bg_face, tt, d)
     seed = int(abs(hash(str(bg_face))) % 97)
     xy = _pin_xy(t, window, seed)
-    img = pin_card(base, xy, content, None, tt, d, seed=seed, w=460, h=300)
+    img = pin_card(base, xy, content, None, tt, d, seed=seed)
     n = min(k if k is not None else len(items), len(items))
     for i in range(n):
         ti = C.seg(tt, i * 0.5, i * 0.5 + 0.4)
         if ti <= 0:
             continue
-        lx = xy[0] + 260 + i * 40
-        ly = xy[1] - 260 - i * 46
-        img = road_sign(img, [items[i]], tt, d, y=ly if 60 < ly < H - 60 else H * 0.2 + i * 60, px=30)
+        img = road_sign(img, [items[i]], tt, d, y=H * 0.14 + i * 90, px=48)
     return img
 
 
@@ -339,20 +379,25 @@ def draw_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, **
     x0, y0, cw, ch = window
     lay = Image.new("RGBA", base.size, (0, 0, 0, 0))
     dl = ImageDraw.Draw(lay)
-    a_glow = int(210 * k)
+    glow_polys = []
     for g, pts in _BASE.get("ua1", []):
         scr = [((px_ - x0) * W / cw, (py_ - y0) * H / ch) for px_, py_ in pts]
         if g in groups:
-            dl.polygon(scr, fill=ORANGE + (int(110 * k),), outline=ORANGE + (a_glow,), width=6)
+            glow_polys.append(scr)
         else:
             dl.polygon(scr, outline=(150, 170, 132, 140), width=2)
     img = C.over(base, C.done(lay) if lay.size != base.size else lay).convert("RGB")
+    if glow_polys:
+        glow = glow_border(base.size, glow_polys, ORANGE, width=34, blur=22, fill_alpha=int(70 * k))
+        glow = C.alpha(glow, k)
+        img = C.over(img.convert("RGBA"), glow).convert("RGB")
+        img = Image.alpha_composite(img.convert("RGBA"), smoke_band(glow_polys, img.size, t, k)).convert("RGB")
     if label and len(label.strip()) <= 2:
         img = road_sign(img, [label], tt, d, px=140)
     elif label:
-        img = road_sign(img, [label], tt, d, y=H - 90, px=32)
+        img = road_sign(img, [label], tt, d, y=H - 90, px=48)
     if date:
-        img = road_sign(img, [date], tt, d, y=100, px=28)
+        img = road_sign(img, [date], tt, d, y=100, px=44)
     return img
 
 
