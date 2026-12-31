@@ -176,6 +176,23 @@ VARIANTS = {
   (S(a=12.4, b=15.0, zoom=(1.0, 1.15)), ["bass"]),
   (S(a=15.0, b=END, speed=0.7, zoom=(1.0, 1.3), text="$387/s", size=120), ["cash"]),
  ],
+ "F_podarok": [
+  # крючок: три удара по 0,3 с под одним вопросом
+  (S(a=6.2, b=6.5, zoom=(1.4, 1.4), text="¿QUÉ SALE DE UN\nHUEVO REGALADO?", size=74, flash=True), ["hit"]),
+  (S(a=14.1, b=14.4, zoom=(1.4, 1.4), text="¿QUÉ SALE DE UN\nHUEVO REGALADO?", size=74, flash=True), ["hit"]),
+  (S(a=12.7, b=13.0, zoom=(1.2, 1.2), text="¿QUÉ SALE DE UN\nHUEVO REGALADO?", size=74, flash=True), ["bass"]),
+  # 1. подарок
+  (S(a=3.0, b=5.5, speed=2.0, shake=True, text="Forest me REGALÓ\nun huevo", size=74), ["whoosh"]),
+  (S(a=5.8, b=7.4, zoom=(1.0, 1.3), text="...y es RARO", flash=True), ["rise"]),
+  # 2. забираю
+  (S(a=10.8, b=11.6, zoom=(1.1, 1.2), text="Me lo llevo", size=74), ["click"]),
+  (S(a=11.6, b=12.4, flash=True), ["hit"]),
+  (S(a=12.4, b=13.8, zoom=(1.0, 1.15)), ["whoosh"]),
+  # 3. пропуск двух часов
+  (S(a=14.0, b=14.9, speed=0.8, zoom=(1.2, 1.5), text="¿Esperar 2 HORAS?\nNO.", size=74, flash=True), ["click", "bass"]),
+  # 4. итог
+  (S(a=14.9, b=END, speed=0.75, zoom=(1.0, 1.3), text="¡ZORRO ÉPICO!\n$387 por segundo", size=74, flash=True), ["bass", "cash"]),
+ ],
 }
 
 if __name__ == "__main__":
