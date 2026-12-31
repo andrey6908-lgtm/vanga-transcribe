@@ -40,7 +40,10 @@ class Proekt:
     @property
     def muzyka(self): return self.path(self.get("muzyka", "music"))
     @property
-    def hvost(self): return float(self.get("hvost_titrov", 0.0))
+    def hvost(self):
+        if "hvost_titrov" in self.d: return float(self.d["hvost_titrov"])
+        from yadro.kanal import K          # импорт лениво: во время __init__ самого P ещё нет в модуле
+        return float(K.PASPORT.get("hvost_titrov", 0.0))
 
 
 if not os.environ.get("KINO_PROEKT"):

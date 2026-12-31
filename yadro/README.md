@@ -42,6 +42,12 @@
 - `geometriya.py`: `rect_for`, `kegl`, `shirina`, `podpis_est`, `povtor`, `TEXT_TYPES`, `PODPIS`, `POLYA`, `VSTAVKI`,
   `NE_NA_CHYORNOM`, `PROVERKI` (проверки, которые есть только у этого канала).
 - `zvuki.py`: `NAMES`, `path(имя)`.
+- `kodirovanie.py`: `PASPORT` — паспорт кодирования канала (решение режиссёра 31.12.2026): `fps`, `video_codec`,
+  `video_profile`, `preset`, `crf`, `g` (размер GOP), `pix_fmt`, `audio_sr`, `audio_codec`, `audio_bitrate`,
+  `lufs`, `true_peak`, `metadata` ({title, comment, encoder, handler_name_video, handler_name_audio} —
+  свои строки, без слова ffmpeg/Lavf), `hvost_titrov` (умолчание, если его нет в `proekt.json`). Ядро берёт
+  паспорт через `yadro.kanal.K` и применяет его на всех этапах кодирования (куски, склейка, минута-проба,
+  итоговый файл); у `politiki` паспорт равен тому, что ядро и так делало — сданные фильмы не меняются.
 
 Из ядра набор берёт `risunok.py` (ход движения, слои, текст) и `media.py` (файлы, чтение видео). Цвета, шрифты, карты,
 плашки, титры, переходы, призыв к подписке в ядро не класть и из соседнего набора не копировать.

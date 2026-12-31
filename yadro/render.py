@@ -17,10 +17,11 @@ from PIL import Image, ImageDraw
 
 from yadro import kadr, media, proverki, skleyka
 from yadro import risunok as C
-from yadro.kanal import S
+from yadro.kanal import K, S
 from yadro.proekt import P
 
 FPS = P.fps
+PASP = K.PASPORT
 
 
 def list_kadrov(imgs, out_path, cols=6, rows=4, tile_w=320):
@@ -61,7 +62,9 @@ def render_range(frames, i0, i1, raw_path):
     """кадры фильма [i0, i1) → видео без звука."""
     proc = subprocess.Popen([C.ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", "%dx%d" % (media.W, media.H), "-r", str(FPS), "-i", "-", "-an",
-                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", raw_path],
+                             "-c:v", PASP["video_codec"], "-preset", PASP["preset"], "-crf", str(PASP["crf"]),
+                             "-profile:v", PASP["video_profile"], "-g", str(PASP["g"]),
+                             "-pix_fmt", PASP["pix_fmt"], raw_path],
                             stdin=subprocess.PIPE)
     used = set(); dark = 0
     for i in range(i0, i1):

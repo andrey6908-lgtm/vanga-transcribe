@@ -14,6 +14,7 @@ import numpy as np
 
 from yadro import kadr, proverki, risunok as C
 from yadro.golos import norm
+from yadro.kanal import K
 from yadro.proekt import P
 
 KONEC = 30.0        # последние секунды: титры и затемнение могут стоять
@@ -64,7 +65,7 @@ def proverit_zvuk(video, wav, frames, bad, otchet):
         a, b = float(a), min(float(b), konec)
         if a < konec - KONEC and not any(x - 0.5 <= a and b <= y + 0.5 for x, y in okna): bad.append("ТИШИНА: %.1f–%.1f с" % (a, b))
     itog = log[log.rindex("Summary:"):]
-    lufs = float(re.search(r"I:\s+(-?[\d.]+) LUFS", itog).group(1)); cel = float(P.get("gromkost", -14))
+    lufs = float(re.search(r"I:\s+(-?[\d.]+) LUFS", itog).group(1)); cel = float(P.get("gromkost", K.PASPORT.get("lufs", -14)))
     otchet.append("громкость %.1f LUFS (цель %g), пик %s дБ" % (lufs, cel, re.search(r"Peak:\s+(-?[\d.]+)", itog).group(1)))
     if abs(lufs - cel) > 1.5: bad.append("ГРОМКОСТЬ: %.1f LUFS вместо %g" % (lufs, cel))
     ff("-y", "-i", video, "-vn", "-ac", "1", "-ar", str(SR), "-f", "s16le", wav)
@@ -79,6 +80,14 @@ def proverit_zvuk(video, wav, frames, bad, otchet):
     med = float(np.median(dik)); otchet.append("диктор: медиана %.1f дБ по %d репликам" % (med, len(dik)))
     for e, g in rech:
         if g and abs(db(e) - med) > 3: bad.append("ВРЕЗКА %s %+.1f дБ к диктору: %.1f с, %s" % (e.get("n"), db(e) - med, e["start"], (e.get("text") or "")[:50]))
+
+
+def proverit_podpis(video, bad):
+    """подпись ffmpeg (Lavf/Lavc/строка ffmpeg) в метаданных готового файла — брак: паспорт канала
+    обязан был её снять и подставить свои строки (encoder/comment/title/handler_name)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", video], capture_output=True, text=True, check=True)
+    hit = [ln.strip() for ln in r.stdout.splitlines() if re.search(r"(?i)\b(lavf|lavc|ffmpeg)\b", ln)]
+    if hit: bad.append("ПОДПИСЬ FFMPEG В МЕТАДАННЫХ: %s" % "; ".join(hit[:5]))
 
 
 def proverit_yo(frames, bad):
@@ -122,6 +131,7 @@ def main():
     if abs(d["video"] - d["audio"]) > 0.1: bad.append("РАССИНХРОН: видео %.2f, звук %.2f с" % (d["video"], d["audio"]))
     wav = os.path.join(P.out, "_16k.raw")
     proverit_kartinku(a.video, dolzhno, bad); proverit_zvuk(a.video, wav, frames, bad, otchet); proverit_yo(frames, bad)
+    proverit_podpis(a.video, bad)
     if a.slushat: poslushat(wav, bad, otchet)
     os.remove(wav)
     t = "\n".join(["ГОТОВЫЙ ФИЛЬМ: %s" % ("%d замечаний" % len(bad) if bad else "чисто")] + otchet + ["  - " + b for b in bad])

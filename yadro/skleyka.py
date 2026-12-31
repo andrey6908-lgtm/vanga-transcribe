@@ -17,10 +17,10 @@ import numpy as np
 
 from yadro import kadr
 from yadro import risunok as C
-from yadro.kanal import Z
+from yadro.kanal import K, Z
 from yadro.proekt import P
 
-SR = 48000
+SR = int(K.PASPORT.get("audio_sr", 48000))     # частота финальной дорожки — из паспорта канала
 XFADE_BLOCK = 1.0       # кроссфейд музыки на границах блоков (кроме hard_cut_end)
 LOOP_XFADE = 2.0        # кроссфейд петли короткого трека
 DUCK_T = 0.3            # переход громкости музыки под подлинными врезками
@@ -311,8 +311,10 @@ def dorozhka(frames):
 
 
 def _loudnorm(in_wav, out_wav):
+    tsel = float(P.get("gromkost", K.PASPORT.get("lufs", -14)))
+    tp = float(K.PASPORT.get("true_peak", -1.0))
     subprocess.run([C.ffmpeg(), "-nostdin", "-y", "-loglevel", "error", "-i", in_wav,
-                    "-af", "loudnorm=I=%g:TP=-1:LRA=11" % float(P.get("gromkost", -14)),
+                    "-af", "loudnorm=I=%g:TP=%g:LRA=11" % (tsel, tp),
                     "-ar", str(SR), "-ac", "1", out_wav], check=True)
 
 
@@ -342,11 +344,24 @@ def sostavit(parts, out):
     os.remove(lst)
 
 
+def _metadata_flags():
+    """-metadata из паспорта канала + снятие подписи ffmpeg (Lavf/Lavc) с финального файла."""
+    meta = dict(K.PASPORT.get("metadata", {}))
+    hv = meta.pop("handler_name_video", None); ha = meta.pop("handler_name_audio", None)
+    flags = ["-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact", "-map_metadata", "-1"]
+    for k, v in meta.items(): flags += ["-metadata", "%s=%s" % (k, v)]
+    if hv: flags += ["-metadata:s:v:0", "handler_name=%s" % hv]
+    if ha: flags += ["-metadata:s:a:0", "handler_name=%s" % ha]
+    return flags
+
+
 def ozvuchit(video, frames, out, t0=0.0):
-    """видео + вырезка готовой дорожки, начиная с секунды фильма t0."""
+    """видео + вырезка готовой дорожки, начиная с секунды фильма t0; на выходе — подпись канала из
+    паспорта кодирования, без следов ffmpeg (Lavf/Lavc) в метаданных."""
     d = dlina(video)
+    ac = K.PASPORT.get("audio_codec", "aac"); ab = K.PASPORT.get("audio_bitrate", "192k")
     subprocess.run([C.ffmpeg(), "-nostdin", "-y", "-loglevel", "error", "-i", video, "-ss", "%.3f" % t0, "-t", "%.3f" % d, "-i", zvuk_filma(frames),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out], check=True)
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", ac, "-b:a", ab, *_metadata_flags(), out], check=True)
 
 
 def main():
