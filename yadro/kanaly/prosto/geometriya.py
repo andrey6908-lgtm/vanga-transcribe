@@ -13,15 +13,15 @@ CAPTION_EXEMPT = {"caption"}          # подпись кто/что·год·и
 PODPIS = S.CAPTION_TYPES              # чем закрывается обязательная подпись под фото/хроникой
 POLYA = (S.SAFE_X, S.SAFE_Y)
 
-DEFAULT_PX = {"plashka": 44, "strelka": 40, "vesy": 36, "chek": 32, "karta": 36, "citata": 40,
-              "prizyv": 64, "caption": 32, "zapret": 40, "grafik": 36}
+DEFAULT_PX = {"plashka": 44, "strelka": 44, "vesy": 44, "chek": 44, "karta": 44, "citata": 44,
+              "prizyv": 64, "caption": 32, "zapret": 44, "grafik": 44}
 
 VSTAVKI = {"karta", "chek"}                    # закрывают живой кадр собой целиком — не больше двух подряд
 NE_NA_CHYORNOM = {"karta", "chek", "citata"}   # занимают часть/весь кадр — нужна живая база под ними
 
 
 def _chislo_default_px(ov):
-    return {"schetchik": 190, "delitel": 90, "sharik": 150, "plitki": 40}.get(ov.get("mode", "schetchik"), 44)
+    return {"schetchik": 190, "delitel": 90, "sharik": 150, "plitki": 44}.get(ov.get("mode", "schetchik"), 44)
 
 
 def _resolved_text(ov):
@@ -118,12 +118,16 @@ def rect_for(ov, frame):
             tw = n * 300 + (n - 1) * 24
             return (S.W / 2 - tw / 2, S.H * 0.42 - 140, S.W / 2 + tw / 2, S.H * 0.42 + 140)
         return (cx - 360, cy - 170, cx + 360, cy + 170)
-    if typ == "strelka":
-        x0, y0 = S.zone_xy(ov.get("zone", "bottom"))
-        return (x0 - 260, y0 - 50, x0 + 260, y0 + 50)
+    if typ == "strelka":   # подпись стрелки встаёт у её «to»-конца (ov_strelka ровно) — не у «zone»,
+        # если zone не задан отдельно (бывает и то и другое, zone в приоритете — явный выбор автора)
+        zone = ov.get("zone") or ov.get("to") or "bottom"
+        x, y = S.anchor_box_center(zone, 520, 100)
+        return (x - 260, y - 50, x + 260, y + 50)
     # plashka
-    x, y = S.zone_xy(ov.get("zone", "bottom"))
-    return (x - 450, y - 100, x + 450, y + 100)
+    zone = ov.get("zone", "bottom")
+    w, h = (640, 130) if zone in ("tl", "tr", "bl", "br") else (900, 150)
+    x, y = S.anchor_box_center(zone, w, h)
+    return (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
 
 
 # ───────────────────────────────────────── проверки только этого канала

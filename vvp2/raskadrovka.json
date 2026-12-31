@@ -1,0 +1,1205 @@
+[
+ {
+  "id": "S01_1",
+  "n": 1,
+  "block": 1,
+  "t0": 1.96,
+  "t1": 3.312,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_nyu_york",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: хроника Нью-Йорк, план города"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 22.0,
+    "suffix": " ТРЛН $",
+    "px": 110,
+    "class": "2d",
+    "pos": "center",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": "Нью-Йорк",
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S01_2",
+  "n": 1,
+  "block": 1,
+  "t0": 3.312,
+  "t1": 4.664,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_shanhay",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: хроника Шанхай, план города"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 44.0,
+    "suffix": " ТРЛН $",
+    "px": 110,
+    "class": "2d",
+    "pos": "center",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": "Шанхай",
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S01_3",
+  "n": 1,
+  "block": 1,
+  "t0": 4.664,
+  "t1": 6.017,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_dubay",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: хроника Дубай, план города"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 66.0,
+    "suffix": " ТРЛН $",
+    "px": 110,
+    "class": "2d",
+    "pos": "center",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": "Дубай",
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S01_4",
+  "n": 1,
+  "block": 1,
+  "t0": 6.017,
+  "t1": 7.369,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_berlin",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: хроника Берлин, план города"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 88.0,
+    "suffix": " ТРЛН $",
+    "px": 110,
+    "class": "2d",
+    "pos": "center",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": "Берлин",
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S01_5",
+  "n": 1,
+  "block": 1,
+  "t0": 7.369,
+  "t1": 8.721,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_san_paulu",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: хроника Сан-Паулу, план города"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 110.0,
+    "suffix": " ТРЛН $",
+    "px": 110,
+    "class": "2d",
+    "pos": "center",
+    "at": 0.0,
+    "text_key": "mir_vvp"
+   },
+   {
+    "type": "caption",
+    "who": "Сан-Паулу",
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S02",
+  "n": 2,
+  "block": 1,
+  "t0": 8.721,
+  "t1": 15.89,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_kassa_chek",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: касса/чек крупным планом"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "vvp_eto_chek",
+    "zone": "bl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "chek",
+    "at": 0.6,
+    "class": "2d"
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S03",
+  "n": 3,
+  "block": 1,
+  "t0": 15.89,
+  "t1": 23.281,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_pekarnya",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: пекарня: руки, хлеб, продажа — кульминация на «продал»"
+  },
+  "overlays": [
+   {
+    "type": "strelka",
+    "text_key": "pekar_plus",
+    "from": "left",
+    "to": "right",
+    "at": 3.0,
+    "class": "2d"
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S04_1",
+  "n": 4,
+  "block": 1,
+  "t0": 23.281,
+  "t1": 25.104,
+  "kind": "hronika",
+  "no_caption": true,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_parikmakher",
+   "motion": "slow:0.6",
+   "class": "konteyner",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: клип parikmakher, контейнер"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "scissors",
+    "text_key": "prof_plus",
+    "zone": "bl",
+    "class": "ikonka",
+    "at": 0.1
+   },
+   {
+    "type": "plashka",
+    "text_key": "prof_parikmakher",
+    "zone": "tl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   }
+  ]
+ },
+ {
+  "id": "S04_2",
+  "n": 4,
+  "block": 1,
+  "t0": 25.104,
+  "t1": 26.928,
+  "kind": "hronika",
+  "no_caption": true,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_vrach",
+   "motion": "slow:0.6",
+   "class": "konteyner",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: клип vrach, контейнер"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "med",
+    "text_key": "prof_plus",
+    "zone": "bl",
+    "class": "ikonka",
+    "at": 0.1
+   },
+   {
+    "type": "plashka",
+    "text_key": "prof_vrach",
+    "zone": "tl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   }
+  ]
+ },
+ {
+  "id": "S04_3",
+  "n": 4,
+  "block": 1,
+  "t0": 26.928,
+  "t1": 28.752,
+  "kind": "hronika",
+  "no_caption": true,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_programmist",
+   "motion": "slow:0.6",
+   "class": "konteyner",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: клип programmist, контейнер"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "code",
+    "text_key": "prof_plus",
+    "zone": "bl",
+    "class": "ikonka",
+    "at": 0.1
+   },
+   {
+    "type": "plashka",
+    "text_key": "prof_programmist",
+    "zone": "tl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   }
+  ]
+ },
+ {
+  "id": "S04_4",
+  "n": 4,
+  "block": 1,
+  "t0": 28.752,
+  "t1": 30.575,
+  "kind": "hronika",
+  "no_caption": true,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_zavod",
+   "motion": "slow:0.6",
+   "class": "konteyner",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: клип zavod, контейнер"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "steel",
+    "text_key": "prof_plus",
+    "zone": "bl",
+    "class": "ikonka",
+    "at": 0.1
+   },
+   {
+    "type": "plashka",
+    "text_key": "prof_zavod",
+    "zone": "tl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   }
+  ]
+ },
+ {
+  "id": "S05_1",
+  "n": 5,
+  "block": 1,
+  "t0": 30.575,
+  "t1": 35.566,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_proizvodstvo_montazh",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: быстрый монтаж из планов сцены 4"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 4,
+    "suffix": " · ВСЁ ВМЕСТЕ",
+    "px": 90,
+    "pos": "center",
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S05_2",
+  "n": 5,
+  "block": 1,
+  "t0": 35.566,
+  "t1": 40.556,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_bankovskoe_hranilishche",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: банковское хранилище"
+  },
+  "overlays": [
+   {
+    "type": "zapret",
+    "text_key": "ne_dengi_v_banke",
+    "zone": "center",
+    "class": "2d",
+    "at": 0.2
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S06",
+  "n": 6,
+  "block": 1,
+  "t0": 40.556,
+  "t1": 47.056,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": true,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "lovushka_zagolovok",
+    "zone": "top",
+    "px": 54,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "strelka",
+    "text_key": "lovushka_1_korotko",
+    "from": "left",
+    "to": "bl",
+    "at": 0.3,
+    "class": "2d"
+   },
+   {
+    "type": "strelka",
+    "text_key": "lovushka_2_korotko",
+    "from": "center",
+    "to": "bottom",
+    "at": 0.7,
+    "class": "2d"
+   },
+   {
+    "type": "strelka",
+    "text_key": "lovushka_3_korotko",
+    "from": "right",
+    "to": "br",
+    "at": 1.1,
+    "class": "2d"
+   }
+  ]
+ },
+ {
+  "id": "S07",
+  "n": 7,
+  "block": 2,
+  "t0": 47.056,
+  "t1": 54.18,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_staryy_velosiped",
+   "motion": "zoom_in",
+   "class": "foto",
+   "note": "УСЛОВНО: старый велосипед, фото ≥1600px",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "lovushka_1",
+    "zone": "tl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "strelka",
+    "text_key": "velosiped_summa",
+    "from": "left",
+    "to": "right",
+    "at": 0.5,
+    "class": "2d"
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S08",
+  "n": 8,
+  "block": 2,
+  "t0": 54.18,
+  "t1": 62.52,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_staryy_velosiped",
+   "motion": "zoom_in",
+   "class": "foto",
+   "note": "УСЛОВНО: тот же велосипед — продолжение сделки",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 0,
+    "px": 90,
+    "pos": "right",
+    "class": "2d",
+    "at": 0.2
+   },
+   {
+    "type": "ikonka",
+    "name": "cart",
+    "zone": "left",
+    "class": "ikonka",
+    "at": 0.2
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S09",
+  "n": 9,
+  "block": 2,
+  "t0": 62.52,
+  "t1": 71.164,
+  "kind": "split",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "photo",
+    "asset": "foto_domashnyaya_kuhnya",
+    "motion": "zoom_in",
+    "class": "konteyner",
+    "note": "УСЛОВНО: домашняя кухня, контейнер слева",
+    "full": false
+   },
+   "right": {
+    "type": "video",
+    "asset": "hronika_domashnyaya_kuhnya_b",
+    "motion": "zoom_in",
+    "class": "hronika",
+    "crop_y": 0.35,
+    "note": "УСЛОВНО: та же кухня — правая половина пока зеркалит левую"
+   }
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "lovushka_2",
+    "zone": "top",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 0,
+    "pos": "left",
+    "px": 90,
+    "class": "2d",
+    "at": 0.2
+   },
+   {
+    "type": "plashka",
+    "text_key": "doma_ne_schitaetsya",
+    "zone": "bl",
+    "class": "2d",
+    "at": 0.2
+   }
+  ]
+ },
+ {
+  "id": "S10",
+  "n": 10,
+  "block": 2,
+  "t0": 71.164,
+  "t1": 77.192,
+  "kind": "split",
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "split",
+   "left": {
+    "type": "photo",
+    "asset": "foto_domashnyaya_kuhnya",
+    "motion": "zoom_in",
+    "class": "konteyner",
+    "note": "УСЛОВНО: та же кухня — левая половина статична",
+    "full": false
+   },
+   "right": {
+    "type": "video",
+    "asset": "hronika_rynok_lotok",
+    "motion": "zoom_in",
+    "class": "hronika",
+    "crop_y": 0.35,
+    "note": "УСЛОВНО: рынок/лоток с выпечкой"
+   }
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 1,
+    "suffix": " · РАСТЁТ",
+    "pos": "right",
+    "px": 80,
+    "class": "2d",
+    "at": 0.2
+   },
+   {
+    "type": "plashka",
+    "text_key": "na_rynke_schitaetsya",
+    "zone": "br",
+    "class": "2d",
+    "at": 0.2
+   }
+  ]
+ },
+ {
+  "id": "S11",
+  "n": 11,
+  "block": 2,
+  "t0": 77.192,
+  "t1": 88.318,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "foto_1950e_chb",
+   "motion": "zoom_in",
+   "class": "konteyner",
+   "note": "УСЛОВНО: чёрно-белое фото 1950-х, обязателен контейнер",
+   "full": false
+  },
+  "overlays": [
+   {
+    "type": "citata",
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S12",
+  "n": 12,
+  "block": 2,
+  "t0": 88.318,
+  "t1": 94.126,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_uragan_navodnenie",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: ураган/затопленные улицы (NOAA/FEMA/USGS), кульминация на «снёс»"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "lovushka_3",
+    "zone": "tl",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "NOAA/FEMA, условно"
+   }
+  ]
+ },
+ {
+  "id": "S13_1",
+  "n": 13,
+  "block": 3,
+  "t0": 94.126,
+  "t1": 99.096,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_stroyka_krany",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: стройка, бетон, краны"
+  },
+  "overlays": [
+   {
+    "type": "grafik",
+    "text_key": "vvp_rastyot",
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S13_2",
+  "n": 13,
+  "block": 3,
+  "t0": 99.096,
+  "t1": 104.065,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_tysyachi_rabochih",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: тысячи рабочих, новые дома — второй клип"
+  },
+  "overlays": [
+   {
+    "type": "grafik",
+    "class": "2d",
+    "at": 0.1
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S14",
+  "n": 14,
+  "block": 3,
+  "t0": 104.065,
+  "t1": 109.279,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_stroyka_krany",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.3,
+   "note": "УСЛОВНО: стоп-кадр стройки, затемнён",
+   "darken": 0.35
+  },
+  "overlays": [
+   {
+    "type": "vesy",
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S15",
+  "n": 15,
+  "block": 3,
+  "t0": 109.279,
+  "t1": 114.093,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_tolpa_ulica",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: хроника толпы/улицы"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "delitel",
+    "text_key": "delitel",
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S16",
+  "n": 16,
+  "block": 3,
+  "t0": 114.093,
+  "t1": 121.693,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "generation_pirog_tolpa",
+   "generation": true,
+   "class": "generaciya",
+   "full": true,
+   "motion": "zoom_in",
+   "note": "ГЕНЕРАЦИЯ №1 (Codex) — следующий круг"
+  },
+  "overlays": [
+   {
+    "type": "strelka",
+    "text_key": "edoki_mnogo",
+    "from": "left",
+    "to": "tl",
+    "at": 0.3,
+    "class": "2d"
+   },
+   {
+    "type": "strelka",
+    "text_key": "edoki_malo",
+    "from": "right",
+    "to": "tr",
+    "at": 1.0,
+    "class": "2d"
+   },
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 1,
+    "suffix": " ТОНКИЙ КУСОК",
+    "pos": "center",
+    "px": 60,
+    "class": "2d",
+    "at": 2.0
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "генерация, условно"
+   }
+  ]
+ },
+ {
+  "id": "S17",
+  "n": 17,
+  "block": 3,
+  "t0": 121.693,
+  "t1": 131.135,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_shanhay_ulica",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: улицы Шанхая — общий план"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "points": [
+     {
+      "x": 0.28,
+      "y": 0.4,
+      "name": "kitay"
+     },
+     {
+      "x": 0.74,
+      "y": 0.42,
+      "name": "lyuksemburg"
+     }
+    ],
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "plashka",
+    "text_key": "na_cheloveka_kitay",
+    "zone": "bl",
+    "class": "2d",
+    "at": 2.2,
+    "allow_overlap": true
+   },
+   {
+    "type": "plashka",
+    "text_key": "na_cheloveka_lyuks",
+    "zone": "br",
+    "class": "2d",
+    "at": 2.6,
+    "allow_overlap": true
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "Всемирный банк 2024, проверить (poisk)"
+   }
+  ]
+ },
+ {
+  "id": "S18",
+  "n": 18,
+  "block": 3,
+  "t0": 131.135,
+  "t1": 137.812,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_polki_magazina",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: полки магазина (не российский), ценники"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 6,
+    "suffix": " ЦЕННИКОВ",
+    "text_key": "ceny_rastut",
+    "pos": "center",
+    "px": 70,
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S19",
+  "n": 19,
+  "block": 4,
+  "t0": 137.812,
+  "t1": 147.088,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_polki_magazina",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: тот же кадр полок"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "sharik",
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S20",
+  "n": 20,
+  "block": 4,
+  "t0": 147.088,
+  "t1": 152.187,
+  "kind": null,
+  "no_caption": true,
+  "allow_bare": false,
+  "base": {
+   "type": "photo",
+   "asset": "podlozhka_stol_ekonomista",
+   "generation": true,
+   "class": "generaciya",
+   "full": true,
+   "note": "ГЕНЕРАЦИЯ №2 (Codex) — подложка ВСЕХ контейнеров ролика, п.1.2 брифа"
+  },
+  "overlays": [
+   {
+    "type": "plashka",
+    "text_key": "spidometr_zagolovok",
+    "zone": "top",
+    "px": 44,
+    "class": "2d",
+    "at": 0.0
+   },
+   {
+    "type": "chislo",
+    "mode": "schetchik",
+    "value": 2.1,
+    "suffix": " %",
+    "pos": "center",
+    "px": 140,
+    "class": "3d",
+    "at": 0.3,
+    "note": "УСЛОВНО: 3D-спидометр — внешний рендер Blender/karta-brifing, здесь заглушка-гейт класса 3D"
+   }
+  ]
+ },
+ {
+  "id": "S21",
+  "n": 21,
+  "block": 4,
+  "t0": 152.187,
+  "t1": 159.126,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_gorod_na_zakate",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: хроника города на закате"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "plitki",
+    "class": "2d",
+    "at": 0.2
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S22",
+  "n": 22,
+  "block": 4,
+  "t0": 159.126,
+  "t1": 166.441,
+  "kind": "hronika",
+  "no_caption": false,
+  "allow_bare": true,
+  "base": {
+   "type": "video",
+   "asset": "hronika_gorod_na_zakate",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: продолжение заката"
+  },
+  "overlays": [
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ },
+ {
+  "id": "S23",
+  "n": 23,
+  "block": 4,
+  "t0": 166.441,
+  "t1": 173.191,
+  "kind": null,
+  "no_caption": false,
+  "allow_bare": false,
+  "base": {
+   "type": "video",
+   "asset": "hronika_gorod_noch_ogni",
+   "motion": "zoom_in",
+   "class": "hronika",
+   "crop_y": 0.35,
+   "note": "УСЛОВНО: финальный план — город ночью, другой кусок"
+  },
+  "overlays": [
+   {
+    "type": "prizyv",
+    "class": "2d",
+    "at": 0.3
+   },
+   {
+    "type": "caption",
+    "who": null,
+    "year": null,
+    "source": "условно"
+   }
+  ]
+ }
+]

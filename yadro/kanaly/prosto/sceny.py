@@ -110,6 +110,18 @@ def zone_xy(zone):
     }.get(zone or "bottom", (W // 2, H // 2))
 
 
+def anchor_box_center(zone, w, h):
+    """центр прямоугольника w×h для угловых/боковых зон: zone_xy отдаёт точку У КРАЯ поля (под
+    якорь-угол коробки), а не её центр — коробка фиксированного размера, посаженная центром прямо
+    на эту точку, вылетает за безопасные поля (нашлось на первой пробе раскадровки, 7-й круг)."""
+    x, y = zone_xy(zone)
+    cx = x + w / 2 if zone in ("tl", "bl", "left") else x - w / 2 if zone in ("tr", "br", "right") else x
+    cy = y + h / 2 if zone in ("tl", "tr", "top") else y - h / 2 if zone in ("bl", "br", "bottom") else y
+    cx = C.clamp(cx, SAFE_X + w / 2, W - SAFE_X - w / 2)
+    cy = C.clamp(cy, SAFE_Y + h / 2, H - SAFE_Y - h / 2)
+    return cx, cy
+
+
 def _fade_k(t, dur, fi=0.3, fo=0.3):
     return min(C.clamp(t / fi), C.clamp((dur - t) / fo) if dur > fo else 1.0)
 
@@ -232,9 +244,10 @@ def ov_plashka(ov, t, dur, frame):
         return C.done(im)
     text = _text_of(ov)
     px = int(ov.get("px", 44))
-    x, y = zone_xy(ov.get("zone", "bottom"))
+    zone = ov.get("zone", "bottom")
+    w, h = (640, 130) if zone in ("tl", "tr", "bl", "br") else (900, 150)
+    x, y = anchor_box_center(zone, w, h)
     dy = (1 - C.clamp(p * 1.4)) * 40
-    w, h = 900, 150
     rr(d, (x - w / 2, y - h / 2 + dy, x + w / 2, y + h / 2 + dy), 16, fill=INK + (int(226 * C.clamp(p)),))
     rr(d, (x - w / 2, y - h / 2 + dy, x - w / 2 + 6, y + h / 2 + dy), 4, fill=GOLD + (int(240 * C.clamp(p)),))
     if p > 0.3:
@@ -312,14 +325,16 @@ def ov_strelka(ov, t, dur, frame):
     p = C.out_cubic(C.seg(t, 0.05, 0.6))
     if p <= 0.01:
         return C.done(im)
+    to_zone = ov.get("zone") or ov.get("to") or "bottom"
     x0, y0 = zone_xy(ov.get("from", "left"))
-    x1, y1 = zone_xy(ov.get("to", ov.get("zone", "right")))
+    x1, y1 = zone_xy(to_zone)
+    lx, ly = anchor_box_center(to_zone, 520, 100)   # подпись — та же коробка, что считает гейт полей
     arrow(d, (x0, y0), (x1, y1), MINT + (int(255 * C.clamp(p * 1.3)),), 8, 24, p)
     label = _text_of(ov)
     if label and p > 0.5:
         a = int(255 * C.seg(p, 0.5, 1.0))
-        rr(d, (x1 - 230, y1 - 42, x1 + 230, y1 + 42), 14, fill=INK + (int(220 * C.seg(p, 0.5, 1.0)),))
-        txt(d, x1, y1, label, int(ov.get("px", 34)), GOLD + (a,), anchor="mm")
+        rr(d, (lx - 230, ly - 42, lx + 230, ly + 42), 14, fill=INK + (int(220 * C.seg(p, 0.5, 1.0)),))
+        txt(d, lx, ly, label, int(ov.get("px", 44)), GOLD + (a,), anchor="mm")
     return C.done(im)
 
 
