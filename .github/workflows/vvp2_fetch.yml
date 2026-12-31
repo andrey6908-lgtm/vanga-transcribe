@@ -24,11 +24,11 @@ jobs:
         run: |
           mkdir -p sverka_kulm
           n=0
-          for a in hronika_pekarnya hronika_prodazha_kaira hronika_uragan_navodnenie; do
+          for a in hronika_pekarnya hronika_prodazha_kaira hronika_uragan_navodnenie hronika_uragan_krysha; do
             n=$((n+1))
             ffmpeg -nostdin -loglevel error -i vvp2/archiv/$a.mp4 -vf "fps=1,scale=320:-1,tile=8x6" -frames:v 1 sverka_kulm/kontaktlist$n.jpg
           done
-          echo "1=hronika_pekarnya 2=hronika_prodazha_kaira 3=hronika_uragan_navodnenie" > sverka_kulm/kontaktlist-kluch.txt
+          echo "1=hronika_pekarnya 2=hronika_prodazha_kaira 3=hronika_uragan_navodnenie(Хьюстон, круг3) 4=hronika_uragan_krysha(VOA, круг3)" > sverka_kulm/kontaktlist-kluch.txt
       - name: релиз vvp2-archiv (материал отдельно от контактных листов — не по маске «*», листы не должны попасть в archiv/)
         run: |
           gh release view vvp2-archiv -R "$R" >/dev/null 2>&1 || gh release create vvp2-archiv -R "$R" -t "ВВП-2 — архив материала" -n "материал по assets.json"

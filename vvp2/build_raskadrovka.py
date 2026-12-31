@@ -8,6 +8,7 @@
 """
 import itertools
 import json
+import math
 import os
 import sys
 
@@ -40,6 +41,23 @@ def sub(n0, n1, i, k, g):
     return round(t0 + d * i, 3), round(t0 + d * (i + 1), 3)
 
 
+def rezat(n, g, doli):
+    """круг 3 п.А1 (режиссёр 31.12 ~18:40, «ни один план не длиннее 3,0с без смены кадра»): режет
+    окно реплики `n` на куски с длительностями, пропорциональными весам `doli` (приблизительные
+    секунды одного дубля — нормируются под реальное окно из timing.json, не берутся as is)."""
+    t0, t1 = g[n]; dur = t1 - t0; s = sum(doli)
+    bounds = []; acc = t0
+    for w in doli:
+        nt = acc + dur * w / s
+        bounds.append((round(acc, 3), round(nt, 3)))
+        acc = nt
+    bounds[-1] = (bounds[-1][0], round(t1, 3))
+    return bounds
+
+
+MOTION_CYCLE = ["zoom_in", "pan_l", "zoom_out", "pan_r", "detail_out"]
+
+
 def hronika(asset, note, motion="zoom_in", klass="hronika", crop_y=0.35, s0=0.0, force_container=False):
     b = {"type": "video", "asset": asset, "motion": motion, "class": "konteyner" if force_container else klass,
          "crop_y": crop_y, "s0": s0, "note": note}
@@ -48,16 +66,29 @@ def hronika(asset, note, motion="zoom_in", klass="hronika", crop_y=0.35, s0=0.0,
     return b
 
 
-def foto(asset, note, full=False, motion="zoom_in", klass="foto"):
-    return {"type": "photo", "asset": asset, "motion": motion, "class": klass, "note": note, "full": full}
+def foto(asset, note, full=False, motion="zoom_in", klass="foto", force_container=False):
+    b = {"type": "photo", "asset": asset, "motion": motion, "class": "konteyner" if force_container else klass,
+         "note": note, "full": full}
+    if force_container:
+        b["force_container"] = True
+    return b
 
 
 def kapt(who=None, year=None, source=None):
     return {"type": "caption", "who": who, "year": year, "source": source}
 
 
-def plashka(key, zone="bottom", px=44):
-    return {"type": "plashka", "text_key": key, "zone": zone, "px": px, "class": "2d", "at": 0.0}
+def plashka(key, zone="bottom", px=64, **kw):
+    ov = {"type": "plashka", "text_key": key, "zone": zone, "px": px, "class": "2d", "at": 0.0}
+    ov.update(kw)
+    return ov
+
+
+# круг 3 п.А4 (режиссёр 31.12 ~18:40): подпись «Wikimedia Commons» — ТОЛЬКО на архивных ФОТО, одна на
+# план, 28px, в углу; на хронике (видео) её не бывает вовсе — вместо неё каждый план видео несёт свою
+# плашку-заголовок (гейт yadro.proverki: ФОТО/ВИДЕО без подписи обязаны иметь no_caption+plashka).
+def zagolovok_video(key, zone="tl", px=64, series=True):
+    return plashka(key, zone=zone, px=px, series=series)
 
 
 def build(timing):
@@ -73,168 +104,292 @@ def build(timing):
             "base": base, "overlays": overlays,
         })
 
-    # 1 — пять городов; Шанхай/Дубай/Сан-Паулу — ФОТО с наездом (решение режиссёра: спутниковые
-    # таймлапсы Google Earth не брать), Нью-Йорк/Берлин — видео. Счётчик мирового ВВП ползёт по всем.
-    # s0 подобраны по контактным листам (см. доклад): у обоих исходников 0-1с — тёмный/чёрный интро-
-    # кадр (гейт «почти чёрный кадр» упал на s0=0.5 в первой пробе), у Берлина начиная с ~8с ещё и
-    # горящая надпись «DOWNTOWN MANHATTAN»/«Берлин» — окно 2.0-3.3с чистое у обоих.
-    cities = [("hronika_nyu_york", "video", "Нью-Йорк", 2.0), ("foto_shanhay", "photo", "Шанхай", None),
-              ("foto_dubay", "photo", "Дубай", None), ("hronika_berlin", "video", "Берлин", 2.0), ("foto_san_paulu", "photo", "Сан-Паулу", None)]
-    for i, (asset, typ, label, s0) in enumerate(cities):
+    # 1 — пять городов (круг 3 п.Б: подписи городов УБРАНЫ — счётчик крупнее и так несёт смысл;
+    # Берлин заменён на цветной дрон Темпельхофер Фельд, дОбор координатора 31.12 — ч/б STUDIO K
+    # подтверждён стоп-кадрами как брак на всём протяжении, снят совсем).
+    cities = [("hronika_nyu_york", "video", 1.0), ("foto_shanhay", "photo", None),
+              ("foto_dubay", "photo", None), ("hronika_berlin", "video", 1.0), ("foto_san_paulu", "photo", None)]
+    for i, (asset, typ, s0) in enumerate(cities):
         a, b = sub(1, 1, i, 5, g)
         val = 110 * (i + 1) / 5.0
-        ov = {"type": "chislo", "mode": "schetchik", "value": val, "suffix": " ТРЛН $", "px": 110,
+        ov = {"type": "chislo", "mode": "schetchik", "value": val, "suffix": " ТРЛН $",
               "class": "2d", "pos": "center", "at": 0.0}
         if i == len(cities) - 1:
             ov["text_key"] = "mir_vvp"
-        base = hronika(asset, "хроника %s" % label, s0=s0) if typ == "video" else foto(asset, "фото %s" % label, full=True)
-        add(1, base, [ov, kapt(who=label, source="Wikimedia Commons")], kind="hronika", sid="S01_%d" % (i + 1), t0=a, t1=b)
+        if typ == "video":
+            base = hronika(asset, "хроника города", s0=s0)
+            add(1, base, [ov, zagolovok_video("gorod_nyu_york" if i == 0 else "gorod_berlin")],
+                kind="hronika", sid="S01_%d" % (i + 1), no_caption=True, t0=a, t1=b)
+        else:
+            base = foto(asset, "фото города", full=True)
+            add(1, base, [ov, kapt(source="Wikimedia Commons")],
+                kind="hronika", sid="S01_%d" % (i + 1), t0=a, t1=b)
 
-    # 2 — расшифровка + чек (фото кассы — на Commons не нашлось видео ≥1080p, п. доклада poisk)
-    add(2, foto("foto_kassa_chek", "касса супермаркета (Норвегия)", full=True),
-        [plashka("vvp_eto_chek", zone="bl"), {"type": "chek", "at": 0.6, "class": "2d"}, kapt(source="Wikimedia Commons")])
+    # 2 — расшифровка + чек НА ВЕСЬ ЭКРАН + календарный счётчик (круг 3 п.Б.2: было 7с статичного
+    # фото кассы с мелкой плашкой — три плана, каждый ≤3с).
+    p2 = rezat(2, g, [1.5, 2.85, 2.52])
+    add(2, foto("foto_kassa_chek", "касса супермаркета (Норвегия), наезд", motion="detail_out", full=True),
+        [plashka("vvp_eto_chek", zone="bl"), kapt(source="Wikimedia Commons")],
+        sid="S02_1", t0=p2[0][0], t1=p2[0][1])
+    add(2, foto("foto_kassa_chek", "та же касса — фон под чеком на весь экран", full=True),
+        [{"type": "chek", "at": 0.05, "class": "2d"}, kapt(source="Wikimedia Commons")],
+        sid="S02_2", t0=p2[1][0], t1=p2[1][1])
+    base2c = foto("foto_kassa_chek", "та же касса — фон под календарём", motion="zoom_out", full=True)
+    base2c["darken"] = 0.55
+    add(2, base2c, [{"type": "kalendar", "class": "2d", "at": 0.0}, kapt(source="Wikimedia Commons")],
+        sid="S02_3", t0=p2[2][0], t1=p2[2][1])
 
-    # 3 — пекарь: выпечка (Армения) на «испёк»/«продал» — ДОПУЩЕНИЕ (контактный лист kontaktlist2.jpg
-    # вскрыл: заявленное «Уличные торговцы Каира» — субтитрированное интервью (горящий английский
-    # текст в кадре, ни одной секунды реальной передачи товара) — материал не годится вообще, не
-    # только кульминация; убран отовсюду (сцены 3,9,10), держит и «испёк», и «продал» один и тот же
-    # чистый клип пекарни на разных секундах. Нужен новый поиск клипа «продажа/рынок» без субтитров.
-    a, b = sub(3, 3, 0, 2, g)
-    add(3, hronika("hronika_pekarnya", "выпечка хлеба, Армения", s0=6.0),
-        [kapt(source="Wikimedia Commons, Армения")], sid="S03_1", t0=a, t1=b)
-    a, b = sub(3, 3, 1, 2, g)
-    add(3, hronika("hronika_pekarnya", "та же выпечка, другая секунда — ДОПУЩЕНИЕ, см. доклад", s0=24.0),
-        [{"type": "strelka", "text_key": "pekar_plus", "from": "left", "to": "right", "at": 0.3, "class": "2d"},
-         kapt(source="Wikimedia Commons, Армения")], sid="S03_2", t0=a, t1=b)
+    # 3 — пекарь: руки/тесто крупно → хлеб из печи → продажа (круг 3 п.Б.3: три плана вместо двух
+    # статичных по 3,6/4,5с). Контактный лист kontaktlist2.jpg (круг 2) забраковал «торговцев
+    # Каира» целиком (субтитрированное интервью) — держит один клип пекарни на разных секундах;
+    # точная секунда продажи хлеба на рынке (materialy-dobor.json «3/10», Borough/Greenwich Market,
+    # 17-82 мин видео) НЕ найдена дОбором — остаётся ДОПУЩЕНИЕ до досмотра длинного ролика.
+    p3 = rezat(3, g, [2.4, 2.4, 2.39])
+    add(3, hronika("hronika_pekarnya", "руки и тесто, крупный кроп", motion="detail_out", s0=6.0),
+        [zagolovok_video("pekarnya_zagolovok")], sid="S03_1", no_caption=True, t0=p3[0][0], t1=p3[0][1])
+    add(3, hronika("hronika_pekarnya", "хлеб из печи, другая секунда", s0=14.0),
+        [zagolovok_video("pekarnya_zagolovok")], sid="S03_2", no_caption=True, t0=p3[1][0], t1=p3[1][1])
+    add(3, hronika("hronika_pekarnya", "продажа — ДОПУЩЕНИЕ, нужен досмотр рынка (materialy-dobor п.4)", s0=24.0),
+        [zagolovok_video("pekarnya_zagolovok"),
+         {"type": "strelka", "text_key": "pekar_plus", "from": "left", "to": "right", "at": 0.3, "class": "2d"}],
+        sid="S03_3", no_caption=True, t0=p3[2][0], t1=p3[2][1])
 
-    # 4 — четыре профессии в контейнерах, три раскладки по кругу (решение режиссёра п.4)
-    profs = [("hronika_parikmakher", "scissors", "prof_parikmakher", 2.0), ("hronika_vrach", "med", "prof_vrach", 2.0),
-             ("hronika_programmist", "code", "prof_programmist", 1.0), ("hronika_zavod", "steel", "prof_zavod", 4.0)]
+    # 4 — четыре профессии в контейнерах ≥60% ширины (круг 3 п.Б.4): парикмахер и врач заменены
+    # дОбором координатора — парикмахер резче (US Navy Boot Camp, 1080p PD), врач — видео нигде не
+    # нашлось (поиск исчерпан), вместо CDC-слайда — ФОТО стетоскопа в контейнере (без лица/расы —
+    # правило о чёрных людях в стоке сняло обе найденные фото-альтернативы, решение координатора).
+    profs = [("hronika_parikmakher", "video", "scissors", "prof_parikmakher", 377.0),
+             ("foto_vrach_stetoskop", "photo", "med", "prof_vrach", None),
+             ("hronika_programmist", "video", "code", "prof_programmist", 1.0),
+             ("hronika_zavod", "video", "steel", "prof_zavod", 4.0)]
     scene4_assets = [p[0] for p in profs]
-    for i, (asset, ikon, key, s0) in enumerate(profs):
+    for i, (asset, typ, ikon, key, s0) in enumerate(profs):
         a, b = sub(4, 4, i, 4, g)
-        base = hronika(asset, "контейнер: " + key, motion="slow:0.6", s0=s0, force_container=True)
+        if typ == "video":
+            base = hronika(asset, "контейнер: " + key, motion="slow:0.6", s0=s0, force_container=True)
+        else:
+            base = foto(asset, "контейнер: " + key, force_container=True)
         base["layout"] = next(LAYOUTS)
         add(4, base, [{"type": "ikonka", "name": ikon, "text_key": "prof_plus", "zone": "bl", "class": "ikonka", "at": 0.1},
                       plashka(key, zone="tl")],
             kind="hronika", sid="S04_%d" % (i + 1), no_caption=True, t0=a, t1=b)
 
-    # 5 — мозаика из плиток сцены 4, схлопывается в цифру (решение режиссёра п.3) + «не деньги в банке»
-    a, b = sub(5, 5, 0, 2, g)
-    add(5, {"type": "none", "class": "2d"},
-        [{"type": "mozaika", "assets": scene4_assets, "n": 32, "cell": 110, "assemble": 0.8, "class": "2d", "at": 0.0},
-         {"type": "chislo", "mode": "schetchik", "value": 4, "suffix": " · ВСЁ ВМЕСТЕ", "px": 90, "pos": "center",
-          "class": "2d", "at": 0.95}],
-        kind="hronika", sid="S05_1", allow_bare=True, t0=a, t1=b)
-    a, b = sub(5, 5, 1, 2, g)
-    add(5, foto("foto_bankovskoe_hranilishche", "хранилище ФРБ Кливленда", full=True),
-        [{"type": "zapret", "text_key": "ne_dengi_v_banke", "zone": "center", "class": "2d", "at": 0.2}, kapt(source="Wikimedia Commons")],
-        kind="hronika", sid="S05_2", t0=a, t1=b)
+    # 5 — мозаика 8×4 НА ВЕСЬ КАДР схлопывается в ОДНУ цифру (круг 3 п.Б.5 — были надписи
+    # «N · ВСЁ ВМЕСТЕ» по плитке, убраны совсем) + «не деньги в банке» (максимум 2с, было статично
+    # 4,8с); 4 плана вместо 2 — тот же диапазон реплики длиннее описанного ритма (речь длится 9,68с).
+    p5 = rezat(5, g, [2.6, 2.2, 2.0, 2.88])
+    mozaika_ov = [{"type": "mozaika", "assets": scene4_assets, "cols": 8, "n": 32, "assemble": 0.8, "class": "2d", "at": 0.0},
+                  {"type": "chislo", "mode": "schetchik", "value": 112, "suffix": " ТРЛН $", "px": 220,
+                   "pos": "center", "class": "2d", "at": 1.3}]
+    add(5, {"type": "none", "class": "2d"}, mozaika_ov, kind="hronika", sid="S05_1", t0=p5[0][0], t1=p5[0][1])
+    add(5, {"type": "none", "class": "2d"}, mozaika_ov, kind="hronika", sid="S05_2", t0=p5[1][0], t1=p5[1][1])
+    add(5, foto("foto_bankovskoe_hranilishche", "хранилище ФРБ Кливленда — крест", full=True),
+        [{"type": "zapret", "text_key": "ne_dengi_v_banke", "zone": "center", "class": "2d", "at": 0.1},
+         kapt(source="Wikimedia Commons")], sid="S05_3", t0=p5[2][0], t1=p5[2][1])
+    add(5, foto("foto_bankovskoe_hranilishche", "хранилище — держим крест", motion="zoom_out", full=True),
+        [{"type": "zapret", "text_key": "ne_dengi_v_banke", "zone": "center", "class": "2d", "at": 0.0},
+         kapt(source="Wikimedia Commons")], sid="S05_4", t0=p5[3][0], t1=p5[3][1])
 
-    # 6 — три ловушки на подложке генерации №2 (частицы НЕ брать — решение режиссёра п. «материал»)
-    add(6, {"type": "photo", "asset": "generation_podlozhka", "generation": True, "class": "generaciya", "full": True,
-            "note": "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"},
-        [plashka("lovushka_zagolovok", zone="top", px=54),
-         {"type": "strelka", "text_key": "lovushka_1_korotko", "from": "left", "to": "bl", "at": 0.3, "class": "2d"},
-         {"type": "strelka", "text_key": "lovushka_2_korotko", "from": "center", "to": "bottom", "at": 0.7, "class": "2d"},
-         {"type": "strelka", "text_key": "lovushka_3_korotko", "from": "right", "to": "br", "at": 1.1, "class": "2d"}],
-        no_caption=True)
+    # 6 — три ловушки на подложке генерации №2 (круг 3 п.Б.6: было 6,2с одного кадра — максимум 3с
+    # на кусок требует ТРЁХ планов, не двух, при окне 6,2с; лейбл-заголовок держится series — не
+    # три отдельных показа подряд).
+    p6 = rezat(6, g, [1, 1, 1])
+    gen6_note = "ГЕНЕРАЦИЯ №2 — фон сцены 6 (режиссёр: файл с частицами не брать)"
+    add(6, {"type": "photo", "asset": "generation_podlozhka", "generation": True, "class": "generaciya", "full": True, "note": gen6_note},
+        [plashka("lovushka_zagolovok", zone="top", px=56),
+         {"type": "strelka", "text_key": "lovushka_1_korotko", "from": "left", "to": "bl", "at": 0.25, "class": "2d"},
+         {"type": "strelka", "text_key": "lovushka_2_korotko", "from": "center", "to": "bottom", "at": 0.55, "class": "2d"},
+         {"type": "strelka", "text_key": "lovushka_3_korotko", "from": "right", "to": "br", "at": 0.85, "class": "2d"}],
+        no_caption=True, sid="S06_1", t0=p6[0][0], t1=p6[0][1])
+    for i in (1, 2):
+        add(6, {"type": "photo", "asset": "generation_podlozhka", "generation": True, "class": "generaciya", "full": True,
+                "motion": ["zoom_in", "zoom_out"][i - 1], "note": gen6_note},
+            [plashka("lovushka_zagolovok", zone="top", px=56, series=True)],
+            no_caption=True, sid="S06_%d" % (i + 1), t0=p6[i][0], t1=p6[i][1])
 
-    # 7-8 — велосипед (фото ≥1600px на весь экран) + новый владелец (портрет 1950-х)
-    add(7, foto("foto_staryy_velosiped", "винтажный велосипед Schwinn 1950", full=True),
-        [plashka("lovushka_1", zone="tl"),
-         {"type": "strelka", "text_key": "velosiped_summa", "from": "left", "to": "right", "at": 0.5, "class": "2d"},
-         kapt(source="Wikimedia Commons")])
-    add(8, foto("foto_1950e_zhenschina", "портрет, 1950-е (Fortepan)", full=True),
-        [{"type": "chislo", "mode": "schetchik", "value": 0, "px": 90, "pos": "right", "class": "2d", "at": 0.2},
-         {"type": "ikonka", "name": "cart", "zone": "left", "class": "ikonka", "at": 0.2},
-         kapt(source="Fortepan / Wikimedia Commons")])
+    # 7 — велосипед: деталь → общий план с ДВУМЯ людьми (круг 3 п.Б.7-8, дОбор координатора 31.12,
+    # пара Б: фон «не важен», по пояс в круглые контейнеры) → счётчик ВВП «0».
+    p7 = rezat(7, g, [1.7, 2.6, 2.6])
+    add(7, foto("foto_staryy_velosiped", "деталь — руль/колесо, крупный кроп", motion="detail_out", full=True),
+        [kapt(source="Wikimedia Commons")], sid="S07_1", t0=p7[0][0], t1=p7[0][1])
+    # portret — на самых краях (edge_left/edge_right), чтобы не пересекаться со стрелкой/счётчиком
+    # по центру (гейт «текст на текст», найдено на первой пробе круга 3)
+    lyudi_ov = [{"type": "portret", "asset": "foto_sosed", "zone": "edge_left", "text_key": "chelovek_sosed", "class": "foto", "at": 0.1},
+                {"type": "portret", "asset": "foto_ty", "zone": "edge_right", "text_key": "chelovek_ty", "class": "foto", "at": 0.3}]
+    add(7, foto("foto_staryy_velosiped", "общий план с людьми", motion="zoom_out", full=True),
+        [plashka("lovushka_1", zone="tl", px=44),   # длинная строка — px пониже (п.А3: 64px — минимум для коротких ярлыков)
+         {"type": "strelka", "text_key": "velosiped_summa", "from": "left", "to": "bottom", "at": 0.5, "class": "2d"},
+         kapt(source="Wikimedia Commons")] + lyudi_ov,
+        sid="S07_2", t0=p7[1][0], t1=p7[1][1])
+    add(7, foto("foto_staryy_velosiped", "общий план — счётчик ВВП не шелохнулся", full=True),
+        [{"type": "chislo", "mode": "schetchik", "value": 0, "px": 200, "pos": "center", "class": "2d", "at": 0.2},
+         kapt(source="Wikimedia Commons")] + lyudi_ov,
+        sid="S07_3", t0=p7[2][0], t1=p7[2][1])
 
-    # 9-10 — пирожки, экран пополам: кухня 1952 слева (контейнер), рынок Каира справа
-    add(9, {"type": "split",
-            "left": foto("foto_kuhnya_1952", "кухня 1952, контейнер слева", klass="konteyner"),
-            "right": hronika("hronika_pekarnya", "ДОПУЩЕНИЕ — замена рынка Каира (см. доклад)", s0=14.0)},
-        [plashka("lovushka_2", zone="top"),
-         {"type": "chislo", "mode": "schetchik", "value": 0, "pos": "left", "px": 90, "class": "2d", "at": 0.2},
-         {"type": "plashka", "text_key": "doma_ne_schitaetsya", "zone": "bl", "class": "2d", "at": 0.2}],
-        kind="split")
-    add(10, {"type": "split",
-             "left": foto("foto_kuhnya_1952", "та же кухня — статична", klass="konteyner"),
-             "right": hronika("hronika_pekarnya", "ДОПУЩЕНИЕ — продолжение замены", s0=16.0)},
-        [{"type": "chislo", "mode": "schetchik", "value": 1, "suffix": " · РАСТЁТ", "pos": "right", "px": 80,
-          "class": "2d", "at": 0.2},
-         {"type": "plashka", "text_key": "na_rynke_schitaetsya", "zone": "br", "class": "2d", "at": 0.2}],
-        kind="split")
+    # 8 — портрет 1950-х, счётчик «0» держится и дрожит (круг 3: было 8с одного кадра — 3 плана)
+    p8 = rezat(8, g, [1, 1, 1])
+    for i, (a, b) in enumerate(p8):
+        add(8, foto("foto_1950e_zhenschina", "портрет, 1950-е (Fortepan), план %d" % (i + 1),
+                    motion=["zoom_in", "pan_l", "detail_out"][i], full=True),
+            [{"type": "chislo", "mode": "schetchik", "value": 0, "px": 200, "pos": "right", "class": "2d", "at": 0.2},
+             {"type": "ikonka", "name": "cart", "zone": "left", "class": "ikonka", "at": 0.2, "series": True},
+             kapt(source="Fortepan / Wikimedia Commons")],
+            sid="S08_%d" % (i + 1), t0=a, t1=b)
 
-    # 11 — шутка про домработницу — ДРУГОЙ кадр 1950-х (не повтор сцены 8, решение режиссёра)
-    add(11, foto("foto_1950e_domashnyaya_rabota", "домашняя работа, ок.1942 (NARA, PD) — другой кадр", klass="konteyner"),
-        [{"type": "citata", "class": "2d", "at": 0.3}, kapt(source="NARA (общественное достояние)")])
+    # 9-10 — пирожки, экран пополам (split — вне гейта обязательной подписи, п. yadro.proverki);
+    # круг 3: 8,38с/5,73с одного плана каждый — дробим на куски ≤3с тем же содержанием (другая
+    # секунда рынка/другой кроп кухни). Market (Borough/Greenwich, materialy-dobor «3/10») —
+    # точная секунда продажи не найдена, держит прежнее ДОПУЩЕНИЕ (hronika_pekarnya).
+    def split9(i, s0r):
+        return {"type": "split",
+                "left": foto("foto_kuhnya_1952", "кухня 1952, контейнер слева", klass="konteyner"),
+                "right": hronika("hronika_pekarnya", "ДОПУЩЕНИЕ — замена рынка (см. доклад)", s0=s0r)}
+    p9 = rezat(9, g, [1, 1, 1])
+    ov9 = [plashka("lovushka_2", zone="top", px=44, series=True),   # длинная строка — px пониже
+           {"type": "chislo", "mode": "schetchik", "value": 0, "pos": "left", "px": 140, "class": "2d", "at": 0.2},
+           {"type": "plashka", "text_key": "doma_ne_schitaetsya", "zone": "bl", "class": "2d", "at": 0.2, "series": True}]
+    for i, (a, b) in enumerate(p9):
+        add(9, split9(i, 14.0 + i), ov9, kind="split", sid="S09_%d" % (i + 1), t0=a, t1=b)
+    p10 = rezat(10, g, [1, 1])
+    ov10 = [{"type": "chislo", "mode": "schetchik", "value": 1, "suffix": " · РАСТЁТ", "pos": "right", "px": 120,
+             "class": "2d", "at": 0.2},
+            {"type": "plashka", "text_key": "na_rynke_schitaetsya", "zone": "br", "class": "2d", "at": 0.2, "series": True}]
+    for i, (a, b) in enumerate(p10):
+        add(10, split9(i, 17.0 + i), ov10, kind="split", sid="S10_%d" % (i + 1), t0=a, t1=b)
 
-    # 12 — ураган (кульминация «снёс» — по контактному листу)
-    add(12, hronika("hronika_uragan_navodnenie", "волны урагана Ирма, Сент-Люсия", s0=10.0),
-        [plashka("lovushka_3", zone="tl"), kapt(source="Wikimedia Commons")])
+    # 11 — шутка про домработницу — ДРУГОЙ кадр 1950-х (круг 3: было 10,8с одного плана — фото
+    # держится, карточка-цитата появляется и держится отдельными планами, крупнее).
+    p11 = rezat(11, g, [1, 1, 1, 1])
+    base11 = lambda m: foto("foto_1950e_domashnyaya_rabota", "домашняя работа, ок.1942 (NARA, PD)" + m, klass="konteyner")
+    add(11, base11(""), [kapt(source="NARA (общественное достояние)")], sid="S11_1", t0=p11[0][0], t1=p11[0][1])
+    for i in (1, 2, 3):
+        a, b = p11[i]
+        add(11, base11(" — %d" % (i + 1)), [{"type": "citata", "class": "2d", "at": 0.1},
+                                             kapt(source="NARA (общественное достояние)")],
+            sid="S11_%d" % (i + 1), t0=a, t1=b)
 
-    # 13 — стройка после урагана, график ВВП ползёт вверх
-    a, b = sub(13, 13, 0, 2, g)
-    add(13, hronika("hronika_stroyka_krany", "стройка, Чикаго", s0=2.0),
-        [{"type": "grafik", "text_key": "vvp_rastyot", "class": "2d", "at": 0.3}, kapt(source="Wikimedia Commons")], sid="S13_1", t0=a, t1=b)
-    a, b = sub(13, 13, 1, 2, g)
-    add(13, hronika("hronika_tysyachi_rabochih", "стройка с рабочими, Лондон", s0=2.0),
-        [{"type": "grafik", "class": "2d", "at": 0.1}, kapt(source="Wikimedia Commons")], sid="S13_2", t0=a, t1=b)
+    # 12 — ураган: ДВА клипа (круг 3 + дОбор координатора 31.12 — решение «брать оба»): крыша под
+    # тайфуном Mangkhut (VOA, «снёс половину города») → затопленная улица Хьюстона («люди в беде»),
+    # вместо спокойного пляжа Ирмы.
+    p12 = rezat(12, g, [2.6, 2.97])
+    add(12, hronika("hronika_uragan_krysha", "тайфун Mangkhut — ветер срывает крышу", s0=6.0),
+        [zagolovok_video("lovushka_3")], sid="S12_1", no_caption=True, t0=p12[0][0], t1=p12[0][1])
+    add(12, hronika("hronika_uragan_navodnenie", "затопленная улица, Хьюстон (ураган Харви)", s0=0.5),
+        [zagolovok_video("lovushka_3")], sid="S12_2", no_caption=True, t0=p12[1][0], t1=p12[1][1])
 
-    # 14 — весы: созидание vs беда (тот же кадр стройки, другая секунда — п. доклада poisk)
-    base14 = hronika("hronika_stroyka_krany", "стоп-кадр стройки, затемнён", crop_y=0.3, s0=8.0)
-    base14["darken"] = 0.35
-    add(14, base14, [{"type": "vesy", "class": "2d", "at": 0.3}, kapt(source="Wikimedia Commons")])
+    # 13 — стройка после урагана, график ВВП ползёт вверх (круг 3: 2×4,82с — дробим на 4×~2,4с)
+    for half, (asset, s0_base) in enumerate((("hronika_stroyka_krany", 2.0), ("hronika_tysyachi_rabochih", 2.0))):
+        a0, b0 = sub(13, 13, half, 2, g)
+        pk = [(round(a0 + (b0 - a0) * i / 2, 3), round(a0 + (b0 - a0) * (i + 1) / 2, 3)) for i in range(2)]
+        pk[-1] = (pk[-1][0], round(b0, 3))
+        for i, (a, b) in enumerate(pk):
+            ov = [zagolovok_video("stroyka_zagolovok")]
+            if i == 1:
+                ov.append({"type": "grafik", "text_key": "vvp_rastyot" if half == 0 else None, "class": "2d", "at": 0.1})
+            add(13, hronika(asset, "стройка, план %d.%d" % (half + 1, i + 1), s0=s0_base + i * 2.0),
+                ov, no_caption=True, sid="S13_%d_%d" % (half + 1, i + 1), t0=a, t1=b)
 
-    # 15 — делитель на число людей
-    add(15, hronika("hronika_tolpa_ulica", "пешеходы, Глазго", s0=5.0),
-        [{"type": "chislo", "mode": "delitel", "text_key": "delitel", "class": "2d", "at": 0.3}, kapt(source="Wikimedia Commons")])
+    # 14 — весы: созидание vs беда (круг 3: 4,91с одного плана — 2 плана ≤2,46с)
+    p14 = rezat(14, g, [1, 1])
+    for i, (a, b) in enumerate(p14):
+        base14 = hronika("hronika_stroyka_krany", "стоп-кадр стройки, затемнён, план %d" % (i + 1), crop_y=0.3, s0=8.0 + i * 2.0)
+        base14["darken"] = 0.35
+        ov = [zagolovok_video("vesy_zagolovok")]
+        if i == 1:
+            ov.append({"type": "vesy", "class": "2d", "at": 0.1})
+        add(14, base14, ov, no_caption=True, sid="S14_%d" % (i + 1), t0=a, t1=b)
 
-    # 16 — генерация №1: пирог и толпа с тарелками
-    add(16, {"type": "photo", "asset": "generation_pirog", "generation": True, "class": "generaciya",
-             "full": True, "motion": "zoom_in", "note": "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)"},
-        [{"type": "strelka", "text_key": "edoki_mnogo", "from": "left", "to": "tl", "at": 0.3, "class": "2d"},
-         {"type": "strelka", "text_key": "edoki_malo", "from": "right", "to": "tr", "at": 1.0, "class": "2d"},
-         {"type": "chislo", "mode": "schetchik", "value": 1, "suffix": " ТОНКИЙ КУСОК", "pos": "center", "px": 60,
-          "class": "2d", "at": 2.0},
-         kapt(source="генерация Codex")])
+    # 15 — делитель на число людей (круг 3: 4,57с одного плана — 2 плана ≤2,29с)
+    p15 = rezat(15, g, [1, 1])
+    for i, (a, b) in enumerate(p15):
+        ov = [zagolovok_video("lyudi_zagolovok")]
+        if i == 1:
+            ov.append({"type": "chislo", "mode": "delitel", "text_key": "delitel", "class": "2d", "at": 0.2})
+        add(15, hronika("hronika_tolpa_ulica", "пешеходы, Глазго, план %d" % (i + 1), s0=5.0 + i * 1.5),
+            ov, no_caption=True, sid="S15_%d" % (i + 1), t0=a, t1=b)
 
-    # 17 — Китай vs Люксембург: НАСТОЯЩАЯ карта (решение режиссёра п.2) на фоне улиц Шанхая
-    add(17, foto("foto_shanhay_ulica", "улицы Шанхая", full=True),
-        [{"type": "karta", "countries": [["CHN", [255, 197, 61]], ["LUX", [92, 224, 170]]],
-          "points": [{"iso": "CHN", "name": "kitay"}, {"iso": "LUX", "name": "lyuksemburg"}],
-          "class": "2d", "at": 0.3},
-         {"type": "plashka", "text_key": "na_cheloveka_kitay", "zone": "bl", "class": "2d", "at": 2.2, "allow_overlap": True},
-         {"type": "plashka", "text_key": "na_cheloveka_lyuks", "zone": "br", "class": "2d", "at": 2.6, "allow_overlap": True},
-         kapt(source="Natural Earth · Всемирный банк 2024")])
+    # 16 — генерация №1: пирог и толпа с тарелками (круг 3: 7,3с одного плана — 3 плана ≤2,44с,
+    # наложения — на последнем, времена «at» пересчитаны под укороченную длительность)
+    p16 = rezat(16, g, [1, 1, 1])
+    gen16_note = "ГЕНЕРАЦИЯ №1 (Codex, принята режиссёром)"
+    for i, (a, b) in enumerate(p16):
+        ov = [kapt(source="генерация Codex")]
+        if i == len(p16) - 1:
+            ov = [{"type": "strelka", "text_key": "edoki_mnogo", "from": "left", "to": "tl", "at": 0.15, "class": "2d"},
+                  {"type": "strelka", "text_key": "edoki_malo", "from": "right", "to": "tr", "at": 0.6, "class": "2d"},
+                  {"type": "chislo", "mode": "schetchik", "value": 1, "suffix": " ТОНКИЙ КУСОК", "pos": "center", "px": 70,
+                   "class": "2d", "at": 1.3}, kapt(source="генерация Codex")]
+        add(16, {"type": "photo", "asset": "generation_pirog", "generation": True, "class": "generaciya",
+                 "full": True, "motion": ["zoom_in", "pan_r", "zoom_in"][i], "note": gen16_note},
+            ov, sid="S16_%d" % (i + 1), t0=a, t1=b)
 
-    # 18 — полки магазина (фото — на Commons не нашлось видео, п. доклада poisk), ценники растут
-    add(18, foto("foto_polki_magazina", "полки магазина, Вермонт (не российский)", full=True),
-        [{"type": "chislo", "mode": "schetchik", "value": 6, "suffix": " ЦЕННИКОВ", "text_key": "ceny_rastut",
-          "pos": "center", "px": 70, "class": "2d", "at": 0.3}, kapt(source="Wikimedia Commons")])
+    # 17 — Китай vs Люксембург: настоящая карта (круг 3: 9,14с одного плана — 4 плана ≤2,29с)
+    p17 = rezat(17, g, [1, 1, 1, 1])
+    for i, (a, b) in enumerate(p17):
+        ov = [kapt(source="Natural Earth · Всемирный банк 2024")]
+        if i == len(p17) - 1:
+            ov = [{"type": "karta", "countries": [["CHN", [255, 197, 61]], ["LUX", [92, 224, 170]]],
+                   "points": [{"iso": "CHN", "name": "kitay"}, {"iso": "LUX", "name": "lyuksemburg"}],
+                   "class": "2d", "at": 0.1},
+                  {"type": "plashka", "text_key": "na_cheloveka_kitay", "zone": "bl", "class": "2d", "at": 1.2, "allow_overlap": True},
+                  {"type": "plashka", "text_key": "na_cheloveka_lyuks", "zone": "br", "class": "2d", "at": 1.5, "allow_overlap": True},
+                  kapt(source="Natural Earth · Всемирный банк 2024")]
+        add(17, foto("foto_shanhay_ulica", "улицы Шанхая, план %d" % (i + 1), motion=["zoom_in", "pan_l", "zoom_out", "pan_r"][i], full=True),
+            ov, sid="S17_%d" % (i + 1), t0=a, t1=b)
 
-    # 19 — тот же кадр, шарик надувается/сдувается (деньгах — не рублях)
-    add(19, foto("foto_polki_magazina", "тот же кадр полок", full=True),
-        [{"type": "chislo", "mode": "sharik", "class": "2d", "at": 0.3}, kapt(source="Wikimedia Commons")])
+    # 18 — полки магазина, ценники растут (круг 3: 6,44с одного плана — 3 плана ≤2,15с)
+    p18 = rezat(18, g, [1, 1, 1])
+    for i, (a, b) in enumerate(p18):
+        ov = [kapt(source="Wikimedia Commons")]
+        if i == len(p18) - 1:
+            ov = [{"type": "chislo", "mode": "schetchik", "value": 6, "suffix": " ЦЕННИКОВ", "text_key": "ceny_rastut",
+                   "pos": "center", "px": 80, "class": "2d", "at": 0.2}, kapt(source="Wikimedia Commons")]
+        add(18, foto("foto_polki_magazina", "полки магазина, Вермонт, план %d" % (i + 1), motion=["zoom_in", "pan_l", "zoom_out"][i], full=True),
+            ov, sid="S18_%d" % (i + 1), t0=a, t1=b)
 
-    # 20 — 3D-спидометр СВОИМ рендером (решение режиссёра п.1, путь Б) — подложка приходит overlay'ем
-    # (KO.backdrop внутри ov_spidometr), base=none, чтобы не плодить второй «base=generation_podlozhka»
-    add(20, {"type": "none"},
-        [plashka("spidometr_zagolovok", zone="tl"),   # не "top" — пересекался с рамкой спидометра (гейт «текст на текст»)
-         {"type": "spidometr", "value": 2.1, "maxv": 5.0, "zone": "center", "size": 620,
-          "text_key": "spidometr_cifra", "px": 56, "class": "3d", "at": 0.3}],
-        no_caption=True, allow_bare=True)
+    # 19 — шарик надувается/сдувается (круг 3: 9,31с одного плана — 4 плана ≤2,33с; sharik — длительность
+    # относительная (p=t/dur), укорочение плана ей не мешает)
+    p19 = rezat(19, g, [1, 1, 1, 1])
+    for i, (a, b) in enumerate(p19):
+        ov = [kapt(source="Wikimedia Commons")]
+        if i == len(p19) - 1:
+            ov = [{"type": "chislo", "mode": "sharik", "class": "2d", "at": 0.1}, kapt(source="Wikimedia Commons")]
+        add(19, foto("foto_polki_magazina", "тот же кадр полок, план %d" % (i + 1), motion=["pan_r", "zoom_in", "pan_l", "zoom_out"][i], full=True),
+            ov, sid="S19_%d" % (i + 1), t0=a, t1=b)
 
-    # 21-22 — финал (один визуальный план на оба, брифом и предписано) + 23 призыв, другой кусок
+    # 20 — 3D-спидометр (круг 3: 4,88с одного плана — 2 плана ≤2,44с; base=none, поэтому спидометр —
+    # на КАЖДОМ куске (full_on_every), иначе план без него был бы чёрным, п.А5)
+    p20 = rezat(20, g, [1, 1])
+    for i, (a, b) in enumerate(p20):
+        add(20, {"type": "none"},
+            [plashka("spidometr_zagolovok", zone="tl", series=True),
+             {"type": "spidometr", "value": 2.1, "maxv": 5.0, "zone": "center", "size": 620,
+              "text_key": "spidometr_cifra", "px": 56, "class": "3d", "at": 0.2}],
+            no_caption=True, sid="S20_%d" % (i + 1), t0=a, t1=b)
+
+    # 21-22 — финал (один визуальный план на оба, брифом предписано) — круг 3: 13,65с суммарно,
+    # дробим на 5 планов ≤2,73с, итоговая плитка-цифра — на последнем.
     a21, _ = g[21]; _, b22 = g[22]
-    add(21, foto("foto_gorod_zakat", "Шанхай, скайлайн на закате", full=True),
-        [{"type": "chislo", "mode": "plitki", "class": "2d", "at": 0.2}, kapt(source="Wikimedia Commons")],
-        kind="hronika", sid="S21_22", t0=a21, t1=b22)
-    # s0=20 — первые 5с исходника оказались чёрной титульной карточкой «Sunset Time Lapse» (контактный
-    # лист); сюжет на самом деле горы/озеро на закате, не город — ДОПУЩЕНИЕ, см. доклад.
-    add(23, hronika("hronika_gorod_noch", "закат над горами/озером (не город — см. доклад)", s0=20.0),
-        [{"type": "prizyv", "class": "2d", "at": 0.3}, kapt(source="Wikimedia Commons")])
+    dur2122 = b22 - a21
+    k2122 = max(1, math.ceil(dur2122 / 2.9 - 1e-6))
+    p2122 = [(round(a21 + dur2122 * i / k2122, 3), round(a21 + dur2122 * (i + 1) / k2122, 3)) for i in range(k2122)]
+    p2122[-1] = (p2122[-1][0], round(b22, 3))
+    for i, (a, b) in enumerate(p2122):
+        ov = [kapt(source="Wikimedia Commons")]
+        if i == len(p2122) - 1:
+            ov = [{"type": "chislo", "mode": "plitki", "class": "2d", "at": 0.2}, kapt(source="Wikimedia Commons")]
+        add(21, foto("foto_gorod_zakat", "Шанхай, скайлайн на закате, план %d" % (i + 1), motion=["zoom_in", "pan_l", "zoom_out", "pan_r", "zoom_in"][i % 5], full=True),
+            ov, kind="hronika", sid="S21_22_%d" % (i + 1), t0=a, t1=b)
+
+    # 23 — призыв к подписке (круг 3 + дОбор координатора 31.12: Найроби, таймлапс-портрет вместо
+    # гор/озера — «закат над городом», не город-метафора; фрагмент 75-95с подтверждён стоп-кадрами)
+    p23 = rezat(23, g, [1, 1, 1])
+    for i, (a, b) in enumerate(p23):
+        ov = [zagolovok_video("zakrytie_zagolovok")]
+        if i == len(p23) - 1:
+            ov.append({"type": "prizyv", "class": "2d", "at": 0.3})
+        add(23, hronika("hronika_gorod_noch", "Найроби, закат над скайлайном, план %d" % (i + 1), s0=78.0 + i * 1.5),
+            ov, no_caption=True, sid="S23_%d" % (i + 1), t0=a, t1=b)
 
     _auto_sounds(frames)
     return sorted(frames, key=lambda f: f["t0"])
@@ -242,18 +397,22 @@ def build(timing):
 
 ZVUK_PO_TIPU = {"chislo": "schelchok", "strelka": "svush", "zapret": "udar", "vesy": "gul",
                 "grafik": "podyom", "chek": "hlopok", "karta": "schelchok", "citata": "hlopok",
-                "prizyv": "podyom", "spidometr": "svush", "mozaika": "svush"}
+                "prizyv": "podyom", "spidometr": "svush", "mozaika": "svush", "plashka": "svush",
+                "ikonka": "schelchok", "kalendar": "schelchok", "portret": "svush"}
 
 
 def _auto_sounds(frames):
-    """один звук на план по первому подходящему наложению — «на каждое движение элемента звук»
-    (п.2 брифа), без ручной расстановки по каждой сцене."""
+    """круг 3 п.А6 (режиссёр 31.12 ~18:40, «на каждое появление элемента — звук», ≥25 событий в
+    минуту в докладе) — ОДИН звук на КАЖДОЕ наложение плана (не только на первое, как в круге 2),
+    на его «at»; несколько наложений одного плана — несколько звуков на разных секундах."""
     for f in frames:
+        sounds = []
         for ov in f.get("overlays", []):
             name = ZVUK_PO_TIPU.get(ov.get("type"))
             if name:
-                f["sounds"] = [{"name": name, "t": float(ov.get("at", 0.0))}]
-                break
+                sounds.append({"name": name, "t": float(ov.get("at", 0.0))})
+        if sounds:
+            f["sounds"] = sounds
 
 
 def main():

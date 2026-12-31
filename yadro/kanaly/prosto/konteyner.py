@@ -79,18 +79,19 @@ def render(layout, src_img_fn, src_size, t, dur, out_w, out_h, dim=0.0):
         bg = C.fade(bg, 1 - min(float(dim), 0.7))
     canvas = bg.convert("RGBA")
     frame_img = src_img_fn(0.0)   # контейнер — текущий кадр источника (без доп. смещения по времени)
+    # круг 3 п.Б.4 (режиссёр 31.12 ~18:40): окна контейнеров — не меньше 60% ширины кадра (было 50-56%)
     if layout == "naklon":
-        ww = int(out_w * 0.50); wh = int(ww * 9 / 16)
-        _window(canvas, frame_img, t, dur, int(out_w * 0.62), out_h // 2, ww, wh, angle=-6.0)
+        ww = int(out_w * 0.60); wh = int(ww * 9 / 16)
+        _window(canvas, frame_img, t, dur, int(out_w * 0.60), out_h // 2, ww, wh, angle=-6.0)
     elif layout == "dva_okna":   # диптих одного источника — широкий план слева, крупный план справа
-        ww = int(out_w * 0.34); wh = int(ww * 9 / 16)
+        ww = int(out_w * 0.40); wh = int(ww * 9 / 16)
         fw, fh = frame_img.size
         tight = frame_img.crop((int(fw * 0.22), int(fh * 0.12), int(fw * 0.78), int(fh * 0.88)))
-        _window(canvas, frame_img, t, dur, int(out_w * 0.24), out_h // 2, ww, wh)
-        _window(canvas, tight, t, dur, int(out_w * 0.76), out_h // 2, ww, wh)
+        _window(canvas, frame_img, t, dur, int(out_w * 0.25), out_h // 2, ww, wh)
+        _window(canvas, tight, t, dur, int(out_w * 0.75), out_h // 2, ww, wh)
     else:   # okno
-        ww = int(out_w * 0.56); wh = int(ww * 9 / 16)
-        _window(canvas, frame_img, t, dur, int(out_w * 0.60), out_h // 2, ww, wh)
+        ww = int(out_w * 0.62); wh = int(ww * 9 / 16)
+        _window(canvas, frame_img, t, dur, int(out_w * 0.58), out_h // 2, ww, wh)
     return canvas.convert("RGB")
 
 

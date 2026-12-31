@@ -22,8 +22,15 @@ import mozaika as MZ
 SS = C.SS
 SAFE_X, SAFE_Y = 96, 54
 MIN_PX = 44
-CAPTION_MIN_PX = 32
+CAPTION_MIN_PX = 28       # круг 3 п.А4: подпись источника — мельче, но ТОЛЬКО на архивных фото
 TEMNO_MOZHNO = False      # последний отданный кадр законно тёмный (контейнер) — читает ядро
+
+# круг 3, п.А2 (режиссёр 31.12 ~18:40): Кен Бёрнс сильнее ядровых 0.14/0.22 — амплитуда 1,00→1,18 за
+# план на зуме, 1,00→1,30 на панораме; свой код (не трогаем yadro/media.py — общий, там же сданные
+# фильмы). AMP_DETAIL — виртуальный «кроп 40% кадра» для motion="detail_out" (деталь крупно → отъезд).
+AMP_ZOOM = 0.18
+AMP_PAN = 0.30
+AMP_DETAIL = 1.5
 
 # палитра: синий — только подложка контейнеров/плашек (п.1.2.10); на хронике тонирования нет
 INK = (10, 16, 34)
@@ -120,6 +127,7 @@ def zone_xy(zone):
         "bl": (SAFE_X + 10, H - SAFE_Y - 160), "br": (W - SAFE_X - 10, H - SAFE_Y - 160),
         "bottom": (W // 2, H - SAFE_Y - 130), "top": (W // 2, SAFE_Y + 110),
         "center": (W // 2, H // 2), "left": (int(W * 0.27), H // 2), "right": (int(W * 0.73), H // 2),
+        "edge_left": (int(W * 0.16), H // 2), "edge_right": (int(W * 0.84), H // 2),   # круг 3 п.Б.7-8: portret по самым краям
     }.get(zone or "bottom", (W // 2, H // 2))
 
 
@@ -173,6 +181,23 @@ def icon(d, kind, x, y, r=54, color=CYAN, a=255):
         circle(d, x, y, r * 0.6, fill=c)
 
 
+def _motion(im, t, dur, motion, cx0=0.5, cy0=0.5, size=None):
+    """Кен Бёрнс канала (круг 3, п.А2) — своя амплитуда поверх уже честно залитого (cover) `im`,
+    не зовёт yadro.media.motion_img (там амплитуда 0.14/0.22 общая на все каналы, сданные фильмы
+    на ней и остаются). motion="detail_out" — деталь крупно (кроп ~40% кадра) → отъезд к обычному
+    плану (для фото «руки/тесто», «деталь велосипеда» и т.п., см. build_raskadrovka.py)."""
+    kind, _ = _parse_motion(motion)
+    if kind == "detail_out":
+        return C.kb(im, max(0.0, dur - t), zoom=AMP_DETAIL / max(dur, 0.1), cx=cx0, cy=cy0, size=size)
+    if kind == "pan_l":
+        return C.kb(im, dur, zoom=AMP_PAN / max(dur, 0.1), cx=0.76 - 0.52 * C.clamp(t / max(dur, 0.1)), cy=cy0, size=size)
+    if kind == "pan_r":
+        return C.kb(im, dur, zoom=AMP_PAN / max(dur, 0.1), cx=0.24 + 0.52 * C.clamp(t / max(dur, 0.1)), cy=cy0, size=size)
+    if kind == "zoom_out":
+        return C.kb(im, dur - t, zoom=AMP_ZOOM / max(dur, 0.1), cx=cx0, cy=cy0, size=size)
+    return C.kb(im, t, zoom=AMP_ZOOM / max(dur, 0.1), cx=cx0, cy=cy0, size=size)   # zoom_in/slow
+
+
 # ───────────────────────────────────────── база кадра
 def render_base(base, t, dur, frame, size=None):
     global TEMNO_MOZHNO
@@ -197,7 +222,7 @@ def render_base(base, t, dur, frame, size=None):
             return KO.render(layout, _src_img_fn, im.size, t, dur, out_w, out_h, dim=float(base.get("darken", 0.0)))
         im = _crop_src(im, base.get("crop"))
         covered = cover_fit(im, out_w, out_h, crop_y=float(base.get("crop_y", 0.35)), t_seed=t, trim=False)
-        img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.42, size=(out_w, out_h))
+        img = _motion(covered, t, dur, base.get("motion"), 0.5, 0.42, size=(out_w, out_h))
         dk = float(base.get("darken", 0.0))
         return C.fade(img, 1 - min(dk, 0.6)) if dk > 0 else img
     if typ == "video":
@@ -221,7 +246,7 @@ def render_base(base, t, dur, frame, size=None):
             return KO.render(layout, _src_img_fn, raw.size, t, dur, out_w, out_h, dim=float(base.get("darken", 0.0)))
         raw = _crop_src(raw, base.get("crop"))
         covered = cover_fit(raw, out_w, out_h, crop_y=float(base.get("crop_y", 0.35)), t_seed=t, trim=True)
-        img = motion_img(lambda tt: covered, t, dur, base.get("motion"), 0.5, 0.42, size=(out_w, out_h))
+        img = _motion(covered, t, dur, base.get("motion"), 0.5, 0.42, size=(out_w, out_h))
         dk = float(base.get("darken", 0.0))
         return C.fade(img, 1 - min(dk, 0.6)) if dk > 0 else img
     if typ == "split":
@@ -258,7 +283,7 @@ def ov_plashka(ov, t, dur, frame):
     if p <= 0.02:
         return C.done(im)
     text = _text_of(ov)
-    px = int(ov.get("px", 44))
+    px = int(ov.get("px", 64))
     zone = ov.get("zone", "bottom")
     w, h = (640, 130) if zone in ("tl", "tr", "bl", "br") else (900, 150)
     x, y = anchor_box_center(zone, w, h)
@@ -288,34 +313,56 @@ def ov_citata(ov, t, dur, frame):
 
 
 def ov_chek(ov, t, dur, frame):
+    """круг 3 п.Б.2: ЧЕК НА ВЕСЬ ЭКРАН (была карточка в правой трети — не читалась с телефона),
+    печатается построчно крупным шрифтом; геометрия — G.rect_for("chek") ровно (0,60W×0,76H, центр)."""
     im = C.layer(); d = ImageDraw.Draw(im)
-    p = C.smoother(C.seg(t, 0, 0.5))
+    p = C.smoother(C.seg(t, 0, 0.4))
     if p <= 0.02:
         return C.done(im)
-    cw, ch = int(W * 0.22), int(H * 0.52)
-    x0, y0 = W - SAFE_X - 40 - cw, SAFE_Y + 60
+    cw, ch = int(W * 0.60), int(H * 0.76)
+    x0, y0 = W / 2 - cw / 2, H / 2 - ch / 2
     dy = (1 - p) * 60
-    rr(d, (x0, y0 + dy, x0 + cw, y0 + ch + dy), 10, fill=(238, 243, 252, int(248 * p)))
+    rr(d, (x0, y0 + dy, x0 + cw, y0 + ch + dy), 16, fill=(238, 243, 252, int(248 * p)))
     if p > 0.25:
-        a = int(255 * C.seg(t, 0.2, 0.55))
-        txt(d, x0 + cw / 2, y0 + 52 + dy, T.get("chek_title"), 34, (14, 22, 44, a), anchor="mm")
-        txt(d, x0 + cw / 2, y0 + 92 + dy, T.get("chek_sub"), 22, (90, 104, 134, a), anchor="mm")
-        line(d, (x0 + 24, y0 + 118 + dy), (x0 + cw - 24, y0 + 118 + dy), (150, 162, 190, a), 2)
+        a = int(255 * C.seg(t, 0.15, 0.4))
+        txt(d, x0 + cw / 2, y0 + 80 + dy, T.get("chek_title"), 56, (14, 22, 44, a), anchor="mm")
+        txt(d, x0 + cw / 2, y0 + 140 + dy, T.get("chek_sub"), 32, (90, 104, 134, a), anchor="mm")
+        line(d, (x0 + 40, y0 + 180 + dy), (x0 + cw - 40, y0 + 180 + dy), (150, 162, 190, a), 3)
         rows = [("chek_row1_a", "chek_row1_b"), ("chek_row2_a", "chek_row2_b"),
                 ("chek_row3_a", "chek_row3_b"), ("chek_row4_a", "chek_row4_b")]
         for j, (ka, kb) in enumerate(rows):
-            pr = C.seg(t, 0.55 + j * 0.18, 0.95 + j * 0.18)
+            pr = C.seg(t, 0.4 + j * 0.3, 0.68 + j * 0.3)   # круг 3: печатается быстрее — укладывается в 1,9с
             if pr <= 0.02:
                 continue
-            yy = y0 + 160 + j * 52 + dy
-            txt(d, x0 + 24, yy, T.get(ka), 20, (40, 52, 80, int(255 * pr)), anchor="lm")
-            txt(d, x0 + cw - 24, yy, T.get(kb), 19, (150, 120, 20, int(255 * pr)), anchor="rm")
+            yy = y0 + 250 + j * 90 + dy
+            txt(d, x0 + 40, yy, T.get(ka), 32, (40, 52, 80, int(255 * pr)), anchor="lm")
+            txt(d, x0 + cw - 40, yy, T.get(kb), 30, (150, 120, 20, int(255 * pr)), anchor="rm")
         if t > 1.9:
             pt = C.seg(t, 1.9, 2.3)
-            yy = y0 + ch - 50 + dy
-            line(d, (x0 + 24, yy - 14), (x0 + cw - 24, yy - 14), (150, 162, 190, 255), 2)
-            txt(d, x0 + 24, yy + 14, T.get("chek_itogo"), 26, (14, 22, 44, int(255 * pt)), anchor="lm")
-            txt(d, x0 + cw - 24, yy + 14, T.get("chek_vvp"), 28, (190, 140, 10, int(255 * pt)), anchor="rm")
+            yy = y0 + ch - 80 + dy
+            line(d, (x0 + 40, yy - 22), (x0 + cw - 40, yy - 22), (150, 162, 190, 255), 3)
+            txt(d, x0 + 40, yy + 22, T.get("chek_itogo"), 40, (14, 22, 44, int(255 * pt)), anchor="lm")
+            txt(d, x0 + cw - 40, yy + 22, T.get("chek_vvp"), 44, (190, 140, 10, int(255 * pt)), anchor="rm")
+    return C.done(im)
+
+
+def ov_kalendar(ov, t, dur, frame):
+    """круг 3 п.Б.2: календарный счётчик — 12 месяцев пролистываются быстро («за один год»),
+    держится на последнем кадре с подписью «ЗА ОДИН ГОД»."""
+    im = C.layer(); d = ImageDraw.Draw(im)
+    p = C.smoother(C.seg(t, 0, 0.15))
+    if p <= 0.02:
+        return C.done(im)
+    cx, cy = W / 2, H / 2
+    pw, ph = 460, 190
+    flip_dur = max(0.1, min(dur - 0.15, float(ov.get("flip_dur", 0.8))))
+    i = min(11, int(C.clamp(t / flip_dur) * 12))
+    rr(d, (cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2), 18, fill=INK + (int(230 * p),))
+    rr(d, (cx - pw / 2, cy - ph / 2, cx - pw / 2 + 10, cy + ph / 2), 6, fill=GOLD + (int(240 * p),))
+    txt(d, cx, cy - 20, T.get("mesyac_%02d" % (i + 1)), 90, GOLD + (int(255 * p),), anchor="mm")
+    if t > flip_dur:
+        pf = C.seg(t, flip_dur, flip_dur + 0.3)
+        txt(d, cx, cy + 70, T.get("za_odin_god"), 34, WHITE + (int(255 * pf),), anchor="mm")
     return C.done(im)
 
 
@@ -325,13 +372,13 @@ def ov_ikonka(ov, t, dur, frame):
     if p <= 0.02:
         return C.done(im)
     x, y = zone_xy(ov.get("zone", "bottom"))
-    r = int(ov.get("size", 56))
+    r = int(ov.get("size", 110))        # круг 3 п.Б.4: иконка вдвое крупнее (была 56)
     a = int(255 * C.clamp(p))
-    circle(d, x, y, r + 14, fill=INK + (int(210 * p),))
+    circle(d, x, y, r + 20, fill=INK + (int(210 * p),))
     icon(d, ov.get("name", "bread"), x, y, r, GOLD, a)
     label = _text_of(ov)
     if label and p > 0.3:
-        txt(d, x, y + r + 40, label, 26, WHITE + (int(255 * C.seg(p, 0.3, 0.8)),), anchor="mm")
+        txt(d, x, y + r + 56, label, int(ov.get("label_px", 64)), WHITE + (int(255 * C.seg(p, 0.3, 0.8)),), anchor="mm")
     return C.done(im)
 
 
@@ -344,12 +391,12 @@ def ov_strelka(ov, t, dur, frame):
     x0, y0 = zone_xy(ov.get("from", "left"))
     x1, y1 = zone_xy(to_zone)
     lx, ly = anchor_box_center(to_zone, 520, 100)   # подпись — та же коробка, что считает гейт полей
-    arrow(d, (x0, y0), (x1, y1), MINT + (int(255 * C.clamp(p * 1.3)),), 8, 24, p)
+    arrow(d, (x0, y0), (x1, y1), MINT + (int(255 * C.clamp(p * 1.3)),), 10, 70, p)   # круг 3 п.А3: линия 10px, наконечник 70px
     label = _text_of(ov)
     if label and p > 0.5:
         a = int(255 * C.seg(p, 0.5, 1.0))
-        rr(d, (lx - 230, ly - 42, lx + 230, ly + 42), 14, fill=INK + (int(220 * C.seg(p, 0.5, 1.0)),))
-        txt(d, lx, ly, label, int(ov.get("px", 44)), GOLD + (a,), anchor="mm")
+        rr(d, (lx - 280, ly - 54, lx + 280, ly + 54), 16, fill=INK + (int(220 * C.seg(p, 0.5, 1.0)),))
+        txt(d, lx, ly, label, int(ov.get("px", 64)), GOLD + (a,), anchor="mm")
     return C.done(im)
 
 
@@ -453,7 +500,7 @@ def ov_chislo(ov, t, dur, frame):
     p = C.out_cubic(C.seg(t, 0.05, max(0.2, dur * 0.6)))
     v = target * p
     label = _text_of(ov)
-    px = int(ov.get("px", 150))
+    px = int(ov.get("px", 200))
     txt(d, cx, cy, ov.get("prefix", "") + money(v) + ov.get("suffix", ""),
         px, GOLD + (int(255 * C.clamp(p * 1.3)),), anchor="mm")
     if label:
@@ -549,17 +596,60 @@ def ov_spidometr(ov, t, dur, frame):
     return C.done(im)
 
 
+_PORTRET_CACHE = {}
+
+
+def _portret_img(asset, size):
+    key = (asset, size)
+    if key not in _PORTRET_CACHE:
+        path = resolve_asset(asset)
+        im = Image.open(path).convert("RGB")
+        w, h = im.size; s = min(w, h)
+        im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((size, size), Image.LANCZOS)
+        mask = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, size, size], fill=255)
+        im = im.convert("RGBA"); im.putalpha(mask)
+        _PORTRET_CACHE[key] = im
+    return _PORTRET_CACHE[key]
+
+
+def ov_portret(ov, t, dur, frame):
+    """круг 3 п.Б.7-8 (режиссёр 31.12 ~18:40): два РЕАЛЬНЫХ человека («сосед»/«ты») в круглых
+    контейнерах по краям кадра — фото, не стикмен (п.1.2.2); дОбор координатора 31.12 ~19:05."""
+    im = C.layer()
+    p = C.smoother(C.seg(t, 0, 0.4))
+    if p <= 0.02:
+        return C.done(im)
+    size = int(ov.get("size", 190))
+    x, y = zone_xy(ov.get("zone", "left"))
+    port = C.alpha(_portret_img(ov["asset"], size), p)
+    ring = Image.new("RGBA", (size + 24, size + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse([3, 3, size + 20, size + 20], outline=GOLD + (int(255 * p),), width=7)
+    im.alpha_composite(ring.resize(((size + 24) * SS, (size + 24) * SS), Image.LANCZOS),
+                        (int((x - size / 2 - 12) * SS), int((y - size / 2 - 12) * SS)))
+    im.alpha_composite(port.resize((size * SS, size * SS), Image.LANCZOS),
+                        (int((x - size / 2) * SS), int((y - size / 2) * SS)))
+    label = _text_of(ov)
+    if label and p > 0.3:
+        d = ImageDraw.Draw(im)
+        a = int(255 * C.seg(p, 0.3, 0.8))
+        txt(d, x, y + size / 2 + 48, label, int(ov.get("px", 48)), WHITE + (a,), anchor="mm")
+    return C.done(im)
+
+
 def ov_mozaika(ov, t, dur, frame):
-    """мозаика из плиток-стоп-кадров (решение режиссёра п.3, круг 2): сборка в сетку за `assemble`
-    секунд, дальше (если план длиннее) — схлопывание к центру."""
+    """мозаика из плиток-стоп-кадров (решение режиссёра п.3, круг 2; круг 3 п.Б.5: сетка 8×4 НА ВЕСЬ
+    КАДР, не маленький блок по центру) — сборка в сетку за `assemble` секунд, дальше — схлопывание
+    к центру (итоговая цифра — отдельным chislo-наложением тем же планом, не текстом здесь)."""
     assets = ov.get("assets") or []
     if not assets:
         return None
-    n = int(ov.get("n", 28))
-    cell = int(ov.get("cell", 110))
+    cols = int(ov.get("cols", 8))
+    n = int(ov.get("n", 32))
+    cell = int(ov.get("cell", int(W * 0.92 / cols)))
     assemble = float(ov.get("assemble", 0.8))
     tiles = MZ.build(assets, n, max(10, cell - 10))
-    grid = MZ.grid_positions(n, cell)
+    grid = MZ.grid_positions(n, cell, cols=cols)
     scatter = MZ.scatter_positions(n, spread=cell * 6)
     cx, cy = W / 2, int(H * 0.46)
     if t < assemble:
@@ -584,7 +674,7 @@ OVERLAY = {
     "plashka": ov_plashka, "strelka": ov_strelka, "ikonka": ov_ikonka, "chislo": ov_chislo,
     "grafik": ov_grafik, "vesy": ov_vesy, "chek": ov_chek, "karta": ov_karta, "citata": ov_citata,
     "prizyv": ov_prizyv, "caption": ov_caption, "zapret": ov_zapret, "spidometr": ov_spidometr,
-    "mozaika": ov_mozaika,
+    "mozaika": ov_mozaika, "kalendar": ov_kalendar, "portret": ov_portret,
 }
 
 DIM_BY_TYPE = {"karta": 0.25, "chek": 0.3, "citata": 0.3}

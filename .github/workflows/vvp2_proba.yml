@@ -1,5 +1,6 @@
 name: vvp2_proba
-# ВВП-2: проба блока 1 — лист раз в секунду + окно 0:60 со звуком → релиз vvp2-proba.
+# ВВП-2: круг 3 п.Г — листы раз в секунду ВСЕХ блоков (LIST_B1…B4, он же proba_b{N}.jpg) + окно
+# 0:60 со звуком → релиз vvp2-proba.
 on: workflow_dispatch
 permissions:
   contents: write
@@ -22,10 +23,19 @@ jobs:
       - run: python3 -m yadro.proverki
       - run: python3 vvp2/klassy.py
       - run: python3 -m yadro.render --blok 1 --proba 1
+      - run: python3 -m yadro.render --blok 2 --proba 1
+      - run: python3 -m yadro.render --blok 3 --proba 1
+      - run: python3 -m yadro.render --blok 4 --proba 1
       - run: python3 -m yadro.render --okno 0:60 --zvuk
       - name: релиз vvp2-proba
         if: always()
         run: |
-          gh release view vvp2-proba -R "$R" >/dev/null 2>&1 || gh release create vvp2-proba -R "$R" -t "ВВП-2 — проба" -n "блок 1: лист + минута со звуком"
-          FILES=$(ls vvp2/out/proba_b1*.jpg vvp2/out/KUSOK_0-60.mp4 vvp2/out/proverki.json 2>/dev/null || true)
+          gh release view vvp2-proba -R "$R" >/dev/null 2>&1 || gh release create vvp2-proba -R "$R" -t "ВВП-2 — проба" -n "круг 3: листы всех блоков + минута со звуком"
+          for n in 1 2 3 4; do
+            for f in vvp2/out/proba_b${n}*.jpg; do
+              [ -f "$f" ] || continue
+              cp "$f" "vvp2/out/LIST_B${n}_$(basename "$f")"
+            done
+          done
+          FILES=$(ls vvp2/out/LIST_B*.jpg vvp2/out/proba_b*.jpg vvp2/out/KUSOK_0-60.mp4 vvp2/out/proverki.json 2>/dev/null || true)
           if [ -n "$FILES" ]; then gh release upload vvp2-proba $FILES -R "$R" --clobber; fi

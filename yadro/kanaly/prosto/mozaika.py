@@ -13,11 +13,16 @@ _TILES = {}
 
 
 def _tile_src(asset, offset, size):
+    """круг 3 п.Б.5: среди плиток сцены 4 теперь есть и ФОТО (foto_vrach_stetoskop — видео врача
+    нигде не нашлось, п. материалы-дОбор) — не только видео, как в круге 2; по расширению файла."""
     key = (asset, offset, size)
     if key not in _TILES:
         path = resolve_asset(asset)
-        v = vid(asset, path, src_start=offset, fps_read=FPS)
-        raw = v.at(0.0)
+        if path.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            raw = Image.open(path).convert("RGB")
+        else:
+            v = vid(asset, path, src_start=offset, fps_read=FPS)
+            raw = v.at(0.0)
         w, h = raw.size
         s = min(w, h)
         crop = raw.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))

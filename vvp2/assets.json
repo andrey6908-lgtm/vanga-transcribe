@@ -21,12 +21,12 @@
  {
   "id": "hronika_berlin",
   "type": "video",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/BERLIN_VIA_DRONE_by_STUDIO_K.webm",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Tempelhofer_Feld.webm",
   "istochnik": "Wikimedia Commons",
   "licenziya": "CC BY-SA 3.0",
   "scena": 1,
-  "chto": "Берлин, облёт дроном вариант 2",
-  "s0": 0.0
+  "chto": "Берлин, Темпельхофер Фельд, облёт дроном (цветное видео, круг 3 — замена ч/б STUDIO K по решению режиссёра)",
+  "s0": 1.0
  },
  {
   "id": "foto_san_paulu",
@@ -78,23 +78,22 @@
  {
   "id": "hronika_parikmakher",
   "type": "video",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/A_barbing_Salon.webm",
-  "istochnik": "Wikimedia Commons",
-  "licenziya": "CC BY-SA 4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/First_Day_Of_Boot_Camp_%E2%80%93_Contraband_Room%2C_Barber_Shop.webm",
+  "istochnik": "Wikimedia Commons (DVIDS / US Navy)",
+  "licenziya": "Public domain",
   "scena": 4,
-  "chto": "Парикмахерская/барбершоп (контейнер)",
-  "s0": 2.0,
+  "chto": "Парикмахерская учебного центра ВМС США — стрижка машинкой, резче прежнего (круг 3, дОбор)",
+  "s0": 377.0,
   "force_container": true
  },
  {
-  "id": "hronika_vrach",
-  "type": "video",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Donning_PPE-_Put_on_Surgical_Hood_CDC10.webm",
-  "istochnik": "Wikimedia Commons (источник — CDC)",
-  "licenziya": "CC BY-SA 4.0",
+  "id": "foto_vrach_stetoskop",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Close-up_of_a_stethoscope_chest_piece_in_a_womans_hand_with_a_blurry_background.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 2.0",
   "scena": 4,
-  "chto": "Врач/медицинская защита (контейнер)",
-  "s0": 2.0,
+  "chto": "Стетоскоп крупным планом в руке, расфокус фона — без лица (видео врача с пациентом ≥720p не найдено нигде, фото-замена тёмнокожей модели той же серии снято правилом о стоке; круг 3, дОбор)",
   "force_container": true
  },
  {
@@ -158,12 +157,22 @@
  {
   "id": "hronika_uragan_navodnenie",
   "type": "video",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/St._Lucia_Irma_Waves.webm",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Highway_610_near_Braeswood_Blvd_in_Houston_Texas.webm",
   "istochnik": "Wikimedia Commons",
-  "licenziya": "CC BY 3.0",
+  "licenziya": "Public domain",
   "scena": 12,
-  "chto": "Волны урагана Ирма у Сент-Люсии (кульминация удара)",
-  "s0": 10.0
+  "chto": "Затопленная улица, Хайвей 610, Хьюстон (ураган Харви) — круг 3, замена спокойного пляжа Ирмы",
+  "s0": 0.0
+ },
+ {
+  "id": "hronika_uragan_krysha",
+  "type": "video",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Ferocious_Typhoon_Barrels_Through_Rain-Soaked_Philippines.webm",
+  "istochnik": "Wikimedia Commons (VOA News)",
+  "licenziya": "Public domain (работа госслужащего США)",
+  "scena": 12,
+  "chto": "Тайфун Mangkhut — ветер срывает металлическую крышу, кульминация «снёс» (круг 3, дОбор)",
+  "s0": 5.0
  },
  {
   "id": "hronika_stroyka_krany",
@@ -234,12 +243,12 @@
  {
   "id": "hronika_gorod_noch",
   "type": "video",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Time_Lapse_Sunset_4K_4096x2304.webm",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Nairobi-_A_Timelapse_Portrait.webm",
   "istochnik": "Wikimedia Commons",
   "licenziya": "CC BY 3.0",
   "scena": 21,
-  "chto": "Таймлапс заката (небо, универсальный фон) вариант 2",
-  "s0": 0.0
+  "chto": "Найроби, таймлапс-портрет города — закат над скайлайном (круг 3, замена гор/озера)",
+  "s0": 78.0
  },
  {
   "id": "foto_1950e_domashnyaya_rabota",
@@ -250,5 +259,23 @@
   "scena": 11,
   "chto": "Демонстрация правильной осанки при домашней работе (ок. 1942, NARA) — другой кадр, не портрет сцены 8",
   "kontejner": true
+ },
+ {
+  "id": "foto_sosed",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Man_working_on_a_laptop_beside_a_cup_of_coffee_indoors.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 2.0",
+  "scena": 7,
+  "chto": "«Сосед» — мужчина за ноутбуком с кофе, нейтральный интерьер в расфокусе (круг 3, дОбор, пара Б)"
+ },
+ {
+  "id": "foto_ty",
+  "type": "photo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/A_young_woman_stands_on_the_steps_of_a_camper_van%2C_smiling_as_she_holds_a_camera.jpg",
+  "istochnik": "Wikimedia Commons",
+  "licenziya": "CC BY 2.0",
+  "scena": 7,
+  "chto": "«Ты» — женщина на ступеньках дома на колёсах, простой фон (круг 3, дОбор, пара Б)"
  }
 ]

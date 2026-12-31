@@ -8,20 +8,23 @@ from PIL import Image, ImageDraw
 import sceny as S
 
 # наложения, которые несут текст (гейты полей/кегля/текст-на-текст)
-TEXT_TYPES = {"plashka", "strelka", "chislo", "vesy", "chek", "karta", "citata", "prizyv", "caption", "zapret", "grafik", "spidometr"}
-CAPTION_EXEMPT = {"caption"}          # подпись кто/что·год·источник — от 32px, не 44px
+TEXT_TYPES = {"plashka", "strelka", "chislo", "vesy", "chek", "karta", "citata", "prizyv", "caption", "zapret", "grafik", "spidometr", "kalendar", "portret"}
+CAPTION_EXEMPT = {"caption"}          # подпись источника (ТОЛЬКО на архивных фото, круг 3 п.А4) — от 28px, не 64px
 PODPIS = S.CAPTION_TYPES              # чем закрывается обязательная подпись под фото/хроникой
 POLYA = (S.SAFE_X, S.SAFE_Y)
 
-DEFAULT_PX = {"plashka": 44, "strelka": 44, "vesy": 44, "chek": 44, "karta": 44, "citata": 44,
-              "prizyv": 64, "caption": 32, "zapret": 44, "grafik": 44, "spidometr": 70}
+# круг 3, п.А3: любой ярлык/стрелка/плашка — кегль ≥64px (было 44); подпись источника — 28px (было 32,
+# п.А4); счётчик/спидометр — крупнее, см. _chislo_default_px для «chislo».
+DEFAULT_PX = {"plashka": 64, "strelka": 64, "vesy": 44, "chek": 44, "karta": 44, "citata": 44,
+              "prizyv": 64, "caption": 28, "zapret": 44, "grafik": 44, "spidometr": 70, "kalendar": 64, "portret": 48}
 
 VSTAVKI = {"karta", "chek"}                    # закрывают живой кадр собой целиком — не больше двух подряд
 NE_NA_CHYORNOM = {"karta", "chek", "citata"}   # занимают часть/весь кадр — нужна живая база под ними
 
 
 def _chislo_default_px(ov):
-    return {"schetchik": 190, "delitel": 90, "sharik": 150, "plitki": 44}.get(ov.get("mode", "schetchik"), 44)
+    # круг 3, п.А3: счётчик-цифра — кегль 160-220 (было 150-190 по умолчанию, сцены 1/5/7-8 крупнее всего)
+    return {"schetchik": 200, "delitel": 90, "sharik": 160, "plitki": 44}.get(ov.get("mode", "schetchik"), 44)
 
 
 def _resolved_text(ov):
@@ -56,7 +59,7 @@ def klyuch(v):
 
 def kegl(ov):
     px = ov.get("px", _chislo_default_px(ov) if ov["type"] == "chislo" else DEFAULT_PX.get(ov["type"]))
-    return px, (32 if ov["type"] in CAPTION_EXEMPT else S.MIN_PX)
+    return px, (28 if ov["type"] in CAPTION_EXEMPT else S.MIN_PX)
 
 
 def shirina(ov):
@@ -86,10 +89,16 @@ def rect_for(ov, frame):
     if typ == "caption":
         x0, y0 = S.SAFE_X + 10, S.H - S.SAFE_Y - 56
         return (x0, y0, x0 + 640, y0 + 44)
-    if typ == "chek":   # карточка чека — правая треть кадра (ov_chek ровно, см. sceny.py)
-        cw, ch = int(S.W * 0.22), int(S.H * 0.52)
-        x0 = S.W - S.SAFE_X - 40 - cw
-        return (x0, S.SAFE_Y + 60, x0 + cw, S.SAFE_Y + 60 + ch)
+    if typ == "chek":   # круг 3 п.Б.2: чек НА ВЕСЬ ЭКРАН, не карточка в углу (ov_chek ровно, sceny.py)
+        cw, ch = int(S.W * 0.60), int(S.H * 0.76)
+        x0 = S.W / 2 - cw / 2
+        return (x0, S.H / 2 - ch / 2, x0 + cw, S.H / 2 + ch / 2)
+    if typ == "kalendar":   # круг 3 п.Б.2: календарный счётчик 12 месяцев, по центру
+        pw, ph = 500, 220
+        return (S.W / 2 - pw / 2, S.H / 2 - ph / 2, S.W / 2 + pw / 2, S.H / 2 + ph / 2)
+    if typ == "portret":   # круг 3 п.Б.7-8: портрет в круге + подпись под ним
+        size = int(ov.get("size", 190)); cx, cy = S.zone_xy(ov.get("zone", "left"))
+        return (cx - size / 2 - 12, cy - size / 2 - 12, cx + size / 2 + 12, cy + size / 2 + 90)
     if typ == "karta":
         pw, ph = 900, 420
         return (S.W / 2 - pw / 2, S.SAFE_Y + 80, S.W / 2 + pw / 2, S.SAFE_Y + 80 + ph)
@@ -122,10 +131,11 @@ def rect_for(ov, frame):
             return (S.W / 2 - tw / 2, S.H * 0.42 - 140, S.W / 2 + tw / 2, S.H * 0.42 + 140)
         return (cx - 360, cy - 170, cx + 360, cy + 170)
     if typ == "strelka":   # подпись стрелки встаёт у её «to»-конца (ov_strelka ровно) — не у «zone»,
-        # если zone не задан отдельно (бывает и то и другое, zone в приоритете — явный выбор автора)
+        # если zone не задан отдельно (бывает и то и другое, zone в приоритете — явный выбор автора);
+        # круг 3 п.А3: коробка крупнее (была 520×100) — кегль ярлыка теперь 64px, не 44px
         zone = ov.get("zone") or ov.get("to") or "bottom"
-        x, y = S.anchor_box_center(zone, 520, 100)
-        return (x - 260, y - 50, x + 260, y + 50)
+        x, y = S.anchor_box_center(zone, 560, 108)
+        return (x - 280, y - 54, x + 280, y + 54)
     # plashka
     zone = ov.get("zone", "bottom")
     w, h = (640, 130) if zone in ("tl", "tr", "bl", "br") else (900, 150)
@@ -153,4 +163,16 @@ def gate_no_stikmen(frames, bad):
                 bad.append("СТИКМЕН ЗАПРЕЩЁН: план %s" % f["id"])
 
 
-PROVERKI = [gate_generation_count, gate_no_stikmen]
+MAX_PLAN_DUR = 3.0   # круг 3, п.А1 (режиссёр 31.12 ~18:40): план дольше без смены base — брак
+
+
+def gate_max_plan_dur(frames, bad):
+    """ни один план не длиннее 3,0с без смены кадра (круг 3 п.А1) — считаем длительность плана
+    (frame.t1-t0) как есть: разбивка на планы покороче — дело build_raskadrovka.py, не этого гейта."""
+    for f in frames:
+        dur = float(f["t1"]) - float(f["t0"])
+        if dur > MAX_PLAN_DUR + 0.02:
+            bad.append("ПЛАН ДОЛЬШЕ %.1fС (%.2fс) БЕЗ СМЕНЫ КАДРА: план %s (круг 3, п.А1)" % (MAX_PLAN_DUR, dur, f["id"]))
+
+
+PROVERKI = [gate_generation_count, gate_no_stikmen, gate_max_plan_dur]
