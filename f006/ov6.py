@@ -431,7 +431,8 @@ def ov_lupa(ov, t, dur, frame):
 def ov_shtorka(ov, t, dur, frame):
     """закрывается 0,5с, держит закрытой ≤1,0с, открывается обратно на тот же кадр — решение
     режиссёра 30.12, разбор v3, п.А4 (было: закрывается и остаётся закрытой на всю длительность
-    плана — «чёрный с текстом дольше 1с»)."""
+    плана — «чёрный с текстом дольше 1с»). 31.12: заливка чёрный (6,6,8) -> графит (42,42,48) стиля
+    канала — чёрные шторки на ≤1с роняли гейт «ПОЧТИ ЧЁРНЫЙ КАДР»."""
     text = ov.get("text", "")
     close_d, open_d = 0.5, 0.5
     hold = max(0.0, min(1.0, dur - close_d - open_d))
@@ -446,8 +447,8 @@ def ov_shtorka(ov, t, dur, frame):
     im = Image.new("RGBA", (S.W, S.H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     h = int(S.H * frac * 0.5)
-    d.rectangle([0, 0, S.W, h], fill=(6, 6, 8, 235))
-    d.rectangle([0, S.H - h, S.W, S.H], fill=(6, 6, 8, 235))
+    d.rectangle([0, 0, S.W, h], fill=(42, 42, 48, 240))
+    d.rectangle([0, S.H - h, S.W, S.H], fill=(42, 42, 48, 240))
     if text and frac > 0.9:
         f = C.font("head", 60)
         kk = C.clamp((frac - 0.9) / 0.1)

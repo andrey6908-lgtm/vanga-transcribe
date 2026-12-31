@@ -567,7 +567,7 @@ def apply_round3_point_fixes(frames, notes):
     if f is not None:
         set_photo(f, "2003_ITRwUDqEekQ_42.jpg")
         if not any(o.get("type") == "ramka" for o in f["overlays"]):
-            f["overlays"].append({"type": "ramka"})
+            f["overlays"].append({"type": "ramka", "who": "Эдуард Лимонов", "where": "интервью", "when": "2003", "small": True})
         notes.append("ПЛАН: %s (n164, 2-й план) — база -> фото 2003_ITRwUDqEekQ_42.jpg, рамка окна записи (portrety_18 — не он)" % f["id"])
 
     # n170_1 — иконка tolpy_licom (уже переименована apply_icon_renames) зона center -> bottom (не на лицо)
@@ -1205,6 +1205,15 @@ def convert(verbose=True):
     for f in frames:
         for o in f["overlays"]:
             o.pop("_protect", None)
+
+    # ГЕЙТ 31.12: пустая ramka (без who/where/when/source) роняла ov_ramka (max() пустого списка)
+    empty_ramka_ids = [
+        f["id"] for f in frames
+        for o in f["overlays"]
+        if o.get("type") == "ramka" and not any(o.get(k) for k in ("who", "where", "when", "source"))
+    ]
+    if empty_ramka_ids:
+        raise SystemExit("ГЕЙТ F006: пустая ramka в планах: " + ", ".join(empty_ramka_ids))
 
     frames.sort(key=lambda f: f["t0"])
     json.dump(frames, open(OUT_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
