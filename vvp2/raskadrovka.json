@@ -14,7 +14,7 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "s0": 0.5,
+   "s0": 2.0,
    "note": "хроника Нью-Йорк"
   },
   "overlays": [
@@ -141,7 +141,7 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "s0": 0.5,
+   "s0": 2.0,
    "note": "хроника Берлин"
   },
   "overlays": [
@@ -1379,8 +1379,8 @@
    "motion": "zoom_in",
    "class": "hronika",
    "crop_y": 0.35,
-   "s0": 0.5,
-   "note": "таймлапс заката/ночи — другой кусок"
+   "s0": 20.0,
+   "note": "закат над горами/озером (не город — см. доклад)"
   },
   "overlays": [
    {

@@ -75,16 +75,19 @@ def build(timing):
 
     # 1 — пять городов; Шанхай/Дубай/Сан-Паулу — ФОТО с наездом (решение режиссёра: спутниковые
     # таймлапсы Google Earth не брать), Нью-Йорк/Берлин — видео. Счётчик мирового ВВП ползёт по всем.
-    cities = [("hronika_nyu_york", "video", "Нью-Йорк"), ("foto_shanhay", "photo", "Шанхай"),
-              ("foto_dubay", "photo", "Дубай"), ("hronika_berlin", "video", "Берлин"), ("foto_san_paulu", "photo", "Сан-Паулу")]
-    for i, (asset, typ, label) in enumerate(cities):
+    # s0 подобраны по контактным листам (см. доклад): у обоих исходников 0-1с — тёмный/чёрный интро-
+    # кадр (гейт «почти чёрный кадр» упал на s0=0.5 в первой пробе), у Берлина начиная с ~8с ещё и
+    # горящая надпись «DOWNTOWN MANHATTAN»/«Берлин» — окно 2.0-3.3с чистое у обоих.
+    cities = [("hronika_nyu_york", "video", "Нью-Йорк", 2.0), ("foto_shanhay", "photo", "Шанхай", None),
+              ("foto_dubay", "photo", "Дубай", None), ("hronika_berlin", "video", "Берлин", 2.0), ("foto_san_paulu", "photo", "Сан-Паулу", None)]
+    for i, (asset, typ, label, s0) in enumerate(cities):
         a, b = sub(1, 1, i, 5, g)
         val = 110 * (i + 1) / 5.0
         ov = {"type": "chislo", "mode": "schetchik", "value": val, "suffix": " ТРЛН $", "px": 110,
               "class": "2d", "pos": "center", "at": 0.0}
         if i == len(cities) - 1:
             ov["text_key"] = "mir_vvp"
-        base = hronika(asset, "хроника %s" % label, s0=0.5) if typ == "video" else foto(asset, "фото %s" % label, full=True)
+        base = hronika(asset, "хроника %s" % label, s0=s0) if typ == "video" else foto(asset, "фото %s" % label, full=True)
         add(1, base, [ov, kapt(who=label, source="Wikimedia Commons")], kind="hronika", sid="S01_%d" % (i + 1), t0=a, t1=b)
 
     # 2 — расшифровка + чек (фото кассы — на Commons не нашлось видео ≥1080p, п. доклада poisk)
@@ -228,7 +231,9 @@ def build(timing):
     add(21, foto("foto_gorod_zakat", "Шанхай, скайлайн на закате", full=True),
         [{"type": "chislo", "mode": "plitki", "class": "2d", "at": 0.2}, kapt(source="Wikimedia Commons")],
         kind="hronika", sid="S21_22", t0=a21, t1=b22)
-    add(23, hronika("hronika_gorod_noch", "таймлапс заката/ночи — другой кусок", s0=0.5),
+    # s0=20 — первые 5с исходника оказались чёрной титульной карточкой «Sunset Time Lapse» (контактный
+    # лист); сюжет на самом деле горы/озеро на закате, не город — ДОПУЩЕНИЕ, см. доклад.
+    add(23, hronika("hronika_gorod_noch", "закат над горами/озером (не город — см. доклад)", s0=20.0),
         [{"type": "prizyv", "class": "2d", "at": 0.3}, kapt(source="Wikimedia Commons")])
 
     _auto_sounds(frames)
