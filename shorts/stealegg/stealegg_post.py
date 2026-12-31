@@ -12,7 +12,7 @@ EL_VOICE = "UHtKhv2fcg9KFkCkqRi1"   # голос английского кана
 SPEED = 105.0
 W, H = 1080, 1920
 # окно с лицом: 4:3, внизу слева, над игровой панелью
-FW, FH, FX, FY, BORDER = 420, 315, 36, 1340, 4
+FW, FH, FX, FY, BORDER = 450, 300, 36, 1350, 4   # окно 3:2
 
 # (начало в ролике, конец, файл, смещение внутри куска) — кусок уже вырезан с запасом ~1 с до жеста
 FACE = [
@@ -111,7 +111,7 @@ def main():
         if i == len(FACE) - 1: t1 = total
         d = min(t1, total) - t0
         fc.append(f"[{k}:v]trim=start={off:.3f}:duration={d:.3f},setpts=PTS-STARTPTS+{t0:.3f}/TB,"
-                  f"fps=60,crop=iw*0.86:ih*0.9:(iw-iw*0.86)/2:0,scale={FW}:{FH},"
+                  f"fps=60,crop=ih*0.9*{FW}/{FH}:ih*0.9:(iw-ih*0.9*{FW}/{FH})/2:0,scale={FW}:{FH},"
                   f"pad={FW+2*BORDER}:{FH+2*BORDER}:{BORDER}:{BORDER}:white[f{i}]")
         fc.append(f"{last}[f{i}]overlay={FX}:{FY}:eof_action=pass:enable='between(t,{t0:.3f},{min(t1,total):.3f})'[v{i}]")
         last = f"[v{i}]"; k += 1
