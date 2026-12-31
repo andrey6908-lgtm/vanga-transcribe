@@ -100,7 +100,7 @@ WEST_GROUPS = {"zakarp", "galich", "bukov"}
 
 def ua_map(size=(W, H), west_fill=(205, 70, 40), west_outline=(70, 30, 18), other_fill=(226, 219, 203),
            other_outline=(165, 158, 145), sea_fill=(120, 138, 156), offset_west=0.0, rotate_west=0.0,
-           blur=0.0):
+           blur=0.0, outline_w_west=3, outline_w_other=2):
     """полная карта на холсте WxH (геометрия полигонов kino._ua1_polys() уже в координатах 1920×1080),
     потом при нужде ресайз в size. offset_west — сдвиг западных областей от центра (разрыв/«выжигание»);
     rotate_west — поворот каждого западного полигона вокруг своего центра (±градусы)."""
@@ -117,9 +117,9 @@ def ua_map(size=(W, H), west_fill=(205, 70, 40), west_outline=(70, 30, 18), othe
                 vx, vy = cx - Kn.UA1_CENTER[0], cy - Kn.UA1_CENTER[1]
                 n = math.hypot(vx, vy) or 1.0
                 pts2 = [(x + vx / n * offset_west, y + vy / n * offset_west) for x, y in pts2]
-            d.polygon(pts2, fill=west_fill, outline=west_outline, width=3)
+            d.polygon(pts2, fill=west_fill, outline=west_outline, width=outline_w_west)
         else:
-            d.polygon(pts, fill=other_fill, outline=other_outline, width=2)
+            d.polygon(pts, fill=other_fill, outline=other_outline, width=outline_w_other)
     if blur:
         im = im.filter(ImageFilter.GaussianBlur(blur))
     if size != (W, H):

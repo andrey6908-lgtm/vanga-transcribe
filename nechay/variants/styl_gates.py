@@ -238,19 +238,20 @@ def main():
         ok = ok and g_roi
         print("%s %-3s разные источники в разных областях: %s" % (tag, mom, "OK" if g_roi else "БРАК (хэши совпали)"))
     py_path = os.path.join(HERE, "%s_styl.py" % tag)
-    text_box = _declared_const(py_path, "TEXT_BOX_T2")
-    text_color = _declared_const(py_path, "TEXT_COLOR_T2")
-    if text_box and text_color:
-        cr = contrast_ratio(paths["T2"], tuple(text_box), tuple(text_color))
-        if cr is None:
-            print("%s T2  контраст текста: не удалось выделить текст в TEXT_BOX_T2 — проверить координатором" % tag)
-        else:
-            g_cr = cr >= 4.5
-            ok = ok and g_cr
-            print("%s T2  контраст текст/фон = %.1f:1 (>=4.5:1) %s" % (tag, cr, "OK" if g_cr else "БРАК"))
-    else:
-        ok = False
-        print("%s T2  контраст текста: нет TEXT_BOX_T2/TEXT_COLOR_T2 в %s_styl.py — ОБЯЗАТЕЛЬНЫЙ гейт (его слово 31.12) БРАК" % (tag, tag))
+    for mom in ("T1", "T2", "T3"):
+        text_box = _declared_const(py_path, "TEXT_BOX_%s" % mom)
+        text_color = _declared_const(py_path, "TEXT_COLOR_%s" % mom)
+        if text_box and text_color:
+            cr = contrast_ratio(paths[mom], tuple(text_box), tuple(text_color))
+            if cr is None:
+                print("%s %s  контраст текста: не удалось выделить текст в TEXT_BOX_%s — проверить координатором" % (tag, mom, mom))
+            else:
+                g_cr = cr >= 4.5
+                ok = ok and g_cr
+                print("%s %s  контраст текст/фон = %.1f:1 (>=4.5:1) %s" % (tag, mom, cr, "OK" if g_cr else "БРАК"))
+        elif mom == "T2":
+            ok = False
+            print("%s T2  контраст текста: нет TEXT_BOX_T2/TEXT_COLOR_T2 в %s_styl.py — ОБЯЗАТЕЛЬНЫЙ гейт (его слово 31.12) БРАК" % (tag, tag))
     print("ИТОГ %s: %s" % (tag, "ВСЕ ГЕЙТЫ OK" if ok else "ЕСТЬ ПРОВАЛЫ"))
     return 0 if ok else 1
 
