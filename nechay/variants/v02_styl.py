@@ -24,17 +24,13 @@ WHITE = (240, 240, 244)
 BLUE_GLOW = (120, 200, 255)
 TURQ = (0, 220, 230)
 
-# круг 6 (его слово 31.12, НЕ ПРИНЯТ: «гейт заставил раздуть экран, зал пропал»; в брифе теперь явно:
-# «для v02/v04/v06/v08 порог площади 35%, макет главнее гейта» — ВОЗВРАТ к точным числам макета):
-# центральный 1180x660 центр (960,470); боковые 620x350 центры (280,430)/(1640,430) — круги 3-5 (раздутый
-# экран на 60-77% кадра) ОТМЕНЕНЫ.
-CENTER_BOX = (370, 140, 1550, 800)     # 1180x660 центр (960,470)
-# его слово 31.12 круг 6: «боковые ЦЕЛИКОМ в кадре» — у буквальных центров макета (280,430)/(1640,430)
-# при ширине 620 половина (310) больше расстояния центра до края (280) — 30px среза ПО САМИМ ЧИСЛАМ
-# макета; центры сдвинуты на эти же 30px внутрь (310/1610), чтобы требование «целиком видно» было
-# выполнено буквально, размер и всё остальное — как в макете.
-LEFT_BOX = (0, 255, 620, 605)          # 620x350 центр (310,430)
-RIGHT_BOX = (1300, 255, 1920, 605)     # 620x350 центр (1610,430)
+# круг 7 (его слово 31.12: «боковые легли ПОВЕРХ центрального, перспективы нет, пол — пятно»; в
+# брифе раздел «ИСПРАВЛЕНИЕ МАКЕТА v02» — новые числа БЕЗ пересечений): центр 1000x560 центр
+# (960,470); боковые 380x215, разнесены по краям так, чтобы боксы геометрически НЕ пересекались
+# (круги 3-6 — другие размеры/позиции — ОТМЕНЕНЫ).
+CENTER_BOX = (460, 190, 1460, 750)     # 1000x560 центр (960,470)
+LEFT_BOX = (40, 363, 420, 577)         # 380x215 центр (230,470) — без пересечения с центром (x<460)
+RIGHT_BOX = (1500, 363, 1880, 577)     # 380x215 центр (1690,470) — без пересечения (x>1460)
 
 DECLARED_PX = {"T1": 46, "T2": 96, "T3": 180}
 TEXT_BOX_T2 = (260, 420, 1660, 740)
@@ -94,16 +90,17 @@ def _base_room():
 
 
 def frame_T1():
+    # круг 7 (его слово 31.12: «z-порядок — боковые ПОЗАДИ»): сначала боковые экраны, центр — последним
     canvas = _base_room()
-    canvas = C.over(canvas, _dust_rays(960, 120))
+    canvas = C.over(canvas, _dust_rays(960, 190))
     canvas = canvas.convert("RGB")
-    canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.PUTIN_B, size=_box_size(CENTER_BOX)), trapezoid=True)
     canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.UZHHOROD, size=_box_size(LEFT_BOX)), trapezoid=True)
     canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.LVIV, size=_box_size(RIGHT_BOX)), trapezoid=True)
-    canvas = _floor_reflect(canvas)   # круг 6: вернуть (пропало при раздутом экране кругов 3-5)
+    canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.PUTIN_B, size=_box_size(CENTER_BOX)), trapezoid=True)
+    canvas = _floor_reflect(canvas, split_y=CENTER_BOX[3])
     canvas = canvas.convert("RGBA")
-    backing = S.text_backing_box((640, 900, 1280, 960), alpha=0.5, pad=20)
-    cap = S.text_layer_px("конец июля 2026", "head_r", 46, WHITE, W / 2, 955, anchor="ms", track=0.08)
+    backing = S.text_backing_box((640, 790, 1280, 850), alpha=0.5, pad=20)
+    cap = S.text_layer_px("конец июля 2026", "head_r", 46, WHITE, W / 2, 845, anchor="ms", track=0.08)
     out = C.over(canvas, backing, cap)
     return out.convert("RGB")
 
@@ -111,19 +108,18 @@ def frame_T1():
 def frame_T2():
     canvas = _base_room()
     canvas = canvas.convert("RGB")
-    # круг 2 (гейт контраста, его слово 31.12 — обязателен для T2 всех вариантов) + круг 6 (его слово:
-    # «сохранить» контраст T2, порог площади для v02 теперь 35% — можно вернуть ровно 40%, как в макете):
-    # «экраны за текстом притемнены на 40%» — относится ко всем трём экранам, не только боковым.
-    canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.MOLFAR_A, size=_box_size(CENTER_BOX), vzoom=0.25, cy=0.3),
-                            trapezoid=True, dim=0.4)
+    # круг 2 (гейт контраста) + круг 7 (z-порядок: боковые позади, центр поверх): «экраны за текстом
+    # притемнены на 40%» — относится ко всем трём экранам.
     canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=_box_size(LEFT_BOX)), trapezoid=True, dim=0.4)
     canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.YASENOV, size=_box_size(RIGHT_BOX)), trapezoid=True, dim=0.4)
-    canvas = _floor_reflect(canvas)   # круг 6: вернуть
+    canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.MOLFAR_A, size=_box_size(CENTER_BOX), vzoom=0.25, cy=0.3),
+                            trapezoid=True, dim=0.4)
+    canvas = _floor_reflect(canvas, split_y=CENTER_BOX[3])
     canvas = canvas.convert("RGBA")
     lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=36)
-    glow1w, sharp1w = S.glow_pair(lines[0].upper(), "head_l", 96, WHITE, W / 2, 500, anchor="ms", track=0.01, radius=16)
-    glow2w, sharp2w = S.glow_pair(lines[1].upper(), "head_l", 96, WHITE, W / 2, 670, anchor="ms", track=0.01, radius=16)
+    glow1w, sharp1w = S.glow_pair(lines[0].upper(), "head_l", 96, WHITE, W / 2, 470, anchor="ms", track=0.01, radius=16)
+    glow2w, sharp2w = S.glow_pair(lines[1].upper(), "head_l", 96, WHITE, W / 2, 640, anchor="ms", track=0.01, radius=16)
     out = C.over(canvas, backing, glow1w, glow2w, sharp1w, sharp2w)
     return out.convert("RGB")
 
@@ -132,14 +128,12 @@ def frame_T3():
     canvas = _base_room().convert("RGB")
     hologram = S.ua_map(size=_box_size(CENTER_BOX), west_fill=(0, 90, 95), west_outline=TURQ,
                          other_fill=(4, 4, 6), other_outline=TURQ, sea_fill=(2, 2, 4))
-    canvas = _place_screen(canvas, CENTER_BOX, hologram, trapezoid=True)
     canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.CARPATHIANS, size=_box_size(LEFT_BOX)), trapezoid=True, dim=0.4)
     canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.DEATH, size=_box_size(RIGHT_BOX)), trapezoid=True, dim=0.4)
+    canvas = _place_screen(canvas, CENTER_BOX, hologram, trapezoid=True)
     canvas = C.over(canvas.convert("RGBA"), _screen_glow(CENTER_BOX, TURQ, blur=60, alpha=70))
-    # круг 6 (его слово: «РАЗДЕЛ» НАД экраном, не внутри): физически у 180px слова (капхайт ~148px) и
-    # экрана с верхом на y=140 при безопасной зоне 96px нет позиции, где слово целиком НАД экраном И
-    # целиком внутри поля — ближе к «над», с минимальным заходом на верхнюю кромку экрана: верх буквы
-    # ровно на границе безопасной зоны (y=244, верх=96), а не в середине экрана, как было (y=270).
+    # физически у 180px слова (капхайт ~148px) и экрана с верхом y=190 при безопасной зоне 96px нет
+    # позиции целиком «над» и целиком в поле — верх буквы на границе безопасной зоны (96px)
     word = S.text_layer_px(S.WORD_T3, "head", 180, TURQ, W / 2, 244, anchor="ms", track=0.03)
     out = C.over(canvas, word)
     return out.convert("RGB")
