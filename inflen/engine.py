@@ -365,7 +365,7 @@ class Frame:
             for k in range(len(yy)):
                 iy, ix = yy[k], xx[k]
                 col = (int(grid[iy, ix, 0]), int(grid[iy, ix, 1]), int(grid[iy, ix, 2]),
-                       min(255, int(al[iy, ix] * 1.6 + 40)))
+                       min(255, int(al[iy, ix] * 1.95 + 62)))
                 h = ((ix * 73856093) ^ (iy * 19349663)) % 997
                 ch = _CURR[h % 4] if h < 70 else _DIGITS[(h + ix + iy) % 10]
                 d.text((float(xs[ix]), float(ys[iy])), ch, font=f, anchor="mm", fill=col)
