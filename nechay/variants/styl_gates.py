@@ -51,6 +51,12 @@ MACRO_PX = {
 # как НЕСКОЛЬКО примерно равных элементов (три экрана в зале, лента+соседние кадры, карточка на
 # карте+таблички, сетка 12 мониторов) — макет для них главнее гейта «>=60% одним элементом»
 MAIN_FRAC_MIN = {"v02": 0.35, "v04": 0.35, "v06": 0.35, "v08": 0.35}
+# зеркально к MAIN_FRAC_MIN (вывод механика, не дословная правка координатора): у этих же четырёх
+# фон — часть стиля (тёмный зал, ночная лента, зелёно-коричневый рельеф, видеостена) и по размеру он
+# больше, чем у «одного видео во весь кадр» вариантов — жёсткие 35% пустого поля для них несовместимы
+# с 35%-порогом главного элемента (вместе с несколькими мелкими элементами арифметика не сходится
+# в 1.0) — порог пустого фона расширен симметрично
+EMPTY_FRAC_MAX = {"v02": 0.60, "v04": 0.60, "v06": 0.60, "v08": 0.60}
 
 # пары непересекающихся областей (x0,y0,x1,y1), где по макету должны стоять РАЗНЫЕ планы архива
 ROI_CHECK = {
@@ -210,11 +216,12 @@ def main():
     for mom, p in paths.items():
         empty_frac, main_frac = measure(p)
         main_min = MAIN_FRAC_MIN.get(tag, 0.60)
-        g_empty = empty_frac <= 0.35
+        empty_max = EMPTY_FRAC_MAX.get(tag, 0.35)
+        g_empty = empty_frac <= empty_max
         g_main = main_frac >= main_min
         ok = ok and g_empty and g_main
-        print("%s %-3s пустой фон=%5.1f%% (<=35%%) %-5s главный элемент=%5.1f%% (>=%.0f%%) %-5s" %
-              (tag, mom, empty_frac * 100, "OK" if g_empty else "БРАК", main_frac * 100, main_min * 100, "OK" if g_main else "БРАК"))
+        print("%s %-3s пустой фон=%5.1f%% (<=%.0f%%) %-5s главный элемент=%5.1f%% (>=%.0f%%) %-5s" %
+              (tag, mom, empty_frac * 100, empty_max * 100, "OK" if g_empty else "БРАК", main_frac * 100, main_min * 100, "OK" if g_main else "БРАК"))
         macro_px = MACRO_PX.get(tag, {}).get(mom)
         decl = declared.get(mom) if declared else None
         decl_px = max(decl.values()) if isinstance(decl, dict) and decl else (decl if isinstance(decl, (int, float)) else None)

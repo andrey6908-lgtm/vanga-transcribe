@@ -65,16 +65,29 @@ def _place_main(canvas, content):
     return canvas
 
 
+def _safe_cx(text, kind, px, box_cx, track=0.0, margin=96):
+    """круг 2 (найдено при проверке, не координатором): боковые кадры половиной за краем (LEFT_BOX/
+    RIGHT_BOX), подпись/год по центру НОМИНАЛЬНОГО бокса уезжала вместе с ним за кадр и резалась —
+    центр подписи теперь зажат так, чтобы САМА СТРОКА целиком помещалась в безопасную зону."""
+    f = C.font(kind, px)
+    dmy = ImageDraw.Draw(Image.new("L", (4, 4)))
+    tw = dmy.textlength(text, font=f, ) if track == 0 else sum(dmy.textlength(ch, font=f) + track * px for ch in text)
+    half = tw / 2
+    return max(margin + half, min(W - margin - half, box_cx))
+
+
 def _place_side(canvas, box, content, label=None, year=None):
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     im = content.resize((w, h), Image.LANCZOS).convert("RGBA")
     canvas.paste(im, (x0, y0), im)
-    cx = max(0, min(W, (x0 + x1) // 2))
+    box_cx = (x0 + x1) / 2
     if year:
+        cx = _safe_cx(str(year), "head", 64, box_cx, track=0.02)
         lay = S.text_layer_px(str(year), "head", 64, BRASS, cx, max(60, y0 + 60), anchor="ms", track=0.02)
         canvas = Image.alpha_composite(canvas.convert("RGBA"), lay).convert("RGBA")
     if label:
+        cx = _safe_cx(label, "head_r", 36, box_cx, track=0.1)
         lay2 = S.text_layer_px(label, "head_r", 36, WHITE, cx, min(H - 40, y1 + 40), anchor="ms", track=0.1)
         canvas = Image.alpha_composite(canvas.convert("RGBA"), lay2).convert("RGBA")
     return canvas.convert("RGB")
