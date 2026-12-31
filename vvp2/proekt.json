@@ -1,0 +1,13 @@
+{
+ "nazvanie": "Что такое ВВП простыми словами — версия 2",
+ "kanal": "prosto",
+ "fps": 25,
+ "reliz": "vvp2",
+ "golosa_shablony": {"planeta": "ПЛАНЕТА"},
+ "materialy": [
+  {"reliz": "vvp2-archiv", "fayly": ["*"], "kuda": "archiv"}
+ ],
+ "hvost_titrov": 2.6,
+ "gromkost": -14,
+ "zvuk_gromkost": 0.20
+}
