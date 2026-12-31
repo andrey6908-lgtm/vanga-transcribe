@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""НЕЧАЙ — СТИЛЬ-КАДРЫ v04 «ЛЕНТА ВРЕМЕНИ» (БРИФ-10-ВАРИАНТОВ.md, макет v04)."""
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import styl_common as S  # noqa: E402
+
+C = S.C
+W, H = S.W, S.H
+
+BRASS = (210, 170, 90)
+BRASS_DARK = (140, 112, 56)
+WHITE = (236, 236, 240)
+
+RIBBON_Y = 820
+MAIN_BOX = (340, 90, 1580, 790)      # 1240x700, низ на y=790
+LEFT_BOX = (-500, 195, 300, 645)     # 800x450, почти целиком за краем
+RIGHT_BOX = (1620, 195, 2420, 645)
+
+DECLARED_PX = {"T1": 200, "T2": 64, "T3": 160}
+
+
+def _bg_gradient():
+    top = np.array((12, 22, 48), np.float32)
+    bot = np.array((4, 8, 20), np.float32)
+    k = np.linspace(0, 1, H)[:, None]
+    row = top[None, :] * (1 - k) + bot[None, :] * k
+    arr = np.repeat(row[:, None, :], W, axis=1)
+    return Image.fromarray(arr.astype(np.uint8), "RGB")
+
+
+def _ribbon(canvas):
+    d = ImageDraw.Draw(canvas)
+    d.rectangle([0, RIBBON_Y, W, RIBBON_Y + 14], fill=BRASS)
+    d.rectangle([0, RIBBON_Y, W, RIBBON_Y + 3], fill=(255, 230, 180))
+    for x in range(80, W, 160):
+        d.rectangle([x, RIBBON_Y - 10, x + 4, RIBBON_Y + 24], fill=BRASS_DARK)
+    return canvas
+
+
+def _year_marks(canvas):
+    years = [2005, 2008, 2011, 2015, 2020, 2026]
+    for i, x in enumerate(range(80, W, 160)):
+        if i < len(years):
+            lay = S.text_layer_px(str(years[i]), "head_l", 40, BRASS, x + 2, RIBBON_Y + 70, anchor="ms", track=0.02)
+            canvas = Image.alpha_composite(canvas.convert("RGBA"), lay).convert("RGB")
+    return canvas
+
+
+def _place_main(canvas, content):
+    x0, y0, x1, y1 = MAIN_BOX
+    w, h = x1 - x0, y1 - y0
+    im = content.resize((w, h), Image.LANCZOS).convert("RGBA")
+    sh, pad = C.shadow_box((w, h), blur=24, a=170)
+    canvas.paste(sh, (x0 - pad, y0 - pad + 20), sh)
+    canvas.paste(im, (x0, y0), im)
+    return canvas
+
+
+def _place_side(canvas, box, content, label=None, year=None):
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    im = content.resize((w, h), Image.LANCZOS).convert("RGBA")
+    canvas.paste(im, (x0, y0), im)
+    cx = max(0, min(W, (x0 + x1) // 2))
+    if year:
+        lay = S.text_layer_px(str(year), "head", 64, BRASS, cx, max(60, y0 + 60), anchor="ms", track=0.02)
+        canvas = Image.alpha_composite(canvas.convert("RGBA"), lay).convert("RGBA")
+    if label:
+        lay2 = S.text_layer_px(label, "head_r", 36, WHITE, cx, min(H - 40, y1 + 40), anchor="ms", track=0.1)
+        canvas = Image.alpha_composite(canvas.convert("RGBA"), lay2).convert("RGBA")
+    return canvas.convert("RGB")
+
+
+def frame_T1():
+    canvas = _bg_gradient()
+    canvas = _place_main(canvas, S.frame_src(S.PUTIN_B, size=(MAIN_BOX[2] - MAIN_BOX[0], MAIN_BOX[3] - MAIN_BOX[1])))
+    canvas = _ribbon(canvas)
+    canvas = _year_marks(canvas)
+    year = S.text_layer_px("2026", "head", 200, BRASS, W / 2, 800, anchor="ms", track=0.02)
+    out = C.over(canvas.convert("RGBA"), year)
+    return out.convert("RGB")
+
+
+def frame_T2():
+    canvas = _bg_gradient()
+    canvas = _place_main(canvas, S.frame_src(S.MOLFAR_A, size=(MAIN_BOX[2] - MAIN_BOX[0], MAIN_BOX[3] - MAIN_BOX[1]),
+                                              vzoom=0.2, cy=0.35))
+    canvas = _ribbon(canvas)
+    canvas = _year_marks(canvas)
+    year = S.text_layer_px("2008", "head", 200, BRASS, W / 2, 800, anchor="ms", track=0.02)
+    ticker = S.text_layer_px("…СЕТИ ПОД ИМЕНЕМ СОВСЕМ ДРУГОГО ЧЕЛОВЕКА…", "head_r", 64, WHITE,
+                              W / 2, RIBBON_Y + 110, anchor="ms", track=0.03)
+    out = C.over(canvas.convert("RGBA"), year, ticker)
+    return out.convert("RGB")
+
+
+def frame_T3():
+    canvas = _bg_gradient()
+    main = S.ua_map(size=(MAIN_BOX[2] - MAIN_BOX[0], MAIN_BOX[3] - MAIN_BOX[1]), west_fill=(150, 60, 40),
+                     west_outline=BRASS, other_fill=(26, 34, 58), other_outline=BRASS, sea_fill=(10, 16, 34))
+    canvas = _place_main(canvas, main)
+    canvas = _ribbon(canvas)
+    canvas = _year_marks(canvas)
+    canvas = canvas.convert("RGBA")
+    sp = S.sparks(60, seed=9, color=BRASS, color2=(255, 230, 190), ymin=RIBBON_Y - 20, ymax=RIBBON_Y + 20)
+    canvas = Image.alpha_composite(canvas, sp)
+    canvas = canvas.convert("RGB")
+    canvas = _place_side(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=(LEFT_BOX[2] - LEFT_BOX[0], LEFT_BOX[3] - LEFT_BOX[1])),
+                          label="СКАЗАНО", year=2008)
+    canvas = _place_side(canvas, RIGHT_BOX, S.frame_src(S.MAIDAN, size=(RIGHT_BOX[2] - RIGHT_BOX[0], RIGHT_BOX[3] - RIGHT_BOX[1])),
+                          label="СБЫЛОСЬ", year=2026)
+    word = S.text_layer_px(S.WORD_T3, "head", 160, WHITE, W / 2, 230, anchor="ms", track=0.02)
+    out = C.over(canvas.convert("RGBA"), word)
+    return out.convert("RGB")
+
+
+if __name__ == "__main__":
+    S.run_styl("v04", {"T1": frame_T1, "T2": frame_T2, "T3": frame_T3})

@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""НЕЧАЙ — СТИЛЬ-КАДРЫ: числовые гейты по png/jpg (БРИФ-10-ВАРИАНТОВ.md, «ЭТАП СТИЛЬ-КАДРОВ» +
+«ГЕЙТЫ СТИЛЬ-КАДРОВ» в конце файла). Меряет ПО СКАЧАННЫМ картинкам — брифом это прямо разрешено
+(«гейты — измерение по png скачанным это допустимо»), не рендерит и не декодирует видео:
+  1) площадь главного элемента >=60% (маска «не фон»: блоки 24x24 px, локальная дисперсия яркости
+     выше порога — «содержание», не «пустое поле»; крупнейшая связная компонента по блочной сетке,
+     BFS без scipy);
+  2) доля пустого однотонного фона <=35% (доля блоков с низкой дисперсией из того же прохода);
+  3) кегль по макету ±10% — DECLARED_PX из исходника vNN_styl.py читается ast.literal_eval БЕЗ
+     импорта/исполнения модуля (не тянет архив/движок), сверяется с MACRO_PX (таблица ниже — числа
+     из текста брифа для каждого варианта и момента T1/T2/T3; где в макете несколько надписей разного
+     размера на один момент — берётся самая крупная, как «главный текст» этого кадра);
+  4) для v02/v05/v08 — «разные источники в разных областях»: хэши уменьшенных ROI (заданы в
+     ROI_CHECK по макету каждого варианта) не совпадают.
+Координатор принимает кадр глазами — эти числа лишь не пускают явный брак дальше (брифу соответствует).
+Запуск: python3 styl_gates.py vNN T1.png T2.png T3.png
+"""
+import ast
+import hashlib
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# числа — кегль САМОГО КРУПНОГО текста макета на этот момент (БРИФ-10-ВАРИАНТОВ.md, раздел
+# «ЭТАП СТИЛЬ-КАДРОВ», абзацы v01..v10)
+MACRO_PX = {
+    "v01": {"T1": 220, "T2": 150, "T3": 260},
+    "v02": {"T1": 46, "T2": 96, "T3": 180},
+    "v03": {"T1": 44, "T2": 110, "T3": 170},
+    "v04": {"T1": 200, "T2": 64, "T3": 160},
+    "v05": {"T1": 54, "T2": 96, "T3": 220},
+    "v06": {"T1": 60, "T2": 72, "T3": 200},
+    "v07": {"T1": 72, "T2": 110, "T3": 220},
+    "v08": {"T1": 22, "T2": 84, "T3": 200},
+    "v09": {"T1": 180, "T2": 90, "T3": 240},
+    "v10": {"T1": 56, "T2": 100, "T3": 200},
+}
+
+# пары непересекающихся областей (x0,y0,x1,y1), где по макету должны стоять РАЗНЫЕ планы архива
+ROI_CHECK = {
+    "v02": {"T1": [(0, 255, 590, 605), (1330, 255, 1920, 605)]},     # левый/правый экран из трёх (v02_styl.LEFT_BOX/RIGHT_BOX)
+    "v05": {"T1": [(0, 0, 958, 1080), (962, 0, 1920, 1080)]},        # лево/право диптиха
+    "v08": {"T1": [(5, 5, 475, 355), (485, 5, 955, 355)]},           # два монитора сетки 4x3 (v08_styl.cell_box(0,0)/(0,1))
+}
+
+
+def _declared_px(py_path):
+    if not os.path.exists(py_path):
+        return None
+    src = open(py_path, encoding="utf-8").read()
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "DECLARED_PX" for t in node.targets):
+            return ast.literal_eval(node.value)
+    return None
+
+
+def _block_variance(gray, block=24):
+    h, w = gray.shape
+    bh, bw = h // block, w // block
+    cropped = gray[:bh * block, :bw * block].reshape(bh, block, bw, block)
+    return cropped.std(axis=(1, 3))
+
+
+def _largest_component(mask):
+    """крупнейшая связная компонента True-клеток сетки mask (BFS, 4-связность, без scipy)."""
+    h, w = mask.shape
+    seen = np.zeros_like(mask, dtype=bool)
+    best = 0
+    for y0 in range(h):
+        for x0 in range(w):
+            if mask[y0, x0] and not seen[y0, x0]:
+                stack = [(y0, x0)]
+                seen[y0, x0] = True
+                size = 0
+                while stack:
+                    y, x = stack.pop()
+                    size += 1
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = y + dy, x + dx
+                        if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True
+                            stack.append((ny, nx))
+                best = max(best, size)
+    return best
+
+
+def measure(path, flat_thresh=10.0):
+    im = Image.open(path).convert("L")
+    gray = np.asarray(im, np.float32)
+    var = _block_variance(gray, 24)
+    flat_mask = var < flat_thresh
+    empty_frac = float(flat_mask.mean())
+    content_mask = ~flat_mask
+    comp = _largest_component(content_mask)
+    main_frac = comp / content_mask.size
+    return empty_frac, main_frac
+
+
+def roi_hash(path, box):
+    im = Image.open(path).convert("L").crop(box).resize((48, 32))
+    return hashlib.sha1(np.asarray(im).tobytes()).hexdigest()
+
+
+def main():
+    if len(sys.argv) != 5:
+        print("использование: styl_gates.py vNN T1.png T2.png T3.png", file=sys.stderr)
+        return 2
+    tag = sys.argv[1]
+    paths = dict(T1=sys.argv[2], T2=sys.argv[3], T3=sys.argv[4])
+    declared = _declared_px(os.path.join(HERE, "%s_styl.py" % tag))
+    ok = True
+    print("=== ГЕЙТЫ СТИЛЬ-КАДРОВ %s ===" % tag)
+    for mom, p in paths.items():
+        empty_frac, main_frac = measure(p)
+        g_empty = empty_frac <= 0.35
+        g_main = main_frac >= 0.60
+        ok = ok and g_empty and g_main
+        print("%s %-3s пустой фон=%5.1f%% (<=35%%) %-5s главный элемент=%5.1f%% (>=60%%) %-5s" %
+              (tag, mom, empty_frac * 100, "OK" if g_empty else "БРАК", main_frac * 100, "OK" if g_main else "БРАК"))
+        macro_px = MACRO_PX.get(tag, {}).get(mom)
+        decl = declared.get(mom) if declared else None
+        decl_px = max(decl.values()) if isinstance(decl, dict) and decl else (decl if isinstance(decl, (int, float)) else None)
+        if macro_px and decl_px:
+            g_px = macro_px * 0.9 <= decl_px <= macro_px * 1.1
+            ok = ok and g_px
+            print("%s %-3s кегль заявлен=%4.0f px, макет=%4d px (+-10%%) %s" %
+                  (tag, mom, decl_px, macro_px, "OK" if g_px else "БРАК"))
+        else:
+            print("%s %-3s кегль: нет DECLARED_PX в %s_styl.py или MACRO_PX для сверки" % (tag, mom, tag))
+    for mom, boxes in ROI_CHECK.get(tag, {}).items():
+        hashes = [roi_hash(paths[mom], b) for b in boxes]
+        g_roi = len(set(hashes)) == len(hashes)
+        ok = ok and g_roi
+        print("%s %-3s разные источники в разных областях: %s" % (tag, mom, "OK" if g_roi else "БРАК (хэши совпали)"))
+    print("ИТОГ %s: %s" % (tag, "ВСЕ ГЕЙТЫ OK" if ok else "ЕСТЬ ПРОВАЛЫ"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

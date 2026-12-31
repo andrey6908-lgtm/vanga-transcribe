@@ -10,7 +10,7 @@ on:
         description: "номер варианта, 01..10 (файл nechay/variants/vNN_*.py)"
         required: true
       mode:
-        description: "proba (4 кадра t=3,20,45,69.8 в артефакт) | full (полный рендер + релиз)"
+        description: "proba (4 кадра t=3,20,45,69.8) | full (полный рендер + релиз) | styl (3 стиль-кадра T1=3,T2=23,T3=45 из vNN_styl.py, БРИФ-10-ВАРИАНТОВ.md «ЭТАП СТИЛЬ-КАДРОВ»)"
         default: "proba"
       workers:
         default: "3"
@@ -44,9 +44,26 @@ jobs:
           mv -f voice.mp3 timeline.json words.json voice/ 2>/dev/null || true
           echo "фото: $(ls archiv/foto | wc -l), документы: $(ls archiv/doc | wc -l)"
       - name: содержательные гейты движка (kino.build, без рендера)
+        if: ${{ inputs.mode != 'styl' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: cd nechay && python3 variants/${{ steps.mod.outputs.mod }}.py --gates
+      - name: стиль-кадры — T1=3,0с/T2=23,0с/T3=45,0с (БРИФ, «ЭТАП СТИЛЬ-КАДРОВ»), без видео/звука
+        if: ${{ inputs.mode == 'styl' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && mkdir -p ../styl_${{ inputs.variant }}
+          F=variants/v${{ inputs.variant }}_styl.py
+          if [ ! -f "$F" ]; then echo "нет файла $F"; exit 1; fi
+          python3 "$F" --out ../styl_${{ inputs.variant }}
+          ls -la ../styl_${{ inputs.variant }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.mode == 'styl' }}
+        with:
+          name: nechay-styl-var${{ inputs.variant }}
+          path: styl_${{ inputs.variant }}/*.png
+          retention-days: 14
       - name: проба — 4 кадра t=3,20,45,69.8
         if: ${{ inputs.mode == 'proba' }}
         env:
