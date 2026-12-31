@@ -22,7 +22,7 @@ WINDOW_BOX = (80, 60, 1840, 1020)   # эллипс 1760x960, центр (960,540
 # самого эллипса хватало на >=60% (макет не называл точный px, см. отчёт координатору)
 
 DECLARED_PX = {"T1": 56, "T2": 100, "T3": 200}
-TEXT_BOX_T2 = (300, 110, 1620, 320)
+TEXT_BOX_T2 = (300, 130, 1620, 420)   # круг 3: строки разнесены на 190px (были 90, наложение)
 TEXT_COLOR_T2 = WHITE
 
 
@@ -90,8 +90,10 @@ def frame_T2():
     canvas = _through_fog(S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.2, cy=0.35)).convert("RGBA")
     lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
     backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.4, pad=30, blur=30)   # гейт контраста (его слово 31.12): туман не всегда тёмный
-    glow1, sharp1 = S.glow_pair(lines[0].upper(), "head_l", 100, WHITE, W / 2, 190, anchor="ms", track=0.01, radius=20)  # круг 2: запас от верхней безопасной зоны
-    glow2, sharp2 = S.glow_pair(lines[1].upper(), "head_l", 100, WHITE, W / 2, 280, anchor="ms", track=0.01, radius=20)
+    # круг 3 (на рендере видно наложение строк — 90px между базовыми линиями при кегле 100px мало):
+    # разнесены на 190px, верхняя строка опущена ниже безопасной зоны (96px)
+    glow1, sharp1 = S.glow_pair(lines[0].upper(), "head_l", 100, WHITE, W / 2, 185, anchor="ms", track=0.01, radius=20)
+    glow2, sharp2 = S.glow_pair(lines[1].upper(), "head_l", 100, WHITE, W / 2, 375, anchor="ms", track=0.01, radius=20)
     out = C.over(canvas, backing, glow1, glow2, sharp1, sharp2)
     return out.convert("RGB")
 
