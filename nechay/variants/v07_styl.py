@@ -19,6 +19,8 @@ CORE = (255, 230, 190)
 NIGHT = (4, 4, 10)
 
 DECLARED_PX = {"T1": 72, "T2": 110, "T3": 220}
+TEXT_BOX_T2 = (320, 620, 1600, 760)
+TEXT_COLOR_T2 = ORANGE
 
 
 def _light_from_below(im):
@@ -94,8 +96,10 @@ def frame_T1():
 def frame_T2():
     bg = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.25, cy=0.32)
     canvas = _finish(bg).convert("RGBA")
+    # гейт контраста (его слово 31.12): точки огонь-на-огне могли теряться — тёмная подложка под зоной текста
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.55, pad=20)
     dots = _dotted_text("КАРПАТСКОГО МОЛЬФАРА", 110, W / 2, H * 0.68)
-    out = C.over(canvas, dots)
+    out = C.over(canvas, backing, dots)
     return out.convert("RGB")
 
 

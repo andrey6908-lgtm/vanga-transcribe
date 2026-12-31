@@ -21,6 +21,8 @@ BLACK = (18, 16, 14)
 RED = (220, 60, 30)
 
 DECLARED_PX = {"T1": 200, "T2": 90, "T3": 240}
+TEXT_BOX_T2 = (900, 280, 1920, 560)   # первая строка-вырезка («…сети под именем») — на своей кремовой бумаге
+TEXT_COLOR_T2 = BLACK
 
 FONTS_CYCLE = [("head", BLACK), ("serif_b", BLACK), ("sans_b", RED), ("black", BLACK)]
 
@@ -106,7 +108,7 @@ def frame_T1():
     canvas = _fragment(canvas, S.frame_src(S.UZHHOROD, size=(560, 336)), (1280, 70, 1840, 406), angle=5, seed=3)
     canvas = _fragment(canvas, S.frame_src(S.CARPATHIANS, size=(520, 312)), (120, 700, 640, 1012), angle=4, seed=4)
     canvas = _fragment(canvas, S.frame_src(S.PUTIN_B, size=(1100, 650)), (410, 230, 1510, 880), angle=-2, seed=1)
-    canvas = _glue_row(canvas, ["ИЮЛЬ", "2026"], W / 2, 980, seed=9)
+    canvas = _glue_row(canvas, ["ИЮЛЬ", "2026"], W / 2, 900, seed=9)   # круг 2: запас снизу (кегль 160-200px мог уходить за нижний край при 980)
     return canvas.convert("RGB")
 
 
@@ -131,7 +133,7 @@ def frame_T3():
                          other_fill=(238, 230, 212), other_outline=(160, 150, 130), sea_fill=(150, 160, 150),
                          offset_west=40.0)
     canvas = _fragment(canvas, base_map, (360, 190, 1560, 890), angle=0, seed=6)
-    canvas = _glue_row(canvas, ["РАЗДЕЛ"], W / 2, 170, seed=20)
+    canvas = _glue_row(canvas, ["РАЗДЕЛ"], W / 2, 220, seed=20)   # круг 2: запас от верхнего края (кегль 240px)
     return canvas.convert("RGB")
 
 

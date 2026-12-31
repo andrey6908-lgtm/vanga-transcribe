@@ -24,6 +24,8 @@ BROWN = (58, 40, 24)
 BORDER = 110
 
 DECLARED_PX = {"T1": 44, "T2": 110, "T3": 170}
+TEXT_BOX_T2 = (260, 450, 1660, 575)
+TEXT_COLOR_T2 = (18, 14, 10)
 
 
 def _oil_paint(im):
@@ -89,11 +91,14 @@ def frame_T2():
     bg = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.2, cy=0.35)
     canvas = _finish(bg).convert("RGBA")
     line = "…сети под именем карпатского мольфара…"
+    # гейт контраста (его слово 31.12 — обязателен для T2): чёрная тушь на непредсказуемо светлом/
+    # тёмном видео-полотне — подложка-пергамент светлым тоном ПОД строкой гарантирует контраст в обе стороны
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.6, pad=30, color=(228, 214, 180))
     txt = S.text_layer_px(line, "serif_i", 110, (18, 14, 10), W / 2, H * 0.5, anchor="ms", track=0.0)
     lay = C.layer()
     d = ImageDraw.Draw(lay)
     d.line([(W * 0.22) * S.SS, (H * 0.5 + 24) * S.SS, (W * 0.78) * S.SS, (H * 0.5 + 24) * S.SS], fill=GOLD + (230,), width=3 * S.SS)
-    out = C.over(canvas, txt, C.done(lay))
+    out = C.over(canvas, backing, txt, C.done(lay))
     return out.convert("RGB")
 
 

@@ -21,6 +21,9 @@ AMBER = (235, 180, 70)
 # декларация кеглей (гейт «кегль по макету ±10%», styl_gates.py)
 DECLARED_PX = {"T1": {"ИЮЛЬ 2026": 220, "конец": 70}, "T2": {"цитата (3 строки)": 150},
                "T3": {"РАЗДЕЛ": 260}}
+# гейт контраста T2 (его слово 31.12 круг 2 — ОБЯЗАТЕЛЕН для всех вариантов, styl_gates.py)
+TEXT_BOX_T2 = (300, 230, 1620, 800)
+TEXT_COLOR_T2 = AMBER
 
 
 def _finish(im):
@@ -49,11 +52,14 @@ def frame_T1():
 
 
 def frame_T2():
-    bg = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.45, cx=0.5, cy=0.18)
+    # круг 2 (его слово 31.12): был интерьер с женщиной, не лицо мольфара — тесный кроп на лицо
+    # (кадр мольфара «у стены», кроп вверх-направо, где лицо и находится в этом плане).
+    bg = S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=1.3, cx=0.66, cy=0.08)
     canvas = _finish(bg).convert("RGBA")
     xs = (-60, 0, 60)
     ys = (390, 570, 750)   # круг 1: строки 150px накладывались друг на друга при шаге 70px — разнесены на 180px
-    lays = []
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.55, pad=40)   # круг 2: контраст (его слово 31.12)
+    lays = [backing]
     for (ln, dx, y) in zip(S.QUOTE_T2_LINES, xs, ys):
         lays.append(S.text_layer_px(ln.upper(), "head", 150 if len(ln) < 18 else 118, AMBER,
                                      W / 2 + dx, y, anchor="ms", track=0.015))
@@ -66,8 +72,12 @@ def frame_T3():
                      other_fill=(18, 26, 48), other_outline=(214, 170, 70), sea_fill=(10, 16, 34))
     canvas = _finish(base).convert("RGBA")
     word_layer = S.text_layer_px(S.WORD_T3, "head", 260, WHITE, W / 2, H * 0.5, anchor="ms", track=0.02)
-    word_layer = S.split_shift(word_layer, shift=18, y_split=int(H * 0.5 - 90))
-    out = C.over(canvas, word_layer)
+    y_split = int(H * 0.5 - 90)
+    word_layer = S.split_shift(word_layer, shift=18, y_split=y_split)
+    seam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    from PIL import ImageDraw as _ID
+    _ID.Draw(seam).rectangle([0, y_split - 2, W, y_split + 2], fill=(0, 0, 0, 160))   # круг 2: сделать разрез заметнее (его слово 31.12 — «разрез отсутствует»)
+    out = C.over(canvas, seam, word_layer)
     return out.convert("RGB")
 
 

@@ -24,6 +24,8 @@ LEFT_BOX = (-500, 195, 300, 645)     # 800x450, почти целиком за �
 RIGHT_BOX = (1620, 195, 2420, 645)
 
 DECLARED_PX = {"T1": 200, "T2": 64, "T3": 160}
+TEXT_BOX_T2 = (153, 900, 1766, 960)   # (гейт читает это ast.literal_eval — числа, не выражения)
+TEXT_COLOR_T2 = WHITE
 
 
 def _bg_gradient():
@@ -95,9 +97,10 @@ def frame_T2():
     canvas = _ribbon(canvas)
     canvas = _year_marks(canvas)
     year = S.text_layer_px("2008", "head", 200, BRASS, W / 2, 800, anchor="ms", track=0.02)
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=24)   # гейт контраста (его слово 31.12)
     ticker = S.text_layer_px("…СЕТИ ПОД ИМЕНЕМ СОВСЕМ ДРУГОГО ЧЕЛОВЕКА…", "head_r", 64, WHITE,
                               W / 2, RIBBON_Y + 110, anchor="ms", track=0.03)
-    out = C.over(canvas.convert("RGBA"), year, ticker)
+    out = C.over(canvas.convert("RGBA"), year, backing, ticker)
     return out.convert("RGB")
 
 
@@ -116,7 +119,7 @@ def frame_T3():
                           label="СКАЗАНО", year=2008)
     canvas = _place_side(canvas, RIGHT_BOX, S.frame_src(S.MAIDAN, size=(RIGHT_BOX[2] - RIGHT_BOX[0], RIGHT_BOX[3] - RIGHT_BOX[1])),
                           label="СБЫЛОСЬ", year=2026)
-    word = S.text_layer_px(S.WORD_T3, "head", 160, WHITE, W / 2, 230, anchor="ms", track=0.02)
+    word = S.text_layer_px(S.WORD_T3, "head", 160, WHITE, W / 2, 250, anchor="ms", track=0.02)  # круг 2: запас от верхней безопасной зоны
     out = C.over(canvas.convert("RGBA"), word)
     return out.convert("RGB")
 

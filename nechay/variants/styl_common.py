@@ -229,6 +229,19 @@ def split_shift(layer, shift=18, y_split=None):
     return out
 
 
+def text_backing_box(box, alpha=0.55, pad=40, radius=28, blur=24, color=(0, 0, 0)):
+    """мягкая тёмная подложка под блок текста — его замечание 31.12 круг 2 (v01 T2: «текст не
+    читается — янтарный на светло-жёлтом интерьере почти без контраста»): box — (x0,y0,x1,y1) зоны
+    ТЕКСТА (без отступа), подложка больше на pad с каждой стороны, край мягкий (blur)."""
+    x0, y0, x1, y1 = box
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([x0 - pad, y0 - pad, x1 + pad, y1 + pad], radius=radius, fill=color + (int(255 * alpha),))
+    if blur:
+        lay = lay.filter(ImageFilter.GaussianBlur(blur))
+    return lay
+
+
 def over_rgb(base, *layers):
     return C.over(base, *layers).convert("RGB")
 

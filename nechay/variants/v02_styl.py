@@ -26,6 +26,8 @@ LEFT_BOX = (-30, 255, 590, 605)        # 620x350 центр (280,430)
 RIGHT_BOX = (1330, 255, 1950, 605)     # 620x350 центр (1640,430)
 
 DECLARED_PX = {"T1": 46, "T2": 96, "T3": 180}
+TEXT_BOX_T2 = (260, 420, 1660, 740)
+TEXT_COLOR_T2 = WHITE
 
 
 def _box_size(box):
@@ -96,18 +98,20 @@ def frame_T1():
 def frame_T2():
     canvas = _base_room()
     canvas = canvas.convert("RGB")
+    # круг 2 (гейт контраста, его слово 31.12 — обязателен для T2 всех вариантов): «экраны за текстом
+    # притемнены на 40%» по макету относилось ко ВСЕМ трём экранам, не только боковым — центральный
+    # не был притемнён, текст терялся на светлом интерьере.
     canvas = _place_screen(canvas, CENTER_BOX, S.frame_src(S.MOLFAR_A, size=_box_size(CENTER_BOX), vzoom=0.25, cy=0.35),
-                            trapezoid=True)
+                            trapezoid=True, dim=0.4)
     canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.MOLFAR_B, size=_box_size(LEFT_BOX)), angle=6, dim=0.4)
     canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.YASENOV, size=_box_size(RIGHT_BOX)), angle=-6, dim=0.4)
     canvas = _floor_reflect(canvas)
     canvas = canvas.convert("RGBA")
     lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
-    glow1, sharp1 = S.glow_pair(lines[0].upper(), "head_l", 60, BLUE_GLOW, W / 2, 540, anchor="ms", track=0.01, radius=22)
-    glow2, sharp2 = S.glow_pair(lines[1].upper(), "head_l", 60, BLUE_GLOW, W / 2, 620, anchor="ms", track=0.01, radius=22)
-    glow1w, sharp1w = S.glow_pair(lines[0].upper(), "head_l", 96, WHITE, W / 2, 540, anchor="ms", track=0.01, radius=16)
-    glow2w, sharp2w = S.glow_pair(lines[1].upper(), "head_l", 96, WHITE, W / 2, 620, anchor="ms", track=0.01, radius=16)
-    out = C.over(canvas, glow1w, glow2w, sharp1w, sharp2w)
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=36)
+    glow1w, sharp1w = S.glow_pair(lines[0].upper(), "head_l", 96, WHITE, W / 2, 500, anchor="ms", track=0.01, radius=16)
+    glow2w, sharp2w = S.glow_pair(lines[1].upper(), "head_l", 96, WHITE, W / 2, 670, anchor="ms", track=0.01, radius=16)
+    out = C.over(canvas, backing, glow1w, glow2w, sharp1w, sharp2w)
     return out.convert("RGB")
 
 
@@ -119,7 +123,8 @@ def frame_T3():
     canvas = _place_screen(canvas, LEFT_BOX, S.frame_src(S.CARPATHIANS, size=_box_size(LEFT_BOX)), angle=6, dim=0.55)
     canvas = _place_screen(canvas, RIGHT_BOX, S.frame_src(S.DEATH, size=_box_size(RIGHT_BOX)), angle=-6, dim=0.55)
     canvas = C.over(canvas.convert("RGBA"), _screen_glow(CENTER_BOX, TURQ, blur=60, alpha=70))
-    word = S.text_layer_px(S.WORD_T3, "head", 180, TURQ, W / 2, 110, anchor="ms", track=0.03)
+    # круг 2: базовая линия 110 обрезала буквы сверху (вне безопасной зоны 96 px) — опущена
+    word = S.text_layer_px(S.WORD_T3, "head", 180, TURQ, W / 2, 270, anchor="ms", track=0.03)
     out = C.over(canvas, word)
     return out.convert("RGB")
 

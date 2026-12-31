@@ -23,6 +23,8 @@ ORANGE = (230, 120, 40)
 CARD_BOX = (410, 250, 1510, 870)   # 1100x620 центр (960,560)
 
 DECLARED_PX = {"T1": 60, "T2": 72, "T3": 200}
+TEXT_BOX_T2 = (1119, 420, 1841, 636)
+TEXT_COLOR_T2 = (40, 30, 20)
 
 
 def _relief_map():
@@ -40,16 +42,24 @@ def _card(content):
     return content.resize((w, h), Image.LANCZOS)
 
 
-def _tablet(text_lines, box, px=60):
-    x0, y0, x1, y1 = box
+def _tablet(text_lines, px, cx, top_y):
+    """кремовая табличка под строки: ширина подбирается ПО САМОЙ ДЛИННОЙ СТРОКЕ на заявленном кегле
+    (круг 2, его слово 31.12: ранее табличка резалась/текст вылезал за фиксированный бокс на 72px —
+    теперь бокс считается от реального текста, кегль не занижается). Возвращает (плашка, тексты, box)."""
+    f = C.font("head_r", px)
+    dmy = ImageDraw.Draw(Image.new("L", (4, 4)))
+    tw = max(dmy.textlength(ln, font=f) for ln in text_lines)
+    pad_x, pad_y = 40, 18
+    line_h = px * 1.25
+    w = tw + 2 * pad_x
+    h = line_h * len(text_lines) + 2 * pad_y
+    x0, y0, x1, y1 = cx - w / 2, top_y, cx + w / 2, top_y + h
     lay = C.layer()
-    d = ImageDraw.Draw(lay)
-    d.rounded_rectangle([x0 * S.SS, y0 * S.SS, x1 * S.SS, y1 * S.SS], radius=18 * S.SS, fill=CREAM + (235,))
-    out = C.done(lay)
-    for i, ln in enumerate(text_lines):
-        t = S.text_layer_px(ln, "head_r", px, INK, (x0 + x1) / 2, y0 + px * 1.3 * (i + 1), anchor="ms", track=0.02)
-        out = C.over(out.convert("RGBA"), t).convert("RGB")
-    return out
+    ImageDraw.Draw(lay).rounded_rectangle([x0 * S.SS, y0 * S.SS, x1 * S.SS, y1 * S.SS], radius=18 * S.SS, fill=CREAM + (235,))
+    plate = C.done(lay)
+    texts = [S.text_layer_px(ln, "head_r", px, INK, cx, y0 + pad_y + line_h * (i + 1) - line_h * 0.3, anchor="ms", track=0.02)
+             for i, ln in enumerate(text_lines)]
+    return plate, texts, (x0, y0, x1, y1)
 
 
 def frame_T1():
@@ -57,26 +67,28 @@ def frame_T1():
     cx, cy = (CARD_BOX[0] + CARD_BOX[2]) / 2, (CARD_BOX[1] + CARD_BOX[3]) / 2
     canvas = S.paste_rotated(canvas, _card(S.frame_src(S.PUTIN_B, size=(CARD_BOX[2] - CARD_BOX[0], CARD_BOX[3] - CARD_BOX[1]))).convert("RGBA"),
                               (cx, cy), angle=-4.0)
-    canvas = canvas.convert("RGB")
-    tablet = _tablet(["конец июля 2026"], (cx - 320, CARD_BOX[3] + 30, cx + 320, CARD_BOX[3] + 130), px=60)
-    canvas.paste(tablet, (int(cx - 320), int(CARD_BOX[3] + 30)))
-    return canvas
+    canvas = canvas.convert("RGBA")
+    plate, texts, _ = _tablet(["конец июля 2026"], 60, cx, 860)   # круг 2: запас от нижней безопасной зоны (896+карточка)
+    out = C.over(canvas, plate, *texts)
+    return out.convert("RGB")
 
 
 def frame_T2():
+    # круг 2 (его слово 31.12): табличка 72px по макету не влезала в фиксированный узкий бокс справа —
+    # карточка мольфара уменьшена и сдвинута левее, табличка теперь САМА считает свою ширину под текст.
     canvas = _relief_map().convert("RGBA")
-    cx, cy = (CARD_BOX[0] + CARD_BOX[2]) / 2 - 200, (CARD_BOX[1] + CARD_BOX[3]) / 2
-    card_sz = (CARD_BOX[2] - CARD_BOX[0], CARD_BOX[3] - CARD_BOX[1])
-    canvas = S.paste_rotated(canvas, _card(S.frame_src(S.MOLFAR_A, size=card_sz, vzoom=0.2, cy=0.35)).convert("RGBA"),
+    card_w, card_h = 760, 430
+    cx, cy = 480, (CARD_BOX[1] + CARD_BOX[3]) / 2
+    canvas = S.paste_rotated(canvas, _card(S.frame_src(S.MOLFAR_A, size=(card_w, card_h), vzoom=0.2, cy=0.35)).convert("RGBA"),
                               (cx, cy), angle=-4.0)
     canvas = canvas.convert("RGB")
     d = ImageDraw.Draw(canvas)
-    d.ellipse([1540 - 10, 300 - 10, 1540 + 10, 300 + 10], fill=ORANGE)
-    lbl = S.text_layer_px("Верхний Ясенов", "head_r", 34, (250, 230, 210), 1560, 300, anchor="ls", track=0.02)
-    canvas = Image.alpha_composite(canvas.convert("RGBA"), lbl).convert("RGB")
-    tablet = _tablet(["…сети под именем", "карпатского мольфара…"], (1560, 420, 1900, 620), px=36)
-    canvas.paste(tablet, (1560, 420))
-    return canvas
+    d.ellipse([1180 - 10, 300 - 10, 1180 + 10, 300 + 10], fill=ORANGE)
+    lbl = S.text_layer_px("Верхний Ясенов", "head_r", 34, (250, 230, 210), 1200, 300, anchor="ls", track=0.02)
+    canvas = Image.alpha_composite(canvas.convert("RGBA"), lbl)
+    plate, texts, _ = _tablet(["…сети под именем", "карпатского мольфара…"], 72, 1480, 420)
+    out = C.over(canvas, plate, *texts)
+    return out.convert("RGB")
 
 
 def frame_T3():

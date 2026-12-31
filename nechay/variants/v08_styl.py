@@ -22,6 +22,8 @@ GX0 = (W - (COLS * CW + (COLS - 1) * GAP)) // 2
 GY0 = (H - (ROWS * CH + (ROWS - 1) * GAP)) // 2
 
 DECLARED_PX = {"T1": 22, "T2": 84, "T3": 200}
+TEXT_BOX_T2 = (100, 840, 1260, 960)
+TEXT_COLOR_T2 = GREEN
 
 SOURCES_12 = [S.PUTIN_A, S.MOLFAR_A, S.MOLFAR_B, S.MOLFAR_C, S.LVIV, S.PUTIN_B,
               S.UZHHOROD, S.YASENOV, S.MAIDAN, S.WARTECH, S.DEATH, S.CARPATHIANS]
@@ -71,8 +73,11 @@ def frame_T2():
     big = S.frame_src(S.MOLFAR_A, size=(W - 120, H - 120), vzoom=0.15, cy=0.35)
     canvas.paste(big, (60, 60))
     canvas = canvas.convert("RGBA")
+    # гейт контраста (его слово 31.12) + сама терминальная эстетика: тёмная консольная плашка под строкой
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.65, pad=4, radius=6)
     quote = S.mono_layer("КАРПАТСКОГО МОЛЬФАРА_", 84, GREEN, 120, H - 160, anchor="ls", bold=True)
-    out = Image.alpha_composite(canvas, quote)
+    out = Image.alpha_composite(canvas, backing)
+    out = Image.alpha_composite(out, quote)
     return out.convert("RGB")
 
 

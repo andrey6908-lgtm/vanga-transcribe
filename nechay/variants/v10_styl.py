@@ -19,6 +19,8 @@ WHITE = (240, 244, 248)
 WINDOW_BOX = (360, 190, 1560, 890)   # эллипс 1200x700, центр (960,540)
 
 DECLARED_PX = {"T1": 56, "T2": 100, "T3": 200}
+TEXT_BOX_T2 = (300, 110, 1620, 320)
+TEXT_COLOR_T2 = WHITE
 
 
 def _tint(im, color, amount, warm=False):
@@ -75,9 +77,10 @@ def frame_T1():
 def frame_T2():
     canvas = _through_fog(S.frame_src(S.MOLFAR_A, tt=1.0, d=3.0, vzoom=0.2, cy=0.35)).convert("RGBA")
     lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
-    glow1, sharp1 = S.glow_pair(lines[0].upper(), "head_l", 100, WHITE, W / 2, 140, anchor="ms", track=0.01, radius=20)
-    glow2, sharp2 = S.glow_pair(lines[1].upper(), "head_l", 100, WHITE, W / 2, 230, anchor="ms", track=0.01, radius=20)
-    out = C.over(canvas, glow1, glow2, sharp1, sharp2)
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.4, pad=30, blur=30)   # гейт контраста (его слово 31.12): туман не всегда тёмный
+    glow1, sharp1 = S.glow_pair(lines[0].upper(), "head_l", 100, WHITE, W / 2, 190, anchor="ms", track=0.01, radius=20)  # круг 2: запас от верхней безопасной зоны
+    glow2, sharp2 = S.glow_pair(lines[1].upper(), "head_l", 100, WHITE, W / 2, 280, anchor="ms", track=0.01, radius=20)
+    out = C.over(canvas, backing, glow1, glow2, sharp1, sharp2)
     return out.convert("RGB")
 
 

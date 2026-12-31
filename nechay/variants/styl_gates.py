@@ -12,7 +12,11 @@
      из текста брифа для каждого варианта и момента T1/T2/T3; где в макете несколько надписей разного
      размера на один момент — берётся самая крупная, как «главный текст» этого кадра);
   4) для v02/v05/v08 — «разные источники в разных областях»: хэши уменьшенных ROI (заданы в
-     ROI_CHECK по макету каждого варианта) не совпадают.
+     ROI_CHECK по макету каждого варианта) не совпадают;
+  5) КОНТРАСТ ТЕКСТА T2 (его замечание 31.12 круг 2 по v01 T2 — «текст не читается», добавлено как
+     ОБЯЗАТЕЛЬНЫЙ гейт для T2 всех вариантов): контраст по WCAG (относительная яркость текста против
+     фона в его же зоне) >=4.5:1. Зона и цвет текста — TEXT_BOX_T2/TEXT_COLOR_T2 в исходнике
+     vNN_styl.py (ast, БЕЗ импорта/исполнения, как DECLARED_PX).
 Координатор принимает кадр глазами — эти числа лишь не пускают явный брак дальше (брифу соответствует).
 Запуск: python3 styl_gates.py vNN T1.png T2.png T3.png
 """
@@ -49,15 +53,63 @@ ROI_CHECK = {
 }
 
 
-def _declared_px(py_path):
+def _declared_const(py_path, name):
+    """ast БЕЗ исполнения модуля: читает именованную константу верхнего уровня; если её значение —
+    ссылка на другую такую же простую константу файла (напр. TEXT_COLOR_T2 = AMBER), разрешает её по
+    собранной тут же таблице — без выполнения кода (никакого eval произвольных выражений)."""
     if not os.path.exists(py_path):
         return None
     src = open(py_path, encoding="utf-8").read()
     tree = ast.parse(src)
+    consts = {}
+    target = None
     for node in ast.walk(tree):
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "DECLARED_PX" for t in node.targets):
-            return ast.literal_eval(node.value)
-    return None
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            tgt = node.targets[0].id
+            if tgt == name:
+                target = node.value
+            else:
+                try:
+                    consts[tgt] = ast.literal_eval(node.value)
+                except Exception:
+                    pass
+    if target is None:
+        return None
+    if isinstance(target, ast.Name) and target.id in consts:
+        return consts[target.id]
+    try:
+        return ast.literal_eval(target)
+    except Exception:
+        return None
+
+
+def _declared_px(py_path):
+    return _declared_const(py_path, "DECLARED_PX")
+
+
+def _rel_luminance(rgb):
+    """относительная яркость WCAG: https://www.w3.org/TR/WCAG21/#dfn-relative-luminance"""
+    def lin(c):
+        c = c / 255.0
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def contrast_ratio(path, box, text_color, color_thresh=55.0):
+    """контраст текст/фон в зоне box (x0,y0,x1,y1): пиксели, близкие по цвету к text_color, — «текст»,
+    остальные в этой же зоне — «фон вокруг текста» (ровно то, против чего текст должен читаться)."""
+    im = Image.open(path).convert("RGB").crop(box)
+    arr = np.asarray(im, np.float32)
+    tc = np.array(text_color, np.float32)
+    dist = np.sqrt(((arr - tc) ** 2).sum(axis=2))
+    text_mask = dist < color_thresh
+    if text_mask.sum() < 20 or (~text_mask).sum() < 20:
+        return None   # зона слишком мала/текста не нашлось этим порогом — не гейтуем вслепую
+    l_text = _rel_luminance(arr[text_mask].mean(axis=0))
+    l_bg = _rel_luminance(arr[~text_mask].mean(axis=0))
+    lo, hi = sorted((l_text, l_bg))
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def _bg_color(arr):
@@ -151,6 +203,20 @@ def main():
         g_roi = len(set(hashes)) == len(hashes)
         ok = ok and g_roi
         print("%s %-3s разные источники в разных областях: %s" % (tag, mom, "OK" if g_roi else "БРАК (хэши совпали)"))
+    py_path = os.path.join(HERE, "%s_styl.py" % tag)
+    text_box = _declared_const(py_path, "TEXT_BOX_T2")
+    text_color = _declared_const(py_path, "TEXT_COLOR_T2")
+    if text_box and text_color:
+        cr = contrast_ratio(paths["T2"], tuple(text_box), tuple(text_color))
+        if cr is None:
+            print("%s T2  контраст текста: не удалось выделить текст в TEXT_BOX_T2 — проверить координатором" % tag)
+        else:
+            g_cr = cr >= 4.5
+            ok = ok and g_cr
+            print("%s T2  контраст текст/фон = %.1f:1 (>=4.5:1) %s" % (tag, cr, "OK" if g_cr else "БРАК"))
+    else:
+        ok = False
+        print("%s T2  контраст текста: нет TEXT_BOX_T2/TEXT_COLOR_T2 в %s_styl.py — ОБЯЗАТЕЛЬНЫЙ гейт (его слово 31.12) БРАК" % (tag, tag))
     print("ИТОГ %s: %s" % (tag, "ВСЕ ГЕЙТЫ OK" if ok else "ЕСТЬ ПРОВАЛЫ"))
     return 0 if ok else 1
 

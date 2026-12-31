@@ -20,6 +20,8 @@ WHITE = (240, 240, 244)
 SPLIT_X = 960
 
 DECLARED_PX = {"T1": 54, "T2": 96, "T3": 220}
+TEXT_BOX_T2 = (60, 780, 898, 985)
+TEXT_COLOR_T2 = WHITE
 
 
 def _sepia(im, amount=0.85):
@@ -54,8 +56,8 @@ def _diptych(left_im, right_im):
 
 def _headers(canvas):
     canvas = canvas.convert("RGBA")
-    l1 = S.text_layer_px("СКАЗАНО · ДО 2008", "head_r", 54, AMBER, 96, 96, anchor="ls", track=0.06)
-    l2 = S.text_layer_px("СБЫЛОСЬ · 2026", "head_r", 54, TURQ, W - 96, 96, anchor="rs", track=0.06)
+    l1 = S.text_layer_px("СКАЗАНО · ДО 2008", "head_r", 54, AMBER, 96, 140, anchor="ls", track=0.06)  # круг 2: baseline 96 резал верх букв над безопасной зоной
+    l2 = S.text_layer_px("СБЫЛОСЬ · 2026", "head_r", 54, TURQ, W - 96, 140, anchor="rs", track=0.06)
     out = C.over(canvas, l1, l2)
     return out.convert("RGB")
 
@@ -74,9 +76,10 @@ def frame_T2():
     canvas = _headers(canvas)
     canvas = canvas.convert("RGBA")
     lines = ["…сети под именем совсем другого", "человека. карпатского мольфара…"]
+    backing = S.text_backing_box(TEXT_BOX_T2, alpha=0.5, pad=30)   # гейт контраста (его слово 31.12)
     lays = [S.text_layer_px(ln.upper(), "head", 96, WHITE, 479, 860 + i * 110, anchor="ms", track=0.01)
             for i, ln in enumerate(lines)]
-    out = C.over(canvas, *lays)
+    out = C.over(canvas, backing, *lays)
     return out.convert("RGB")
 
 
