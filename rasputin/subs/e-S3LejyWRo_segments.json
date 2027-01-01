@@ -1,0 +1,2852 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 12.28000000000001,
+  "end": 13.96,
+  "text": " Vous avez tué Erasmus?",
+  "tokens": [
+   50364,
+   10802,
+   11766,
+   2604,
+   526,
+   3300,
+   14774,
+   301,
+   30,
+   50464
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Vous",
+    "start": 12.28000000000001,
+    "end": 12.840000000000005,
+    "probability": 0.10174494236707687
+   },
+   {
+    "word": " avez",
+    "start": 12.840000000000005,
+    "end": 13.4,
+    "probability": 0.8707528114318848
+   },
+   {
+    "word": " tué",
+    "start": 13.4,
+    "end": 13.54,
+    "probability": 0.9577857851982117
+   },
+   {
+    "word": " Erasmus?",
+    "start": 13.54,
+    "end": 13.96,
+    "probability": 0.38472944498062134
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 15.560000000000006,
+  "end": 16.12,
+  "text": " Oui.",
+  "tokens": [
+   50464,
+   14005,
+   13,
+   50514
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Oui.",
+    "start": 15.560000000000006,
+    "end": 16.12,
+    "probability": 0.4852149188518524
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 16.72,
+  "end": 17.38,
+  "text": " Quel âge avez-vous?",
+  "tokens": [
+   50514,
+   43521,
+   20621,
+   432,
+   11766,
+   12,
+   16514,
+   30,
+   50614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Quel",
+    "start": 16.72,
+    "end": 16.86,
+    "probability": 0.3464667797088623
+   },
+   {
+    "word": " âge",
+    "start": 16.86,
+    "end": 17.02,
+    "probability": 0.9835906326770782
+   },
+   {
+    "word": " avez",
+    "start": 17.02,
+    "end": 17.22,
+    "probability": 0.9073086977005005
+   },
+   {
+    "word": "-vous?",
+    "start": 17.22,
+    "end": 17.38,
+    "probability": 0.9791207015514374
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 19.28000000000001,
+  "end": 20.4,
+  "text": " 24 ans.",
+  "tokens": [
+   50614,
+   4022,
+   1567,
+   13,
+   50714
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " 24",
+    "start": 19.28000000000001,
+    "end": 19.840000000000003,
+    "probability": 0.07405667752027512
+   },
+   {
+    "word": " ans.",
+    "start": 19.840000000000003,
+    "end": 20.4,
+    "probability": 0.45199379324913025
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 0,
+  "start": 20.92,
+  "end": 22.82,
+  "text": " Quel âge avez-vous quand vous avez tué Erasmus?",
+  "tokens": [
+   50714,
+   43521,
+   20621,
+   432,
+   11766,
+   12,
+   16514,
+   6932,
+   2630,
+   11766,
+   2604,
+   526,
+   3300,
+   14774,
+   301,
+   30,
+   50864
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Quel",
+    "start": 20.92,
+    "end": 21.08,
+    "probability": 0.34621700644493103
+   },
+   {
+    "word": " âge",
+    "start": 21.08,
+    "end": 21.24,
+    "probability": 0.9463902711868286
+   },
+   {
+    "word": " avez",
+    "start": 21.24,
+    "end": 21.58,
+    "probability": 0.8799789547920227
+   },
+   {
+    "word": "-vous",
+    "start": 21.58,
+    "end": 21.62,
+    "probability": 0.9951943159103394
+   },
+   {
+    "word": " quand",
+    "start": 21.62,
+    "end": 21.8,
+    "probability": 0.5260741114616394
+   },
+   {
+    "word": " vous",
+    "start": 21.8,
+    "end": 21.96,
+    "probability": 0.929924726486206
+   },
+   {
+    "word": " avez",
+    "start": 21.96,
+    "end": 22.16,
+    "probability": 0.9327900409698486
+   },
+   {
+    "word": " tué",
+    "start": 22.16,
+    "end": 22.28,
+    "probability": 0.9948354661464691
+   },
+   {
+    "word": " Erasmus?",
+    "start": 22.28,
+    "end": 22.82,
+    "probability": 0.9648498296737671
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 0,
+  "start": 24.260000000000005,
+  "end": 24.82,
+  "text": " 29.",
+  "tokens": [
+   50864,
+   9413,
+   13,
+   50964
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " 29.",
+    "start": 24.260000000000005,
+    "end": 24.82,
+    "probability": 0.9621439576148987
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 0,
+  "start": 26.140000000000004,
+  "end": 29.58,
+  "text": " Prince, appartenez-vous à la famille impériale russe?",
+  "tokens": [
+   50964,
+   9821,
+   11,
+   724,
+   446,
+   15530,
+   12,
+   16514,
+   1531,
+   635,
+   28123,
+   704,
+   12052,
+   1220,
+   38684,
+   405,
+   30,
+   51164
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Prince,",
+    "start": 26.140000000000004,
+    "end": 26.7,
+    "probability": 0.07876916974782944
+   },
+   {
+    "word": " appartenez",
+    "start": 27.34,
+    "end": 27.72,
+    "probability": 0.8972223003705343
+   },
+   {
+    "word": "-vous",
+    "start": 27.72,
+    "end": 27.82,
+    "probability": 0.9677899479866028
+   },
+   {
+    "word": " à",
+    "start": 27.82,
+    "end": 27.88,
+    "probability": 0.9664896130561829
+   },
+   {
+    "word": " la",
+    "start": 27.88,
+    "end": 27.94,
+    "probability": 0.9747743606567383
+   },
+   {
+    "word": " famille",
+    "start": 27.94,
+    "end": 28.22,
+    "probability": 0.9850766062736511
+   },
+   {
+    "word": " impériale",
+    "start": 28.22,
+    "end": 28.7,
+    "probability": 0.8539636731147766
+   },
+   {
+    "word": " russe?",
+    "start": 28.7,
+    "end": 29.58,
+    "probability": 0.9332554340362549
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 0,
+  "start": 29.58,
+  "end": 29.58,
+  "text": "",
+  "tokens": [],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": []
+ },
+ {
+  "id": 8,
+  "seek": 0,
+  "start": 29.6,
+  "end": 29.72,
+  "text": " Et vous, vous êtes un homme de la France?",
+  "tokens": [
+   51264,
+   3790,
+   2630,
+   11,
+   2630,
+   18935,
+   517,
+   35794,
+   368,
+   635,
+   6190,
+   30,
+   51414
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Et",
+    "start": 29.6,
+    "end": 29.6,
+    "probability": 0.19306297600269318
+   },
+   {
+    "word": " vous,",
+    "start": 29.6,
+    "end": 29.6,
+    "probability": 0.30034610629081726
+   },
+   {
+    "word": " vous",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.11410023272037506
+   },
+   {
+    "word": " êtes",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.3202715218067169
+   },
+   {
+    "word": " un",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.06646706163883209
+   },
+   {
+    "word": " homme",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.05639450624585152
+   },
+   {
+    "word": " de",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.14592324197292328
+   },
+   {
+    "word": " la",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.1307765245437622
+   },
+   {
+    "word": " France?",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.08894239366054535
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "seek": 0,
+  "start": 29.72,
+  "end": 29.72,
+  "text": "",
+  "tokens": [],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": []
+ },
+ {
+  "id": 10,
+  "seek": 0,
+  "start": 29.72,
+  "end": 29.74,
+  "text": " Et vous, vous êtes un homme de la France?",
+  "tokens": [
+   51464,
+   3790,
+   2630,
+   11,
+   2630,
+   18935,
+   517,
+   35794,
+   368,
+   635,
+   6190,
+   30,
+   51614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Et",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.39728260040283203
+   },
+   {
+    "word": " vous,",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.8717862367630005
+   },
+   {
+    "word": " vous",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.8664818406105042
+   },
+   {
+    "word": " êtes",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.9423951506614685
+   },
+   {
+    "word": " un",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.9441959857940674
+   },
+   {
+    "word": " homme",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.9035348296165466
+   },
+   {
+    "word": " de",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.9015092849731445
+   },
+   {
+    "word": " la",
+    "start": 29.72,
+    "end": 29.72,
+    "probability": 0.9107764363288879
+   },
+   {
+    "word": " France?",
+    "start": 29.72,
+    "end": 29.74,
+    "probability": 0.9635306596755981
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "seek": 0,
+  "start": 29.74,
+  "end": 29.74,
+  "text": "",
+  "tokens": [],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": []
+ },
+ {
+  "id": 12,
+  "seek": 0,
+  "start": 29.74,
+  "end": 29.76,
+  "text": " Et vous, vous êtes un homme de la France?",
+  "tokens": [
+   51664,
+   3790,
+   2630,
+   11,
+   2630,
+   18935,
+   517,
+   35794,
+   368,
+   635,
+   6190,
+   30,
+   51814
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.5345394770304362,
+  "compression_ratio": 2.0733333333333333,
+  "no_speech_prob": 0.06589542329311371,
+  "words": [
+   {
+    "word": " Et",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.754832923412323
+   },
+   {
+    "word": " vous,",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.9881951808929443
+   },
+   {
+    "word": " vous",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.9948281645774841
+   },
+   {
+    "word": " êtes",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.9899489879608154
+   },
+   {
+    "word": " un",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.9933320879936218
+   },
+   {
+    "word": " homme",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.9881783127784729
+   },
+   {
+    "word": " de",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.9888173341751099
+   },
+   {
+    "word": " la",
+    "start": 29.74,
+    "end": 29.74,
+    "probability": 0.9939368367195129
+   },
+   {
+    "word": " France?",
+    "start": 29.74,
+    "end": 29.76,
+    "probability": 0.9918556213378906
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "seek": 2976,
+  "start": 30.88,
+  "end": 35.34,
+  "text": " Non, mais ma femme est la nièce de l'empereur Nicolas II.",
+  "tokens": [
+   50364,
+   8774,
+   11,
+   2420,
+   463,
+   27427,
+   871,
+   635,
+   3867,
+   30236,
+   368,
+   287,
+   6,
+   15970,
+   323,
+   374,
+   38268,
+   6351,
+   13,
+   50624
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " Non,",
+    "start": 30.88,
+    "end": 31.36,
+    "probability": 0.3217962086200714
+   },
+   {
+    "word": " mais",
+    "start": 31.42,
+    "end": 31.56,
+    "probability": 0.9792082905769348
+   },
+   {
+    "word": " ma",
+    "start": 31.56,
+    "end": 31.84,
+    "probability": 0.9620255827903748
+   },
+   {
+    "word": " femme",
+    "start": 31.84,
+    "end": 32.56,
+    "probability": 0.9977338314056396
+   },
+   {
+    "word": " est",
+    "start": 32.56,
+    "end": 33.02,
+    "probability": 0.7427671551704407
+   },
+   {
+    "word": " la",
+    "start": 33.02,
+    "end": 33.26,
+    "probability": 0.8315492272377014
+   },
+   {
+    "word": " nièce",
+    "start": 33.26,
+    "end": 33.6,
+    "probability": 0.7284195572137833
+   },
+   {
+    "word": " de",
+    "start": 33.6,
+    "end": 33.8,
+    "probability": 0.7484349608421326
+   },
+   {
+    "word": " l",
+    "start": 33.8,
+    "end": 33.86,
+    "probability": 0.9106676578521729
+   },
+   {
+    "word": "'empereur",
+    "start": 33.86,
+    "end": 34.2,
+    "probability": 0.8816900998353958
+   },
+   {
+    "word": " Nicolas",
+    "start": 34.2,
+    "end": 34.66,
+    "probability": 0.8959871530532837
+   },
+   {
+    "word": " II.",
+    "start": 34.66,
+    "end": 35.34,
+    "probability": 0.8495491743087769
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "seek": 2976,
+  "start": 35.78,
+  "end": 38.32,
+  "text": " Princesse, étiez-vous au courant du projet de votre mari?",
+  "tokens": [
+   50624,
+   9367,
+   887,
+   405,
+   11,
+   4823,
+   18812,
+   12,
+   16514,
+   1609,
+   1005,
+   394,
+   1581,
+   17929,
+   368,
+   10087,
+   35555,
+   30,
+   50799
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " Princesse,",
+    "start": 35.78,
+    "end": 36.26,
+    "probability": 0.7183844745159149
+   },
+   {
+    "word": " étiez",
+    "start": 36.58,
+    "end": 36.78,
+    "probability": 0.9936791062355042
+   },
+   {
+    "word": "-vous",
+    "start": 36.78,
+    "end": 36.94,
+    "probability": 0.970316469669342
+   },
+   {
+    "word": " au",
+    "start": 36.94,
+    "end": 37.08,
+    "probability": 0.9929273724555969
+   },
+   {
+    "word": " courant",
+    "start": 37.08,
+    "end": 37.28,
+    "probability": 0.9991900026798248
+   },
+   {
+    "word": " du",
+    "start": 37.28,
+    "end": 37.44,
+    "probability": 0.9930099248886108
+   },
+   {
+    "word": " projet",
+    "start": 37.44,
+    "end": 37.7,
+    "probability": 0.9977841973304749
+   },
+   {
+    "word": " de",
+    "start": 37.7,
+    "end": 37.86,
+    "probability": 0.9954304695129395
+   },
+   {
+    "word": " votre",
+    "start": 37.86,
+    "end": 38.04,
+    "probability": 0.9981828331947327
+   },
+   {
+    "word": " mari?",
+    "start": 38.04,
+    "end": 38.32,
+    "probability": 0.9963617920875549
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "seek": 2976,
+  "start": 38.92,
+  "end": 40.54,
+  "text": " Oui, j'étais au courant.",
+  "tokens": [
+   50799,
+   14005,
+   11,
+   361,
+   6,
+   22824,
+   1609,
+   1005,
+   394,
+   13,
+   50899
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " Oui,",
+    "start": 38.92,
+    "end": 39.22,
+    "probability": 0.6579778790473938
+   },
+   {
+    "word": " j",
+    "start": 39.32,
+    "end": 39.52,
+    "probability": 0.8530858159065247
+   },
+   {
+    "word": "'étais",
+    "start": 39.52,
+    "end": 39.64,
+    "probability": 0.9939379990100861
+   },
+   {
+    "word": " au",
+    "start": 39.64,
+    "end": 39.76,
+    "probability": 0.9416486024856567
+   },
+   {
+    "word": " courant.",
+    "start": 39.76,
+    "end": 40.54,
+    "probability": 0.9973644316196442
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "seek": 2976,
+  "start": 40.9,
+  "end": 41.82,
+  "text": " L'aviez-vous approuvé?",
+  "tokens": [
+   50899,
+   441,
+   6,
+   706,
+   18812,
+   12,
+   16514,
+   724,
+   13122,
+   15797,
+   30,
+   50974
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " L",
+    "start": 40.9,
+    "end": 41.06,
+    "probability": 0.4592386484146118
+   },
+   {
+    "word": "'aviez",
+    "start": 41.06,
+    "end": 41.2,
+    "probability": 0.9940207997957865
+   },
+   {
+    "word": "-vous",
+    "start": 41.2,
+    "end": 41.38,
+    "probability": 0.9477996230125427
+   },
+   {
+    "word": " approuvé?",
+    "start": 41.38,
+    "end": 41.82,
+    "probability": 0.8842247525850931
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "seek": 2976,
+  "start": 41.94,
+  "end": 42.26,
+  "text": " Oui.",
+  "tokens": [
+   50974,
+   14005,
+   13,
+   50999
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " Oui.",
+    "start": 41.94,
+    "end": 42.26,
+    "probability": 0.9705298542976379
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "seek": 2976,
+  "start": 42.5,
+  "end": 51.92,
+  "text": " Princesse, on a dit, on a même répété, que vous aviez été en quelque sorte la part dont se serait servi votre mari pour attirer Raspoutine chez lui le soir du meurtre. Est-ce exact?",
+  "tokens": [
+   50999,
+   9367,
+   887,
+   405,
+   11,
+   322,
+   257,
+   6176,
+   11,
+   322,
+   257,
+   5698,
+   14243,
+   21210,
+   11,
+   631,
+   2630,
+   1305,
+   18812,
+   8862,
+   465,
+   14448,
+   25559,
+   635,
+   644,
+   9400,
+   369,
+   23139,
+   37076,
+   10087,
+   35555,
+   2016,
+   951,
+   347,
+   260,
+   497,
+   9375,
+   45075,
+   17855,
+   8783,
+   476,
+   27105,
+   1581,
+   385,
+   374,
+   3599,
+   13,
+   4410,
+   12,
+   384,
+   1900,
+   30,
+   51474
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " Princesse,",
+    "start": 42.5,
+    "end": 42.84,
+    "probability": 0.9761496980985006
+   },
+   {
+    "word": " on",
+    "start": 42.86,
+    "end": 42.98,
+    "probability": 0.9959102869033813
+   },
+   {
+    "word": " a",
+    "start": 42.98,
+    "end": 43.24,
+    "probability": 0.9389458298683167
+   },
+   {
+    "word": " dit,",
+    "start": 43.24,
+    "end": 43.42,
+    "probability": 0.9882602691650391
+   },
+   {
+    "word": " on",
+    "start": 43.6,
+    "end": 43.76,
+    "probability": 0.9719451665878296
+   },
+   {
+    "word": " a",
+    "start": 43.76,
+    "end": 43.9,
+    "probability": 0.9038840532302856
+   },
+   {
+    "word": " même",
+    "start": 43.9,
+    "end": 44.12,
+    "probability": 0.9988598823547363
+   },
+   {
+    "word": " répété,",
+    "start": 44.12,
+    "end": 44.7,
+    "probability": 0.9864143431186676
+   },
+   {
+    "word": " que",
+    "start": 44.96,
+    "end": 45.28,
+    "probability": 0.9935272336006165
+   },
+   {
+    "word": " vous",
+    "start": 45.28,
+    "end": 45.54,
+    "probability": 0.9972986578941345
+   },
+   {
+    "word": " aviez",
+    "start": 45.54,
+    "end": 45.84,
+    "probability": 0.9897997975349426
+   },
+   {
+    "word": " été",
+    "start": 45.84,
+    "end": 46.08,
+    "probability": 0.9551798105239868
+   },
+   {
+    "word": " en",
+    "start": 46.08,
+    "end": 46.22,
+    "probability": 0.7672157883644104
+   },
+   {
+    "word": " quelque",
+    "start": 46.22,
+    "end": 46.44,
+    "probability": 0.984931468963623
+   },
+   {
+    "word": " sorte",
+    "start": 46.44,
+    "end": 46.64,
+    "probability": 0.9965341091156006
+   },
+   {
+    "word": " la",
+    "start": 46.64,
+    "end": 47.0,
+    "probability": 0.5412472486495972
+   },
+   {
+    "word": " part",
+    "start": 47.0,
+    "end": 47.3,
+    "probability": 0.42230626940727234
+   },
+   {
+    "word": " dont",
+    "start": 47.3,
+    "end": 47.66,
+    "probability": 0.9784870743751526
+   },
+   {
+    "word": " se",
+    "start": 47.66,
+    "end": 47.88,
+    "probability": 0.762533962726593
+   },
+   {
+    "word": " serait",
+    "start": 47.88,
+    "end": 48.04,
+    "probability": 0.9948554039001465
+   },
+   {
+    "word": " servi",
+    "start": 48.04,
+    "end": 48.3,
+    "probability": 0.7928692102432251
+   },
+   {
+    "word": " votre",
+    "start": 48.3,
+    "end": 48.56,
+    "probability": 0.9956320524215698
+   },
+   {
+    "word": " mari",
+    "start": 48.56,
+    "end": 48.8,
+    "probability": 0.9968541264533997
+   },
+   {
+    "word": " pour",
+    "start": 48.8,
+    "end": 49.04,
+    "probability": 0.9625450372695923
+   },
+   {
+    "word": " attirer",
+    "start": 49.04,
+    "end": 49.42,
+    "probability": 0.9936862587928772
+   },
+   {
+    "word": " Raspoutine",
+    "start": 49.42,
+    "end": 49.94,
+    "probability": 0.7163743178049723
+   },
+   {
+    "word": " chez",
+    "start": 49.94,
+    "end": 50.2,
+    "probability": 0.9932071566581726
+   },
+   {
+    "word": " lui",
+    "start": 50.2,
+    "end": 50.36,
+    "probability": 0.9954288005828857
+   },
+   {
+    "word": " le",
+    "start": 50.36,
+    "end": 50.58,
+    "probability": 0.9362407922744751
+   },
+   {
+    "word": " soir",
+    "start": 50.58,
+    "end": 50.72,
+    "probability": 0.9996296167373657
+   },
+   {
+    "word": " du",
+    "start": 50.72,
+    "end": 50.94,
+    "probability": 0.9973635077476501
+   },
+   {
+    "word": " meurtre.",
+    "start": 50.94,
+    "end": 51.26,
+    "probability": 0.9913034439086914
+   },
+   {
+    "word": " Est",
+    "start": 51.36,
+    "end": 51.52,
+    "probability": 0.9035794734954834
+   },
+   {
+    "word": "-ce",
+    "start": 51.52,
+    "end": 51.6,
+    "probability": 0.9894421100616455
+   },
+   {
+    "word": " exact?",
+    "start": 51.6,
+    "end": 51.92,
+    "probability": 0.9772403836250305
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "seek": 2976,
+  "start": 52.18,
+  "end": 53.42,
+  "text": " C'est pas vrai du tout.",
+  "tokens": [
+   51474,
+   383,
+   6,
+   377,
+   1736,
+   17815,
+   1581,
+   3486,
+   13,
+   51549
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " C",
+    "start": 52.18,
+    "end": 52.5,
+    "probability": 0.578424870967865
+   },
+   {
+    "word": "'est",
+    "start": 52.5,
+    "end": 52.5,
+    "probability": 0.9984039068222046
+   },
+   {
+    "word": " pas",
+    "start": 52.5,
+    "end": 52.76,
+    "probability": 0.9987271428108215
+   },
+   {
+    "word": " vrai",
+    "start": 52.76,
+    "end": 52.96,
+    "probability": 0.9972983002662659
+   },
+   {
+    "word": " du",
+    "start": 52.96,
+    "end": 53.2,
+    "probability": 0.9807524085044861
+   },
+   {
+    "word": " tout.",
+    "start": 53.2,
+    "end": 53.42,
+    "probability": 0.9992270469665527
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "seek": 2976,
+  "start": 54.42,
+  "end": 54.84,
+  "text": " Pourquoi?",
+  "tokens": [
+   51549,
+   30333,
+   30,
+   51624
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " Pourquoi?",
+    "start": 54.42,
+    "end": 54.84,
+    "probability": 0.9648934602737427
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "seek": 2976,
+  "start": 55.2,
+  "end": 59.22,
+  "text": " Parce que je n'étais même pas là-bas. Je n'étais pas un pute. J'étais en crimée.",
+  "tokens": [
+   51624,
+   20429,
+   631,
+   1506,
+   297,
+   6,
+   22824,
+   5698,
+   1736,
+   3684,
+   12,
+   16342,
+   13,
+   2588,
+   297,
+   6,
+   22824,
+   1736,
+   517,
+   829,
+   68,
+   13,
+   508,
+   6,
+   22824,
+   465,
+   7857,
+   3856,
+   13,
+   51849
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.2646765737822562,
+  "compression_ratio": 1.6416382252559727,
+  "no_speech_prob": 0.4094174802303314,
+  "words": [
+   {
+    "word": " Parce",
+    "start": 55.2,
+    "end": 55.52,
+    "probability": 0.9847566485404968
+   },
+   {
+    "word": " que",
+    "start": 55.52,
+    "end": 55.64,
+    "probability": 0.9890131950378418
+   },
+   {
+    "word": " je",
+    "start": 55.64,
+    "end": 55.74,
+    "probability": 0.944598913192749
+   },
+   {
+    "word": " n",
+    "start": 55.74,
+    "end": 55.92,
+    "probability": 0.9118306040763855
+   },
+   {
+    "word": "'étais",
+    "start": 55.92,
+    "end": 56.04,
+    "probability": 0.9982548952102661
+   },
+   {
+    "word": " même",
+    "start": 56.04,
+    "end": 56.32,
+    "probability": 0.9822148680686951
+   },
+   {
+    "word": " pas",
+    "start": 56.32,
+    "end": 56.48,
+    "probability": 0.9977903366088867
+   },
+   {
+    "word": " là",
+    "start": 56.48,
+    "end": 56.7,
+    "probability": 0.9877288341522217
+   },
+   {
+    "word": "-bas.",
+    "start": 56.7,
+    "end": 56.92,
+    "probability": 0.9476141035556793
+   },
+   {
+    "word": " Je",
+    "start": 57.26,
+    "end": 57.4,
+    "probability": 0.5054830312728882
+   },
+   {
+    "word": " n",
+    "start": 57.4,
+    "end": 57.4,
+    "probability": 0.8858635425567627
+   },
+   {
+    "word": "'étais",
+    "start": 57.4,
+    "end": 57.68,
+    "probability": 0.9942651689052582
+   },
+   {
+    "word": " pas",
+    "start": 57.68,
+    "end": 57.96,
+    "probability": 0.9952836632728577
+   },
+   {
+    "word": " un",
+    "start": 57.96,
+    "end": 58.1,
+    "probability": 0.20263247191905975
+   },
+   {
+    "word": " pute.",
+    "start": 58.1,
+    "end": 58.24,
+    "probability": 0.22089958563446999
+   },
+   {
+    "word": " J",
+    "start": 58.32,
+    "end": 58.44,
+    "probability": 0.33480313420295715
+   },
+   {
+    "word": "'étais",
+    "start": 58.44,
+    "end": 58.66,
+    "probability": 0.9966757297515869
+   },
+   {
+    "word": " en",
+    "start": 58.66,
+    "end": 58.9,
+    "probability": 0.8144758939743042
+   },
+   {
+    "word": " crimée.",
+    "start": 58.9,
+    "end": 59.22,
+    "probability": 0.4938020706176758
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "seek": 5922,
+  "start": 59.96,
+  "end": 65.14,
+  "text": " Prince, au soir de votre vie, lorsque vous repensez à Rasputin,",
+  "tokens": [
+   50364,
+   9821,
+   11,
+   1609,
+   27105,
+   368,
+   10087,
+   4941,
+   11,
+   40629,
+   2630,
+   1085,
+   1288,
+   89,
+   1531,
+   24649,
+   2582,
+   259,
+   11,
+   50664
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " Prince,",
+    "start": 59.96,
+    "end": 60.52,
+    "probability": 0.3175581991672516
+   },
+   {
+    "word": " au",
+    "start": 61.36,
+    "end": 61.5,
+    "probability": 0.9252956509590149
+   },
+   {
+    "word": " soir",
+    "start": 61.5,
+    "end": 61.66,
+    "probability": 0.9818781018257141
+   },
+   {
+    "word": " de",
+    "start": 61.66,
+    "end": 61.88,
+    "probability": 0.9959185719490051
+   },
+   {
+    "word": " votre",
+    "start": 61.88,
+    "end": 62.16,
+    "probability": 0.99424147605896
+   },
+   {
+    "word": " vie,",
+    "start": 62.16,
+    "end": 62.8,
+    "probability": 0.9832273721694946
+   },
+   {
+    "word": " lorsque",
+    "start": 63.46,
+    "end": 63.68,
+    "probability": 0.943278431892395
+   },
+   {
+    "word": " vous",
+    "start": 63.68,
+    "end": 63.96,
+    "probability": 0.9942540526390076
+   },
+   {
+    "word": " repensez",
+    "start": 63.96,
+    "end": 64.4,
+    "probability": 0.9724087119102478
+   },
+   {
+    "word": " à",
+    "start": 64.4,
+    "end": 64.52,
+    "probability": 0.9618038535118103
+   },
+   {
+    "word": " Rasputin,",
+    "start": 64.52,
+    "end": 65.14,
+    "probability": 0.8024489879608154
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "seek": 5922,
+  "start": 65.98,
+  "end": 67.82,
+  "text": " quel sentiment éprouvez-vous à son égard?",
+  "tokens": [
+   50664,
+   7178,
+   16149,
+   1136,
+   1424,
+   8162,
+   89,
+   12,
+   16514,
+   1531,
+   1872,
+   1136,
+   36260,
+   30,
+   50814
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " quel",
+    "start": 65.98,
+    "end": 66.1,
+    "probability": 0.6687256693840027
+   },
+   {
+    "word": " sentiment",
+    "start": 66.1,
+    "end": 66.58,
+    "probability": 0.9933229088783264
+   },
+   {
+    "word": " éprouvez",
+    "start": 66.58,
+    "end": 67.0,
+    "probability": 0.973510205745697
+   },
+   {
+    "word": "-vous",
+    "start": 67.0,
+    "end": 67.08,
+    "probability": 0.9795234203338623
+   },
+   {
+    "word": " à",
+    "start": 67.08,
+    "end": 67.14,
+    "probability": 0.9223726987838745
+   },
+   {
+    "word": " son",
+    "start": 67.14,
+    "end": 67.3,
+    "probability": 0.9967972636222839
+   },
+   {
+    "word": " égard?",
+    "start": 67.3,
+    "end": 67.82,
+    "probability": 0.9859584867954254
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "seek": 5922,
+  "start": 68.22,
+  "end": 69.22,
+  "text": " Le dégoût!",
+  "tokens": [
+   50814,
+   1456,
+   2795,
+   1571,
+   30692,
+   0,
+   50864
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " Le",
+    "start": 68.22,
+    "end": 68.62,
+    "probability": 0.466200590133667
+   },
+   {
+    "word": " dégoût!",
+    "start": 68.62,
+    "end": 69.22,
+    "probability": 0.99039226770401
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "seek": 5922,
+  "start": 70.26,
+  "end": 73.38,
+  "text": " Aviez-vous un intérêt personnel au meurtre de Rasputin?",
+  "tokens": [
+   50864,
+   11667,
+   18812,
+   12,
+   16514,
+   517,
+   560,
+   44791,
+   14988,
+   1609,
+   385,
+   374,
+   3599,
+   368,
+   24649,
+   2582,
+   259,
+   30,
+   51064
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " Aviez",
+    "start": 70.26,
+    "end": 70.46,
+    "probability": 0.7872099876403809
+   },
+   {
+    "word": "-vous",
+    "start": 70.46,
+    "end": 70.54,
+    "probability": 0.9690864384174347
+   },
+   {
+    "word": " un",
+    "start": 70.54,
+    "end": 70.76,
+    "probability": 0.9895367622375488
+   },
+   {
+    "word": " intérêt",
+    "start": 70.76,
+    "end": 71.34,
+    "probability": 0.9957383275032043
+   },
+   {
+    "word": " personnel",
+    "start": 71.34,
+    "end": 72.02,
+    "probability": 0.9812161326408386
+   },
+   {
+    "word": " au",
+    "start": 72.02,
+    "end": 72.18,
+    "probability": 0.8220590353012085
+   },
+   {
+    "word": " meurtre",
+    "start": 72.18,
+    "end": 72.48,
+    "probability": 0.9920069575309753
+   },
+   {
+    "word": " de",
+    "start": 72.48,
+    "end": 72.64,
+    "probability": 0.9966087341308594
+   },
+   {
+    "word": " Rasputin?",
+    "start": 72.64,
+    "end": 73.38,
+    "probability": 0.9984142780303955
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "seek": 5922,
+  "start": 73.7,
+  "end": 74.22,
+  "text": " En quoi?",
+  "tokens": [
+   51064,
+   2193,
+   11714,
+   30,
+   51114
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " En",
+    "start": 73.7,
+    "end": 74.02,
+    "probability": 0.8548831343650818
+   },
+   {
+    "word": " quoi?",
+    "start": 74.02,
+    "end": 74.22,
+    "probability": 0.9012010097503662
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "seek": 5922,
+  "start": 74.54,
+  "end": 77.14,
+  "text": " Prince, dans des circonstances identiques.",
+  "tokens": [
+   51114,
+   9821,
+   11,
+   2680,
+   730,
+   2450,
+   25279,
+   2676,
+   2473,
+   4911,
+   13,
+   51264
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " Prince,",
+    "start": 74.54,
+    "end": 75.02,
+    "probability": 0.9273581504821777
+   },
+   {
+    "word": " dans",
+    "start": 75.34,
+    "end": 75.5,
+    "probability": 0.997215986251831
+   },
+   {
+    "word": " des",
+    "start": 75.5,
+    "end": 75.7,
+    "probability": 0.9915800094604492
+   },
+   {
+    "word": " circonstances",
+    "start": 75.7,
+    "end": 76.24,
+    "probability": 0.99783855676651
+   },
+   {
+    "word": " identiques.",
+    "start": 76.24,
+    "end": 77.14,
+    "probability": 0.9940499365329742
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "seek": 5922,
+  "start": 77.64,
+  "end": 80.22,
+  "text": " Si vous aviez à prendre une décision identique,",
+  "tokens": [
+   51264,
+   4909,
+   2630,
+   1305,
+   18812,
+   1531,
+   16566,
+   2251,
+   9198,
+   1991,
+   2473,
+   1925,
+   11,
+   51414
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " Si",
+    "start": 77.64,
+    "end": 77.82,
+    "probability": 0.987253725528717
+   },
+   {
+    "word": " vous",
+    "start": 77.82,
+    "end": 77.98,
+    "probability": 0.9987109899520874
+   },
+   {
+    "word": " aviez",
+    "start": 77.98,
+    "end": 78.14,
+    "probability": 0.9988524615764618
+   },
+   {
+    "word": " à",
+    "start": 78.14,
+    "end": 78.34,
+    "probability": 0.9915942549705505
+   },
+   {
+    "word": " prendre",
+    "start": 78.34,
+    "end": 78.66,
+    "probability": 0.9985679388046265
+   },
+   {
+    "word": " une",
+    "start": 78.66,
+    "end": 79.08,
+    "probability": 0.9835023283958435
+   },
+   {
+    "word": " décision",
+    "start": 79.08,
+    "end": 79.76,
+    "probability": 0.9946917593479156
+   },
+   {
+    "word": " identique,",
+    "start": 79.76,
+    "end": 80.22,
+    "probability": 0.9936398267745972
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "seek": 5922,
+  "start": 81.58,
+  "end": 82.7,
+  "text": " refaeriez-vous ce que vous avez fait?",
+  "tokens": [
+   51414,
+   1895,
+   64,
+   17487,
+   89,
+   12,
+   16514,
+   1769,
+   631,
+   2630,
+   11766,
+   3887,
+   30,
+   51564
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " refaeriez",
+    "start": 81.58,
+    "end": 81.84,
+    "probability": 0.6024407856166363
+   },
+   {
+    "word": "-vous",
+    "start": 81.84,
+    "end": 81.92,
+    "probability": 0.9808158874511719
+   },
+   {
+    "word": " ce",
+    "start": 81.92,
+    "end": 82.02,
+    "probability": 0.9943420886993408
+   },
+   {
+    "word": " que",
+    "start": 82.02,
+    "end": 82.08,
+    "probability": 0.9954811334609985
+   },
+   {
+    "word": " vous",
+    "start": 82.08,
+    "end": 82.26,
+    "probability": 0.9978594183921814
+   },
+   {
+    "word": " avez",
+    "start": 82.26,
+    "end": 82.44,
+    "probability": 0.9741193056106567
+   },
+   {
+    "word": " fait?",
+    "start": 82.44,
+    "end": 82.7,
+    "probability": 0.9976806640625
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "seek": 5922,
+  "start": 83.3,
+  "end": 83.84,
+  "text": " Oui.",
+  "tokens": [
+   51564,
+   14005,
+   13,
+   51614
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " Oui.",
+    "start": 83.3,
+    "end": 83.84,
+    "probability": 0.9736881852149963
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "seek": 5922,
+  "start": 84.62,
+  "end": 88.86,
+  "text": " Toute votre vie, vous avez refusé que l'on réalise des films sur votre histoire.",
+  "tokens": [
+   51614,
+   314,
+   14040,
+   10087,
+   4941,
+   11,
+   2630,
+   11766,
+   1895,
+   301,
+   526,
+   631,
+   287,
+   6,
+   266,
+   18911,
+   908,
+   730,
+   7796,
+   1022,
+   10087,
+   31202,
+   13,
+   51814
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.15607759531806498,
+  "compression_ratio": 1.59375,
+  "no_speech_prob": 0.13053695857524872,
+  "words": [
+   {
+    "word": " Toute",
+    "start": 84.62,
+    "end": 84.8,
+    "probability": 0.9431334435939789
+   },
+   {
+    "word": " votre",
+    "start": 84.8,
+    "end": 85.12,
+    "probability": 0.9975983500480652
+   },
+   {
+    "word": " vie,",
+    "start": 85.12,
+    "end": 85.56,
+    "probability": 0.9986100196838379
+   },
+   {
+    "word": " vous",
+    "start": 85.7,
+    "end": 85.84,
+    "probability": 0.997270405292511
+   },
+   {
+    "word": " avez",
+    "start": 85.84,
+    "end": 86.1,
+    "probability": 0.9883533120155334
+   },
+   {
+    "word": " refusé",
+    "start": 86.1,
+    "end": 86.78,
+    "probability": 0.99645068248113
+   },
+   {
+    "word": " que",
+    "start": 86.78,
+    "end": 87.02,
+    "probability": 0.980058491230011
+   },
+   {
+    "word": " l",
+    "start": 87.02,
+    "end": 87.08,
+    "probability": 0.9979707598686218
+   },
+   {
+    "word": "'on",
+    "start": 87.08,
+    "end": 87.16,
+    "probability": 0.9995940625667572
+   },
+   {
+    "word": " réalise",
+    "start": 87.16,
+    "end": 87.54,
+    "probability": 0.9405754506587982
+   },
+   {
+    "word": " des",
+    "start": 87.54,
+    "end": 87.78,
+    "probability": 0.9976414442062378
+   },
+   {
+    "word": " films",
+    "start": 87.78,
+    "end": 87.96,
+    "probability": 0.9778357148170471
+   },
+   {
+    "word": " sur",
+    "start": 87.96,
+    "end": 88.16,
+    "probability": 0.9858542084693909
+   },
+   {
+    "word": " votre",
+    "start": 88.16,
+    "end": 88.36,
+    "probability": 0.9957152009010315
+   },
+   {
+    "word": " histoire.",
+    "start": 88.36,
+    "end": 88.86,
+    "probability": 0.9963223934173584
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "seek": 8886,
+  "start": 88.86,
+  "end": 92.96,
+  "text": " Les films que l'on a fait sur Rasputin l'ont été sans votre aveu.",
+  "tokens": [
+   50364,
+   6965,
+   7796,
+   631,
+   287,
+   6,
+   266,
+   257,
+   3887,
+   1022,
+   24649,
+   2582,
+   259,
+   287,
+   6,
+   896,
+   8862,
+   12177,
+   10087,
+   3472,
+   84,
+   13,
+   50554
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19281505181537412,
+  "compression_ratio": 1.665289256198347,
+  "no_speech_prob": 0.022978289052844048,
+  "words": [
+   {
+    "word": " Les",
+    "start": 88.86,
+    "end": 89.44,
+    "probability": 0.3818943202495575
+   },
+   {
+    "word": " films",
+    "start": 89.44,
+    "end": 89.74,
+    "probability": 0.9664732813835144
+   },
+   {
+    "word": " que",
+    "start": 89.74,
+    "end": 89.88,
+    "probability": 0.6156855225563049
+   },
+   {
+    "word": " l",
+    "start": 89.88,
+    "end": 89.98,
+    "probability": 0.9620915651321411
+   },
+   {
+    "word": "'on",
+    "start": 89.98,
+    "end": 90.0,
+    "probability": 0.9980161488056183
+   },
+   {
+    "word": " a",
+    "start": 90.0,
+    "end": 90.14,
+    "probability": 0.9763046503067017
+   },
+   {
+    "word": " fait",
+    "start": 90.14,
+    "end": 90.26,
+    "probability": 0.9583289623260498
+   },
+   {
+    "word": " sur",
+    "start": 90.26,
+    "end": 90.42,
+    "probability": 0.9083279967308044
+   },
+   {
+    "word": " Rasputin",
+    "start": 90.42,
+    "end": 91.22,
+    "probability": 0.8243409991264343
+   },
+   {
+    "word": " l",
+    "start": 91.22,
+    "end": 91.54,
+    "probability": 0.6436750888824463
+   },
+   {
+    "word": "'ont",
+    "start": 91.54,
+    "end": 91.62,
+    "probability": 0.9820669591426849
+   },
+   {
+    "word": " été",
+    "start": 91.62,
+    "end": 91.82,
+    "probability": 0.98263019323349
+   },
+   {
+    "word": " sans",
+    "start": 91.82,
+    "end": 92.0,
+    "probability": 0.9887370467185974
+   },
+   {
+    "word": " votre",
+    "start": 92.0,
+    "end": 92.28,
+    "probability": 0.9827589392662048
+   },
+   {
+    "word": " aveu.",
+    "start": 92.28,
+    "end": 92.96,
+    "probability": 0.6565684974193573
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "seek": 8886,
+  "start": 93.26,
+  "end": 96.68,
+  "text": " Et pourtant, pour la première fois, vous autorisez notre film.",
+  "tokens": [
+   50554,
+   3790,
+   47856,
+   11,
+   2016,
+   635,
+   17872,
+   9576,
+   11,
+   2630,
+   19510,
+   908,
+   89,
+   10349,
+   2007,
+   13,
+   50754
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19281505181537412,
+  "compression_ratio": 1.665289256198347,
+  "no_speech_prob": 0.022978289052844048,
+  "words": [
+   {
+    "word": " Et",
+    "start": 93.26,
+    "end": 93.4,
+    "probability": 0.8667219281196594
+   },
+   {
+    "word": " pourtant,",
+    "start": 93.4,
+    "end": 93.64,
+    "probability": 0.9793277382850647
+   },
+   {
+    "word": " pour",
+    "start": 93.76,
+    "end": 93.84,
+    "probability": 0.9861946105957031
+   },
+   {
+    "word": " la",
+    "start": 93.84,
+    "end": 94.06,
+    "probability": 0.9956477284431458
+   },
+   {
+    "word": " première",
+    "start": 94.06,
+    "end": 94.28,
+    "probability": 0.9659209251403809
+   },
+   {
+    "word": " fois,",
+    "start": 94.28,
+    "end": 94.66,
+    "probability": 0.9981616139411926
+   },
+   {
+    "word": " vous",
+    "start": 95.2,
+    "end": 95.38,
+    "probability": 0.9534401893615723
+   },
+   {
+    "word": " autorisez",
+    "start": 95.38,
+    "end": 95.96,
+    "probability": 0.991184671719869
+   },
+   {
+    "word": " notre",
+    "start": 95.96,
+    "end": 96.2,
+    "probability": 0.9911925196647644
+   },
+   {
+    "word": " film.",
+    "start": 96.2,
+    "end": 96.68,
+    "probability": 0.993904173374176
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "seek": 8886,
+  "start": 97.1,
+  "end": 100.08,
+  "text": " Et pour la première fois, vous paraissez devant les caméras.",
+  "tokens": [
+   50754,
+   3790,
+   2016,
+   635,
+   17872,
+   9576,
+   11,
+   2630,
+   971,
+   40714,
+   89,
+   28982,
+   1512,
+   1945,
+   526,
+   3906,
+   13,
+   50904
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19281505181537412,
+  "compression_ratio": 1.665289256198347,
+  "no_speech_prob": 0.022978289052844048,
+  "words": [
+   {
+    "word": " Et",
+    "start": 97.1,
+    "end": 97.34,
+    "probability": 0.9795323014259338
+   },
+   {
+    "word": " pour",
+    "start": 97.34,
+    "end": 97.5,
+    "probability": 0.7976212501525879
+   },
+   {
+    "word": " la",
+    "start": 97.5,
+    "end": 97.72,
+    "probability": 0.9970306158065796
+   },
+   {
+    "word": " première",
+    "start": 97.72,
+    "end": 97.94,
+    "probability": 0.997077465057373
+   },
+   {
+    "word": " fois,",
+    "start": 97.94,
+    "end": 98.2,
+    "probability": 0.9953722357749939
+   },
+   {
+    "word": " vous",
+    "start": 98.26,
+    "end": 98.44,
+    "probability": 0.9948594570159912
+   },
+   {
+    "word": " paraissez",
+    "start": 98.44,
+    "end": 98.88,
+    "probability": 0.7501484354337057
+   },
+   {
+    "word": " devant",
+    "start": 98.88,
+    "end": 99.06,
+    "probability": 0.9945705533027649
+   },
+   {
+    "word": " les",
+    "start": 99.06,
+    "end": 99.28,
+    "probability": 0.9847443699836731
+   },
+   {
+    "word": " caméras.",
+    "start": 99.28,
+    "end": 100.08,
+    "probability": 0.9909019668896993
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "seek": 8886,
+  "start": 100.54,
+  "end": 102.96,
+  "text": " Prince Yusupov, pourquoi ?",
+  "tokens": [
+   50904,
+   9821,
+   398,
+   301,
+   1010,
+   5179,
+   11,
+   19934,
+   2506,
+   51054
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19281505181537412,
+  "compression_ratio": 1.665289256198347,
+  "no_speech_prob": 0.022978289052844048,
+  "words": [
+   {
+    "word": " Prince",
+    "start": 100.54,
+    "end": 100.86,
+    "probability": 0.8220690488815308
+   },
+   {
+    "word": " Yusupov,",
+    "start": 100.86,
+    "end": 101.6,
+    "probability": 0.8391393795609474
+   },
+   {
+    "word": " pourquoi",
+    "start": 101.9,
+    "end": 102.34,
+    "probability": 0.9941393136978149
+   },
+   {
+    "word": " ?",
+    "start": 102.34,
+    "end": 102.96,
+    "probability": 0.871347963809967
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "seek": 8886,
+  "start": 102.96,
+  "end": 106.74,
+  "text": " Parce que les autres films ne racontaient pas la vraie histoire.",
+  "tokens": [
+   51054,
+   20429,
+   631,
+   1512,
+   17093,
+   7796,
+   408,
+   4129,
+   896,
+   21368,
+   1736,
+   635,
+   6070,
+   414,
+   31202,
+   13,
+   51254
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19281505181537412,
+  "compression_ratio": 1.665289256198347,
+  "no_speech_prob": 0.022978289052844048,
+  "words": [
+   {
+    "word": " Parce",
+    "start": 102.96,
+    "end": 103.34,
+    "probability": 0.9157680869102478
+   },
+   {
+    "word": " que",
+    "start": 103.34,
+    "end": 103.5,
+    "probability": 0.9965865612030029
+   },
+   {
+    "word": " les",
+    "start": 103.5,
+    "end": 103.78,
+    "probability": 0.9947869777679443
+   },
+   {
+    "word": " autres",
+    "start": 103.78,
+    "end": 104.14,
+    "probability": 0.9965536594390869
+   },
+   {
+    "word": " films",
+    "start": 104.14,
+    "end": 104.46,
+    "probability": 0.9903486967086792
+   },
+   {
+    "word": " ne",
+    "start": 104.46,
+    "end": 104.78,
+    "probability": 0.9927353858947754
+   },
+   {
+    "word": " racontaient",
+    "start": 104.78,
+    "end": 105.3,
+    "probability": 0.9743237694104513
+   },
+   {
+    "word": " pas",
+    "start": 105.3,
+    "end": 105.56,
+    "probability": 0.9983862638473511
+   },
+   {
+    "word": " la",
+    "start": 105.56,
+    "end": 105.76,
+    "probability": 0.9964235424995422
+   },
+   {
+    "word": " vraie",
+    "start": 105.76,
+    "end": 106.18,
+    "probability": 0.9965727031230927
+   },
+   {
+    "word": " histoire.",
+    "start": 106.18,
+    "end": 106.74,
+    "probability": 0.9968855977058411
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "seek": 8886,
+  "start": 107.36,
+  "end": 110.98,
+  "text": " L'homme qui vient de vous parler, l'homme qui a tué Rasputin,",
+  "tokens": [
+   51254,
+   441,
+   6,
+   38073,
+   1956,
+   22876,
+   368,
+   2630,
+   16421,
+   11,
+   287,
+   6,
+   38073,
+   1956,
+   257,
+   2604,
+   526,
+   24649,
+   2582,
+   259,
+   11,
+   51454
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19281505181537412,
+  "compression_ratio": 1.665289256198347,
+  "no_speech_prob": 0.022978289052844048,
+  "words": [
+   {
+    "word": " L",
+    "start": 107.36,
+    "end": 107.5,
+    "probability": 0.9231957197189331
+   },
+   {
+    "word": "'homme",
+    "start": 107.5,
+    "end": 107.6,
+    "probability": 0.9952332079410553
+   },
+   {
+    "word": " qui",
+    "start": 107.6,
+    "end": 107.78,
+    "probability": 0.9938721656799316
+   },
+   {
+    "word": " vient",
+    "start": 107.78,
+    "end": 107.88,
+    "probability": 0.9978391528129578
+   },
+   {
+    "word": " de",
+    "start": 107.88,
+    "end": 107.98,
+    "probability": 0.9918941855430603
+   },
+   {
+    "word": " vous",
+    "start": 107.98,
+    "end": 108.16,
+    "probability": 0.9940851926803589
+   },
+   {
+    "word": " parler,",
+    "start": 108.16,
+    "end": 108.58,
+    "probability": 0.9924192428588867
+   },
+   {
+    "word": " l",
+    "start": 109.28,
+    "end": 109.44,
+    "probability": 0.9805174469947815
+   },
+   {
+    "word": "'homme",
+    "start": 109.44,
+    "end": 109.54,
+    "probability": 0.999347597360611
+   },
+   {
+    "word": " qui",
+    "start": 109.54,
+    "end": 109.74,
+    "probability": 0.9979478716850281
+   },
+   {
+    "word": " a",
+    "start": 109.74,
+    "end": 109.84,
+    "probability": 0.9947853684425354
+   },
+   {
+    "word": " tué",
+    "start": 109.84,
+    "end": 109.98,
+    "probability": 0.997830867767334
+   },
+   {
+    "word": " Rasputin,",
+    "start": 109.98,
+    "end": 110.98,
+    "probability": 0.9980986714363098
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "seek": 8886,
+  "start": 111.68,
+  "end": 114.26,
+  "text": " cet homme-là va maintenant interroger ses souvenirs.",
+  "tokens": [
+   51454,
+   8603,
+   35794,
+   12,
+   14972,
+   2773,
+   14817,
+   728,
+   340,
+   1321,
+   5385,
+   46509,
+   12983,
+   13,
+   51654
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19281505181537412,
+  "compression_ratio": 1.665289256198347,
+  "no_speech_prob": 0.022978289052844048,
+  "words": [
+   {
+    "word": " cet",
+    "start": 111.68,
+    "end": 111.78,
+    "probability": 0.9816597104072571
+   },
+   {
+    "word": " homme",
+    "start": 111.78,
+    "end": 112.02,
+    "probability": 0.9974357485771179
+   },
+   {
+    "word": "-là",
+    "start": 112.02,
+    "end": 112.14,
+    "probability": 0.9258511960506439
+   },
+   {
+    "word": " va",
+    "start": 112.14,
+    "end": 112.28,
+    "probability": 0.9830219745635986
+   },
+   {
+    "word": " maintenant",
+    "start": 112.28,
+    "end": 112.86,
+    "probability": 0.9954763054847717
+   },
+   {
+    "word": " interroger",
+    "start": 112.86,
+    "end": 113.48,
+    "probability": 0.9658151865005493
+   },
+   {
+    "word": " ses",
+    "start": 113.48,
+    "end": 113.68,
+    "probability": 0.9816045761108398
+   },
+   {
+    "word": " souvenirs.",
+    "start": 113.68,
+    "end": 114.26,
+    "probability": 0.9989525973796844
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "seek": 11886,
+  "start": 118.86,
+  "end": 119.74,
+  "text": " ...",
+  "tokens": [
+   50364,
+   1097,
+   50414
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.8897207975387573,
+  "compression_ratio": 0.2727272727272727,
+  "no_speech_prob": 0.9129639863967896,
+  "words": [
+   {
+    "word": " ...",
+    "start": 118.86,
+    "end": 119.74,
+    "probability": 0.06734243035316467
+   }
+  ]
+ }
+]

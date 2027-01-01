@@ -1,0 +1,42 @@
+язык (авто, whisper): fr
+
+[00:00:12 - 00:00:13] Vous avez tué Erasmus?
+[00:00:15 - 00:00:16] Oui.
+[00:00:16 - 00:00:17] Quel âge avez-vous?
+[00:00:19 - 00:00:20] 24 ans.
+[00:00:20 - 00:00:22] Quel âge avez-vous quand vous avez tué Erasmus?
+[00:00:24 - 00:00:24] 29.
+[00:00:26 - 00:00:29] Prince, appartenez-vous à la famille impériale russe?
+[00:00:29 - 00:00:29] 
+[00:00:29 - 00:00:29] Et vous, vous êtes un homme de la France?
+[00:00:29 - 00:00:29] 
+[00:00:29 - 00:00:29] Et vous, vous êtes un homme de la France?
+[00:00:29 - 00:00:29] 
+[00:00:29 - 00:00:29] Et vous, vous êtes un homme de la France?
+[00:00:30 - 00:00:35] Non, mais ma femme est la nièce de l'empereur Nicolas II.
+[00:00:35 - 00:00:38] Princesse, étiez-vous au courant du projet de votre mari?
+[00:00:38 - 00:00:40] Oui, j'étais au courant.
+[00:00:40 - 00:00:41] L'aviez-vous approuvé?
+[00:00:41 - 00:00:42] Oui.
+[00:00:42 - 00:00:51] Princesse, on a dit, on a même répété, que vous aviez été en quelque sorte la part dont se serait servi votre mari pour attirer Raspoutine chez lui le soir du meurtre. Est-ce exact?
+[00:00:52 - 00:00:53] C'est pas vrai du tout.
+[00:00:54 - 00:00:54] Pourquoi?
+[00:00:55 - 00:00:59] Parce que je n'étais même pas là-bas. Je n'étais pas un pute. J'étais en crimée.
+[00:00:59 - 00:01:05] Prince, au soir de votre vie, lorsque vous repensez à Rasputin,
+[00:01:05 - 00:01:07] quel sentiment éprouvez-vous à son égard?
+[00:01:08 - 00:01:09] Le dégoût!
+[00:01:10 - 00:01:13] Aviez-vous un intérêt personnel au meurtre de Rasputin?
+[00:01:13 - 00:01:14] En quoi?
+[00:01:14 - 00:01:17] Prince, dans des circonstances identiques.
+[00:01:17 - 00:01:20] Si vous aviez à prendre une décision identique,
+[00:01:21 - 00:01:22] refaeriez-vous ce que vous avez fait?
+[00:01:23 - 00:01:23] Oui.
+[00:01:24 - 00:01:28] Toute votre vie, vous avez refusé que l'on réalise des films sur votre histoire.
+[00:01:28 - 00:01:32] Les films que l'on a fait sur Rasputin l'ont été sans votre aveu.
+[00:01:33 - 00:01:36] Et pourtant, pour la première fois, vous autorisez notre film.
+[00:01:37 - 00:01:40] Et pour la première fois, vous paraissez devant les caméras.
+[00:01:40 - 00:01:42] Prince Yusupov, pourquoi ?
+[00:01:42 - 00:01:46] Parce que les autres films ne racontaient pas la vraie histoire.
+[00:01:47 - 00:01:50] L'homme qui vient de vous parler, l'homme qui a tué Rasputin,
+[00:01:51 - 00:01:54] cet homme-là va maintenant interroger ses souvenirs.
+[00:01:58 - 00:01:59] ...
