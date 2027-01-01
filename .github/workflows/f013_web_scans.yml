@@ -15,30 +15,24 @@ jobs:
           python - <<'PYTHON_EOF'
           from playwright.sync_api import sync_playwright
           pages = {
-            "interfax_785841_zhirinovsky_riga": "https://www.interfax.ru/30years/785841",
-            "interfax_785857_pribaltika_priznanie": "https://www.interfax.ru/30years/785857",
-            "tass_gorbachev_2016": "https://tass.com/politics/918866",
-            "euronews_brzezinski_2014": "https://www.euronews.com/2014/03/07/putin-wants-to-rebuild-ussr-with-ukraine-brzezinski",
-            "rferl_clinton_2012": "https://www.rferl.org/a/24791921.html",
             "fontanka_saakashvili_2019": "https://www.fontanka.ru/2019/09/27/66325891/",
-            "gazeta_peskov_otvet_saakashvili": "https://www.gazeta.ru/politics/2019/09/27_a_12692251.shtml",
-            "zakon_kz_nazarbaev_izvestia_2011": "https://www.zakon.kz/politika/4454991-evrazijjskijj-sojuz-ot-idei-k-istorii.html",
             "pravo_by_lukashenko_2022": "https://pravo.by/novosti/obshchestvenno-politicheskie-i-v-oblasti-prava/2022/february/68565/",
-            "rtvi_putin_2025": "https://www.rtvi.com/news/sovershili-oshibku-putin-otvetil-na-vopros-o-reintegratsii-sssr/",
             "fontanka_lukashenko_2025": "https://www.fontanka.ru/2025/10/10/76069336/",
-            "ria_zhirinovsky_zapiska_2023": "https://ria.ru/20230516/zhirinovskiy-1872231519.html",
             "vm_zhirinovsky_zapiska2": "https://vm.ru/news/1052738-obuedinenie-slavyanskogo-mira-najdeno-eshe-odno-predskazanie-zhirinovskogo",
           }
           with sync_playwright() as p:
               browser = p.chromium.launch()
               for key, url in pages.items():
-                  try:
-                      page = browser.new_page(viewport={"width":1280,"height":2400})
-                      page.goto(url, timeout=25000, wait_until="load")
-                      page.screenshot(path=f"out/{key}.png", full_page=False)
-                      print("OK", key)
-                  except Exception as e:
-                      print("FAIL", key, e)
+                  for wu in ("domcontentloaded", "load"):
+                      try:
+                          page = browser.new_page(viewport={"width":1280,"height":2400})
+                          page.goto(url, timeout=45000, wait_until=wu)
+                          page.wait_for_timeout(2000)
+                          page.screenshot(path=f"out/{key}.png", full_page=False)
+                          print("OK", key, wu)
+                          break
+                      except Exception as e:
+                          print("FAIL", key, wu, e)
               browser.close()
           PYTHON_EOF
           ls -la out/
