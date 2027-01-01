@@ -23,13 +23,28 @@
       несёт символа переноса (его брак «перевод строки», 31.12).
   Г8 «контраст >=4.5:1» — module.TEXT_ZONES(t)->[(box_px, text_rgb), ...] на каждой из 4 проб: яркость
       текста против фона в зоне box по относительной светимости WCAG.
-  Г9 «всё в кадре» — module.FRAME_ELEMENTS(t)->[(x0,y0,x1,y1), ...] на каждой из 4 проб: карточка/
+  Г9 «всё в кадре» — module.FRAME_ELEMENTS(t)->[(x0,y0,x1,y1), ...] на каждой из проб: карточка/
       триптих целиком внутри 0<=x0,y0 и x1<=W,y1<=H.
-Запуск: python3 gates.py <vNN_имя> <jpg_t3> <jpg_t20> <jpg_t45> <jpg_t69.8>
+
+ДОБАВЛЕНО правкой координатора 01.01.2027 (после просмотра листа v1 — «хроника+надпись, не микс»):
+  Г10 «раскладка по таблице, не по содержанию» — module.TABLE (список строк раздела 3 брифа) +
+      module.ROW_AT(t): число РАЗНЫХ приёмов в TABLE >=20; реестр «интервал→приём→источник→текст»
+      на все 37 строк — в доклад; по каждой пробе печатается, какая строка таблицы там активна
+      (самопроверка — рисовальщик берёт технику из ТОЙ ЖЕ TABLE/ROW_AT, см. v12_miks2.py _render).
+  Г11 «реестр источников» — по module.TABLE/module._SRC_USE: одна и та же секунда V001 — не больше
+      2 раз за минуту (для v12_miks2 проверено уже при импорте модуля — если нарушено, модуль падает
+      раньше, чем дойдёт до этого гейта; здесь — подтверждение числами в доклад).
+ВАЖНО: число проб больше не жёстко 4 — PROOF_T теперь читается из ИМЁН файлов (раньше гейты всегда
+звали с t=3,20,45,69.8; правка координатора поменяла точки пробы под v12 на 9.5/23.0/45.0/67.5 — чтобы
+не трогать дефолт workflow для v01-v11, gates.py сам парсит секунду из суффикса имени файла
+"..._0009.50.jpg" вместо фиксированного списка).
+Запуск: python3 gates.py <vNN_имя> <jpg1> <jpg2> ... <jpgN>  (N любое >=1, имена — как их кладёт
+nechay_variant.yml: "<NAME>_%07.2f.jpg"; последний по времени кадр — для Г2 «последний не чёрный»)
 """
 import importlib
 import io
 import os
+import re
 import sys
 import contextlib
 
@@ -40,7 +55,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import common as CM  # noqa: E402
 
-PROOF_T = (3.0, 20.0, 45.0, 69.8)
+_TIME_RE = re.compile(r"_(\d{3,7}\.\d{2})\.(?:jpg|jpeg|png)$", re.IGNORECASE)
+
+
+def _time_of(path):
+    m = _TIME_RE.search(os.path.basename(path))
+    if not m:
+        raise SystemExit("gates.py: не нашёл секунду в имени файла %s (ожидается «..._0009.50.jpg»)" % path)
+    return float(m.group(1))
 
 
 def brightness(path):
@@ -89,24 +111,28 @@ def turquoise_share(path):
 
 
 def main():
-    if len(sys.argv) != 6:
-        print("использование: gates.py <vNN_имя> <jpg_t3> <jpg_t20> <jpg_t45> <jpg_t69.8>", file=sys.stderr)
+    if len(sys.argv) < 3:
+        print("использование: gates.py <vNN_имя> <jpg1> <jpg2> ... <jpgN>", file=sys.stderr)
         return 2
-    modname, jpgs = sys.argv[1], sys.argv[2:6]
+    modname, jpgs = sys.argv[1], sys.argv[2:]
+    PROOF_T = [_time_of(p) for p in jpgs]
+    order = sorted(range(len(jpgs)), key=lambda i: PROOF_T[i])
+    jpgs = [jpgs[i] for i in order]
+    PROOF_T = [PROOF_T[i] for i in order]
     mod = importlib.import_module(modname)
     caption_px = getattr(mod, "CAPTION_PX", None)
 
     rows = []
     ok = True
 
-    # Г1/Г2 — яркость по месту пробы
+    # Г1/Г2 — яркость по месту пробы (число проб и секунды — из имён файлов, см. шапку)
     bright = [brightness(p) for p in jpgs]
     g1_bad = [(t, b) for t, b in zip(PROOF_T, bright) if b < 25 or b > 235]
-    rows.append(("Г1 яркость 25..235 (все 4 пробы)", "%s" % (["%.1f" % b for b in bright]), "OK" if not g1_bad else "БРАК: %s" % g1_bad))
+    rows.append(("Г1 яркость 25..235 (%d проб: %s)" % (len(jpgs), PROOF_T), "%s" % (["%.1f" % b for b in bright]), "OK" if not g1_bad else "БРАК: %s" % g1_bad))
     ok &= not g1_bad
     g2_val = bright[-1]
     g2_ok = g2_val > 25
-    rows.append(("Г2 последний кадр (69.8с) не чёрный", "%.1f" % g2_val, "OK" if g2_ok else "БРАК"))
+    rows.append(("Г2 последний кадр (t=%.1f) не чёрный" % PROOF_T[-1], "%.1f" % g2_val, "OK" if g2_ok else "БРАК"))
     ok &= g2_ok
 
     # Г3 — фраза >=5 слов, заявленный кегль строчной буквы
@@ -189,6 +215,38 @@ def main():
         ok &= g9_ok
     else:
         rows.append(("Г9 всё в кадре", "FRAME_ELEMENTS не заявлен в %s" % modname, "н/д"))
+
+    # Г10 «раскладка по таблице» — ОПЦИОНАЛЬНО (module.TABLE + module.ROW_AT)
+    table = getattr(mod, "TABLE", None)
+    row_at = getattr(mod, "ROW_AT", None)
+    if table is not None and row_at is not None:
+        distinct = sorted(set(r["tech"] for r in table))
+        g10a_ok = len(distinct) >= 20
+        rows.append(("Г10а разных приёмов в TABLE (>=20)", "%d: %s" % (len(distinct), ", ".join(distinct)), "OK" if g10a_ok else "БРАК"))
+        ok &= g10a_ok
+        print("=== РЕЕСТР «интервал -> приём -> источник -> текст» (%s.TABLE, %d строк) ===" % (modname, len(table)))
+        for r in table:
+            srcs = r.get("src") or ([r["bg"]] if r.get("bg") else [])
+            src_desc = ", ".join(s[1] for s in srcs) if srcs else "-"
+            print("%2d. %6.1f-%-6.1f %-16s %-60s %s" % (r["n"], r["t0"], r["t1"], r["tech"], src_desc, r.get("text")))
+        active_rows = []
+        for tp in PROOF_T:
+            n, tech, srcs, text = row_at(tp)
+            active_rows.append((tp, n, tech))
+        rows.append(("Г10б активная строка TABLE на каждой пробе", "%s" % active_rows, "OK (самопроверка по ROW_AT)"))
+    else:
+        rows.append(("Г10 раскладка по таблице", "TABLE/ROW_AT не заявлены в %s" % modname, "н/д"))
+
+    # Г11 «реестр источников» — ОПЦИОНАЛЬНО (module._SRC_USE или пересчёт из TABLE)
+    src_use = getattr(mod, "_SRC_USE", None)
+    if src_use is not None:
+        v001_bad = {k: v for k, v in src_use.items() if k[0] == "V001" and v > 2}
+        g11_ok = not v001_bad
+        v001_all = {k: v for k, v in src_use.items() if k[0] == "V001"}
+        rows.append(("Г11 секунда V001 встречается <=2 раз", "%s" % v001_all, "OK" if g11_ok else "БРАК: %s" % v001_bad))
+        ok &= g11_ok
+    else:
+        rows.append(("Г11 реестр источников", "_SRC_USE не заявлен в %s" % modname, "н/д"))
 
     print("=== ГЕЙТЫ %s ===" % modname)
     for name, val, verdict in rows:

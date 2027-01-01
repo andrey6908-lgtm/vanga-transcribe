@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""НЕЧАЙ — ВАРИАНТ 12 «МИКС-2» (БРИФ-МИКС-2.md, 01.01.2027 ~00:30). Сборный стиль ТОЛЬКО из его
-одобренных вырезок (ЗАМЕЧАНИЯ-АНДРЕЯ-ПО-ВАРИАНТАМ.md, «КОПИЛКА»): тёплая/тёмная/кинематографичная
-семья — титр v01, триптих экранов v02 (БЕЗ бирюзы), фильтр-живопись v03 (БЕЗ золотой рамы),
-скриншот/шторка/карта v05, карточка-булавка на карте v06, выход газеты kino.py/sh_doc — каждый
-приём ≤2 раза, основа — живая хроника во весь кадр с тёплой teal-orange-градацией и лёгким зерном
-(как v01). Холод/бирюза запрещены гейтом NO_TURQUOISE.
+"""НЕЧАЙ — ВАРИАНТ 12 «МИКС-2», ВЕРСИЯ 2 (правки координатора 01.01.2027 после просмотра листа v1:
+«снова хроника + надпись, не микс»). Полный разрыв с диспетчеризацией по kind/содержанию реальной
+SPEC70 — раздел 3 брифа (37 строк, БРИФ-МИКС-2.md) зашит буквально списком TABLE ниже: каждая секунда
+okна рисуется РОВНО тем приёмом/источником/текстом, который стоит в таблице по интервалу t. SPEC70
+используется ТОЛЬКО для звука (Kn.build/Kn.run — клики/музыка/микс не меняются, как во всех вариантах);
+для выбора картинки SPEC70/altorder не читается вообще — все девять рисовальщиков kind (vid/doc/title/
+word/number/pechat/narost/golos_dorozhka/karta_ua) ИДЕНТИЧНЫ и просто вызывают _render(t) по абсолютному
+времени кадра (оно приходит третьим параметром в каждый SHOT[kind] всегда, независимо от kind).
 
-УПРОЩЕНИЯ ПРИ НЕОДНОЗНАЧНОСТИ БРИФА (простейшее прочтение — отмечено координатору в докладе):
-1) common.SPEC70 — вход ОДИН (раскадровка K1, реальный порядок внутри каждой реплики расставляет
-   altorder() по данным голосовой дорожки — недоступны статическому анализу без timeline.json).
-   Раздел 3 брифа (37 «планов») поэтому не сопоставляется 1:1 с вызовами движка покадрово — приёмы
-   диспетчеризуются ПО СОДЕРЖАНИЮ (точный key/text/page — надёжный, детерминированный идентификатор,
-   безопасный при параллельных чанках-процессах) там, где бриф называет конкретный реальный источник
-   K1, и резервно по окну времени там, где нет надёжного идентификатора; вне перечисленного — тёплая
-   кинематографичная «основа» (teal-orange + зерно), она не считается «приёмом» и не ограничена ≤2.
-2) Источники плана №7 («uzhhorod, chernivtsi_drone_v2») и №10 («rada_2007, elections_2007,
-   yanukovich_2010») не входят в SPEC K1 этого окна (проверено гепом по render_k1.py — такие ключи
-   там не встречаются; они из другого куска/требуют нового фетча с YouTube, а GitHub Actions IP
-   блокируется YouTube, reference_youtube_blocks_github_actions_ip). План №9 просит hutsul_village —
-   этот ключ в ЗАПРЕТЕ (nechay/gate_ban.py: чужой логотип в углу). Все три заменены соседними
-   реальными планами ЭТОЙ же раскадровки (приём соседа — как в v02/v03/v05 _nearby_frame) или
-   verkhniy_yasenov (карпатское село без лого, уже в K1) — тот же смысл кадра, без нового фетча.
-3) План №37 просит V001@3870 — common._KNOWN_BAD_TAIL исключает этот план из SPEC70 для ВСЕХ
-   вариантов (вшитый чужой титр «ТАЄМНЕ І ЯВНЕ»); последний реальный план окна получает тот же
-   «живой план + лёгкий наезд» без переименования источника.
-4) «Линии к точке на карте» (план №16) и карточка-булавка (план №15) объединены в один приём на
-   единственном надёжно узнаваемом вызове (verkhniy_yasenov@10) — второго независимого вызова карты
-   в этом окне нет (karta_ua встречается в K1 ровно один раз, отдано под «карту в.5», план №8/25).
-5) «Нарост v01-титрами» и «зачёркивание» (планы 30-31) — один и тот же вызов narost (их всего 4 в
-   окне), зачёркивание — хвостовая анимация ПОСЛЕДНЕГО вызова, не отдельный план."""
+Правки координатора, учтённые построчно:
+1) приёмы — по таблице БРИФ-МИКС-2.md раздела 3, один в один (техника/источник/секунда/текст);
+   самопроверка — TABLE экспортирован, gates.py печатает реестр «интервал → приём → источник → текст».
+2) автоподписи по WORDS (кинетическая типографика, _kinetic_maybe/_active_group из первой версии)
+   ПОЛНОСТЬЮ УДАЛЕНЫ. Текст в кадре — только литеральные строки из колонки «Кадр/текст» таблицы, нигде
+   больше; whitelist ONE_LINE_CAPTIONS — ровно эти строки, гейт Г7 бракует всё остальное.
+3) источник V001 регистрируется по каждой точной секунде (_reg), при импорте падаем, если где-то в
+   таблице одна и та же секунда V001 встретилась больше 2 раз (гейт Г11 в gates.py читает тот же реестр
+   из TABLE).
+4) план №37 — V001@2600 (не @3870, тот в common._KNOWN_BAD_TAIL), живой кадр, не число/чёрный фон.
+5) план №26 «ВРАГ САМ СЕБЕ» — maidan_2014@70 с кропом (левые 9%, нижние 16%), как в v11_styl.py
+   frame_T3 (тот же x0=0.09*W, y1=H*(1-0.16); без адаптивной «жёлтой» автоподстройки — упрощение).
+6) план №10 «сетка 2×2» — источники по его списку (rada_2007_v2@30, maidan_2014@70 кроп,
+   putin_july_2026@20, war_tech_column@12) — все четыре уже есть физически в архиве раннера (подтверждено
+   по фактическому дампу ассетов релиза nechay), фетчатся по ключу через CM.live/cut_cache независимо
+   от присутствия в SPEC70 окна K1.
+7) план №34 — карточка газеты с зашитым текстом названия фильма рисуется ВСЕГДА (не от WORDS);
+   обложка — кадр V001@34 сепией под текстом (брифная подпись «как картинка карточки»).
+Источники плана №7 (chernivtsi_drone_v2 недоступен в этом окне, см. v1-отчёт) — по его допуску заменён
+на odesa_drone; план №9 (hutsul_village в бане gate_ban.py) — verkhniy_yasenov@60, как в брифе и для №18."""
 import math
 import os
 import sys
@@ -45,166 +44,525 @@ C = CM.C
 Kn = CM.Kn
 W, H = CM.W, CM.H
 
-# соседи — ОБЁРТКИ поверх их кода, исходники не трогаем (задание п.2)
-import v01_kino as V1   # noqa: E402  титр, кинетическая типографика, ограничитель повторов мольфара
-import v02_zal as V2    # noqa: E402  триптих экранов (геометрия цветонейтральна, без CYAN-текста)
-import v03_zhivopis as V3  # noqa: E402  фильтр «живопись» (без золотого оклада)
-import v05_diptih as V5    # noqa: E402  карта в.5, divider_frac (шторка)
-import v06_karta as V6     # noqa: E402  карточка-булавка pin_card
+import v02_zal as V2    # noqa: E402  триптих (геометрия, без CYAN-текста)
+import v03_zhivopis as V3  # noqa: E402  фильтр «живопись» (без оклада)
+import v06_karta as V6     # noqa: E402  pin_card (попап-карточка на карте)
 
 AMBER = (232, 170, 60)
 CREAM = (240, 232, 215)
 GRAPHITE = (20, 16, 13)
 
-NO_TURQUOISE = True   # опознаётся gates.py: «нет бирюзы» — ОБЯЗАТЕЛЬНЫЙ гейт для этого варианта
+NO_TURQUOISE = True
+CAPTION_PX = 100   # самый мелкий заявленный кегль слова-удара (правило масштаба: >=120 px для
+                   # заголовков/слов-ударов — 100 используется только на плашках строк нароста,
+                   # которые сами по себе не являются «фразой диктора >=5 слов», см. gates.py Г3)
 
-CAPTION_PX = 120   # самый мелкий кегль слова-удара в этом варианте (правило масштаба: >=120 px);
-                   # фраз диктора >=5 слов подряд в первые 70с K1 как цельного SPEC-пункта нет
-                   # (кинетическая типографика закрывает дух требования — см. gates.py/common.py)
+_CLIP = Kn.clip
 
-_CLIP = Kn.clip   # "<id>_<start>p<дробь>.mp4"
-
-# ───────────────────────── точные ключи именованных приёмов брифа (раздел 3) — детерминировано,
-# безопасно при параллельных чанках (никакого общего состояния между процессами)
-K_ZOOM_PUNCH = _CLIP("putin_july_2026_Zo5h2GkFr2g", 2)      # план 1
-K_LETTERBOX_1 = _CLIP("putin_july_2026_Zo5h2GkFr2g", 20)     # план 4
-K_TRIPTYCH_1 = _CLIP("lviv_drone_ZPACtYooz0Q", 40)           # план 7 (соседи v2._nearby_frame —
-                                                              # chernivtsi недоступен, см. упрощение 2)
-K_CARD_MAP = _CLIP("verkhniy_yasenov_PJLunPfyVB8", 10)       # план 15+16 (попап-карточка + линии)
-K_PAINTING_1 = _CLIP("verkhniy_yasenov_PJLunPfyVB8", 60)     # план 9 (замена hutsul_village — в бане)
-K_PAINTING_2 = _CLIP("verkhniy_yasenov_PJLunPfyVB8", 100)    # план 18 (вторая живопись, в K1 рядом)
-K_BW_HIT = _CLIP("nechay_death_2011_e8b4vifVbKQ", 20)        # план 21
-K_LETTERBOX_2 = _CLIP("V001", 740)                           # план 17
-K_PLAYER_WINDOW = _CLIP("V001", 1)                           # план 33
+# ───────────────────────── реестр источников (задание п.3/п.6 — гейт Г11 gates.py читает TABLE)
+_SRC_USE = {}
 
 
-def _finish(im, t, grain_amt=0.035):
-    """основа варианта: тёплая teal-orange киноградация + лёгкое зерно (НЕ letterbox — тот отдельный
-    приём ≤2 раза, не накладывается всегда, как в v01)."""
-    im = CM.teal_orange(im, 0.38)
+def S(vid_id, start, **p):
+    """спек живого источника + регистрация точной секунды в реестре использования (для Г11)."""
+    key = (vid_id, round(float(start), 3))
+    _SRC_USE[key] = _SRC_USE.get(key, 0) + 1
+    return ("vid", _CLIP(vid_id, start), 0.0, p)
+
+
+def _live(spec, tt=0.6, d=3.0):
+    return CM.live(spec, tt, d)
+
+
+def _finish(im, t, grain_amt=0.035, strength=0.34):
+    im = CM.teal_orange(im, strength)
     im = CM.vignette(im, 0.22)
     im = CM.grain(im, t, grain_amt)
     return im
 
 
-def _caption_line(im, place, sub, tt, d):
-    """подпись ОДНОЙ строкой (его брак «перевод строки») — кремовая, 44px, с затемнением под строкой
-    для контраста >=4.5:1."""
-    lines = [x for x in (place, sub) if x]
-    if not lines:
+def _darken(im, k):
+    return Image.blend(im.convert("RGB"), Image.new("RGB", (W, H), GRAPHITE), k)
+
+
+def _dummy_draw():
+    return ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+
+
+def _text_w(s, font):
+    return C.text_w(_dummy_draw(), s, font, 0.03)
+
+
+def _caption_plate(im, text, x=96, y=H - 150, px=44, color=CREAM):
+    """одна строка с тёмной плашкой под ней (контраст >=4.5:1) — единственный способ вывести текст
+    в этом варианте (никакого текста из WORDS)."""
+    if not text:
         return im
-    text = " · ".join(lines)
-    k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
-    f = C.font("head_l", int(44 * C.SS))
-    dd_dummy = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    tw = C.text_w(dd_dummy, text.upper(), f, 0.03) / C.SS
-    x0, y0 = 96, H - 150
-    plate = Image.new("RGBA", (int(tw + 64), 70), GRAPHITE + (int(190 * k),))
-    lay_plate = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    lay_plate.paste(plate, (x0 - 20, y0 - 46), plate)
-    im = C.over(im.convert("RGB"), lay_plate)
+    f = C.font("head_l", int(px * C.SS))
+    tw = _text_w(text.upper(), f) / C.SS
+    plate = Image.new("RGBA", (int(tw + 64), int(px * 1.7)), GRAPHITE + (200,))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(plate, (x - 20, y - int(px * 1.05)), plate)
+    im = C.over(im.convert("RGB"), lay)
+    lay2 = C.layer()
+    dd = ImageDraw.Draw(lay2)
+    C.tracked(dd, x * C.SS, y * C.SS, text.upper(), f, color + (255,), 0.03, "ls")
+    return C.over(im, C.done(lay2))
+
+
+def _center_word(im, text, px=140, y=H * 0.5, color=AMBER, k=1.0, x=W / 2):
+    lay = C.text_layer([text.upper()], "head", px, color, x, y, "ms", 0.03, a=k)
+    return C.over(im, lay)
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ПРИЁМЫ (каждый — чистая функция (row, tt, d, t) -> RGB Image)
+# ═══════════════════════════════════════════════════════════════════════════
+def t_zoom_punch(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    im = _finish(raw, t)
+    return _caption_plate(im, row.get("text"))
+
+
+def t_letterbox(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    im = _finish(raw, t)
+    im = CM.letterbox(im)
+    return _caption_plate(im, row.get("text"))
+
+
+def t_plain(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    im = _finish(raw, t)
+    return _caption_plate(im, row.get("text"))
+
+
+def t_word_flash(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    im = _darken(_finish(raw, t), 0.35)
+    k = C.clamp(min(tt / 0.3, (d - tt) / 0.3, 1.0))
+    return _center_word(im, row["text"], px=140, y=H * 0.5, k=k)
+
+
+def t_gazeta(row, tt, d, t):
+    k_in = C.seg(tt, 0.0, 0.45)
+    k_out = C.seg(tt, max(0.0, d - 0.4), d)
+    bg = row.get("bg")
+    base = _finish(_live(bg, tt, d), t) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    page = row.get("page")
+    try:
+        im = Kn.doc_img(page)
+    except Exception:
+        im = Kn.doc_img("S001_unian_2008_view.png")
+    g = im.convert("L")
+    sep = Image.merge("RGB", (g.point(lambda v: min(255, int(v * 1.05 + 20))),
+                               g.point(lambda v: int(v * 0.90 + 10)),
+                               g.point(lambda v: int(v * 0.68 + 4))))
+    w, h = sep.size
+    ph = int(H * 0.60); pw = int(w * ph / h)
+    card = sep.resize((pw, ph), Image.LANCZOS).convert("RGBA")
+    r, g2, b, al = card.split()
+    al = al.point(lambda v: int(v * C.clamp(k_in)))
+    card = Image.merge("RGBA", (r, g2, b, al))
+    rot = card.rotate(-5.0, resample=Image.BICUBIC, expand=True)
+    x0 = W // 2 - rot.width // 2
+    y0 = int(H * 0.48 - rot.height * 0.5 + H * 0.55 * (1 - C.out_cubic(k_in)) - H * 0.7 * C.in_out(k_out))
+    sh, pad = C.shadow_box(rot.size, 26, 160)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(sh, (x0 - pad, y0 - pad))
+    lay.alpha_composite(rot, (x0, y0))
+    out = C.over(base, lay)
+    return _caption_plate(out, row.get("text"))
+
+
+def t_gazeta_cover(row, tt, d, t):
+    """план 34 — обложка: кадр V001@34 сепией под заголовком, текст зашит, от WORDS не зависит."""
+    k_in = C.seg(tt, 0.0, 0.45)
+    k_out = C.seg(tt, max(0.0, d - 0.4), d)
+    base = _finish(Image.new("RGB", (W, H), GRAPHITE), t, grain_amt=0.03)
+    photo = _live(row["src"][0], 0.6, 3.0)
+    g = photo.convert("L")
+    sep = Image.merge("RGB", (g.point(lambda v: min(255, int(v * 1.0 + 26))),
+                               g.point(lambda v: int(v * 0.86 + 14)),
+                               g.point(lambda v: int(v * 0.62 + 6))))
+    ph = int(H * 0.5); pw = int(ph * 16 / 10)
+    card = sep.resize((pw, ph), Image.LANCZOS).convert("RGBA")
+    dd = ImageDraw.Draw(card)
+    name, sub = row["text"]
+    f1 = C.font("serif_b", int(50 * C.SS // C.SS))
+    lines = C.wrap(name.upper(), "serif_b", 52, pw - 120)
+    yy = ph - 30 * len(lines) - (40 if sub else 0) - 40
+    for ln in lines:
+        C.tracked(dd, pw / 2, yy, ln, C.font("serif_b", 52), (24, 18, 12, 255), 0.01, "ms")
+        yy += 64
+    if sub:
+        C.tracked(dd, pw / 2, yy + 20, sub, C.font("serif_i", 32), (40, 30, 20, 255), 0.1, "ms")
+    r, g2, b, al = card.split()
+    al = al.point(lambda v: int(v * C.clamp(k_in)))
+    card = Image.merge("RGBA", (r, g2, b, al))
+    rot = card.rotate(-4.0, resample=Image.BICUBIC, expand=True)
+    x0 = W // 2 - rot.width // 2
+    y0 = int(H * 0.5 - rot.height * 0.5 + H * 0.55 * (1 - C.out_cubic(k_in)) - H * 0.7 * C.in_out(k_out))
+    sh, pad = C.shadow_box(rot.size, 26, 160)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(sh, (x0 - pad, y0 - pad))
+    lay.alpha_composite(rot, (x0, y0))
+    return C.over(base, lay)
+
+
+def t_triptych(row, tt, d, t):
+    center = _finish(_live(row["src"][0], tt, d), t, grain_amt=0.0)
+    im = V2._hall(center, t, tt, d)
+    return _finish(im, t, grain_amt=0.03, strength=0.0)
+
+
+def t_map_rezhem(row, tt, d, t):
+    im, _ = _map_base()
+    parts = row.get("parts") or set()
+    k = C.clamp(tt / 0.4)
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
+    cx_all, cy_all = W * 0.52, H * 0.5
+    for g, pts in Kn._ua1_polys():
+        cx = sum(p_[0] for p_ in pts) / len(pts)
+        cy = sum(p_[1] for p_ in pts) / len(pts)
+        if g in parts:
+            amp = 90.0 * k
+            vx, vy = cx - cx_all, cy - cy_all
+            n_ = math.hypot(vx, vy) or 1.0
+            off = (vx / n_ * amp, vy / n_ * amp)
+            pts2 = [(x_ + off[0], y_ + off[1]) for x_, y_ in pts]
+            dd.polygon(pts2, fill=(214, 168, 96), outline=(246, 243, 234))
+        else:
+            dd.polygon(pts, fill=(70, 54, 38), outline=(120, 110, 95))
+    out = C.over(im, C.done(lay))
+    out = C.vignette(out, 0.25)
+    return _caption_plate(out, row.get("text"))
+
+
+def t_map_razdel(row, tt, d, t):
+    im, _ = _map_base()
+    k = C.out_back(C.seg(tt, 0.0, 0.5))
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    f = C.font("head", int(220 * C.SS))
+    y = H * 0.5 + (1 - C.clamp(k)) * (-H * 0.35)
+    C.tracked(dd, W / 2 * C.SS, y * C.SS, row["text"], f, AMBER + (int(255 * C.clamp(k)),), 0.04, "ms")
+    return C.over(C.vignette(im, 0.25), C.done(lay)).convert("RGB")
+
+
+def t_painting(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    lo, hi = d * 0.62, min(d * 0.62 + 0.5, d - 0.05)
+    im = raw if (lo < hi and lo <= tt <= hi) else V3._paint(raw)
+    return _finish(im, t, grain_amt=0.02)
+
+
+def _grid4_tile(spec, box, seed=0):
+    im = _live(spec, 0.6, 2.5)
+    w, h = box[2] - box[0], box[3] - box[1]
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def t_grid4(row, tt, d, t):
+    main_spec = row["src"][0]
+    others = row["src"][1:]
+    k = C.clamp(tt / max(d, 0.1))
+    main_im = _finish(_live(main_spec, tt, d), t, grain_amt=0.0)
+    if k < 0.45:
+        out = main_im
+    else:
+        p = C.clamp((k - 0.45) / 0.55)
+        hw, hh = W // 2, H // 2
+        canvas = Image.new("RGB", (W, H), GRAPHITE)
+        canvas.paste(main_im.resize((hw, hh)), (0, 0))
+        boxes = [(hw, 0, W, hh), (0, hh, hw, H), (hw, hh, W, H)]
+        for i, sp in enumerate(others[:3]):
+            tile = _grid4_tile(sp, boxes[i])
+            tile = _finish(tile.resize((boxes[i][2] - boxes[i][0], boxes[i][3] - boxes[i][1])), t, grain_amt=0.0)
+            if p * 3 > i:
+                canvas.paste(tile, (boxes[i][0], boxes[i][1]))
+        dd = ImageDraw.Draw(canvas)
+        dd.line([(hw, 0), (hw, H)], fill=GRAPHITE, width=6)
+        dd.line([(0, hh), (W, hh)], fill=GRAPHITE, width=6)
+        out = canvas
+    out = _finish(out, t, grain_amt=0.03, strength=0.0)
+    k2 = C.seg(tt, max(0.0, d - 1.0), d)
+    return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2) if row.get("text") else out
+
+
+def t_post_card(row, tt, d, t):
+    bg = row.get("bg")
+    base = _darken(_finish(_live(bg, tt, d), t), 0.45) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    k = C.clamp(tt / 0.4)
+    cw, ch = int(W * 0.5), int(H * 0.42)
+    card = Image.new("RGBA", (cw, ch), GRAPHITE + (int(210 * k),))
+    dd = ImageDraw.Draw(card)
+    dd.rectangle([0, 0, cw - 1, ch - 1], outline=CREAM + (int(180 * k),), width=3)
+    yy = 60
+    for wdt in (0.72, 0.58, 0.40):
+        dd.rectangle([60, yy, 60 + int(cw * wdt), yy + 26], fill=CREAM + (int(120 * k),))
+        yy += 54
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(card, (int(W / 2 - cw / 2), int(H * 0.5 - ch / 2)), card)
+    return C.over(base, lay).convert("RGB")
+
+
+def t_shutter_in(row, tt, d, t):
+    """шторка-переход: линия раздела идёт слева направо, открывая текущий живой план поверх
+    затемнённого предыдущего состояния (план 12)."""
+    cur = _finish(_live(row["src"][0], tt, d), t)
+    prev = Image.new("RGB", (W, H), GRAPHITE)
+    frac = C.clamp(tt / max(d, 0.1))
+    x = int(frac * W)
+    a = np.asarray(prev, np.uint8)
+    b = np.asarray(cur, np.uint8)
+    out = np.concatenate([b[:, :x], a[:, x:]], axis=1) if 0 < x < W else (b if x >= W else a)
+    im = Image.fromarray(out, "RGB")
+    dd = ImageDraw.Draw(im)
+    if 0 < x < W:
+        dd.line([(x, 0), (x, H)], fill=CREAM, width=4)
+    return im
+
+
+def t_titre(row, tt, d, t):
+    bg = row.get("bg")
+    base = _finish(_live(bg, tt, d), t) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    if row.get("darken"):
+        base = _darken(base, row["darken"])
+    k = C.clamp(tt / 0.35)
+    name, sub = row["text"] if isinstance(row["text"], tuple) else (row["text"], None)
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    f = C.font("head", int(150 * C.SS))
+    a = int(255 * k)
+    C.tracked(dd, W / 2 * C.SS, H * 0.46 * C.SS, name.upper(), f, AMBER + (a,), 0.03, "ms")
+    if sub:
+        f2 = C.font("serif_i", int(56 * C.SS))
+        C.tracked(dd, W / 2 * C.SS, (H * 0.46 + 66) * C.SS, sub.upper(), f2, CREAM + (a,), 0.16, "ms")
+    if row.get("grow_line"):
+        lw = int((W * 0.36) * C.clamp((tt - 0.4) / 0.7))
+        dd.rectangle([(W // 2 - lw // 2) * C.SS, (H * 0.53) * C.SS, (W // 2 + lw // 2) * C.SS, (H * 0.53 + 4) * C.SS], fill=AMBER + (220,))
+    return C.over(base, C.done(lay)).convert("RGB")
+
+
+def t_flash_words(row, tt, d, t):
+    """живой план + слова-удары одной фразой целиком (план 1/14 вариант — без кинетики по WORDS)."""
+    raw = _live(row["src"][0], tt, d)
+    im = _finish(raw, t)
+    k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
+    return _center_word(im, row["text"], px=110, y=H * 0.86, k=k, x=W * 0.5)
+
+
+_SEEDS = {}
+
+
+def _map_base():
+    key = "rez"
+    if key not in _SEEDS:
+        im = Image.new("RGB", (W, H), (26, 20, 13))
+        dd = ImageDraw.Draw(im)
+        cx0, cy0 = W * 0.52, H * 0.5
+        for g, pts in Kn._ua1_polys():
+            dd.polygon(pts, fill=(84, 66, 44), outline=(246, 243, 234))
+        _SEEDS[key] = (im, (cx0, cy0))
+    return _SEEDS[key]
+
+
+def t_pin_card(row, tt, d, t):
+    im, (cx0, cy0) = _map_base()
+    thumb = _live(row["src"][0], 0.6, 2.5)
+    rng_px = (cx0 + 40, cy0 - 30)
+    out = V6.pin_card(im, rng_px, thumb, None, tt, d, w=900, h=600, accent=CREAM, seed=3)
+    return _caption_plate(out, row.get("text"))
+
+
+def t_map_lines(row, tt, d, t):
+    im, (cx0, cy0) = _map_base()
+    k = C.seg(tt, 0.1, 0.6)
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    for i in range(8):
+        ang = i * (2 * math.pi / 8)
+        sx, sy = cx0 + math.cos(ang) * 760, cy0 + math.sin(ang) * 420
+        if 0 <= sx <= W and 0 <= sy <= H:
+            a = int(200 * k)
+            dd.line([(sx, sy), (cx0, cy0)], fill=AMBER + (a,), width=3)
+            dd.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=AMBER + (a,))
+    dd.ellipse([cx0 - 10, cy0 - 10, cx0 + 10, cy0 + 10], fill=AMBER + (255,))
+    out = C.over(im, C.done(lay))
+    return _caption_plate(out, row.get("text"))
+
+
+def t_parallax(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    return _finish(raw, t)
+
+
+def t_lower_third(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    im = _finish(raw, t)
+    k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
+    text = row["text"]
+    f = C.font("head_l", int(44 * C.SS))
+    tw = _text_w(text.upper(), f) / C.SS
+    x0, y0 = 96, H - 150
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    dd.rectangle([x0 * C.SS, (y0 + 6) * C.SS, (x0 + tw) * C.SS, (y0 + 10) * C.SS], fill=AMBER + (int(230 * k),))
     C.tracked(dd, x0 * C.SS, y0 * C.SS, text.upper(), f, CREAM + (int(255 * k),), 0.03, "ls")
     return C.over(im, C.done(lay))
 
 
-def _kinetic_maybe(im, t):
-    """сквозная кинетическая типографика v01 — редко, на отдельные слова диктора (не на каждое слово,
-    как в v01, а выборочно, чтобы оставалось место под именные приёмы микса)."""
-    g = V1._active_group(t)
-    if not g:
-        return im
-    span = max(0.25, g["end"] - g["start"] + 0.22)
-    p = C.clamp((t - g["start"]) / span)
-    lay = V1._fly_word_layer(g["text"], p, px=140, y=H * 0.84, color=AMBER)
-    return C.over(im, lay)
+def t_bw_hit(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    k = C.seg(tt, d * 0.5, d * 0.5 + 0.2)
+    im = raw
+    if k > 0:
+        g = raw.convert("L").convert("RGB")
+        im = Image.blend(raw.convert("RGB"), g, k)
+    return _finish(im, t)
 
 
-def _cur_idx(t):
-    idx = 0
-    for i, t0 in enumerate(CM.CUT_TIMES):
-        if t0 <= t:
-            idx = i
-    return idx
+def t_number(row, tt, d, t):
+    bg = row.get("bg")
+    base = _finish(_live(bg, tt, d), t) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    if row.get("bw"):
+        base = Image.blend(base, base.convert("L").convert("RGB"), 0.85)
+    k = C.clamp(tt / 0.3)
+    value, sub = row["text"]
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    f = C.font("head", int(200 * C.SS))
+    a = int(255 * k)
+    C.tracked(dd, W / 2 * C.SS, H * 0.5 * C.SS, str(value), f, AMBER + (a,), 0.02, "ms")
+    if sub:
+        f2 = C.font("serif_i", int(40 * C.SS))
+        C.tracked(dd, W / 2 * C.SS, (H * 0.5 + 72) * C.SS, sub, f2, CREAM + (a,), 0.04, "ms")
+    return C.over(base, C.done(lay)).convert("RGB")
 
 
-def _neighbor_live(t, shift, tt=0.6, d=3.0):
-    """соседний реальный план этой же раскадровки (как v02._nearby_frame) — замена недоступным/
-    забаненным источникам (упрощение 2)."""
-    j = max(0, min(len(CM.SPEC70) - 1, _cur_idx(t) + shift))
-    when, kind, params = CM.SPEC70[j]
-    spec = None
-    if kind == "vid":
-        spec = ("vid", params["key"], params.get("src", 0.0), params)
-    elif params.get("bg"):
-        spec = params["bg"]
-    elif params.get("bg_face"):
-        spec = params["bg_face"]
-    if not spec:
-        return Image.new("RGB", (W, H), GRAPHITE)
+def t_doc_screenshot(row, tt, d, t):
+    bg = row.get("bg")
+    base = _finish(_live(bg, tt, d), t) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    k_in = C.seg(tt, 0.0, 0.5)
+    page = row.get("page")
     try:
-        return CM.live(spec, tt, d)
+        im = Kn.doc_img(page)
     except Exception:
-        return Image.new("RGB", (W, H), GRAPHITE)
+        im = Kn.doc_img("S001_unian_2008_view.png")
+    w, h = im.size
+    ph = int(H * 0.65); pw = int(w * ph / h)
+    card = im.resize((pw, ph), Image.LANCZOS).convert("RGBA")
+    x0 = int(W * 0.72 - pw * (1 - C.out_cubic(k_in)) * 0.9) if pw < W else W - pw
+    x0 = max(-pw + 200, min(W - 200, x0))
+    y0 = (H - ph) // 2
+    sh, pad = C.shadow_box(card.size, 24, 150)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(sh, (x0 - pad, y0 - pad))
+    lay.alpha_composite(card, (x0, y0))
+    out = C.over(base, lay)
+    return _caption_plate(out, row.get("text"))
 
 
-# ───────────────────────── приём: зеркальный сплит (план 26 «ВРАГ САМ СЕБЕ»)
-def _mirror_split(im):
+def t_golos(row, tt, d, t):
+    """дорожка расшифровки — ТОЛЬКО волна (текст расшифровки по WORDS запрещён п.2)."""
+    bg = row.get("bg")
+    base = _finish(_live(bg, tt, d), t) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    n = 44
+    for i in range(n):
+        bx = 110 + i * (W - 220) / n
+        bh = 6 + abs(math.sin(t * 9 + i * 0.7)) * 40
+        dd.rectangle([bx * C.SS, (H - 110 - bh) * C.SS, (bx + 7) * C.SS, (H - 110 + bh) * C.SS], fill=AMBER + (190,))
+    return C.over(base, C.done(lay)).convert("RGB")
+
+
+def t_mirror_split(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    crop = row.get("crop")
+    if crop:
+        x0 = round(crop[0] * W); y1 = round(H * (1 - crop[1]))
+        raw = raw.crop((x0, 0, W, y1))
+        raw = C.cover(raw, (W, H))
+    im = _finish(raw, t)
     a = np.asarray(im.convert("RGB"))
     half = a[:, : W // 2, :]
     mirrored = np.flip(half, axis=1)
-    out = np.concatenate([half, mirrored], axis=1)
-    if out.shape[1] < W:
-        pad = np.repeat(out[:, -1:, :], W - out.shape[1], axis=1)
-        out = np.concatenate([out, pad], axis=1)
-    im2 = Image.fromarray(out[:, :W, :], "RGB")
+    out = np.concatenate([half, mirrored], axis=1)[:, :W, :]
+    im2 = Image.fromarray(out, "RGB")
     dd = ImageDraw.Draw(im2)
     dd.line([(W // 2, 0), (W // 2, H)], fill=CREAM, width=4)
-    return im2
+    k = C.seg(tt, 0.1, 0.6)
+    return _center_word(im2, row["text"], px=130, y=H * 0.5, k=k)
 
 
-# ───────────────────────── приём: шторка-переход (divider_frac — линия раздела, как в в.5, но обе
-# половины своей тёплой градацией — без холодного дуотона v05 — по правилу «без бирюзы»)
-def _shutter(img_from, img_to, frac, vertical=False):
-    a = np.asarray(img_from.convert("RGB"), np.uint8)
-    b = np.asarray(img_to.convert("RGB"), np.uint8)
-    if vertical:
-        y = int(C.clamp(frac) * H)
-        out = np.concatenate([a[:y], b[y:]], axis=0) if 0 < y < H else (a if y <= 0 else b)
-        line_at = y
-    else:
-        x = int(C.clamp(frac) * W)
-        out = np.concatenate([a[:, :x], b[:, x:]], axis=1) if 0 < x < W else (a if x <= 0 else b)
-        line_at = x
+def t_shutter_word(row, tt, d, t):
+    """план 27 — шторка сверху вниз: Майдан(кроп) -> Крым, слово ВОЙНА целиком на одной половине."""
+    top_spec = row["from_src"]
+    crop = row.get("from_crop")
+    prev = _live(top_spec, 0.3, 3.0)
+    if crop:
+        x0 = round(crop[0] * W); y1 = round(H * (1 - crop[1]))
+        prev = prev.crop((x0, 0, W, y1))
+        prev = C.cover(prev, (W, H))
+    prev = _finish(prev, t)
+    cur = _finish(_live(row["src"][0], tt, d), t)
+    frac = C.clamp(tt / max(d, 0.1))
+    y = int(frac * H)
+    a = np.asarray(prev.convert("RGB"), np.uint8)
+    b = np.asarray(cur.convert("RGB"), np.uint8)
+    out = np.concatenate([b[:y], a[y:]], axis=0) if 0 < y < H else (b if y >= H else a)
     im = Image.fromarray(out, "RGB")
     dd = ImageDraw.Draw(im)
-    if vertical:
-        dd.line([(0, line_at), (W, line_at)], fill=CREAM, width=4)
-    else:
-        dd.line([(line_at, 0), (line_at, H)], fill=CREAM, width=4)
-    return im
+    if 0 < y < H:
+        dd.line([(0, y), (W, y)], fill=CREAM, width=4)
+    k = C.seg(tt, 0.3, 0.8)
+    return _center_word(im, row["text"], px=200, y=H * 0.28, k=k, x=W * 0.75)
 
 
-# ───────────────────────── приём: живопись → удар живого (v03._paint, без оклада)
-def _painting_hit(raw, tt, d):
-    lo, hi = d * 0.62, min(d * 0.62 + 0.5, d - 0.05)
-    if lo < hi and lo <= tt <= hi:
-        return raw
-    return V3._paint(raw)
+def t_narost_grow(row, tt, d, t):
+    bg_list = row["src"]
+    items = row["text"]
+    n_total = len(items)
+    slot = d / n_total
+    shown = min(n_total, int(tt // slot) + 1)
+    bg_idx = min(shown - 1, len(bg_list) - 1)
+    base = _finish(_live(bg_list[bg_idx], 0.6, 2.0), t)
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    y0 = H * 0.72
+    for i in range(shown):
+        is_last = i == shown - 1
+        kk = C.clamp(((tt - i * slot) / 0.25)) if is_last else 1.0
+        a = int(255 * (kk if is_last else 0.7))
+        px = 150 if is_last else 100
+        f = C.font("head", int(px * C.SS))
+        C.tracked(dd, 110 * C.SS, (y0 - i * 110 * 1.2) * C.SS, items[i].upper(), f, AMBER + (a,), 0.02, "ls")
+    return C.over(base, C.done(lay)).convert("RGB")
 
 
-# ───────────────────────── приём: обесцвечивание-удар (план 21)
-def _bw_hit(raw, tt, d):
-    k = C.seg(tt, d * 0.55, d * 0.55 + 0.2)
-    if k <= 0:
-        return raw
-    g = raw.convert("L").convert("RGB")
-    return Image.blend(raw.convert("RGB"), g, k)
+def t_narost_strike(row, tt, d, t):
+    items = row["text"]
+    base = _finish(_live(row["src"][0], 0.6, 2.0), t)
+    fade = C.clamp(tt / max(d, 0.1))
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    y0 = H * 0.72
+    col = tuple(int(AMBER[c] * (1 - fade) + 120 * fade) for c in range(3))
+    for i, it in enumerate(items):
+        f = C.font("head", int((150 if i == len(items) - 1 else 100) * C.SS))
+        C.tracked(dd, 110 * C.SS, (y0 - i * 110 * 1.2) * C.SS, it.upper(), f, col + (255,), 0.02, "ls")
+    xline = int(W * 0.72 * fade) + 110
+    for i in range(len(items)):
+        yy = y0 - i * 110 * 1.2 - 20
+        dd.line([(100, yy), (100 + xline, yy)], fill=AMBER + (int(230 * fade),), width=5)
+    return C.over(base, C.done(lay)).convert("RGB")
 
 
-# ───────────────────────── приём: окно плеера (план 33, «наше», тёмное)
-def _player_window(raw, tt, d, t):
+def t_player_window(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
     base = Image.new("RGB", (W, H), GRAPHITE)
     base = CM.grain(base, t, 0.03)
     pw, ph = int(W * 0.78), int(H * 0.78)
@@ -219,299 +577,192 @@ def _player_window(raw, tt, d, t):
     dd.rectangle([x0, by, x0 + pw, by + 6], fill=(90, 80, 60, 220))
     dd.rectangle([x0, by, x0 + int(pw * prog), by + 6], fill=AMBER + (255,))
     f = C.font("head_l", int(30 * C.SS))
-    C.tracked(dd, x0 * C.SS, (by - 18) * C.SS, "00:00:01 · 2008 · ОРИГИНАЛЬНАЯ ЗАПИСЬ", f, CREAM + (220,), 0.02, "ls")
-    return C.over(base, C.done(lay))
+    C.tracked(dd, x0 * C.SS, (by - 18) * C.SS, "00:00:01", f, CREAM + (220,), 0.02, "ls")
+    out = C.over(base, C.done(lay))
+    return _caption_plate(out, row.get("text"), y=by + 36, px=36)
 
 
-# ───────────────────────── приём: выход газеты (kino.doc_img + C.shadow_box/seg/out_cubic — те же
-# примитивы, что в sh_doc «профиль prorok», без глобального переключения профиля — задание п.1)
-def _gazeta_card(tt, d, page=None, headline=None, sub=None, scale=0.62, ang=-5.0):
-    k_in = C.seg(tt, 0.0, 0.45)
-    k_out = C.seg(tt, max(0.0, d - 0.4), d)
-    if page:
-        im = Kn.doc_img(page)
-        g = im.convert("L")
-        sep = Image.merge("RGB", (g.point(lambda v: min(255, int(v * 1.05 + 20))),
-                                   g.point(lambda v: int(v * 0.90 + 10)),
-                                   g.point(lambda v: int(v * 0.68 + 4))))
-    else:
-        sep = _paper_card(headline or "", sub or "")
-    w, h = sep.size
-    ph = int(H * scale)
-    pw = int(w * ph / h)
-    card = sep.resize((pw, ph), Image.LANCZOS).convert("RGBA")
-    r, g2, b, al = card.split()
-    al = al.point(lambda v: int(v * C.clamp(k_in, 0.0, 1.0)))
-    card = Image.merge("RGBA", (r, g2, b, al))
-    rot = card.rotate(ang, resample=Image.BICUBIC, expand=True)
-    x0 = W // 2 - rot.width // 2
-    y0 = int(H * 0.5 - rot.height * 0.5 + H * 0.55 * (1 - C.out_cubic(k_in)) - H * 0.7 * C.in_out(k_out))
-    sh, pad = C.shadow_box(rot.size, 28, 170)
-    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    lay.paste(sh, (x0 - pad, y0 - pad))
-    lay.alpha_composite(rot, (x0, y0))
-    return lay, (x0, y0, x0 + rot.width, y0 + rot.height)
+_TILES_CACHE = {}
 
 
-def _paper_card(headline, sub):
-    im = C.noise(900, 1260, seed=13, scale=1.4)
-    g = im.convert("L")
-    sep = Image.merge("RGB", (g.point(lambda v: min(255, int(v * 0.5 + 150))),
-                               g.point(lambda v: int(v * 0.46 + 132)),
-                               g.point(lambda v: int(v * 0.40 + 104))))
-    dd = ImageDraw.Draw(sep)
-    f1 = C.font("serif_b", 62)
-    f2 = C.font("serif_i", 34)
-    lines = C.wrap(headline.upper(), "serif_b", 62, 760)
-    y = 420
-    for ln in lines:
-        C.tracked(dd, 450, y, ln, f1, (28, 22, 16), 0.01, "ms")
-        y += 74
-    if sub:
-        C.tracked(dd, 450, y + 30, sub, f2, (40, 32, 24), 0.12, "ms")
-    return sep
-
-
-# ───────────────────────── приём: попап-карточка/линии на карте (планы 15-16)
-def _map_base(t):
-    im = Image.new("RGB", (W, H), (30, 22, 14))
-    dd = ImageDraw.Draw(im)
-    cx0, cy0 = W * 0.52, H * 0.5
-    for g, pts in Kn._ua1_polys():
-        warm = (214, 168, 96) if g in ("galich", "bukov", "zakarp") else (92, 70, 48)
-        dd.polygon(pts, fill=warm, outline=(246, 243, 234))
-    im = C.vignette(im, 0.3)
-    return im, (cx0, cy0)
-
-
-def _map_card(tt, d, t, thumb):
-    base, (cx0, cy0) = _map_base(t)
-    seed = 7
-    rng_px = (cx0 + (Kn._pseudo(seed, 3) - 0.5) * 120, cy0 + (Kn._pseudo(seed, 4) - 0.5) * 80)
-    out = V6.pin_card(base, rng_px, thumb, "ВЕРХНИЙ ЯСЕНОВ", tt, d, w=900, h=600, accent=CREAM, seed=seed)
-    k = C.seg(tt, 0.1, 0.6)
-    lay = C.layer()
-    dd = ImageDraw.Draw(lay)
-    for i in range(8):
-        ang = i * (2 * math.pi / 8)
-        sx, sy = cx0 + math.cos(ang) * 760, cy0 + math.sin(ang) * 420
-        if 0 <= sx <= W and 0 <= sy <= H:
-            a = int(160 * k)
-            dd.line([(sx, sy), rng_px], fill=AMBER + (a,), width=3)
-            dd.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=AMBER + (a,))
-    out = C.over(out, C.done(lay))
-    return out
-
-
-# ───────────────────────── vid
-def vid(tt, d, t, key, src=0.0, place=None, sub=None, **p):
-    when = t - tt
-    spec = ("vid", key, src, p)
-    ov = V1._molfar_override(when)
-    if ov:
-        spec = (spec[0], spec[1], spec[2], dict(spec[3], **ov))
-    if key == K_TRIPTYCH_1:
-        main = CM.live(spec, tt, d)
-        im = V2._hall(main, t, tt, d)
-        im = CM.grain(im, t, 0.03)
-    elif key == K_CARD_MAP:
-        thumb = CM.live(spec, 0.6, 3.0)
-        im = _map_card(tt, d, t, thumb)
-    elif key in (K_PAINTING_1, K_PAINTING_2):
-        raw = CM.live(spec, tt, d)
-        im = _finish(_painting_hit(raw, tt, d), t, grain_amt=0.02)
-    elif key == K_BW_HIT:
-        raw = CM.live(spec, tt, d)
-        im = _finish(_bw_hit(raw, tt, d), t)
-    elif key == K_PLAYER_WINDOW:
-        raw = CM.live(spec, tt, d)
-        im = _player_window(raw, tt, d, t)
-    elif t > 68.0:   # запасной план окна (упрощение 3, план 37) — финальный живой кадр, лёгкий наезд
-        raw = CM.live(spec, tt, d)
-        im = _finish(raw, t)
-    elif key == K_ZOOM_PUNCH:
-        spec_p = (spec[0], spec[1], spec[2], dict(spec[3], zoom=0.34))   # удар-наезд (план 1)
-        raw = CM.live(spec_p, tt, d)
-        im = _finish(raw, t)
-    else:
-        raw = CM.live(spec, tt, d)
-        im = _finish(raw, t)
-        if key in (K_LETTERBOX_1, K_LETTERBOX_2):
-            im = CM.letterbox(im)
-    im = _caption_line(im, place, sub, tt, d)
-    im = _kinetic_maybe(im, t)
-    return im.convert("RGB")
-
-
-# ───────────────────────── doc — скриншот источника / выход газеты (план 2/3/23; план 34 — в title)
-def doc(tt, d, t, bg, page, place, sub=None, box=None, cx=0.5, cy=0.15, plate=None, **p):
-    base = CM.bg_frame(dict(bg=bg), tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
-    base = _finish(base, t)
-    lay, _bbox = _gazeta_card(tt, d, page=page)
-    out = C.over(base, lay)
-    out = _caption_line(out, place, sub, tt, d)
-    return out.convert("RGB")
-
-
-def title(tt, d, t, bg, name, sub=None, px=92, **p):
-    base = CM.bg_frame(dict(bg=bg), tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
-    if "Мудрость" in name or "мудрость" in name.lower():
-        # план 34 — обложка газетой (синтетическая сепийная карточка, п.5 правило: газета <=2 раз,
-        # первое использование — план 2, это второе)
-        base = _finish(base, t)
-        lay, _ = _gazeta_card(tt, d, headline=name, sub=sub, scale=0.58)
-        return C.over(base, lay).convert("RGB")
-    return V1.title(tt, d, t, bg, name, sub=sub, px=px, **p)
-
-
-def word(tt, d, t, bg, text, px=150, **p):
-    if text.strip() == "РАЗДЕЛ":
-        im, _ = _map_base(t)
-        k = C.out_back(C.seg(tt, 0.0, 0.5))
-        lay = C.layer()
-        dd = ImageDraw.Draw(lay)
-        f = C.font("head", int(220 * C.SS))
-        y = H * 0.5 + (1 - k) * (-H * 0.3)
-        C.tracked(dd, W / 2 * C.SS, y * C.SS, "РАЗДЕЛ", f, AMBER + (int(255 * C.clamp(k)),), 0.04, "ms")
-        return C.over(im, C.done(lay)).convert("RGB")
-    if text.strip() == "ВРАГ САМ СЕБЕ":
-        raw = CM.bg_frame(dict(bg=bg), tt, d)
-        im = _mirror_split(_finish(raw, t))
-        k = C.seg(tt, 0.1, 0.6)
-        lay = C.text_layer([text.upper()], "head", 140, AMBER, W / 2, H * 0.5, "ms", 0.03, a=k)
-        return C.over(im, lay).convert("RGB")
-    if text.strip() == "ВОЙНА":
-        raw = CM.bg_frame(dict(bg=bg), tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
-        prev = _neighbor_live(t, -1)
-        frac = C.clamp(tt / max(d, 0.1))
-        im = _shutter(_finish(prev, t), _finish(raw, t), frac, vertical=True)
-        k = C.seg(tt, 0.3, 0.8)
-        lay = C.text_layer(["ВОЙНА"], "head", 220, AMBER, W * 0.75, H * 0.5, "ms", 0.04, a=k)
-        return C.over(im, lay).convert("RGB")
-    base = CM.bg_frame(dict(bg=bg), tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
-    base = _finish(base, t)
-    return _flash_phrase(base, t, text, tt, d, px=max(px, 130))
-
-
-def _flash_phrase(base, t_abs, text, tt, d, px=150):
-    return V1._flash_phrase(base, t_abs, text, tt, d, px=px)
-
-
-def number(tt, d, t, bg, value, top=None, bottom=None, px=220, **p):
-    base = CM.bg_frame(dict(bg=bg), tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
-    base = _finish(base, t)
-    k = C.clamp(tt / 0.3)
-    lay = C.layer()
-    dd = ImageDraw.Draw(lay)
-    f = C.font("head", int(190 * C.SS))
-    a = int(255 * k)
-    C.tracked(dd, W / 2 * C.SS, H * 0.5 * C.SS, str(value), f, AMBER + (a,), 0.02, "ms")
-    if top:
-        f2 = C.font("head_l", int(44 * C.SS))
-        C.tracked(dd, W / 2 * C.SS, (H * 0.5 + 70) * C.SS, top.upper(), f2, CREAM + (a,), 0.2, "ms")
-    return C.over(base, C.done(lay)).convert("RGB")
-
-
-def pechat(tt, d, t, bg, text, year=None, **p):
-    # единственный вызов в окне (план 32) — «ТИТР v01(2)»: надпись на зернистом тёмном поле + линия,
-    # растущая снизу (как в v01, но без вспышки-мигания слов)
-    base = CM.bg_frame(dict(bg=bg), tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
-    base = Image.blend(_finish(base, t), Image.new("RGB", (W, H), GRAPHITE), 0.7)
+def t_grid12(row, tt, d, t):
+    key = "tiles"
+    if key not in _TILES_CACHE:
+        _TILES_CACHE[key] = [_live(sp, 0.6, 1.0) for sp in row["src"]]
+    tiles = _TILES_CACHE[key]
+    n = len(tiles)
+    cols, rows = 4, 3
+    cw, ch = W // cols, H // rows
+    base = Image.new("RGB", (W, H), GRAPHITE)
+    lit = min(n, int(C.clamp(tt / d) * n) + 1)
+    for i, im in enumerate(tiles):
+        box = (i % cols * cw, i // cols * ch)
+        th = im.resize((cw - 8, ch - 8), Image.LANCZOS)
+        if i >= lit:
+            th = th.convert("L").convert("RGB")
+            th = Image.blend(th, Image.new("RGB", th.size, GRAPHITE), 0.6)
+        else:
+            th = _finish(th, t, grain_amt=0.0)
+        if i == n - 1 and i < lit:
+            dd = ImageDraw.Draw(th)
+            dd.rectangle([0, 0, th.width - 1, th.height - 1], outline=AMBER, width=6)
+        base.paste(th, (box[0] + 4, box[1] + 4))
+    base = _finish(base, t, grain_amt=0.03, strength=0.1)
+    name, last_label = row["text"]
     k = C.clamp(tt / 0.4)
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
-    f = C.font("head", int(150 * C.SS))
-    C.tracked(dd, W / 2 * C.SS, H * 0.46 * C.SS, text.upper(), f, AMBER + (int(255 * k),), 0.03, "ms")
-    lw = int((W * 0.4) * C.clamp((tt - 0.3) / 0.6))
-    dd.rectangle([(W // 2 - lw // 2) * C.SS, (H * 0.53) * C.SS, (W // 2 + lw // 2) * C.SS, (H * 0.53 + 4) * C.SS], fill=AMBER + (220,))
+    f = C.font("head", int(90 * C.SS))
+    C.tracked(dd, W / 2 * C.SS, 60 * C.SS, name, f, AMBER + (int(255 * k),), 0.04, "ms")
+    if lit >= n:
+        f2 = C.font("head", int(46 * C.SS))
+        C.tracked(dd, (W - 140) * C.SS, (H - 40) * C.SS, last_label, f2, AMBER + (255,), 0.04, "rs")
     return C.over(base, C.done(lay)).convert("RGB")
 
 
-def golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, **p):
-    return V1.golos_dorozhka(tt, d, t, bg, t0, t1, gap=gap, title=title, **p)
+def t_final_live(row, tt, d, t):
+    raw = _live(row["src"][0], tt, d)
+    return _finish(raw, t)
 
 
-def narost(tt, d, t, bg_face, items, k=None, mode=None, **p):
-    # последний вызов этой реплики несёт все 4 строки (items копится в render_k1.py) — по len(items)
-    # узнаём «финальный» вызов без счётчика между процессами чанков (безопасно при --workers>1)
-    base = CM.bg_frame(dict(bg=bg_face), tt, d) if bg_face else Image.new("RGB", (W, H), GRAPHITE)
-    base = _finish(base, t)
-    lay = C.layer()
-    dd = ImageDraw.Draw(lay)
-    y0 = H * 0.72
-    n = len(items)
-    is_final_call = n >= 4   # четвёртый (последний) вызов несёт все 4 строки — по нему и зачёркиваем
-    for i, it in enumerate(items):
-        is_last_line = i == n - 1
-        kk = C.clamp(tt / 0.25) if is_last_line else 1.0
-        a = int(255 * (kk if is_last_line else 0.72))
-        px = 150 if is_last_line else 100
-        f = C.font("head", int(px * C.SS))
-        col = AMBER
-        if is_final_call and tt > d * 0.6:
-            fade = C.clamp((tt - d * 0.6) / max(d * 0.4, 0.1))
-            col = tuple(int(AMBER[c] * (1 - fade) + 110 * fade) for c in range(3))
-        C.tracked(dd, 110 * C.SS, (y0 - i * 110 * 1.2) * C.SS, it.upper(), f, col + (a,), 0.02, "ls")
-    if is_final_call and tt > d * 0.6:
-        fade = C.clamp((tt - d * 0.6) / max(d * 0.4, 0.1))
-        xline = int(W * 0.72 * fade) + 110
-        for i in range(n):
-            yy = y0 - i * 110 * 1.2 - 20
-            dd.line([(100, yy), (100 + xline, yy)], fill=AMBER + (int(230 * fade),), width=5)
-    return C.over(base, C.done(lay)).convert("RGB")
+_TECH = {
+    "zoom_punch": t_zoom_punch, "letterbox": t_letterbox, "plain": t_plain,
+    "word_flash": t_word_flash, "gazeta": t_gazeta, "gazeta_cover": t_gazeta_cover,
+    "triptych": t_triptych, "map_rezhem": t_map_rezhem, "map_razdel": t_map_razdel,
+    "painting": t_painting, "grid4": t_grid4, "post_card": t_post_card,
+    "shutter_in": t_shutter_in, "titre": t_titre, "flash_words": t_flash_words,
+    "pin_card": t_pin_card, "map_lines": t_map_lines, "parallax": t_parallax,
+    "lower_third": t_lower_third, "bw_hit": t_bw_hit, "number": t_number,
+    "doc_screenshot": t_doc_screenshot, "golos": t_golos, "mirror_split": t_mirror_split,
+    "shutter_word": t_shutter_word, "narost_grow": t_narost_grow, "narost_strike": t_narost_strike,
+    "player_window": t_player_window, "grid12": t_grid12, "final_live": t_final_live,
+}
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ТАБЛИЦА — БРИФ-МИКС-2.md, раздел 3, построчно (№1-37); замены источников — по его допуску
+# ═══════════════════════════════════════════════════════════════════════════
+_V001_STOPS = [100.0, 300.0, 700.0, 900.0, 1200.0, 1500.0, 1900.0, 2200.0, 2700.0, 3000.0, 3300.0, 3600.0]
+
+TABLE = [
+    dict(n=1, t0=0.0, t1=1.6, tech="zoom_punch", src=[S("putin_july_2026_Zo5h2GkFr2g", 2)], text="конец июля 2026"),
+    dict(n=2, t0=1.6, t1=3.2, tech="gazeta", page="putin_ukrpravda_2026_view.png", bg=S("carpathians_drone_cf4IBzeZO3g", 8), text="Украинская правда · 26.07.2026"),
+    dict(n=3, t0=3.2, t1=4.6, tech="gazeta", page="putin_espreso_2026_view.png", bg=S("carpathians_drone_cf4IBzeZO3g", 8), text="Еспресо · 27.07.2026"),
+    dict(n=4, t0=4.6, t1=6.0, tech="letterbox", src=[S("putin_july_2026_Zo5h2GkFr2g", 20)], text=None),
+    dict(n=5, t0=6.0, t1=7.6, tech="word_flash", src=[S("putin_july_2026_Zo5h2GkFr2g", 30)], text="ПОЛЬШЕ · ВЕНГРИИ · РУМЫНИИ"),
+    dict(n=6, t0=7.6, t1=9.0, tech="plain", src=[S("uzhhorod_drone_INYiFNM5BTQ", 5)], text="Ужгород"),
+    dict(n=7, t0=9.0, t1=10.4, tech="triptych", src=[S("lviv_drone_ZPACtYooz0Q", 40), S("uzhhorod_drone_INYiFNM5BTQ", 5), S("odesa_drone_LJjR50j1784", 5)], text=None),
+    dict(n=8, t0=10.4, t1=12.0, tech="map_rezhem", parts={"galich", "bukov", "zakarp"}, text=None),
+    dict(n=9, t0=12.0, t1=13.4, tech="painting", src=[S("verkhniy_yasenov_PJLunPfyVB8", 60)], text=None),
+    dict(n=10, t0=13.4, t1=16.5, tech="grid4", src=[S("rada_2007_v2_zsLn8ifj7YI", 30), S("maidan_2014_OhWa4SW-prY", 70), S("putin_july_2026_Zo5h2GkFr2g", 20), S("war_tech_column_Q9I0RlxaqhA", 12)], text="ВСЕ ПЕРЕССОРИЛИСЬ"),
+    dict(n=11, t0=17.3, t1=19.0, tech="post_card", bg=S("V001", 2440), text=None),
+    dict(n=12, t0=19.0, t1=20.6, tech="shutter_in", src=[S("V001", 1805)], text=None),
+    dict(n=13, t0=20.6, t1=22.4, tech="titre", bg=S("verkhniy_yasenov_PJLunPfyVB8", 30), darken=0.7, grow_line=False, text=("Михаил Нечай", "мольфар")),
+    dict(n=14, t0=22.4, t1=24.0, tech="flash_words", src=[S("V001", 1805)], text="ЗНАХАРЬ · КОЛДУН"),
+    dict(n=15, t0=24.0, t1=25.4, tech="pin_card", src=[S("verkhniy_yasenov_PJLunPfyVB8", 10)], text=None),
+    dict(n=16, t0=25.4, t1=27.0, tech="map_lines", text="ЕХАЛИ СО ВСЕЙ СТРАНЫ"),
+    dict(n=17, t0=27.0, t1=28.6, tech="letterbox", src=[S("V001", 740)], text=None),
+    dict(n=18, t0=28.6, t1=30.0, tech="painting", src=[S("verkhniy_yasenov_PJLunPfyVB8", 60)], text=None),
+    dict(n=19, t0=30.0, t1=31.6, tech="parallax", src=[S("V001", 560)], text=None),
+    dict(n=20, t0=31.6, t1=33.2, tech="lower_third", src=[S("V001", 2600)], text="Михаил Нечай · Верхний Ясенов"),
+    dict(n=21, t0=33.2, t1=34.8, tech="bw_hit", src=[S("nechay_death_2011_e8b4vifVbKQ", 20)], text=None),
+    dict(n=22, t0=34.8, t1=36.4, tech="number", bg=S("nechay_death_2011_e8b4vifVbKQ", 25), bw=True, text=("2011", "убит во время приёма")),
+    dict(n=23, t0=36.4, t1=39.4, tech="doc_screenshot", page="S004_tsn_2026_view.png", bg=S("carpathians_drone_cf4IBzeZO3g", 148), text="ТСН"),
+    dict(n=24, t0=40.1, t1=41.6, tech="golos", bg=S("V001", 5860), text=None),
+    dict(n=25, t0=41.6, t1=43.3, tech="map_razdel", text="РАЗДЕЛ"),
+    dict(n=26, t0=43.3, t1=45.0, tech="mirror_split", src=[S("maidan_2014_OhWa4SW-prY", 70)], crop=(0.09, 0.16), text="ВРАГ САМ СЕБЕ"),
+    dict(n=27, t0=45.0, t1=46.7, tech="shutter_word", from_src=("vid", _CLIP("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), from_crop=(0.09, 0.16), src=[S("crimea_2014b_fmxPY5rUWBs", 40)], text="ВОЙНА"),
+    dict(n=28, t0=46.7, t1=48.3, tech="zoom_punch", src=[S("V001", 5900)], text=None),
+    dict(n=29, t0=48.3, t1=50.3, tech="triptych", src=[S("V001", 5905), S("maidan_2014_OhWa4SW-prY", 70), S("crimea_2014b_fmxPY5rUWBs", 40)], text=None),
+    dict(n=30, t0=51.1, t1=55.5, tech="narost_grow", src=[S("V001", 5886), S("V001", 5889), S("V001", 5891), S("V001", 5894)], text=["ПУТИН", "ВОЙНА С РОССИЕЙ", "2021", "ТОРОНТО"]),
+    dict(n=31, t0=55.5, t1=57.5, tech="narost_strike", src=[S("carpathians_drone_cf4IBzeZO3g", 120)], text=["ПУТИН", "ВОЙНА С РОССИЕЙ", "2021", "ТОРОНТО"]),
+    dict(n=32, t0=57.5, t1=59.8, tech="titre", bg=S("carpathians_drone_cf4IBzeZO3g", 120), darken=0.7, grow_line=True, text=("ЧТО ИЗ ЭТОГО ПРАВДА?", None)),
+    dict(n=33, t0=61.1, t1=63.0, tech="player_window", src=[S("V001", 1)], text="2008 · оригинальная запись"),
+    dict(n=34, t0=63.0, t1=64.8, tech="gazeta_cover", src=[S("V001", 34)], text=("Мудрость карпатского мольфара", "Ярослав Яковлев")),
+    dict(n=35, t0=64.8, t1=66.5, tech="parallax", src=[S("V001", 540)], text=None),
+    dict(n=36, t0=66.5, t1=68.5, tech="grid12", src=[S("V001", sec) for sec in _V001_STOPS], text=("12 ТЕМ", "ПРОРОЧЕСТВО")),
+    dict(n=37, t0=68.5, t1=70.0, tech="final_live", src=[S("V001", 2600)], text=None),
+]
+
+# ───────────────────────── гейт Г11 (реестр источников): одна и та же секунда V001 — не больше 2 раз
+_V001_BAD = {k: v for k, v in _SRC_USE.items() if k[0] == "V001" and v > 2}
+if _V001_BAD:
+    raise SystemExit("v12_miks2: план мольфара (V001) повторён больше 2 раз: %s" % _V001_BAD)
 
 
-karta_ua = V5.draw_karta_ua   # «карта в.5» — приём уже одобрен в родном виде (план 8/25)
+def _row_at(t):
+    """строка таблицы, активная в момент t; в паузах между репликами (диктор молчит, напр. 16.5-17.3с)
+    продолжает последнюю активную строку — НЕ откатывается к началу таблицы."""
+    chosen = TABLE[0]
+    for row in TABLE:
+        if row["t0"] <= t:
+            chosen = row
+        else:
+            break
+    return chosen
 
+
+def _render(t):
+    row = _row_at(t)
+    tt = t - row["t0"]
+    d = row["t1"] - row["t0"]
+    return _TECH[row["tech"]](row, tt, d, t)
+
+
+def _passthrough(tt, d, t, **p):
+    return _render(t)
+
+
+vid = doc = title = word = number = pechat = narost = golos_dorozhka = karta_ua = _passthrough
 
 SHOT = dict(vid=vid, doc=doc, word=word, title=title, number=number, pechat=pechat,
             narost=narost, golos_dorozhka=golos_dorozhka, karta_ua=karta_ua)
 
 CM.install_shot(SHOT)
 
-# ───────────────────────── для гейтов раздела 4 брифа (gates.py читает эти атрибуты опционально —
-# не ломает v01-v11, у которых их нет, см. common.install_shot/gates.py «н/д»)
-ONE_LINE_CAPTIONS = [
-    "конец июля 2026", "Украинская правда · 26.07.2026", "Еспресо · 27.07.2026",
-    "ПОЛЬШЕ · ВЕНГРИИ · РУМЫНИИ", "Ужгород", "ВСЕ ПЕРЕССОРИЛИСЬ", "ЗНАХАРЬ · КОЛДУН",
-    "Михаил Нечай", "мольфар", "ВЕРХНИЙ ЯСЕНОВ", "2011", "РАЗДЕЛ", "ВРАГ САМ СЕБЕ", "ВОЙНА",
-    "ТСН", "Путин", "Война с Россией", "2021", "Торонто", "ЧТО ИЗ ЭТОГО ПРАВДА?",
-    "00:00:01 · 2008 · ОРИГИНАЛЬНАЯ ЗАПИСЬ", "«Мудрость карпатского мольфара»", "Ярослав Яковлев",
-    "12 ТЕМ",
-]
+# ───────────────────────── гейты раздела 4/новые правки (опционально, см. gates.py)
+ONE_LINE_CAPTIONS = []
+for _row in TABLE:
+    _t = _row.get("text")
+    if isinstance(_t, str):
+        ONE_LINE_CAPTIONS.append(_t)
+    elif isinstance(_t, tuple):
+        ONE_LINE_CAPTIONS.extend(x for x in _t if x)
+    elif isinstance(_t, list):
+        ONE_LINE_CAPTIONS.extend(_t)
+ONE_LINE_CAPTIONS = sorted(set(ONE_LINE_CAPTIONS))
+
+
+def ROW_AT(t):
+    """для самопроверки гейта Г10 (gates.py): (№, приём, источники, текст) по абсолютной секунде."""
+    row = _row_at(t)
+    srcs = row.get("src") or ([row["bg"]] if row.get("bg") else [])
+    src_desc = [s[1] for s in srcs] if srcs else []
+    return row["n"], row["tech"], src_desc, row.get("text")
 
 
 def FRAME_ELEMENTS(tproof):
-    """bbox карточек/триптиха в момент пробы tproof (0<=x0,y0 и x1<=W,y1<=H => «в кадре»). Геометрия —
-    по известным константам кода (без обращения к архиву, gates.py прогоняется локально по одним
-    только 4 jpg пробы, без скачанного archiv/doc)."""
+    row = _row_at(tproof)
     out = []
-    j = _cur_idx(tproof)
-    when, kind, params = CM.SPEC70[j]
-    if kind == "vid" and params.get("key") == K_TRIPTYCH_1:
-        mw, mh = 1620, 912   # v02._main_size: база главного экрана (пульс только увеличивает её)
+    if row["tech"] == "triptych":
+        mw, mh = 1620, 912
         out.append((int(W * 0.5 - mw / 2), int(H * 0.47 - mh / 2), int(W * 0.5 + mw / 2), int(H * 0.47 + mh / 2)))
-    if kind == "vid" and params.get("key") == K_CARD_MAP:
-        cw, ch = 900 * 0.9, 600 * 0.9   # v06.pin_card: карточка центрирована по W/2, target_y=H*0.47
+    if row["tech"] == "pin_card":
+        cw, ch = 900 * 0.5, 600 * 0.5
         out.append((int(W / 2 - cw / 2), int(H * 0.47 - ch / 2), int(W / 2 + cw / 2), int(H * 0.47 + ch / 2)))
-    if kind == "doc":
-        ph = int(H * 0.62); pw = int(ph * 16 / 9)   # _gazeta_card: scale=0.62, ассет-скриншоты ~16:9
+    if row["tech"] in ("gazeta", "gazeta_cover"):
+        ph = int(H * 0.60); pw = int(ph * 16 / 9)
         x0, y0 = W // 2 - pw // 2, int(H * 0.5 - ph * 0.5)
         out.append((x0, y0, x0 + pw, y0 + ph))
     return out
 
 
 def TEXT_ZONES(tproof):
-    """[(box_px, text_rgb), ...] — для гейта контраста (БЕЗ архива: геометрия/цвет по коду)."""
+    row = _row_at(tproof)
     out = []
-    j = _cur_idx(tproof)
-    when, kind, params = CM.SPEC70[j]
-    if kind == "doc" and params.get("place"):
-        out.append(((96 - 20, H - 150 - 46, 96 - 20 + 420, H - 150 - 46 + 70), CREAM))
-    if kind == "word":
-        txt = (params.get("text") or "").strip()
-        if txt in ("РАЗДЕЛ", "ВРАГ САМ СЕБЕ", "ВОЙНА"):
-            out.append(((W // 2 - 420, H // 2 - 100, W // 2 + 420, H // 2 + 100), AMBER))
+    if row.get("text") and isinstance(row.get("text"), str) and row["tech"] in ("plain", "zoom_punch", "lower_third", "letterbox"):
+        out.append(((96 - 20, H - 150 - 76, 96 - 20 + 420, H - 150 + 20), CREAM))
+    if row["tech"] in ("word_flash", "mirror_split", "map_razdel", "shutter_word"):
+        out.append(((W // 2 - 420, H // 2 - 110, W // 2 + 420, H // 2 + 110), AMBER))
     return out
 
 

@@ -10,10 +10,13 @@ on:
         description: "номер варианта, 01..10 (файл nechay/variants/vNN_*.py)"
         required: true
       mode:
-        description: "proba (4 кадра t=3,20,45,69.8) | full (полный рендер + релиз) | styl (3 стиль-кадра T1=3,T2=23,T3=45 из vNN_styl.py, БРИФ-10-ВАРИАНТОВ.md «ЭТАП СТИЛЬ-КАДРОВ»)"
+        description: "proba (кадры по input.frames) | full (полный рендер + релиз) | styl (3 стиль-кадра T1=3,T2=23,T3=45 из vNN_styl.py, БРИФ-10-ВАРИАНТОВ.md «ЭТАП СТИЛЬ-КАДРОВ»)"
         default: "proba"
       workers:
         default: "3"
+      frames:
+        description: "proba: список секунд через запятую (правка координатора 01.01.2027 — под v12 не трогает дефолт для v01-v11)"
+        default: "3,20,45,69.8"
 permissions:
   contents: write
 jobs:
@@ -64,13 +67,13 @@ jobs:
           name: nechay-styl-var${{ inputs.variant }}
           path: styl_${{ inputs.variant }}/*.png
           retention-days: 14
-      - name: проба — 4 кадра t=3,20,45,69.8
+      - name: проба — кадры по input.frames
         if: ${{ inputs.mode == 'proba' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd nechay && mkdir -p ../proba_${{ inputs.variant }}
-          python3 variants/${{ steps.mod.outputs.mod }}.py --frames "3,20,45,69.8" --out ../proba_${{ inputs.variant }}
+          python3 variants/${{ steps.mod.outputs.mod }}.py --frames "${{ inputs.frames }}" --out ../proba_${{ inputs.variant }}
           cd ../proba_${{ inputs.variant }}
           python3 - <<'PY'
           import glob
