@@ -27,10 +27,15 @@ jobs:
         run: cd vvp && python3 timeline.py
       - name: проба (лист + кадры сцен)
         run: cd vvp && python3 proba_komb.py
+      - name: гейт «налезание» (текст↔текст, текст↔окно, шаг 0,25 с)
+        run: cd vvp && python3 nalezanie.py
       - name: в релиз vvpk-proba
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd vvp
           gh release view vvpk-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create vvpk-proba -R ${{ github.repository }} -t "ВВП КОМБИ — проба" -n "лист целого + кадры 11 сцен со вставками"
-          gh release upload vvpk-proba out/LIST_CELOGO.jpg out/KADR_s*.png -R ${{ github.repository }} --clobber
+          gh release upload vvpk-proba out/LIST_CELOGO.jpg out/KADR_s*.png out/nalezanie.json -R ${{ github.repository }} --clobber
+          shopt -s nullglob
+          f=(out/KONF_*.png)
+          if [ ${#f[@]} -gt 0 ]; then gh release upload vvpk-proba "${f[@]}" -R ${{ github.repository }} --clobber; fi
