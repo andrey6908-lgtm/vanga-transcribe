@@ -5,7 +5,8 @@
  "reliz": "vvp2",
  "golosa_shablony": {"planeta": "ПЛАНЕТА"},
  "materialy": [
-  {"reliz": "vvp2-archiv", "fayly": ["*"], "kuda": "archiv"}
+  {"reliz": "vvp2-archiv", "fayly": ["*"], "kuda": "archiv"},
+  {"reliz": "vvp2-voice", "fayly": ["voice.wav", "timing.json"], "kuda": "voice"}
  ],
  "hvost_titrov": 2.6,
  "gromkost": -14,
