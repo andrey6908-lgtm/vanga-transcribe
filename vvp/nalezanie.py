@@ -19,6 +19,7 @@ OUT = os.path.join(HERE, "out")
 STEP = 0.25
 ALPHA_MIN = 0.05
 AREA_MIN = 0.02  # доля площади меньшего bbox
+PARTICLE_GLYPHS = {"$", "₽"}  # лицо монеты-частицы engine.coin() — не считается как надпись
 
 
 def _area(b):
@@ -79,7 +80,11 @@ def main():
         engine.trace_reset()
         im = frame(t, tl, total)
         items = engine.TRACE["items"]
-        texts = [x for x in items if x["kind"] == "text"]
+        # глиф монеты-частицы (engine.coin(), "$") теперь рисуется ПЕРВЫМ (под текстом/окнами,
+        # его правка круга 4) — его bbox по геометрии неизбежно проходит сквозь другие bbox (он
+        # летает по всему кадру), но на экране он уже скрыт тем, что рисуется позже. Это не
+        # «налезание», а его гейт проверяет только геометрию, не порядок слоёв — исключаем явно.
+        texts = [x for x in items if x["kind"] == "text" and x["text"].strip() not in PARTICLE_GLYPHS]
         oknos = [x for x in items if x["kind"] == "okno"]
         pairs = [(texts[a], texts[b]) for a in range(len(texts)) for b in range(a + 1, len(texts))]
         pairs += [(tx, ok) for tx in texts for ok in oknos]
