@@ -1,0 +1,85 @@
+name: rasputin_transcribe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: zlEjwhy1UR8
+            src: rasputin/video_src/yusupov_1967/zlEjwhy1UR8.mp4
+          - key: e-S3LejyWRo
+            src: rasputin/video_src/yusupov_1967/e-S3LejyWRo.mp4
+          - key: G-Xdv-Yv0m8
+            src: rasputin/video_src/yusupov_1967/G-Xdv-Yv0m8.mp4
+          - key: 5SKCQYHmAAc
+            src: rasputin/video_src/yusupov_1967/5SKCQYHmAAc.mp4
+          - key: 0UO8cHaDAMI
+            src: rasputin/video_src/yusupov_1967/0UO8cHaDAMI.mp4
+          - key: yusupov_1961
+            src: rasputin/video_src/yusupov_1961_fb/yusupov_1961.mp4
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U openai-whisper
+      - name: проверка исходника
+        env:
+          SRC: ${{ matrix.src }}
+        run: |
+          if [ ! -f "$SRC" ]; then
+            echo "ERROR: $SRC not found"; ls -la rasputin/video_src/*/ || true; exit 1
+          fi
+          ls -lh "$SRC"
+      - name: экспорт звука (ffmpeg -vn)
+        env:
+          KEY: ${{ matrix.key }}
+          SRC: ${{ matrix.src }}
+        run: |
+          mkdir -p out
+          ffmpeg -y -i "$SRC" -vn -acodec libmp3lame -q:a 2 "out/${KEY}.mp3"
+          ls -lh "out/${KEY}.mp3"
+      - name: расшифровка (whisper medium, язык автоопределение, таймкоды по словам)
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          python - <<'PYTHON_EOF'
+          import os, json, whisper
+          key = os.environ["KEY"]
+          audio_file = f"out/{key}.mp3"
+          m = whisper.load_model("medium", device="cpu")
+          r = whisper.transcribe(m, audio_file, language=None, word_timestamps=True,
+                                  condition_on_previous_text=False, verbose=False)
+          words = [{"start": round(w["start"], 3), "end": round(w["end"], 3),
+                    "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                   for s in r["segments"] for w in s.get("words", [])]
+          json.dump(words, open(f"out/{key}_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump(r["segments"], open(f"out/{key}_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = int(sec % 60)
+              return f"{h:02d}:{mm:02d}:{s:02d}"
+          with open(f"out/{key}_text.txt", "w", encoding="utf-8") as o:
+              o.write(f"язык (авто, whisper): {r.get('language')}\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print("=== ЯЗЫК", key, "===", r.get("language"))
+          print("=== ТЕКСТ", key, "===")
+          print(r["text"][:3000])
+          PYTHON_EOF
+      - name: коммит результата (звук + расшифровка) в репозиторий
+        env:
+          KEY: ${{ matrix.key }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p rasputin/audio rasputin/subs
+          cp "out/${KEY}.mp3" rasputin/audio/
+          cp "out/${KEY}_words.json" "out/${KEY}_segments.json" "out/${KEY}_text.txt" rasputin/subs/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add "rasputin/audio/${KEY}.mp3" "rasputin/subs/${KEY}_words.json" "rasputin/subs/${KEY}_segments.json" "rasputin/subs/${KEY}_text.txt"
+          git commit -m "Распутин: звук + расшифровка ${KEY} (Юсупов)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done

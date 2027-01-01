@@ -1,0 +1,61 @@
+name: rasputin_foto
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в rasputin/"
+        default: "sbor_plan1.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: сбор фото (Яндекс.Картинки, резерв Bing)
+        env:
+          SBOR_ROOT: ${{ github.workspace }}/rasputin/sbor_out_${{ inputs.tag }}
+        run: |
+          cd rasputin
+          python3 sbor.py ${{ inputs.plan }}
+      - name: контактные листы
+        env:
+          SBOR_ROOT: ${{ github.workspace }}/rasputin/sbor_out_${{ inputs.tag }}
+        run: |
+          cd rasputin
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          import sbor as s
+          s.sheets(s.ROOT)
+          EOF
+      - name: тарбол
+        run: |
+          cd rasputin
+          tar cf rasputin_foto_${{ inputs.tag }}.tar sbor_out_${{ inputs.tag }}
+      - name: реестр в репозиторий
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p rasputin/photo
+          ls -la rasputin/sbor_out_${{ inputs.tag }}/ || true
+          cp -v rasputin/sbor_out_${{ inputs.tag }}/sources.tsv rasputin/photo/sources_${{ inputs.tag }}.tsv
+          cp -v rasputin/sbor_out_${{ inputs.tag }}/ne_naideno.tsv rasputin/photo/ne_naideno_${{ inputs.tag }}.tsv 2>/dev/null || true
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add rasputin/photo/sources_${{ inputs.tag }}.tsv rasputin/photo/ne_naideno_${{ inputs.tag }}.tsv 2>/dev/null || true
+          git commit -m "Распутин: реестр сбора фото (${{ inputs.tag }})" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
+      - name: релиз rasputin-foto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd rasputin
+          gh release view rasputin-foto -R ${{ github.repository }} || gh release create rasputin-foto -R ${{ github.repository }} --title rasputin-foto --notes "Распутин — сбор фото (Яндекс.Картинки/Bing) + контактные листы"
+          gh release upload rasputin-foto rasputin_foto_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
