@@ -31,45 +31,45 @@
    50564
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Прас",
     "start": 0.0,
     "end": 1.16,
-    "probability": 0.31841355562210083
+    "probability": 0.3184146583080292
    },
    {
     "word": " Феликсюсу",
     "start": 1.16,
     "end": 1.96,
-    "probability": 0.652373785773913
+    "probability": 0.6523731524745623
    },
    {
     "word": " Пав,",
     "start": 1.96,
     "end": 2.22,
-    "probability": 0.36031660437583923
+    "probability": 0.3603176847100258
    },
    {
     "word": " вы",
     "start": 3.04,
     "end": 3.22,
-    "probability": 0.7148512601852417
+    "probability": 0.714850127696991
    },
    {
     "word": " убили",
     "start": 3.22,
     "end": 3.58,
-    "probability": 0.8037282824516296
+    "probability": 0.8037272393703461
    },
    {
     "word": " Распутина?",
     "start": 3.58,
     "end": 4.0,
-    "probability": 0.886703093846639
+    "probability": 0.886703372001648
    }
   ]
  },
@@ -86,9 +86,9 @@
    50664
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Да.",
@@ -118,27 +118,27 @@
    50764
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Какого",
     "start": 6.78,
     "end": 6.92,
-    "probability": 0.3596218377351761
+    "probability": 0.35962171852588654
    },
    {
     "word": " возраста,",
     "start": 6.92,
     "end": 7.3,
-    "probability": 0.7056199659903845
+    "probability": 0.70562011996905
    },
    {
     "word": " Прас?",
     "start": 7.4,
     "end": 7.92,
-    "probability": 0.7272864729166031
+    "probability": 0.7272855192422867
    }
   ]
  },
@@ -160,27 +160,27 @@
    50864
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Прямо",
     "start": 9.08,
     "end": 9.56,
-    "probability": 0.4044771244128545
+    "probability": 0.4044766078392665
    },
    {
     "word": " в",
     "start": 9.56,
     "end": 9.6,
-    "probability": 0.14537961781024933
+    "probability": 0.1453799456357956
    },
    {
     "word": " 420.",
     "start": 9.6,
     "end": 10.36,
-    "probability": 0.27554986625909805
+    "probability": 0.27555135264992714
    }
   ]
  },
@@ -212,45 +212,45 @@
    51014
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Какого",
     "start": 10.92,
     "end": 11.14,
-    "probability": 0.7191323339939117
+    "probability": 0.7191327512264252
    },
    {
     "word": " возраста,",
     "start": 11.14,
     "end": 11.44,
-    "probability": 0.9919000267982483
+    "probability": 0.991900106271108
    },
    {
     "word": " когда",
     "start": 11.68,
     "end": 11.88,
-    "probability": 0.5955559015274048
+    "probability": 0.5955572128295898
    },
    {
     "word": " вы",
     "start": 11.88,
     "end": 13.38,
-    "probability": 0.828895628452301
+    "probability": 0.8288958072662354
    },
    {
     "word": " убили",
     "start": 13.38,
     "end": 13.62,
-    "probability": 0.965664267539978
+    "probability": 0.9656642079353333
    },
    {
     "word": " Распутина?",
     "start": 13.62,
     "end": 14.16,
-    "probability": 0.9811883568763733
+    "probability": 0.9811884164810181
    }
   ]
  },
@@ -267,15 +267,15 @@
    51114
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " 29.",
     "start": 14.76,
     "end": 15.160000000000002,
-    "probability": 0.5351001620292664
+    "probability": 0.5351000428199768
    }
   ]
  },
@@ -313,57 +313,57 @@
    51364
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Прас,",
     "start": 16.259999999999994,
     "end": 17.06,
-    "probability": 0.8141219019889832
+    "probability": 0.8141213953495026
    },
    {
     "word": " принадлежите",
     "start": 17.34,
     "end": 18.12,
-    "probability": 0.8776940107345581
+    "probability": 0.8776937127113342
    },
    {
     "word": " ли",
     "start": 18.12,
     "end": 18.42,
-    "probability": 0.910953164100647
+    "probability": 0.9109546542167664
    },
    {
     "word": " вы",
     "start": 18.42,
     "end": 18.44,
-    "probability": 0.8291231393814087
+    "probability": 0.8291226029396057
    },
    {
     "word": " к",
     "start": 18.44,
     "end": 18.6,
-    "probability": 0.7365123629570007
+    "probability": 0.7365114688873291
    },
    {
     "word": " русской",
     "start": 18.6,
     "end": 18.88,
-    "probability": 0.9339171350002289
+    "probability": 0.9339166879653931
    },
    {
     "word": " императорской",
     "start": 18.88,
     "end": 19.42,
-    "probability": 0.9927113652229309
+    "probability": 0.992711341381073
    },
    {
     "word": " фамилии?",
     "start": 19.42,
     "end": 20.32,
-    "probability": 0.9838959276676178
+    "probability": 0.9838958084583282
    }
   ]
  },
@@ -401,21 +401,21 @@
    51614
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Нет,",
     "start": 21.08,
     "end": 21.88,
-    "probability": 0.9449245929718018
+    "probability": 0.9449247121810913
    },
    {
     "word": " но",
     "start": 22.04,
     "end": 22.26,
-    "probability": 0.9769191145896912
+    "probability": 0.9769193530082703
    },
    {
     "word": " моя",
@@ -433,31 +433,31 @@
     "word": " приходится",
     "start": 22.98,
     "end": 23.88,
-    "probability": 0.8748997151851654
+    "probability": 0.8748998045921326
    },
    {
     "word": " племяннице",
     "start": 23.88,
     "end": 24.46,
-    "probability": 0.811741054058075
+    "probability": 0.8117411315441132
    },
    {
     "word": " императору",
     "start": 24.46,
     "end": 24.9,
-    "probability": 0.91319819688797
+    "probability": 0.913198447227478
    },
    {
     "word": " Николаю",
     "start": 24.9,
     "end": 25.3,
-    "probability": 0.8984995683034261
+    "probability": 0.8984991510709127
    },
    {
     "word": " II.",
     "start": 25.3,
     "end": 25.74,
-    "probability": 0.46955516934394836
+    "probability": 0.46955522894859314
    }
   ]
  },
@@ -491,21 +491,21 @@
    51764
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.34768361978597573,
+  "avg_logprob": -0.347683753166999,
   "compression_ratio": 1.9250936329588015,
-  "no_speech_prob": 0.29086834192276,
+  "no_speech_prob": 0.29086753726005554,
   "words": [
    {
     "word": " Княгиня,",
     "start": 26.38,
     "end": 26.76,
-    "probability": 0.7779064655303956
+    "probability": 0.7779061555862427
    },
    {
     "word": " знали",
     "start": 27.22,
     "end": 27.48,
-    "probability": 0.9305967390537262
+    "probability": 0.930596649646759
    },
    {
     "word": " ли",
@@ -517,7 +517,7 @@
     "word": " вы",
     "start": 27.64,
     "end": 27.7,
-    "probability": 0.8479673862457275
+    "probability": 0.8479668498039246
    },
    {
     "word": " о",
@@ -529,13 +529,13 @@
     "word": " замысли",
     "start": 27.84,
     "end": 28.16,
-    "probability": 0.7068636218706766
+    "probability": 0.7068642973899841
    },
    {
     "word": " вашего",
     "start": 28.16,
     "end": 28.56,
-    "probability": 0.8685370087623596
+    "probability": 0.8685386776924133
    },
    {
     "word": " мужа?",
@@ -563,15 +563,15 @@
    50464
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " Да,",
     "start": 28.9,
     "end": 29.52,
-    "probability": 0.34503641724586487
+    "probability": 0.3450360596179962
    },
    {
     "word": " я",
@@ -611,21 +611,21 @@
    50536
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " И",
     "start": 31.36,
     "end": 31.48,
-    "probability": 0.6778809428215027
+    "probability": 0.6778801679611206
    },
    {
     "word": " вы",
     "start": 31.48,
     "end": 31.66,
-    "probability": 0.9048811197280884
+    "probability": 0.9048808217048645
    },
    {
     "word": " одобряли",
@@ -637,7 +637,7 @@
     "word": " его?",
     "start": 32.02,
     "end": 32.28,
-    "probability": 0.8619154095649719
+    "probability": 0.8619157671928406
    }
   ]
  },
@@ -654,15 +654,15 @@
    50561
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " Да.",
     "start": 32.6,
     "end": 33.12,
-    "probability": 0.8205533623695374
+    "probability": 0.8205526471138
    }
   ]
  },
@@ -707,15 +707,15 @@
    50791
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " Княгинья,",
     "start": 33.18,
     "end": 33.6,
-    "probability": 0.7738553702831268
+    "probability": 0.7738563358783722
    },
    {
     "word": " я",
@@ -727,19 +727,19 @@
     "word": " неоднократно",
     "start": 33.78,
     "end": 34.26,
-    "probability": 0.9910788059234619
+    "probability": 0.9910787582397461
    },
    {
     "word": " слышал",
     "start": 34.26,
     "end": 34.58,
-    "probability": 0.7664743065834045
+    "probability": 0.7664747834205627
    },
    {
     "word": " о",
     "start": 34.58,
     "end": 34.66,
-    "probability": 0.9018709063529968
+    "probability": 0.9018704295158386
    },
    {
     "word": " том,",
@@ -757,37 +757,37 @@
     "word": " вы",
     "start": 35.04,
     "end": 35.54,
-    "probability": 0.9676291346549988
+    "probability": 0.9676288962364197
    },
    {
     "word": " в",
     "start": 35.54,
     "end": 35.7,
-    "probability": 0.9179837703704834
+    "probability": 0.9179831147193909
    },
    {
     "word": " этом",
     "start": 35.7,
     "end": 35.88,
-    "probability": 0.8089928030967712
+    "probability": 0.8089922666549683
    },
    {
     "word": " роде",
     "start": 35.88,
     "end": 36.18,
-    "probability": 0.9596647620201111
+    "probability": 0.9596642851829529
    },
    {
     "word": " являлись",
     "start": 36.18,
     "end": 36.58,
-    "probability": 0.9552631576855978
+    "probability": 0.9552632768948873
    },
    {
     "word": " приманкой,",
     "start": 36.58,
     "end": 37.32,
-    "probability": 0.9387699762980143
+    "probability": 0.9387697180112203
    }
   ]
  },
@@ -829,21 +829,21 @@
    50997
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " которую",
     "start": 37.76,
     "end": 37.9,
-    "probability": 0.5126762390136719
+    "probability": 0.5126753449440002
    },
    {
     "word": " воспользовался",
     "start": 37.9,
     "end": 38.54,
-    "probability": 0.9675431251525879
+    "probability": 0.9675430059432983
    },
    {
     "word": " ваш",
@@ -861,7 +861,7 @@
     "word": " для",
     "start": 39.04,
     "end": 39.36,
-    "probability": 0.7364670634269714
+    "probability": 0.7364662885665894
    },
    {
     "word": " того,",
@@ -873,19 +873,19 @@
     "word": " чтобы",
     "start": 39.76,
     "end": 39.78,
-    "probability": 0.9885263442993164
+    "probability": 0.988526463508606
    },
    {
     "word": " заманить",
     "start": 39.78,
     "end": 40.12,
-    "probability": 0.9767862757047018
+    "probability": 0.9767864346504211
    },
    {
     "word": " Распутина",
     "start": 40.12,
     "end": 40.54,
-    "probability": 0.9734161794185638
+    "probability": 0.9734160304069519
    },
    {
     "word": " в",
@@ -897,7 +897,7 @@
     "word": " тот",
     "start": 40.7,
     "end": 40.76,
-    "probability": 0.9931203126907349
+    "probability": 0.9931201934814453
    },
    {
     "word": " вечер",
@@ -909,7 +909,7 @@
     "word": " к",
     "start": 41.04,
     "end": 41.24,
-    "probability": 0.9702634811401367
+    "probability": 0.9702640771865845
    },
    {
     "word": " себе.",
@@ -936,15 +936,15 @@
    51124
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " Это",
     "start": 41.7,
     "end": 42.1,
-    "probability": 0.9729965329170227
+    "probability": 0.9729964137077332
    },
    {
     "word": " совершенно",
@@ -956,7 +956,7 @@
     "word": " неверно.",
     "start": 43.06,
     "end": 44.48,
-    "probability": 0.9581742087999979
+    "probability": 0.958173910776774
    }
   ]
  },
@@ -973,9 +973,9 @@
    51195
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " Почему?",
@@ -1025,33 +1025,33 @@
    51461
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " Потому",
     "start": 45.82,
     "end": 46.18,
-    "probability": 0.9758902192115784
+    "probability": 0.9758898615837097
    },
    {
     "word": " что",
     "start": 46.18,
     "end": 46.38,
-    "probability": 0.8729354739189148
+    "probability": 0.8729372024536133
    },
    {
     "word": " меня",
     "start": 46.38,
     "end": 46.56,
-    "probability": 0.8821569085121155
+    "probability": 0.8821559548377991
    },
    {
     "word": " даже",
     "start": 46.56,
     "end": 46.86,
-    "probability": 0.9592050909996033
+    "probability": 0.9592049717903137
    },
    {
     "word": " не",
@@ -1075,7 +1075,7 @@
     "word": " Меня",
     "start": 47.8,
     "end": 47.96,
-    "probability": 0.9903348088264465
+    "probability": 0.990334689617157
    },
    {
     "word": " не",
@@ -1093,25 +1093,25 @@
     "word": " из",
     "start": 48.34,
     "end": 48.54,
-    "probability": 0.7599373459815979
+    "probability": 0.759938657283783
    },
    {
     "word": " Санкт",
     "start": 48.54,
     "end": 48.8,
-    "probability": 0.9933785597483317
+    "probability": 0.9933785994847616
    },
    {
     "word": "-Петербурга,",
     "start": 48.8,
     "end": 49.36,
-    "probability": 0.9849718511104584
+    "probability": 0.9849718709786733
    },
    {
     "word": " я",
     "start": 49.4,
     "end": 49.56,
-    "probability": 0.9475656151771545
+    "probability": 0.9475654363632202
    },
    {
     "word": " была",
@@ -1123,13 +1123,13 @@
     "word": " в",
     "start": 50.08,
     "end": 50.42,
-    "probability": 0.9628080725669861
+    "probability": 0.9628079533576965
    },
    {
     "word": " Крыму.",
     "start": 50.42,
     "end": 50.78,
-    "probability": 0.9322333137194315
+    "probability": 0.9322329958279928
    }
   ]
  },
@@ -1170,15 +1170,15 @@
    51680
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " Князь,",
     "start": 50.94,
     "end": 51.38,
-    "probability": 0.9847704917192459
+    "probability": 0.984770655632019
    },
    {
     "word": " сейчас",
@@ -1190,19 +1190,19 @@
     "word": " на",
     "start": 52.02,
     "end": 52.18,
-    "probability": 0.8302421569824219
+    "probability": 0.8302438855171204
    },
    {
     "word": " склоне",
     "start": 52.18,
     "end": 52.42,
-    "probability": 0.9746848146120707
+    "probability": 0.9746847152709961
    },
    {
     "word": " вашей",
     "start": 52.42,
     "end": 52.7,
-    "probability": 0.9819011092185974
+    "probability": 0.9819011390209198
    },
    {
     "word": " жизни,",
@@ -1214,31 +1214,31 @@
     "word": " когда",
     "start": 53.66,
     "end": 53.84,
-    "probability": 0.9930290579795837
+    "probability": 0.9930289387702942
    },
    {
     "word": " вы",
     "start": 53.84,
     "end": 53.98,
-    "probability": 0.9378024339675903
+    "probability": 0.9378025531768799
    },
    {
     "word": " вспоминаете",
     "start": 53.98,
     "end": 54.52,
-    "probability": 0.9934629003206888
+    "probability": 0.993462860584259
    },
    {
     "word": " о",
     "start": 54.52,
     "end": 54.68,
-    "probability": 0.8368378281593323
+    "probability": 0.8368388414382935
    },
    {
     "word": " Распутине,",
     "start": 54.68,
     "end": 55.2,
-    "probability": 0.8691352665424347
+    "probability": 0.869135445356369
    }
   ]
  },
@@ -1267,9 +1267,9 @@
    51837
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2353940120963163,
+  "avg_logprob": -0.23539379031159158,
   "compression_ratio": 1.962686567164179,
-  "no_speech_prob": 0.07117901742458344,
+  "no_speech_prob": 0.07117863744497299,
   "words": [
    {
     "word": " какие",
@@ -1281,7 +1281,7 @@
     "word": " вы",
     "start": 55.7,
     "end": 56.48,
-    "probability": 0.9951735138893127
+    "probability": 0.9951736330986023
    },
    {
     "word": " испытываете",
@@ -1293,7 +1293,7 @@
     "word": " чувства",
     "start": 56.96,
     "end": 57.42,
-    "probability": 0.9838028848171234
+    "probability": 0.9838027358055115
    },
    {
     "word": " по",
@@ -1311,7 +1311,7 @@
     "word": " к",
     "start": 58.02,
     "end": 58.14,
-    "probability": 0.9953932762145996
+    "probability": 0.9953935146331787
    },
    {
     "word": " нему?",
@@ -1337,15 +1337,15 @@
    50464
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Отвращение!",
     "start": 59.559999999999995,
     "end": 60.12,
-    "probability": 0.7105559781193733
+    "probability": 0.7105562016367912
    }
   ]
  },
@@ -1381,15 +1381,15 @@
    50614
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Были",
     "start": 60.28,
     "end": 60.48,
-    "probability": 0.7181207984685898
+    "probability": 0.7181212157011032
    },
    {
     "word": " ли",
@@ -1401,19 +1401,19 @@
     "word": " вы",
     "start": 61.32,
     "end": 61.4,
-    "probability": 0.5322526693344116
+    "probability": 0.5322535634040833
    },
    {
     "word": " лично",
     "start": 61.4,
     "end": 61.76,
-    "probability": 0.9870514273643494
+    "probability": 0.9870515465736389
    },
    {
     "word": " заинтересованы",
     "start": 61.76,
     "end": 62.28,
-    "probability": 0.9079878449440002
+    "probability": 0.9079871296882629
    },
    {
     "word": " в",
@@ -1425,13 +1425,13 @@
     "word": " убийстве",
     "start": 62.44,
     "end": 62.6,
-    "probability": 0.993076741695404
+    "probability": 0.9930768013000488
    },
    {
     "word": " Распутина?",
     "start": 62.6,
     "end": 63.34,
-    "probability": 0.9592331250508627
+    "probability": 0.9592330853144327
    }
   ]
  },
@@ -1448,15 +1448,15 @@
    50714
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Нет!",
     "start": 63.94,
     "end": 64.5,
-    "probability": 0.9557910561561584
+    "probability": 0.9557909369468689
    }
   ]
  },
@@ -1490,21 +1490,21 @@
    50864
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Князь,",
     "start": 65.96,
     "end": 66.4,
-    "probability": 0.9757280200719833
+    "probability": 0.9757283180952072
    },
    {
     "word": " если",
     "start": 66.66,
     "end": 66.86,
-    "probability": 0.984193742275238
+    "probability": 0.9841935038566589
    },
    {
     "word": " бы",
@@ -1516,13 +1516,13 @@
     "word": " вы",
     "start": 67.02,
     "end": 67.18,
-    "probability": 0.9307045936584473
+    "probability": 0.9307047128677368
    },
    {
     "word": " снова",
     "start": 67.18,
     "end": 67.34,
-    "probability": 0.9917181730270386
+    "probability": 0.9917179346084595
    },
    {
     "word": " оказались",
@@ -1534,19 +1534,19 @@
     "word": " под",
     "start": 67.7,
     "end": 67.88,
-    "probability": 0.5988354682922363
+    "probability": 0.5988360643386841
    },
    {
     "word": " подобных",
     "start": 67.88,
     "end": 68.1,
-    "probability": 0.4016515165567398
+    "probability": 0.40165378153324127
    },
    {
     "word": " обстоятельствах",
     "start": 68.1,
     "end": 68.64,
-    "probability": 0.9922095775604248
+    "probability": 0.9922096967697144
    }
   ]
  },
@@ -1577,15 +1577,15 @@
    51014
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " и",
     "start": 68.64,
     "end": 68.76,
-    "probability": 0.7994301319122314
+    "probability": 0.7994307279586792
    },
    {
     "word": " должны",
@@ -1597,49 +1597,49 @@
     "word": " были",
     "start": 69.02,
     "end": 69.24,
-    "probability": 0.9816840291023254
+    "probability": 0.981684148311615
    },
    {
     "word": " принять",
     "start": 69.24,
     "end": 69.64,
-    "probability": 0.754631370306015
+    "probability": 0.7546309530735016
    },
    {
     "word": " решение,",
     "start": 69.64,
     "end": 70.04,
-    "probability": 0.8671775162220001
+    "probability": 0.8671769499778748
    },
    {
     "word": " совершили",
     "start": 70.18,
     "end": 70.48,
-    "probability": 0.9154473841190338
+    "probability": 0.915447473526001
    },
    {
     "word": " бы",
     "start": 70.48,
     "end": 70.58,
-    "probability": 0.9135043621063232
+    "probability": 0.9135039448738098
    },
    {
     "word": " вы",
     "start": 70.58,
     "end": 70.86,
-    "probability": 0.9667158126831055
+    "probability": 0.966715931892395
    },
    {
     "word": " то",
     "start": 70.86,
     "end": 71.02,
-    "probability": 0.832866907119751
+    "probability": 0.8328665494918823
    },
    {
     "word": " же",
     "start": 71.02,
     "end": 71.18,
-    "probability": 0.9968078136444092
+    "probability": 0.996807873249054
    },
    {
     "word": " самое?",
@@ -1664,15 +1664,15 @@
    51114
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Совершили?",
     "start": 72.3,
     "end": 72.78,
-    "probability": 0.7794868846734365
+    "probability": 0.7794866661230723
    }
   ]
  },
@@ -1689,15 +1689,15 @@
    51164
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Да!",
     "start": 73.58,
     "end": 74.14,
-    "probability": 0.8772230744361877
+    "probability": 0.8772225975990295
    }
   ]
  },
@@ -1734,9 +1734,9 @@
    51414
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Всю",
@@ -1760,13 +1760,13 @@
     "word": " вы",
     "start": 75.92,
     "end": 76.4,
-    "probability": 0.9536515474319458
+    "probability": 0.9536516666412354
    },
    {
     "word": " отказывались",
     "start": 76.4,
     "end": 76.9,
-    "probability": 0.9969693620999655
+    "probability": 0.9969694018363953
    },
    {
     "word": " от",
@@ -1790,7 +1790,7 @@
     "word": " создании",
     "start": 77.58,
     "end": 77.96,
-    "probability": 0.9640394449234009
+    "probability": 0.9640389978885651
    },
    {
     "word": " фильма",
@@ -1802,7 +1802,7 @@
     "word": " на",
     "start": 78.26,
     "end": 78.52,
-    "probability": 0.958764910697937
+    "probability": 0.9587645530700684
    },
    {
     "word": " эту",
@@ -1851,15 +1851,15 @@
    51614
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " Все",
     "start": 79.76,
     "end": 79.88,
-    "probability": 0.9842580556869507
+    "probability": 0.9842579364776611
    },
    {
     "word": " предыдущие",
@@ -1877,7 +1877,7 @@
     "word": " Распутине",
     "start": 80.92,
     "end": 81.46,
-    "probability": 0.906904149055481
+    "probability": 0.9069044470787049
    },
    {
     "word": " были",
@@ -1895,7 +1895,7 @@
     "word": " без",
     "start": 82.36,
     "end": 82.58,
-    "probability": 0.9869081974029541
+    "probability": 0.9869080781936646
    },
    {
     "word": " вашего",
@@ -1939,9 +1939,9 @@
    51814
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.14418051117344907,
+  "avg_logprob": -0.1441805864635267,
   "compression_ratio": 2.0273972602739727,
-  "no_speech_prob": 0.28385913372039795,
+  "no_speech_prob": 0.28385719656944275,
   "words": [
    {
     "word": " И",
@@ -1953,7 +1953,7 @@
     "word": " вот",
     "start": 83.88,
     "end": 84.14,
-    "probability": 0.953921377658844
+    "probability": 0.9539221525192261
    },
    {
     "word": " в",
@@ -1977,7 +1977,7 @@
     "word": " вы",
     "start": 84.62,
     "end": 84.82,
-    "probability": 0.9401463270187378
+    "probability": 0.9401460289955139
    },
    {
     "word": " согласились",
@@ -1995,7 +1995,7 @@
     "word": " участие",
     "start": 85.92,
     "end": 86.32,
-    "probability": 0.9964684049288431
+    "probability": 0.9964684844017029
    },
    {
     "word": " в",
@@ -2039,21 +2039,21 @@
    50514
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.18856983800088206,
+  "avg_logprob": -0.18856981749175697,
   "compression_ratio": 1.8045977011494252,
-  "no_speech_prob": 0.04154215380549431,
+  "no_speech_prob": 0.041541777551174164,
   "words": [
    {
     "word": " В",
     "start": 87.12,
     "end": 87.66,
-    "probability": 0.3187175393104553
+    "probability": 0.3187180459499359
    },
    {
     "word": " первый",
     "start": 87.66,
     "end": 87.86,
-    "probability": 0.9642853140830994
+    "probability": 0.9642849564552307
    },
    {
     "word": " раз",
@@ -2065,25 +2065,25 @@
     "word": " вы",
     "start": 88.2,
     "end": 88.36,
-    "probability": 0.6700287461280823
+    "probability": 0.6700295209884644
    },
    {
     "word": " появились",
     "start": 88.36,
     "end": 88.64,
-    "probability": 0.9821892082691193
+    "probability": 0.9821891486644745
    },
    {
     "word": " перед",
     "start": 88.64,
     "end": 88.98,
-    "probability": 0.991041898727417
+    "probability": 0.9910420179367065
    },
    {
     "word": " камерами.",
     "start": 88.98,
     "end": 90.44,
-    "probability": 0.9597908854484558
+    "probability": 0.959790845712026
    }
   ]
  },
@@ -2109,15 +2109,15 @@
    50664
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.18856983800088206,
+  "avg_logprob": -0.18856981749175697,
   "compression_ratio": 1.8045977011494252,
-  "no_speech_prob": 0.04154215380549431,
+  "no_speech_prob": 0.041541777551174164,
   "words": [
    {
     "word": " Князь",
     "start": 90.68,
     "end": 91.22,
-    "probability": 0.8613870739936829
+    "probability": 0.8613869249820709
    },
    {
     "word": " Юсупов,",
@@ -2129,7 +2129,7 @@
     "word": " почему?",
     "start": 92.0,
     "end": 92.62,
-    "probability": 0.9468408823013306
+    "probability": 0.9468407034873962
    }
   ]
  },
@@ -2161,21 +2161,21 @@
    50864
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.18856983800088206,
+  "avg_logprob": -0.18856981749175697,
   "compression_ratio": 1.8045977011494252,
-  "no_speech_prob": 0.04154215380549431,
+  "no_speech_prob": 0.041541777551174164,
   "words": [
    {
     "word": " Потому",
     "start": 93.3,
     "end": 93.92,
-    "probability": 0.9501872062683105
+    "probability": 0.9501875042915344
    },
    {
     "word": " что",
     "start": 93.92,
     "end": 94.1,
-    "probability": 0.8496745228767395
+    "probability": 0.8496735095977783
    },
    {
     "word": " в",
@@ -2193,13 +2193,13 @@
     "word": " фильмах",
     "start": 94.54,
     "end": 95.26,
-    "probability": 0.853582352399826
+    "probability": 0.8535844087600708
    },
    {
     "word": " не",
     "start": 95.26,
     "end": 95.42,
-    "probability": 0.9587548971176147
+    "probability": 0.95875483751297
    },
    {
     "word": " было",
@@ -2211,19 +2211,19 @@
     "word": " рассказа",
     "start": 95.62,
     "end": 96.12,
-    "probability": 0.8485752642154694
+    "probability": 0.8485759496688843
    },
    {
     "word": " на",
     "start": 96.12,
     "end": 96.22,
-    "probability": 0.43365076184272766
+    "probability": 0.43365100026130676
    },
    {
     "word": " правдивой",
     "start": 96.22,
     "end": 96.62,
-    "probability": 0.989055722951889
+    "probability": 0.9890556931495667
    },
    {
     "word": " истории.",
@@ -2255,9 +2255,9 @@
    50964
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.18856983800088206,
+  "avg_logprob": -0.18856981749175697,
   "compression_ratio": 1.8045977011494252,
-  "no_speech_prob": 0.04154215380549431,
+  "no_speech_prob": 0.041541777551174164,
   "words": [
    {
     "word": " Человек,",
@@ -2275,13 +2275,13 @@
     "word": " только",
     "start": 98.38,
     "end": 98.58,
-    "probability": 0.9713314771652222
+    "probability": 0.9713317155838013
    },
    {
     "word": " что",
     "start": 98.58,
     "end": 98.8,
-    "probability": 0.979620635509491
+    "probability": 0.9796207547187805
    },
    {
     "word": " говорил",
@@ -2293,7 +2293,7 @@
     "word": " с",
     "start": 99.06,
     "end": 99.22,
-    "probability": 0.9618024230003357
+    "probability": 0.9618023037910461
    },
    {
     "word": " вами,",
@@ -2326,15 +2326,15 @@
    51064
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.18856983800088206,
+  "avg_logprob": -0.18856981749175697,
   "compression_ratio": 1.8045977011494252,
-  "no_speech_prob": 0.04154215380549431,
+  "no_speech_prob": 0.041541777551174164,
   "words": [
    {
     "word": " человек,",
     "start": 99.8,
     "end": 100.06,
-    "probability": 0.8515852093696594
+    "probability": 0.8515854477882385
    },
    {
     "word": " который",
@@ -2352,7 +2352,7 @@
     "word": " Распутина,",
     "start": 100.66,
     "end": 101.44,
-    "probability": 0.8965531090895335
+    "probability": 0.8965532581011454
    }
   ]
  },
@@ -2373,15 +2373,15 @@
    51264
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.18856983800088206,
+  "avg_logprob": -0.18856981749175697,
   "compression_ratio": 1.8045977011494252,
-  "no_speech_prob": 0.04154215380549431,
+  "no_speech_prob": 0.041541777551174164,
   "words": [
    {
     "word": " будет",
     "start": 101.6,
     "end": 102.38,
-    "probability": 0.967891275882721
+    "probability": 0.9678911566734314
    },
    {
     "word": " сейчас",
@@ -2418,27 +2418,27 @@
    51764
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.18856983800088206,
+  "avg_logprob": -0.18856981749175697,
   "compression_ratio": 1.8045977011494252,
-  "no_speech_prob": 0.04154215380549431,
+  "no_speech_prob": 0.041541777551174164,
   "words": [
    {
     "word": " Моррис",
     "start": 112.16,
     "end": 112.78,
-    "probability": 0.8188021034002304
+    "probability": 0.8188025057315826
    },
    {
     "word": " Жакан",
     "start": 112.78,
     "end": 113.28,
-    "probability": 0.8231722513834635
+    "probability": 0.8231730063756307
    },
    {
     "word": " представляет.",
     "start": 113.28,
     "end": 114.4,
-    "probability": 0.9905523359775543
+    "probability": 0.9905523955821991
    }
   ]
  },
@@ -2461,21 +2461,21 @@
    50464
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.6885956850918856,
+  "avg_logprob": -0.68859694220803,
   "compression_ratio": 0.6666666666666666,
-  "no_speech_prob": 0.22734785079956055,
+  "no_speech_prob": 0.2273489236831665,
   "words": [
    {
     "word": " Грета",
     "start": 117.19999999999999,
     "end": 118.6,
-    "probability": 0.47871233026186627
+    "probability": 0.47871222098668414
    },
    {
     "word": " Фрэда.",
     "start": 118.6,
     "end": 119.04,
-    "probability": 0.665833942592144
+    "probability": 0.6658341065049171
    }
   ]
  }
