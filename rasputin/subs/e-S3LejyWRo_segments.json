@@ -18,33 +18,33 @@
    50464
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Vous",
     "start": 12.28000000000001,
     "end": 12.840000000000005,
-    "probability": 0.10174494236707687
+    "probability": 0.10174667090177536
    },
    {
     "word": " avez",
     "start": 12.840000000000005,
     "end": 13.4,
-    "probability": 0.8707528114318848
+    "probability": 0.8707540035247803
    },
    {
     "word": " tué",
     "start": 13.4,
     "end": 13.54,
-    "probability": 0.9577857851982117
+    "probability": 0.9577929973602295
    },
    {
     "word": " Erasmus?",
     "start": 13.54,
     "end": 13.96,
-    "probability": 0.38472944498062134
+    "probability": 0.384727676709493
    }
   ]
  },
@@ -61,15 +61,15 @@
    50514
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Oui.",
     "start": 15.560000000000006,
     "end": 16.12,
-    "probability": 0.4852149188518524
+    "probability": 0.48521262407302856
    }
   ]
  },
@@ -91,33 +91,33 @@
    50614
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Quel",
     "start": 16.72,
     "end": 16.86,
-    "probability": 0.3464667797088623
+    "probability": 0.3464682698249817
    },
    {
     "word": " âge",
     "start": 16.86,
     "end": 17.02,
-    "probability": 0.9835906326770782
+    "probability": 0.9836004972457886
    },
    {
     "word": " avez",
     "start": 17.02,
     "end": 17.22,
-    "probability": 0.9073086977005005
+    "probability": 0.9073211550712585
    },
    {
     "word": "-vous?",
     "start": 17.22,
     "end": 17.38,
-    "probability": 0.9791207015514374
+    "probability": 0.9791436493396759
    }
   ]
  },
@@ -135,21 +135,21 @@
    50714
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " 24",
     "start": 19.28000000000001,
     "end": 19.840000000000003,
-    "probability": 0.07405667752027512
+    "probability": 0.07405762374401093
    },
    {
     "word": " ans.",
     "start": 19.840000000000003,
     "end": 20.4,
-    "probability": 0.45199379324913025
+    "probability": 0.4519997239112854
    }
   ]
  },
@@ -179,63 +179,63 @@
    50864
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Quel",
     "start": 20.92,
     "end": 21.08,
-    "probability": 0.34621700644493103
+    "probability": 0.346214234828949
    },
    {
     "word": " âge",
     "start": 21.08,
     "end": 21.24,
-    "probability": 0.9463902711868286
+    "probability": 0.9463914930820465
    },
    {
     "word": " avez",
     "start": 21.24,
     "end": 21.58,
-    "probability": 0.8799789547920227
+    "probability": 0.8799870014190674
    },
    {
     "word": "-vous",
     "start": 21.58,
     "end": 21.62,
-    "probability": 0.9951943159103394
+    "probability": 0.9952152967453003
    },
    {
     "word": " quand",
     "start": 21.62,
     "end": 21.8,
-    "probability": 0.5260741114616394
+    "probability": 0.5260733366012573
    },
    {
     "word": " vous",
     "start": 21.8,
     "end": 21.96,
-    "probability": 0.929924726486206
+    "probability": 0.9299399852752686
    },
    {
     "word": " avez",
     "start": 21.96,
     "end": 22.16,
-    "probability": 0.9327900409698486
+    "probability": 0.9328078031539917
    },
    {
     "word": " tué",
     "start": 22.16,
     "end": 22.28,
-    "probability": 0.9948354661464691
+    "probability": 0.9948520660400391
    },
    {
     "word": " Erasmus?",
     "start": 22.28,
     "end": 22.82,
-    "probability": 0.9648498296737671
+    "probability": 0.964862048625946
    }
   ]
  },
@@ -252,15 +252,15 @@
    50964
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " 29.",
     "start": 24.260000000000005,
     "end": 24.82,
-    "probability": 0.9621439576148987
+    "probability": 0.9621683359146118
    }
   ]
  },
@@ -291,57 +291,57 @@
    51164
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Prince,",
     "start": 26.140000000000004,
     "end": 26.7,
-    "probability": 0.07876916974782944
+    "probability": 0.07877008616924286
    },
    {
     "word": " appartenez",
     "start": 27.34,
     "end": 27.72,
-    "probability": 0.8972223003705343
+    "probability": 0.8972447514533997
    },
    {
     "word": "-vous",
     "start": 27.72,
     "end": 27.82,
-    "probability": 0.9677899479866028
+    "probability": 0.9678137302398682
    },
    {
     "word": " à",
     "start": 27.82,
     "end": 27.88,
-    "probability": 0.9664896130561829
+    "probability": 0.9665214419364929
    },
    {
     "word": " la",
     "start": 27.88,
     "end": 27.94,
-    "probability": 0.9747743606567383
+    "probability": 0.9748045206069946
    },
    {
     "word": " famille",
     "start": 27.94,
     "end": 28.22,
-    "probability": 0.9850766062736511
+    "probability": 0.9850908517837524
    },
    {
     "word": " impériale",
     "start": 28.22,
     "end": 28.7,
-    "probability": 0.8539636731147766
+    "probability": 0.8539726138114929
    },
    {
     "word": " russe?",
     "start": 28.7,
     "end": 29.58,
-    "probability": 0.9332554340362549
+    "probability": 0.9332600235939026
    }
   ]
  },
@@ -353,9 +353,9 @@
   "text": "",
   "tokens": [],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": []
  },
  {
@@ -380,63 +380,63 @@
    51414
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Et",
     "start": 29.6,
     "end": 29.6,
-    "probability": 0.19306297600269318
+    "probability": 0.19306303560733795
    },
    {
     "word": " vous,",
     "start": 29.6,
     "end": 29.6,
-    "probability": 0.30034610629081726
+    "probability": 0.30034348368644714
    },
    {
     "word": " vous",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.11410023272037506
+    "probability": 0.114099882543087
    },
    {
     "word": " êtes",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.3202715218067169
+    "probability": 0.3202710449695587
    },
    {
     "word": " un",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.06646706163883209
+    "probability": 0.0664670541882515
    },
    {
     "word": " homme",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.05639450624585152
+    "probability": 0.056394368410110474
    },
    {
     "word": " de",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.14592324197292328
+    "probability": 0.1459220051765442
    },
    {
     "word": " la",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.1307765245437622
+    "probability": 0.1307765543460846
    },
    {
     "word": " France?",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.08894239366054535
+    "probability": 0.08894199877977371
    }
   ]
  },
@@ -448,9 +448,9 @@
   "text": "",
   "tokens": [],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": []
  },
  {
@@ -475,63 +475,63 @@
    51614
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Et",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.39728260040283203
+    "probability": 0.39728623628616333
    },
    {
     "word": " vous,",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.8717862367630005
+    "probability": 0.8717873096466064
    },
    {
     "word": " vous",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.8664818406105042
+    "probability": 0.8664843440055847
    },
    {
     "word": " êtes",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.9423951506614685
+    "probability": 0.9424046874046326
    },
    {
     "word": " un",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.9441959857940674
+    "probability": 0.9442039132118225
    },
    {
     "word": " homme",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.9035348296165466
+    "probability": 0.9035362601280212
    },
    {
     "word": " de",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.9015092849731445
+    "probability": 0.9015249013900757
    },
    {
     "word": " la",
     "start": 29.72,
     "end": 29.72,
-    "probability": 0.9107764363288879
+    "probability": 0.910791277885437
    },
    {
     "word": " France?",
     "start": 29.72,
     "end": 29.74,
-    "probability": 0.9635306596755981
+    "probability": 0.9635407328605652
    }
   ]
  },
@@ -543,9 +543,9 @@
   "text": "",
   "tokens": [],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": []
  },
  {
@@ -570,63 +570,63 @@
    51814
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.5345394770304362,
+  "avg_logprob": -0.5345308939615886,
   "compression_ratio": 2.0733333333333333,
-  "no_speech_prob": 0.06589542329311371,
+  "no_speech_prob": 0.06589552015066147,
   "words": [
    {
     "word": " Et",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.754832923412323
+    "probability": 0.7548346519470215
    },
    {
     "word": " vous,",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.9881951808929443
+    "probability": 0.9882264733314514
    },
    {
     "word": " vous",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.9948281645774841
+    "probability": 0.9948561191558838
    },
    {
     "word": " êtes",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.9899489879608154
+    "probability": 0.9899674654006958
    },
    {
     "word": " un",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.9933320879936218
+    "probability": 0.993361234664917
    },
    {
     "word": " homme",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.9881783127784729
+    "probability": 0.9881877303123474
    },
    {
     "word": " de",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.9888173341751099
+    "probability": 0.9888404011726379
    },
    {
     "word": " la",
     "start": 29.74,
     "end": 29.74,
-    "probability": 0.9939368367195129
+    "probability": 0.9939636588096619
    },
    {
     "word": " France?",
     "start": 29.74,
     "end": 29.76,
-    "probability": 0.9918556213378906
+    "probability": 0.9918836355209351
    }
   ]
  },
@@ -659,81 +659,81 @@
    50624
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " Non,",
     "start": 30.88,
     "end": 31.36,
-    "probability": 0.3217962086200714
+    "probability": 0.3217966556549072
    },
    {
     "word": " mais",
     "start": 31.42,
     "end": 31.56,
-    "probability": 0.9792082905769348
+    "probability": 0.9792424440383911
    },
    {
     "word": " ma",
     "start": 31.56,
     "end": 31.84,
-    "probability": 0.9620255827903748
+    "probability": 0.9620562195777893
    },
    {
     "word": " femme",
     "start": 31.84,
     "end": 32.56,
-    "probability": 0.9977338314056396
+    "probability": 0.9977399110794067
    },
    {
     "word": " est",
     "start": 32.56,
     "end": 33.02,
-    "probability": 0.7427671551704407
+    "probability": 0.7427806258201599
    },
    {
     "word": " la",
     "start": 33.02,
     "end": 33.26,
-    "probability": 0.8315492272377014
+    "probability": 0.8315609693527222
    },
    {
     "word": " nièce",
     "start": 33.26,
     "end": 33.6,
-    "probability": 0.7284195572137833
+    "probability": 0.7284227162599564
    },
    {
     "word": " de",
     "start": 33.6,
     "end": 33.8,
-    "probability": 0.7484349608421326
+    "probability": 0.7484428286552429
    },
    {
     "word": " l",
     "start": 33.8,
     "end": 33.86,
-    "probability": 0.9106676578521729
+    "probability": 0.9106699228286743
    },
    {
     "word": "'empereur",
     "start": 33.86,
     "end": 34.2,
-    "probability": 0.8816900998353958
+    "probability": 0.8817010223865509
    },
    {
     "word": " Nicolas",
     "start": 34.2,
     "end": 34.66,
-    "probability": 0.8959871530532837
+    "probability": 0.8959929943084717
    },
    {
     "word": " II.",
     "start": 34.66,
     "end": 35.34,
-    "probability": 0.8495491743087769
+    "probability": 0.8495627641677856
    }
   ]
  },
@@ -765,69 +765,69 @@
    50799
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " Princesse,",
     "start": 35.78,
     "end": 36.26,
-    "probability": 0.7183844745159149
+    "probability": 0.7183937827746073
    },
    {
     "word": " étiez",
     "start": 36.58,
     "end": 36.78,
-    "probability": 0.9936791062355042
+    "probability": 0.9936953783035278
    },
    {
     "word": "-vous",
     "start": 36.78,
     "end": 36.94,
-    "probability": 0.970316469669342
+    "probability": 0.9703278541564941
    },
    {
     "word": " au",
     "start": 36.94,
     "end": 37.08,
-    "probability": 0.9929273724555969
+    "probability": 0.9929547905921936
    },
    {
     "word": " courant",
     "start": 37.08,
     "end": 37.28,
-    "probability": 0.9991900026798248
+    "probability": 0.9991997182369232
    },
    {
     "word": " du",
     "start": 37.28,
     "end": 37.44,
-    "probability": 0.9930099248886108
+    "probability": 0.9930238723754883
    },
    {
     "word": " projet",
     "start": 37.44,
     "end": 37.7,
-    "probability": 0.9977841973304749
+    "probability": 0.9977935552597046
    },
    {
     "word": " de",
     "start": 37.7,
     "end": 37.86,
-    "probability": 0.9954304695129395
+    "probability": 0.9954473376274109
    },
    {
     "word": " votre",
     "start": 37.86,
     "end": 38.04,
-    "probability": 0.9981828331947327
+    "probability": 0.9982007741928101
    },
    {
     "word": " mari?",
     "start": 38.04,
     "end": 38.32,
-    "probability": 0.9963617920875549
+    "probability": 0.9963650703430176
    }
   ]
  },
@@ -851,39 +851,39 @@
    50899
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " Oui,",
     "start": 38.92,
     "end": 39.22,
-    "probability": 0.6579778790473938
+    "probability": 0.6579862236976624
    },
    {
     "word": " j",
     "start": 39.32,
     "end": 39.52,
-    "probability": 0.8530858159065247
+    "probability": 0.853105902671814
    },
    {
     "word": "'étais",
     "start": 39.52,
     "end": 39.64,
-    "probability": 0.9939379990100861
+    "probability": 0.9939481914043427
    },
    {
     "word": " au",
     "start": 39.64,
     "end": 39.76,
-    "probability": 0.9416486024856567
+    "probability": 0.941652238368988
    },
    {
     "word": " courant.",
     "start": 39.76,
     "end": 40.54,
-    "probability": 0.9973644316196442
+    "probability": 0.9973813891410828
    }
   ]
  },
@@ -908,33 +908,33 @@
    50974
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " L",
     "start": 40.9,
     "end": 41.06,
-    "probability": 0.4592386484146118
+    "probability": 0.45924410223960876
    },
    {
     "word": "'aviez",
     "start": 41.06,
     "end": 41.2,
-    "probability": 0.9940207997957865
+    "probability": 0.9940414031346639
    },
    {
     "word": "-vous",
     "start": 41.2,
     "end": 41.38,
-    "probability": 0.9477996230125427
+    "probability": 0.9478112459182739
    },
    {
     "word": " approuvé?",
     "start": 41.38,
     "end": 41.82,
-    "probability": 0.8842247525850931
+    "probability": 0.8842421372731527
    }
   ]
  },
@@ -951,15 +951,15 @@
    50999
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " Oui.",
     "start": 41.94,
     "end": 42.26,
-    "probability": 0.9705298542976379
+    "probability": 0.9705541133880615
    }
   ]
  },
@@ -1025,219 +1025,219 @@
    51474
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " Princesse,",
     "start": 42.5,
     "end": 42.84,
-    "probability": 0.9761496980985006
+    "probability": 0.9761537710825602
    },
    {
     "word": " on",
     "start": 42.86,
     "end": 42.98,
-    "probability": 0.9959102869033813
+    "probability": 0.9959248304367065
    },
    {
     "word": " a",
     "start": 42.98,
     "end": 43.24,
-    "probability": 0.9389458298683167
+    "probability": 0.9389700293540955
    },
    {
     "word": " dit,",
     "start": 43.24,
     "end": 43.42,
-    "probability": 0.9882602691650391
+    "probability": 0.9882888793945312
    },
    {
     "word": " on",
     "start": 43.6,
     "end": 43.76,
-    "probability": 0.9719451665878296
+    "probability": 0.9719654321670532
    },
    {
     "word": " a",
     "start": 43.76,
     "end": 43.9,
-    "probability": 0.9038840532302856
+    "probability": 0.9039029479026794
    },
    {
     "word": " même",
     "start": 43.9,
     "end": 44.12,
-    "probability": 0.9988598823547363
+    "probability": 0.998870313167572
    },
    {
     "word": " répété,",
     "start": 44.12,
     "end": 44.7,
-    "probability": 0.9864143431186676
+    "probability": 0.9864266514778137
    },
    {
     "word": " que",
     "start": 44.96,
     "end": 45.28,
-    "probability": 0.9935272336006165
+    "probability": 0.9935449361801147
    },
    {
     "word": " vous",
     "start": 45.28,
     "end": 45.54,
-    "probability": 0.9972986578941345
+    "probability": 0.9973102807998657
    },
    {
     "word": " aviez",
     "start": 45.54,
     "end": 45.84,
-    "probability": 0.9897997975349426
+    "probability": 0.9898124635219574
    },
    {
     "word": " été",
     "start": 45.84,
     "end": 46.08,
-    "probability": 0.9551798105239868
+    "probability": 0.9552090764045715
    },
    {
     "word": " en",
     "start": 46.08,
     "end": 46.22,
-    "probability": 0.7672157883644104
+    "probability": 0.7672398686408997
    },
    {
     "word": " quelque",
     "start": 46.22,
     "end": 46.44,
-    "probability": 0.984931468963623
+    "probability": 0.9849444031715393
    },
    {
     "word": " sorte",
     "start": 46.44,
     "end": 46.64,
-    "probability": 0.9965341091156006
+    "probability": 0.996536374092102
    },
    {
     "word": " la",
     "start": 46.64,
     "end": 47.0,
-    "probability": 0.5412472486495972
+    "probability": 0.5412535667419434
    },
    {
     "word": " part",
     "start": 47.0,
     "end": 47.3,
-    "probability": 0.42230626940727234
+    "probability": 0.42231035232543945
    },
    {
     "word": " dont",
     "start": 47.3,
     "end": 47.66,
-    "probability": 0.9784870743751526
+    "probability": 0.9785086512565613
    },
    {
     "word": " se",
     "start": 47.66,
     "end": 47.88,
-    "probability": 0.762533962726593
+    "probability": 0.762543261051178
    },
    {
     "word": " serait",
     "start": 47.88,
     "end": 48.04,
-    "probability": 0.9948554039001465
+    "probability": 0.9948620200157166
    },
    {
     "word": " servi",
     "start": 48.04,
     "end": 48.3,
-    "probability": 0.7928692102432251
+    "probability": 0.7928770780563354
    },
    {
     "word": " votre",
     "start": 48.3,
     "end": 48.56,
-    "probability": 0.9956320524215698
+    "probability": 0.9956502318382263
    },
    {
     "word": " mari",
     "start": 48.56,
     "end": 48.8,
-    "probability": 0.9968541264533997
+    "probability": 0.9968574047088623
    },
    {
     "word": " pour",
     "start": 48.8,
     "end": 49.04,
-    "probability": 0.9625450372695923
+    "probability": 0.9625723361968994
    },
    {
     "word": " attirer",
     "start": 49.04,
     "end": 49.42,
-    "probability": 0.9936862587928772
+    "probability": 0.9937027295430502
    },
    {
     "word": " Raspoutine",
     "start": 49.42,
     "end": 49.94,
-    "probability": 0.7163743178049723
+    "probability": 0.7163757483164469
    },
    {
     "word": " chez",
     "start": 49.94,
     "end": 50.2,
-    "probability": 0.9932071566581726
+    "probability": 0.9932165741920471
    },
    {
     "word": " lui",
     "start": 50.2,
     "end": 50.36,
-    "probability": 0.9954288005828857
+    "probability": 0.995434582233429
    },
    {
     "word": " le",
     "start": 50.36,
     "end": 50.58,
-    "probability": 0.9362407922744751
+    "probability": 0.9362637996673584
    },
    {
     "word": " soir",
     "start": 50.58,
     "end": 50.72,
-    "probability": 0.9996296167373657
+    "probability": 0.9996308088302612
    },
    {
     "word": " du",
     "start": 50.72,
     "end": 50.94,
-    "probability": 0.9973635077476501
+    "probability": 0.9973740577697754
    },
    {
     "word": " meurtre.",
     "start": 50.94,
     "end": 51.26,
-    "probability": 0.9913034439086914
+    "probability": 0.9913194378217062
    },
    {
     "word": " Est",
     "start": 51.36,
     "end": 51.52,
-    "probability": 0.9035794734954834
+    "probability": 0.9036015868186951
    },
    {
     "word": "-ce",
     "start": 51.52,
     "end": 51.6,
-    "probability": 0.9894421100616455
+    "probability": 0.9894694089889526
    },
    {
     "word": " exact?",
     "start": 51.6,
     "end": 51.92,
-    "probability": 0.9772403836250305
+    "probability": 0.9772638082504272
    }
   ]
  },
@@ -1260,45 +1260,45 @@
    51549
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " C",
     "start": 52.18,
     "end": 52.5,
-    "probability": 0.578424870967865
+    "probability": 0.5784403681755066
    },
    {
     "word": "'est",
     "start": 52.5,
     "end": 52.5,
-    "probability": 0.9984039068222046
+    "probability": 0.9984176754951477
    },
    {
     "word": " pas",
     "start": 52.5,
     "end": 52.76,
-    "probability": 0.9987271428108215
+    "probability": 0.9987433552742004
    },
    {
     "word": " vrai",
     "start": 52.76,
     "end": 52.96,
-    "probability": 0.9972983002662659
+    "probability": 0.9973105192184448
    },
    {
     "word": " du",
     "start": 52.96,
     "end": 53.2,
-    "probability": 0.9807524085044861
+    "probability": 0.9807644486427307
    },
    {
     "word": " tout.",
     "start": 53.2,
     "end": 53.42,
-    "probability": 0.9992270469665527
+    "probability": 0.9992326498031616
    }
   ]
  },
@@ -1315,15 +1315,15 @@
    51624
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " Pourquoi?",
     "start": 54.42,
     "end": 54.84,
-    "probability": 0.9648934602737427
+    "probability": 0.9649004340171814
    }
   ]
  },
@@ -1366,123 +1366,123 @@
    51849
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.2646765737822562,
+  "avg_logprob": -0.26466300270774146,
   "compression_ratio": 1.6416382252559727,
-  "no_speech_prob": 0.4094174802303314,
+  "no_speech_prob": 0.4094257354736328,
   "words": [
    {
     "word": " Parce",
     "start": 55.2,
     "end": 55.52,
-    "probability": 0.9847566485404968
+    "probability": 0.9847729206085205
    },
    {
     "word": " que",
     "start": 55.52,
     "end": 55.64,
-    "probability": 0.9890131950378418
+    "probability": 0.9890245795249939
    },
    {
     "word": " je",
     "start": 55.64,
     "end": 55.74,
-    "probability": 0.944598913192749
+    "probability": 0.9446166753768921
    },
    {
     "word": " n",
     "start": 55.74,
     "end": 55.92,
-    "probability": 0.9118306040763855
+    "probability": 0.9118555784225464
    },
    {
     "word": "'étais",
     "start": 55.92,
     "end": 56.04,
-    "probability": 0.9982548952102661
+    "probability": 0.998260110616684
    },
    {
     "word": " même",
     "start": 56.04,
     "end": 56.32,
-    "probability": 0.9822148680686951
+    "probability": 0.9822308421134949
    },
    {
     "word": " pas",
     "start": 56.32,
     "end": 56.48,
-    "probability": 0.9977903366088867
+    "probability": 0.9978002905845642
    },
    {
     "word": " là",
     "start": 56.48,
     "end": 56.7,
-    "probability": 0.9877288341522217
+    "probability": 0.9877426624298096
    },
    {
     "word": "-bas.",
     "start": 56.7,
     "end": 56.92,
-    "probability": 0.9476141035556793
+    "probability": 0.9476268291473389
    },
    {
     "word": " Je",
     "start": 57.26,
     "end": 57.4,
-    "probability": 0.5054830312728882
+    "probability": 0.5054827928543091
    },
    {
     "word": " n",
     "start": 57.4,
     "end": 57.4,
-    "probability": 0.8858635425567627
+    "probability": 0.8858790993690491
    },
    {
     "word": "'étais",
     "start": 57.4,
     "end": 57.68,
-    "probability": 0.9942651689052582
+    "probability": 0.9942739307880402
    },
    {
     "word": " pas",
     "start": 57.68,
     "end": 57.96,
-    "probability": 0.9952836632728577
+    "probability": 0.995310366153717
    },
    {
     "word": " un",
     "start": 57.96,
     "end": 58.1,
-    "probability": 0.20263247191905975
+    "probability": 0.2026262730360031
    },
    {
     "word": " pute.",
     "start": 58.1,
     "end": 58.24,
-    "probability": 0.22089958563446999
+    "probability": 0.22090155631303787
    },
    {
     "word": " J",
     "start": 58.32,
     "end": 58.44,
-    "probability": 0.33480313420295715
+    "probability": 0.3348027765750885
    },
    {
     "word": "'étais",
     "start": 58.44,
     "end": 58.66,
-    "probability": 0.9966757297515869
+    "probability": 0.9966927766799927
    },
    {
     "word": " en",
     "start": 58.66,
     "end": 58.9,
-    "probability": 0.8144758939743042
+    "probability": 0.8144732117652893
    },
    {
     "word": " crimée.",
     "start": 58.9,
     "end": 59.22,
-    "probability": 0.4938020706176758
+    "probability": 0.4938076138496399
    }
   ]
  },
@@ -1515,75 +1515,75 @@
    50664
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " Prince,",
     "start": 59.96,
     "end": 60.52,
-    "probability": 0.3175581991672516
+    "probability": 0.3175557851791382
    },
    {
     "word": " au",
     "start": 61.36,
     "end": 61.5,
-    "probability": 0.9252956509590149
+    "probability": 0.9253011345863342
    },
    {
     "word": " soir",
     "start": 61.5,
     "end": 61.66,
-    "probability": 0.9818781018257141
+    "probability": 0.9818949103355408
    },
    {
     "word": " de",
     "start": 61.66,
     "end": 61.88,
-    "probability": 0.9959185719490051
+    "probability": 0.995937705039978
    },
    {
     "word": " votre",
     "start": 61.88,
     "end": 62.16,
-    "probability": 0.99424147605896
+    "probability": 0.9942623376846313
    },
    {
     "word": " vie,",
     "start": 62.16,
     "end": 62.8,
-    "probability": 0.9832273721694946
+    "probability": 0.9832531809806824
    },
    {
     "word": " lorsque",
     "start": 63.46,
     "end": 63.68,
-    "probability": 0.943278431892395
+    "probability": 0.9432844519615173
    },
    {
     "word": " vous",
     "start": 63.68,
     "end": 63.96,
-    "probability": 0.9942540526390076
+    "probability": 0.9942821264266968
    },
    {
     "word": " repensez",
     "start": 63.96,
     "end": 64.4,
-    "probability": 0.9724087119102478
+    "probability": 0.972425659497579
    },
    {
     "word": " à",
     "start": 64.4,
     "end": 64.52,
-    "probability": 0.9618038535118103
+    "probability": 0.961829662322998
    },
    {
     "word": " Rasputin,",
     "start": 64.52,
     "end": 65.14,
-    "probability": 0.8024489879608154
+    "probability": 0.8024707734584808
    }
   ]
  },
@@ -1611,51 +1611,51 @@
    50814
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " quel",
     "start": 65.98,
     "end": 66.1,
-    "probability": 0.6687256693840027
+    "probability": 0.6687448620796204
    },
    {
     "word": " sentiment",
     "start": 66.1,
     "end": 66.58,
-    "probability": 0.9933229088783264
+    "probability": 0.9933308959007263
    },
    {
     "word": " éprouvez",
     "start": 66.58,
     "end": 67.0,
-    "probability": 0.973510205745697
+    "probability": 0.9735286086797714
    },
    {
     "word": "-vous",
     "start": 67.0,
     "end": 67.08,
-    "probability": 0.9795234203338623
+    "probability": 0.9795379638671875
    },
    {
     "word": " à",
     "start": 67.08,
     "end": 67.14,
-    "probability": 0.9223726987838745
+    "probability": 0.9224000573158264
    },
    {
     "word": " son",
     "start": 67.14,
     "end": 67.3,
-    "probability": 0.9967972636222839
+    "probability": 0.9968143105506897
    },
    {
     "word": " égard?",
     "start": 67.3,
     "end": 67.82,
-    "probability": 0.9859584867954254
+    "probability": 0.9859757423400879
    }
   ]
  },
@@ -1675,21 +1675,21 @@
    50864
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " Le",
     "start": 68.22,
     "end": 68.62,
-    "probability": 0.466200590133667
+    "probability": 0.4662077724933624
    },
    {
     "word": " dégoût!",
     "start": 68.62,
     "end": 69.22,
-    "probability": 0.99039226770401
+    "probability": 0.9904065926869711
    }
   ]
  },
@@ -1721,63 +1721,63 @@
    51064
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " Aviez",
     "start": 70.26,
     "end": 70.46,
-    "probability": 0.7872099876403809
+    "probability": 0.7872137129306793
    },
    {
     "word": "-vous",
     "start": 70.46,
     "end": 70.54,
-    "probability": 0.9690864384174347
+    "probability": 0.9691015481948853
    },
    {
     "word": " un",
     "start": 70.54,
     "end": 70.76,
-    "probability": 0.9895367622375488
+    "probability": 0.989560604095459
    },
    {
     "word": " intérêt",
     "start": 70.76,
     "end": 71.34,
-    "probability": 0.9957383275032043
+    "probability": 0.9957498610019684
    },
    {
     "word": " personnel",
     "start": 71.34,
     "end": 72.02,
-    "probability": 0.9812161326408386
+    "probability": 0.9812260866165161
    },
    {
     "word": " au",
     "start": 72.02,
     "end": 72.18,
-    "probability": 0.8220590353012085
+    "probability": 0.8220740556716919
    },
    {
     "word": " meurtre",
     "start": 72.18,
     "end": 72.48,
-    "probability": 0.9920069575309753
+    "probability": 0.9920233885447184
    },
    {
     "word": " de",
     "start": 72.48,
     "end": 72.64,
-    "probability": 0.9966087341308594
+    "probability": 0.9966312050819397
    },
    {
     "word": " Rasputin?",
     "start": 72.64,
     "end": 73.38,
-    "probability": 0.9984142780303955
+    "probability": 0.9984214107195536
    }
   ]
  },
@@ -1795,21 +1795,21 @@
    51114
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " En",
     "start": 73.7,
     "end": 74.02,
-    "probability": 0.8548831343650818
+    "probability": 0.8548941016197205
    },
    {
     "word": " quoi?",
     "start": 74.02,
     "end": 74.22,
-    "probability": 0.9012010097503662
+    "probability": 0.9012070298194885
    }
   ]
  },
@@ -1834,39 +1834,39 @@
    51264
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " Prince,",
     "start": 74.54,
     "end": 75.02,
-    "probability": 0.9273581504821777
+    "probability": 0.9273738265037537
    },
    {
     "word": " dans",
     "start": 75.34,
     "end": 75.5,
-    "probability": 0.997215986251831
+    "probability": 0.9972317814826965
    },
    {
     "word": " des",
     "start": 75.5,
     "end": 75.7,
-    "probability": 0.9915800094604492
+    "probability": 0.9915986061096191
    },
    {
     "word": " circonstances",
     "start": 75.7,
     "end": 76.24,
-    "probability": 0.99783855676651
+    "probability": 0.9978462060292562
    },
    {
     "word": " identiques.",
     "start": 76.24,
     "end": 77.14,
-    "probability": 0.9940499365329742
+    "probability": 0.9940633475780487
    }
   ]
  },
@@ -1893,57 +1893,57 @@
    51414
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " Si",
     "start": 77.64,
     "end": 77.82,
-    "probability": 0.987253725528717
+    "probability": 0.9872819781303406
    },
    {
     "word": " vous",
     "start": 77.82,
     "end": 77.98,
-    "probability": 0.9987109899520874
+    "probability": 0.9987223744392395
    },
    {
     "word": " aviez",
     "start": 77.98,
     "end": 78.14,
-    "probability": 0.9988524615764618
+    "probability": 0.9988582134246826
    },
    {
     "word": " à",
     "start": 78.14,
     "end": 78.34,
-    "probability": 0.9915942549705505
+    "probability": 0.9916242957115173
    },
    {
     "word": " prendre",
     "start": 78.34,
     "end": 78.66,
-    "probability": 0.9985679388046265
+    "probability": 0.9985800981521606
    },
    {
     "word": " une",
     "start": 78.66,
     "end": 79.08,
-    "probability": 0.9835023283958435
+    "probability": 0.9835228323936462
    },
    {
     "word": " décision",
     "start": 79.08,
     "end": 79.76,
-    "probability": 0.9946917593479156
+    "probability": 0.9947130084037781
    },
    {
     "word": " identique,",
     "start": 79.76,
     "end": 80.22,
-    "probability": 0.9936398267745972
+    "probability": 0.9936575889587402
    }
   ]
  },
@@ -1970,51 +1970,51 @@
    51564
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " refaeriez",
     "start": 81.58,
     "end": 81.84,
-    "probability": 0.6024407856166363
+    "probability": 0.6024478245526552
    },
    {
     "word": "-vous",
     "start": 81.84,
     "end": 81.92,
-    "probability": 0.9808158874511719
+    "probability": 0.9808298051357269
    },
    {
     "word": " ce",
     "start": 81.92,
     "end": 82.02,
-    "probability": 0.9943420886993408
+    "probability": 0.9943585991859436
    },
    {
     "word": " que",
     "start": 82.02,
     "end": 82.08,
-    "probability": 0.9954811334609985
+    "probability": 0.9954944849014282
    },
    {
     "word": " vous",
     "start": 82.08,
     "end": 82.26,
-    "probability": 0.9978594183921814
+    "probability": 0.9978773593902588
    },
    {
     "word": " avez",
     "start": 82.26,
     "end": 82.44,
-    "probability": 0.9741193056106567
+    "probability": 0.9741408228874207
    },
    {
     "word": " fait?",
     "start": 82.44,
     "end": 82.7,
-    "probability": 0.9976806640625
+    "probability": 0.9976887702941895
    }
   ]
  },
@@ -2031,15 +2031,15 @@
    51614
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " Oui.",
     "start": 83.3,
     "end": 83.84,
-    "probability": 0.9736881852149963
+    "probability": 0.9737082719802856
    }
   ]
  },
@@ -2076,99 +2076,99 @@
    51814
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.15607759531806498,
+  "avg_logprob": -0.15606310788322897,
   "compression_ratio": 1.59375,
-  "no_speech_prob": 0.13053695857524872,
+  "no_speech_prob": 0.1305367648601532,
   "words": [
    {
     "word": " Toute",
     "start": 84.62,
     "end": 84.8,
-    "probability": 0.9431334435939789
+    "probability": 0.9431451857089996
    },
    {
     "word": " votre",
     "start": 84.8,
     "end": 85.12,
-    "probability": 0.9975983500480652
+    "probability": 0.9976102113723755
    },
    {
     "word": " vie,",
     "start": 85.12,
     "end": 85.56,
-    "probability": 0.9986100196838379
+    "probability": 0.9986296892166138
    },
    {
     "word": " vous",
     "start": 85.7,
     "end": 85.84,
-    "probability": 0.997270405292511
+    "probability": 0.9972852468490601
    },
    {
     "word": " avez",
     "start": 85.84,
     "end": 86.1,
-    "probability": 0.9883533120155334
+    "probability": 0.9883739948272705
    },
    {
     "word": " refusé",
     "start": 86.1,
     "end": 86.78,
-    "probability": 0.99645068248113
+    "probability": 0.9964616497357687
    },
    {
     "word": " que",
     "start": 86.78,
     "end": 87.02,
-    "probability": 0.980058491230011
+    "probability": 0.9800815582275391
    },
    {
     "word": " l",
     "start": 87.02,
     "end": 87.08,
-    "probability": 0.9979707598686218
+    "probability": 0.9979863166809082
    },
    {
     "word": "'on",
     "start": 87.08,
     "end": 87.16,
-    "probability": 0.9995940625667572
+    "probability": 0.9995982348918915
    },
    {
     "word": " réalise",
     "start": 87.16,
     "end": 87.54,
-    "probability": 0.9405754506587982
+    "probability": 0.9405920207500458
    },
    {
     "word": " des",
     "start": 87.54,
     "end": 87.78,
-    "probability": 0.9976414442062378
+    "probability": 0.9976553916931152
    },
    {
     "word": " films",
     "start": 87.78,
     "end": 87.96,
-    "probability": 0.9778357148170471
+    "probability": 0.9778584837913513
    },
    {
     "word": " sur",
     "start": 87.96,
     "end": 88.16,
-    "probability": 0.9858542084693909
+    "probability": 0.9858829379081726
    },
    {
     "word": " votre",
     "start": 88.16,
     "end": 88.36,
-    "probability": 0.9957152009010315
+    "probability": 0.9957312941551208
    },
    {
     "word": " histoire.",
     "start": 88.36,
     "end": 88.86,
-    "probability": 0.9963223934173584
+    "probability": 0.9963248372077942
    }
   ]
  },
@@ -2204,99 +2204,99 @@
    50554
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.19281505181537412,
+  "avg_logprob": -0.1927997620125127,
   "compression_ratio": 1.665289256198347,
-  "no_speech_prob": 0.022978289052844048,
+  "no_speech_prob": 0.022978337481617928,
   "words": [
    {
     "word": " Les",
     "start": 88.86,
     "end": 89.44,
-    "probability": 0.3818943202495575
+    "probability": 0.38189244270324707
    },
    {
     "word": " films",
     "start": 89.44,
     "end": 89.74,
-    "probability": 0.9664732813835144
+    "probability": 0.9664881825447083
    },
    {
     "word": " que",
     "start": 89.74,
     "end": 89.88,
-    "probability": 0.6156855225563049
+    "probability": 0.6156814694404602
    },
    {
     "word": " l",
     "start": 89.88,
     "end": 89.98,
-    "probability": 0.9620915651321411
+    "probability": 0.9621214270591736
    },
    {
     "word": "'on",
     "start": 89.98,
     "end": 90.0,
-    "probability": 0.9980161488056183
+    "probability": 0.9980258345603943
    },
    {
     "word": " a",
     "start": 90.0,
     "end": 90.14,
-    "probability": 0.9763046503067017
+    "probability": 0.9763362407684326
    },
    {
     "word": " fait",
     "start": 90.14,
     "end": 90.26,
-    "probability": 0.9583289623260498
+    "probability": 0.9583526253700256
    },
    {
     "word": " sur",
     "start": 90.26,
     "end": 90.42,
-    "probability": 0.9083279967308044
+    "probability": 0.9083467125892639
    },
    {
     "word": " Rasputin",
     "start": 90.42,
     "end": 91.22,
-    "probability": 0.8243409991264343
+    "probability": 0.8243602514266968
    },
    {
     "word": " l",
     "start": 91.22,
     "end": 91.54,
-    "probability": 0.6436750888824463
+    "probability": 0.6436823010444641
    },
    {
     "word": "'ont",
     "start": 91.54,
     "end": 91.62,
-    "probability": 0.9820669591426849
+    "probability": 0.9820880889892578
    },
    {
     "word": " été",
     "start": 91.62,
     "end": 91.82,
-    "probability": 0.98263019323349
+    "probability": 0.9826565980911255
    },
    {
     "word": " sans",
     "start": 91.82,
     "end": 92.0,
-    "probability": 0.9887370467185974
+    "probability": 0.9887580871582031
    },
    {
     "word": " votre",
     "start": 92.0,
     "end": 92.28,
-    "probability": 0.9827589392662048
+    "probability": 0.9827876091003418
    },
    {
     "word": " aveu.",
     "start": 92.28,
     "end": 92.96,
-    "probability": 0.6565684974193573
+    "probability": 0.656580001115799
    }
   ]
  },
@@ -2326,69 +2326,69 @@
    50754
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.19281505181537412,
+  "avg_logprob": -0.1927997620125127,
   "compression_ratio": 1.665289256198347,
-  "no_speech_prob": 0.022978289052844048,
+  "no_speech_prob": 0.022978337481617928,
   "words": [
    {
     "word": " Et",
     "start": 93.26,
     "end": 93.4,
-    "probability": 0.8667219281196594
+    "probability": 0.8667483329772949
    },
    {
     "word": " pourtant,",
     "start": 93.4,
     "end": 93.64,
-    "probability": 0.9793277382850647
+    "probability": 0.9793280959129333
    },
    {
     "word": " pour",
     "start": 93.76,
     "end": 93.84,
-    "probability": 0.9861946105957031
+    "probability": 0.986218273639679
    },
    {
     "word": " la",
     "start": 93.84,
     "end": 94.06,
-    "probability": 0.9956477284431458
+    "probability": 0.9956690073013306
    },
    {
     "word": " première",
     "start": 94.06,
     "end": 94.28,
-    "probability": 0.9659209251403809
+    "probability": 0.9659270644187927
    },
    {
     "word": " fois,",
     "start": 94.28,
     "end": 94.66,
-    "probability": 0.9981616139411926
+    "probability": 0.9981729984283447
    },
    {
     "word": " vous",
     "start": 95.2,
     "end": 95.38,
-    "probability": 0.9534401893615723
+    "probability": 0.9534720778465271
    },
    {
     "word": " autorisez",
     "start": 95.38,
     "end": 95.96,
-    "probability": 0.991184671719869
+    "probability": 0.9911973079045614
    },
    {
     "word": " notre",
     "start": 95.96,
     "end": 96.2,
-    "probability": 0.9911925196647644
+    "probability": 0.9912097454071045
    },
    {
     "word": " film.",
     "start": 96.2,
     "end": 96.68,
-    "probability": 0.993904173374176
+    "probability": 0.9939340949058533
    }
   ]
  },
@@ -2419,69 +2419,69 @@
    50904
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.19281505181537412,
+  "avg_logprob": -0.1927997620125127,
   "compression_ratio": 1.665289256198347,
-  "no_speech_prob": 0.022978289052844048,
+  "no_speech_prob": 0.022978337481617928,
   "words": [
    {
     "word": " Et",
     "start": 97.1,
     "end": 97.34,
-    "probability": 0.9795323014259338
+    "probability": 0.9795603156089783
    },
    {
     "word": " pour",
     "start": 97.34,
     "end": 97.5,
-    "probability": 0.7976212501525879
+    "probability": 0.7976430654525757
    },
    {
     "word": " la",
     "start": 97.5,
     "end": 97.72,
-    "probability": 0.9970306158065796
+    "probability": 0.9970486760139465
    },
    {
     "word": " première",
     "start": 97.72,
     "end": 97.94,
-    "probability": 0.997077465057373
+    "probability": 0.9970819354057312
    },
    {
     "word": " fois,",
     "start": 97.94,
     "end": 98.2,
-    "probability": 0.9953722357749939
+    "probability": 0.9953935146331787
    },
    {
     "word": " vous",
     "start": 98.26,
     "end": 98.44,
-    "probability": 0.9948594570159912
+    "probability": 0.9948816299438477
    },
    {
     "word": " paraissez",
     "start": 98.44,
     "end": 98.88,
-    "probability": 0.7501484354337057
+    "probability": 0.750149130821228
    },
    {
     "word": " devant",
     "start": 98.88,
     "end": 99.06,
-    "probability": 0.9945705533027649
+    "probability": 0.9945749044418335
    },
    {
     "word": " les",
     "start": 99.06,
     "end": 99.28,
-    "probability": 0.9847443699836731
+    "probability": 0.9847646951675415
    },
    {
     "word": " caméras.",
     "start": 99.28,
     "end": 100.08,
-    "probability": 0.9909019668896993
+    "probability": 0.9909180005391439
    }
   ]
  },
@@ -2504,33 +2504,33 @@
    51054
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.19281505181537412,
+  "avg_logprob": -0.1927997620125127,
   "compression_ratio": 1.665289256198347,
-  "no_speech_prob": 0.022978289052844048,
+  "no_speech_prob": 0.022978337481617928,
   "words": [
    {
     "word": " Prince",
     "start": 100.54,
     "end": 100.86,
-    "probability": 0.8220690488815308
+    "probability": 0.8220809698104858
    },
    {
     "word": " Yusupov,",
     "start": 100.86,
     "end": 101.6,
-    "probability": 0.8391393795609474
+    "probability": 0.8391587063670158
    },
    {
     "word": " pourquoi",
     "start": 101.9,
     "end": 102.34,
-    "probability": 0.9941393136978149
+    "probability": 0.9941442608833313
    },
    {
     "word": " ?",
     "start": 102.34,
     "end": 102.96,
-    "probability": 0.871347963809967
+    "probability": 0.8713626265525818
    }
   ]
  },
@@ -2560,75 +2560,75 @@
    51254
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.19281505181537412,
+  "avg_logprob": -0.1927997620125127,
   "compression_ratio": 1.665289256198347,
-  "no_speech_prob": 0.022978289052844048,
+  "no_speech_prob": 0.022978337481617928,
   "words": [
    {
     "word": " Parce",
     "start": 102.96,
     "end": 103.34,
-    "probability": 0.9157680869102478
+    "probability": 0.9157860279083252
    },
    {
     "word": " que",
     "start": 103.34,
     "end": 103.5,
-    "probability": 0.9965865612030029
+    "probability": 0.9965961575508118
    },
    {
     "word": " les",
     "start": 103.5,
     "end": 103.78,
-    "probability": 0.9947869777679443
+    "probability": 0.9948028326034546
    },
    {
     "word": " autres",
     "start": 103.78,
     "end": 104.14,
-    "probability": 0.9965536594390869
+    "probability": 0.9965736865997314
    },
    {
     "word": " films",
     "start": 104.14,
     "end": 104.46,
-    "probability": 0.9903486967086792
+    "probability": 0.990371584892273
    },
    {
     "word": " ne",
     "start": 104.46,
     "end": 104.78,
-    "probability": 0.9927353858947754
+    "probability": 0.9927546381950378
    },
    {
     "word": " racontaient",
     "start": 104.78,
     "end": 105.3,
-    "probability": 0.9743237694104513
+    "probability": 0.9743397434552511
    },
    {
     "word": " pas",
     "start": 105.3,
     "end": 105.56,
-    "probability": 0.9983862638473511
+    "probability": 0.9984001517295837
    },
    {
     "word": " la",
     "start": 105.56,
     "end": 105.76,
-    "probability": 0.9964235424995422
+    "probability": 0.9964408278465271
    },
    {
     "word": " vraie",
     "start": 105.76,
     "end": 106.18,
-    "probability": 0.9965727031230927
+    "probability": 0.996578574180603
    },
    {
     "word": " histoire.",
     "start": 106.18,
     "end": 106.74,
-    "probability": 0.9968855977058411
+    "probability": 0.9968888163566589
    }
   ]
  },
@@ -2663,87 +2663,87 @@
    51454
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.19281505181537412,
+  "avg_logprob": -0.1927997620125127,
   "compression_ratio": 1.665289256198347,
-  "no_speech_prob": 0.022978289052844048,
+  "no_speech_prob": 0.022978337481617928,
   "words": [
    {
     "word": " L",
     "start": 107.36,
     "end": 107.5,
-    "probability": 0.9231957197189331
+    "probability": 0.9232256412506104
    },
    {
     "word": "'homme",
     "start": 107.5,
     "end": 107.6,
-    "probability": 0.9952332079410553
+    "probability": 0.995239645242691
    },
    {
     "word": " qui",
     "start": 107.6,
     "end": 107.78,
-    "probability": 0.9938721656799316
+    "probability": 0.9938945174217224
    },
    {
     "word": " vient",
     "start": 107.78,
     "end": 107.88,
-    "probability": 0.9978391528129578
+    "probability": 0.99784255027771
    },
    {
     "word": " de",
     "start": 107.88,
     "end": 107.98,
-    "probability": 0.9918941855430603
+    "probability": 0.9919143915176392
    },
    {
     "word": " vous",
     "start": 107.98,
     "end": 108.16,
-    "probability": 0.9940851926803589
+    "probability": 0.9941142201423645
    },
    {
     "word": " parler,",
     "start": 108.16,
     "end": 108.58,
-    "probability": 0.9924192428588867
+    "probability": 0.9924377799034119
    },
    {
     "word": " l",
     "start": 109.28,
     "end": 109.44,
-    "probability": 0.9805174469947815
+    "probability": 0.98054438829422
    },
    {
     "word": "'homme",
     "start": 109.44,
     "end": 109.54,
-    "probability": 0.999347597360611
+    "probability": 0.9993511438369751
    },
    {
     "word": " qui",
     "start": 109.54,
     "end": 109.74,
-    "probability": 0.9979478716850281
+    "probability": 0.9979631900787354
    },
    {
     "word": " a",
     "start": 109.74,
     "end": 109.84,
-    "probability": 0.9947853684425354
+    "probability": 0.9948083758354187
    },
    {
     "word": " tué",
     "start": 109.84,
     "end": 109.98,
-    "probability": 0.997830867767334
+    "probability": 0.9978368878364563
    },
    {
     "word": " Rasputin,",
     "start": 109.98,
     "end": 110.98,
-    "probability": 0.9980986714363098
+    "probability": 0.9981059233347574
    }
   ]
  },
@@ -2771,57 +2771,57 @@
    51654
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.19281505181537412,
+  "avg_logprob": -0.1927997620125127,
   "compression_ratio": 1.665289256198347,
-  "no_speech_prob": 0.022978289052844048,
+  "no_speech_prob": 0.022978337481617928,
   "words": [
    {
     "word": " cet",
     "start": 111.68,
     "end": 111.78,
-    "probability": 0.9816597104072571
+    "probability": 0.9816780686378479
    },
    {
     "word": " homme",
     "start": 111.78,
     "end": 112.02,
-    "probability": 0.9974357485771179
+    "probability": 0.9974365830421448
    },
    {
     "word": "-là",
     "start": 112.02,
     "end": 112.14,
-    "probability": 0.9258511960506439
+    "probability": 0.9258622527122498
    },
    {
     "word": " va",
     "start": 112.14,
     "end": 112.28,
-    "probability": 0.9830219745635986
+    "probability": 0.9830425977706909
    },
    {
     "word": " maintenant",
     "start": 112.28,
     "end": 112.86,
-    "probability": 0.9954763054847717
+    "probability": 0.9954932928085327
    },
    {
     "word": " interroger",
     "start": 112.86,
     "end": 113.48,
-    "probability": 0.9658151865005493
+    "probability": 0.9658269683519999
    },
    {
     "word": " ses",
     "start": 113.48,
     "end": 113.68,
-    "probability": 0.9816045761108398
+    "probability": 0.9816147685050964
    },
    {
     "word": " souvenirs.",
     "start": 113.68,
     "end": 114.26,
-    "probability": 0.9989525973796844
+    "probability": 0.9989534318447113
    }
   ]
  },
@@ -2837,15 +2837,15 @@
    50414
   ],
   "temperature": 0.0,
-  "avg_logprob": -0.8897207975387573,
+  "avg_logprob": -0.8897230625152588,
   "compression_ratio": 0.2727272727272727,
-  "no_speech_prob": 0.9129639863967896,
+  "no_speech_prob": 0.9129649996757507,
   "words": [
    {
     "word": " ...",
     "start": 118.86,
     "end": 119.74,
-    "probability": 0.06734243035316467
+    "probability": 0.06734227389097214
    }
   ]
  }
