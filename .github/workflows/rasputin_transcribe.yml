@@ -98,6 +98,7 @@ jobs:
         key: [zlEjwhy1UR8, e-S3LejyWRo, G-Xdv-Yv0m8, 5SKCQYHmAAc, 0UO8cHaDAMI, yusupov_1961]
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -U openai-whisper
       - name: проверка звука
         env:
