@@ -240,13 +240,36 @@ VARIANTS = {
   (S(a=14.0, b=14.9, zoom=(1.2, 1.45), text="¿Esperar 2 HORAS? No.", size=66), ["click"]),
   (S(a=14.9, b=END, speed=0.6, zoom=(1.0, 1.25), text="¡ZORRO ÉPICO!\n$387 por segundo", size=70, flash=True), ["bass", "cash"]),
  ],
+ "J_huevos": [
+  # ВТОРОЙ РОЛИК (src2, Dlg8AChx36o, 13.17 с): купил 2 яйца по $380 -> открыл -> Секретная Гаргулья $206M/s и Космический Бронто $1.5M/s
+  # звук оригинала: «Oh Dios mío» 0–1.8, «Ok vamos» 2.1, «Boom» 5.3, «Bam» 6.2, «Vamos» 7.7, «Hey! Eso fue muy bien» 10.4–12.6
+  (S(a=0.00, b=0.07), []),
+  (S(a=0.07, b=0.20, squeeze=0.62), ["click"]),
+  (S(a=0.20, b=0.55, mosaic=True), ["hit"]),
+  (S(a=0.55, b=0.60), []),
+  (S(a=0.60, b=0.73, zoom=(1.6, 1.6)), ["hit"]),
+  (S(a=0.73, b=1.00, zoom=(1.0, 1.08)), []),
+  (S(a=1.0, b=2.0, speed=1.2, zoom=(1.0, 1.1), text="2 huevos por $380", size=70), []),
+  (S(a=2.0, b=3.0, zoom=(1.0, 1.15), text="Compré 2 huevos\nSÚPER chetados", size=66, acut=2.0), []),
+  (S(a=3.0, b=3.5), ["whoosh"]),
+  (S(a=3.5, b=5.2, speed=3.0, zoom=(1.1, 1.3), text="¿Qué sale?", size=70), ["whoosh"]),
+  (S(a=5.2, b=7.0, zoom=(1.3, 1.15), text="¿Qué sale?", size=70, acut=5.2), []),
+  (S(a=7.0, b=7.5, speed=2.0), ["whoosh"]),
+  (S(a=7.5, b=8.5, speed=1.5, zoom=(1.0, 1.1), acut=7.6), []),
+  (S(a=8.5, b=10.0, zoom=(1.0, 1.3), text="¡SECRETO!\nGárgola $206M/s", size=66, flash=True, acut=8.5), ["bass", "cash"]),
+  (S(a=10.0, b=13.17, speed=1.2, zoom=(1.0, 1.2), text="Y el segundo:\nBronto cósmico $1.5M/s", size=62, acut=10.3), ["rise"]),
+ ],
 }
+
+SRC_BY_VARIANT = {"J_huevos": "src2.mp4"}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    DEFAULT_SRC = SRC
     only = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else list(VARIANTS)
     for name in only:
         shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
+        SRC = SRC_BY_VARIANT.get(name, DEFAULT_SRC)
         make_sfx()
         build(name, VARIANTS[name])
     # контактный лист каждого варианта по полсекунды
