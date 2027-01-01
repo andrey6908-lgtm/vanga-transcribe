@@ -279,7 +279,7 @@ def t_grid4(row, tt, d, t):
         boxes = [(hw, 0, W, hh), (0, hh, hw, H), (hw, hh, W, H)]
         for i, sp in enumerate(others[:3]):
             tile = _grid4_tile(sp, boxes[i])
-            tile = _finish(tile.resize((boxes[i][2] - boxes[i][0], boxes[i][3] - boxes[i][1])), t, grain_amt=0.0)
+            tile = CM.teal_orange(tile, 0.34)   # тайл НЕ полного размера — см. пояснение в t_grid12
             if p * 3 > i:
                 canvas.paste(tile, (boxes[i][0], boxes[i][1]))
         dd = ImageDraw.Draw(canvas)
@@ -602,7 +602,10 @@ def t_grid12(row, tt, d, t):
             th = th.convert("L").convert("RGB")
             th = Image.blend(th, Image.new("RGB", th.size, GRAPHITE), 0.6)
         else:
-            th = _finish(th, t, grain_amt=0.0)
+            th = CM.teal_orange(th, 0.34)   # тайл НЕ полного размера — grain()/vignette() в _finish()
+                                             # берут маску шума размером W×H, на обрезанном тайле
+                                             # падают несовпадением форм; зерно/виньетка кладутся один
+                                             # раз уже на весь составленный кадр ниже
         if i == n - 1 and i < lit:
             dd = ImageDraw.Draw(th)
             dd.rectangle([0, 0, th.width - 1, th.height - 1], outline=AMBER, width=6)
