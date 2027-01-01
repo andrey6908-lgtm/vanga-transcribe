@@ -1,0 +1,1640 @@
+[
+ {
+  "start": 0.0,
+  "end": 1.0,
+  "word": "Prince",
+  "p": 0.69
+ },
+ {
+  "start": 1.0,
+  "end": 1.28,
+  "word": "Felix",
+  "p": 0.35
+ },
+ {
+  "start": 1.28,
+  "end": 1.98,
+  "word": "Yusupov,",
+  "p": 0.84
+ },
+ {
+  "start": 2.18,
+  "end": 3.04,
+  "word": "vous",
+  "p": 0.99
+ },
+ {
+  "start": 3.04,
+  "end": 3.22,
+  "word": "avez",
+  "p": 1.0
+ },
+ {
+  "start": 3.22,
+  "end": 3.52,
+  "word": "tué",
+  "p": 1.0
+ },
+ {
+  "start": 3.52,
+  "end": 4.04,
+  "word": "Rasputin.",
+  "p": 0.9
+ },
+ {
+  "start": 5.08,
+  "end": 5.64,
+  "word": "Oui.",
+  "p": 1.0
+ },
+ {
+  "start": 6.2,
+  "end": 6.76,
+  "word": "Quel",
+  "p": 0.99
+ },
+ {
+  "start": 6.76,
+  "end": 6.96,
+  "word": "âge",
+  "p": 1.0
+ },
+ {
+  "start": 6.96,
+  "end": 7.1,
+  "word": "avez",
+  "p": 0.95
+ },
+ {
+  "start": 7.1,
+  "end": 7.22,
+  "word": "-vous,",
+  "p": 1.0
+ },
+ {
+  "start": 7.32,
+  "end": 7.48,
+  "word": "prince?",
+  "p": 0.68
+ },
+ {
+  "start": 8.64,
+  "end": 9.2,
+  "word": "Près",
+  "p": 0.98
+ },
+ {
+  "start": 9.2,
+  "end": 9.3,
+  "word": "de",
+  "p": 1.0
+ },
+ {
+  "start": 9.3,
+  "end": 9.62,
+  "word": "quatre",
+  "p": 0.56
+ },
+ {
+  "start": 9.62,
+  "end": 10.02,
+  "word": "-vingt.",
+  "p": 0.78
+ },
+ {
+  "start": 10.42,
+  "end": 10.98,
+  "word": "Quel",
+  "p": 1.0
+ },
+ {
+  "start": 10.98,
+  "end": 11.18,
+  "word": "âge",
+  "p": 1.0
+ },
+ {
+  "start": 11.18,
+  "end": 11.34,
+  "word": "aviez",
+  "p": 1.0
+ },
+ {
+  "start": 11.34,
+  "end": 11.54,
+  "word": "-vous",
+  "p": 1.0
+ },
+ {
+  "start": 11.54,
+  "end": 11.7,
+  "word": "quand",
+  "p": 1.0
+ },
+ {
+  "start": 11.7,
+  "end": 11.8,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 11.8,
+  "end": 11.98,
+  "word": "avez",
+  "p": 1.0
+ },
+ {
+  "start": 11.98,
+  "end": 12.26,
+  "word": "tué",
+  "p": 1.0
+ },
+ {
+  "start": 12.26,
+  "end": 12.78,
+  "word": "Rasputin?",
+  "p": 1.0
+ },
+ {
+  "start": 13.8,
+  "end": 14.36,
+  "word": "Vingt",
+  "p": 0.9
+ },
+ {
+  "start": 14.36,
+  "end": 14.76,
+  "word": "-neuf.",
+  "p": 1.0
+ },
+ {
+  "start": 16.46,
+  "end": 17.02,
+  "word": "Prince,",
+  "p": 1.0
+ },
+ {
+  "start": 17.02,
+  "end": 17.58,
+  "word": "appartenez",
+  "p": 1.0
+ },
+ {
+  "start": 17.58,
+  "end": 17.74,
+  "word": "-vous",
+  "p": 1.0
+ },
+ {
+  "start": 17.74,
+  "end": 17.84,
+  "word": "à",
+  "p": 1.0
+ },
+ {
+  "start": 17.84,
+  "end": 17.88,
+  "word": "la",
+  "p": 1.0
+ },
+ {
+  "start": 17.88,
+  "end": 18.06,
+  "word": "famille",
+  "p": 1.0
+ },
+ {
+  "start": 18.06,
+  "end": 18.54,
+  "word": "impériale",
+  "p": 1.0
+ },
+ {
+  "start": 18.54,
+  "end": 18.94,
+  "word": "russe?",
+  "p": 1.0
+ },
+ {
+  "start": 20.66,
+  "end": 21.22,
+  "word": "Non,",
+  "p": 0.97
+ },
+ {
+  "start": 21.26,
+  "end": 21.38,
+  "word": "mais",
+  "p": 1.0
+ },
+ {
+  "start": 21.38,
+  "end": 21.54,
+  "word": "ma",
+  "p": 1.0
+ },
+ {
+  "start": 21.54,
+  "end": 21.96,
+  "word": "femme",
+  "p": 1.0
+ },
+ {
+  "start": 21.96,
+  "end": 22.8,
+  "word": "est",
+  "p": 0.91
+ },
+ {
+  "start": 22.8,
+  "end": 23.0,
+  "word": "la",
+  "p": 1.0
+ },
+ {
+  "start": 23.0,
+  "end": 23.34,
+  "word": "nièce",
+  "p": 0.98
+ },
+ {
+  "start": 23.34,
+  "end": 23.6,
+  "word": "de",
+  "p": 0.99
+ },
+ {
+  "start": 23.6,
+  "end": 23.7,
+  "word": "l",
+  "p": 0.99
+ },
+ {
+  "start": 23.7,
+  "end": 24.04,
+  "word": "'empereur",
+  "p": 0.97
+ },
+ {
+  "start": 24.04,
+  "end": 24.28,
+  "word": "Nicolas",
+  "p": 0.98
+ },
+ {
+  "start": 24.28,
+  "end": 24.68,
+  "word": "II.",
+  "p": 1.0
+ },
+ {
+  "start": 25.56,
+  "end": 26.12,
+  "word": "Princesse,",
+  "p": 0.99
+ },
+ {
+  "start": 26.12,
+  "end": 26.68,
+  "word": "étiez",
+  "p": 1.0
+ },
+ {
+  "start": 26.68,
+  "end": 26.8,
+  "word": "-vous",
+  "p": 1.0
+ },
+ {
+  "start": 26.8,
+  "end": 26.94,
+  "word": "au",
+  "p": 1.0
+ },
+ {
+  "start": 26.94,
+  "end": 27.2,
+  "word": "courant",
+  "p": 1.0
+ },
+ {
+  "start": 27.2,
+  "end": 27.34,
+  "word": "du",
+  "p": 1.0
+ },
+ {
+  "start": 27.34,
+  "end": 27.62,
+  "word": "projet",
+  "p": 1.0
+ },
+ {
+  "start": 27.62,
+  "end": 27.72,
+  "word": "de",
+  "p": 1.0
+ },
+ {
+  "start": 27.72,
+  "end": 27.86,
+  "word": "votre",
+  "p": 1.0
+ },
+ {
+  "start": 27.86,
+  "end": 28.16,
+  "word": "mari?",
+  "p": 1.0
+ },
+ {
+  "start": 28.64,
+  "end": 29.04,
+  "word": "Oui,",
+  "p": 0.4
+ },
+ {
+  "start": 29.2,
+  "end": 29.36,
+  "word": "j",
+  "p": 0.72
+ },
+ {
+  "start": 29.36,
+  "end": 29.46,
+  "word": "'étais",
+  "p": 0.97
+ },
+ {
+  "start": 29.46,
+  "end": 29.62,
+  "word": "au",
+  "p": 0.37
+ },
+ {
+  "start": 29.62,
+  "end": 29.8,
+  "word": "grand.",
+  "p": 0.15
+ },
+ {
+  "start": 30.52,
+  "end": 30.92,
+  "word": "L",
+  "p": 0.71
+ },
+ {
+  "start": 30.92,
+  "end": 31.1,
+  "word": "'aviez",
+  "p": 1.0
+ },
+ {
+  "start": 31.1,
+  "end": 31.22,
+  "word": "-vous",
+  "p": 0.99
+ },
+ {
+  "start": 31.22,
+  "end": 31.7,
+  "word": "approuvé",
+  "p": 0.9
+ },
+ {
+  "start": 31.7,
+  "end": 31.9,
+  "word": "?",
+  "p": 0.73
+ },
+ {
+  "start": 31.9,
+  "end": 32.06,
+  "word": "Oui.",
+  "p": 0.98
+ },
+ {
+  "start": 32.34,
+  "end": 32.74,
+  "word": "Princesse,",
+  "p": 0.92
+ },
+ {
+  "start": 32.74,
+  "end": 32.88,
+  "word": "on",
+  "p": 1.0
+ },
+ {
+  "start": 32.88,
+  "end": 33.0,
+  "word": "a",
+  "p": 0.99
+ },
+ {
+  "start": 33.0,
+  "end": 33.24,
+  "word": "dit,",
+  "p": 1.0
+ },
+ {
+  "start": 33.36,
+  "end": 33.6,
+  "word": "on",
+  "p": 1.0
+ },
+ {
+  "start": 33.6,
+  "end": 33.78,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 33.78,
+  "end": 33.96,
+  "word": "même",
+  "p": 1.0
+ },
+ {
+  "start": 33.96,
+  "end": 34.46,
+  "word": "répété,",
+  "p": 1.0
+ },
+ {
+  "start": 34.58,
+  "end": 35.02,
+  "word": "que",
+  "p": 1.0
+ },
+ {
+  "start": 35.02,
+  "end": 35.28,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 35.28,
+  "end": 35.64,
+  "word": "aviez",
+  "p": 1.0
+ },
+ {
+  "start": 35.64,
+  "end": 35.96,
+  "word": "été",
+  "p": 1.0
+ },
+ {
+  "start": 35.96,
+  "end": 36.08,
+  "word": "en",
+  "p": 0.95
+ },
+ {
+  "start": 36.08,
+  "end": 36.24,
+  "word": "quelque",
+  "p": 1.0
+ },
+ {
+  "start": 36.24,
+  "end": 36.54,
+  "word": "sorte",
+  "p": 1.0
+ },
+ {
+  "start": 36.54,
+  "end": 36.72,
+  "word": "l",
+  "p": 0.66
+ },
+ {
+  "start": 36.72,
+  "end": 37.04,
+  "word": "'appât",
+  "p": 0.94
+ },
+ {
+  "start": 37.04,
+  "end": 37.52,
+  "word": "dont",
+  "p": 1.0
+ },
+ {
+  "start": 37.52,
+  "end": 37.68,
+  "word": "se",
+  "p": 0.63
+ },
+ {
+  "start": 37.68,
+  "end": 37.88,
+  "word": "serait",
+  "p": 1.0
+ },
+ {
+  "start": 37.88,
+  "end": 38.18,
+  "word": "servi",
+  "p": 1.0
+ },
+ {
+  "start": 38.18,
+  "end": 38.38,
+  "word": "votre",
+  "p": 1.0
+ },
+ {
+  "start": 38.38,
+  "end": 38.7,
+  "word": "mari",
+  "p": 1.0
+ },
+ {
+  "start": 38.7,
+  "end": 38.88,
+  "word": "pour",
+  "p": 1.0
+ },
+ {
+  "start": 38.88,
+  "end": 39.26,
+  "word": "attirer",
+  "p": 1.0
+ },
+ {
+  "start": 39.26,
+  "end": 39.84,
+  "word": "Rasputine",
+  "p": 0.75
+ },
+ {
+  "start": 39.84,
+  "end": 40.02,
+  "word": "chez",
+  "p": 1.0
+ },
+ {
+  "start": 40.02,
+  "end": 40.28,
+  "word": "lui",
+  "p": 1.0
+ },
+ {
+  "start": 40.28,
+  "end": 40.38,
+  "word": "le",
+  "p": 0.99
+ },
+ {
+  "start": 40.38,
+  "end": 40.6,
+  "word": "soir",
+  "p": 1.0
+ },
+ {
+  "start": 40.6,
+  "end": 40.78,
+  "word": "du",
+  "p": 1.0
+ },
+ {
+  "start": 40.78,
+  "end": 41.16,
+  "word": "meurtre.",
+  "p": 1.0
+ },
+ {
+  "start": 41.24,
+  "end": 41.32,
+  "word": "Est",
+  "p": 0.97
+ },
+ {
+  "start": 41.32,
+  "end": 41.44,
+  "word": "-ce",
+  "p": 1.0
+ },
+ {
+  "start": 41.44,
+  "end": 41.68,
+  "word": "exact",
+  "p": 1.0
+ },
+ {
+  "start": 41.68,
+  "end": 42.04,
+  "word": "?",
+  "p": 1.0
+ },
+ {
+  "start": 42.04,
+  "end": 42.28,
+  "word": "C",
+  "p": 0.61
+ },
+ {
+  "start": 42.28,
+  "end": 42.4,
+  "word": "'est",
+  "p": 1.0
+ },
+ {
+  "start": 42.4,
+  "end": 42.56,
+  "word": "pas",
+  "p": 1.0
+ },
+ {
+  "start": 42.56,
+  "end": 42.82,
+  "word": "vrai",
+  "p": 1.0
+ },
+ {
+  "start": 42.82,
+  "end": 42.96,
+  "word": "du",
+  "p": 1.0
+ },
+ {
+  "start": 42.96,
+  "end": 43.22,
+  "word": "tout.",
+  "p": 1.0
+ },
+ {
+  "start": 44.18,
+  "end": 44.58,
+  "word": "Pourquoi",
+  "p": 1.0
+ },
+ {
+  "start": 44.58,
+  "end": 44.92,
+  "word": "?",
+  "p": 1.0
+ },
+ {
+  "start": 44.92,
+  "end": 45.4,
+  "word": "Parce",
+  "p": 1.0
+ },
+ {
+  "start": 45.4,
+  "end": 45.52,
+  "word": "que",
+  "p": 1.0
+ },
+ {
+  "start": 45.52,
+  "end": 45.6,
+  "word": "je",
+  "p": 1.0
+ },
+ {
+  "start": 45.6,
+  "end": 45.72,
+  "word": "n",
+  "p": 1.0
+ },
+ {
+  "start": 45.72,
+  "end": 45.86,
+  "word": "'étais",
+  "p": 1.0
+ },
+ {
+  "start": 45.86,
+  "end": 46.14,
+  "word": "même",
+  "p": 1.0
+ },
+ {
+  "start": 46.14,
+  "end": 46.36,
+  "word": "pas",
+  "p": 1.0
+ },
+ {
+  "start": 46.36,
+  "end": 46.52,
+  "word": "là",
+  "p": 1.0
+ },
+ {
+  "start": 46.52,
+  "end": 46.7,
+  "word": "-bas.",
+  "p": 1.0
+ },
+ {
+  "start": 46.96,
+  "end": 47.36,
+  "word": "Vous",
+  "p": 0.72
+ },
+ {
+  "start": 47.36,
+  "end": 47.42,
+  "word": "n",
+  "p": 0.77
+ },
+ {
+  "start": 47.42,
+  "end": 47.58,
+  "word": "'étiez",
+  "p": 0.96
+ },
+ {
+  "start": 47.58,
+  "end": 47.8,
+  "word": "pas,",
+  "p": 1.0
+ },
+ {
+  "start": 47.86,
+  "end": 48.06,
+  "word": "vous",
+  "p": 0.51
+ },
+ {
+  "start": 48.06,
+  "end": 48.6,
+  "word": "étiez",
+  "p": 0.97
+ },
+ {
+  "start": 48.6,
+  "end": 48.7,
+  "word": "en",
+  "p": 0.81
+ },
+ {
+  "start": 48.7,
+  "end": 49.04,
+  "word": "Crimée.",
+  "p": 0.97
+ },
+ {
+  "start": 50.12,
+  "end": 50.7,
+  "word": "Prince,",
+  "p": 0.95
+ },
+ {
+  "start": 50.7,
+  "end": 51.28,
+  "word": "au",
+  "p": 1.0
+ },
+ {
+  "start": 51.28,
+  "end": 51.56,
+  "word": "soir",
+  "p": 1.0
+ },
+ {
+  "start": 51.56,
+  "end": 51.68,
+  "word": "de",
+  "p": 1.0
+ },
+ {
+  "start": 51.68,
+  "end": 51.86,
+  "word": "votre",
+  "p": 1.0
+ },
+ {
+  "start": 51.86,
+  "end": 52.26,
+  "word": "vie,",
+  "p": 1.0
+ },
+ {
+  "start": 52.4,
+  "end": 53.46,
+  "word": "lorsque",
+  "p": 1.0
+ },
+ {
+  "start": 53.46,
+  "end": 53.76,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 53.76,
+  "end": 54.32,
+  "word": "repensez",
+  "p": 1.0
+ },
+ {
+  "start": 54.32,
+  "end": 54.38,
+  "word": "à",
+  "p": 1.0
+ },
+ {
+  "start": 54.38,
+  "end": 54.92,
+  "word": "Rasputin,",
+  "p": 0.86
+ },
+ {
+  "start": 55.12,
+  "end": 55.92,
+  "word": "quel",
+  "p": 0.76
+ },
+ {
+  "start": 55.92,
+  "end": 56.42,
+  "word": "sentiment",
+  "p": 1.0
+ },
+ {
+  "start": 56.42,
+  "end": 56.9,
+  "word": "éprouvez",
+  "p": 1.0
+ },
+ {
+  "start": 56.9,
+  "end": 56.98,
+  "word": "-vous",
+  "p": 1.0
+ },
+ {
+  "start": 56.98,
+  "end": 57.08,
+  "word": "à",
+  "p": 1.0
+ },
+ {
+  "start": 57.08,
+  "end": 57.2,
+  "word": "son",
+  "p": 1.0
+ },
+ {
+  "start": 57.2,
+  "end": 57.52,
+  "word": "égard",
+  "p": 1.0
+ },
+ {
+  "start": 57.52,
+  "end": 57.98,
+  "word": "?",
+  "p": 0.44
+ },
+ {
+  "start": 57.98,
+  "end": 58.34,
+  "word": "Le",
+  "p": 1.0
+ },
+ {
+  "start": 58.34,
+  "end": 58.94,
+  "word": "dégoût.",
+  "p": 1.0
+ },
+ {
+  "start": 59.8,
+  "end": 60.38,
+  "word": "Aviez",
+  "p": 0.96
+ },
+ {
+  "start": 60.38,
+  "end": 60.48,
+  "word": "-vous",
+  "p": 1.0
+ },
+ {
+  "start": 60.48,
+  "end": 60.58,
+  "word": "un",
+  "p": 1.0
+ },
+ {
+  "start": 60.58,
+  "end": 61.0,
+  "word": "intérêt",
+  "p": 1.0
+ },
+ {
+  "start": 61.0,
+  "end": 61.64,
+  "word": "personnel",
+  "p": 1.0
+ },
+ {
+  "start": 61.64,
+  "end": 62.1,
+  "word": "au",
+  "p": 0.99
+ },
+ {
+  "start": 62.1,
+  "end": 62.34,
+  "word": "meurtre",
+  "p": 1.0
+ },
+ {
+  "start": 62.34,
+  "end": 62.48,
+  "word": "de",
+  "p": 1.0
+ },
+ {
+  "start": 62.48,
+  "end": 63.02,
+  "word": "Rasputin",
+  "p": 1.0
+ },
+ {
+  "start": 63.02,
+  "end": 63.46,
+  "word": "?",
+  "p": 1.0
+ },
+ {
+  "start": 63.46,
+  "end": 63.72,
+  "word": "En",
+  "p": 0.72
+ },
+ {
+  "start": 63.72,
+  "end": 64.0,
+  "word": "quoi",
+  "p": 0.94
+ },
+ {
+  "start": 64.0,
+  "end": 64.18,
+  "word": "?",
+  "p": 0.95
+ },
+ {
+  "start": 64.18,
+  "end": 64.72,
+  "word": "Prince,",
+  "p": 0.99
+ },
+ {
+  "start": 64.9,
+  "end": 65.42,
+  "word": "dans",
+  "p": 1.0
+ },
+ {
+  "start": 65.42,
+  "end": 65.56,
+  "word": "des",
+  "p": 1.0
+ },
+ {
+  "start": 65.56,
+  "end": 66.1,
+  "word": "circonstances",
+  "p": 1.0
+ },
+ {
+  "start": 66.1,
+  "end": 66.86,
+  "word": "identiques,",
+  "p": 1.0
+ },
+ {
+  "start": 66.94,
+  "end": 67.68,
+  "word": "si",
+  "p": 1.0
+ },
+ {
+  "start": 67.68,
+  "end": 67.8,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 67.8,
+  "end": 68.02,
+  "word": "aviez",
+  "p": 1.0
+ },
+ {
+  "start": 68.02,
+  "end": 68.14,
+  "word": "à",
+  "p": 1.0
+ },
+ {
+  "start": 68.14,
+  "end": 68.4,
+  "word": "prendre",
+  "p": 1.0
+ },
+ {
+  "start": 68.4,
+  "end": 68.94,
+  "word": "une",
+  "p": 1.0
+ },
+ {
+  "start": 68.94,
+  "end": 69.5,
+  "word": "décision",
+  "p": 1.0
+ },
+ {
+  "start": 69.5,
+  "end": 70.38,
+  "word": "identique,",
+  "p": 1.0
+ },
+ {
+  "start": 70.58,
+  "end": 71.72,
+  "word": "referiez",
+  "p": 0.97
+ },
+ {
+  "start": 71.72,
+  "end": 71.84,
+  "word": "-vous",
+  "p": 1.0
+ },
+ {
+  "start": 71.84,
+  "end": 71.94,
+  "word": "ce",
+  "p": 1.0
+ },
+ {
+  "start": 71.94,
+  "end": 72.02,
+  "word": "que",
+  "p": 1.0
+ },
+ {
+  "start": 72.02,
+  "end": 72.08,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 72.08,
+  "end": 72.24,
+  "word": "avez",
+  "p": 1.0
+ },
+ {
+  "start": 72.24,
+  "end": 72.54,
+  "word": "fait",
+  "p": 1.0
+ },
+ {
+  "start": 72.54,
+  "end": 72.9,
+  "word": "?",
+  "p": 0.84
+ },
+ {
+  "start": 72.9,
+  "end": 73.46,
+  "word": "Oui.",
+  "p": 1.0
+ },
+ {
+  "start": 73.46,
+  "end": 73.58,
+  "word": "Oui.",
+  "p": 0.38
+ },
+ {
+  "start": 74.24,
+  "end": 74.68,
+  "word": "Toute",
+  "p": 0.95
+ },
+ {
+  "start": 74.68,
+  "end": 74.84,
+  "word": "votre",
+  "p": 1.0
+ },
+ {
+  "start": 74.84,
+  "end": 75.32,
+  "word": "vie,",
+  "p": 1.0
+ },
+ {
+  "start": 75.36,
+  "end": 75.74,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 75.74,
+  "end": 75.92,
+  "word": "avez",
+  "p": 1.0
+ },
+ {
+  "start": 75.92,
+  "end": 76.6,
+  "word": "refusé",
+  "p": 1.0
+ },
+ {
+  "start": 76.6,
+  "end": 76.9,
+  "word": "que",
+  "p": 0.98
+ },
+ {
+  "start": 76.9,
+  "end": 77.02,
+  "word": "l",
+  "p": 1.0
+ },
+ {
+  "start": 77.02,
+  "end": 77.1,
+  "word": "'on",
+  "p": 1.0
+ },
+ {
+  "start": 77.1,
+  "end": 77.52,
+  "word": "réalise",
+  "p": 1.0
+ },
+ {
+  "start": 77.52,
+  "end": 77.62,
+  "word": "des",
+  "p": 1.0
+ },
+ {
+  "start": 77.62,
+  "end": 77.88,
+  "word": "films",
+  "p": 1.0
+ },
+ {
+  "start": 77.88,
+  "end": 78.04,
+  "word": "sur",
+  "p": 1.0
+ },
+ {
+  "start": 78.04,
+  "end": 78.2,
+  "word": "votre",
+  "p": 1.0
+ },
+ {
+  "start": 78.2,
+  "end": 78.56,
+  "word": "histoire.",
+  "p": 1.0
+ },
+ {
+  "start": 78.88,
+  "end": 79.32,
+  "word": "Les",
+  "p": 1.0
+ },
+ {
+  "start": 79.32,
+  "end": 79.7,
+  "word": "films",
+  "p": 1.0
+ },
+ {
+  "start": 79.7,
+  "end": 79.82,
+  "word": "que",
+  "p": 1.0
+ },
+ {
+  "start": 79.82,
+  "end": 79.88,
+  "word": "l",
+  "p": 1.0
+ },
+ {
+  "start": 79.88,
+  "end": 79.96,
+  "word": "'on",
+  "p": 1.0
+ },
+ {
+  "start": 79.96,
+  "end": 80.02,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 80.02,
+  "end": 80.18,
+  "word": "fait",
+  "p": 1.0
+ },
+ {
+  "start": 80.18,
+  "end": 80.3,
+  "word": "sur",
+  "p": 0.99
+ },
+ {
+  "start": 80.3,
+  "end": 80.82,
+  "word": "Rasputin",
+  "p": 0.88
+ },
+ {
+  "start": 80.82,
+  "end": 81.0,
+  "word": "l",
+  "p": 0.82
+ },
+ {
+  "start": 81.0,
+  "end": 81.5,
+  "word": "'ont",
+  "p": 1.0
+ },
+ {
+  "start": 81.5,
+  "end": 81.68,
+  "word": "été",
+  "p": 1.0
+ },
+ {
+  "start": 81.68,
+  "end": 81.88,
+  "word": "sans",
+  "p": 1.0
+ },
+ {
+  "start": 81.88,
+  "end": 82.08,
+  "word": "votre",
+  "p": 1.0
+ },
+ {
+  "start": 82.08,
+  "end": 82.44,
+  "word": "aveu.",
+  "p": 0.99
+ },
+ {
+  "start": 82.76,
+  "end": 83.2,
+  "word": "Et",
+  "p": 0.99
+ },
+ {
+  "start": 83.2,
+  "end": 83.52,
+  "word": "pourtant,",
+  "p": 1.0
+ },
+ {
+  "start": 83.6,
+  "end": 83.7,
+  "word": "pour",
+  "p": 1.0
+ },
+ {
+  "start": 83.7,
+  "end": 83.8,
+  "word": "la",
+  "p": 1.0
+ },
+ {
+  "start": 83.8,
+  "end": 84.08,
+  "word": "première",
+  "p": 1.0
+ },
+ {
+  "start": 84.08,
+  "end": 84.42,
+  "word": "fois,",
+  "p": 1.0
+ },
+ {
+  "start": 84.52,
+  "end": 85.16,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 85.16,
+  "end": 85.76,
+  "word": "autorisez",
+  "p": 1.0
+ },
+ {
+  "start": 85.76,
+  "end": 85.96,
+  "word": "notre",
+  "p": 1.0
+ },
+ {
+  "start": 85.96,
+  "end": 86.44,
+  "word": "film.",
+  "p": 1.0
+ },
+ {
+  "start": 86.68,
+  "end": 87.12,
+  "word": "Et",
+  "p": 1.0
+ },
+ {
+  "start": 87.12,
+  "end": 87.34,
+  "word": "pour",
+  "p": 0.98
+ },
+ {
+  "start": 87.34,
+  "end": 87.48,
+  "word": "la",
+  "p": 1.0
+ },
+ {
+  "start": 87.48,
+  "end": 87.72,
+  "word": "première",
+  "p": 1.0
+ },
+ {
+  "start": 87.72,
+  "end": 88.06,
+  "word": "fois,",
+  "p": 1.0
+ },
+ {
+  "start": 88.1,
+  "end": 88.24,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 88.24,
+  "end": 88.78,
+  "word": "paraissez",
+  "p": 0.96
+ },
+ {
+  "start": 88.78,
+  "end": 88.94,
+  "word": "devant",
+  "p": 1.0
+ },
+ {
+  "start": 88.94,
+  "end": 89.08,
+  "word": "les",
+  "p": 1.0
+ },
+ {
+  "start": 89.08,
+  "end": 89.48,
+  "word": "caméras.",
+  "p": 1.0
+ },
+ {
+  "start": 90.26,
+  "end": 90.7,
+  "word": "Prince",
+  "p": 1.0
+ },
+ {
+  "start": 90.7,
+  "end": 91.34,
+  "word": "Yusupov,",
+  "p": 0.94
+ },
+ {
+  "start": 91.48,
+  "end": 92.08,
+  "word": "pourquoi",
+  "p": 1.0
+ },
+ {
+  "start": 92.08,
+  "end": 92.54,
+  "word": "?",
+  "p": 0.68
+ },
+ {
+  "start": 92.54,
+  "end": 93.14,
+  "word": "Parce",
+  "p": 0.78
+ },
+ {
+  "start": 93.14,
+  "end": 93.34,
+  "word": "que",
+  "p": 1.0
+ },
+ {
+  "start": 93.34,
+  "end": 93.5,
+  "word": "les",
+  "p": 1.0
+ },
+ {
+  "start": 93.5,
+  "end": 93.84,
+  "word": "autres",
+  "p": 0.96
+ },
+ {
+  "start": 93.84,
+  "end": 94.28,
+  "word": "films",
+  "p": 1.0
+ },
+ {
+  "start": 94.28,
+  "end": 94.5,
+  "word": "ne",
+  "p": 0.99
+ },
+ {
+  "start": 94.5,
+  "end": 95.14,
+  "word": "racontaient",
+  "p": 0.99
+ },
+ {
+  "start": 95.14,
+  "end": 95.36,
+  "word": "pas",
+  "p": 1.0
+ },
+ {
+  "start": 95.36,
+  "end": 95.54,
+  "word": "la",
+  "p": 1.0
+ },
+ {
+  "start": 95.54,
+  "end": 95.96,
+  "word": "vraie",
+  "p": 1.0
+ },
+ {
+  "start": 95.96,
+  "end": 96.38,
+  "word": "histoire.",
+  "p": 1.0
+ },
+ {
+  "start": 96.92,
+  "end": 97.36,
+  "word": "L",
+  "p": 0.96
+ },
+ {
+  "start": 97.36,
+  "end": 97.5,
+  "word": "'homme",
+  "p": 1.0
+ },
+ {
+  "start": 97.5,
+  "end": 97.64,
+  "word": "qui",
+  "p": 1.0
+ },
+ {
+  "start": 97.64,
+  "end": 97.84,
+  "word": "vient",
+  "p": 1.0
+ },
+ {
+  "start": 97.84,
+  "end": 97.88,
+  "word": "de",
+  "p": 1.0
+ },
+ {
+  "start": 97.88,
+  "end": 97.94,
+  "word": "vous",
+  "p": 1.0
+ },
+ {
+  "start": 97.94,
+  "end": 98.3,
+  "word": "parler,",
+  "p": 1.0
+ },
+ {
+  "start": 98.48,
+  "end": 99.26,
+  "word": "l",
+  "p": 0.99
+ },
+ {
+  "start": 99.26,
+  "end": 99.44,
+  "word": "'homme",
+  "p": 1.0
+ },
+ {
+  "start": 99.44,
+  "end": 99.6,
+  "word": "qui",
+  "p": 1.0
+ },
+ {
+  "start": 99.6,
+  "end": 99.68,
+  "word": "a",
+  "p": 1.0
+ },
+ {
+  "start": 99.68,
+  "end": 99.92,
+  "word": "tué",
+  "p": 1.0
+ },
+ {
+  "start": 99.92,
+  "end": 100.54,
+  "word": "Rasputin,",
+  "p": 0.85
+ },
+ {
+  "start": 101.18,
+  "end": 101.62,
+  "word": "cet",
+  "p": 0.99
+ },
+ {
+  "start": 101.62,
+  "end": 101.88,
+  "word": "homme",
+  "p": 1.0
+ },
+ {
+  "start": 101.88,
+  "end": 102.04,
+  "word": "-là",
+  "p": 0.95
+ },
+ {
+  "start": 102.04,
+  "end": 102.14,
+  "word": "va",
+  "p": 1.0
+ },
+ {
+  "start": 102.14,
+  "end": 102.48,
+  "word": "maintenant",
+  "p": 1.0
+ },
+ {
+  "start": 102.48,
+  "end": 103.42,
+  "word": "interroger",
+  "p": 1.0
+ },
+ {
+  "start": 103.42,
+  "end": 103.54,
+  "word": "ses",
+  "p": 1.0
+ },
+ {
+  "start": 103.54,
+  "end": 104.02,
+  "word": "souvenirs.",
+  "p": 1.0
+ }
+]

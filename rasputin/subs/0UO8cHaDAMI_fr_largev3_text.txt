@@ -1,0 +1,28 @@
+язык: fr (принудительно), модель: large-v3
+
+[00:00:00 - 00:00:04] Prince Felix Yusupov, vous avez tué Rasputin.
+[00:00:05 - 00:00:05] Oui.
+[00:00:06 - 00:00:07] Quel âge avez-vous, prince?
+[00:00:08 - 00:00:10] Près de quatre-vingt.
+[00:00:10 - 00:00:12] Quel âge aviez-vous quand vous avez tué Rasputin?
+[00:00:13 - 00:00:14] Vingt-neuf.
+[00:00:16 - 00:00:18] Prince, appartenez-vous à la famille impériale russe?
+[00:00:20 - 00:00:24] Non, mais ma femme est la nièce de l'empereur Nicolas II.
+[00:00:25 - 00:00:28] Princesse, étiez-vous au courant du projet de votre mari?
+[00:00:28 - 00:00:29] Oui, j'étais au grand.
+[00:00:30 - 00:00:31] L'aviez-vous approuvé ?
+[00:00:31 - 00:00:32] Oui.
+[00:00:32 - 00:00:42] Princesse, on a dit, on a même répété, que vous aviez été en quelque sorte l'appât dont se serait servi votre mari pour attirer Rasputine chez lui le soir du meurtre. Est-ce exact ?
+[00:00:42 - 00:00:43] C'est pas vrai du tout.
+[00:00:44 - 00:00:44] Pourquoi ?
+[00:00:44 - 00:00:49] Parce que je n'étais même pas là-bas. Vous n'étiez pas, vous étiez en Crimée.
+[00:00:50 - 00:00:57] Prince, au soir de votre vie, lorsque vous repensez à Rasputin, quel sentiment éprouvez-vous à son égard ?
+[00:00:57 - 00:00:58] Le dégoût.
+[00:00:59 - 00:01:03] Aviez-vous un intérêt personnel au meurtre de Rasputin ?
+[00:01:03 - 00:01:04] En quoi ?
+[00:01:04 - 00:01:12] Prince, dans des circonstances identiques, si vous aviez à prendre une décision identique, referiez-vous ce que vous avez fait ?
+[00:01:12 - 00:01:13] Oui.
+[00:01:13 - 00:01:32] Oui. Toute votre vie, vous avez refusé que l'on réalise des films sur votre histoire. Les films que l'on a fait sur Rasputin l'ont été sans votre aveu. Et pourtant, pour la première fois, vous autorisez notre film. Et pour la première fois, vous paraissez devant les caméras. Prince Yusupov, pourquoi ?
+[00:01:32 - 00:01:36] Parce que les autres films ne racontaient pas la vraie histoire.
+[00:01:36 - 00:01:40] L'homme qui vient de vous parler, l'homme qui a tué Rasputin,
+[00:01:41 - 00:01:44] cet homme-là va maintenant interroger ses souvenirs.
