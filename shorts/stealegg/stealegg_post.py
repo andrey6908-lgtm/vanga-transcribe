@@ -7,7 +7,7 @@ import json, os, subprocess, sys, time, urllib.request
 URL = os.environ.get("VOICEGEN_API_URL", "https://api.qw1voicegencore.pro").rstrip("/")
 KEY = os.environ.get("VOICEGEN_API_KEY", "")
 EL_VOICE = "UHtKhv2fcg9KFkCkqRi1"   # голос английского канала (как в vvpen)
-SPEED = 105.0
+SPEED = 115.0   # короткие реплики под шортс — быстрее, чем у объяснялки (105)
 W, H = 1080, 1920
 # окно с лицом: 4:3, внизу слева, над игровой панелью
 FW, FH, FX, FY, BORDER = 450, 300, 36, 1350, 4   # окно 3:2
@@ -23,8 +23,8 @@ PROJECTS = {
   # новый тайминг: 0–1 старт, 1–1.83 покупка, 1.83–2.83 персонаж, 3.33–3.9 панель 3x, 3.9–5.7 Boom/Bam, 5.95–6.62 поле, 6.62–8.12 Гаргулья, 8.12–10.76 Бронто
   FACE=[(0.00, 1.83, "fc/calm.mov", 1.0), (1.83, 3.90, "fc/point.mov", 0.5),
         (3.90, 6.62, "fc/calm.mov", 3.2), (6.62, 99.0, "fc/fists.mov", 1.0)],
-  VOICE=[(0.15, "Two eggs. 380 each."), (1.90, "Let's open them."),
-         (6.70, "A SECRET gargoyle?! 206 million a second!"), (8.40, "And the second one... not bad either.")]),
+  VOICE=[(0.15, "Two eggs."), (1.90, "Let's open them."),
+         (6.70, "Secret gargoyle! 206 million a second!"), (9.90, "And a Bronto.")]),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 else "H_mozaika"
 SRC = f"out/{NAME}.mp4"
