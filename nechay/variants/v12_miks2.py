@@ -457,7 +457,8 @@ def t_shutter_in(row, tt, d, t):
     кадр» по Г15) — первые ~5% живого плана видны уже в первом кадре."""
     cur = _finish(_live(row["src"][0], tt, d), t)
     prev = Image.new("RGB", (W, H), GRAPHITE)
-    frac = C.clamp(0.05 + tt / max(d, 0.1) * 0.95)
+    # floor 0.05 всё ещё давал яркость ~20.6 на пробе t=19.0 (прогон 53184874717) — поднят до 0.11
+    frac = C.clamp(0.11 + tt / max(d, 0.1) * 0.89)
     x = max(1, int(frac * W))
     a = np.asarray(prev, np.uint8)
     b = np.asarray(cur, np.uint8)
