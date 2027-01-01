@@ -104,10 +104,11 @@ def stat_card(d, x, y, w, h, t, label, value, color=CYAN, ikon=None, sub=None):
         icon(d, ikon, x - w * 0.3, y, min(h * 0.3, 54), color, a)
     f = font(30, 700)
     d.text(((x - w * 0.12) * S, (y - h * 0.16) * S), label, font=f, anchor="lm", fill=GREY + (a,))
-    fv = font(52, 800)
+    # его правка (KONF_013/014): значение -12% (52->46) и подпись ниже (0.37h->0.40h) — касались
+    fv = font(46, 800)
     d.text(((x - w * 0.12) * S, (y + h * 0.16) * S), value, font=fv, anchor="lm", fill=color + (a,))
     if sub:
-        d.text(((x - w * 0.12) * S, (y + h * 0.37) * S), sub, font=font(24, 600), anchor="lm", fill=GREY + (a,))
+        d.text(((x - w * 0.12) * S, (y + h * 0.40) * S), sub, font=font(24, 600), anchor="lm", fill=GREY + (a,))
 
 
 def bars(d, x0, y0, w, h, data, t, maxv=None, title=None, fmt=lambda v: money(v)):
@@ -182,9 +183,13 @@ CITIES01 = ["hronika_nyu_york", "foto_shanhay", "foto_dubay", "hronika_berlin", 
 def s01(d, t, D):
     """«Вот цифра, которую повторяют в каждых новостях» — эфир, цифра, непонимание."""
     fx = {"tone": (6, 10, 26), "energy": 0.8}
-    # КОМБИ: города мира за цифрой — приглушённый фон, смена города каждые ~1,2 с
+    # КОМБИ: города мира за цифрой — приглушённый фон, смена города каждые ~1,2 с. Фон — ПЕРЕД
+    # частицами (частицы поверх фона, как в v1 поверх градиента), а текст/окна — после обоих
+    # (его правка «частицы под текстом/окнами»; полнокадровый фон — это не текст и не окно, его
+    # не трогаем, иначе частицы совсем пропадают под непрозрачным кадром).
     city = CITIES01[min(len(CITIES01) - 1, int(t / 1.2))]
     realnoe.fon(d, city, t % 1.2, 1.2, dim=0.45, tone=(20, 60, 120))
+    DUST.draw(d, t, 0.55)
     ticker(d, t, HEADLINES, 58)
     # пачка заголовков-плашек влетает и гаснет
     for i, (txt, yy) in enumerate([("ВВП ВЫРОС", 250), ("ВВП УПАЛ", 330), ("РОСТ ВВП ЗАМЕДЛИЛСЯ", 410)]):
@@ -219,13 +224,13 @@ def s01(d, t, D):
     if t > 5.0:
         lower_third(d, seg(t, 5.0, D), "и почти никто не понимает, что она значит", 985, RED)
     fx["chroma"] = 0.5 * max(0.0, 1 - abs(t - 1.95) / 0.25)
-    DUST.draw(d, t, 0.55)
     return fx
 
 
 def s02(d, t, D):
     """Расшифровка: три буквы → три слова → «чек страны за год»."""
     fx = {"tone": (8, 14, 34), "energy": 1.0}
+    DUST.draw(d, t, 0.4)
     words = [("В", "Валовой", "всё целиком, без вычетов"),
              ("В", "Внутренний", "только внутри страны"),
              ("П", "Продукт", "товары и услуги")]
@@ -270,13 +275,13 @@ def s02(d, t, D):
                 d.text(((x0 + wq / 2 - 32) * S, (y0 + 500 + dy) * S), "= ВВП", font=font(38, 800), anchor="rm", fill=(190, 140, 10, int(255 * pt)))
     if t > 5.2:
         lower_third(d, seg(t, 5.2, D), "ВВП = всё, что страна произвела за год", 985, GOLD)
-    DUST.draw(d, t, 0.4)
     return fx
 
 
 def s03(d, t, D):
-    """Пекарь: хлеб за сто рублей — первая запись в чеке страны."""
+    """Пекарь: хлеб за сто долларов — первая запись в чеке страны."""
     fx = {"tone": (16, 12, 6), "energy": 0.7}
+    COINS.draw(d, t * 0.4, 0.35)
     floor = 880
     # КОМБИ: окно над кассой (1290-1890,110-450) — его зона круга 3, свободна от «ЗАПИСИ В ЧЕКЕ
     # СТРАНЫ»/«+100$ В ВВП» (gate ниже). ПЕКАРНЯ до слова «продал» (2,76 с — из таймкода слова
@@ -337,7 +342,6 @@ def s03(d, t, D):
             badge(d, 960, 150, "+ 100 $ В ВВП", MINT, seg(t, 4.2, 4.7))
     if t > 5.1:
         lower_third(d, seg(t, 5.1, D), "произвёл и продал → попало в ВВП", 1000, MINT)
-    COINS.draw(d, t * 0.4, 0.35)
     return fx
 
 
@@ -389,11 +393,13 @@ def s04(d, t, D):
 def s05(d, t, D):
     """Сложение всей страны: сетка дел → одна цифра."""
     fx = {"tone": (10, 18, 40), "energy": 1.2}
+    DUST.draw(d, t, 0.5)
     kinds = ["bread", "scissors", "med", "code", "steel", "truck", "house", "cart", "book", "wheat", "chip", "plane", "oil", "cup"]
     cols = [GOLD, CYAN, MINT, VIOLET, CYAN, GOLD, MINT, CYAN, VIOLET, GOLD, CYAN, MINT, GOLD, VIOLET]
     nx, ny = 12, 5
     gx0, gy0, gw, gh = 300, 300, 1320, 420
-    shrink = ease_in(seg(t, 5.0, 6.2), 2)
+    # его правка (KONF_005/006): сетка должна полностью свернуться ДО счётчика (t>5.6) — было 6.2
+    shrink = ease_in(seg(t, 5.0, 5.6), 2)
     for j in range(ny):
         for i in range(nx):
             k = j * nx + i
@@ -411,12 +417,12 @@ def s05(d, t, D):
         tt = t - 5.6
         big_number(d, 520, 110, tt, 230, GOLD, " ТРЛН $", "РАБОТА СТРАНЫ, ПРЕВРАЩЁННАЯ В ОДНУ ЦИФРУ")
         if tt > 1.4:
-            badge(d, 660, 700, "ЭТО НЕ ДЕНЬГИ В БАНКЕ", RED, seg(tt, 1.4, 1.9))
-            badge(d, 1270, 700, "ЭТО СДЕЛАННАЯ РАБОТА", MINT, seg(tt, 1.7, 2.2))
+            # его правка (KONF_007/008): бейджи ниже на 16 px — касались заголовка
+            badge(d, 660, 716, "ЭТО НЕ ДЕНЬГИ В БАНКЕ", RED, seg(tt, 1.4, 1.9))
+            badge(d, 1270, 716, "ЭТО СДЕЛАННАЯ РАБОТА", MINT, seg(tt, 1.7, 2.2))
     else:
         d.text((960 * S, 190 * S), "СЛОЖИ ВСЁ, ЧТО СТРАНА СДЕЛАЛА ЗА ГОД", font=font(44, 800), anchor="mm",
                fill=WHITE + (int(235 * ease_out(seg(t, 0.2, 0.8))),))
-    DUST.draw(d, t, 0.5)
     fx["flash"] = 0.22 * max(0.0, 1 - abs(t - 5.75) / 0.14)
     return fx
 
@@ -509,7 +515,8 @@ def s08(d, t, D):
     jitter = math.sin(t * 22) * 3 * max(0.0, 1 - seg(t, 3.4, 4.0))
     f = font(150, 800, True)
     d.text((960 * S, (640 + jitter) * S), trl(110), font=f, anchor="mm", fill=GOLD + (255,))
-    d.text((960 * S, 730 * S), "ВВП СТРАНЫ", font=font(32, 700), anchor="mm", fill=GREY + (255,))
+    # его правка (KONF_009): подпись ниже на 16 px — задевала цифру (геометрия v1 была тесной)
+    d.text((960 * S, 746 * S), "ВВП СТРАНЫ", font=font(32, 700), anchor="mm", fill=GREY + (255,))
     if t > 2.6:
         p = seg(t, 2.6, 3.3)
         d.text((960 * S, 470 * S), "БЫЛО 110 ТРЛН   →   СТАЛО 110 ТРЛН", font=font(42, 700), anchor="mm",
@@ -572,6 +579,7 @@ def s09(d, t, D):
 def s10(d, t, D):
     """Те же пирожки на рынке — и это уже экономика страны."""
     fx = {"tone": (10, 22, 30), "energy": 1.0}
+    COINS.draw(d, t * 0.5, 0.4)
     floor = 870
     p = spring(seg(t, 0.0, 0.6))
     a = int(255 * p)
@@ -608,7 +616,6 @@ def s10(d, t, D):
         badge(d, 1120, 345, "ТЕПЕРЬ ЭТО ВВП", MINT, seg(t, 3.5, 4.0))
     if t > 4.2:
         lower_third(d, seg(t, 4.2, D), "те же пирожки, та же бабушка — но появился рынок", 1000, MINT)
-    COINS.draw(d, t * 0.5, 0.4)
     return fx
 
 
@@ -740,6 +747,7 @@ def s13(d, t, D):
 def s14(d, t, D):
     """Весы: созидание и беда дают одну и ту же цифру."""
     fx = {"tone": (16, 14, 30), "energy": 0.7}
+    DUST.draw(d, t, 0.4)
     title_block(d, 180, "ВВП НЕ ОТЛИЧАЕТ ОДНО ОТ ДРУГОГО", None, min(1.0, t / 1.0), 54)
     cy = 620
     p = spring(seg(t, 0.4, 1.1))
@@ -768,7 +776,6 @@ def s14(d, t, D):
         d.text((960 * S, (cy + 170) * S), "=", font=font(int(54 * pe), 800), anchor="mm", fill=WHITE + (int(255 * pe),))
     if t > 3.6:
         badge(d, 960, 930, "ОН ПРОСТО СЧИТАЕТ ОБОРОТЫ", VIOLET, seg(t, 3.6, 4.1))
-    DUST.draw(d, t, 0.4)
     return fx
 
 
@@ -779,7 +786,8 @@ def s15(d, t, D):
     p = spring(seg(t, 0.05, 0.55))
     d.text((960 * S, 320 * S), big, font=font(int(118 * (0.75 + 0.25 * p)), 800, True), anchor="mm",
            fill=GOLD + (int(255 * clamp(p)),))
-    d.text((960 * S, 395 * S), "ВВП ВСЕЙ СТРАНЫ", font=font(30, 700), anchor="mm", fill=GREY + (int(255 * p),))
+    # его правка (KONF_011): подпись ниже на 16 px — задевала цифру
+    d.text((960 * S, 411 * S), "ВВП ВСЕЙ СТРАНЫ", font=font(30, 700), anchor="mm", fill=GREY + (int(255 * p),))
     if t > 0.9:
         pl = ease_out(seg(t, 0.9, 1.3))
         line(d, (640, 470), (640 + 640 * pl, 470), WHITE + (230,), 6)
@@ -846,6 +854,7 @@ def s16(d, t, D):
 def s17(d, t, D):
     """Китай и Люксембург: два разных рейтинга из одной цифры."""
     fx = {"tone": (12, 18, 36), "energy": 1.0}
+    DUST.draw(d, t, 0.35)
     title_block(d, 150, "ОДНА ЦИФРА — ДВА РАЗНЫХ ОТВЕТА", None, min(1.0, t / 0.9), 50)
     # КОМБИ: окно над каждым графиком — улица того же города/страны, пока растут его столбики
     S17_OCC = [(210, 110, 1710, 182), (180, 320, 880, 372), (1040, 320, 1740, 372)]
@@ -865,7 +874,6 @@ def s17(d, t, D):
         badge(d, 960, 960, "БОЛЬШАЯ ЭКОНОМИКА ≠ БОГАТЫЕ ЛЮДИ", GOLD, seg(t, 6.6, 7.1))
     if t > 7.6:
         lower_third(d, seg(t, 7.6, D), "поэтому всегда смотри, какой именно ВВП называют", 1030, CYAN)
-    DUST.draw(d, t, 0.35)
     return fx
 
 
@@ -910,7 +918,7 @@ def s18(d, t, D):
 
 
 def s19(d, t, D):
-    """Надутый воздух: шар «ВВП в рублях» прокалывают, остаётся реальный рост."""
+    """Надутый воздух: шар «ВВП в деньгах» прокалывают, остаётся реальный рост."""
     fx = {"tone": (14, 20, 34), "energy": 0.9}
     cx, cy = 700, 520
     # шар надувается
@@ -950,7 +958,7 @@ def s19(d, t, D):
         d.text((cx * S, (cy + 160) * S), "РЕАЛЬНЫЙ РОСТ", font=font(30, 700), anchor="mm", fill=MINT + (int(255 * pa),))
     # правая колонка: номинальный vs реальный
     if t > 1.2:
-        stat_card(d, 1420, 400, 620, 150, seg(t, 1.2, 1.9), "НОМИНАЛЬНЫЙ ВВП", "просто в рублях", RED, "oil",
+        stat_card(d, 1420, 400, 620, 150, seg(t, 1.2, 1.9), "НОМИНАЛЬНЫЙ ВВП", "просто в деньгах", RED, "oil",
                   "растёт вместе с ценами")
     if t > 5.2:
         stat_card(d, 1420, 620, 620, 150, seg(t, 5.2, 5.9), "РЕАЛЬНЫЙ ВВП", "очищен от цен", MINT, "wheat",
@@ -966,6 +974,7 @@ def s19(d, t, D):
 def s20(d, t, D):
     """Спидометр страны."""
     fx = {"tone": (10, 20, 40), "energy": 1.1}
+    DUST.draw(d, t, 0.4)
     cx, cy, r = 960, 640, 300
     p = spring(seg(t, 0.05, 0.6))
     if p > 0.02:
@@ -994,13 +1003,13 @@ def s20(d, t, D):
                fill=WHITE + (int(255 * ease_out(seg(t, 1.0, 1.5))),))
     if t > 3.0:
         badge(d, 960, 1010, "СКОРОСТЬ ОН ПОКАЗЫВАЕТ ЧЕСТНО", MINT, seg(t, 3.0, 3.5))
-    DUST.draw(d, t, 0.4)
     return fx
 
 
 def s21(d, t, D):
     """Но куда вы едете, кто за рулём и чем платите."""
     fx = {"tone": (14, 14, 34), "energy": 0.9}
+    DUST.draw(d, t, 0.3)
     # дорога в перспективе
     hor = 560
     p = ease_out(seg(t, 0, 0.8))
@@ -1027,15 +1036,15 @@ def s21(d, t, D):
     if t > 5.0:
         d.text((960 * S, 1020 * S), "об этом ВВП не говорит ничего", font=font(40, 700), anchor="mm",
                fill=GREY + (int(255 * seg(t, 5.0, 5.5)),))
-    DUST.draw(d, t, 0.3)
     return fx
 
 
 def s22(d, t, D):
     """Возврат в студию новостей — но теперь цифра расшифрована."""
     fx = {"tone": (8, 14, 32), "energy": 1.0}
-    # КОМБИ: приглушённый закат над городом — фон за финальной цифрой и галочкой
+    # КОМБИ: фон — ПЕРЕД частицами (иначе частицы пропадают под непрозрачным кадром, см. s01)
     realnoe.fon(d, "foto_gorod_zakat", t, D, dim=0.45, tone=(20, 60, 120))
+    DUST.draw(d, t, 0.45)
     ticker(d, t, HEADLINES, 58)
     p = spring(seg(t, 0.05, 0.6))
     d.text((960 * S, 290 * S), money(110) + " ТРЛН $", font=font(int(158 * (0.8 + 0.2 * p)), 800, True), anchor="mm",
@@ -1063,13 +1072,15 @@ def s22(d, t, D):
     if t > 5.0:
         d.text((960 * S, 760 * S), "ТЕПЕРЬ ТЫ ПОНИМАЕШЬ, ЧТО ЗА НЕЙ СТОИТ", font=font(46, 800), anchor="mm",
                fill=WHITE + (int(255 * spring(seg(t, 5.0, 5.5))),))
-    DUST.draw(d, t, 0.45)
     return fx
 
 
 def s23(d, t, D):
     """Финал: подписка — до титров, как требует правило."""
     fx = {"tone": (12, 22, 44), "energy": 1.2}
+    COINS.draw(d, t * 0.6, 0.5)
+    DUST.draw(d, t, 0.5)
+    DUST.draw(d, t, 0.6)
     p = spring(seg(t, 0.05, 0.55))
     d.text((960 * S, 400 * S), "ПОДПИШИСЬ", font=font(int(110 * (0.8 + 0.2 * p)), 800), anchor="mm",
            fill=WHITE + (int(255 * clamp(p)),))
@@ -1091,8 +1102,6 @@ def s23(d, t, D):
     if t > 2.4:
         d.text((960 * S, 960 * S), "БЫЛО ПОНЯТНО? ПОСТАВЬ ЛАЙК — ЗНАЧИТ, ДЕЛАЕМ ДАЛЬШЕ", font=font(32, 700),
                anchor="mm", fill=GREY + (int(255 * seg(t, 2.4, 2.9)),))
-    COINS.draw(d, t * 0.6, 0.5)
-    DUST.draw(d, t, 0.5)
     return fx
 
 
@@ -1110,7 +1119,6 @@ def intro(d, t, D):
     if t > 0.8:
         d.text((960 * S, 630 * S), "ПРОСТЫМИ СЛОВАМИ. С ПРИМЕРАМИ.", font=font(40, 700), anchor="mm",
                fill=CYAN + (int(255 * seg(t, 0.8, 1.2)),))
-    DUST.draw(d, t, 0.6)
     fx["flash"] = 0.5 * max(0.0, 1 - t / 0.22)
     fx["chroma"] = 0.6 * max(0.0, 1 - abs(t - 0.08) / 0.2)
     return fx

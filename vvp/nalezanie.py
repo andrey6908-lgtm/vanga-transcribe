@@ -84,6 +84,12 @@ def main():
         pairs = [(texts[a], texts[b]) for a in range(len(texts)) for b in range(a + 1, len(texts))]
         pairs += [(tx, ok) for tx in texts for ok in oknos]
         for A, B in pairs:
+            # его исключение: тот же текст, тот же bbox — это один и тот же элемент, перерисованный
+            # дважды в одном месте (например, подпись слайсера поверх своей же подписи), не конфликт
+            if A["kind"] == B["kind"] == "text" and A["text"] == B["text"]:
+                ar_self = _inter(A["bbox"], B["bbox"])
+                if ar_self >= 0.98 * min(_area(A["bbox"]), _area(B["bbox"])):
+                    continue
             ar = _inter(A["bbox"], B["bbox"])
             if ar <= 0:
                 continue

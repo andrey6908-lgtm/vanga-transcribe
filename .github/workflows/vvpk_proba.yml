@@ -39,3 +39,12 @@ jobs:
           shopt -s nullglob
           f=(out/KONF_*.png)
           if [ ${#f[@]} -gt 0 ]; then gh release upload vvpk-proba "${f[@]}" -R ${{ github.repository }} --clobber; fi
+      - name: гейт «0 пересечений» (обязательный — падает, если в nalezanie.json что-то есть)
+        run: |
+          cd vvp
+          python3 -c "
+          import json, sys
+          c = json.load(open('out/nalezanie.json', encoding='utf-8'))
+          print('конфликтов:', len(c))
+          sys.exit(1 if c else 0)
+          "

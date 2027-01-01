@@ -354,7 +354,7 @@ def counter(d, cx, cy, value, size=150, color=GOLD, suffix="", prefix="", narrow
     return d.textlength(txt, font=f) / S
 
 
-def coin(d, cx, cy, r=22, a=255, face="₽"):
+def coin(d, cx, cy, r=22, a=255, face="$"):
     circle(d, cx, cy, r, fill=(255, 197, 61, a))
     circle(d, cx, cy, r * 0.74, outline=(140, 96, 10, a), width=max(1, r * 0.08))
     f = font(int(r * 1.05), 800)
