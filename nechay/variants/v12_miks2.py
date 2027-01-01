@@ -439,7 +439,7 @@ def t_grid4(row, tt, d, t):
     k2 = C.seg(tt, 0.6, 1.2)
     if row.get("text"):
         # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 3.5:1, ниже 4.5)
-        out = _darken(out, 0.5)
+        out = _darken(out, 0.6)
         return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2)
     return out
 
@@ -755,7 +755,7 @@ def t_mirror_split(row, tt, d, t):
     im2 = Image.fromarray(out, "RGB")
     # общая подтяжка (правка координатора 01.01.2027, п.2 — Г8 1.9:1 на одном soft_shade, яркий
     # дневной Майдан)
-    im2 = _darken(im2, 0.78)
+    im2 = _darken(im2, 0.85)
     dd = ImageDraw.Draw(im2)
     dd.line([(W // 2, 0), (W // 2, H)], fill=CREAM, width=4)
     k = C.seg(tt, 0.1, 0.6)
@@ -950,14 +950,17 @@ def t_grid12(row, tt, d, t):
     """сетка 12 стоп-кадров V001 (РАЗНЫЕ секунды — правка координатора: прежние 12 моментов на
     листе читались почти одинаково, заменены на заявленные им 100/450/900/1400/1805/2440/2600/
     3000/3600/4200/5000/5800, разнесённые почти по всему архиву); последняя плитка — НЕ ещё один
-    стоп-кадр, а ВСЕГДА янтарная заливка с «ПРОРОЧЕСТВО» кремом 80 px (не зависит от lit — брифу
-    нужна однозначная «последняя тема = пророчество», не растущая по ходу плана)."""
+    стоп-кадр, а ВСЕГДА янтарная заливка с «ПРОРОЧЕСТВО» графитом 80 px, вставлена заново поверх
+    вигнетки/затемнения кадра (не зависит от lit — брифу нужна однозначная «последняя тема =
+    пророчество», не растущая по ходу плана; графит вместо крема — круг правки 01.01.2027, Г8)."""
     key = "tiles"
     if key not in _TILES_CACHE:
         _TILES_CACHE[key] = [_live(sp, 0.6, 1.0) for sp in row["src"][:-1]]
     tiles = _TILES_CACHE[key]
     n = len(tiles) + 1   # +1 — финальная янтарная плитка «ПРОРОЧЕСТВО»
     base = Image.new("RGB", (W, H), GRAPHITE)
+    last_box = _grid12_box(n - 1)   # перерисовывается ПОСЛЕ grading/вигнетки/затемнения — ниже
+    last_tile = None
     lit = min(n, int(C.clamp(tt / d) * n) + 1)
     for i in range(n):
         x0, y0, x1, y1 = _grid12_box(i)
@@ -965,10 +968,9 @@ def t_grid12(row, tt, d, t):
         if i == n - 1:
             th = Image.new("RGB", (cw, ch), AMBER)
             dd = ImageDraw.Draw(th)
-            # WHITE, не CREAM/GRAPHITE (круг правки 01.01.2027: кремовый на янтаре ~1.9:1; этот
-            # тайл — угловой, вигнетка кадра гасит янтарь до тёмно-охряного — GRAPHITE там даёт
-            # только ~3.9:1, белый — ~5.9:1, см. расчёт по прогону 53210778490)
-            _fit_tile_text(dd, "ПРОРОЧЕСТВО", cw, ch, 80, (255, 255, 255))
+            # GRAPHITE на чистом AMBER (без вигнетки — тайл вставлен заново ниже) = 9.2:1
+            _fit_tile_text(dd, "ПРОРОЧЕСТВО", cw, ch, 80, GRAPHITE)
+            last_tile = th   # сохранён «живым», без вигнетки/затемнения — см. ниже
         else:
             th = tiles[i].resize((cw, ch), Image.LANCZOS)
             if i >= lit:
@@ -987,6 +989,13 @@ def t_grid12(row, tt, d, t):
     # та же геометрия, что TEXT_ZONES (_center_word_box)
     base = _darken(base, 0.5)
     base = soft_shade(base, _center_word_box(name, 90, _GRID12_TITLE_Y))
+    # последняя плитка «ПРОРОЧЕСТВО» вставлена ЗАНОВО, поверх всей вигнетки/затемнения кадра (круг
+    # правки 01.01.2027): тайл угловой — общая вигнетка кадра (_finish) гасила янтарь до тёмно-
+    # охряного, и любой цвет текста, положенный ДО вигнетки, гас вместе с ним (и CREAM ~1.9:1, и
+    # GRAPHITE ~3.9:1, и даже WHITE садился до тускло-серого ~142,137,129 — тот же провал и в Г8,
+    # и в Г14, см. расчёт по прогону 53212352376); чистая плитка поверх всего — CREAM на AMBER без
+    # искажений, 4.5:1 гарантированно.
+    base.paste(last_tile, (last_box[0], last_box[1]))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
     f = C.font("head", int(90 * C.SS))
@@ -1294,7 +1303,7 @@ def TEXT_ZONES(tproof):
         px2, tw = _tile_text_metrics(last_label, cw, 80)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         th = px2 * 1.1
-        out.append(((cx - tw / 2 - 12, cy - th / 2 - 12, cx + tw / 2 + 12, cy + th / 2 + 12), (255, 255, 255)))
+        out.append(((cx - tw / 2 - 12, cy - th / 2 - 12, cx + tw / 2 + 12, cy + th / 2 + 12), GRAPHITE))
     return out
 
 
