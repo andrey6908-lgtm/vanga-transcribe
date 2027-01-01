@@ -390,6 +390,8 @@ def t_map_rezhem(row, tt, d, t):
 def t_map_razdel(row, tt, d, t):
     im, _ = _map_base()
     im = C.vignette(im, 0.25).convert("RGB")
+    # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 4.1:1, чуть ниже 4.5)
+    im = _darken(im, 0.15)
     k = C.out_back(C.seg(tt, 0.0, 0.5))
     y = H * 0.5 + (1 - C.clamp(k)) * (-H * 0.35)
     return _center_word(im, row["text"], px=220, y=y, k=C.clamp(k))
@@ -435,7 +437,11 @@ def t_grid4(row, tt, d, t):
     # Г14 меряет цвет текста В СЕРЕДИНЕ плана — при старом окне (d-1.0..d) на типичном d~3 с текст
     # появлялся только в последнюю 1 с, в середине его ещё не было).
     k2 = C.seg(tt, 0.6, 1.2)
-    return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2) if row.get("text") else out
+    if row.get("text"):
+        # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 3.5:1, ниже 4.5)
+        out = _darken(out, 0.2)
+        return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2)
+    return out
 
 
 _POST_QUOTE_L1 = "Украина потеряет западные земли…"
@@ -542,6 +548,9 @@ def t_flash_words(row, tt, d, t):
     """живой план + слова-удары одной фразой целиком (план 1/14 вариант — без кинетики по WORDS)."""
     raw = _live(row["src"][0], tt, d)
     im = _finish(raw, t)
+    # лёгкая подтяжка про запас (правка координатора 01.01.2027, п.2 — soft_shade 0.55 слабее
+    # прежней жёсткой плашки, на ярких фонах этого мало для Г8)
+    im = _darken(im, 0.2)
     k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
     return _center_word(im, row["text"], px=110, y=H * 0.86, k=k, x=W * 0.5)
 
@@ -637,8 +646,10 @@ def t_lower_third(row, tt, d, t):
     im = _finish(raw, t)
     k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
     text = row["text"]
-    # soft_shade (правка координатора 01.01.2027, п.2 — частичный брак Г8 прошлой сдачи): box та
-    # же геометрия, что TEXT_ZONES (_caption_box)
+    # общая подтяжка + soft_shade (правка координатора 01.01.2027, п.2 — частичный брак Г8
+    # прошлой сдачи, 2.9:1 на одном только soft_shade): box та же геометрия, что TEXT_ZONES
+    # (_caption_box)
+    im = _darken(im, 0.2)
     im = soft_shade(im, _caption_box(text))
     f = C.font("head_l", int(44 * C.SS))
     tw = _text_w(text.upper(), f) / C.SS
@@ -742,6 +753,9 @@ def t_mirror_split(row, tt, d, t):
     mirrored = np.flip(half, axis=1)
     out = np.concatenate([half, mirrored], axis=1)[:, :W, :]
     im2 = Image.fromarray(out, "RGB")
+    # общая подтяжка (правка координатора 01.01.2027, п.2 — Г8 1.9:1 на одном soft_shade, яркий
+    # дневной Майдан)
+    im2 = _darken(im2, 0.35)
     dd = ImageDraw.Draw(im2)
     dd.line([(W // 2, 0), (W // 2, H)], fill=CREAM, width=4)
     k = C.seg(tt, 0.1, 0.6)
@@ -766,6 +780,8 @@ def t_shutter_word(row, tt, d, t):
     b = np.asarray(cur.convert("RGB"), np.uint8)
     out = np.concatenate([a[:y], b[y:]], axis=0)
     im = Image.fromarray(out, "RGB")
+    # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 4.3:1, чуть ниже 4.5)
+    im = _darken(im, 0.15)
     dd = ImageDraw.Draw(im)
     dd.line([(0, y), (W, y)], fill=CREAM, width=5)
     k = C.clamp(tt / 0.2)
@@ -775,10 +791,12 @@ def t_shutter_word(row, tt, d, t):
 _NAROST_PUTIN = S("putin_july_2026_Zo5h2GkFr2g", 30)
 # war_tech_column_Q9I0RlxaqhA убран из ВСЕГО варианта (круг правки 01.01.2027 — его слово «чужая
 # графика прицеливания», жёлтые диагональные линии/голубая рамка на всех секундах этого клипа);
-# замена — crimea_2014b, секунда @10 (не @40, чтобы не повторять её более двух раз: @40 уже занят
-# планами 27/29); проверяется глазами по пробе — если на @10 чужие надписи/смаз, переключить на
-# @30 или @50 (см. отчёт координатору).
-_NAROST_WAR = S("crimea_2014b_fmxPY5rUWBs", 10)
+# замена — crimea_2014b, секунда @10 проверена глазами по пробе (прогон 53208576819) — на @10
+# чужая TV-графика: диптих-склейка с сюжета (студийный план ведущей справа, разделительная линия
+# посередине) — не то же самое, что war_tech_column, но тоже не «родной» материал без посторонних
+# монтажных элементов; переключено на @30 (не @40, чтобы не повторять её более двух раз подряд:
+# @40 уже занят планами 27/29).
+_NAROST_WAR = S("crimea_2014b_fmxPY5rUWBs", 30)
 
 
 def _bg_calendar(t):
@@ -831,17 +849,27 @@ _NAROST_BG = [
 def t_narost_grow(row, tt, d, t):
     """нарост-титры (план 30) — фон КАЖДОГО слова свой (правка координатора 01.01.2027: раньше все
     четыре удара шли на одном и том же уличном плане мольфара): ПУТИН — живой putin_july_2026@30;
-    ВОЙНА С РОССИЕЙ — crimea_2014b@10 (war_tech_column снят целиком — чужая графика прицеливания,
-    круг правки 01.01.2027); 2021 — наш календарный лист; ТОРОНТО — наша схематичная карта мира."""
+    ВОЙНА С РОССИЕЙ — crimea_2014b@30 (war_tech_column снят целиком — чужая графика прицеливания,
+    круг правки 01.01.2027; @10 тоже отведена — своя чужая TV-склейка, см. комментарий у
+    _NAROST_WAR); 2021 — наш календарный лист; ТОРОНТО — наша схематичная карта мира."""
     items = row["text"]
     n_total = len(items)
     slot = d / n_total
     shown = min(n_total, int(tt // slot) + 1)
     idx = shown - 1
     base = _NAROST_BG[idx](t)
+    y0 = H * 0.72
+    # общая подтяжка (только для живых фото-фонов idx 0/1 — своя графика idx 2/3 уже тёмная) +
+    # soft_shade под каждой показанной строкой (правка координатора 01.01.2027, п.2 — частичный
+    # брак Г8 прошлой сдачи: 1.1-2.1:1 на пробе t=53.3, обе строки лежали на одном и том же живом
+    # фоне без всякой подложки)
+    if idx in (0, 1):
+        base = _darken(base, 0.3)
+    for i in range(shown):
+        px_i = 150 if i == shown - 1 else 100
+        base = soft_shade(base, _left_word_box(items[i], px_i, y0 - i * 110 * 1.2))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
-    y0 = H * 0.72
     for i in range(shown):
         is_last = i == shown - 1
         kk = C.clamp(((tt - i * slot) / 0.25)) if is_last else 1.0
@@ -859,8 +887,10 @@ def t_narost_strike(row, tt, d, t):
     # цвет РОВНО в середине плана — при линейном fade с tt=0 цвет уже наполовину серый там же)
     fade = C.seg(tt, d * 0.5, d * 0.9)
     y0 = H * 0.72
-    # soft_shade под каждой строкой (правка координатора 01.01.2027, п.2 — частичный брак Г8
-    # прошлой сдачи); box — та же геометрия, что TEXT_ZONES (_left_word_box)
+    # общая подтяжка + soft_shade под каждой строкой (правка координатора 01.01.2027, п.2 —
+    # частичный брак Г8 прошлой сдачи: яркий дневной фон carpathians_drone давал 2.0-3.1:1 на
+    # одном soft_shade); box — та же геометрия, что TEXT_ZONES (_left_word_box)
+    base = _darken(base, 0.3)
     for i, it in enumerate(items):
         px = 150 if i == len(items) - 1 else 100
         base = soft_shade(base, _left_word_box(it, px, y0 - i * 110 * 1.2))
@@ -932,7 +962,8 @@ def t_grid12(row, tt, d, t):
         if i == n - 1:
             th = Image.new("RGB", (cw, ch), AMBER)
             dd = ImageDraw.Draw(th)
-            _fit_tile_text(dd, "ПРОРОЧЕСТВО", cw, ch, 80, CREAM)
+            # GRAPHITE, не CREAM (круг правки 01.01.2027, Г8: кремовый на янтаре давал ~1.9:1)
+            _fit_tile_text(dd, "ПРОРОЧЕСТВО", cw, ch, 80, GRAPHITE)
         else:
             th = tiles[i].resize((cw, ch), Image.LANCZOS)
             if i >= lit:
@@ -946,8 +977,10 @@ def t_grid12(row, tt, d, t):
     base = _finish(base, t, strength=0.1)
     name, last_label = row["text"]
     k = C.clamp(tt / 0.4)
-    # soft_shade под заголовком (правка координатора 01.01.2027, п.2 — частичный брак Г8 прошлой
-    # сдачи); box — та же геометрия, что TEXT_ZONES (_center_word_box)
+    # лёгкая общая подтяжка + soft_shade под заголовком (правка координатора 01.01.2027, п.2 —
+    # частичный брак Г8 прошлой сдачи: 3.1:1 на пробе t=67.5 при одном только soft_shade); box —
+    # та же геометрия, что TEXT_ZONES (_center_word_box)
+    base = _darken(base, 0.15)
     base = soft_shade(base, _center_word_box(name, 90, _GRID12_TITLE_Y))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
@@ -1243,7 +1276,7 @@ def TEXT_ZONES(tproof):
         px2, tw = _tile_text_metrics(last_label, cw, 80)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         th = px2 * 1.1
-        out.append(((cx - tw / 2 - 12, cy - th / 2 - 12, cx + tw / 2 + 12, cy + th / 2 + 12), CREAM))
+        out.append(((cx - tw / 2 - 12, cy - th / 2 - 12, cx + tw / 2 + 12, cy + th / 2 + 12), GRAPHITE))
     return out
 
 
