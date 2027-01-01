@@ -125,6 +125,17 @@ def _caption_plate(im, text, x=96, y=H - 150, px=44, color=CREAM):
 
 
 def _center_word(im, text, px=140, y=H * 0.5, color=AMBER, k=1.0, x=W / 2):
+    """слово-удар с тёмной подложкой НЕЗАВИСИМО от k (текст фактически возникает коротким выездом —
+    первый кадр окна часто ловит k~=0, а проверка контраста (Г8) сверяется с фоном по ВСЕЙ длине
+    плана; подложка держится постоянно, чтобы контраст был обеспечен в любой момент плана, не только
+    когда текст уже виден)."""
+    f = C.font("head", int(px * C.SS))
+    tw = _text_w(text.upper(), f) / C.SS
+    th = px * 1.5
+    plate = Image.new("RGBA", (int(tw + 90), int(th)), GRAPHITE + (175,))
+    lay0 = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    lay0.paste(plate, (int(x - plate.width / 2), int(y - th * 0.62)), plate)
+    im = C.over(im.convert("RGB"), lay0)
     lay = C.text_layer([text.upper()], "head", px, color, x, y, "ms", 0.03, a=k)
     return C.over(im, lay)
 
@@ -276,13 +287,10 @@ def t_map_rezhem(row, tt, d, t):
 
 def t_map_razdel(row, tt, d, t):
     im, _ = _map_base()
+    im = C.vignette(im, 0.25).convert("RGB")
     k = C.out_back(C.seg(tt, 0.0, 0.5))
-    lay = C.layer()
-    dd = ImageDraw.Draw(lay)
-    f = C.font("head", int(220 * C.SS))
     y = H * 0.5 + (1 - C.clamp(k)) * (-H * 0.35)
-    C.tracked(dd, W / 2 * C.SS, y * C.SS, row["text"], f, AMBER + (int(255 * C.clamp(k)),), 0.04, "ms")
-    return C.over(C.vignette(im, 0.25), C.done(lay)).convert("RGB")
+    return _center_word(im, row["text"], px=220, y=y, k=C.clamp(k))
 
 
 def t_painting(row, tt, d, t):
@@ -802,13 +810,30 @@ def FRAME_ELEMENTS(tproof):
     return out
 
 
+def _center_word_box(text, px, y, x=W / 2):
+    """та же геометрия подложки, что в _center_word() — чтобы Г8 мерил РОВНО то место, где плашка."""
+    f = C.font("head", int(px * C.SS))
+    tw = _text_w(text.upper(), f) / C.SS
+    th = px * 1.5
+    x0, y0 = x - (tw + 90) / 2, y - th * 0.62
+    return (x0, y0, x0 + tw + 90, y0 + th)
+
+
 def TEXT_ZONES(tproof):
     row = _row_at(tproof)
     out = []
     if row.get("text") and isinstance(row.get("text"), str) and row["tech"] in ("plain", "zoom_punch", "lower_third", "letterbox"):
         out.append(((96 - 20, H - 150 - 76, 96 - 20 + 420, H - 150 + 20), CREAM))
-    if row["tech"] in ("word_flash", "mirror_split", "map_razdel", "shutter_word"):
-        out.append(((W // 2 - 420, H // 2 - 110, W // 2 + 420, H // 2 + 110), AMBER))
+    if row["tech"] == "word_flash":
+        out.append((_center_word_box(row["text"], 140, H * 0.5), AMBER))
+    if row["tech"] == "flash_words":
+        out.append((_center_word_box(row["text"], 110, H * 0.86), AMBER))
+    if row["tech"] == "mirror_split":
+        out.append((_center_word_box(row["text"], 130, H * 0.5), AMBER))
+    if row["tech"] == "map_razdel":
+        out.append((_center_word_box(row["text"], 220, H * 0.5), AMBER))
+    if row["tech"] == "shutter_word":
+        out.append((_center_word_box(row["text"], 200, H * 0.28, x=W * 0.75), AMBER))
     return out
 
 
