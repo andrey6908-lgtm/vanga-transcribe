@@ -18,17 +18,21 @@ PROJECTS = {
   FACE=[(0.00, 3.33, "fc/calm.mov", 1.0), (3.33, 7.08, "fc/point.mov", 0.5),
         (7.08, 9.58, "fc/no.mov", 1.0), (9.58, 99.0, "fc/fists.mov", 1.0)],
   VOICE=[(0.15, "Watch this."), (5.00, "He gave me a rare egg. For free."),
-         (7.40, "Two hours? Nope."), (9.75, "Epic fox! 387 a second!")]),
+         (7.40, "Two hours? Nope."), (9.75, "Epic fox! 387 a second!")],
+  # английские мем-звуки из его папки ROBLOX\ЗВУКИ: (время, файл, громкость)
+  SOUNDS=[(3.40, "snd/omg.mp3", 1.0), (5.50, "snd/letsgo.mp3", 0.9), (7.10, "snd/shock.mp3", 0.8), (9.60, "snd/gta.mp3", 0.7)]),
  "J_huevos": dict(out="out/J2_face_en.mp4",
   # новый тайминг: 0–1 старт, 1–1.83 покупка, 1.83–2.83 персонаж, 3.33–3.9 панель 3x, 3.9–5.7 Boom/Bam, 5.95–6.62 поле, 6.62–8.12 Гаргулья, 8.12–10.76 Бронто
   FACE=[(0.00, 1.83, "fc/calm.mov", 1.0), (1.83, 3.90, "fc/point.mov", 0.5),
         (3.90, 6.62, "fc/calm.mov", 3.2), (6.62, 99.0, "fc/fists.mov", 1.0)],
   VOICE=[(0.15, "Two eggs."), (1.90, "Let's open them."),
-         (6.70, "Secret gargoyle! 206 million a second!"), (9.90, "And a Bronto.")]),
+         (6.70, "Secret gargoyle! 206 million a second!"), (9.90, "And a Bronto.")],
+  SOUNDS=[(1.00, "snd/ding.mp3", 0.8), (3.90, "snd/letsgo.mp3", 0.9), (6.62, "snd/shock.mp3", 0.8), (6.90, "snd/omg.mp3", 1.0), (8.20, "snd/gta.mp3", 0.7)]),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 else "H_mozaika"
-SRC = f"out/{NAME}.mp4"
+SRC = f"out/{NAME}_en.mp4"      # английская версия: английские надписи, без оригинальной дорожки
 OUT = PROJECTS[NAME]["out"]; FACE = PROJECTS[NAME]["FACE"]; VOICE = list(PROJECTS[NAME]["VOICE"])
+SOUNDS = PROJECTS[NAME].get("SOUNDS", []); MUSIC = "snd/music.mp3"
 
 def run(cmd):
     print(" ".join(cmd[:8]), "...", flush=True)
@@ -118,8 +122,16 @@ def main():
         last = f"[v{i}]"; k += 1
     # --- звук: приглушаем дорожку под фразы, подмешиваем голос ---
     cond = "+".join(f"between(t,{t0-0.1:.2f},{t0+d+0.1:.2f})" for (t0, _), d in zip(VOICE, vd))
-    fc.append(f"[0:a]apad=pad_dur={ext:.3f},volume='if({cond},0.4,1)':eval=frame[duck]")
-    labels = ["[duck]"]
+    # [0:a] — только наши удары (оригинальной дорожки нет); музыка своя, под голосом тише
+    fc.append(f"[0:a]apad=pad_dur={ext:.3f}[hits]")
+    inputs += ["-i", MUSIC]
+    fc.append(f"[{k}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={total-0.8:.3f}:d=0.8,"
+              f"volume='if({cond},0.10,0.22)':eval=frame[music]"); k += 1
+    labels = ["[hits]", "[music]"]
+    for t0, f, vol in SOUNDS:
+        inputs += ["-i", f]
+        ms = int(t0 * 1000)
+        fc.append(f"[{k}:a]aresample=48000,volume={vol},adelay={ms}|{ms}[m{k}]"); labels.append(f"[m{k}]"); k += 1
     for (t0, _), c in zip(VOICE, clips):
         inputs += ["-i", c]
         ms = int(t0 * 1000)
