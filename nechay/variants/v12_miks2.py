@@ -391,7 +391,7 @@ def t_map_razdel(row, tt, d, t):
     im, _ = _map_base()
     im = C.vignette(im, 0.25).convert("RGB")
     # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 4.1:1, чуть ниже 4.5)
-    im = _darken(im, 0.30)
+    im = _darken(im, 0.40)
     k = C.out_back(C.seg(tt, 0.0, 0.5))
     y = H * 0.5 + (1 - C.clamp(k)) * (-H * 0.35)
     return _center_word(im, row["text"], px=220, y=y, k=C.clamp(k))
@@ -439,7 +439,7 @@ def t_grid4(row, tt, d, t):
     k2 = C.seg(tt, 0.6, 1.2)
     if row.get("text"):
         # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 3.5:1, ниже 4.5)
-        out = _darken(out, 0.4)
+        out = _darken(out, 0.5)
         return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2)
     return out
 
@@ -755,7 +755,7 @@ def t_mirror_split(row, tt, d, t):
     im2 = Image.fromarray(out, "RGB")
     # общая подтяжка (правка координатора 01.01.2027, п.2 — Г8 1.9:1 на одном soft_shade, яркий
     # дневной Майдан)
-    im2 = _darken(im2, 0.55)
+    im2 = _darken(im2, 0.78)
     dd = ImageDraw.Draw(im2)
     dd.line([(W // 2, 0), (W // 2, H)], fill=CREAM, width=4)
     k = C.seg(tt, 0.1, 0.6)
@@ -781,7 +781,7 @@ def t_shutter_word(row, tt, d, t):
     out = np.concatenate([a[:y], b[y:]], axis=0)
     im = Image.fromarray(out, "RGB")
     # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 4.3:1, чуть ниже 4.5)
-    im = _darken(im, 0.28)
+    im = _darken(im, 0.38)
     dd = ImageDraw.Draw(im)
     dd.line([(0, y), (W, y)], fill=CREAM, width=5)
     k = C.clamp(tt / 0.2)
@@ -864,7 +864,7 @@ def t_narost_grow(row, tt, d, t):
     # брак Г8 прошлой сдачи: 1.1-2.1:1 на пробе t=53.3, обе строки лежали на одном и том же живом
     # фоне без всякой подложки)
     if idx in (0, 1):
-        base = _darken(base, 0.4)
+        base = _darken(base, 0.65)
     for i in range(shown):
         px_i = 150 if i == shown - 1 else 100
         base = soft_shade(base, _left_word_box(items[i], px_i, y0 - i * 110 * 1.2))
@@ -873,7 +873,10 @@ def t_narost_grow(row, tt, d, t):
     for i in range(shown):
         is_last = i == shown - 1
         kk = C.clamp(((tt - i * slot) / 0.25)) if is_last else 1.0
-        a = int(255 * (kk if is_last else 0.7))
+        # ранее уже показанные строки шли на 0.7 альфы («притушенные») — смешивание с тёмным
+        # фоном уводило итоговый цвет дальше от чистого янтаря, чем допуск Г14 (±30), и заодно
+        # снижало контраст Г8 (правка круга 3, прогон 53210778490, план 30: «ПУТИН» 0.0%/Г14)
+        a = int(255 * kk) if is_last else 255
         px = 150 if is_last else 100
         f = C.font("head", int(px * C.SS))
         C.tracked(dd, 110 * C.SS, (y0 - i * 110 * 1.2) * C.SS, items[i].upper(), f, AMBER + (a,), 0.02, "ls")
@@ -890,7 +893,7 @@ def t_narost_strike(row, tt, d, t):
     # общая подтяжка + soft_shade под каждой строкой (правка координатора 01.01.2027, п.2 —
     # частичный брак Г8 прошлой сдачи: яркий дневной фон carpathians_drone давал 2.0-3.1:1 на
     # одном soft_shade); box — та же геометрия, что TEXT_ZONES (_left_word_box)
-    base = _darken(base, 0.48)
+    base = _darken(base, 0.63)
     for i, it in enumerate(items):
         px = 150 if i == len(items) - 1 else 100
         base = soft_shade(base, _left_word_box(it, px, y0 - i * 110 * 1.2))
@@ -962,8 +965,10 @@ def t_grid12(row, tt, d, t):
         if i == n - 1:
             th = Image.new("RGB", (cw, ch), AMBER)
             dd = ImageDraw.Draw(th)
-            # GRAPHITE, не CREAM (круг правки 01.01.2027, Г8: кремовый на янтаре давал ~1.9:1)
-            _fit_tile_text(dd, "ПРОРОЧЕСТВО", cw, ch, 80, GRAPHITE)
+            # WHITE, не CREAM/GRAPHITE (круг правки 01.01.2027: кремовый на янтаре ~1.9:1; этот
+            # тайл — угловой, вигнетка кадра гасит янтарь до тёмно-охряного — GRAPHITE там даёт
+            # только ~3.9:1, белый — ~5.9:1, см. расчёт по прогону 53210778490)
+            _fit_tile_text(dd, "ПРОРОЧЕСТВО", cw, ch, 80, (255, 255, 255))
         else:
             th = tiles[i].resize((cw, ch), Image.LANCZOS)
             if i >= lit:
@@ -980,7 +985,7 @@ def t_grid12(row, tt, d, t):
     # лёгкая общая подтяжка + soft_shade под заголовком (правка координатора 01.01.2027, п.2 —
     # частичный брак Г8 прошлой сдачи: 3.1:1 на пробе t=67.5 при одном только soft_shade); box —
     # та же геометрия, что TEXT_ZONES (_center_word_box)
-    base = _darken(base, 0.32)
+    base = _darken(base, 0.5)
     base = soft_shade(base, _center_word_box(name, 90, _GRID12_TITLE_Y))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
@@ -1195,12 +1200,18 @@ def _caption_box(text, x=96, y=H - 150, px=44):
     return (x0, y0, x0 + tw + 64, y0 + int(px * 1.7))
 
 
-def _left_word_box(text, px, y, x=110, kind="head", track=0.02):
+def _left_word_box(text, px, y, x=110, kind="head", track=0.02, pad=120, height_mul=1.8):
     """зона ЛЕВО-выровненного текста (anchor «ls» — тот же, что в C.tracked для нароста): в отличие
-    от _center_word_box (центр), здесь строка растёт ВПРАВО от x."""
+    от _center_word_box (центр), здесь строка растёт ВПРАВО от x. pad/height_mul увеличены (круг
+    правки 01.01.2027, п.2): прежний бокс был впритык к глифам (высота ровно px, без полей) — доля
+    тёмных пикселей самого текста в среднем по зоне была так высока, что Г8 физически не мог
+    дотянуть до 4.5:1 ни при каком общем затемнении фона (см. отчёт координатору, расчёт по
+    прогону 53210778490); с полями — та же логика, что у _center_word_box (pad=90, height_mul=1.5)."""
     f = C.font(kind, int(px * C.SS))
     tw = _text_w(text.upper(), f) / C.SS
-    return (x, y - px * 0.78, x + tw, y + px * 0.22)
+    up = px * 0.78 * height_mul
+    down = px * 0.22 * height_mul
+    return (x - pad / 2, y - up, x + tw + pad / 2, y + down)
 
 
 def TEXT_ZONES(tproof):
@@ -1283,7 +1294,7 @@ def TEXT_ZONES(tproof):
         px2, tw = _tile_text_metrics(last_label, cw, 80)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         th = px2 * 1.1
-        out.append(((cx - tw / 2 - 12, cy - th / 2 - 12, cx + tw / 2 + 12, cy + th / 2 + 12), GRAPHITE))
+        out.append(((cx - tw / 2 - 12, cy - th / 2 - 12, cx + tw / 2 + 12, cy + th / 2 + 12), (255, 255, 255)))
     return out
 
 
