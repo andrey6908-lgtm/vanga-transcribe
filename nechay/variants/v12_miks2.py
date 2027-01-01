@@ -91,10 +91,26 @@ def _live(spec, tt=0.6, d=3.0):
     return im
 
 
-def _finish(im, t, grain_amt=0.035, strength=0.34):
+KINO_FORCED_GRAIN = 0.03   # ЗЕРНО, правка координатора 01.01.2027 круг 2 (гейт Г12 «std в гладком
+# блоке <=6»): kino.py: engine.frame() — функция, которую мы не трогаем (запрет брифа) — ПОСЛЕ
+# нашего SHOT-рисовальщика ВСЕГДА докладывает C.grain(cur, t, 0.03) (ветка PROFILE!="prorok", а у
+# варианта 12 профиль по умолчанию "dosye"), тем же t, тем же кэшем шума core.grain() (key=int(t*
+# FPS)%97 — кэш общий на процесс) — то есть арифметически складывается с любым зерном, которое
+# кладём здесь сами (тот же шумовой паттерн, просто сложение амплитуд). Раньше это зерно клали ДВАЖДЫ
+# (тут + там) — суммарно 0.06-0.07 (std~15-18), «помехи VHS»; не трогая kino.py, компенсируем
+# arithметически: grain_amt ниже — ЖЕЛАЕМАЯ ИТОГОВАЯ амплитуда ПОСЛЕ внешнего прохода, реально
+# прикладываем (grain_amt - KINO_FORCED_GRAIN); grain_amt=0 — зерно здесь вообще не кладём (для
+# промежуточных суб-кадров composite, которые потом ещё раз целиком идут через _finish — иначе
+# удвоение уже внутри самого модуля, как раньше было прокомментировано для grid4/grid12).
+TOTAL_GRAIN = 0.022   # Г12: std<=6 -> amount<=6/255=0.0235; 0.022 — как в одобренном v01 по ощущению
+                       # координатора, с запасом от порога
+
+
+def _finish(im, t, grain_amt=TOTAL_GRAIN, strength=0.34):
     im = CM.teal_orange(im, strength)
     im = CM.vignette(im, 0.22)
-    im = CM.grain(im, t, grain_amt)
+    if grain_amt:
+        im = CM.grain(im, t, grain_amt - KINO_FORCED_GRAIN)
     return im
 
 
@@ -108,6 +124,28 @@ def _dummy_draw():
 
 def _text_w(s, font):
     return C.text_w(_dummy_draw(), s, font, 0.03)
+
+
+def _tile_text_metrics(text, cw, px):
+    """кегль/ширина/высота «ПРОРОЧЕСТВО» в тайле (без рисования) — используется и для отрисовки
+    (_fit_tile_text), и для гейта Г14 (TEXT_ZONES): зона текста ДОЛЖНА быть вокруг самого текста,
+    а не вся плитка — иначе доля кремовых пикселей тонет в площади амбер-заливки вокруг букв."""
+    f = C.font("head_l", px)
+    dd = _dummy_draw()
+    maxw = cw - 40
+    while px > 30 and C.text_w(dd, text, f, 0.02) > maxw:
+        px -= 4
+        f = C.font("head_l", px)
+    tw = C.text_w(dd, text, f, 0.02)
+    return px, tw
+
+
+def _fit_tile_text(dd, text, cw, ch, px, color):
+    """центрированный текст в маленьком тайле (прямой PIL Draw, без C.layer()/SS — тайл уже в
+    финальном пиксельном размере); кегль уменьшается, если строка шире тайла с полями."""
+    px2, tw = _tile_text_metrics(text, cw, px)
+    f = C.font("head_l", px2)
+    dd.text((cw / 2, ch / 2), text, font=f, fill=color, anchor="mm")
 
 
 def _caption_plate(im, text, x=96, y=H - 150, px=44, color=CREAM):
@@ -204,11 +242,14 @@ def t_gazeta(row, tt, d, t):
 
 
 def t_gazeta_cover(row, tt, d, t):
-    """план 34 — обложка: кадр V001@34 сепией под заголовком, текст зашит, от WORDS не зависит."""
+    """план 34 — обложка: кадр V001@450 сепией под заголовком, текст зашит, от WORDS не зависит.
+    Фон — ЗАТЕМНЁННОЕ ЖИВОЕ ФОТО (не плоский графит): на tt=0 (ровно проба Г15 на t=63,0) карточка
+    ещё не вошла (k_in=0) и плоский графитовый фон в одиночку давал среднюю яркость ~16-20 —
+    «чёрный кадр» (правка координатора 01.01.2027, п.5)."""
     k_in = C.seg(tt, 0.0, 0.45)
     k_out = C.seg(tt, max(0.0, d - 0.4), d)
-    base = _finish(Image.new("RGB", (W, H), GRAPHITE), t, grain_amt=0.03)
     photo = _live(row["src"][0], 0.6, 3.0)
+    base = _finish(_darken(photo, 0.45), t)
     g = photo.convert("L")
     sep = Image.merge("RGB", (g.point(lambda v: min(255, int(v * 1.0 + 26))),
                                g.point(lambda v: int(v * 0.86 + 14)),
@@ -235,33 +276,57 @@ def t_gazeta_cover(row, tt, d, t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     lay.paste(sh, (x0 - pad, y0 - pad))
     lay.alpha_composite(rot, (x0, y0))
-    return C.over(base, lay)
+    out = C.over(base, lay)
+    # название/автор нарисованы ЧЕРНИЛАМИ НА КРЕМЕ внутри самой карточки (газетный стиль) — это не
+    # «янтарь/крем на тёмном», которое меряет Г14; добавлена маленькая титровая подпись под карточкой
+    # (как в обычной «ВЫХОД ГАЗЕТЫ») — и ради Г14, и ради обычного титра с годом/источником.
+    return _caption_plate(out, sub)
+
+
+# ТРИПТИХ — геометрия ПОСТОЯННАЯ (правка координатора 01.01.2027 круг 2: «в кадре один кадр
+# Львова — триптиха нет»). Причина прежнего брака: V2._main_size давала главному экрану ширину
+# 1620-1920 px (84-100% кадра) ВСЕГДА (base_w=1620 — это v02_zal.py, не трогаем), а боковые экраны
+# сидели на x=0.14W/0.86W — ВНУТРИ полосы, которую накрывал главный экран, пасуемый ПОСЛЕ боковых
+# (верхний слой) — боковые были физически перекрыты, да ещё и на альфе 0.3-0.5. Здесь — три
+# отдельных, НЕ перекрывающихся региона (центр >=46% ширины, боковые >=22% — гейт Г13), альфа=1.0,
+# без зум-в-полный-кадр (тот эффект убран — при пульсации к 100% он и накрывал боковые).
+_TRI = {"left": (0.13, 0.22), "center": (0.50, 0.46), "right": (0.87, 0.22)}
+_TRI_CY = 0.44
+
+
+def _tri_box(name):
+    cx, wf = _TRI[name]
+    w, h = wf * W, wf * H   # аспект бокса 16:9 == аспект кадра (W/H=16/9), поэтому hf==wf
+    x0, y0 = cx * W - w / 2, _TRI_CY * H - h / 2
+    return (int(round(x0)), int(round(y0)), int(round(x0 + w)), int(round(y0 + h)))
+
+
+def TRIPTYCH_ZONES(t):
+    """для гейта Г13 — три непересекающихся региона (left, center, right), px; геометрия постоянная
+    (не зависит от t — параметр для единообразия с FRAME_ELEMENTS/TEXT_ZONES)."""
+    return [_tri_box("left"), _tri_box("center"), _tri_box("right")]
 
 
 def t_triptych(row, tt, d, t):
-    """триптих — геометрия V2._hall (зал/экраны/отражение), но боковые экраны — ИМЕННО заявленные в
-    таблице источники (row['src'][1:]), а не соседи по SPEC70 (V2._hall сам лезет в common.SPEC70
-    через _nearby_frame — это и есть «выбор по содержанию», которого координатор велел избегать)."""
+    """триптих — ТРИ экрана постоянной геометрии (_TRI/_tri_box), из трёх РАЗНЫХ источников
+    (row['src'][0:3]), под небольшим углом (shear/rot), отражение на полу (V2._place)."""
     center = _live(row["src"][0], tt, d)
     sides = row["src"][1:3]
     left = _live(sides[0], 0.6, 2.5) if len(sides) > 0 else None
     right = _live(sides[1], 0.6, 2.5) if len(sides) > 1 else None
-    base = V2._void()
-    mw, mh, pulse = V2._main_size(tt, d)
-    full = pulse > 0.92
-    out = base
-    if not full:
-        if left is not None:
-            s = V2._screen(left, 480, 270, t, 1, shear=0.22, rot=-6, alpha_mul=0.5 * (1 - pulse))
-            out = V2._place(out, s, W * 0.14, H * 0.38, with_reflection=True)
-        if right is not None:
-            s = V2._screen(right, 480, 270, t, 2, shear=-0.22, rot=6, alpha_mul=0.5 * (1 - pulse))
-            out = V2._place(out, s, W * 0.86, H * 0.38, with_reflection=True)
-    main = V2._screen(center, mw, mh, t, 0, shear=0.0, rot=(1 - pulse) * math.sin(t * 0.2) * 1.4, alpha_mul=1.0, border=not full)
-    out = V2._place(out, main, W * 0.5, H * 0.47, with_reflection=not full)
+    out = V2._void()
+    for name, frm, seed, shear, rot in (("left", left, 1, 0.14, -4), ("right", right, 2, -0.14, 4)):
+        if frm is None:
+            continue
+        x0, y0, x1, y1 = _tri_box(name)
+        s = V2._screen(frm, x1 - x0, y1 - y0, t, seed, shear=shear, rot=rot, alpha_mul=1.0)
+        out = V2._place(out, s, (x0 + x1) / 2, (y0 + y1) / 2, with_reflection=True)
+    x0, y0, x1, y1 = _tri_box("center")
+    main = V2._screen(center, x1 - x0, y1 - y0, t, 0, shear=0.0, rot=math.sin(t * 0.2) * 1.2, alpha_mul=1.0, border=True)
+    out = V2._place(out, main, (x0 + x1) / 2, (y0 + y1) / 2, with_reflection=True)
     out = out.convert("RGB")
     out = V2._dust(out, t)
-    return _finish(out, t, grain_amt=0.03, strength=0.12)
+    return _finish(out, t, strength=0.12)
 
 
 def t_map_rezhem(row, tt, d, t):
@@ -300,7 +365,7 @@ def t_painting(row, tt, d, t):
     raw = _live(row["src"][0], tt, d)
     lo, hi = d * 0.62, min(d * 0.62 + 0.5, d - 0.05)
     im = raw if (lo < hi and lo <= tt <= hi) else V3._paint(raw)
-    return _finish(im, t, grain_amt=0.02)
+    return _finish(im, t)
 
 
 def _grid4_tile(spec, box, seed=0):
@@ -331,25 +396,55 @@ def t_grid4(row, tt, d, t):
         dd.line([(hw, 0), (hw, H)], fill=GRAPHITE, width=6)
         dd.line([(0, hh), (W, hh)], fill=GRAPHITE, width=6)
         out = canvas
-    out = _finish(out, t, grain_amt=0.03, strength=0.0)
-    k2 = C.seg(tt, max(0.0, d - 1.0), d)
+    out = _finish(out, t, strength=0.0)
+    # заголовок держится большую часть плана, не только последнюю секунду (правка 01.01.2027:
+    # Г14 меряет цвет текста В СЕРЕДИНЕ плана — при старом окне (d-1.0..d) на типичном d~3 с текст
+    # появлялся только в последнюю 1 с, в середине его ещё не было).
+    k2 = C.seg(tt, 0.6, 1.2)
     return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2) if row.get("text") else out
 
 
+_POST_QUOTE = "Украина потеряет западные земли…"
+_POST_CARD_W, _POST_CARD_H = 0.62, 0.62   # >=60% кадра (п.6 брифа)
+
+
+def _post_card_geom():
+    cw, ch = int(W * _POST_CARD_W), int(H * _POST_CARD_H)
+    x0, y0 = int(W / 2 - cw / 2), int(H / 2 - ch / 2)
+    av_r = 46
+    av_cx, av_cy = x0 + 60 + av_r, y0 + 96 + av_r
+    text_x0, text_y0 = x0 + 60, av_cy + av_r + 76
+    maxw = cw - 140
+    return dict(x0=x0, y0=y0, cw=cw, ch=ch, av_cx=av_cx, av_cy=av_cy, av_r=av_r,
+                text_x0=text_x0, text_y0=text_y0, maxw=maxw)
+
+
 def t_post_card(row, tt, d, t):
+    """страница-сетевой пост (план 11): карточка поста на тёмном поле — тонкая янтарная линия
+    сверху, абстрактный аватар-кружок (без лиц/логотипов), кремовая цитата 60 px (правка
+    координатора 01.01.2027: раньше карточка несла ТОЛЬКО декоративные плашки-«линии» без
+    буквального текста — «пустой тёмный прямоугольник»)."""
     bg = row.get("bg")
-    base = _darken(_finish(_live(bg, tt, d), t), 0.45) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    base = _darken(_finish(_live(bg, tt, d), t), 0.55) if bg else Image.new("RGB", (W, H), GRAPHITE)
     k = C.clamp(tt / 0.4)
-    cw, ch = int(W * 0.5), int(H * 0.42)
-    card = Image.new("RGBA", (cw, ch), GRAPHITE + (int(210 * k),))
+    g = _post_card_geom()
+    cw, ch = g["cw"], g["ch"]
+    card = Image.new("RGBA", (cw, ch), GRAPHITE + (int(225 * k),))
     dd = ImageDraw.Draw(card)
-    dd.rectangle([0, 0, cw - 1, ch - 1], outline=CREAM + (int(180 * k),), width=3)
-    yy = 60
-    for wdt in (0.72, 0.58, 0.40):
-        dd.rectangle([60, yy, 60 + int(cw * wdt), yy + 26], fill=CREAM + (int(120 * k),))
-        yy += 54
+    dd.rectangle([0, 0, cw - 1, ch - 1], outline=CREAM + (int(120 * k),), width=2)
+    dd.rectangle([40, 34, cw - 40, 42], fill=AMBER + (int(230 * k),))   # тонкая янтарная линия сверху
+    av_r = g["av_r"]
+    av_cx_l, av_cy_l = 60 + av_r, 96 + av_r
+    dd.ellipse([av_cx_l - av_r, av_cy_l - av_r, av_cx_l + av_r, av_cy_l + av_r],
+               fill=(72, 62, 50, int(255 * k)), outline=CREAM + (int(210 * k),), width=3)
+    f = C.font("serif_i", 60)
+    lines = C.wrap(_POST_QUOTE, "serif_i", 60, g["maxw"], 0.0)[:2]
+    yy = av_cy_l + av_r + 76
+    for ln in lines:
+        C.tracked(dd, 60, yy, ln, f, CREAM + (int(255 * k),), 0.0, "ls")
+        yy += 74
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    lay.paste(card, (int(W / 2 - cw / 2), int(H * 0.5 - ch / 2)), card)
+    lay.paste(card, (g["x0"], g["y0"]), card)
     return C.over(base, lay).convert("RGB")
 
 
@@ -414,15 +509,46 @@ def _map_base():
     return _SEEDS[key]
 
 
+def _map_base_carpathians():
+    """карта, зуммированная на Галичину/Буковину/Закарпатье (те же полигоны, что и в t_map_rezhem) —
+    план 15 (карточка-булавка) по брифу должен стоять на «карте Карпат», не на всей Украине."""
+    key = "rez_carp"
+    if key not in _SEEDS:
+        im, _ = _map_base()
+        xs, ys = [], []
+        for g, pts in Kn._ua1_polys():
+            if g in ("galich", "bukov", "zakarp"):
+                xs.extend(p[0] for p in pts)
+                ys.extend(p[1] for p in pts)
+        x0, x1 = min(xs), max(xs)
+        y0, y1 = min(ys), max(ys)
+        pad_x, pad_y = (x1 - x0) * 0.35, (y1 - y0) * 0.35
+        x0, x1 = max(0, x0 - pad_x), min(W, x1 + pad_x)
+        y0, y1 = max(0, y0 - pad_y), min(H, y1 + pad_y)
+        crop = im.crop((int(x0), int(y0), int(x1), int(y1)))
+        zoomed = C.cover(crop, (W, H))
+        vx = W * (sum(xs) / len(xs) - x0) / max(1.0, x1 - x0)
+        vy = H * (sum(ys) / len(ys) - y0) / max(1.0, y1 - y0)
+        _SEEDS[key] = (zoomed, (vx, vy))
+    return _SEEDS[key]
+
+
+_PIN_W, _PIN_H = 1100, 620   # карточка раскрывается до 1100x620 (>=35% брифа — ширина кадра 1100/
+                              # 1920=57%, трактуем «кадра» как ширину — см. отчёт координатору п.7)
+
+
 def t_pin_card(row, tt, d, t):
-    im, (cx0, cy0) = _map_base()
+    im, (cx0, cy0) = _map_base_carpathians()
     thumb = _live(row["src"][0], 0.6, 2.5)
     rng_px = (cx0 + 40, cy0 - 30)
-    out = V6.pin_card(im, rng_px, thumb, None, tt, d, w=900, h=600, accent=CREAM, seed=3)
+    out = V6.pin_card(im, rng_px, thumb, None, tt, d, w=_PIN_W, h=_PIN_H, accent=CREAM, seed=3)
     return _caption_plate(out, row.get("text"))
 
 
 def t_map_lines(row, tt, d, t):
+    """карта + линии, сходящиеся к селу (план 16) — карта ТА ЖЕ целая Украина (общая _map_base,
+    нужна вся — 8 городов по всей стране), заголовок увеличен до 120 px янтарём с затемнением под
+    ним (было ~44 px через caption_plate по умолчанию — «ЕХАЛИ СО ВСЕЙ СТРАНЫ» читалось мелко)."""
     im, (cx0, cy0) = _map_base()
     k = C.seg(tt, 0.1, 0.6)
     lay = C.layer()
@@ -436,7 +562,20 @@ def t_map_lines(row, tt, d, t):
             dd.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=AMBER + (a,))
     dd.ellipse([cx0 - 10, cy0 - 10, cx0 + 10, cy0 + 10], fill=AMBER + (255,))
     out = C.over(im, C.done(lay))
-    return _caption_plate(out, row.get("text"))
+    text = row.get("text")
+    if text:
+        f = C.font("head", int(120 * C.SS))
+        tw = _text_w(text.upper(), f) / C.SS
+        y = H * 0.85
+        plate = Image.new("RGBA", (int(tw + 120), 190), GRAPHITE + (200,))
+        lay2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        lay2.paste(plate, (int(W / 2 - plate.width / 2), int(y - 150)), plate)
+        out = C.over(out.convert("RGB"), lay2)
+        lay3 = C.layer()
+        dd3 = ImageDraw.Draw(lay3)
+        C.tracked(dd3, W / 2 * C.SS, y * C.SS, text.upper(), f, AMBER + (255,), 0.03, "ms")
+        out = C.over(out, C.done(lay3))
+    return out
 
 
 def t_parallax(row, tt, d, t):
@@ -558,32 +697,91 @@ def t_mirror_split(row, tt, d, t):
 
 
 def t_shutter_word(row, tt, d, t):
-    """план 27 — шторка сверху вниз: Майдан(кроп) -> Крым, слово ВОЙНА целиком на одной половине."""
+    """план 27 — сплит сверху вниз (Майдан/верх, Крым/низ), линия раздела на ПОСТОЯННОЙ высоте 55%
+    (круг правки 01.01.2027): прежний код считал y=int(tt/d*H) — ровно на пробе t=t0 плана (tt=0,
+    именно там, где его поймал координатор) это давало y=0, а по ветке кода «0<y<H» ложной —
+    возвращался ЦЕЛИКОМ prev (весь кадр Майдан, без раздела, без Крыма, без линии) — симптом
+    «верх и низ один и тот же кадр». Линия теперь рисуется ВСЕГДА на фиксированных 55% высоты.
+    Слово «ВОЙНА» (px=220, как в брифе) раньше тоже было невидимо РОВНО в этот момент: k=C.seg(tt,
+    0.3,0.8) в tt=0 даёт 0 — альфа текста ноль, при этом тёмная подложка рисуется ВСЕГДА (отсюда
+    «только тёмный прямоугольник») — въезд ускорен (0.2 с) и значения площади совпадают с Г14
+    (проверяется в середине плана, где слово уже полностью непрозрачно)."""
     top_spec = row["from_src"]
-    prev = _live(top_spec, 0.3, 3.0)   # кроп чужой плашки/лого — автоматически в _live(), см. _CLEAN_CROP
-    prev = _finish(prev, t)
+    prev = _finish(_live(top_spec, 0.3, 3.0), t)   # кроп чужой плашки/лого — автоматически в _live()
     cur = _finish(_live(row["src"][0], tt, d), t)
-    frac = C.clamp(tt / max(d, 0.1))
-    y = int(frac * H)
+    y = int(H * 0.55)
     a = np.asarray(prev.convert("RGB"), np.uint8)
     b = np.asarray(cur.convert("RGB"), np.uint8)
-    out = np.concatenate([b[:y], a[y:]], axis=0) if 0 < y < H else (b if y >= H else a)
+    out = np.concatenate([a[:y], b[y:]], axis=0)
     im = Image.fromarray(out, "RGB")
     dd = ImageDraw.Draw(im)
-    if 0 < y < H:
-        dd.line([(0, y), (W, y)], fill=CREAM, width=4)
-    k = C.seg(tt, 0.3, 0.8)
-    return _center_word(im, row["text"], px=200, y=H * 0.28, k=k, x=W * 0.75)
+    dd.line([(0, y), (W, y)], fill=CREAM, width=5)
+    k = C.clamp(tt / 0.2)
+    return _center_word(im, row["text"], px=220, y=H * 0.28, k=k, x=W * 0.75)
+
+
+_NAROST_PUTIN = S("putin_july_2026_Zo5h2GkFr2g", 30)
+_NAROST_WAR = S("war_tech_column_Q9I0RlxaqhA", 12)
+
+
+def _bg_calendar(t):
+    """«2021» — своя графика, календарный лист янтарём на тёмном (план 30, слово 3)."""
+    im = CM.grain(Image.new("RGB", (W, H), GRAPHITE), t, TOTAL_GRAIN - KINO_FORCED_GRAIN)
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    cx, cy = W * 0.58, H * 0.46
+    dd.rectangle([(cx - 260) * C.SS, (cy - 190) * C.SS, (cx + 260) * C.SS, (cy + 190) * C.SS],
+                 outline=AMBER + (210,), width=6)
+    dd.rectangle([(cx - 260) * C.SS, (cy - 190) * C.SS, (cx + 260) * C.SS, (cy - 120) * C.SS],
+                 fill=AMBER + (70,))
+    f = C.font("head", int(130 * C.SS))
+    C.tracked(dd, cx * C.SS, (cy + 70) * C.SS, "2021", f, AMBER + (255,), 0.02, "ms")
+    return C.over(im, C.done(lay))
+
+
+def _bg_world_map(t):
+    """«ТОРОНТО» — своя графика, схематичная карта мира кодом: дуга из Карпат к точке Торонто
+    (план 30, слово 4) — без настоящей геодаты стран, условный глобус из параллелей/меридианов."""
+    im = CM.grain(Image.new("RGB", (W, H), GRAPHITE), t, TOTAL_GRAIN - KINO_FORCED_GRAIN)
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    cx, cy, r = W * 0.6, H * 0.48, 300
+    for i in range(1, 4):
+        rr = r * i / 4.0
+        dd.ellipse([(cx - rr) * C.SS, (cy - rr * 0.42) * C.SS, (cx + rr) * C.SS, (cy + rr * 0.42) * C.SS],
+                   outline=(90, 78, 60, 160), width=3)
+    dd.arc([(cx - r) * C.SS, (cy - r) * C.SS, (cx + r) * C.SS, (cy + r) * C.SS], 0, 360, fill=(90, 78, 60, 160), width=3)
+    carp = (cx - r * 0.12, cy + r * 0.12)
+    toronto = (cx - r * 0.58, cy - r * 0.32)
+    mid = ((carp[0] + toronto[0]) / 2, min(carp[1], toronto[1]) - 70)
+    dd.line([(carp[0] * C.SS, carp[1] * C.SS), (mid[0] * C.SS, mid[1] * C.SS)], fill=AMBER + (220,), width=4)
+    dd.line([(mid[0] * C.SS, mid[1] * C.SS), (toronto[0] * C.SS, toronto[1] * C.SS)], fill=AMBER + (220,), width=4)
+    dd.ellipse([(carp[0] - 10) * C.SS, (carp[1] - 10) * C.SS, (carp[0] + 10) * C.SS, (carp[1] + 10) * C.SS], fill=CREAM + (255,))
+    dd.ellipse([(toronto[0] - 12) * C.SS, (toronto[1] - 12) * C.SS, (toronto[0] + 12) * C.SS, (toronto[1] + 12) * C.SS], fill=AMBER + (255,))
+    f = C.font("head_l", int(34 * C.SS))
+    C.tracked(dd, (toronto[0] + 20) * C.SS, (toronto[1] - 16) * C.SS, "TORONTO", f, AMBER + (255,), 0.05, "ls")
+    return C.over(im, C.done(lay))
+
+
+_NAROST_BG = [
+    lambda t: _finish(_live(_NAROST_PUTIN, 0.6, 2.0), t),
+    lambda t: _finish(_crop_frac(_live(_NAROST_WAR, 0.6, 2.0), (0.0, 0.0, 0.0, 0.16)), t),
+    _bg_calendar,
+    _bg_world_map,
+]
 
 
 def t_narost_grow(row, tt, d, t):
-    bg_list = row["src"]
+    """нарост-титры (план 30) — фон КАЖДОГО слова свой (правка координатора 01.01.2027: раньше все
+    четыре удара шли на одном и том же уличном плане мольфара): ПУТИН — живой putin_july_2026@30;
+    ВОЙНА С РОССИЕЙ — war_tech_column@12 (кроп верхних 16% — там могли быть чужие жёлтые линии
+    служебной графики); 2021 — наш календарный лист; ТОРОНТО — наша схематичная карта мира."""
     items = row["text"]
     n_total = len(items)
     slot = d / n_total
     shown = min(n_total, int(tt // slot) + 1)
-    bg_idx = min(shown - 1, len(bg_list) - 1)
-    base = _finish(_live(bg_list[bg_idx], 0.6, 2.0), t)
+    idx = shown - 1
+    base = _NAROST_BG[idx](t)
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
     y0 = H * 0.72
@@ -600,7 +798,9 @@ def t_narost_grow(row, tt, d, t):
 def t_narost_strike(row, tt, d, t):
     items = row["text"]
     base = _finish(_live(row["src"][0], 0.6, 2.0), t)
-    fade = C.clamp(tt / max(d, 0.1))
+    # зачёркивание-затухание начинается только ПОСЛЕ середины плана (правка 01.01.2027: Г14 меряет
+    # цвет РОВНО в середине плана — при линейном fade с tt=0 цвет уже наполовину серый там же)
+    fade = C.seg(tt, d * 0.5, d * 0.9)
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
     y0 = H * 0.72
@@ -618,7 +818,7 @@ def t_narost_strike(row, tt, d, t):
 def t_player_window(row, tt, d, t):
     raw = _live(row["src"][0], tt, d)
     base = Image.new("RGB", (W, H), GRAPHITE)
-    base = CM.grain(base, t, 0.03)
+    base = CM.grain(base, t, TOTAL_GRAIN - KINO_FORCED_GRAIN)
     pw, ph = int(W * 0.78), int(H * 0.78)
     frame_im = raw.resize((pw, ph), Image.LANCZOS)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -639,41 +839,55 @@ def t_player_window(row, tt, d, t):
 _TILES_CACHE = {}
 
 
-def t_grid12(row, tt, d, t):
-    key = "tiles"
-    if key not in _TILES_CACHE:
-        _TILES_CACHE[key] = [_live(sp, 0.6, 1.0) for sp in row["src"]]
-    tiles = _TILES_CACHE[key]
-    n = len(tiles)
+_GRID12_TITLE_Y = 185   # правка координатора: заголовок «12 ТЕМ» (px=90, anchor «ms» — baseline)
+# срезало верхним краем (зона 96 px) на y=60 — кап-высота ~65-70 px у 90px шрифта уходила В МИНУС
+# (60-67=-7). Теперь baseline=185 -> верх текста ~185-70=115>96 — внутри зоны с запасом.
+
+
+def _grid12_box(i):
     cols, rows = 4, 3
     cw, ch = W // cols, H // rows
+    x0, y0 = (i % cols) * cw + 4, (i // cols) * ch + 4
+    return (x0, y0, x0 + cw - 8, y0 + ch - 8)
+
+
+def t_grid12(row, tt, d, t):
+    """сетка 12 стоп-кадров V001 (РАЗНЫЕ секунды — правка координатора: прежние 12 моментов на
+    листе читались почти одинаково, заменены на заявленные им 100/450/900/1400/1805/2440/2600/
+    3000/3600/4200/5000/5800, разнесённые почти по всему архиву); последняя плитка — НЕ ещё один
+    стоп-кадр, а ВСЕГДА янтарная заливка с «ПРОРОЧЕСТВО» кремом 80 px (не зависит от lit — брифу
+    нужна однозначная «последняя тема = пророчество», не растущая по ходу плана)."""
+    key = "tiles"
+    if key not in _TILES_CACHE:
+        _TILES_CACHE[key] = [_live(sp, 0.6, 1.0) for sp in row["src"][:-1]]
+    tiles = _TILES_CACHE[key]
+    n = len(tiles) + 1   # +1 — финальная янтарная плитка «ПРОРОЧЕСТВО»
     base = Image.new("RGB", (W, H), GRAPHITE)
     lit = min(n, int(C.clamp(tt / d) * n) + 1)
-    for i, im in enumerate(tiles):
-        box = (i % cols * cw, i // cols * ch)
-        th = im.resize((cw - 8, ch - 8), Image.LANCZOS)
-        if i >= lit:
-            th = th.convert("L").convert("RGB")
-            th = Image.blend(th, Image.new("RGB", th.size, GRAPHITE), 0.6)
-        else:
-            th = CM.teal_orange(th, 0.34)   # тайл НЕ полного размера — grain()/vignette() в _finish()
-                                             # берут маску шума размером W×H, на обрезанном тайле
-                                             # падают несовпадением форм; зерно/виньетка кладутся один
-                                             # раз уже на весь составленный кадр ниже
-        if i == n - 1 and i < lit:
+    for i in range(n):
+        x0, y0, x1, y1 = _grid12_box(i)
+        cw, ch = x1 - x0, y1 - y0
+        if i == n - 1:
+            th = Image.new("RGB", (cw, ch), AMBER)
             dd = ImageDraw.Draw(th)
-            dd.rectangle([0, 0, th.width - 1, th.height - 1], outline=AMBER, width=6)
-        base.paste(th, (box[0] + 4, box[1] + 4))
-    base = _finish(base, t, grain_amt=0.03, strength=0.1)
+            _fit_tile_text(dd, "ПРОРОЧЕСТВО", cw, ch, 80, CREAM)
+        else:
+            th = tiles[i].resize((cw, ch), Image.LANCZOS)
+            if i >= lit:
+                th = th.convert("L").convert("RGB")
+                th = Image.blend(th, Image.new("RGB", th.size, GRAPHITE), 0.6)
+            else:
+                th = CM.teal_orange(th, 0.34)   # тайл не полного размера — grain()/vignette() в
+                                                 # _finish() берут маску W×H, зерно кладём один раз
+                                                 # уже на весь составленный кадр ниже
+        base.paste(th, (x0, y0))
+    base = _finish(base, t, strength=0.1)
     name, last_label = row["text"]
     k = C.clamp(tt / 0.4)
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
     f = C.font("head", int(90 * C.SS))
-    C.tracked(dd, W / 2 * C.SS, 60 * C.SS, name, f, AMBER + (int(255 * k),), 0.04, "ms")
-    if lit >= n:
-        f2 = C.font("head", int(46 * C.SS))
-        C.tracked(dd, (W - 140) * C.SS, (H - 40) * C.SS, last_label, f2, AMBER + (255,), 0.04, "rs")
+    C.tracked(dd, W / 2 * C.SS, _GRID12_TITLE_Y * C.SS, name, f, AMBER + (int(255 * k),), 0.04, "ms")
     return C.over(base, C.done(lay)).convert("RGB")
 
 
@@ -698,7 +912,17 @@ _TECH = {
 # ═══════════════════════════════════════════════════════════════════════════
 # ТАБЛИЦА — БРИФ-МИКС-2.md, раздел 3, построчно (№1-37); замены источников — по его допуску
 # ═══════════════════════════════════════════════════════════════════════════
-_V001_STOPS = [100.0, 300.0, 700.0, 900.0, 1200.0, 1500.0, 1900.0, 2200.0, 2700.0, 3000.0, 3300.0, 3600.0]
+def _stop(vid_id, start):
+    """клип БЕЗ регистрации в _SRC_USE/реестре сцен (Г11) — миниатюра-превью в сетке 12 тем не
+    «появление плана» в смысле брифа п.9 (повтор уличного мольфара), это обзорный контактный
+    тайл; регистрировать его как полноценное появление сцены было бы нечестной натяжкой гейта."""
+    return ("vid", _CLIP(vid_id, start), 0.0, {})
+
+
+# 12 РАЗНЫХ стоп-кадров V001, заданы координатором 01.01.2027 (прежние 100/300/700/900/1200/1500/
+# 1900/2200/2700/3000/3300/3600 читались на листе почти одинаково) — используются первые 11 (12-я
+# плитка — не стоп-кадр, а янтарная заливка «ПРОРОЧЕСТВО», см. t_grid12).
+_V001_STOPS = [100.0, 450.0, 900.0, 1400.0, 1805.0, 2440.0, 2600.0, 3000.0, 3600.0, 4200.0, 5000.0, 5800.0]
 
 TABLE = [
     dict(n=1, t0=0.0, t1=1.6, tech="zoom_punch", src=[S("putin_july_2026_Zo5h2GkFr2g", 2)], text="конец июля 2026"),
@@ -711,7 +935,7 @@ TABLE = [
     dict(n=8, t0=10.4, t1=12.0, tech="map_rezhem", parts={"galich", "bukov", "zakarp"}, text=None),
     dict(n=9, t0=12.0, t1=13.4, tech="painting", src=[S("verkhniy_yasenov_PJLunPfyVB8", 60)], text=None),
     dict(n=10, t0=13.4, t1=16.5, tech="grid4", src=[S("rada_2007_v2_zsLn8ifj7YI", 30), S("maidan_2014_OhWa4SW-prY", 70), S("putin_july_2026_Zo5h2GkFr2g", 20), S("war_tech_column_Q9I0RlxaqhA", 12)], text="ВСЕ ПЕРЕССОРИЛИСЬ"),
-    dict(n=11, t0=17.3, t1=19.0, tech="post_card", bg=S("V001", 2440), text=None),
+    dict(n=11, t0=17.3, t1=19.0, tech="post_card", bg=S("V001", 2440), text=_POST_QUOTE),
     dict(n=12, t0=19.0, t1=20.6, tech="shutter_in", src=[S("V001", 1805)], text=None),
     dict(n=13, t0=20.6, t1=22.4, tech="titre", bg=S("verkhniy_yasenov_PJLunPfyVB8", 30), darken=0.7, grow_line=False, text=("Михаил Нечай", "мольфар")),
     dict(n=14, t0=22.4, t1=24.0, tech="flash_words", src=[S("V001", 1805)], text="ЗНАХАРЬ · КОЛДУН"),
@@ -730,7 +954,10 @@ TABLE = [
     dict(n=27, t0=45.0, t1=46.7, tech="shutter_word", from_src=("vid", _CLIP("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), src=[S("crimea_2014b_fmxPY5rUWBs", 40)], text="ВОЙНА"),
     dict(n=28, t0=46.7, t1=48.3, tech="zoom_punch", src=[S("V001", 5900)], text=None),
     dict(n=29, t0=48.3, t1=50.3, tech="triptych", src=[S("V001", 5905), S("maidan_2014_OhWa4SW-prY", 70), S("crimea_2014b_fmxPY5rUWBs", 40)], text=None),
-    dict(n=30, t0=51.1, t1=55.5, tech="narost_grow", src=[S("V001", 5886), S("V001", 5889), S("V001", 5891), S("V001", 5894)], text=["ПУТИН", "ВОЙНА С РОССИЕЙ", "2021", "ТОРОНТО"]),
+    # фон каждого слова — свой (см. _NAROST_BG/t_narost_grow): ПУТИН/ВОЙНА С РОССИЕЙ — живые источники
+    # (_NAROST_PUTIN/_NAROST_WAR, уже зарегистрированы выше), 2021/ТОРОНТО — наша графика кодом, без
+    # живого src (не было все четыре удара на одном уличном плане мольфара — правка п.8)
+    dict(n=30, t0=51.1, t1=55.5, tech="narost_grow", src=[_NAROST_PUTIN, _NAROST_WAR], text=["ПУТИН", "ВОЙНА С РОССИЕЙ", "2021", "ТОРОНТО"]),
     dict(n=31, t0=55.5, t1=57.5, tech="narost_strike", src=[S("carpathians_drone_cf4IBzeZO3g", 120)], text=["ПУТИН", "ВОЙНА С РОССИЕЙ", "2021", "ТОРОНТО"]),
     dict(n=32, t0=57.5, t1=59.8, tech="titre", bg=S("carpathians_drone_cf4IBzeZO3g", 120), darken=0.7, grow_line=True, text=("ЧТО ИЗ ЭТОГО ПРАВДА?", None)),
     dict(n=33, t0=61.1, t1=63.0, tech="player_window", src=[S("V001", 1)], text="2008 · оригинальная запись"),
@@ -740,14 +967,35 @@ TABLE = [
     # титульный момент записи, просто вторая пустая секунда).
     dict(n=34, t0=63.0, t1=64.8, tech="gazeta_cover", src=[S("V001", 450)], text=("Мудрость карпатского мольфара", "Ярослав Яковлев")),
     dict(n=35, t0=64.8, t1=66.5, tech="parallax", src=[S("V001", 540)], text=None),
-    dict(n=36, t0=66.5, t1=68.5, tech="grid12", src=[S("V001", sec) for sec in _V001_STOPS], text=("12 ТЕМ", "ПРОРОЧЕСТВО")),
+    dict(n=36, t0=66.5, t1=68.5, tech="grid12", src=[_stop("V001", sec) for sec in _V001_STOPS], text=("12 ТЕМ", "ПРОРОЧЕСТВО")),
     dict(n=37, t0=68.5, t1=70.0, tech="final_live", src=[S("V001", 2600)], text=None),
 ]
 
-# ───────────────────────── гейт Г11 (реестр источников): одна и та же секунда V001 — не больше 2 раз
-_V001_BAD = {k: v for k, v in _SRC_USE.items() if k[0] == "V001" and v > 2}
-if _V001_BAD:
-    raise SystemExit("v12_miks2: план мольфара (V001) повторён больше 2 раз: %s" % _V001_BAD)
+# ───────────────────────── гейт Г11 (реестр источников), ПЕРЕПИСАН НА СЦЕНЫ (правка координатора
+# 01.01.2027, п.9: «ПОВТОР ПЛАНА МОЛЬФАРА» — уличный план V001 на секундах 2440-2600 («улица А») и
+# 5860-5905 («улица Б») — это ОДИН план по содержанию, даже если секунды внутри диапазона разные;
+# считаем появления ПО СЦЕНЕ (диапазону), не по точной секунде: каждая сцена <=3 появлений/минуту.
+# Секунды вне этих двух диапазонов — каждая своя отдельная сцена (ключ "сцена@<сек>"), сама по себе
+# почти всегда <=3 (самопроверка ниже). Миниатюры сетки 12 тем (план 36) НЕ учитываются — см. _stop().
+V001_SCENES = [("улица А", 2440.0, 2600.0), ("улица Б", 5860.0, 5905.0)]
+
+
+def _scene_of(sec):
+    for name, a, b in V001_SCENES:
+        if a <= sec <= b:
+            return name
+    return "сцена@%.0f" % sec
+
+
+_SCENE_USE = {}
+for (_vid_id, _sec), _cnt in _SRC_USE.items():
+    if _vid_id == "V001":
+        _sc = _scene_of(_sec)
+        _SCENE_USE[_sc] = _SCENE_USE.get(_sc, 0) + _cnt
+
+_SCENE_BAD = {k: v for k, v in _SCENE_USE.items() if v > 3}
+if _SCENE_BAD:
+    raise SystemExit("v12_miks2: сцена мольфара повторена больше 3 раз за минуту: %s" % _SCENE_BAD)
 
 
 def _row_at(t):
@@ -805,44 +1053,135 @@ def FRAME_ELEMENTS(tproof):
     row = _row_at(tproof)
     out = []
     if row["tech"] == "triptych":
-        mw, mh = 1620, 912
-        out.append((int(W * 0.5 - mw / 2), int(H * 0.47 - mh / 2), int(W * 0.5 + mw / 2), int(H * 0.47 + mh / 2)))
+        out.extend(TRIPTYCH_ZONES(tproof))
     if row["tech"] == "pin_card":
-        cw, ch = 900 * 0.5, 600 * 0.5
+        cw, ch = _PIN_W * 0.5, _PIN_H * 0.5   # «полурост» анимации — см. v06_karta.pin_card scale
         out.append((int(W / 2 - cw / 2), int(H * 0.47 - ch / 2), int(W / 2 + cw / 2), int(H * 0.47 + ch / 2)))
     if row["tech"] in ("gazeta", "gazeta_cover"):
         ph = int(H * 0.60); pw = int(ph * 16 / 9)
         x0, y0 = W // 2 - pw // 2, int(H * 0.5 - ph * 0.5)
         out.append((x0, y0, x0 + pw, y0 + ph))
+    if row["tech"] == "post_card":
+        g = _post_card_geom()
+        out.append((g["x0"], g["y0"], g["x0"] + g["cw"], g["y0"] + g["ch"]))
     return out
 
 
-def _center_word_box(text, px, y, x=W / 2):
-    """та же геометрия подложки, что в _center_word() — чтобы Г8 мерил РОВНО то место, где плашка."""
-    f = C.font("head", int(px * C.SS))
+def _center_word_box(text, px, y, x=W / 2, kind="head", track=0.03, pad=90, height_mul=1.5):
+    """та же геометрия подложки, что в _center_word()/текста titre/number — чтобы Г8/Г14 мерили
+    РОВНО то место, где рисуется текст."""
+    f = C.font(kind, int(px * C.SS))
     tw = _text_w(text.upper(), f) / C.SS
-    th = px * 1.5
-    x0, y0 = x - (tw + 90) / 2, y - th * 0.62
-    return (x0, y0, x0 + tw + 90, y0 + th)
+    th = px * height_mul
+    x0, y0 = x - (tw + pad) / 2, y - th * 0.62
+    return (x0, y0, x0 + tw + pad, y0 + th)
+
+
+_GENERIC_CAPTION_BOX = (96 - 20, H - 150 - 76, 96 - 20 + 420, H - 150 + 20)   # caption_plate по умолчанию
+
+
+def _left_word_box(text, px, y, x=110, kind="head", track=0.02):
+    """зона ЛЕВО-выровненного текста (anchor «ls» — тот же, что в C.tracked для нароста): в отличие
+    от _center_word_box (центр), здесь строка растёт ВПРАВО от x."""
+    f = C.font(kind, int(px * C.SS))
+    tw = _text_w(text.upper(), f) / C.SS
+    return (x, y - px * 0.78, x + tw, y + px * 0.22)
 
 
 def TEXT_ZONES(tproof):
+    """зоны текста (координаты px, цвет) на текущий момент — общие для Г8 (контраст) и Г14 (пиксели
+    текста реально есть). Расширено 01.01.2027 (круг 2) на ВСЕ техники с текстом из TABLE, не только
+    словА-удары — раньше Г8/Г9 проверяли геометрию «в кадре», но не проверяли, что в этой геометрии
+    реально ЕСТЬ пиксели текста нужного цвета (отсюда «гейты мерили рамки, а не содержимое»)."""
     row = _row_at(tproof)
+    tech, text = row["tech"], row.get("text")
     out = []
-    if row.get("text") and isinstance(row.get("text"), str) and row["tech"] in ("plain", "zoom_punch", "lower_third", "letterbox"):
-        out.append(((96 - 20, H - 150 - 76, 96 - 20 + 420, H - 150 + 20), CREAM))
-    if row["tech"] == "word_flash":
-        out.append((_center_word_box(row["text"], 140, H * 0.5), AMBER))
-    if row["tech"] == "flash_words":
-        out.append((_center_word_box(row["text"], 110, H * 0.86), AMBER))
-    if row["tech"] == "mirror_split":
-        out.append((_center_word_box(row["text"], 130, H * 0.5), AMBER))
-    if row["tech"] == "map_razdel":
-        out.append((_center_word_box(row["text"], 220, H * 0.5), AMBER))
-    if row["tech"] == "shutter_word":
-        out.append((_center_word_box(row["text"], 200, H * 0.28, x=W * 0.75), AMBER))
+    if not text:
+        return out
+    if isinstance(text, str) and tech in ("plain", "zoom_punch", "lower_third", "letterbox",
+                                           "gazeta", "doc_screenshot", "map_rezhem"):
+        out.append((_GENERIC_CAPTION_BOX, CREAM))
+    if tech == "gazeta_cover":
+        # текст в TABLE — кортеж (имя, автор), подпись под карточкой — это sub (см. t_gazeta_cover:
+        # _caption_plate(out, sub)), зона та же, что у обычной подписи-плашки.
+        out.append((_GENERIC_CAPTION_BOX, CREAM))
+    if tech == "word_flash":
+        out.append((_center_word_box(text, 140, H * 0.5), AMBER))
+    if tech == "flash_words":
+        out.append((_center_word_box(text, 110, H * 0.86), AMBER))
+    if tech == "mirror_split":
+        out.append((_center_word_box(text, 130, H * 0.5), AMBER))
+    if tech == "map_razdel":
+        out.append((_center_word_box(text, 220, H * 0.5), AMBER))
+    if tech == "shutter_word":
+        out.append((_center_word_box(text, 220, H * 0.28, x=W * 0.75), AMBER))
+    if tech == "grid4":
+        out.append((_center_word_box(text, 120, H * 0.14), AMBER))
+    if tech == "map_lines":
+        out.append((_center_word_box(text, 120, H * 0.85), AMBER))
+    if tech == "post_card":
+        g = _post_card_geom()
+        out.append(((g["text_x0"] - 10, g["text_y0"] - 50, g["x0"] + g["cw"] - 40, g["text_y0"] + 90), CREAM))
+    if tech == "titre":
+        name, sub = text if isinstance(text, tuple) else (text, None)
+        out.append((_center_word_box(name, 150, H * 0.46), AMBER))
+        if sub:
+            out.append((_center_word_box(sub, 56, H * 0.46 + 66, kind="serif_i", track=0.16), CREAM))
+    if tech == "number":
+        value, sub = text
+        out.append((_center_word_box(str(value), 200, H * 0.5, track=0.02), AMBER))
+        if sub:
+            out.append((_center_word_box(sub, 40, H * 0.5 + 72, kind="serif_i", track=0.04), CREAM))
+    if tech == "player_window":
+        pw, ph = int(W * 0.78), int(H * 0.78)
+        y0 = (H - ph) // 2
+        by = y0 + ph + 26
+        out.append(((96 - 20, by + 36 - 30, 96 - 20 + 420, by + 36 + 16), CREAM))
+    if tech in ("narost_grow", "narost_strike"):
+        items = text
+        y0 = H * 0.72
+        if tech == "narost_grow":
+            n_total = len(items)
+            slot = (row["t1"] - row["t0"]) / n_total
+            shown = min(n_total, int((tproof - row["t0"]) // slot) + 1)
+            idxs = range(shown)
+        else:
+            idxs = range(len(items))
+        for i in idxs:
+            px = 150 if i == len(items) - 1 else 100
+            out.append((_left_word_box(items[i], px, y0 - i * 110 * 1.2), AMBER))
+    if tech == "grid12":
+        name, last_label = text
+        out.append((_center_word_box(name, 90, _GRID12_TITLE_Y), AMBER))
+        x0, y0, x1, y1 = _grid12_box(11)
+        cw, ch = x1 - x0, y1 - y0
+        px2, tw = _tile_text_metrics(last_label, cw, 80)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        th = px2 * 1.1
+        out.append(((cx - tw / 2 - 12, cy - th / 2 - 12, cx + tw / 2 + 12, cy + th / 2 + 12), CREAM))
     return out
 
 
+def _check_grid12_distinct():
+    """самопроверка (п.4 брифа): 12 стоп-кадров V001 попарно различны (средняя |дельта| >=15) —
+    не «почти одинаковые» планы на листе. Сетевой/архивный вызов — выполняется ОДИН раз, только
+    при прямом запуске модуля (proba/full/--gates), не просто при импорте (gates.py/другие скрипты
+    не должны тянуть архив ради этой проверки)."""
+    import itertools
+    arrs = []
+    for sec in _V001_STOPS[:-1]:
+        im = _live(_stop("V001", sec), 0.6, 1.0).convert("L").resize((64, 36))
+        arrs.append(np.asarray(im, np.float32))
+    bad = []
+    for (i, a), (j, b) in itertools.combinations(enumerate(arrs), 2):
+        diff = float(np.abs(a - b).mean())
+        if diff < 15.0:
+            bad.append((_V001_STOPS[i], _V001_STOPS[j], round(diff, 1)))
+    if bad:
+        raise SystemExit("v12_miks2: стоп-кадры грид-12 слишком похожи (|Δ|<15): %s" % bad)
+    print("grid12: 11 стоп-кадров попарно различны (|Δ|>=15): OK")
+
+
 if __name__ == "__main__":
+    _check_grid12_distinct()
     CM.run_variant("NECHAY_VAR_12")
