@@ -10,9 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - key: lukashenko_solovyov_televersia
+          - key: zhirinovsky_referendum_2021
             lang: ru
-          - key: lukashenko_solovyov_panorama_clip
+          - key: zhirinovsky_300let_pribaltiki_2021
             lang: ru
     steps:
       - uses: actions/checkout@v4
