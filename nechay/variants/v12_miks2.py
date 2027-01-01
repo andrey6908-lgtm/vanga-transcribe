@@ -506,9 +506,17 @@ def t_post_card(row, tt, d, t):
     av_r = la["av_r"]
     dd.ellipse([la["av_cx_l"] - av_r, la["av_cy_l"] - av_r, la["av_cx_l"] + av_r, la["av_cy_l"] + av_r],
                fill=(72, 62, 50, int(255 * k)), outline=CREAM + (int(210 * k),), width=3)
-    f = C.font("serif_i", 60)
-    C.tracked(dd, 56, la["y1"], quote1, f, CREAM + (int(255 * k),), 0.0, "ls")
-    C.tracked(dd, 56, la["y2"], quote2, f, CREAM + (int(255 * k),), 0.0, "ls")
+    # кегль строк подгоняется под ширину карточки ОБЕИХ строк разом, одним числом (круг правки:
+    # «Румынии» на второй строке срезалось правым краем карточки — при px=60 строка шире 1200-112)
+    dd0 = _dummy_draw()
+    maxw = cw - 112
+    px = 60
+    fq = C.font("serif_i", px)
+    while px > 34 and (C.text_w(dd0, quote1, fq, 0.0) > maxw or C.text_w(dd0, quote2, fq, 0.0) > maxw):
+        px -= 2
+        fq = C.font("serif_i", px)
+    C.tracked(dd, 56, la["y1"], quote1, fq, CREAM + (int(255 * k),), 0.0, "ls")
+    C.tracked(dd, 56, la["y2"], quote2, fq, CREAM + (int(255 * k),), 0.0, "ls")
     f2 = C.font("head_l", 40)
     C.tracked(dd, 56, la["y3"], label, f2, AMBER + (int(230 * k),), 0.04, "ls")
     sh, pad = C.shadow_box((cw, ch), 24, 150)
