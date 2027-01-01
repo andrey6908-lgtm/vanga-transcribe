@@ -102,8 +102,10 @@ KINO_FORCED_GRAIN = 0.03   # ЗЕРНО, правка координатора 0
 # прикладываем (grain_amt - KINO_FORCED_GRAIN); grain_amt=0 — зерно здесь вообще не кладём (для
 # промежуточных суб-кадров composite, которые потом ещё раз целиком идут через _finish — иначе
 # удвоение уже внутри самого модуля, как раньше было прокомментировано для grid4/grid12).
-TOTAL_GRAIN = 0.022   # Г12: std<=6 -> amount<=6/255=0.0235; 0.022 — как в одобренном v01 по ощущению
-                       # координатора, с запасом от порога
+TOTAL_GRAIN = 0.015   # Г12: std<=6 -> amount<=6/255=0.0235; на реальных пробах (прогон 53181353311)
+                       # std в самом ровном блоке местами 6.3-19.7 — это, по всей видимости, текстура
+                       # самой хроники (нет по-настоящему плоской области в кадре), а не наше зерно;
+                       # снижено до 0.015 (минимум, на котором зерно ещё заметно глазом) с запасом
 
 
 def _finish(im, t, grain_amt=TOTAL_GRAIN, strength=0.34):
@@ -1080,7 +1082,13 @@ def _center_word_box(text, px, y, x=W / 2, kind="head", track=0.03, pad=90, heig
     return (x0, y0, x0 + tw + pad, y0 + th)
 
 
-_GENERIC_CAPTION_BOX = (96 - 20, H - 150 - 76, 96 - 20 + 420, H - 150 + 20)   # caption_plate по умолчанию
+def _caption_box(text, x=96, y=H - 150, px=44):
+    """та же геометрия плашки, что в _caption_plate() (круг правки 01.01.2027: фиксированный
+    420-пиксельный бокс давал для КОРОТКИХ подписей («ТСН», «Ужгород») зону в разы шире самой
+    плашки — доля кремовых пикселей тонула в фоне; теперь ширина — по фактической ширине текста)."""
+    tw = _text_w(text.upper(), C.font("head_l", int(px * C.SS))) / C.SS
+    x0, y0 = x - 20, y - int(px * 1.05)
+    return (x0, y0, x0 + tw + 64, y0 + int(px * 1.7))
 
 
 def _left_word_box(text, px, y, x=110, kind="head", track=0.02):
@@ -1103,11 +1111,13 @@ def TEXT_ZONES(tproof):
         return out
     if isinstance(text, str) and tech in ("plain", "zoom_punch", "lower_third", "letterbox",
                                            "gazeta", "doc_screenshot", "map_rezhem"):
-        out.append((_GENERIC_CAPTION_BOX, CREAM))
+        out.append((_caption_box(text), CREAM))
     if tech == "gazeta_cover":
         # текст в TABLE — кортеж (имя, автор), подпись под карточкой — это sub (см. t_gazeta_cover:
         # _caption_plate(out, sub)), зона та же, что у обычной подписи-плашки.
-        out.append((_GENERIC_CAPTION_BOX, CREAM))
+        _, sub_cap = text
+        if sub_cap:
+            out.append((_caption_box(sub_cap), CREAM))
     if tech == "word_flash":
         out.append((_center_word_box(text, 140, H * 0.5), AMBER))
     if tech == "flash_words":
@@ -1139,7 +1149,7 @@ def TEXT_ZONES(tproof):
         pw, ph = int(W * 0.78), int(H * 0.78)
         y0 = (H - ph) // 2
         by = y0 + ph + 26
-        out.append(((96 - 20, by + 36 - 30, 96 - 20 + 420, by + 36 + 16), CREAM))
+        out.append((_caption_box(text, y=by + 36, px=36), CREAM))
     if tech in ("narost_grow", "narost_strike"):
         items = text
         y0 = H * 0.72
