@@ -306,16 +306,53 @@ def sfx(total, tl):
 
 
 def voice(total, tl):
-    """Голос: каждая реплика ставится на своё место таймлайна."""
+    """Голос: каждая реплика ставится на своё место таймлайна.
+    ГЕЙТ (его слово после «в комби нет озвучки»): число прочитанных клипов обязано
+    совпасть с числом реплик — иначе «голос собран» печатается по факту над тишиной,
+    а мы узнаём об этом только по уху. Пустой/нечитаемый mp3 — тоже «не найден»."""
     n = int(total * SR)
     buf = np.zeros(n, dtype=np.float32)
+    found, missing = 0, []
     for b in tl:
         p = os.path.join(CLIPS, "seg_%03d.mp3" % b["n"])
+        if not os.path.exists(p) or os.path.getsize(p) < 500:
+            missing.append(b["n"])
+            continue
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                              capture_output=True).stdout
         x = np.frombuffer(raw, dtype=np.float32).copy()
+        if len(x) < int(0.3 * SR):
+            missing.append(b["n"])
+            continue
+        found += 1
         place(buf, x, b["voice_at"], 1.0)
+    if found != len(tl):
+        sys.exit("ГОЛОС: найдено %d клипов из %d (нет: %s)" % (found, len(tl), ",".join(map(str, missing))))
     return buf
+
+
+def _dbfs(x):
+    r = float(np.sqrt(np.mean(x.astype(np.float64) ** 2))) + 1e-12
+    return 20.0 * np.log10(r)
+
+
+def check_voice_band(voc, tl, floor_db=-30.0):
+    """Гейт после сборки голоса: в полосе 300-3400 Гц (речевая) уровень в окне КАЖДОЙ
+    реплики не ниже floor_db — иначе это не голос, а тишина/музыка, которую приняли за
+    «собранный» голос (это и случилось в vvpk_concat 53162297820)."""
+    band = hp(lp(voc, 3400.0), 300.0)
+    worst_n, worst_db = None, None
+    for b in tl:
+        i0 = int(b["voice_at"] * SR)
+        i1 = min(len(band), int((b["voice_at"] + b["voice_dur"]) * SR))
+        if i1 <= i0:
+            continue
+        lvl = _dbfs(band[i0:i1])
+        if worst_db is None or lvl < worst_db:
+            worst_n, worst_db = b["n"], lvl
+        if lvl < floor_db:
+            sys.exit("ГОЛОС: реплика %d в полосе 300-3400 Гц %.1f dBFS (порог %.0f)" % (b["n"], lvl, floor_db))
+    print("голос, полоса 300-3400 Гц: худшая реплика %s — %.1f dBFS" % (worst_n, worst_db), flush=True)
 
 
 def duck(mus, voc, amount=0.62, attack=0.08, release=0.5):
@@ -334,6 +371,7 @@ def main():
     print("звук: %.1f с" % total, flush=True)
     voc = voice(total, tl)
     print("голос собран", flush=True)
+    check_voice_band(voc, tl)
     mus = music(total, tl)
     print("музыка собрана", flush=True)
     fx = sfx(total, tl)

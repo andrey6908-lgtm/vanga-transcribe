@@ -38,7 +38,10 @@ def main():
     # 1) клипы и replicas.json v1
     sh("gh", "release", "download", "vvp-voice", "-R", REPO, "-p", "voice_clips.tar", "-p", "replicas.json",
        "--clobber", "-D", VOICE)
-    sh("tar", "xf", os.path.join(VOICE, "voice_clips.tar"), "-C", VOICE)
+    # ВАЖНО: тар v1 уже содержит путь "voice/clips/..." (собран как `tar cf ... voice/clips` из vvp/) —
+    # распаковывать его нужно в vvp/ (HERE), а не в vvp/voice/ (VOICE), иначе двойная вложенность
+    # vvp/voice/voice/clips/... и sound.py не находит клипы (круг правок после «нет озвучки»).
+    sh("tar", "xf", os.path.join(VOICE, "voice_clips.tar"), "-C", HERE)
     reps = json.load(open(os.path.join(VOICE, "replicas.json"), encoding="utf-8"))
     # 2) материал vvp2-voice (voice.wav + timing.json) и вырезка реплик 3,19
     tmp = os.path.join(HERE, "vvp2voice_tmp")
@@ -63,7 +66,8 @@ def main():
         next(r["dur"] for r in reps if r["n"] == 3), next(r["dur"] for r in reps if r["n"] == 19)))
     # 3) релиз vvpk-voice
     tarpath = os.path.join(VOICE, "voice_clips.tar")
-    sh("tar", "cf", tarpath, "-C", VOICE, "clips")
+    # тот же путь в архиве, что у v1 ("voice/clips/..."), иначе concat.yml снова не найдёт клипы
+    sh("tar", "cf", tarpath, "-C", HERE, "voice/clips")
     sh("bash", "-c",
        'gh release view vvpk-voice -R "%s" >/dev/null 2>&1 || '
        'gh release create vvpk-voice -R "%s" -t "ВВП КОМБИ — голос" -n "реплики 3,19 без рублей"' % (REPO, REPO))
