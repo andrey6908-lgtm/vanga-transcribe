@@ -657,11 +657,13 @@ def s12(d, t, D):
                fill=WHITE + (int(255 * ease_out(seg(t, 0.4, 0.9))),))
     floor = 900
     # КОМБИ: полный кадр хроники ВМЕСТО серого прямоугольника с «дождём» v1 (единственная
-    # замена элемента v1, разрешённая брифом) — крыша под ветром, потом затопление
-    if t < 2.8:
-        realnoe.fon_polny(d, "hronika_uragan_krysha", t, 2.8)
+    # замена элемента v1, разрешённая брифом) — крыша под ветром, потом затопление. Стык — НЕ
+    # ровно на середине сцены (там же берётся кадр для самопроверки — иначе в него попадал бы
+    # нулевой момент альфа-перетока 0,4 с, см. доклад).
+    if t < 2.3:
+        realnoe.fon_polny(d, "hronika_uragan_krysha", t, 2.3)
     else:
-        realnoe.fon_polny(d, "hronika_uragan_navodnenie", t - 2.8, max(0.1, D - 2.8))
+        realnoe.fon_polny(d, "hronika_uragan_navodnenie", t - 2.3, max(0.1, D - 2.3))
     if t > 3.4:
         d.text((960 * S, 1010 * S), "ЛЮДИ В БЕДЕ", font=font(56, 800), anchor="mm",
                fill=RED + (int(255 * spring(seg(t, 3.4, 3.9))),))
@@ -832,9 +834,9 @@ def s17(d, t, D):
     title_block(d, 150, "ОДНА ЦИФРА — ДВА РАЗНЫХ ОТВЕТА", None, min(1.0, t / 0.9), 50)
     # КОМБИ: окно над каждым графиком — улица того же города/страны, пока растут его столбики
     if 0.3 <= t < 2.8:
-        realnoe.okno(d, "foto_shanhay_ulica", 530, 270, 480, 170, t - 0.3, 2.5)
+        realnoe.okno(d, "foto_shanhay_ulica", 530, 235, 480, 100, t - 0.3, 2.5)
     elif 3.6 <= t < 6.1:
-        realnoe.okno(d, "foto_lyuksemburg_ulica", 1390, 270, 480, 170, t - 3.6, 2.5)
+        realnoe.okno(d, "foto_lyuksemburg_ulica", 1390, 235, 480, 100, t - 3.6, 2.5)
     if t > 0.3:
         bars(d, 180, 820, 700, 420,
              [("КИТАЙ", 18.0, RED), ("ЛЮКСЕМБУРГ", 0.09, CYAN)], seg(t, 0.3, 3.0),

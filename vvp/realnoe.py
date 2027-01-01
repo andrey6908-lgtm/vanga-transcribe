@@ -55,7 +55,7 @@ MATERIAL = {
     "generation_pirog": ("photo_png", None, None),
     "foto_shanhay_ulica": ("photo", None, None),
     "foto_lyuksemburg_ulica": ("photo", None, None),
-    "foto_polki_magazina": ("photo", None, None),
+    "foto_polki_magazina": ("photo", None, (0.0, 0.40, 0.0, 0.0)),  # верх — вывеска магазина, убрать
     "foto_gorod_zakat": ("photo", None, None),
 }
 EXT = {"photo": ".jpg", "photo_png": ".png", "video": ".mp4"}
