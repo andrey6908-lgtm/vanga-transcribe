@@ -35,11 +35,13 @@ def main():
             print("лист: %d/%d" % (i, n), flush=True)
     sheet.save(os.path.join(OUT, "LIST_CELOGO.jpg"), quality=86)
     print("лист готов: %d кадров, %.1f с видео" % (n, total))
+    # круг 2 п.5: не середина (совпадает со стыками) — 35% и 70% длительности сцены, по 2 PNG
     for si in SCENES_S:
         b = tl[si]
-        tmid = b["start"] + b["dur"] / 2.0
-        frame(tmid, tl, total).save(os.path.join(OUT, "KADR_s%02d.png" % (si + 1)))
-        print("кадр сцены %d: t=%.2f с" % (si + 1, tmid), flush=True)
+        for frac, tag in ((0.35, "35"), (0.70, "70")):
+            tt = b["start"] + b["dur"] * frac
+            frame(tt, tl, total).save(os.path.join(OUT, "KADR_s%02d_%s.png" % (si + 1, tag)))
+            print("кадр сцены %d @%s%%: t=%.2f с" % (si + 1, tag, tt), flush=True)
 
 
 if __name__ == "__main__":

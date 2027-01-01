@@ -97,12 +97,13 @@ def _still(name):
 
 def _grade(im):
     """Цветокоррекция в палитре v1 (брифа п.2а): холоднее, контраст выше, без «мыла»."""
-    im = ImageEnhance.Contrast(im).enhance(1.14)
-    im = ImageEnhance.Color(im).enhance(0.90)
+    # его правка круга 2: внутри окна приглушения быть не должно, контраст мягче (+10%, не +14%)
+    im = ImageEnhance.Contrast(im).enhance(1.10)
+    im = ImageEnhance.Color(im).enhance(0.93)
     im = ImageEnhance.Sharpness(im).enhance(1.15)
     a = np.asarray(im).astype(np.float32)
-    a[:, :, 2] = np.clip(a[:, :, 2] * 1.06, 0, 255)
-    a[:, :, 0] = np.clip(a[:, :, 0] * 0.96, 0, 255)
+    a[:, :, 2] = np.clip(a[:, :, 2] * 1.04, 0, 255)
+    a[:, :, 0] = np.clip(a[:, :, 0] * 0.98, 0, 255)
     return Image.fromarray(a.astype(np.uint8), "RGB")
 
 
@@ -185,14 +186,15 @@ def _round_mask(frame, r):
 
 
 def _shadow(base, x0, y0, w, h, r, alpha):
-    """Мягкая тень под окном — глубина без своего нового элемента (просто blur, как у v1 панелей)."""
-    pad = int(24 * S)
+    """Мягкая тень под окном — глубина без своего нового элемента (просто blur, как у v1 панелей).
+    Его правка круга 2: тень шире и мягче ("дорого = глубина")."""
+    pad = int(40 * S)
     sw, sh = w + pad * 2, h + pad * 2
     sh_im = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     from PIL import ImageDraw as _ID
-    _ID.Draw(sh_im).rounded_rectangle([pad, pad + int(8 * S), pad + w, pad + int(8 * S) + h],
-                                      radius=r, fill=(4, 6, 14, int(130 * alpha)))
-    sh_im = sh_im.filter(ImageFilter.GaussianBlur(int(9 * S)))
+    _ID.Draw(sh_im).rounded_rectangle([pad, pad + int(12 * S), pad + w, pad + int(12 * S) + h],
+                                      radius=r, fill=(4, 6, 14, int(150 * alpha)))
+    sh_im = sh_im.filter(ImageFilter.GaussianBlur(int(16 * S)))
     base.paste(sh_im, (x0 - pad, y0 - pad), sh_im)
 
 

@@ -1,0 +1,36 @@
+name: vvpk_kontakt2
+# ВВП КОМБИ, круг 2 п.3: контактные листы (1 кадр/2с) для выбора секунд с прилавком/руками —
+# hronika_rynok_grinvich, hronika_rynok_london, hronika_pekarnya → релиз vvpk-kontakt2.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: материал
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p mat
+          gh release download vvp2-archiv -R ${{ github.repository }} --clobber -D mat \
+            -p hronika_rynok_grinvich.mp4 -p hronika_rynok_london.mp4 -p hronika_pekarnya.mp4
+      - name: контактные листы раз в 2 с
+        run: |
+          mkdir -p sheets
+          for a in hronika_rynok_grinvich hronika_rynok_london hronika_pekarnya; do
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 mat/$a.mp4)
+            ffmpeg -nostdin -loglevel error -i mat/$a.mp4 -vf "fps=1/2,scale=320:-1,tile=8x10" -frames:v 1 sheets/kontakt2_$a.jpg
+            echo "$a dur=$D" >> sheets/kluch.txt
+          done
+          cat sheets/kluch.txt
+      - name: релиз vvpk-kontakt2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view vvpk-kontakt2 -R ${{ github.repository }} >/dev/null 2>&1 || gh release create vvpk-kontakt2 -R ${{ github.repository }} -t "ВВП КОМБИ — контактные листы 2" -n "рынок/пекарня, 1 кадр/2с"
+          gh release upload vvpk-kontakt2 sheets/* -R ${{ github.repository }} --clobber
