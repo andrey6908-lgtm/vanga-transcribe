@@ -1,0 +1,38 @@
+язык (авто, whisper): fr
+
+[00:00:00 - 00:00:04] Prince Felixius ou Poff, vous avez tué Erasmutine.
+[00:00:05 - 00:00:05] Oui.
+[00:00:06 - 00:00:07] Quelle âge avez-vous, prince?
+[00:00:09 - 00:00:10] Près de 20.
+[00:00:10 - 00:00:13] Quelle âge aviez-vous quand vous avez tué Erasmutine?
+[00:00:14 - 00:00:14] 29.
+[00:00:16 - 00:00:19] Prince, appartenez-vous à la famille impériale russe?
+[00:00:21 - 00:00:25] Non, mais ma femme est la nièce de l'empereur Nicolas II.
+[00:00:25 - 00:00:28] Princesse, étiez-vous au courant du projet de votre mari?
+[00:00:28 - 00:00:30] Oui, j'étais au grand.
+[00:00:30 - 00:00:31] L'aviez-vous à prouver?
+[00:00:31 - 00:00:32] Oui.
+[00:00:32 - 00:00:37] Princesse, on a dit, on a même répété, que vous aviez été en quelque sorte la pa
+[00:00:37 - 00:00:41] dont se serait servi votre mari pour attirer Rasputin chez lui le soir du meurtre.
+[00:00:41 - 00:00:41] Est-ce exact?
+[00:00:42 - 00:00:43] C'est pas vrai du tout.
+[00:00:44 - 00:00:44] Pourquoi?
+[00:00:45 - 00:00:46] Parce que je n'étais même pas là-bas.
+[00:00:47 - 00:00:49] Je n'étais pas là-bas. Je suis en crime.
+[00:00:50 - 00:00:55] Prince, au soir de votre vie, lorsque vous repensez à Rasputin,
+[00:00:56 - 00:00:57] quels sentiments éprouvez-vous à son égard?
+[00:00:57 - 00:00:58] Le dégoût.
+[00:01:00 - 00:01:03] Aviez-vous un intérêt personnel au meurtre de Rasputin?
+[00:01:03 - 00:01:04] En quoi?
+[00:01:04 - 00:01:07] Prince, dans des circonstances identiques.
+[00:01:07 - 00:01:11] Si vous aviez à prendre une décision identique,
+[00:01:11 - 00:01:12] refaeriez-vous ce que vous avez fait?
+[00:01:13 - 00:01:13] Oui.
+[00:01:14 - 00:01:18] Toute votre vie, vous avez refusé que l'on réalise des films sur votre histoire.
+[00:01:19 - 00:01:22] Les films que l'on a fait sur Rasputin l'ont été sans votre aveu.
+[00:01:23 - 00:01:26] Et pourtant, pour la première fois, vous autorisez notre film.
+[00:01:27 - 00:01:30] Et à la fois, vous paraissez devant les caméras.
+[00:01:30 - 00:01:33] Prince Youssoufov, pourquoi ?
+[00:01:33 - 00:01:36] Parce que les autres films ne racontaient pas la vraie histoire.
+[00:01:37 - 00:01:40] L'homme qui vient de vous parler, l'homme qui a tué Erasmutine,
+[00:01:41 - 00:01:44] cet homme-là va maintenant interroger ses souvenirs.
