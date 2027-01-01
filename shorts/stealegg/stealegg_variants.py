@@ -47,6 +47,8 @@ def seg(idx, a, b, speed=1.0, zoom=(1.0, 1.0), text=None, flash=False, rev=False
         vf.append(f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s={W}x{H}:fps={FPS}")
     else:
         vf.append(f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}")
+    if text and LANG == "en":
+        text = TEXT_EN.get(text, text)
     if text:
         # каждая строка — свой drawtext: перенос через textfile рисует пустой квадрат
         for li, line in enumerate(text.split("\n")):
@@ -113,10 +115,14 @@ def build(name, plan):
     inputs = ["-i", base, "-i", SRC]; fc = []; k = 2; labels = ["[orig]"]
     # оригинальная дорожка кусками 1x: на каждом acut звук перескакивает в нужное место оригинала
     pl = []
+    if LANG == "en":
+        cuts = []
+        fc.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{t:.3f}[orig]")
     for ci, (t0, s0) in enumerate(cuts):
         t1 = cuts[ci + 1][0] if ci + 1 < len(cuts) else t
         fc.append(f"[1:a]atrim=start={s0:.3f}:end={s0 + (t1 - t0):.3f},asetpts=PTS-STARTPTS[p{ci}]"); pl.append(f"[p{ci}]")
-    fc.append("".join(pl) + f"concat=n={len(pl)}:v=0:a=1[orig]")
+    if pl:
+        fc.append("".join(pl) + f"concat=n={len(pl)}:v=0:a=1[orig]")
     for t0, hits in times:
         for h in hits:
             inputs += ["-i", SFX[h]]
@@ -124,7 +130,7 @@ def build(name, plan):
             fc.append(f"[{k}:a]volume=0.5,adelay={ms}|{ms}[h{k}]"); labels.append(f"[h{k}]"); k += 1
     fc.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,"
               "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-    out = f"{OUT}/{name}.mp4"
+    out = f"{OUT}/{name}{'_en' if LANG == 'en' else ''}.mp4"
     run(["ffmpeg", "-y", "-v", "error"] + inputs + ["-filter_complex", ";".join(fc),
          "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out])
     print("OK", out, f"{t:.1f}s", flush=True)
@@ -262,6 +268,18 @@ VARIANTS = {
 }
 
 SRC_BY_VARIANT = {"J_huevos": "src2.mp4"}
+LANG = sys.argv[3] if len(sys.argv) > 3 else "es"
+# английские надписи для версии второго канала (ключ — испанский текст)
+TEXT_EN = {
+ "Forest me REGALÓ\nun huevo raro": "Forest GAVE me\na rare egg",
+ "¿Esperar 2 HORAS? No.": "Wait 2 HOURS? No.",
+ "¡ZORRO ÉPICO!\n$387 por segundo": "EPIC FOX!\n$387 per second",
+ "2 huevos por $380": "2 eggs for $380",
+ "Compré 2 huevos\nSÚPER chetados": "Bought 2\nOVERPOWERED eggs",
+ "¿Qué sale?": "What's inside?",
+ "¡SECRETO!\nGárgola $206M/s": "SECRET!\nGargoyle $206M/s",
+ "Y el segundo:\nBronto cósmico $1.5M/s": "And the second:\nCosmic Bronto $1.5M/s",
+}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
@@ -274,5 +292,6 @@ if __name__ == "__main__":
         build(name, VARIANTS[name])
     # контактный лист каждого варианта по полсекунды
     for name in only:
-        run(["ffmpeg", "-y", "-v", "error", "-i", f"{OUT}/{name}.mp4",
-             "-vf", "fps=2,scale=180:-1,tile=8x5:padding=2:margin=2", "-frames:v", "1", f"{OUT}/{name}_list.jpg"])
+        nm = f"{name}{'_en' if LANG == 'en' else ''}"
+        run(["ffmpeg", "-y", "-v", "error", "-i", f"{OUT}/{nm}.mp4",
+             "-vf", "fps=2,scale=180:-1,tile=8x5:padding=2:margin=2", "-frames:v", "1", f"{OUT}/{nm}_list.jpg"])
