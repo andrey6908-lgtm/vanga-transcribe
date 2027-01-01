@@ -9,6 +9,7 @@ from engine import (W, H, S, CYAN, GOLD, RED, MINT, VIOLET, WHITE, GREY, font, c
                     ease_io, ease_back, spring, seg, pulse, text, fit_font, wrap, kinetic, title_block,
                     lower_third, rr, circle, line, poly, arrow, money, counter, coin, human, house,
                     factory, crane, ticker, badge, cross, check, Particles, tsize)
+import realnoe  # КОМБИ: реальные вставки (vvp/realnoe.py) — только в перечисленных брифом точках
 
 DUST = Particles(70, 11, "dust")
 COINS = Particles(14, 23, "coin")
@@ -175,9 +176,15 @@ HEADLINES = ["ВВП ВЫРОС НА ТРИ ДЕСЯТЫХ ПРОЦЕНТА", "�
              "ВВП НА ДУШУ НАСЕЛЕНИЯ", "ПРОГНОЗ ПЕРЕСМОТРЕН", "ВАЛОВОЙ ВНУТРЕННИЙ ПРОДУКТ"]
 
 
+CITIES01 = ["hronika_nyu_york", "foto_shanhay", "foto_dubay", "hronika_berlin", "foto_san_paulu"]
+
+
 def s01(d, t, D):
     """«Вот цифра, которую повторяют в каждых новостях» — эфир, цифра, непонимание."""
     fx = {"tone": (6, 10, 26), "energy": 0.8}
+    # КОМБИ: города мира за цифрой — приглушённый фон, смена города каждые ~1,2 с
+    city = CITIES01[min(len(CITIES01) - 1, int(t / 1.2))]
+    realnoe.fon(d, city, t % 1.2, 1.2, dim=0.45, tone=(20, 60, 120))
     ticker(d, t, HEADLINES, 58)
     # пачка заголовков-плашек влетает и гаснет
     for i, (txt, yy) in enumerate([("ВВП ВЫРОС", 250), ("ВВП УПАЛ", 330), ("РОСТ ВВП ЗАМЕДЛИЛСЯ", 410)]):
@@ -193,9 +200,9 @@ def s01(d, t, D):
     # цифра
     if t > 1.9:
         tt = t - 1.9
-        big_number(d, 470, 201, tt, 210, GOLD, " ТРЛН ₽", "ВСЁ, ЧТО СТРАНА ПРОИЗВЕЛА ЗА ГОД")
+        big_number(d, 470, 110, tt, 210, GOLD, " ТРЛН $", "ВСЁ, ЧТО МИР ПРОИЗВЁЛ ЗА ГОД")
         if tt > 1.2:
-            d.text((W / 2 * S, 300 * S), "ВВП РОССИИ", font=font(40, 700), anchor="mm",
+            d.text((W / 2 * S, 300 * S), "ВВП МИРА", font=font(40, 700), anchor="mm",
                    fill=CYAN + (int(255 * seg(tt, 1.2, 1.6)),))
     # зрители с вопросами
     if t > 3.5:
@@ -271,6 +278,11 @@ def s03(d, t, D):
     """Пекарь: хлеб за сто рублей — первая запись в чеке страны."""
     fx = {"tone": (16, 12, 6), "energy": 0.7}
     floor = 880
+    # КОМБИ: окно справа над витриной — руки с тестом; на слове «продал» (~2,6 с) 1,5 с рынок
+    if 2.6 <= t < 4.1:
+        realnoe.okno(d, "hronika_rynok_grinvich", 1490, 235, 700, 400, t - 2.6, 1.5)
+    else:
+        realnoe.okno(d, "hronika_pekarnya", 1490, 235, 700, 400, min(t, 2.6), 2.6)
     # прилавок
     p0 = ease_out(seg(t, 0, 0.32))
     if p0 > 0.02:
@@ -323,6 +335,9 @@ def s03(d, t, D):
     return fx
 
 
+ASSETS04 = ["hronika_parikmakher", "foto_vrach_stetoskop", "hronika_programmist", "hronika_zavod"]
+
+
 def s04(d, t, D):
     """Четыре профессии подряд — по карточке на каждое существительное диктора."""
     fx = {"tone": (8, 16, 34), "energy": 1.1}
@@ -331,6 +346,9 @@ def s04(d, t, D):
              ("ПРОГРАММИСТ", "написал код", "code", VIOLET, "+ 90 000 ₽"),
              ("ЗАВОД", "выпустил сталь", "steel", GOLD, "+ 12 000 000 ₽")]
     step = D / 4.0
+    # КОМБИ: окно текущей профессии — в правом поле, свободном от карточки и точек-индикаторов
+    ai = max(0, min(3, int(t / step)))
+    realnoe.okno(d, ASSETS04[ai], 1650, 450, 420, 300, t - ai * step, step)
     total = 0
     for i, (name, what, ik, col, plus) in enumerate(items):
         t0 = i * step
@@ -430,6 +448,9 @@ def s07(d, t, D):
     if t > 0.5:
         d.text((960 * S, 240 * S), "СЧИТАЕТСЯ ТОЛЬКО НОВОЕ", font=font(62, 800), anchor="mm",
                fill=WHITE + (int(255 * ease_out(seg(t, 0.5, 1.0))),))
+    # КОМБИ: окно между соседом и тобой — фото винтажного велосипеда, 2 с
+    if 0.3 <= t < 2.3:
+        realnoe.okno(d, "foto_staryy_velosiped", 960, 420, 576, 280, t - 0.3, 2.0)
     floor = 860
     pn = spring(seg(t, 0.5, 1.1))
     if pn > 0.02:
@@ -502,6 +523,11 @@ def s09(d, t, D):
     if t > 0.4:
         d.text((960 * S, 236 * S), "СЧИТАЕТСЯ ТОЛЬКО ПРОДАННОЕ", font=font(58, 800), anchor="mm",
                fill=WHITE + (int(255 * ease_out(seg(t, 0.4, 0.95))),))
+    # КОМБИ: два окна по очереди справа от дома — кухня 1952, потом рынок, по 2 с
+    if 0.6 <= t < 2.6:
+        realnoe.okno(d, "foto_kuhnya_1952", 1650, 200, 420, 260, t - 0.6, 2.0)
+    elif 2.6 <= t < 4.6:
+        realnoe.okno(d, "hronika_rynok_grinvich", 1650, 200, 420, 260, t - 2.6, 2.0)
     floor = 870
     p = spring(seg(t, 0.5, 1.2))
     if p > 0.02:
@@ -630,36 +656,12 @@ def s12(d, t, D):
         d.text((960 * S, 240 * S), "САМАЯ ЖЕСТОКАЯ", font=font(62, 800), anchor="mm",
                fill=WHITE + (int(255 * ease_out(seg(t, 0.4, 0.9))),))
     floor = 900
-    # ветер
-    for i in range(26):
-        ph = (t * 1.6 + i * 0.37) % 1.0
-        yy = 300 + (i * 97) % 560
-        x = -300 + ph * 2500
-        a = int(120 * math.sin(math.pi * ph))
-        line(d, (x, yy), (x + 240, yy + 18), (160, 190, 235, a), 3)
-    # город: дома стоят, потом ломаются
-    broke = seg(t, 2.1, 3.1)
-    for i, (x, w) in enumerate(((400, 260), (680, 330), (960, 290), (1250, 350), (1540, 270))):
-        p = spring(seg(t, 0.25 + i * 0.09, 0.75 + i * 0.09))
-        if p < 0.02:
-            continue
-        tilt = broke * (8 + i * 3) * (1 if i % 2 else -1)
-        hh = w * 1.05 * (1 - broke * (0.45 + 0.12 * (i % 3)))
-        a = int(255 * p)
-        rr(d, (x - w / 2 + tilt, floor - hh, x + w / 2 + tilt, floor), 6, fill=(66, 78, 116, a))
-        if broke < 0.5:
-            for j in (0, 1):
-                for k in (-1, 1):
-                    rr(d, (x + k * w * 0.2 - w * 0.07 + tilt, floor - hh * (0.75 - j * 0.35),
-                           x + k * w * 0.2 + w * 0.07 + tilt, floor - hh * (0.55 - j * 0.35)), 3,
-                       fill=(255, 197, 61, int(a * (1 - broke * 2))))
-    # обломки
-    if t > 2.3:
-        for i in range(30):
-            ph = ((t - 2.3) * 0.8 + i * 0.21) % 1.0
-            x = 300 + (i * 211) % 1400 + ph * 180
-            y = floor - 40 - 300 * ph * (1 - ph) * 2
-            circle(d, x, y, 5 + (i % 3) * 3, fill=(90, 96, 120, int(200 * (1 - ph))))
+    # КОМБИ: полный кадр хроники ВМЕСТО серого прямоугольника с «дождём» v1 (единственная
+    # замена элемента v1, разрешённая брифом) — крыша под ветром, потом затопление
+    if t < 2.8:
+        realnoe.fon_polny(d, "hronika_uragan_krysha", t, 2.8)
+    else:
+        realnoe.fon_polny(d, "hronika_uragan_navodnenie", t - 2.8, max(0.1, D - 2.8))
     if t > 3.4:
         d.text((960 * S, 1010 * S), "ЛЮДИ В БЕДЕ", font=font(56, 800), anchor="mm",
                fill=RED + (int(255 * spring(seg(t, 3.4, 3.9))),))
@@ -672,9 +674,13 @@ def s13(d, t, D):
     """…а ВВП при этом растёт: стройка, краны, зелёный график."""
     fx = {"tone": (10, 26, 22), "energy": 1.1}
     floor = 900
-    if t < 1.1:
-        d.text((960 * S, 480 * S), "А ТЕПЕРЬ СМОТРИ, ЧТО ДЕЛАЕТ ВВП", font=font(58, 800), anchor="mm",
-               fill=WHITE + (int(255 * spring(seg(t, 0.05, 0.55))),))
+    # КОМБИ: первые 4 с — полный кадр хроники (таймлапс стройки → рабочие), потом возврат в v1
+    if t < 4.0:
+        if t < 2.0:
+            realnoe.fon_polny(d, "hronika_stroyka_krany", t, 2.0)
+        else:
+            realnoe.fon_polny(d, "hronika_tysyachi_rabochih", t - 2.0, 2.0)
+        return fx
     words = [("БЕТОН", 2.0), ("КРАНЫ", 2.75), ("РАБОЧИЕ", 3.5), ("НОВЫЕ ДОМА", 4.25)]
     # краны и дома растут
     for i, x in enumerate((430, 1500)):
@@ -780,6 +786,8 @@ def s15(d, t, D):
 def s16(d, t, D):
     """Пирог на всех: кусок становится ниткой."""
     fx = {"tone": (22, 16, 8), "energy": 0.8}
+    # КОМБИ: окно ≈45% ширины в свободной верхней полосе (над диаграммой и счётчиком), наезд до 1,10
+    realnoe.okno(d, "generation_pirog", 450, 200, 840, 260, t, D, k1=1.10)
     cx, cy, r = 700, 580, 250
     p = spring(seg(t, 0.05, 0.6))
     if p > 0.02:
@@ -822,6 +830,11 @@ def s17(d, t, D):
     """Китай и Люксембург: два разных рейтинга из одной цифры."""
     fx = {"tone": (12, 18, 36), "energy": 1.0}
     title_block(d, 150, "ОДНА ЦИФРА — ДВА РАЗНЫХ ОТВЕТА", None, min(1.0, t / 0.9), 50)
+    # КОМБИ: окно над каждым графиком — улица того же города/страны, пока растут его столбики
+    if 0.3 <= t < 2.8:
+        realnoe.okno(d, "foto_shanhay_ulica", 530, 270, 480, 170, t - 0.3, 2.5)
+    elif 3.6 <= t < 6.1:
+        realnoe.okno(d, "foto_lyuksemburg_ulica", 1390, 270, 480, 170, t - 3.6, 2.5)
     if t > 0.3:
         bars(d, 180, 820, 700, 420,
              [("КИТАЙ", 18.0, RED), ("ЛЮКСЕМБУРГ", 0.09, CYAN)], seg(t, 0.3, 3.0),
@@ -846,6 +859,8 @@ def s18(d, t, D):
                fill=WHITE + (int(255 * spring(seg(t, 0.05, 0.55))),))
         return fx
     tt = t - 1.0
+    # КОМБИ: приглушённый фон — полки магазина, под рядом товаров и ценниками
+    realnoe.fon(d, "foto_polki_magazina", tt, D - 1.0, dim=0.45, tone=(20, 60, 120))
     # ряд товаров — не меняется
     for i in range(6):
         p = spring(seg(tt, 0.1 + i * 0.07, 0.5 + i * 0.07))
@@ -865,7 +880,7 @@ def s18(d, t, D):
             new = old * 1.3
             yy = 720 - 60 * p
             rr(d, (x - 92, yy - 30, x + 92, yy + 30), 8, fill=(240, 246, 255, int(245 * p)))
-            d.text((x * S, yy * S), money(old + (new - old) * p) + " ₽", font=font(28, 800), anchor="mm",
+            d.text((x * S, yy * S), money(old + (new - old) * p) + " $", font=font(28, 800), anchor="mm",
                    fill=(180, 40, 60, 255))
             arrow(d, (x, 760), (x, 700), RED, 5, 16, p)
     if tt > 2.8:
@@ -1001,9 +1016,11 @@ def s21(d, t, D):
 def s22(d, t, D):
     """Возврат в студию новостей — но теперь цифра расшифрована."""
     fx = {"tone": (8, 14, 32), "energy": 1.0}
+    # КОМБИ: приглушённый закат над городом — фон за финальной цифрой и галочкой
+    realnoe.fon(d, "foto_gorod_zakat", t, D, dim=0.45, tone=(20, 60, 120))
     ticker(d, t, HEADLINES, 58)
     p = spring(seg(t, 0.05, 0.6))
-    d.text((960 * S, 290 * S), trl(201), font=font(int(158 * (0.8 + 0.2 * p)), 800, True), anchor="mm",
+    d.text((960 * S, 290 * S), money(110) + " ТРЛН $", font=font(int(158 * (0.8 + 0.2 * p)), 800, True), anchor="mm",
            fill=GOLD + (int(255 * clamp(p)),))
     labels = [("всё произведённое за год", 1.0, -520, 430, CYAN),
               ("только новое", 1.5, 520, 430, MINT),

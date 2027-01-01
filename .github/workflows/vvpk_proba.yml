@@ -1,0 +1,36 @@
+name: vvpk_proba
+# ВВП КОМБИ — проба: лист всего ролика (1 кадр/с) + PNG середины 11 сцен со вставками → vvpk-proba.
+# Полную сборку (vvpk_render + vvpk_concat) не запускать до «да» режиссёра по этому листу.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - name: шрифты
+        run: bash vvp/fonts.sh
+      - name: озвучка КОМБИ (нужны только длительности)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd vvp && gh release download vvpk-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+      - name: материал вставок (vvp2-archiv)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: cd vvp && python3 realnoe_prep.py
+      - name: таймлайн
+        run: cd vvp && python3 timeline.py
+      - name: проба (лист + кадры сцен)
+        run: cd vvp && python3 proba_komb.py
+      - name: в релиз vvpk-proba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvp
+          gh release view vvpk-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create vvpk-proba -R ${{ github.repository }} -t "ВВП КОМБИ — проба" -n "лист целого + кадры 11 сцен со вставками"
+          gh release upload vvpk-proba out/LIST_CELOGO.jpg out/KADR_s*.png -R ${{ github.repository }} --clobber
