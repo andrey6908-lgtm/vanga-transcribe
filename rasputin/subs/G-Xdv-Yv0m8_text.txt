@@ -1,0 +1,36 @@
+язык (авто, whisper): fr
+
+[00:00:02 - 00:00:02] ...
+[00:00:04 - 00:00:08] Prince Felixius ou Poff, vous avez tué Erasmus-Putin.
+[00:00:10 - 00:00:10] Oui.
+[00:00:11 - 00:00:12] Quelle âge avez-vous, prince?
+[00:00:13 - 00:00:14] Près de quatre-vingt.
+[00:00:15 - 00:00:17] Quelle âge aviez-vous quand vous avez tué Erasmus-Putin?
+[00:00:18 - 00:00:19] Vingt-neuf.
+[00:00:20 - 00:00:23] Prince, appartenez-vous à la famille impériale russe?
+[00:00:25 - 00:00:29] Non, mais ma femme est la nièce d'Empereur Nicolas II.
+[00:00:30 - 00:00:33] Princesse, étiez-vous au courant du projet de votre mari ?
+[00:00:33 - 00:00:35] Oui, j'étais au courant.
+[00:00:35 - 00:00:36] L'aviez-vous approuvé ?
+[00:00:36 - 00:00:36] Oui.
+[00:00:37 - 00:00:46] Princesse, on a dit, on a même répété, que vous aviez été en quelque sorte la pas dont se serait servi votre mari pour attirer Rasputin chez lui le soir du meurtre, est-ce exact ?
+[00:00:46 - 00:00:47] C'est pas vrai du tout.
+[00:00:48 - 00:00:49] Pourquoi ?
+[00:00:49 - 00:00:53] Parce que je n'étais même pas là-bas. Je n'étais pas là-bas. Je suis en primaire.
+[00:00:54 - 00:00:59] Prince, au soir de votre vie, lorsque vous repensez à Rasputin,
+[00:01:00 - 00:01:02] quel sentiment éprouvez-vous à son égard?
+[00:01:02 - 00:01:03] Le dégoût!
+[00:01:04 - 00:01:07] Aviez-vous un intérêt personnel au meurtre de Rasputin?
+[00:01:08 - 00:01:08] En quoi?
+[00:01:09 - 00:01:11] Prince, dans des circonstances identiques.
+[00:01:12 - 00:01:15] Si vous aviez à prendre une décision identique,
+[00:01:16 - 00:01:17] referiez-vous ce que vous avez fait?
+[00:01:17 - 00:01:18] Oui.
+[00:01:19 - 00:01:23] Toute votre vie, vous avez refusé que l'on réalise des films sur votre histoire.
+[00:01:23 - 00:01:27] Les films que l'on a fait sur Rasputin l'ont été sans votre aveu.
+[00:01:27 - 00:01:31] Et pourtant, pour la première fois, vous autorisez notre film.
+[00:01:31 - 00:01:34] Et pour la première fois, vous paraissez devant les caméras.
+[00:01:35 - 00:01:37] Prince Yusupov, pourquoi ?
+[00:01:37 - 00:01:41] Parce que les autres films ne racontaient pas la vraie histoire.
+[00:01:41 - 00:01:45] L'homme qui vient de vous parler, l'homme qui a tué Rasputin,
+[00:01:46 - 00:01:48] cet homme-là va maintenant interroger ses souvenirs.
