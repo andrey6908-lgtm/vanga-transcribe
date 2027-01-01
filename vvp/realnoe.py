@@ -74,10 +74,11 @@ def _still(name):
     if kind != "video":
         return Image.open(src).convert("RGB")
     t = tstamp if tstamp is not None else max(0.5, _dur(src) * 0.5)
-    dst = os.path.join(CACHE, "%s_%.1f.jpg" % (name, t))
+    # PNG, не mjpeg: у части клипов mjpeg-энкодер падает на "non full-range YUV" (odd width/range)
+    dst = os.path.join(CACHE, "%s_%.1f.png" % (name, t))
     if not os.path.exists(dst):
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", src,
-                        "-frames:v", "1", "-q:v", "2", dst], check=True)
+                        "-frames:v", "1", "-pix_fmt", "rgb24", dst], check=True)
     return Image.open(dst).convert("RGB")
 
 
