@@ -391,7 +391,7 @@ def t_map_razdel(row, tt, d, t):
     im, _ = _map_base()
     im = C.vignette(im, 0.25).convert("RGB")
     # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 4.1:1, чуть ниже 4.5)
-    im = _darken(im, 0.15)
+    im = _darken(im, 0.30)
     k = C.out_back(C.seg(tt, 0.0, 0.5))
     y = H * 0.5 + (1 - C.clamp(k)) * (-H * 0.35)
     return _center_word(im, row["text"], px=220, y=y, k=C.clamp(k))
@@ -439,7 +439,7 @@ def t_grid4(row, tt, d, t):
     k2 = C.seg(tt, 0.6, 1.2)
     if row.get("text"):
         # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 3.5:1, ниже 4.5)
-        out = _darken(out, 0.2)
+        out = _darken(out, 0.4)
         return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2)
     return out
 
@@ -550,7 +550,7 @@ def t_flash_words(row, tt, d, t):
     im = _finish(raw, t)
     # лёгкая подтяжка про запас (правка координатора 01.01.2027, п.2 — soft_shade 0.55 слабее
     # прежней жёсткой плашки, на ярких фонах этого мало для Г8)
-    im = _darken(im, 0.2)
+    im = _darken(im, 0.35)
     k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
     return _center_word(im, row["text"], px=110, y=H * 0.86, k=k, x=W * 0.5)
 
@@ -649,7 +649,7 @@ def t_lower_third(row, tt, d, t):
     # общая подтяжка + soft_shade (правка координатора 01.01.2027, п.2 — частичный брак Г8
     # прошлой сдачи, 2.9:1 на одном только soft_shade): box та же геометрия, что TEXT_ZONES
     # (_caption_box)
-    im = _darken(im, 0.2)
+    im = _darken(im, 0.4)
     im = soft_shade(im, _caption_box(text))
     f = C.font("head_l", int(44 * C.SS))
     tw = _text_w(text.upper(), f) / C.SS
@@ -755,7 +755,7 @@ def t_mirror_split(row, tt, d, t):
     im2 = Image.fromarray(out, "RGB")
     # общая подтяжка (правка координатора 01.01.2027, п.2 — Г8 1.9:1 на одном soft_shade, яркий
     # дневной Майдан)
-    im2 = _darken(im2, 0.35)
+    im2 = _darken(im2, 0.55)
     dd = ImageDraw.Draw(im2)
     dd.line([(W // 2, 0), (W // 2, H)], fill=CREAM, width=4)
     k = C.seg(tt, 0.1, 0.6)
@@ -781,7 +781,7 @@ def t_shutter_word(row, tt, d, t):
     out = np.concatenate([a[:y], b[y:]], axis=0)
     im = Image.fromarray(out, "RGB")
     # лёгкая подтяжка (правка координатора 01.01.2027, п.2 — Г8 4.3:1, чуть ниже 4.5)
-    im = _darken(im, 0.15)
+    im = _darken(im, 0.28)
     dd = ImageDraw.Draw(im)
     dd.line([(0, y), (W, y)], fill=CREAM, width=5)
     k = C.clamp(tt / 0.2)
@@ -864,7 +864,7 @@ def t_narost_grow(row, tt, d, t):
     # брак Г8 прошлой сдачи: 1.1-2.1:1 на пробе t=53.3, обе строки лежали на одном и том же живом
     # фоне без всякой подложки)
     if idx in (0, 1):
-        base = _darken(base, 0.3)
+        base = _darken(base, 0.4)
     for i in range(shown):
         px_i = 150 if i == shown - 1 else 100
         base = soft_shade(base, _left_word_box(items[i], px_i, y0 - i * 110 * 1.2))
@@ -890,7 +890,7 @@ def t_narost_strike(row, tt, d, t):
     # общая подтяжка + soft_shade под каждой строкой (правка координатора 01.01.2027, п.2 —
     # частичный брак Г8 прошлой сдачи: яркий дневной фон carpathians_drone давал 2.0-3.1:1 на
     # одном soft_shade); box — та же геометрия, что TEXT_ZONES (_left_word_box)
-    base = _darken(base, 0.3)
+    base = _darken(base, 0.48)
     for i, it in enumerate(items):
         px = 150 if i == len(items) - 1 else 100
         base = soft_shade(base, _left_word_box(it, px, y0 - i * 110 * 1.2))
@@ -980,7 +980,7 @@ def t_grid12(row, tt, d, t):
     # лёгкая общая подтяжка + soft_shade под заголовком (правка координатора 01.01.2027, п.2 —
     # частичный брак Г8 прошлой сдачи: 3.1:1 на пробе t=67.5 при одном только soft_shade); box —
     # та же геометрия, что TEXT_ZONES (_center_word_box)
-    base = _darken(base, 0.15)
+    base = _darken(base, 0.32)
     base = soft_shade(base, _center_word_box(name, 90, _GRID12_TITLE_Y))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
@@ -1263,10 +1263,17 @@ def TEXT_ZONES(tproof):
             slot = (row["t1"] - row["t0"]) / n_total
             shown = min(n_total, int((tproof - row["t0"]) // slot) + 1)
             idxs = range(shown)
+            # «растущая» строка крупнее (px=150) — ТЕКУЩАЯ последняя показанная (shown-1), как в
+            # самом t_narost_grow (is_last = i==shown-1); баг круга 1 мерил px=150 только при
+            # i==len(items)-1 (абсолютно последнее слово) — бокс не совпадал с реально нарисованным
+            # более крупным текстом, отсюда 0.1% на Г14/заниженный контраст на Г8 (прогон
+            # 53209918822, план 30, t=53.3).
+            last_i = shown - 1
         else:
             idxs = range(len(items))
+            last_i = len(items) - 1
         for i in idxs:
-            px = 150 if i == len(items) - 1 else 100
+            px = 150 if i == last_i else 100
             out.append((_left_word_box(items[i], px, y0 - i * 110 * 1.2), AMBER))
     if tech == "grid12":
         name, last_label = text
