@@ -939,7 +939,9 @@ TABLE = [
     dict(n=4, t0=4.6, t1=6.0, tech="letterbox", src=[S("putin_july_2026_Zo5h2GkFr2g", 20)], text=None),
     dict(n=5, t0=6.0, t1=7.6, tech="word_flash", src=[S("putin_july_2026_Zo5h2GkFr2g", 30)], text="ПОЛЬШЕ · ВЕНГРИИ · РУМЫНИИ"),
     dict(n=6, t0=7.6, t1=9.0, tech="plain", src=[S("uzhhorod_drone_INYiFNM5BTQ", 5)], text="Ужгород"),
-    dict(n=7, t0=9.0, t1=10.4, tech="triptych", src=[S("lviv_drone_ZPACtYooz0Q", 40), S("uzhhorod_drone_INYiFNM5BTQ", 5), S("odesa_drone_LJjR50j1784", 5)], text=None),
+    # odesa_drone@5 несёт вшитый чужой титр «EXPLOROPIA PRESENTS ODESSA» (лист полного рендера,
+    # видно на правом экране триптиха) — @25 (дальше в ролике, за вступительным титром источника).
+    dict(n=7, t0=9.0, t1=10.4, tech="triptych", src=[S("lviv_drone_ZPACtYooz0Q", 40), S("uzhhorod_drone_INYiFNM5BTQ", 5), S("odesa_drone_LJjR50j1784", 25)], text=None),
     dict(n=8, t0=10.4, t1=12.0, tech="map_rezhem", parts={"galich", "bukov", "zakarp"}, text=None),
     dict(n=9, t0=12.0, t1=13.4, tech="painting", src=[S("verkhniy_yasenov_PJLunPfyVB8", 60)], text=None),
     dict(n=10, t0=13.4, t1=16.5, tech="grid4", src=[S("rada_2007_v2_zsLn8ifj7YI", 30), S("maidan_2014_OhWa4SW-prY", 70), S("putin_july_2026_Zo5h2GkFr2g", 20), S("war_tech_column_Q9I0RlxaqhA", 12)], text="ВСЕ ПЕРЕССОРИЛИСЬ"),
