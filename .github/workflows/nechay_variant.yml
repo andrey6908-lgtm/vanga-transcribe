@@ -124,7 +124,7 @@ jobs:
           sheet.save("${NAME}_list.jpg", quality=86)
           PY
           gh release upload nechay "$NAME.mp4" "${NAME}_list.jpg" "${NAME}_t69_8.jpg" "${NAME}_sheet.jpg" -R ${{ github.repository }} --clobber
+          echo "залито в релиз nechay: $NAME.mp4 + ${NAME}_list.jpg"
       - name: проверка целостности файла (tools/proverka_mp4.sh)
         if: ${{ inputs.mode == 'full' }}
         run: bash tools/proverka_mp4.sh "nechay/out/NECHAY_VAR_${{ inputs.variant }}.mp4"
-          echo "залито в релиз nechay: $NAME.mp4 + ${NAME}_list.jpg"
