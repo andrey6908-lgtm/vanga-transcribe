@@ -160,11 +160,13 @@ def _naezd(p, k1=1.06):
     return 1.00 + (k1 - 1.00) * clamp(p)
 
 
-def _pop(t, dur, pop=0.6):
-    """Плавное появление/уход (брифа п.2а): ease-in-out, масштаб 0,96→1,00→0,96 и альфа 0→1→0."""
+def _pop(t, dur, pop=0.6, edge_in=True, edge_out=True):
+    """Плавное появление/уход (брифа п.2а): ease-in-out, масштаб 0,96→1,00→0,96 и альфа 0→1→0.
+    edge_in/edge_out=False — эта сторона не гаснет (внутри окна меняется содержимое, стык со
+    следующим/предыдущим планом того же окна — не появление из пустоты, гасить нечего)."""
     pop = min(pop, max(0.05, dur * 0.45))
-    pin = ease_io(clamp(t / pop))
-    pout = ease_io(clamp((dur - t) / pop))
+    pin = ease_io(clamp(t / pop)) if edge_in else 1.0
+    pout = ease_io(clamp((dur - t) / pop)) if edge_out else 1.0
     a = min(pin, pout)
     return 0.96 + 0.04 * a, a
 
@@ -191,6 +193,20 @@ def _round_mask(frame, r):
     return Image.fromarray(out, "RGBA")
 
 
+def gate(scene, cx, cy, w, h, occupied):
+    """Его гейт круга 2 п.3: окно НЕ должно пересекать прямоугольники занятых v1-элементов
+    сцены (заголовок, плашки, счётчик, стикмены — координаты сцена передаёт сама, это не
+    пиксельная проверка кадра, а проверка разметки на этапе вызова). occupied — список
+    (x0,y0,x1,y1) в логических 1080p-координатах (как у cx,cy,w,h). При пересечении — assert
+    с именем сцены и обоими прямоугольниками, чтобы сразу было видно, что с чем столкнулось."""
+    x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+    for ox0, oy0, ox1, oy1 in occupied:
+        if x0 < ox1 and x1 > ox0 and y0 < oy1 and y1 > oy0:
+            raise AssertionError(
+                "realnoe.gate: окно пересекает элемент v1 в сцене %s — окно=(%.0f,%.0f,%.0f,%.0f) "
+                "занято=(%.0f,%.0f,%.0f,%.0f)" % (scene, x0, y0, x1, y1, ox0, oy0, ox1, oy1))
+
+
 def _shadow(base, x0, y0, w, h, r, alpha):
     """Мягкая тень под окном — глубина без своего нового элемента (просто blur, как у v1 панелей).
     Его правка круга 2: тень шире и мягче ("дорого = глубина")."""
@@ -204,12 +220,17 @@ def _shadow(base, x0, y0, w, h, r, alpha):
     base.paste(sh_im, (x0 - pad, y0 - pad), sh_im)
 
 
-def okno(d, name, cx, cy, w, h, t, dur, border=GOLD, r=16, k1=1.06):
+def okno(d, name, cx, cy, w, h, t, dur, border=GOLD, r=16, k1=1.06, edge_in=True, edge_out=True,
+         scene=None, occupied=()):
     """Окно в свободной зоне рисованной сцены: стоп-кадр с наездом+параллаксом, мягкой тенью
-    и тонкой рамкой v1; появляется/уходит плавно (масштаб+альфа), не щелчком."""
+    и тонкой рамкой v1; появляется/уходит плавно (масштаб+альфа), не щелчком.
+    scene/occupied — его гейт круга 2 п.3: если передан список занятых прямоугольников
+    v1-элементов сцены, окно проверяется на пересечение (см. gate())."""
+    if occupied:
+        gate(scene or name, cx, cy, w, h, occupied)
     cxs, cys = cx * S, cy * S
     ws, hs = w * S, h * S
-    scale_pop, alpha = _pop(t, dur)
+    scale_pop, alpha = _pop(t, dur, edge_in=edge_in, edge_out=edge_out)
     p = clamp(t / max(0.15, dur))
     scale = scale_pop * _naezd(p, k1)
     fw, fh = ws * scale, hs * scale
