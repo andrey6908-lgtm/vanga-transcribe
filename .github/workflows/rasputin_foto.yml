@@ -49,7 +49,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git config user.name "github-actions"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          git add rasputin/photo/sources_${{ inputs.tag }}.tsv rasputin/photo/ne_naideno_${{ inputs.tag }}.tsv 2>/dev/null || true
+          git add rasputin/photo/sources_${{ inputs.tag }}.tsv
+          [ -f "rasputin/photo/ne_naideno_${{ inputs.tag }}.tsv" ] && git add rasputin/photo/ne_naideno_${{ inputs.tag }}.tsv || true
           git commit -m "Распутин: реестр сбора фото (${{ inputs.tag }})" || echo nothing
           for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
       - name: релиз rasputin-foto

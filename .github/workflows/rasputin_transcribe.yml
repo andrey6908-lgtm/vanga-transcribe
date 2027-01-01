@@ -83,3 +83,67 @@ jobs:
           git add "rasputin/audio/${KEY}.mp3" "rasputin/subs/${KEY}_words.json" "rasputin/subs/${KEY}_segments.json" "rasputin/subs/${KEY}_text.txt"
           git commit -m "Распутин: звук + расшифровка ${KEY} (Юсупов)" || echo nothing
           for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
+
+  # Его замечание 01.01.2027: language=None с medium спутал французскую речь с русским
+  # (кириллическая фонетическая тарабарщина) на yusupov_1961/5SKCQYHmAAc, на zlEjwhy1UR8 —
+  # галлюцинация. Принудительно language="fr", модель large-v3 (по образцу
+  # transcribe_nechai_largev3.yml — device="cpu", fp16=False). Результат — отдельными файлами
+  # с суффиксом _fr_largev3, старые (medium/auto) не затираются.
+  fr_largev3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [zlEjwhy1UR8, e-S3LejyWRo, G-Xdv-Yv0m8, 5SKCQYHmAAc, 0UO8cHaDAMI, yusupov_1961]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -U openai-whisper
+      - name: проверка звука
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          if [ ! -f "rasputin/audio/${KEY}.mp3" ]; then
+            echo "ERROR: rasputin/audio/${KEY}.mp3 not found"; ls -la rasputin/audio/ || true; exit 1
+          fi
+          ls -lh "rasputin/audio/${KEY}.mp3"
+      - name: расшифровка (whisper large-v3, language=fr принудительно, таймкоды по словам)
+        env:
+          KEY: ${{ matrix.key }}
+        run: |
+          mkdir -p out
+          python - <<'PYTHON_EOF'
+          import os, json, whisper
+          key = os.environ["KEY"]
+          audio_file = f"rasputin/audio/{key}.mp3"
+          m = whisper.load_model("large-v3", device="cpu")
+          r = whisper.transcribe(m, audio_file, language="fr", word_timestamps=True, fp16=False,
+                                  condition_on_previous_text=False, verbose=False)
+          words = [{"start": round(w["start"], 3), "end": round(w["end"], 3),
+                    "word": w["word"].strip(), "p": round(w.get("probability", 0), 2)}
+                   for s in r["segments"] for w in s.get("words", [])]
+          json.dump(words, open(f"out/{key}_fr_largev3_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          json.dump(r["segments"], open(f"out/{key}_fr_largev3_segments.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          def ts(sec):
+              h = int(sec // 3600); mm = int((sec % 3600) // 60); s = int(sec % 60)
+              return f"{h:02d}:{mm:02d}:{s:02d}"
+          with open(f"out/{key}_fr_largev3_text.txt", "w", encoding="utf-8") as o:
+              o.write(f"язык: fr (принудительно), модель: large-v3\n\n")
+              for seg in r["segments"]:
+                  o.write(f"[{ts(seg['start'])} - {ts(seg['end'])}] {seg['text'].strip()}\n")
+          print("=== ТЕКСТ (fr, large-v3)", key, "===")
+          print(r["text"][:3000])
+          PYTHON_EOF
+      - name: коммит результата в репозиторий
+        env:
+          KEY: ${{ matrix.key }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p rasputin/subs
+          cp "out/${KEY}_fr_largev3_words.json" "out/${KEY}_fr_largev3_segments.json" "out/${KEY}_fr_largev3_text.txt" rasputin/subs/
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add "rasputin/subs/${KEY}_fr_largev3_words.json" "rasputin/subs/${KEY}_fr_largev3_segments.json" "rasputin/subs/${KEY}_fr_largev3_text.txt"
+          git commit -m "Распутин: расшифровка ${KEY} (fr принудительно, large-v3)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
