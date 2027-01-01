@@ -1,5 +1,10 @@
 name: shorts_stealegg_transcribe
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      src:
+        description: "имя файла в релизе"
+        default: "src.mp4"
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -8,13 +13,13 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null && pip -q install openai-whisper
-      - run: gh release download shorts-stealegg -p src.mp4 -R ${{ github.repository }}
+      - run: gh release download shorts-stealegg -p "${{ inputs.src }}" -R ${{ github.repository }}
       - run: |
           python - <<'EOF'
           import subprocess, whisper
-          subprocess.run(["ffmpeg","-y","-v","error","-i","src.mp4","-vn","-ac","1","-ar","16000","a.wav"],check=True)
+          subprocess.run(["ffmpeg","-y","-v","error","-i","${{ inputs.src }}","-vn","-ac","1","-ar","16000","a.wav"],check=True)
           m = whisper.load_model("medium", device="cpu")
-          r = whisper.transcribe(m, "a.wav", language="en", word_timestamps=True)
+          r = whisper.transcribe(m, "a.wav", language="es", word_timestamps=True)
           for s in r["segments"]:
               print("SEG %.2f-%.2f %s" % (s["start"], s["end"], s["text"].strip()))
               for w in s.get("words", []):
