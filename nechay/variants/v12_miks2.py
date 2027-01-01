@@ -22,13 +22,30 @@ word/number/pechat/narost/golos_dorozhka/karta_ua) ИДЕНТИЧНЫ и про�
 5) план №26 «ВРАГ САМ СЕБЕ» — maidan_2014@70 с кропом (левые 9%, нижние 16%), как в v11_styl.py
    frame_T3 (тот же x0=0.09*W, y1=H*(1-0.16); без адаптивной «жёлтой» автоподстройки — упрощение).
 6) план №10 «сетка 2×2» — источники по его списку (rada_2007_v2@30, maidan_2014@70 кроп,
-   putin_july_2026@20, war_tech_column@12) — все четыре уже есть физически в архиве раннера (подтверждено
+   putin_july_2026@20, crimea_2014b@40) — все четыре уже есть физически в архиве раннера (подтверждено
    по фактическому дампу ассетов релиза nechay), фетчатся по ключу через CM.live/cut_cache независимо
    от присутствия в SPEC70 окна K1.
 7) план №34 — карточка газеты с зашитым текстом названия фильма рисуется ВСЕГДА (не от WORDS);
    обложка — кадр V001@34 сепией под текстом (брифная подпись «как картинка карточки»).
 Источники плана №7 (chernivtsi_drone_v2 недоступен в этом окне, см. v1-отчёт) — по его допуску заменён
-на odesa_drone; план №9 (hutsul_village в бане gate_ban.py) — verkhniy_yasenov@60, как в брифе и для №18."""
+на odesa_drone; план №9 (hutsul_village в бане gate_ban.py) — verkhniy_yasenov@60, как в брифе и для №18.
+
+КРУГ ПРАВКИ 01.01.2027 (три правки координатора по листу/пробам версии 2):
+8) «чужая графика прицеливания» (его слово — жёлтые диагональные линии и голубая рамка прицела на
+   всех секундах war_tech_column_Q9I0RlxaqhA) — источник убран ИЗ ВСЕГО ВАРИАНТА ЦЕЛИКОМ: план №10
+   (4-е окно сетки) и план №30 (фон слова «ВОЙНА С РОССИЕЙ» в наросте) переведены на crimea_2014b
+   (своя секунда на каждый, чтобы не повторять @40 более двух раз — см. _NAROST_WAR); гейт — в
+   реестре источников v12 нет war_tech_column ни разу.
+9) жёсткие тёмные прямоугольники под текстом → ЕДИНАЯ функция soft_shade(im, box) (маска-
+   прямоугольник, растушёванная гауссом >=80 px по альфе, пик непрозрачности в центре 0,55, box —
+   та же геометрия, что меряют Г8/TEXT_ZONES): применена в _center_word (планы 5/10/14/25/26/27),
+   t_map_lines (план 16), и — закрывая частичный брак Г8 прошлой сдачи — в t_narost_strike (31),
+   t_lower_third (20), t_grid12 (36).
+10) план №11 (пост-карточка) — вместо «огромного полупустого прямоугольника» (0.62×0.62 кадра):
+    фиксированная карточка 1200×420 px по содержимому, янтарная линия сверху, аватар-кружок 72 px,
+    цитата в две строки курсивом 60 px кремом + подпись 40 px янтарём, скруглённые углы 18 px,
+    тень 24 px; фон — V001@2440 сильнее размыт (blur 10) и затемнён 50%. Объект, не текстовый
+    план — soft_shade к ней не применяется (брифная оговорка)."""
 import math
 import os
 import sys
@@ -120,6 +137,24 @@ def _darken(im, k):
     return Image.blend(im.convert("RGB"), Image.new("RGB", (W, H), GRAPHITE), k)
 
 
+def soft_shade(im, box, opacity=0.55, feather=90):
+    """ЕДИНАЯ функция мягкого затемнения под текстом для всего варианта (правка координатора
+    01.01.2027, п.2: жёсткие прямоугольные подложки → растушёванное пятно без видимых границ).
+    box — та же геометрия (x0,y0,x1,y1) в реальных px, что меряют Г8/TEXT_ZONES; прямоугольник
+    заливки увеличен на `feather` с каждой стороны ДО блюра, чтобы после гаусса (>=80 px, здесь
+    90) сам box остался в плато (непрозрачность в центре 0,55, без провала к краям измеряемой
+    зоны) — снаружи box пятно само растушёвывается дальше ещё на ~feather px."""
+    im = im.convert("RGB")
+    x0, y0, x1, y1 = box
+    g = feather
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).rectangle([x0 - g, y0 - g, x1 + g, y1 + g], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(feather))
+    mask = mask.point(lambda v: int(v * opacity))
+    dark = Image.new("RGB", (W, H), GRAPHITE)
+    return Image.composite(dark, im, mask)
+
+
 def _dummy_draw():
     return ImageDraw.Draw(Image.new("RGBA", (4, 4)))
 
@@ -168,17 +203,14 @@ def _caption_plate(im, text, x=96, y=H - 150, px=44, color=CREAM):
 
 
 def _center_word(im, text, px=140, y=H * 0.5, color=AMBER, k=1.0, x=W / 2):
-    """слово-удар с тёмной подложкой НЕЗАВИСИМО от k (текст фактически возникает коротким выездом —
-    первый кадр окна часто ловит k~=0, а проверка контраста (Г8) сверяется с фоном по ВСЕЙ длине
-    плана; подложка держится постоянно, чтобы контраст был обеспечен в любой момент плана, не только
+    """слово-удар с МЯГКОЙ подложкой (soft_shade, правка координатора 01.01.2027 п.2 — жёсткий
+    прямоугольник заменён растушёванным пятном; box — _center_word_box(), та же геометрия, что
+    меряет Г8/TEXT_ZONES) НЕЗАВИСИМО от k (текст фактически возникает коротким выездом — первый
+    кадр окна часто ловит k~=0, а проверка контраста (Г8) сверяется с фоном по ВСЕЙ длине плана;
+    подложка держится постоянно, чтобы контраст был обеспечен в любой момент плана, не только
     когда текст уже виден)."""
-    f = C.font("head", int(px * C.SS))
-    tw = _text_w(text.upper(), f) / C.SS
-    th = px * 1.5
-    plate = Image.new("RGBA", (int(tw + 90), int(th)), GRAPHITE + (175,))
-    lay0 = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    lay0.paste(plate, (int(x - plate.width / 2), int(y - th * 0.62)), plate)
-    im = C.over(im.convert("RGB"), lay0)
+    box = _center_word_box(text, px, y, x=x)
+    im = soft_shade(im, box)
     lay = C.text_layer([text.upper()], "head", px, color, x, y, "ms", 0.03, a=k)
     return C.over(im, lay)
 
@@ -406,47 +438,62 @@ def t_grid4(row, tt, d, t):
     return _center_word(out, row["text"], px=120, y=H * 0.14, k=k2) if row.get("text") else out
 
 
-_POST_QUOTE = "Украина потеряет западные земли…"
-_POST_CARD_W, _POST_CARD_H = 0.62, 0.62   # >=60% кадра (п.6 брифа)
+_POST_QUOTE_L1 = "Украина потеряет западные земли…"
+_POST_QUOTE_L2 = "те, что принадлежали Польше, Венгрии и Румынии"
+_POST_LABEL = "репост · 2014–2026"
+_POST_CARD_W, _POST_CARD_H = 1200, 420   # размер по содержимому (правка координатора 01.01.2027,
+# п.3: прежняя карточка 0.62×0.62 кадра — «огромный полупустой прямоугольник»)
 
 
 def _post_card_geom():
-    cw, ch = int(W * _POST_CARD_W), int(H * _POST_CARD_H)
+    cw, ch = _POST_CARD_W, _POST_CARD_H
     x0, y0 = int(W / 2 - cw / 2), int(H / 2 - ch / 2)
-    av_r = 46
-    av_cx, av_cy = x0 + 60 + av_r, y0 + 96 + av_r
-    text_x0, text_y0 = x0 + 60, av_cy + av_r + 76
-    maxw = cw - 140
-    return dict(x0=x0, y0=y0, cw=cw, ch=ch, av_cx=av_cx, av_cy=av_cy, av_r=av_r,
-                text_x0=text_x0, text_y0=text_y0, maxw=maxw)
+    return dict(x0=x0, y0=y0, cw=cw, ch=ch, av_r=36)
+
+
+def _post_card_layout():
+    """геометрия внутри карточки (координаты card-local) — общая для отрисовки (t_post_card) и
+    зоны Г8 (TEXT_ZONES), чтобы не разъезжались."""
+    g = _post_card_geom()
+    av_r = g["av_r"]
+    av_cx_l, av_cy_l = 56 + av_r, 54 + av_r
+    y1 = av_cy_l + av_r + 58      # baseline первой строки цитаты
+    y2 = y1 + 72                  # baseline второй строки цитаты
+    y3 = y2 + 72 + 28             # baseline подписи «репост · 2014–2026»
+    return dict(g, av_cx_l=av_cx_l, av_cy_l=av_cy_l, y1=y1, y2=y2, y3=y3)
 
 
 def t_post_card(row, tt, d, t):
-    """страница-сетевой пост (план 11): карточка поста на тёмном поле — тонкая янтарная линия
-    сверху, абстрактный аватар-кружок (без лиц/логотипов), кремовая цитата 60 px (правка
-    координатора 01.01.2027: раньше карточка несла ТОЛЬКО декоративные плашки-«линии» без
-    буквального текста — «пустой тёмный прямоугольник»)."""
+    """страница-сетевой пост (план 11, правка координатора 01.01.2027 круг 3: прежняя карточка
+    растягивалась на 62% кадра почти пустым полем — «огромный полупустой прямоугольник»; теперь
+    фиксированная карточка 1200×420 px по содержимому: янтарная линия сверху, аватар-кружок 72 px,
+    цитата в две строки курсивом 60 px кремом, под ней мелко 40 px подпись янтарём; скруглённые
+    углы 18 px и тень 24 px — это объект, мягкий край soft_shade ей не нужен (брифная оговорка))."""
     bg = row.get("bg")
-    base = _darken(_finish(_live(bg, tt, d), t), 0.55) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    photo = _live(bg, 0.6, 3.0) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    photo = photo.filter(ImageFilter.GaussianBlur(10))   # фон сильнее размыт (брифная правка)
+    base = _darken(_finish(photo, t), 0.5)
     k = C.clamp(tt / 0.4)
-    g = _post_card_geom()
-    cw, ch = g["cw"], g["ch"]
-    card = Image.new("RGBA", (cw, ch), GRAPHITE + (int(225 * k),))
+    la = _post_card_layout()
+    x0, y0, cw, ch, r = la["x0"], la["y0"], la["cw"], la["ch"], 18
+    quote1, quote2, label = row["text"]
+    card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     dd = ImageDraw.Draw(card)
-    dd.rectangle([0, 0, cw - 1, ch - 1], outline=CREAM + (int(120 * k),), width=2)
-    dd.rectangle([40, 34, cw - 40, 42], fill=AMBER + (int(230 * k),))   # тонкая янтарная линия сверху
-    av_r = g["av_r"]
-    av_cx_l, av_cy_l = 60 + av_r, 96 + av_r
-    dd.ellipse([av_cx_l - av_r, av_cy_l - av_r, av_cx_l + av_r, av_cy_l + av_r],
+    dd.rounded_rectangle([0, 0, cw - 1, ch - 1], radius=r, fill=GRAPHITE + (int(225 * k),),
+                          outline=CREAM + (int(120 * k),), width=2)
+    dd.rounded_rectangle([40, 30, cw - 40, 38], radius=4, fill=AMBER + (int(230 * k),))   # янтарная линия сверху
+    av_r = la["av_r"]
+    dd.ellipse([la["av_cx_l"] - av_r, la["av_cy_l"] - av_r, la["av_cx_l"] + av_r, la["av_cy_l"] + av_r],
                fill=(72, 62, 50, int(255 * k)), outline=CREAM + (int(210 * k),), width=3)
     f = C.font("serif_i", 60)
-    lines = C.wrap(_POST_QUOTE, "serif_i", 60, g["maxw"], 0.0)[:2]
-    yy = av_cy_l + av_r + 76
-    for ln in lines:
-        C.tracked(dd, 60, yy, ln, f, CREAM + (int(255 * k),), 0.0, "ls")
-        yy += 74
+    C.tracked(dd, 56, la["y1"], quote1, f, CREAM + (int(255 * k),), 0.0, "ls")
+    C.tracked(dd, 56, la["y2"], quote2, f, CREAM + (int(255 * k),), 0.0, "ls")
+    f2 = C.font("head_l", 40)
+    C.tracked(dd, 56, la["y3"], label, f2, AMBER + (int(230 * k),), 0.04, "ls")
+    sh, pad = C.shadow_box((cw, ch), 24, 150)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    lay.paste(card, (g["x0"], g["y0"]), card)
+    lay.paste(sh, (x0 - pad, y0 - pad))
+    lay.alpha_composite(card, (x0, y0))
     return C.over(base, lay).convert("RGB")
 
 
@@ -569,13 +616,10 @@ def t_map_lines(row, tt, d, t):
     out = C.over(im, C.done(lay))
     text = row.get("text")
     if text:
-        f = C.font("head", int(120 * C.SS))
-        tw = _text_w(text.upper(), f) / C.SS
         y = H * 0.85
-        plate = Image.new("RGBA", (int(tw + 120), 190), GRAPHITE + (200,))
-        lay2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        lay2.paste(plate, (int(W / 2 - plate.width / 2), int(y - 150)), plate)
-        out = C.over(out.convert("RGB"), lay2)
+        box = _center_word_box(text, 120, y)   # та же геометрия, что мерит Г8/TEXT_ZONES
+        out = soft_shade(out, box)
+        f = C.font("head", int(120 * C.SS))
         lay3 = C.layer()
         dd3 = ImageDraw.Draw(lay3)
         C.tracked(dd3, W / 2 * C.SS, y * C.SS, text.upper(), f, AMBER + (255,), 0.03, "ms")
@@ -593,6 +637,9 @@ def t_lower_third(row, tt, d, t):
     im = _finish(raw, t)
     k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
     text = row["text"]
+    # soft_shade (правка координатора 01.01.2027, п.2 — частичный брак Г8 прошлой сдачи): box та
+    # же геометрия, что TEXT_ZONES (_caption_box)
+    im = soft_shade(im, _caption_box(text))
     f = C.font("head_l", int(44 * C.SS))
     tw = _text_w(text.upper(), f) / C.SS
     x0, y0 = 96, H - 150
@@ -726,7 +773,12 @@ def t_shutter_word(row, tt, d, t):
 
 
 _NAROST_PUTIN = S("putin_july_2026_Zo5h2GkFr2g", 30)
-_NAROST_WAR = S("war_tech_column_Q9I0RlxaqhA", 12)
+# war_tech_column_Q9I0RlxaqhA убран из ВСЕГО варианта (круг правки 01.01.2027 — его слово «чужая
+# графика прицеливания», жёлтые диагональные линии/голубая рамка на всех секундах этого клипа);
+# замена — crimea_2014b, секунда @10 (не @40, чтобы не повторять её более двух раз: @40 уже занят
+# планами 27/29); проверяется глазами по пробе — если на @10 чужие надписи/смаз, переключить на
+# @30 или @50 (см. отчёт координатору).
+_NAROST_WAR = S("crimea_2014b_fmxPY5rUWBs", 10)
 
 
 def _bg_calendar(t):
@@ -770,7 +822,7 @@ def _bg_world_map(t):
 
 _NAROST_BG = [
     lambda t: _finish(_live(_NAROST_PUTIN, 0.6, 2.0), t),
-    lambda t: _finish(_crop_frac(_live(_NAROST_WAR, 0.6, 2.0), (0.0, 0.0, 0.0, 0.16)), t),
+    lambda t: _finish(_live(_NAROST_WAR, 0.6, 2.0), t),
     _bg_calendar,
     _bg_world_map,
 ]
@@ -779,8 +831,8 @@ _NAROST_BG = [
 def t_narost_grow(row, tt, d, t):
     """нарост-титры (план 30) — фон КАЖДОГО слова свой (правка координатора 01.01.2027: раньше все
     четыре удара шли на одном и том же уличном плане мольфара): ПУТИН — живой putin_july_2026@30;
-    ВОЙНА С РОССИЕЙ — war_tech_column@12 (кроп верхних 16% — там могли быть чужие жёлтые линии
-    служебной графики); 2021 — наш календарный лист; ТОРОНТО — наша схематичная карта мира."""
+    ВОЙНА С РОССИЕЙ — crimea_2014b@10 (war_tech_column снят целиком — чужая графика прицеливания,
+    круг правки 01.01.2027); 2021 — наш календарный лист; ТОРОНТО — наша схематичная карта мира."""
     items = row["text"]
     n_total = len(items)
     slot = d / n_total
@@ -806,9 +858,14 @@ def t_narost_strike(row, tt, d, t):
     # зачёркивание-затухание начинается только ПОСЛЕ середины плана (правка 01.01.2027: Г14 меряет
     # цвет РОВНО в середине плана — при линейном fade с tt=0 цвет уже наполовину серый там же)
     fade = C.seg(tt, d * 0.5, d * 0.9)
+    y0 = H * 0.72
+    # soft_shade под каждой строкой (правка координатора 01.01.2027, п.2 — частичный брак Г8
+    # прошлой сдачи); box — та же геометрия, что TEXT_ZONES (_left_word_box)
+    for i, it in enumerate(items):
+        px = 150 if i == len(items) - 1 else 100
+        base = soft_shade(base, _left_word_box(it, px, y0 - i * 110 * 1.2))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
-    y0 = H * 0.72
     col = tuple(int(AMBER[c] * (1 - fade) + 120 * fade) for c in range(3))
     for i, it in enumerate(items):
         f = C.font("head", int((150 if i == len(items) - 1 else 100) * C.SS))
@@ -889,6 +946,9 @@ def t_grid12(row, tt, d, t):
     base = _finish(base, t, strength=0.1)
     name, last_label = row["text"]
     k = C.clamp(tt / 0.4)
+    # soft_shade под заголовком (правка координатора 01.01.2027, п.2 — частичный брак Г8 прошлой
+    # сдачи); box — та же геометрия, что TEXT_ZONES (_center_word_box)
+    base = soft_shade(base, _center_word_box(name, 90, _GRID12_TITLE_Y))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
     f = C.font("head", int(90 * C.SS))
@@ -944,8 +1004,11 @@ TABLE = [
     dict(n=7, t0=9.0, t1=10.4, tech="triptych", src=[S("lviv_drone_ZPACtYooz0Q", 40), S("uzhhorod_drone_INYiFNM5BTQ", 5), S("odesa_drone_LJjR50j1784", 25)], text=None),
     dict(n=8, t0=10.4, t1=12.0, tech="map_rezhem", parts={"galich", "bukov", "zakarp"}, text=None),
     dict(n=9, t0=12.0, t1=13.4, tech="painting", src=[S("verkhniy_yasenov_PJLunPfyVB8", 60)], text=None),
-    dict(n=10, t0=13.4, t1=16.5, tech="grid4", src=[S("rada_2007_v2_zsLn8ifj7YI", 30), S("maidan_2014_OhWa4SW-prY", 70), S("putin_july_2026_Zo5h2GkFr2g", 20), S("war_tech_column_Q9I0RlxaqhA", 12)], text="ВСЕ ПЕРЕССОРИЛИСЬ"),
-    dict(n=11, t0=17.3, t1=19.0, tech="post_card", bg=S("V001", 2440), text=_POST_QUOTE),
+    # 4-е окно — war_tech_column снят целиком (чужая графика прицеливания, его слово по листу/
+    # пробам, круг правки 01.01.2027), заменён на crimea_2014b@40 (уже несёт автокроп верхних 22%
+    # в _CLEAN_CROP — та же секунда, что в планах 27/29, но это окно маленькое — 1/4 кадра).
+    dict(n=10, t0=13.4, t1=16.5, tech="grid4", src=[S("rada_2007_v2_zsLn8ifj7YI", 30), S("maidan_2014_OhWa4SW-prY", 70), S("putin_july_2026_Zo5h2GkFr2g", 20), S("crimea_2014b_fmxPY5rUWBs", 40)], text="ВСЕ ПЕРЕССОРИЛИСЬ"),
+    dict(n=11, t0=17.3, t1=19.0, tech="post_card", bg=S("V001", 2440), text=(_POST_QUOTE_L1, _POST_QUOTE_L2, _POST_LABEL)),
     dict(n=12, t0=19.0, t1=20.6, tech="shutter_in", src=[S("V001", 1805)], text=None),
     dict(n=13, t0=20.6, t1=22.4, tech="titre", bg=S("verkhniy_yasenov_PJLunPfyVB8", 30), darken=0.7, grow_line=False, text=("Михаил Нечай", "мольфар")),
     dict(n=14, t0=22.4, t1=24.0, tech="flash_words", src=[S("V001", 1805)], text="ЗНАХАРЬ · КОЛДУН"),
@@ -1141,8 +1204,9 @@ def TEXT_ZONES(tproof):
     if tech == "map_lines":
         out.append((_center_word_box(text, 120, H * 0.85), AMBER))
     if tech == "post_card":
-        g = _post_card_geom()
-        out.append(((g["text_x0"] - 10, g["text_y0"] - 50, g["x0"] + g["cw"] - 40, g["text_y0"] + 90), CREAM))
+        la = _post_card_layout()
+        x0, y0 = la["x0"], la["y0"]
+        out.append(((x0 + 36, y0 + la["y1"] - 70, x0 + la["cw"] - 40, y0 + la["y3"] + 20), CREAM))
     if tech == "titre":
         name, sub = text if isinstance(text, tuple) else (text, None)
         out.append((_center_word_box(name, 150, H * 0.46), AMBER))
