@@ -40,8 +40,8 @@ MATERIAL = {
     "hronika_berlin": ("video", None, None),
     "foto_san_paulu": ("photo", None, None),
     "foto_dubay": ("photo", None, None),
-    "hronika_pekarnya": ("video", 13.0, None),
-    "hronika_rynok_grinvich": ("video", None, None),
+    "hronika_pekarnya": ("video", 14.0, None),
+    "hronika_rynok_london": ("video", 6.0, None),  # круг 2: grinvich оказался улицей/парком, без прилавка
     "hronika_parikmakher": ("video", None, None),
     "foto_vrach_stetoskop": ("photo", None, None),
     "hronika_programmist": ("video", None, None),

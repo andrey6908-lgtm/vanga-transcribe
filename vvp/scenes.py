@@ -280,7 +280,7 @@ def s03(d, t, D):
     floor = 880
     # КОМБИ: окно справа над витриной — руки с тестом; на слове «продал» (~2,6 с) 1,5 с рынок
     if 2.6 <= t < 4.1:
-        realnoe.okno(d, "hronika_rynok_grinvich", 1490, 235, 810, 460, t - 2.6, 1.5)
+        realnoe.okno(d, "hronika_rynok_london", 1490, 235, 810, 460, t - 2.6, 1.5)
     else:
         realnoe.okno(d, "hronika_pekarnya", 1490, 235, 810, 460, min(t, 2.6), 2.6)
     # прилавок
@@ -527,7 +527,7 @@ def s09(d, t, D):
     if 0.6 <= t < 2.6:
         realnoe.okno(d, "foto_kuhnya_1952", 1550, 145, 680, 280, t - 0.6, 2.0)
     elif 2.6 <= t < 4.6:
-        realnoe.okno(d, "hronika_rynok_grinvich", 1550, 145, 680, 280, t - 2.6, 2.0)
+        realnoe.okno(d, "hronika_rynok_london", 1550, 145, 680, 280, t - 2.6, 2.0)
     floor = 870
     p = spring(seg(t, 0.5, 1.2))
     if p > 0.02:
