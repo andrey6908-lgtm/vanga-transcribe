@@ -70,8 +70,22 @@ def S(vid_id, start, **p):
     return ("vid", _CLIP(vid_id, start), 0.0, p)
 
 
+# кадры с чужими надписями/логотипом канала, вшитыми в сам исходник (круг правки 01.01.2027, по
+# факту на пробе t=45.0: «КРЕЩЕНСКИЙ МАЙДАН»/«YOUTUBE.COM» плашка + лого канала в правом верхнем
+# углу) — автоматический кроп (левый, нижний, правый) при любом использовании этой ровно секунды,
+# где бы она ни понадобилась (мирор-сплит/шторка/боковая панель триптиха).
+_CLEAN_CROP = {
+    (Kn.clip("maidan_2014_OhWa4SW-prY", 70)): (0.09, 0.25, 0.16),
+    (Kn.clip("crimea_2014b_fmxPY5rUWBs", 40)): (0.0, 0.22, 0.0),
+}
+
+
 def _live(spec, tt=0.6, d=3.0):
-    return CM.live(spec, tt, d)
+    im = CM.live(spec, tt, d)
+    crop = _CLEAN_CROP.get(spec[1]) if isinstance(spec, tuple) and len(spec) > 1 else None
+    if crop:
+        im = _crop_frac(im, crop)
+    return im
 
 
 def _finish(im, t, grain_amt=0.035, strength=0.34):
@@ -211,9 +225,29 @@ def t_gazeta_cover(row, tt, d, t):
 
 
 def t_triptych(row, tt, d, t):
-    center = _finish(_live(row["src"][0], tt, d), t, grain_amt=0.0)
-    im = V2._hall(center, t, tt, d)
-    return _finish(im, t, grain_amt=0.03, strength=0.0)
+    """триптих — геометрия V2._hall (зал/экраны/отражение), но боковые экраны — ИМЕННО заявленные в
+    таблице источники (row['src'][1:]), а не соседи по SPEC70 (V2._hall сам лезет в common.SPEC70
+    через _nearby_frame — это и есть «выбор по содержанию», которого координатор велел избегать)."""
+    center = _live(row["src"][0], tt, d)
+    sides = row["src"][1:3]
+    left = _live(sides[0], 0.6, 2.5) if len(sides) > 0 else None
+    right = _live(sides[1], 0.6, 2.5) if len(sides) > 1 else None
+    base = V2._void()
+    mw, mh, pulse = V2._main_size(tt, d)
+    full = pulse > 0.92
+    out = base
+    if not full:
+        if left is not None:
+            s = V2._screen(left, 480, 270, t, 1, shear=0.22, rot=-6, alpha_mul=0.5 * (1 - pulse))
+            out = V2._place(out, s, W * 0.14, H * 0.38, with_reflection=True)
+        if right is not None:
+            s = V2._screen(right, 480, 270, t, 2, shear=-0.22, rot=6, alpha_mul=0.5 * (1 - pulse))
+            out = V2._place(out, s, W * 0.86, H * 0.38, with_reflection=True)
+    main = V2._screen(center, mw, mh, t, 0, shear=0.0, rot=(1 - pulse) * math.sin(t * 0.2) * 1.4, alpha_mul=1.0, border=not full)
+    out = V2._place(out, main, W * 0.5, H * 0.47, with_reflection=not full)
+    out = out.convert("RGB")
+    out = V2._dust(out, t)
+    return _finish(out, t, grain_amt=0.03, strength=0.12)
 
 
 def t_map_rezhem(row, tt, d, t):
@@ -479,13 +513,25 @@ def t_golos(row, tt, d, t):
     return C.over(base, C.done(lay)).convert("RGB")
 
 
+def _crop_frac(im, crop):
+    """кроп долями (левый, нижний[, правый]) — по умолчанию (как в v11_styl.py frame_T3) левые 9%/
+    нижние 16% не убирали логотип канала в правом верхнем углу и нижнюю плашку чужого названия
+    целиком (та версия резалась в ПОЛОВИНУ кадра по высоте через cover() — там лишнее по ширине
+    срезалось попутно самим изменением пропорций; здесь кадр на весь экран, это не работает само
+    по себе) — круг правки координатора 01.01.2027 после факта на реальной пробе (лист t=45.0,
+    видно «КРЕЩЕНСКИЙ МАЙДАН»/«YOUTUBE.COM» и лого канала): нижний кроп увеличен до 25%, добавлен
+    правый кроп 16% явно."""
+    left, bottom = crop[0], crop[1]
+    right = crop[2] if len(crop) > 2 else 0.0
+    x0 = round(left * W)
+    x1 = round(W * (1 - right))
+    y1 = round(H * (1 - bottom))
+    im = im.crop((x0, 0, x1, y1))
+    return C.cover(im, (W, H))
+
+
 def t_mirror_split(row, tt, d, t):
-    raw = _live(row["src"][0], tt, d)
-    crop = row.get("crop")
-    if crop:
-        x0 = round(crop[0] * W); y1 = round(H * (1 - crop[1]))
-        raw = raw.crop((x0, 0, W, y1))
-        raw = C.cover(raw, (W, H))
+    raw = _live(row["src"][0], tt, d)   # кроп чужой плашки/лого — автоматически в _live(), см. _CLEAN_CROP
     im = _finish(raw, t)
     a = np.asarray(im.convert("RGB"))
     half = a[:, : W // 2, :]
@@ -501,12 +547,7 @@ def t_mirror_split(row, tt, d, t):
 def t_shutter_word(row, tt, d, t):
     """план 27 — шторка сверху вниз: Майдан(кроп) -> Крым, слово ВОЙНА целиком на одной половине."""
     top_spec = row["from_src"]
-    crop = row.get("from_crop")
-    prev = _live(top_spec, 0.3, 3.0)
-    if crop:
-        x0 = round(crop[0] * W); y1 = round(H * (1 - crop[1]))
-        prev = prev.crop((x0, 0, W, y1))
-        prev = C.cover(prev, (W, H))
+    prev = _live(top_spec, 0.3, 3.0)   # кроп чужой плашки/лого — автоматически в _live(), см. _CLEAN_CROP
     prev = _finish(prev, t)
     cur = _finish(_live(row["src"][0], tt, d), t)
     frac = C.clamp(tt / max(d, 0.1))
@@ -672,8 +713,8 @@ TABLE = [
     dict(n=23, t0=36.4, t1=39.4, tech="doc_screenshot", page="S004_tsn_2026_view.png", bg=S("carpathians_drone_cf4IBzeZO3g", 148), text="ТСН"),
     dict(n=24, t0=40.1, t1=41.6, tech="golos", bg=S("V001", 5860), text=None),
     dict(n=25, t0=41.6, t1=43.3, tech="map_razdel", text="РАЗДЕЛ"),
-    dict(n=26, t0=43.3, t1=45.0, tech="mirror_split", src=[S("maidan_2014_OhWa4SW-prY", 70)], crop=(0.09, 0.16), text="ВРАГ САМ СЕБЕ"),
-    dict(n=27, t0=45.0, t1=46.7, tech="shutter_word", from_src=("vid", _CLIP("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), from_crop=(0.09, 0.16), src=[S("crimea_2014b_fmxPY5rUWBs", 40)], text="ВОЙНА"),
+    dict(n=26, t0=43.3, t1=45.0, tech="mirror_split", src=[S("maidan_2014_OhWa4SW-prY", 70)], text="ВРАГ САМ СЕБЕ"),
+    dict(n=27, t0=45.0, t1=46.7, tech="shutter_word", from_src=("vid", _CLIP("maidan_2014_OhWa4SW-prY", 70), 0.0, {}), src=[S("crimea_2014b_fmxPY5rUWBs", 40)], text="ВОЙНА"),
     dict(n=28, t0=46.7, t1=48.3, tech="zoom_punch", src=[S("V001", 5900)], text=None),
     dict(n=29, t0=48.3, t1=50.3, tech="triptych", src=[S("V001", 5905), S("maidan_2014_OhWa4SW-prY", 70), S("crimea_2014b_fmxPY5rUWBs", 40)], text=None),
     dict(n=30, t0=51.1, t1=55.5, tech="narost_grow", src=[S("V001", 5886), S("V001", 5889), S("V001", 5891), S("V001", 5894)], text=["ПУТИН", "ВОЙНА С РОССИЕЙ", "2021", "ТОРОНТО"]),
