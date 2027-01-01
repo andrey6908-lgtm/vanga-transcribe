@@ -14,6 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 CLIPS = os.path.join(HERE, "voice", "clips")
 BPM = 100.0
+# его слово 01.01.2027: эффекты 50% — общий коэффициент звукового дизайна (свуши, щелчки, тики,
+# удары, подъёмы — всё, что не голос и не музыка). Правится одним числом, действует и на будущие
+# ролики канала (этот файл общий для v1 и комби). Музыку и голос не трогать, сайдчейн как был.
+SFX_GAIN = 0.5
 BEAT = 60.0 / BPM
 
 A = 440.0
@@ -382,7 +386,7 @@ def main():
     voc = voc[:n]; mus = mus[:n]; fx = fx[:n]
     voc = voc / (np.percentile(np.abs(voc), 99.5) + 1e-9) * 0.62
     mus = mus / (np.percentile(np.abs(mus), 99.5) + 1e-9) * 0.30
-    fx = fx / (np.percentile(np.abs(fx), 99.9) + 1e-9) * 0.34
+    fx = fx / (np.percentile(np.abs(fx), 99.9) + 1e-9) * 0.34 * SFX_GAIN
     mus = duck(mus, voc)
     mix = voc + mus + fx
     # лёгкая стерео-ширина для музыки и эффектов, голос по центру

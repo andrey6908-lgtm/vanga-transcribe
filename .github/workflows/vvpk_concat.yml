@@ -12,6 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy
+      - name: эталон ДО правки звука — RMS в окне между репликами 5/6 (39,70-40,10с, только музыка+эффекты)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvp && mkdir -p old
+          gh release download vvpk-final -R ${{ github.repository }} -p "VVP_CELIKOM.part*" --clobber -D old
+          cat old/VVP_CELIKOM.part* > old/VVP_CELIKOM_old.mp4
+          ffmpeg -nostdin -i old/VVP_CELIKOM_old.mp4 -ss 39.70 -t 0.40 -af astats -f null - 2>&1 | grep -A1 "Overall" | grep "RMS level" || true
+          rm -rf old
       - name: куски и озвучка из релизов
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,6 +39,10 @@ jobs:
           cd vvp
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=nw=1 out/VVP_CELIKOM.mp4
           ffmpeg -v error -i out/VVP_CELIKOM.mp4 -af astats=metadata=1 -f null - 2>&1 | tail -5 || true
+      - name: ПОСЛЕ правки звука — RMS в том же окне (39,70-40,10с)
+        run: |
+          cd vvp
+          ffmpeg -nostdin -i out/VVP_CELIKOM.mp4 -ss 39.70 -t 0.40 -af astats -f null - 2>&1 | grep -A1 "Overall" | grep "RMS level" || true
       - name: лист целого (12 кадров)
         run: |
           cd vvp
