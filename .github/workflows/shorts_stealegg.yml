@@ -29,7 +29,8 @@ jobs:
           VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
         run: |
           cd shorts/stealegg
-          gh release download shorts-stealegg -p facecam.tar -R ${{ github.repository }} && tar xf facecam.tar && rm facecam.tar
+          gh release download shorts-stealegg -p facecam.tar -p sounds.tar -R ${{ github.repository }} && tar xf facecam.tar && tar xf sounds.tar && rm facecam.tar sounds.tar
+          python3 stealegg_variants.py src.mp4 "${{ inputs.only }}" en
           for v in $(echo "${{ inputs.only }}" | tr "," " "); do python3 stealegg_post.py "$v"; done
       - run: gh release upload shorts-stealegg shorts/stealegg/out/* --clobber -R ${{ github.repository }}
       - uses: actions/upload-artifact@v4
