@@ -452,17 +452,19 @@ def t_post_card(row, tt, d, t):
 
 def t_shutter_in(row, tt, d, t):
     """шторка-переход: линия раздела идёт слева направо, открывая текущий живой план поверх
-    затемнённого предыдущего состояния (план 12)."""
+    затемнённого предыдущего состояния (план 12). frac стартует НЕ С НУЛЯ (правка 01.01.2027, п.5:
+    на пробе РОВНО t=t0 плана (tt=0) frac=0 -> x=0 -> возвращался ЦЕЛИКОМ плоский графит, «чёрный
+    кадр» по Г15) — первые ~5% живого плана видны уже в первом кадре."""
     cur = _finish(_live(row["src"][0], tt, d), t)
     prev = Image.new("RGB", (W, H), GRAPHITE)
-    frac = C.clamp(tt / max(d, 0.1))
-    x = int(frac * W)
+    frac = C.clamp(0.05 + tt / max(d, 0.1) * 0.95)
+    x = max(1, int(frac * W))
     a = np.asarray(prev, np.uint8)
     b = np.asarray(cur, np.uint8)
-    out = np.concatenate([b[:, :x], a[:, x:]], axis=1) if 0 < x < W else (b if x >= W else a)
+    out = np.concatenate([b[:, :x], a[:, x:]], axis=1) if x < W else b
     im = Image.fromarray(out, "RGB")
     dd = ImageDraw.Draw(im)
-    if 0 < x < W:
+    if x < W:
         dd.line([(x, 0), (x, H)], fill=CREAM, width=4)
     return im
 
@@ -971,7 +973,10 @@ TABLE = [
     # поверх друг друга (лист полного рендера v2, прогон 53169384657); заменено на V001@450 (не
     # титульный момент записи, просто вторая пустая секунда).
     dict(n=34, t0=63.0, t1=64.8, tech="gazeta_cover", src=[S("V001", 450)], text=("Мудрость карпатского мольфара", "Ярослав Яковлев")),
-    dict(n=35, t0=64.8, t1=66.5, tech="parallax", src=[S("V001", 540)], text=None),
+    # V001@540 — ещё один вшитый титр оригинала 2008 года («ЗНАРЯДДЯ МОЛЬФАРА», по-украински, на
+    # чёрном фоне) — та же природа бага, что у V001@34 (план 34, уже заменён на @450); заменено на
+    # @600 (проверено пробой — см. отчёт координатору).
+    dict(n=35, t0=64.8, t1=66.5, tech="parallax", src=[S("V001", 600)], text=None),
     dict(n=36, t0=66.5, t1=68.5, tech="grid12", src=[_stop("V001", sec) for sec in _V001_STOPS], text=("12 ТЕМ", "ПРОРОЧЕСТВО")),
     dict(n=37, t0=68.5, t1=70.0, tech="final_live", src=[S("V001", 2600)], text=None),
 ]
