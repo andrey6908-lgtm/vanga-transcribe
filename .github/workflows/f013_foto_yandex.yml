@@ -1,0 +1,44 @@
+name: f013_foto_yandex
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в f013/"
+        default: "yandex_plan.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "main"
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f013/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f013
+          cp ../f010/sbor_yandex.py sbor_yandex.py
+          python3 sbor_yandex.py ${{ inputs.plan }}
+      - env:
+          SBOR_ROOT: ${{ github.workspace }}/f013/sbor_out_${{ inputs.tag }}
+        run: |
+          cd f013
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          import sbor_yandex as s
+          s.sheets(s.ROOT)
+          EOF
+      - run: |
+          cd f013
+          tar cf f013_yandex_${{ inputs.tag }}.tar sbor_out_${{ inputs.tag }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f013
+          gh release view f013-src -R ${{ github.repository }} || gh release create f013-src -R ${{ github.repository }} --title f013-src --notes "F013 СССР вернётся — сырьё"
+          gh release upload f013-src f013_yandex_${{ inputs.tag }}.tar -R ${{ github.repository }} --clobber
