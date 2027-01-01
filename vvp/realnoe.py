@@ -228,22 +228,27 @@ def okno(d, name, cx, cy, w, h, t, dur, border=GOLD, r=16, k1=1.06, edge_in=True
     v1-элементов сцены, окно проверяется на пересечение (см. gate())."""
     if occupied:
         gate(scene or name, cx, cy, w, h, occupied)
-    cxs, cys = cx * S, cy * S
-    ws, hs = w * S, h * S
-    scale_pop, alpha = _pop(t, dur, edge_in=edge_in, edge_out=edge_out)
-    p = clamp(t / max(0.15, dur))
-    scale = scale_pop * _naezd(p, k1)
-    fw, fh = ws * scale, hs * scale
-    frame = _cover_parallax(_load(name, boost=True), fw, fh, p).convert("RGBA")
-    frame = _set_alpha_mult(frame, alpha)
-    frame = _round_mask(frame, int(r * S * scale_pop))
-    base = d._image
-    x0, y0 = int(cxs - frame.size[0] / 2), int(cys - frame.size[1] / 2)
-    _shadow(base, x0, y0, frame.size[0], frame.size[1], int(r * S), alpha)
-    base.paste(frame, (x0, y0), frame)
-    d.rounded_rectangle([int(cxs - ws * scale_pop / 2), int(cys - hs * scale_pop / 2),
-                        int(cxs + ws * scale_pop / 2), int(cys + hs * scale_pop / 2)],
-                        radius=int(r * S), outline=border + (int(255 * alpha),), width=int(2 * S))
+    # обёртка для vvp/sloi.py (БРИФ-СЛОИ-CAPCUT.md): окно целиком (стоп-кадр+тень+рамка) →
+    # слой 03 okna, это перебивает универсальное «rounded_rectangle → 04 tekst» у рамки ниже.
+    # Вне режима расслоения — не меняет ничего, sloi.forced() — пустой стек.
+    import sloi
+    with sloi.forced("okna"):
+        cxs, cys = cx * S, cy * S
+        ws, hs = w * S, h * S
+        scale_pop, alpha = _pop(t, dur, edge_in=edge_in, edge_out=edge_out)
+        p = clamp(t / max(0.15, dur))
+        scale = scale_pop * _naezd(p, k1)
+        fw, fh = ws * scale, hs * scale
+        frame = _cover_parallax(_load(name, boost=True), fw, fh, p).convert("RGBA")
+        frame = _set_alpha_mult(frame, alpha)
+        frame = _round_mask(frame, int(r * S * scale_pop))
+        base = d._image
+        x0, y0 = int(cxs - frame.size[0] / 2), int(cys - frame.size[1] / 2)
+        _shadow(base, x0, y0, frame.size[0], frame.size[1], int(r * S), alpha)
+        base.paste(frame, (x0, y0), frame)
+        d.rounded_rectangle([int(cxs - ws * scale_pop / 2), int(cys - hs * scale_pop / 2),
+                            int(cxs + ws * scale_pop / 2), int(cys + hs * scale_pop / 2)],
+                            radius=int(r * S), outline=border + (int(255 * alpha),), width=int(2 * S))
 
 
 def _fade_edge(t, dur, edge=0.4):
@@ -252,18 +257,24 @@ def _fade_edge(t, dur, edge=0.4):
 
 def fon(d, name, t, dur, dim=0.45, tone=(20, 60, 120)):
     """Полный кадр ПОД рисованными элементами сцены — приглушён/тонирован, переток 0,4 с."""
-    p = clamp(t / max(0.15, dur))
-    frame = _cover(_load(name), W * S * _naezd(p), H * S * _naezd(p))
-    frame = _dim_tone(frame, dim, tone).convert("RGBA")
-    frame = _set_alpha_mult(frame, _fade_edge(t, dur))
-    x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
-    d._image.paste(frame, (-x0, -y0), frame)
+    # обёртка для vvp/sloi.py: полнокадровая реальная вставка — «под рисунком» → слой 01 fon.
+    import sloi
+    with sloi.forced("fon"):
+        p = clamp(t / max(0.15, dur))
+        frame = _cover(_load(name), W * S * _naezd(p), H * S * _naezd(p))
+        frame = _dim_tone(frame, dim, tone).convert("RGBA")
+        frame = _set_alpha_mult(frame, _fade_edge(t, dur))
+        x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
+        d._image.paste(frame, (-x0, -y0), frame)
 
 
 def fon_polny(d, name, t, dur):
     """Полный кадр БЕЗ приглушения — замена «серого прямоугольника» (ловушка 3/стройка), 0,4 с переток."""
-    p = clamp(t / max(0.15, dur))
-    frame = _cover(_load(name), W * S * _naezd(p), H * S * _naezd(p)).convert("RGBA")
-    frame = _set_alpha_mult(frame, _fade_edge(t, dur))
-    x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
-    d._image.paste(frame, (-x0, -y0), frame)
+    # обёртка для vvp/sloi.py: то же — слой 01 fon (брифа таблица §1: «всё, что лежит ПОД рисунком»).
+    import sloi
+    with sloi.forced("fon"):
+        p = clamp(t / max(0.15, dur))
+        frame = _cover(_load(name), W * S * _naezd(p), H * S * _naezd(p)).convert("RGBA")
+        frame = _set_alpha_mult(frame, _fade_edge(t, dur))
+        x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
+        d._image.paste(frame, (-x0, -y0), frame)

@@ -1,0 +1,37 @@
+name: vvpk_sloi
+# ВВП КОМБИ — экспорт слоями для CapCut (БРИФ-СЛОИ-CAPCUT.md). Шаг 1 (раздел 3, п.1): расслоение
+# + проба на 12 кадрах всего ролика, без полного рендера слоёв. Полный рендер (K1..K9 x 4 слоя,
+# stems, vvpk-sloi/vvpk-sloi-final) — отдельным шагом, ТОЛЬКО после «да» режиссёра по ПРОВЕРКА.jpg.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - name: шрифты
+        run: bash vvp/fonts.sh
+      - name: озвучка КОМБИ (нужны только длительности)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd vvp && gh release download vvpk-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+      - name: материал вставок (vvp2-archiv)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: cd vvp && python3 realnoe_prep.py
+      - name: таймлайн
+        run: cd vvp && python3 timeline.py
+      - name: расслоение — проба на 12 кадрах + ПРОВЕРКА.jpg
+        run: cd vvp && python3 sloi_proverka.py
+      - name: в релиз vvpk-proba (наши файлы, имена не пересекаются с листом другого агента)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvp
+          gh release view vvpk-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create vvpk-proba -R ${{ github.repository }} -t "ВВП КОМБИ — проба" -n "проба целого + проба расслоения для CapCut"
+          gh release upload vvpk-proba out/PROVERKA_SLOI.jpg out/sloi_proverka.json -R ${{ github.repository }} --clobber

@@ -455,14 +455,18 @@ class Particles:
                    rng.uniform(1.6, 5.2), rng.uniform(0.15, 0.9), rng.uniform(0, 6.28)) for _ in range(n)]
 
     def draw(self, d, t, alpha=1.0, color=(130, 190, 255)):
-        for x, y, r, sp, ph in self.p:
-            yy = (y - t * sp * 26) % (H + 80) - 40
-            xx = x + math.sin(t * 0.6 + ph) * 22
-            a = int(170 * alpha * (0.35 + 0.65 * (0.5 + 0.5 * math.sin(t * 1.7 + ph))))
-            if self.kind == "dust":
-                circle(d, xx, yy, r, fill=color + (a,))
-            else:
-                coin(d, xx, yy, r * 3.2, a)
+        # обёртка для vvp/sloi.py (БРИФ-СЛОИ-CAPCUT.md): частицы — «под всем» → слой 01 fon.
+        # Вне режима расслоения (обычный render.py) — ничего не меняет, sloi.forced() — пустой стек.
+        import sloi
+        with sloi.forced("fon"):
+            for x, y, r, sp, ph in self.p:
+                yy = (y - t * sp * 26) % (H + 80) - 40
+                xx = x + math.sin(t * 0.6 + ph) * 22
+                a = int(170 * alpha * (0.35 + 0.65 * (0.5 + 0.5 * math.sin(t * 1.7 + ph))))
+                if self.kind == "dust":
+                    circle(d, xx, yy, r, fill=color + (a,))
+                else:
+                    coin(d, xx, yy, r * 3.2, a)
 
 
 # ═════════════════════ ТРАССИРОВКА НАДПИСЕЙ (его гейт «налезание») ═════════════════════
