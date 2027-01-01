@@ -99,9 +99,17 @@ def main():
     for (t0, _), d in zip(VOICE, vd):
         t0 = max(t0, prev_end + 0.15); starts.append(t0); prev_end = t0 + d
     VOICE[:] = [(t0, txt) for t0, (_, txt) in zip(starts, VOICE)]
+    # последняя фраза не должна тянуть ролик больше чем на 0.8 с: если не влезает — ускоряем её (до 1.35x)
+    t_last, _ = VOICE[-1]; avail = total + 0.8 - 0.35 - t_last
+    if vd[-1] > avail and avail > 0.5:
+        f = min(1.35, vd[-1] / avail)
+        fast = clips[-1][:-4] + "_fast.wav"
+        run(["ffmpeg", "-y", "-v", "error", "-i", clips[-1], "-af", f"atempo={f:.3f}", fast])
+        clips[-1] = fast; vd[-1] = dur(fast)
+        print("последняя фраза ускорена в %.2f раза -> %.2f с" % (f, vd[-1]), flush=True)
     for (t0, txt), d in zip(VOICE, vd):
         print("фраза %.2f–%.2f  %s" % (t0, t0 + d, txt), flush=True)
-    # если голос длиннее ролика — последний кадр держится, пока фраза не договорится
+    # если голос всё равно длиннее ролика — последний кадр держится, пока фраза не договорится
     need = max(t0 + d for (t0, _), d in zip(VOICE, vd)) + 0.35
     ext = max(0.0, need - total)
     total = total + ext
