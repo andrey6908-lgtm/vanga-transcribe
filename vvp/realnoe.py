@@ -95,9 +95,14 @@ def _still(name):
     raise RuntimeError("не удалось извлечь стоп-кадр из %s" % name)
 
 
-def _grade(im):
-    """Цветокоррекция в палитре v1 (брифа п.2а): холоднее, контраст выше, без «мыла»."""
-    # его правка круга 2: внутри окна приглушения быть не должно, контраст мягче (+10%, не +14%)
+def _grade(im, boost=False):
+    """Цветокоррекция в палитре v1 (брифа п.2а): холоднее, контраст выше, без «мыла».
+    Его правка круга 2: внутри ОКНА приглушения быть не должно, контраст мягче (+10%, не +14%);
+    гистограмма показала среднюю яркость части материала <0,35 — для окон добавлен подъём
+    экспозиции (boost=True). Полнокадровые вставки (fon/fon_polny) boost не получают — там и так
+    полная естественная яркость, поднимать её дальше — пересвет (проверено на ура­гане/стройке)."""
+    if boost:
+        im = ImageEnhance.Brightness(im).enhance(1.30)
     im = ImageEnhance.Contrast(im).enhance(1.10)
     im = ImageEnhance.Color(im).enhance(0.93)
     im = ImageEnhance.Sharpness(im).enhance(1.15)
@@ -110,16 +115,17 @@ def _grade(im):
 _loaded = {}
 
 
-def _load(name):
-    if name not in _loaded:
+def _load(name, boost=False):
+    key = (name, boost)
+    if key not in _loaded:
         im = _still(name)
         crop = MATERIAL[name][2]
         if crop:
             l, t, r, b = crop
             w, h = im.size
             im = im.crop((int(w * l), int(h * t), int(w * (1 - r)), int(h * (1 - b))))
-        _loaded[name] = _grade(im)
-    return _loaded[name]
+        _loaded[key] = _grade(im, boost)
+    return _loaded[key]
 
 
 def _cover(im, w, h):
@@ -207,7 +213,7 @@ def okno(d, name, cx, cy, w, h, t, dur, border=GOLD, r=16, k1=1.06):
     p = clamp(t / max(0.15, dur))
     scale = scale_pop * _naezd(p, k1)
     fw, fh = ws * scale, hs * scale
-    frame = _cover_parallax(_load(name), fw, fh, p).convert("RGBA")
+    frame = _cover_parallax(_load(name, boost=True), fw, fh, p).convert("RGBA")
     frame = _set_alpha_mult(frame, alpha)
     frame = _round_mask(frame, int(r * S * scale_pop))
     base = d._image
