@@ -1,0 +1,21 @@
+язык: fr (принудительно), модель: large-v3
+
+[00:00:27 - 00:00:29] Le prince Félix Youssouf
+[00:00:30 - 00:00:33] Princesse, étiez-vous au courant du projet de votre mari ?
+[00:00:33 - 00:00:34] Oui, j'étais au courant.
+[00:00:34 - 00:00:36] L'aviez-vous approuvé ?
+[00:00:36 - 00:00:36] Oui.
+[00:00:36 - 00:00:46] Princesse, on a dit, on a même répété, que vous aviez été en quelque sorte l'appât dont se serait servi votre mari pour attirer Rasputin chez lui le soir du meurtre. Est-ce exact ?
+[00:00:46 - 00:00:47] Ce n'est pas vrai du tout.
+[00:00:48 - 00:00:49] Pourquoi ?
+[00:00:49 - 00:00:53] Parce que je n'étais même pas là-bas. Je n'étais pas là-bas. Je suis en Crimée.
+[00:00:53 - 00:01:02] Prince, au soir de votre vie, lorsque vous repensez à Rasputin, quel sentiment éprouvez-vous à son égard ?
+[00:01:02 - 00:01:03] Le dégoût.
+[00:01:04 - 00:01:07] Aviez-vous un intérêt personnel au meurtre de Rasputin ?
+[00:01:07 - 00:01:08] Aucun.
+[00:01:08 - 00:01:17] Prince, dans des circonstances identiques, si vous aviez à prendre une décision identique, referiez-vous ce que vous avez fait ?
+[00:01:17 - 00:01:17] Oui.
+[00:01:17 - 00:01:36] Oui. Toute votre vie, vous avez refusé que l'on réalise des films sur votre histoire. Les films que l'on a fait sur Rasputin l'ont été sans votre aveu. Et pourtant, pour la première fois, vous autorisez notre film. Et pour la première fois, vous paraissez devant les caméras. Prince Yusupov, pourquoi ?
+[00:01:36 - 00:01:40] Parce que les autres films ne racontaient pas la vraie histoire.
+[00:01:41 - 00:01:44] L'homme qui vient de vous parler, l'homme qui a tué Rasputin,
+[00:01:45 - 00:01:48] cet homme-là va maintenant interroger ses souvenirs.
