@@ -1,0 +1,31 @@
+язык: fr (принудительно), модель: large-v3
+
+[00:00:00 - 00:00:04] Le prince Félix Youssoufov a tué Rasputin.
+[00:00:05 - 00:00:05] Oui.
+[00:00:06 - 00:00:07] Quel âge avez-vous, prince?
+[00:00:08 - 00:00:10] Près de quatre vingt.
+[00:00:10 - 00:00:12] Quel âge aviez-vous quand vous avez tué Rasputin?
+[00:00:14 - 00:00:15] Vingt-neuf.
+[00:00:16 - 00:00:19] Prince, vous êtes le prédécesseur de l'imperatrice russe?
+[00:00:20 - 00:00:25] Non, mais ma femme est la fille de l'imperatrice Nicolas II.
+[00:00:26 - 00:00:28] Princesse, vous savez ce que votre fils a fait?
+[00:00:28 - 00:00:58] Oui, je le savais.
+[00:00:59 - 00:01:03] Vous avez-vous été intéressé par le mort de Rasputin ?
+[00:01:03 - 00:01:03] Non.
+[00:01:05 - 00:01:08] Si vous étiez dans ces conditions,
+[00:01:08 - 00:01:09] et que vous deviez prendre des décisions,
+[00:01:09 - 00:01:11] vous auriez fait la même chose.
+[00:01:11 - 00:01:12] Vous avez fait ?
+[00:01:13 - 00:01:13] Oui.
+[00:01:14 - 00:01:18] Vous avez refusé de faire des films sur cette thème.
+[00:01:18 - 00:01:21] Les films précédents de Rasputin
+[00:01:21 - 00:01:23] ont été réalisés sans votre consentement.
+[00:01:23 - 00:01:26] Et pourtant, vous avez autorisé notre film.
+[00:01:26 - 00:01:29] Et pour la première fois, vous vous êtes montré devant les caméras.
+[00:01:30 - 00:01:31] Le prince Yusuf.
+[00:01:31 - 00:01:32] Pourquoi?
+[00:01:32 - 00:01:36] Parce que dans d'autres films, il n'y a pas été raconté une histoire vraie.
+[00:01:36 - 00:01:41] L'homme qui vient de parler, l'homme qui a tué Rasputin,
+[00:01:41 - 00:01:43] va maintenant se souvenir.
+[00:01:52 - 00:01:53] Maurice Jacquin présente
+[00:01:58 - 00:01:58] Grâces à vous.
