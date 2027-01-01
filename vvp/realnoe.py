@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""КОМБИ: реальные вставки поверх рисованных сцен v1. Движение в окне/фоне — ТОЛЬКО
-лёгкий наезд 1,00→1,06 (пирог — 1,00→1,10) за план, без проигрывания видео (брифа п.2),
-поэтому из каждого клипа берётся ОДИН стоп-кадр.
+"""КОМБИ: реальные вставки поверх рисованных сцен v1. Движение — наезд 1,00→1,06 (пирог —
+1,00→1,10) за план, без проигрывания видео (брифа п.2), поэтому из каждого клипа берётся
+ОДИН стоп-кадр. Планка качества — брифа п.2а («богато и дорого»): окна появляются/уходят
+плавно (ease-in-out, масштаб 0,96→1,00), мягкая тень, тонкая рамка v1, лёгкий параллакс при
+наезде, цветокоррекция в палитре v1 (холоднее, контраст выше), полнокадровые вставки —
+с перетоком 0,4 с, а не жёсткой склейкой.
 
 yadro/media.py не подходит без переделки ядра (завязан на yadro.proekt.P и yadro.risunok
 другого движка) — свой простой ффмпег-ридер с кэшем по секундам, как допускает брифа п.4.1.
 
+ВАЖНО про координаты: весь кадр рисуется в 2x-супервыборке (engine.S), d._image имеет размер
+(W*S)x(H*S) — все размеры и точки здесь считаются в «логических» 1080p-координатах и
+домножаются на S непосредственно перед paste()/draw(), как и везде в engine.py/scenes.py.
+
 Материал качает шаг workflow (gh release download vvp2-archiv) в vvp/realnoe_raw/; здесь —
-только извлечение стоп-кадра (кэш в vvp/realnoe_material/), кроп, приглушение/тон в палитре v1,
-наезд и вклейка в текущий кадр сцены через d._image (тот же Image, что рисует scenes.py —
-ImageDraw.Draw хранит ссылку на него в _image, так что paste() сразу уходит в общий слой)."""
+только извлечение стоп-кадра (кэш в vvp/realnoe_material/), кроп, цветокоррекция, приглушение/
+тон, наезд+параллакс и вклейка в текущий кадр сцены через d._image (ImageDraw.Draw хранит
+ссылку на исходный Image в _image, так что paste() сразу уходит в общий слой)."""
 import os
 import subprocess
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter
 
-from engine import S, W, H, GOLD, clamp
+from engine import S, W, H, GOLD, clamp, seg, ease_io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "realnoe_raw")
@@ -68,18 +75,35 @@ def _dur(path):
 
 
 def _still(name):
-    """Стоп-кадр: для фото — сам файл, для видео — один кадр ffmpeg (кэш на диске)."""
+    """Стоп-кадр: для фото — сам файл, для видео — один кадр ffmpeg (кэш на диске, PNG —
+    mjpeg-энкодер падает на части клипов с «non full-range YUV»). Если запрошенная секунда
+    почему-то не дала кадра (короткий клип, VFR-провал) — пробуем более ранние секунды, не
+    падаем всей пробой из-за одного клипа."""
     kind, tstamp, _ = MATERIAL[name]
     src = _raw_path(name)
     if kind != "video":
         return Image.open(src).convert("RGB")
-    t = tstamp if tstamp is not None else max(0.5, _dur(src) * 0.5)
-    # PNG, не mjpeg: у части клипов mjpeg-энкодер падает на "non full-range YUV" (odd width/range)
-    dst = os.path.join(CACHE, "%s_%.1f.png" % (name, t))
-    if not os.path.exists(dst):
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", src,
-                        "-frames:v", "1", "-pix_fmt", "rgb24", dst], check=True)
-    return Image.open(dst).convert("RGB")
+    d = _dur(src)
+    want = tstamp if tstamp is not None else max(0.5, d * 0.5)
+    for t in sorted({max(0.0, min(want, max(0.0, d - 0.1))), min(want, d * 0.5), 1.0, 0.3}, reverse=True):
+        dst = os.path.join(CACHE, "%s_%.2f.png" % (name, t))
+        if not (os.path.exists(dst) and os.path.getsize(dst) > 500):
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", src,
+                            "-frames:v", "1", "-pix_fmt", "rgb24", dst])
+        if os.path.exists(dst) and os.path.getsize(dst) > 500:
+            return Image.open(dst).convert("RGB")
+    raise RuntimeError("не удалось извлечь стоп-кадр из %s" % name)
+
+
+def _grade(im):
+    """Цветокоррекция в палитре v1 (брифа п.2а): холоднее, контраст выше, без «мыла»."""
+    im = ImageEnhance.Contrast(im).enhance(1.14)
+    im = ImageEnhance.Color(im).enhance(0.90)
+    im = ImageEnhance.Sharpness(im).enhance(1.15)
+    a = np.asarray(im).astype(np.float32)
+    a[:, :, 2] = np.clip(a[:, :, 2] * 1.06, 0, 255)
+    a[:, :, 0] = np.clip(a[:, :, 0] * 0.96, 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGB")
 
 
 _loaded = {}
@@ -93,12 +117,12 @@ def _load(name):
             l, t, r, b = crop
             w, h = im.size
             im = im.crop((int(w * l), int(h * t), int(w * (1 - r)), int(h * (1 - b))))
-        _loaded[name] = im
+        _loaded[name] = _grade(im)
     return _loaded[name]
 
 
 def _cover(im, w, h):
-    """Масштаб с обрезкой под прямоугольник (без чёрных полей)."""
+    """Масштаб с обрезкой под прямоугольник (без чёрных полей). w,h — пиксели назначения."""
     w, h = max(2, int(w)), max(2, int(h))
     sw, sh = im.size
     k = max(w / sw, h / sh)
@@ -108,6 +132,16 @@ def _cover(im, w, h):
     return im.crop((x0, y0, x0 + w, y0 + h))
 
 
+def _cover_parallax(im, w, h, p):
+    """Cover с лёгким дрейфом кадра внутри себя (параллакс при наезде, брифа п.2а)."""
+    big = _cover(im, w * 1.08, h * 1.08)
+    dx = int((big.size[0] - w) * clamp(p))
+    dy = int((big.size[1] - h) * (0.5 + 0.3 * (clamp(p) - 0.5)))
+    dx = max(0, min(big.size[0] - int(w), dx))
+    dy = max(0, min(big.size[1] - int(h), dy))
+    return big.crop((dx, dy, dx + int(w), dy + int(h)))
+
+
 def _dim_tone(im, dim, tone):
     a = np.asarray(im).astype(np.float32) * dim
     if tone:
@@ -115,30 +149,92 @@ def _dim_tone(im, dim, tone):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 
 
-def _naezd(t, dur, k1=1.06):
+def _naezd(p, k1=1.06):
+    return 1.00 + (k1 - 1.00) * clamp(p)
+
+
+def _pop(t, dur, pop=0.6):
+    """Плавное появление/уход (брифа п.2а): ease-in-out, масштаб 0,96→1,00→0,96 и альфа 0→1→0."""
+    pop = min(pop, max(0.05, dur * 0.45))
+    pin = ease_io(clamp(t / pop))
+    pout = ease_io(clamp((dur - t) / pop))
+    a = min(pin, pout)
+    return 0.96 + 0.04 * a, a
+
+
+def _set_alpha_mult(im, k):
+    if k >= 0.999:
+        return im
+    a = np.asarray(im).astype(np.float32)
+    a[:, :, 3] *= clamp(k)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def _round_mask(frame, r):
+    """Скругляет углы фото под рамку v1 (иначе прямые углы снимка торчат из-под скруглённой рамки)."""
+    if r <= 0:
+        return frame
+    from PIL import ImageDraw as _ID
+    w, h = frame.size
+    mask = Image.new("L", (w, h), 0)
+    _ID.Draw(mask).rounded_rectangle([0, 0, w, h], radius=r, fill=255)
+    a = np.asarray(frame)[:, :, 3].astype(np.float32) * (np.asarray(mask).astype(np.float32) / 255.0)
+    out = np.asarray(frame).copy()
+    out[:, :, 3] = a.astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def _shadow(base, x0, y0, w, h, r, alpha):
+    """Мягкая тень под окном — глубина без своего нового элемента (просто blur, как у v1 панелей)."""
+    pad = int(24 * S)
+    sw, sh = w + pad * 2, h + pad * 2
+    sh_im = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    from PIL import ImageDraw as _ID
+    _ID.Draw(sh_im).rounded_rectangle([pad, pad + int(8 * S), pad + w, pad + int(8 * S) + h],
+                                      radius=r, fill=(4, 6, 14, int(130 * alpha)))
+    sh_im = sh_im.filter(ImageFilter.GaussianBlur(int(9 * S)))
+    base.paste(sh_im, (x0 - pad, y0 - pad), sh_im)
+
+
+def okno(d, name, cx, cy, w, h, t, dur, border=GOLD, r=16, k1=1.06):
+    """Окно в свободной зоне рисованной сцены: стоп-кадр с наездом+параллаксом, мягкой тенью
+    и тонкой рамкой v1; появляется/уходит плавно (масштаб+альфа), не щелчком."""
+    cxs, cys = cx * S, cy * S
+    ws, hs = w * S, h * S
+    scale_pop, alpha = _pop(t, dur)
     p = clamp(t / max(0.15, dur))
-    return 1.00 + (k1 - 1.00) * p
-
-
-def okno(d, name, cx, cy, w, h, t, dur, border=GOLD, r=0, k1=1.06):
-    """Окно в свободной зоне рисованной сцены: стоп-кадр с наездом + тонкая рамка v1 (2 px)."""
-    frame = _cover(_load(name), w * _naezd(t, dur, k1), h * _naezd(t, dur, k1)).convert("RGBA")
+    scale = scale_pop * _naezd(p, k1)
+    fw, fh = ws * scale, hs * scale
+    frame = _cover_parallax(_load(name), fw, fh, p).convert("RGBA")
+    frame = _set_alpha_mult(frame, alpha)
+    frame = _round_mask(frame, int(r * S * scale_pop))
     base = d._image
-    x0, y0 = int(cx - frame.size[0] / 2), int(cy - frame.size[1] / 2)
-    base.paste(frame, (x0, y0))
-    d.rounded_rectangle([int((cx - w / 2) * S), int((cy - h / 2) * S),
-                        int((cx + w / 2) * S), int((cy + h / 2) * S)],
-                        radius=int(r * S), outline=border + (255,), width=int(2 * S))
+    x0, y0 = int(cxs - frame.size[0] / 2), int(cys - frame.size[1] / 2)
+    _shadow(base, x0, y0, frame.size[0], frame.size[1], int(r * S), alpha)
+    base.paste(frame, (x0, y0), frame)
+    d.rounded_rectangle([int(cxs - ws * scale_pop / 2), int(cys - hs * scale_pop / 2),
+                        int(cxs + ws * scale_pop / 2), int(cys + hs * scale_pop / 2)],
+                        radius=int(r * S), outline=border + (int(255 * alpha),), width=int(2 * S))
+
+
+def _fade_edge(t, dur, edge=0.4):
+    return min(seg(t, 0, edge), seg(dur - t, 0, edge))
 
 
 def fon(d, name, t, dur, dim=0.45, tone=(20, 60, 120)):
-    """Полный кадр ПОД рисованными элементами сцены — приглушён и тонирован в палитре v1."""
-    frame = _cover(_load(name), W * _naezd(t, dur), H * _naezd(t, dur))
+    """Полный кадр ПОД рисованными элементами сцены — приглушён/тонирован, переток 0,4 с."""
+    p = clamp(t / max(0.15, dur))
+    frame = _cover(_load(name), W * S * _naezd(p), H * S * _naezd(p))
     frame = _dim_tone(frame, dim, tone).convert("RGBA")
-    d._image.paste(frame, (0, 0))
+    frame = _set_alpha_mult(frame, _fade_edge(t, dur))
+    x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
+    d._image.paste(frame, (-x0, -y0), frame)
 
 
 def fon_polny(d, name, t, dur):
-    """Полный кадр БЕЗ приглушения — замена «серого прямоугольника» (ловушка 3/стройка)."""
-    frame = _cover(_load(name), W * _naezd(t, dur), H * _naezd(t, dur)).convert("RGBA")
-    d._image.paste(frame, (0, 0))
+    """Полный кадр БЕЗ приглушения — замена «серого прямоугольника» (ловушка 3/стройка), 0,4 с переток."""
+    p = clamp(t / max(0.15, dur))
+    frame = _cover(_load(name), W * S * _naezd(p), H * S * _naezd(p)).convert("RGBA")
+    frame = _set_alpha_mult(frame, _fade_edge(t, dur))
+    x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
+    d._image.paste(frame, (-x0, -y0), frame)
