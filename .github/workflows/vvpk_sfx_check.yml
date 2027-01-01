@@ -1,0 +1,54 @@
+name: vvpk_sfx_check
+# Временный: точный замер RMS в окне 39,70-40,10с (музыка+эффекты, без голоса) до/после SFX_GAIN.
+# Удаляется после доклада — не часть постоянного пайплайна.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy
+      - name: материал голоса
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd vvp && mkdir -p voice
+          gh release download vvpk-voice -R ${{ github.repository }} -p replicas.json -p voice_clips.tar --clobber -D voice
+          tar xf voice/voice_clips.tar -C .
+      - name: замер RMS до/после
+        run: |
+          cd vvp
+          python3 -c "
+          import numpy as np
+          from timeline import build
+          import sound as snd
+
+          tl, total = build()
+          voc = snd.voice(total, tl)
+          snd.check_voice_band(voc, tl)
+          mus0 = snd.music(total, tl)
+          fx0 = snd.sfx(total, tl)
+          n = int(total * snd.SR)
+          voc, mus0, fx0 = voc[:n], mus0[:n], fx0[:n]
+          vocn = voc / (np.percentile(np.abs(voc), 99.5) + 1e-9) * 0.62
+
+          def mix_with(sfx_gain):
+              mus = mus0 / (np.percentile(np.abs(mus0), 99.5) + 1e-9) * 0.30
+              fx = fx0 / (np.percentile(np.abs(fx0), 99.9) + 1e-9) * 0.34 * sfx_gain
+              mus = snd.duck(mus, vocn)
+              return vocn + mus + fx
+
+          def rms_db(x):
+              r = float(np.sqrt(np.mean(x.astype(np.float64) ** 2))) + 1e-12
+              return 20.0 * np.log10(r)
+
+          i0, i1 = int(39.70 * snd.SR), int(40.10 * snd.SR)
+          before = mix_with(1.0)[i0:i1]
+          after = mix_with(0.5)[i0:i1]
+          print('RMS окна 39.70-40.10s ДО (SFX_GAIN=1.0, как было): %.2f dBFS' % rms_db(before))
+          print('RMS окна 39.70-40.10s ПОСЛЕ (SFX_GAIN=0.5, как стало): %.2f dBFS' % rms_db(after))
+          "

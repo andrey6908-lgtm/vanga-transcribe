@@ -19,7 +19,7 @@ jobs:
           cd vvp && mkdir -p old
           gh release download vvpk-final -R ${{ github.repository }} -p "VVP_CELIKOM.part*" --clobber -D old
           cat old/VVP_CELIKOM.part* > old/VVP_CELIKOM_old.mp4
-          ffmpeg -nostdin -i old/VVP_CELIKOM_old.mp4 -ss 39.70 -t 0.40 -af astats -f null - 2>&1 | grep -A1 "Overall" | grep "RMS level" || true
+          ffmpeg -nostdin -i old/VVP_CELIKOM_old.mp4 -ss 39.70 -t 0.40 -af astats -f null - 2>&1 | grep -A 12 "Overall" | grep "RMS level" || true
           rm -rf old
       - name: куски и озвучка из релизов
         env:
@@ -42,7 +42,7 @@ jobs:
       - name: ПОСЛЕ правки звука — RMS в том же окне (39,70-40,10с)
         run: |
           cd vvp
-          ffmpeg -nostdin -i out/VVP_CELIKOM.mp4 -ss 39.70 -t 0.40 -af astats -f null - 2>&1 | grep -A1 "Overall" | grep "RMS level" || true
+          ffmpeg -nostdin -i out/VVP_CELIKOM.mp4 -ss 39.70 -t 0.40 -af astats -f null - 2>&1 | grep -A 12 "Overall" | grep "RMS level" || true
       - name: лист целого (12 кадров)
         run: |
           cd vvp
