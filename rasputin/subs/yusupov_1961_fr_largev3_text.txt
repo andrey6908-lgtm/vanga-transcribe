@@ -1,0 +1,16 @@
+язык: fr (принудительно), модель: large-v3
+
+[00:00:00 - 00:00:03] Le prince Félix Youssouf, vous avez tué Rasputin.
+[00:00:04 - 00:00:05] Oui.
+[00:00:06 - 00:00:07] Quel âge avez-vous, prince?
+[00:00:08 - 00:00:09] Près de quatre vingt.
+[00:00:10 - 00:00:12] Quel âge aviez-vous quand vous avez tué Rasputin?
+[00:00:13 - 00:00:14] 29.
+[00:00:16 - 00:00:19] Prince, vous êtes un des héritiers de l'imperatrice russe?
+[00:00:20 - 00:00:25] Non, mais ma femme est la fille de l'imperatrice Nicolas II.
+[00:00:25 - 00:00:28] Princesse, vous savez ce que votre fils a fait?
+[00:00:28 - 00:00:58] Oui, je le savais.
+[00:00:59 - 00:01:03] Vous avez-vous un intérêt pour la mort de Poutine ?
+[00:01:03 - 00:01:03] Non.
+[00:01:05 - 00:01:12] Si vous deviez faire la même chose, vous l'auriez fait ?
+[00:01:13 - 00:01:13] Oui.
