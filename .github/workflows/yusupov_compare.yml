@@ -1,0 +1,29 @@
+name: yusupov_compare
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  cmp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: кадры для сравнения копий Юсупова
+        run: |
+          mkdir -p out
+          ffmpeg -y -ss 5 -i rasputin/video_src/yusupov_1967/0UO8cHaDAMI.mp4 -frames:v 1 out/0UO8cHaDAMI_t05.jpg
+          ffmpeg -y -ss 58 -i rasputin/video_src/yusupov_1967/0UO8cHaDAMI.mp4 -frames:v 1 out/0UO8cHaDAMI_t58.jpg
+          ffmpeg -y -ss 22 -i rasputin/video_src/yusupov_1967/zlEjwhy1UR8.mp4 -frames:v 1 out/zlEjwhy1UR8_t22.jpg
+          ffmpeg -y -ss 75 -i rasputin/video_src/yusupov_1967/zlEjwhy1UR8.mp4 -frames:v 1 out/zlEjwhy1UR8_t75.jpg
+          ffmpeg -y -ss 34 -i rasputin/video_src/yusupov_1967/G-Xdv-Yv0m8.mp4 -frames:v 1 out/G-Xdv-Yv0m8_t34.jpg
+          ffmpeg -y -ss 68 -i rasputin/video_src/yusupov_1967/G-Xdv-Yv0m8.mp4 -frames:v 1 out/G-Xdv-Yv0m8_t68.jpg
+          ls -la out
+      - name: релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view rasputin-yusupov-cmp -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create rasputin-yusupov-cmp -R ${{ github.repository }} --title rasputin-yusupov-cmp --notes "сравнение копий Юсупова"
+          gh release upload rasputin-yusupov-cmp out/*.jpg -R ${{ github.repository }} --clobber
