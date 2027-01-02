@@ -463,3 +463,59 @@ class Particles:
                 circle(d, xx, yy, r, fill=color + (a,))
             else:
                 coin(d, xx, yy, r * 3.2, a)
+
+
+
+# ═════════════════════ ТРАССИРОВКА НАДПИСЕЙ (его гейт «налезание») ═════════════════════
+# Реестр bbox текста/плашек на кадр — для vvp/nalezanie.py. По умолчанию ВЫКЛЮЧЕНА (install_trace()
+# никто не зовёт в обычном render.py/sound.py) — на рендер и скорость не влияет ни байтом.
+# Ловит ВСЕ вызовы d.text()/d.rounded_rectangle() разом (через ImageDraw, не через каждый вызов в
+# scenes.py по отдельности — их сотни) — поэтому не требует правок в scenes.py/realnoe.py.
+TRACE = {"on": False, "scene": None, "items": []}
+
+
+def trace_reset():
+    TRACE["items"] = []
+
+
+def install_trace():
+    """Включить запись. Координаты в реестре — в логических 1080p (bbox ImageDraw делится на S),
+    как у cx,cy,w,h в realnoe.okno() — окна и текст сразу сравнимы без пересчёта."""
+    if TRACE["on"]:
+        return
+    TRACE["on"] = True
+    orig_text = ImageDraw.ImageDraw.text
+    orig_rr = ImageDraw.ImageDraw.rounded_rectangle
+
+    def traced_text(self, xy, text, fill=None, font=None, anchor=None, *a, **kw):
+        r = orig_text(self, xy, text, fill=fill, font=font, anchor=anchor, *a, **kw)
+        try:
+            if text and text.strip():
+                al = fill[3] if (isinstance(fill, (tuple, list)) and len(fill) > 3) else 255
+                if al / 255.0 >= 0.05:
+                    bb = self.textbbox(xy, text, font=font, anchor=anchor)
+                    TRACE["items"].append({"kind": "text", "scene": TRACE["scene"],
+                                           "bbox": [c / S for c in bb], "text": text[:40],
+                                           "alpha": al / 255.0})
+        except Exception:
+            pass
+        return r
+
+    def traced_rr(self, xy, radius=0, fill=None, outline=None, width=1, *a, **kw):
+        r = orig_rr(self, xy, radius=radius, fill=fill, outline=outline, width=width, *a, **kw)
+        try:
+            al = 255
+            for c in (fill, outline):
+                if isinstance(c, (tuple, list)) and len(c) > 3:
+                    al = c[3]
+                    break
+            if al / 255.0 >= 0.05:
+                TRACE["items"].append({"kind": "plashka", "scene": TRACE["scene"],
+                                       "bbox": [xy[0] / S, xy[1] / S, xy[2] / S, xy[3] / S],
+                                       "alpha": al / 255.0})
+        except Exception:
+            pass
+        return r
+
+    ImageDraw.ImageDraw.text = traced_text
+    ImageDraw.ImageDraw.rounded_rectangle = traced_rr

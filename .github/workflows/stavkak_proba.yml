@@ -1,0 +1,50 @@
+name: stavkak_proba
+# КЛЮЧЕВАЯ СТАВКА КОМБИ — проба: лист всего ролика (1 кадр/с) + PNG 35%/70% сцен со вставками → stavkak-proba.
+# Полную сборку (stavkak_render + stavkak_concat) не запускать до «да» режиссёра по этому листу.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - name: шрифты
+        run: bash stavka/fonts.sh
+      - name: озвучка v1 (брифа п.0 — переиспользуется как есть, нужны только длительности)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd stavka && gh release download stavka-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+      - name: материал вставок (stavka-archiv)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: cd stavka && python3 realnoe_prep.py
+      - name: таймлайн
+        run: cd stavka && python3 timeline.py
+      - name: проба (лист + кадры сцен)
+        run: cd stavka && python3 proba_komb.py
+      - name: гейт «налезание» (текст↔текст, текст↔окно, шаг 0,25 с)
+        run: cd stavka && python3 nalezanie.py
+      - name: в релиз stavkak-proba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd stavka
+          gh release view stavkak-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create stavkak-proba -R ${{ github.repository }} -t "КЛЮЧЕВАЯ СТАВКА КОМБИ — проба" -n "лист целого + кадры сцен со вставками"
+          gh release upload stavkak-proba out/LIST_CELOGO.jpg out/KADR_s*.png out/nalezanie.json -R ${{ github.repository }} --clobber
+          shopt -s nullglob
+          f=(out/KONF_*.png)
+          if [ ${#f[@]} -gt 0 ]; then gh release upload stavkak-proba "${f[@]}" -R ${{ github.repository }} --clobber; fi
+      - name: гейт «0 пересечений» (обязательный — падает, если в nalezanie.json что-то есть)
+        run: |
+          cd stavka
+          python3 -c "
+          import json, sys
+          c = json.load(open('out/nalezanie.json', encoding='utf-8'))
+          print('конфликтов:', len(c))
+          sys.exit(1 if c else 0)
+          "
