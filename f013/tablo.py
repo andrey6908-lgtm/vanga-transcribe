@@ -63,15 +63,43 @@ CORPUS = (40, 41, 46)
 CORPUS_DARK = (22, 23, 26)
 GREY60 = tuple(int(c * 0.6) for c in WHITE)
 
-# ── геометрия 3D табло (метры) ───────────────────────────────────────────────
-BOARD_W_M = 4.2
-BOARD_H_M = 1.6
+# ── геометрия 3D табло и зала (метры), его правка v3 02.01.2027 — ТОЧНЫЕ координаты ──────────
+# Мир: x-вправо, y(в коде)=глубина («их z»), z(в коде)=высота («их y») — те же физические оси,
+# что в ТЗ v3 (x/y/z, ось y вверх, z вглубь), просто внутри модуля величина глубины хранится во
+# 2-м аргументе кортежа (было так с v1), высота — в 3-м; числа — ОДИН В ОДИН из ТЗ, без замены
+# смысла осей. Зал 12×30×9 м (x −6..6, глубина 0..30, высота 0..9).
+HALL_HALF_W = 6.0
+HALL_DEPTH = 30.0
+HALL_HEIGHT = 9.0
+BOARD_W_M = 8.0
+BOARD_H_M = 3.0
 BOARD_D_M = 0.18
-BOARD_TILT_DEG = 6.0                # 5-7°, наклон к зрителю (верх ближе к камере)
-Y_WALL = 9.0                        # глубина стены с табло от условного центра зала
-Z_CENTER = 2.5                      # высота центра табло над полом (над проходом)
-ZAL_TARGET_Z = 1.5                  # точка прицела камер A/E по высоте — ниже центра табло, чтобы
-                                     # в кадр попадали скамьи и окна (его правка v2 п.2, числом)
+BOARD_TILT_DEG = 0.0                 # его v3: табло ровно на стене, без наклона (числа без допуска)
+Y_WALL = HALL_DEPTH                  # дальняя стена (глубина 30 м), на ней — табло
+Z_CENTER = 6.0                       # центр табло по высоте (их y=6,0)
+WALL_BASE = (34, 37, 42)             # тон глухих стен (цвет не задан ТЗ — простейшее, см. доклад)
+FLOOR_COL = (0x20, 0x23, 0x28)
+FLOOR_GRID_COL = (0x2A, 0x2E, 0x34)
+CEIL_COL = (0x1A, 0x1C, 0x20)
+WINDOW_FILL = (0x4A, 0x50, 0x58)
+WINDOW_FRAME = (0x15, 0x17, 0x1A)
+PILASTER_COL = (0x26, 0x2A, 0x30)
+BENCH_TOP_COL = (0x33, 0x37, 0x3D)
+BENCH_FRONT_COL = (0x25, 0x28, 0x2D)
+SIL_COL = (0x11, 0x13, 0x16)
+# окна — левая стена x=-6: 4 шт, ширина (по глубине) 2,4 м, высота 6 м, низ y=2, центры глубины 5/11/17/23
+WINDOW_DEPTHS = (5.0, 11.0, 17.0, 23.0)
+WINDOW_HALF_D = 1.2
+WINDOW_Y0 = 2.0
+WINDOW_CAP_R = 1.2
+WINDOW_Y1 = WINDOW_Y0 + 6.0 - WINDOW_CAP_R   # верх прямоугольной части (купол добирает до y=8)
+# скамьи: 6 рядов, глубина 4/8/12/16/20/24; в ряду 2 скамьи x=-2,5/+2,5
+BENCH_DEPTHS = (4.0, 8.0, 12.0, 16.0, 20.0, 24.0)
+BENCH_XS = (-2.5, 2.5)
+SEAT_W, SEAT_D, SEAT_H = 4.0, 0.5, 0.45
+BACK_D, BACK_H = 0.08, 0.5           # спинка: верх на y=0,45+0,5=0,95
+FIG_SH_W, FIG_SH_H = 0.46, 0.55      # силуэт: плечи (верх на y=1,0)
+FIG_HEAD_R = 0.14                    # центр головы y=1,2
 
 _fc = {}
 
@@ -129,37 +157,46 @@ def _panel_corners():
             _panel_to_world(hw, -hh), _panel_to_world(-hw, -hh)]   # TL, TR, BR, BL
 
 
-# ── пять положений камеры A..E (его слово: «больше не надо») ───────────────────
-# Дистанции подобраны числом (проекция посчитана заранее, без рендера кадров) так, чтобы в
-# камере A табло занимало 55–65% ширины кадра, в камере E — около 25% (его правки v2, 02.01).
+# ── камеры, его слово v3 02.01.2027 (координаты заданы в их осях x/y-вверх/z-вглубь; в коде
+# глубина хранится 2-м числом кортежа, высота — 3-м — те же физические точки, см. константы выше)
 def _cam_A(t):
-    dist = 4.9 - 0.3 * min(1.0, t)
-    return (0.0, Y_WALL - dist, 1.65), (0.0, Y_WALL, ZAL_TARGET_Z), 45.0
+    """(0; 1,6; −4), смотрит в +z, fov 45°, наезд z −4→−2 за план."""
+    ez = -4.0 + 2.0 * min(1.0, t)
+    return (0.0, ez, 1.6), (0.0, ez + 10.0, 1.6), 45.0
 
 
 def _cam_B(t, row=None):
+    # дистанции/смещения — старые (v2), пересчитаны на новый размер панели (8×3 м вместо 4,2×1,6 —
+    # коэффициент ×8/4.2≈1,905), чтобы сохранить принятое кадрирование (ширина/строка ≥7%), без
+    # самодеятельности по новой геометрии: B/C/D этим ТЗ не переданы явно, «остальное не трогать»
     dz = 0.0 if row is None else (BOARD_H_M / 2.0 - (row + 0.5) * (BOARD_H_M / 7.0))
-    dist = 3.75 - 0.1 * min(1.0, t)
-    return (0.0, Y_WALL - dist, Z_CENTER + 0.30 + dz * 0.0), \
-        (0.0, Y_WALL, Z_CENTER - 0.05), 40.0
+    dist = 7.0 - 0.19 * min(1.0, t)
+    return (0.0, Y_WALL - dist, Z_CENTER + 0.56 + dz * 0.0), \
+        (0.0, Y_WALL, Z_CENTER - 0.09), 40.0
 
 
 def _cam_C(t):
-    return (3.1, Y_WALL - 2.1, Z_CENTER + 0.05), (0.0, Y_WALL, Z_CENTER), 42.0
+    return (5.9, Y_WALL - 3.9, Z_CENTER + 0.09), (0.0, Y_WALL, Z_CENTER), 42.0
 
 
 def _cam_D(t, row=0):
     rr = row if row is not None else min(6.0, t * 3.0)
     z = Z_CENTER + BOARD_H_M / 2.0 - (rr + 0.5) * (BOARD_H_M / 7.0)
-    return (0.0, Y_WALL - 1.5 - 0.05 * min(1.0, t), z + 0.05), (0.0, Y_WALL, z), 32.0
+    return (0.0, Y_WALL - 2.85 - 0.095 * min(1.0, t), z + 0.09), (0.0, Y_WALL, z), 32.0
 
 
 def _cam_E(t):
-    dist = 18.3 - 0.3 * min(1.0, t)
-    return (0.0, Y_WALL - dist, 1.6), (0.0, Y_WALL, ZAL_TARGET_Z), 30.0
+    """(0; 1,7; −14), fov 45°, скамьи пустые — статична (в ТЗ наезд не указан)."""
+    return (0.0, -14.0, 1.7), (0.0, -4.0, 1.7), 45.0
 
 
-_CAMS = {"A": _cam_A, "B": _cam_B, "C": _cam_C, "D": _cam_D, "E": _cam_E}
+def _cam_S37(t):
+    """(0; 11; −6), наклон вниз 25°, чтобы были видны все ряды — отдельная камера только для S37."""
+    th = math.radians(25.0)
+    return (0.0, -6.0, 11.0), (0.0, -6.0 + 10.0 * math.cos(th), 11.0 - 10.0 * math.sin(th)), 45.0
+
+
+_CAMS = {"A": _cam_A, "B": _cam_B, "C": _cam_C, "D": _cam_D, "E": _cam_E, "S37": _cam_S37}
 
 
 def _cam_resolve(cam, t, row=None):
@@ -413,57 +450,66 @@ def stroka_plastin(text, x, y, h, t, red=False, t0=0.0, max_cells=22):
     return im
 
 
-# ── зал ожидания (фон, тоже кодом) ─────────────────────────────────────────────
-# ── зал: реальная 3D-геометрия (окна/скамьи/потолок проецируются той же камерой, что и табло —
-# его правка v2 п.2: «скамьи по законам перспективы, НЕ дуга», «четыре окна», «без размытия») ───
-HALL_HALF_W = 1.5
-CEIL_H = 4.4
-WINDOW_YS = (6.8, 7.4, 8.0, 8.6)
-WINDOW_HALF_D = 0.35
-WINDOW_Z0, WINDOW_Z1, WINDOW_CAP_R = 1.2, 2.3, 0.3
-BENCH_YS = (6.6, 7.0, 7.4, 7.8, 8.2, 8.6)
-BENCH_HALF_W = 1.3
-SEAT_H, BACK_H = 0.80, 1.40
-BEAM_REACH_X = 0.9
-BEAM_Y_SPREAD = 0.55
-
-
-def _floor_reflection(canvas, floor_y0):
+# ── зал ожидания — его слово v3 02.01.2027, ТОЧНЫЕ координаты (не принята версия v2: «окно —
+# серый ком», «скамьи — глыбы», «силуэты — гиганты»). Всё — настоящие 3D-полигоны (не спрайты),
+# painter's algorithm от дальнего к ближнему. Оси см. константы выше (depth=2-й элемент кортежа,
+# высота=3-й). Числа — см. константы HALL_*/WINDOW_*/BENCH_*/FIG_* выше, взяты из ТЗ без изменений.
+def _floor_reflection(canvas, floor_y0, amount=0.15):
     floor_y0 = max(0, min(canvas.height - 2, int(floor_y0)))
     top = canvas.crop((0, 0, canvas.width, floor_y0 + 1))
     flipped = top.transpose(Image.FLIP_TOP_BOTTOM)
     flipped = flipped.resize((canvas.width, canvas.height - floor_y0))
-    flipped.putalpha(int(255 * 0.15))
+    flipped.putalpha(int(255 * amount))
     canvas.alpha_composite(flipped, (0, floor_y0))
 
 
-def _scale_at_m(eye, target, fov, w, h, pt, meters=1.0):
-    """px на метр в точке pt (проекция короткого вертикального отрезка) — для масштаба силуэтов
-    по глубине (дальше — меньше), настоящая перспектива, не ручной «frac»-хак."""
-    p0 = (pt[0], pt[1], pt[2])
-    p1 = (pt[0], pt[1], pt[2] + meters)
-    pts, _ = _project([p0, p1], eye, target, fov, w=w, h=h)
-    return abs(pts[1][1] - pts[0][1]) / meters
+def _rrect_poly(cx, depth, y0, y1, half_w, corner_frac=0.28):
+    c = min(half_w, (y1 - y0) / 2.0) * corner_frac
+    x0, x1 = cx - half_w, cx + half_w
+    pts2d = [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c),
+             (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
+    return [(px, depth, py) for (px, py) in pts2d]
 
 
-def _silhouette(im, eye, target, fov, w, h, x, y_row, z0, px_per_m, with_case=False):
-    sx, sy = _project([(x, y_row, z0)], eye, target, fov, w=w, h=h)[0][0]
-    s = px_per_m
-    d = ImageDraw.Draw(im)
-    d.ellipse([sx - 0.26 * s, sy - 0.95 * s, sx + 0.26 * s, sy - 0.45 * s], fill=(8, 8, 9))
-    d.rectangle([sx - 0.30 * s, sy - 0.55 * s, sx + 0.30 * s, sy], fill=(8, 8, 9))
-    if with_case:
-        d.rectangle([sx + 0.28 * s, sy - 0.26 * s, sx + 0.52 * s, sy], fill=(6, 6, 7))
+def _circle_poly(cx, depth, cy, r, n=10):
+    return [(cx + r * math.cos(2 * math.pi * k / n), depth, cy + r * math.sin(2 * math.pi * k / n))
+            for k in range(n)]
 
 
-def zal(cam, t, lyudi=1.0, w=W, h=H):
-    """Зал ожидания — фон под/вокруг табло. cam A/E — дальний общий план (окна/потолок/скамьи/
-    силуэты — настоящая перспектива той же камерой, что и табло), B/C/D — табло крупно, зал виден
-    только как стена за ним (упрощение, см. ДОПУЩЕНИЯ). lyudi 0..1 — доля занятых мест; ряды
-    силуэтов пропадают рядами — от дальних (у табло) к ближним (его правка v2)."""
-    wide = cam in ("A", "E")
+def _box_faces(x0, x1, d0, d1, h0, h1):
+    """(верхняя грань, передняя грань к камере — грань на d0) — 2 плоские грани для скамьи."""
+    top = [(x0, d0, h1), (x1, d0, h1), (x1, d1, h1), (x0, d1, h1)]
+    front = [(x0, d0, h0), (x1, d0, h0), (x1, d0, h1), (x0, d0, h1)]
+    return top, front
+
+
+def _draw_figure(d, P, cx, depth, scale=1.0):
+    y0 = SEAT_H
+    y1 = SEAT_H + FIG_SH_H * scale
+    d.polygon([P(p) for p in _rrect_poly(cx, depth, y0, y1, FIG_SH_W * scale / 2.0)], fill=SIL_COL)
+    head_cy = y1 + 0.2 * scale
+    d.polygon([P(p) for p in _circle_poly(cx, depth, head_cy, FIG_HEAD_R * scale)], fill=SIL_COL)
+
+
+def _bench_seat_xs(n, half_w=SEAT_W / 2.0, margin=0.35):
+    usable = half_w - margin
+    if n <= 1:
+        return [0.0]
+    return [-usable + 2 * usable * i / (n - 1) for i in range(n)]
+
+
+# ёмкости скамей для «крёда» S37 (12 скамей = 6 рядов × 2), сумма ровно 100 («из 100 мест»)
+S37_CAPACITY = [9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8]
+
+
+def zal(cam, t, lyudi=1.0, w=W, h=H, s37_crowd=False):
+    """Зал ожидания. cam A/E/S37 — полный зал (пол/стены/окна/потолок/скамьи/силуэты — все объекты
+    проецируются по-настоящему, painter's algorithm дальний→ближний), B/C/D — табло крупно, зал —
+    только стена за ним (не трогается этим ТЗ). lyudi 0..1 — доля занятых мест, ряды пустеют от
+    дальних (глубина 24, у табло) к ближним (глубина 4). s37_crowd — спец-режим S37: сетка 100
+    фигур-точек (r=0,10), 57 заняты."""
+    wide = cam in ("A", "E", "S37")
     eye, target, fov = _cam_resolve(cam, t)
-    # градиент графит: темнее сверху (свод), светлее к полу
     grad = np.linspace(0.78, 1.08, h).reshape(h, 1, 1)
     col = np.array(GRAPHITE, dtype=np.float32).reshape(1, 1, 3)
     base = np.broadcast_to(grad * col, (h, w, 3))
@@ -475,83 +521,115 @@ def zal(cam, t, lyudi=1.0, w=W, h=H):
     def P(pt):
         return tuple(_project([pt], eye, target, fov, w=w, h=h)[0][0])
 
-    floor_y0 = P((0.0, Y_WALL, 0.0))[1]
     if not wide:
-        d.rectangle([0, 0, w, h], fill=tuple(int(c * 0.92) for c in GRAPHITE))
+        d.rectangle([0, 0, w, h], fill=WALL_BASE)
         _floor_reflection(im, h * 0.86)
         return im
 
-    # кессонный потолок — сетка балок в перспективе (те же 3D-точки, что и пол/окна)
-    for xl in np.linspace(-HALL_HALF_W, HALL_HALF_W, 7):
-        d.line([P((xl, 1.0, CEIL_H)), P((xl, Y_WALL, CEIL_H))], fill=(50, 51, 56), width=2)
-    for yl in np.linspace(1.0, Y_WALL, 6):
-        d.line([P((-HALL_HALF_W, yl, CEIL_H)), P((HALL_HALF_W, yl, CEIL_H))], fill=(50, 51, 56), width=2)
-
-    # четыре арочных окна на левой стене (прямоугольник + полукруглый верх), в перспективе
-    for wy in WINDOW_YS:
-        y0, y1 = wy - WINDOW_HALF_D, wy + WINDOW_HALF_D
-        # низ (2 точки) → дуга СВЕРХУ от y1 к y0 (замыкает контур без самопересечения)
-        base = [(-HALL_HALF_W, y0, WINDOW_Z0), (-HALL_HALF_W, y1, WINDOW_Z0)]
-        arch = [(-HALL_HALF_W, y0 + (y1 - y0) * (0.5 + 0.5 * math.cos(a)), WINDOW_Z1 + WINDOW_CAP_R * math.sin(a))
+    # правая глухая стена x=+6 + пилястры через 6 м
+    d.polygon([P(p) for p in [(HALL_HALF_W, 0.0, 0.0), (HALL_HALF_W, HALL_DEPTH, 0.0),
+                               (HALL_HALF_W, HALL_DEPTH, HALL_HEIGHT), (HALL_HALF_W, 0.0, HALL_HEIGHT)]],
+               fill=WALL_BASE)
+    for pd in np.linspace(0.0, HALL_DEPTH, 6):
+        d.polygon([P(p) for p in [(HALL_HALF_W, pd - 0.15, 0.0), (HALL_HALF_W, pd + 0.15, 0.0),
+                                   (HALL_HALF_W, pd + 0.15, HALL_HEIGHT), (HALL_HALF_W, pd - 0.15, HALL_HEIGHT)]],
+                   fill=PILASTER_COL)
+    # левая стена x=-6 (база) + четыре арочных окна + столбы света на полу
+    d.polygon([P(p) for p in [(-HALL_HALF_W, 0.0, 0.0), (-HALL_HALF_W, HALL_DEPTH, 0.0),
+                               (-HALL_HALF_W, HALL_DEPTH, HALL_HEIGHT), (-HALL_HALF_W, 0.0, HALL_HEIGHT)]],
+               fill=WALL_BASE)
+    for wd in WINDOW_DEPTHS:
+        d0, d1 = wd - WINDOW_HALF_D, wd + WINDOW_HALF_D
+        base_pts = [(-HALL_HALF_W, d0, WINDOW_Y0), (-HALL_HALF_W, d1, WINDOW_Y0)]
+        arch = [(-HALL_HALF_W, d0 + (d1 - d0) * (0.5 + 0.5 * math.cos(a)), WINDOW_Y1 + WINDOW_CAP_R * math.sin(a))
                 for a in np.linspace(0, math.pi, 9)]
-        poly = [P(p) for p in base] + [P(p) for p in arch]
-        d.polygon(poly, fill=(120, 128, 138))
-        # косой столб света на полу — плоская полупрозрачная трапеция, БЕЗ размытия (его правка v2)
-        beam3d = [(-HALL_HALF_W, y0, 0.0), (-HALL_HALF_W, y1, 0.0),
-                  (BEAM_REACH_X, wy + BEAM_Y_SPREAD, 0.0), (BEAM_REACH_X, wy - BEAM_Y_SPREAD, 0.0)]
+        d.polygon([P(p) for p in base_pts + arch], fill=WINDOW_FILL, outline=WINDOW_FRAME)
+        beam3d = [(-HALL_HALF_W, d0, 0.0), (-HALL_HALF_W, d1, 0.0), (0.0, d1 + 3.0, 0.0), (0.0, d0 + 3.0, 0.0)]
         beam = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(beam).polygon([P(p) for p in beam3d], fill=(210, 212, 210, 34))
+        ImageDraw.Draw(beam).polygon([P(p) for p in beam3d], fill=(255, 255, 255, 26))
         im.alpha_composite(beam)
     d = ImageDraw.Draw(im)
+    # потолок y=9 — кессоны, сетка балок 3×3 м
+    for xl in np.linspace(-HALL_HALF_W, HALL_HALF_W, 5):
+        d.line([P((xl, 0.0, HALL_HEIGHT)), P((xl, HALL_DEPTH, HALL_HEIGHT))], fill=CEIL_COL, width=2)
+    for pd in np.linspace(0.0, HALL_DEPTH, 11):
+        d.line([P((-HALL_HALF_W, pd, HALL_HEIGHT)), P((HALL_HALF_W, pd, HALL_HEIGHT))], fill=CEIL_COL, width=2)
+    # пол y=0 — заливка + перспективная сетка через 2 м
+    d.polygon([P(p) for p in [(-HALL_HALF_W, 0.0, 0.0), (HALL_HALF_W, 0.0, 0.0),
+                               (HALL_HALF_W, HALL_DEPTH, 0.0), (-HALL_HALF_W, HALL_DEPTH, 0.0)]], fill=FLOOR_COL)
+    for xl in np.linspace(-HALL_HALF_W, HALL_HALF_W, 7):
+        d.line([P((xl, 0.0, 0.0)), P((xl, HALL_DEPTH, 0.0))], fill=FLOOR_GRID_COL, width=1)
+    for pd in np.linspace(0.0, HALL_DEPTH, 16):
+        d.line([P((-HALL_HALF_W, pd, 0.0)), P((HALL_HALF_W, pd, 0.0))], fill=FLOOR_GRID_COL, width=1)
+    floor_y0 = P((0.0, HALL_DEPTH, 0.0))[1]
 
-    # скамьи — 6 рядов прямоугольных коробок, сходящихся к дальней стене (НЕ дуга); силуэты
-    # пропадают рядами от дальних (близко к табло) к ближним, по мере убывания lyudi
-    n_rows = len(BENCH_YS)
+    # скамьи — 6 рядов × 2, painter's algorithm: дальние (глубина 24, у табло) → ближние (глубина 4)
+    n_rows = len(BENCH_DEPTHS)
     occupied_n = int(round(max(0.0, min(1.0, lyudi)) * n_rows))
-    # рисуем от ДАЛЬНИХ к БЛИЖНИМ (большой y — дальше от камеры A/E — первый), иначе ближняя
-    # (большая) скамья рисуется раньше и дальняя перекрывает её центр — ложная occlusion
-    for ri in range(n_rows - 1, -1, -1):
-        by = BENCH_YS[ri]
-        seat = [(-BENCH_HALF_W, by, 0.0), (BENCH_HALF_W, by, 0.0),
-                (BENCH_HALF_W, by, SEAT_H), (-BENCH_HALF_W, by, SEAT_H)]
-        d.polygon([P(p) for p in seat], fill=(36, 37, 41), outline=(54, 55, 60))
-        back = [(-BENCH_HALF_W, by + 0.08, SEAT_H), (BENCH_HALF_W, by + 0.08, SEAT_H),
-                (BENCH_HALF_W, by + 0.08, BACK_H), (-BENCH_HALF_W, by + 0.08, BACK_H)]
-        d.polygon([P(p) for p in back], fill=(30, 31, 34), outline=(52, 53, 58))
-        if ri < occupied_n:
-            px_per_m = _scale_at_m(eye, target, fov, w, h, (0.0, by, SEAT_H))
-            n_people = 3
-            for pi in range(n_people):
-                px_x = -BENCH_HALF_W * 0.7 + BENCH_HALF_W * 1.4 * (pi + 0.5) / n_people
-                _silhouette(im, eye, target, fov, w, h, px_x, by, SEAT_H, px_per_m,
-                            with_case=(pi == 0 and ri == 0))
-            d = ImageDraw.Draw(im)
-    # пол с отражением 15%
+    bench_order = list(range(n_rows - 1, -1, -1))   # индекс 5 (depth=24, дальше) первым
+    cap_iter = iter(S37_CAPACITY) if s37_crowd else None
+    filled = 0
+    for ri in bench_order:
+        bd = BENCH_DEPTHS[ri]
+        for cx in BENCH_XS:
+            x0, x1 = cx - SEAT_W / 2.0, cx + SEAT_W / 2.0
+            top, front = _box_faces(x0, x1, bd - SEAT_D / 2.0, bd + SEAT_D / 2.0, 0.0, SEAT_H)
+            d.polygon([P(p) for p in top], fill=BENCH_TOP_COL)
+            d.polygon([P(p) for p in front], fill=BENCH_FRONT_COL)
+            bk_d0, bk_d1 = bd + SEAT_D / 2.0, bd + SEAT_D / 2.0 + BACK_D
+            btop, bfront = _box_faces(x0, x1, bk_d0, bk_d1, SEAT_H, SEAT_H + BACK_H)
+            d.polygon([P(p) for p in btop], fill=BENCH_TOP_COL)
+            d.polygon([P(p) for p in bfront], fill=BENCH_FRONT_COL)
+            if s37_crowd:
+                n = next(cap_iter)
+                for sx in _bench_seat_xs(n):
+                    if filled < 57:
+                        _draw_figure(d, P, cx + sx, bd, scale=0.10 / FIG_HEAD_R)
+                        filled += 1
+            elif ri < occupied_n:
+                for sx in _bench_seat_xs(4):
+                    _draw_figure(d, P, cx + sx, bd)
     _floor_reflection(im, floor_y0)
     return im
 
 
 def chemodany(t, open=0.0, w=W, h=H):
-    """Три фанерных чемодана на скамье (для реплик 13/17). open 0..1 — прогресс открытия крышек."""
-    im = zal("B", t, lyudi=0.0, w=w, h=h)
+    """Три фанерных чемодана 0,6×0,35×0,18 м на скамье первого ряда (глубина 4), камера
+    (x=-1; высота 1,2; глубина 1,5) смотрит на скамью; крышки открываются поворотом на 70°
+    вокруг дальнего (заднего) ребра."""
+    eye, target, fov = (-1.0, 1.5, 1.2), (BENCH_XS[0], BENCH_DEPTHS[0], 0.6), 40.0
+    grad = np.linspace(0.78, 1.08, h).reshape(h, 1, 1)
+    arr = np.clip(np.broadcast_to(grad * np.array(GRAPHITE, dtype=np.float32).reshape(1, 1, 3), (h, w, 3)), 0, 255)
+    im = Image.fromarray(np.dstack([arr.astype(np.uint8), np.full((h, w, 1), 255, np.uint8)]), "RGBA")
     d = ImageDraw.Draw(im)
-    bench_y = int(h * 0.74)
-    bench_w = int(w * 0.30)
-    bx = (w - bench_w) // 2
-    d.rectangle([bx, bench_y, bx + bench_w, bench_y + int(h * 0.03)], fill=(34, 35, 39))
-    case_w, case_h = int(bench_w * 0.26), int(h * 0.09)
-    for i in range(3):
-        cx = bx + int(bench_w * (0.18 + i * 0.32))
-        cy = bench_y - case_h
-        col = (120, 96, 62)
-        d.rectangle([cx, cy, cx + case_w, cy + case_h], fill=col, outline=(70, 56, 36))
-        for cxx in (cx, cx + case_w - 10):
-            d.rectangle([cxx, cy + 4, cxx + 10, cy + 20], fill=(150, 150, 154))
-        lid_h = int(case_h * 0.5 * max(0.0, min(1.0, open)))
-        if lid_h > 0:
-            d.rectangle([cx, cy - lid_h, cx + case_w, cy], fill=tuple(int(c * 0.85) for c in col),
-                        outline=(70, 56, 36))
+
+    def P(pt):
+        return tuple(_project([pt], eye, target, fov, w=w, h=h)[0][0])
+
+    bd = BENCH_DEPTHS[0]
+    cx0 = BENCH_XS[0]
+    top, front = _box_faces(cx0 - SEAT_W / 2.0, cx0 + SEAT_W / 2.0, bd - SEAT_D / 2.0, bd + SEAT_D / 2.0, 0.0, SEAT_H)
+    d.polygon([P(p) for p in top], fill=BENCH_TOP_COL)
+    d.polygon([P(p) for p in front], fill=BENCH_FRONT_COL)
+    theta = math.radians(70.0 * max(0.0, min(1.0, open)))
+    case_w, case_d, case_h = 0.6, 0.35, 0.18
+    col = (120, 96, 62)
+    for i, dx in enumerate((-0.9, 0.0, 0.9)):
+        ccx = cx0 + dx
+        x0, x1 = ccx - case_w / 2.0, ccx + case_w / 2.0
+        d0b, d1b = bd - case_d / 2.0, bd + case_d / 2.0
+        y0b, y1b = SEAT_H, SEAT_H + case_h
+        box_top, box_front = _box_faces(x0, x1, d0b, d1b, y0b, y1b)
+        d.polygon([P(p) for p in box_front], fill=tuple(int(c * 0.85) for c in col), outline=(70, 56, 36))
+        d.polygon([P(p) for p in box_top], fill=col, outline=(70, 56, 36))
+        hinge_d, hinge_y = d1b, y1b
+        front_d = hinge_d - case_d * math.cos(theta)
+        front_y = hinge_y + case_d * math.sin(theta)
+        lid = [(x0, hinge_d, hinge_y), (x1, hinge_d, hinge_y), (x1, front_d, front_y), (x0, front_d, front_y)]
+        d.polygon([P(p) for p in lid], fill=tuple(int(c * 0.9) for c in col), outline=(70, 56, 36))
     return im
+
+
 
 
 def _ease(p):
@@ -726,6 +804,7 @@ def _tablo_texture(state, t, tex_w=2400, tex_h=1100):
     ext = state.get("gasit")
     zazh = state.get("zazheg")
     y0 = header_h
+    row_y0 = {}
     for idx, (row, units) in enumerate(rows_resolved):
         lit = row is not None
         this_nabor = nabor_spec if (nabor_spec and nabor_spec.get("slot") == idx) else None
@@ -737,7 +816,27 @@ def _tablo_texture(state, t, tex_w=2400, tex_h=1100):
         elif row and row.get("red") and not zazh:
             red_amt = 1.0 if not this_nabor else 0.0
         _draw_row_strip(tex, y0, unit_h - 2, row or {}, lit, this_nabor, t, this_gasit, red_amt)
+        row_y0[idx] = y0
         y0 += units * unit_h
+    # мигающая надпись ВНУТРИ табло, справа от графы СОСТОЯНИЕ той же строки (его правка v3 —
+    # S28: «3-4 ДНЯ · НЕ ПРИБЫЛ» не над шапкой, а внутри, графа СОСТОЯНИЕ мигает вместе с ней)
+    flash = state.get("flash")
+    if flash:
+        period = flash.get("period", 0.6)
+        on = int(t / (period / 2.0)) % 2 == 0
+        fy0 = row_y0.get(flash["slot"], header_h)
+        if on:
+            cell_w, _ = _row_layout(tex_w)
+            # своего места справа от графы СОСТОЯНИЕ в сетке нет (она и так доходит до правого края
+            # панели) — поэтому при миге перекрывает правую часть строки (кто+состояние), это и
+            # значит «внутри табло, справа» (см. допущение в докладе)
+            fx = int(tex_w * 0.58)
+            ImageDraw.Draw(tex).rectangle([fx, fy0, tex_w - 4, fy0 + unit_h - 2], fill=(6, 6, 7))
+            n_f = max(1, (tex_w - 4 - fx) // cell_w)
+            ftext = (flash.get("text", "")).ljust(n_f, " ")[:n_f]
+            for i, ch in enumerate(ftext):
+                tex.alpha_composite(_cell_img(ch, ch, 0.0, cell_w, unit_h - 2, color=WHITE, lit=True),
+                                     (fx + i * cell_w, fy0))
     return tex
 
 
@@ -813,11 +912,11 @@ def _bilinear_quad(quad, u, v):
 def tablo_frame(state, t, cam, w=W, h=H):
     """Кадр табло (3D-панель) + зал. state — запись из STATES (или совместимый словарь); t — секунды
     с начала показа; cam — 'A'..'E'."""
-    lyudi = (state.get("extras") or {}).get("zal_lyudi", 1.0)
-    im = zal(cam, t, lyudi=lyudi, w=w, h=h)
     extras = state.get("extras") or {}
     if extras.get("chemodany") is not None:
         return chemodany(t, open=extras["chemodany"], w=w, h=h)
+    lyudi = extras.get("zal_lyudi", 1.0)
+    im = zal(cam, t, lyudi=lyudi, w=w, h=h, s37_crowd=extras.get("s37_crowd", False))
     eye, target, fov = _cam_resolve(cam, t, row=extras.get("row_hint"))
     quad3d = _panel_corners()
     quad2d, _ = _project(quad3d, eye, target, fov, w=w, h=h)
@@ -917,8 +1016,9 @@ STATES = {
                 slots=[None] * 3 + ["r4"] + [None] * 2, nabor=dict(slot=3, col="row", t0=0.2)),
     "S27": dict(cam="B", dur=2.0, desc="под строкой 4 вспыхивает приписка ЕСЛИ НЕ НАДЕЛАЕМ ОШИБОК",
                 slots=[None] * 3 + ["r4"] + [None] * 2, extras=dict(sub_label="ЕСЛИ НЕ НАДЕЛАЕМ ОШИБОК")),
-    "S28": dict(cam="B", dur=2.0, desc="рядом со строкой 4 вспыхивает и гаснет 3–4 ДНЯ · НЕ ПРИБЫЛ",
-                slots=[None] * 3 + ["r4"] + [None] * 2, extras=dict(callout={"text": "3-4 ДНЯ · НЕ ПРИБЫЛ"})),
+    "S28": dict(cam="B", dur=2.0, desc="внутри строки 4 справа вспыхивает и гаснет 3–4 ДНЯ · НЕ ПРИБЫЛ",
+                slots=[None] * 3 + ["r4"] + [None] * 2,
+                flash=dict(slot=3, text="3-4 ДНЯ НЕ ПРИБЫЛ", period=0.6)),
     "S29": dict(cam="A", dur=2.5, desc="строка 4 горит одна, остальные тёмные", slots=[None] * 3 + ["r4"] + [None] * 2),
     "S30": dict(cam="B", dur=2.5, desc="у строки СОЮЗНОЕ ГОСУДАРСТВО · 1999 сноска НЕ СССР · СЛОВА СТРОИТЕЛЯ",
                 slots=[None] * 5 + ["r6"], extras=dict(sub_label="НЕ СССР · СЛОВА СТРОИТЕЛЯ")),
@@ -934,9 +1034,10 @@ STATES = {
                 zazheg=dict(slot=3, blink=True)),
     "S36": dict(cam="B", dur=2.5, desc="погасшая строка сама перелистывается в новую пустую",
                 slots=["r1"] + [None] * 5, gasit=dict(slot=0)),
-    "S37": dict(cam="A", dur=3.0, desc="из каждых ста мест заняты 57, число 57% пластинами",
+    "S37": dict(cam="S37", dur=3.0, desc="из каждых ста мест заняты 57, число 57% пластинами",
                 slots=[None] * 6,
-                extras=dict(zal_lyudi=0.57, callout={"text": "57%", "pos": "bottom_right", "h_frac": 0.065})),
+                extras=dict(s37_crowd=True,
+                            callout={"text": "57%", "pos": "bottom_right", "h_frac": 0.065})),
     "S38": dict(cam="A", dur=4.0, desc="скамьи пустеют ряд за рядом, горит одна строка; пластины неподвижны",
                 slots=[None] * 3 + ["r4"] + [None] * 2, extras=dict(zal_lyudi=0.20)),
     "S39": dict(cam="E", dur=2.5, desc="табло издалека из дверей, одна строчка, ни звука",
