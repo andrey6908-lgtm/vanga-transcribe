@@ -1,0 +1,58 @@
+name: yadro_hunt
+# Охота за материалом на Викискладе для фильма движка yadro. По образцу f001_hunt.yml + f001/hunt.py.
+on:
+  workflow_dispatch:
+    inputs:
+      proekt:
+        description: "путь к proekt.json"
+        required: true
+      mode:
+        description: "search (запросы) или cat (категории)"
+        default: "search"
+      get:
+        description: "номера из manifest.json через пробел (пусто = поиск и листы)"
+        default: ""
+      part:
+        description: "имя части (тарбол hunt_get_<mode>_<part>.tar) при get"
+        default: "1"
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  KINO_PROEKT: ${{ inputs.proekt }}
+  HUNT_MODE: ${{ inputs.mode }}
+  PYTHONPATH: ${{ github.workspace }}
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: проект
+        run: echo "PAPKA=$(python3 -c "from yadro.proekt import P; print(P.papka)")" >> "$GITHUB_ENV"
+      - name: поиск и листы
+        if: ${{ inputs.get == '' }}
+        working-directory: ${{ env.PAPKA }}
+        run: |
+          python3 -m yadro.hunt
+          tar cf hunt_${HUNT_MODE}.tar hunt/${HUNT_MODE}/*.jpg hunt/${HUNT_MODE}/manifest.json
+          python3 -m yadro.relizy vylozhit hunt hunt_${HUNT_MODE}.tar
+      - name: листы отрезков (almazy)
+        if: ${{ inputs.get == '' && inputs.proekt == 'almazy/proekt.json' }}
+        working-directory: ${{ env.PAPKA }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m yadro.relizy skachat src hunt/raw Q-qLcDLRV2A.mp4 GoqDLFhiGwc.mp4
+          python3 otrezki.py hunt/raw hunt/otrezki
+          python3 -m yadro.relizy vylozhit hunt hunt/otrezki/*.jpg
+      - name: получить оригиналы
+        if: ${{ inputs.get != '' }}
+        working-directory: ${{ env.PAPKA }}
+        run: |
+          python3 -m yadro.relizy skachat hunt . hunt_${HUNT_MODE}.tar
+          tar xf hunt_${HUNT_MODE}.tar
+          python3 -m yadro.hunt --get ${{ inputs.get }}
+          T=hunt_get_${HUNT_MODE}_${{ inputs.part }}.tar
+          tar cf "$T" hunt/${HUNT_MODE}/get
+          python3 -m yadro.relizy vylozhit src "$T"

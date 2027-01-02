@@ -321,32 +321,46 @@ _DIAMOND_ATOMS = _diamond_atoms()
 _DIAMOND_EDGES = _diamond_bonds(_DIAMOND_ATOMS)
 
 
-def _iso(pt, rect):
-    """изометрическая проекция точки куба (x,y,z∈[-1,1]) в прямоугольник rect; возвращает (sx,sy,depth)."""
-    x0, y0, x1, y1 = rect
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    scale = min(x1 - x0, y1 - y0) * 0.44   # правка 3: решётка использует больше кадра
+def _iso_raw(pt):
     x, y, z = pt
-    sx = cx + (x - z) * scale * 0.866
-    sy = cy + (x + z) * scale * 0.5 - y * scale * 0.9
-    return sx, sy, x + y + z
+    return (x - z) * 0.866, (x + z) * 0.5 - y * 0.9, x + y + z
+
+
+_DIAMOND_RAW = [_iso_raw(a) for a in _DIAMOND_ATOMS]
+_DIAMOND_BBOX = (min(p[0] for p in _DIAMOND_RAW), max(p[0] for p in _DIAMOND_RAW),
+                  min(p[1] for p in _DIAMOND_RAW), max(p[1] for p in _DIAMOND_RAW))
+
+
+def _iso(pt, rect):
+    """изометрическая проекция точки куба в rect, вписанная по общей рамке решётки (ПРАВКИ-2 п.2:
+    раньше центр считался от симметричного [-1,1], а решётка на деле смещена — отсюда «almaz»
+    занимал ~15 % кадра вместо ≥55 % высоты). Возвращает (sx,sy,depth)."""
+    x0, y0, x1, y1 = rect
+    bx0, bx1, by0, by1 = _DIAMOND_BBOX
+    bw, bh = bx1 - bx0, by1 - by0
+    scale = min((x1 - x0) * 0.92 / bw, (y1 - y0) * 0.92 / bh)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    bcx, bcy = (bx0 + bx1) / 2, (by0 + by1) / 2
+    sx0, sy0, depth = _iso_raw(pt)
+    return cx + (sx0 - bcx) * scale, cy + (sy0 - bcy) * scale, depth
 
 
 def _draw_iso(d, atoms, edges, rect):
-    """ближние атомы/связи крупнее и темнее, дальние — тоньше и светлее (лёгкая глубина)."""
+    """ближние атомы/связи крупнее и темнее, дальние — тоньше и светлее; ПРАВКИ-2 п.2 — атомы
+    крупнее (радиус ~18 px на ближнем плане)."""
     proj = [_iso(a, rect) for a in atoms]
     depths = [p[2] for p in proj]
     dmin, dmax = min(depths), max(depths); span = max(1e-6, dmax - dmin)
     for i, j in edges:
         k = ((depths[i] + depths[j]) / 2 - dmin) / span
-        w = max(1, int((1.4 + 1.6 * k) * C.SS))
+        w = max(1, int((1.4 + 1.8 * k) * C.SS))
         d.line([proj[i][:2], proj[j][:2]], fill=PAL.CHERNILA + (int(90 + 130 * k),), width=w)
     for idx in sorted(range(len(proj)), key=lambda i: depths[i]):
         x, y, dz = proj[idx]
         k = (dz - dmin) / span
-        r = (6 + 7 * k) * C.SS
+        r = (12 + 14 * k) * C.SS
         d.ellipse([x - r, y - r, x + r, y + r], outline=PAL.CHERNILA + (int(170 + 70 * k),),
-                  width=max(1, int((1.4 + 1.2 * k) * C.SS)), fill=PAL.BUMAGA + (int(190 + 60 * k),))
+                  width=max(1, int((1.6 + 1.4 * k) * C.SS)), fill=PAL.BUMAGA + (int(190 + 60 * k),))
 
 
 def _hex_grid(rect, cols, rows, s):
@@ -374,6 +388,20 @@ def _hex_grid(rect, cols, rows, s):
             j += 1
         i += 1
     return pts, sorted(edges)
+
+
+def _grafit_layer(rect, t, li, cols, rows, s):
+    """один слой сот графита (li=0 — ближний/чернила, li=2 — дальний/серее): общая сетка, сдвинутая
+    и слегка наклонённая (наклон 20° — сжатие по вертикали cos20°) — ПРАВКИ-2 п.2: три слоя
+    внахлёст, не сплошная плитка на весь кадр и не отдельные полосы."""
+    x0, y0, x1, y1 = rect
+    tilt = math.cos(math.radians(20))
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    pts, edges = _hex_grid(rect, cols, rows, s)
+    dx = (li - 1) * 46 * C.SS + 10 * C.SS * math.sin(t * 0.2 + li * 1.3)
+    dy = li * 30 * C.SS
+    pts = [(cx + (x - cx) + dx, cy + (y - cy) * tilt + dy) for x, y in pts]
+    return pts, edges
 
 
 def _dashed(d, p0, p1, fill, width=1, dash=7, gap=6):
@@ -530,10 +558,35 @@ def ov_chislo(ov, t, dur, frame):
     return C.done(im)
 
 
+# ПРАВКИ-2 п.3: расположение узлов схемы — по координатам из раскадровки (x,y доли); по умолчанию
+# (когда раскадровка коорд. не даёт) — ВВС сверху по центру, Texas A&M и Rice по бокам ниже,
+# Materials Today ниже, три выхода (гиперзвук · спутники · броня) внизу в ряд.
+_SHEMA_POZ_PO_UMOLCHANIYU = (
+    (("ввс",), (0.5, 0.18)),
+    (("texas a&m", "texas a & m", "техас"), (0.24, 0.46)),
+    (("rice", "райс"), (0.76, 0.46)),
+    (("materials today",), (0.5, 0.64)),
+    (("гиперзвук",), (0.22, 0.86)),
+    (("спутник",), (0.5, 0.86)),
+    (("брон",), (0.78, 0.86)),
+)
+
+
+def _shema_poz_po_umolchaniyu(text):
+    t = (text or "").strip().lower()
+    for klyuchi, poz in _SHEMA_POZ_PO_UMOLCHANIYU:
+        if any(k in t for k in klyuchi):
+            return poz
+    return (0.5, 0.5)
+
+
 def ov_shema(ov, t, dur, frame):
     uzly, strelki, shag = ov.get("uzly", []), ov.get("strelki", []), int(ov.get("shag", 0))
     rx0, ry0, rx1, ry1 = W * 0.10 * C.SS, H * 0.16 * C.SS, W * 0.90 * C.SS, H * 0.84 * C.SS
-    pos = {u["id"]: (rx0 + (rx1 - rx0) * float(u.get("x", 0.5)), ry0 + (ry1 - ry0) * float(u.get("y", 0.5))) for u in uzly}
+    pos = {}
+    for u in uzly:
+        dx, dy = _shema_poz_po_umolchaniyu(u.get("text", ""))
+        pos[u["id"]] = (rx0 + (rx1 - rx0) * float(u.get("x", dx)), ry0 + (ry1 - ry0) * float(u.get("y", dy)))
     im = C.layer(); d = ImageDraw.Draw(im)
     remaining = strelki[shag:]
     per = dur / max(1, len(remaining)) if remaining else dur
@@ -547,20 +600,22 @@ def ov_shema(ov, t, dur, frame):
             frac = clamp((t - idx * per) / max(0.2, min(0.5, per)))
         if frac <= 0: continue
         xe, ye = xa + (xb - xa) * frac, ya + (yb - ya) * frac
-        d.line([(xa, ya), (xe, ye)], fill=PAL.BORDO + (255,), width=max(1, int(4 * C.SS)))   # правка 1: 4px
+        d.line([(xa, ya), (xe, ye)], fill=PAL.BORDO + (255,), width=max(1, int(5 * C.SS)))   # ПРАВКИ-2 п.3: заметнее — 5px
         if frac >= 0.98:
-            ang = math.atan2(yb - ya, xb - xa); hl = 16 * C.SS
-            d.line([(xb, yb), (xb - hl * math.cos(ang - 0.4), yb - hl * math.sin(ang - 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(4 * C.SS)))
-            d.line([(xb, yb), (xb - hl * math.cos(ang + 0.4), yb - hl * math.sin(ang + 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(4 * C.SS)))
+            ang = math.atan2(yb - ya, xb - xa); hl = 16 * C.SS   # наконечник 16 px
+            d.line([(xb, yb), (xb - hl * math.cos(ang - 0.4), yb - hl * math.sin(ang - 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(5 * C.SS)))
+            d.line([(xb, yb), (xb - hl * math.cos(ang + 0.4), yb - hl * math.sin(ang + 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(5 * C.SS)))
             if label:
-                fl = PAL.font("mono", 30 * C.SS)   # правка 1: подпись стрелки кеглем 30
+                fl = PAL.font("mono", 30 * C.SS)   # подпись стрелки кеглем 30, над серединой
                 C.tracked(d, (xa + xb) / 2, (ya + yb) / 2 - 12 * C.SS, label, fl, PAL.SERYY_PODPIS + (255,), anchor="ms")
-    fN = PAL.font("mono", int(ov.get("px", 44)) * C.SS)   # правка 1: кегль узлов ≥44
+    fN = PAL.font("mono", int(ov.get("px", 44)) * C.SS)   # кегль узлов ≥44
     for u in uzly:
         x, y = pos[u["id"]]
         text = u.get("text", "")
         tw_ = C.text_w(d, text, fN, 0.02)
-        bw, bh = max(300 * C.SS, tw_ + 56 * C.SS), 78 * C.SS    # рамка растёт под текст — не обрезает кегль 44
+        otstup = 14 * C.SS   # ПРАВКИ-2 п.3: внутренний отступ рамки 14 px
+        bw = max(300 * C.SS, tw_ + 2 * otstup)
+        bh = int(ov.get("px", 44)) * C.SS * 1.2 + 2 * otstup
         d.rectangle([x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2], outline=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)), fill=PAL.BUMAGA + (235,))
         C.tracked(d, x, y + 14 * C.SS, text, fN, PAL.CHERNILA + (255,), anchor="ms", track=0.02)
     return C.done(im)
@@ -707,49 +762,42 @@ def ov_shkala_mks(ov, t, dur, frame):
 
 
 def ov_reshetka(ov, t, dur, frame):
-    """правка 3: «almaz» — изометрическая проекция кубической решётки алмаза (тетраэдрические связи,
-    ближние атомы крупнее/темнее); «grafit» — три слоя шестиугольных сот в перспективе (слои со
-    сдвигом, между слоями слабые пунктирные связи, слайд по горизонтали); «perehod» — узлы дрожат и
-    собираются из тетраэдров в соты."""
+    """ПРАВКИ-2 п.2: «almaz» — изометрическая решётка алмаза, вписанная в рект так, чтобы занимать
+    ≥55 % высоты кадра (раньше — ~15 %, см. _iso), атомы крупнее/темнее у ближнего плана; «grafit» —
+    три слоя сот ВНАХЛЁСТ в лёгкой перспективе (наклон 20°, сдвиг между слоями, ближний — чернила,
+    дальние — серее, между слоями пунктир) — не сплошная плитка на весь кадр; «perehod» — те же узлы
+    алмаза плавно (по faza) переезжают в позиции БЛИЖНЕГО слоя сот (не «клубок» в общий центр),
+    дрожание ±3 px, связи пересчитываются по ходу движения."""
     vid = ov.get("vid", "almaz")
     faza = clamp(float(ov.get("faza", 0.0)))
-    srednee = (frame.get("base", {}).get("okno") == "srednee")
-    rect = ((W * 0.55 * C.SS, H * 0.18 * C.SS, W * 0.96 * C.SS, H * 0.82 * C.SS) if srednee
-            else (W * 0.5 * C.SS - 420 * C.SS, H * 0.5 * C.SS - 300 * C.SS, W * 0.5 * C.SS + 420 * C.SS, H * 0.5 * C.SS + 300 * C.SS))
+    sprava = (frame.get("base", {}).get("okno") == "srednee")   # окно занято — решётка справа
+    rect = ((W * 0.53 * C.SS, H * 0.18 * C.SS, W * 0.97 * C.SS, H * 0.80 * C.SS) if sprava
+            else (W * 0.5 * C.SS - 436 * C.SS, H * 0.5 * C.SS - 336 * C.SS, W * 0.5 * C.SS + 436 * C.SS, H * 0.5 * C.SS + 336 * C.SS))
     im = C.layer(); d = ImageDraw.Draw(im)
     s_hex = _cell(rect, 6, 7) * 0.95
     if vid == "almaz":
         _draw_iso(d, _DIAMOND_ATOMS, _DIAMOND_EDGES, rect)
     elif vid == "grafit":
-        # правка 3: три слоя — в РАЗНЫХ полосах кадра (не друг на друге), иначе рёбра трёх сеток
-        # перекрещиваются и читаются одной густой кашей, а не тремя отдельными слоями.
-        x0, y0, x1, y1 = rect
-        band_h = (y1 - y0) / 3.0
-        s_band = band_h / (2 * math.sqrt(3)) * 1.05
-        layers = []
-        for li in range(3):
-            shift_x = (li - 1) * 26 * C.SS + 14 * C.SS * math.sin(t * 0.22 + li * 1.7)   # лёгкий слайд + сдвиг слоя
-            by0 = y0 + li * band_h
-            band_rect = (x0 + shift_x, by0, x1 + shift_x, by0 + band_h)
-            pts, edges = _hex_grid(band_rect, 6, 2, s_band)
-            _draw_lattice(d, pts, edges, 1.0 - 0.22 * li)
-            layers.append(pts)
-        for li in range(len(layers) - 1):
-            a_pts, b_pts = layers[li], layers[li + 1]
-            n = min(len(a_pts), len(b_pts))
-            for idx in range(0, n, 3):
+        layers = {}
+        for li in (2, 1, 0):   # дальний → ближний, чтобы ближний слой лёг поверх остальных
+            pts, edges = _grafit_layer(rect, t, li, 6, 7, s_hex)
+            _draw_lattice(d, pts, edges, 1.0 - 0.32 * li)   # ближний (li=0) — чернила, дальние серее
+            layers[li] = pts
+        for li in (1, 2):
+            a_pts, b_pts = layers[li - 1], layers[li]
+            for idx in range(0, len(a_pts), 3):
                 _dashed(d, a_pts[idx], b_pts[idx], PAL.CHERNILA + (70,), width=max(1, int(1 * C.SS)))
-    else:   # perehod: из тетраэдров алмаза — в соты графита, с дрожанием узлов
+    else:   # perehod: узлы алмаза — в позиции ближнего слоя сот (не общий «клубок»)
         dia = [_iso(a, rect)[:2] for a in _DIAMOND_ATOMS]
-        hexp, _ = _hex_grid(rect, 6, 7, s_hex)
-        n = min(len(dia), len(hexp))
+        blizhniy, _ = _grafit_layer(rect, t, 0, 6, 7, s_hex)
+        n = min(len(dia), len(blizhniy))
         pts = []
         for i in range(n):
-            xa, ya = dia[i]; xb, yb = hexp[i]
-            jx = 5 * C.SS * math.sin(faza * math.pi) * math.sin(i * 1.3 + t * 3)
-            jy = 5 * C.SS * math.sin(faza * math.pi) * math.cos(i * 1.7 + t * 3)
+            xa, ya = dia[i]; xb, yb = blizhniy[i]
+            jx = 3 * C.SS * math.sin(faza * math.pi) * math.sin(i * 1.3 + t * 3)
+            jy = 3 * C.SS * math.sin(faza * math.pi) * math.cos(i * 1.7 + t * 3)
             pts.append((xa + (xb - xa) * faza + jx, ya + (yb - ya) * faza + jy))
-        edges = _edges_near(pts, s_hex * 0.7)   # правка 3: тоньше порог — иначе сгустки читаются «кашей»
+        edges = _edges_near(pts, s_hex * 0.7)   # связи по текущим расстояниям — пересчитываются по ходу
         _draw_lattice(d, pts, edges, 1.0)
     return C.done(im)
 
