@@ -196,7 +196,7 @@ def main():
     output_root = get_output_root()
     output_root.mkdir(parents=True, exist_ok=True)
 
-    src_dir = Path.cwd()
+    src_dir = Path(os.environ.get("KUSKI_SRC_DIR", str(Path.cwd())))
 
     process_videos(src_dir, output_root)
     print(f"\nDone! Sheets saved to {output_root}")

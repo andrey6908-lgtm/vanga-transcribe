@@ -13,11 +13,8 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          apt-get update -qq
-          apt-get install -y -qq ffmpeg
-          pip install -q pillow
-      - name: загрузка исходных видеокусков
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q pillow
+      - name: загрузка исходных видеокусков и письма
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -27,14 +24,21 @@ jobs:
             -D . \
             --repo andrey6908-lgtm/vanga-transcribe \
             -p '*' 2>&1 | tail -10
-      - name: генерация контактных листов
+      - name: генерация контактных листов кусков
         env:
           SBOR_ROOT: ${{ github.workspace }}/rasputin/kuski_out_${{ inputs.tag }}
+          KUSKI_SRC_DIR: ${{ github.workspace }}/rasputin/kuski_src
         run: |
           mkdir -p "${SBOR_ROOT}"
           cd rasputin
           python3 kuski_sheets.py
-      - name: загрузка листов в релиз
+      - name: нарезка письма на тайлы
+        env:
+          KUSKI_SRC_DIR: ${{ github.workspace }}/rasputin/kuski_src
+        run: |
+          cd rasputin
+          python3 pismo_tiles.py
+      - name: релиз и заливка результатов
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -44,87 +48,24 @@ jobs:
             gh release create rasputin-kuski-${{ inputs.tag }} \
             -R ${{ github.repository }} \
             --title "rasputin-kuski-${{ inputs.tag }}" \
-            --notes "Распутин — посекундные контактные листы видеокусков"
+            --notes "Распутин — посекундные контактные листы видеокусков + тайлы письма"
 
           cd kuski_out_${{ inputs.tag }}
           for folder in */; do
             folder_name="${folder%/}"
             echo "Uploading sheets from $folder_name..."
             for sheet in "${folder_name}"/*.jpg; do
-              if [ -f "$sheet" ]; then
-                gh release upload rasputin-kuski-${{ inputs.tag }} \
-                  "$sheet" \
-                  -R ${{ github.repository }} \
-                  --clobber 2>&1 | head -1
-              fi
+              [ -f "$sheet" ] || continue
+              gh release upload rasputin-kuski-${{ inputs.tag }} \
+                "$sheet#${folder_name}__$(basename "$sheet")" \
+                -R ${{ github.repository }} \
+                --clobber 2>&1 | head -1
             done
           done
-      - name: загрузка тайлов письма
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd rasputin/kuski_src
-
-          if [ ! -f "pismo_1914_yale_full.jpg" ]; then
-            echo "pismo_1914_yale_full.jpg not found"
-            exit 0
-          fi
-
-          echo "Processing pismo_1914_yale_full.jpg..."
-          python3 << 'EOF'
-import os
-from PIL import Image
-
-pismo_path = "pismo_1914_yale_full.jpg"
-if not os.path.exists(pismo_path):
-    print("File not found")
-    exit(1)
-
-img = Image.open(pismo_path)
-width, height = img.size
-print(f"Image size: {width}×{height}")
-
-cols, rows = 3, 5
-tile_width_base = width // cols
-tile_height_base = height // rows
-
-os.makedirs("pismo_tiles", exist_ok=True)
-
-for r in range(rows):
-    for c in range(cols):
-        x_start = c * tile_width_base
-        y_start = r * tile_height_base
-
-        tile_width = tile_width_base + 50 if c < cols - 1 else tile_width_base
-        tile_height = tile_height_base + 50 if r < rows - 1 else tile_height_base
-
-        x_end = min(x_start + tile_width, width)
-        y_end = min(y_start + tile_height, height)
-
-        box = (x_start, y_start, x_end, y_end)
-        tile = img.crop(box)
-
-        tile_name = f"pismo_tile_x{x_start:05d}_y{y_start:05d}.jpg"
-        tile.save(os.path.join("pismo_tiles", tile_name), quality=95)
-        print(f"Created {tile_name}")
-
-print("Done!")
-EOF
-
-          cd pismo_tiles
-          for tile in *.jpg; do
+          cd ../pismo_tiles 2>/dev/null && for tile in *.jpg; do
+            [ -f "$tile" ] || continue
             gh release upload rasputin-kuski-${{ inputs.tag }} \
               "$tile" \
               -R ${{ github.repository }} \
               --clobber 2>&1 | head -1
-          done
-      - name: коммит кода
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.email "actions@users.noreply.github.com"
-          git config user.name "github-actions"
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          git add rasputin/kuski_sheets.py .github/workflows/rasputin_kuski_sheets.yml
-          git commit -m "Распутин: скрипт и workflow для контактных листов" || true
-          for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
+          done || true
