@@ -19,6 +19,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy pillow openai-whisper && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: правка 11 — при --tolko распаковать прежнюю дорожку (voice/), чтобы dorozhka собрала её целиком
+        if: inputs.tolko != ''
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from yadro.proekt import P
+          from yadro import relizy
+          puti = relizy.skachat(P.reliz("golos"), ["voice.tar*"], P.papka)
+          puti = sorted(puti)
+          tar_path = P.path("voice.tar")
+          if len(puti) > 1:
+              with open(tar_path, "wb") as out:
+                  for p in puti:
+                      out.write(open(p, "rb").read()); os.remove(p)
+          elif puti and puti[0] != tar_path:
+              os.replace(puti[0], tar_path)
+          subprocess.run(["tar", "xf", tar_path], cwd=P.papka, check=True)
+          os.remove(tar_path)
+          # старые клипы правленых реплик — стереть, иначе ozvuchit сочтёт их уже готовыми (текст сменился)
+          tolko = set(filter(None, "${{ inputs.tolko }}".split(",")))
+          for rid in tolko:
+              for fn in (os.path.join(P.path("voice/clips"), rid + ".mp3"),
+                         os.path.join(P.path("voice/clips"), rid + ".luchshaya.mp3"),
+                         os.path.join(P.path("voice/rep"), rid + ".mp3"),
+                         os.path.join(P.path("voice/slova"), rid + ".json")):
+                  if os.path.exists(fn): os.remove(fn)
+          print("ГОЛОС: распакован прежний voice/ из", P.reliz("golos"), "— сброшены клипы", sorted(tolko))
+          PY
       - env:
           VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
           VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}

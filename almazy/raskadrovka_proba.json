@@ -5,19 +5,25 @@
   "t1": 3.0,
   "block": 0,
   "base": {
-   "type": "video",
-   "asset": "tgfUsx16hwI.mp4",
-   "s0": 0,
-   "okno": "troyka",
-   "motion": "zoom_in",
-   "podpis": "архивные кадры испытаний",
-   "asset2": "5EQzu9Wz250.mp4",
-   "asset3": "oVIUxQsEB-s.mp4"
+   "type": "none"
   },
   "overlays": [
    {
-    "type": "akt",
-    "n": 1,
+    "type": "shema",
+    "uzly": [
+     {"id": "a", "text": "ВВС США", "x": 0.12, "y": 0.25},
+     {"id": "b", "text": "TEXAS A&M", "x": 0.38, "y": 0.55},
+     {"id": "c", "text": "ЛАБОРАТОРИЯ РЕЛЛИС", "x": 0.64, "y": 0.25},
+     {"id": "d", "text": "ИСПЫТАНИЯ ГИПЕРЗВУКА", "x": 0.88, "y": 0.55},
+     {"id": "e", "text": "ОБОРОННЫЕ ПРОЕКТЫ", "x": 0.5, "y": 0.85}
+    ],
+    "strelki": [
+     ["a", "b", "финансирование"],
+     ["b", "c", "университет"],
+     ["c", "d", "эксперимент"],
+     ["d", "e", "применение"]
+    ],
+    "shag": 0,
     "at": 0.0,
     "until": 3.0
    }
@@ -29,17 +35,15 @@
   "t1": 6.0,
   "block": 0,
   "base": {
-   "type": "video",
-   "asset": "5EQzu9Wz250.mp4",
-   "s0": 0,
-   "okno": "bolshoe",
-   "motion": "drift",
-   "podpis": "кампус Реллис, Texas A&M"
+   "type": "none"
   },
   "overlays": [
    {
-    "type": "remarka",
-    "text": "НАТ. КАМПУС РЕЛЛИС — ДЕНЬ",
+    "type": "karta",
+    "ramka": "texas",
+    "tochki": [
+     {"name": "Брайан / Реллис", "lon": -96.37, "lat": 30.67, "kolco": true}
+    ],
     "at": 0.0,
     "until": 3.0
    }
@@ -55,40 +59,11 @@
   },
   "overlays": [
    {
-    "type": "shema",
-    "uzly": [
-     {
-      "id": "a",
-      "text": "ЛАБОРАТОРИЯ",
-      "x": 0.22,
-      "y": 0.3
-     },
-     {
-      "id": "b",
-      "text": "ВНЕШНИЕ ЗАКАЗЧИКИ",
-      "x": 0.78,
-      "y": 0.3
-     },
-     {
-      "id": "c",
-      "text": "ОБОРОННЫЕ ПРОЕКТЫ",
-      "x": 0.5,
-      "y": 0.75
-     }
+    "type": "karta",
+    "ramka": "usa",
+    "tochki": [
+     {"name": "Брайан / Реллис", "lon": -96.37, "lat": 30.67, "kolco": true}
     ],
-    "strelki": [
-     [
-      "a",
-      "b",
-      "финансирование"
-     ],
-     [
-      "b",
-      "c",
-      "применение"
-     ]
-    ],
-    "shag": 0,
     "at": 0.0,
     "until": 3.0
    }
@@ -100,19 +75,13 @@
   "t1": 12.0,
   "block": 0,
   "base": {
-   "type": "video",
-   "asset": "rSuF8lw7ctM.mp4",
-   "s0": 0,
-   "okno": "bolshoe",
-   "motion": "zoom_out",
-   "podpis": "лёгкогазовая пушка, три камеры"
+   "type": "none"
   },
   "overlays": [
    {
-    "type": "chislo",
-    "znach": "10 000",
-    "ed": "км/ч",
-    "podpis": "скорость дроби",
+    "type": "reshetka",
+    "vid": "almaz",
+    "faza": 0.0,
     "at": 0.0,
     "until": 3.0
    }
@@ -128,16 +97,9 @@
   },
   "overlays": [
    {
-    "type": "karta",
-    "ramka": "texas",
-    "tochki": [
-     {
-      "name": "Брайан / Реллис",
-      "lon": -96.37,
-      "lat": 30.67,
-      "kolco": true
-     }
-    ],
+    "type": "reshetka",
+    "vid": "perehod",
+    "faza": 0.5,
     "at": 0.0,
     "until": 3.0
    }
@@ -154,7 +116,7 @@
   "overlays": [
    {
     "type": "reshetka",
-    "vid": "almaz",
+    "vid": "grafit",
     "faza": 0.0,
     "at": 0.0,
     "until": 3.0
@@ -167,20 +129,17 @@
   "t1": 21.0,
   "block": 0,
   "base": {
-   "type": "photo",
-   "asset": "Round_Brilliant_Cut_Diamond.jpg",
+   "type": "video",
+   "asset": "5EQzu9Wz250.mp4",
+   "s0": 1.0,
    "okno": "srednee",
    "motion": "drift",
-   "podpis": "бриллиант, фото Wikimedia Commons"
+   "podpis": "покадровая киносъёмка удара"
   },
   "overlays": [
    {
-    "type": "pometka",
-    "vid": "podcherk",
-    "x": 0.5,
-    "y": 0.78,
-    "w": 0.25,
-    "slovo": "твёрдость",
+    "type": "shkala_mks",
+    "t_mks": 28,
     "at": 0.0,
     "until": 3.0
    }
@@ -192,13 +151,20 @@
   "t1": 24.0,
   "block": 0,
   "base": {
-   "type": "none"
+   "type": "photo",
+   "asset": "Round_Brilliant_Cut_Diamond.jpg",
+   "okno": "srednee",
+   "motion": "drift",
+   "podpis": "бриллиант круглой огранки"
   },
   "overlays": [
    {
-    "type": "reshetka",
-    "vid": "grafit",
-    "faza": 0.0,
+    "type": "pometka",
+    "vid": "podcherk",
+    "x": 0.5,
+    "y": 0.92,
+    "w": 0.25,
+    "slovo": "твёрдость",
     "at": 0.0,
     "until": 3.0
    }
@@ -215,6 +181,7 @@
    "s0": 0,
    "okno": "bolshoe",
    "motion": "zoom_in",
+   "obrez": [0, 0.15, 0, 0],
    "podpis": "интервью, лаборатория Texas A&M"
   },
   "overlays": [
@@ -236,34 +203,17 @@
   "block": 0,
   "base": {
    "type": "video",
-   "asset": "5EQzu9Wz250.mp4",
-   "s0": 4,
+   "asset": "oVIUxQsEB-s.mp4",
+   "s0": 40,
    "okno": "bolshoe",
-   "motion": "drift",
-   "podpis": "участники эксперимента"
+   "motion": "zoom_in",
+   "obrez": [0, 0.15, 0, 0],
+   "podpis": "кадр эксперимента X-43"
   },
   "overlays": [
    {
-    "type": "roli",
-    "gotovo": 0,
-    "stroki": [
-     [
-      "АЛМАЗ",
-      "самый твёрдый"
-     ],
-     [
-      "ГРАФИТ",
-      "та же решётка атомов"
-     ],
-     [
-      "ПУШКА",
-      "длиной четырнадцать метров"
-     ],
-     [
-      "ВВС США",
-      "заказчик эксперимента"
-     ]
-    ],
+    "type": "akt",
+    "n": 2,
     "at": 0.0,
     "until": 3.0
    }
@@ -276,82 +226,12 @@
   "block": 0,
   "base": {
    "type": "video",
-   "asset": "rSuF8lw7ctM.mp4",
-   "s0": 4,
-   "okno": "srednee",
-   "motion": "drift",
-   "podpis": "съёмка пушки, фазовый переход"
-  },
-  "overlays": [
-   {
-    "type": "reshetka",
-    "vid": "perehod",
-    "faza": 0.5,
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P12",
-  "t0": 33.0,
-  "t1": 36.0,
-  "block": 0,
-  "base": {
-   "type": "photo",
-   "asset": "Graphite.jpg",
-   "asset2": "Octahedral_diamond__18024044222_.jpg",
-   "okno": "para",
-   "motion": "drift",
-   "podpis": "графит и алмаз, фото Wikimedia Commons"
-  },
-  "overlays": [
-   {
-    "type": "pometka",
-    "vid": "strelka",
-    "x": 0.5,
-    "y": 0.55,
-    "w": 0.3,
-    "slovo": "переход",
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P13",
-  "t0": 36.0,
-  "t1": 39.0,
-  "block": 0,
-  "base": {
-   "type": "video",
-   "asset": "tgfUsx16hwI.mp4",
-   "s0": 4,
-   "okno": "srednee",
-   "motion": "zoom_in",
-   "podpis": "удар дробинки, покадровая съёмка"
-  },
-  "overlays": [
-   {
-    "type": "shkala_mks",
-    "t_mks": 3,
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P14",
-  "t0": 39.0,
-  "t1": 42.0,
-  "block": 0,
-  "base": {
-   "type": "video",
    "asset": "oVIUxQsEB-s.mp4",
    "s0": 4,
    "okno": "bolshoe",
    "motion": "zoom_out",
-   "podpis": "архив лаборатории"
+   "obrez": [0, 0.15, 0, 0],
+   "podpis": "кадры лаборатории Texas A&M"
   },
   "overlays": [
    {
@@ -364,47 +244,27 @@
   ]
  },
  {
-  "id": "P15",
-  "t0": 42.0,
-  "t1": 45.0,
+  "id": "P12",
+  "t0": 33.0,
+  "t1": 36.0,
   "block": 0,
   "base": {
    "type": "video",
-   "asset": "tgfUsx16hwI.mp4",
-   "s0": 8,
+   "asset": "5EQzu9Wz250.mp4",
+   "s0": 4,
    "okno": "bolshoe",
-   "motion": "pan_l",
-   "podpis": "канал Матрица власти"
+   "motion": "drift",
+   "podpis": "участники эксперимента"
   },
   "overlays": [
    {
-    "type": "prizyv",
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P16",
-  "t0": 45.0,
-  "t1": 48.0,
-  "block": 0,
-  "base": {
-   "type": "video",
-   "asset": "tgfUsx16hwI.mp4",
-   "s0": 12,
-   "okno": "bolshoe",
-   "motion": "pan_r",
-   "podpis": "источники"
-  },
-  "overlays": [
-   {
-    "type": "titry",
+    "type": "roli",
+    "gotovo": 0,
     "stroki": [
-     "Texas A&M University",
-     "Университет Райса",
-     "Фотографии — Wikimedia Commons",
-     "Видео — архив университета"
+     ["АЛМАЗ", "самый твёрдый"],
+     ["ГРАФИТ", "та же решётка атомов"],
+     ["ПУШКА", "длиной четырнадцать метров"],
+     ["ВВС США", "заказчик эксперимента"]
     ],
     "at": 0.0,
     "until": 3.0

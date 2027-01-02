@@ -19,6 +19,7 @@ SAFE_X, SAFE_Y = 96, 54
 clamp = C.clamp
 
 TEMNO_MOZHNO = False    # бумага никогда не уходит в почти-чёрный кадр — переключать некуда
+SHKALA_LIFT = 70        # правка 5: окно «srednee» приподнято на столько px, когда в плане shkala_mks
 
 
 # ───────────────────────────────────────── бумага и зерно (общие приёмы — yadro.risunok)
@@ -70,18 +71,20 @@ def _okno_rect_bolshoe():
     return ((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)
 
 
-def _okno_rect_srednee():
+def _okno_rect_srednee(lift=0):
     w, h = int(W * 0.6), int(H * 0.6)
-    return ((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)
+    y0 = (H - h) // 2 - lift
+    return ((W - w) // 2, y0, (W - w) // 2 + w, y0 + h)
 
 
-def _okna(base):
+def _okna(base, lift=0):
     """[(rect, base-для-этого-окна)] — «para»/«troyka» берут второй/третий кадр из asset2/asset3
     (тот же тип и motion, что основной, если не заданы motion2/motion3/crop2/crop3 — буквальное
-    прочтение брифа: «para» называет только base["asset2"])."""
+    прочтение брифа: «para» называет только base["asset2"]). lift — правка 5: окно «srednee» выше
+    обычного, когда в плане линейка shkala_mks (чтобы подпись+линейка уместились в полях 96/54)."""
     okno = base.get("okno", "bolshoe")
     if okno == "srednee":
-        return [(_okno_rect_srednee(), base)]
+        return [(_okno_rect_srednee(lift), base)]
     if okno == "para":
         b2 = dict(base); b2["asset"] = base.get("asset2")
         if "motion2" in base: b2["motion"] = base["motion2"]
@@ -122,6 +125,20 @@ def _drift_window(raw, t, w, h):
     return big.crop((x0, y0, x0 + w, y0 + h))
 
 
+def _obrez(raw, obrez):
+    """правка 13: base["obrez"]=[верх,низ,лево,право] в долях 0..0,3 — обрезка вшитых титров/субтитров
+    исходника (ролики NASA про X-43 идут с подписями внизу на каждом кадре) до вписывания в окно."""
+    if not obrez: return raw
+    def fr(v): return min(0.3, max(0.0, float(v)))
+    top, bottom, left, right = (fr(v) for v in obrez)
+    w, h = raw.size
+    l, r = int(w * left), int(w * right)
+    tt, bb = int(h * top), int(h * bottom)
+    x0, y0 = l, tt
+    x1, y1 = max(x0 + 1, w - r), max(y0 + 1, h - bb)
+    return raw.crop((x0, y0, x1, y1))
+
+
 def _window_image(base, t, dur, w, h):
     """содержимое одного окна раскадровки (видео/фото/пусто) — вписано, с движением base["motion"]."""
     typ = base.get("type", "none")
@@ -139,6 +156,7 @@ def _window_image(base, t, dur, w, h):
         raw = Image.open(path).convert("RGB")
     else:
         return Image.new("RGB", (w, h), PAL.BUMAGA_TEN)
+    raw = _obrez(raw, base.get("obrez"))
     raw = MD._crop_src(raw, base.get("crop"))
     motion = base.get("motion") or "drift"
     if motion == "drift":
@@ -155,10 +173,10 @@ def _paste_window(canvas, content, x0, y0, w, h):
     d.rectangle([x0, y0, x0 + w, y0 + h], outline=PAL.CHERNILA + (255,), width=max(1, int(3 * C.SS)))
 
 
-def _draw_caption(canvas, base, cap):
+def _draw_caption(canvas, base, cap, lift=0):
     """подпись под окном; если полей внизу не хватает (большое окно почти во весь кадр) — мелкой
     строкой внутри нижнего края окна, на плашке бумаги."""
-    okna = _okna(base)
+    okna = _okna(base, lift)
     y_win1 = max(r[3] for r, _ in okna) * C.SS
     x0 = min(r[0] for r, _ in okna) * C.SS
     x1 = max(r[2] for r, _ in okna) * C.SS
@@ -177,8 +195,9 @@ def render_base(base, t, dur, frame):
     canvas = _bumaga(W * C.SS, H * C.SS)
     typ = base.get("type", "none")
     dk = float(base.get("darken", 0.0))
+    lift = SHKALA_LIFT if any(ov.get("type") == "shkala_mks" for ov in frame.get("overlays", [])) else 0
     if typ != "none":
-        for rect, b in _okna(base):
+        for rect, b in _okna(base, lift):
             x0, y0, x1, y1 = (v * C.SS for v in rect)
             w, h = int(round(x1 - x0)), int(round(y1 - y0))
             if b.get("type", "none") == "none" or not b.get("asset"):
@@ -189,7 +208,7 @@ def render_base(base, t, dur, frame):
             _paste_window(canvas, content, x0, y0, w, h)
     cap = frame.get("caption") or base.get("podpis")
     if cap:
-        _draw_caption(canvas, base, cap)
+        _draw_caption(canvas, base, cap, lift)
     return C.done(canvas)
 
 
@@ -234,13 +253,9 @@ def _chislo_display(value, t, nabor=0.6):
     return "".join(str(rng.randint(0, 9)) if ch.isdigit() and rng.random() < p else ch for ch in value)
 
 
-def _shkala_pos(t_mks, vals=(0, 1, 2, 4, 6)):
-    t_mks = max(vals[0], min(vals[-1], t_mks))
-    for i in range(len(vals) - 1):
-        if vals[i] <= t_mks <= vals[i + 1]:
-            frac = (t_mks - vals[i]) / (vals[i + 1] - vals[i]) if vals[i + 1] > vals[i] else 0.0
-            return (i + frac) / (len(vals) - 1)
-    return 1.0
+def _shkala_pos(t_mks, maks):
+    """правка 5: реальная линейная шкала 0..maks (а не равные интервалы по номеру деления)."""
+    return clamp(t_mks / maks) if maks else 0.0
 
 
 def _lattice_points(rect, rows, cols, stagger=0.0):
@@ -277,6 +292,98 @@ def _draw_lattice(d, pts, edges, k=1.0):
     for x, y in pts:
         d.ellipse([x - r, y - r, x + r, y + r], outline=PAL.CHERNILA + (int(230 * k),),
                   width=max(1, int(2 * C.SS)), fill=PAL.BUMAGA + (int(255 * k),))
+
+
+# ───────────────────────────────────────── правка 3: решётка алмаза/графита — изометрия, не плоская сетка
+def _diamond_atoms():
+    """базис алмазной кубической решётки (8 атомов на ячейку), 2×2×2 ячейки — тетраэдрические связи."""
+    basis = [(0, 0, 0), (0.5, 0.5, 0), (0.5, 0, 0.5), (0, 0.5, 0.5),
+              (0.25, 0.25, 0.25), (0.75, 0.75, 0.25), (0.75, 0.25, 0.75), (0.25, 0.75, 0.75)]
+    atoms = []
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                for bx, by, bz in basis:
+                    atoms.append((bx + i - 0.5, by + j - 0.5, bz + k - 0.5))
+    return atoms
+
+
+def _diamond_bonds(atoms, maxd=0.46):
+    edges = []
+    for i in range(len(atoms)):
+        for j in range(i + 1, len(atoms)):
+            dx = atoms[i][0] - atoms[j][0]; dy = atoms[i][1] - atoms[j][1]; dz = atoms[i][2] - atoms[j][2]
+            if (dx * dx + dy * dy + dz * dz) ** 0.5 < maxd: edges.append((i, j))
+    return edges
+
+
+_DIAMOND_ATOMS = _diamond_atoms()
+_DIAMOND_EDGES = _diamond_bonds(_DIAMOND_ATOMS)
+
+
+def _iso(pt, rect):
+    """изометрическая проекция точки куба (x,y,z∈[-1,1]) в прямоугольник rect; возвращает (sx,sy,depth)."""
+    x0, y0, x1, y1 = rect
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    scale = min(x1 - x0, y1 - y0) * 0.32
+    x, y, z = pt
+    sx = cx + (x - z) * scale * 0.866
+    sy = cy + (x + z) * scale * 0.5 - y * scale * 0.9
+    return sx, sy, x + y + z
+
+
+def _draw_iso(d, atoms, edges, rect):
+    """ближние атомы/связи крупнее и темнее, дальние — тоньше и светлее (лёгкая глубина)."""
+    proj = [_iso(a, rect) for a in atoms]
+    depths = [p[2] for p in proj]
+    dmin, dmax = min(depths), max(depths); span = max(1e-6, dmax - dmin)
+    for i, j in edges:
+        k = ((depths[i] + depths[j]) / 2 - dmin) / span
+        w = max(1, int((1.4 + 1.6 * k) * C.SS))
+        d.line([proj[i][:2], proj[j][:2]], fill=PAL.CHERNILA + (int(90 + 130 * k),), width=w)
+    for idx in sorted(range(len(proj)), key=lambda i: depths[i]):
+        x, y, dz = proj[idx]
+        k = (dz - dmin) / span
+        r = (6 + 7 * k) * C.SS
+        d.ellipse([x - r, y - r, x + r, y + r], outline=PAL.CHERNILA + (int(170 + 70 * k),),
+                  width=max(1, int((1.4 + 1.2 * k) * C.SS)), fill=PAL.BUMAGA + (int(190 + 60 * k),))
+
+
+def _hex_grid(rect, cols, rows, s):
+    """соты: центры шестиугольников (плоская «крыша»), вершины дедуплицируются — рёбра настоящие
+    (не треугольная сетка!)."""
+    x0, y0, x1, y1 = rect
+    dx, dy = 1.5 * s, math.sqrt(3) * s
+    idx_of = {}; pts = []; edges = set()
+
+    def idx(x, y):
+        key = (round(x, 1), round(y, 1))
+        if key not in idx_of: idx_of[key] = len(pts); pts.append((x, y))
+        return idx_of[key]
+
+    i = 0
+    while x0 + i * dx <= x1 + s:
+        j = 0
+        while y0 + j * dy + (dy / 2 if i % 2 else 0) <= y1 + s:
+            cx, cy = x0 + i * dx, y0 + j * dy + (dy / 2 if i % 2 else 0)
+            verts = [(cx + s * math.cos(math.radians(60 * k)), cy + s * math.sin(math.radians(60 * k))) for k in range(6)]
+            ids = [idx(x, y) for x, y in verts]
+            for k in range(6):
+                a, b = ids[k], ids[(k + 1) % 6]
+                edges.add((min(a, b), max(a, b)))
+            j += 1
+        i += 1
+    return pts, sorted(edges)
+
+
+def _dashed(d, p0, p1, fill, width=1, dash=7, gap=6):
+    x0, y0 = p0; x1, y1 = p1
+    length = math.hypot(x1 - x0, y1 - y0)
+    if length < 1: return
+    n = max(1, int(length / (dash + gap)))
+    for i in range(n):
+        t0 = i * (dash + gap) / length; t1 = min(1.0, (i * (dash + gap) + dash) / length)
+        d.line([(x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0), (x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1)], fill=fill, width=width)
 
 
 # ───────────────────────────────────────── наложения
@@ -368,8 +475,19 @@ def ov_pometka(ov, t, dur, frame):
     slovo = ov.get("slovo")
     if slovo and prog >= 0.5:
         f = PAL.font("mono", 28 * C.SS)
-        C.tracked(d, x + wlen / 2 + 14 * C.SS, y + 10 * C.SS, slovo, f, PAL.CHERNILA + (255,),
-                  stroke_width=max(1, int(3 * C.SS)), stroke_fill=PAL.BUMAGA + (200,))
+        lx, ly = x + wlen / 2 + 14 * C.SS, y + 10 * C.SS
+        tw_ = C.text_w(d, slovo, f)
+        # правка 6: слово — вне окна раскадровки (ближе к свободной бумаге); нет места — без слова
+        label_rect = (lx, ly - 22 * C.SS, lx + tw_, ly + 8 * C.SS)
+        base_f = frame.get("base", {}) or {}
+        free = True
+        for rect, _ in (_okna(base_f) if base_f.get("type", "none") != "none" else []):
+            rx0, ry0, rx1, ry1 = (v * C.SS for v in rect)
+            if not (label_rect[2] < rx0 or label_rect[0] > rx1 or label_rect[3] < ry0 or label_rect[1] > ry1):
+                free = False; break
+        if free:
+            C.tracked(d, lx, ly, slovo, f, PAL.CHERNILA + (255,),
+                      stroke_width=max(1, int(3 * C.SS)), stroke_fill=PAL.BUMAGA + (200,))
     return C.done(im)
 
 
@@ -429,20 +547,20 @@ def ov_shema(ov, t, dur, frame):
             frac = clamp((t - idx * per) / max(0.2, min(0.5, per)))
         if frac <= 0: continue
         xe, ye = xa + (xb - xa) * frac, ya + (yb - ya) * frac
-        d.line([(xa, ya), (xe, ye)], fill=PAL.BORDO + (255,), width=max(1, int(3 * C.SS)))
+        d.line([(xa, ya), (xe, ye)], fill=PAL.BORDO + (255,), width=max(1, int(4 * C.SS)))   # правка 1: 4px
         if frac >= 0.98:
-            ang = math.atan2(yb - ya, xb - xa); hl = 14 * C.SS
-            d.line([(xb, yb), (xb - hl * math.cos(ang - 0.4), yb - hl * math.sin(ang - 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(3 * C.SS)))
-            d.line([(xb, yb), (xb - hl * math.cos(ang + 0.4), yb - hl * math.sin(ang + 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(3 * C.SS)))
+            ang = math.atan2(yb - ya, xb - xa); hl = 16 * C.SS
+            d.line([(xb, yb), (xb - hl * math.cos(ang - 0.4), yb - hl * math.sin(ang - 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(4 * C.SS)))
+            d.line([(xb, yb), (xb - hl * math.cos(ang + 0.4), yb - hl * math.sin(ang + 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(4 * C.SS)))
             if label:
-                fl = PAL.font("mono", 22 * C.SS)
-                C.tracked(d, (xa + xb) / 2, (ya + yb) / 2 - 10 * C.SS, label, fl, PAL.SERYY_PODPIS + (255,), anchor="ms")
-    fN = PAL.font("mono", 30 * C.SS)
+                fl = PAL.font("mono", 30 * C.SS)   # правка 1: подпись стрелки кеглем 30
+                C.tracked(d, (xa + xb) / 2, (ya + yb) / 2 - 12 * C.SS, label, fl, PAL.SERYY_PODPIS + (255,), anchor="ms")
+    fN = PAL.font("mono", int(ov.get("px", 44)) * C.SS)   # правка 1: кегль узлов ≥44
     for u in uzly:
         x, y = pos[u["id"]]
-        bw, bh = 220 * C.SS, 60 * C.SS
+        bw, bh = 300 * C.SS, 78 * C.SS
         d.rectangle([x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2], outline=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)), fill=PAL.BUMAGA + (235,))
-        C.tracked(d, x, y + 10 * C.SS, u.get("text", ""), fN, PAL.CHERNILA + (255,), anchor="ms")
+        C.tracked(d, x, y + 14 * C.SS, u.get("text", ""), fN, PAL.CHERNILA + (255,), anchor="ms")
     return C.done(im)
 
 
@@ -474,17 +592,40 @@ def _rings(geom):
 
 
 _HATCH = None
+# правка 2: внутри выделенного штата/страны — какое имя региона считать «выделенным» (штрихуется)
+VYDELENO = {"texas": "Texas", "usa": "Texas"}
 
 
 def _hatch(w, h):
+    """штриховка 45°, шаг 14px, линия 1px, прозрачность 0,35 (правка 2)."""
     global _HATCH
     if _HATCH is None or _HATCH.size != (w, h):
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        step = int(14 * C.SS); col = PAL.CHERNILA + (55,)
+        step = int(14 * C.SS); col = PAL.CHERNILA + (89,)
         for off in range(-h, w, step):
-            d.line([(off, 0), (off + h, h)], fill=col, width=max(1, int(1.4 * C.SS)))
+            d.line([(off, 0), (off + h, h)], fill=col, width=max(1, int(1 * C.SS)))
         _HATCH = im
     return _HATCH
+
+
+def _meridiany(w, h, bbox, pad):
+    """правка 2: карта без «пустых» углов — тонкая сетка меридианов/параллелей по всему кадру."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    col = PAL.CHERNILA + (26,); wd = max(1, int(1 * C.SS))
+    lon0, lat0, lon1, lat1 = bbox
+    shag_lon = 10 if (lon1 - lon0) > 40 else 2
+    shag_lat = 10 if (lat1 - lat0) > 40 else 2
+    lon = shag_lon * (int(lon0 / shag_lon) - 1)
+    while lon <= lon1 + shag_lon:
+        x, _ = _proj(lon, lat0, bbox, w, h, pad)
+        if -pad <= x <= w + pad: d.line([(x, 0), (x, h)], fill=col, width=wd)
+        lon += shag_lon
+    lat = shag_lat * (int(lat0 / shag_lat) - 1)
+    while lat <= lat1 + shag_lat:
+        _, y = _proj(lon0, lat, bbox, w, h, pad)
+        if -pad <= y <= h + pad: d.line([(0, y), (w, y)], fill=col, width=wd)
+        lat += shag_lat
+    return im
 
 
 _MAP_BASE = {}
@@ -495,17 +636,20 @@ def _map_base(ramka):
         w, h = W * C.SS, H * C.SS
         feats = _load_geo("admin0")["features"] if ramka == "mir" else _load_geo("admin1")["features"]
         bbox = BBOX.get(ramka, BBOX["mir"]); pad = int(60 * C.SS)
-        mask = Image.new("L", (w, h), 0); dm = ImageDraw.Draw(mask)
+        vydeleno = VYDELENO.get(ramka)
+        grid = _meridiany(w, h, bbox, pad)
+        mask = Image.new("L", (w, h), 0); dm = ImageDraw.Draw(mask)   # только выделенный регион — штрих
         outline = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(outline)
         for feat in feats:
+            vyd = vydeleno is not None and feat.get("properties", {}).get("name") == vydeleno
             for ring in _rings(feat.get("geometry")):
                 pts = [_proj(lon, lat, bbox, w, h, pad) for lon, lat in ring]
                 if len(pts) >= 3:
-                    dm.polygon(pts, fill=255)
-                    thick = max(1, int((4 if (ramka == "texas" and feat.get("properties", {}).get("name") == "Texas") else 2) * C.SS))
+                    if vyd: dm.polygon(pts, fill=255)
+                    thick = max(1, int((3 if vyd else 1) * C.SS))
                     d.line(pts + [pts[0]], fill=PAL.CHERNILA + (255,), width=thick)
         hatched = Image.composite(_hatch(w, h), Image.new("RGBA", (w, h), (0, 0, 0, 0)), mask)
-        _MAP_BASE[ramka] = (Image.alpha_composite(hatched, outline), bbox, pad)
+        _MAP_BASE[ramka] = (Image.alpha_composite(Image.alpha_composite(grid, hatched), outline), bbox, pad)
     return _MAP_BASE[ramka]
 
 
@@ -514,7 +658,7 @@ def ov_karta(ov, t, dur, frame):
     base_im, bbox, pad = _map_base(ramka)
     im = base_im.copy(); d = ImageDraw.Draw(im)
     w, h = im.size
-    f = PAL.font("mono", 30 * C.SS)
+    f = PAL.font("mono", 36 * C.SS)   # правка 2: имя места кеглем 36
     for tc in ov.get("tochki", []):
         x, y = _proj(float(tc["lon"]), float(tc["lat"]), bbox, w, h, pad)
         ring_t = clamp(t / 1.0)
@@ -522,7 +666,7 @@ def ov_karta(ov, t, dur, frame):
             r = 8 * C.SS + ring_t * 34 * C.SS
             a = int(200 * (1 - ring_t) + 40)
             d.ellipse([x - r, y - r, x + r, y + r], outline=PAL.BORDO + (a,), width=max(1, int(3 * C.SS)))
-        d.ellipse([x - 6 * C.SS, y - 6 * C.SS, x + 6 * C.SS, y + 6 * C.SS], fill=PAL.BORDO + (255,))
+        d.ellipse([x - 5 * C.SS, y - 5 * C.SS, x + 5 * C.SS, y + 5 * C.SS], fill=PAL.BORDO + (255,))   # кружок 10px
         name = tc.get("name", "")
         if name:
             C.tracked(d, x + 14 * C.SS, y - 10 * C.SS, name, f, PAL.CHERNILA + (255,))
@@ -530,47 +674,75 @@ def ov_karta(ov, t, dur, frame):
 
 
 def ov_shkala_mks(ov, t, dur, frame):
+    """правка 5: реальные метки съёмки — {"t_mks":N,"maks":170,"delenia":[0,8,28,50,170]}; линейка
+    на 36px ниже подписи окна, окно «srednee» при этом приподнято (render_base)."""
     t_mks = float(ov.get("t_mks", 0.0))
+    maks = float(ov.get("maks", 170))
+    delenia = ov.get("delenia", [0, 8, 28, 50, 170])
+    base = frame.get("base", {}) or {}
+    okna = _okna(base, SHKALA_LIFT)
+    y_win1 = max(r[3] for r, _ in okna) * C.SS
+    cap = frame.get("caption") or base.get("podpis")
+    y_cap = y_win1 + 44 * C.SS if cap else y_win1 + 10 * C.SS
+    y = y_cap + 36 * C.SS
     im = C.layer(); d = ImageDraw.Draw(im)
-    vals = (0, 1, 2, 4, 6)
     x0, x1 = (SAFE_X + 60) * C.SS, (W - SAFE_X - 60) * C.SS
-    y = (H - 140) * C.SS
     d.line([(x0, y), (x1, y)], fill=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)))
     f = PAL.font("mono", 28 * C.SS)
-    for i, v in enumerate(vals):
-        px = x0 + (x1 - x0) * i / (len(vals) - 1)
+
+    def fmt(v): return str(int(v)) if float(v).is_integer() else str(v)
+
+    for v in delenia:
+        px = x0 + (x1 - x0) * (float(v) / maks if maks else 0.0)
         d.line([(px, y - 10 * C.SS), (px, y + 10 * C.SS)], fill=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)))
-        C.tracked(d, px, y + 40 * C.SS, str(v), f, PAL.CHERNILA + (255,), anchor="ms")
-    C.tracked(d, (x0 + x1) / 2, y - 40 * C.SS, "0 · 1 · 2 · 4 · 6 мкс", f, PAL.SERYY_PODPIS + (255,), anchor="ms")
-    bx = x0 + (x1 - x0) * _shkala_pos(t_mks, vals)
+        C.tracked(d, px, y + 40 * C.SS, fmt(v), f, PAL.CHERNILA + (255,), anchor="ms")
+    label = " · ".join(fmt(v) for v in delenia) + " мкс"
+    C.tracked(d, (x0 + x1) / 2, y - 40 * C.SS, label, f, PAL.SERYY_PODPIS + (255,), anchor="ms")
+    bx = x0 + (x1 - x0) * _shkala_pos(t_mks, maks)
     d.ellipse([bx - 10 * C.SS, y - 10 * C.SS, bx + 10 * C.SS, y + 10 * C.SS], fill=PAL.BORDO + (255,))
     return C.done(im)
 
 
 def ov_reshetka(ov, t, dur, frame):
+    """правка 3: «almaz» — изометрическая проекция кубической решётки алмаза (тетраэдрические связи,
+    ближние атомы крупнее/темнее); «grafit» — три слоя шестиугольных сот в перспективе (слои со
+    сдвигом, между слоями слабые пунктирные связи, слайд по горизонтали); «perehod» — узлы дрожат и
+    собираются из тетраэдров в соты."""
     vid = ov.get("vid", "almaz")
     faza = clamp(float(ov.get("faza", 0.0)))
     srednee = (frame.get("base", {}).get("okno") == "srednee")
     rect = ((W * 0.55 * C.SS, H * 0.18 * C.SS, W * 0.96 * C.SS, H * 0.82 * C.SS) if srednee
             else (W * 0.5 * C.SS - 420 * C.SS, H * 0.5 * C.SS - 300 * C.SS, W * 0.5 * C.SS + 420 * C.SS, H * 0.5 * C.SS + 300 * C.SS))
     im = C.layer(); d = ImageDraw.Draw(im)
-    pts_a = _lattice_points(rect, 6, 7, stagger=0.5)
-    edges_a = _edges_near(pts_a, _cell(rect, 6, 7) * 1.25)
+    s_hex = _cell(rect, 6, 7) * 0.52
     if vid == "almaz":
-        _draw_lattice(d, pts_a, edges_a, 1.0)
+        _draw_iso(d, _DIAMOND_ATOMS, _DIAMOND_EDGES, rect)
     elif vid == "grafit":
+        layers = []
         for li in range(3):
-            shift = 18 * C.SS * math.sin(t * 0.3 + li * 1.7)
-            pts = [(x + shift * (li - 1), y + li * 4 * C.SS) for x, y in pts_a]
-            _draw_lattice(d, pts, edges_a, 1.0 - 0.22 * li)
-    else:   # perehod
-        pts_b = [(x + 10 * C.SS, y) for x, y in pts_a]
+            shift_x = 18 * C.SS * math.sin(t * 0.22 + li * 1.7)    # медленный слайд слоёв по горизонтали
+            dy_shift = (li - 1) * 34 * C.SS                         # перспектива: слои со сдвигом по вертикали
+            pts, edges = _hex_grid(rect, 6, 7, s_hex)
+            pts = [(x + shift_x, y + dy_shift) for x, y in pts]
+            _draw_lattice(d, pts, edges, 1.0 - 0.22 * li)
+            layers.append(pts)
+        for li in range(len(layers) - 1):
+            a_pts, b_pts = layers[li], layers[li + 1]
+            n = min(len(a_pts), len(b_pts))
+            for idx in range(0, n, 4):
+                _dashed(d, a_pts[idx], b_pts[idx], PAL.CHERNILA + (70,), width=max(1, int(1 * C.SS)))
+    else:   # perehod: из тетраэдров алмаза — в соты графита, с дрожанием узлов
+        dia = [_iso(a, rect)[:2] for a in _DIAMOND_ATOMS]
+        hexp, _ = _hex_grid(rect, 6, 7, s_hex)
+        n = min(len(dia), len(hexp))
         pts = []
-        for i, ((xa, ya), (xb, yb)) in enumerate(zip(pts_a, pts_b)):
-            jx = 4 * C.SS * math.sin(faza * math.pi) * math.sin(i * 1.3 + t * 3)
-            jy = 4 * C.SS * math.sin(faza * math.pi) * math.cos(i * 1.7 + t * 3)
+        for i in range(n):
+            xa, ya = dia[i]; xb, yb = hexp[i]
+            jx = 5 * C.SS * math.sin(faza * math.pi) * math.sin(i * 1.3 + t * 3)
+            jy = 5 * C.SS * math.sin(faza * math.pi) * math.cos(i * 1.7 + t * 3)
             pts.append((xa + (xb - xa) * faza + jx, ya + (yb - ya) * faza + jy))
-        _draw_lattice(d, pts, edges_a, 1.0)
+        edges = _edges_near(pts, s_hex * 1.3)
+        _draw_lattice(d, pts, edges, 1.0)
     return C.done(im)
 
 
@@ -584,6 +756,10 @@ def ov_citata(ov, t, dur, frame):
     f = PAL.font("serif", 56 * C.SS)
     lines = _wrap(shown, f, d, (W - 260) * C.SS)
     y0 = H * 0.60 * C.SS
+    max_w = max([C.text_w(d, ln, f) for ln in lines], default=0)
+    lx = W / 2 * C.SS - max_w / 2 - 34 * C.SS
+    d.line([(lx, y0 - 46 * C.SS), (lx, y0 + max(0, len(lines) - 1) * 64 * C.SS + 18 * C.SS)],
+           fill=PAL.BORDO + (255,), width=max(2, int(3 * C.SS)))
     for i, ln in enumerate(lines):
         C.tracked(d, W / 2 * C.SS, y0 + i * 64 * C.SS, ln, f, PAL.CHERNILA + (255,), anchor="ms")
     if prog >= 0.999:
@@ -604,7 +780,9 @@ def ov_oblozhka(ov, t, dur, frame):
     px, py = W * C.SS - thumb.size[0] - 140 * C.SS, H * C.SS * 0.16
     im.paste(shadow, (int(px - pad + 10 * C.SS), int(py - pad + 14 * C.SS)), shadow)
     im.paste(thumb, (int(px), int(py)), thumb)
-    d.ellipse([px + thumb.size[0] / 2 - 12 * C.SS, py - 12 * C.SS, px + thumb.size[0] / 2 + 12 * C.SS, py + 12 * C.SS], fill=PAL.BORDO + (255,))
+    bx, by, br = px + thumb.size[0] / 2, py, 8 * C.SS
+    d.ellipse([bx - br + 4 * C.SS, by - br + 4 * C.SS, bx + br + 4 * C.SS, by + br + 4 * C.SS], fill=(0, 0, 0, 110))
+    d.ellipse([bx - br, by - br, bx + br, by + br], fill=PAL.BORDO + (255,))
     fn = PAL.font("mono", 36 * C.SS)
     C.tracked(d, SAFE_X * C.SS, H * 0.30 * C.SS, nomer, fn, PAL.SERYY_PODPIS + (255,), track=0.05)
     ff = PAL.font("serif", 140 * C.SS)

@@ -33,24 +33,67 @@ jobs:
       - run: python3 -m yadro.materialy
       - name: PNG каждого плана (40% длительности) + общий лист
         run: python3 -m yadro.render --plany-png
-      - name: листы материала 1 кадр/с (по запросу)
+      - name: листы материала — все ролики релиза + все фото (по запросу)
         if: inputs.listy_materiala == 'да'
         run: |
           OUT="$(python3 -c 'from yadro.proekt import P; print(P.out)')"
           ARCHIV="$(python3 -c 'from yadro.proekt import P; print(P.archiv)')"
+          RELIZ_SRC="$(python3 -c 'from yadro.proekt import P; print(P.get("materialy", [{}])[0].get("reliz", ""))')"
           FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          mkdir -p "$ARCHIV"
+          # materialy.py качает только то, что нужно раскадровке — для листов берём релиз целиком
+          [ -n "$RELIZ_SRC" ] && gh release download "$RELIZ_SRC" --dir "$ARCHIV" --clobber
           shopt -s nullglob
           for f in "$ARCHIV"/*.mp4 "$ARCHIV"/**/*.mp4; do
             [ -f "$f" ] || continue
             base="$(basename "$f" .mp4)"
             dur="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" 2>/dev/null || echo 0)"
             dur_int="${dur%.*}"; [ -z "$dur_int" ] && dur_int=0
-            if [ "$dur_int" -gt 120 ]; then step=5; txt='%{n}х5с'; else step=1; txt='%{n}с'; fi
+            if [ "$dur_int" -gt 1200 ]; then step=15; elif [ "$dur_int" -gt 120 ]; then step=5; else step=1; fi
+            [ "$base" = "Q-qLcDLRV2A" ] && step=10   # правка 12: этому ролику — отдельно 1 кадр/10с
+            if [ "$step" -eq 1 ]; then txt='%{n}с'; else txt="%{n}х${step}с"; fi
             fps="$(python3 -c "print(1/$step)")"
             nframes="$(python3 -c "import math; print(max(1, math.ceil(max($dur,0.1)/$step)))")"
             rows="$(python3 -c "import math; print(max(1, math.ceil($nframes/6)))")"
             ffmpeg -y -loglevel error -i "$f" -vf "fps=$fps,drawtext=fontfile=$FONT:text=$txt:x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.5,scale=320:-1,tile=6x${rows}" "$OUT/material_${base}.jpg" || echo "ЛИСТ МАТЕРИАЛА: не вышло для $f"
           done
+          # правка 12: один лист всех фото из foto_commons_spisok1.tar, под плитками — имена файлов
+          TAR="$ARCHIV/foto_commons_spisok1.tar"
+          if [ -f "$TAR" ]; then
+            mkdir -p "$ARCHIV/foto_commons"
+            tar -xf "$TAR" -C "$ARCHIV/foto_commons"
+            python3 - <<'PY'
+          import glob, math, os
+          from PIL import Image, ImageDraw, ImageFont
+          from yadro.proekt import P
+          foto = sorted(p for p in glob.glob(os.path.join(P.archiv, "foto_commons", "**", "*"), recursive=True)
+                         if os.path.isfile(p) and p.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
+          if not foto:
+              print("ЛИСТ ФОТО: нет файлов в foto_commons")
+          else:
+              cols = 6
+              tile_w, tile_h, label_h = 300, 300, 30
+              rows = max(1, math.ceil(len(foto) / cols))
+              canvas = Image.new("RGB", (cols * tile_w, rows * (tile_h + label_h)), (20, 20, 20))
+              d = ImageDraw.Draw(canvas)
+              font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
+              for i, p in enumerate(foto):
+                  r, c = divmod(i, cols)
+                  try:
+                      im = Image.open(p).convert("RGB")
+                  except Exception:
+                      continue
+                  im.thumbnail((tile_w - 8, tile_h - 8))
+                  x0 = c * tile_w + (tile_w - im.size[0]) // 2
+                  y0 = r * (tile_h + label_h) + (tile_h - im.size[1]) // 2
+                  canvas.paste(im, (x0, y0))
+                  name = os.path.basename(p)
+                  if len(name) > 28: name = name[:25] + "..."
+                  d.text((c * tile_w + 6, r * (tile_h + label_h) + tile_h + 6), name, fill=(255, 255, 0), font=font)
+              canvas.save(os.path.join(P.out, "material_foto_commons.jpg"), quality=88)
+              print("ЛИСТ ФОТО:", len(foto), "файлов")
+          PY
+          fi
       - name: выложить все PNG/JPG в релиз <reliz>-proba
         run: |
           python3 - <<'PY'

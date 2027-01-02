@@ -2,8 +2,11 @@
 """Канал МАТРИЦА ВЛАСТИ: где на экране стоит каждое наложение и каким кеглем — для проверок до
 рендера. Числа повторяют рисование в sceny.py: меняешь место или кегль там — меняй и здесь."""
 import json
+import os
+import re
 
 from yadro import media
+from yadro.proekt import P
 
 W, H = 1920, 1080
 SAFE_X, SAFE_Y = 96, 54
@@ -30,7 +33,7 @@ def kegl(ov):
     if t == "prizyv": return ov.get("px", 72), MIN_KEGL
     if t == "titry": return ov.get("px", 40), MIN_KEGL
     if t == "oblozhka": return ov.get("px", 140), MIN_KEGL
-    if t == "shema": return ov.get("px", 30), 24          # подписи узлов схемы — спец-элемент, не абзац
+    if t == "shema": return ov.get("px", 44), 44           # правка 1: узлы схемы читаемым кеглем ≥44
     if t == "pometka": return ov.get("px", 28), 20         # мелкая машинопись рядом с рукописной пометкой
     if t == "akt": return ov.get("px", 36), 28             # угловая метка АКТ N
     return None, MIN_KEGL    # karta / shkala_mks / reshetka — без «своего» кегля текста
@@ -129,4 +132,33 @@ def gate_chislo_podpis(frames, bad):
                 print("ПРЕДУПРЕЖДЕНИЕ: план %s — chislo без podpis" % f["id"])
 
 
-PROVERKI = [gate_material_okno, gate_overlay_repeat, gate_remarka_dlina, gate_chislo_podpis]
+# правка 4/11: подпись окна («что в кадре») не должна называть источник — источники только в titry
+ISTOCHNIK_RE = re.compile(r"Wikimedia|Commons|фото |источник|архив|NASA", re.IGNORECASE)
+
+
+def gate_podpis_istochnik(frames, bad):
+    for f in frames:
+        cap = f.get("caption") or (f.get("base") or {}).get("podpis")
+        if cap and ISTOCHNIK_RE.search(cap):
+            bad.append("ПОДПИСЬ-ИСТОЧНИК ПОД ОКНОМ: план %s — %r" % (f["id"], cap))
+
+
+# правка 14: план с base.asset из списка «с вшитыми субтитрами» (proekt.json → subtitry_vshity)
+# без base["obrez"] ≥0,12 снизу — ошибка (ролики NASA про X-43 идут с подписями внизу в каждом кадре)
+def gate_obrez_subtitry(frames, bad):
+    vshity = set(P.get("subtitry_vshity", []) or [])
+    if not vshity: return
+    for f in frames:
+        b = f.get("base", {})
+        asset = b.get("asset")
+        if not asset: continue
+        stem = os.path.splitext(os.path.basename(asset))[0]
+        if asset not in vshity and stem not in vshity: continue
+        obrez = b.get("obrez") or [0, 0, 0, 0]
+        bottom = float(obrez[1]) if len(obrez) > 1 else 0.0
+        if bottom < 0.12:
+            bad.append("ВШИТЫЕ СУБТИТРЫ БЕЗ OBREZ: план %s — asset %r (obrez снизу=%.2f < 0,12)" % (f["id"], asset, bottom))
+
+
+PROVERKI = [gate_material_okno, gate_overlay_repeat, gate_remarka_dlina, gate_chislo_podpis,
+            gate_podpis_istochnik, gate_obrez_subtitry]
