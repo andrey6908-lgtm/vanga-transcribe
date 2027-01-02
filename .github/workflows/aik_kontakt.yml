@@ -1,0 +1,33 @@
+name: aik_kontakt
+# ИИ КОМБИ — контактный лист ВСЕГО архива ai-archiv (его правило 02.01.2027: кадр не
+# ставится в ролик без проверки глазами). Берёт все файлы релиза, подписывает именем и
+# позицией из katalog.json, складывает в лист(ы) 1920 px, 4 плитки в ряд → релиз ai-kontakt.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q pillow
+      - name: шрифты
+        run: bash ai/fonts.sh
+      - name: материал — весь релиз ai-archiv
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ai/kontakt_raw
+          gh release download ai-archiv -R ${{ github.repository }} --clobber -D ai/kontakt_raw
+          ls -la ai/kontakt_raw
+      - name: контактный лист
+        run: cd ai && python3 kontakt_archiv.py
+      - name: релиз ai-kontakt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ai
+          gh release view ai-kontakt -R ${{ github.repository }} >/dev/null 2>&1 || gh release create ai-kontakt -R ${{ github.repository }} -t "ИИ — контактный лист архива" -n "весь материал ai-archiv, плитки 480px, подпись: файл + позиция"
+          gh release upload ai-kontakt out/KONTAKT_ARHIV_*.jpg -R ${{ github.repository }} --clobber
