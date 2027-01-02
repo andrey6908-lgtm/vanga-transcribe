@@ -1,0 +1,1203 @@
+[
+{
+"id": "B01_001",
+"t0": 0.0,
+"t1": 1.6,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "5EQzu9Wz250",
+"s0": 0.2,
+"okno": "srednee",
+"motion": "zoom_in",
+"podpis": "выстрел по алмазному композиту, снаряд четыре миллиметра"
+},
+"overlays": [
+{
+"type": "chislo",
+"znach": "10 000",
+"ed": "км/ч",
+"podpis": "скорость снаряда"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "gul_lab"
+},
+{
+"t": 0.9,
+"name": "tik"
+}
+],
+"n": 1
+},
+{
+"id": "B01_002",
+"t0": 1.6,
+"t1": 3.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "Q-qLcDLRV2A",
+"s0": 18.0,
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "выброс при гиперскоростном ударе, вертикальная пушка"
+},
+"overlays": [],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+}
+],
+"n": 2
+},
+{
+"id": "B01_003",
+"t0": 3.4,
+"t1": 5.6,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "SDIO_KEW_Lexan_projectile",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "кратер от снаряда в алюминиевой плите"
+},
+"overlays": [
+{
+"type": "chislo",
+"znach": "1",
+"ed": "мм",
+"podpis": "алюминиевый шарик"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.3,
+"name": "tik"
+}
+],
+"n": 3
+},
+{
+"id": "B01_004",
+"t0": 5.6,
+"t1": 7.4,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "Diamond_crystal__0_7_ct",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "кристалл природного алмаза"
+},
+"overlays": [
+{
+"type": "pometka",
+"vid": "podcherk",
+"x": 0.5,
+"y": 0.82,
+"w": 0.3,
+"slovo": "самое твёрдое"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.4,
+"name": "karandash"
+}
+],
+"n": 4
+},
+{
+"id": "B01_005",
+"t0": 7.4,
+"t1": 9.0,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c40_ALMAZ",
+"okno": "bolshoe",
+"motion": "pan_r",
+"podpis": "октаэдр алмаза"
+},
+"overlays": [],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+}
+],
+"n": 5
+},
+{
+"id": "B01_006",
+"t0": 9.0,
+"t1": 10.6,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c251_PUSHKA",
+"okno": "srednee",
+"motion": "pan_r",
+"podpis": "серия кадров гиперскоростного удара"
+},
+"overlays": [
+{
+"type": "shkala_mks",
+"t_mks": 8,
+"maks": 170,
+"delenia": [
+0,
+8,
+28,
+50,
+170
+]
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.2,
+"name": "tik"
+},
+{
+"t": 0.9,
+"name": "tik"
+}
+],
+"n": 6
+},
+{
+"id": "B01_007",
+"t0": 10.6,
+"t1": 12.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "tgfUsx16hwI",
+"s0": 0.85,
+"okno": "srednee",
+"motion": "zoom_in",
+"podpis": "момент контакта, двадцать восемь микросекунд"
+},
+"overlays": [
+{
+"type": "chislo",
+"znach": "28",
+"ed": "мкс",
+"podpis": "до превращения"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "vystrel"
+},
+{
+"t": 0.15,
+"name": "vspyshka"
+}
+],
+"n": 7
+},
+{
+"id": "B01_008",
+"t0": 12.4,
+"t1": 15.2,
+"block": 1,
+"kind": "slovo",
+"base": {
+"type": "photo",
+"asset": "Diamond_in_kimberlite_3__17839633660_",
+"okno": "bolshoe",
+"motion": "zoom_in"
+},
+"overlays": [
+{
+"type": "oblozhka",
+"zagolovok": "алмазы не вечны",
+"nomer": "сценарий № 1"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest"
+},
+{
+"t": 0.3,
+"name": "karetka_zvonok"
+},
+{
+"t": 0.6,
+"name": "klavisha"
+},
+{
+"t": 1.2,
+"name": "klavisha"
+}
+],
+"n": 8
+},
+{
+"id": "B01_009",
+"t0": 15.2,
+"t1": 18.2,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "Q-qLcDLRV2A",
+"s0": 1141.0,
+"okno": "srednee",
+"motion": "drift",
+"podpis": "казённик двухступенчатой газовой пушки"
+},
+"overlays": [
+{
+"type": "roli",
+"stroki": [
+[
+"АЛМАЗ",
+"самый твёрдый"
+],
+[
+"ГРАФИТ",
+"самый мягкий"
+],
+[
+"ПУШКА",
+"14 метров · 47 000 км/ч"
+],
+[
+"ВВС США",
+"платят"
+]
+],
+"gotovo": 0
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "karetka_zvonok"
+},
+{
+"t": 0.2,
+"name": "klavisha"
+},
+{
+"t": 1.4,
+"name": "klavisha"
+}
+],
+"n": 9
+},
+{
+"id": "B01_010",
+"t0": 18.2,
+"t1": 20.2,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "GoqDLFhiGwc",
+"s0": 30.0,
+"okno": "srednee",
+"motion": "zoom_in",
+"podpis": "пластина с тремя пробоинами"
+},
+"overlays": [
+{
+"type": "roli",
+"stroki": [
+[
+"АЛМАЗ",
+"самый твёрдый"
+],
+[
+"ГРАФИТ",
+"самый мягкий"
+],
+[
+"ПУШКА",
+"14 метров · 47 000 км/ч"
+],
+[
+"ВВС США",
+"платят"
+]
+],
+"gotovo": 2
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.2,
+"name": "klavisha"
+}
+],
+"n": 10
+},
+{
+"id": "B01_011",
+"t0": 20.2,
+"t1": 22.6,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c646_LYUDI_MESTA",
+"okno": "srednee",
+"motion": "zoom_in",
+"podpis": "управление научных исследований ВВС США"
+},
+"overlays": [
+{
+"type": "roli",
+"stroki": [
+[
+"АЛМАЗ",
+"самый твёрдый"
+],
+[
+"ГРАФИТ",
+"самый мягкий"
+],
+[
+"ПУШКА",
+"14 метров · 47 000 км/ч"
+],
+[
+"ВВС США",
+"платят"
+]
+],
+"gotovo": 3
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.3,
+"name": "klavisha"
+},
+{
+"t": 1.6,
+"name": "karetka_zvonok"
+}
+],
+"n": 11
+},
+{
+"id": "B01_012",
+"t0": 22.6,
+"t1": 24.6,
+"block": 1,
+"kind": "karta",
+"base": {
+"type": "none"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "karta",
+"ramka": "usa",
+"tochki": [
+{
+"name": "Техас",
+"lon": -99.9,
+"lat": 31.5,
+"kolco": true
+}
+]
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "shelest"
+},
+{
+"t": 0.5,
+"name": "karandash"
+}
+],
+"n": 12
+},
+{
+"id": "B01_013",
+"t0": 24.6,
+"t1": 26.4,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c514_LYUDI_MESTA",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "кампус Техасского университета с воздуха"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "remarka",
+"text": "НАТ. КАМПУС РЕЛЛИС — ДЕНЬ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.1,
+"name": "klavisha"
+}
+],
+"n": 13
+},
+{
+"id": "B01_014",
+"t0": 26.4,
+"t1": 28.2,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c537_LYUDI_MESTA",
+"okno": "bolshoe",
+"motion": "pan_l",
+"podpis": "бывший военный аэродром, аэрофотосъёмка"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "krug",
+"x": 0.5,
+"y": 0.5,
+"w": 0.25,
+"slovo": "аэродром"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.3,
+"name": "karandash"
+}
+],
+"n": 14
+},
+{
+"id": "B01_015",
+"t0": 28.2,
+"t1": 30.0,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c546_LYUDI_MESTA",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "въезд в город Брайан, Техас"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+}
+],
+"n": 15
+},
+{
+"id": "B01_016",
+"t0": 30.0,
+"t1": 31.6,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "oVIUxQsEB-s",
+"s0": 36.0,
+"okno": "bolshoe",
+"motion": "drift",
+"podpis": "бомбардировщик на полосе",
+"obrez": [
+0,
+0.14,
+0,
+0
+]
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+}
+],
+"n": 16
+},
+{
+"id": "B01_017",
+"t0": 31.6,
+"t1": 33.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "Q-qLcDLRV2A",
+"s0": 1160.0,
+"okno": "bolshoe",
+"motion": "drift",
+"podpis": "ствол газовой пушки на верстаке"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "remarka",
+"text": "ИНТ. ЛАБОРАТОРИЯ HVIL — ДЕНЬ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.1,
+"name": "klavisha"
+},
+{
+"t": 0.2,
+"name": "gul_lab"
+}
+],
+"n": 17
+},
+{
+"id": "B01_018",
+"t0": 33.4,
+"t1": 35.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "3d_pushka",
+"s0": 0.0,
+"okno": "bolshoe",
+"motion": "drift",
+"podpis": "двухступенчатая легкогазовая пушка, модель в разрезе"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "chislo",
+"znach": "14",
+"ed": "м",
+"podpis": "длина пушки"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.2,
+"name": "tik"
+}
+],
+"n": 18
+},
+{
+"id": "B01_019",
+"t0": 35.4,
+"t1": 37.2,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c316_GIPERZVUK",
+"okno": "bolshoe",
+"motion": "pan_r",
+"podpis": "труба испытательной установки"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "skobka",
+"x": 0.5,
+"y": 0.5,
+"w": 0.6,
+"slovo": "две ступени"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.3,
+"name": "karandash"
+}
+],
+"n": 19
+},
+{
+"id": "B01_020",
+"t0": 37.2,
+"t1": 39.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "Q-qLcDLRV2A",
+"s0": 53.0,
+"okno": "srednee",
+"motion": "zoom_in",
+"podpis": "пороховые заряды первой ступени"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "strelka",
+"x": 0.5,
+"y": 0.4,
+"w": 0.2,
+"slovo": "заряд"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.4,
+"name": "karandash"
+}
+],
+"n": 20
+},
+{
+"id": "B01_021",
+"t0": 39.4,
+"t1": 41.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "3d_pushka",
+"s0": 4.2,
+"okno": "bolshoe",
+"motion": "drift",
+"podpis": "поршень первой ступени"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "strelka",
+"x": 0.35,
+"y": 0.5,
+"w": 0.2,
+"slovo": "поршень"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "udar_gluhoy"
+},
+{
+"t": 0.5,
+"name": "karandash"
+}
+],
+"n": 21
+},
+{
+"id": "B01_022",
+"t0": 41.4,
+"t1": 43.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "Q-qLcDLRV2A",
+"s0": 1153.0,
+"okno": "srednee",
+"motion": "zoom_in",
+"podpis": "канал ствола изнутри"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+}
+],
+"n": 22
+},
+{
+"id": "B01_023",
+"t0": 43.4,
+"t1": 45.0,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "3d_pushka",
+"s0": 5.0,
+"okno": "bolshoe",
+"motion": "drift",
+"podpis": "лёгкий газ сжимается в насосной трубе"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "krug",
+"x": 0.45,
+"y": 0.5,
+"w": 0.2,
+"slovo": "газ"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.3,
+"name": "karandash"
+}
+],
+"n": 23
+},
+{
+"id": "B01_024",
+"t0": 45.0,
+"t1": 47.2,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c709_METEOR",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "батискаф «Триест» перед погружением"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "remarka",
+"text": "БАТИСКАФ «ТРИЕСТ», ДНО ОКЕАНА"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.1,
+"name": "klavisha"
+}
+],
+"n": 24
+},
+{
+"id": "B01_025",
+"t0": 47.2,
+"t1": 49.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "Q-qLcDLRV2A",
+"s0": 1164.0,
+"okno": "bolshoe",
+"motion": "drift",
+"podpis": "тонкий ствол второй ступени"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "podcherk",
+"x": 0.5,
+"y": 0.7,
+"w": 0.35,
+"slovo": "ствол"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.4,
+"name": "karandash"
+}
+],
+"n": 25
+},
+{
+"id": "B01_026",
+"t0": 49.4,
+"t1": 51.6,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "3d_pushka",
+"s0": 6.0,
+"okno": "bolshoe",
+"motion": "drift",
+"podpis": "газ прорывается в ствол, снаряд уходит"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.3,
+"name": "vystrel"
+}
+],
+"n": 26
+},
+{
+"id": "B01_027",
+"t0": 51.6,
+"t1": 53.4,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "nbkkMKkjx6k",
+"s0": 5.0,
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "удар шарика в песок, вид сверху"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "udar_gluhoy"
+}
+],
+"n": 27
+},
+{
+"id": "B01_028",
+"t0": 53.4,
+"t1": 55.4,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c433_KOSMOS",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "вспышка гиперскоростного удара в камере"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "podcherk",
+"x": 0.5,
+"y": 0.8,
+"w": 0.3,
+"slovo": "быстрее пули"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "vspyshka"
+},
+{
+"t": 0.5,
+"name": "karandash"
+}
+],
+"n": 28
+},
+{
+"id": "B01_029",
+"t0": 55.4,
+"t1": 57.6,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c311_GIPERZVUK",
+"okno": "bolshoe",
+"motion": "zoom_out",
+"podpis": "сопло испытательной трубы"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "remarka",
+"text": "ДВУХСТУПЕНЧАТАЯ ЛЕГКОГАЗОВАЯ ПУШКА"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.1,
+"name": "klavisha"
+}
+],
+"n": 29
+},
+{
+"id": "B01_030",
+"t0": 57.6,
+"t1": 59.6,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c315_GIPERZVUK",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "истребитель с гиперзвуковой ракетой"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "krug",
+"x": 0.6,
+"y": 0.55,
+"w": 0.3,
+"slovo": "не это"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.4,
+"name": "karandash"
+}
+],
+"n": 30
+},
+{
+"id": "B01_031",
+"t0": 59.6,
+"t1": 61.8,
+"block": 1,
+"kind": "hronika",
+"base": {
+"type": "video",
+"asset": "rSuF8lw7ctM",
+"s0": 12.0,
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "завеса выброса после удара"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "udar_gluhoy"
+}
+],
+"n": 31
+},
+{
+"id": "B01_032",
+"t0": 61.8,
+"t1": 63.4,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c651_METEOR",
+"okno": "bolshoe",
+"motion": "pan_r",
+"podpis": "след метеора в ночном небе"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+}
+],
+"n": 32
+},
+{
+"id": "B01_033",
+"t0": 63.4,
+"t1": 65.2,
+"block": 1,
+"kind": "foto",
+"base": {
+"type": "photo",
+"asset": "c435_KOSMOS",
+"okno": "bolshoe",
+"motion": "zoom_in",
+"podpis": "пробоина в панели космической станции"
+},
+"overlays": [
+{
+"type": "akt",
+"n": 1
+},
+{
+"type": "pometka",
+"vid": "krug",
+"x": 0.5,
+"y": 0.5,
+"w": 0.15,
+"slovo": "пробоина"
+}
+],
+"sounds": [
+{
+"t": 0.0,
+"name": "click"
+},
+{
+"t": 0.3,
+"name": "karandash"
+}
+],
+"n": 33
+}
+]
