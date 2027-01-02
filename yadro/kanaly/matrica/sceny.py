@@ -19,7 +19,7 @@ SAFE_X, SAFE_Y = 96, 54
 clamp = C.clamp
 
 TEMNO_MOZHNO = False    # бумага никогда не уходит в почти-чёрный кадр — переключать некуда
-SHKALA_LIFT = 70        # правка 5: окно «srednee» приподнято на столько px, когда в плане shkala_mks
+SHKALA_LIFT = 90        # правка 5: окно «srednee» приподнято на столько px, когда в плане shkala_mks
 
 
 # ───────────────────────────────────────── бумага и зерно (общие приёмы — yadro.risunok)
@@ -325,7 +325,7 @@ def _iso(pt, rect):
     """изометрическая проекция точки куба (x,y,z∈[-1,1]) в прямоугольник rect; возвращает (sx,sy,depth)."""
     x0, y0, x1, y1 = rect
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    scale = min(x1 - x0, y1 - y0) * 0.32
+    scale = min(x1 - x0, y1 - y0) * 0.44   # правка 3: решётка использует больше кадра
     x, y, z = pt
     sx = cx + (x - z) * scale * 0.866
     sy = cy + (x + z) * scale * 0.5 - y * scale * 0.9
@@ -558,9 +558,11 @@ def ov_shema(ov, t, dur, frame):
     fN = PAL.font("mono", int(ov.get("px", 44)) * C.SS)   # правка 1: кегль узлов ≥44
     for u in uzly:
         x, y = pos[u["id"]]
-        bw, bh = 300 * C.SS, 78 * C.SS
+        text = u.get("text", "")
+        tw_ = C.text_w(d, text, fN, 0.02)
+        bw, bh = max(300 * C.SS, tw_ + 56 * C.SS), 78 * C.SS    # рамка растёт под текст — не обрезает кегль 44
         d.rectangle([x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2], outline=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)), fill=PAL.BUMAGA + (235,))
-        C.tracked(d, x, y + 14 * C.SS, u.get("text", ""), fN, PAL.CHERNILA + (255,), anchor="ms")
+        C.tracked(d, x, y + 14 * C.SS, text, fN, PAL.CHERNILA + (255,), anchor="ms", track=0.02)
     return C.done(im)
 
 
@@ -684,7 +686,8 @@ def ov_shkala_mks(ov, t, dur, frame):
     y_win1 = max(r[3] for r, _ in okna) * C.SS
     cap = frame.get("caption") or base.get("podpis")
     y_cap = y_win1 + 44 * C.SS if cap else y_win1 + 10 * C.SS
-    y = y_cap + 36 * C.SS
+    # «36px ниже подписи» — от подписи до верхней строки линейки (та сидит на 40px выше линии y)
+    y = y_cap + 34 * C.SS + 36 * C.SS + 40 * C.SS
     im = C.layer(); d = ImageDraw.Draw(im)
     x0, x1 = (SAFE_X + 60) * C.SS, (W - SAFE_X - 60) * C.SS
     d.line([(x0, y), (x1, y)], fill=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)))
@@ -714,15 +717,15 @@ def ov_reshetka(ov, t, dur, frame):
     rect = ((W * 0.55 * C.SS, H * 0.18 * C.SS, W * 0.96 * C.SS, H * 0.82 * C.SS) if srednee
             else (W * 0.5 * C.SS - 420 * C.SS, H * 0.5 * C.SS - 300 * C.SS, W * 0.5 * C.SS + 420 * C.SS, H * 0.5 * C.SS + 300 * C.SS))
     im = C.layer(); d = ImageDraw.Draw(im)
-    s_hex = _cell(rect, 6, 7) * 0.52
+    s_hex = _cell(rect, 6, 7) * 0.95   # правка 3: крупнее соты — три слоя читаются раздельно, не одной кашей
     if vid == "almaz":
         _draw_iso(d, _DIAMOND_ATOMS, _DIAMOND_EDGES, rect)
     elif vid == "grafit":
         layers = []
         for li in range(3):
-            shift_x = 18 * C.SS * math.sin(t * 0.22 + li * 1.7)    # медленный слайд слоёв по горизонтали
-            dy_shift = (li - 1) * 34 * C.SS                         # перспектива: слои со сдвигом по вертикали
-            pts, edges = _hex_grid(rect, 6, 7, s_hex)
+            shift_x = 30 * C.SS * math.sin(t * 0.22 + li * 1.7)    # медленный слайд слоёв по горизонтали
+            dy_shift = (li - 1) * 74 * C.SS                         # перспектива: слои со сдвигом по вертикали
+            pts, edges = _hex_grid(rect, 4, 5, s_hex)
             pts = [(x + shift_x, y + dy_shift) for x, y in pts]
             _draw_lattice(d, pts, edges, 1.0 - 0.22 * li)
             layers.append(pts)
