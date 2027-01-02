@@ -717,22 +717,27 @@ def ov_reshetka(ov, t, dur, frame):
     rect = ((W * 0.55 * C.SS, H * 0.18 * C.SS, W * 0.96 * C.SS, H * 0.82 * C.SS) if srednee
             else (W * 0.5 * C.SS - 420 * C.SS, H * 0.5 * C.SS - 300 * C.SS, W * 0.5 * C.SS + 420 * C.SS, H * 0.5 * C.SS + 300 * C.SS))
     im = C.layer(); d = ImageDraw.Draw(im)
-    s_hex = _cell(rect, 6, 7) * 0.95   # правка 3: крупнее соты — три слоя читаются раздельно, не одной кашей
+    s_hex = _cell(rect, 6, 7) * 0.95
     if vid == "almaz":
         _draw_iso(d, _DIAMOND_ATOMS, _DIAMOND_EDGES, rect)
     elif vid == "grafit":
+        # правка 3: три слоя — в РАЗНЫХ полосах кадра (не друг на друге), иначе рёбра трёх сеток
+        # перекрещиваются и читаются одной густой кашей, а не тремя отдельными слоями.
+        x0, y0, x1, y1 = rect
+        band_h = (y1 - y0) / 3.0
+        s_band = band_h / (2 * math.sqrt(3)) * 1.05
         layers = []
         for li in range(3):
-            shift_x = 30 * C.SS * math.sin(t * 0.22 + li * 1.7)    # медленный слайд слоёв по горизонтали
-            dy_shift = (li - 1) * 74 * C.SS                         # перспектива: слои со сдвигом по вертикали
-            pts, edges = _hex_grid(rect, 4, 5, s_hex)
-            pts = [(x + shift_x, y + dy_shift) for x, y in pts]
+            shift_x = (li - 1) * 26 * C.SS + 14 * C.SS * math.sin(t * 0.22 + li * 1.7)   # лёгкий слайд + сдвиг слоя
+            by0 = y0 + li * band_h
+            band_rect = (x0 + shift_x, by0, x1 + shift_x, by0 + band_h)
+            pts, edges = _hex_grid(band_rect, 6, 2, s_band)
             _draw_lattice(d, pts, edges, 1.0 - 0.22 * li)
             layers.append(pts)
         for li in range(len(layers) - 1):
             a_pts, b_pts = layers[li], layers[li + 1]
             n = min(len(a_pts), len(b_pts))
-            for idx in range(0, n, 4):
+            for idx in range(0, n, 3):
                 _dashed(d, a_pts[idx], b_pts[idx], PAL.CHERNILA + (70,), width=max(1, int(1 * C.SS)))
     else:   # perehod: из тетраэдров алмаза — в соты графита, с дрожанием узлов
         dia = [_iso(a, rect)[:2] for a in _DIAMOND_ATOMS]
