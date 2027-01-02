@@ -1,0 +1,15 @@
+name: petuh_zvuki
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  z:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd petuh && python3 zvuki.py && tar cf zvuki.tar zvuk && gh release upload petuh zvuki.tar -R ${{ github.repository }} --clobber
