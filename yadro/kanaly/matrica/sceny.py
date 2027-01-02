@@ -884,8 +884,182 @@ def ov_titry(ov, t, dur, frame):
     return C.done(im)
 
 
+# ───────────────────────────────────────── pushka_shema: чертёж пушки чернилами, камера едет вдоль
+# БРИФ-ПУШКА-СХЕМА.md: двухступенчатая легкогазовая пушка в разрезе; «vse» — длинный чертёж
+# (≈1,6 ширины кадра), камера едет слева направо за время плана; fragment — наезд камеры на часть
+# (зум на объект: вертикаль масштабируется тем же коэффициентом, что и горизонталь — настоящий наезд,
+# не растяжение). Части слева направо: заряд → поршень/насосная труба с газом → конус с мембраной →
+# ствол → вакуумная камера с мишенью и окошками. Бордо — только для движущегося (вспышка/фронт/снаряд).
+_PUSHKA_L = W * 1.6   # общая длина чертежа в «объект-px при зуме=1» (брифа: ширина ≈1,6 ширины кадра)
+_PUSHKA_SEG = {   # физические границы частей (доли _PUSHKA_L)
+    "zaryad": (0.00 * _PUSHKA_L, 0.16 * _PUSHKA_L),
+    "truba": (0.16 * _PUSHKA_L, 0.54 * _PUSHKA_L),
+    "konus": (0.54 * _PUSHKA_L, 0.60 * _PUSHKA_L),
+    "stvol": (0.60 * _PUSHKA_L, 0.86 * _PUSHKA_L),
+    "mishen": (0.86 * _PUSHKA_L, 1.00 * _PUSHKA_L),
+}
+_PUSHKA_VIEW = {   # окна наезда камеры по fragment (брифа: "vse"|"zaryad"|"porshen"|"gaz"|"stvol"|"mishen")
+    "zaryad": (0.00 * _PUSHKA_L, 0.20 * _PUSHKA_L),
+    "porshen": (0.14 * _PUSHKA_L, 0.40 * _PUSHKA_L),
+    "gaz": (0.36 * _PUSHKA_L, 0.58 * _PUSHKA_L),
+    "stvol": (0.56 * _PUSHKA_L, 0.90 * _PUSHKA_L),
+    "mishen": (0.82 * _PUSHKA_L, 1.00 * _PUSHKA_L),
+}
+_PUSHKA_PROFIL = [   # (x px, радиус px) — контур корпуса, кусочно-линейно между точками
+    (0.00 * _PUSHKA_L, 130), (0.16 * _PUSHKA_L, 96), (0.165 * _PUSHKA_L, 84),
+    (0.54 * _PUSHKA_L, 84), (0.545 * _PUSHKA_L, 36), (0.60 * _PUSHKA_L, 28),
+    (0.86 * _PUSHKA_L, 28),
+]
+
+
+def _pushka_radius(x):
+    pts = _PUSHKA_PROFIL
+    if x <= pts[0][0]: return pts[0][1]
+    if x >= pts[-1][0]: return pts[-1][1]
+    for (x0, r0), (x1, r1) in zip(pts, pts[1:]):
+        if x0 <= x <= x1:
+            f = (x - x0) / max(1e-6, x1 - x0)
+            return r0 + (r1 - r0) * f
+    return pts[-1][1]
+
+
+def _pushka_view(fragment, t, dur):
+    """окно камеры в «объект-px при зуме=1»: (x0,x1) — видимый участок чертежа."""
+    if fragment in (None, "vse"):
+        vw = W   # «vse» — зум=1 (объект шире кадра в 1,6 раза), окно едет по всей длине
+        x0 = clamp((t / max(0.01, dur)) * (_PUSHKA_L - vw), 0, _PUSHKA_L - vw)
+        return x0, x0 + vw
+    a, b = _PUSHKA_VIEW.get(fragment, (0, _PUSHKA_L))
+    return a, b
+
+
+def ov_pushka_shema(ov, t, dur, frame):
+    """Двухступенчатая легкогазовая пушка в разрезе чернилами на бумаге (БРИФ-ПУШКА-СХЕМА.md).
+    faza 0..1 — фазы выстрела: 0–0,2 статика, 0,2–0,3 вспышка заряда, 0,3–0,55 ход поршня (газ
+    уплотняется к конусу), 0,55–0,65 разрыв мембраны, 0,65–0,9 снаряд летит по стволу, 0,9–1,0 удар
+    в камере мишени. fragment — "vse" (камера едет вдоль) или часть (камера наезжает, не едет)."""
+    faza = clamp(float(ov.get("faza", 0.0)))
+    fragment = ov.get("fragment") or "vse"
+    podpisi = ov.get("podpisi", True)
+    v0, v1 = _pushka_view(fragment, t, dur)
+    scale = W / max(1.0, v1 - v0)
+    y0 = H * 0.54 * C.SS   # ось пушки — фикс. экранная точка, масштаб растёт при наезде
+
+    def sx(x_obj): return (x_obj - v0) * scale * C.SS
+    def sy(y_rel): return y0 + y_rel * scale * C.SS
+    def sr(r): return r * scale * C.SS
+
+    zx0, zx1 = _PUSHKA_SEG["zaryad"]; tr0, tr1 = _PUSHKA_SEG["truba"]
+    kx0, kx1 = _PUSHKA_SEG["konus"]; st0, st1 = _PUSHKA_SEG["stvol"]; mx0, mx1 = _PUSHKA_SEG["mishen"]
+
+    im = C.layer(); d = ImageDraw.Draw(im)
+    lw = max(1, int(3 * C.SS))
+    ft = PAL.font("mono", 30 * C.SS)
+    C.tracked(d, SAFE_X * C.SS, (SAFE_Y + 30) * C.SS,
+              "ДВУХСТУПЕНЧАТАЯ ЛЕГКОГАЗОВАЯ ПУШКА · РАЗРЕЗ", ft, PAL.CHERNILA + (255,), track=0.02)
+
+    # ── контур корпуса (верх/низ), только видимый участок
+    n = 48
+    top_pts = [(sx(v0 + (v1 - v0) * i / n), sy(-_pushka_radius(clamp(v0 + (v1 - v0) * i / n, 0, _PUSHKA_L)))) for i in range(n + 1)]
+    bot_pts = [(sx(v0 + (v1 - v0) * i / n), sy(_pushka_radius(clamp(v0 + (v1 - v0) * i / n, 0, _PUSHKA_L)))) for i in range(n + 1)]
+    d.line(top_pts, fill=PAL.CHERNILA + (255,), width=lw, joint="curve")
+    d.line(bot_pts, fill=PAL.CHERNILA + (255,), width=lw, joint="curve")
+
+    # ── вакуумная камера: прямоугольник, мишень-плитка, 2 окошка высокоскоростных камер
+    if v1 > mx0 and v0 < mx1 + 40:
+        mr = 105
+        bx0, by0, bx1, by1 = sx(mx0), sy(-mr), sx(mx1), sy(mr)
+        d.rectangle([bx0, by0, bx1, by1], outline=PAL.CHERNILA + (255,), width=lw)
+        tx = sx(mx0 + (mx1 - mx0) * 0.78)
+        d.line([(tx, by0 + 6 * C.SS), (tx, by1 - 6 * C.SS)], fill=PAL.CHERNILA + (255,), width=max(lw, int(5 * C.SS)))
+        for wy in (-0.5, 0.5):
+            wx, wyy, wr = sx(mx0 + (mx1 - mx0) * 0.28), sy(mr * wy), sr(18)
+            d.ellipse([wx - wr, wyy - wr, wx + wr, wyy + wr], outline=PAL.CHERNILA + (255,), width=lw)
+        if podpisi:
+            fw = PAL.font("mono", 24 * C.SS)
+            C.tracked(d, sx(mx0 + (mx1 - mx0) * 0.28), sy(mr) + 34 * C.SS, "КАМЕРЫ", fw, PAL.SERYY_PODPIS + (255,), anchor="ms")
+
+    # ── штриховка порохового заряда, 45°
+    if v1 > zx0 and v0 < zx1:
+        step = max(6, int(14 * scale))
+        for xo in range(int(max(zx0, v0)), int(min(zx1, v1)) + step, step):
+            r = _pushka_radius(xo)
+            d.line([(sx(xo), sy(-r)), (sx(xo + r * 2), sy(r))], fill=PAL.CHERNILA + (110,), width=max(1, int(C.SS)))
+
+    # ── поршень (ход вправо по faza) + газ перед ним (уплотняется) + мембрана в конусе
+    piston_w = (tr1 - tr0) * 0.05
+    p_prog = clamp((faza - 0.30) / 0.25)
+    piston_x0 = tr0 + (tr1 - tr0 - piston_w) * p_prog * 0.92
+    if v1 > tr0 and v0 < tr1:
+        r_p = _pushka_radius(piston_x0)
+        d.rectangle([sx(piston_x0), sy(-r_p * 0.88), sx(piston_x0 + piston_w), sy(r_p * 0.88)],
+                    outline=PAL.CHERNILA + (255,), fill=PAL.BUMAGA_TEN + (255,), width=lw)
+        gas_x0 = piston_x0 + piston_w if faza >= 0.30 else tr0 + 8
+        if kx0 > gas_x0:
+            rng = random.Random(7)
+            for _ in range(14):
+                xo = gas_x0 + (kx0 - gas_x0) * rng.random()
+                r = _pushka_radius(xo) * 0.75
+                yo = (rng.random() * 2 - 1) * r
+                rr = sr(3)
+                gx, gy = sx(xo), sy(yo)
+                d.ellipse([gx - rr, gy - rr, gx + rr, gy + rr], fill=PAL.CHERNILA + (170,))
+    if faza < 0.55 and v1 > kx0 and v0 < kx0 + 6:
+        r = _pushka_radius(kx0)
+        _dashed(d, (sx(kx0), sy(-r)), (sx(kx0), sy(r)), PAL.CHERNILA + (220,), width=lw)
+
+    # ── вспышки/фронт газа/снаряд — бордо, только движущееся (брифа)
+    def vspyshka(cx_obj, k):
+        if k <= 0: return
+        r = sr(26) * (0.6 + 0.6 * math.sin(k * math.pi))
+        a = int(220 * math.sin(k * math.pi))
+        px, py = sx(cx_obj), sy(0)
+        d.ellipse([px - r, py - r, px + r, py + r], outline=PAL.BORDO + (max(0, a),), width=max(1, int(4 * C.SS)))
+
+    if 0.20 <= faza <= 0.30:
+        vspyshka((zx0 + zx1) / 2, clamp((faza - 0.20) / 0.10))
+    if 0.55 <= faza <= 0.65:
+        fr = clamp((faza - 0.55) / 0.10)
+        vspyshka(kx0 + (kx1 - kx0) * 0.5, fr)
+        r = _pushka_radius(kx1)
+        d.line([(sx(kx1), sy(-r * fr)), (sx(kx1), sy(r * fr))], fill=PAL.BORDO + (int(200 * fr),), width=max(lw, int(6 * C.SS)))
+    if 0.65 <= faza <= 0.90:
+        sprog = clamp((faza - 0.65) / 0.25)
+        snx = st0 + (st1 - st0) * sprog
+        r = sr(10)
+        px, py = sx(snx), sy(0)
+        d.ellipse([px - r, py - r, px + r, py + r], fill=PAL.BORDO + (255,))
+        tail = sr(34)
+        d.line([(px - tail, py), (px - r, py)], fill=PAL.BORDO + (200,), width=max(1, int(3 * C.SS)))
+    if faza >= 0.90:
+        vspyshka((mx0 + mx1) / 2, clamp((faza - 0.90) / 0.10))
+
+    # ── подписи частей — машинопись кегль 30, короткая выноска к стенке корпуса (поля 96/54)
+    if podpisi:
+        fl = PAL.font("mono", 30 * C.SS)
+
+        def podpis(cx, text, above):
+            if cx < v0 - 20 or cx > v1 + 20: return
+            r = _pushka_radius(clamp(cx, 0, _PUSHKA_L))
+            px = sx(cx)
+            wall = sy(-r) if above else sy(r)
+            ty = wall + (-48 * C.SS if above else 48 * C.SS)
+            d.line([(px, wall), (px, ty + (10 * C.SS if above else -10 * C.SS))],
+                   fill=PAL.CHERNILA + (170,), width=max(1, int(C.SS)))
+            C.tracked(d, px, ty, text, fl, PAL.CHERNILA + (255,), anchor="ms", track=0.02)
+
+        podpis((zx0 + zx1) / 2, "КАМЕРА СГОРАНИЯ", True)
+        podpis(piston_x0 + piston_w / 2, "ПОРШЕНЬ", False)
+        podpis((tr0 + tr1) / 2, "НАСОСНАЯ ТРУБА, ЛЁГКИЙ ГАЗ", True)
+        podpis((kx0 + kx1) / 2, "ПЕРЕХОДНЫЙ КОНУС", False)
+        podpis((st0 + st1) / 2, "СТВОЛ", True)
+        podpis((mx0 + mx1) / 2, "ВАКУУМНАЯ КАМЕРА", False)
+    return C.done(im)
+
+
 OVERLAY = {
     "akt": ov_akt, "roli": ov_roli, "pometka": ov_pometka, "remarka": ov_remarka, "chislo": ov_chislo,
     "shema": ov_shema, "karta": ov_karta, "shkala_mks": ov_shkala_mks, "reshetka": ov_reshetka,
     "citata": ov_citata, "oblozhka": ov_oblozhka, "prizyv": ov_prizyv, "titry": ov_titry,
+    "pushka_shema": ov_pushka_shema,
 }

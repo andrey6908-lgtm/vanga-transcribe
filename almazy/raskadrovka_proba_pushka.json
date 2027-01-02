@@ -1,0 +1,92 @@
+[
+ {
+  "id": "PP01",
+  "t0": 0.0,
+  "t1": 3.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "pushka_shema",
+    "faza": 0.1,
+    "fragment": "vse",
+    "podpisi": true
+   }
+  ],
+  "n": 1
+ },
+ {
+  "id": "PP02",
+  "t0": 3.0,
+  "t1": 6.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "pushka_shema",
+    "faza": 0.4,
+    "fragment": "porshen",
+    "podpisi": true
+   }
+  ],
+  "n": 2
+ },
+ {
+  "id": "PP03",
+  "t0": 6.0,
+  "t1": 9.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "pushka_shema",
+    "faza": 0.6,
+    "fragment": "gaz",
+    "podpisi": true
+   }
+  ],
+  "n": 3
+ },
+ {
+  "id": "PP04",
+  "t0": 9.0,
+  "t1": 12.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "pushka_shema",
+    "faza": 0.8,
+    "fragment": "stvol",
+    "podpisi": true
+   }
+  ],
+  "n": 4
+ },
+ {
+  "id": "PP05",
+  "t0": 12.0,
+  "t1": 15.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "pushka_shema",
+    "faza": 0.95,
+    "fragment": "mishen",
+    "podpisi": true
+   }
+  ],
+  "n": 5
+ }
+]
