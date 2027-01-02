@@ -154,9 +154,11 @@ def _still(file):
 
 def _grade(im, boost=False):
     """Цветокоррекция в палитре v1 (брифа п.2): холоднее, контраст выше, без «мыла».
-    Внутри окна — подъём экспозиции (boost=True), полнокадровые вставки boost не получают."""
+    Внутри окна — подъём экспозиции (boost=True, поднят 02.01 по его замечанию «окна слишком
+    прозрачные» — кадр должен читаться ясно, не мутным пятном), полнокадровые вставки boost
+    не получают."""
     if boost:
-        im = ImageEnhance.Brightness(im).enhance(1.30)
+        im = ImageEnhance.Brightness(im).enhance(1.42)
     im = ImageEnhance.Contrast(im).enhance(1.10)
     im = ImageEnhance.Color(im).enhance(0.93)
     im = ImageEnhance.Sharpness(im).enhance(1.15)
@@ -188,8 +190,11 @@ def _cover(im, w, h):
 
 
 def _cover_parallax(im, w, h, p):
-    """Cover с лёгким дрейфом кадра внутри себя (параллакс при наезде, брифа п.2)."""
-    big = _cover(im, w * 1.08, h * 1.08)
+    """Cover с лёгким дрейфом кадра внутри себя (параллакс при наезде, брифа п.2). Дрейф
+    сознательно узкий (1,04, было 1,08, его замечание 02.01): на широком дрейфе к концу
+    плана кроп может уехать в нерепрезентативный (тёмный/пустой) угол исходника, и окно
+    вместо кадра показывает мутное пятно."""
+    big = _cover(im, w * 1.04, h * 1.04)
     dx = int((big.size[0] - w) * clamp(p))
     dy = int((big.size[1] - h) * (0.5 + 0.3 * (clamp(p) - 0.5)))
     dx = max(0, min(big.size[0] - int(w), dx))
@@ -208,7 +213,7 @@ def _naezd(p, k1=1.06):
     return 1.00 + (k1 - 1.00) * clamp(p)
 
 
-def _pop(t, dur, pop=0.6, edge_in=True, edge_out=True):
+def _pop(t, dur, pop=0.35, edge_in=True, edge_out=True):
     """Плавное появление/уход: ease-in-out, масштаб 0,96→1,00→0,96 и альфа 0→1→0.
     edge_in/edge_out=False — эта сторона не гаснет (стык со следующим/предыдущим планом
     того же окна — не появление из пустоты)."""
@@ -269,7 +274,12 @@ def okno(d, pos, idx, cx, cy, w, h, t, dur, border=GOLD, r=16, k1=1.06, edge_in=
          scene=None, occupied=()):
     """Окно в свободной зоне рисованной сцены: стоп-кадр с наездом+параллаксом, мягкой тенью
     и тонкой рамкой v1; появляется/уходит плавно. pos/idx — адресация по каталогу (см. шапку
-    файла); если записи нет — ничего не рисуется (лог «ВСТАВКА ПРОПУЩЕНА»)."""
+    файла); если записи нет — ничего не рисуется (лог «ВСТАВКА ПРОПУЩЕНА»).
+    ПОРЯДОК (его замечание 02.01 — подложка/рамка/тень не должны рисоваться раньше, чем кадр
+    реально загружен): сначала пробуем получить и собрать кадр целиком (_cover_parallax),
+    и ТОЛЬКО если это удалось — рисуем тень, вставляем кадр и обводим рамкой. Любая ошибка
+    на этом шаге (файла нет на раннере, битый стоп-кадр и т.п.) — окно не рисуется вовсе,
+    в лог идёт «ВСТАВКА ПРОПУЩЕНА: позиция N, сцена sNN»."""
     e = entry(pos, idx)
     if e is None:
         return
@@ -281,7 +291,15 @@ def okno(d, pos, idx, cx, cy, w, h, t, dur, border=GOLD, r=16, k1=1.06, edge_in=
     p = clamp(t / max(0.15, dur))
     scale = scale_pop * _naezd(p, k1)
     fw, fh = ws * scale, hs * scale
-    frame = _cover_parallax(_load(e["file"], boost=True), fw, fh, p).convert("RGBA")
+    try:
+        frame = _cover_parallax(_load(e["file"], boost=True), fw, fh, p).convert("RGBA")
+    except Exception as exc:
+        key = ("okno-fail", pos, idx)
+        if key not in _warned:
+            _warned.add(key)
+            print("ВСТАВКА ПРОПУЩЕНА: позиция %d, сцена %s (кадр не загрузился: %s)" %
+                  (pos, scene or "?", exc), flush=True)
+        return
     frame = _set_alpha_mult(frame, alpha)
     frame = _round_mask(frame, int(r * S * scale_pop))
     base = d._image
@@ -297,33 +315,50 @@ def _fade_edge(t, dur, edge=0.4):
     return min(seg(t, 0, edge), seg(dur - t, 0, edge))
 
 
-def fon(d, pos, idx, t, dur, dim=0.45, tone=(20, 60, 120)):
-    """Полный кадр ПОД рисованными элементами сцены — приглушён/тонирован, переток 0,4 с,
-    плашки v1 рисуются поверх как обычно (брифа таблица строка 14)."""
+def _fon_frame(pos, idx, scene, fn_name):
+    """Общий шаг для fon()/fon_polny(): получить запись каталога и реально загрузить кадр
+    ДО какой-либо отрисовки (его замечание 02.01 — подложка не рисуется раньше кадра).
+    Возвращает (entry, loaded_image) либо (None, None), если вставки нет или файл не
+    загрузился — в обоих случаях вызывающая функция не рисует вообще ничего."""
     e = entry(pos, idx)
     if e is None:
-        return
+        return None, None
     if e.get("nizkoe"):
-        raise AssertionError("realnoe.fon: низкое разрешение на весь экран запрещено — "
-                             "позиция %d файл %s" % (pos, e.get("file")))
+        raise AssertionError("realnoe.%s: низкое разрешение на весь экран запрещено — "
+                             "позиция %d файл %s" % (fn_name, pos, e.get("file")))
+    try:
+        im = _load(e["file"])
+    except Exception as exc:
+        key = ("fon-fail", pos, idx)
+        if key not in _warned:
+            _warned.add(key)
+            print("ВСТАВКА ПРОПУЩЕНА: позиция %d, сцена %s (кадр не загрузился: %s)" %
+                  (pos, scene or "?", exc), flush=True)
+        return None, None
+    return e, im
+
+
+def fon(d, pos, idx, t, dur, dim=0.45, tone=(20, 60, 120), scene=None):
+    """Полный кадр ПОД рисованными элементами сцены — приглушён/тонирован, переток 0,4 с,
+    плашки v1 рисуются поверх как обычно (брифа таблица строка 14)."""
+    e, im = _fon_frame(pos, idx, scene, "fon")
+    if e is None:
+        return
     p = clamp(t / max(0.15, dur))
-    frame = _cover(_load(e["file"]), W * S * _naezd(p), H * S * _naezd(p))
+    frame = _cover(im, W * S * _naezd(p), H * S * _naezd(p))
     frame = _dim_tone(frame, dim, tone).convert("RGBA")
     frame = _set_alpha_mult(frame, _fade_edge(t, dur))
     x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
     d._image.paste(frame, (-x0, -y0), frame)
 
 
-def fon_polny(d, pos, idx, t, dur):
+def fon_polny(d, pos, idx, t, dur, scene=None):
     """Полный кадр БЕЗ приглушения, 0,4 с переток (брифа таблица строки 1 и 5)."""
-    e = entry(pos, idx)
+    e, im = _fon_frame(pos, idx, scene, "fon_polny")
     if e is None:
         return
-    if e.get("nizkoe"):
-        raise AssertionError("realnoe.fon_polny: низкое разрешение на весь экран запрещено — "
-                             "позиция %d файл %s" % (pos, e.get("file")))
     p = clamp(t / max(0.15, dur))
-    frame = _cover(_load(e["file"]), W * S * _naezd(p), H * S * _naezd(p)).convert("RGBA")
+    frame = _cover(im, W * S * _naezd(p), H * S * _naezd(p)).convert("RGBA")
     frame = _set_alpha_mult(frame, _fade_edge(t, dur))
     x0, y0 = (frame.size[0] - W * S) // 2, (frame.size[1] - H * S) // 2
     d._image.paste(frame, (-x0, -y0), frame)
