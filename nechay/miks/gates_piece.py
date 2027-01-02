@@ -94,6 +94,8 @@ def main():
     rows = []
     ok = True
 
+    ME = _build_shots(piece)   # Kn.SHOTS этого куска — нужен для Г9/10/11/12(разделение)/13/14
+
     bright = [VG.brightness(p) for p in paths]
     g1_bad = [(t, b) for t, b in zip(secs, bright) if b < 25 or b > 235]
     rows.append(("Г1 яркость 25..235 (%d кадров)" % len(paths), "мин=%.1f макс=%.1f" % (min(bright), max(bright)),
@@ -109,11 +111,22 @@ def main():
                  "OK" if g6_ok else "БРАК: %s" % [(t, round(s, 2)) for t, s in zip(secs, shares) if s > 0.5]))
     ok &= g6_ok
 
-    stds = [(t, round(_smoothest_std(p), 2)) for t, p in zip(secs, paths)]
-    g12_bad = [x for x in stds if x[1] > 6.0]
+    # Г12 зерно — раздел 6 п.2 координатора: РАЗДЕЛЁН на «наши поля» (титры, затемнения, карты —
+    # std<=6, держим строго) и «живая хроника» (текстура самой плёнки/видео — std<=13, «принятый
+    # по факту диапазон варианта 12», см. докстринг engine._base). Кусок kind берём ME.ROW_AT(t)[1].
+    _SYNTHETIC_FIELD_KINDS = {"title", "word", "pechat", "silhouette", "narost", "plashki_gasnut",
+                               "map", "karta_ua", "credits", "cta", "kalendar", "lenta",
+                               "figury3", "slovo_nabor", "okna4"}
+    stds = []
+    for t, p in zip(secs, paths):
+        kind = ME.ROW_AT(t)[1]
+        lim = 6.0 if kind in _SYNTHETIC_FIELD_KINDS else 13.0
+        stds.append((t, kind, round(_smoothest_std(p), 2), lim))
+    g12_bad = [x for x in stds if x[2] > x[3]]
     g12_ok = not g12_bad
-    rows.append(("Г12 зерно: std гладкого блока 200x200 <=6", "макс=%.2f" % max(s for _, s in stds),
-                 "OK" if g12_ok else "БРАК: %s" % g12_bad))
+    rows.append(("Г12 зерно: std гладкого блока 200x200 <= 6 (наши поля) / 13 (живая хроника)",
+                 "макс=%.2f" % max(s[2] for s in stds),
+                 "OK" if g12_ok else "БРАК: %s" % [(t, kind, s, lim) for t, kind, s, lim in g12_bad]))
     ok &= g12_ok
 
     if len(paths) >= 50:
@@ -139,7 +152,6 @@ def main():
         rows.append(("%s" % g, why, "не применим: см. причину"))
 
     # ── Г10/Г11 — через engine.report() (раздел 6 п.3: «Г10 = Г16», «Г11 = сцена V001<=3 на кусок»)
-    ME = _build_shots(piece)
     rep = ME.report(piece.upper())
     rows.append(("Г10 (=Г16 по минутам: >=12 разных приёмов/60с, один<=2, не подряд, вспышка<=6)",
                   "итог Г16 по минутам (детали — выше по логу, блок «Г16 РЕЕСТР»)",
@@ -198,7 +210,7 @@ def main():
     # доп. отступ для всего FRAME_ELEMENTS (это сломало бы легитимный edge-to-edge split2), а как
     # граница кадра 0..W/0..H — простейшее прочтение раздела 6 п.3 по факту геометрии этого круга
     # (K2 даёт только карточки doc, не упирающиеся в край по построению t_gazeta/t_doc_screenshot).
-    from engine import W as _W, H as _H   # noqa
+    _W, _H = ME.W, ME.H
     g9_bad = []
     g9_n = 0
     for tproof in secs:
