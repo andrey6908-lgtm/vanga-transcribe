@@ -107,12 +107,17 @@ def _warm_cool_fix(im):
     h = hsv[:, :, 0] * (360.0 / 255.0)
     s = hsv[:, :, 1] / 255.0
     v = hsv[:, :, 2] / 255.0
-    m1 = (h >= 160) & (h <= 200) & (s > 0.15) & (v > 0.12)   # полоса гейта Г6 — правим жёстко (тон+сат)
+    # круг правки (координатор, разбор прогона 53322065679, п.3): остаток 0,58-0,64% на
+    # 62,5/75,5/77,5с (новый дрон-кадр 75-77с, замена перенасыщенного фото) — пиксели тона 160-200
+    # с v<=0,12 (тёмные, но формально sat>0,4) раньше не трогались вовсе; порог v снижен до >0,05
+    # (ловит более тёмные турецкие пиксели), цель по насыщенности ужесточена до <=0,10 (было 0,12,
+    # запас под гейт 0,4 кратно больше).
+    m1 = (h >= 160) & (h <= 200) & (s > 0.10) & (v > 0.05)   # полоса гейта Г6 — правим жёстко (тон+сат)
     m2 = (h > 200) & (h <= 240) & (s > 0.45) & (v > 0.12)    # шире, вне гейта — ТОЛЬКО сатурация, тон не трогаем
     if not (m1.any() or m2.any()):
         return im
     new_h = np.where(m1, h * 0.20 + 45.0 * 0.80, h)
-    new_s = np.where(m1, np.minimum(s, 0.12), s)
+    new_s = np.where(m1, np.minimum(s, 0.10), s)
     new_s = np.where(m2, np.minimum(new_s, 0.45), new_s)
     out = np.stack([new_h / (360.0 / 255.0), new_s * 255.0, v * 255.0], axis=-1)
     out = np.clip(out, 0, 255).astype(np.uint8)
@@ -902,44 +907,84 @@ def _contrast_of(im, box, color):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def _smoothest_std_in_box(im, box, inset=55, block=200, step=50):
+def _dilate_mask(mask, r=3):
+    """расширить булеву маску на r px по каждой оси (допуск «+3 px» раздела 8 круг2 п.1) — без
+    scipy: OR сдвинутых копий по окну [-r,r] на обеих осях."""
+    out = mask.copy()
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            if dy == 0 and dx == 0:
+                continue
+            shifted = np.roll(np.roll(mask, dy, axis=0), dx, axis=1)
+            out |= shifted
+    return out
+
+
+def _smoothest_std_in_box(im, box, inset=55, exclude_color=None, tol=40):
     """std самого гладкого блока ВНУТРИ зоны тени, но НЕ по всей box (там феттер-края ещё
     просвечивают хроникой) — раздел 8 круг правки (координатор, п.2): «замер должен идти внутри
-    области тени soft_shade, где непрозрачность >=0,6», т.е. в плато растушёвки, не на спаде."""
+    области тени soft_shade, где непрозрачность >=0,6», т.е. в плато растушёвки, не на спаде.
+    Круг правки 2 (прогон 53322065679, std «фона» 55-69 вместо прежних 8-10): box — это ЗОНА
+    ТЕКСТА, внутри неё всегда сами буквы (контраст amber/тень и ЕСТЬ «зерно», это не брак фона) —
+    exclude_color маскирует пиксели цвета текста (допуск 40 + расширение маски на 3px по краю
+    глифов, координатор п.1), std меряется ТОЛЬКО по фоновым (не-буквенным) пикселям. Блок 200x200,
+    если зона мала после inset — 120x120 (п.1)."""
     x0, y0, x1, y1 = [int(v) for v in box]
     x0, y0, x1, y1 = x0 + inset, y0 + inset, x1 - inset, y1 - inset
     x0, y0 = max(0, x0), max(0, y0)
     x1, y1 = min(W, x1), min(H, y1)
     if x1 <= x0 or y1 <= y0:
         return 0.0
-    g = np.asarray(im.convert("L"), np.float32)
-    bw, bh = min(block, x1 - x0), min(block, y1 - y0)
+    rgb = np.asarray(im.convert("RGB").crop((x0, y0, x1, y1)), np.float32)
+    g = rgb.mean(axis=2)
+    if exclude_color is not None:
+        col = np.array(exclude_color, np.float32)
+        text_mask = (np.abs(rgb - col[None, None, :]) <= tol).all(axis=2)
+        text_mask = _dilate_mask(text_mask, r=3)
+        g = np.where(text_mask, np.nan, g)
+    h, w = g.shape
+    block = 200 if (w >= 200 and h >= 200) else 120
+    step = max(20, block // 4)
+    bw, bh = min(block, w), min(block, h)
     if bw < 4 or bh < 4:
-        return 0.0
+        vals = g[~np.isnan(g)]
+        return float(vals.std()) if vals.size else 0.0
     best = None
-    for yy in range(y0, y1 - bh + 1, max(1, step)):
-        for xx in range(x0, x1 - bw + 1, max(1, step)):
-            s = float(g[yy:yy + bh, xx:xx + bw].std())
+    for yy in range(0, h - bh + 1, step):
+        for xx in range(0, w - bw + 1, step):
+            blk = g[yy:yy + bh, xx:xx + bw]
+            vals = blk[~np.isnan(blk)]
+            if vals.size < 0.5 * blk.size:   # блок в основном из букв — не годится для «фона»
+                continue
+            s = float(vals.std())
             if best is None or s < best:
                 best = s
     if best is None:
-        best = float(g[y0:y1, x0:x1].std())
+        vals = g[~np.isnan(g)]
+        best = float(vals.std()) if vals.size else 0.0
     return best
 
 
 def _soft_shade_measured(im, box, color, feather=110, start=0.55, step=0.1, cap=0.85, target=4.5, grain_cap=6.0):
     """раздел 8 п.7 брифа: непрозрачность тени под текстом — ПО ЗАМЕРУ (рисуем -> меряем -> +0.1,
     максимум 0.85), пока контраст Г8 >=4,5:1 И зерно Г12 <=6 ОДНОВРЕМЕННО не константой (круг
-    правки — разбор координатора прогона 53318957152, пп.2/7)."""
+    правки — разбор координатора прогонов 53318957152/53322065679, пп.2/7/8.2): если на максимуме
+    непрозрачности контраст всё ещё мал — кегль текста НЕ трогаем, расширяем саму зону тени на
+    40 px (координатор, круг2 п.2), не шрифт."""
     op = start
     shaded = _soft_shade(im, box, opacity=op, feather=feather)
     tries = 0
     inset = int(feather * 0.5)
     while tries < 6 and op < cap and (
-            _contrast_of(shaded, box, color) < target or _smoothest_std_in_box(shaded, box, inset=inset) > grain_cap):
+            _contrast_of(shaded, box, color) < target
+            or _smoothest_std_in_box(shaded, box, inset=inset, exclude_color=color) > grain_cap):
         op = min(cap, op + step)
         tries += 1
         shaded = _soft_shade(im, box, opacity=op, feather=feather)
+    if _contrast_of(shaded, box, color) < target:
+        x0, y0, x1, y1 = box
+        wide_box = (x0 - 40, y0 - 40, x1 + 40, y1 + 40)
+        shaded = _soft_shade(im, wide_box, opacity=cap, feather=feather + 20)
     return shaded
 
 

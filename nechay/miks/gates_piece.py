@@ -130,7 +130,7 @@ def main():
             zones = ME.TEXT_ZONES(t) or []
             if zones:
                 im_rgb = Image.open(p).convert("RGB")
-                s = max(ME._smoothest_std_in_box(im_rgb, box, inset=55) for box, _ in zones)
+                s = max(ME._smoothest_std_in_box(im_rgb, box, inset=55, exclude_color=color) for box, color in zones)
                 stds.append((t, kind, round(s, 2), lim))
                 continue
         stds.append((t, kind, round(_smoothest_std(p), 2), lim))
