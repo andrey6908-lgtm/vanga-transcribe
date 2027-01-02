@@ -34,9 +34,12 @@ jobs:
           curl -fL "$BLENDER_URL" -o /tmp/blender.tar.xz
           tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
 
-      - name: ffmpeg и Pillow
+      - name: ffmpeg, Pillow и системные библиотеки Blender (headless)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 \
+            libxkbcommon0 libxkbcommon-x11-0 libsm6 libxrandr2 libxfixes3 \
+            libxcursor1 libxinerama1 libxxf86vm1 >/dev/null
           pip install -q pillow
 
       - name: список клипов
