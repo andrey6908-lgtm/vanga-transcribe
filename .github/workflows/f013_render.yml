@@ -55,6 +55,9 @@ jobs:
           [ -f f013_cuts.tar ] && tar xf f013_cuts.tar -C archiv && rm -f f013_cuts.tar
           for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "f013_photo.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
           [ -f f013_photo.tar ] && tar xf f013_photo.tar -C archiv && rm -f f013_photo.tar
+          for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "f013_scans.tar" -D . --clobber && break; sleep 15; done
+          mkdir -p archiv/scans
+          [ -f f013_scans.tar ] && tar xf f013_scans.tar -C archiv/scans && rm -f f013_scans.tar
           echo "--- archiv файлов всего: $(find archiv -type f | wc -l) ---"
           find archiv -type f | sort > ../out_asset_listing.txt || true
           gh release download f013-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан — рендер будет без голоса"
