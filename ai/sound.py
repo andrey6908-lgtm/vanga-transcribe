@@ -10,6 +10,11 @@ import numpy as np
 from timeline import build
 
 SR = 48000
+# общий коэффициент звукового дизайна эффектов (свуши, щелчки, тики, удары, подъёмы — всё,
+# что не голос и не музыка), по образцу vvp/sound.py и infl/sound.py (его слово 01.01.2027:
+# «эффекты 50%», перенесено сюда координатором 02.01, commit 129cfd8).
+# Правится одним числом, музыку и голос не трогает.
+SFX_GAIN = 0.5
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 CLIPS = os.path.join(HERE, "voice", "clips")
@@ -356,16 +361,55 @@ def sfx(total, tl):
 
 
 def voice(total, tl):
-    """Голос: каждая реплика ставится на своё место таймлайна."""
+    """Голос: каждая реплика ставится на своё место таймлайна.
+    ГЕЙТ (перенесено координатором 02.01 из infl/sound.py, commit 129cfd8, по образцу
+    vvp/sound.py, его слово после «в комби нет озвучки»): число прочитанных клипов обязано
+    совпасть с числом реплик — иначе «голос собран» печатается по факту над тишиной, а мы
+    узнаём об этом только по уху. Пустой/нечитаемый mp3 — тоже «не найден»."""
     n = int(total * SR)
     buf = np.zeros(n, dtype=np.float32)
+    found, missing = 0, []
     for b in tl:
         p = os.path.join(CLIPS, "seg_%03d.mp3" % b["n"])
+        if not os.path.exists(p) or os.path.getsize(p) < 500:
+            missing.append(b["n"])
+            continue
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                              capture_output=True).stdout
         x = np.frombuffer(raw, dtype=np.float32).copy()
+        if len(x) < int(0.3 * SR):
+            missing.append(b["n"])
+            continue
         place(buf, x, b["voice_at"], 1.0)
+        found += 1
+    if found != len(tl):
+        sys.exit("ГОЛОС: найдено %d клипов из %d (нет: %s)" % (found, len(tl), ",".join(map(str, missing))))
     return buf
+
+
+def _dbfs(x):
+    r = float(np.sqrt(np.mean(x.astype(np.float64) ** 2))) + 1e-12
+    return 20.0 * np.log10(r)
+
+
+def check_voice_band(voc, tl, floor_db=-30.0):
+    """Гейт после сборки голоса (перенесено координатором 02.01 из infl/sound.py, commit
+    129cfd8): в полосе 300-3400 Гц (речевая) уровень в окне КАЖДОЙ реплики не ниже floor_db
+    — иначе это не голос, а тишина/музыка, которую приняли за «собранный» голос (по образцу
+    vvp/sound.py, тот же баг в vvpk_concat 53162297820)."""
+    band = hp(lp(voc, 3400.0), 300.0)
+    worst_n, worst_db = None, None
+    for b in tl:
+        i0 = int(b["voice_at"] * SR)
+        i1 = min(len(band), int((b["voice_at"] + b["voice_dur"]) * SR))
+        if i1 <= i0:
+            continue
+        lvl = _dbfs(band[i0:i1])
+        if worst_db is None or lvl < worst_db:
+            worst_n, worst_db = b["n"], lvl
+        if lvl < floor_db:
+            sys.exit("ГОЛОС: реплика %d в полосе 300-3400 Гц %.1f dBFS (порог %.0f)" % (b["n"], lvl, floor_db))
+    print("голос, полоса 300-3400 Гц: худшая реплика %s — %.1f dBFS" % (worst_n, worst_db), flush=True)
 
 
 def duck(mus, voc, amount=0.68, attack=0.08, release=0.5):
@@ -384,6 +428,7 @@ def main():
     print("звук: %.1f с" % total, flush=True)
     voc = voice(total, tl)
     print("голос собран", flush=True)
+    check_voice_band(voc, tl)
     mus = music(total, tl)
     print("музыка собрана", flush=True)
     fx = sfx(total, tl)
@@ -394,7 +439,11 @@ def main():
     voc = voc[:n]; mus = mus[:n]; fx = fx[:n]
     voc = voc / (np.percentile(np.abs(voc), 99.5) + 1e-9) * 0.62
     mus = mus / (np.percentile(np.abs(mus), 99.5) + 1e-9) * 0.20
-    fx = fx / (np.percentile(np.abs(fx), 99.9) + 1e-9) * 0.20
+    # SFX_GAIN=0.5 по умолчанию ровно воспроизводит прежний уровень 0.20 (правка 27.12,
+    # «тише», см. feedback_quiet_sound_design_explainers.md) — координатор 02.01 запускает
+    # concat именно с SFX_GAIN=0.5, поэтому знаменатель 0.5 ничего не меняет, пока это число
+    # не тронут отдельно.
+    fx = fx / (np.percentile(np.abs(fx), 99.9) + 1e-9) * 0.20 * (SFX_GAIN / 0.5)
     mus = duck(mus, voc)
     mix = voc + mus + fx
     # лёгкая стерео-ширина для музыки и эффектов, голос по центру
