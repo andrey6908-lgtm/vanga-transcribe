@@ -1,0 +1,28 @@
+name: petuh_listy
+# ПЕТУХ ДЛЯ БОРИСА: посекундные контактные листы кусков хроники из релиза petuh (tar по входу) → listy_<tar>.tar
+on:
+  workflow_dispatch:
+    inputs:
+      tar: {description: "имя тарбола с кусками в релизе petuh", default: "hronika1.tar"}
+permissions:
+  contents: write
+jobs:
+  l:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
+          gh release download petuh -R ${{ github.repository }} -p "${{ inputs.tar }}" && mkdir h && tar xf "${{ inputs.tar }}" -C h && mkdir listy
+          for f in h/*.mp4; do n=$(basename "$f" .mp4); d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "$n $d $(ffprobe -v error -select_streams v -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$f")" >> listy/razmery.txt
+            ffmpeg -v error -i "$f" -vf "fps=1,scale=480:-2,drawtext=text='%{pts\:hms}':x=8:y=8:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.6,tile=5x100" -frames:v 1 -q:v 4 "listy/$n.jpg" -y; done
+          python3 - <<'PY'
+          # обрезать пустой хвост плитки (tile 5x100 даёт чёрный низ)
+          from PIL import Image, ImageChops; import glob
+          for p in glob.glob('listy/*.jpg'):
+              im=Image.open(p); bg=Image.new(im.mode, im.size, (0,0,0)); bbox=ImageChops.difference(im,bg).getbbox()
+              if bbox: im.crop((0,0,im.width,bbox[3])).save(p, quality=85)
+          PY
+          tar cf "listy_${{ inputs.tar }}" listy && gh release upload petuh "listy_${{ inputs.tar }}" -R ${{ github.repository }} --clobber; cat listy/razmery.txt
