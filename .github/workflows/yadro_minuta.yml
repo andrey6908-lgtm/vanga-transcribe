@@ -1,0 +1,42 @@
+name: yadro_minuta
+# Общая проба отрезка любого фильма на ядре yadro: окно a:b со звуком (out/KUSOK_*.mp4) + контактный лист
+# 1 кадр/с того же окна + крупный лист по планам. Результат — в релиз <reliz>-minuta (clobber).
+on:
+  workflow_dispatch:
+    inputs:
+      proekt: {description: "путь к proekt.json", required: true}
+      okno: {description: "окно a:b в секундах фильма", default: "0:65"}
+      shag_lista: {description: "шаг контактного листа, с", default: "1"}
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  KINO_PROEKT: ${{ inputs.proekt }}
+jobs:
+  minuta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: python3 -m yadro.imena
+      - run: python3 -m yadro.materialy
+      - name: проверки до рендера (гейт)
+        run: python3 -m yadro.proverki
+      - name: окно со звуком
+        run: python3 -m yadro.render --okno "${{ inputs.okno }}" --zvuk
+      - name: лист окна (кадр каждые N с) и крупный лист по планам
+        run: |
+          python3 -m yadro.render --proba "${{ inputs.shag_lista }}" --okno "${{ inputs.okno }}"
+          python3 -m yadro.render --krupno --okno "${{ inputs.okno }}"
+      - name: выложить mp4 и листы в релиз <reliz>-minuta
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          from yadro.proekt import P
+          from yadro import relizy
+          fayly = sorted(glob.glob(os.path.join(P.out, "*.mp4")) + glob.glob(os.path.join(P.out, "*.jpg")) + glob.glob(os.path.join(P.out, "*.png")))
+          if not fayly: raise SystemExit("МИНУТА: в out/ пусто")
+          relizy.vylozhit(P.reliz("minuta"), [c for f in fayly for c in relizy.razrezat(f)])
+          print("МИНУТА: выложено", len(fayly), "файлов в", P.reliz("minuta"))
+          PY
