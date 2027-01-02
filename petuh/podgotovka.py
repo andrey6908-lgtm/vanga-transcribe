@@ -14,7 +14,7 @@ for k in J["kadry"]:
     if not k.get("klip"): continue
     p = nayti(k["klip"]); dur = k["t1"] - k["t0"]
     if not p:
-        if k.get("zapas"): print("НЕТ КУСКА", k["klip"], "→ запасной вид", k["zapas"]); k["vid"] = k["zapas"]; k.pop("klip"); continue
+        if k.get("zapas"): print("НЕТ КУСКА", k["klip"], "→ запасной вид", k["zapas"]); k["vid"] = k["zapas"]; k.pop("klip"); k.pop("src", None); continue
         sys.exit("НЕТ КУСКА %s и нет запасного вида — стоп" % k["klip"])
     k["fayl"] = os.path.basename(p)
     if k["vid"] == "foto":
