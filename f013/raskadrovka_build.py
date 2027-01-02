@@ -1,0 +1,581 @@
+#!/usr/bin/env python3
+"""F013 «СССР вернётся» — raskadrovka_build.py (БРИФ-10, п.2). Собирает f013/raskadrovka.json
+из $F/docs/РАСКАДРОВКА.md (источник истины) + тайминг реплик.
+
+До появления f013/voice/timing.json тайминг реплик — ЗАГЛУШКА: метки времени из
+$F/docs/СЦЕНАРИЙ-v3.md (колонка «**N · m:ss · ГОЛОС**», расставлены не на каждой реплике —
+только на «поворотах»; реплики между метками делят интервал поровну), общая длина фильма
+13:33 — правый край. Врезки/паузы/титры берут длины ПРЯМО из РАСКАДРОВКИ (они записаны в
+секундах, не весами) — тайминг-заглушка им не нужна. После того как voice/timing.json
+появится — пересобрать тем же скриптом с --timing f013/voice/timing.json (переключает
+источник длин обычных реплик на настоящий).
+
+Запуск (локально — нужны docs на H:):
+    python3 raskadrovka_build.py [--timing voice/timing.json] [--out raskadrovka.json]
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import kuski as K
+import tablo as TB
+
+F = K.F
+DOCS = K.DOCS
+
+# ──────────────────────────────────────────────────────── вспомогательное
+
+def load_kuski_index():
+    path = os.path.join(HERE, 'kuski.json')
+    data = json.load(open(path, encoding='utf-8'))
+    idx = {}
+    for e in data:
+        idx[(e['src_file'], round(e['s0'], 2), round(e['s1'], 2))] = e
+    return idx
+
+
+COUNTRY_ISO = {
+    'литва': 'LTU', 'латвия': 'LVA', 'эстония': 'EST', 'россия': 'RUS', 'белоруссия': 'BLR',
+    'казахстан': 'KAZ', 'армения': 'ARM', 'киргизия': 'KGZ', 'украина': 'UKR', 'грузия': 'GEO',
+    'молдавия': 'MDA', 'сербия': 'SRB',
+}
+CITY_LONLAT = {
+    'москва': (37.62, 55.75), 'рига': (24.10, 56.95), 'тбилиси': (44.79, 41.72),
+    'киев': (30.52, 50.45), 'крым': (34.10, 45.05), 'астана': (71.43, 51.18),
+    'ереван': (44.51, 40.18), 'минск': (27.57, 53.90), 'алма-ата': (76.95, 43.24),
+    'дублин': (-6.26, 53.35), 'душанбе': (68.78, 38.54),
+}
+
+# ──────────────────────────────────────────────────────── тайминг-заглушка
+
+SCEN_MARK_RE = re.compile(r'\*\*(\d+)([A-ZА-Я]?)\s*·\s*(\d+):(\d+)\s*·\s*[А-Я]+\*\*')
+TOTAL_RUNTIME = 13 * 60 + 33.0
+
+
+def load_timing_stub(scenario_text):
+    marks = []
+    for m in SCEN_MARK_RE.finditer(scenario_text):
+        n = int(m.group(1))
+        t0 = int(m.group(3)) * 60 + int(m.group(4))
+        marks.append((n, float(t0)))
+    marks.sort()
+    return marks
+
+
+def reprica_span(marks, n, max_n):
+    """[t0,t1) для реплики n — интерполяция между известными метками (заглушка)."""
+    # ближайшая метка <= n и ближайшая метка > n
+    lo = None; hi = None
+    for (mn, mt) in marks:
+        if mn <= n: lo = (mn, mt)
+        if mn > n and hi is None: hi = (mn, mt)
+    lo = lo or (1, 0.0)
+    hi = hi or (max_n + 1, TOTAL_RUNTIME)
+    span = hi[1] - lo[1]
+    count = hi[0] - lo[0]
+    if count <= 0: count = 1
+    step = span / count
+    t0 = lo[1] + (n - lo[0]) * step
+    t1 = t0 + step
+    return t0, t1
+
+
+def load_timing_json(path):
+    data = json.load(open(path, encoding='utf-8'))
+    by_id = {d['id']: d for d in data}
+    return by_id
+
+
+# ──────────────────────────────────────────────────────── разбор плана (DSL)
+
+SHOT_RE = re.compile(r'\[([^\]]+)\]')
+
+
+def parse_shot_bracket(raw):
+    """'[w|BASE|OVERLAYS|SOUND]' -> (weight_str, base_str, overlays_str, sound_str)."""
+    parts = raw.split('|')
+    while len(parts) < 4:
+        parts.append('')
+    return parts[0].strip(), parts[1].strip(), parts[2].strip(), parts[3].strip()
+
+
+def parse_weight(w):
+    """вес: 'N с' -> абсолютные секунды (float, is_abs=True); иначе целое -> пропорциональный вес."""
+    m = re.match(r'([\d,.]+)\s*с', w)
+    if m:
+        return float(m.group(1).replace(',', '.')), True
+    try:
+        return float(w), False
+    except ValueError:
+        return 1.0, False
+
+
+LAST_BASE_TOKEN_RE = re.compile(r'(?:^|(?<=\s))(?:V|P|T|Z|SPLIT):')
+
+
+def pick_last_base(base_str):
+    """«занято»-цепочки: берём ПОСЛЕДНИЙ V:/P:/T:/Z:/SPLIT: токен в строке (правило #15 БРИФ-10)."""
+    idxs = [m.start() for m in LAST_BASE_TOKEN_RE.finditer(base_str)]
+    if not idxs:
+        return base_str.strip()
+    return base_str[idxs[-1]:].strip()
+
+
+_LAYOUT_CYCLE = ['ekran', 'naklon', 'televizor', 'polosa']
+_layout_state = {'last': None}
+
+
+def next_layout(forced=None):
+    if forced:
+        _layout_state['last'] = forced
+        return forced
+    allowed = [l for l in _LAYOUT_CYCLE if l != _layout_state['last']]
+    pick = allowed[0]
+    _layout_state['last'] = pick
+    return pick
+
+
+_zone_state = {'last': 'bottom'}
+
+
+def next_text_zone():
+    _zone_state['last'] = 'top' if _zone_state['last'] == 'bottom' else 'bottom'
+    return _zone_state['last']
+
+
+def resolve_video_base(spec, sources, pieces, kuski_idx, unresolved, report):
+    """'V:label:spec' (без 'V:') -> base dict видео, опираясь на kuski.json (cut_file/cut_start)."""
+    label, _, rest = spec.partition(':')
+    rest2 = rest
+    flags = {}
+    if ' без звука' in rest2:
+        flags['no_sound'] = True
+        rest2 = rest2.replace(' без звука', '')
+    # срезать пояснения в скобках/после второй запятой, если остались
+    rest2 = re.split(r'\s*\(', rest2, maxsplit=1)[0].strip()
+    finfo = sources.get(label)
+    if not finfo:
+        unresolved.append(('vid', label, spec))
+        return None, flags
+    tm = re.match(r'([\d.:]+)\s*-\s*([\d.:]+)', rest2)
+    if tm:
+        try:
+            s0, s1 = K.parse_time(tm.group(1)), K.parse_time(tm.group(2))
+        except ValueError:
+            unresolved.append(('vid_time', label, spec)); return None, flags
+    else:
+        code = rest2.split()[0] if rest2.split() else rest2
+        d = pieces.get(K.ALIASES.get(label, label), {})
+        if code not in d:
+            unresolved.append(('vid_code', label, spec)); return None, flags
+        s0, s1 = d[code]
+    key = (finfo['file'], round(s0, 2), round(s1, 2))
+    entry = kuski_idx.get(key)
+    if not entry:
+        unresolved.append(('vid_kuski', label, spec)); return None, flags
+    local_s0 = max(0.0, s0 - entry['cut_start'])
+    low_res = finfo['container'] != 'none'
+    base = {
+        'type': 'video', 'asset': entry['id'], 's0': round(local_s0, 3),
+        'crop': _crop_dict(finfo['crop']), 'motion': 'zoom_in',
+    }
+    if low_res:
+        forced = finfo['container'] if finfo['container'] in ('televizor', 'polosa') else None
+        base['layout'] = next_layout(forced)
+        if forced:
+            base['layout_forced'] = True   # источник с тяжёлым брендингом — контейнер жёстко задан
+            # докой (put25/sg99/fury); «не дважды подряд» тут не применяется — другого выбора нет
+    else:
+        base['full'] = True
+    base['_label'] = label
+    return base, flags
+
+
+def _crop_dict(crop):
+    top, bottom, left, right = crop
+    if not any(crop):
+        return None
+    return {'x': left, 'y': top, 'w': max(0.05, 1 - left - right), 'h': max(0.05, 1 - top - bottom)}
+
+
+PHOTO_MOTION = {
+    'наезд': 'zoom_in', 'отъезд': 'zoom_out', 'проезд': 'pan_l',
+    'отпечаток': 'zoom_in', 'медленный наезд': 'zoom_in', 'медленный отъезд': 'zoom_out',
+}
+
+
+def resolve_photo_base(spec):
+    """'P:filename слово слово' -> base dict фото."""
+    rest = spec[2:] if spec.startswith('P:') else spec
+    rest = re.split(r'\s*\(', rest, maxsplit=1)[0].strip()
+    toks = rest.split(None, 1)
+    fname = toks[0] if toks else rest
+    desc = toks[1] if len(toks) > 1 else ''
+    motion = 'zoom_in'
+    for k, v in PHOTO_MOTION.items():
+        if k in desc:
+            motion = v; break
+    return {'type': 'photo', 'asset': fname, 'motion': motion}
+
+
+def resolve_tablo_base(spec):
+    state = spec[2:] if spec.startswith('T:') else spec
+    state = state.split()[0].strip()
+    cam = (TB.STATES.get(state) or {}).get('cam', 'B')
+    return {'type': 'tablo', 'state': state, 'cam': cam}
+
+
+def resolve_zal_base(spec, block):
+    desc = spec[2:] if spec.startswith('Z:') else spec
+    if 'распахива' in desc or 'открыт' in desc:
+        return {'type': 'chemodany', 'open': 1.0}
+    if 'захлопыва' in desc or 'уезжают' in desc:
+        return {'type': 'chemodany', 'open': 0.0}
+    return {'type': 'zal', 'cam': 'B', 'lyudi': 1.0}
+
+
+def build_base(base_str, sources, pieces, kuski_idx, unresolved, report, block):
+    eff = pick_last_base(base_str)
+    if eff.startswith('SPLIT:'):
+        m = list(re.finditer(r'V:\S+', eff))
+        parts = []
+        for mm in m[:2]:
+            b, _ = resolve_video_base(mm.group(0)[2:], sources, pieces, kuski_idx, unresolved, report)
+            parts.append(b or {'type': 'none'})
+        while len(parts) < 2:
+            parts.append({'type': 'none'})
+        return {'type': 'split', 'left': parts[0], 'right': parts[1]}, {}
+    if eff.startswith('V:'):
+        return resolve_video_base(eff[2:], sources, pieces, kuski_idx, unresolved, report)
+    if eff.startswith('P:'):
+        return resolve_photo_base(eff), {}
+    if eff.startswith('T:'):
+        return resolve_tablo_base(eff), {}
+    if eff.startswith('Z:'):
+        return resolve_zal_base(eff, block), {}
+    if eff.startswith('KARTA'):   # "KARTA во весь кадр: ..." как БАЗА (БРИФ-10, п.2) — движок
+        # f013 не умеет карту-базу отдельно от оверлея; простейший вариант (решено по умолчанию):
+        # фон "none", сама карта — первым оверлеем (уже большая по умолчанию, не size=small).
+        return {'type': 'none'}, {'extra_overlay': build_karta(eff)}
+    if eff.startswith('DOK:'):   # DOK как БАЗА (редко — скан занимает кадр целиком поверх затемнения)
+        file_code = eff[4:].split(':', 1)[0].strip()
+        scans_map_local = report.get('_scans_map', {})
+        asset = scans_map_local.get(file_code)
+        motion = 'zoom_out' if 'отъезд' in eff else 'zoom_in'
+        if asset:
+            return {'type': 'photo', 'asset': asset, 'motion': motion, 'darken': 0.2}, {}
+        unresolved.append(('dok_base_no_scan', file_code, base_str))
+        return {'type': 'none'}, {}
+    unresolved.append(('base_unknown', eff, base_str))
+    return {'type': 'none'}, {}
+
+
+OV_TOKEN_RE = re.compile(r'^(SLOVO|CHISLO|PLASHKA|DOK|KARTA|IKON|2D|DIAG|CAP)\s*:?\s*(.*)$', re.S)
+
+# реальные имена из ikon13.ICONS (набор f009, см. БРИФ-10 п.2 — «если иконки нет в наборе,
+# взять ближайшую и записать в отчёт», см. icons_fallback ниже).
+ICON_KEYWORDS = {
+    'часы': 'clock_midnight', 'чемодан': 'archive_box', 'кресло': 'two_chairs',
+    'лупа': 'magnifier', 'весы': 'scales', 'флаг': 'flag_rf', 'календарь': 'calendar',
+    'микрофон': 'mic', 'стрелк': 'arrow_hand', 'касса': 'ballot_box', 'наушник': 'mic',
+    'печать': 'stamp_forbidden', 'штамп': 'stamp_forbidden', 'ручка': 'pen_sign',
+    'подпис': 'pen_sign', 'перо': 'pen_sign', 'замок': 'lock', 'граница': 'border_post',
+    'шлагбаум': 'barrier', 'рукопожат': 'handshake', 'книга': 'book', 'самолёт': 'plane',
+    'молоток судьи': 'gavel', 'судья': 'gavel', 'люди': 'people_row', 'человек': 'person_rising',
+    'силуэт': 'head_silhouette', 'папка': 'folder', 'газета': 'newspaper_line',
+    'бюллетень': 'ballot_box', 'урна': 'ballot_box', 'стена': 'wall', 'стекло': 'glass_whole',
+    'разбит': 'glass_cracked', 'бумажная лента': 'film_reel', 'телетайп': 'typewriter',
+    'кольцо': 'ballot_box',
+}
+ICON_FALLBACK = 'question_mark'
+
+
+def build_overlays(overlays_str, sound_str, base, is_vrezka, scans_map, report):
+    out = []
+    if not overlays_str or overlays_str == '—':
+        return out
+    for token in overlays_str.split(';'):
+        token = token.strip()
+        if not token:
+            continue
+        m = OV_TOKEN_RE.match(token)
+        if not m:
+            report['unresolved_overlays'].append(token)
+            continue
+        kind, body = m.group(1), m.group(2).strip()
+        if kind == 'SLOVO':
+            red = '2037' in body or 'красн' in body
+            out.append({'type': 'tablo_slovo', 'text': re.split(r'\s*\(', body)[0], 'frac_h': 0.065,
+                        'zone': next_text_zone(), 'red': red})
+        elif kind == 'CHISLO':
+            red = '2037' in body
+            out.append({'type': 'tablo_chislo', 'text': re.split(r'\s*\(', body)[0], 'frac_h': 0.09,
+                        'zone': next_text_zone(), 'red': red})
+        elif kind == 'PLASHKA':
+            out.append({'type': 'tablo_plashka', 'text': body, 'frac_h': 0.045, 'zone': 'bl'})
+        elif kind == 'DOK':
+            file_code = body.split(':', 1)[0].strip()
+            asset = scans_map.get(file_code)
+            if not asset:
+                report['unresolved_overlays'].append('DOK:' + file_code + ' (скан не найден)')
+            ov = {'type': 'dokument', 'pos': 'right', 'style': 'podlet'}
+            if asset:
+                ov['asset'] = asset
+            out.append(ov)
+        elif kind == 'KARTA':
+            out.append(build_karta(body))
+        elif kind == 'IKON':
+            name = None
+            low = body.lower()
+            for kw, icon_name in ICON_KEYWORDS.items():
+                if kw in low:
+                    name = icon_name; break
+            if name is None:
+                report['icons_fallback'].append(body)
+                name = ICON_FALLBACK
+            out.append({'type': 'ikonka', 'name': name})
+        elif kind == '2D':
+            out.append(build_2d(body))
+        elif kind == 'DIAG':
+            if base.get('type') == 'video':
+                out.append({'type': 'diagramma', 'asset': base.get('asset'), 's0': base.get('s0', 0.0)})
+        elif kind == 'CAP':
+            out.append({'type': 'caption', 'who': body})
+    return out
+
+
+def build_karta(desc):
+    low = desc.lower()
+    countries = [code for name, code in COUNTRY_ISO.items() if name in low]
+    point = None
+    for name, (lo, la) in CITY_LONLAT.items():
+        if name in low:
+            point = {'lon': lo, 'lat': la, 'name': name}; break
+    if countries:
+        return {'type': 'karta', 'style': 'zona', 'countries': countries}
+    if point:
+        return {'type': 'karta', 'style': 'kolco', 'points': [point]}
+    return {'type': 'karta', 'style': 'kolco', 'points': [{'lon': 37.62, 'lat': 55.75, 'name': 'москва'}]}
+
+
+def build_2d(desc):
+    low = desc.lower()
+    if 'лент' in low or 'отматыва' in low or 'перемот' in low:
+        return {'type': 'chislo', 'mode': 'lenta', 'years': []}
+    if 'листк' in low or 'карточ' in low or 'календар' in low:
+        return {'type': 'chislo', 'mode': 'listki', 'items': [desc[:20]]}
+    if 'стрелк' in low:
+        return {'type': 'strelki'}
+    if 'шкала' in low or 'весы' in low:
+        return {'type': 'shkala'}
+    if 'волна' in low or 'звук' in low:
+        return {'type': 'volna'}
+    return {'type': 'kartochki', 'items': [desc[:20]]}
+
+
+def load_scans_map(raskadrovka_text):
+    m = re.search(r'Сканы:\s*(.+?)\n', raskadrovka_text)
+    out = {}
+    if not m:
+        return out
+    for item in m.group(1).split(' · '):
+        mm = re.match(r'^([A-ZА-Я0-9]+)\s*=\s*(\S+)', item.strip())
+        if mm:
+            fname = mm.group(2)
+            if fname.endswith('.pdf') or fname.endswith('.html'):
+                continue  # рендерятся отдельным workflow (п.1) — пока недоступны
+            out[mm.group(1)] = fname
+    return out
+
+
+# ──────────────────────────────────────────────────────── основной проход
+
+BLOCK_HEAD_RE = re.compile(r'(?m)^## БЛОК (\d+)')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--timing', default=None)
+    ap.add_argument('--out', default=os.path.join(HERE, 'raskadrovka.json'))
+    args = ap.parse_args()
+
+    raskadrovka_text = open(os.path.join(DOCS, 'РАСКАДРОВКА.md'), encoding='utf-8').read()
+    kuski_text = open(os.path.join(DOCS, 'КУСКИ-РЕЖИССЁР.md'), encoding='utf-8').read()
+    scenario_text = open(os.path.join(DOCS, 'СЦЕНАРИЙ-v3.md'), encoding='utf-8').read()
+
+    sources = K.load_sources(raskadrovka_text)
+    pieces = K.load_pieces(kuski_text)
+    kuski_idx = load_kuski_index()
+    scans_map = load_scans_map(raskadrovka_text)
+    marks = load_timing_stub(scenario_text)
+    max_n = max(n for n, _ in marks) if marks else 112
+
+    timing_by_id = load_timing_json(args.timing) if args.timing else None
+
+    plans = K.split_into_plans(raskadrovka_text)
+    # номер блока для каждого плана — по позиции относительно заголовков "## БЛОК N"
+    block_heads = [(m.start(), int(m.group(1))) for m in BLOCK_HEAD_RE.finditer(raskadrovka_text)]
+
+    def block_for_pos(pos):
+        cur = 1
+        for start, n in block_heads:
+            if start <= pos:
+                cur = n
+            else:
+                break
+        return cur
+
+    body_m = re.search(r'## БЛОК 1.*?(?=\n## Счёт показов)', raskadrovka_text, re.S)
+    body_start = body_m.start() if body_m else 0
+
+    report = {'unresolved_overlays': [], 'icons_fallback': [], 'unresolved_base': [],
+              'decided_by_default': [], '_scans_map': scans_map}
+    frames = []
+    t_cursor = 0.0
+    plan_pos = body_start
+    for pid, ptext in plans:
+        pos_in_doc = raskadrovka_text.find(ptext, plan_pos)
+        if pos_in_doc == -1:
+            pos_in_doc = plan_pos
+        plan_pos = pos_in_doc
+        block = block_for_pos(pos_in_doc)
+        shots = [parse_shot_bracket(b) for b in SHOT_RE.findall(ptext)]
+        if not shots:
+            continue
+        weights = [parse_weight(w) for (w, _, _, _) in shots]
+        is_abs = any(a for _, a in weights)
+        if is_abs:
+            total_dur = sum(v for v, _ in weights)
+        else:
+            try:
+                n_num = int(re.match(r'\d+', pid).group(0))
+            except Exception:
+                n_num = None
+            if timing_by_id is not None and pid in timing_by_id:
+                t0r, t1r = timing_by_id[pid]['t0'], timing_by_id[pid]['t1']
+                total_dur = max(0.3, t1r - t0r)
+            elif n_num is not None:
+                t0r, t1r = reprica_span(marks, n_num, max_n)
+                total_dur = max(0.3, t1r - t0r)
+            else:
+                total_dur = 3.0 * len(shots)
+        n_shots = len(shots)
+        for i, ((w, base_str, ov_str, snd_str), (wv, wabs)) in enumerate(zip(shots, weights)):
+            dur = wv if is_abs else (total_dur / max(1, n_shots))
+            base, flags = build_base(base_str, sources, pieces, kuski_idx, report['unresolved_base'], report, block)
+            if base is None:
+                base = {'type': 'none'}
+            is_vrezka = 'ВРЕЗКА' in pid or is_abs
+            overlays = build_overlays(ov_str, snd_str, base, is_vrezka, scans_map, report)
+            if flags.get('extra_overlay'):
+                overlays.insert(0, flags['extra_overlay'])
+            if is_vrezka:   # врезки несут ramka в верхней зоне — карта там же не влезает,
+                # уменьшаем (простейший вариант; "левая половина" из описания игнорируется)
+                for o in overlays:
+                    if o['type'] == 'karta':
+                        o['size'] = 'small'
+            # CAP по умолчанию — правило: CAP есть всегда (видео — из таблицы «Подписи CAP по
+            # умолчанию», фото — из PLASHKA той же реплики, иначе из имени файла).
+            lbl = base.pop('_label', None)
+            if is_vrezka and not any(o['type'] == 'ramka' for o in overlays):
+                # врезки (kind=golos) подпись несёт ramka, не caption (его слово 29.12, см. f009) —
+                # текст берём из той же PLASHKA врезки («кто · где · подлинная запись»).
+                plashka = next((o for o in overlays if o['type'] == 'tablo_plashka'), None)
+                overlays.append({'type': 'ramka', 'who': plashka['text'] if plashka else 'подлинная запись',
+                                  'original': True})
+            elif not any(o['type'] == 'caption' for o in overlays):
+                if base.get('type') == 'video':
+                    text = CAP_DEFAULT.get(lbl)
+                    if text:
+                        overlays.append({'type': 'caption', 'who': text})
+                elif base.get('type') == 'photo':
+                    plashka = next((o for o in overlays if o['type'] == 'tablo_plashka'), None)
+                    text = plashka['text'] if plashka else photo_name_guess(base.get('asset', ''))
+                    if text:
+                        overlays.append({'type': 'caption', 'who': text})
+            frame = {
+                'id': '%s_%d' % (pid, i), 't0': round(t_cursor, 3), 't1': round(t_cursor + dur, 3),
+                'block': block, 'kind': 'golos' if is_vrezka else 'hronika', 'n': pid,
+                'base': base, 'overlays': overlays,
+                'sounds': [{'name': snd_str}] if snd_str and snd_str != '—' else [],
+            }
+            frames.append(frame)
+            t_cursor += dur
+
+    json.dump(frames, open(args.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    report['decided_by_default'] = [
+        'CAP по умолчанию — из таблицы «Подписи CAP по умолчанию» по метке источника; фото — без дефолтной подписи (таблицы нет)',
+        'мотив фото "отпечаток" -> zoom_in (как и "наезд") — ближайшее из zoom_in/zoom_out/pan_l',
+        'KARTA без страны/города в тексте -> точка Москва (заглушка)',
+        'IKON без совпадения по ключевым словам -> иконка "strelka" (заглушка, см. icons_fallback)',
+        '2D без явного совпадения лента/листки/стрелки/шкала/волна -> kartochki',
+        'пауза после реп.83 (S25, «табло проступает поверх кадра») — показана КАК ОТДЕЛЬНЫЙ план табло, не как настоящая полупрозрачная накладка на видео (tablo.tablo_frame не отдаёт прозрачный слой отдельно от зала)',
+        'тайминг обычных реплик без timing.json — интерполяция по меткам СЦЕНАРИЙ-v3.md (поворотные реплики), реплики между метками делят интервал поровну',
+    ]
+    json.dump(report, open(os.path.join(HERE, 'raskadrovka_build_report.json'), 'w', encoding='utf-8'),
+               ensure_ascii=False, indent=1)
+    print('Планов:', len(plans), '-> кадров:', len(frames))
+    print('Не разобрано overlay:', len(report['unresolved_overlays']))
+    print('Не разобрано base:', len(report['unresolved_base']))
+    print('Иконок по заглушке:', len(report['icons_fallback']))
+
+
+PHOTO_NAME_RU = {
+    'zhirinovsky': 'Владимир Жириновский', 'saakashvili': 'Михаил Саакашвили',
+    'chernyshov': 'Борис Чернышов', 'clinton': 'Хиллари Клинтон', 'brzezinski': 'Збигнев Бжезинский',
+    'putin': 'Владимир Путин', 'biden': 'Джо Байден', 'peskov': 'Дмитрий Песков',
+    'wasserman': 'Анатолий Вассерман', 'nazarbaev': 'Нурсултан Назарбаев',
+    'gorbachev': 'Михаил Горбачёв', 'lukashenko': 'Александр Лукашенко',
+    'landsbergis': 'Витаутас Ландсбергис', 'gorbunov': 'Анатолий Горбунов', 'ruytel': 'Арнольд Рюйтель',
+}
+
+
+def photo_name_guess(asset):
+    """фото без PLASHKA рядом — подпись по имени файла (словарь), иначе просто «архив · фото»
+    (простейший вариант по умолчанию)."""
+    low = asset.lower()
+    for key, ru in PHOTO_NAME_RU.items():
+        if key in low:
+            return ru
+    return 'архив · фото'
+
+
+CAP_DEFAULT = {
+    'sz91': 'Съезд народных депутатов СССР, сентябрь 1991 · архив',
+    'zh91k': 'Съезд РСФСР, Кремль, май 1991 · архив',
+    'zh91t': 'Томск, 1991 · ТВ Томск',
+    'est91': 'Эстония, август 1991 · архив ERR',
+    'tbi19': 'Тбилиси, 2019 · Euronews',
+    'krym14': 'Крым, март 2014 · Euronews',
+    'kiev14': 'Киев, 2014 · Euronews',
+    'gorAP': 'AP, 13.12.2016',
+    'gorBBC': 'BBC, 13.12.2016',
+    'sg99': 'Москва, 08.12.1999 · телеархив',
+    'dw22': 'Украина, 2022 · DW',
+    'alm95': 'Алма-Ата, 1995 · архив',
+    'fury': 'граница Казахстан — Россия · 2026',
+    'erv': 'Ереван, наши дни',
+    'msk': 'Москва, наши дни',
+    'mnsk': 'Минск, наши дни',
+    'riga': 'Рига, наши дни',
+    'alm26': 'Алма-Ата, зима 2026',
+    'kur': 'Москва, 31.12.2025',
+    'zh21': 'март 2021 · подлинная запись',
+    'luk22': 'Беларусь 1, 04.02.2022',
+    'luk22p': 'Панорама, Беларусь 1, 04.02.2022',
+    'bid': 'NBC, 24.02.2022',
+    'put25': 'India Today, 04.12.2025',
+    'clin': 'Дублин, 06.12.2012 · другое выступление того же дня',
+    'vokzAP': 'вокзал, Москва, 1990-е · архив',
+    'vokzB': 'вокзал, Москва, 1990-е · архив',
+    'vokzD': 'вокзал, Москва, 1990-е · архив',
+    'C7': 'Москва, 1992–1994 · архив',
+}
+
+
+if __name__ == '__main__':
+    main()

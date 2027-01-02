@@ -1,0 +1,2930 @@
+[
+ {
+  "id": "C7_95-99",
+  "src_file": "vokz_C7wvvUbqEA0.webm",
+  "s0": 95.0,
+  "s1": 99.0,
+  "cut_file": "C7_95-99.mp4",
+  "cut_start": 92.0,
+  "crop": [
+   0.0,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "C7_700-704",
+  "src_file": "vokz_C7wvvUbqEA0.webm",
+  "s0": 700.0,
+  "s1": 704.0,
+  "cut_file": "C7_700-704.mp4",
+  "cut_start": 697.0,
+  "crop": [
+   0.0,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "C7_1260-1264",
+  "src_file": "vokz_C7wvvUbqEA0.webm",
+  "s0": 1260.0,
+  "s1": 1264.0,
+  "cut_file": "C7_1260-1264.mp4",
+  "cut_start": 1257.0,
+  "crop": [
+   0.0,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "C7_1370-1374",
+  "src_file": "vokz_C7wvvUbqEA0.webm",
+  "s0": 1370.0,
+  "s1": 1374.0,
+  "cut_file": "C7_1370-1374.mp4",
+  "cut_start": 1367.0,
+  "crop": [
+   0.0,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "alm26_0-4",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 0.0,
+  "s1": 4.0,
+  "cut_file": "alm26_0-4.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_60-64",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 60.0,
+  "s1": 64.0,
+  "cut_file": "alm26_60-64.mp4",
+  "cut_start": 57.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_180-184",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 180.0,
+  "s1": 184.0,
+  "cut_file": "alm26_180-184.mp4",
+  "cut_start": 177.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_200-204",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 200.0,
+  "s1": 204.0,
+  "cut_file": "alm26_200-204.mp4",
+  "cut_start": 197.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_320-324",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 320.0,
+  "s1": 324.0,
+  "cut_file": "alm26_320-324.mp4",
+  "cut_start": 317.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_660-664",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 660.0,
+  "s1": 664.0,
+  "cut_file": "alm26_660-664.mp4",
+  "cut_start": 657.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_680-684",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 680.0,
+  "s1": 684.0,
+  "cut_file": "alm26_680-684.mp4",
+  "cut_start": 677.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_700-704",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 700.0,
+  "s1": 704.0,
+  "cut_file": "alm26_700-704.mp4",
+  "cut_start": 697.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_720-724",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 720.0,
+  "s1": 724.0,
+  "cut_file": "alm26_720-724.mp4",
+  "cut_start": 717.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm26_980-984",
+  "src_file": "Foj22YcAN_E_almaty_december_2026.mp4",
+  "s0": 980.0,
+  "s1": 984.0,
+  "cut_file": "alm26_980-984.mp4",
+  "cut_start": 977.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm95_10-14",
+  "src_file": "almaty_gorod_1995.webm",
+  "s0": 10.0,
+  "s1": 14.0,
+  "cut_file": "alm95_10-14.mp4",
+  "cut_start": 7.0,
+  "crop": [
+   0.12,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm95_60-64",
+  "src_file": "almaty_gorod_1995.webm",
+  "s0": 60.0,
+  "s1": 64.0,
+  "cut_file": "alm95_60-64.mp4",
+  "cut_start": 57.0,
+  "crop": [
+   0.12,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm95_210-214",
+  "src_file": "almaty_gorod_1995.webm",
+  "s0": 210.0,
+  "s1": 214.0,
+  "cut_file": "alm95_210-214.mp4",
+  "cut_start": 207.0,
+  "crop": [
+   0.12,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm95_220-224",
+  "src_file": "almaty_gorod_1995.webm",
+  "s0": 220.0,
+  "s1": 224.0,
+  "cut_file": "alm95_220-224.mp4",
+  "cut_start": 217.0,
+  "crop": [
+   0.12,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm95_360-364",
+  "src_file": "almaty_gorod_1995.webm",
+  "s0": 360.0,
+  "s1": 364.0,
+  "cut_file": "alm95_360-364.mp4",
+  "cut_start": 357.0,
+  "crop": [
+   0.12,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "alm95_460-464",
+  "src_file": "almaty_gorod_1995.webm",
+  "s0": 460.0,
+  "s1": 464.0,
+  "cut_file": "alm95_460-464.mp4",
+  "cut_start": 457.0,
+  "crop": [
+   0.12,
+   0.12,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "bid_1058-1062",
+  "src_file": "R8jA2LyBBxY_bayden_nbc_2022.mp4",
+  "s0": 1058.0,
+  "s1": 1062.0,
+  "cut_file": "bid_1058-1062.mp4",
+  "cut_start": 1055.0,
+  "crop": [
+   0.04,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "bid_1072.72-1075.7",
+  "src_file": "R8jA2LyBBxY_bayden_nbc_2022.mp4",
+  "s0": 1072.72,
+  "s1": 1075.7,
+  "cut_file": "bid_1072.72-1075.7.mp4",
+  "cut_start": 1069.72,
+  "crop": [
+   0.04,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "bid_1075.7-1078.46",
+  "src_file": "R8jA2LyBBxY_bayden_nbc_2022.mp4",
+  "s0": 1075.7,
+  "s1": 1078.46,
+  "cut_file": "bid_1075.7-1078.46.mp4",
+  "cut_start": 1072.7,
+  "crop": [
+   0.04,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "clin_1-5",
+  "src_file": "Yo33A0woUNU_.mp4",
+  "s0": 1.0,
+  "s1": 5.0,
+  "cut_file": "clin_1-5.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "clin_180-184",
+  "src_file": "Yo33A0woUNU_.mp4",
+  "s0": 180.0,
+  "s1": 184.0,
+  "cut_file": "clin_180-184.mp4",
+  "cut_start": 177.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "clin_300-304",
+  "src_file": "Yo33A0woUNU_.mp4",
+  "s0": 300.0,
+  "s1": 304.0,
+  "cut_file": "clin_300-304.mp4",
+  "cut_start": 297.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "clin_690-694",
+  "src_file": "Yo33A0woUNU_.mp4",
+  "s0": 690.0,
+  "s1": 694.0,
+  "cut_file": "clin_690-694.mp4",
+  "cut_start": 687.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "clin_1620-1624",
+  "src_file": "Yo33A0woUNU_.mp4",
+  "s0": 1620.0,
+  "s1": 1624.0,
+  "cut_file": "clin_1620-1624.mp4",
+  "cut_start": 1617.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "clin_2400-2404",
+  "src_file": "Yo33A0woUNU_.mp4",
+  "s0": 2400.0,
+  "s1": 2404.0,
+  "cut_file": "clin_2400-2404.mp4",
+  "cut_start": 2397.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "dw22_0-4",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 0.0,
+  "s1": 4.0,
+  "cut_file": "dw22_0-4.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "dw22_5-9",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 5.0,
+  "s1": 9.0,
+  "cut_file": "dw22_5-9.mp4",
+  "cut_start": 2.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "dw22_20-24",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 20.0,
+  "s1": 24.0,
+  "cut_file": "dw22_20-24.mp4",
+  "cut_start": 17.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "dw22_25-29",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 25.0,
+  "s1": 29.0,
+  "cut_file": "dw22_25-29.mp4",
+  "cut_start": 22.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "dw22_45-49",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 45.0,
+  "s1": 49.0,
+  "cut_file": "dw22_45-49.mp4",
+  "cut_start": 42.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "dw22_55-59",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 55.0,
+  "s1": 59.0,
+  "cut_file": "dw22_55-59.mp4",
+  "cut_start": 52.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "dw22_75-79",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 75.0,
+  "s1": 79.0,
+  "cut_file": "dw22_75-79.mp4",
+  "cut_start": 72.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "dw22_85-89",
+  "src_file": "xGaml4kUbbU_voyna_chronology_dw.mp4",
+  "s0": 85.0,
+  "s1": 89.0,
+  "cut_file": "dw22_85-89.mp4",
+  "cut_start": 82.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "erv_0-4",
+  "src_file": "Dbn312IeMyE_yerevan.mp4",
+  "s0": 0.0,
+  "s1": 4.0,
+  "cut_file": "erv_0-4.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "erv_10-14",
+  "src_file": "Dbn312IeMyE_yerevan.mp4",
+  "s0": 10.0,
+  "s1": 14.0,
+  "cut_file": "erv_10-14.mp4",
+  "cut_start": 7.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "erv_20-24",
+  "src_file": "Dbn312IeMyE_yerevan.mp4",
+  "s0": 20.0,
+  "s1": 24.0,
+  "cut_file": "erv_20-24.mp4",
+  "cut_start": 17.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "erv_30-34",
+  "src_file": "Dbn312IeMyE_yerevan.mp4",
+  "s0": 30.0,
+  "s1": 34.0,
+  "cut_file": "erv_30-34.mp4",
+  "cut_start": 27.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "erv_40-44",
+  "src_file": "Dbn312IeMyE_yerevan.mp4",
+  "s0": 40.0,
+  "s1": 44.0,
+  "cut_file": "erv_40-44.mp4",
+  "cut_start": 37.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "erv_60-64",
+  "src_file": "Dbn312IeMyE_yerevan.mp4",
+  "s0": 60.0,
+  "s1": 64.0,
+  "cut_file": "erv_60-64.mp4",
+  "cut_start": 57.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "erv_85-89",
+  "src_file": "Dbn312IeMyE_yerevan.mp4",
+  "s0": 85.0,
+  "s1": 89.0,
+  "cut_file": "erv_85-89.mp4",
+  "cut_start": 82.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "est91_10-14",
+  "src_file": "BX_pO3-_f4c_.mp4",
+  "s0": 10.0,
+  "s1": 14.0,
+  "cut_file": "est91_10-14.mp4",
+  "cut_start": 7.0,
+  "crop": [
+   0.11,
+   0.11,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "est91_15-19",
+  "src_file": "BX_pO3-_f4c_.mp4",
+  "s0": 15.0,
+  "s1": 19.0,
+  "cut_file": "est91_15-19.mp4",
+  "cut_start": 12.0,
+  "crop": [
+   0.11,
+   0.11,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "est91_25-29",
+  "src_file": "BX_pO3-_f4c_.mp4",
+  "s0": 25.0,
+  "s1": 29.0,
+  "cut_file": "est91_25-29.mp4",
+  "cut_start": 22.0,
+  "crop": [
+   0.11,
+   0.11,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "est91_30-34",
+  "src_file": "BX_pO3-_f4c_.mp4",
+  "s0": 30.0,
+  "s1": 34.0,
+  "cut_file": "est91_30-34.mp4",
+  "cut_start": 27.0,
+  "crop": [
+   0.11,
+   0.11,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "est91_215-219",
+  "src_file": "BX_pO3-_f4c_.mp4",
+  "s0": 215.0,
+  "s1": 219.0,
+  "cut_file": "est91_215-219.mp4",
+  "cut_start": 212.0,
+  "crop": [
+   0.11,
+   0.11,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "fury_0-4",
+  "src_file": "tamozhnya_granica_kazah_2026.mkv",
+  "s0": 0.0,
+  "s1": 4.0,
+  "cut_file": "fury_0-4.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "polosa",
+  "caption": null
+ },
+ {
+  "id": "fury_15-19",
+  "src_file": "tamozhnya_granica_kazah_2026.mkv",
+  "s0": 15.0,
+  "s1": 19.0,
+  "cut_file": "fury_15-19.mp4",
+  "cut_start": 12.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "polosa",
+  "caption": null
+ },
+ {
+  "id": "fury_45-49",
+  "src_file": "tamozhnya_granica_kazah_2026.mkv",
+  "s0": 45.0,
+  "s1": 49.0,
+  "cut_file": "fury_45-49.mp4",
+  "cut_start": 42.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "polosa",
+  "caption": null
+ },
+ {
+  "id": "fury_70-74",
+  "src_file": "tamozhnya_granica_kazah_2026.mkv",
+  "s0": 70.0,
+  "s1": 74.0,
+  "cut_file": "fury_70-74.mp4",
+  "cut_start": 67.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "polosa",
+  "caption": null
+ },
+ {
+  "id": "fury_90-94",
+  "src_file": "tamozhnya_granica_kazah_2026.mkv",
+  "s0": 90.0,
+  "s1": 94.0,
+  "cut_file": "fury_90-94.mp4",
+  "cut_start": 87.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "polosa",
+  "caption": null
+ },
+ {
+  "id": "fury_140-144",
+  "src_file": "tamozhnya_granica_kazah_2026.mkv",
+  "s0": 140.0,
+  "s1": 144.0,
+  "cut_file": "fury_140-144.mp4",
+  "cut_start": 137.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "polosa",
+  "caption": null
+ },
+ {
+  "id": "gorAP_27-31",
+  "src_file": "UNf-AwkjPKs_.mp4",
+  "s0": 27.0,
+  "s1": 31.0,
+  "cut_file": "gorAP_27-31.mp4",
+  "cut_start": 24.0,
+  "crop": [
+   0.1,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorAP_41-45",
+  "src_file": "UNf-AwkjPKs_.mp4",
+  "s0": 41.0,
+  "s1": 45.0,
+  "cut_file": "gorAP_41-45.mp4",
+  "cut_start": 38.0,
+  "crop": [
+   0.1,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorAP_63-66",
+  "src_file": "UNf-AwkjPKs_.mp4",
+  "s0": 63.0,
+  "s1": 66.0,
+  "cut_file": "gorAP_63-66.mp4",
+  "cut_start": 60.0,
+  "crop": [
+   0.1,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorAP_66-69",
+  "src_file": "UNf-AwkjPKs_.mp4",
+  "s0": 66.0,
+  "s1": 69.0,
+  "cut_file": "gorAP_66-69.mp4",
+  "cut_start": 63.0,
+  "crop": [
+   0.1,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorAP_74-78",
+  "src_file": "UNf-AwkjPKs_.mp4",
+  "s0": 74.0,
+  "s1": 78.0,
+  "cut_file": "gorAP_74-78.mp4",
+  "cut_start": 71.0,
+  "crop": [
+   0.1,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorAP_78-81",
+  "src_file": "UNf-AwkjPKs_.mp4",
+  "s0": 78.0,
+  "s1": 81.0,
+  "cut_file": "gorAP_78-81.mp4",
+  "cut_start": 75.0,
+  "crop": [
+   0.1,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorBBC_5-9",
+  "src_file": "vj1IIlqGeu8_.mp4",
+  "s0": 5.0,
+  "s1": 9.0,
+  "cut_file": "gorBBC_5-9.mp4",
+  "cut_start": 2.0,
+  "crop": [
+   0.08,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorBBC_24-28",
+  "src_file": "vj1IIlqGeu8_.mp4",
+  "s0": 24.0,
+  "s1": 28.0,
+  "cut_file": "gorBBC_24-28.mp4",
+  "cut_start": 21.0,
+  "crop": [
+   0.08,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorBBC_45-49",
+  "src_file": "vj1IIlqGeu8_.mp4",
+  "s0": 45.0,
+  "s1": 49.0,
+  "cut_file": "gorBBC_45-49.mp4",
+  "cut_start": 42.0,
+  "crop": [
+   0.08,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorBBC_125-129",
+  "src_file": "vj1IIlqGeu8_.mp4",
+  "s0": 125.0,
+  "s1": 129.0,
+  "cut_file": "gorBBC_125-129.mp4",
+  "cut_start": 122.0,
+  "crop": [
+   0.08,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "gorBBC_135-139",
+  "src_file": "vj1IIlqGeu8_.mp4",
+  "s0": 135.0,
+  "s1": 139.0,
+  "cut_file": "gorBBC_135-139.mp4",
+  "cut_start": 132.0,
+  "crop": [
+   0.08,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "kiev14_5-9",
+  "src_file": "r639H_p-dZo_kyev_referendum_2014.mp4",
+  "s0": 5.0,
+  "s1": 9.0,
+  "cut_file": "kiev14_5-9.mp4",
+  "cut_start": 2.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "kiev14_9-12",
+  "src_file": "r639H_p-dZo_kyev_referendum_2014.mp4",
+  "s0": 9.0,
+  "s1": 12.0,
+  "cut_file": "kiev14_9-12.mp4",
+  "cut_start": 6.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "kiev14_12-15",
+  "src_file": "r639H_p-dZo_kyev_referendum_2014.mp4",
+  "s0": 12.0,
+  "s1": 15.0,
+  "cut_file": "kiev14_12-15.mp4",
+  "cut_start": 9.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "kiev14_36-39",
+  "src_file": "r639H_p-dZo_kyev_referendum_2014.mp4",
+  "s0": 36.0,
+  "s1": 39.0,
+  "cut_file": "kiev14_36-39.mp4",
+  "cut_start": 33.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "kiev14_57-60",
+  "src_file": "r639H_p-dZo_kyev_referendum_2014.mp4",
+  "s0": 57.0,
+  "s1": 60.0,
+  "cut_file": "kiev14_57-60.mp4",
+  "cut_start": 54.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "kiev14_66-69",
+  "src_file": "r639H_p-dZo_kyev_referendum_2014.mp4",
+  "s0": 66.0,
+  "s1": 69.0,
+  "cut_file": "kiev14_66-69.mp4",
+  "cut_start": 63.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "krym14_3-7",
+  "src_file": "BnO3q9rGsDI_krym_referendum_2014.mp4",
+  "s0": 3.0,
+  "s1": 7.0,
+  "cut_file": "krym14_3-7.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "krym14_15-18",
+  "src_file": "BnO3q9rGsDI_krym_referendum_2014.mp4",
+  "s0": 15.0,
+  "s1": 18.0,
+  "cut_file": "krym14_15-18.mp4",
+  "cut_start": 12.0,
+  "crop": [
+   0.1,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "kur_30-34",
+  "src_file": "kur25_2INuieo9Y6w.webm",
+  "s0": 30.0,
+  "s1": 34.0,
+  "cut_file": "kur_30-34.mp4",
+  "cut_start": 27.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "luk22_3544-3548",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3544.0,
+  "s1": 3548.0,
+  "cut_file": "luk22_3544-3548.mp4",
+  "cut_start": 3541.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3548-3552",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3548.0,
+  "s1": 3552.0,
+  "cut_file": "luk22_3548-3552.mp4",
+  "cut_start": 3545.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3554-3558",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3554.0,
+  "s1": 3558.0,
+  "cut_file": "luk22_3554-3558.mp4",
+  "cut_start": 3551.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3561.28-3565",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3561.28,
+  "s1": 3565.0,
+  "cut_file": "luk22_3561.28-3565.mp4",
+  "cut_start": 3558.28,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3565-3568.54",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3565.0,
+  "s1": 3568.54,
+  "cut_file": "luk22_3565-3568.54.mp4",
+  "cut_start": 3562.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3580-3584",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3580.0,
+  "s1": 3584.0,
+  "cut_file": "luk22_3580-3584.mp4",
+  "cut_start": 3577.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3584-3588",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3584.0,
+  "s1": 3588.0,
+  "cut_file": "luk22_3584-3588.mp4",
+  "cut_start": 3581.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3590-3594",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3590.0,
+  "s1": 3594.0,
+  "cut_file": "luk22_3590-3594.mp4",
+  "cut_start": 3587.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3596-3600",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3596.0,
+  "s1": 3600.0,
+  "cut_file": "luk22_3596-3600.mp4",
+  "cut_start": 3593.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3600-3604",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3600.0,
+  "s1": 3604.0,
+  "cut_file": "luk22_3600-3604.mp4",
+  "cut_start": 3597.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3610-3614",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3610.0,
+  "s1": 3614.0,
+  "cut_file": "luk22_3610-3614.mp4",
+  "cut_start": 3607.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3616-3620",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3616.0,
+  "s1": 3620.0,
+  "cut_file": "luk22_3616-3620.mp4",
+  "cut_start": 3613.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3622.1-3626",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3622.1,
+  "s1": 3626.0,
+  "cut_file": "luk22_3622.1-3626.mp4",
+  "cut_start": 3619.1,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3626-3630.02",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3626.0,
+  "s1": 3630.02,
+  "cut_file": "luk22_3626-3630.02.mp4",
+  "cut_start": 3623.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3635-3638",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3635.0,
+  "s1": 3638.0,
+  "cut_file": "luk22_3635-3638.mp4",
+  "cut_start": 3632.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3642.1-3644.7",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3642.1,
+  "s1": 3644.7,
+  "cut_file": "luk22_3642.1-3644.7.mp4",
+  "cut_start": 3639.1,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3644.9-3648.7",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3644.9,
+  "s1": 3648.7,
+  "cut_file": "luk22_3644.9-3648.7.mp4",
+  "cut_start": 3641.9,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3651.2-3655.18",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3651.2,
+  "s1": 3655.18,
+  "cut_file": "luk22_3651.2-3655.18.mp4",
+  "cut_start": 3648.2,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3655.2-3656.2",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3655.2,
+  "s1": 3656.2,
+  "cut_file": "luk22_3655.2-3656.2.mp4",
+  "cut_start": 3652.2,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3676-3680",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3676.0,
+  "s1": 3680.0,
+  "cut_file": "luk22_3676-3680.mp4",
+  "cut_start": 3673.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3692-3696",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3692.0,
+  "s1": 3696.0,
+  "cut_file": "luk22_3692-3696.mp4",
+  "cut_start": 3689.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22_3700-3704",
+  "src_file": "tWBkWlQKWe8_.mp4",
+  "s0": 3700.0,
+  "s1": 3704.0,
+  "cut_file": "luk22_3700-3704.mp4",
+  "cut_start": 3697.0,
+  "crop": [
+   0.11,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22p_10-14",
+  "src_file": "VDJ4qVtyvwM_lukashenko_solovyov.mp4",
+  "s0": 10.0,
+  "s1": 14.0,
+  "cut_file": "luk22p_10-14.mp4",
+  "cut_start": 7.0,
+  "crop": [
+   0.1,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22p_226.2-229.5",
+  "src_file": "VDJ4qVtyvwM_lukashenko_solovyov.mp4",
+  "s0": 226.2,
+  "s1": 229.5,
+  "cut_file": "luk22p_226.2-229.5.mp4",
+  "cut_start": 223.2,
+  "crop": [
+   0.1,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22p_229.5-232.69",
+  "src_file": "VDJ4qVtyvwM_lukashenko_solovyov.mp4",
+  "s0": 229.5,
+  "s1": 232.69,
+  "cut_file": "luk22p_229.5-232.69.mp4",
+  "cut_start": 226.5,
+  "crop": [
+   0.1,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "luk22p_270-274",
+  "src_file": "VDJ4qVtyvwM_lukashenko_solovyov.mp4",
+  "s0": 270.0,
+  "s1": 274.0,
+  "cut_file": "luk22p_270-274.mp4",
+  "cut_start": 267.0,
+  "crop": [
+   0.1,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "mnsk_10-14",
+  "src_file": "iHDjoxywThA_minsk_tutby.mp4",
+  "s0": 10.0,
+  "s1": 14.0,
+  "cut_file": "mnsk_10-14.mp4",
+  "cut_start": 7.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "mnsk_70-74",
+  "src_file": "iHDjoxywThA_minsk_tutby.mp4",
+  "s0": 70.0,
+  "s1": 74.0,
+  "cut_file": "mnsk_70-74.mp4",
+  "cut_start": 67.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "mnsk_360-364",
+  "src_file": "iHDjoxywThA_minsk_tutby.mp4",
+  "s0": 360.0,
+  "s1": 364.0,
+  "cut_file": "mnsk_360-364.mp4",
+  "cut_start": 357.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "mnsk_370-374",
+  "src_file": "iHDjoxywThA_minsk_tutby.mp4",
+  "s0": 370.0,
+  "s1": 374.0,
+  "cut_file": "mnsk_370-374.mp4",
+  "cut_start": 367.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "mnsk_380-384",
+  "src_file": "iHDjoxywThA_minsk_tutby.mp4",
+  "s0": 380.0,
+  "s1": 384.0,
+  "cut_file": "mnsk_380-384.mp4",
+  "cut_start": 377.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "mnsk_390-394",
+  "src_file": "iHDjoxywThA_minsk_tutby.mp4",
+  "s0": 390.0,
+  "s1": 394.0,
+  "cut_file": "mnsk_390-394.mp4",
+  "cut_start": 387.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_15-19",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 15.0,
+  "s1": 19.0,
+  "cut_file": "msk_15-19.mp4",
+  "cut_start": 12.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_48-52",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 48.0,
+  "s1": 52.0,
+  "cut_file": "msk_48-52.mp4",
+  "cut_start": 45.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_55-59",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 55.0,
+  "s1": 59.0,
+  "cut_file": "msk_55-59.mp4",
+  "cut_start": 52.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_75-79",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 75.0,
+  "s1": 79.0,
+  "cut_file": "msk_75-79.mp4",
+  "cut_start": 72.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_90-94",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 90.0,
+  "s1": 94.0,
+  "cut_file": "msk_90-94.mp4",
+  "cut_start": 87.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_130-134",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 130.0,
+  "s1": 134.0,
+  "cut_file": "msk_130-134.mp4",
+  "cut_start": 127.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_155-159",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 155.0,
+  "s1": 159.0,
+  "cut_file": "msk_155-159.mp4",
+  "cut_start": 152.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "msk_174-178",
+  "src_file": "sz2nSOdYjWA_moskva.mp4",
+  "s0": 174.0,
+  "s1": 178.0,
+  "cut_file": "msk_174-178.mp4",
+  "cut_start": 171.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "put25_4694-4698",
+  "src_file": "GDC9mgUxxyA_putin_indiaby_2025.mp4",
+  "s0": 4694.0,
+  "s1": 4698.0,
+  "cut_file": "put25_4694-4698.mp4",
+  "cut_start": 4691.0,
+  "crop": [
+   0.14,
+   0.14,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "put25_4720-4724",
+  "src_file": "GDC9mgUxxyA_putin_indiaby_2025.mp4",
+  "s0": 4720.0,
+  "s1": 4724.0,
+  "cut_file": "put25_4720-4724.mp4",
+  "cut_start": 4717.0,
+  "crop": [
+   0.14,
+   0.14,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "put25_4730-4734",
+  "src_file": "GDC9mgUxxyA_putin_indiaby_2025.mp4",
+  "s0": 4730.0,
+  "s1": 4734.0,
+  "cut_file": "put25_4730-4734.mp4",
+  "cut_start": 4727.0,
+  "crop": [
+   0.14,
+   0.14,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "put25_4738-4742",
+  "src_file": "GDC9mgUxxyA_putin_indiaby_2025.mp4",
+  "s0": 4738.0,
+  "s1": 4742.0,
+  "cut_file": "put25_4738-4742.mp4",
+  "cut_start": 4735.0,
+  "crop": [
+   0.14,
+   0.14,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "riga_0-4",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 0.0,
+  "s1": 4.0,
+  "cut_file": "riga_0-4.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "riga_60-64",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 60.0,
+  "s1": 64.0,
+  "cut_file": "riga_60-64.mp4",
+  "cut_start": 57.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "riga_120-124",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 120.0,
+  "s1": 124.0,
+  "cut_file": "riga_120-124.mp4",
+  "cut_start": 117.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "riga_180-184",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 180.0,
+  "s1": 184.0,
+  "cut_file": "riga_180-184.mp4",
+  "cut_start": 177.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "riga_240-244",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 240.0,
+  "s1": 244.0,
+  "cut_file": "riga_240-244.mp4",
+  "cut_start": 237.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "riga_380-384",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 380.0,
+  "s1": 384.0,
+  "cut_file": "riga_380-384.mp4",
+  "cut_start": 377.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "riga_1060-1064",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 1060.0,
+  "s1": 1064.0,
+  "cut_file": "riga_1060-1064.mp4",
+  "cut_start": 1057.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "riga_1200-1204",
+  "src_file": "v9NVvu-Br60_riga_gershman.mp4",
+  "s0": 1200.0,
+  "s1": 1204.0,
+  "cut_file": "riga_1200-1204.mp4",
+  "cut_start": 1197.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sg99_15-19",
+  "src_file": "TERX4vboh_0_lukashenko_yelcin_1999.mp4",
+  "s0": 15.0,
+  "s1": 19.0,
+  "cut_file": "sg99_15-19.mp4",
+  "cut_start": 12.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "sg99_25-29",
+  "src_file": "TERX4vboh_0_lukashenko_yelcin_1999.mp4",
+  "s0": 25.0,
+  "s1": 29.0,
+  "cut_file": "sg99_25-29.mp4",
+  "cut_start": 22.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "sg99_40-44",
+  "src_file": "TERX4vboh_0_lukashenko_yelcin_1999.mp4",
+  "s0": 40.0,
+  "s1": 44.0,
+  "cut_file": "sg99_40-44.mp4",
+  "cut_start": 37.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "sg99_124-128",
+  "src_file": "TERX4vboh_0_lukashenko_yelcin_1999.mp4",
+  "s0": 124.0,
+  "s1": 128.0,
+  "cut_file": "sg99_124-128.mp4",
+  "cut_start": 121.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "sg99_240-244",
+  "src_file": "TERX4vboh_0_lukashenko_yelcin_1999.mp4",
+  "s0": 240.0,
+  "s1": 244.0,
+  "cut_file": "sg99_240-244.mp4",
+  "cut_start": 237.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "sg99_340-344",
+  "src_file": "TERX4vboh_0_lukashenko_yelcin_1999.mp4",
+  "s0": 340.0,
+  "s1": 344.0,
+  "cut_file": "sg99_340-344.mp4",
+  "cut_start": 337.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "sg99_405-409",
+  "src_file": "TERX4vboh_0_lukashenko_yelcin_1999.mp4",
+  "s0": 405.0,
+  "s1": 409.0,
+  "cut_file": "sg99_405-409.mp4",
+  "cut_start": 402.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "televizor",
+  "caption": null
+ },
+ {
+  "id": "sz91_0-4",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 0.0,
+  "s1": 4.0,
+  "cut_file": "sz91_0-4.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_45-49",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 45.0,
+  "s1": 49.0,
+  "cut_file": "sz91_45-49.mp4",
+  "cut_start": 42.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_200-204",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 200.0,
+  "s1": 204.0,
+  "cut_file": "sz91_200-204.mp4",
+  "cut_start": 197.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_680-684",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 680.0,
+  "s1": 684.0,
+  "cut_file": "sz91_680-684.mp4",
+  "cut_start": 677.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_705-709",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 705.0,
+  "s1": 709.0,
+  "cut_file": "sz91_705-709.mp4",
+  "cut_start": 702.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_825-829",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 825.0,
+  "s1": 829.0,
+  "cut_file": "sz91_825-829.mp4",
+  "cut_start": 822.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_845-849",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 845.0,
+  "s1": 849.0,
+  "cut_file": "sz91_845-849.mp4",
+  "cut_start": 842.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_860-864",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 860.0,
+  "s1": 864.0,
+  "cut_file": "sz91_860-864.mp4",
+  "cut_start": 857.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_910-914",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 910.0,
+  "s1": 914.0,
+  "cut_file": "sz91_910-914.mp4",
+  "cut_start": 907.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "sz91_1090-1094",
+  "src_file": "Ry6hlm3ZpUg_gorbachev_1991.mp4",
+  "s0": 1090.0,
+  "s1": 1094.0,
+  "cut_file": "sz91_1090-1094.mp4",
+  "cut_start": 1087.0,
+  "crop": [
+   0.06,
+   0.22,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_0-3",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 0.0,
+  "s1": 3.0,
+  "cut_file": "tbi19_0-3.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_6-9",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 6.0,
+  "s1": 9.0,
+  "cut_file": "tbi19_6-9.mp4",
+  "cut_start": 3.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_15-18",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 15.0,
+  "s1": 18.0,
+  "cut_file": "tbi19_15-18.mp4",
+  "cut_start": 12.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_18-21",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 18.0,
+  "s1": 21.0,
+  "cut_file": "tbi19_18-21.mp4",
+  "cut_start": 15.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_21-24",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 21.0,
+  "s1": 24.0,
+  "cut_file": "tbi19_21-24.mp4",
+  "cut_start": 18.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_24-27",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 24.0,
+  "s1": 27.0,
+  "cut_file": "tbi19_24-27.mp4",
+  "cut_start": 21.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_27-30",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 27.0,
+  "s1": 30.0,
+  "cut_file": "tbi19_27-30.mp4",
+  "cut_start": 24.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "tbi19_54-57",
+  "src_file": "SvtN6Ik7YHw_tbilisi_2019.mp4",
+  "s0": 54.0,
+  "s1": 57.0,
+  "cut_file": "tbi19_54-57.mp4",
+  "cut_start": 51.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "none",
+  "caption": null
+ },
+ {
+  "id": "vokzAP_15-19",
+  "src_file": "vokz_Y95pZ-PkFiw.mp4",
+  "s0": 15.0,
+  "s1": 19.0,
+  "cut_file": "vokzAP_15-19.mp4",
+  "cut_start": 12.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "vokzAP_75-79",
+  "src_file": "vokz_Y95pZ-PkFiw.mp4",
+  "s0": 75.0,
+  "s1": 79.0,
+  "cut_file": "vokzAP_75-79.mp4",
+  "cut_start": 72.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "vokzAP_125-129",
+  "src_file": "vokz_Y95pZ-PkFiw.mp4",
+  "s0": 125.0,
+  "s1": 129.0,
+  "cut_file": "vokzAP_125-129.mp4",
+  "cut_start": 122.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "vokzAP_170-174",
+  "src_file": "vokz_Y95pZ-PkFiw.mp4",
+  "s0": 170.0,
+  "s1": 174.0,
+  "cut_file": "vokzAP_170-174.mp4",
+  "cut_start": 167.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "vokzB_240-244",
+  "src_file": "vokz_gLhZNCtjTFg.mp4",
+  "s0": 240.0,
+  "s1": 244.0,
+  "cut_file": "vokzB_240-244.mp4",
+  "cut_start": 237.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "vokzD_70-74",
+  "src_file": "vokz_QSgiaizndtw.mp4",
+  "s0": 70.0,
+  "s1": 74.0,
+  "cut_file": "vokzD_70-74.mp4",
+  "cut_start": 67.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "vokzD_180-184",
+  "src_file": "vokz_QSgiaizndtw.mp4",
+  "s0": 180.0,
+  "s1": 184.0,
+  "cut_file": "vokzD_180-184.mp4",
+  "cut_start": 177.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "vokzD_450-454",
+  "src_file": "vokz_QSgiaizndtw.mp4",
+  "s0": 450.0,
+  "s1": 454.0,
+  "cut_file": "vokzD_450-454.mp4",
+  "cut_start": 447.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh21_40-44",
+  "src_file": "rSA_T47W4B0_.mp4",
+  "s0": 40.0,
+  "s1": 44.0,
+  "cut_file": "zh21_40-44.mp4",
+  "cut_start": 37.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.05
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh21_140-144",
+  "src_file": "rSA_T47W4B0_.mp4",
+  "s0": 140.0,
+  "s1": 144.0,
+  "cut_file": "zh21_140-144.mp4",
+  "cut_start": 137.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.05
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh21_706-710",
+  "src_file": "rSA_T47W4B0_.mp4",
+  "s0": 706.0,
+  "s1": 710.0,
+  "cut_file": "zh21_706-710.mp4",
+  "cut_start": 703.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.05
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh21_723.38-727.4",
+  "src_file": "rSA_T47W4B0_.mp4",
+  "s0": 723.38,
+  "s1": 727.4,
+  "cut_file": "zh21_723.38-727.4.mp4",
+  "cut_start": 720.38,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.05
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh21_731.7-735.59",
+  "src_file": "rSA_T47W4B0_.mp4",
+  "s0": 731.7,
+  "s1": 735.59,
+  "cut_file": "zh21_731.7-735.59.mp4",
+  "cut_start": 728.7,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.05
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh21_740-744",
+  "src_file": "rSA_T47W4B0_.mp4",
+  "s0": 740.0,
+  "s1": 744.0,
+  "cut_file": "zh21_740-744.mp4",
+  "cut_start": 737.0,
+  "crop": [
+   0.0,
+   0.0,
+   0.0,
+   0.05
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_0-4",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 0.0,
+  "s1": 4.0,
+  "cut_file": "zh91k_0-4.mp4",
+  "cut_start": 0.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_10-14",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 10.0,
+  "s1": 14.0,
+  "cut_file": "zh91k_10-14.mp4",
+  "cut_start": 7.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_35-39",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 35.0,
+  "s1": 39.0,
+  "cut_file": "zh91k_35-39.mp4",
+  "cut_start": 32.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_100-104",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 100.0,
+  "s1": 104.0,
+  "cut_file": "zh91k_100-104.mp4",
+  "cut_start": 97.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_125-129",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 125.0,
+  "s1": 129.0,
+  "cut_file": "zh91k_125-129.mp4",
+  "cut_start": 122.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_145-149",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 145.0,
+  "s1": 149.0,
+  "cut_file": "zh91k_145-149.mp4",
+  "cut_start": 142.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_160-164",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 160.0,
+  "s1": 164.0,
+  "cut_file": "zh91k_160-164.mp4",
+  "cut_start": 157.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_180-184",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 180.0,
+  "s1": 184.0,
+  "cut_file": "zh91k_180-184.mp4",
+  "cut_start": 177.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91k_200-204",
+  "src_file": "IWuAgiTChQc_.mp4",
+  "s0": 200.0,
+  "s1": 204.0,
+  "cut_file": "zh91k_200-204.mp4",
+  "cut_start": 197.0,
+  "crop": [
+   0.12,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_20-24",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 20.0,
+  "s1": 24.0,
+  "cut_file": "zh91t_20-24.mp4",
+  "cut_start": 17.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_25-29",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 25.0,
+  "s1": 29.0,
+  "cut_file": "zh91t_25-29.mp4",
+  "cut_start": 22.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_30-34",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 30.0,
+  "s1": 34.0,
+  "cut_file": "zh91t_30-34.mp4",
+  "cut_start": 27.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_65-69",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 65.0,
+  "s1": 69.0,
+  "cut_file": "zh91t_65-69.mp4",
+  "cut_start": 62.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_80-84",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 80.0,
+  "s1": 84.0,
+  "cut_file": "zh91t_80-84.mp4",
+  "cut_start": 77.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_105-109",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 105.0,
+  "s1": 109.0,
+  "cut_file": "zh91t_105-109.mp4",
+  "cut_start": 102.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_130-134",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 130.0,
+  "s1": 134.0,
+  "cut_file": "zh91t_130-134.mp4",
+  "cut_start": 127.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ },
+ {
+  "id": "zh91t_145-149",
+  "src_file": "jXJGDDVA7tY_zhirinovskiy_tomsk_1991.mp4",
+  "s0": 145.0,
+  "s1": 149.0,
+  "cut_file": "zh91t_145-149.mp4",
+  "cut_start": 142.0,
+  "crop": [
+   0.0,
+   0.08,
+   0.06,
+   0.0
+  ],
+  "container": "auto",
+  "caption": null
+ }
+]

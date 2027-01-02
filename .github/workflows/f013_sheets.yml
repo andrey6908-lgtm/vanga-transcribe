@@ -1,0 +1,74 @@
+name: f013_sheets
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "kuski — контактный лист всех кусков (по 1 кадру на куск, плиткой); celoe — лист уже готового целого (F013_CELIKOM.mp4 из f013-final)"
+        required: false
+        default: "kuski"
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: лист кусков (f013/cuts, один кадр из середины каждого, плитка 6 в ряд)
+        if: ${{ inputs.what == 'kuski' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f013 && mkdir -p cuts frames out
+          for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "f013_cuts.tar" -D . --clobber && break; sleep 15; done
+          [ -f f013_cuts.tar ] && tar xf f013_cuts.tar -C cuts && rm -f f013_cuts.tar
+          python3 - <<'PY'
+          import json, subprocess, math, os
+          entries = json.load(open('kuski.json', encoding='utf-8'))
+          imgs = []
+          for e in entries:
+              path = os.path.join('cuts', e['cut_file'])
+              if not os.path.exists(path): continue
+              mid = (e['s1'] - e['s0']) / 2.0 + 3.0  # +3 — запас ffmpeg -c copy спереди
+              out = os.path.join('frames', e['id'] + '.jpg')
+              subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '%.2f' % mid,
+                               '-i', path, '-frames:v', '1', '-vf', 'scale=320:-1', out], check=False)
+              if os.path.exists(out):
+                  imgs.append((out, e['id']))
+          cols = 6
+          rows = max(1, math.ceil(len(imgs) / cols))
+          lst = open('frames/list.txt', 'w')
+          for p, name in imgs:
+              labeled = p.replace('.jpg', '_lab.jpg')
+              subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', p, '-vf',
+                               "drawtext=text='%s':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black@0.5" % name,
+                               labeled], check=False)
+              lst.write(labeled + '\n')
+          lst.close()
+          print('кадров для листа:', len(imgs))
+          PY
+          n=$(wc -l < frames/list.txt || echo 0)
+          cols=6; rows=$(( (n + cols - 1) / cols )); [ "$rows" -lt 1 ] && rows=1
+          ffmpeg -y -loglevel error -f concat -safe 0 -i <(sed 's/^/file /' frames/list.txt) -vf "tile=${cols}x${rows}" -frames:v 1 -update 1 out/kuski_sheet.jpg
+          ls -la out
+      - name: лист целого (f013-final, 1 кадр на 10 с)
+        if: ${{ inputs.what == 'celoe' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f013 && mkdir -p out
+          gh release download f013-final -R ${{ github.repository }} -p "F013_CELIKOM.mp4" -D out --clobber
+          dur=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 out/F013_CELIKOM.mp4)
+          cols=10; step=10
+          rows=$(python3 -c "import math; print(max(1, math.ceil($dur/$step/$cols)))")
+          ffmpeg -y -loglevel error -i out/F013_CELIKOM.mp4 -vf "fps=1/${step},scale=320:-1,tile=${cols}x${rows}" -frames:v 1 -update 1 out/celoe_sheet.jpg
+      - name: публикация листов
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f013
+          gh release view f013-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f013-proba -R ${{ github.repository }} -t "F013 — пробы/рендер" -n "Пробные листы «СССР вернётся»"
+          FILES=$(ls out/*sheet*.jpg 2>/dev/null || true)
+          [ -n "$FILES" ] && gh release upload f013-proba $FILES -R ${{ github.repository }} --clobber

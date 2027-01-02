@@ -1,0 +1,121 @@
+name: f013_render
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "номер блока (1..9; all — весь фильм)"
+        required: true
+        default: "1"
+      smoke:
+        description: "проба: кадр каждые N секунд → лист в релиз f013-proba (пусто = полный рендер)"
+        required: false
+        default: "4"
+      full:
+        description: "1 — полный рендер блока (в 2 потока), игнорирует smoke"
+        required: false
+        default: "0"
+      big:
+        description: "1 — крупная проба: один кадр на каждый план (середина), плитка --tile (игнорирует smoke/full)"
+        required: false
+        default: "0"
+      tile:
+        description: "размер плитки крупной пробы, px"
+        required: false
+        default: "960"
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka.json"
+      list_only:
+        description: "1 — только скачать/распаковать архив и вывести listing в лог (без рендера)"
+        required: false
+        default: "0"
+      icon_sheet:
+        description: "1 — лист всех иконок → f013-proba/ikonki.jpg (без материалов/гейтов)"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы — f013-src (куски/фото/сканы) + f013-voice (голос/тайминг, если уже сдан)
+        if: ${{ inputs.icon_sheet != '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f013
+          mkdir -p archiv voice
+          for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "f013_cuts.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
+          [ -f f013_cuts.tar ] && tar xf f013_cuts.tar -C archiv && rm -f f013_cuts.tar
+          for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "f013_photo.tar" -D . --clobber && break; echo "повтор $i"; sleep 15; done
+          [ -f f013_photo.tar ] && tar xf f013_photo.tar -C archiv && rm -f f013_photo.tar
+          echo "--- archiv файлов всего: $(find archiv -type f | wc -l) ---"
+          find archiv -type f | sort > ../out_asset_listing.txt || true
+          gh release download f013-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан — рендер будет без голоса"
+          gh release download f013-voice -R ${{ github.repository }} -p "timing.json" -D voice --clobber 2>/dev/null || echo "timing.json ещё не сдан — тайминг по заглушке (СЦЕНАРИЙ-v3.md)"
+      - name: только listing (без рендера)
+        if: ${{ inputs.list_only == '1' }}
+        run: |
+          echo "=== archiv (куски+фото) ==="; ls -la f013/archiv 2>/dev/null | head -150
+          echo "=== scans_web (в репо) ==="; ls -la f013/scans_web 2>/dev/null
+      - name: пересборка raskadrovka.json (свежие docs из репо + timing.json, если сдан)
+        if: ${{ inputs.list_only != '1' && inputs.icon_sheet != '1' }}
+        run: |
+          echo "ВНИМАНИЕ: docs (РАСКАДРОВКА.md/КУСКИ-РЕЖИССЁР.md/СЦЕНАРИЙ-v3.md) живут на H:, не в репо —"
+          echo "raskadrovka.json собирается ЛОКАЛЬНО (raskadrovka_build.py) и коммитится в f013/ заранее."
+          echo "Этот шаг — только проверка, что файл на месте."
+          test -f f013/${{ inputs.raskadrovka }} || (echo "НЕТ f013/${{ inputs.raskadrovka }} — собрать локально и закоммитить" && exit 1)
+      - name: гейты + проба/рендер/лист иконок
+        if: ${{ inputs.list_only != '1' }}
+        env:
+          BLOCK: ${{ inputs.block }}
+          SMOKE: ${{ inputs.smoke }}
+          FULL: ${{ inputs.full }}
+          BIG: ${{ inputs.big }}
+          TILE: ${{ inputs.tile }}
+          RASK: ${{ inputs.raskadrovka }}
+          ICONS: ${{ inputs.icon_sheet }}
+        run: |
+          cd f013
+          if [ "$ICONS" = "1" ]; then
+            python3 render13.py --icon-sheet
+          elif [ "$BIG" = "1" ]; then
+            python3 render13.py --block "$BLOCK" --probe-big --tile "$TILE" --raskadrovka "$RASK"
+          elif [ "$FULL" = "1" ]; then
+            python3 render13.py --block "$BLOCK" --raskadrovka "$RASK"
+          elif [ -n "$SMOKE" ]; then
+            python3 render13.py --block "$BLOCK" --probe "$SMOKE" --raskadrovka "$RASK"
+          else
+            python3 render13.py --block "$BLOCK" --raskadrovka "$RASK"
+          fi
+          ls -la out
+      - name: публикация
+        if: ${{ inputs.list_only != '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCK: ${{ inputs.block }}
+        run: |
+          cd f013
+          gh release view f013-proba -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f013-proba -R ${{ github.repository }} -t "F013 — пробы/рендер" -n "Пробные листы и готовые куски «СССР вернётся»"
+          FILES=$(ls out/*.jpg out/*.mp4 2>/dev/null | grep -v '/BLOCK_' || true)
+          [ -n "$FILES" ] && gh release upload f013-proba $FILES -R ${{ github.repository }} --clobber
+          BLOCKFILES=$(ls out/BLOCK_*.mp4 2>/dev/null || true)
+          if [ -n "$BLOCKFILES" ]; then
+            gh release view f013-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f013-out -R ${{ github.repository }} -t "F013 — полные куски" -n "Полный рендер блоков «СССР вернётся»"
+            gh release upload f013-out $BLOCKFILES -R ${{ github.repository }} --clobber
+          fi
+      - name: гейты (даже при падении) — артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f013-gates-block${{ inputs.block }}
+          path: |
+            f013/out/gates_report.json
+            out_asset_listing.txt
+          if-no-files-found: ignore

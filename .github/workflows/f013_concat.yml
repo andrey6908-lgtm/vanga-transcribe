@@ -1,0 +1,80 @@
+name: f013_concat
+on:
+  workflow_dispatch:
+    inputs:
+      pieces:
+        description: "куски по порядку (K1,K2,...) — пусто для audio_only"
+        required: false
+        default: ""
+      raskadrovka:
+        description: "файл раскадровки"
+        required: false
+        default: "raskadrovka.json"
+      audio_only:
+        description: "1 — только звук (голос+музыка, без видео) → mix_test.wav"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: материалы
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIECES: ${{ inputs.pieces }}
+        run: |
+          cd f013 && mkdir -p out voice archiv
+          for p in $(echo "$PIECES" | tr ',' ' '); do gh release download f013-proba -R ${{ github.repository }} -p "${p}.mp4" -D out --clobber; done
+          gh release download f013-voice -R ${{ github.repository }} -p "voice.wav" -D voice --clobber 2>/dev/null || echo "voice.wav ещё не сдан"
+          gh release download f013-voice -R ${{ github.repository }} -p "timing.json" -D voice --clobber 2>/dev/null || echo "timing.json ещё не сдан"
+          for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "f013_cuts.tar" -D . --clobber && break; sleep 15; done
+          [ -f f013_cuts.tar ] && tar xf f013_cuts.tar -C archiv && rm -f f013_cuts.tar
+          for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "f013_photo.tar" -D . --clobber && break; sleep 15; done
+          [ -f f013_photo.tar ] && tar xf f013_photo.tar -C archiv && rm -f f013_photo.tar
+      - name: музыка (music.wav кодом — БРИФ-10 п.4, если ещё не собрана в этом прогоне)
+        run: |
+          cd f013
+          [ -f music.wav ] || python3 muzyka.py --raskadrovka "${{ inputs.raskadrovka }}" --out music.wav
+          ls -la music.wav
+      - name: звук/склейка
+        env:
+          AUDIO_ONLY: ${{ inputs.audio_only }}
+          PIECES: ${{ inputs.pieces }}
+          RASK: ${{ inputs.raskadrovka }}
+        run: |
+          cd f013
+          if [ "$AUDIO_ONLY" = "1" ]; then
+            python3 concat13.py --audio-only --raskadrovka "$RASK"
+          else
+            python3 concat13.py --pieces "$PIECES" --raskadrovka "$RASK"
+          fi
+          ls -la out
+      - name: публикация (целое ≤1,9 ГБ одним файлом, иначе частями — см. доклад)
+        if: ${{ inputs.audio_only != '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f013
+          gh release view f013-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create f013-final -R ${{ github.repository }} -t "F013 — целое" -n "Склейка «СССР вернётся»"
+          SIZE=$(stat -c%s out/F013_CELIKOM.mp4)
+          LIMIT=1900000000
+          if [ "$SIZE" -le "$LIMIT" ]; then
+            gh release upload f013-final out/F013_CELIKOM.mp4 -R ${{ github.repository }} --clobber
+          else
+            split -b 1900000000 -d -a 2 out/F013_CELIKOM.mp4 out/F013_CELIKOM.part
+            gh release upload f013-final out/F013_CELIKOM.part* -R ${{ github.repository }} --clobber
+          fi
+          [ -f out/F013_sheet.jpg ] && gh release upload f013-final out/F013_sheet.jpg -R ${{ github.repository }} --clobber
+      - name: звук/лист — артефакт (audio_only)
+        if: ${{ inputs.audio_only == '1' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: f013-audio-only
+          path: f013/out/mix_test.wav
+          if-no-files-found: warn

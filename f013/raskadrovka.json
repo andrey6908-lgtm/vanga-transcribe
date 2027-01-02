@@ -1,0 +1,9899 @@
+[
+ {
+  "id": "1_0",
+  "t0": 0.0,
+  "t1": 1.5,
+  "block": 1,
+  "kind": "hronika",
+  "n": "1",
+  "base": {
+   "type": "tablo",
+   "state": "S1",
+   "cam": "A"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "дробь пластин"
+   }
+  ]
+ },
+ {
+  "id": "1_1",
+  "t0": 1.5,
+  "t1": 3.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "1",
+  "base": {
+   "type": "video",
+   "asset": "gorAP_63-66",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.65
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "1991",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "AP, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "1_2",
+  "t0": 3.0,
+  "t1": 4.5,
+  "block": 1,
+  "kind": "hronika",
+  "n": "1",
+  "base": {
+   "type": "video",
+   "asset": "sz91_0-4",
+   "s0": 0.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "1_3",
+  "t0": 4.5,
+  "t1": 6.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "1",
+  "base": {
+   "type": "tablo",
+   "state": "S2",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "три удара"
+   }
+  ]
+ },
+ {
+  "id": "2_0",
+  "t0": 6.0,
+  "t1": 7.667,
+  "block": 1,
+  "kind": "hronika",
+  "n": "2",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_0-4",
+   "s0": 0.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ВЕСНОЙ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "2_1",
+  "t0": 7.667,
+  "t1": 9.333,
+  "block": 1,
+  "kind": "hronika",
+  "n": "2",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_15-18",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "2024",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "2_2",
+  "t0": 9.333,
+  "t1": 11.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "2",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_20-24",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "3_0",
+  "t0": 11.0,
+  "t1": 12.25,
+  "block": 1,
+  "kind": "hronika",
+  "n": "3",
+  "base": {
+   "type": "video",
+   "asset": "sz91_200-204",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Москва · сентябрь 1991",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "3_1",
+  "t0": 12.25,
+  "t1": 13.5,
+  "block": 1,
+  "kind": "hronika",
+  "n": "3",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_35-39",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "interfax_785841_zhirinovsky_riga.png"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "3_2",
+  "t0": 13.5,
+  "t1": 14.75,
+  "block": 1,
+  "kind": "hronika",
+  "n": "3",
+  "base": {
+   "type": "video",
+   "asset": "est91_15-19",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.78
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "listki",
+    "items": [
+     "листок календаря «5»"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Эстония, август 1991 · архив ERR"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "3_3",
+  "t0": 14.75,
+  "t1": 16.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "3",
+  "base": {
+   "type": "tablo",
+   "state": "S3",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "удар пластин"
+   }
+  ]
+ },
+ {
+  "id": "4_0",
+  "t0": 16.0,
+  "t1": 17.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "4",
+  "base": {
+   "type": "photo",
+   "asset": "saakashvili_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Михаил Саакашвили · бывший президент Грузии",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Михаил Саакашвили · бывший президент Грузии"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "4_1",
+  "t0": 17.0,
+  "t1": 18.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "4",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_24-27",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "УГРОЗА",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "5_0",
+  "t0": 18.0,
+  "t1": 19.5,
+  "block": 1,
+  "kind": "hronika",
+  "n": "5",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_pozdniy_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "1946–2022",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "5_1",
+  "t0": 19.5,
+  "t1": 21.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "5",
+  "base": {
+   "type": "photo",
+   "asset": "chernyshov_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_post.png"
+   },
+   {
+    "type": "caption",
+    "who": "Борис Чернышов"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "5_2",
+  "t0": 21.0,
+  "t1": 22.5,
+  "block": 1,
+  "kind": "hronika",
+  "n": "5",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_25-29",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "listki",
+    "items": [
+     "рука обводит на лист"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "скрип пера"
+   }
+  ]
+ },
+ {
+  "id": "6_0",
+  "t0": 22.5,
+  "t1": 24.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "6",
+  "base": {
+   "type": "video",
+   "asset": "vokzAP_75-79",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "clock_midnight"
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "тик"
+   }
+  ]
+ },
+ {
+  "id": "6_1",
+  "t0": 24.0,
+  "t1": 25.5,
+  "block": 1,
+  "kind": "hronika",
+  "n": "6",
+  "base": {
+   "type": "tablo",
+   "state": "S4",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "три удара, тишина 0,4"
+   }
+  ]
+ },
+ {
+  "id": "6_2",
+  "t0": 25.5,
+  "t1": 27.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "6",
+  "base": {
+   "type": "video",
+   "asset": "vokzAP_170-174",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "0 ПРИБЫЛО",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "7_0",
+  "t0": 27.0,
+  "t1": 29.25,
+  "block": 1,
+  "kind": "hronika",
+  "n": "7",
+  "base": {
+   "type": "video",
+   "asset": "mnsk_10-14",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "2037",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": true
+   },
+   {
+    "type": "caption",
+    "who": "Минск, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "низкая нота"
+   }
+  ]
+ },
+ {
+  "id": "7_1",
+  "t0": 29.25,
+  "t1": 31.5,
+  "block": 1,
+  "kind": "hronika",
+  "n": "7",
+  "base": {
+   "type": "tablo",
+   "state": "S5",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "дрожь пластин"
+   }
+  ]
+ },
+ {
+  "id": "8_0",
+  "t0": 31.5,
+  "t1": 32.625,
+  "block": 1,
+  "kind": "hronika",
+  "n": "8",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3548-3552",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "4 февраля 2022",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "8_1",
+  "t0": 32.625,
+  "t1": 33.75,
+  "block": 1,
+  "kind": "hronika",
+  "n": "8",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_2022_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "3–4 ДНЯ",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "8_2",
+  "t0": 33.75,
+  "t1": 34.875,
+  "block": 1,
+  "kind": "hronika",
+  "n": "8",
+  "base": {
+   "type": "video",
+   "asset": "dw22_0-4",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "счётчик дней проскак"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "стук счётчика"
+   }
+  ]
+ },
+ {
+  "id": "8_3",
+  "t0": 34.875,
+  "t1": 36.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "8",
+  "base": {
+   "type": "video",
+   "asset": "dw22_20-24",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "ДЕНЬ 1000",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "9_0",
+  "t0": 36.0,
+  "t1": 37.4,
+  "block": 1,
+  "kind": "hronika",
+  "n": "9",
+  "base": {
+   "type": "video",
+   "asset": "sz91_680-684",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "таблица сверки СРОК "
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "9_1",
+  "t0": 37.4,
+  "t1": 38.8,
+  "block": 1,
+  "kind": "hronika",
+  "n": "9",
+  "base": {
+   "type": "photo",
+   "asset": "nazarbaev_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "magnifier"
+   },
+   {
+    "type": "caption",
+    "who": "Нурсултан Назарбаев"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "9_2",
+  "t0": 38.8,
+  "t1": 40.2,
+  "block": 1,
+  "kind": "hronika",
+  "n": "9",
+  "base": {
+   "type": "video",
+   "asset": "gorAP_27-31",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.65
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Михаил Горбачёв · 2016",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "AP, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "9_3",
+  "t0": 40.2,
+  "t1": 41.6,
+  "block": 1,
+  "kind": "hronika",
+  "n": "9",
+  "base": {
+   "type": "video",
+   "asset": "clin_1-5",
+   "s0": 1.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ПРАВИЛО?",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Дублин, 06.12.2012 · другое выступление того же дня"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "9_4",
+  "t0": 41.6,
+  "t1": 43.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "9",
+  "base": {
+   "type": "tablo",
+   "state": "S6",
+   "cam": "C"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "шестерёнки"
+   }
+  ]
+ },
+ {
+  "id": "10_0",
+  "t0": 43.0,
+  "t1": 46.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "10",
+  "base": {
+   "type": "tablo",
+   "state": "S7",
+   "cam": "D"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "нарастание"
+   }
+  ]
+ },
+ {
+  "id": "10_1",
+  "t0": 46.0,
+  "t1": 49.0,
+  "block": 1,
+  "kind": "hronika",
+  "n": "10",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_160-164",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Владимир Жириновский · 1991",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "11_0",
+  "t0": 49.0,
+  "t1": 50.2,
+  "block": 2,
+  "kind": "hronika",
+  "n": "11",
+  "base": {
+   "type": "video",
+   "asset": "sz91_825-829",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "телетайп выбивает 18"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "стук телетайпа"
+   }
+  ]
+ },
+ {
+  "id": "11_1",
+  "t0": 50.2,
+  "t1": 51.4,
+  "block": 2,
+  "kind": "hronika",
+  "n": "11",
+  "base": {
+   "type": "video",
+   "asset": "sz91_705-709",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "film_reel"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "стрекот"
+   }
+  ]
+ },
+ {
+  "id": "11_2",
+  "t0": 51.4,
+  "t1": 52.6,
+  "block": 2,
+  "kind": "hronika",
+  "n": "11",
+  "base": {
+   "type": "video",
+   "asset": "sz91_845-849",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "interfax_785841_zhirinovsky_riga.png"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "11_3",
+  "t0": 52.6,
+  "t1": 53.8,
+  "block": 2,
+  "kind": "hronika",
+  "n": "11",
+  "base": {
+   "type": "video",
+   "asset": "gorAP_74-78",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.65
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "5 СЕНТЯБРЯ 1991",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "AP, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "11_4",
+  "t0": 53.8,
+  "t1": 55.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "11",
+  "base": {
+   "type": "video",
+   "asset": "sz91_910-914",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "kolco",
+    "points": [
+     {
+      "lon": 37.62,
+      "lat": 55.75,
+      "name": "москва"
+     }
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "кольцо"
+   }
+  ]
+ },
+ {
+  "id": "12_0",
+  "t0": 55.0,
+  "t1": 56.75,
+  "block": 2,
+  "kind": "hronika",
+  "n": "12",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_100-104",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "mic"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "12_1",
+  "t0": 56.75,
+  "t1": 58.5,
+  "block": 2,
+  "kind": "hronika",
+  "n": "12",
+  "base": {
+   "type": "photo",
+   "asset": "landsbergis_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Витаутас Ландсбергис · Литва",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Витаутас Ландсбергис · Литва"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "затвор"
+   }
+  ]
+ },
+ {
+  "id": "12_2",
+  "t0": 58.5,
+  "t1": 60.25,
+  "block": 2,
+  "kind": "hronika",
+  "n": "12",
+  "base": {
+   "type": "photo",
+   "asset": "gorbunov_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Анатолий Горбунов · Латвия",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Анатолий Горбунов · Латвия"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "затвор"
+   }
+  ]
+ },
+ {
+  "id": "12_3",
+  "t0": 60.25,
+  "t1": 62.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "12",
+  "base": {
+   "type": "photo",
+   "asset": "ruytel_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Арнольд Рюйтель · Эстония",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Арнольд Рюйтель · Эстония"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "затвор"
+   }
+  ]
+ },
+ {
+  "id": "13_0",
+  "t0": 62.0,
+  "t1": 65.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "13",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_30-34",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "interfax_785841_zhirinovsky_riga.png"
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "13_1",
+  "t0": 65.0,
+  "t1": 68.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "13",
+  "base": {
+   "type": "chemodany",
+   "open": 1.0
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ЧЕМОДАНЫ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки замков"
+   }
+  ]
+ },
+ {
+  "id": "14_0",
+  "t0": 68.0,
+  "t1": 70.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "14",
+  "base": {
+   "type": "video",
+   "asset": "sz91_45-49",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "КОНФЕДЕРАЦИЯ?",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "глухой удар"
+   }
+  ]
+ },
+ {
+  "id": "14_1",
+  "t0": 70.0,
+  "t1": 72.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "14",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_65-69",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "бюллетень без даты и"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "14_2",
+  "t0": 72.0,
+  "t1": 74.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "14",
+  "base": {
+   "type": "video",
+   "asset": "est91_25-29",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.78
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "kolco",
+    "points": [
+     {
+      "lon": 24.1,
+      "lat": 56.95,
+      "name": "рига"
+     }
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Эстония, август 1991 · архив ERR"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "кольцо"
+   }
+  ]
+ },
+ {
+  "id": "15_0",
+  "t0": 74.0,
+  "t1": 76.5,
+  "block": 2,
+  "kind": "hronika",
+  "n": "15",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_180-184",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "interfax_785841_zhirinovsky_riga.png"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "15_1",
+  "t0": 76.5,
+  "t1": 79.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "15",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "LTU",
+     "LVA",
+     "EST"
+    ]
+   },
+   {
+    "type": "tablo_slovo",
+    "text": "ГУБЕРНИЯ?",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   }
+  ],
+  "sounds": [
+   {
+    "name": "низкая нота"
+   }
+  ]
+ },
+ {
+  "id": "15_2",
+  "t0": 79.0,
+  "t1": 81.5,
+  "block": 2,
+  "kind": "hronika",
+  "n": "15",
+  "base": {
+   "type": "video",
+   "asset": "est91_30-34",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.78
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "two_chairs"
+   },
+   {
+    "type": "caption",
+    "who": "Эстония, август 1991 · архив ERR"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "скрип кресла"
+   }
+  ]
+ },
+ {
+  "id": "16_0",
+  "t0": 81.5,
+  "t1": 84.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "16",
+  "base": {
+   "type": "video",
+   "asset": "sz91_1090-1094",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "interfax_785857_pribaltika_priznanie.png"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "16_1",
+  "t0": 84.0,
+  "t1": 86.5,
+  "block": 2,
+  "kind": "hronika",
+  "n": "16",
+  "base": {
+   "type": "video",
+   "asset": "est91_215-219",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.78
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "6 СЕНТЯБРЯ 1991",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Эстония, август 1991 · архив ERR"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "16_2",
+  "t0": 86.5,
+  "t1": 89.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "16",
+  "base": {
+   "type": "video",
+   "asset": "est91_10-14",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.78
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "LTU",
+     "LVA",
+     "EST"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Эстония, август 1991 · архив ERR"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "три светлых удара"
+   }
+  ]
+ },
+ {
+  "id": "17_0",
+  "t0": 89.0,
+  "t1": 91.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "17",
+  "base": {
+   "type": "video",
+   "asset": "riga_60-64",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "two_chairs"
+   },
+   {
+    "type": "caption",
+    "who": "Рига, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "хлопок"
+   }
+  ]
+ },
+ {
+  "id": "17_1",
+  "t0": 91.0,
+  "t1": 93.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "17",
+  "base": {
+   "type": "chemodany",
+   "open": 0.0
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ОСТАЛИСЬ В ШКАФАХ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   }
+  ],
+  "sounds": [
+   {
+    "name": "хлопок крышек"
+   }
+  ]
+ },
+ {
+  "id": "18_0",
+  "t0": 93.0,
+  "t1": 95.25,
+  "block": 2,
+  "kind": "hronika",
+  "n": "18",
+  "base": {
+   "type": "video",
+   "asset": "gorBBC_5-9",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.7000000000000001
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "ДЕКАБРЬ 1991",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "BBC, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "18_1",
+  "t0": 95.25,
+  "t1": 97.5,
+  "block": 2,
+  "kind": "hronika",
+  "n": "18",
+  "base": {
+   "type": "tablo",
+   "state": "S9",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "пластины ребром"
+   }
+  ]
+ },
+ {
+  "id": "19_0",
+  "t0": 97.5,
+  "t1": 99.75,
+  "block": 2,
+  "kind": "hronika",
+  "n": "19",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_80-84",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ПОЧЕМУ ВЕСНОЙ?",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "19_1",
+  "t0": 99.75,
+  "t1": 102.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "19",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_10-14",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "карандаш ведёт вниз "
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шорох карандаша"
+   }
+  ]
+ },
+ {
+  "id": "20_0",
+  "t0": 102.0,
+  "t1": 104.667,
+  "block": 2,
+  "kind": "hronika",
+  "n": "20",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_105-109",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "interfax_785841_zhirinovsky_riga.png"
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "20_1",
+  "t0": 104.667,
+  "t1": 107.333,
+  "block": 2,
+  "kind": "hronika",
+  "n": "20",
+  "base": {
+   "type": "video",
+   "asset": "sz91_860-864",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "strelki"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "два щелчка"
+   }
+  ]
+ },
+ {
+  "id": "20_2",
+  "t0": 107.333,
+  "t1": 110.0,
+  "block": 2,
+  "kind": "hronika",
+  "n": "20",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_1991_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "УВЕРЕН",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "21_0",
+  "t0": 110.0,
+  "t1": 113.222,
+  "block": 2,
+  "kind": "hronika",
+  "n": "21",
+  "base": {
+   "type": "video",
+   "asset": "C7_1260-1264",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.88
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "СТАВКА",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 1992–1994 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "звон"
+   }
+  ]
+ },
+ {
+  "id": "21_1",
+  "t0": 113.222,
+  "t1": 116.444,
+  "block": 2,
+  "kind": "hronika",
+  "n": "21",
+  "base": {
+   "type": "video",
+   "asset": "gorAP_41-45",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.65
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "AP, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "звон монет"
+   }
+  ]
+ },
+ {
+  "id": "21_2",
+  "t0": 116.444,
+  "t1": 119.667,
+  "block": 2,
+  "kind": "hronika",
+  "n": "21",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_1991_05",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "two_chairs"
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "22_0",
+  "t0": 119.667,
+  "t1": 124.5,
+  "block": 2,
+  "kind": "hronika",
+  "n": "22",
+  "base": {
+   "type": "tablo",
+   "state": "S10",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "набор пластин"
+   }
+  ]
+ },
+ {
+  "id": "22_1",
+  "t0": 124.5,
+  "t1": 129.333,
+  "block": 2,
+  "kind": "hronika",
+  "n": "22",
+  "base": {
+   "type": "video",
+   "asset": "zh21_706-710",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.95,
+    "h": 1.0
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "1991 — 2021",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "март 2021 · подлинная запись"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "перемотка"
+   }
+  ]
+ },
+ {
+  "id": "23_0",
+  "t0": 129.333,
+  "t1": 133.333,
+  "block": 2,
+  "kind": "golos",
+  "n": "23",
+  "base": {
+   "type": "video",
+   "asset": "zh21_723.38-727.4",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.95,
+    "h": 1.0
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Владимир Жириновский · март 2021 · подлинная запись",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "diagramma",
+    "asset": "zh21_723.38-727.4",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "Владимир Жириновский · март 2021 · подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "23_1",
+  "t0": 133.333,
+  "t1": 137.633,
+  "block": 2,
+  "kind": "golos",
+  "n": "23",
+  "base": {
+   "type": "video",
+   "asset": "msk_174-178",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "60 ГУБЕРНИЙ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "diagramma",
+    "asset": "msk_174-178",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "23_2",
+  "t0": 137.633,
+  "t1": 141.533,
+  "block": 2,
+  "kind": "golos",
+  "n": "23",
+  "base": {
+   "type": "video",
+   "asset": "zh21_731.7-735.59",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.95,
+    "h": 1.0
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "stamp_forbidden"
+   },
+   {
+    "type": "diagramma",
+    "asset": "zh21_731.7-735.59",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "24_0",
+  "t0": 141.533,
+  "t1": 143.867,
+  "block": 2,
+  "kind": "hronika",
+  "n": "24",
+  "base": {
+   "type": "video",
+   "asset": "erv_0-4",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "пятнадцать флажков в"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Ереван, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "пятнадцать щелчков"
+   }
+  ]
+ },
+ {
+  "id": "24_1",
+  "t0": 143.867,
+  "t1": 146.2,
+  "block": 2,
+  "kind": "hronika",
+  "n": "24",
+  "base": {
+   "type": "video",
+   "asset": "alm26_0-4",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Алма-Ата · наши дни",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "24_2",
+  "t0": 146.2,
+  "t1": 148.533,
+  "block": 2,
+  "kind": "hronika",
+  "n": "24",
+  "base": {
+   "type": "video",
+   "asset": "riga_0-4",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "ballot_box"
+   },
+   {
+    "type": "caption",
+    "who": "Рига, наши дни"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "25_0",
+  "t0": 148.533,
+  "t1": 150.867,
+  "block": 2,
+  "kind": "hronika",
+  "n": "25",
+  "base": {
+   "type": "tablo",
+   "state": "S11",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "дробь пластин"
+   }
+  ]
+ },
+ {
+  "id": "25_1",
+  "t0": 150.867,
+  "t1": 153.2,
+  "block": 2,
+  "kind": "hronika",
+  "n": "25",
+  "base": {
+   "type": "video",
+   "asset": "alm95_10-14",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.76
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "28 ЛЕТ",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, 1995 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "25_2",
+  "t0": 153.2,
+  "t1": 155.533,
+  "block": 2,
+  "kind": "hronika",
+  "n": "25",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_6-9",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Тбилиси · 2019",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "26_0",
+  "t0": 155.533,
+  "t1": 157.867,
+  "block": 3,
+  "kind": "hronika",
+  "n": "26",
+  "base": {
+   "type": "photo",
+   "asset": "saakashvili_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Михаил Саакашвили"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "писк записи"
+   }
+  ]
+ },
+ {
+  "id": "26_1",
+  "t0": 157.867,
+  "t1": 160.2,
+  "block": 3,
+  "kind": "hronika",
+  "n": "26",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_0-3",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "27 СЕНТЯБРЯ 2019",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "26_2",
+  "t0": 160.2,
+  "t1": 162.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "26",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_18-21",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "GEO"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "кольцо"
+   }
+  ]
+ },
+ {
+  "id": "27_0",
+  "t0": 162.533,
+  "t1": 165.033,
+  "block": 3,
+  "kind": "hronika",
+  "n": "27",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_27-30",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "fontanka_saakashvili_2019.png"
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "27_1",
+  "t0": 165.033,
+  "t1": 167.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "27",
+  "base": {
+   "type": "tablo",
+   "state": "S12",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "27_2",
+  "t0": 167.533,
+  "t1": 170.033,
+  "block": 3,
+  "kind": "hronika",
+  "n": "27",
+  "base": {
+   "type": "photo",
+   "asset": "putin_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "К 2024",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Путин"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "28_0",
+  "t0": 170.033,
+  "t1": 172.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "28",
+  "base": {
+   "type": "photo",
+   "asset": "saakashvili_04",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "fontanka_saakashvili_2019.png"
+   },
+   {
+    "type": "caption",
+    "who": "Михаил Саакашвили"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "28_1",
+  "t0": 172.533,
+  "t1": 175.033,
+  "block": 3,
+  "kind": "hronika",
+  "n": "28",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "BLR",
+     "ARM",
+     "UKR",
+     "GEO",
+     "MDA"
+    ]
+   }
+  ],
+  "sounds": [
+   {
+    "name": "пять щелчков"
+   }
+  ]
+ },
+ {
+  "id": "28_2",
+  "t0": 175.033,
+  "t1": 177.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "28",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_54-57",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "пять названий печата"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "печать"
+   }
+  ]
+ },
+ {
+  "id": "29_0",
+  "t0": 177.533,
+  "t1": 180.283,
+  "block": 3,
+  "kind": "hronika",
+  "n": "29",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_21-24",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "folder"
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шорох бумаги"
+   }
+  ]
+ },
+ {
+  "id": "29_1",
+  "t0": 180.283,
+  "t1": 183.033,
+  "block": 3,
+  "kind": "hronika",
+  "n": "29",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_15-18",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ЗАПИСИ НЕТ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "30_0",
+  "t0": 183.033,
+  "t1": 185.783,
+  "block": 3,
+  "kind": "hronika",
+  "n": "30",
+  "base": {
+   "type": "photo",
+   "asset": "peskov_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Дмитрий Песков · 27 сентября 2019",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Дмитрий Песков · 27 сентября 2019"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "30_1",
+  "t0": 185.783,
+  "t1": 188.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "30",
+  "base": {
+   "type": "video",
+   "asset": "msk_15-19",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ТАКИХ ПЛАНОВ НЕТ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "gazeta_peskov_otvet_saakashvili.png"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "31_0",
+  "t0": 188.533,
+  "t1": 191.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "31",
+  "base": {
+   "type": "tablo",
+   "state": "S13",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "пластины"
+   }
+  ]
+ },
+ {
+  "id": "31_1",
+  "t0": 191.533,
+  "t1": 194.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "31",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_24-27",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гул"
+   }
+  ]
+ },
+ {
+  "id": "32_0",
+  "t0": 194.533,
+  "t1": 196.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "32",
+  "base": {
+   "type": "video",
+   "asset": "erv_10-14",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "listki",
+    "items": [
+     "календарь 2024 проли"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Ереван, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест листов"
+   }
+  ]
+ },
+ {
+  "id": "32_1",
+  "t0": 196.533,
+  "t1": 198.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "32",
+  "base": {
+   "type": "video",
+   "asset": "mnsk_70-74",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Минск, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "32_2",
+  "t0": 198.533,
+  "t1": 200.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "32",
+  "base": {
+   "type": "video",
+   "asset": "erv_40-44",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "BLR",
+     "ARM",
+     "GEO",
+     "MDA"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Ереван, наши дни"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "33_0",
+  "t0": 200.533,
+  "t1": 203.2,
+  "block": 3,
+  "kind": "hronika",
+  "n": "33",
+  "base": {
+   "type": "video",
+   "asset": "dw22_25-29",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "24.02.2022",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "33_1",
+  "t0": 203.2,
+  "t1": 205.867,
+  "block": 3,
+  "kind": "hronika",
+  "n": "33",
+  "base": {
+   "type": "video",
+   "asset": "dw22_5-9",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "UKR"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "далёкий гул"
+   }
+  ]
+ },
+ {
+  "id": "33_2",
+  "t0": 205.867,
+  "t1": 208.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "33",
+  "base": {
+   "type": "video",
+   "asset": "kiev14_57-60",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "война на Украине · с 2022 года",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Киев, 2014 · Euronews"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "34_0",
+  "t0": 208.533,
+  "t1": 212.2,
+  "block": 3,
+  "kind": "hronika",
+  "n": "34",
+  "base": {
+   "type": "video",
+   "asset": "dw22_55-59",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "две графы УГРОЗА ✓ /"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "два щелчка"
+   }
+  ]
+ },
+ {
+  "id": "34_1",
+  "t0": 212.2,
+  "t1": 215.867,
+  "block": 3,
+  "kind": "hronika",
+  "n": "34",
+  "base": {
+   "type": "video",
+   "asset": "alm26_60-64",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "35_0",
+  "t0": 215.867,
+  "t1": 219.533,
+  "block": 3,
+  "kind": "hronika",
+  "n": "35",
+  "base": {
+   "type": "tablo",
+   "state": "S14",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "35_1",
+  "t0": 219.533,
+  "t1": 223.2,
+  "block": 3,
+  "kind": "hronika",
+  "n": "35",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_pozdniy_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "6 АПРЕЛЯ 2022",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "одна нота"
+   }
+  ]
+ },
+ {
+  "id": "36_0",
+  "t0": 223.2,
+  "t1": 225.644,
+  "block": 4,
+  "kind": "hronika",
+  "n": "36",
+  "base": {
+   "type": "photo",
+   "asset": "chernyshov_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Борис Чернышов · вице-спикер Госдумы",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Борис Чернышов · вице-спикер Госдумы"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "36_1",
+  "t0": 225.644,
+  "t1": 228.089,
+  "block": 4,
+  "kind": "hronika",
+  "n": "36",
+  "base": {
+   "type": "video",
+   "asset": "msk_55-59",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_post.png"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "36_2",
+  "t0": 228.089,
+  "t1": 230.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "36",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_1991_04",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест двух листков"
+   }
+  ]
+ },
+ {
+  "id": "37_0",
+  "t0": 230.533,
+  "t1": 234.2,
+  "block": 4,
+  "kind": "hronika",
+  "n": "37",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_1991_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "37_1",
+  "t0": 234.2,
+  "t1": 237.867,
+  "block": 4,
+  "kind": "hronika",
+  "n": "37",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_145-149",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "годы 1791, 1871, 191"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "три удара"
+   }
+  ]
+ },
+ {
+  "id": "37_2",
+  "t0": 237.867,
+  "t1": 241.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "37",
+  "base": {
+   "type": "video",
+   "asset": "zh21_140-144",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.95,
+    "h": 1.0
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "2025",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "март 2021 · подлинная запись"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "38_0",
+  "t0": 241.533,
+  "t1": 245.2,
+  "block": 4,
+  "kind": "hronika",
+  "n": "38",
+  "base": {
+   "type": "video",
+   "asset": "zh21_740-744",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.95,
+    "h": 1.0
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "март 2021 · подлинная запись"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шорох лупы"
+   }
+  ]
+ },
+ {
+  "id": "38_1",
+  "t0": 245.2,
+  "t1": 248.867,
+  "block": 4,
+  "kind": "hronika",
+  "n": "38",
+  "base": {
+   "type": "tablo",
+   "state": "S15",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "38_2",
+  "t0": 248.867,
+  "t1": 252.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "38",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_125-129",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "39_0",
+  "t0": 252.533,
+  "t1": 255.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "39",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_130-134",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "calendar"
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "39_1",
+  "t0": 255.533,
+  "t1": 258.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "39",
+  "base": {
+   "type": "photo",
+   "asset": "chernyshov_01",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "magnifier"
+   },
+   {
+    "type": "caption",
+    "who": "Борис Чернышов"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "39_2",
+  "t0": 258.533,
+  "t1": 261.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "39",
+  "base": {
+   "type": "photo",
+   "asset": "chernyshov_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "С ЕГО СЛОВ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Борис Чернышов"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "40_0",
+  "t0": 261.533,
+  "t1": 264.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "40",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_145-149",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "listki",
+    "items": [
+     "окно поиска по листк"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "пустой сигнал"
+   }
+  ]
+ },
+ {
+  "id": "40_1",
+  "t0": 264.533,
+  "t1": 267.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "40",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_1991_02",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "40_2",
+  "t0": 267.533,
+  "t1": 270.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "40",
+  "base": {
+   "type": "video",
+   "asset": "zh21_40-44",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.95,
+    "h": 1.0
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "март 2021 · подлинная запись"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "41_0",
+  "t0": 270.533,
+  "t1": 273.311,
+  "block": 4,
+  "kind": "hronika",
+  "n": "41",
+  "base": {
+   "type": "photo",
+   "asset": "wasserman_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Анатолий Вассерман · депутат Госдумы · январь 2025",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Анатолий Вассерман · депутат Госдумы · январь 2025"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "41_1",
+  "t0": 273.311,
+  "t1": 276.089,
+  "block": 4,
+  "kind": "hronika",
+  "n": "41",
+  "base": {
+   "type": "photo",
+   "asset": "wasserman_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ПЕРЕСКАЗ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "vm_zhirinovsky_zapiska2.png"
+   },
+   {
+    "type": "caption",
+    "who": "Анатолий Вассерман"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "41_2",
+  "t0": 276.089,
+  "t1": 278.867,
+  "block": 4,
+  "kind": "hronika",
+  "n": "41",
+  "base": {
+   "type": "video",
+   "asset": "msk_90-94",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "2025?",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "42_0",
+  "t0": 278.867,
+  "t1": 281.644,
+  "block": 4,
+  "kind": "hronika",
+  "n": "42",
+  "base": {
+   "type": "video",
+   "asset": "put25_4694-4698",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Кремль · 4 декабря 2025",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "India Today, 04.12.2025"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "42_1",
+  "t0": 281.644,
+  "t1": 284.422,
+  "block": 4,
+  "kind": "hronika",
+  "n": "42",
+  "base": {
+   "type": "photo",
+   "asset": "putin_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Путин"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "свист"
+   }
+  ]
+ },
+ {
+  "id": "42_2",
+  "t0": 284.422,
+  "t1": 287.2,
+  "block": 4,
+  "kind": "hronika",
+  "n": "42",
+  "base": {
+   "type": "photo",
+   "asset": "putin_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "РЕИНТЕГРАЦИЯ?",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Путин"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "43Q_0",
+  "t0": 287.2,
+  "t1": 291.367,
+  "block": 4,
+  "kind": "hronika",
+  "n": "43Q",
+  "base": {
+   "type": "video",
+   "asset": "put25_4730-4734",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "rtvi_putin_2025.png"
+   },
+   {
+    "type": "caption",
+    "who": "India Today, 04.12.2025"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "43Q_1",
+  "t0": 291.367,
+  "t1": 295.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "43Q",
+  "base": {
+   "type": "video",
+   "asset": "put25_4720-4724",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ИСКЛЮЧЕНО",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "India Today, 04.12.2025"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "44_0",
+  "t0": 295.533,
+  "t1": 298.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "44",
+  "base": {
+   "type": "video",
+   "asset": "kur_30-34",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "31.12.2025",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 31.12.2025"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "бой курантов"
+   }
+  ]
+ },
+ {
+  "id": "44_1",
+  "t0": 298.533,
+  "t1": 301.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "44",
+  "base": {
+   "type": "tablo",
+   "state": "S16",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "обрыв"
+   }
+  ]
+ },
+ {
+  "id": "45_0",
+  "t0": 301.533,
+  "t1": 303.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "45",
+  "base": {
+   "type": "tablo",
+   "state": "S17",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "скрип пластины"
+   }
+  ]
+ },
+ {
+  "id": "45_1",
+  "t0": 303.533,
+  "t1": 305.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "45",
+  "base": {
+   "type": "video",
+   "asset": "alm26_660-664",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "стена экранов с разм"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гул"
+   }
+  ]
+ },
+ {
+  "id": "45_2",
+  "t0": 305.533,
+  "t1": 307.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "45",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_pozdniy_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "2026?",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "46_0",
+  "t0": 307.533,
+  "t1": 311.033,
+  "block": 4,
+  "kind": "hronika",
+  "n": "46",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_200-204",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шорох лупы"
+   }
+  ]
+ },
+ {
+  "id": "46_1",
+  "t0": 311.033,
+  "t1": 314.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "46",
+  "base": {
+   "type": "photo",
+   "asset": "zhirinovsky_pozdniy_05",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "telegram_zhirinovsky_zapiska_oryginal.png"
+   },
+   {
+    "type": "caption",
+    "who": "Владимир Жириновский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "47_0",
+  "t0": 314.533,
+  "t1": 316.283,
+  "block": 4,
+  "kind": "hronika",
+  "n": "47",
+  "base": {
+   "type": "tablo",
+   "state": "S18",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "три удара"
+   }
+  ]
+ },
+ {
+  "id": "47_1",
+  "t0": 316.283,
+  "t1": 318.033,
+  "block": 4,
+  "kind": "hronika",
+  "n": "47",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_35-39",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "СТАВКА НА ХУЖЕ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "47_2",
+  "t0": 318.033,
+  "t1": 319.783,
+  "block": 4,
+  "kind": "hronika",
+  "n": "47",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_6-9",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "СТОРОННИКАМ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "47_3",
+  "t0": 319.783,
+  "t1": 321.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "47",
+  "base": {
+   "type": "video",
+   "asset": "fury_0-4",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "48_0",
+  "t0": 321.533,
+  "t1": 326.533,
+  "block": 4,
+  "kind": "hronika",
+  "n": "48",
+  "base": {
+   "type": "video",
+   "asset": "fury_45-49",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "нарастание"
+   }
+  ]
+ },
+ {
+  "id": "49_0",
+  "t0": 326.533,
+  "t1": 328.2,
+  "block": 5,
+  "kind": "hronika",
+  "n": "49",
+  "base": {
+   "type": "photo",
+   "asset": "nazarbaev_msu_1994_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Москва · МГУ · 29 марта 1994",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Москва · МГУ · 29 марта 1994"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гул аудитории"
+   }
+  ]
+ },
+ {
+  "id": "49_1",
+  "t0": 328.2,
+  "t1": 329.867,
+  "block": 5,
+  "kind": "hronika",
+  "n": "49",
+  "base": {
+   "type": "video",
+   "asset": "alm95_60-64",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.76
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, 1995 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "49_2",
+  "t0": 329.867,
+  "t1": 331.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "49",
+  "base": {
+   "type": "photo",
+   "asset": "nazarbaev_04",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Нурсултан Назарбаев"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "скрип стульев"
+   }
+  ]
+ },
+ {
+  "id": "50_0",
+  "t0": 331.533,
+  "t1": 334.033,
+  "block": 5,
+  "kind": "hronika",
+  "n": "50",
+  "base": {
+   "type": "photo",
+   "asset": "nazarbaev_msu_1994_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НИКТО НЕ ПОЙДЁТ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Нурсултан Назарбаев"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар ладони"
+   }
+  ]
+ },
+ {
+  "id": "50_1",
+  "t0": 334.033,
+  "t1": 336.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "50",
+  "base": {
+   "type": "video",
+   "asset": "alm95_210-214",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.76
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, 1995 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "51_0",
+  "t0": 336.533,
+  "t1": 339.783,
+  "block": 5,
+  "kind": "hronika",
+  "n": "51",
+  "base": {
+   "type": "photo",
+   "asset": "nazarbaev_05",
+   "motion": "pan_l"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "РАВНОПРАВНОМ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Нурсултан Назарбаев"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "51_1",
+  "t0": 339.783,
+  "t1": 343.033,
+  "block": 5,
+  "kind": "hronika",
+  "n": "51",
+  "base": {
+   "type": "video",
+   "asset": "alm95_220-224",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.76
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "scales"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, 1995 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "звон"
+   }
+  ]
+ },
+ {
+  "id": "52_0",
+  "t0": 343.033,
+  "t1": 345.2,
+  "block": 5,
+  "kind": "hronika",
+  "n": "52",
+  "base": {
+   "type": "video",
+   "asset": "alm95_460-464",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.76
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "lenta",
+    "years": []
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, 1995 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "перемотка"
+   }
+  ]
+ },
+ {
+  "id": "52_1",
+  "t0": 345.2,
+  "t1": 347.367,
+  "block": 5,
+  "kind": "hronika",
+  "n": "52",
+  "base": {
+   "type": "photo",
+   "asset": "nazarbaev_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "pen_sign"
+   },
+   {
+    "type": "tablo_plashka",
+    "text": "договор · Астана · 29 мая 2014",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "договор · Астана · 29 мая 2014"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "росчерк"
+   }
+  ]
+ },
+ {
+  "id": "52_2",
+  "t0": 347.367,
+  "t1": 349.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "52",
+  "base": {
+   "type": "tablo",
+   "state": "S19",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин, светлый аккорд"
+   }
+  ]
+ },
+ {
+  "id": "53_0",
+  "t0": 349.533,
+  "t1": 351.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "53",
+  "base": {
+   "type": "video",
+   "asset": "fury_90-94",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "5 СТРАН",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "53_1",
+  "t0": 351.533,
+  "t1": 353.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "53",
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "RUS",
+     "BLR",
+     "KAZ",
+     "ARM",
+     "KGZ"
+    ]
+   }
+  ],
+  "sounds": [
+   {
+    "name": "пять щелчков"
+   }
+  ]
+ },
+ {
+  "id": "53_2",
+  "t0": 353.533,
+  "t1": 355.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "53",
+  "base": {
+   "type": "video",
+   "asset": "fury_140-144",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "пять флажков встают "
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки"
+   }
+  ]
+ },
+ {
+  "id": "54_0",
+  "t0": 355.533,
+  "t1": 358.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "54",
+  "base": {
+   "type": "video",
+   "asset": "vokzAP_15-19",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гудок"
+   }
+  ]
+ },
+ {
+  "id": "54_1",
+  "t0": 358.533,
+  "t1": 361.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "54",
+  "base": {
+   "type": "video",
+   "asset": "vokzD_450-454",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕ ТОТ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шипение тормозов"
+   }
+  ]
+ },
+ {
+  "id": "55_0",
+  "t0": 361.533,
+  "t1": 363.45,
+  "block": 5,
+  "kind": "hronika",
+  "n": "55",
+  "base": {
+   "type": "photo",
+   "asset": "nazarbaev_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "zakon_kz_nazarbaev_izvestia_2011.png"
+   },
+   {
+    "type": "caption",
+    "who": "Нурсултан Назарбаев"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест газеты"
+   }
+  ]
+ },
+ {
+  "id": "55_1",
+  "t0": 363.45,
+  "t1": 365.367,
+  "block": 5,
+  "kind": "hronika",
+  "n": "55",
+  "base": {
+   "type": "video",
+   "asset": "alm26_180-184",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "zakon_kz_nazarbaev_izvestia_2011.png"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "55_2",
+  "t0": 365.367,
+  "t1": 367.283,
+  "block": 5,
+  "kind": "hronika",
+  "n": "55",
+  "base": {
+   "type": "video",
+   "asset": "alm26_200-204",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "head_silhouette"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "низкая нота"
+   }
+  ]
+ },
+ {
+  "id": "55_3",
+  "t0": 367.283,
+  "t1": 369.2,
+  "block": 5,
+  "kind": "hronika",
+  "n": "55",
+  "base": {
+   "type": "tablo",
+   "state": "S20",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "пластины"
+   }
+  ]
+ },
+ {
+  "id": "56_0",
+  "t0": 369.2,
+  "t1": 371.117,
+  "block": 5,
+  "kind": "hronika",
+  "n": "56",
+  "base": {
+   "type": "photo",
+   "asset": "clinton_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Хиллари Клинтон · государственный секретарь США",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Хиллари Клинтон · государственный секретарь США"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "56_1",
+  "t0": 371.117,
+  "t1": 373.033,
+  "block": 5,
+  "kind": "hronika",
+  "n": "56",
+  "base": {
+   "type": "video",
+   "asset": "clin_300-304",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "kolco",
+    "points": [
+     {
+      "lon": -6.26,
+      "lat": 53.35,
+      "name": "дублин"
+     }
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Дублин, 06.12.2012 · другое выступление того же дня"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "кольцо"
+   }
+  ]
+ },
+ {
+  "id": "56_2",
+  "t0": 373.033,
+  "t1": 374.95,
+  "block": 5,
+  "kind": "hronika",
+  "n": "56",
+  "base": {
+   "type": "video",
+   "asset": "clin_1620-1624",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "head_silhouette"
+   },
+   {
+    "type": "caption",
+    "who": "Дублин, 06.12.2012 · другое выступление того же дня"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "брезент на ветру"
+   }
+  ]
+ },
+ {
+  "id": "56_3",
+  "t0": 374.95,
+  "t1": 376.867,
+  "block": 5,
+  "kind": "hronika",
+  "n": "56",
+  "base": {
+   "type": "photo",
+   "asset": "clinton_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "rferl_clinton_2012.png"
+   },
+   {
+    "type": "caption",
+    "who": "Хиллари Клинтон"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "57_0",
+  "t0": 376.867,
+  "t1": 384.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "57",
+  "base": {
+   "type": "video",
+   "asset": "clin_2400-2404",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "rferl_clinton_2012.png"
+   },
+   {
+    "type": "caption",
+    "who": "Дублин, 06.12.2012 · другое выступление того же дня"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "58_0",
+  "t0": 384.533,
+  "t1": 388.367,
+  "block": 5,
+  "kind": "hronika",
+  "n": "58",
+  "base": {
+   "type": "photo",
+   "asset": "clinton_01",
+   "motion": "zoom_out"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Хиллари Клинтон"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "скрип карандаша"
+   }
+  ]
+ },
+ {
+  "id": "58_1",
+  "t0": 388.367,
+  "t1": 392.2,
+  "block": 5,
+  "kind": "hronika",
+  "n": "58",
+  "base": {
+   "type": "video",
+   "asset": "clin_180-184",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "СЪЁМКИ НЕТ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Дублин, 06.12.2012 · другое выступление того же дня"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "59_0",
+  "t0": 392.2,
+  "t1": 399.867,
+  "block": 5,
+  "kind": "hronika",
+  "n": "59",
+  "base": {
+   "type": "video",
+   "asset": "clin_690-694",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "rferl_clinton_2012.png"
+   },
+   {
+    "type": "caption",
+    "who": "Дублин, 06.12.2012 · другое выступление того же дня"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "60_0",
+  "t0": 399.867,
+  "t1": 403.7,
+  "block": 5,
+  "kind": "hronika",
+  "n": "60",
+  "base": {
+   "type": "photo",
+   "asset": "peskov_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Дмитрий Песков · декабрь 2012",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Дмитрий Песков · декабрь 2012"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "60_1",
+  "t0": 403.7,
+  "t1": 407.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "60",
+  "base": {
+   "type": "video",
+   "asset": "fury_15-19",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕВЕРНОЕ ПОНИМАНИЕ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "61_0",
+  "t0": 407.533,
+  "t1": 410.45,
+  "block": 5,
+  "kind": "hronika",
+  "n": "61",
+  "base": {
+   "type": "video",
+   "asset": "fury_70-74",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "графа СРОК пустая, г"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки"
+   }
+  ]
+ },
+ {
+  "id": "61_1",
+  "t0": 410.45,
+  "t1": 413.367,
+  "block": 5,
+  "kind": "hronika",
+  "n": "61",
+  "base": {
+   "type": "video",
+   "asset": "mnsk_370-374",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "barrier"
+   },
+   {
+    "type": "caption",
+    "who": "Минск, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "61_2",
+  "t0": 413.367,
+  "t1": 416.283,
+  "block": 5,
+  "kind": "hronika",
+  "n": "61",
+  "base": {
+   "type": "video",
+   "asset": "erv_20-24",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "kolco",
+    "points": [
+     {
+      "lon": 37.62,
+      "lat": 55.75,
+      "name": "москва"
+     }
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Ереван, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "пять щелчков"
+   }
+  ]
+ },
+ {
+  "id": "62_0",
+  "t0": 416.283,
+  "t1": 418.471,
+  "block": 5,
+  "kind": "hronika",
+  "n": "62",
+  "base": {
+   "type": "video",
+   "asset": "krym14_15-18",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Крым · март 2014",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Крым, март 2014 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гул площади"
+   }
+  ]
+ },
+ {
+  "id": "62_1",
+  "t0": 418.471,
+  "t1": 420.658,
+  "block": 5,
+  "kind": "hronika",
+  "n": "62",
+  "base": {
+   "type": "video",
+   "asset": "kiev14_5-9",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "+15 МЕСЯЦЕВ",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Киев, 2014 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "62_2",
+  "t0": 420.658,
+  "t1": 422.846,
+  "block": 5,
+  "kind": "hronika",
+  "n": "62",
+  "base": {
+   "type": "photo",
+   "asset": "brzezinski_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Збигнев Бжезинский · 7 марта 2014",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Збигнев Бжезинский · 7 марта 2014"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "62_3",
+  "t0": 422.846,
+  "t1": 425.033,
+  "block": 5,
+  "kind": "hronika",
+  "n": "62",
+  "base": {
+   "type": "video",
+   "asset": "krym14_3-7",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "euronews_brzezinski_2014.png"
+   },
+   {
+    "type": "caption",
+    "who": "Крым, март 2014 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "63_0",
+  "t0": 425.033,
+  "t1": 433.783,
+  "block": 5,
+  "kind": "hronika",
+  "n": "63",
+  "base": {
+   "type": "photo",
+   "asset": "brzezinski_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "euronews_brzezinski_2014.png"
+   },
+   {
+    "type": "caption",
+    "who": "Збигнев Бжезинский"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "64_0",
+  "t0": 433.783,
+  "t1": 435.971,
+  "block": 5,
+  "kind": "hronika",
+  "n": "64",
+  "base": {
+   "type": "photo",
+   "asset": "brzezinski_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ПРОГНОЗ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Збигнев Бжезинский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "64_1",
+  "t0": 435.971,
+  "t1": 438.158,
+  "block": 5,
+  "kind": "hronika",
+  "n": "64",
+  "base": {
+   "type": "video",
+   "asset": "kiev14_66-69",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "two_chairs"
+   },
+   {
+    "type": "caption",
+    "who": "Киев, 2014 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "64_2",
+  "t0": 438.158,
+  "t1": 440.346,
+  "block": 5,
+  "kind": "hronika",
+  "n": "64",
+  "base": {
+   "type": "video",
+   "asset": "dw22_45-49",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "2014 — 2022",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "64_3",
+  "t0": 440.346,
+  "t1": 442.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "64",
+  "base": {
+   "type": "video",
+   "asset": "kiev14_9-12",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "две графы ПРАВИТЕЛЬС"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Киев, 2014 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "два глухих удара"
+   }
+  ]
+ },
+ {
+  "id": "65_0",
+  "t0": 442.533,
+  "t1": 445.867,
+  "block": 5,
+  "kind": "hronika",
+  "n": "65",
+  "base": {
+   "type": "tablo",
+   "state": "S21",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "65_1",
+  "t0": 445.867,
+  "t1": 449.2,
+  "block": 5,
+  "kind": "hronika",
+  "n": "65",
+  "base": {
+   "type": "photo",
+   "asset": "euronews_brzezinski_2014.png",
+   "motion": "zoom_out",
+   "darken": 0.2
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "arrow_hand"
+   },
+   {
+    "type": "caption",
+    "who": "Збигнев Бжезинский"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "65_2",
+  "t0": 449.2,
+  "t1": 452.533,
+  "block": 5,
+  "kind": "hronika",
+  "n": "65",
+  "base": {
+   "type": "video",
+   "asset": "alm26_720-724",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ДАТЫ НЕТ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "66_0",
+  "t0": 452.533,
+  "t1": 455.033,
+  "block": 6,
+  "kind": "hronika",
+  "n": "66",
+  "base": {
+   "type": "video",
+   "asset": "gorBBC_24-28",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.7000000000000001
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Михаил Горбачёв · декабрь 2016",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "BBC, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "66_1",
+  "t0": 455.033,
+  "t1": 457.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "66",
+  "base": {
+   "type": "photo",
+   "asset": "gorbachev_1991_05",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "25 ЛЕТ",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Михаил Горбачёв"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "66_2",
+  "t0": 457.533,
+  "t1": 460.033,
+  "block": 6,
+  "kind": "hronika",
+  "n": "66",
+  "base": {
+   "type": "video",
+   "asset": "gorAP_78-81",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.65
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "tass_gorbachev_2016.png"
+   },
+   {
+    "type": "caption",
+    "who": "AP, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "66_3",
+  "t0": 460.033,
+  "t1": 462.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "66",
+  "base": {
+   "type": "video",
+   "asset": "gorBBC_135-139",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.7000000000000001
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "mic"
+   },
+   {
+    "type": "caption",
+    "who": "BBC, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "три ноты пианино"
+   }
+  ]
+ },
+ {
+  "id": "67_0",
+  "t0": 462.533,
+  "t1": 465.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "67",
+  "base": {
+   "type": "video",
+   "asset": "gorBBC_45-49",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.7000000000000001
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "tass_gorbachev_2016.png"
+   },
+   {
+    "type": "caption",
+    "who": "BBC, 13.12.2016"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "68_0",
+  "t0": 465.533,
+  "t1": 468.283,
+  "block": 6,
+  "kind": "hronika",
+  "n": "68",
+  "base": {
+   "type": "photo",
+   "asset": "gorbachev_2016_02",
+   "motion": "zoom_out"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "kolco",
+    "points": [
+     {
+      "lon": 37.62,
+      "lat": 55.75,
+      "name": "москва"
+     }
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Михаил Горбачёв"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "низкая нота"
+   }
+  ]
+ },
+ {
+  "id": "68_1",
+  "t0": 468.283,
+  "t1": 471.033,
+  "block": 6,
+  "kind": "hronika",
+  "n": "68",
+  "base": {
+   "type": "video",
+   "asset": "gorBBC_125-129",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.7000000000000001
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ДОБРОВОЛЬНО",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "BBC, 13.12.2016"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "69_0",
+  "t0": 471.033,
+  "t1": 472.867,
+  "block": 6,
+  "kind": "hronika",
+  "n": "69",
+  "base": {
+   "type": "tablo",
+   "state": "S22",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "69_1",
+  "t0": 472.867,
+  "t1": 474.7,
+  "block": 6,
+  "kind": "hronika",
+  "n": "69",
+  "base": {
+   "type": "video",
+   "asset": "erv_60-64",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Ереван, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки"
+   }
+  ]
+ },
+ {
+  "id": "69_2",
+  "t0": 474.7,
+  "t1": 476.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "69",
+  "base": {
+   "type": "video",
+   "asset": "riga_180-184",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "mic"
+   },
+   {
+    "type": "caption",
+    "who": "Рига, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "70_0",
+  "t0": 476.533,
+  "t1": 480.283,
+  "block": 6,
+  "kind": "hronika",
+  "n": "70",
+  "base": {
+   "type": "video",
+   "asset": "mnsk_380-384",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet"
+   },
+   {
+    "type": "caption",
+    "who": "Минск, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "70_1",
+  "t0": 480.283,
+  "t1": 484.033,
+  "block": 6,
+  "kind": "hronika",
+  "n": "70",
+  "base": {
+   "type": "video",
+   "asset": "erv_85-89",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "shkala"
+   },
+   {
+    "type": "caption",
+    "who": "Ереван, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "звон чаш"
+   }
+  ]
+ },
+ {
+  "id": "71_0",
+  "t0": 484.033,
+  "t1": 486.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "71",
+  "base": {
+   "type": "video",
+   "asset": "alm26_980-984",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "shkala"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "71_1",
+  "t0": 486.533,
+  "t1": 489.033,
+  "block": 6,
+  "kind": "hronika",
+  "n": "71",
+  "base": {
+   "type": "video",
+   "asset": "msk_75-79",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "shkala"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "71_2",
+  "t0": 489.033,
+  "t1": 491.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "71",
+  "base": {
+   "type": "video",
+   "asset": "mnsk_390-394",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "shkala"
+   },
+   {
+    "type": "caption",
+    "who": "Минск, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "72_0",
+  "t0": 491.533,
+  "t1": 494.033,
+  "block": 6,
+  "kind": "hronika",
+  "n": "72",
+  "base": {
+   "type": "video",
+   "asset": "riga_240-244",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "shkala"
+   },
+   {
+    "type": "tablo_chislo",
+    "text": "ДО 30",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Рига, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "72_1",
+  "t0": 494.033,
+  "t1": 496.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "72",
+  "base": {
+   "type": "video",
+   "asset": "kiev14_36-39",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "shkala"
+   },
+   {
+    "type": "caption",
+    "who": "Киев, 2014 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "73_0",
+  "t0": 496.533,
+  "t1": 499.033,
+  "block": 6,
+  "kind": "hronika",
+  "n": "73",
+  "base": {
+   "type": "video",
+   "asset": "riga_380-384",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ОПРОС 2015–2016",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Рига, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "штемпель"
+   }
+  ]
+ },
+ {
+  "id": "73_1",
+  "t0": 499.033,
+  "t1": 501.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "73",
+  "base": {
+   "type": "video",
+   "asset": "alm26_320-324",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "person_rising"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шаги"
+   }
+  ]
+ },
+ {
+  "id": "74_0",
+  "t0": 501.533,
+  "t1": 504.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "74",
+  "base": {
+   "type": "video",
+   "asset": "dw22_85-89",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "74_1",
+  "t0": 504.533,
+  "t1": 507.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "74",
+  "base": {
+   "type": "photo",
+   "asset": "gorbachev_2016_04",
+   "motion": "zoom_out"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ДОБРОВОЛЬНО",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Михаил Горбачёв"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "треск"
+   }
+  ]
+ },
+ {
+  "id": "74_2",
+  "t0": 507.533,
+  "t1": 510.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "74",
+  "base": {
+   "type": "video",
+   "asset": "dw22_75-79",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "strelki"
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "75_0",
+  "t0": 510.533,
+  "t1": 513.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "75",
+  "base": {
+   "type": "tablo",
+   "state": "S23",
+   "cam": "A"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "нарастание"
+   }
+  ]
+ },
+ {
+  "id": "75_1",
+  "t0": 513.533,
+  "t1": 516.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "75",
+  "base": {
+   "type": "video",
+   "asset": "mnsk_360-364",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Минск",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Минск, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "75_2",
+  "t0": 516.533,
+  "t1": 519.533,
+  "block": 6,
+  "kind": "hronika",
+  "n": "75",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_2022_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "76_0",
+  "t0": 519.533,
+  "t1": 521.783,
+  "block": 7,
+  "kind": "hronika",
+  "n": "76",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3616-3620",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Лукашенко и Соловьёв · 4 февраля 2022",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "тиканье"
+   }
+  ]
+ },
+ {
+  "id": "76_1",
+  "t0": 521.783,
+  "t1": 524.033,
+  "block": 7,
+  "kind": "hronika",
+  "n": "76",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_2022_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "76_2",
+  "t0": 524.033,
+  "t1": 526.283,
+  "block": 7,
+  "kind": "hronika",
+  "n": "76",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3584-3588",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Владимир Соловьёв · телеведущий",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "76_3",
+  "t0": 526.283,
+  "t1": 528.533,
+  "block": 7,
+  "kind": "hronika",
+  "n": "76",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3554-3558",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "listki",
+    "items": [
+     "двадцать листков кал"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "77_0",
+  "t0": 528.533,
+  "t1": 531.2,
+  "block": 7,
+  "kind": "hronika",
+  "n": "77",
+  "base": {
+   "type": "video",
+   "asset": "sg99_15-19",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Москва · 8 декабря 1999",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "росчерк"
+   }
+  ]
+ },
+ {
+  "id": "77_1",
+  "t0": 531.2,
+  "t1": 533.867,
+  "block": 7,
+  "kind": "hronika",
+  "n": "77",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_1999_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "pen_sign"
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "77_2",
+  "t0": 533.867,
+  "t1": 536.533,
+  "block": 7,
+  "kind": "hronika",
+  "n": "77",
+  "base": {
+   "type": "tablo",
+   "state": "S24",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "78_0",
+  "t0": 536.533,
+  "t1": 543.283,
+  "block": 7,
+  "kind": "hronika",
+  "n": "78",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3610-3614",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "КАКИМ?",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "79_0",
+  "t0": 543.283,
+  "t1": 546.983,
+  "block": 7,
+  "kind": "golos",
+  "n": "79",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3561.28-3565",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Александр Лукашенко · подлинная запись",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22_3561.28-3565",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "Александр Лукашенко · подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "79_1",
+  "t0": 546.983,
+  "t1": 550.483,
+  "block": 7,
+  "kind": "golos",
+  "n": "79",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3565-3568.54",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "RUS",
+     "BLR"
+    ],
+    "size": "small"
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22_3565-3568.54",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "80_0",
+  "t0": 550.483,
+  "t1": 552.733,
+  "block": 7,
+  "kind": "hronika",
+  "n": "80",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3676-3680",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "два флага на двух фл"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "80_1",
+  "t0": 552.733,
+  "t1": 554.983,
+  "block": 7,
+  "kind": "hronika",
+  "n": "80",
+  "base": {
+   "type": "video",
+   "asset": "gorAP_66-69",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.65
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "СССР · архив",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "AP, 13.12.2016"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "80_2",
+  "t0": 554.983,
+  "t1": 557.233,
+  "block": 7,
+  "kind": "hronika",
+  "n": "80",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3544-3548",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "clock_midnight"
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шорох песка"
+   }
+  ]
+ },
+ {
+  "id": "81_0",
+  "t0": 557.233,
+  "t1": 561.133,
+  "block": 7,
+  "kind": "golos",
+  "n": "81",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3622.1-3626",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "вопрос ведущего · подлинная запись",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22_3622.1-3626",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "вопрос ведущего · подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "81_1",
+  "t0": 561.133,
+  "t1": 565.133,
+  "block": 7,
+  "kind": "golos",
+  "n": "81",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3626-3630.02",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "10–15 ЛЕТ",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22_3626-3630.02",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "82_0",
+  "t0": 565.133,
+  "t1": 568.967,
+  "block": 7,
+  "kind": "hronika",
+  "n": "82",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3635-3638",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "BLR",
+     "KAZ"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "два щелчка"
+   }
+  ]
+ },
+ {
+  "id": "82_1",
+  "t0": 568.967,
+  "t1": 572.8,
+  "block": 7,
+  "kind": "hronika",
+  "n": "82",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3642.1-3644.7",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "секундомер отсчитыва"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "тиканье секундомера"
+   }
+  ]
+ },
+ {
+  "id": "83_0",
+  "t0": 572.8,
+  "t1": 576.6,
+  "block": 7,
+  "kind": "golos",
+  "n": "83",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3644.9-3648.7",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "подлинная запись · 4 февраля 2022",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22_3644.9-3648.7",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись · 4 февраля 2022",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "83_1",
+  "t0": 576.6,
+  "t1": 579.1,
+  "block": 7,
+  "kind": "golos",
+  "n": "83",
+  "base": {
+   "type": "video",
+   "asset": "kiev14_12-15",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.9
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "UKR"
+    ],
+    "size": "small"
+   },
+   {
+    "type": "diagramma",
+    "asset": "kiev14_12-15",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "83_2",
+  "t0": 579.1,
+  "t1": 583.1,
+  "block": 7,
+  "kind": "golos",
+  "n": "83",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3651.2-3655.18",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ЕСЛИ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22_3651.2-3655.18",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "pauza_84_0",
+  "t0": 583.1,
+  "t1": 584.1,
+  "block": 7,
+  "kind": "golos",
+  "n": "pauza_84",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3655.2-3656.2",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": [
+   {
+    "name": "тишина"
+   }
+  ]
+ },
+ {
+  "id": "84_0",
+  "t0": 584.1,
+  "t1": 587.933,
+  "block": 7,
+  "kind": "hronika",
+  "n": "84",
+  "base": {
+   "type": "video",
+   "asset": "alm26_700-704",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "сложение столбиком 2"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки"
+   }
+  ]
+ },
+ {
+  "id": "84_1",
+  "t0": 587.933,
+  "t1": 591.767,
+  "block": 7,
+  "kind": "hronika",
+  "n": "84",
+  "base": {
+   "type": "tablo",
+   "state": "S26",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "85_0",
+  "t0": 591.767,
+  "t1": 594.183,
+  "block": 7,
+  "kind": "hronika",
+  "n": "85",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3580-3584",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "СРОК ИЗ ВОПРОСА",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "85_1",
+  "t0": 594.183,
+  "t1": 596.6,
+  "block": 7,
+  "kind": "hronika",
+  "n": "85",
+  "base": {
+   "type": "tablo",
+   "state": "S27",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "вспышка"
+   }
+  ]
+ },
+ {
+  "id": "85_2",
+  "t0": 596.6,
+  "t1": 599.017,
+  "block": 7,
+  "kind": "hronika",
+  "n": "85",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3692-3696",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕ СССР",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "86_0",
+  "t0": 599.017,
+  "t1": 602.642,
+  "block": 7,
+  "kind": "hronika",
+  "n": "86",
+  "base": {
+   "type": "video",
+   "asset": "luk22p_10-14",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.68
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "calendar"
+   },
+   {
+    "type": "caption",
+    "who": "Панорама, Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест календаря"
+   }
+  ]
+ },
+ {
+  "id": "86_1",
+  "t0": 602.642,
+  "t1": 606.267,
+  "block": 7,
+  "kind": "hronika",
+  "n": "86",
+  "base": {
+   "type": "video",
+   "asset": "luk22p_270-274",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.68
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "ПРОГНОЗ ВТОРОЙ",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Панорама, Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "87_0",
+  "t0": 606.267,
+  "t1": 609.567,
+  "block": 7,
+  "kind": "golos",
+  "n": "87",
+  "base": {
+   "type": "video",
+   "asset": "luk22p_226.2-229.5",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.68
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "тот же разговор · подлинная запись",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22p_226.2-229.5",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "тот же разговор · подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "87_1",
+  "t0": 609.567,
+  "t1": 612.767,
+  "block": 7,
+  "kind": "golos",
+  "n": "87",
+  "base": {
+   "type": "video",
+   "asset": "luk22p_229.5-232.69",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.68
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "3–4 ДНЯ",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "diagramma",
+    "asset": "luk22p_229.5-232.69",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "pauza_89_0",
+  "t0": 612.767,
+  "t1": 613.767,
+  "block": 7,
+  "kind": "golos",
+  "n": "pauza_89",
+  "base": {
+   "type": "video",
+   "asset": "dw22_0-4",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "24.02.2022",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": [
+   {
+    "name": "тишина, затем далёкая сирена"
+   }
+  ]
+ },
+ {
+  "id": "88_0",
+  "t0": 613.767,
+  "t1": 615.579,
+  "block": 7,
+  "kind": "hronika",
+  "n": "88",
+  "base": {
+   "type": "video",
+   "asset": "dw22_20-24",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "счётчик дней — ДЕНЬ "
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "стук счётчика"
+   }
+  ]
+ },
+ {
+  "id": "88_1",
+  "t0": 615.579,
+  "t1": 617.392,
+  "block": 7,
+  "kind": "hronika",
+  "n": "88",
+  "base": {
+   "type": "video",
+   "asset": "dw22_25-29",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "тот же счётчик — ДЕН"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "стук"
+   }
+  ]
+ },
+ {
+  "id": "88_2",
+  "t0": 617.392,
+  "t1": 619.204,
+  "block": 7,
+  "kind": "hronika",
+  "n": "88",
+  "base": {
+   "type": "video",
+   "asset": "dw22_5-9",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "тот же счётчик — ДЕН"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "стук"
+   }
+  ]
+ },
+ {
+  "id": "88_3",
+  "t0": 619.204,
+  "t1": 621.017,
+  "block": 7,
+  "kind": "hronika",
+  "n": "88",
+  "base": {
+   "type": "tablo",
+   "state": "S28",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "89_0",
+  "t0": 621.017,
+  "t1": 623.767,
+  "block": 7,
+  "kind": "hronika",
+  "n": "89",
+  "base": {
+   "type": "photo",
+   "asset": "biden_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Джо Байден · Белый дом · 24 февраля 2022",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Джо Байден · Белый дом · 24 февраля 2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "вспышки камер"
+   }
+  ]
+ },
+ {
+  "id": "89_1",
+  "t0": 623.767,
+  "t1": 626.517,
+  "block": 7,
+  "kind": "hronika",
+  "n": "89",
+  "base": {
+   "type": "video",
+   "asset": "bid_1058-1062",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.04,
+    "w": 1.0,
+    "h": 0.74
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "NBC, 24.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "90_0",
+  "t0": 626.517,
+  "t1": 629.517,
+  "block": 7,
+  "kind": "golos",
+  "n": "90",
+  "base": {
+   "type": "video",
+   "asset": "bid_1072.72-1075.7",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.04,
+    "w": 1.0,
+    "h": 0.74
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "подлинная запись · NBC",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "diagramma",
+    "asset": "bid_1072.72-1075.7",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись · NBC",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "90_1",
+  "t0": 629.517,
+  "t1": 632.317,
+  "block": 7,
+  "kind": "golos",
+  "n": "90",
+  "base": {
+   "type": "video",
+   "asset": "bid_1075.7-1078.46",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.04,
+    "w": 1.0,
+    "h": 0.74
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ОБВИНЕНИЕ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "diagramma",
+    "asset": "bid_1075.7-1078.46",
+    "s0": 3.0
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "91_0",
+  "t0": 632.317,
+  "t1": 635.15,
+  "block": 7,
+  "kind": "hronika",
+  "n": "91",
+  "base": {
+   "type": "photo",
+   "asset": "biden_02",
+   "motion": "zoom_out"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "СРОКА НЕТ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Джо Байден"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "91_1",
+  "t0": 635.15,
+  "t1": 637.983,
+  "block": 7,
+  "kind": "hronika",
+  "n": "91",
+  "base": {
+   "type": "video",
+   "asset": "put25_4738-4742",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ИСКЛЮЧЕНО",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "India Today, 04.12.2025"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "91_2",
+  "t0": 637.983,
+  "t1": 640.817,
+  "block": 7,
+  "kind": "hronika",
+  "n": "91",
+  "base": {
+   "type": "video",
+   "asset": "dw22_55-59",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "scales"
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "92_0",
+  "t0": 640.817,
+  "t1": 643.65,
+  "block": 7,
+  "kind": "hronika",
+  "n": "92",
+  "base": {
+   "type": "video",
+   "asset": "dw22_85-89",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "zona",
+    "countries": [
+     "UKR"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Украина, 2022 · DW"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "низкая нота"
+   }
+  ]
+ },
+ {
+  "id": "92_1",
+  "t0": 643.65,
+  "t1": 646.483,
+  "block": 7,
+  "kind": "hronika",
+  "n": "92",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3700-3704",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "listki",
+    "items": [
+     "две карточки «3–4 ДН"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "два щелчка"
+   }
+  ]
+ },
+ {
+  "id": "92_2",
+  "t0": 646.483,
+  "t1": 649.317,
+  "block": 7,
+  "kind": "hronika",
+  "n": "92",
+  "base": {
+   "type": "tablo",
+   "state": "S29",
+   "cam": "A"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "одна нота"
+   }
+  ]
+ },
+ {
+  "id": "93_0",
+  "t0": 649.317,
+  "t1": 656.817,
+  "block": 7,
+  "kind": "hronika",
+  "n": "93",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_1999_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "mode": "lenta",
+    "years": []
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "перемотка"
+   }
+  ]
+ },
+ {
+  "id": "94_0",
+  "t0": 656.817,
+  "t1": 658.692,
+  "block": 8,
+  "kind": "hronika",
+  "n": "94",
+  "base": {
+   "type": "video",
+   "asset": "sg99_124-128",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "17 ДЕКАБРЯ 1999",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "94_1",
+  "t0": 658.692,
+  "t1": 660.567,
+  "block": 8,
+  "kind": "hronika",
+  "n": "94",
+  "base": {
+   "type": "video",
+   "asset": "sg99_405-409",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "стук молотка"
+   }
+  ]
+ },
+ {
+  "id": "94_2",
+  "t0": 660.567,
+  "t1": 662.442,
+  "block": 8,
+  "kind": "hronika",
+  "n": "94",
+  "base": {
+   "type": "video",
+   "asset": "sg99_340-344",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "94_3",
+  "t0": 662.442,
+  "t1": 664.317,
+  "block": 8,
+  "kind": "hronika",
+  "n": "94",
+  "base": {
+   "type": "video",
+   "asset": "sg99_240-244",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕЛЬЗЯ ВОССТАНОВИТЬ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "95_0",
+  "t0": 664.317,
+  "t1": 670.317,
+  "block": 8,
+  "kind": "hronika",
+  "n": "95",
+  "base": {
+   "type": "tablo",
+   "state": "S30",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "96_0",
+  "t0": 670.317,
+  "t1": 672.317,
+  "block": 8,
+  "kind": "hronika",
+  "n": "96",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_2025_03",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "Москва · Совет Федерации · 14 марта 2025",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Москва · Совет Федерации · 14 марта 2025"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "96_1",
+  "t0": 672.317,
+  "t1": 674.317,
+  "block": 8,
+  "kind": "hronika",
+  "n": "96",
+  "base": {
+   "type": "video",
+   "asset": "msk_130-134",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ВРЯД ЛИ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "глухой удар"
+   }
+  ]
+ },
+ {
+  "id": "96_2",
+  "t0": 674.317,
+  "t1": 676.317,
+  "block": 8,
+  "kind": "hronika",
+  "n": "96",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_2025_01",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "97_0",
+  "t0": 676.317,
+  "t1": 678.942,
+  "block": 8,
+  "kind": "hronika",
+  "n": "97",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_2025_02",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "style": "kolco",
+    "points": [
+     {
+      "lon": 68.78,
+      "lat": 38.54,
+      "name": "душанбе"
+     }
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "кольцо"
+   }
+  ]
+ },
+ {
+  "id": "97_1",
+  "t0": 678.942,
+  "t1": 681.567,
+  "block": 8,
+  "kind": "hronika",
+  "n": "97",
+  "base": {
+   "type": "photo",
+   "asset": "lukashenko_2025_04",
+   "motion": "zoom_in"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "fontanka_lukashenko_2025.png"
+   },
+   {
+    "type": "caption",
+    "who": "Александр Лукашенко"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "97_2",
+  "t0": 681.567,
+  "t1": 684.192,
+  "block": 8,
+  "kind": "hronika",
+  "n": "97",
+  "base": {
+   "type": "video",
+   "asset": "sg99_40-44",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕВОЗМОЖНО СЕГОДНЯ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "97_3",
+  "t0": 684.192,
+  "t1": 686.817,
+  "block": 8,
+  "kind": "hronika",
+  "n": "97",
+  "base": {
+   "type": "tablo",
+   "state": "S31",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "гул зала"
+   }
+  ]
+ },
+ {
+  "id": "98_0",
+  "t0": 686.817,
+  "t1": 690.317,
+  "block": 8,
+  "kind": "hronika",
+  "n": "98",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3590-3594",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "линия времени 1999 —"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки"
+   }
+  ]
+ },
+ {
+  "id": "98_1",
+  "t0": 690.317,
+  "t1": 693.817,
+  "block": 8,
+  "kind": "hronika",
+  "n": "98",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3596-3600",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "ход маятника"
+   }
+  ]
+ },
+ {
+  "id": "98_2",
+  "t0": 693.817,
+  "t1": 697.317,
+  "block": 8,
+  "kind": "hronika",
+  "n": "98",
+  "base": {
+   "type": "video",
+   "asset": "sg99_25-29",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "1999 · 2022 · 2025",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "99_0",
+  "t0": 697.317,
+  "t1": 699.15,
+  "block": 8,
+  "kind": "hronika",
+  "n": "99",
+  "base": {
+   "type": "tablo",
+   "state": "S32",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "99_1",
+  "t0": 699.15,
+  "t1": 700.983,
+  "block": 8,
+  "kind": "hronika",
+  "n": "99",
+  "base": {
+   "type": "video",
+   "asset": "luk22_3600-3604",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.89
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ДО И ПОСЛЕ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "99_2",
+  "t0": 700.983,
+  "t1": 702.817,
+  "block": 8,
+  "kind": "hronika",
+  "n": "99",
+  "base": {
+   "type": "video",
+   "asset": "msk_155-159",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "arrow_hand"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "100_0",
+  "t0": 702.817,
+  "t1": 705.567,
+  "block": 9,
+  "kind": "hronika",
+  "n": "100",
+  "base": {
+   "type": "video",
+   "asset": "C7_1370-1374",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.88
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 1992–1994 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок окошка"
+   }
+  ]
+ },
+ {
+  "id": "100_1",
+  "t0": 705.567,
+  "t1": 708.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "100",
+  "base": {
+   "type": "tablo",
+   "state": "S33",
+   "cam": "C"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "шестерёнки встают"
+   }
+  ]
+ },
+ {
+  "id": "101_0",
+  "t0": 708.317,
+  "t1": 710.65,
+  "block": 9,
+  "kind": "hronika",
+  "n": "101",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_0-4",
+   "s0": 0.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "БЕЗ ВЛАСТИ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "101_1",
+  "t0": 710.65,
+  "t1": 712.983,
+  "block": 9,
+  "kind": "hronika",
+  "n": "101",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_15-18",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ПРОТИВНИК",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "101_2",
+  "t0": 712.983,
+  "t1": 715.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "101",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_20-24",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "102_0",
+  "t0": 715.317,
+  "t1": 717.067,
+  "block": 9,
+  "kind": "hronika",
+  "n": "102",
+  "base": {
+   "type": "video",
+   "asset": "fury_90-94",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "колонка СТРОИЛИ запо"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки"
+   }
+  ]
+ },
+ {
+  "id": "102_1",
+  "t0": 717.067,
+  "t1": 718.817,
+  "block": 9,
+  "kind": "hronika",
+  "n": "102",
+  "base": {
+   "type": "video",
+   "asset": "alm95_360-364",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.76
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ФАНТОМЫ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "tablo_plashka",
+    "text": "Назарбаев",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, 1995 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "102_2",
+  "t0": 718.817,
+  "t1": 720.567,
+  "block": 9,
+  "kind": "hronika",
+  "n": "102",
+  "base": {
+   "type": "video",
+   "asset": "put25_4730-4734",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕТ, КОНЕЧНО",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "tablo_plashka",
+    "text": "Путин",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "India Today, 04.12.2025"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "102_3",
+  "t0": 720.567,
+  "t1": 722.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "102",
+  "base": {
+   "type": "video",
+   "asset": "sg99_405-409",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "televizor",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕВОЗМОЖНО",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "tablo_plashka",
+    "text": "Лукашенко",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 08.12.1999 · телеархив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "103_0",
+  "t0": 722.317,
+  "t1": 725.15,
+  "block": 9,
+  "kind": "hronika",
+  "n": "103",
+  "base": {
+   "type": "tablo",
+   "state": "S34",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "два удара пластин"
+   }
+  ]
+ },
+ {
+  "id": "103_1",
+  "t0": 725.15,
+  "t1": 727.983,
+  "block": 9,
+  "kind": "hronika",
+  "n": "103",
+  "base": {
+   "type": "video",
+   "asset": "fury_140-144",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "polosa",
+   "layout_forced": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "граница Казахстан — Россия · 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гудок"
+   }
+  ]
+ },
+ {
+  "id": "103_2",
+  "t0": 727.983,
+  "t1": 730.817,
+  "block": 9,
+  "kind": "hronika",
+  "n": "103",
+  "base": {
+   "type": "video",
+   "asset": "vokzD_180-184",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НЕ ТОТ",
+    "frac_h": 0.065,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "тормоза"
+   }
+  ]
+ },
+ {
+  "id": "104_0",
+  "t0": 730.817,
+  "t1": 733.65,
+  "block": 9,
+  "kind": "hronika",
+  "n": "104",
+  "base": {
+   "type": "video",
+   "asset": "luk22p_10-14",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.68
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "ИСКЛЮЧЕНИЕ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Панорама, Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "104_1",
+  "t0": 733.65,
+  "t1": 736.483,
+  "block": 9,
+  "kind": "hronika",
+  "n": "104",
+  "base": {
+   "type": "video",
+   "asset": "luk22p_270-274",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.1,
+    "w": 1.0,
+    "h": 0.68
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "три пометки — срок и"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Панорама, Беларусь 1, 04.02.2022"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "три щелчка"
+   }
+  ]
+ },
+ {
+  "id": "104_2",
+  "t0": 736.483,
+  "t1": 739.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "104",
+  "base": {
+   "type": "tablo",
+   "state": "S35",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "мигание"
+   }
+  ]
+ },
+ {
+  "id": "105_0",
+  "t0": 739.317,
+  "t1": 744.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "105",
+  "base": {
+   "type": "video",
+   "asset": "sz91_680-684",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 0.72
+   },
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "таблица сверки из на"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Съезд народных депутатов СССР, сентябрь 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "шелест"
+   }
+  ]
+ },
+ {
+  "id": "105_1",
+  "t0": 744.317,
+  "t1": 749.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "105",
+  "base": {
+   "type": "video",
+   "asset": "clin_300-304",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "20 ВЫСКАЗЫВАНИЙ",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Дублин, 06.12.2012 · другое выступление того же дня"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "удар"
+   }
+  ]
+ },
+ {
+  "id": "106_0",
+  "t0": 749.317,
+  "t1": 751.817,
+  "block": 9,
+  "kind": "hronika",
+  "n": "106",
+  "base": {
+   "type": "video",
+   "asset": "zh91t_30-34",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.94,
+    "h": 0.92
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "dokument",
+    "pos": "right",
+    "style": "podlet",
+    "asset": "interfax_785841_zhirinovsky_riga.png"
+   },
+   {
+    "type": "caption",
+    "who": "Томск, 1991 · ТВ Томск"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "106_1",
+  "t0": 751.817,
+  "t1": 754.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "106",
+  "base": {
+   "type": "video",
+   "asset": "zh91k_160-164",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.12,
+    "w": 1.0,
+    "h": 0.6799999999999999
+   },
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "КОМУ НУЖЕН СРОК?",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Съезд РСФСР, Кремль, май 1991 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "106_2",
+  "t0": 754.317,
+  "t1": 756.817,
+  "block": 9,
+  "kind": "hronika",
+  "n": "106",
+  "base": {
+   "type": "video",
+   "asset": "C7_700-704",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.88
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "ballot_box"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 1992–1994 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "звон кассы"
+   }
+  ]
+ },
+ {
+  "id": "106_3",
+  "t0": 756.817,
+  "t1": 759.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "106",
+  "base": {
+   "type": "video",
+   "asset": "tbi19_0-3",
+   "s0": 0.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "clock_midnight"
+   },
+   {
+    "type": "caption",
+    "who": "Тбилиси, 2019 · Euronews"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "107_0",
+  "t0": 759.317,
+  "t1": 762.817,
+  "block": 9,
+  "kind": "hronika",
+  "n": "107",
+  "base": {
+   "type": "tablo",
+   "state": "S36",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "стук пластин"
+   }
+  ]
+ },
+ {
+  "id": "107_1",
+  "t0": 762.817,
+  "t1": 766.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "107",
+  "base": {
+   "type": "video",
+   "asset": "vokzD_70-74",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "arrow_hand"
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гул зала"
+   }
+  ]
+ },
+ {
+  "id": "108_0",
+  "t0": 766.317,
+  "t1": 768.65,
+  "block": 9,
+  "kind": "hronika",
+  "n": "108",
+  "base": {
+   "type": "video",
+   "asset": "msk_48-52",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_plashka",
+    "text": "ВЦИОМ · опрос 15 февраля 2026",
+    "frac_h": 0.045,
+    "zone": "bl"
+   },
+   {
+    "type": "caption",
+    "who": "Москва, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "108_1",
+  "t0": 768.65,
+  "t1": 770.983,
+  "block": 9,
+  "kind": "hronika",
+  "n": "108",
+  "base": {
+   "type": "tablo",
+   "state": "S37",
+   "cam": "A"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "57 %",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   }
+  ],
+  "sounds": [
+   {
+    "name": "гул"
+   }
+  ]
+ },
+ {
+  "id": "108_2",
+  "t0": 770.983,
+  "t1": 773.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "108",
+  "base": {
+   "type": "video",
+   "asset": "C7_95-99",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.88
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "79 %",
+    "frac_h": 0.09,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Москва, 1992–1994 · архив"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "109_0",
+  "t0": 773.317,
+  "t1": 779.817,
+  "block": 9,
+  "kind": "hronika",
+  "n": "109",
+  "base": {
+   "type": "video",
+   "asset": "alm26_680-684",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "tablo_chislo",
+    "text": "14 %",
+    "frac_h": 0.09,
+    "zone": "top",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Алма-Ата, зима 2026"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчок"
+   }
+  ]
+ },
+ {
+  "id": "110_0",
+  "t0": 779.817,
+  "t1": 781.983,
+  "block": 9,
+  "kind": "hronika",
+  "n": "110",
+  "base": {
+   "type": "video",
+   "asset": "erv_30-34",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "full": true
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "линейка возраста, по"
+    ]
+   },
+   {
+    "type": "caption",
+    "who": "Ереван, наши дни"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "щелчки"
+   }
+  ]
+ },
+ {
+  "id": "110_1",
+  "t0": 781.983,
+  "t1": 784.15,
+  "block": 9,
+  "kind": "hronika",
+  "n": "110",
+  "base": {
+   "type": "video",
+   "asset": "vokzB_240-244",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "mic"
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "110_2",
+  "t0": 784.15,
+  "t1": 786.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "110",
+  "base": {
+   "type": "video",
+   "asset": "est91_15-19",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.78
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "tablo_slovo",
+    "text": "НИ ДНЯ",
+    "frac_h": 0.065,
+    "zone": "bottom",
+    "red": false
+   },
+   {
+    "type": "caption",
+    "who": "Эстония, август 1991 · архив ERR"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "одна нота"
+   }
+  ]
+ },
+ {
+  "id": "111_0",
+  "t0": 786.317,
+  "t1": 797.983,
+  "block": 9,
+  "kind": "hronika",
+  "n": "111",
+  "base": {
+   "type": "tablo",
+   "state": "S38",
+   "cam": "A"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "тишина, пластины"
+   }
+  ]
+ },
+ {
+  "id": "111_1",
+  "t0": 797.983,
+  "t1": 809.65,
+  "block": 9,
+  "kind": "hronika",
+  "n": "111",
+  "base": {
+   "type": "video",
+   "asset": "vokzAP_125-129",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "ikonka",
+    "name": "archive_box"
+   },
+   {
+    "type": "caption",
+    "who": "вокзал, Москва, 1990-е · архив"
+   }
+  ],
+  "sounds": []
+ },
+ {
+  "id": "111_2",
+  "t0": 809.65,
+  "t1": 821.317,
+  "block": 9,
+  "kind": "hronika",
+  "n": "111",
+  "base": {
+   "type": "tablo",
+   "state": "S38b",
+   "cam": "B"
+  },
+  "overlays": [],
+  "sounds": [
+   {
+    "name": "музыка уходит"
+   }
+  ]
+ },
+ {
+  "id": "pauza_114_0",
+  "t0": 821.317,
+  "t1": 822.817,
+  "block": 9,
+  "kind": "golos",
+  "n": "pauza_114",
+  "base": {
+   "type": "tablo",
+   "state": "S39",
+   "cam": "E"
+  },
+  "overlays": [
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": [
+   {
+    "name": "ни звука"
+   }
+  ]
+ },
+ {
+  "id": "112_0",
+  "t0": 822.817,
+  "t1": 857.817,
+  "block": 9,
+  "kind": "hronika",
+  "n": "112",
+  "base": {
+   "type": "video",
+   "asset": "est91_25-29",
+   "s0": 3.0,
+   "crop": {
+    "x": 0.0,
+    "y": 0.11,
+    "w": 1.0,
+    "h": 0.78
+   },
+   "motion": "zoom_in",
+   "layout": "ekran"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "надпись «Декабрь 199"
+    ]
+   },
+   {
+    "type": "ikonka",
+    "name": "question_mark"
+   },
+   {
+    "type": "caption",
+    "who": "Эстония, август 1991 · архив ERR"
+   }
+  ],
+  "sounds": [
+   {
+    "name": "мягкий щелчок"
+   }
+  ]
+ },
+ {
+  "id": "titry_0",
+  "t0": 857.817,
+  "t1": 867.817,
+  "block": 9,
+  "kind": "golos",
+  "n": "titry",
+  "base": {
+   "type": "video",
+   "asset": "vokzAP_170-174",
+   "s0": 3.0,
+   "crop": null,
+   "motion": "zoom_in",
+   "layout": "naklon"
+  },
+  "overlays": [
+   {
+    "type": "kartochki",
+    "items": [
+     "бегущие титры источн"
+    ]
+   },
+   {
+    "type": "ramka",
+    "who": "подлинная запись",
+    "original": true
+   }
+  ],
+  "sounds": [
+   {
+    "name": "музыка тихо уходит"
+   }
+  ]
+ }
+]
