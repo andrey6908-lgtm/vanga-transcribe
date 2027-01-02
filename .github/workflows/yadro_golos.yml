@@ -37,6 +37,8 @@ jobs:
               os.replace(puti[0], tar_path)
           subprocess.run(["tar", "xf", tar_path], cwd=P.papka, check=True)
           os.remove(tar_path)
+          # в тарболе лежат и sequence.json/udareniya.json ПРЕЖНЕЙ версии — вернуть свежие из репозитория, иначе перечитка идёт по старому тексту
+          subprocess.run(["git", "checkout", "--", P.path("voice/sequence.json"), P.path("voice/udareniya.json")], check=False)
           # старые клипы правленых реплик — стереть, иначе ozvuchit сочтёт их уже готовыми (текст сменился)
           tolko = set(filter(None, "${{ inputs.tolko }}".split(",")))
           for rid in tolko:
