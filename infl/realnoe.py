@@ -89,14 +89,38 @@ def _dur(path):
         return 6.0
 
 
+# Ручные кропы источника (замечания режиссёра 02.01.2027 по листу/кадрам inflk_proba):
+# чужой бренд/вывеска в кадре — брак, убираем его ДО cover()/наезда, кроя от исходника —
+# так бренд не может всплыть ни при каком масштабе/сдвиге окна. Значения — доли (top,
+# bottom, left, right), которые отрезаются от соответствующих краёв исходного файла.
+MANUAL_CROP = {
+    # «MANUFACTURED BY McCAIN FOODS...» + логотип McCain в нижней части этикетки (БРИФ-КОМБИ,
+    # сцена s12, 35%) — кроп нижних 28% (оставляет 72% площади, состав мелким шрифтом читается).
+    "etiketka_sostav_01.jpg": (0.0, 0.28, 0.0, 0.0),
+    # полки с вывесками/упаковками марок в верхней части кадра кассы супермаркета (БРИФ-КОМБИ,
+    # сцена s03) — кроп верхних 12%, касса/лента/покупатель остаются.
+    "kassa_supermarket_01.jpg": (0.12, 0.0, 0.0, 0.0),
+}
+
+
+def _apply_manual_crop(file, im):
+    c = MANUAL_CROP.get(file)
+    if not c:
+        return im
+    top, bottom, left, right = c
+    w, h = im.size
+    return im.crop((int(w * left), int(h * top), int(w * (1 - right)), int(h * (1 - bottom))))
+
+
 def _still(file):
     """Стоп-кадр: для фото — сам файл, для видео — один кадр ffmpeg (кэш на диске). Без
     заранее известной «хорошей» секунды (материал собирается заново) берём середину клипа,
-    с отступом назад, если она не дала кадра (короткий клип/VFR-провал)."""
+    с отступом назад, если она не дала кадра (короткий клип/VFR-провал). Ручной кроп брендов
+    (MANUAL_CROP) применяется здесь же, до грейда/кэша по (file, boost) в _load()."""
     kind = _kind(file)
     src = _raw_path(file)
     if kind != "video":
-        return Image.open(src).convert("RGB")
+        return _apply_manual_crop(file, Image.open(src).convert("RGB"))
     d = _dur(src)
     want = max(0.5, d * 0.5)
     base = os.path.splitext(file)[0]
@@ -106,7 +130,7 @@ def _still(file):
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", src,
                             "-frames:v", "1", "-pix_fmt", "rgb24", dst])
         if os.path.exists(dst) and os.path.getsize(dst) > 500:
-            return Image.open(dst).convert("RGB")
+            return _apply_manual_crop(file, Image.open(dst).convert("RGB"))
     raise RuntimeError("не удалось извлечь стоп-кадр из %s" % file)
 
 
