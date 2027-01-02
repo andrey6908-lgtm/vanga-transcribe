@@ -43,7 +43,8 @@ def cover_a():
         boxed(d, u"ЭТИХ ДЕНЕГ УЖЕ НЕТ", 320, 80, RED)
         rr(d, (620, 430, 1300, 740), 18, fill=(16, 26, 54, 245), outline=(90, 120, 180, 235), width=5)
         d.text((960 * S, 500 * S), u"ТВОЙ ПЕНСИОННЫЙ СЧЁТ", font=font(36, 800), anchor="mm", fill=GREY + (235,))
-        d.text((960 * S, 620 * S), u"0 ₽", font=font(120, 800, True), anchor="mm", fill=RED + (255,))
+        # валюта нейтральная (БРИФ-КОМБИ.md «Валюта») — обложка вне реплик, знак ₽ не ставим.
+        d.text((960 * S, 620 * S), u"0 $", font=font(120, 800, True), anchor="mm", fill=RED + (255,))
         plate(d, u"КАК УСТРОЕНА ПЕНСИЯ — ПРОСТЫМИ СЛОВАМИ", 960, CYAN)
     render(draw, "oblozhka_A.jpg", (22, 22, 50))
 
