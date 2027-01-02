@@ -80,7 +80,7 @@ from v03_zhivopis import _paint as _paint_filter                                
 # из render_miks.py (после runpy уже поздно: SHOT должен стоять ДО Kn.run()).
 
 
-def _base(im, t, strength=0.18, vign=0.20, grain_amt=0.0):
+def _base(im, t, strength=0.12, vign=0.20, grain_amt=0.0):
     """базовый тон miks (раздел 2 брифа: «тёплая киноградация teal-orange + лёгкое зерно во весь
     кадр, как v01»): используем РОВНО ту же teal_orange/vignette, что v01/v12 (импорт). Своё зерно
     по умолчанию — НОЛЬ: kino.py: engine.frame() безусловно докладывает ещё C.grain(cur,t,0.03)
