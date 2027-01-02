@@ -53,8 +53,14 @@ def setup_render(total_frames, fps=FPS, res_x=RES_X, res_y=RES_Y):
         scn.render.engine = "BLENDER_EEVEE_NEXT"
     except TypeError:
         scn.render.engine = "BLENDER_EEVEE"
+    # раннеры GitHub Actions — без GPU, EEVEE считает на CPU (Mesa llvmpipe):
+    # экранный raytracing и высокая выборка там непозволительно медленные.
     try:
-        scn.eevee.use_raytracing = True
+        scn.eevee.use_raytracing = False
+    except AttributeError:
+        pass
+    try:
+        scn.eevee.taa_render_samples = 24
     except AttributeError:
         pass
     scn.view_settings.view_transform = "Standard"
@@ -217,6 +223,13 @@ def render_out(args, total_frames, proba_count=25):
     out_dir = args.out
     os.makedirs(out_dir, exist_ok=True)
     if args.proba:
+        # проба — дешевле: меньше выборок и половинное разрешение, это не
+        # финальный рендер, лист смотрят для оценки мизансцены и движения
+        try:
+            scn.eevee.taa_render_samples = 12
+        except AttributeError:
+            pass
+        scn.render.resolution_percentage = 50
         step = max(1, total_frames // proba_count)
         frames = [min(1 + i * step, total_frames) for i in range(proba_count)]
         for i, f in enumerate(frames):

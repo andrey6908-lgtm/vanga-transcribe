@@ -52,32 +52,43 @@ jobs:
 
       - name: рендер
         run: |
+          set +e
           export PATH="/opt/blender:$PATH"
           cd almazy/blender
           mkdir -p ../../out
+          fail=0
           for k in ${{ steps.klip.outputs.list }}; do
             echo "=== клип: $k ==="
             if [ "${{ inputs.proba }}" = "да" ]; then
               rm -rf "../../out/${k}_proba"
-              blender -b --python "3d_${k}.py" -- --out "../../out/${k}_proba" --proba
-              python3 _montage.py "../../out/${k}_proba" "../../out/3d_${k}_proba.png"
+              timeout 900 blender -b --python "3d_${k}.py" -- --out "../../out/${k}_proba" --proba
+              rc=$?
+              if [ $rc -ne 0 ]; then echo "!!! $k упал/таймаут (код $rc)"; fail=1; continue; fi
+              python3 _montage.py "../../out/${k}_proba" "../../out/3d_${k}_proba.png" || fail=1
             else
               rm -rf "../../out/${k}"
-              blender -b --python "3d_${k}.py" -- --out "../../out/${k}"
+              timeout 3600 blender -b --python "3d_${k}.py" -- --out "../../out/${k}"
+              rc=$?
+              if [ $rc -ne 0 ]; then echo "!!! $k упал/таймаут (код $rc)"; fail=1; continue; fi
               ffmpeg -y -v error -framerate 25 -i "../../out/${k}/frame_%04d.png" \
-                -c:v libx264 -crf 18 -pix_fmt yuv420p "../../out/3d_${k}.mp4"
+                -c:v libx264 -crf 18 -pix_fmt yuv420p "../../out/3d_${k}.mp4" || fail=1
             fi
           done
+          exit $fail
 
       - name: выгрузка в релиз almazy-src
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          shopt -s nullglob
           cd out
           gh release view almazy-src -R ${{ github.repository }} >/dev/null 2>&1 || \
             gh release create almazy-src -R ${{ github.repository }} -t "Алмазы не вечны — Blender-сцены" -n "3D-клипы (проба/полный рендер), Blender 4.2 EEVEE"
           if [ "${{ inputs.proba }}" = "да" ]; then
-            gh release upload almazy-src 3d_*_proba.png -R ${{ github.repository }} --clobber
+            files=(3d_*_proba.png)
           else
-            gh release upload almazy-src 3d_*.mp4 -R ${{ github.repository }} --clobber
+            files=(3d_*.mp4)
           fi
+          if [ ${#files[@]} -eq 0 ]; then echo "нечего выгружать"; exit 0; fi
+          gh release upload almazy-src "${files[@]}" -R ${{ github.repository }} --clobber
