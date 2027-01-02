@@ -1,0 +1,35 @@
+name: f013_tablo_proba
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow
+      - name: проба модуля tablo.py (лист 4x4 + клип S5)
+        run: |
+          cd f013
+          python3 tablo_proba.py
+          ls -la out
+      - name: публикация в релиз f013-proba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd f013
+          gh release view f013-proba -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create f013-proba -R ${{ github.repository }} -t "F013 — пробы модуля «ТАБЛО»" -n "Пробные кадры/клип split-flap табло и зала ожидания"
+          gh release upload f013-proba out/tablo_proba_v1.jpg out/tablo_s5_v1.mp4 -R ${{ github.repository }} --clobber
+      - name: артефакт (даже при падении)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f013-tablo-proba
+          path: |
+            f013/out/tablo_proba_v1.jpg
+            f013/out/tablo_s5_v1.mp4
+          if-no-files-found: ignore
