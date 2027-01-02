@@ -23,10 +23,14 @@ def plate(d, cx, cy, txt, w=460, h=104, col=(16, 26, 54), accent=CYAN, a=255, si
     """Плашка с цветной полосой слева."""
     rr(d, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 16, fill=col + (a,))
     rr(d, (cx - w / 2, cy - h / 2, cx - w / 2 + 8, cy + h / 2), 4, fill=accent + (a,))
-    d.text((cx * S, (cy - (12 if sub else 0)) * S), txt, font=fit_font(d, txt, w - 60, size, 800),
+    d.text((cx * S, (cy - (18 if sub else 0)) * S), txt, font=fit_font(d, txt, w - 60, size, 800),
            anchor="mm", fill=WHITE + (a,))
     if sub:
-        d.text((cx * S, (cy + 26) * S), sub, font=fit_font(d, sub, w - 60, 26, 700), anchor="mm",
+        # гейт «налезание» (stavkak_proba, прогон 53309298830): «КРЕДИТ»/«НАКИДЫВАЕТ СВОЙ
+        # ПРОЦЕНТ» в s07 задевали друг друга на 3,5% площади меньшего bbox — единственный
+        # вызов plate(..., sub=...) во всём файле, правка зазора локальна и больше нигде не
+        # применяется. Было cy-12/cy+26 (зазор 38px), стало cy-18/cy+34 (зазор 52px).
+        d.text((cx * S, (cy + 34) * S), sub, font=fit_font(d, sub, w - 60, 26, 700), anchor="mm",
                fill=GREY + (a,))
 
 
