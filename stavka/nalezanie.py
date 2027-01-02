@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""КЛЮЧЕВАЯ СТАВКА КОМБИ — перенос infl/nalezanie.py (БРИФ-КОМБИ.md п.4). Прогоняет весь
-ролик с шагом 0,25 с (только кадры, БЕЗ видео), ищет пересечения bbox текст↔текст и
-текст↔окно (realnoe.okno()) площадью > 2% меньшего bbox, элементы с альфой < 0,05 не
-считаются. НЕ ЧИНИТ — только находит: nalezanie.json + PNG первого кадра каждого
-конфликта. Плашки v1 (engine.TRACE kind="plashka") тоже пишутся в реестр, но в эту пару
-проверок не входят — только текст↔текст и текст↔окно."""
+"""КЛЮЧЕВАЯ СТАВКА КОМБИ — перенос infl/nalezanie.py (БРИФ-КОМБИ.md п.4, коммит 23732c6).
+Прогоняет весь ролик с шагом 0,25 с (только кадры, БЕЗ видео), ищет пересечения bbox
+текст↔текст (> 2% меньшего bbox) и текст↔окно (realnoe.okno(), > 0,6% меньшего bbox —
+AREA_MIN_OKNO, порог ниже общего: длинная строка подзаголовка целиком в знаменателе даёт
+низкий процент даже при реальном заезде окна на последнее слово), элементы с альфой < 0,05
+не считаются. Бб окна считается С УЧЁТОМ наезда камеры (install_okno_trace): realnoe.okno()
+не только появляется/гаснет (0,96→1,00), но и «наезжает» 1,00→1,06 за весь план — бб должен
+расти вместе с реальным кадром, иначе реестр занижает размер окна.
+НЕ ЧИНИТ — только находит: nalezanie.json + PNG первого кадра каждого конфликта. Плашки v1
+(engine.TRACE kind="plashka") тоже пишутся в реестр, но в эту пару проверок не входят —
+только текст↔текст и текст↔окно."""
 import json
 import os
 
@@ -18,7 +23,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 STEP = 0.25
 ALPHA_MIN = 0.05
-AREA_MIN = 0.02  # доля площади меньшего bbox
+AREA_MIN = 0.02  # доля площади меньшего bbox — текст↔текст (короткие надписи, сравнимого размера)
+# текст↔окно — порог ниже (см. шапку файла): окно задевает хвост длинной строки подзаголовка,
+# площадь самой строки почти вся ширина кадра, поэтому даже реальный заезд окна на последнее
+# слово даёт ~1,5-2% от площади ВСЕЙ строки — ниже общего порога 2%, хотя на глаз слово обрезано.
+AREA_MIN_OKNO = 0.006
 PARTICLE_GLYPHS = {"$", "₽"}  # лицо монеты-частицы engine.coin() — не считается как надпись
 
 
@@ -49,10 +58,16 @@ def install_okno_trace():
             return r
         edge_in = kw.get("edge_in", True)
         edge_out = kw.get("edge_out", True)
-        _, alpha = realnoe._pop(t, dur, edge_in=edge_in, edge_out=edge_out)
+        k1 = kw.get("k1", 1.06)
+        scale_pop, alpha = realnoe._pop(t, dur, edge_in=edge_in, edge_out=edge_out)
+        # realnoe.okno() растит реальный кадр множителем scale = scale_pop * _naezd(p, k1) —
+        # тем же множителем растим и бб для гейта, иначе он занижает размер окна (23732c6).
+        p = realnoe.clamp(t / max(0.15, dur))
+        scale = scale_pop * realnoe._naezd(p, k1)
+        fw, fh = w * scale, h * scale
         if alpha >= ALPHA_MIN:
             engine.TRACE["items"].append({"kind": "okno", "scene": engine.TRACE["scene"],
-                                          "bbox": [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2],
+                                          "bbox": [cx - fw / 2, cy - fh / 2, cx + fw / 2, cy + fh / 2],
                                           "text": "poz%d_%d" % (pos, idx), "alpha": alpha})
         return r
 
@@ -107,7 +122,8 @@ def main():
             if smaller <= 1.0:
                 continue
             frac = ar / smaller
-            if frac <= AREA_MIN:
+            thr = AREA_MIN_OKNO if (A["kind"] == "okno" or B["kind"] == "okno") else AREA_MIN
+            if frac <= thr:
                 continue
             sig = (engine.TRACE["scene"], A["kind"], A["text"][:15], B["kind"], B["text"][:15])
             if sig in seen:
