@@ -14,7 +14,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; pip install -q pillow
           gh release download petuh -R ${{ github.repository }} -p "${{ inputs.tar }}" && mkdir h && tar xf "${{ inputs.tar }}" -C h && mkdir listy
           for f in h/*.mp4; do n=$(basename "$f" .mp4); d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "$n $d $(ffprobe -v error -select_streams v -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$f")" >> listy/razmery.txt
             ffmpeg -v error -i "$f" -vf "fps=1,scale=480:-2,drawtext=text='%{pts\:hms}':x=8:y=8:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.6,tile=5x100" -frames:v 1 -q:v 4 "listy/$n.jpg" -y; done
