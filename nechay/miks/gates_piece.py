@@ -230,6 +230,17 @@ def main():
     # ── Г13 — триптих ME.TRIPTYCH_ZONES(t): раздел 7 — «triptych_b_roll» теперь реальный приём;
     # мерим ТРИ региона по содержимому пробы (та же логика, что variants/gates.py Г13): ширины
     # >=22/46/22%, std>20 (реальное содержимое, не плоский цвет), без пересечений.
+    def _mazok_fraction(crop_rgb):
+        """раздел 8 п.1 брифа: доля пикселей, совпадающих по цвету с соседним столбцом (>95% строк
+        по столбцу, допуск <=6 по каналу) — признак squish-растяжения («вертикальный мазок»)."""
+        arr = np.asarray(crop_rgb, np.int16)
+        h, w, _ = arr.shape
+        if w < 2:
+            return 0.0
+        diff = np.abs(arr[:, 1:, :] - arr[:, :-1, :]).max(axis=2)
+        col_match_frac = (diff <= 6).mean(axis=0)
+        return float((col_match_frac > 0.95).mean())
+
     tri_rows = []
     tri_ok_all = True
     any_tri = False
@@ -241,22 +252,25 @@ def main():
         im_rgb = Image.open(p).convert("RGB")
         fracs = [(b[2] - b[0]) / ME.W for b in boxes]
         variances = []
+        mazoks = []
         for b in boxes:
             x0, y0, x1, y1 = [int(v) for v in b]
-            crop = np.asarray(im_rgb.crop((x0, y0, x1, y1)).convert("L"), np.float32)
-            variances.append(float(crop.std()))
+            crop = im_rgb.crop((x0, y0, x1, y1))
+            variances.append(float(np.asarray(crop.convert("L"), np.float32).std()))
+            mazoks.append(_mazok_fraction(crop))
         overlap = any(boxes[i][2] > boxes[j][0] and boxes[j][2] > boxes[i][0]
                       for i in range(len(boxes)) for j in range(i + 1, len(boxes)))
         need = [0.22, 0.45, 0.22]
         widths_ok = len(boxes) >= 3 and all(f >= n0 - 0.005 for f, n0 in zip(fracs, need))
         var_ok = all(v > 20 for v in variances)
-        row_ok = widths_ok and var_ok and not overlap
+        mazok_ok = all(m <= 0.30 for m in mazoks)
+        row_ok = widths_ok and var_ok and not overlap and mazok_ok
         tri_ok_all &= row_ok
-        tri_rows.append("t=%.2f ширины=%s std=%s пересечение=%s -> %s" % (
+        tri_rows.append("t=%.2f ширины=%s std=%s мазок=%s пересечение=%s -> %s" % (
             tproof, ["%.0f%%" % (f * 100) for f in fracs], ["%.1f" % v for v in variances],
-            overlap, "OK" if row_ok else "БРАК"))
+            ["%.0f%%" % (m * 100) for m in mazoks], overlap, "OK" if row_ok else "БРАК"))
     if any_tri:
-        rows.append(("Г13 триптих: 3 региона (left/center/right), ширина>=22/45/22%, std>20, без пересечений",
+        rows.append(("Г13 триптих: 3 региона (left/center/right), ширина>=22/45/22%, std>20, мазок<=30%, без пересечений",
                       " | ".join(tri_rows), "OK" if tri_ok_all else "БРАК"))
         ok &= tri_ok_all
     else:

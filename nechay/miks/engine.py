@@ -91,16 +91,25 @@ def _warm_cool_fix(im):
     Только яркие/средние пиксели (v>0,15) — тёмные тени не трогаем (там и без того шумит
     HSV-насыщенность, см. докстринг turquoise_share). Круг правки 2 (прогон 53305189550): первая
     версия (sat>0,30->0,28, сдвиг 60%) убрала спайк 6,19-6,71% на t=75-78с, но оставила 0,9-1,34%
-    на t=50-51/73-74с — расширен и усилен диапазон коррекции."""
+    на t=50-51/73-74с — расширен и усилен диапазон коррекции. Круг 3 (раздел 8 п.3 брифа —
+    остаточные спайки 0,52/0,91/1,16% на t=62,5/73,5/74,5с прогона 53313714337): диапазон 160-200°
+    ЕЩЁ туже (sat>0,15 -> <=0,12, сдвиг 80%) — это РОВНО полоса гейта Г6 (sat>0,4), держим с
+    большим запасом; ДОБАВЛЕН второй, широкий диапазон 200-240° (холодное небо/дымка вне полосы
+    самого гейта, но визуально «синие горы» координатора) — мягкая правка (sat<=0,45, тёплый тинт
+    ~13,5%), не трогает гейт, только общий холодный вид пейзажей."""
     hsv = np.asarray(im.convert("HSV"), np.float32)
     h = hsv[:, :, 0] * (360.0 / 255.0)
     s = hsv[:, :, 1] / 255.0
     v = hsv[:, :, 2] / 255.0
-    mask = (h >= 160) & (h <= 200) & (s > 0.20) & (v > 0.15)
-    if not mask.any():
+    m1 = (h >= 160) & (h <= 200) & (s > 0.15) & (v > 0.12)   # полоса гейта Г6 — правим жёстко
+    m2 = (h > 200) & (h <= 240) & (s > 0.45) & (v > 0.12)    # шире, вне гейта — правим мягко
+    if not (m1.any() or m2.any()):
         return im
-    new_h = np.where(mask, h * 0.25 + 45.0 * 0.75, h)
-    new_s = np.where(mask, np.minimum(s, 0.18), s)
+    new_h, new_s = h, s
+    new_h = np.where(m1, h * 0.20 + 45.0 * 0.80, new_h)
+    new_s = np.where(m1, np.minimum(s, 0.12), new_s)
+    new_h = np.where(m2, h * 0.865 + 45.0 * 0.135, new_h)
+    new_s = np.where(m2, np.minimum(s, 0.45), new_s)
     out = np.stack([new_h / (360.0 / 255.0), new_s * 255.0, v * 255.0], axis=-1)
     out = np.clip(out, 0, 255).astype(np.uint8)
     return Image.fromarray(out, "HSV").convert("RGB")
@@ -120,17 +129,39 @@ def _base(im, t, strength=0.12, vign=0.20, grain_amt=0.0):
     Г12 разделён на «наши поля» std<=6 / «живая хроника» std<=13 — см. gates_piece.py)."""
     im = _teal_orange(im, strength)
     im = _warm_cool_fix(im)
+    im = _cap_saturation(im, cap=0.6)   # раздел 8 п.3 брифа: общая насыщенность <=0,6 (не только узкая полоса гейта)
     im = C.vignette(im, vign)
     if grain_amt:
         im = C.grain(im, t, grain_amt)
     return im
 
 
+def _frame_is_dark(im):
+    """раздел 8 п.6 брифа: помощник для ретрая чёрного/пустого кадра — порог 30 (с запасом НИЖЕ
+    порога Г1=25, чтобы пережить последующее затемнение vignette/_base и остаться >=25 на выходе)."""
+    return float(np.asarray(im.convert("L"), np.float32).mean()) < 30.0
+
+
 def _live_bg(bg_tuple, tt, d):
-    """живой фон вставки (bg из bg_v()/bg_f() в plan.py: кортеж ("vid"|"foto", key, src, params))."""
+    """живой фон вставки (bg из bg_v()/bg_f() в plan.py: кортеж ("vid"|"foto", key, src, params)).
+    Раздел 8 п.6 брифа («нарезка клипа недетерминирована... чёрный кадр 15,5с K2»): если итог
+    тёмный/пустой (_frame_is_dark) — НЕ трогаем tt (план может быть короче 1с, сдвиг внутри него
+    почти не меняет вид), а сдвигаем АБСОЛЮТНУЮ секунду источника (третий элемент vid-кортежа,
+    src_start — тот же 10-секундный кэш cut_cache уже скачан, пересчёт не нужен) на +0,5с, до 3
+    попыток; если и тогда темно — RuntimeError (не SystemExit, раздел 0 брифа), с именем файла."""
     if not bg_tuple:
         return Image.new("RGB", (W, H), GRAPHITE)
-    return Kn.live(bg_tuple, tt, d)
+    im = Kn.live(bg_tuple, tt, d)
+    if bg_tuple[0] == "vid" and _frame_is_dark(im):
+        kind2, key, src, p = bg_tuple
+        for i in range(1, 4):
+            im2 = Kn.live((kind2, key, src + 0.5 * i, p), tt, d)
+            if not _frame_is_dark(im2):
+                return im2
+        raise RuntimeError(
+            "НЕЧАЙ miks: чёрный/пустой кадр после 3 попыток сдвига +0,5с — key=%s src=%.2f tt=%.2f"
+            % (key, src, tt))
+    return im
 
 
 # ═══════════════════════════════════════════════════════════════════════════ РЕЕСТР/ДИСПЕТЧЕР (Г16)
@@ -218,33 +249,6 @@ def _row_interview_key(r):
     return key if key and _is_interview(key) else None
 
 
-_INTERVIEW_BASE_RANK_CACHE = {}
-
-
-def _interview_base_rank(t0):
-    """номер (с нуля) плана t0 среди интервью-планов-кандидатов «говорящая голова во весь кадр»
-    (vid, которым не достался приём по every-3rd, и okno без цитаты) — чистая функция Kn.SHOTS."""
-    key = round(t0, 3)
-    if key in _INTERVIEW_BASE_RANK_CACHE:
-        return _INTERVIEW_BASE_RANK_CACHE[key]
-    n_vid = -1
-    rank = -1
-    found = -1
-    for r in Kn.SHOTS:
-        if r[1] == "vid":
-            n_vid += 1
-            if n_vid % 3 == 2:   # этому плану и так достанется приём из VID_ROTATION — не кандидат
-                continue
-        ik = _row_interview_key(r)
-        if not ik:
-            continue
-        rank += 1
-        if abs(r[0] - t0) < 1e-6:
-            found = rank
-    _INTERVIEW_BASE_RANK_CACHE[key] = found
-    return found
-
-
 def _prev_vid_scene_same(t0):
     """True, если план, идущий НЕПОСРЕДСТВЕННО перед планом t0, — та же сцена-интервью (vid_id)
     (раздел 7 п.1: «никогда два плана подряд из одной сцены»), vid или okno-без-цитаты."""
@@ -256,6 +260,56 @@ def _prev_vid_scene_same(t0):
             pk, ck = _row_interview_key(rows[i - 1]), _row_interview_key(r)
             return bool(pk) and bool(ck) and _vid_id_of(pk) == _vid_id_of(ck)
     return False
+
+
+# ── раздел 8 п.2 (круг 3, лист K2_MIKS HEAD 112858e): триптих был ЕДИНСТВЕННЫМ заменителем
+# говорящей головы при переполнении лимита (9 раз на кусок) — теперь ВСЕ восемь приёмов по кругу.
+INTERVIEW_ROTATION = ["triptych_b_roll", "okno_player", "parallax_dark_udar", "shirokiy_239_i",
+                      "zhivopis_udar_i", "zerkalnyy_split_i", "setka_2x2_i", "dorozhka_i"]
+
+_INTERVIEW_OVERFLOW_RANK_CACHE = {}
+
+
+def _interview_trigger_rank(t0):
+    """(переполнение?: bool, ранг с нуля СРЕДИ переполнений) — одна реализация на _vid_trick/
+    sh_okno/_trick_for_row (было продублировано по отдельности — правка круга 3, раздел 8 п.2):
+    переполнение лимита cap=3 ИЛИ соседство той же сцены (раздел 7 п.1) — ранг среди ИМЕННО таких
+    случаев задаёт место в INTERVIEW_ROTATION (круг по 8 приёмам, ≤2/60с, не подряд — тот же приём
+    диспетчера, что и VID_ROTATION, см. докстринг модуля о форк-процессах/детерминизме)."""
+    key = round(t0, 3)
+    if key in _INTERVIEW_OVERFLOW_RANK_CACHE:
+        return _INTERVIEW_OVERFLOW_RANK_CACHE[key]
+    n_vid = -1
+    rank = -1
+    orank = -1
+    result = (False, -1)
+    for r in Kn.SHOTS:
+        if r[1] == "vid":
+            n_vid += 1
+            if n_vid % 3 == 2:
+                continue
+        ik = _row_interview_key(r)
+        if not ik:
+            continue
+        rank += 1
+        over = rank >= _INTERVIEW_FULLFRAME_CAP or _prev_vid_scene_same(r[0])
+        if over:
+            orank += 1
+        if abs(r[0] - t0) < 1e-6:
+            result = (over, orank if over else -1)
+            break
+    _INTERVIEW_OVERFLOW_RANK_CACHE[key] = result
+    return result
+
+
+def _interview_override_trick(t0):
+    """имя приёма ротации из восьми (раздел 8 п.2), если план t0 — переполнение; иначе None (план
+    остаётся «teal_grain_baza» — говорящая голова во весь кадр, в пределах лимита ≤3/кусок)."""
+    over, orank = _interview_trigger_rank(t0)
+    if not over:
+        return None
+    return INTERVIEW_ROTATION[orank % len(INTERVIEW_ROTATION)]
+
 
 _REGISTRY = []   # (t0, kind, trick) — наполняется по ходу отрисовки/репорта, для Г16
 
@@ -309,16 +363,88 @@ def _vspyshka_teplaya(bgspec, tt, d, t):
     return im
 
 
+def _cover_crop_resize(im, tw, th):
+    """раздел 8 п.1 брифа («Панель = КРОП источника под пропорцию панели, object-fit cover,
+    центр кадра, пропорции пикселя 1:1... Никакого растяжения»): кроп по центру до пропорции
+    панели tw:th, ЗАТЕМ единый (одинаковый по X и Y) масштаб — в отличие от прежнего
+    .resize((tw,th)) без кропа (squish по одной оси, «вертикальные мазки» на листе K2_MIKS круга 2,
+    HEAD 112858e)."""
+    w, h = im.size
+    src_ar, dst_ar = w / h, tw / th
+    if src_ar > dst_ar:
+        new_w = max(1, int(round(h * dst_ar)))
+        x0 = (w - new_w) // 2
+        im = im.crop((x0, 0, x0 + new_w, h))
+    else:
+        new_h = max(1, int(round(w / dst_ar)))
+        y0 = (h - new_h) // 2
+        im = im.crop((0, y0, w, y0 + new_h))
+    return im.resize((tw, th), Image.LANCZOS)
+
+
+def _find_coeffs(src_quad, dst_quad):
+    """стандартный рецепт коэффициентов PIL Image.PERSPECTIVE (4 точки src -> 4 точки dst)."""
+    mat = []
+    for (x, y), (X, Y) in zip(dst_quad, src_quad):
+        mat.append([x, y, 1, 0, 0, 0, -X * x, -X * y])
+        mat.append([0, 0, 0, x, y, 1, -Y * x, -Y * y])
+    a = np.array(mat, np.float64)
+    b = np.array(src_quad, np.float64).reshape(8)
+    res = np.linalg.solve(a, b) if a.shape[0] == a.shape[1] else np.linalg.lstsq(a, b, rcond=None)[0]
+    return res.tolist()
+
+
+def _panel_perspective(im, sign, tilt_deg=8.0):
+    """лёгкий наклон перспективы панели триптиха (раздел 8 п.1: «наклон перспективы <=12°») —
+    одна сторона панели «уходит вглубь» (имитация 3D), без пустот (PERSPECTIVE заполняет весь
+    целевой прямоугольник целиком, в отличие от свободного поворота с обрезкой углов)."""
+    w, h = im.size
+    shift = min(w * 0.16, w * math.tan(math.radians(tilt_deg)) * 0.9) * (1 if sign > 0 else -1)
+    src_quad = [(-shift, 0), (shift, h), (w + shift, h), (w - shift, 0)]
+    dst_quad = [(0, 0), (0, h), (w, h), (w, 0)]
+    coeffs = _find_coeffs(src_quad, dst_quad)
+    return im.transform((w, h), Image.PERSPECTIVE, coeffs, resample=Image.BICUBIC)
+
+
+def _panel_reflection(im, height_frac=0.20, opacity=0.3):
+    """лёгкое отражение внизу панели (раздел 8 п.1: «<=25% высоты, прозрачность <=0,35») —
+    ВСТРОЕНО в те же tw x th (не увеличивает панель) — переворот полосы, что чуть ВЫШЕ, с угасающей
+    альфой, подмешанной в нижнюю часть того же кадра."""
+    w, h = im.size
+    rh = int(h * height_frac)
+    if rh < 4 or h < 2 * rh:
+        return im
+    src = im.crop((0, h - 2 * rh, w, h - rh)).transpose(Image.FLIP_TOP_BOTTOM)
+    grad = Image.new("L", (1, rh))
+    grad.putdata([int(255 * opacity * (1.0 - i / rh)) for i in range(rh)])
+    alpha = grad.resize((w, rh))
+    out = im.copy()
+    out.paste(src, (0, h - rh), alpha)
+    return out
+
+
+def _triptych_panel(bgspec, tt, d, t, tw, th, sign):
+    """одна боковая панель триптиха: живой фон -> тон -> КРОП под пропорцию панели (без
+    растяжения) -> лёгкая перспектива (<=12°, раздел 8 п.1) -> лёгкое отражение внизу."""
+    im = _base(_live_bg(bgspec, tt, d), t)
+    im = _cover_crop_resize(im.convert("RGB"), tw, th)
+    im = _panel_perspective(im, sign)
+    im = _panel_reflection(im)
+    return im
+
+
 def _triptych_b_roll(bgspec, tt, d, t):
-    """триптих (раздел 7 п.1-2): центр — план bgspec (≥45% ширины), по бокам — ДВА РАЗНЫХ b-roll
-    источника из каталога куска (_broll_catalog), не тот же говорящий план ещё раз. Детерминировано
-    по t0 (секунда начала плана), не по текущему t — иначе боковины «мигали» бы разным материалом
-    внутри одного и того же плана от кадра к кадру."""
+    """триптих (раздел 7 п.1-2, раздел 8 п.1): центр — план bgspec (≥45% ширины), по бокам — ДВА
+    РАЗНЫХ b-roll источника из каталога куска (_broll_catalog), не тот же говорящий план ещё раз.
+    Детерминировано по t0 (секунда начала плана), не по текущему t — иначе боковины «мигали» бы
+    разным материалом внутри одного и того же плана от кадра к кадру. Круг 3 (раздел 8 п.1): панели
+    больше НЕ squish-резайзятся — кроп под пропорцию (object-fit cover) + наклон + отражение."""
     catalog = _broll_catalog()
-    center = _base(_live_bg(bgspec, tt, d), t)
     cw = int(W * 0.46)   # центр >=45% (Г13)
     side_w = (W - cw) // 2   # бока по 27% каждый (>=22%, Г13)
     t0 = t - tt
+    center_im = _base(_live_bg(bgspec, tt, d), t)
+    center = _cover_crop_resize(center_im.convert("RGB"), cw, H)
     if catalog:
         i0 = int(t0 * 3) % len(catalog)
         i1 = (i0 + max(1, len(catalog) // 2)) % len(catalog)
@@ -327,23 +453,122 @@ def _triptych_b_roll(bgspec, tt, d, t):
         # tt/d реальные (те же, что у центра) — боковины ЖИВЫЕ (едут вместе с планом), не один
         # застывший кадр (круг правки, прогон 53308433398: Г13 std=16.3 повторялся один в один —
         # признак статичного кадра без движения Кен-Бёрнса)
-        left = _base(Kn.live(("vid", k0, s0, {"zoom": 0.12, "move": "in"}), tt, d), t)
-        right = _base(Kn.live(("vid", k1, s1, {"zoom": 0.12, "move": "out"}), tt, d), t)
+        left = _triptych_panel(("vid", k0, s0, {"zoom": 0.12, "move": "in"}), tt, d, t, side_w, H, -1)
+        right = _triptych_panel(("vid", k1, s1, {"zoom": 0.12, "move": "out"}), tt, d, t, side_w, H, 1)
     else:   # каталог пуст (кусок целиком на интервью, b-roll нет) — тёмные боковины, не дубль центра
         left = right = Image.new("RGB", (side_w, H), GRAPHITE)
     canvas = Image.new("RGB", (W, H), GRAPHITE)
-    canvas.paste(left.convert("RGB").resize((side_w, H), Image.LANCZOS), (0, 0))
-    canvas.paste(center.convert("RGB").resize((cw, H), Image.LANCZOS), (side_w, 0))
-    canvas.paste(right.convert("RGB").resize((side_w, H), Image.LANCZOS), (side_w + cw, 0))
+    canvas.paste(left, (0, 0))
+    canvas.paste(center, (side_w, 0))
+    canvas.paste(right, (side_w + cw, 0))
     dd = ImageDraw.Draw(canvas)
     dd.line([(side_w, 0), (side_w, H)], fill=AMBER, width=3)
     dd.line([(side_w + cw, 0), (side_w + cw, H)], fill=AMBER, width=3)
     return canvas
 
 
+def _i_okno_player(bgspec, tt, d, t):
+    """окно плеера (раздел 7 п.1 / раздел 8 п.2): план в рамке 85% кадра, кремовая рамка, янтарный
+    прогресс-бар, таймкод — не полноэкранная говорящая голова."""
+    im = _base(_live_bg(bgspec, tt, d), t)
+    scale = 0.85
+    tw, th = int(W * scale), int(H * scale)
+    panel = _cover_crop_resize(im.convert("RGB"), tw, th)
+    canvas = Image.new("RGB", (W, H), GRAPHITE)
+    x0, y0 = (W - tw) // 2, (H - th) // 2
+    canvas.paste(panel, (x0, y0))
+    dd = ImageDraw.Draw(canvas)
+    dd.rectangle([x0, y0, x0 + tw - 1, y0 + th - 1], outline=CREAM, width=4)
+    bar_y = y0 + th - 16
+    dd.rectangle([x0 + 24, bar_y, x0 + tw - 24, bar_y + 6], fill=(90, 80, 70))
+    prog = C.clamp(tt / max(d, 0.1))
+    dd.rectangle([x0 + 24, bar_y, x0 + 24 + int((tw - 48) * prog), bar_y + 6], fill=AMBER)
+    total_s, cur_s = max(d, 0.1), C.clamp(tt, 0, d)
+    tc = "%d:%02d / %d:%02d" % (int(cur_s) // 60, int(cur_s) % 60, int(total_s) // 60, int(total_s) % 60)
+    lay = C.text_layer([tc], "serif_i", 30, CREAM, W / 2, y0 + th - 32, "ms", 0.05)
+    return C.over(canvas, lay).convert("RGB")
+
+
+def _i_parallax_dark(bgspec, tt, d, t):
+    """параллакс-портрет с затемнением 70% (раздел 7 п.1) — без форсированного текста (на этой
+    точке override нет гарантированного текста плана, простейшее прочтение, отмечено в докладе)."""
+    kind2, key, src, p = bgspec
+    p = dict(p, move=("left" if int(t) % 2 == 0 else "right"))
+    im = Kn.live((kind2, key, src, p), tt, d)
+    im = _base(im, t)
+    return _v12_darken(im, 0.7)
+
+
+def _i_split(bgspec, tt, d, t):
+    """зеркальный сплит (раздел 7 п.1) того же интервью-плана — не дубль центра, а сам приём."""
+    im = _base(_live_bg(bgspec, tt, d), t)
+    a = np.asarray(im.convert("RGB"))
+    half = a[:, : W // 2, :]
+    out = np.concatenate([half, np.flip(half, axis=1)], axis=1)[:, :W, :]
+    im2 = Image.fromarray(out, "RGB")
+    dd = ImageDraw.Draw(im2)
+    dd.line([(W // 2, 0), (W // 2, H)], fill=AMBER, width=4)
+    return im2
+
+
+def _i_grid4(bgspec, tt, d, t):
+    """сетка 2x2 (раздел 7 п.1): главный план + ТРИ других окна из каталога b-roll куска — квадранты
+    16:9 (cw:ch = W/2:H/2), тот же аспект, что кадр целиком — без squish, простой общий масштаб."""
+    catalog = _broll_catalog()
+    t0 = t - tt
+    cw, ch = W // 2, H // 2
+    main = _base(_live_bg(bgspec, tt, d), t)
+    cells = [main]
+    for i in range(3):
+        if catalog:
+            k, s = catalog[(int(t0 * 5) + i) % len(catalog)]
+            cells.append(_base(Kn.live(("vid", k, s, {"zoom": 0.1, "move": "in" if i % 2 else "out"}), tt, d), t))
+        else:
+            cells.append(Image.new("RGB", (W, H), GRAPHITE))
+    canvas = Image.new("RGB", (W, H), GRAPHITE)
+    for im_c, (x, y) in zip(cells, [(0, 0), (cw, 0), (0, ch), (cw, ch)]):
+        canvas.paste(im_c.convert("RGB").resize((cw, ch), Image.LANCZOS), (x, y))
+    dd = ImageDraw.Draw(canvas)
+    dd.line([(cw, 0), (cw, H)], fill=AMBER, width=3)
+    dd.line([(0, ch), (W, ch)], fill=AMBER, width=3)
+    return canvas
+
+
+def _i_dorozhka(bgspec, tt, d, t):
+    """дорожка расшифровки (раздел 7 п.1): янтарная волна внизу по РЕАЛЬНОЙ огибающей голоса
+    (Kn._voice_env — тот же чистый примитив движка, что и sh_golos_dorozhka), лицо — в верхних 60%
+    (волна и подложка не выше 0,82H)."""
+    t0 = t - tt
+    im = _base(_live_bg(bgspec, tt, d), t)
+    n = 140
+    env = Kn._voice_env(t0, t0 + max(d, 0.1), n)
+    y, amp = H - 120, 70
+    shown = max(2, int(n * C.clamp(tt / max(d, 0.1))))
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    xs = np.linspace(W * 0.08, W * 0.92, n)
+    top_pts, bot_pts = [], []
+    for i in range(shown):
+        h = max(0.08, float(env[i])) * amp
+        top_pts.append((xs[i] * C.SS, (y - h) * C.SS))
+        bot_pts.append((xs[i] * C.SS, (y + h) * C.SS))
+    if len(top_pts) >= 2:
+        dd.polygon(top_pts + bot_pts[::-1], fill=AMBER + (90,))
+        dd.line(top_pts, fill=AMBER + (230,), width=5 * C.SS, joint="curve")
+    return C.over(im.convert("RGB"), C.done(lay)).convert("RGB")
+
+
+_INTERVIEW_FN = {
+    "triptych_b_roll": _triptych_b_roll, "okno_player": _i_okno_player,
+    "parallax_dark_udar": _i_parallax_dark, "shirokiy_239_i": _shirokiy_239,
+    "zhivopis_udar_i": _zhivopis_udar, "zerkalnyy_split_i": _i_split,
+    "setka_2x2_i": _i_grid4, "dorozhka_i": _i_dorozhka,
+}
+
 _VID_FN = {"zoom_udar": _zoom_udar, "shirokiy_239": _shirokiy_239, "parallax_portret": _parallax_portret,
            "zhivopis_udar": _zhivopis_udar, "obescvechivanie_udar": _obescvechivanie_udar,
            "vspyshka_teplaya": _vspyshka_teplaya, "triptych_b_roll": _triptych_b_roll}
+_VID_FN.update(_INTERVIEW_FN)
 
 def _vid_trick(kind, bgspec, tt, d, t0):
     """ДЕТЕРМИНИРОВАНО по _rank (раздел выше) — без мутабельного состояния «сколько вспышек уже
@@ -353,19 +578,20 @@ def _vid_trick(kind, bgspec, tt, d, t0):
     21 vid-кадр (~45-60 с при средней длине кадра 2-3 с), естественно держит лимит ≤6/60с (гейт
     Г16) без ручной подстройки; если реальный прогон K2 покажет превышение — чинить частоту в
     VID_ROTATION, не счётчиком по ходу рендера.
-    Раздел 7 п.1 (круг правки — лист K2 47e8efd, «фильм+фильтр+надпись»): говорящая голова во весь
-    кадр (trick=«teal_grain_baza» на интервью-источнике, раз этому плану по every-3rd ничего не
-    досталось) — не более _INTERVIEW_FULLFRAME_CAP раз на кусок и никогда два плана подряд из
-    одной сцены; переполнение/нарушение соседства — принудительно «triptych_b_roll» (реальный
-    композит с другим материалом, не ещё один отфильтрованный план того же лица)."""
+    Раздел 7 п.1 / раздел 8 п.2 (круг 3 — лист K2_MIKS HEAD 112858e: триптих был ЕДИНСТВЕННЫМ
+    заменителем, 9 раз на кусок): говорящая голова во весь кадр (trick=«teal_grain_baza» на
+    интервью-источнике, раз этому плану по every-3rd ничего не досталось) — не более
+    _INTERVIEW_FULLFRAME_CAP раз на кусок и никогда два плана подряд из одной сцены; переполнение/
+    нарушение соседства — ВСЕ восемь приёмов INTERVIEW_ROTATION по кругу (_interview_override_trick),
+    не только триптих."""
     n = _rank(kind, t0)
     trick = "teal_grain_baza"
     if n % 3 == 2:   # каждый 3-й подряд vid — доп. приём (раздел 2 брифа)
         trick = VID_ROTATION[(n // 3) % len(VID_ROTATION)]
     if kind == "vid" and trick == "teal_grain_baza" and _is_interview(bgspec[1]):
-        rank_ih = _interview_base_rank(t0)
-        if rank_ih < 0 or rank_ih >= _INTERVIEW_FULLFRAME_CAP or _prev_vid_scene_same(t0):
-            trick = "triptych_b_roll"
+        ov = _interview_override_trick(t0)
+        if ov:
+            trick = ov
     _note(kind, t0, trick)
     return trick
 
@@ -439,13 +665,14 @@ def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None, *
         im = _quote_plate(im, perevod, source, tt, d)
         return im.convert("RGB")
     # без цитаты — окно фактически полноэкранный план bg (часто интервью, раздел 7 п.1: «любая
-    # сцена V001 и прочих интервью во весь кадр» — лимит и замена на триптих те же, что у vid).
+    # сцена V001 и прочих интервью во весь кадр» — лимит и ротация из восьми приёмов те же, что у
+    # vid, раздел 8 п.2: _interview_override_trick, не только триптих).
     key = bg[1] if bg else None
     if key and _is_interview(key):
-        rank_ih = _interview_base_rank(t0)
-        if rank_ih < 0 or rank_ih >= _INTERVIEW_FULLFRAME_CAP or _prev_vid_scene_same(t0):
-            _note("okno", t0, "triptych_b_roll")
-            return _triptych_b_roll(bg, tt, d, t).convert("RGB")
+        ov = _interview_override_trick(t0)
+        if ov:
+            _note("okno", t0, ov)
+            return _INTERVIEW_FN[ov](bg, tt, d, t).convert("RGB")
     _note("okno", t0, "teal_grain_baza")
     im = _live_bg(bg, tt, d)
     im = _base(im, t)
@@ -565,22 +792,66 @@ def _word_part_for(text, px, tt, d):
     return parts[1], tt - half, d - half
 
 
-def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
-    t0 = t - tt
+def _word_geometry(text, px, t0, tt, d):
+    """раздел 8 п.5 брифа («зона в реестре — bbox ФАКТИЧЕСКОЙ отрисовки, из той же функции, что
+    рисует, не расчётная»): ЕДИНАЯ реализация геометрии слова-удара, которую зовут И sh_word
+    (рисует), И TEXT_ZONES (регистрирует для Г8/Г14) — структурно исключает расхождение между
+    ними (раньше обе стороны пересчитывали то же самое по отдельности)."""
     n = _rank("word", t0)
     trick = WORD_ROTATION[n % len(WORD_ROTATION)]
+    px = max(100, min(px, 160))
+    yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
+    part_text, tt2, d2 = _word_part_for(text, px, tt, d)
+    box = _v12_center_word_box(part_text, px, yy)
+    return trick, part_text, px, yy, tt2, d2, box
+
+
+def _rel_lum(rgb):
+    out = []
+    for c in rgb:
+        c = c / 255.0
+        out.append(c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4)
+    r, g, b = out
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast_of(im, box, color):
+    """контраст WCAG «фон зоны / цвет текста» на РЕАЛЬНОМ изображении im — та же формула, что
+    variants/gates.py:contrast_ratio, локальная копия (engine.py не тянет variants/gates.py целиком
+    — там побочные импорты common.py под K1, раздел 0 брифа «не переписывать соседний код»)."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(W, x1), min(H, y1)
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    crop = np.asarray(im.convert("RGB").crop((x0, y0, x1, y1)), np.float32)
+    bg_mean = tuple(crop.reshape(-1, 3).mean(axis=0))
+    l1, l2 = _rel_lum(bg_mean), _rel_lum(color)
+    lo, hi = min(l1, l2), max(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _soft_shade_measured(im, box, color, feather=110, start=0.55, step=0.1, cap=0.85, target=4.5):
+    """раздел 8 п.7 брифа: непрозрачность тени под текстом — ПО ЗАМЕРУ контраста (рисуем -> меряем
+    -> +0.1 до 4.5:1, максимум 0.85), не константой."""
+    op = start
+    shaded = _soft_shade(im, box, opacity=op, feather=feather)
+    while _contrast_of(shaded, box, color) < target and op < cap:
+        op = min(cap, op + step)
+        shaded = _soft_shade(im, box, opacity=op, feather=feather)
+    return shaded
+
+
+def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
+    t0 = t - tt
+    trick, part_text, px, yy, tt2, d2, box = _word_geometry(text, px, t0, tt, d)
     _note("word", t0, trick)
     im = _live_bg(bg, tt, d)
     im = _base(im, t, strength=0.12)
     im = _v12_darken(im, 0.18)   # круг правки (прогон 53308433398): 0.58 ГЛОБАЛЬНО давило Г15
     # («доля пустого фона» — слишком много кадра стало плоским тёмным) — лёгкое общее затемнение,
     # контраст/Г12 держит ЛОКАЛЬНАЯ тень под текстом ниже (soft_shade), не весь кадр.
-    px = max(100, min(px, 160))
-    yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
-    part_text, tt2, d2 = _word_part_for(text, px, tt, d)
-    box = _v12_center_word_box(part_text, px, yy)
-    im = _soft_shade(im, box, opacity=0.72, feather=110)   # доп. локальная тень (Г8/Г12: Г12 ищет
-    # самый гладкий блок ГДЕ УГОДНО в кадре — тень под текстом даёт низкий std именно там)
+    im = _soft_shade_measured(im, box, AMBER, feather=110)   # раздел 8 п.7: непрозрачность по замеру
     k = C.clamp(min(tt2 / 0.25, (d2 - tt2) / 0.25, 1.0))
     return _v12_center_word(im, part_text, px=px, y=yy, k=k).convert("RGB")
 
@@ -596,7 +867,7 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
     k_in = C.clamp(tt / 0.3)
     scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
     box = _v12_center_word_box(text, int(150 * scale), H * 0.5)
-    im = _soft_shade(im, box, opacity=0.72, feather=110)
+    im = _soft_shade_measured(im, box, AMBER, feather=110)   # раздел 8 п.7: непрозрачность по замеру
     lay = C.text_layer([text.upper()], "head", int(150 * scale), AMBER, W / 2, H * 0.5, "ms", 0.03, a=k_in)
     im = C.over(im.convert("RGB"), lay)
     if year:
@@ -853,12 +1124,8 @@ def TEXT_ZONES(t):
     out = []
     if kind == "word":
         text = p.get("text", "")
-        n = _rank("word", t0)
-        trick = WORD_ROTATION[n % len(WORD_ROTATION)]
-        px = max(100, min(p.get("px", 150), 160))
-        yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
-        part_text, _, _ = _word_part_for(text, px, tt, d)
-        out.append((_v12_center_word_box(part_text, px, yy), AMBER))
+        _, _, _, _, _, _, box = _word_geometry(text, p.get("px", 150), t0, tt, d)
+        out.append((box, AMBER))
     elif kind == "pechat":
         text = p.get("text", "")
         k_in = C.clamp(tt / 0.3)
@@ -1016,11 +1283,8 @@ def _trick_for_row(r):
             trick = "teal_grain_baza+citata"
         else:
             ik = _row_interview_key(r)
-            if ik and (_interview_base_rank(t0) < 0 or _interview_base_rank(t0) >= _INTERVIEW_FULLFRAME_CAP
-                       or _prev_vid_scene_same(t0)):
-                trick = "triptych_b_roll"
-            else:
-                trick = "teal_grain_baza"
+            ov = _interview_override_trick(t0) if ik else None
+            trick = ov or "teal_grain_baza"
         _note("okno", t0, trick)
         return trick
     if kind == "golos_dorozhka":
@@ -1048,9 +1312,10 @@ def report(label=""):
     один приём ≤2 раз/60с, одинаковые не подряд, ≥12 разных приёмов/60с (только НАСТОЯЩИЕ приёмы,
     не «основа» — см. _BASE_NAMES), вспышка ≤6/60с, одна сцена V001 ≤3 раз НА КУСОК (раздел 3
     брифа — буквально «на кусок», не на минуту; см. примечание о неоднозначности в самом конце)."""
-    global _REGISTRY, _RANK_CACHE
+    global _REGISTRY, _RANK_CACHE, _INTERVIEW_OVERFLOW_RANK_CACHE
     _REGISTRY = []
     _RANK_CACHE = {}
+    _INTERVIEW_OVERFLOW_RANK_CACHE = {}
     scene_v001 = 0   # раздел 7 п.1: «Г11 считает именно полнокадровые появления сцены» — не все
     # планы V001 подряд, а только те, что реально вышли «говорящая голова во весь кадр» (trick ==
     # teal_grain_baza); переполнение уже ушло в triptych_b_roll выше (_vid_trick), тут просто считаем.
@@ -1071,6 +1336,11 @@ def report(label=""):
           "хотя бы раз за кусок >=90с; «триптих» теперь реальный композит с каталогом b-roll) ---")
     for name in sorted(set(VID_ROTATION), key=VID_ROTATION.index):
         print("    %-22s %d раз%s" % (name, vid_cnt.get(name, 0), "  (круг не набран >=1 раз!)" if vid_cnt.get(name, 0) == 0 else ""))
+    interview_cnt = Counter(tr for _, kind, tr in _REGISTRY if kind in ("vid", "okno") and tr in INTERVIEW_ROTATION)
+    print("--- счёт восьми приёмов РОТАЦИИ ИНТЕРВЬЮ (раздел 8 п.2 брифа: переполнение лимита говорящей "
+          "головы ≤3/кусок — триптих был единственным заменителем, теперь круг из восьми) ---")
+    for name in INTERVIEW_ROTATION:
+        print("    %-22s %d раз%s" % (name, interview_cnt.get(name, 0), "  (круг не набран >=1 раз!)" if interview_cnt.get(name, 0) == 0 else ""))
     by_min = {}
     for t0, kind, trick in sorted(_REGISTRY):
         by_min.setdefault(int(t0 // 60), []).append((t0, kind, trick))

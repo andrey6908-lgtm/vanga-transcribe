@@ -60,7 +60,10 @@ SPEC += seq(19, [
     ("plashki_gasnut", lambda w: PLASHKI(w, bg_v("V001", 5844, move='out'), ['ВОЙНА', 'РАЗДЕЛ', 'РОССИЯ-ВРАГ']), 3.0),
     ("doc", lambda w: D(w, "S001_unian_2008_view.png", '', None, bg_v("carpathians_drone_cf4IBzeZO3g", 52), box=None), 2.6),
     ("vid", lambda w: V(w, "V001", 4212, None, None), 2.6),
-    ("foto", lambda w: F(w, "gutsulshchyna_01.jpg", 'Гуцульщина', None, zoom=0.1), 2.6),
+    # раздел 7 круг3 п.3: фото gutsulshchyna_01.jpg (лист K2_MIKS ~75-77с) читалось «как открытка»
+    # (стоковый перенасыщенный пейзаж) — заменено дрон-клипом того же куска (другая секунда, без
+    # чужих надписей); картинка меняется, звук/тайминг диктора не трогаются (раздел 0 брифа).
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 100, None, None, move='in'), 2.6),
     ("vid", lambda w: V(w, "V001", 1175, None, None), 2.6),
 ])
 SPEC += seq(20, [
