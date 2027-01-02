@@ -84,19 +84,21 @@ def _warm_cool_fix(im):
     """раздел 6 п.1 координатора (прогон 53301698317/53303062963, Г6 до 6.71% на t=75-78с K2 —
     по факту карпатский пейзаж carpathians_drone, небо/дымка в дальних планах, НЕ чужой
     логотип/плашка, см. доклад): пиксели тона 160-200° (бирюза/холодное небо) с насыщенностью
-    >0,30 — насыщенность понижается до <=0,28 (запас ниже порога Г6 sat>0,4) и тон сдвигается на
-    60% к 45° (тёплый янтарно-жёлтый) — «ближе к нейтрально-тёплому», не к другому холодному тону.
-    Только яркие/средние пиксели (v>0,2) — тёмные тени не трогаем (там и без того шумит
-    HSV-насыщенность, см. докстринг turquoise_share)."""
+    >0,20 — насыщенность понижается до <=0,18 (запас ниже порога Г6 sat>0,4) и тон сдвигается на
+    75% к 45° (тёплый янтарно-жёлтый) — «ближе к нейтрально-тёплому», не к другому холодному тону.
+    Только яркие/средние пиксели (v>0,15) — тёмные тени не трогаем (там и без того шумит
+    HSV-насыщенность, см. докстринг turquoise_share). Круг правки 2 (прогон 53305189550): первая
+    версия (sat>0,30->0,28, сдвиг 60%) убрала спайк 6,19-6,71% на t=75-78с, но оставила 0,9-1,34%
+    на t=50-51/73-74с — расширен и усилен диапазон коррекции."""
     hsv = np.asarray(im.convert("HSV"), np.float32)
     h = hsv[:, :, 0] * (360.0 / 255.0)
     s = hsv[:, :, 1] / 255.0
     v = hsv[:, :, 2] / 255.0
-    mask = (h >= 160) & (h <= 200) & (s > 0.30) & (v > 0.2)
+    mask = (h >= 160) & (h <= 200) & (s > 0.20) & (v > 0.15)
     if not mask.any():
         return im
-    new_h = np.where(mask, h * 0.4 + 45.0 * 0.6, h)
-    new_s = np.where(mask, np.minimum(s, 0.28), s)
+    new_h = np.where(mask, h * 0.25 + 45.0 * 0.75, h)
+    new_s = np.where(mask, np.minimum(s, 0.18), s)
     out = np.stack([new_h / (360.0 / 255.0), new_s * 255.0, v * 255.0], axis=-1)
     out = np.clip(out, 0, 255).astype(np.uint8)
     return Image.fromarray(out, "HSV").convert("RGB")
@@ -319,7 +321,9 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     _note("word", t0, trick)
     im = _live_bg(bg, tt, d)
     im = _base(im, t, strength=0.12)
-    im = _v12_darken(im, 0.30)
+    im = _v12_darken(im, 0.58)   # раздел 6 п.2/Г8 (прогон 53305189550): 0.30 давал std 7-14/Г12
+    # и контраст 2.7-4.5/Г8 на ярком карпатском материале — «мягкое затемнение» СТИЛЬ-ПАСПОРТ.md
+    # п.4 («контраст >=4.5:1 через мягкое затемнение») должно реально держать обе цифры
     px = max(100, min(px, 160))
     yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
     k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
@@ -333,7 +337,7 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
     _note("pechat", t0, "titr_zamena_pechati")
     im = _live_bg(bg, tt, d)
     im = _base(im, t)
-    im = _v12_darken(im, 0.35)
+    im = _v12_darken(im, 0.58)   # раздел 6 п.2/Г8 — см. то же примечание у sh_word
     k_in = C.clamp(tt / 0.3)
     scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
     box = _v12_center_word_box(text, int(150 * scale), H * 0.5)
@@ -520,7 +524,9 @@ def sh_plashki_gasnut(tt, d, t, bg, items, **_):
     _note("plashki_gasnut", t - tt, "plashki_gasnut_yantar")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     im = _base(im, t)
-    im = _v12_darken(im, 0.3)
+    im = _v12_darken(im, 0.58)   # раздел 6 п.2/Г8 — см. то же примечание у sh_word
+    box = _v12_center_word_box(" · ".join(items), 90, H * 0.5)
+    im = _soft_shade(im, box)
     lay = C.text_layer([" · ".join(items).upper()], "head", 90, AMBER, W / 2, H * 0.5, "ms", 0.03)
     return C.over(im.convert("RGB"), lay).convert("RGB")
 
