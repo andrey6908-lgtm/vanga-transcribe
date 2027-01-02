@@ -1,0 +1,414 @@
+[
+ {
+  "id": "P01",
+  "t0": 0.0,
+  "t1": 3.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "tgfUsx16hwI.mp4",
+   "s0": 0,
+   "okno": "bolshoe",
+   "motion": "zoom_in",
+   "podpis": "архивные кадры испытаний"
+  },
+  "overlays": [
+   {
+    "type": "akt",
+    "n": 1,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P02",
+  "t0": 3.0,
+  "t1": 6.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "5EQzu9Wz250.mp4",
+   "s0": 0,
+   "okno": "bolshoe",
+   "motion": "drift",
+   "podpis": "кампус Реллис, Texas A&M"
+  },
+  "overlays": [
+   {
+    "type": "remarka",
+    "text": "НАТ. КАМПУС РЕЛЛИС — ДЕНЬ",
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P03",
+  "t0": 6.0,
+  "t1": 9.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "shema",
+    "uzly": [
+     {
+      "id": "a",
+      "text": "ЛАБОРАТОРИЯ",
+      "x": 0.22,
+      "y": 0.3
+     },
+     {
+      "id": "b",
+      "text": "ВНЕШНИЕ ЗАКАЗЧИКИ",
+      "x": 0.78,
+      "y": 0.3
+     },
+     {
+      "id": "c",
+      "text": "ОБОРОННЫЕ ПРОЕКТЫ",
+      "x": 0.5,
+      "y": 0.75
+     }
+    ],
+    "strelki": [
+     [
+      "a",
+      "b",
+      "финансирование"
+     ],
+     [
+      "b",
+      "c",
+      "применение"
+     ]
+    ],
+    "shag": 0,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P04",
+  "t0": 9.0,
+  "t1": 12.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "rSuF8lw7ctM.mp4",
+   "s0": 0,
+   "asset2": "oVIUxQsEB-s.mp4",
+   "asset3": "tgfUsx16hwI.mp4",
+   "okno": "troyka",
+   "motion": "zoom_out",
+   "podpis": "лёгкогазовая пушка, три камеры"
+  },
+  "overlays": [
+   {
+    "type": "chislo",
+    "znach": "10 000",
+    "ed": "км/ч",
+    "podpis": "скорость дроби",
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P05",
+  "t0": 12.0,
+  "t1": 15.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "ramka": "texas",
+    "tochki": [
+     {
+      "name": "Брайан / Реллис",
+      "lon": -96.37,
+      "lat": 30.67,
+      "kolco": true
+     }
+    ],
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P06",
+  "t0": 15.0,
+  "t1": 18.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "reshetka",
+    "vid": "almaz",
+    "faza": 0.0,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P07",
+  "t0": 18.0,
+  "t1": 21.0,
+  "block": 0,
+  "base": {
+   "type": "photo",
+   "asset": "Round_Brilliant_Cut_Diamond.jpg",
+   "okno": "srednee",
+   "motion": "drift",
+   "podpis": "бриллиант, фото Wikimedia Commons"
+  },
+  "overlays": [
+   {
+    "type": "pometka",
+    "vid": "podcherk",
+    "x": 0.5,
+    "y": 0.78,
+    "w": 0.25,
+    "slovo": "твёрдость",
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P08",
+  "t0": 21.0,
+  "t1": 24.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "reshetka",
+    "vid": "grafit",
+    "faza": 0.0,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P09",
+  "t0": 24.0,
+  "t1": 27.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "oVIUxQsEB-s.mp4",
+   "s0": 0,
+   "okno": "bolshoe",
+   "motion": "zoom_in",
+   "podpis": "интервью, лаборатория Texas A&M"
+  },
+  "overlays": [
+   {
+    "type": "citata",
+    "text": "Мы зафиксировали фазовый переход в материале и записали, как он переходит из одного состояния в другое. Было очень интересно наблюдать это в реальном времени",
+    "kto": "Томас Лейси",
+    "dolzhnost": "профессор машиностроения, Texas A&M",
+    "ot": 0.0,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P10",
+  "t0": 27.0,
+  "t1": 30.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "5EQzu9Wz250.mp4",
+   "s0": 4,
+   "okno": "bolshoe",
+   "motion": "drift",
+   "podpis": "участники эксперимента"
+  },
+  "overlays": [
+   {
+    "type": "roli",
+    "gotovo": 0,
+    "stroki": [
+     [
+      "АЛМАЗ",
+      "самый твёрдый"
+     ],
+     [
+      "ГРАФИТ",
+      "та же решётка атомов"
+     ],
+     [
+      "ПУШКА",
+      "длиной четырнадцать метров"
+     ],
+     [
+      "ВВС США",
+      "заказчик эксперимента"
+     ]
+    ],
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P11",
+  "t0": 30.0,
+  "t1": 33.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "rSuF8lw7ctM.mp4",
+   "s0": 4,
+   "okno": "srednee",
+   "motion": "drift",
+   "podpis": "съёмка пушки, фазовый переход"
+  },
+  "overlays": [
+   {
+    "type": "reshetka",
+    "vid": "perehod",
+    "faza": 0.5,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P12",
+  "t0": 33.0,
+  "t1": 36.0,
+  "block": 0,
+  "base": {
+   "type": "photo",
+   "asset": "Graphite.jpg",
+   "asset2": "Octahedral_diamond__18024044222_.jpg",
+   "okno": "para",
+   "motion": "drift",
+   "podpis": "графит и алмаз, фото Wikimedia Commons"
+  },
+  "overlays": [
+   {
+    "type": "pometka",
+    "vid": "strelka",
+    "x": 0.5,
+    "y": 0.55,
+    "w": 0.3,
+    "slovo": "переход",
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P13",
+  "t0": 36.0,
+  "t1": 39.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "tgfUsx16hwI.mp4",
+   "s0": 4,
+   "okno": "srednee",
+   "motion": "zoom_in",
+   "podpis": "удар дробинки, покадровая съёмка"
+  },
+  "overlays": [
+   {
+    "type": "shkala_mks",
+    "t_mks": 3,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P14",
+  "t0": 39.0,
+  "t1": 42.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "oVIUxQsEB-s.mp4",
+   "s0": 4,
+   "okno": "bolshoe",
+   "motion": "zoom_out",
+   "podpis": "архив лаборатории"
+  },
+  "overlays": [
+   {
+    "type": "oblozhka",
+    "zagolovok": "алмазы не вечны",
+    "nomer": "сценарий № 1",
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P15",
+  "t0": 42.0,
+  "t1": 45.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "tgfUsx16hwI.mp4",
+   "s0": 8,
+   "okno": "bolshoe",
+   "motion": "pan_l",
+   "podpis": "канал Матрица власти"
+  },
+  "overlays": [
+   {
+    "type": "prizyv",
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P16",
+  "t0": 45.0,
+  "t1": 48.0,
+  "block": 0,
+  "base": {
+   "type": "video",
+   "asset": "tgfUsx16hwI.mp4",
+   "s0": 12,
+   "okno": "bolshoe",
+   "motion": "pan_r",
+   "podpis": "источники"
+  },
+  "overlays": [
+   {
+    "type": "titry",
+    "stroki": [
+     "Texas A&M University",
+     "Университет Райса",
+     "Фотографии — Wikimedia Commons",
+     "Видео — архив университета"
+    ],
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ }
+]

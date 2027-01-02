@@ -1,0 +1,640 @@
+# -*- coding: utf-8 -*-
+"""Канал МАТРИЦА ВЛАСТИ — сцены фильма «Алмазы не вечны»: бумага, чернила, бордо, машинопись.
+Свой код и свой вид; из yadro/kanaly/politiki/ взяты только сигнатуры (не рисование)."""
+import json
+import math
+import os
+import random
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from yadro import risunok as C
+from yadro import media as MD
+import palitra as PAL
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W, H = C.W, C.H            # 1920×1080 — кадр фильма
+SAFE_X, SAFE_Y = 96, 54
+clamp = C.clamp
+
+TEMNO_MOZHNO = False    # бумага никогда не уходит в почти-чёрный кадр — переключать некуда
+
+
+# ───────────────────────────────────────── бумага и зерно (общие приёмы — yadro.risunok)
+_BUMAGA_TEX = None
+
+
+def podgotovit(frames):
+    """зерно бумаги запекается один раз на весь процесс рендера (брифа п. podgotovit)."""
+    global _BUMAGA_TEX
+    if _BUMAGA_TEX is None:
+        _BUMAGA_TEX = np.asarray(C.noise(W * C.SS, H * C.SS, seed=7, scale=1.0), np.float32)
+    return frames
+
+
+def _bumaga(w, h):
+    tex = _BUMAGA_TEX if _BUMAGA_TEX is not None else np.asarray(C.noise(w, h, seed=7), np.float32)
+    if tex.shape[:2] != (h, w):
+        tex = np.asarray(Image.fromarray(tex.astype("uint8")).resize((w, h)), np.float32)
+    g = (tex - 127.5) / 127.5
+    arr = np.empty((h, w, 3), np.float32)
+    arr[:] = PAL.BUMAGA
+    arr += g[:, :, None] * 255 * 0.025   # зерно бумаги 2,5%
+    return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB").convert("RGBA")
+
+
+def faktura(img, t):
+    """плёночное зерно последним слоем — общий приём, своя амплитуда (лист бумаги, не плёнка)."""
+    arr = np.asarray(img.convert("RGB"), np.float32)
+    rng = np.random.default_rng(int(t * 1000) % 99991)
+    gh, gw = max(1, arr.shape[0] // 2), max(1, arr.shape[1] // 2)
+    g = rng.normal(0, 1, (gh, gw)).astype(np.float32)
+    g = np.kron(g, np.ones((2, 2), np.float32))[:arr.shape[0], :arr.shape[1]]
+    arr += g[:, :, None] * 0.012 * 255
+    return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
+
+
+def _darken_toward_paper(img, dk):
+    """«живой кадр уходит под маску бумаги X» — блёнд к цвету бумаги, не к чёрному."""
+    dk = min(max(dk, 0.0), 0.88)
+    arr = np.asarray(img.convert("RGB"), np.float32)
+    paper = np.array(PAL.BUMAGA, np.float32)
+    arr = arr * (1 - dk) + paper * dk
+    return Image.fromarray(arr.astype("uint8"), "RGB")
+
+
+# ───────────────────────────────────────── окна раскадровки
+def _okno_rect_bolshoe():
+    w, h = 1824, 1026
+    return ((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)
+
+
+def _okno_rect_srednee():
+    w, h = int(W * 0.6), int(H * 0.6)
+    return ((W - w) // 2, (H - h) // 2, (W - w) // 2 + w, (H - h) // 2 + h)
+
+
+def _okna(base):
+    """[(rect, base-для-этого-окна)] — «para»/«troyka» берут второй/третий кадр из asset2/asset3
+    (тот же тип и motion, что основной, если не заданы motion2/motion3/crop2/crop3 — буквальное
+    прочтение брифа: «para» называет только base["asset2"])."""
+    okno = base.get("okno", "bolshoe")
+    if okno == "srednee":
+        return [(_okno_rect_srednee(), base)]
+    if okno == "para":
+        b2 = dict(base); b2["asset"] = base.get("asset2")
+        if "motion2" in base: b2["motion"] = base["motion2"]
+        if "crop2" in base: b2["crop"] = base["crop2"]
+        w, h, gap = 888, 500, 48
+        y0 = (H - h) // 2; x0 = 48
+        return [((x0, y0, x0 + w, y0 + h), base), ((x0 + w + gap, y0, x0 + 2 * w + gap, y0 + h), b2)]
+    if okno == "troyka":
+        b2 = dict(base); b2["asset"] = base.get("asset2")
+        if "motion2" in base: b2["motion"] = base["motion2"]
+        b3 = dict(base); b3["asset"] = base.get("asset3")
+        if "motion3" in base: b3["motion"] = base["motion3"]
+        w, h, gap = 586, 330, 32
+        y0 = (H - h) // 2; x0 = 48
+        return [((x0, y0, x0 + w, y0 + h), base),
+                ((x0 + w + gap, y0, x0 + 2 * w + gap, y0 + h), b2),
+                ((x0 + 2 * (w + gap), y0, x0 + 2 * (w + gap) + w, y0 + h), b3)]
+    return [(_okno_rect_bolshoe(), base)]
+
+
+def _cover_exact(im, w, h, crop_y=0.5):
+    sw, sh = im.size
+    scale = max(w / sw, h / sh)
+    nw, nh = max(1, round(sw * scale)), max(1, round(sh * scale))
+    im2 = im.resize((nw, nh), Image.LANCZOS)
+    x0 = max(0, min(nw - w, (nw - w) // 2)); y0 = max(0, min(nh - h, int((nh - h) * crop_y)))
+    return im2.crop((x0, y0, x0 + w, y0 + h))
+
+
+def _drift_window(raw, t, w, h):
+    sw, sh = raw.size
+    scale = max(w / sw, h / sh) * 1.07
+    nw, nh = max(1, round(sw * scale)), max(1, round(sh * scale))
+    big = raw.resize((nw, nh), Image.LANCZOS)
+    fx = 0.5 + 0.02 * math.sin(t * 2 * math.pi * 0.12)
+    fy = 0.5 + 0.015 * math.sin(t * 2 * math.pi * 0.09 + 1.1)
+    x0 = max(0, min(nw - w, int((nw - w) * fx))); y0 = max(0, min(nh - h, int((nh - h) * fy)))
+    return big.crop((x0, y0, x0 + w, y0 + h))
+
+
+def _window_image(base, t, dur, w, h):
+    """содержимое одного окна раскадровки (видео/фото/пусто) — вписано, с движением base["motion"]."""
+    typ = base.get("type", "none")
+    if typ == "video":
+        asset = base.get("asset")
+        path = MD.resolve_asset(asset)
+        if not path: raise RuntimeError("МАТРИЦА: нет куска хроники %r" % asset)
+        s0 = float(base.get("s0", 0.0))
+        v = MD.vid(asset, path, src_start=s0, fps_read=MD.FPS)
+        raw = v.at(t)
+    elif typ == "photo":
+        asset = base.get("asset")
+        path = MD.resolve_asset(asset)
+        if not path: raise RuntimeError("МАТРИЦА: нет фото %r" % asset)
+        raw = Image.open(path).convert("RGB")
+    else:
+        return Image.new("RGB", (w, h), PAL.BUMAGA_TEN)
+    raw = MD._crop_src(raw, base.get("crop"))
+    motion = base.get("motion") or "drift"
+    if motion == "drift":
+        return _drift_window(raw, t, w, h)
+    covered = _cover_exact(raw, w, h)
+    return MD.motion_img(lambda tt: covered, t, dur, motion, 0.5, 0.5, size=(w, h))
+
+
+def _paste_window(canvas, content, x0, y0, w, h):
+    d = ImageDraw.Draw(canvas)
+    sh = int(6 * C.SS)
+    d.rectangle([x0 + sh, y0 + sh, x0 + w + sh, y0 + h + sh], fill=(0, 0, 0, 70))
+    canvas.paste(content.convert("RGB"), (int(x0), int(y0)))
+    d.rectangle([x0, y0, x0 + w, y0 + h], outline=PAL.CHERNILA + (255,), width=max(1, int(3 * C.SS)))
+
+
+def _draw_caption(canvas, base, cap):
+    """подпись под окном; если полей внизу не хватает (большое окно почти во весь кадр) — мелкой
+    строкой внутри нижнего края окна, на плашке бумаги."""
+    okna = _okna(base)
+    y_win1 = max(r[3] for r, _ in okna) * C.SS
+    x0 = min(r[0] for r, _ in okna) * C.SS
+    x1 = max(r[2] for r, _ in okna) * C.SS
+    d = ImageDraw.Draw(canvas)
+    f = PAL.font("mono", 28 * C.SS)
+    if y_win1 + 44 * C.SS + 30 * C.SS <= H * C.SS:
+        C.tracked(d, (x0 + x1) / 2, y_win1 + 44 * C.SS, cap, f, PAL.SERYY_PODPIS + (255,), anchor="ms", track=0.03)
+    else:
+        y0 = y_win1 - 38 * C.SS
+        d.rectangle([x0 + 3 * C.SS, y0 - 6 * C.SS, x1 - 3 * C.SS, y_win1 - 3 * C.SS], fill=PAL.BUMAGA + (210,))
+        C.tracked(d, (x0 + x1) / 2, y_win1 - 12 * C.SS, cap, f, PAL.SERYY_PODPIS + (255,), anchor="ms", track=0.03)
+
+
+def render_base(base, t, dur, frame):
+    """бумага на весь кадр, поверх — окно(а) раскадровки с живым материалом, ниже — подпись."""
+    canvas = _bumaga(W * C.SS, H * C.SS)
+    typ = base.get("type", "none")
+    dk = float(base.get("darken", 0.0))
+    if typ != "none":
+        for rect, b in _okna(base):
+            x0, y0, x1, y1 = (v * C.SS for v in rect)
+            w, h = int(round(x1 - x0)), int(round(y1 - y0))
+            if b.get("type", "none") == "none" or not b.get("asset"):
+                continue
+            content = _window_image(b, t, dur, w, h)
+            if dk > 0:
+                content = _darken_toward_paper(content, dk)
+            _paste_window(canvas, content, x0, y0, w, h)
+    cap = frame.get("caption") or base.get("podpis")
+    if cap:
+        _draw_caption(canvas, base, cap)
+    return C.done(canvas)
+
+
+DIM_BY_TYPE = {"roli": 0.6, "chislo": 0.5, "shema": 0.8, "citata": 0.5, "prizyv": 0.55, "titry": 0.35}
+MAX_BASE_DIM = 0.85
+
+
+# ───────────────────────────────────────── общие мелочи наложений
+def _letters(text, frac):
+    frac = clamp(frac)
+    n = int(round(len(text) * frac))
+    if frac > 0 and n == 0 and text: n = 1
+    return text[:n]
+
+
+def _words_upto(text, frac):
+    words = text.split(" ")
+    frac = clamp(frac)
+    n = int(round(len(words) * frac))
+    if frac > 0 and n == 0 and words: n = 1
+    return " ".join(words[:n])
+
+
+def _wrap(text, font, d, maxw):
+    words = text.split(" "); lines = []; cur = ""
+    for wd in words:
+        test = (cur + " " + wd).strip()
+        if not cur or C.text_w(d, test, font) <= maxw:
+            cur = test
+        else:
+            lines.append(cur); cur = wd
+    if cur: lines.append(cur)
+    return lines
+
+
+def _chislo_display(value, t, nabor=0.6):
+    """«крутятся» до значения ~0,6 с — случайные цифры, вероятность убывает к концу."""
+    if t >= nabor: return value
+    rng = random.Random(int(t * 97))
+    p = 1.0 - t / nabor
+    return "".join(str(rng.randint(0, 9)) if ch.isdigit() and rng.random() < p else ch for ch in value)
+
+
+def _shkala_pos(t_mks, vals=(0, 1, 2, 4, 6)):
+    t_mks = max(vals[0], min(vals[-1], t_mks))
+    for i in range(len(vals) - 1):
+        if vals[i] <= t_mks <= vals[i + 1]:
+            frac = (t_mks - vals[i]) / (vals[i + 1] - vals[i]) if vals[i + 1] > vals[i] else 0.0
+            return (i + frac) / (len(vals) - 1)
+    return 1.0
+
+
+def _lattice_points(rect, rows, cols, stagger=0.0):
+    x0, y0, x1, y1 = rect
+    w, h = x1 - x0, y1 - y0
+    pts = []
+    for r in range(rows):
+        for c in range(cols):
+            x = x0 + (c + 0.5 + (stagger if r % 2 else 0.0)) * w / cols
+            y = y0 + (r + 0.5) * h / rows
+            pts.append((x, y))
+    return pts
+
+
+def _edges_near(pts, maxd):
+    edges = []
+    for i in range(len(pts)):
+        for j in range(i + 1, len(pts)):
+            dx, dy = pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]
+            if (dx * dx + dy * dy) ** 0.5 < maxd: edges.append((i, j))
+    return edges
+
+
+def _cell(rect, rows, cols):
+    x0, y0, x1, y1 = rect
+    return min((x1 - x0) / cols, (y1 - y0) / rows)
+
+
+def _draw_lattice(d, pts, edges, k=1.0):
+    col = PAL.CHERNILA + (int(200 * k),)
+    for i, j in edges:
+        d.line([pts[i], pts[j]], fill=col, width=max(1, int(2 * C.SS)))
+    r = 7 * C.SS
+    for x, y in pts:
+        d.ellipse([x - r, y - r, x + r, y + r], outline=PAL.CHERNILA + (int(230 * k),),
+                  width=max(1, int(2 * C.SS)), fill=PAL.BUMAGA + (int(255 * k),))
+
+
+# ───────────────────────────────────────── наложения
+def ov_akt(ov, t, dur, frame):
+    n = int(ov.get("n", 1))
+    full = " · ".join("АКТ %d" % i for i in range(1, 5))
+    animate = ov.get("pechat", True)
+    shown = _letters(full, clamp(t / 0.3)) if animate else full
+    im = C.layer(); d = ImageDraw.Draw(im)
+    f = PAL.font("mono", 36 * C.SS)
+    x1, y = (W - SAFE_X) * C.SS, (SAFE_Y + 36) * C.SS
+    tw = C.tracked(d, x1, y, shown, f, PAL.CHERNILA + (255,), anchor="rs", track=0.04)
+    if shown == full:
+        cur = "АКТ %d" % n
+        idx = full.index(cur)
+        pre_w = C.text_w(d, full[:idx], f, 0.04)
+        cur_w = C.text_w(d, cur, f, 0.04)
+        ux0 = x1 - tw + pre_w
+        d.line([(ux0, y + 8 * C.SS), (ux0 + cur_w, y + 8 * C.SS)], fill=PAL.BORDO + (255,), width=max(2, int(3 * C.SS)))
+    return C.done(im)
+
+
+def ov_roli(ov, t, dur, frame):
+    stroki = ov.get("stroki", []); gotovo = int(ov.get("gotovo", 0))
+    rx0, ry0 = W * 0.16 * C.SS, H * 0.22 * C.SS
+    rowh = 86 * C.SS
+    im = C.layer(); d = ImageDraw.Draw(im)
+    fl = PAL.font("mono", 40 * C.SS); fr = PAL.font("serif", 36 * C.SS)
+    remaining = stroki[gotovo:]
+    per = dur / max(1, len(remaining)) if remaining else dur
+    for i, (left, right) in enumerate(stroki):
+        y = ry0 + i * rowh
+        if i < gotovo:
+            lf = rf = 1.0
+        else:
+            idx = i - gotovo
+            row_frac = clamp((t - idx * per) / max(0.2, per))
+            lf = clamp(row_frac * 2); rf = clamp(row_frac * 2 - 1)
+        if lf <= 0: continue
+        lt = _letters(str(left).upper(), lf); rt = _letters(str(right), rf)
+        C.tracked(d, rx0, y, lt, fl, PAL.CHERNILA + (255,), track=0.04)
+        C.tracked(d, rx0 + 420 * C.SS, y, rt, fr, PAL.CHERNILA + (255,))
+    return C.done(im)
+
+
+def ov_pometka(ov, t, dur, frame):
+    vid = ov.get("vid", "podcherk")
+    x, y = float(ov.get("x", 0.5)) * W * C.SS, float(ov.get("y", 0.5)) * H * C.SS
+    wlen = float(ov.get("w", 0.2)) * W * C.SS
+    prog = clamp(t / 0.4)
+    im = C.layer(); d = ImageDraw.Draw(im)
+
+    def jit(i): return math.sin(i * 1.7 + t * 40) * 2 * C.SS
+
+    col = PAL.BORDO + (255,)
+    width = max(2, int(3 * C.SS))
+    if vid == "podcherk":
+        n = max(2, int(22 * prog))
+        pts = [(x - wlen / 2 + wlen * prog * (i / (n - 1)), y + jit(i)) for i in range(n)]
+        d.line(pts, fill=col, width=width, joint="curve")
+    elif vid == "krug":
+        rx, ry = wlen / 2, wlen / 2 * 0.45
+        d.arc([x - rx, y - ry, x + rx, y + ry], start=-90, end=-90 + 360 * prog, fill=col, width=width)
+    elif vid == "strelka":
+        n = max(2, int(18 * prog))
+        pts = [(x - wlen / 2 + wlen * prog * (i / (n - 1)),
+                y - wlen * 0.3 * prog * (i / (n - 1)) + jit(i)) for i in range(n)]
+        d.line(pts, fill=col, width=width)
+        if prog > 0.85:
+            hx, hy = pts[-1]
+            d.line([(hx, hy), (hx - 10 * C.SS, hy - 4 * C.SS)], fill=col, width=width)
+            d.line([(hx, hy), (hx - 4 * C.SS, hy - 10 * C.SS)], fill=col, width=width)
+    else:   # skobka
+        rx = wlen / 2
+        d.arc([x - rx * 0.3, y - rx, x + rx * 0.3, y + rx], start=90, end=90 + 270 * prog, fill=col, width=width)
+    slovo = ov.get("slovo")
+    if slovo and prog >= 0.5:
+        f = PAL.font("mono", 28 * C.SS)
+        C.tracked(d, x + wlen / 2 + 14 * C.SS, y + 10 * C.SS, slovo, f, PAL.CHERNILA + (255,))
+    return C.done(im)
+
+
+def ov_remarka(ov, t, dur, frame):
+    text = (ov.get("text") or "").upper()
+    im = C.layer(); d = ImageDraw.Draw(im)
+    f = PAL.font("mono", 40 * C.SS)
+    x, y = SAFE_X * C.SS, (SAFE_Y + 40) * C.SS
+    prog = clamp(t / 0.9)
+    shown = _letters(text, prog)
+    C.tracked(d, x, y, shown, f, PAL.CHERNILA + (255,), track=0.05)
+    if prog >= 1.0:
+        tail = t - 0.9; period = 0.25
+        if tail < period * 4 and int(tail / period) % 2 == 0:
+            cx = x + C.text_w(d, shown, f, 0.05)
+            d.line([(cx + 6 * C.SS, y - 34 * C.SS), (cx + 6 * C.SS, y + 6 * C.SS)], fill=PAL.CHERNILA + (255,), width=max(1, int(3 * C.SS)))
+    return C.done(im)
+
+
+def ov_chislo(ov, t, dur, frame):
+    znach, ed, podpis = str(ov.get("znach", "")), ov.get("ed", ""), ov.get("podpis", "")
+    im = C.layer(); d = ImageDraw.Draw(im)
+    pos = ov.get("pos", "center")
+    cx = (SAFE_X + 350) * C.SS if pos == "left" else (W / 2) * C.SS
+    cy = (H * 0.30 + 160) * C.SS
+    disp = _chislo_display(znach, t)
+    f = PAL.font("mono", int(ov.get("px", 180)) * C.SS)
+    C.tracked(d, cx, cy, disp, f, PAL.CHERNILA + (255,), anchor="ms", track=0.02)
+    if t >= 0.6:
+        w_line = C.text_w(d, disp, f, 0.02)
+        d.line([(cx - w_line / 2, cy + 14 * C.SS), (cx + w_line / 2, cy + 14 * C.SS)], fill=PAL.BORDO + (255,), width=max(2, int(4 * C.SS)))
+    if ed:
+        fe = PAL.font("mono", 64 * C.SS)
+        C.tracked(d, cx, cy + 70 * C.SS, ed, fe, PAL.CHERNILA + (255,), anchor="ms", track=0.02)
+    if podpis:
+        fp = PAL.font("serif", 36 * C.SS)
+        C.tracked(d, cx, cy + 130 * C.SS, podpis, fp, PAL.CHERNILA + (255,), anchor="ms")
+    return C.done(im)
+
+
+def ov_shema(ov, t, dur, frame):
+    uzly, strelki, shag = ov.get("uzly", []), ov.get("strelki", []), int(ov.get("shag", 0))
+    rx0, ry0, rx1, ry1 = W * 0.10 * C.SS, H * 0.16 * C.SS, W * 0.90 * C.SS, H * 0.84 * C.SS
+    pos = {u["id"]: (rx0 + (rx1 - rx0) * float(u.get("x", 0.5)), ry0 + (ry1 - ry0) * float(u.get("y", 0.5))) for u in uzly}
+    im = C.layer(); d = ImageDraw.Draw(im)
+    remaining = strelki[shag:]
+    per = dur / max(1, len(remaining)) if remaining else dur
+    for i, arr in enumerate(strelki):
+        a, b = arr[0], arr[1]; label = arr[2] if len(arr) > 2 else None
+        if a not in pos or b not in pos: continue
+        xa, ya = pos[a]; xb, yb = pos[b]
+        if i < shag: frac = 1.0
+        else:
+            idx = i - shag
+            frac = clamp((t - idx * per) / max(0.2, min(0.5, per)))
+        if frac <= 0: continue
+        xe, ye = xa + (xb - xa) * frac, ya + (yb - ya) * frac
+        d.line([(xa, ya), (xe, ye)], fill=PAL.BORDO + (255,), width=max(1, int(3 * C.SS)))
+        if frac >= 0.98:
+            ang = math.atan2(yb - ya, xb - xa); hl = 14 * C.SS
+            d.line([(xb, yb), (xb - hl * math.cos(ang - 0.4), yb - hl * math.sin(ang - 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(3 * C.SS)))
+            d.line([(xb, yb), (xb - hl * math.cos(ang + 0.4), yb - hl * math.sin(ang + 0.4))], fill=PAL.BORDO + (255,), width=max(1, int(3 * C.SS)))
+            if label:
+                fl = PAL.font("mono", 22 * C.SS)
+                C.tracked(d, (xa + xb) / 2, (ya + yb) / 2 - 10 * C.SS, label, fl, PAL.SERYY_PODPIS + (255,), anchor="ms")
+    fN = PAL.font("mono", 30 * C.SS)
+    for u in uzly:
+        x, y = pos[u["id"]]
+        bw, bh = 220 * C.SS, 60 * C.SS
+        d.rectangle([x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2], outline=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)), fill=PAL.BUMAGA + (235,))
+        C.tracked(d, x, y + 10 * C.SS, u.get("text", ""), fN, PAL.CHERNILA + (255,), anchor="ms")
+    return C.done(im)
+
+
+# ── карта: geojson Natural Earth 1:110m, упрощённый (dannye/)
+_GEO = {}
+BBOX = {"mir": (-170, -58, 185, 82), "usa": (-125, 24, -66, 50), "texas": (-107, 25, -93, 37)}
+
+
+def _load_geo(name):
+    if name not in _GEO:
+        fn = "admin0_110m.geojson" if name == "admin0" else "admin1_110m_usa.geojson"
+        _GEO[name] = json.load(open(os.path.join(HERE, "dannye", fn), encoding="utf-8"))
+    return _GEO[name]
+
+
+def _proj(lon, lat, bbox, w, h, pad):
+    lon0, lat0, lon1, lat1 = bbox
+    x = pad + (lon - lon0) / (lon1 - lon0) * (w - 2 * pad)
+    y = pad + (lat1 - lat) / (lat1 - lat0) * (h - 2 * pad)
+    return x, y
+
+
+def _rings(geom):
+    if not geom: return []
+    t, coords = geom.get("type"), geom.get("coordinates") or []
+    if t == "Polygon": return [coords[0]] if coords else []
+    if t == "MultiPolygon": return [poly[0] for poly in coords if poly]
+    return []
+
+
+_HATCH = None
+
+
+def _hatch(w, h):
+    global _HATCH
+    if _HATCH is None or _HATCH.size != (w, h):
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        step = int(14 * C.SS); col = PAL.CHERNILA + (55,)
+        for off in range(-h, w, step):
+            d.line([(off, 0), (off + h, h)], fill=col, width=max(1, int(1.4 * C.SS)))
+        _HATCH = im
+    return _HATCH
+
+
+_MAP_BASE = {}
+
+
+def _map_base(ramka):
+    if ramka not in _MAP_BASE:
+        w, h = W * C.SS, H * C.SS
+        feats = _load_geo("admin0")["features"] if ramka == "mir" else _load_geo("admin1")["features"]
+        bbox = BBOX.get(ramka, BBOX["mir"]); pad = int(60 * C.SS)
+        mask = Image.new("L", (w, h), 0); dm = ImageDraw.Draw(mask)
+        outline = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(outline)
+        for feat in feats:
+            for ring in _rings(feat.get("geometry")):
+                pts = [_proj(lon, lat, bbox, w, h, pad) for lon, lat in ring]
+                if len(pts) >= 3:
+                    dm.polygon(pts, fill=255)
+                    thick = max(1, int((4 if (ramka == "texas" and feat.get("properties", {}).get("name") == "Texas") else 2) * C.SS))
+                    d.line(pts + [pts[0]], fill=PAL.CHERNILA + (255,), width=thick)
+        hatched = Image.composite(_hatch(w, h), Image.new("RGBA", (w, h), (0, 0, 0, 0)), mask)
+        _MAP_BASE[ramka] = (Image.alpha_composite(hatched, outline), bbox, pad)
+    return _MAP_BASE[ramka]
+
+
+def ov_karta(ov, t, dur, frame):
+    ramka = ov.get("ramka", "mir")
+    base_im, bbox, pad = _map_base(ramka)
+    im = base_im.copy(); d = ImageDraw.Draw(im)
+    w, h = im.size
+    f = PAL.font("mono", 30 * C.SS)
+    for tc in ov.get("tochki", []):
+        x, y = _proj(float(tc["lon"]), float(tc["lat"]), bbox, w, h, pad)
+        ring_t = clamp(t / 1.0)
+        if tc.get("kolco", True):
+            r = 8 * C.SS + ring_t * 34 * C.SS
+            a = int(200 * (1 - ring_t) + 40)
+            d.ellipse([x - r, y - r, x + r, y + r], outline=PAL.BORDO + (a,), width=max(1, int(3 * C.SS)))
+        d.ellipse([x - 6 * C.SS, y - 6 * C.SS, x + 6 * C.SS, y + 6 * C.SS], fill=PAL.BORDO + (255,))
+        name = tc.get("name", "")
+        if name:
+            C.tracked(d, x + 14 * C.SS, y - 10 * C.SS, name, f, PAL.CHERNILA + (255,))
+    return C.done(im)
+
+
+def ov_shkala_mks(ov, t, dur, frame):
+    t_mks = float(ov.get("t_mks", 0.0))
+    im = C.layer(); d = ImageDraw.Draw(im)
+    vals = (0, 1, 2, 4, 6)
+    x0, x1 = (SAFE_X + 60) * C.SS, (W - SAFE_X - 60) * C.SS
+    y = (H - 140) * C.SS
+    d.line([(x0, y), (x1, y)], fill=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)))
+    f = PAL.font("mono", 28 * C.SS)
+    for i, v in enumerate(vals):
+        px = x0 + (x1 - x0) * i / (len(vals) - 1)
+        d.line([(px, y - 10 * C.SS), (px, y + 10 * C.SS)], fill=PAL.CHERNILA + (255,), width=max(1, int(2 * C.SS)))
+        C.tracked(d, px, y + 40 * C.SS, str(v), f, PAL.CHERNILA + (255,), anchor="ms")
+    C.tracked(d, (x0 + x1) / 2, y - 40 * C.SS, "0 · 1 · 2 · 4 · 6 мкс", f, PAL.SERYY_PODPIS + (255,), anchor="ms")
+    bx = x0 + (x1 - x0) * _shkala_pos(t_mks, vals)
+    d.ellipse([bx - 10 * C.SS, y - 10 * C.SS, bx + 10 * C.SS, y + 10 * C.SS], fill=PAL.BORDO + (255,))
+    return C.done(im)
+
+
+def ov_reshetka(ov, t, dur, frame):
+    vid = ov.get("vid", "almaz")
+    faza = clamp(float(ov.get("faza", 0.0)))
+    srednee = (frame.get("base", {}).get("okno") == "srednee")
+    rect = ((W * 0.55 * C.SS, H * 0.18 * C.SS, W * 0.96 * C.SS, H * 0.82 * C.SS) if srednee
+            else (W * 0.5 * C.SS - 420 * C.SS, H * 0.5 * C.SS - 300 * C.SS, W * 0.5 * C.SS + 420 * C.SS, H * 0.5 * C.SS + 300 * C.SS))
+    im = C.layer(); d = ImageDraw.Draw(im)
+    pts_a = _lattice_points(rect, 6, 7, stagger=0.5)
+    edges_a = _edges_near(pts_a, _cell(rect, 6, 7) * 1.25)
+    if vid == "almaz":
+        _draw_lattice(d, pts_a, edges_a, 1.0)
+    elif vid == "grafit":
+        for li in range(3):
+            shift = 18 * C.SS * math.sin(t * 0.3 + li * 1.7)
+            pts = [(x + shift * (li - 1), y + li * 4 * C.SS) for x, y in pts_a]
+            _draw_lattice(d, pts, edges_a, 1.0 - 0.22 * li)
+    else:   # perehod
+        pts_b = [(x + 10 * C.SS, y) for x, y in pts_a]
+        pts = []
+        for i, ((xa, ya), (xb, yb)) in enumerate(zip(pts_a, pts_b)):
+            jx = 4 * C.SS * math.sin(faza * math.pi) * math.sin(i * 1.3 + t * 3)
+            jy = 4 * C.SS * math.sin(faza * math.pi) * math.cos(i * 1.7 + t * 3)
+            pts.append((xa + (xb - xa) * faza + jx, ya + (yb - ya) * faza + jy))
+        _draw_lattice(d, pts, edges_a, 1.0)
+    return C.done(im)
+
+
+def ov_citata(ov, t, dur, frame):
+    text, kto, dolzhnost = ov.get("text", ""), ov.get("kto", ""), ov.get("dolzhnost", "")
+    ot = clamp(float(ov.get("ot", 0.0)))
+    prog = ot + (1.0 - ot) * clamp(t / max(0.1, 0.8 * dur))
+    full = "«%s»" % text
+    shown = _words_upto(full, prog)
+    im = C.layer(); d = ImageDraw.Draw(im)
+    f = PAL.font("serif", 56 * C.SS)
+    lines = _wrap(shown, f, d, (W - 260) * C.SS)
+    y0 = H * 0.60 * C.SS
+    for i, ln in enumerate(lines):
+        C.tracked(d, W / 2 * C.SS, y0 + i * 64 * C.SS, ln, f, PAL.CHERNILA + (255,), anchor="ms")
+    if prog >= 0.999:
+        fk = PAL.font("mono", 32 * C.SS)
+        podp = " — ".join(x for x in (kto, dolzhnost) if x)
+        C.tracked(d, W / 2 * C.SS, y0 + len(lines) * 64 * C.SS + 40 * C.SS, podp, fk, PAL.SERYY_PODPIS + (255,), anchor="ms")
+    return C.done(im)
+
+
+def ov_oblozhka(ov, t, dur, frame):
+    zagolovok = (ov.get("zagolovok") or "").lower()
+    nomer = ov.get("nomer", "")
+    im = C.layer(); d = ImageDraw.Draw(im)
+    tw, th = 560 * C.SS, 360 * C.SS
+    thumb = _window_image(frame.get("base", {}) or {"type": "none"}, t, dur, tw, th).convert("RGBA")
+    thumb = thumb.rotate(-3, expand=True, resample=Image.BICUBIC)
+    shadow, pad = C.shadow_box(thumb.size, blur=int(14 * C.SS), a=120)
+    px, py = W * C.SS - thumb.size[0] - 140 * C.SS, H * C.SS * 0.16
+    im.paste(shadow, (int(px - pad + 10 * C.SS), int(py - pad + 14 * C.SS)), shadow)
+    im.paste(thumb, (int(px), int(py)), thumb)
+    d.ellipse([px + thumb.size[0] / 2 - 12 * C.SS, py - 12 * C.SS, px + thumb.size[0] / 2 + 12 * C.SS, py + 12 * C.SS], fill=PAL.BORDO + (255,))
+    fn = PAL.font("mono", 36 * C.SS)
+    C.tracked(d, SAFE_X * C.SS, H * 0.30 * C.SS, nomer, fn, PAL.SERYY_PODPIS + (255,), track=0.05)
+    ff = PAL.font("serif", 140 * C.SS)
+    lines = _wrap(zagolovok, ff, d, W * 0.58 * C.SS)
+    y0 = H * 0.42 * C.SS; w_ = 0
+    for i, ln in enumerate(lines):
+        w_ = C.tracked(d, SAFE_X * C.SS, y0 + i * 150 * C.SS, ln, ff, PAL.CHERNILA + (255,))
+    uy = y0 + max(0, len(lines) - 1) * 150 * C.SS + 20 * C.SS
+    d.line([(SAFE_X * C.SS, uy), (SAFE_X * C.SS + min(600 * C.SS, w_), uy)], fill=PAL.BORDO + (255,), width=max(2, int(5 * C.SS)))
+    return C.done(im)
+
+
+def ov_prizyv(ov, t, dur, frame):
+    im = C.layer(); d = ImageDraw.Draw(im)
+    l1 = "ЧТО ВЫ ДУМАЕТЕ? НАПИШИТЕ В КОММЕНТАРИЯХ"
+    l2 = "ПОДПИШИТЕСЬ — МЫ ПОКАЖЕМ, КТО ПИШЕТ СЛЕДУЮЩИЕ"
+    prog = clamp(t / 1.6)
+    shown1 = _letters(l1, clamp(prog * 2)); shown2 = _letters(l2, clamp(prog * 2 - 1))
+    f = PAL.font("mono", 72 * C.SS); f2 = PAL.font("mono", 44 * C.SS)
+    y0 = H * 0.5 * C.SS
+    C.tracked(d, W / 2 * C.SS, y0, shown1, f, PAL.CHERNILA + (255,), anchor="ms", track=0.02)
+    if shown1 == l1:
+        w1 = C.text_w(d, l1, f, 0.02)
+        d.line([(W / 2 * C.SS - w1 / 2, y0 + 16 * C.SS), (W / 2 * C.SS + w1 / 2, y0 + 16 * C.SS)], fill=PAL.BORDO + (255,), width=max(2, int(4 * C.SS)))
+    C.tracked(d, W / 2 * C.SS, y0 + 90 * C.SS, shown2, f2, PAL.CHERNILA + (255,), anchor="ms", track=0.02)
+    return C.done(im)
+
+
+def ov_titry(ov, t, dur, frame):
+    stroki = ov.get("stroki", [])
+    f = PAL.font("mono", 40 * C.SS)
+    im = C.layer(); d = ImageDraw.Draw(im)
+    speed = 46 * C.SS
+    start_y = H * C.SS + 20 * C.SS
+    y = start_y - speed * t
+    for i, s in enumerate(stroki):
+        yy = y + i * 70 * C.SS
+        if -80 * C.SS < yy < (H + 80) * C.SS:
+            C.tracked(d, W / 2 * C.SS, yy, str(s), f, PAL.CHERNILA + (255,), anchor="ms")
+    if t > dur - 2.0:
+        k = clamp((t - (dur - 2.0)) / 2.0)
+        d.rectangle([0, 0, W * C.SS, H * C.SS], fill=PAL.CHERNILA + (int(255 * k),))
+    return C.done(im)
+
+
+OVERLAY = {
+    "akt": ov_akt, "roli": ov_roli, "pometka": ov_pometka, "remarka": ov_remarka, "chislo": ov_chislo,
+    "shema": ov_shema, "karta": ov_karta, "shkala_mks": ov_shkala_mks, "reshetka": ov_reshetka,
+    "citata": ov_citata, "oblozhka": ov_oblozhka, "prizyv": ov_prizyv, "titry": ov_titry,
+}

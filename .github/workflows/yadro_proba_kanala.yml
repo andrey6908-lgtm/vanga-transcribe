@@ -1,0 +1,65 @@
+name: yadro_proba_kanala
+# Общая проба набора сцен любого канала на ядре yadro: рендер каждого плана пробной раскадровки
+# (PNG на 40% длительности) + общий контактный лист, и, по запросу, листы материала (1 кадр/с).
+# Результат — в релиз <reliz>-proba (clobber).
+on:
+  workflow_dispatch:
+    inputs:
+      proekt: {description: "путь к proekt.json", required: true}
+      raskadrovka: {description: "путь к пробной раскадровке (кладётся на место рабочей raskadrovka.json)", required: true}
+      listy_materiala: {description: "листы материала 1 кадр/с (да/нет)", default: "нет"}
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  KINO_PROEKT: ${{ inputs.proekt }}
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: python3 -m yadro.imena
+      - name: пробная раскадровка на место рабочей
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          from yadro.proekt import P
+          src = os.path.join(os.getcwd(), "${{ inputs.raskadrovka }}")
+          shutil.copy(src, P.raskadrovka)
+          print("РАСКАДРОВКА: %s -> %s" % (src, P.raskadrovka))
+          PY
+      - run: python3 -m yadro.materialy
+      - name: PNG каждого плана (40% длительности) + общий лист
+        run: python3 -m yadro.render --plany-png
+      - name: листы материала 1 кадр/с (по запросу)
+        if: inputs.listy_materiala == 'да'
+        run: |
+          OUT="$(python3 -c 'from yadro.proekt import P; print(P.out)')"
+          ARCHIV="$(python3 -c 'from yadro.proekt import P; print(P.archiv)')"
+          FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          shopt -s nullglob
+          for f in "$ARCHIV"/*.mp4 "$ARCHIV"/**/*.mp4; do
+            [ -f "$f" ] || continue
+            base="$(basename "$f" .mp4)"
+            dur="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" 2>/dev/null || echo 0)"
+            dur_int="${dur%.*}"; [ -z "$dur_int" ] && dur_int=0
+            if [ "$dur_int" -gt 120 ]; then step=5; else step=1; fi
+            fps="$(python3 -c "print(1/$step)")"
+            nframes="$(python3 -c "import math; print(max(1, math.ceil(max($dur,0.1)/$step)))")"
+            rows="$(python3 -c "import math; print(max(1, math.ceil($nframes/6)))")"
+            ffmpeg -y -loglevel error -i "$f" -vf "fps=$fps,drawtext=fontfile=$FONT:text=%{eif\:n*$step\:d}с:x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.5,scale=320:-1,tile=6x${rows}" "$OUT/material_${base}.jpg" || echo "ЛИСТ МАТЕРИАЛА: не вышло для $f"
+          done
+      - name: выложить все PNG/JPG в релиз <reliz>-proba
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          from yadro.proekt import P
+          from yadro import relizy
+          fayly = [os.path.relpath(p, P.papka) for p in glob.glob(os.path.join(P.out, "*.png")) + glob.glob(os.path.join(P.out, "*.jpg"))]
+          if not fayly:
+              raise SystemExit("ПРОБА: нет ни одного PNG/JPG в out/")
+          relizy.vylozhit(P.reliz("proba"), [c for f in fayly for c in relizy.razrezat(P.path(f))])
+          print("ПРОБА: выложено в", P.reliz("proba"), "-", len(fayly), "файлов")
+          PY

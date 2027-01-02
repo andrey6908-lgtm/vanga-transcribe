@@ -107,6 +107,8 @@ def main():
     ap.add_argument("--chast", help="i:N"); ap.add_argument("--proba", type=float); ap.add_argument("--krupno", action="store_true")
     ap.add_argument("--zvuk", action="store_true"); ap.add_argument("--potokov", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--kadr", help="SID:offset — один PNG кадр плана SID на +offset с от t0 плана (круг 5 п.1.3, полный размер, не лист)")
+    ap.add_argument("--plany-png", action="store_true",
+                     help="проба набора сцен канала: PNG каждого плана куска на 40%% его длительности (полный размер) + общий лист 4 в ряд")
     a = ap.parse_args()
     os.makedirs(P.out, exist_ok=True)
     vse = kadr.close_gaps(kadr.load()); konec = max(float(f["t1"]) for f in vse)
@@ -136,6 +138,17 @@ def main():
         out_png = os.path.join(P.out, "KADR_%s_t+%s.png" % (sid, off_s))
         img.convert("RGB").save(out_png)
         print("КАДР: %s (план %s, t=%.2fс)" % (out_png, frk["id"], tk))
+    elif a.plany_png:
+        imgs = []
+        for f in sorted(kusok, key=lambda f: float(f["t0"])):
+            dur_f = float(f["t1"]) - float(f["t0"]); tk = float(f["t0"]) + dur_f * 0.4
+            frk = kadr.frame_at(vse, tk)
+            img = kadr.sobrat(S, frk, tk).convert("RGB")
+            img.save(os.path.join(P.out, "PLAN_%s.png" % f["id"]))
+            imgs.append((img, f["id"]))
+            media.close_unused(kadr.used_files(frk))
+        list_kadrov(imgs, os.path.join(P.out, "plany_%s.jpg" % imya), cols=4, rows=math.ceil(len(imgs) / 4), tile_w=480)
+        print("ПЛАНЫ: %d PNG (40%% длительности каждого) + общий лист — %s" % (len(imgs), P.out))
     elif a.chast:
         render(vse, t0, t1, os.path.join(P.out, "CHAST_%02d.mp4" % i), a.potokov)
     else:
