@@ -638,14 +638,9 @@
 "t0": 33.4,
 "t1": 35.4,
 "block": 1,
-"kind": "hronika",
+"kind": "shema",
 "base": {
-"type": "video",
-"asset": "3d_pushka",
-"s0": 0.0,
-"okno": "bolshoe",
-"motion": "drift",
-"podpis": "двухступенчатая легкогазовая пушка, модель в разрезе"
+"type": "none"
 },
 "overlays": [
 {
@@ -657,6 +652,12 @@
 "znach": "14",
 "ed": "м",
 "podpis": "длина пушки"
+},
+{
+"type": "pushka_shema",
+"faza": 0.15,
+"fragment": "vse",
+"podpisi": true
 }
 ],
 "sounds": [
@@ -755,14 +756,9 @@
 "t0": 39.4,
 "t1": 41.4,
 "block": 1,
-"kind": "hronika",
+"kind": "shema",
 "base": {
-"type": "video",
-"asset": "3d_pushka",
-"s0": 4.2,
-"okno": "bolshoe",
-"motion": "drift",
-"podpis": "поршень первой ступени"
+"type": "none"
 },
 "overlays": [
 {
@@ -770,12 +766,10 @@
 "n": 1
 },
 {
-"type": "pometka",
-"vid": "strelka",
-"x": 0.35,
-"y": 0.5,
-"w": 0.2,
-"slovo": "поршень"
+"type": "pushka_shema",
+"faza": 0.42,
+"fragment": "porshen",
+"podpisi": true
 }
 ],
 "sounds": [
@@ -823,14 +817,9 @@
 "t0": 43.4,
 "t1": 45.0,
 "block": 1,
-"kind": "hronika",
+"kind": "shema",
 "base": {
-"type": "video",
-"asset": "3d_pushka",
-"s0": 5.0,
-"okno": "bolshoe",
-"motion": "drift",
-"podpis": "лёгкий газ сжимается в насосной трубе"
+"type": "none"
 },
 "overlays": [
 {
@@ -838,12 +827,10 @@
 "n": 1
 },
 {
-"type": "pometka",
-"vid": "krug",
-"x": 0.45,
-"y": 0.5,
-"w": 0.2,
-"slovo": "газ"
+"type": "pushka_shema",
+"faza": 0.5,
+"fragment": "gaz",
+"podpisi": true
 }
 ],
 "sounds": [
@@ -938,19 +925,20 @@
 "t0": 49.4,
 "t1": 51.6,
 "block": 1,
-"kind": "hronika",
+"kind": "shema",
 "base": {
-"type": "video",
-"asset": "3d_pushka",
-"s0": 6.0,
-"okno": "bolshoe",
-"motion": "drift",
-"podpis": "газ прорывается в ствол, снаряд уходит"
+"type": "none"
 },
 "overlays": [
 {
 "type": "akt",
 "n": 1
+},
+{
+"type": "pushka_shema",
+"faza": 0.7,
+"fragment": "stvol",
+"podpisi": true
 }
 ],
 "sounds": [
