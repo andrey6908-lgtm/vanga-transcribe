@@ -107,8 +107,8 @@ def gate_overlay_repeat(frames, bad):
     cnt = {}
     for f in frames:
         for ov in f.get("overlays", []):
-            if ov["type"] == "akt":
-                continue
+            if ov["type"] in ("akt", "roli", "citata", "shema", "pushka_shema", "shkala_mks", "reshetka"):
+                continue  # эти по замыслу тянутся через 2–3 плана (gotovo/ot/shag/faza) — не повтор
             key = (ov["type"], _klyuch(ov))
             cnt[key] = cnt.get(key, 0) + 1
     for (typ, _k), n in cnt.items():
