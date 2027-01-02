@@ -1,0 +1,44 @@
+name: yadro_golos
+# Общая озвучка фильма на ядре yadro: реплики по одной → обрезка → сверка на слух → дорожка.
+# Результат (voice/ целиком тарболом + timing.json и отчёт сверки отдельно) — в релиз <reliz>-golos.
+on:
+  workflow_dispatch:
+    inputs:
+      proekt: {description: "путь к proekt.json", required: true}
+      shagi: {description: "шаги через запятую", default: "ozvuchit,obrezat,sverit,dorozhka"}
+      tolko: {description: "только эти id реплик через запятую; пусто — все", default: ""}
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  KINO_PROEKT: ${{ inputs.proekt }}
+jobs:
+  golos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pillow openai-whisper && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          TOLKO="${{ inputs.tolko }}"
+          for shag in $(echo "${{ inputs.shagi }}" | tr ',' ' '); do
+            if [ -n "$TOLKO" ]; then python3 -m yadro.golos "$shag" --tolko "$TOLKO"
+            else python3 -m yadro.golos "$shag"; fi
+          done
+      - name: дорожка, timing.json и отчёт сверки — в релиз <reliz>-golos
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from yadro.proekt import P
+          from yadro import relizy
+          tar_path = P.path("voice.tar")
+          subprocess.run(["tar", "cf", tar_path, "-C", P.papka, "voice"], check=True)
+          fayly = ["voice.tar"]
+          for extra in ("voice/timing.json", "voice/sverka.json"):
+              if os.path.exists(P.path(extra)): fayly.append(extra)
+          relizy.vylozhit(P.reliz("golos"), [c for f in fayly for c in relizy.razrezat(P.path(f))])
+          print("ГОЛОС: выложено в", P.reliz("golos"), "-", fayly)
+          PY
