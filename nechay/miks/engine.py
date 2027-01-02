@@ -202,26 +202,41 @@ def _broll_catalog():
     return _BROLL_CATALOG_CACHE
 
 
+def _row_interview_key(r):
+    """источник-интервью строки r, если он вообще есть: у «vid» — r[2]["key"]; у «okno» БЕЗ цитаты
+    (perevod/source) — ключ внутри r[2]["bg"] (тот же живой план, что и vid, просто другой kind в
+    раскадровке) — раздел 7 п.1: «любая сцена V001 и прочих интервью», не только kind=vid. «okno»
+    С цитатой не считается говорящей головой — там всегда есть текстовая подложка снизу."""
+    kind, p = r[1], r[2]
+    if kind == "vid":
+        key = p.get("key")
+    elif kind == "okno" and not (p.get("perevod") or p.get("source")):
+        bg = p.get("bg")
+        key = bg[1] if bg else None
+    else:
+        return None
+    return key if key and _is_interview(key) else None
+
+
 _INTERVIEW_BASE_RANK_CACHE = {}
 
 
 def _interview_base_rank(t0):
-    """номер (с нуля) плана t0 среди интервью-планов, которые И ТАК не получили бы приём по
-    правилу «каждый 3-й» (т.е. кандидаты на «говорящая голова во весь кадр») — чистая функция
-    Kn.SHOTS, как _rank."""
+    """номер (с нуля) плана t0 среди интервью-планов-кандидатов «говорящая голова во весь кадр»
+    (vid, которым не достался приём по every-3rd, и okno без цитаты) — чистая функция Kn.SHOTS."""
     key = round(t0, 3)
     if key in _INTERVIEW_BASE_RANK_CACHE:
         return _INTERVIEW_BASE_RANK_CACHE[key]
-    n = -1
+    n_vid = -1
     rank = -1
     found = -1
     for r in Kn.SHOTS:
-        if r[1] != "vid":
-            continue
-        n += 1
-        if n % 3 == 2:   # этому плану и так достанется приём из VID_ROTATION — не кандидат
-            continue
-        if not _is_interview(r[2].get("key")):
+        if r[1] == "vid":
+            n_vid += 1
+            if n_vid % 3 == 2:   # этому плану и так достанется приём из VID_ROTATION — не кандидат
+                continue
+        ik = _row_interview_key(r)
+        if not ik:
             continue
         rank += 1
         if abs(r[0] - t0) < 1e-6:
@@ -231,15 +246,15 @@ def _interview_base_rank(t0):
 
 
 def _prev_vid_scene_same(t0):
-    """True, если план, идущий НЕПОСРЕДСТВЕННО перед планом t0, — тоже vid той же сцены (vid_id)
-    (раздел 7 п.1: «никогда два плана подряд из одной сцены»)."""
+    """True, если план, идущий НЕПОСРЕДСТВЕННО перед планом t0, — та же сцена-интервью (vid_id)
+    (раздел 7 п.1: «никогда два плана подряд из одной сцены»), vid или okno-без-цитаты."""
     rows = Kn.SHOTS
     for i, r in enumerate(rows):
         if abs(r[0] - t0) < 1e-6:
             if i == 0:
                 return False
-            pr = rows[i - 1]
-            return pr[1] == "vid" and _vid_id_of(pr[2].get("key")) == _vid_id_of(r[2].get("key"))
+            pk, ck = _row_interview_key(rows[i - 1]), _row_interview_key(r)
+            return bool(pk) and bool(ck) and _vid_id_of(pk) == _vid_id_of(ck)
     return False
 
 _REGISTRY = []   # (t0, kind, trick) — наполняется по ходу отрисовки/репорта, для Г16
@@ -417,10 +432,23 @@ def _quote_plate(im, perevod, source, tt, d):
 
 def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None, **_):
     t0 = t - tt
-    _note("okno", t0, "teal_grain_baza+citata" if (perevod or source) else "teal_grain_baza")
+    if perevod or source:
+        _note("okno", t0, "teal_grain_baza+citata")
+        im = _live_bg(bg, tt, d)
+        im = _base(im, t)
+        im = _quote_plate(im, perevod, source, tt, d)
+        return im.convert("RGB")
+    # без цитаты — окно фактически полноэкранный план bg (часто интервью, раздел 7 п.1: «любая
+    # сцена V001 и прочих интервью во весь кадр» — лимит и замена на триптих те же, что у vid).
+    key = bg[1] if bg else None
+    if key and _is_interview(key):
+        rank_ih = _interview_base_rank(t0)
+        if rank_ih < 0 or rank_ih >= _INTERVIEW_FULLFRAME_CAP or _prev_vid_scene_same(t0):
+            _note("okno", t0, "triptych_b_roll")
+            return _triptych_b_roll(bg, tt, d, t).convert("RGB")
+    _note("okno", t0, "teal_grain_baza")
     im = _live_bg(bg, tt, d)
     im = _base(im, t)
-    im = _quote_plate(im, perevod, source, tt, d)
     return im.convert("RGB")
 
 
@@ -984,7 +1012,15 @@ def _trick_for_row(r):
         _note("pechat", t0, "titr_zamena_pechati")
         return "titr_zamena_pechati"
     if kind == "okno":
-        trick = "teal_grain_baza+citata" if (params.get("perevod") or params.get("source")) else "teal_grain_baza"
+        if params.get("perevod") or params.get("source"):
+            trick = "teal_grain_baza+citata"
+        else:
+            ik = _row_interview_key(r)
+            if ik and (_interview_base_rank(t0) < 0 or _interview_base_rank(t0) >= _INTERVIEW_FULLFRAME_CAP
+                       or _prev_vid_scene_same(t0)):
+                trick = "triptych_b_roll"
+            else:
+                trick = "teal_grain_baza"
         _note("okno", t0, trick)
         return trick
     if kind == "golos_dorozhka":
@@ -1022,8 +1058,10 @@ def report(label=""):
         t0, kind = r[0], r[1]
         try:
             trick = _trick_for_row(r)   # одна реализация на report()/TRICK_AT (см. докстринг)
-            if kind == "vid" and trick == "teal_grain_baza" and str(r[2].get("key", "")).split("_")[0] == "V001":
-                scene_v001 += 1
+            if kind in ("vid", "okno") and trick == "teal_grain_baza":
+                ik = _row_interview_key(r)
+                if ik and _vid_id_of(ik).split("_")[0] == "V001":
+                    scene_v001 += 1
         except Exception as e:   # самопроверка реестра не должна валить прогон — печатаем и продолжаем
             print("Г16: не удалось оценить приём для %.2f %s: %s" % (t0, kind, e))
     print("=== Г16 РЕЕСТР ПРИЁМОВ %s (%d кадров) ===" % (label, len(_REGISTRY)))
