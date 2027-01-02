@@ -70,6 +70,8 @@ BOARD_D_M = 0.18
 BOARD_TILT_DEG = 6.0                # 5-7°, наклон к зрителю (верх ближе к камере)
 Y_WALL = 9.0                        # глубина стены с табло от условного центра зала
 Z_CENTER = 2.5                      # высота центра табло над полом (над проходом)
+ZAL_TARGET_Z = 1.5                  # точка прицела камер A/E по высоте — ниже центра табло, чтобы
+                                     # в кадр попадали скамьи и окна (его правка v2 п.2, числом)
 
 _fc = {}
 
@@ -132,7 +134,7 @@ def _panel_corners():
 # камере A табло занимало 55–65% ширины кадра, в камере E — около 25% (его правки v2, 02.01).
 def _cam_A(t):
     dist = 4.9 - 0.3 * min(1.0, t)
-    return (0.0, Y_WALL - dist, 1.65), (0.0, Y_WALL, Z_CENTER), 45.0
+    return (0.0, Y_WALL - dist, 1.65), (0.0, Y_WALL, ZAL_TARGET_Z), 45.0
 
 
 def _cam_B(t, row=None):
@@ -154,7 +156,7 @@ def _cam_D(t, row=0):
 
 def _cam_E(t):
     dist = 18.3 - 0.3 * min(1.0, t)
-    return (0.0, Y_WALL - dist, 1.6), (0.0, Y_WALL, Z_CENTER), 30.0
+    return (0.0, Y_WALL - dist, 1.6), (0.0, Y_WALL, ZAL_TARGET_Z), 30.0
 
 
 _CAMS = {"A": _cam_A, "B": _cam_B, "C": _cam_C, "D": _cam_D, "E": _cam_E}
@@ -418,7 +420,7 @@ HALL_HALF_W = 1.5
 CEIL_H = 4.4
 WINDOW_YS = (6.8, 7.4, 8.0, 8.6)
 WINDOW_HALF_D = 0.35
-WINDOW_Z0, WINDOW_Z1, WINDOW_CAP_R = 1.5, 3.6, 0.4
+WINDOW_Z0, WINDOW_Z1, WINDOW_CAP_R = 1.2, 2.3, 0.3
 BENCH_YS = (6.6, 7.0, 7.4, 7.8, 8.2, 8.6)
 BENCH_HALF_W = 1.3
 SEAT_H, BACK_H = 0.80, 1.40
@@ -488,11 +490,11 @@ def zal(cam, t, lyudi=1.0, w=W, h=H):
     # четыре арочных окна на левой стене (прямоугольник + полукруглый верх), в перспективе
     for wy in WINDOW_YS:
         y0, y1 = wy - WINDOW_HALF_D, wy + WINDOW_HALF_D
-        pts3d = [(-HALL_HALF_W, y0, WINDOW_Z0), (-HALL_HALF_W, y1, WINDOW_Z0),
-                 (-HALL_HALF_W, y1, WINDOW_Z1), (-HALL_HALF_W, y0, WINDOW_Z1)]
+        # низ (2 точки) → дуга СВЕРХУ от y1 к y0 (замыкает контур без самопересечения)
+        base = [(-HALL_HALF_W, y0, WINDOW_Z0), (-HALL_HALF_W, y1, WINDOW_Z0)]
         arch = [(-HALL_HALF_W, y0 + (y1 - y0) * (0.5 + 0.5 * math.cos(a)), WINDOW_Z1 + WINDOW_CAP_R * math.sin(a))
-                for a in np.linspace(0, math.pi, 7)]
-        poly = [P(p) for p in pts3d] + [P(p) for p in arch]
+                for a in np.linspace(0, math.pi, 9)]
+        poly = [P(p) for p in base] + [P(p) for p in arch]
         d.polygon(poly, fill=(120, 128, 138))
         # косой столб света на полу — плоская полупрозрачная трапеция, БЕЗ размытия (его правка v2)
         beam3d = [(-HALL_HALF_W, y0, 0.0), (-HALL_HALF_W, y1, 0.0),
@@ -565,25 +567,29 @@ def ruka(t, w=W, h=H, target=None):
     start_x = w + hand_w
     cx = start_x + (tx - start_x) * prog   # центр кисти движется к target
     cy = ty
+    # перчатка — тёмно-графитовая кожа (НЕ черная, как пластины — иначе сливается с табло, его
+    # правка v2 п.4 «не видна»), с более светлым контуром и зазорами между пальцами
+    GLOVE = (52, 51, 57)
+    GLOVE_EDGE = (92, 91, 98)
     shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).ellipse([cx - hand_w * 0.7, cy + hand_h * 0.35,
-                                     cx + hand_w * 0.9, cy + hand_h * 0.7], fill=(0, 0, 0, 80))
+                                     cx + hand_w * 0.9, cy + hand_h * 0.7], fill=(0, 0, 0, 90))
     im.alpha_composite(shadow)
     d = ImageDraw.Draw(im)
     # предплечье/рукав — тянется от кисти вправо, за кадр
     d.rounded_rectangle([cx - hand_w * 0.15, cy - arm_h * 0.5, cx + arm_w, cy + arm_h * 0.5],
-                         radius=int(arm_h * 0.35), fill=(12, 12, 14))
+                         radius=int(arm_h * 0.35), fill=GLOVE, outline=GLOVE_EDGE, width=2)
     # кисть — ладонь
     d.rounded_rectangle([cx - hand_w * 0.55, cy - hand_h * 0.45, cx + hand_w * 0.20, cy + hand_h * 0.45],
-                         radius=int(hand_h * 0.28), fill=(14, 14, 16))
-    # четыре пальца, поджатые поверх ячейки (ведущий край кисти, левее центра)
+                         radius=int(hand_h * 0.28), fill=GLOVE, outline=GLOVE_EDGE, width=2)
+    # четыре пальца (с зазорами между ними — читаются по отдельности, не слипаются в кляксу)
     for fi in range(4):
-        fy = cy - hand_h * 0.42 + fi * hand_h * 0.28
-        d.rounded_rectangle([cx - hand_w * 0.95, fy, cx - hand_w * 0.35, fy + hand_h * 0.22],
-                             radius=int(hand_h * 0.08), fill=(14, 14, 16))
+        fy = cy - hand_h * 0.44 + fi * hand_h * 0.26
+        d.rounded_rectangle([cx - hand_w * 0.95, fy, cx - hand_w * 0.35, fy + hand_h * 0.19],
+                             radius=int(hand_h * 0.07), fill=GLOVE, outline=GLOVE_EDGE, width=2)
     # большой палец
     d.rounded_rectangle([cx - hand_w * 0.45, cy + hand_h * 0.30, cx + hand_w * 0.05, cy + hand_h * 0.60],
-                         radius=int(hand_h * 0.08), fill=(14, 14, 16))
+                         radius=int(hand_h * 0.08), fill=GLOVE, outline=GLOVE_EDGE, width=2)
     return im
 
 
