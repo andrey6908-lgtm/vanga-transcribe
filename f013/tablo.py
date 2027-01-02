@@ -422,14 +422,14 @@ def zal(cam, t, lyudi=1.0, w=W, h=H):
     """Зал ожидания — фон под/вокруг табло. cam A/E — дальний общий план (видны окна/скамьи/люди
     целиком), B/C/D — табло крупно, зал виден только как стена/свет за ним (упрощение, см.
     ДОПУЩЕНИЯ). lyudi 0..1 — доля занятых мест; ряды силуэтов пропадают рядами."""
-    im = Image.new("RGBA", (w, h), (*GRAPHITE, 255))
-    d = ImageDraw.Draw(im)
     wide = cam in ("A", "E")
     # градиент графит: темнее сверху (свод), светлее к полу
-    grad = np.linspace(0.78, 1.08, h).reshape(h, 1)
-    base = (np.array(GRAPHITE, dtype=np.float32).reshape(1, 1, 3) * grad[..., None])
+    grad = np.linspace(0.78, 1.08, h).reshape(h, 1, 1)
+    col = np.array(GRAPHITE, dtype=np.float32).reshape(1, 1, 3)
+    base = np.broadcast_to(grad * col, (h, w, 3))
     arr = np.clip(base, 0, 255).astype(np.uint8)
-    im = Image.fromarray(np.dstack([arr, np.full((h, w, 1), 255, np.uint8)]), "RGBA")
+    alpha = np.full((h, w, 1), 255, np.uint8)
+    im = Image.fromarray(np.dstack([arr, alpha]), "RGBA")
     d = ImageDraw.Draw(im)
     floor_y0 = int(h * (0.72 if wide else 0.86))
     # кессонный потолок (верхняя полоса, сетка прямоугольников)
@@ -594,7 +594,6 @@ def _tablo_texture(state, t, tex_w=2400, tex_h=900):
     tex = Image.new("RGBA", (tex_w, tex_h), (0, 0, 0, 0))
     ImageDraw.Draw(tex).rectangle([0, 0, tex_w - 1, tex_h - 1], fill=(6, 6, 7))
     header_h = int(tex_h * 0.13)
-    cell_w, _ = _row_layout(tex_w)
     # шапка (не переворачивается)
     if state.get("nabor_shapka"):
         hd_states = nabor("ПРИБЫТИЕ", state["nabor_shapka"].get("t0", 0.0), t, 9)
