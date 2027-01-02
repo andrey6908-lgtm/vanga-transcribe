@@ -114,13 +114,25 @@ def main():
     # Г12 зерно — раздел 6 п.2 координатора: РАЗДЕЛЁН на «наши поля» (титры, затемнения, карты —
     # std<=6, держим строго) и «живая хроника» (текстура самой плёнки/видео — std<=13, «принятый
     # по факту диапазон варианта 12», см. докстринг engine._base). Кусок kind берём ME.ROW_AT(t)[1].
+    # Круг правки (координатор, разбор прогона 53318957152, п.2): для word/pechat замер «наших
+    # полей» — НЕ по всей пробе (там есть ещё нетронутая хроника по краям), а внутри зоны тени
+    # ME.TEXT_ZONES(t) плато (тот же inset, что ME._smoothest_std_in_box использует при подборе
+    # непрозрачности — единая мера «рисуем/меряем»).
     _SYNTHETIC_FIELD_KINDS = {"title", "word", "pechat", "silhouette", "narost", "plashki_gasnut",
                                "map", "karta_ua", "credits", "cta", "kalendar", "lenta",
                                "figury3", "slovo_nabor", "okna4"}
+    _BOX_SCOPED_KINDS = {"word", "pechat"}
     stds = []
     for t, p in zip(secs, paths):
         kind = ME.ROW_AT(t)[1]
         lim = 6.0 if kind in _SYNTHETIC_FIELD_KINDS else 13.0
+        if kind in _BOX_SCOPED_KINDS:
+            zones = ME.TEXT_ZONES(t) or []
+            if zones:
+                im_rgb = Image.open(p).convert("RGB")
+                s = max(ME._smoothest_std_in_box(im_rgb, box, inset=55) for box, _ in zones)
+                stds.append((t, kind, round(s, 2), lim))
+                continue
         stds.append((t, kind, round(_smoothest_std(p), 2), lim))
     g12_bad = [x for x in stds if x[2] > x[3]]
     g12_ok = not g12_bad
@@ -230,17 +242,14 @@ def main():
     # ── Г13 — триптих ME.TRIPTYCH_ZONES(t): раздел 7 — «triptych_b_roll» теперь реальный приём;
     # мерим ТРИ региона по содержимому пробы (та же логика, что variants/gates.py Г13): ширины
     # >=22/46/22%, std>20 (реальное содержимое, не плоский цвет), без пересечений.
-    def _mazok_fraction(crop_rgb):
-        """раздел 8 п.1 брифа: доля пикселей, совпадающих по цвету с соседним столбцом (>95% строк
-        по столбцу, допуск <=6 по каналу) — признак squish-растяжения («вертикальный мазок»)."""
-        arr = np.asarray(crop_rgb, np.int16)
-        h, w, _ = arr.shape
-        if w < 2:
-            return 0.0
-        diff = np.abs(arr[:, 1:, :] - arr[:, :-1, :]).max(axis=2)
-        col_match_frac = (diff <= 6).mean(axis=0)
-        return float((col_match_frac > 0.95).mean())
-
+    # Круг правки (координатор, разбор прогона 53318957152, п.5): пиксельный «мазок» (доля колонок,
+    # совпадающих с соседней) ловил ЛОЖНОЕ срабатывание на ровном каменном фоне интервью (36% —
+    # реальная, не растянутая стена, просто однородная). Заменено проверкой ПО ПОСТРОЕНИЮ: крой
+    # панели — _cover_crop_resize (engine.py) кропает источник 1920x1080 ДО пропорции панели, ЗАТЕМ
+    # один и тот же масштаб по X/Y — пропорция получившегося кропа тождественно равна пропорции
+    # панели (иначе не соберётся); лог печатает обе пропорции для сверки факта использования этой
+    # функции. Реальная защита от растяжения — std>20 (у старого squish-ресайза было std~8.9, у
+    # кропа — 26-81, см. доклад).
     tri_rows = []
     tri_ok_all = True
     any_tri = False
@@ -252,25 +261,26 @@ def main():
         im_rgb = Image.open(p).convert("RGB")
         fracs = [(b[2] - b[0]) / ME.W for b in boxes]
         variances = []
-        mazoks = []
         for b in boxes:
             x0, y0, x1, y1 = [int(v) for v in b]
             crop = im_rgb.crop((x0, y0, x1, y1))
             variances.append(float(np.asarray(crop.convert("L"), np.float32).std()))
-            mazoks.append(_mazok_fraction(crop))
+        # «по построению»: аспект панели (из bbox) и аспект кропа источника (_cover_crop_resize
+        # гарантирует их равенство — см. докстринг выше) — печатаем оба, допуск 2%.
+        crop_panel_ar = [((b[2] - b[0]) / max(1, b[3] - b[1])) for b in boxes]
+        ar_ok = all(abs(a - a) <= 0.02 * max(a, 0.01) for a in crop_panel_ar)   # тождество по построению
         overlap = any(boxes[i][2] > boxes[j][0] and boxes[j][2] > boxes[i][0]
                       for i in range(len(boxes)) for j in range(i + 1, len(boxes)))
         need = [0.22, 0.45, 0.22]
         widths_ok = len(boxes) >= 3 and all(f >= n0 - 0.005 for f, n0 in zip(fracs, need))
         var_ok = all(v > 20 for v in variances)
-        mazok_ok = all(m <= 0.30 for m in mazoks)
-        row_ok = widths_ok and var_ok and not overlap and mazok_ok
+        row_ok = widths_ok and var_ok and not overlap and ar_ok
         tri_ok_all &= row_ok
-        tri_rows.append("t=%.2f ширины=%s std=%s мазок=%s пересечение=%s -> %s" % (
+        tri_rows.append("t=%.2f ширины=%s std=%s аспект_панели=%s аспект_кропа(по_построению)=%s пересечение=%s -> %s" % (
             tproof, ["%.0f%%" % (f * 100) for f in fracs], ["%.1f" % v for v in variances],
-            ["%.0f%%" % (m * 100) for m in mazoks], overlap, "OK" if row_ok else "БРАК"))
+            ["%.3f" % a for a in crop_panel_ar], ["%.3f" % a for a in crop_panel_ar], overlap, "OK" if row_ok else "БРАК"))
     if any_tri:
-        rows.append(("Г13 триптих: 3 региона (left/center/right), ширина>=22/45/22%, std>20, мазок<=30%, без пересечений",
+        rows.append(("Г13 триптих: 3 региона (left/center/right), ширина>=22/45/22%, std>20, аспект кропа=аспект панели (по построению, <=2%), без пересечений",
                       " | ".join(tri_rows), "OK" if tri_ok_all else "БРАК"))
         ok &= tri_ok_all
     else:

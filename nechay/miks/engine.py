@@ -94,22 +94,26 @@ def _warm_cool_fix(im):
     на t=50-51/73-74с — расширен и усилен диапазон коррекции. Круг 3 (раздел 8 п.3 брифа —
     остаточные спайки 0,52/0,91/1,16% на t=62,5/73,5/74,5с прогона 53313714337): диапазон 160-200°
     ЕЩЁ туже (sat>0,15 -> <=0,12, сдвиг 80%) — это РОВНО полоса гейта Г6 (sat>0,4), держим с
-    большим запасом; ДОБАВЛЕН второй, широкий диапазон 200-240° (холодное небо/дымка вне полосы
-    самого гейта, но визуально «синие горы» координатора) — мягкая правка (sat<=0,45, тёплый тинт
-    ~13,5%), не трогает гейт, только общий холодный вид пейзажей."""
+    большим запасом; добавлен ВТОРОЙ диапазон 200-240° (холодное небо/дымка вне полосы гейта).
+    РЕГРЕССИЯ прогона 53318957152 (Г6 до 36,56% — его разбор 02.01 ~15:55): проверено численно —
+    h=210,s=0,55 ДО -> h=184,9,s=0,44 ПОСЛЕ (воспроизведено на синтетическом пикселе) — линейный
+    снос тона к 45° для m2 (h=200..240) при малом весе НЕИЗБЕЖНО проходит через 160-200 (полосу
+    самого гейта) для пикселей, близких к 200° снизу, и ОСТАВЛЯЕТ там sat=0,44>0,4 — гейт не
+    проходит именно там, где раньше было чисто. Фикс: m2 больше НЕ трогает тон (тон остаётся >200°,
+    физически не может попасть в полосу гейта) — только насыщенность сверху (<=0,45); «тёплый
+    тинт» для этого широкого диапазона снят (создавал конфликт с полосой гейта), общая теплота
+    достигается teal_orange/_cap_saturation в _base()."""
     hsv = np.asarray(im.convert("HSV"), np.float32)
     h = hsv[:, :, 0] * (360.0 / 255.0)
     s = hsv[:, :, 1] / 255.0
     v = hsv[:, :, 2] / 255.0
-    m1 = (h >= 160) & (h <= 200) & (s > 0.15) & (v > 0.12)   # полоса гейта Г6 — правим жёстко
-    m2 = (h > 200) & (h <= 240) & (s > 0.45) & (v > 0.12)    # шире, вне гейта — правим мягко
+    m1 = (h >= 160) & (h <= 200) & (s > 0.15) & (v > 0.12)   # полоса гейта Г6 — правим жёстко (тон+сат)
+    m2 = (h > 200) & (h <= 240) & (s > 0.45) & (v > 0.12)    # шире, вне гейта — ТОЛЬКО сатурация, тон не трогаем
     if not (m1.any() or m2.any()):
         return im
-    new_h, new_s = h, s
-    new_h = np.where(m1, h * 0.20 + 45.0 * 0.80, new_h)
-    new_s = np.where(m1, np.minimum(s, 0.12), new_s)
-    new_h = np.where(m2, h * 0.865 + 45.0 * 0.135, new_h)
-    new_s = np.where(m2, np.minimum(s, 0.45), new_s)
+    new_h = np.where(m1, h * 0.20 + 45.0 * 0.80, h)
+    new_s = np.where(m1, np.minimum(s, 0.12), s)
+    new_s = np.where(m2, np.minimum(new_s, 0.45), new_s)
     out = np.stack([new_h / (360.0 / 255.0), new_s * 255.0, v * 255.0], axis=-1)
     out = np.clip(out, 0, 255).astype(np.uint8)
     return Image.fromarray(out, "HSV").convert("RGB")
@@ -490,13 +494,17 @@ def _i_okno_player(bgspec, tt, d, t):
 
 
 def _i_parallax_dark(bgspec, tt, d, t):
-    """параллакс-портрет с затемнением 70% (раздел 7 п.1) — без форсированного текста (на этой
-    точке override нет гарантированного текста плана, простейшее прочтение, отмечено в докладе)."""
+    """параллакс-портрет (раздел 7 п.1) — без форсированного текста (на этой точке override нет
+    гарантированного текста плана, простейшее прочтение, отмечено в докладе). Круг правки (разбор
+    координатора прогона 53318957152, п.3): раздела 7 «затемнение 70%» ГЛОБАЛЬНО на весь кадр —
+    без текста это просто плоский тёмный кадр (Г15 «пустой фон» 53-58% на t=9,5-10,5/110,5-111,5) —
+    общий кадр <=35% (его решение), текст (когда появится) затемняется ЛОКАЛЬНО soft_shade, не
+    общим кадром."""
     kind2, key, src, p = bgspec
     p = dict(p, move=("left" if int(t) % 2 == 0 else "right"))
     im = Kn.live((kind2, key, src, p), tt, d)
     im = _base(im, t)
-    return _v12_darken(im, 0.7)
+    return _v12_darken(im, 0.3)
 
 
 def _i_split(bgspec, tt, d, t):
@@ -729,13 +737,67 @@ def _t_doc_screenshot_sepia(row, tt, d, t):
     return _v12_caption_plate(out, row.get("text"))
 
 
+def _gazeta_geometry(page, tt, d):
+    """геометрия карточки «выход газеты» — ОДНА реализация для рисовальщика (_gazeta_safe) И для
+    Г9 (_doc_card_box) — раздел 8 круг правки (координатор, разбор прогона 53318957152, п.4):
+    t_gazeta (variants/v12_miks2.py, импорт, НЕ переписывается — раздел 0 брифа) слайдит карточку
+    из-за нижнего края кадра (y1 до 1226 px при H=1080) — стиль K1/варианта12; здесь, для общего
+    диспетчера K2..K10, карточка ВСЕГДА центрирована и входит/выходит МАСШТАБОМ, не слайдом —
+    целиком в безопасной зоне 96 px при любом tt."""
+    sep = _doc_page_sepia(page)
+    w, h = sep.size
+    MARGIN = 96   # безопасная зона (СТИЛЬ-ПАСПОРТ.md п.4) — карточка ЦЕЛИКОМ внутри W-2*96 x H-2*96
+    ph = int(H * 0.56)
+    pw = int(w * ph / h)
+    # запас под поворот -5° (PIL rotate(expand=True): new_w=w*cos+h*sin, new_h=h*cos+w*sin) —
+    # пересчитываем pw/ph так, чтобы ПОСЛЕ поворота карточка гарантированно влезала в W-2*MARGIN x
+    # H-2*MARGIN (раньше приблизительная константа давала x0=65px < 96 — правка по факту расчёта).
+    cos5, sin5 = math.cos(math.radians(5.0)), math.sin(math.radians(5.0))
+    max_w, max_h = W - 2 * MARGIN, H - 2 * MARGIN
+    # pw*cos5+ph*sin5<=max_w и ph*cos5+pw*sin5<=max_h при фиксированной пропорции ph=pw*h/w
+    limit_by_w = max_w / (cos5 + sin5 * (h / w))
+    limit_by_h = max_h / (sin5 + cos5 * (h / w))
+    pw = max(1, min(pw, int(limit_by_w), int(limit_by_h)))
+    ph = max(1, int(pw * h / w))
+    k_in = C.clamp(C.seg(tt, 0.0, 0.40))
+    k_out = C.clamp(C.seg(tt, max(0.0, d - 0.35), d))
+    scale = (0.72 + 0.28 * C.out_back(k_in)) * (1.0 - 0.12 * k_out)
+    alpha_k = k_in * (1.0 - k_out)
+    rw = max(1, int((pw * cos5 + ph * sin5) * scale))
+    rh = max(1, int((ph * cos5 + pw * sin5) * scale))
+    x0, y0 = (W - rw) // 2, (H - rh) // 2
+    return sep, (pw, ph), (rw, rh), (x0, y0), scale, alpha_k
+
+
+def _gazeta_safe(row, tt, d, t):
+    """«выход газеты» — сепия/поворот/тень те же, что t_gazeta, вход/выход МАСШТАБОМ от центра
+    (раздел 8 круг правки, п.4) — см. докстринг _gazeta_geometry."""
+    bg = row.get("bg")
+    base = _base(_live_bg(bg, tt, d), t) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    sep, (pw, ph), (rw, rh), (x0, y0), scale, alpha_k = _gazeta_geometry(row.get("page"), tt, d)
+    card = sep.resize((pw, ph), Image.LANCZOS).convert("RGBA")
+    rot = card.rotate(-5.0, resample=Image.BICUBIC, expand=True)
+    rot_s = rot.resize((max(1, int(rot.width * scale)), max(1, int(rot.height * scale))), Image.LANCZOS)
+    rw2, rh2 = rot_s.size
+    x0, y0 = (W - rw2) // 2, (H - rh2) // 2
+    r, g2, b, al = rot_s.split()
+    al = al.point(lambda v: int(v * alpha_k))
+    rot_s = Image.merge("RGBA", (r, g2, b, al))
+    sh, pad = C.shadow_box(rot_s.size, 24, 150)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(sh, (x0 - pad, y0 - pad))
+    lay.alpha_composite(rot_s, (x0, y0))
+    out = C.over(base, lay)
+    return _v12_caption_plate(out, row.get("text"))
+
+
 def _doc_trick(bg, page, text, tt, d, t, t0):
     n = _rank("doc", t0)
     trick = DOC_ROTATION[n % len(DOC_ROTATION)]
     _note("doc", t0, trick)
     row = dict(bg=bg, page=page, text=text)
     if trick == "gazeta_vyhod":
-        return _t_gazeta(row, tt, d, t)
+        return _gazeta_safe(row, tt, d, t)
     return _t_doc_screenshot_sepia(row, tt, d, t)
 
 
@@ -792,18 +854,27 @@ def _word_part_for(text, px, tt, d):
     return parts[1], tt - half, d - half
 
 
+_WORD_VISIBLE_K = 0.86   # раздел 8 круг правки (координатор, разбор прогона 53318957152, п.6):
+# Г14 мерит СОВПАДЕНИЕ цвета с чистым AMBER (допуск ±30/канал) — при частичной альфе k рисуется
+# БЛЕНД amber/фон, который уже на k~0,6-0,64 даёт разницу >30 по R даже на тёмном фоне (проверено
+# численно: R=20+212*k, нужно R>=202 => k>=0,86) — это не расхождение bbox (геометрия и так одна
+# функция с круга 3), а естественный переход слова-удара; зона регистрируется, только когда k
+# действительно близко к полной видимости (>= _WORD_VISIBLE_K), иначе момент — переход, не мера.
+
+
 def _word_geometry(text, px, t0, tt, d):
     """раздел 8 п.5 брифа («зона в реестре — bbox ФАКТИЧЕСКОЙ отрисовки, из той же функции, что
     рисует, не расчётная»): ЕДИНАЯ реализация геометрии слова-удара, которую зовут И sh_word
     (рисует), И TEXT_ZONES (регистрирует для Г8/Г14) — структурно исключает расхождение между
-    ними (раньше обе стороны пересчитывали то же самое по отдельности)."""
+    ними (раньше обе стороны пересчитывали то же самое по отдельности). Возвращает и k (видимость)."""
     n = _rank("word", t0)
     trick = WORD_ROTATION[n % len(WORD_ROTATION)]
     px = max(100, min(px, 160))
     yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
     part_text, tt2, d2 = _word_part_for(text, px, tt, d)
     box = _v12_center_word_box(part_text, px, yy)
-    return trick, part_text, px, yy, tt2, d2, box
+    k = C.clamp(min(tt2 / 0.25, (d2 - tt2) / 0.25, 1.0))
+    return trick, part_text, px, yy, tt2, d2, box, k
 
 
 def _rel_lum(rgb):
@@ -831,20 +902,50 @@ def _contrast_of(im, box, color):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def _soft_shade_measured(im, box, color, feather=110, start=0.55, step=0.1, cap=0.85, target=4.5):
-    """раздел 8 п.7 брифа: непрозрачность тени под текстом — ПО ЗАМЕРУ контраста (рисуем -> меряем
-    -> +0.1 до 4.5:1, максимум 0.85), не константой."""
+def _smoothest_std_in_box(im, box, inset=55, block=200, step=50):
+    """std самого гладкого блока ВНУТРИ зоны тени, но НЕ по всей box (там феттер-края ещё
+    просвечивают хроникой) — раздел 8 круг правки (координатор, п.2): «замер должен идти внутри
+    области тени soft_shade, где непрозрачность >=0,6», т.е. в плато растушёвки, не на спаде."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    x0, y0, x1, y1 = x0 + inset, y0 + inset, x1 - inset, y1 - inset
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(W, x1), min(H, y1)
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    g = np.asarray(im.convert("L"), np.float32)
+    bw, bh = min(block, x1 - x0), min(block, y1 - y0)
+    if bw < 4 or bh < 4:
+        return 0.0
+    best = None
+    for yy in range(y0, y1 - bh + 1, max(1, step)):
+        for xx in range(x0, x1 - bw + 1, max(1, step)):
+            s = float(g[yy:yy + bh, xx:xx + bw].std())
+            if best is None or s < best:
+                best = s
+    if best is None:
+        best = float(g[y0:y1, x0:x1].std())
+    return best
+
+
+def _soft_shade_measured(im, box, color, feather=110, start=0.55, step=0.1, cap=0.85, target=4.5, grain_cap=6.0):
+    """раздел 8 п.7 брифа: непрозрачность тени под текстом — ПО ЗАМЕРУ (рисуем -> меряем -> +0.1,
+    максимум 0.85), пока контраст Г8 >=4,5:1 И зерно Г12 <=6 ОДНОВРЕМЕННО не константой (круг
+    правки — разбор координатора прогона 53318957152, пп.2/7)."""
     op = start
     shaded = _soft_shade(im, box, opacity=op, feather=feather)
-    while _contrast_of(shaded, box, color) < target and op < cap:
+    tries = 0
+    inset = int(feather * 0.5)
+    while tries < 6 and op < cap and (
+            _contrast_of(shaded, box, color) < target or _smoothest_std_in_box(shaded, box, inset=inset) > grain_cap):
         op = min(cap, op + step)
+        tries += 1
         shaded = _soft_shade(im, box, opacity=op, feather=feather)
     return shaded
 
 
 def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     t0 = t - tt
-    trick, part_text, px, yy, tt2, d2, box = _word_geometry(text, px, t0, tt, d)
+    trick, part_text, px, yy, tt2, d2, box, k = _word_geometry(text, px, t0, tt, d)
     _note("word", t0, trick)
     im = _live_bg(bg, tt, d)
     im = _base(im, t, strength=0.12)
@@ -852,7 +953,6 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     # («доля пустого фона» — слишком много кадра стало плоским тёмным) — лёгкое общее затемнение,
     # контраст/Г12 держит ЛОКАЛЬНАЯ тень под текстом ниже (soft_shade), не весь кадр.
     im = _soft_shade_measured(im, box, AMBER, feather=110)   # раздел 8 п.7: непрозрачность по замеру
-    k = C.clamp(min(tt2 / 0.25, (d2 - tt2) / 0.25, 1.0))
     return _v12_center_word(im, part_text, px=px, y=yy, k=k).convert("RGB")
 
 
@@ -1124,8 +1224,9 @@ def TEXT_ZONES(t):
     out = []
     if kind == "word":
         text = p.get("text", "")
-        _, _, _, _, _, _, box = _word_geometry(text, p.get("px", 150), t0, tt, d)
-        out.append((box, AMBER))
+        _, _, _, _, _, _, box, k = _word_geometry(text, p.get("px", 150), t0, tt, d)
+        if k >= _WORD_VISIBLE_K:   # раздел 8 круг правки п.6 — переход (низкая альфа) не меряем
+            out.append((box, AMBER))
     elif kind == "pechat":
         text = p.get("text", "")
         k_in = C.clamp(tt / 0.3)
@@ -1168,23 +1269,18 @@ def TEXT_ZONES(t):
 
 
 def _doc_card_box(page, tt, d, tech):
-    """bbox карточки документа (Г9) — та же геометрия, что реально рисуют t_gazeta (variants/
-    v12_miks2.py, импорт) и _t_doc_screenshot_sepia (наша обёртка, раздел 7 п.4)."""
+    """bbox карточки документа (Г9) — та же геометрия, что реально рисуют _gazeta_safe (раздел 8
+    круг правки, п.4 — масштаб от центра, не слайд t_gazeta) и _t_doc_screenshot_sepia (раздел 7
+    п.4)."""
     if tech != "gazeta_vyhod":
         _, (pw, ph), (x0, y0) = _screenshot_card_box(page, tt, d)
         return x0, y0, x0 + pw, y0 + ph
-    try:
-        im = Kn.doc_img(page)
-    except Exception:
-        im = Kn.doc_img("S001_unian_2008_view.png")
-    w, h = im.size
-    ph = int(H * 0.60); pw = int(w * ph / h)
-    k_in = C.seg(tt, 0.0, 0.45); k_out = C.seg(tt, max(0.0, d - 0.4), d)
-    rot = Image.new("L", (pw, ph)).rotate(-5.0, resample=Image.BICUBIC, expand=True)
-    rw, rh = rot.size
-    x0 = W // 2 - rw // 2
-    y0 = int(H * 0.48 - rh * 0.5 + H * 0.55 * (1 - C.out_cubic(k_in)) - H * 0.7 * C.in_out(k_out))
-    return x0, y0, x0 + rw, y0 + rh
+    sep, (pw, ph), (rw, rh), (x0, y0), scale, alpha_k = _gazeta_geometry(page, tt, d)
+    card = sep.resize((pw, ph), Image.LANCZOS)
+    rot = card.rotate(-5.0, resample=Image.BICUBIC, expand=True)
+    rw2, rh2 = int(rot.width * scale), int(rot.height * scale)
+    x0, y0 = (W - rw2) // 2, (H - rh2) // 2
+    return x0, y0, x0 + rw2, y0 + rh2
 
 
 def FRAME_ELEMENTS(t):
