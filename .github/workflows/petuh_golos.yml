@@ -1,0 +1,29 @@
+name: petuh_golos
+# ПЕТУХ ДЛЯ БОРИСА («Матрица власти»): озвучка через VoiceGen, результат в релиз petuh.
+on:
+  workflow_dispatch:
+    inputs:
+      tekst: {description: "файл текста в petuh/", default: "06_proba.txt"}
+      imya: {description: "имя выхода", default: "proba_planeta"}
+      dvizhok: {description: "planeta | eleven:<voice_id>[:<model_id>]", default: "planeta"}
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd petuh && python3 golos.py "${{ inputs.tekst }}" "${{ inputs.imya }}" "${{ inputs.dvizhok }}"
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; ffprobe -v error -show_entries format=duration -of csv=p=0 "${{ inputs.imya }}.mp3"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd petuh
+          gh release view petuh -R ${{ github.repository }} >/dev/null 2>&1 || gh release create petuh -R ${{ github.repository }} -t "ПЕТУХ ДЛЯ БОРИСА" -n "озвучка и пробы"
+          gh release upload petuh "${{ inputs.imya }}.mp3" -R ${{ github.repository }} --clobber
+          [ -f "${{ inputs.imya }}.srt" ] && gh release upload petuh "${{ inputs.imya }}.srt" -R ${{ github.repository }} --clobber || true
