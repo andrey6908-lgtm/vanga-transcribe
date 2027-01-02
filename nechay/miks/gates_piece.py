@@ -128,6 +128,10 @@ def main():
         lim = 6.0 if kind in _SYNTHETIC_FIELD_KINDS else 13.0
         if kind in _BOX_SCOPED_KINDS:
             zones = ME.TEXT_ZONES(t) or []
+            if not zones:   # круг6: TEXT_ZONES пуста в переходе (k<0,86) — тень всё равно НАРИСОВАНА
+                always = ME.ZONE_BOX_ALWAYS(t)   # (sh_word/sh_pechat рисуют box независимо от k),
+                zones = [always] if always else []   # замер «наших полей» не должен съезжать на
+                # случайный гладкий блок по всему кадру (разбор координатора прогона 53332225267)
             if zones:
                 im_rgb = Image.open(p).convert("RGB")
                 s = max(ME._smoothest_std_in_box(im_rgb, box, inset=55, exclude_color=color) for box, color in zones)

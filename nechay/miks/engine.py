@@ -1194,22 +1194,40 @@ def sh_title(tt, d, t, bg, name, sub=None, px=190, **_):
     return im.convert("RGB")
 
 
+def _number_boxes(value, top):
+    """круг правки 6 (разбор координатора прогона 53332225267, остаток Г8 112,5/113,5с=3,5:1):
+    _v12_center_word_box('1930', 200, ...) возвращает box высотой 300px (354-654), а top-подпись
+    сидит на 574,8-634,8 — ПОЛНОСТЬЮ внутри value-box (проверено численно) — value-зона Г8 мерит
+    фон, в который навсегда впечён кусок ЯРКОЙ CREAM-подписи (protect не даёт её закрасить, круг5),
+    и математически потолок контраста на такой смеси ~3,2-4,4, 4,5 не достижимо НИКАКИМ opacity.
+    300px — явно больше реального глифа (4 цифры без спускных элементов, 200px кегль) — настоящая
+    причина не в разметке текста, а в том, что value-box взят «с запасом» под МНОГОСТРОЧНЫЙ текст,
+    которого тут нет. Чинится геометрией ЗДЕСЬ (TEXT_ZONES/sh_number — наш код, не variants/
+    v12_miks2.py): когда есть top, обрезаем нижний край value-box до начала top-box (минус зазор
+    10px) — реальные цифры там не расположены, зона становится «число и только число»."""
+    vbox = list(_v12_center_word_box(str(value), 200, H * 0.5, track=0.02))
+    tbox = _v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04) if top else None
+    if tbox is not None and vbox[3] > tbox[1]:
+        vbox[3] = max(vbox[1] + 10, tbox[1] - 10)
+    return tuple(vbox), tbox
+
+
 def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
     """год крупно (раздел 2 таблицы «titr/годы») — рисует чужой t_number (variants/v12_miks2, не
     переписывается, раздел 0 брифа); Г8 на его выходе (112,5/113,5с K2: 2,3:1 —v12 не считает
     miks-специфичный цвет/фон целевой зоны) чинится здесь ОБЁРТКОЙ _guarantee_contrast, ТЕМИ ЖЕ
-    box, что регистрирует TEXT_ZONES('number') ниже (value AMBER 200px, top CREAM 40px serif_i)."""
+    box, что регистрирует TEXT_ZONES('number') ниже (value AMBER, top CREAM serif_i) — геометрия
+    через _number_boxes (круг6: value обрезан до верхнего края top, см. её докстринг)."""
     t0 = t - tt
     _note("number", t0, "god_krupno")
     row = dict(bg=bg, text=(value, top))
     im = _t_number(row, tt, d, t).convert("RGB")
+    vbox, tbox = _number_boxes(value, top)
     # protect=(AMBER, CREAM) на ОБОИХ зонах (круг5): value/top у чужого _t_number геометрически
     # соседствуют — без этого один зов красит фон поверх ЧУЖОГО текста (регрессия Г14, см. докстринг
     # _guarantee_contrast).
-    im = _guarantee_contrast(im, _v12_center_word_box(str(value), 200, H * 0.5, track=0.02), AMBER,
-                              protect=(AMBER, CREAM))
-    if top:
-        tbox = _v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04)
+    im = _guarantee_contrast(im, vbox, AMBER, protect=(AMBER, CREAM))
+    if tbox is not None:
         im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM))
     return im
 
@@ -1373,6 +1391,32 @@ def ROW_AT(t):
     return Kn.SHOTS[i]
 
 
+def ZONE_BOX_ALWAYS(t):
+    """круг правки 6 (разбор координатора прогона 53332225267 — остаток Г12 word/pechat 7,5-10,5
+    на СЕКУНДАХ, БИТ-В-БИТ неизменных все пять кругов правок независимо от blur/shade/contrast:
+    13,5/61,5/62,5с и др. — доказано локально: ROW_AT/_word_geometry там k=0,64<0,86 (короткая
+    половина разрезанной по времени надписи, раздел 7 п.3), т.е. TEXT_ZONES(t) по дизайну возвращает
+    [] (переход — не для Г8/Г14, см. _WORD_VISIBLE_K), а gates_piece.py при zones=[] ошибочно
+    считал, что тени «тут вообще нет», и мерил САМЫЙ ГЛАДКИЙ блок по ВСЕМУ КАДРУ — случайный фон,
+    не нашу тень, поэтому число не шевелилось ни от blur, ни от contrast. Тень/текст sh_word/
+    sh_pechat рисуются ВСЕГДА (box существует), независимо от k — эта функция возвращает ТОТ ЖЕ box
+    (и цвет AMBER) для word/pechat БЕЗ фильтра по k, специально для Г12 «наши поля» (не для Г8/Г14 —
+    там k-гейт верный: переход не мерим на контраст/текст, раздел 8 круг правки п.6)."""
+    r = ROW_AT(t)
+    t0, kind, p, t1 = r[0], r[1], r[2], r[4]
+    tt, d = t - t0, max(t1 - t0, 0.1)
+    if kind == "word":
+        text = p.get("text", "")
+        _, _, _, _, _, _, box, _ = _word_geometry(text, p.get("px", 150), t0, tt, d)
+        return box, AMBER
+    if kind == "pechat":
+        text = p.get("text", "")
+        k_in = C.clamp(tt / 0.3)
+        scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
+        return _v12_center_word_box(text, int(150 * scale), H * 0.5), AMBER
+    return None
+
+
 def TEXT_ZONES(t):
     """[(box_px, text_rgb), ...] — зоны текста на секунду t, ровно та геометрия, что рисуют
     sh_word/sh_pechat/sh_doc/sh_number/sh_plashki_gasnut/sh_golos_dorozhka(gap)/sh_okno(цитата) —
@@ -1405,9 +1449,10 @@ def TEXT_ZONES(t):
     elif kind == "number":
         value, top = p.get("value"), p.get("top")
         if value is not None:
-            out.append((_v12_center_word_box(str(value), 200, H * 0.5, track=0.02), AMBER))
-        if top:
-            out.append((_v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04), CREAM))
+            vbox, tbox = _number_boxes(value, top)   # круг6: value обрезан до верхнего края top
+            out.append((vbox, AMBER))
+            if tbox is not None:
+                out.append((tbox, CREAM))
     elif kind == "golos_dorozhka":
         gap, title = p.get("gap"), p.get("title")
         t0_, t1_ = p.get("t0"), p.get("t1")
