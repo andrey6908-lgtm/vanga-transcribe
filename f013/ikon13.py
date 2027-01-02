@@ -205,6 +205,28 @@ def _bell():
     return [("poly", [(0.25, 0.75), (0.75, 0.75), (0.68, 0.25), (0.32, 0.25)]), ("circleR", (0.5, 0.18), 0.06), ("lineD", [(0.4, 0.82), (0.6, 0.82)], 0.05)]
 def _comment_bubble():
     return [("poly", [(0.08, 0.15), (0.92, 0.15), (0.92, 0.7), (0.45, 0.7), (0.28, 0.92), (0.32, 0.7), (0.08, 0.7)])]
+# ПРАВКИ-1 разд. Б/IKON: 4 новых простых иконки по описанию (question_mark как общая заглушка
+# запрещён — эти рисуются отдельно, не "ближайшая из набора").
+def _price_tag():
+    return [("poly", [(0.12, 0.45), (0.5, 0.12), (0.88, 0.45), (0.88, 0.88), (0.12, 0.88)]),
+            ("circleR", (0.5, 0.3), 0.05),
+            ("line", [(0.72, 0.6), (0.72, 0.25)], 0.06), ("line", [(0.6, 0.38), (0.72, 0.22), (0.84, 0.38)], 0.06)]
+def _crane():
+    return [("line", [(0.2, 0.92), (0.2, 0.15)], 0.045), ("line", [(0.2, 0.92), (0.4, 0.92)], 0.045),
+            ("line", [(0.2, 0.2), (0.85, 0.35)], 0.045), ("line", [(0.2, 0.3), (0.55, 0.42)], 0.03),
+            ("lineD", [(0.78, 0.37), (0.78, 0.6)], 0.03), ("circleD", (0.78, 0.64), 0.04)]
+def _trowel():
+    return [("poly", [(0.25, 0.15), (0.85, 0.5), (0.25, 0.55)]), ("line", [(0.25, 0.35), (0.06, 0.9)], 0.06)]
+def _scaffolding():
+    shapes = [("line", [(0.12, 0.1), (0.12, 0.9)], 0.04), ("line", [(0.5, 0.1), (0.5, 0.9)], 0.04),
+              ("line", [(0.88, 0.1), (0.88, 0.9)], 0.04)]
+    for i in range(4):
+        yy = 0.18 + i * 0.22
+        shapes.append(("lineD", [(0.12, yy), (0.88, yy)], 0.03))
+    shapes.append(("lineD", [(0.12, 0.1), (0.5, 0.9)], 0.02))
+    shapes.append(("lineD", [(0.5, 0.1), (0.88, 0.9)], 0.02))
+    return shapes
+
 
 ICONS = {"flag_rf": _flag_rf, "flag_usa": _flag_usa, "arrow_hand": _arrow_hand, "clock_midnight": _clock_midnight,
          "glass_whole": _glass_whole, "glass_cracked": _glass_cracked, "stamp_forbidden": _stamp_forbidden,
@@ -216,7 +238,8 @@ ICONS = {"flag_rf": _flag_rf, "flag_usa": _flag_usa, "arrow_hand": _arrow_hand, 
          "weapons_crate": _weapons_crate, "wall": _wall, "vote_against": _vote_against, "newspaper_line": _newspaper_line,
          "weights": _weights, "head_silhouette": _head_silhouette, "person_rising": _person_rising,
          "nameplate_empty": _nameplate_empty, "lock": _lock, "bell": _bell, "comment_bubble": _comment_bubble,
-         "flags_row": _flags_row, "people_row": _people_row}
+         "flags_row": _flags_row, "people_row": _people_row,
+         "price_tag": _price_tag, "crane": _crane, "trowel": _trowel, "scaffolding": _scaffolding}
 
 
 def _star(cx, cy, r, s):

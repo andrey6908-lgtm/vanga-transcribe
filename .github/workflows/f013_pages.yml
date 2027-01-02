@@ -37,17 +37,28 @@ jobs:
           cd f013 && mkdir -p ../out_pdf
           for i in 1 2 3; do gh release download f013-src -R ${{ github.repository }} -p "eijournal_nazarbaev_1994.pdf" -p "pew_ussr_dissolution.pdf" -D ../out_pdf --clobber && break; sleep 15; done
           cd ../out_pdf
+          find_page() {   # $1=pdf $2=regex(python) -> печатает номер страницы (1, если не нашли)
+            python3 - "$1" "$2" <<'PYEOF'
+          import subprocess, re, sys
+          pdf, pat = sys.argv[1], sys.argv[2]
+          n = int(subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
+                   .split("Pages:")[1].split()[0])
+          found = 1
+          for p in range(1, n + 1):
+              txt = subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), pdf, "-"],
+                                    capture_output=True, text=True).stdout
+              if re.search(pat, txt, re.I):
+                  found = p; break
+          print(found)
+          PYEOF
+          }
           if [ -f eijournal_nazarbaev_1994.pdf ]; then
-            pdftotext -layout eijournal_nazarbaev_1994.pdf eij.txt
-            PAGE=$(grep -n "никто не пойдёт\|nobody will\|никто не" eij.txt | head -1 | cut -d: -f1 || true)
-            PAGE=${PAGE:-1}
+            PAGE=$(find_page eijournal_nazarbaev_1994.pdf "nobody will|никто не пойдёт|go anywhere")
             pdftoppm -png -r 150 -f "$PAGE" -l "$PAGE" eijournal_nazarbaev_1994.pdf eijournal_nazarbaev_1994
             mv eijournal_nazarbaev_1994-*.png eijournal_nazarbaev_1994.png 2>/dev/null || true
           fi
           if [ -f pew_ussr_dissolution.pdf ]; then
-            pdftotext -layout pew_ussr_dissolution.pdf pew.txt
-            PAGE=$(grep -n "bad thing\|dissolution of the Soviet Union" pew.txt | head -1 | cut -d: -f1 || true)
-            PAGE=${PAGE:-1}
+            PAGE=$(find_page pew_ussr_dissolution.pdf "bad thing|dissolution of the Soviet Union")
             pdftoppm -png -r 150 -f "$PAGE" -l "$PAGE" pew_ussr_dissolution.pdf pew_ussr_dissolution
             mv pew_ussr_dissolution-*.png pew_ussr_dissolution.png 2>/dev/null || true
           fi

@@ -37,6 +37,7 @@ import zvuk13
 import dver13
 import scena13 as SC   # слой «СЦЕНА» — контейнеры для источников низкого разрешения (30.12.2026)
 import tablo as TB      # сквозной предмет F013 — табло/зал/чемоданы + строка пластин (БРИФ-10)
+import dvumernoe as DV   # ПРАВКИ-1 разд. Б — настоящие 2D-рисунки вместо текстовых заглушек
 from core import SS
 
 W, H = 1920, 1080
@@ -694,19 +695,37 @@ def ov_dokument(ov, t, dur, frame):
     word = ov.get("word", "")
     if len(word) > 8: raise SystemExit("ДВИЖОК: dokument.word длиннее 8 букв (%r) — кадр %s" % (word, frame.get("id")))
     pos = ov.get("pos", "right"); half = ov.get("size") == "half"
-    cw = int(W * (0.44 if half else 0.46)); ch = int(cw * 440 / 640)
+    # ПРАВКИ-1 разд. В: окно 55-60% кадра (было ~46% — мелко/нечитаемо), показывает ВЫРЕЗКУ
+    # (box, доли исходника) под подсветку строки, не страницу целиком.
+    cw = int(W * (0.44 if half else 0.58)); ch = int(cw * 440 / 640)
     card = Image.new("RGB", (cw, ch), (225, 219, 203)); cd = ImageDraw.Draw(card)
     asset = ov.get("asset")
+    win_w, win_h = cw - 50, ch - 160
     if asset:
         path = resolve_asset(asset)
         if not path: raise SystemExit("ДВИЖОК: нет скана документа %r (кадр %s)" % (asset, frame.get("id")))
         full = Image.open(path).convert("RGB")
-        rect = ov.get("rect")
-        if rect:
-            scan = C.kb(full, 1.0, 0.75, rect.get("x", 0.5), rect.get("y", 0.5), (cw - 50, ch - 160))
+        box = ov.get("box")
+        if box:
+            bw_, bh_ = full.size
+            x0c, y0c, x1c, y1c = box
+            crop_full = full.crop((int(x0c * bw_), int(y0c * bh_), int(x1c * bw_), int(y1c * bh_)))
+            scan = C.cover(crop_full, (win_w, win_h), cx=0.5, cy=0.5)
         else:
-            scan = C.cover(full, (cw - 50, ch - 160), cx=0.5, cy=0.3)
+            rect = ov.get("rect")
+            if rect:
+                scan = C.kb(full, 1.0, 0.75, rect.get("x", 0.5), rect.get("y", 0.5), (win_w, win_h))
+            else:
+                scan = C.cover(full, (win_w, win_h), cx=0.5, cy=0.3)
         card.paste(scan, (25, 25))
+        hl_y = ov.get("highlight_y")
+        if hl_y is not None:
+            hk = C.clamp(t / 0.5)
+            hl_h = max(14, int(win_h * 0.09))
+            hy = 25 + int(win_h * C.clamp(hl_y)) - hl_h // 2
+            hl = Image.new("RGBA", (win_w, hl_h), (0, 0, 0, 0))
+            ImageDraw.Draw(hl).rectangle([0, 0, int(win_w * hk), hl_h], fill=(255, 214, 40, 130))
+            card2 = card.convert("RGBA"); card2.alpha_composite(hl, (25, hy)); card = card2.convert("RGB")
     if ov.get("perevod"):   # подпись-перевод — как подпись хроники/фото, кегль 32 (документированное исключение)
         for i, ln in enumerate(C.wrap(ov["perevod"], "serif_i", 32, cw - 90)[:2]):
             cd.text((45, ch - 74 + i * 36), ln, font=C.font("serif_i", 32), fill=(90, 86, 78))
@@ -741,6 +760,10 @@ def ov_dokument(ov, t, dur, frame):
         out = lit
     if word:
         lay = C.text_layer([word.upper()], "head", 70, C.WHITE, x0 + cw // 2, y0 - 50, "ms", 0.06, a=C.clamp(t / 0.3))
+        out = C.over(out, lay)
+    src_label = ov.get("source_label")
+    if src_label:   # ПРАВКИ-1 разд. В: подпись источника под окном
+        lay = C.text_layer([src_label], "head_l", 30, C.WHITE, x0 + cw // 2, y0 + ch + 28, "ms", 0.05, a=C.clamp(t / 0.3))
         out = C.over(out, lay)
     return out.convert("RGBA")
 
@@ -777,7 +800,7 @@ def ov_foto(ov, t, dur, frame):
 
 
 # ───────────────────────────────────────── karta (kolco|zona|liniya|ogon|treschina|ladon|punktir|zakras)
-LAND = (205, 198, 178); SEA = (52, 62, 78); COAST = (110, 108, 106)   # границы чуть темнее (п.7, 29.12, 3-й круг)
+LAND = (0x2a, 0x2e, 0x34); SEA = (0x15, 0x17, 0x1a); COAST = (0x3a, 0x3f, 0x47)   # ПРАВКИ-1 Г.7: палитра канала (было бежевая суша/синяя вода)
 KM_PER_DEG = 111.0
 # моря/океаны — подпись обязательна, если видны в окне (п.2, 29.12, 4-й круг)
 NAMED_SEAS = [("БАЛТИЙСКОЕ МОРЕ", 19.0, 58.5), ("ЧЁРНОЕ МОРЕ", 34.5, 43.0), ("БАРЕНЦЕВО МОРЕ", 40.0, 72.0),
@@ -1645,7 +1668,10 @@ def ov_titry(ov, t, dur, frame):
     lines = []
     for it in items: lines.extend(C.wrap(it, "head_r", px, maxw, 0.05) or [it])
     step = px * 1.5; total = len(lines) * step
-    frac = C.clamp(t / max(dur, 0.1)); y = (H + 40) - frac * (total + H + 80)
+    # ПРАВКИ-1 Е.2: титры идут поверх ТРЁХ планов подряд — прокрутка непрерывная по всему блоку
+    # (global_t0/global_dur), а не с нуля в каждом из трёх кадров.
+    gt = t + float(ov.get("global_t0", 0.0)); gdur = float(ov.get("global_dur", dur) or dur)
+    frac = C.clamp(gt / max(gdur, 0.1)); y = (H + 40) - frac * (total + H + 80)
     cx = W * 0.5 if pos == "center" else SAFE_X + 320
     anchor = "ms" if pos == "center" else "ls"
     for i, ln in enumerate(lines):
@@ -1760,9 +1786,67 @@ def ov_plashka_plastina(ov, t, dur, frame):
     return _plastina_overlay(ov, 0.045, t, dur, max_cells=40, default_zone="bl")
 
 
+# ───────────────────────────────────────── призыв пластинами (ПРАВКИ-1 разд. Е.1) — две строки
+# (7% и 4,5%), иконки комментарий/колокольчик подпрыгивают по очереди, держится до конца плана.
+def ov_prizyv_plastin(ov, t, dur, frame):
+    line1 = ov.get("line1", ""); line2 = ov.get("line2", "")
+    k = _fade_k(t, dur, 0.3, 0.2)
+    h1 = max(20, int(H * 0.07)); h2 = max(16, int(H * 0.045))
+    s1 = TB.stroka_plastin(line1.upper(), 0, 0, h1, t, max_cells=28)
+    s2 = TB.stroka_plastin(line2.upper(), 0, 0, h2, min(t, dur * 0.6), max_cells=44, t0=0.5)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    y1 = int(H * 0.70); y2 = y1 + h1 + 18
+    if k < 0.999:
+        for s in (s1, s2):
+            a = s.split()[3].point(lambda v: int(v * C.clamp(k)))
+            s.putalpha(a)
+    im.alpha_composite(s1, ((W - s1.width) // 2, y1))
+    im.alpha_composite(s2, ((W - s2.width) // 2, y2))
+    cyc = int(t / 0.5) % 2
+    bounce1 = 14 * abs(math.sin(t * 4)) if cyc == 0 else 0.0
+    bounce2 = 14 * abs(math.sin(t * 4)) if cyc == 1 else 0.0
+    cy0 = y2 + h2 + 90
+    c1 = I.ikon("comment_bubble", C.clamp(t / 0.3), W / 2 - 160, cy0 - bounce1, size=110, t=t, anim="pryzhok")
+    c2 = I.ikon("bell", C.clamp(t / 0.3), W / 2 + 160, cy0 - bounce2, size=110, t=t, anim="pryzhok")
+    if c1 is not None: im = C.over(im, c1)
+    if c2 is not None: im = C.over(im, c2)
+    return im
+
+
+# ───────────────────────────────────────── 2D (ПРАВКИ-1 разд. Б) — dvumernoe.py поверх живого
+# кадра (затемнён на 30%), окно ≤55% кадра, поля 96/54, зона — противоположная PLASHKA/CAP.
+def ov_dvad(ov, t, dur, frame):
+    fn = DV.FUNCTIONS.get(ov.get("fn"))
+    if fn is None:
+        return None
+    kk = C.clamp(t / max(dur, 0.1))
+    args = dict(ov.get("args") or {})
+    im2d = fn(t=kk, **args)
+    max_w = int(W * 0.55); max_h = int(H * 0.55)
+    scale = min(max_w / im2d.width, max_h / im2d.height)
+    im2d = im2d.resize((max(2, int(im2d.width * scale)), max(2, int(im2d.height * scale))), Image.LANCZOS)
+    # зона — противоположная plashka/bl (низ слева): кладём в верхнюю правую четверть по умолчанию,
+    # если plashka внизу слева нет — в нижнюю правую (дальше от центра текста CAP).
+    has_plashka_bl = any(o.get("type") == "tablo_plashka" for o in frame.get("overlays", []))
+    if has_plashka_bl:
+        x0 = W - SAFE_X - im2d.width; y0 = SAFE_Y + 40
+    else:
+        x0 = W - SAFE_X - im2d.width; y0 = H - SAFE_Y - im2d.height - 120
+    x0 = C.clamp(x0, SAFE_X, W - SAFE_X - im2d.width)
+    y0 = C.clamp(y0, SAFE_Y, H - SAFE_Y - im2d.height)
+    k = _fade_k(t, dur, 0.2, 0.2)
+    if k < 0.999:
+        a = im2d.split()[3].point(lambda v: int(v * C.clamp(k)))
+        im2d = im2d.copy(); im2d.putalpha(a)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    im.alpha_composite(im2d, (int(x0), int(y0)))
+    return im
+
+
 OVERLAY = {
     "plashka": ov_plashka, "slovo": ov_slovo, "chislo": ov_chislo, "dokument": ov_dokument, "foto": ov_foto,
     "tablo_slovo": ov_slovo_plastina, "tablo_chislo": ov_chislo_plastina, "tablo_plashka": ov_plashka_plastina,
+    "dvad": ov_dvad, "prizyv_plastin": ov_prizyv_plastin,
     "karta": ov_karta, "ikonka": ov_ikonka, "diagramma": ov_diagramma, "ramka": ov_ramka, "split": ov_split,
     "obraz_dver": ov_obraz_dver, "kartochki": ov_kartochki, "puzyr": ov_puzyr, "strelki": ov_strelki,
     "shkala": ov_shkala, "titry": ov_titry, "prizyv": ov_prizyv, "caption": ov_caption,
@@ -1771,7 +1855,7 @@ OVERLAY = {
 
 CAPTION_TYPES = {"caption", "foto", "ramka"}   # любой из них закрывает обязательную подпись (гейт gates13)
 
-DIM_BY_TYPE = {"obraz_dver": 0.6, "karta": 0.25, "dokument": 0.15, "titry": 0.4, "bloknot": 0.5}
+DIM_BY_TYPE = {"obraz_dver": 0.6, "karta": 0.25, "dokument": 0.15, "titry": 0.4, "bloknot": 0.5, "dvad": 0.3}
 MAX_BASE_DIM = 0.65
 
 

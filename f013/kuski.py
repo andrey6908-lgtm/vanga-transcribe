@@ -79,6 +79,78 @@ ALIASES = {  # метка в РАСКАДРОВКЕ -> ключ секции в 
     'kur': 'kur25b',
 }
 
+# ──────────────────────────────────────────────── ПРАВКИ-1/ПРАВКИ-2 (02.01.2027, после smoke)
+# Точные построчные замены текста РАСКАДРОВКИ — каждая делается ТОЛЬКО на строке своей реплики
+# (header — начало строки), чтобы не задеть совпадающие подстроки в других репликах.
+LINE_OVERRIDES = [
+    # Г2: запрещённый спуск флага gorBBC:b1 -> gorAP g6 (новая таблица ПРАВКИ-2)
+    ('18:', 'V:gorBBC:b1', 'V:gorAP:1:05-1:08'),
+    # gorAP — новые секунды по точной таблице ПРАВКИ-2 (направленные замены, не коды)
+    ('1:', 'V:gorAP:1:03-1:06', 'V:gorAP:1:03-1:05'),
+    ('9:', 'V:gorAP:0:27-0:31', 'V:gorAP:0:54-0:58'),
+    ('11:', 'V:gorAP:1:14-1:18', 'V:gorAP:0:43-0:46'),
+    ('21:', 'V:gorAP:0:41-0:45', 'V:gorAP:0:37-0:41'),
+    ('66:', 'V:gorAP:1:18-1:21', 'V:gorAP:1:12-1:14'),
+    ('80:', 'V:gorAP:1:06-1:09', 'V:gorAP:1:01-1:03'),
+    # Г3: put25 исключён целиком — замены по таблице режиссёра
+    ('42:', 'V:put25:1:18:14-1:18:18', 'V:kur:0:00-0:04'),
+    ('42:', 'P:putin_03 отпечаток', 'P:putin_01 отпечаток'),
+    ('43Q', 'V:put25:1:18:50-1:18:54 без звука', 'P:putin_03 отпечаток'),
+    ('43Q', 'V:put25:1:18:40-1:18:44|SLOVO', 'V:msk:0:35-0:39|SLOVO'),
+    ('91:', 'V:put25:1:18:40-1:18:44 — занято в 43Q; V:put25:1:18:58-1:19:02', 'V:kur:1:20-1:24'),
+    ('102:', 'V:put25:1:18:50-1:18:54 (второй показ)', 'V:kur:2:45-2:49'),
+    # Г4: говорящие в камеру (riga влогер / mnsk вокс-поп) — замены по таблице режиссёра
+    ('69:', 'V:riga:r6', 'V:riga:8:40-8:44'),
+    ('70:', 'V:mnsk:n4', 'V:alm26:8:40-8:44'),
+    ('61:', 'V:mnsk:n3', 'V:msk:2:10-2:14'),
+    ('71:', 'V:mnsk:n5', 'V:mnsk:n3'),
+    ('72:', 'V:riga:r7', 'V:riga:11:00-11:04'),
+    ('75:', 'V:mnsk:n1 — занято; V:mnsk:n2 — занято; V:riga:r13 — нет, это Рига; V:mnsk:6:00-6:04 общий план без лиц (проверить по пробе; иначе alm26:z12)', 'V:mnsk:n2 (второй показ)'),
+    # Е.4: vokzAP реп.111 (2:05-2:09) — второй показ w3 уже был дважды, заменить на vokzD
+    ('111:', 'V:vokzAP:2:05-2:09', 'V:vokzD:1:10-1:14'),
+    # ПРАВКИ-2: пауза после V87 — d0, не d1 (второй показ) (уникальная строка, header не нужен)
+    ('', 'V:dw22:d1 (второй показ)|CHISLO:24.02.2022', 'V:dw22:d0|CHISLO:24.02.2022'),
+]
+
+
+def apply_line_overrides(text):
+    lines = text.split('\n')
+    applied, missed = [], []
+    for i, line in enumerate(lines):
+        for header, old, new in LINE_OVERRIDES:
+            if lines[i].startswith(header) and old in lines[i]:
+                lines[i] = lines[i].replace(old, new, 1)
+                applied.append((header, old, new))
+    done = {(h, o) for h, o, _ in applied}
+    for header, old, new in LINE_OVERRIDES:
+        if (header, old) not in done:
+            missed.append((header, old, new))
+    return '\n'.join(lines), applied, missed
+
+
+# gorBBC/mnsk/dw22 — коды (b*/n*/d*) переопределены ЦЕЛИКОМ новой таблицей ПРАВКИ-2 (старые
+# секунды из КУСКИ-РЕЖИССЁР.md для этих меток больше не используются).
+PIECES_OVERRIDE = {
+    'gorBBC': {'b2': (14.0, 17.0), 'b3': (30.0, 32.0), 'b4': (115.0, 119.0), 'b5': (126.0, 130.0),
+               'b6': (132.0, 135.0), 'b7': (120.0, 124.0), 'b8': (142.0, 144.0)},
+    'mnsk': {'n1': (126.0, 128.0), 'n2': (70.0, 74.0), 'n3': (8.0, 12.0), 'n4': (14.0, 16.0),
+             'n5': (130.0, 132.0)},
+    'dw22': {'d0': (0.0, 2.0), 'd1': (7.0, 9.0), 'd2': (9.0, 12.0), 'd3': (18.0, 22.0),
+             'd4': (25.0, 28.0), 'd5': (28.0, 31.0), 'd6': (55.0, 59.0), 'd7': (76.0, 80.0),
+             'd8': (88.0, 91.0), 'd9': (104.0, 106.0), 'd10': (125.0, 127.0)},
+}
+
+# Г1: кропы логотипов (top, bottom, left, right) — перекрывают кроп из таблицы «Источники».
+CROP_OVERRIDE = {
+    'vokzAP': (0.10, 0.0, 0.0, 0.12),
+    'mnsk': (0.12, 0.0, 0.0, 0.0),
+    'dw22': (0.10, 0.0, 0.0, 0.0),
+    'tbi19': (0.09, 0.0, 0.0, 0.0),
+    'gorBBC': (0.08, 0.26, 0.0, 0.0),
+    'gorAP': (0.10, 0.0, 0.0, 0.0),
+}
+
+
 
 def load_pieces(text):
     """КУСКИ-РЕЖИССЁР.md -> {section_key: {код: (s0, s1)}} (кроме vokz/Вокзалы —
@@ -178,20 +250,26 @@ def sh(cmd):
 
 
 def ffprobe_first_pts(path, seek):
-    """Фактический pts_time первого видеокадра после быстрого сика -ss seek
-    (тот же способ, каким сикает ffmpeg -c copy) — 'фактическое начало'."""
-    cmd = ['ffprobe', '-v', 'error', '-ss', f'{max(seek, 0):.3f}', '-i', path,
-           '-select_streams', 'v:0', '-read_intervals', '%+#1',
-           '-show_entries', 'frame=pts_time', '-of', 'csv=p=0']
+    """Фактический pts_time keyframe, на который реально сядет демуксер при -ss seek -c copy —
+    'фактическое начало' куска. ВАЖНО (найдено 02.01 на разборе смещений): этот ffprobe НЕ
+    поддерживает отдельный флаг -ss (другая сборка) — он молча падал, и cut_start всегда был
+    просто равен запрошенному seek (отсюда систематическое смещение кусков на листах). Рабочий
+    способ — -read_intervals "{seek}%+#1": ffprobe сам сидит на ближайший keyframe <= seek и
+    отдаёт его pts_time."""
+    cmd = ['ffprobe', '-v', 'error', '-read_intervals', f'{max(seek, 0):.3f}%+#1',
+           '-select_streams', 'v:0', '-show_entries', 'frame=pts_time,key_frame',
+           '-of', 'csv=p=0', path]
     r = sh(cmd)
     out = r.stdout.strip().splitlines()
     for line in out:
         line = line.strip()
-        if line:
-            try:
-                return float(line)
-            except ValueError:
-                continue
+        if not line:
+            continue
+        parts = line.split(',')
+        try:
+            return float(parts[-1])
+        except ValueError:
+            continue
     return seek
 
 
@@ -220,9 +298,17 @@ def main():
 
     raskadrovka = open(os.path.join(DOCS, 'РАСКАДРОВКА.md'), encoding='utf-8').read()
     kuski_doc = open(os.path.join(DOCS, 'КУСКИ-РЕЖИССЁР.md'), encoding='utf-8').read()
+    raskadrovka, _applied, missed = apply_line_overrides(raskadrovka)
+    if missed:
+        print('ПРАВКИ не нашли строку (проверить текст РАСКАДРОВКИ):', missed)
 
     sources = load_sources(raskadrovka)
+    for lbl, crop in CROP_OVERRIDE.items():
+        if lbl in sources:
+            sources[lbl]['crop'] = crop
     pieces = load_pieces(kuski_doc)
+    for lbl, codes in PIECES_OVERRIDE.items():
+        pieces[lbl] = codes
     plans = split_into_plans(raskadrovka)
     reqs, unresolved = collect_cut_requests(plans, sources, pieces)
 

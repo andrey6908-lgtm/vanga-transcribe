@@ -334,8 +334,12 @@ def _cell_img(ch_a, ch_b, frac, cell_w, cell_h, color=WHITE, lit=True):
 
 # ── волна набора / гашение / зажигание ──────────────────────────────────────
 ALPHABET = list("АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ0123456789 ·-")
-WAVE_GAP = 0.04     # задержка волны на ячейку, с
-FLIP_DUR = 0.10     # один переворот, с (в диапазоне 0,08-0,12 — середина)
+LETTERS_ALPHABET = list("АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ")
+DIGITS_ALPHABET = list("0123456789")
+NO_CYCLE_CHARS = set(" ·")   # ПРАВКИ-1 А.2: пробел и «·» не перебираются
+WAVE_GAP = 0.025    # задержка волны на ячейку, с (ПРАВКИ-1 А.2: было 0,04 — слишком долго)
+FLIP_DUR = 0.06     # один переворот, с
+NABOR_BUDGET = 0.45  # вся волна набора укладывается в это время от начала плана (ПРАВКИ-1 А.2)
 
 
 def _rng_for(word, i):
@@ -343,9 +347,14 @@ def _rng_for(word, i):
 
 
 def _char_sequence(word, i, target):
+    """ПРАВКИ-1 А.2: ≤4 промежуточных знака; пробел и «·» не перебираются (сразу целевой);
+    буквенная ячейка перебирает только буквы, цифровая — только цифры."""
+    if target in NO_CYCLE_CHARS or target == "":
+        return [target]
     rng = _rng_for(word, i)
-    n_rand = rng.randint(3, 8)
-    seq = [rng.choice(ALPHABET) for _ in range(n_rand)]
+    pool = DIGITS_ALPHABET if target.isdigit() else LETTERS_ALPHABET
+    n_rand = rng.randint(2, 4)
+    seq = [rng.choice(pool) for _ in range(n_rand)]
     seq.append(target)
     return seq
 
@@ -353,12 +362,15 @@ def _char_sequence(word, i, target):
 def nabor(word, t0, t, cells):
     """Анимация набора волной: word — целевой текст (дополняется пробелами/обрезается до cells
     ячеек), t0 — момент начала волны (с), t — текущее время (с). Возвращает список длиной cells:
-    (ch_a, ch_b, frac) — вход для _cell_img."""
+    (ch_a, ch_b, frac) — вход для _cell_img. ПРАВКИ-1 А.2: вся волна укладывается в NABOR_BUDGET
+    от t0 (задержка на ячейку ужимается для длинных строк, чтобы не вылезать за бюджет)."""
     text = (word or "")[:cells].ljust(cells, " ")
+    n = max(1, cells)
+    gap = WAVE_GAP if (n - 1) * WAVE_GAP + FLIP_DUR <= NABOR_BUDGET else max(0.0, (NABOR_BUDGET - FLIP_DUR) / max(1, n - 1))
     out = []
     for i in range(cells):
         target = text[i]
-        cell_t0 = t0 + i * WAVE_GAP
+        cell_t0 = t0 + i * gap
         local = t - cell_t0
         if local < 0:
             out.append((" ", " ", 0.0))

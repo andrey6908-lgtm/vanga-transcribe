@@ -27,6 +27,17 @@ def _ov_texts(frame):
         for it in ov.get("items", []) or []: out.append((ov["type"], str(it if isinstance(it, str) else it.get("text", ""))))
         for p in ov.get("points", []) or []:
             if isinstance(p, dict) and p.get("name"): out.append((ov["type"], str(p["name"])))
+        # ПРАВКИ-1 разд. Д: текст внутри dvumernoe-аргументов (dvad) — тоже проверяем на техтекст
+        if ov.get("type") == "dvad":
+            for v in (ov.get("args") or {}).values():
+                if isinstance(v, str):
+                    out.append(("dvad", v))
+                elif isinstance(v, (list, tuple)):
+                    for it in v:
+                        if isinstance(it, str):
+                            out.append(("dvad", it))
+                        elif isinstance(it, (list, tuple)) and it and isinstance(it[-1], str):
+                            out.append(("dvad", it[-1]))
     return out
 
 
@@ -361,8 +372,12 @@ def gate_repeat(frames, bad):
         photo_cnt[fn] += 1
         open_photo[fn] = t1
 
+    # ПРАВКИ-1 разд. Д: реп. 101-106 — таблица-рекап специально повторяет более ранние SLOVO
+    # (второй показ) по тем же словам нескольких людей разом; это допустимо, не считаем.
+    EXEMPT_RECAP = {"101", "102", "103", "104", "105", "106"}
     for f in frames_sorted:
         t0, t1 = float(f["t0"]), float(f["t1"]); base = f.get("base", {})
+        recap = str(f.get("n")) in EXEMPT_RECAP
         if base.get("type") == "photo" and base.get("asset"): bump_photo(base["asset"], t0, t1)
         if base.get("type") == "video" and base.get("asset"):
             key = (base["asset"], round(float(base.get("s0", 0.0)) / 2.0))   # ±2с — бакет по 2с
@@ -370,6 +385,7 @@ def gate_repeat(frames, bad):
         for ov in f.get("overlays", []):
             t = ov["type"]; series = bool(ov.get("series"))
             if t == "obraz_dver": continue   # исключение — его слово/п.3: разрешено больше 2 раз
+            if recap and t in ("tablo_slovo", "tablo_chislo", "tablo_plashka", "ikonka"): continue
             if t == "plashka": bump("plashka", ov.get("text") or (ov.get("who"), ov.get("where"), ov.get("when")), t0, t1, series)
             elif t == "slovo": bump("slovo", ov.get("text"), t0, t1, series)
             elif t == "ikonka":
@@ -389,6 +405,14 @@ def gate_repeat(frames, bad):
             elif t == "tablo_plashka": bump("tablo_plashka", ov.get("text"), t0, t1, series)
             elif t == "diagramma_2d" or (t == "chislo" and ov.get("mode") in ("listki", "lenta")):
                 bump("dvad_2d", ov.get("text") or ov.get("desc") or tuple(ov.get("items") or ov.get("years") or []), t0, t1, series)
+            elif t == "dvad":
+                fn = ov.get("fn")
+                if fn == "schetchik_dney": continue   # ПРАВКИ-1 Д: счётчик с нарастанием — один элемент
+                def _hashify(v):
+                    if isinstance(v, dict): return tuple(sorted((k, _hashify(x)) for k, x in v.items()))
+                    if isinstance(v, (list, tuple)): return tuple(_hashify(x) for x in v)
+                    return v
+                bump("dvad", (fn, _hashify(ov.get("args") or {})), t0, t1, series)
     for bucket, c in cnt.items():
         for ident, n in c.items():
             if ident and n > 2: bad.append("ПОВТОР ≤2 (%s): %r — %d раз на фильм" % (bucket, ident, n))
@@ -441,6 +465,7 @@ def gate_caption_required(frames, bad):
     (решение режиссёра 29.12, 6-й круг, п.2)."""
     for f in frames:
         if f.get("base", {}).get("type") not in ("photo", "video"): continue
+        if str(f.get("n")) == "titry": continue   # ПРАВКИ-1 Е.2: титры — без CAP и без плашки, намеренно
         ovs = f.get("overlays", [])
         golos = f.get("kind") == "golos"
         def _counts(ov):

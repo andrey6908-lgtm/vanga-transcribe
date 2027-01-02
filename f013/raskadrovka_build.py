@@ -275,6 +275,14 @@ PHOTO_MOTION = {
 }
 
 
+# Г6: фото с людьми в рост — наезд по центру срезает лицо (видны ноги/торс); кадрировать по
+# верхней трети (crop_y=0.0 — якорь сверху источника).
+PHOTO_CROP_TOP = {
+    'nazarbaev_msu_1994_01', 'nazarbaev_msu_1994_02', 'zhirinovsky_1991_02',
+    'nazarbaev_05', 'biden_01', 'lukashenko_2025_04',
+}
+
+
 def resolve_photo_base(spec):
     """'P:filename слово слово' -> base dict фото."""
     rest = spec[2:] if spec.startswith('P:') else spec
@@ -286,6 +294,8 @@ def resolve_photo_base(spec):
     for k, v in PHOTO_MOTION.items():
         if k in desc:
             motion = v; break
+    if fname in PHOTO_CROP_TOP:
+        return {'type': 'photo', 'asset': fname, 'motion': motion, 'crop_y': 0.0}
     return {'type': 'photo', 'asset': fname, 'motion': motion}
 
 
@@ -362,7 +372,7 @@ ICON_KEYWORDS = {
     'бюллетень': 'ballot_box', 'урна': 'ballot_box', 'стена': 'wall', 'стекло': 'glass_whole',
     'разбит': 'glass_cracked', 'бумажная лента': 'film_reel', 'телетайп': 'typewriter',
     'кольцо': 'ballot_box',
-    'флажок': 'flags_row', 'флажки': 'flags_row', 'флаги': 'flags_row',
+    'флаж': 'flags_row',   # стем «флаж» ловит флажок/флажки/флажка/флажков
     'табличка': 'nameplate_empty', 'вывеска': 'nameplate_empty',
     'стул': 'two_chairs', 'трибуна': 'nameplate_empty',
     'анкета': 'paper_sheet', 'блокнот': 'paper_sheet', 'листок': 'paper_sheet',
@@ -370,8 +380,12 @@ ICON_KEYWORDS = {
     'маятник': 'dial_face', 'осколки': 'glass_cracked',
     'круглый стол': 'two_chairs', 'громкоговоритель': 'bell',
     'телефон на штативе': 'film_reel', 'мост': 'handshake',
+    # ПРАВКИ-1: знак вопроса — ПРЯМОЕ совпадение (не общая заглушка, запрещённая по тексту);
+    # 4 новые простые иконки по смыслу (ikon13.py: price_tag/crane/trowel/scaffolding).
+    'знак вопроса': 'question_mark', 'ценник': 'price_tag', 'кран поднимает': 'crane',
+    'мастерок': 'trowel', 'леса': 'scaffolding',
 }
-ICON_FALLBACK = 'question_mark'
+ICON_FALLBACK = None   # question_mark как общая заглушка запрещён (ПРАВКИ-1) — см. icons_fallback
 
 
 def build_overlays(overlays_str, sound_str, base, is_vrezka, scans_map, report):
@@ -398,13 +412,19 @@ def build_overlays(overlays_str, sound_str, base, is_vrezka, scans_map, report):
         elif kind == 'PLASHKA':
             out.append({'type': 'tablo_plashka', 'text': body, 'frac_h': 0.045, 'zone': 'bl'})
         elif kind == 'DOK':
-            file_code = body.split(':', 1)[0].strip()
+            parts = body.split(':')
+            file_code = parts[0].strip()
+            what = parts[1].strip() if len(parts) > 1 else ''
             asset = scans_map.get(file_code)
             if not asset:
                 report['unresolved_overlays'].append('DOK:' + file_code + ' (скан не найден)')
             ov = {'type': 'dokument', 'pos': 'right', 'style': 'podlet'}
             if asset:
                 ov['asset'] = asset
+                box, hy = dok_box_for(file_code, what)
+                if box:
+                    ov['box'] = box; ov['highlight_y'] = hy
+                ov['source_label'] = DOK_SOURCE_LABEL.get(file_code, file_code)
             out.append(ov)
         elif kind == 'KARTA':
             out.append(build_karta(body))
@@ -416,19 +436,67 @@ def build_overlays(overlays_str, sound_str, base, is_vrezka, scans_map, report):
                     name = icon_name; break
             if name is None:
                 report['icons_fallback'].append(body)
-                name = ICON_FALLBACK
+                name = 'paper_sheet'   # нейтральный резерв (НЕ question_mark — он запрещён как общая заглушка)
             # "desc" — исходный текст IKON:... для гейта (БРИФ-10 п.3: повтор считается "по
             # точному тексту", а не по тому, какая иконка библиотеки его рисует — иконок в
             # наборе меньше, чем уникальных замыслов, см. icons_fallback/decided_by_default).
             out.append({'type': 'ikonka', 'name': name, 'desc': body})
         elif kind == '2D':
-            out.append(build_2d(body))
+            out.append(build_2d(body, report))
         elif kind == 'DIAG':
             if base.get('type') == 'video':
                 out.append({'type': 'diagramma', 'asset': base.get('asset'), 's0': base.get('s0', 0.0)})
         elif kind == 'CAP':
             out.append({'type': 'caption', 'who': body})
     return out
+
+
+# ПРАВКИ-1 разд. В: координаты вырезок (доли ширины/высоты исходника) по скану; несколько
+# вариантов на файл — выбираются по ключевым словам поля "что" (DOK:file:что:действие).
+DOK_BOXES = {
+    'IF1': [
+        (('шапка', 'дата', '18:03', '18 : 03'), (0.12, 0.09, 0.76, 0.135), 0.5),
+        (('чемодан', 'губерни'), (0.13, 0.195, 0.70, 0.285), 0.5),
+        (('лучше', 'хуже'), (0.13, 0.29, 0.70, 0.35), 0.5),
+    ],
+    'IF2': [((), (0.12, 0.09, 0.76, 0.16), 0.5)],
+    'ZAP': [
+        (('лист 1 верх', 'великие события'), (0.0, 0.02, 1.0, 0.22), 0.5),
+        (('лист 1 низ', 'лист 1 нижняя'), (0.0, 0.33, 1.0, 0.50), 0.5),
+        (('лист 2', '2040'), (0.0, 0.55, 1.0, 0.78), 0.5),
+        (('оба листка',), (0.0, 0.02, 1.0, 0.80), 0.5),
+    ],
+    'POST': [((), (0.0, 0.0, 1.0, 0.25), 0.5)],
+}
+for _c in ('FON19', 'FON25', 'ZAK', 'RFE', 'EUR', 'TASS', 'VM', 'RIA', 'GAZ', 'RTVI'):
+    DOK_BOXES[_c] = [
+        (('заголовок',), (0.0, 0.06, 1.0, 0.28), 0.5),
+        (('цитата', 'вырезка', 'строка'), (0.0, 0.28, 1.0, 0.50), 0.5),
+    ]
+# EIJ/PEW/LEN — без точных координат в ПРАВКИ-1 (проверить на пробе), простейший вариант по
+# умолчанию: верхняя половина страницы.
+for _c in ('EIJ', 'PEW', 'LEN'):
+    DOK_BOXES[_c] = [((), (0.05, 0.08, 0.95, 0.55), 0.5)]
+
+DOK_SOURCE_LABEL = {
+    'IF1': 'Интерфакс, 05.09.1991', 'IF2': 'Интерфакс', 'ZAP': 'записка, публикация Telegram',
+    'POST': 'пост в Telegram', 'FON19': 'Фонтанка, 2019', 'FON25': 'Фонтанка, 2025',
+    'ZAK': 'Известия, 2011', 'RFE': 'RFE/RL, 2012', 'EUR': 'Euronews, 2014',
+    'TASS': 'ТАСС, 13.12.2016', 'VM': 'Вечерняя Москва', 'RIA': 'РИА, 2023',
+    'GAZ': 'Газета.Ru', 'RTVI': 'RTVI, 2025', 'EIJ': 'Eurasian Integration Journal, 1994',
+    'PEW': 'Pew Research Center', 'LEN': 'Lenta.ru, 17.12.1999',
+}
+
+
+def dok_box_for(file_code, what):
+    opts = DOK_BOXES.get(file_code)
+    if not opts:
+        return None, 0.5
+    low = what.lower()
+    for keys, box, hy in opts:
+        if keys and any(k in low for k in keys):
+            return box, hy
+    return opts[0][1], opts[0][2]
 
 
 def build_karta(desc):
@@ -447,18 +515,105 @@ def build_karta(desc):
     return {'type': 'karta', 'style': 'kolco', 'points': [{'lon': 37.62, 'lat': 55.75, 'name': 'москва'}], 'desc': desc}
 
 
-def build_2d(desc):
+NUM_RE = re.compile(r'-?\d+[.,]?\d*')
+
+
+def _nums(s):
+    return [float(x.replace(',', '.')) for x in NUM_RE.findall(s)]
+
+
+def build_2d(desc, report=None):
+    """ПРАВКИ-1 разд. Б: сопоставить '2D:...' с функцией dvumernoe.py по смыслу (ближайшая,
+    если точного совпадения нет — записать в отчёт)."""
     low = desc.lower()
-    if 'лент' in low or 'отматыва' in low or 'перемот' in low:
-        return {'type': 'chislo', 'mode': 'lenta', 'years': []}
-    if 'листк' in low or 'карточ' in low or 'календар' in low:
-        return {'type': 'chislo', 'mode': 'listki', 'items': [desc[:20]]}
-    if 'стрелк' in low:
-        return {'type': 'strelki'}
-    # ov_shkala (f009) — шкала ГОДОВ на линии, не проценты/весы; ov_volna требует rect —
-    # ни то, ни другое не подходит под "2D:шкала 0-100"/"весы" F013 без рискованной достройки
-    # обязательных полей (решено по умолчанию: обе — тоже kartochki, см. ниже).
-    return {'type': 'kartochki', 'items': [desc[:20]]}
+    nums = _nums(desc)
+
+    def dvad(fn, **args):
+        return {'type': 'dvad', 'fn': fn, 'args': args}
+
+    if 'сложение столбиком' in low or re.search(r'\d+\s*\+\s*\d+\s*=\s*\d+', desc):
+        a, b, s = (nums + [0, 0, 0])[:3]
+        return dvad('slozhenie', a=int(a), b=int(b), s=int(s))
+    if 'секундомер' in low:
+        sec = nums[-1] if nums else 2.6
+        return dvad('sekundomer', sec=sec)
+    if 'тот же счётчик' in low or 'счётчик дней' in low:
+        stop = int(nums[-1]) if nums else None
+        return dvad('schetchik_dney', nums=[4, 100, 1000], stop=stop)
+    if 'таблица сверки' in low:
+        filled = 'заполн' in low or 'второй показ' in low
+        return dvad('tablica_sverki', filled=filled)
+    if 'весы' in low:
+        parts = re.split(r'/| и ', desc.split('2D:')[-1]) if False else desc.split()
+        return dvad('vesy', left='БЕДА', right='БЛАГО')
+    if 'шкала' in low:
+        m = re.search(r'«([^»]*≈?\s*(\d+)[^»]*)»', desc)
+        label = 'РОССИЯ'
+        mm = re.search(r'«([^0-9»]+)', desc)
+        if mm:
+            label = mm.group(1).strip(' ,:').upper()[:14]
+        val = nums[-1] if nums else 50.0
+        return dvad('shkala', marks=[(val, label)], active=label)
+    if 'две графы' in low or 'две стрелки расходятся' in low:
+        m = re.findall(r'([А-ЯЁA-Z][^✓—/]*?)\s*(✓|—)', desc)
+        if len(m) >= 2:
+            (a, va), (b, vb) = m[0], m[1]
+            return dvad('dve_grafy', a=a.strip(), b=b.strip(), va=(va == '✓'), vb=(vb == '✓'))
+        return dvad('dve_grafy', a='А', b='Б', va=True, vb=False)
+    if 'лучше' in low and 'хуже' in low:
+        return dvad('strelki_luchshe_huzhe')
+    if 'две карточки' in low:
+        items = re.findall(r'«([^»]+)»', desc)
+        return dvad('dve_kartochki', texts=(items or ['3–4 ДНЯ — НЕ СБЫЛОСЬ', '15 ЛЕТ — ?'])[:2])
+    if 'три пометки' in low or 'пять названий' in low or ('окно поиска' in low):
+        items = re.split(r'·|—|,', desc.split(':', 1)[-1])
+        return dvad('spisok_pechat', items=[x.strip()[:24] for x in items if x.strip()][:5])
+    if 'телетайп' in low:
+        m = re.search(r'\d{1,2}:\d{2}', desc)
+        return dvad('teletayp', text=m.group(0) if m else desc[-8:])
+    if 'рука обводит' in low or 'карандаш ведёт' in low:
+        return dvad('ruka_obvodit')
+    if 'стена экранов' in low:
+        return dvad('stena_ekranov', n=12)
+    if 'бюллетень' in low:
+        return dvad('byulleten')
+    if 'пятнадцать флажков' in low or 'флажки стоят порознь' in low or 'четыре флажка' in low or 'пять флажков' in low:
+        n = int(nums[0]) if nums else 5
+        return dvad('flazhki', n=n, gasnut=('гаснут' in low or 'остаётся один' in low))
+    if 'два флага' in low:
+        return dvad('dva_flaga')
+    if 'линейка возраста' in low:
+        return dvad('lineyka_vozrasta')
+    if 'линия времени' in low:
+        pts = [int(x) for x in nums]
+        labs = re.findall(r'[А-ЯЁ]{3,}', desc)
+        return dvad('liniya_vremeni', points=pts or [1999, 2022, 2025], labels=(labs or ['A', 'B', 'C'])[:len(pts or [1999, 2022, 2025])] or ['A', 'B', 'C'])
+    if 'листок календаря' in low:
+        ns = [int(x) for x in nums] or [5, 6]
+        return dvad('kalendar_list', n_top=ns[0], n_under=ns[-1])
+    if 'двадцать листков' in low:
+        return dvad('listki_kalendarya20')
+    if 'лент' in low or 'отматыва' in low or 'перемот' in low or 'пролистывается' in low:
+        ns = [int(x) for x in nums] or [1994, 2014]
+        return dvad('lenta_let', y0=ns[0], y1=ns[-1])
+    if 'годы' in low and 'столбиком' in low:
+        ns = [int(x) for x in nums] or [1791, 1871, 1917]
+        return dvad('liniya_vremeni', points=ns, labels=[str(n) for n in ns])
+    if 'колонка' in low or 'графа' in low:
+        return dvad('dve_grafy', a='СТРОИЛИ', b='ПУГАЛИ', va=True, vb=False)
+    if report is not None:
+        report.setdefault('dvad_fallback', []).append(desc)
+    return dvad('spisok_pechat', items=[desc[:30]])
+
+
+def load_titry_lines(scenario_text):
+    """ПРАВКИ-1 Е.2: 'Титры источников' из СЦЕНАРИЙ-v3.md, разбить по ';' на строки."""
+    m = re.search(r'## Титры источников\s*\n+(.+?)\n\n', scenario_text, re.S)
+    if not m:
+        return ['Титры источников не найдены — проверить СЦЕНАРИЙ-v3.md']
+    text = m.group(1).strip()
+    parts = re.split(r';\s*', text)
+    return [p.strip().rstrip('.') for p in parts if p.strip()]
 
 
 def load_scans_map(raskadrovka_text):
@@ -490,9 +645,15 @@ def main():
     raskadrovka_text = open(os.path.join(DOCS, 'РАСКАДРОВКА.md'), encoding='utf-8').read()
     kuski_text = open(os.path.join(DOCS, 'КУСКИ-РЕЖИССЁР.md'), encoding='utf-8').read()
     scenario_text = open(os.path.join(DOCS, 'СЦЕНАРИЙ-v3.md'), encoding='utf-8').read()
+    raskadrovka_text, overrides_applied, overrides_missed = K.apply_line_overrides(raskadrovka_text)
 
     sources = K.load_sources(raskadrovka_text)
+    for lbl, crop in K.CROP_OVERRIDE.items():
+        if lbl in sources:
+            sources[lbl]['crop'] = crop
     pieces = K.load_pieces(kuski_text)
+    for lbl, codes in K.PIECES_OVERRIDE.items():
+        pieces[lbl] = codes
     kuski_idx = load_kuski_index()
     scans_map = load_scans_map(raskadrovka_text)
     marks = load_timing_stub(scenario_text)
@@ -540,6 +701,38 @@ def main():
             pos_in_doc = plan_pos
         plan_pos = pos_in_doc
         block = block_for_pos(pos_in_doc)
+
+        if pid == '112':   # ПРАВКИ-1 Е.1: призыв — два окна (SPLIT), надпись пластинами в 2 строки
+            t0r, t1r = span_by_pid.get('112', (t_cursor, t_cursor + 13.6))
+            left, _ = resolve_video_base('sz91:0:00-0:04', sources, pieces, kuski_idx, report['unresolved_base'], report)
+            right, _ = resolve_video_base('est91:0:25-0:29', sources, pieces, kuski_idx, report['unresolved_base'], report)
+            base = {'type': 'split', 'left': left or {'type': 'none'}, 'right': right or {'type': 'none'}}
+            ov = {'type': 'prizyv_plastin', 'line1': 'ДЕКАБРЬ 1991. ГДЕ ВЫ БЫЛИ?',
+                  'line2': 'Напишите в комментариях · Подпишитесь на канал'}
+            frames.append({'id': '112_0', 't0': round(t0r, 3), 't1': round(t1r, 3), 'block': block,
+                           'kind': 'hronika', 'n': pid, 'base': base, 'overlays': [ov], 'sounds': []})
+            t_cursor = t1r
+            continue
+
+        if pid == 'titry':   # ПРАВКИ-1 Е.2: три плана по 3,3с + настоящие бегущие титры (не заглушка)
+            titry_text = load_titry_lines(scenario_text)
+            # mnsk 0:08-0:12 (не 0:10-0:14 из ПРАВКИ-1 Е.2) — переиспользуем уже нарезанный n3
+            # (реп.71, ПРАВКИ-2), чтобы не резать отдельный кусок ради 2 секунд сдвига.
+            segs = [('riga', '2:00', '2:04'), ('mnsk', '0:08', '0:12'), ('vokzD', '3:00', '3:04')]
+            seg_dur = 3.3; total = seg_dur * len(segs)
+            t0_block = t_cursor
+            for i, (lbl, s0s, s1s) in enumerate(segs):
+                b, _ = resolve_video_base('%s:%s-%s' % (lbl, s0s, s1s), sources, pieces, kuski_idx,
+                                           report['unresolved_base'], report)
+                ov = {'type': 'titry', 'items': titry_text, 'pos': 'center',
+                      'global_t0': i * seg_dur, 'global_dur': total}
+                frames.append({'id': 'titry_%d' % i, 't0': round(t0_block + i * seg_dur, 3),
+                               't1': round(t0_block + (i + 1) * seg_dur, 3), 'block': block,
+                               'kind': 'hronika', 'n': pid, 'base': b or {'type': 'none'},
+                               'overlays': [ov], 'sounds': [], 'no_caption': True})
+            t_cursor = t0_block + total
+            continue
+
         shots = [parse_shot_bracket(b) for b in SHOT_RE.findall(ptext)]
         if not shots:
             continue
