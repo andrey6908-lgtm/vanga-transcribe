@@ -35,100 +35,6 @@
   "t1": 6.0,
   "block": 0,
   "base": {
-   "type": "none"
-  },
-  "overlays": [
-   {
-    "type": "karta",
-    "ramka": "texas",
-    "tochki": [
-     {"name": "Брайан / Реллис", "lon": -96.37, "lat": 30.67, "kolco": true}
-    ],
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P03",
-  "t0": 6.0,
-  "t1": 9.0,
-  "block": 0,
-  "base": {
-   "type": "none"
-  },
-  "overlays": [
-   {
-    "type": "karta",
-    "ramka": "usa",
-    "tochki": [
-     {"name": "Брайан / Реллис", "lon": -96.37, "lat": 30.67, "kolco": true}
-    ],
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P04",
-  "t0": 9.0,
-  "t1": 12.0,
-  "block": 0,
-  "base": {
-   "type": "none"
-  },
-  "overlays": [
-   {
-    "type": "reshetka",
-    "vid": "almaz",
-    "faza": 0.0,
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P05",
-  "t0": 12.0,
-  "t1": 15.0,
-  "block": 0,
-  "base": {
-   "type": "none"
-  },
-  "overlays": [
-   {
-    "type": "reshetka",
-    "vid": "perehod",
-    "faza": 0.5,
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P06",
-  "t0": 15.0,
-  "t1": 18.0,
-  "block": 0,
-  "base": {
-   "type": "none"
-  },
-  "overlays": [
-   {
-    "type": "reshetka",
-    "vid": "grafit",
-    "faza": 0.0,
-    "at": 0.0,
-    "until": 3.0
-   }
-  ]
- },
- {
-  "id": "P07",
-  "t0": 18.0,
-  "t1": 21.0,
-  "block": 0,
-  "base": {
    "type": "video",
    "asset": "5EQzu9Wz250.mp4",
    "s0": 1.0,
@@ -146,9 +52,29 @@
   ]
  },
  {
-  "id": "P08",
-  "t0": 21.0,
-  "t1": 24.0,
+  "id": "P03",
+  "t0": 6.0,
+  "t1": 9.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "ramka": "texas",
+    "tochki": [
+     {"name": "Брайан / Реллис", "lon": -96.37, "lat": 30.67, "kolco": true}
+    ],
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P04",
+  "t0": 9.0,
+  "t1": 12.0,
   "block": 0,
   "base": {
    "type": "photo",
@@ -171,9 +97,29 @@
   ]
  },
  {
-  "id": "P09",
-  "t0": 24.0,
-  "t1": 27.0,
+  "id": "P05",
+  "t0": 12.0,
+  "t1": 15.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "karta",
+    "ramka": "usa",
+    "tochki": [
+     {"name": "Брайан / Реллис", "lon": -96.37, "lat": 30.67, "kolco": true}
+    ],
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P06",
+  "t0": 15.0,
+  "t1": 18.0,
   "block": 0,
   "base": {
    "type": "video",
@@ -197,9 +143,27 @@
   ]
  },
  {
-  "id": "P10",
-  "t0": 27.0,
-  "t1": 30.0,
+  "id": "P07",
+  "t0": 18.0,
+  "t1": 21.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "reshetka",
+    "vid": "almaz",
+    "faza": 0.0,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P08",
+  "t0": 21.0,
+  "t1": 24.0,
   "block": 0,
   "base": {
    "type": "video",
@@ -220,9 +184,27 @@
   ]
  },
  {
-  "id": "P11",
-  "t0": 30.0,
-  "t1": 33.0,
+  "id": "P09",
+  "t0": 24.0,
+  "t1": 27.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "reshetka",
+    "vid": "perehod",
+    "faza": 0.5,
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P10",
+  "t0": 27.0,
+  "t1": 30.0,
   "block": 0,
   "base": {
    "type": "video",
@@ -238,6 +220,24 @@
     "type": "oblozhka",
     "zagolovok": "алмазы не вечны",
     "nomer": "сценарий № 1",
+    "at": 0.0,
+    "until": 3.0
+   }
+  ]
+ },
+ {
+  "id": "P11",
+  "t0": 30.0,
+  "t1": 33.0,
+  "block": 0,
+  "base": {
+   "type": "none"
+  },
+  "overlays": [
+   {
+    "type": "reshetka",
+    "vid": "grafit",
+    "faza": 0.0,
     "at": 0.0,
     "until": 3.0
    }
