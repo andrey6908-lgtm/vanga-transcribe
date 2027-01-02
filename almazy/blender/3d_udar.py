@@ -28,7 +28,10 @@ def build():
     c.setup_render(TOTAL_FRAMES)
     c.setup_world_ink()
     c.add_vignette()
-    c.add_lights()
+    key, rim = c.add_lights()
+    # сцена в мм (свет у _common рассчитан на метровый масштаб — иначе пересвет)
+    key.data.energy = 12.0
+    rim.data.energy = 6.0
     cam = c.add_camera()
     cam.data.lens = 70
 
@@ -67,7 +70,7 @@ def build():
     bsdf.inputs["Emission Strength"].keyframe_insert(data_path="default_value", frame=1)
     bsdf.inputs["Emission Strength"].default_value = 0.0
     bsdf.inputs["Emission Strength"].keyframe_insert(data_path="default_value", frame=CONTACT)
-    bsdf.inputs["Emission Strength"].default_value = 9.0
+    bsdf.inputs["Emission Strength"].default_value = 3.0
     bsdf.inputs["Emission Strength"].keyframe_insert(data_path="default_value", frame=CONTACT + 6)
     bsdf.inputs["Emission Strength"].default_value = 0.0
     bsdf.inputs["Emission Strength"].keyframe_insert(data_path="default_value", frame=CONTACT + 22)

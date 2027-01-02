@@ -22,7 +22,9 @@ FLASH_2 = 186
 
 def make_cutter():
     import bpy
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 10, 0))
+    # половина extent (24/2=12) чуть за нулевую плоскость — вырезает y>=0,
+    # маленький нахлёст (-0.02) убирает точное совпадение граней в bool
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 11.98, 0))
     cutter = bpy.context.active_object
     cutter.scale = (24, 24, 24)
     cutter.name = "Cutter"
