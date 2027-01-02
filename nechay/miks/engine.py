@@ -309,8 +309,11 @@ def _triptych_b_roll(bgspec, tt, d, t):
         i1 = (i0 + max(1, len(catalog) // 2)) % len(catalog)
         k0, s0 = catalog[i0]
         k1, s1 = catalog[i1]
-        left = _base(Kn.live(("vid", k0, s0, {}), 0.6, 2.0), t)
-        right = _base(Kn.live(("vid", k1, s1, {}), 0.6, 2.0), t)
+        # tt/d реальные (те же, что у центра) — боковины ЖИВЫЕ (едут вместе с планом), не один
+        # застывший кадр (круг правки, прогон 53308433398: Г13 std=16.3 повторялся один в один —
+        # признак статичного кадра без движения Кен-Бёрнса)
+        left = _base(Kn.live(("vid", k0, s0, {"zoom": 0.12, "move": "in"}), tt, d), t)
+        right = _base(Kn.live(("vid", k1, s1, {"zoom": 0.12, "move": "out"}), tt, d), t)
     else:   # каталог пуст (кусок целиком на интервью, b-roll нет) — тёмные боковины, не дубль центра
         left = right = Image.new("RGB", (side_w, H), GRAPHITE)
     canvas = Image.new("RGB", (W, H), GRAPHITE)
@@ -541,12 +544,15 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     _note("word", t0, trick)
     im = _live_bg(bg, tt, d)
     im = _base(im, t, strength=0.12)
-    im = _v12_darken(im, 0.58)   # раздел 6 п.2/Г8 (прогон 53305189550): 0.30 давал std 7-14/Г12
-    # и контраст 2.7-4.5/Г8 на ярком карпатском материале — «мягкое затемнение» СТИЛЬ-ПАСПОРТ.md
-    # п.4 («контраст >=4.5:1 через мягкое затемнение») должно реально держать обе цифры
+    im = _v12_darken(im, 0.18)   # круг правки (прогон 53308433398): 0.58 ГЛОБАЛЬНО давило Г15
+    # («доля пустого фона» — слишком много кадра стало плоским тёмным) — лёгкое общее затемнение,
+    # контраст/Г12 держит ЛОКАЛЬНАЯ тень под текстом ниже (soft_shade), не весь кадр.
     px = max(100, min(px, 160))
     yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
     part_text, tt2, d2 = _word_part_for(text, px, tt, d)
+    box = _v12_center_word_box(part_text, px, yy)
+    im = _soft_shade(im, box, opacity=0.72, feather=110)   # доп. локальная тень (Г8/Г12: Г12 ищет
+    # самый гладкий блок ГДЕ УГОДНО в кадре — тень под текстом даёт низкий std именно там)
     k = C.clamp(min(tt2 / 0.25, (d2 - tt2) / 0.25, 1.0))
     return _v12_center_word(im, part_text, px=px, y=yy, k=k).convert("RGB")
 
@@ -558,11 +564,11 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
     _note("pechat", t0, "titr_zamena_pechati")
     im = _live_bg(bg, tt, d)
     im = _base(im, t)
-    im = _v12_darken(im, 0.58)   # раздел 6 п.2/Г8 — см. то же примечание у sh_word
+    im = _v12_darken(im, 0.18)   # см. примечание у sh_word (круг правки, прогон 53308433398)
     k_in = C.clamp(tt / 0.3)
     scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
     box = _v12_center_word_box(text, int(150 * scale), H * 0.5)
-    im = _soft_shade(im, box)
+    im = _soft_shade(im, box, opacity=0.72, feather=110)
     lay = C.text_layer([text.upper()], "head", int(150 * scale), AMBER, W / 2, H * 0.5, "ms", 0.03, a=k_in)
     im = C.over(im.convert("RGB"), lay)
     if year:
@@ -745,9 +751,9 @@ def sh_plashki_gasnut(tt, d, t, bg, items, **_):
     _note("plashki_gasnut", t - tt, "plashki_gasnut_yantar")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     im = _base(im, t)
-    im = _v12_darken(im, 0.58)   # раздел 6 п.2/Г8 — см. то же примечание у sh_word
+    im = _v12_darken(im, 0.18)   # см. примечание у sh_word (круг правки, прогон 53308433398)
     box = _v12_center_word_box(" · ".join(items), 90, H * 0.5)
-    im = _soft_shade(im, box)
+    im = _soft_shade(im, box, opacity=0.72, feather=110)
     lay = C.text_layer([" · ".join(items).upper()], "head", 90, AMBER, W / 2, H * 0.5, "ms", 0.03)
     return C.over(im.convert("RGB"), lay).convert("RGB")
 
