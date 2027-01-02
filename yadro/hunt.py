@@ -10,6 +10,7 @@ hunt/<mode>/get/. По образцу f001/hunt.py (f001/ не трогать �
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -107,9 +108,10 @@ def delat_get(nomera):
         is_video = (it.get("mime") or "").startswith("video")
         # фото — через кэш миниатюр Викисклада шириной ≤2560 px (оригиналы отдаются медленно и с отказами 429)
         urls = [url]
-        if not is_video and it.get("thumb") and "/480px-" in it["thumb"]:
+        m_px = re.search(r"/(\d+)px-", it.get("thumb") or "")
+        if not is_video and m_px:      # миниатюра бывает 480px или 500px — берём любую ширину
             wpx = min(2560, int(it.get("w") or 2560))
-            urls = [it["thumb"].split("?")[0].replace("/480px-", "/%dpx-" % wpx), url]
+            urls = [it["thumb"].split("?")[0].replace("/%spx-" % m_px.group(1), "/%dpx-" % wpx), url]
             if ext in (".png", ".tif", ".tiff"):
                 urls[0] += "" if urls[0].endswith(".jpg") else ".jpg"
                 ext = ".jpg"
