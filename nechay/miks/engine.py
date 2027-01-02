@@ -42,6 +42,7 @@ title/golos_dorozhka/...) берут соседние кадры и словар
 кускам, где ракадровка физически даёт 2-3 разных клипа на один интервал)."""
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -68,8 +69,9 @@ from v12_miks2 import (                                                         
     _finish as _v12_finish, soft_shade as _soft_shade, _darken as _v12_darken,
     _caption_plate as _v12_caption_plate, _center_word as _v12_center_word,
     _center_word_box as _v12_center_word_box, _caption_box as _v12_caption_box,
+    _text_w as _v12_text_w,
     t_zoom_punch as _t_zoom_punch, t_letterbox as _t_letterbox, t_parallax as _t_parallax,
-    t_bw_hit as _t_bw_hit, t_gazeta as _t_gazeta, t_doc_screenshot as _t_doc_screenshot,
+    t_bw_hit as _t_bw_hit, t_gazeta as _t_gazeta,
     t_number as _t_number,
 )
 from v03_zhivopis import _paint as _paint_filter                                  # noqa: E402
@@ -154,11 +156,91 @@ def _rank(kind, t0):
 
 
 # приёмы vid-ротации (раздел 2 брифа): база — teal-orange+зерно ВСЕГДА; каждый 3-й подряд vid
-# дополнительно получает приём из этого списка (по кругу). «Триптих» заменён повтором «зум-удар»
-# (см. докстринг — единичный источник vid-кадра не даёт материала для трёх разных планов).
+# дополнительно получает приём из этого списка (по кругу). Круг правки (раздел 7, лист K2
+# 47e8efd): «триптих» восстановлен как РЕАЛЬНЫЙ приём (раньше — заглушка, повтор «зум-удар») —
+# теперь настоящий триптих с каталогом b-roll куска, см. _triptych_b_roll ниже.
 VID_ROTATION = ["zoom_udar", "shirokiy_239", "parallax_portret", "zhivopis_udar",
-                "zoom_udar", "obescvechivanie_udar", "vspyshka_teplaya"]
+                "triptych_b_roll", "obescvechivanie_udar", "vspyshka_teplaya"]
 DOC_ROTATION = ["gazeta_vyhod", "screenshot_istochnika"]
+
+# ── ГОВОРЯЩАЯ ГОЛОВА ВО ВЕСЬ КАДР ≤3 РАЗ НА КУСОК (раздел 7 п.1) ────────────────────────────────
+_INTERVIEW_FULLFRAME_CAP = 3
+
+
+def _vid_id_of(key):
+    """«V001_575p0.mp4» -> «V001»; «carpathians_drone_cf4IBzeZO3g_120p0.mp4» ->
+    «carpathians_drone_cf4IBzeZO3g» (отрезаем суффикс clip(): "_<секунда с p вместо точки>.mp4")."""
+    return re.sub(r"_[\d.]+p[\d]*\.mp4$", "", str(key or ""))
+
+
+def _is_interview(key):
+    """говорящая голова/интервью — источники «V001», «V014» и т.п. (раздел 7 п.1: «любая сцена
+    V001 и прочих интервью»); b-roll имеет описательный слаг (carpathians_drone_..., elections_..."""
+    return bool(re.match(r"^V\d", _vid_id_of(key)))
+
+
+_BROLL_CATALOG_CACHE = None
+
+
+def _broll_catalog():
+    """каталог b-roll куска (раздел 7 п.2: «каталог всего куска и фильма» — простейшее прочтение
+    в пределах Kn.SHOTS ЭТОГО куска: другие куски фильма ещё не в памяти этого процесса/рендера,
+    раскладывать весь фильм ради одного боковина — за рамками этого круга, отмечено в докладе) —
+    список (key, src) уникальных НЕ-интервью vid-планов, по одному на сцену (vid_id)."""
+    global _BROLL_CATALOG_CACHE
+    if _BROLL_CATALOG_CACHE is not None:
+        return _BROLL_CATALOG_CACHE
+    seen = {}
+    for r in Kn.SHOTS:
+        if r[1] != "vid":
+            continue
+        key = r[2].get("key")
+        if not key or _is_interview(key):
+            continue
+        seen.setdefault(_vid_id_of(key), (key, r[2].get("src", 0.0)))
+    _BROLL_CATALOG_CACHE = list(seen.values())
+    return _BROLL_CATALOG_CACHE
+
+
+_INTERVIEW_BASE_RANK_CACHE = {}
+
+
+def _interview_base_rank(t0):
+    """номер (с нуля) плана t0 среди интервью-планов, которые И ТАК не получили бы приём по
+    правилу «каждый 3-й» (т.е. кандидаты на «говорящая голова во весь кадр») — чистая функция
+    Kn.SHOTS, как _rank."""
+    key = round(t0, 3)
+    if key in _INTERVIEW_BASE_RANK_CACHE:
+        return _INTERVIEW_BASE_RANK_CACHE[key]
+    n = -1
+    rank = -1
+    found = -1
+    for r in Kn.SHOTS:
+        if r[1] != "vid":
+            continue
+        n += 1
+        if n % 3 == 2:   # этому плану и так достанется приём из VID_ROTATION — не кандидат
+            continue
+        if not _is_interview(r[2].get("key")):
+            continue
+        rank += 1
+        if abs(r[0] - t0) < 1e-6:
+            found = rank
+    _INTERVIEW_BASE_RANK_CACHE[key] = found
+    return found
+
+
+def _prev_vid_scene_same(t0):
+    """True, если план, идущий НЕПОСРЕДСТВЕННО перед планом t0, — тоже vid той же сцены (vid_id)
+    (раздел 7 п.1: «никогда два плана подряд из одной сцены»)."""
+    rows = Kn.SHOTS
+    for i, r in enumerate(rows):
+        if abs(r[0] - t0) < 1e-6:
+            if i == 0:
+                return False
+            pr = rows[i - 1]
+            return pr[1] == "vid" and _vid_id_of(pr[2].get("key")) == _vid_id_of(r[2].get("key"))
+    return False
 
 _REGISTRY = []   # (t0, kind, trick) — наполняется по ходу отрисовки/репорта, для Г16
 
@@ -212,9 +294,38 @@ def _vspyshka_teplaya(bgspec, tt, d, t):
     return im
 
 
+def _triptych_b_roll(bgspec, tt, d, t):
+    """триптих (раздел 7 п.1-2): центр — план bgspec (≥45% ширины), по бокам — ДВА РАЗНЫХ b-roll
+    источника из каталога куска (_broll_catalog), не тот же говорящий план ещё раз. Детерминировано
+    по t0 (секунда начала плана), не по текущему t — иначе боковины «мигали» бы разным материалом
+    внутри одного и того же плана от кадра к кадру."""
+    catalog = _broll_catalog()
+    center = _base(_live_bg(bgspec, tt, d), t)
+    cw = int(W * 0.46)   # центр >=45% (Г13)
+    side_w = (W - cw) // 2   # бока по 27% каждый (>=22%, Г13)
+    t0 = t - tt
+    if catalog:
+        i0 = int(t0 * 3) % len(catalog)
+        i1 = (i0 + max(1, len(catalog) // 2)) % len(catalog)
+        k0, s0 = catalog[i0]
+        k1, s1 = catalog[i1]
+        left = _base(Kn.live(("vid", k0, s0, {}), 0.6, 2.0), t)
+        right = _base(Kn.live(("vid", k1, s1, {}), 0.6, 2.0), t)
+    else:   # каталог пуст (кусок целиком на интервью, b-roll нет) — тёмные боковины, не дубль центра
+        left = right = Image.new("RGB", (side_w, H), GRAPHITE)
+    canvas = Image.new("RGB", (W, H), GRAPHITE)
+    canvas.paste(left.convert("RGB").resize((side_w, H), Image.LANCZOS), (0, 0))
+    canvas.paste(center.convert("RGB").resize((cw, H), Image.LANCZOS), (side_w, 0))
+    canvas.paste(right.convert("RGB").resize((side_w, H), Image.LANCZOS), (side_w + cw, 0))
+    dd = ImageDraw.Draw(canvas)
+    dd.line([(side_w, 0), (side_w, H)], fill=AMBER, width=3)
+    dd.line([(side_w + cw, 0), (side_w + cw, H)], fill=AMBER, width=3)
+    return canvas
+
+
 _VID_FN = {"zoom_udar": _zoom_udar, "shirokiy_239": _shirokiy_239, "parallax_portret": _parallax_portret,
            "zhivopis_udar": _zhivopis_udar, "obescvechivanie_udar": _obescvechivanie_udar,
-           "vspyshka_teplaya": _vspyshka_teplaya}
+           "vspyshka_teplaya": _vspyshka_teplaya, "triptych_b_roll": _triptych_b_roll}
 
 def _vid_trick(kind, bgspec, tt, d, t0):
     """ДЕТЕРМИНИРОВАНО по _rank (раздел выше) — без мутабельного состояния «сколько вспышек уже
@@ -223,11 +334,20 @@ def _vid_trick(kind, bgspec, tt, d, t0):
     несёт «вспышка_тёплая» лишь 1 раз из 7 — при шаге «каждый 3-й подряд vid» это примерно раз в
     21 vid-кадр (~45-60 с при средней длине кадра 2-3 с), естественно держит лимит ≤6/60с (гейт
     Г16) без ручной подстройки; если реальный прогон K2 покажет превышение — чинить частоту в
-    VID_ROTATION, не счётчиком по ходу рендера."""
+    VID_ROTATION, не счётчиком по ходу рендера.
+    Раздел 7 п.1 (круг правки — лист K2 47e8efd, «фильм+фильтр+надпись»): говорящая голова во весь
+    кадр (trick=«teal_grain_baza» на интервью-источнике, раз этому плану по every-3rd ничего не
+    досталось) — не более _INTERVIEW_FULLFRAME_CAP раз на кусок и никогда два плана подряд из
+    одной сцены; переполнение/нарушение соседства — принудительно «triptych_b_roll» (реальный
+    композит с другим материалом, не ещё один отфильтрованный план того же лица)."""
     n = _rank(kind, t0)
     trick = "teal_grain_baza"
     if n % 3 == 2:   # каждый 3-й подряд vid — доп. приём (раздел 2 брифа)
         trick = VID_ROTATION[(n // 3) % len(VID_ROTATION)]
+    if kind == "vid" and trick == "teal_grain_baza" and _is_interview(bgspec[1]):
+        rank_ih = _interview_base_rank(t0)
+        if rank_ih < 0 or rank_ih >= _INTERVIEW_FULLFRAME_CAP or _prev_vid_scene_same(t0):
+            trick = "triptych_b_roll"
     _note(kind, t0, trick)
     return trick
 
@@ -242,15 +362,28 @@ def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.
     return im.convert("RGB")
 
 
+def _cap_saturation(im, cap=0.6):
+    """раздел 7 п.6: перенасыщенные холодные фото-пейзажи — насыщенность ВСЕГО кадра <=cap (не
+    только тон 160-200°, как в _warm_cool_fix — общий потолок для любого цвета), «как стоковое
+    фото» не должно читаться."""
+    hsv = np.asarray(im.convert("HSV"), np.float32)
+    s = hsv[:, :, 1] / 255.0
+    if float(s.max()) <= cap:
+        return im
+    hsv[:, :, 1] = np.minimum(s, cap) * 255.0
+    return Image.fromarray(hsv.clip(0, 255).astype(np.uint8), "HSV").convert("RGB")
+
+
 def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move="in", bw_=None,
             word_=None, t_word=0.3, dark=0.0, light=True, **_):
     """фото — та же база, что vid (раздел 2 брифа не даёт фото отдельной строки — простейшее
-    прочтение: фото ведём как живой план без ротации оверлеев, Кен-Бёрнс уже встроен в Kn.live)."""
+    прочтение: фото ведём как живой план без ротации оверлеев, Кен-Бёрнс уже встроен в Kn.live).
+    Раздел 7 п.6 (лист K2, ~75,5с — перенасыщенный холодный пейзаж): насыщенность кадра <=0,6."""
     bgspec = ("foto", key, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, dark=dark))
     t0 = t - tt
     _note("foto", t0, "teal_grain_baza")
     im = _live_bg(bgspec, tt, d)
-    return _base(im, t).convert("RGB")
+    return _cap_saturation(_base(im, t)).convert("RGB")
 
 
 # ═══════════════════════════════════════════════════════════════════════════ okno
@@ -289,6 +422,55 @@ def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None, *
 
 
 # ═══════════════════════════════════════════════════════════════════════════ doc
+def _doc_page_sepia(page):
+    """страница документа в сепии (раздел 7 п.4: «ВЫХОД ГАЗЕТЫ и СКРИНШОТ ИСТОЧНИКА — оба в сепии;
+    белые страницы/бело-синие карточки запрещены, сепия убирает бирюзу ссылок») — тот же рецепт
+    тона, что t_gazeta (variants/v12_miks2.py), применён и к «screenshot_istochnika»."""
+    try:
+        im = Kn.doc_img(page)
+    except Exception:
+        im = Kn.doc_img("S001_unian_2008_view.png")
+    g = im.convert("L")
+    return Image.merge("RGB", (g.point(lambda v: min(255, int(v * 1.05 + 20))),
+                                g.point(lambda v: int(v * 0.90 + 10)),
+                                g.point(lambda v: int(v * 0.68 + 4))))
+
+
+def _screenshot_card_box(page, tt, d):
+    """геометрия карточки «скриншот источника» — ОДНА реализация для рисовальщика и для Г9
+    (FRAME_ELEMENTS): целиком в кадре с полями >=40 px (круг правки раздела 7 — старая геометрия
+    v12_miks2.t_doc_screenshot давала x1 до 2630 px при широких скриншотах, вне кадра 1920 px,
+    см. прогон 53305189550/Г9)."""
+    sep = _doc_page_sepia(page)
+    w, h = sep.size
+    ph = int(H * 0.62)
+    pw = int(w * ph / h)
+    if pw > int(W * 0.55):
+        pw = int(W * 0.55)
+        ph = int(pw * h / w)
+    k_in = C.seg(tt, 0.0, 0.5)
+    x_rest = max(40, min(W - pw - 40, int(W * 0.70 - pw / 2)))
+    x0 = int(x_rest + (W - x_rest) * (1 - C.out_cubic(k_in)))
+    x0 = max(40, min(W - pw - 40, x0))
+    y0 = (H - ph) // 2
+    return sep, (pw, ph), (x0, y0)
+
+
+def _t_doc_screenshot_sepia(row, tt, d, t):
+    """скриншот источника — сепия + URL·дата одной строкой внизу (раздел 7 п.4), вместо белой
+    bело-синей карточки из variants/v12_miks2.t_doc_screenshot (не импортируется этим кругом)."""
+    bg = row.get("bg")
+    base = _base(_live_bg(bg, tt, d), t) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    sep, (pw, ph), (x0, y0) = _screenshot_card_box(row.get("page"), tt, d)
+    card = sep.resize((pw, ph), Image.LANCZOS).convert("RGBA")
+    sh, pad = C.shadow_box(card.size, 24, 150)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lay.paste(sh, (x0 - pad, y0 - pad))
+    lay.alpha_composite(card, (x0, y0))
+    out = C.over(base, lay)
+    return _v12_caption_plate(out, row.get("text"))
+
+
 def _doc_trick(bg, page, text, tt, d, t, t0):
     n = _rank("doc", t0)
     trick = DOC_ROTATION[n % len(DOC_ROTATION)]
@@ -296,7 +478,7 @@ def _doc_trick(bg, page, text, tt, d, t, t0):
     row = dict(bg=bg, page=page, text=text)
     if trick == "gazeta_vyhod":
         return _t_gazeta(row, tt, d, t)
-    return _t_doc_screenshot(row, tt, d, t)
+    return _t_doc_screenshot_sepia(row, tt, d, t)
 
 
 def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, cy=0.2, scale=0.9,
@@ -312,6 +494,44 @@ WORD_ROTATION = ["slovo_udar_yantar_centr", "slovo_udar_yantar_niz"]   # гей�
 # у "word" в исходной раскадровке нет деления на техники (раздел 2 таблицы не даёт отдельной строки),
 # поэтому минимальная ротация из двух положений текста (центр/нижняя треть) — чтобы не упереться в
 # "slovo_udar_yantar" >2 раза на минуту при 3-4 словах-ударах подряд по фильму.
+_MAX_CAPTION_PX_W = 1728   # раздел 7 п.3: «строка шире 1728 px при кегле 100 px» — порог ширины
+
+
+def _split_long_caption(text, px):
+    """раздел 7 п.3: надпись ОДНОЙ строкой; если строка шире _MAX_CAPTION_PX_W — не переносить (две
+    строки запрещены), а резать ПО ВРЕМЕНИ на две последовательные надписи. Точка разреза — «·»,
+    если есть в тексте (по смыслу, как в примере координатора «со времён князя Владимира ·
+    виноват не власть, а народ»); иначе — пробел ближе к середине строки."""
+    f = C.font("head", int(px * C.SS))
+    w = _v12_text_w(text.upper(), f) / C.SS
+    if w <= _MAX_CAPTION_PX_W:
+        return (text,)
+    if " · " in text:
+        i = text.index(" · ")
+        return (text[:i].strip(), text[i + 3:].strip())
+    words = text.split(" ")
+    if len(words) < 2:
+        return (text,)
+    half = len(text) / 2.0
+    pos, best_i, best_d = 0, 1, None
+    for i, wd in enumerate(words[:-1]):
+        pos += len(wd) + 1
+        dlt = abs(pos - half)
+        if best_d is None or dlt < best_d:
+            best_d, best_i = dlt, i + 1
+    return (" ".join(words[:best_i]).strip(), " ".join(words[best_i:]).strip())
+
+
+def _word_part_for(text, px, tt, d):
+    """какая из (1 или 2) последовательных надписей активна на tt внутри плана длиной d, и её
+    собственные локальные (tt,d) для анимации появления/ухода — раздел 7 п.3."""
+    parts = _split_long_caption(text, px)
+    if len(parts) == 1:
+        return parts[0], tt, d
+    half = d / 2.0
+    if tt < half:
+        return parts[0], tt, half
+    return parts[1], tt - half, d - half
 
 
 def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
@@ -326,8 +546,9 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     # п.4 («контраст >=4.5:1 через мягкое затемнение») должно реально держать обе цифры
     px = max(100, min(px, 160))
     yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
-    k = C.clamp(min(tt / 0.25, (d - tt) / 0.25, 1.0))
-    return _v12_center_word(im, text, px=px, y=yy, k=k).convert("RGB")
+    part_text, tt2, d2 = _word_part_for(text, px, tt, d)
+    k = C.clamp(min(tt2 / 0.25, (d2 - tt2) / 0.25, 1.0))
+    return _v12_center_word(im, part_text, px=px, y=yy, k=k).convert("RGB")
 
 
 def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
@@ -602,7 +823,8 @@ def TEXT_ZONES(t):
         trick = WORD_ROTATION[n % len(WORD_ROTATION)]
         px = max(100, min(p.get("px", 150), 160))
         yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
-        out.append((_v12_center_word_box(text, px, yy), AMBER))
+        part_text, _, _ = _word_part_for(text, px, tt, d)
+        out.append((_v12_center_word_box(part_text, px, yy), AMBER))
     elif kind == "pechat":
         text = p.get("text", "")
         k_in = C.clamp(tt / 0.3)
@@ -645,28 +867,23 @@ def TEXT_ZONES(t):
 
 
 def _doc_card_box(page, tt, d, tech):
-    """bbox карточки документа (Г9) — та же геометрия, что t_gazeta/t_doc_screenshot
-    (variants/v12_miks2.py), без загрузки картинки: размеры страницы нужны только для пропорции,
-    Kn.doc_img кэширует чтение."""
+    """bbox карточки документа (Г9) — та же геометрия, что реально рисуют t_gazeta (variants/
+    v12_miks2.py, импорт) и _t_doc_screenshot_sepia (наша обёртка, раздел 7 п.4)."""
+    if tech != "gazeta_vyhod":
+        _, (pw, ph), (x0, y0) = _screenshot_card_box(page, tt, d)
+        return x0, y0, x0 + pw, y0 + ph
     try:
         im = Kn.doc_img(page)
     except Exception:
         im = Kn.doc_img("S001_unian_2008_view.png")
     w, h = im.size
-    if tech == "gazeta_vyhod":
-        ph = int(H * 0.60); pw = int(w * ph / h)
-        k_in = C.seg(tt, 0.0, 0.45); k_out = C.seg(tt, max(0.0, d - 0.4), d)
-        rot = Image.new("L", (pw, ph)).rotate(-5.0, resample=Image.BICUBIC, expand=True)
-        rw, rh = rot.size
-        x0 = W // 2 - rw // 2
-        y0 = int(H * 0.48 - rh * 0.5 + H * 0.55 * (1 - C.out_cubic(k_in)) - H * 0.7 * C.in_out(k_out))
-        return x0, y0, x0 + rw, y0 + rh
-    ph = int(H * 0.65); pw = int(w * ph / h)
-    k_in = C.seg(tt, 0.0, 0.5)
-    x0 = int(W * 0.72 - pw * (1 - C.out_cubic(k_in)) * 0.9) if pw < W else W - pw
-    x0 = max(-pw + 200, min(W - 200, x0))
-    y0 = (H - ph) // 2
-    return x0, y0, x0 + pw, y0 + ph
+    ph = int(H * 0.60); pw = int(w * ph / h)
+    k_in = C.seg(tt, 0.0, 0.45); k_out = C.seg(tt, max(0.0, d - 0.4), d)
+    rot = Image.new("L", (pw, ph)).rotate(-5.0, resample=Image.BICUBIC, expand=True)
+    rw, rh = rot.size
+    x0 = W // 2 - rw // 2
+    y0 = int(H * 0.48 - rh * 0.5 + H * 0.55 * (1 - C.out_cubic(k_in)) - H * 0.7 * C.in_out(k_out))
+    return x0, y0, x0 + rw, y0 + rh
 
 
 def FRAME_ELEMENTS(t):
@@ -688,10 +905,14 @@ def FRAME_ELEMENTS(t):
 
 
 def TRIPTYCH_ZONES(t):
-    """[box_px, ...] — триптих этим кругом НЕ в ротации VID_ROTATION (докстринг модуля: «K2
-    триптих не использует»); чистая функция — пуста, пока приём не появится в реальной ротации
-    какого-то куска (следующий круг, если понадобится)."""
-    return []
+    """[box_px, ...] — три региона триптиха (left/center/right) на секунду t, если активный приём
+    в этот момент — «triptych_b_roll» (раздел 7, см. _triptych_b_roll: центр 46% по центру кадра,
+    бока по 27%, та же геометрия, что рисует сам композит)."""
+    if TRICK_AT(t) != "triptych_b_roll":
+        return []
+    cw = int(W * 0.46)
+    side_w = (W - cw) // 2
+    return [(0, 0, side_w, H), (side_w, 0, side_w + cw, H), (side_w + cw, 0, W, H)]
 
 
 # ═══════════════════════════════════════════════════════════════════════════ Г16 — реестр по минутам
@@ -788,21 +1009,24 @@ def report(label=""):
     global _REGISTRY, _RANK_CACHE
     _REGISTRY = []
     _RANK_CACHE = {}
+    scene_v001 = 0   # раздел 7 п.1: «Г11 считает именно полнокадровые появления сцены» — не все
+    # планы V001 подряд, а только те, что реально вышли «говорящая голова во весь кадр» (trick ==
+    # teal_grain_baza); переполнение уже ушло в triptych_b_roll выше (_vid_trick), тут просто считаем.
     for r in Kn.SHOTS:
         t0, kind = r[0], r[1]
         try:
-            _trick_for_row(r)   # одна реализация на report()/TRICK_AT (см. докстринг _trick_for_row)
+            trick = _trick_for_row(r)   # одна реализация на report()/TRICK_AT (см. докстринг)
+            if kind == "vid" and trick == "teal_grain_baza" and str(r[2].get("key", "")).split("_")[0] == "V001":
+                scene_v001 += 1
         except Exception as e:   # самопроверка реестра не должна валить прогон — печатаем и продолжаем
             print("Г16: не удалось оценить приём для %.2f %s: %s" % (t0, kind, e))
-    scene_v001 = sum(1 for r in Kn.SHOTS if r[1] == "vid" and str(r[2].get("key", "")).split("_")[0] == "V001")
     print("=== Г16 РЕЕСТР ПРИЁМОВ %s (%d кадров) ===" % (label, len(_REGISTRY)))
     from collections import Counter
     vid_cnt = Counter(tr for _, kind, tr in _REGISTRY if kind == "vid")
-    print("--- счёт семи приёмов vid-ротации по кругу (раздел 6 п.4 брифа: каждый хотя бы раз за "
-          "кусок; «триптих» в этом круге заменён повтором «зум-удар», см. докстринг модуля) ---")
+    print("--- счёт семи приёмов vid-ротации по кругу (раздел 6 п.4 / раздел 7 п.7 брифа: каждый "
+          "хотя бы раз за кусок >=90с; «триптих» теперь реальный композит с каталогом b-roll) ---")
     for name in sorted(set(VID_ROTATION), key=VID_ROTATION.index):
-        note = "  (= замена «триптих» в этой ротации)" if name == "zoom_udar" else ""
-        print("    %-22s %d раз%s%s" % (name, vid_cnt.get(name, 0), "  (круг не набран >=1 раз!)" if vid_cnt.get(name, 0) == 0 else "", note))
+        print("    %-22s %d раз%s" % (name, vid_cnt.get(name, 0), "  (круг не набран >=1 раз!)" if vid_cnt.get(name, 0) == 0 else ""))
     by_min = {}
     for t0, kind, trick in sorted(_REGISTRY):
         by_min.setdefault(int(t0 // 60), []).append((t0, kind, trick))

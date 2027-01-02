@@ -227,13 +227,40 @@ def main():
     else:
         rows.append(("Г9 всё в кадре", "на этих пробах ME.FRAME_ELEMENTS не зарегистрировал ни одного подкадрового элемента (split2/okna4/karta_ua не задействованы раскадровкой %s)" % piece.upper(), "не применим: элементов нет"))
 
-    # ── Г13 — триптих ME.TRIPTYCH_ZONES(t): этим кругом не в ротации (докстринг engine.py)
-    tri_n = sum(len(ME.TRIPTYCH_ZONES(t) or []) for t in secs)
-    if tri_n:
-        rows.append(("Г13 триптих", "%d зон найдено — мерить ещё не реализовано для этого случая" % tri_n, "БРАК: нужна доработка"))
-        ok = False
+    # ── Г13 — триптих ME.TRIPTYCH_ZONES(t): раздел 7 — «triptych_b_roll» теперь реальный приём;
+    # мерим ТРИ региона по содержимому пробы (та же логика, что variants/gates.py Г13): ширины
+    # >=22/46/22%, std>20 (реальное содержимое, не плоский цвет), без пересечений.
+    tri_rows = []
+    tri_ok_all = True
+    any_tri = False
+    for tproof, p in zip(secs, paths):
+        boxes = ME.TRIPTYCH_ZONES(tproof) or []
+        if not boxes:
+            continue
+        any_tri = True
+        im_rgb = Image.open(p).convert("RGB")
+        fracs = [(b[2] - b[0]) / ME.W for b in boxes]
+        variances = []
+        for b in boxes:
+            x0, y0, x1, y1 = [int(v) for v in b]
+            crop = np.asarray(im_rgb.crop((x0, y0, x1, y1)).convert("L"), np.float32)
+            variances.append(float(crop.std()))
+        overlap = any(boxes[i][2] > boxes[j][0] and boxes[j][2] > boxes[i][0]
+                      for i in range(len(boxes)) for j in range(i + 1, len(boxes)))
+        need = [0.22, 0.45, 0.22]
+        widths_ok = len(boxes) >= 3 and all(f >= n0 - 0.005 for f, n0 in zip(fracs, need))
+        var_ok = all(v > 20 for v in variances)
+        row_ok = widths_ok and var_ok and not overlap
+        tri_ok_all &= row_ok
+        tri_rows.append("t=%.2f ширины=%s std=%s пересечение=%s -> %s" % (
+            tproof, ["%.0f%%" % (f * 100) for f in fracs], ["%.1f" % v for v in variances],
+            overlap, "OK" if row_ok else "БРАК"))
+    if any_tri:
+        rows.append(("Г13 триптих: 3 региона (left/center/right), ширина>=22/45/22%, std>20, без пересечений",
+                      " | ".join(tri_rows), "OK" if tri_ok_all else "БРАК"))
+        ok &= tri_ok_all
     else:
-        rows.append(("Г13 триптих", "ME.TRIPTYCH_ZONES пуст на всех %d пробах — приём не в ротации этого куска (докстринг engine.py)" % len(paths), "не применим: триптих не в ротации"))
+        rows.append(("Г13 триптих", "ME.TRIPTYCH_ZONES пуст на всех %d пробах — на этой пробе ни один кадр не попал на «triptych_b_roll»" % len(paths), "не применим: проба не поймала триптих"))
 
     print("=== ГЕЙТЫ Г1-15 %s (%d проб, %.1f..%.1fс) ===" % (piece.upper(), len(paths), secs[0], secs[-1]))
     for name, val, verdict in rows:
