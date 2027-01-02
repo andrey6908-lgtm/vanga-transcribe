@@ -1,0 +1,82 @@
+{
+ "ALMAZ": [
+  "rough diamond crystal",
+  "octahedral diamond",
+  "diamond in kimberlite",
+  "Cullinan diamond",
+  "brilliant cut diamond macro",
+  "synthetic diamond HPHT",
+  "diamond anvil cell",
+  "polycrystalline diamond compact"
+ ],
+ "GRAFIT": [
+  "graphite mineral specimen",
+  "graphite flake",
+  "pencil lead macro",
+  "graphite layers SEM",
+  "graphene structure",
+  "pyrolytic graphite"
+ ],
+ "RESHETKA": [
+  "diamond cubic structure",
+  "graphite crystal structure",
+  "carbon allotropes",
+  "tetrahedral carbon bonding"
+ ],
+ "PUSHKA": [
+  "two-stage light gas gun",
+  "light gas gun NASA Ames",
+  "Ames Vertical Gun Range",
+  "hypervelocity impact facility",
+  "White Sands Remote Hypervelocity Test Laboratory",
+  "hypervelocity impact test aluminum",
+  "Whipple shield test",
+  "hypervelocity impact crater aluminum"
+ ],
+ "GIPERZVUK": [
+  "X-43A",
+  "X-51A Waverider",
+  "HTV-2 Falcon",
+  "X-15 rocket plane",
+  "SR-71 Blackbird flight",
+  "hypersonic wind tunnel",
+  "Avangard hypersonic",
+  "Kinzhal missile MiG-31",
+  "DF-17 parade",
+  "reentry plasma capsule",
+  "Apollo heat shield ablation"
+ ],
+ "KOSMOS": [
+  "space debris orbit illustration NASA",
+  "micrometeoroid impact ISS solar panel",
+  "Space Shuttle window impact crater",
+  "Whipple shield",
+  "Hubble solar array impact",
+  "Endeavour radiator micrometeoroid"
+ ],
+ "LYUDI_MESTA": [
+  "Texas A&M University campus",
+  "RELLIS campus Bryan Texas",
+  "Texas A&M engineering building",
+  "Rice University campus Houston",
+  "Pulickel Ajayan",
+  "Air Force Office of Scientific Research",
+  "Fred Whipple astronomer",
+  "De Beers diamond advertisement",
+  "Materials Today journal"
+ ],
+ "METEOR": [
+  "Chelyabinsk meteor trail",
+  "meteor fireball night sky",
+  "Barringer crater aerial",
+  "fireball bolide"
+ ],
+ "LABORATORIYA": [
+  "scanning electron microscope laboratory",
+  "spark plasma sintering",
+  "high speed camera Phantom",
+  "hot press powder metallurgy",
+  "cubic boron nitride crystal",
+  "cobalt metal sample"
+ ]
+}
