@@ -1,0 +1,25 @@
+name: stavkak_loudcheck
+# КЛЮЧЕВАЯ СТАВКА КОМБИ — разовый замер итоговой громкости stavkak-final (координатору
+# нужны LUFS/TP/LRA; sound.py зовёт ffmpeg с "-v error", поэтому сводка loudnorm в лог
+# обычной склейки не попадает — меряем отдельно, без пересборки).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: целиком из частей stavkak-final
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f
+          gh release download stavkak-final -R ${{ github.repository }} -p "STAVKA_CELIKOM.part*" -D f --clobber
+          cat f/STAVKA_CELIKOM.part* > f/whole.mp4
+          ls -la f
+      - name: замер loudnorm (сводка I/TP/LRA по уже сведённому звуку)
+        run: |
+          ffmpeg -i f/whole.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary -f null - 2>&1 | tail -25
