@@ -1,0 +1,74 @@
+name: aik_render
+# ИИ КОМБИ — рендер кусков (копия ai_render.yml + материал вставок + релизы aik-*).
+# Голос — из релиза ai-voice как есть (БРИФ-КОМБИ.md п.0, перезапись не нужна).
+# Не запускать целиком без «да» режиссёра по листу aik-proba.
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "куски через запятую (пусто = все девять)"
+        default: ""
+      mode:
+        description: "render | sheet (контактный лист) | probe"
+        default: "render"
+      probe:
+        description: "для mode=probe: секунды через запятую"
+        default: "1.0,5.0,20.0"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - id: p
+        run: |
+          IN="${{ inputs.chunks }}"
+          if [ -z "$IN" ]; then IN="K1,K2,K3,K4,K5,K6,K7,K8,K9"; fi
+          echo "list=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split(',')))" "$IN")" >> $GITHUB_OUTPUT
+  r:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        k: ${{ fromJson(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy pillow
+      - name: шрифты
+        run: bash ai/fonts.sh
+      - name: озвучка v1 (брифа п.0 — переиспользуется как есть, нужны только длительности)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: cd ai && gh release download ai-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+      - name: материал вставок (ai-archiv)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: cd ai && python3 realnoe_prep.py
+      - name: таймлайн
+        run: cd ai && python3 timeline.py
+      - name: рендер ${{ matrix.k }}
+        run: |
+          cd ai
+          case "${{ inputs.mode }}" in
+            sheet) python3 render.py --sheet ${{ matrix.k }} ;;
+            probe) python3 render.py --probe "${{ inputs.probe }}" ;;
+            *)     python3 render.py ${{ matrix.k }} ;;
+          esac
+      - name: в релиз aik-out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ai
+          gh release view aik-out -R ${{ github.repository }} >/dev/null 2>&1 || gh release create aik-out -R ${{ github.repository }} -t "ИИ КОМБИ — куски" -n "куски ролика про искусственный интеллект и контактные листы"
+          ls out/
+          for f in out/*.mp4 out/*.jpg; do
+            [ -e "$f" ] || continue
+            gh release upload aik-out "$f" -R ${{ github.repository }} --clobber
+          done
+          echo "выгрузка завершена"
