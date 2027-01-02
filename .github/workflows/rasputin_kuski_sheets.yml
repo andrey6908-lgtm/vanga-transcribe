@@ -135,3 +135,4 @@ EOF
           git add rasputin/kuski_sheets.py .github/workflows/rasputin_kuski_sheets.yml
           git commit -m "Распутин: скрипт и workflow для контактных листов" || true
           for i in 1 2 3 4 5; do git pull --rebase origin master && git push origin HEAD:master && break; sleep $((i*8)); done
+
