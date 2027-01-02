@@ -1,0 +1,54 @@
+name: zarplatak_concat
+# ЗАРПЛАТА КОМБИ — склейка (копия inflk_concat.yml: zarplata/, релизы zarplatak-*). Запускать
+# только после zarplatak_render (все K1..K9) и только после «да» режиссёра по листу zarplatak-proba.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy scipy
+      - name: куски и озвучка из релизов
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd zarplata && mkdir -p out
+          gh release download zarplatak-out -R ${{ github.repository }} -p "K*.mp4" -D out --clobber
+          gh release download zarplata-voice -R ${{ github.repository }} -p replicas.json --clobber -D voice
+          gh release download zarplata-voice -R ${{ github.repository }} -p voice_clips.tar --clobber && tar xf voice_clips.tar && rm voice_clips.tar
+          ls -la out voice/clips | head -40
+      - name: звук своим кодом (музыка + эффекты + голос; гейты клипов=реплик и речь ≥ −30 dBFS — внутри sound.py)
+        run: cd zarplata && python3 sound.py
+      - name: склейка
+        run: cd zarplata && python3 concat.py
+      - name: проверка целого
+        run: |
+          cd zarplata
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,channels -of default=nw=1 out/ZARPLATA_CELIKOM.mp4
+          ffmpeg -v error -i out/ZARPLATA_CELIKOM.mp4 -af astats=metadata=1 -f null - 2>&1 | tail -5 || true
+      - name: замер итоговой громкости (ориентир −14 LUFS)
+        run: |
+          cd zarplata
+          ffmpeg -nostdin -i out/ZARPLATA_CELIKOM.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary -f null - 2>&1 | tail -15 || true
+      - name: лист целого (12 кадров)
+        run: |
+          cd zarplata
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/ZARPLATA_CELIKOM.mp4)
+          ffmpeg -v error -i out/ZARPLATA_CELIKOM.mp4 -vf "fps=12/$D,scale=480:270,tile=4x3" -frames:v 1 out/list_celikom.jpg
+      - name: в релиз zarplatak-final (частями по 1,8 ГБ)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd zarplata
+          gh release view zarplatak-final -R ${{ github.repository }} >/dev/null 2>&1 || gh release create zarplatak-final -R ${{ github.repository }} -t "ЗАРПЛАТА КОМБИ — целиком" -n "готовый ролик «Почему зарплата не успевает за ценами — комби»"
+          SZ=$(stat -c%s out/ZARPLATA_CELIKOM.mp4)
+          if [ "$SZ" -lt 1800000000 ]; then
+            gh release upload zarplatak-final out/ZARPLATA_CELIKOM.mp4 out/list_celikom.jpg -R ${{ github.repository }} --clobber
+          else
+            split -b 1800M -d out/ZARPLATA_CELIKOM.mp4 out/ZARPLATA_CELIKOM.part
+            gh release upload zarplatak-final out/ZARPLATA_CELIKOM.part* out/list_celikom.jpg -R ${{ github.repository }} --clobber
+          fi
