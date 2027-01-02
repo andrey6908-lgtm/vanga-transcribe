@@ -128,13 +128,17 @@ def _panel_corners():
 
 
 # ── пять положений камеры A..E (его слово: «больше не надо») ───────────────────
+# Дистанции подобраны числом (проекция посчитана заранее, без рендера кадров) так, чтобы в
+# камере A табло занимало 55–65% ширины кадра, в камере E — около 25% (его правки v2, 02.01).
 def _cam_A(t):
-    return (0.0, -15.0 + 1.6 * min(1.0, t), 1.65), (0.0, Y_WALL, Z_CENTER), 45.0
+    dist = 4.9 - 0.3 * min(1.0, t)
+    return (0.0, Y_WALL - dist, 1.65), (0.0, Y_WALL, Z_CENTER), 45.0
 
 
 def _cam_B(t, row=None):
     dz = 0.0 if row is None else (BOARD_H_M / 2.0 - (row + 0.5) * (BOARD_H_M / 7.0))
-    return (0.0, Y_WALL - 3.3 + 0.12 * min(1.0, t), Z_CENTER + 0.30 + dz * 0.0), \
+    dist = 3.75 - 0.1 * min(1.0, t)
+    return (0.0, Y_WALL - dist, Z_CENTER + 0.30 + dz * 0.0), \
         (0.0, Y_WALL, Z_CENTER - 0.05), 40.0
 
 
@@ -149,7 +153,8 @@ def _cam_D(t, row=0):
 
 
 def _cam_E(t):
-    return (0.0, -24.0 + 0.5 * min(1.0, t), 1.6), (0.0, Y_WALL, Z_CENTER), 30.0
+    dist = 18.3 - 0.3 * min(1.0, t)
+    return (0.0, Y_WALL - dist, 1.6), (0.0, Y_WALL, Z_CENTER), 30.0
 
 
 _CAMS = {"A": _cam_A, "B": _cam_B, "C": _cam_C, "D": _cam_D, "E": _cam_E}
@@ -195,10 +200,15 @@ def _warp_quad_onto(canvas, texture, quad_screen):
 
 
 # ── шрифт пластин: узкий гротеск (Oswald Bold) + сжатие по ширине 0,8 ──────────
+GLYPH_SIZE_FACTOR = 0.95   # подобрано числом (без рендера кадров) под «буква = 70% высоты ячейки»
+                           # для капса Oswald Bold (высота прописных ≈0,73 от номинального кегля);
+                           # точную цифру см. по кадрам пробы v2 — см. допущения
+
+
 def _glyph_cell(ch, cell_w, cell_h, color):
     """Символ, вписанный в ячейку (капс, сжатие по ширине 0,8 — его узкое начертание недоступно
     напрямую в Oswald-VF, см. допущение в БРИФ-06 п.3)."""
-    size = max(2, int(cell_h * 0.80))
+    size = max(2, int(cell_h * GLYPH_SIZE_FACTOR))
     f = _font(size)
     pad = cell_w
     im = Image.new("RGBA", (cell_w + 2 * pad, cell_h + 2 * pad), (0, 0, 0, 0))
@@ -402,27 +412,55 @@ def stroka_plastin(text, x, y, h, t, red=False, t0=0.0, max_cells=22):
 
 
 # ── зал ожидания (фон, тоже кодом) ─────────────────────────────────────────────
+# ── зал: реальная 3D-геометрия (окна/скамьи/потолок проецируются той же камерой, что и табло —
+# его правка v2 п.2: «скамьи по законам перспективы, НЕ дуга», «четыре окна», «без размытия») ───
+HALL_HALF_W = 1.5
+CEIL_H = 4.4
+WINDOW_YS = (6.8, 7.4, 8.0, 8.6)
+WINDOW_HALF_D = 0.35
+WINDOW_Z0, WINDOW_Z1, WINDOW_CAP_R = 1.5, 3.6, 0.4
+BENCH_YS = (6.6, 7.0, 7.4, 7.8, 8.2, 8.6)
+BENCH_HALF_W = 1.3
+SEAT_H, BACK_H = 0.80, 1.40
+BEAM_REACH_X = 0.9
+BEAM_Y_SPREAD = 0.55
+
+
 def _floor_reflection(canvas, floor_y0):
-    top = canvas.crop((0, 0, canvas.width, floor_y0))
+    floor_y0 = max(0, min(canvas.height - 2, int(floor_y0)))
+    top = canvas.crop((0, 0, canvas.width, floor_y0 + 1))
     flipped = top.transpose(Image.FLIP_TOP_BOTTOM)
     flipped = flipped.resize((canvas.width, canvas.height - floor_y0))
     flipped.putalpha(int(255 * 0.15))
     canvas.alpha_composite(flipped, (0, floor_y0))
 
 
-def _silhouette(draw, x, y, s, with_case=False):
-    # силуэт сидящего человека без лица — простая фигура из прямоугольника+овала
-    draw.ellipse([x - 0.28 * s, y - 0.95 * s, x + 0.28 * s, y - 0.45 * s], fill=(8, 8, 9))
-    draw.rectangle([x - 0.32 * s, y - 0.55 * s, x + 0.32 * s, y], fill=(8, 8, 9))
+def _scale_at_m(eye, target, fov, w, h, pt, meters=1.0):
+    """px на метр в точке pt (проекция короткого вертикального отрезка) — для масштаба силуэтов
+    по глубине (дальше — меньше), настоящая перспектива, не ручной «frac»-хак."""
+    p0 = (pt[0], pt[1], pt[2])
+    p1 = (pt[0], pt[1], pt[2] + meters)
+    pts, _ = _project([p0, p1], eye, target, fov, w=w, h=h)
+    return abs(pts[1][1] - pts[0][1]) / meters
+
+
+def _silhouette(im, eye, target, fov, w, h, x, y_row, z0, px_per_m, with_case=False):
+    sx, sy = _project([(x, y_row, z0)], eye, target, fov, w=w, h=h)[0][0]
+    s = px_per_m
+    d = ImageDraw.Draw(im)
+    d.ellipse([sx - 0.26 * s, sy - 0.95 * s, sx + 0.26 * s, sy - 0.45 * s], fill=(8, 8, 9))
+    d.rectangle([sx - 0.30 * s, sy - 0.55 * s, sx + 0.30 * s, sy], fill=(8, 8, 9))
     if with_case:
-        draw.rectangle([x + 0.30 * s, y - 0.28 * s, x + 0.58 * s, y], fill=(6, 6, 7))
+        d.rectangle([sx + 0.28 * s, sy - 0.26 * s, sx + 0.52 * s, sy], fill=(6, 6, 7))
 
 
 def zal(cam, t, lyudi=1.0, w=W, h=H):
-    """Зал ожидания — фон под/вокруг табло. cam A/E — дальний общий план (видны окна/скамьи/люди
-    целиком), B/C/D — табло крупно, зал виден только как стена/свет за ним (упрощение, см.
-    ДОПУЩЕНИЯ). lyudi 0..1 — доля занятых мест; ряды силуэтов пропадают рядами."""
+    """Зал ожидания — фон под/вокруг табло. cam A/E — дальний общий план (окна/потолок/скамьи/
+    силуэты — настоящая перспектива той же камерой, что и табло), B/C/D — табло крупно, зал виден
+    только как стена за ним (упрощение, см. ДОПУЩЕНИЯ). lyudi 0..1 — доля занятых мест; ряды
+    силуэтов пропадают рядами — от дальних (у табло) к ближним (его правка v2)."""
     wide = cam in ("A", "E")
+    eye, target, fov = _cam_resolve(cam, t)
     # градиент графит: темнее сверху (свод), светлее к полу
     grad = np.linspace(0.78, 1.08, h).reshape(h, 1, 1)
     col = np.array(GRAPHITE, dtype=np.float32).reshape(1, 1, 3)
@@ -431,50 +469,59 @@ def zal(cam, t, lyudi=1.0, w=W, h=H):
     alpha = np.full((h, w, 1), 255, np.uint8)
     im = Image.fromarray(np.dstack([arr, alpha]), "RGBA")
     d = ImageDraw.Draw(im)
-    floor_y0 = int(h * (0.72 if wide else 0.86))
-    # кессонный потолок (верхняя полоса, сетка прямоугольников)
-    ceil_h = int(h * (0.16 if wide else 0.08))
-    cols = 10
-    for i in range(cols):
-        x0 = int(i * w / cols)
-        x1 = int((i + 1) * w / cols) - 4
-        d.rectangle([x0, 4, x1, ceil_h], outline=(52, 53, 58), width=2)
-    if wide:
-        # высокие арочные окна слева + прямые столбы света
-        for wi in range(3):
-            wx = int(w * (0.04 + wi * 0.085))
-            ww = int(w * 0.05)
-            wy0, wy1 = ceil_h + 6, floor_y0 - int(h * 0.02)
-            d.rounded_rectangle([wx, wy0, wx + ww, wy1], radius=ww // 2, fill=(132, 140, 150))
-            beam = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-            bd = ImageDraw.Draw(beam)
-            bd.polygon([(wx, wy1), (wx + ww, wy1), (wx + ww + int(w * 0.22), floor_y0),
-                        (wx - int(w * 0.05), floor_y0)], fill=(210, 212, 210, 30))
-            beam = beam.filter(ImageFilter.GaussianBlur(6))
-            im.alpha_composite(beam)
-        d = ImageDraw.Draw(im)
-        # скамьи-коробки с высокими спинками, ряды, и силуэты (убывают рядами по lyudi)
-        n_rows = 7
-        for ri in range(n_rows):
-            frac = ri / n_rows
-            bw = int(w * (0.52 - 0.30 * frac))
-            bx = (w - bw) // 2
-            by = int(floor_y0 - h * 0.015 - frac * h * 0.015) - ri * int(h * 0.018)
-            bh = max(6, int(h * 0.05 * (1.0 - 0.5 * frac)))
-            d.rectangle([bx, by, bx + bw, by + bh], fill=(36, 37, 41), outline=(54, 55, 60))
-            d.rectangle([bx, by - int(bh * 0.9), bx + int(bw * 0.04), by], fill=(30, 31, 34))
-            d.rectangle([bx + bw - int(bw * 0.04), by - int(bh * 0.9), bx + bw, by], fill=(30, 31, 34))
-            rows_visible = int(round(lyudi * n_rows))
-            if ri < rows_visible:
-                n_people = max(2, int(bw / (bh * 1.6)))
-                for pi in range(n_people):
-                    px = bx + bw * (pi + 0.5) / n_people
-                    _silhouette(d, px, by, bh * 1.4, with_case=(pi == 0 and ri == 0))
-        d.line([(0, floor_y0), (w, floor_y0)], fill=(60, 61, 66), width=2)
-        for i in range(-4, 5):
-            d.line([(w / 2, floor_y0), (w / 2 + i * w * 0.12, h)], fill=(40, 41, 45), width=1)
-    else:
-        d.rectangle([0, ceil_h, w, floor_y0], fill=tuple(int(c * 0.92) for c in GRAPHITE))
+
+    def P(pt):
+        return tuple(_project([pt], eye, target, fov, w=w, h=h)[0][0])
+
+    floor_y0 = P((0.0, Y_WALL, 0.0))[1]
+    if not wide:
+        d.rectangle([0, 0, w, h], fill=tuple(int(c * 0.92) for c in GRAPHITE))
+        _floor_reflection(im, h * 0.86)
+        return im
+
+    # кессонный потолок — сетка балок в перспективе (те же 3D-точки, что и пол/окна)
+    for xl in np.linspace(-HALL_HALF_W, HALL_HALF_W, 7):
+        d.line([P((xl, 1.0, CEIL_H)), P((xl, Y_WALL, CEIL_H))], fill=(50, 51, 56), width=2)
+    for yl in np.linspace(1.0, Y_WALL, 6):
+        d.line([P((-HALL_HALF_W, yl, CEIL_H)), P((HALL_HALF_W, yl, CEIL_H))], fill=(50, 51, 56), width=2)
+
+    # четыре арочных окна на левой стене (прямоугольник + полукруглый верх), в перспективе
+    for wy in WINDOW_YS:
+        y0, y1 = wy - WINDOW_HALF_D, wy + WINDOW_HALF_D
+        pts3d = [(-HALL_HALF_W, y0, WINDOW_Z0), (-HALL_HALF_W, y1, WINDOW_Z0),
+                 (-HALL_HALF_W, y1, WINDOW_Z1), (-HALL_HALF_W, y0, WINDOW_Z1)]
+        arch = [(-HALL_HALF_W, y0 + (y1 - y0) * (0.5 + 0.5 * math.cos(a)), WINDOW_Z1 + WINDOW_CAP_R * math.sin(a))
+                for a in np.linspace(0, math.pi, 7)]
+        poly = [P(p) for p in pts3d] + [P(p) for p in arch]
+        d.polygon(poly, fill=(120, 128, 138))
+        # косой столб света на полу — плоская полупрозрачная трапеция, БЕЗ размытия (его правка v2)
+        beam3d = [(-HALL_HALF_W, y0, 0.0), (-HALL_HALF_W, y1, 0.0),
+                  (BEAM_REACH_X, wy + BEAM_Y_SPREAD, 0.0), (BEAM_REACH_X, wy - BEAM_Y_SPREAD, 0.0)]
+        beam = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(beam).polygon([P(p) for p in beam3d], fill=(210, 212, 210, 34))
+        im.alpha_composite(beam)
+    d = ImageDraw.Draw(im)
+
+    # скамьи — 6 рядов прямоугольных коробок, сходящихся к дальней стене (НЕ дуга); силуэты
+    # пропадают рядами от дальних (близко к табло) к ближним, по мере убывания lyudi
+    n_rows = len(BENCH_YS)
+    occupied_n = int(round(max(0.0, min(1.0, lyudi)) * n_rows))
+    for ri, by in enumerate(BENCH_YS):
+        seat = [(-BENCH_HALF_W, by, 0.0), (BENCH_HALF_W, by, 0.0),
+                (BENCH_HALF_W, by, SEAT_H), (-BENCH_HALF_W, by, SEAT_H)]
+        d.polygon([P(p) for p in seat], fill=(36, 37, 41), outline=(54, 55, 60))
+        back = [(-BENCH_HALF_W, by + 0.08, SEAT_H), (BENCH_HALF_W, by + 0.08, SEAT_H),
+                (BENCH_HALF_W, by + 0.08, BACK_H), (-BENCH_HALF_W, by + 0.08, BACK_H)]
+        d.polygon([P(p) for p in back], fill=(30, 31, 34), outline=(52, 53, 58))
+        if ri < occupied_n:
+            px_per_m = _scale_at_m(eye, target, fov, w, h, (0.0, by, SEAT_H))
+            n_people = 3
+            for pi in range(n_people):
+                px_x = -BENCH_HALF_W * 0.7 + BENCH_HALF_W * 1.4 * (pi + 0.5) / n_people
+                _silhouette(im, eye, target, fov, w, h, px_x, by, SEAT_H, px_per_m,
+                            with_case=(pi == 0 and ri == 0))
+            d = ImageDraw.Draw(im)
+    # пол с отражением 15%
     _floor_reflection(im, floor_y0)
     return im
 
@@ -502,30 +549,41 @@ def chemodany(t, open=0.0, w=W, h=H):
     return im
 
 
-def ruka(t, w=W, h=H, x_enter=0.0):
-    """Силуэт руки в чёрной перчатке, входит справа (t 0..1 — доля входа/выхода), меняет «5» на
-    «6» (сама замена символа делается вызывающим кодом через nabor на столбце СРОК строки 3 —
-    ruka() отдаёт только 2D-слой перчатки с тенью поверх 3D-кадра)."""
+def _ease(p):
+    return p * p * (3.0 - 2.0 * p)
+
+
+def ruka(t, w=W, h=H, target=None):
+    """Чёрный силуэт кисти с предплечьем входит СПРАВА и закрывает ячейку (его правка v2 п.4 —
+    не «перчатка-клякса», которую не видно). t: 0 — кисти в кадре нет (за правым краем), 1 —
+    кисть полностью накрыла target=(sx,sy) (экранные пиксели; по умолчанию — правая треть кадра)."""
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    prog = max(0.0, min(1.0, t))
-    glove_w, glove_h = int(w * 0.16), int(h * 0.10)
-    gx = int(w * (1.05 - 0.55 * math.sin(prog * math.pi))) + x_enter
-    gy = int(h * 0.42)
+    prog = _ease(max(0.0, min(1.0, t)))
+    tx, ty = target if target else (w * 0.60, h * 0.50)
+    hand_w, hand_h = w * 0.085, h * 0.135
+    arm_w, arm_h = w * 0.20, h * 0.075
+    start_x = w + hand_w
+    cx = start_x + (tx - start_x) * prog   # центр кисти движется к target
+    cy = ty
     shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).ellipse([gx - 10, gy + glove_h - 14, gx + glove_w + 10, gy + glove_h + 14],
-                                    fill=(0, 0, 0, 90))
-    im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(8)))
+    ImageDraw.Draw(shadow).ellipse([cx - hand_w * 0.7, cy + hand_h * 0.35,
+                                     cx + hand_w * 0.9, cy + hand_h * 0.7], fill=(0, 0, 0, 80))
+    im.alpha_composite(shadow)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([gx, gy, gx + int(glove_w * 0.55), gy + glove_h], radius=int(glove_h * 0.3),
-                         fill=(14, 14, 16))
-    palm_x0 = gx + int(glove_w * 0.45)
-    d.rounded_rectangle([palm_x0, gy - int(glove_h * 0.1), palm_x0 + int(glove_w * 0.55),
-                          gy + int(glove_h * 1.05)], radius=int(glove_h * 0.35), fill=(16, 16, 18))
+    # предплечье/рукав — тянется от кисти вправо, за кадр
+    d.rounded_rectangle([cx - hand_w * 0.15, cy - arm_h * 0.5, cx + arm_w, cy + arm_h * 0.5],
+                         radius=int(arm_h * 0.35), fill=(12, 12, 14))
+    # кисть — ладонь
+    d.rounded_rectangle([cx - hand_w * 0.55, cy - hand_h * 0.45, cx + hand_w * 0.20, cy + hand_h * 0.45],
+                         radius=int(hand_h * 0.28), fill=(14, 14, 16))
+    # четыре пальца, поджатые поверх ячейки (ведущий край кисти, левее центра)
     for fi in range(4):
-        fx = palm_x0 + int(glove_w * (0.08 + fi * 0.12))
-        d.rounded_rectangle([fx, gy - int(glove_h * 0.45), fx + int(glove_w * 0.09),
-                              gy + int(glove_h * 0.15)], radius=int(glove_h * 0.06), fill=(16, 16, 18))
+        fy = cy - hand_h * 0.42 + fi * hand_h * 0.28
+        d.rounded_rectangle([cx - hand_w * 0.95, fy, cx - hand_w * 0.35, fy + hand_h * 0.22],
+                             radius=int(hand_h * 0.08), fill=(14, 14, 16))
+    # большой палец
+    d.rounded_rectangle([cx - hand_w * 0.45, cy + hand_h * 0.30, cx + hand_w * 0.05, cy + hand_h * 0.60],
+                         radius=int(hand_h * 0.08), fill=(14, 14, 16))
     return im
 
 
@@ -543,7 +601,9 @@ ROWS = {
     "r5": dict(chto="ЕВРАЗИЙСКИЙ ЭКОНОМИЧЕСКИЙ СОЮЗ", srok="2015", kto="НАЗАРБАЕВ", sost="ПРИБЫЛ"),
     "r6": dict(chto="СОЮЗНОЕ ГОСУДАРСТВО", srok="1999", kto="ЛУКАШЕНКО", sost="ПРИБЫЛ"),
 }
-COL_W = {c: max(4, max(len(v[c]) for v in ROWS.values())) + 1 for c in COL_ORDER}
+COL_MAX = 26   # «не больше 26 колонок» (его правка v2, 02.01) — максимум ячеек в ОДНОЙ графе-строке
+RAW_COL_LEN = {c: max(4, max(len(v.get(c) or "") for v in ROWS.values())) for c in COL_ORDER}
+COL_W = {c: min(COL_MAX, RAW_COL_LEN[c]) for c in COL_ORDER}
 N_ROW_SLOTS = 6
 GAP_CELLS = 1
 
@@ -559,11 +619,45 @@ def _row_layout(tex_w):
     return cell_w, starts
 
 
+def _wrap_text(text, width):
+    """Если text длиннее width — переносит на вторую строку пластин (по ближайшему пробелу к
+    границе width, без уменьшения шрифта — его правка v2 п.1). Возвращает (line1, line2|None)."""
+    if len(text) <= width:
+        return text, None
+    cut = text.rfind(" ", 0, width + 1)
+    if cut <= 0:
+        cut = width
+    line1 = text[:cut].rstrip()
+    line2 = text[cut:].strip()
+    return line1, line2
+
+
+def _col_lines(text, width):
+    """1 или 2 строки пластин для графы (каждая уже дополнена пробелами/обрезана до width)."""
+    line1, line2 = _wrap_text(text or "", width)
+    lines = [line1.ljust(width, " ")[:width]]
+    if line2:
+        lines.append(line2.ljust(width, " ")[:width])
+    return lines
+
+
+def _slot_units(row):
+    """1 — обычная строка, 2 — хотя бы одна графа переносится на вторую строку пластин (берёт
+    «запасную» 8-ю строку сетки, его правка v2 п.1)."""
+    if not row:
+        return 1
+    units = 1
+    for c in COL_ORDER:
+        if len(_wrap_text(row.get(c) or "", COL_W[c])[1] or "") > 0:
+            units = 2
+    return units
+
+
 def _row_cells_final(row):
-    """итоговые символы каждой ячейки строки (без анимации) — для gasit()."""
+    """итоговые символы графы (первая строка пластин) — для gasit()."""
     out = []
     for c in COL_ORDER:
-        out += list((row.get(c) or "").ljust(COL_W[c], " ")[: COL_W[c]])
+        out += list(_col_lines(row.get(c) or "", COL_W[c])[0])
     return out
 
 
@@ -576,24 +670,28 @@ def _draw_row_strip(tex, y0, cell_h, row, lit, nabor_spec, t, gasit_spec, red_am
     for c in COL_ORDER:
         text = (row.get(c) if row else "") or ""
         n = COL_W[c]
+        n_lines = len(_col_lines(text, n))
+        n_total = n * n_lines
         if nabor_spec and nabor_spec.get("col") in (c, "row"):
-            states = nabor(text, nabor_spec.get("t0", 0.0), t, n)
+            states = nabor(text, nabor_spec.get("t0", 0.0), t, n_total)
         else:
-            padded = text.ljust(n, " ")[:n]
-            states = [(ch, ch, 0.0) for ch in padded]
+            flat = "".join(_col_lines(text, n))
+            states = [(ch, ch, 0.0) for ch in flat]
         # гасит — по всей строке (col не указан) либо только по одной графе (col = c)
         if gasit_spec is not None and (gasit_spec.get("col") is None or gasit_spec.get("col") == c):
             states = gasit([s[0] for s in states], t)
         x = starts[c]
         for i, (ca, cb, frac) in enumerate(states):
+            line_no, col_i = divmod(i, n)
+            yy = y0 if line_no == 0 else y0 + cell_h
             cell_im = _cell_img(ca, cb, frac, cell_w, cell_h, color=color, lit=lit)
-            tex.alpha_composite(cell_im, (x + i * cell_w, y0))
+            tex.alpha_composite(cell_im, (x + col_i * cell_w, yy))
 
 
-def _tablo_texture(state, t, tex_w=2400, tex_h=900):
+def _tablo_texture(state, t, tex_w=2400, tex_h=1100):
     tex = Image.new("RGBA", (tex_w, tex_h), (0, 0, 0, 0))
     ImageDraw.Draw(tex).rectangle([0, 0, tex_w - 1, tex_h - 1], fill=(6, 6, 7))
-    header_h = int(tex_h * 0.13)
+    header_h = int(tex_h * 0.12)
     # шапка (не переворачивается)
     if state.get("nabor_shapka"):
         hd_states = nabor("ПРИБЫТИЕ", state["nabor_shapka"].get("t0", 0.0), t, 9)
@@ -605,15 +703,21 @@ def _tablo_texture(state, t, tex_w=2400, tex_h=900):
         tex.alpha_composite(_cell_img(ca, cb, frac, hd_cell_w, header_h, color=WHITE, lit=True), (hd_x, 0))
         hd_x += hd_cell_w
     row_area_h = tex_h - header_h
-    row_h = row_area_h // N_ROW_SLOTS
     slots = state.get("slots") or [None] * N_ROW_SLOTS
+    rows_resolved = []
+    total_units = 0
+    for idx in range(N_ROW_SLOTS):
+        entry = slots[idx] if idx < len(slots) else None
+        row = ROWS.get(entry) if isinstance(entry, str) else entry
+        units = _slot_units(row)
+        rows_resolved.append((row, units))
+        total_units += units
+    unit_h = row_area_h // max(1, total_units)
     nabor_spec = state.get("nabor")
     ext = state.get("gasit")
     zazh = state.get("zazheg")
-    for idx in range(N_ROW_SLOTS):
-        y0 = header_h + idx * row_h
-        entry = slots[idx] if idx < len(slots) else None
-        row = ROWS.get(entry) if isinstance(entry, str) else entry
+    y0 = header_h
+    for idx, (row, units) in enumerate(rows_resolved):
         lit = row is not None
         this_nabor = nabor_spec if (nabor_spec and nabor_spec.get("slot") == idx) else None
         this_gasit = ext if (ext and ext.get("slot") == idx) else None
@@ -623,28 +727,78 @@ def _tablo_texture(state, t, tex_w=2400, tex_h=900):
                               blink=zazh.get("blink", False))
         elif row and row.get("red") and not zazh:
             red_amt = 1.0 if not this_nabor else 0.0
-        _draw_row_strip(tex, y0, row_h - 2, row or {}, lit, this_nabor, t, this_gasit, red_amt)
+        _draw_row_strip(tex, y0, unit_h - 2, row or {}, lit, this_nabor, t, this_gasit, red_amt)
+        y0 += units * unit_h
     return tex
 
 
+def _gear(d, cx, cy, r, teeth, ang_deg, fill, outline):
+    """Зубчатая шестерня — полигон (не окружность): его правка v2 п.5."""
+    pts = []
+    tooth_h = r * 0.16
+    for k in range(teeth * 2):
+        a = math.radians(ang_deg + k * 360.0 / (teeth * 2))
+        rr = r + tooth_h if k % 2 == 0 else r
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=fill, outline=outline)
+    d.ellipse([cx - r * 0.32, cy - r * 0.32, cx + r * 0.32, cy + r * 0.32], fill=tuple(int(c * 0.7) for c in fill))
+
+
 def _gears_overlay(canvas, t, stopped=False):
-    """камера C: барабаны/шестерёнки механизма — плоская врезка-окно (см. ДОПУЩЕНИЯ)."""
+    """камера C: 4 зубчатые шестерни разного радиуса, тёмный металл, за тёмной решёткой (его
+    правка v2 п.5 — не три окружности)."""
     w, h = canvas.size
-    ox, oy, ow, oh = int(w * 0.66), int(h * 0.30), int(w * 0.18), int(h * 0.30)
+    ox, oy, ow, oh = int(w * 0.63), int(h * 0.26), int(w * 0.22), int(h * 0.36)
     win = Image.new("RGBA", (ow, oh), (8, 8, 9, 235))
     d = ImageDraw.Draw(win)
-    ang = 0.0 if stopped else (t * 140.0) % 360.0
-    for gi in range(3):
-        cx, cy, r = int(ow * (0.25 + gi * 0.28)), int(oh * 0.5), int(oh * 0.22)
-        teeth = 10
-        for k in range(teeth):
-            a = math.radians(ang * (1 if gi % 2 == 0 else -1) + k * 360.0 / teeth)
-            x1, y1 = cx + r * math.cos(a), cy + r * math.sin(a)
-            x2, y2 = cx + (r + 6) * math.cos(a), cy + (r + 6) * math.sin(a)
-            d.line([(x1, y1), (x2, y2)], fill=(120, 122, 128), width=3)
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(140, 142, 148), width=2)
-    ImageDraw.Draw(win).rectangle([0, 0, ow - 1, oh - 1], outline=EDGE, width=2)
+    ang = 0.0 if stopped else (t * 130.0) % 360.0
+    gears = [
+        dict(cx=0.24, cy=0.42, r=0.16, teeth=12, dirn=1, fill=(78, 80, 86)),
+        dict(cx=0.52, cy=0.30, r=0.22, teeth=16, dirn=-1, fill=(66, 68, 74)),
+        dict(cx=0.78, cy=0.46, r=0.13, teeth=13, dirn=1, fill=(84, 86, 92)),
+        dict(cx=0.55, cy=0.74, r=0.18, teeth=14, dirn=-1, fill=(72, 74, 80)),
+    ]
+    for g in gears:
+        _gear(d, ow * g["cx"], oh * g["cy"], oh * g["r"], g["teeth"], ang * g["dirn"],
+              g["fill"], (116, 118, 124))
+    # тёмная решётка поверх механизма
+    for gx in range(0, ow, max(6, ow // 9)):
+        d.line([(gx, 0), (gx, oh)], fill=(4, 4, 5, 210), width=3)
+    for gy in range(0, oh, max(6, oh // 6)):
+        d.line([(0, gy), (ow, gy)], fill=(4, 4, 5, 210), width=3)
+    ImageDraw.Draw(win).rectangle([0, 0, ow - 1, oh - 1], outline=EDGE, width=3)
     canvas.alpha_composite(win, (ox, oy))
+
+
+def _cell_center_px(state, slot_idx, col, cell_index, tex_w=2400, tex_h=1100, line_no=0):
+    """Координата центра конкретной ячейки в ПИКСЕЛЯХ текстуры табло (для позиционирования
+    2D-слоёв поверх конкретной пластины — напр. ruka())."""
+    header_h = int(tex_h * 0.12)
+    slots = state.get("slots") or [None] * N_ROW_SLOTS
+    row_area_h = tex_h - header_h
+    total_units, start_units = 0, 0
+    for idx in range(N_ROW_SLOTS):
+        entry = slots[idx] if idx < len(slots) else None
+        row = ROWS.get(entry) if isinstance(entry, str) else entry
+        units = _slot_units(row)
+        if idx == slot_idx:
+            start_units = total_units
+        total_units += units
+    unit_h = row_area_h // max(1, total_units)
+    y0 = header_h + start_units * unit_h + line_no * unit_h
+    cell_w, starts = _row_layout(tex_w)
+    cx = starts[col] + (cell_index + 0.5) * cell_w
+    cy = y0 + unit_h / 2.0
+    return cx, cy
+
+
+def _bilinear_quad(quad, u, v):
+    """quad — [TL,TR,BR,BL] на экране; (u,v) — доля 0..1 внутри прямоугольной текстуры. Панель
+    плоская, билинейная интерполяция по её 4 углам даёт корректную экранную точку."""
+    tl, tr, br, bl = quad
+    top = (tl[0] + (tr[0] - tl[0]) * u, tl[1] + (tr[1] - tl[1]) * u)
+    bot = (bl[0] + (br[0] - bl[0]) * u, bl[1] + (br[1] - bl[1]) * u)
+    return (top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v)
 
 
 def tablo_frame(state, t, cam, w=W, h=H):
@@ -673,15 +827,25 @@ def tablo_frame(state, t, cam, w=W, h=H):
     if cam == "C":
         _gears_overlay(im, t, stopped=extras.get("gears_stopped", False))
     if extras.get("ruka"):
-        im.alpha_composite(ruka(min(1.0, t / 1.2), w=w, h=h))
+        nb = state.get("nabor") or {}
+        slot_idx = nb.get("slot", 2)
+        cell_i = extras.get("ruka_cell", 3)   # «2025»/«2026» — 4-й знак, индекс 3
+        cx, cy = _cell_center_px(state, slot_idx, "srok", cell_i)
+        target = _bilinear_quad(quad2d, cx / 2400.0, cy / 1100.0)
+        im.alpha_composite(ruka(min(1.0, t / 1.2), w=w, h=h, target=target))
     callout = extras.get("callout")
     if callout:
-        strip = stroka_plastin(callout.get("text", ""), 0, 0, int(h * 0.05), t,
-                                red=callout.get("red", False))
-        im.alpha_composite(strip, (w // 2 - strip.width // 2, int(h * 0.10)))
+        pos = callout.get("pos", "top")
+        ch_ = int(h * callout.get("h_frac", 0.065))
+        strip = stroka_plastin(callout.get("text", ""), 0, 0, ch_, t, red=callout.get("red", False))
+        if pos == "bottom_right":
+            xy = (w - SAFE_X - strip.width, h - SAFE_Y - 140 - strip.height)
+        else:
+            xy = (w // 2 - strip.width // 2, int(h * 0.10))
+        im.alpha_composite(strip, xy)
     sub = extras.get("sub_label")
     if sub:
-        strip = stroka_plastin(sub, 0, 0, int(h * 0.035), t)
+        strip = stroka_plastin(sub, 0, 0, int(h * 0.045), t)
         im.alpha_composite(strip, (w // 2 - strip.width // 2, int(h * 0.92)))
     return im
 
@@ -722,7 +886,7 @@ STATES = {
     "S16": dict(cam="B", dur=2.0, desc="крупно: пластины «2025» начинают поворот и замирают на ребре",
                 slots=[None, None, "r3"] + [None] * 3, gasit=dict(slot=2, col="srok")),
     "S17": dict(cam="B", dur=2.5, desc="рука в перчатке меняет «5» на «6»",
-                slots=[None, None, "r3b"] + [None] * 3, nabor=dict(slot=2, col="srok", t0=0.2),
+                slots=["r1", "r2", "r3b", "r4", "r5", "r6"], nabor=dict(slot=2, col="srok", t0=0.2),
                 extras=dict(ruka=True)),
     "S18": dict(cam="B", dur=3.0, desc="табло целиком: три НЕ ПРИБЫЛ, графа КТО ОБЪЯВИЛ заполнена",
                 slots=["r1", "r2", "r3b"] + [None] * 3),
@@ -762,7 +926,8 @@ STATES = {
     "S36": dict(cam="B", dur=2.5, desc="погасшая строка сама перелистывается в новую пустую",
                 slots=["r1"] + [None] * 5, gasit=dict(slot=0)),
     "S37": dict(cam="A", dur=3.0, desc="из каждых ста мест заняты 57, число 57% пластинами",
-                slots=[None] * 6, extras=dict(zal_lyudi=0.57, callout={"text": "57 %"})),
+                slots=[None] * 6,
+                extras=dict(zal_lyudi=0.57, callout={"text": "57%", "pos": "bottom_right", "h_frac": 0.065})),
     "S38": dict(cam="A", dur=4.0, desc="скамьи пустеют ряд за рядом, горит одна строка; пластины неподвижны",
                 slots=[None] * 3 + ["r4"] + [None] * 2, extras=dict(zal_lyudi=0.20)),
     "S39": dict(cam="E", dur=2.5, desc="табло издалека из дверей, одна строчка, ни звука",
