@@ -1,0 +1,11 @@
+язык авто: en, принудительно: None, модель: large-v3, обрезка 4700.0-4745.0с исходника, смещение прибавлено обратно
+
+[01:18:20.000 - 01:18:28.620] We should not look for specific culprits, but we need to think how to create a system that will not simply protect itself, but develop.
+[01:18:29.100 - 01:18:35.880] That's the point. And if such system is in place, it would be self-sufficient, autonomous and effective.
+[01:18:36.200 - 01:18:37.700] Are you looking at reintegration then?
+[01:18:42.440 - 01:18:44.760] Reintegration of what? Of the Soviet Union?
+[01:18:44.760 - 01:18:46.620] Of the Soviet Union?
+[01:18:46.660 - 01:18:49.640] No, of course not. It's just an exception.
+[01:18:51.200 - 01:18:53.660] Reintegration of what? Of the Soviet Union?
+[01:18:57.020 - 01:19:04.980] No, of course not. That's simply not on the table. We do not have such a goal and it won't make any sense. There is also a question of the future.
+[01:19:04.960 - 01:19:04.960] 

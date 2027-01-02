@@ -1,0 +1,928 @@
+[
+ {
+  "id": 0,
+  "seek": 0,
+  "start": 4700.0,
+  "end": 4708.62,
+  "text": " We should not look for specific culprits, but we need to think how to create a system that will not simply protect itself, but develop.",
+  "tokens": [
+   50365,
+   492,
+   820,
+   406,
+   574,
+   337,
+   2685,
+   11021,
+   1424,
+   1208,
+   11,
+   457,
+   321,
+   643,
+   281,
+   519,
+   577,
+   281,
+   1884,
+   257,
+   1185,
+   300,
+   486,
+   406,
+   2935,
+   2371,
+   2564,
+   11,
+   457,
+   1499,
+   13,
+   50807
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19956108542049633,
+  "compression_ratio": 1.5023255813953489,
+  "no_speech_prob": 0.03457891196012497,
+  "words": [
+   {
+    "word": " We",
+    "start": 0.0,
+    "end": 0.0,
+    "probability": 0.6896058917045593
+   },
+   {
+    "word": " should",
+    "start": 0.0,
+    "end": 0.02,
+    "probability": 0.8120471835136414
+   },
+   {
+    "word": " not",
+    "start": 0.02,
+    "end": 0.28,
+    "probability": 0.9936927556991577
+   },
+   {
+    "word": " look",
+    "start": 0.28,
+    "end": 0.62,
+    "probability": 0.9937137961387634
+   },
+   {
+    "word": " for",
+    "start": 0.62,
+    "end": 0.82,
+    "probability": 0.9943928718566895
+   },
+   {
+    "word": " specific",
+    "start": 0.82,
+    "end": 1.22,
+    "probability": 0.9602866172790527
+   },
+   {
+    "word": " culprits,",
+    "start": 1.22,
+    "end": 1.94,
+    "probability": 0.9977532227834066
+   },
+   {
+    "word": " but",
+    "start": 2.12,
+    "end": 2.64,
+    "probability": 0.9910774230957031
+   },
+   {
+    "word": " we",
+    "start": 2.64,
+    "end": 2.76,
+    "probability": 0.9905277490615845
+   },
+   {
+    "word": " need",
+    "start": 2.76,
+    "end": 2.96,
+    "probability": 0.9947301149368286
+   },
+   {
+    "word": " to",
+    "start": 2.96,
+    "end": 3.12,
+    "probability": 0.9970149993896484
+   },
+   {
+    "word": " think",
+    "start": 3.12,
+    "end": 3.48,
+    "probability": 0.995353102684021
+   },
+   {
+    "word": " how",
+    "start": 3.48,
+    "end": 3.92,
+    "probability": 0.9107887744903564
+   },
+   {
+    "word": " to",
+    "start": 3.92,
+    "end": 4.14,
+    "probability": 0.9960581064224243
+   },
+   {
+    "word": " create",
+    "start": 4.14,
+    "end": 4.5,
+    "probability": 0.9986974596977234
+   },
+   {
+    "word": " a",
+    "start": 4.5,
+    "end": 4.64,
+    "probability": 0.9927115440368652
+   },
+   {
+    "word": " system",
+    "start": 4.64,
+    "end": 5.1,
+    "probability": 0.9966290593147278
+   },
+   {
+    "word": " that",
+    "start": 5.1,
+    "end": 5.66,
+    "probability": 0.9469085335731506
+   },
+   {
+    "word": " will",
+    "start": 5.66,
+    "end": 5.88,
+    "probability": 0.9841264486312866
+   },
+   {
+    "word": " not",
+    "start": 5.88,
+    "end": 6.14,
+    "probability": 0.9967936873435974
+   },
+   {
+    "word": " simply",
+    "start": 6.14,
+    "end": 6.48,
+    "probability": 0.9922658801078796
+   },
+   {
+    "word": " protect",
+    "start": 6.48,
+    "end": 6.98,
+    "probability": 0.992581844329834
+   },
+   {
+    "word": " itself,",
+    "start": 6.98,
+    "end": 7.36,
+    "probability": 0.9972713589668274
+   },
+   {
+    "word": " but",
+    "start": 7.66,
+    "end": 8.22,
+    "probability": 0.9987865090370178
+   },
+   {
+    "word": " develop.",
+    "start": 8.22,
+    "end": 8.62,
+    "probability": 0.9859592318534851
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "seek": 0,
+  "start": 4709.1,
+  "end": 4715.88,
+  "text": " That's the point. And if such system is in place, it would be self-sufficient, autonomous and effective.",
+  "tokens": [
+   50841,
+   663,
+   311,
+   264,
+   935,
+   13,
+   400,
+   498,
+   1270,
+   1185,
+   307,
+   294,
+   1081,
+   11,
+   309,
+   576,
+   312,
+   2698,
+   12,
+   82,
+   30664,
+   11,
+   23797,
+   293,
+   4942,
+   13,
+   51170
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19956108542049633,
+  "compression_ratio": 1.5023255813953489,
+  "no_speech_prob": 0.03457891196012497,
+  "words": [
+   {
+    "word": " That's",
+    "start": 9.1,
+    "end": 9.66,
+    "probability": 0.9623012244701385
+   },
+   {
+    "word": " the",
+    "start": 9.66,
+    "end": 9.74,
+    "probability": 0.9991074204444885
+   },
+   {
+    "word": " point.",
+    "start": 9.74,
+    "end": 10.02,
+    "probability": 0.9992035031318665
+   },
+   {
+    "word": " And",
+    "start": 10.36,
+    "end": 10.92,
+    "probability": 0.9853065013885498
+   },
+   {
+    "word": " if",
+    "start": 10.92,
+    "end": 11.06,
+    "probability": 0.9893110990524292
+   },
+   {
+    "word": " such",
+    "start": 11.06,
+    "end": 11.26,
+    "probability": 0.9982761144638062
+   },
+   {
+    "word": " system",
+    "start": 11.26,
+    "end": 11.72,
+    "probability": 0.8862659335136414
+   },
+   {
+    "word": " is",
+    "start": 11.72,
+    "end": 11.94,
+    "probability": 0.9978371262550354
+   },
+   {
+    "word": " in",
+    "start": 11.94,
+    "end": 12.04,
+    "probability": 0.999021053314209
+   },
+   {
+    "word": " place,",
+    "start": 12.04,
+    "end": 12.38,
+    "probability": 0.9988921284675598
+   },
+   {
+    "word": " it",
+    "start": 12.6,
+    "end": 13.12,
+    "probability": 0.9958860278129578
+   },
+   {
+    "word": " would",
+    "start": 13.12,
+    "end": 13.24,
+    "probability": 0.9333442449569702
+   },
+   {
+    "word": " be",
+    "start": 13.24,
+    "end": 13.48,
+    "probability": 0.9989940524101257
+   },
+   {
+    "word": " self",
+    "start": 13.48,
+    "end": 13.7,
+    "probability": 0.9951157569885254
+   },
+   {
+    "word": "-sufficient,",
+    "start": 13.7,
+    "end": 14.12,
+    "probability": 0.9777044852574667
+   },
+   {
+    "word": " autonomous",
+    "start": 14.34,
+    "end": 14.94,
+    "probability": 0.9946069121360779
+   },
+   {
+    "word": " and",
+    "start": 14.94,
+    "end": 15.5,
+    "probability": 0.6762740612030029
+   },
+   {
+    "word": " effective.",
+    "start": 15.5,
+    "end": 15.88,
+    "probability": 0.9978904128074646
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "seek": 0,
+  "start": 4716.2,
+  "end": 4717.7,
+  "text": " Are you looking at reintegration then?",
+  "tokens": [
+   51177,
+   2014,
+   291,
+   1237,
+   412,
+   319,
+   31131,
+   399,
+   550,
+   30,
+   51258
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19956108542049633,
+  "compression_ratio": 1.5023255813953489,
+  "no_speech_prob": 0.03457891196012497,
+  "words": [
+   {
+    "word": " Are",
+    "start": 16.2,
+    "end": 16.28,
+    "probability": 0.8955587148666382
+   },
+   {
+    "word": " you",
+    "start": 16.28,
+    "end": 16.4,
+    "probability": 0.9908836483955383
+   },
+   {
+    "word": " looking",
+    "start": 16.4,
+    "end": 16.62,
+    "probability": 0.9949793219566345
+   },
+   {
+    "word": " at",
+    "start": 16.62,
+    "end": 16.8,
+    "probability": 0.9776752591133118
+   },
+   {
+    "word": " reintegration",
+    "start": 16.8,
+    "end": 17.52,
+    "probability": 0.9620471398035685
+   },
+   {
+    "word": " then?",
+    "start": 17.52,
+    "end": 17.7,
+    "probability": 0.8462063074111938
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "seek": 0,
+  "start": 4722.44,
+  "end": 4724.76,
+  "text": " Reintegration of what? Of the Soviet Union?",
+  "tokens": [
+   51490,
+   1300,
+   31131,
+   399,
+   295,
+   437,
+   30,
+   2720,
+   264,
+   11348,
+   8133,
+   30,
+   51607
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.19956108542049633,
+  "compression_ratio": 1.5023255813953489,
+  "no_speech_prob": 0.03457891196012497,
+  "words": [
+   {
+    "word": " Reintegration",
+    "start": 22.44,
+    "end": 23.0,
+    "probability": 0.8202162384986877
+   },
+   {
+    "word": " of",
+    "start": 23.0,
+    "end": 23.12,
+    "probability": 0.791092038154602
+   },
+   {
+    "word": " what?",
+    "start": 23.12,
+    "end": 23.2,
+    "probability": 0.8476086258888245
+   },
+   {
+    "word": " Of",
+    "start": 23.52,
+    "end": 24.08,
+    "probability": 0.4471805989742279
+   },
+   {
+    "word": " the",
+    "start": 24.08,
+    "end": 24.3,
+    "probability": 0.9369813203811646
+   },
+   {
+    "word": " Soviet",
+    "start": 24.3,
+    "end": 24.38,
+    "probability": 0.9233699440956116
+   },
+   {
+    "word": " Union?",
+    "start": 24.38,
+    "end": 24.76,
+    "probability": 0.9845811724662781
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "seek": 2476,
+  "start": 4724.76,
+  "end": 4726.62,
+  "text": " Of the Soviet Union?",
+  "tokens": [
+   50365,
+   2720,
+   264,
+   11348,
+   8133,
+   30,
+   50465
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.3281016098825555,
+  "compression_ratio": 1.5679012345679013,
+  "no_speech_prob": 0.14623652398586273,
+  "words": [
+   {
+    "word": " Of",
+    "start": 24.76,
+    "end": 25.5,
+    "probability": 0.23026934266090393
+   },
+   {
+    "word": " the",
+    "start": 25.5,
+    "end": 26.02,
+    "probability": 0.9225696921348572
+   },
+   {
+    "word": " Soviet",
+    "start": 26.02,
+    "end": 26.34,
+    "probability": 0.9527173042297363
+   },
+   {
+    "word": " Union?",
+    "start": 26.34,
+    "end": 26.62,
+    "probability": 0.9705770611763
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "seek": 2476,
+  "start": 4726.66,
+  "end": 4729.64,
+  "text": " No, of course not. It's just an exception.",
+  "tokens": [
+   50465,
+   883,
+   11,
+   295,
+   1164,
+   406,
+   13,
+   467,
+   311,
+   445,
+   364,
+   11183,
+   13,
+   50615
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.3281016098825555,
+  "compression_ratio": 1.5679012345679013,
+  "no_speech_prob": 0.14623652398586273,
+  "words": [
+   {
+    "word": " No,",
+    "start": 26.66,
+    "end": 26.82,
+    "probability": 0.7487608790397644
+   },
+   {
+    "word": " of",
+    "start": 27.76,
+    "end": 27.86,
+    "probability": 0.9743248820304871
+   },
+   {
+    "word": " course",
+    "start": 27.86,
+    "end": 27.88,
+    "probability": 0.9968984127044678
+   },
+   {
+    "word": " not.",
+    "start": 27.88,
+    "end": 28.28,
+    "probability": 0.9673802852630615
+   },
+   {
+    "word": " It's",
+    "start": 28.28,
+    "end": 28.5,
+    "probability": 0.3217914863489568
+   },
+   {
+    "word": " just",
+    "start": 28.5,
+    "end": 28.5,
+    "probability": 0.03115653619170189
+   },
+   {
+    "word": " an",
+    "start": 28.5,
+    "end": 29.46,
+    "probability": 0.18508179485797882
+   },
+   {
+    "word": " exception.",
+    "start": 29.46,
+    "end": 29.64,
+    "probability": 0.6753748059272766
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "seek": 2476,
+  "start": 4731.2,
+  "end": 4733.66,
+  "text": " Reintegration of what? Of the Soviet Union?",
+  "tokens": [
+   50615,
+   1300,
+   31131,
+   399,
+   295,
+   437,
+   30,
+   2720,
+   264,
+   11348,
+   8133,
+   30,
+   50815
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.3281016098825555,
+  "compression_ratio": 1.5679012345679013,
+  "no_speech_prob": 0.14623652398586273,
+  "words": [
+   {
+    "word": " Reintegration",
+    "start": 31.2,
+    "end": 31.68,
+    "probability": 0.8848284482955933
+   },
+   {
+    "word": " of",
+    "start": 31.68,
+    "end": 31.9,
+    "probability": 0.9431656002998352
+   },
+   {
+    "word": " what?",
+    "start": 31.9,
+    "end": 32.14,
+    "probability": 0.9626915454864502
+   },
+   {
+    "word": " Of",
+    "start": 32.52,
+    "end": 33.0,
+    "probability": 0.9607308506965637
+   },
+   {
+    "word": " the",
+    "start": 33.0,
+    "end": 33.1,
+    "probability": 0.9944955706596375
+   },
+   {
+    "word": " Soviet",
+    "start": 33.1,
+    "end": 33.34,
+    "probability": 0.9838162660598755
+   },
+   {
+    "word": " Union?",
+    "start": 33.34,
+    "end": 33.66,
+    "probability": 0.9909932017326355
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "seek": 2476,
+  "start": 4737.02,
+  "end": 4744.98,
+  "text": " No, of course not. That's simply not on the table. We do not have such a goal and it won't make any sense. There is also a question of the future.",
+  "tokens": [
+   50815,
+   883,
+   11,
+   295,
+   1164,
+   406,
+   13,
+   663,
+   311,
+   2935,
+   406,
+   322,
+   264,
+   3199,
+   13,
+   492,
+   360,
+   406,
+   362,
+   1270,
+   257,
+   3387,
+   293,
+   309,
+   1582,
+   380,
+   652,
+   604,
+   2020,
+   13,
+   821,
+   307,
+   611,
+   257,
+   1168,
+   295,
+   264,
+   2027,
+   13,
+   51365
+  ],
+  "temperature": 0.0,
+  "avg_logprob": -0.3281016098825555,
+  "compression_ratio": 1.5679012345679013,
+  "no_speech_prob": 0.14623652398586273,
+  "words": [
+   {
+    "word": " No,",
+    "start": 37.02,
+    "end": 37.5,
+    "probability": 0.7183646559715271
+   },
+   {
+    "word": " of",
+    "start": 37.76,
+    "end": 37.92,
+    "probability": 0.9876940250396729
+   },
+   {
+    "word": " course",
+    "start": 37.92,
+    "end": 38.12,
+    "probability": 0.9981997013092041
+   },
+   {
+    "word": " not.",
+    "start": 38.12,
+    "end": 38.36,
+    "probability": 0.9842103719711304
+   },
+   {
+    "word": " That's",
+    "start": 38.48,
+    "end": 38.8,
+    "probability": 0.9261305332183838
+   },
+   {
+    "word": " simply",
+    "start": 38.8,
+    "end": 39.06,
+    "probability": 0.9832289814949036
+   },
+   {
+    "word": " not",
+    "start": 39.06,
+    "end": 39.3,
+    "probability": 0.9927331209182739
+   },
+   {
+    "word": " on",
+    "start": 39.3,
+    "end": 39.46,
+    "probability": 0.9899759888648987
+   },
+   {
+    "word": " the",
+    "start": 39.46,
+    "end": 39.52,
+    "probability": 0.9981856942176819
+   },
+   {
+    "word": " table.",
+    "start": 39.52,
+    "end": 39.84,
+    "probability": 0.9958215951919556
+   },
+   {
+    "word": " We",
+    "start": 40.26,
+    "end": 40.74,
+    "probability": 0.9863489866256714
+   },
+   {
+    "word": " do",
+    "start": 40.74,
+    "end": 40.84,
+    "probability": 0.9349300265312195
+   },
+   {
+    "word": " not",
+    "start": 40.84,
+    "end": 41.0,
+    "probability": 0.9987375140190125
+   },
+   {
+    "word": " have",
+    "start": 41.0,
+    "end": 41.18,
+    "probability": 0.9988560676574707
+   },
+   {
+    "word": " such",
+    "start": 41.18,
+    "end": 41.44,
+    "probability": 0.9910711050033569
+   },
+   {
+    "word": " a",
+    "start": 41.44,
+    "end": 41.58,
+    "probability": 0.9952324032783508
+   },
+   {
+    "word": " goal",
+    "start": 41.58,
+    "end": 41.9,
+    "probability": 0.9743567109107971
+   },
+   {
+    "word": " and",
+    "start": 41.9,
+    "end": 42.16,
+    "probability": 0.6119875907897949
+   },
+   {
+    "word": " it",
+    "start": 42.16,
+    "end": 42.28,
+    "probability": 0.9881894588470459
+   },
+   {
+    "word": " won't",
+    "start": 42.28,
+    "end": 42.6,
+    "probability": 0.9769838154315948
+   },
+   {
+    "word": " make",
+    "start": 42.6,
+    "end": 42.78,
+    "probability": 0.9979202151298523
+   },
+   {
+    "word": " any",
+    "start": 42.78,
+    "end": 42.94,
+    "probability": 0.9771942496299744
+   },
+   {
+    "word": " sense.",
+    "start": 42.94,
+    "end": 43.28,
+    "probability": 0.9977739453315735
+   },
+   {
+    "word": " There",
+    "start": 43.88,
+    "end": 44.36,
+    "probability": 0.9211715459823608
+   },
+   {
+    "word": " is",
+    "start": 44.36,
+    "end": 44.46,
+    "probability": 0.8785447478294373
+   },
+   {
+    "word": " also",
+    "start": 44.46,
+    "end": 44.74,
+    "probability": 0.9869712591171265
+   },
+   {
+    "word": " a",
+    "start": 44.74,
+    "end": 44.96,
+    "probability": 0.8399546146392822
+   },
+   {
+    "word": " question",
+    "start": 44.96,
+    "end": 44.98,
+    "probability": 0.19248731434345245
+   },
+   {
+    "word": " of",
+    "start": 44.98,
+    "end": 44.98,
+    "probability": 0.4891517460346222
+   },
+   {
+    "word": " the",
+    "start": 44.98,
+    "end": 44.98,
+    "probability": 0.22202643752098083
+   },
+   {
+    "word": " future.",
+    "start": 44.98,
+    "end": 44.98,
+    "probability": 0.058181263506412506
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "seek": 4498,
+  "start": 4744.96,
+  "end": 4744.96,
+  "text": "",
+  "tokens": [],
+  "temperature": 0.0,
+  "avg_logprob": -0.3218070864677429,
+  "compression_ratio": 0.5555555555555556,
+  "no_speech_prob": 0.8924622535705566,
+  "words": []
+ }
+]
