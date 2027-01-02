@@ -1280,10 +1280,12 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
     k_in = C.clamp(tt / 0.3)
     vbox, tbox = _number_boxes(value, top)
     im = _blur_under_shade(im, vbox)
-    im = _soft_shade_measured(im, vbox, AMBER, feather=110)
+    # cap=0.92 (>обычных 0.85): крупный кегль 200px даёт высокую долю буквенных пикселей в узком
+    # box (круг7, остаток 4,2-4,3:1 на 112,5/113,5с) — запас непрозрачности закрывает разрыв до 4,5.
+    im = _soft_shade_measured(im, vbox, AMBER, feather=110, cap=0.92)
     if tbox is not None:
         im = _blur_under_shade(im, tbox)
-        im = _soft_shade_measured(im, tbox, CREAM, feather=60)
+        im = _soft_shade_measured(im, tbox, CREAM, feather=60, cap=0.92)
     lay = C.text_layer([str(value)], "head", 200, AMBER, W / 2, H * 0.5, "ms", 0.02, a=k_in)
     im = C.over(im.convert("RGB"), lay)
     if top:
@@ -1292,9 +1294,9 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
     im = im.convert("RGB")
     # protect=(AMBER, CREAM) — защита на случай будущих правок box-геометрии (сейчас vbox/tbox уже
     # не пересекаются, _number_boxes их разводит, см. её докстринг).
-    im = _guarantee_contrast(im, vbox, AMBER, protect=(AMBER, CREAM))
+    im = _guarantee_contrast(im, vbox, AMBER, protect=(AMBER, CREAM), max_k=0.95)
     if tbox is not None:
-        im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM))
+        im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM), max_k=0.95)
     return im
 
 

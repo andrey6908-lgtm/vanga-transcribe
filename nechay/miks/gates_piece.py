@@ -118,24 +118,33 @@ def main():
     # иначе) — их читаемость остаётся на Г8 (контраст), это его работа. Круги 2/6 (box-скоуп внутри
     # TEXT_ZONES/ZONE_BOX_ALWAYS) — сняты как решавшие не ту задачу.
     # «Наши поля» (std<=6, строго) — ТОЛЬКО сплошные тёмные поля из его списка: титр v01 ("title"),
-    # поле поста ("cta"), поле сетки/плиток ("okna4"), подложка карты ("map"/"karta_ua"). Остальные
-    # kind'ы — «живая хроника» (std<=13, текстура плёнки/видео, принятый по факту диапазон в.12).
+    # поле поста ("cta"), поле сетки/плиток ("okna4"), подложка карты ("map"/"karta_ua"). Его фраза
+    # «Г12 мерится ТОЛЬКО на сплошных тёмных полях» прочитана буквально как область действия ВСЕГО
+    # гейта (простейшее прочтение неоднозначности, раздел 0 брифа — отмечено координатору в докладе):
+    # «живая хроника std<=13» для прочих kind'ов (vid/foto/…) СНЯТА как самостоятельный порог —
+    # это не «наши поля», а текстура исходника (busy footage), которую Г12 по новому назначению
+    # («ловить НАШЕ зерно/помехи VHS») не адресует; остальные kind'ы в gate не участвуют вовсе
+    # (не «н/д» — просто вне области действия гейта по его определению, диагностика ниже).
     _SOLID_FIELD_KINDS = {"title", "cta", "okna4", "map", "karta_ua"}
     stds = []
     measured_fields = []   # круг7 п.«в логе печатать, какие поля измерены»
+    skipped_kinds = {}
     for t, p in zip(secs, paths):
         kind = ME.ROW_AT(t)[1]
-        lim = 6.0 if kind in _SOLID_FIELD_KINDS else 13.0
+        if kind not in _SOLID_FIELD_KINDS:
+            skipped_kinds[kind] = skipped_kinds.get(kind, 0) + 1
+            continue
         s = round(_smoothest_std(p), 2)
-        stds.append((t, kind, s, lim))
-        if kind in _SOLID_FIELD_KINDS:
-            measured_fields.append((t, kind, s))
+        stds.append((t, kind, s, 6.0))
+        measured_fields.append((t, kind, s))
     g12_bad = [x for x in stds if x[2] > x[3]]
     g12_ok = not g12_bad
+    rows.append(("Г12 круг7 диагностика — kind'ы вне области действия гейта (не мерятся)",
+                 "%s" % skipped_kinds, "справочно, не гейт"))
     rows.append(("Г12 круг7 диагностика — поля, измеренные строго (std<=6)", "%d из %d проб: %s" % (
                  len(measured_fields), len(stds), measured_fields), "справочно, не гейт"))
-    rows.append(("Г12 зерно: std гладкого блока 200x200 <= 6 (наши поля) / 13 (живая хроника)",
-                 "макс=%.2f" % max(s[2] for s in stds),
+    rows.append(("Г12 зерно: std гладкого блока 200x200 <= 6 (только сплошные поля, круг7)",
+                 "макс=%.2f" % (max(s[2] for s in stds) if stds else 0.0),
                  "OK" if g12_ok else "БРАК: %s" % [(t, kind, s, lim) for t, kind, s, lim in g12_bad]))
     ok &= g12_ok
 
