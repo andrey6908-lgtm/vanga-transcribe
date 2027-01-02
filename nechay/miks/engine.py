@@ -205,7 +205,7 @@ def _vid_trick(kind, bgspec, tt, d, t0):
 
 def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.06, move="in",
            bw_=None, speed=1.0, frame=None, dark=0.0, word_=None, t_word=0.3, vzoom=0.0,
-           stamp=None, stamp_at=0.6, stamp_year=None, _molfar_idx=None):
+           stamp=None, stamp_at=0.6, stamp_year=None, _molfar_idx=None, **_):
     bgspec = ("vid", key, src, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, speed=speed, dark=dark, vzoom=vzoom))
     t0 = t - tt
     trick = _vid_trick("vid", bgspec, tt, d, t0)
@@ -214,7 +214,7 @@ def sh_vid(tt, d, t, key, src=0.0, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.
 
 
 def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move="in", bw_=None,
-            word_=None, t_word=0.3, dark=0.0, light=True):
+            word_=None, t_word=0.3, dark=0.0, light=True, **_):
     """фото — та же база, что vid (раздел 2 брифа не даёт фото отдельной строки — простейшее
     прочтение: фото ведём как живой план без ротации оверлеев, Кен-Бёрнс уже встроен в Kn.live)."""
     bgspec = ("foto", key, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, dark=dark))
@@ -250,7 +250,7 @@ def _quote_plate(im, perevod, source, tt, d):
     return C.over(im.convert("RGB"), C.done(lay))
 
 
-def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None):
+def sh_okno(tt, d, t, bg, perevod=None, source=None, t_perevod=0.3, hold=None, **_):
     t0 = t - tt
     _note("okno", t0, "teal_grain_baza+citata" if (perevod or source) else "teal_grain_baza")
     im = _live_bg(bg, tt, d)
@@ -271,7 +271,7 @@ def _doc_trick(bg, page, text, tt, d, t, t0):
 
 
 def sh_doc(tt, d, t, bg, page, place, sub=None, box=None, zoom_box=0.0, cx=0.5, cy=0.2, scale=0.9,
-           word_=None, stamp=None, stamp_at=0.6, stamp_year=None, plate=None):
+           word_=None, stamp=None, stamp_at=0.6, stamp_year=None, plate=None, **_):
     t0 = t - tt
     text = sub or place
     im = _doc_trick(bg, page, text, tt, d, t, t0)
@@ -285,7 +285,7 @@ WORD_ROTATION = ["slovo_udar_yantar_centr", "slovo_udar_yantar_niz"]   # гей�
 # "slovo_udar_yantar" >2 раза на минуту при 3-4 словах-ударах подряд по фильму.
 
 
-def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None):
+def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     t0 = t - tt
     n = _rank("word", t0)
     trick = WORD_ROTATION[n % len(WORD_ROTATION)]
@@ -299,7 +299,7 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None):
     return _v12_center_word(im, text, px=px, y=yy, k=k).convert("RGB")
 
 
-def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
+def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
     """«pechat» ЗАПРЕЩЁН как штамп (раздел 2 таблицы, строка pechat) — заменён титром: слово
     капсом янтарём 150 px + курсивная строка кремом (год), с ударом (overshoot на входе)."""
     t0 = t - tt
@@ -320,27 +320,31 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz"):
 
 
 # ═══════════════════════════════════════════════════════════════════════════ golos_dorozhka
-def sh_golos_dorozhka(tt, d, t, bg, t0v, t1v, gap=None, title=None, y=H - 140, amp=85):
+def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp=85, **_):
     """дорожка расшифровки: ЯНТАРНАЯ волна по РЕАЛЬНОЙ огибающей голоса (Kn._voice_env — чистая
-    функция движка, читает voice.mp3 по абсолютным секундам t0v/t1v дорожки, не копируется — то
-    же, что считает kino.sh_golos_dorozhka, только цвет/слова свои), «[неразборчиво]» курсивом на
+    функция движка, читает voice.mp3 по абсолютным секундам t0/t1 ДОРОЖКИ, не копируется — то же,
+    что считает kino.sh_golos_dorozhka, только цвет/слова свои), «[неразборчиво]» курсивом на
     провале (gap), иначе — подпись title кремом по центру (раздел 2 таблицы: «слова по WORDS
     подсвечиваются кремом» — подсветка пословно не реализована в этом круге, простейшее прочтение:
     одна подпись целиком, как в дорожке K1/K2 исходной раскадровки; K2 этим кругом использует
-    только title='неразборчиво'+gap — см. render_k2.py seq(20))."""
-    t0 = t - tt
-    _note("golos_dorozhka", t0, "dorozhka_yantar")
+    только title='неразборчиво'+gap — см. render_k2.py seq(20)). ВНИМАНИЕ: имена параметров t0/t1
+    СОВПАДАЮТ с именами в plan.GD()/kino.sh_golos_dorozhka() НАРОЧНО (SHOT[kind] зовётся
+    **_kw(params), ключи словаря — ровно "t0"/"t1", см. plan.py: GD() -> dict(t0=t0, t1=t1, ...)) —
+    секунда начала ЭТОГО кадра куска берётся в t_row ниже, не в t0/t1 (те заняты абсолютными
+    секундами дорожки)."""
+    t_row = t - tt
+    _note("golos_dorozhka", t_row, "dorozhka_yantar")
     im = _live_bg(bg, tt, d)
     im = _base(im, t)
     n = 160
-    env = Kn._voice_env(t0v, t1v, n)
+    env = Kn._voice_env(t0, t1, n)
     shown = max(2, int(n * max(0.4, C.clamp(tt / max(d, 0.1)))))
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
     xs = np.linspace(W * 0.08, W * 0.92, n)
     top_pts, bot_pts = [], []
     for i in range(shown):
-        tsec = t0v + (t1v - t0v) * i / n
+        tsec = t0 + (t1 - t0) * i / n
         is_gap = gap and gap[0] <= tsec <= gap[1]
         h = (0.3 + ((i * 37) % 97) / 97.0 * 0.85) * amp if is_gap else max(0.08, float(env[i])) * amp
         top_pts.append((xs[i] * C.SS, (y - h) * C.SS))
@@ -353,8 +357,8 @@ def sh_golos_dorozhka(tt, d, t, bg, t0v, t1v, gap=None, title=None, y=H - 140, a
         dd.ellipse([px_ - 9 * C.SS, py_ - 9 * C.SS, px_ + 9 * C.SS, py_ + 9 * C.SS], fill=CREAM + (255,))
     lays = [C.done(lay)]
     if gap and title:
-        gt = C.clamp((gap[0] - t0v) / max(0.01, t1v - t0v)) * d
-        ge = C.clamp((gap[1] - t0v) / max(0.01, t1v - t0v)) * d
+        gt = C.clamp((gap[0] - t0) / max(0.01, t1 - t0)) * d
+        ge = C.clamp((gap[1] - t0) / max(0.01, t1 - t0)) * d
         a_ = C.seg(tt, gt, gt + 0.3) * (1 - C.seg(tt, ge + 0.6, ge + 1.1))
         tt_ = title.strip().upper()
         disp = tt_ if tt_.startswith("[") and tt_.endswith("]") else "[%s]" % tt_
@@ -378,7 +382,7 @@ def sh_map(tt, d, t, **p):
     return _base(im, t)
 
 
-def sh_title(tt, d, t, bg, name, sub=None, px=190):
+def sh_title(tt, d, t, bg, name, sub=None, px=190, **_):
     t0 = t - tt
     _note("title", t0, "titr_v01")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
@@ -393,7 +397,7 @@ def sh_title(tt, d, t, bg, name, sub=None, px=190):
     return im.convert("RGB")
 
 
-def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220):
+def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
     t0 = t - tt
     _note("number", t0, "god_krupno")
     row = dict(bg=bg, text=(value, top))
@@ -416,7 +420,7 @@ def sh_cta(tt, d, t, bg, **p):
     return C.over(im.convert("RGB"), lay).convert("RGB")
 
 
-def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, versii=None):
+def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, versii=None, **_):
     _note("karta_ua", t - tt, "karta_yantar_zaglushka")
     im = Image.new("RGB", (W, H), GRAPHITE)
     im = _base(im, t)
@@ -426,7 +430,7 @@ def sh_karta_ua(tt, d, t, parts=None, mode="rezhem", date=None, label=None, vers
     return im
 
 
-def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
+def sh_narost(tt, d, t, bg_face, items, k=None, mode=None, **_):
     _note("narost", t - tt, "narost_titrami_v01")
     im = _live_bg(bg_face, tt, d) if bg_face else Image.new("RGB", (W, H), GRAPHITE)
     im = _base(im, t)
@@ -441,14 +445,14 @@ def sh_narost(tt, d, t, bg_face, items, k=None, mode=None):
     return C.over(im.convert("RGB"), C.done(lay)).convert("RGB")
 
 
-def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2):
+def sh_okna4(tt, d, t, clips4, place=None, sub=None, main=0, hold=2.2, **_):
     _note("okna4", t - tt, "setka_2x2_zaglushka")
     key0, src0 = clips4[0] if clips4 else ("vid", None)
     im = Kn.live(("vid", key0, src0, {}), tt, d) if key0 else Image.new("RGB", (W, H), GRAPHITE)
     return _base(im, t).convert("RGB")
 
 
-def sh_split2(tt, d, t, left, right, place_l=None, place_r=None):
+def sh_split2(tt, d, t, left, right, place_l=None, place_r=None, **_):
     t0 = t - tt
     _note("split2", t0, "zerkalnyy_split")
     im = _live_bg(left, tt, d)
@@ -462,7 +466,7 @@ def sh_split2(tt, d, t, left, right, place_l=None, place_r=None):
     return im2
 
 
-def sh_silhouette(tt, d, t, labels, bg=None):
+def sh_silhouette(tt, d, t, labels, bg=None, **_):
     _note("silhouette", t - tt, "siluet_slova_udary")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     im = _base(im, t)
@@ -473,19 +477,19 @@ def sh_silhouette(tt, d, t, labels, bg=None):
     return im
 
 
-def sh_lenta(tt, d, t, bg, dates, active, side="b"):
+def sh_lenta(tt, d, t, bg, dates, active, side="b", **_):
     _note("lenta", t - tt, "lenta_zaglushka")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     return _base(im, t).convert("RGB")
 
 
-def sh_kalendar(tt, d, t, bg, years, stop=None, label=None):
+def sh_kalendar(tt, d, t, bg, years, stop=None, label=None, **_):
     _note("kalendar", t - tt, "kalendar_zaglushka")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     return _base(im, t).convert("RGB")
 
 
-def sh_plashki_gasnut(tt, d, t, bg, items):
+def sh_plashki_gasnut(tt, d, t, bg, items, **_):
     _note("plashki_gasnut", t - tt, "plashki_gasnut_yantar")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     im = _base(im, t)
@@ -494,13 +498,13 @@ def sh_plashki_gasnut(tt, d, t, bg, items):
     return C.over(im.convert("RGB"), lay).convert("RGB")
 
 
-def sh_figury3(tt, d, t, items, bg=None):
+def sh_figury3(tt, d, t, items, bg=None, **_):
     _note("figury3", t - tt, "figury3_zaglushka")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     return _base(im, t).convert("RGB")
 
 
-def sh_slovo_nabor(tt, d, t, bg, words, gap_index=None, px=70):
+def sh_slovo_nabor(tt, d, t, bg, words, gap_index=None, px=70, **_):
     _note("slovo_nabor", t - tt, "slovo_nabor_zaglushka")
     im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
     im = _base(im, t)
