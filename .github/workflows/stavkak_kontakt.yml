@@ -1,0 +1,74 @@
+name: stavkak_kontakt
+# КЛЮЧЕВАЯ СТАВКА КОМБИ — контактный лист ВСЕГО архива stavka-archiv (правило волны, его
+# слово 02.01: кадры ставятся по текстовому описанию katalog.json, а не по картинке — на
+# соседнем ролике это дало подмену кадра). Берёт все 24 файла, плитка 480 px, подпись —
+# имя файла + номер позиции, лист 1920 шириной по 4 плитки в ряд → релиз stavka-kontakt.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: материал (весь архив)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p mat
+          gh release download stavka-archiv -R ${{ github.repository }} --clobber -D mat -p "*"
+      - name: контактный лист архива (4 в ряд, подпись = файл + позиция)
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          from PIL import Image, ImageDraw, ImageFont
+
+          MAT = "mat"
+          katalog = json.load(open(os.path.join(MAT, "katalog.json"), encoding="utf-8"))
+          katalog.sort(key=lambda e: (int(e.get("pozitsiya", -1)), e.get("file", "")))
+
+          COLS = 4
+          TW, TH = 480, 270
+          LABEL_H = 34
+          CELL_H = TH + LABEL_H
+          rows = (len(katalog) + COLS - 1) // COLS
+          sheet = Image.new("RGB", (TW * COLS, CELL_H * rows), (18, 22, 30))
+          d = ImageDraw.Draw(sheet)
+          try:
+              font = ImageFont.truetype(
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 18)
+          except OSError:
+              font = ImageFont.load_default()
+
+          for i, e in enumerate(katalog):
+              path = os.path.join(MAT, e["file"])
+              x, y = (i % COLS) * TW, (i // COLS) * CELL_H
+              try:
+                  im = Image.open(path).convert("RGB")
+                  sw, sh = im.size
+                  k = max(TW / sw, TH / sh)
+                  im = im.resize((max(1, int(sw * k)), max(1, int(sh * k))), Image.LANCZOS)
+                  x0, y0 = (im.size[0] - TW) // 2, (im.size[1] - TH) // 2
+                  im = im.crop((x0, y0, x0 + TW, y0 + TH))
+              except Exception as ex:
+                  im = Image.new("RGB", (TW, TH), (80, 20, 20))
+                  d2 = ImageDraw.Draw(im)
+                  d2.text((10, TH // 2), "ОШИБКА: %s" % ex, fill=(255, 220, 90), font=font)
+              sheet.paste(im, (x, y))
+              d.rectangle([x, y + TH, x + TW, y + CELL_H], fill=(10, 12, 18))
+              label = "поз.%s  %s" % (e.get("pozitsiya", "?"), e["file"])
+              d.text((x + 6, y + TH + 7), label, fill=(240, 246, 255), font=font)
+
+          os.makedirs("out", exist_ok=True)
+          sheet.save("out/KONTAKT_ARHIV.jpg", quality=90)
+          print("лист готов: %d файлов, %d строк" % (len(katalog), rows))
+          PYEOF
+      - name: релиз stavka-kontakt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view stavka-kontakt -R ${{ github.repository }} >/dev/null 2>&1 || gh release create stavka-kontakt -R ${{ github.repository }} -t "КЛЮЧЕВАЯ СТАВКА — контактный лист архива" -n "все 24 файла stavka-archiv, подпись = файл + позиция"
+          gh release upload stavka-kontakt out/KONTAKT_ARHIV.jpg -R ${{ github.repository }} --clobber
