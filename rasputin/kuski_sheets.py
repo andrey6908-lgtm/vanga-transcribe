@@ -153,10 +153,11 @@ def process_videos(src_dir, output_root):
 
     for video_file in src_path.glob("*"):
         if video_file.is_file() and video_file.suffix.lower() in ['.mp4', '.mkv', '.webm']:
-            match = re.match(r'^([^_]+)__([^.]+)(.*)$', video_file.name)
-            if match:
-                folder_name = match.group(1)
-                video_id = match.group(2)
+            # имена папок часто сами содержат "_" (petrograd_1917_hleb,
+            # yusupovskiy_dvorec и т.д.) — резать нужно по ПЕРВОМУ "__",
+            # а не по regex "[^_]+", который для таких имён не совпадает вообще
+            if '__' in video_file.stem:
+                folder_name, video_id = video_file.stem.split('__', 1)
                 groups[folder_name].append((video_file, video_id))
 
     temp_frames_dir = output_root / ".tmp_frames"
