@@ -1,0 +1,28 @@
+name: rasputin_lisky
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "план-файл в rasputin/"
+        default: "sbor_plan1.json"
+      tag:
+        description: "метка тарбола/подпапки"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  kuski:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: сбор фото (Яндекс.Картинки, резерв Bing)
+        env:
+          SBOR_ROOT: ${{ github.workspace }}/rasputin/sbor_out_${{ inputs.tag }}
+        run: |
+          cd rasputin\n          python3 kuski_sheets.py
+      - name: контактные листы
+        env:
+          SBOR_ROOT: ${{ github.workspace }}/rasputin/sbor_out_${{ inputs.tag }}
+        run: |
