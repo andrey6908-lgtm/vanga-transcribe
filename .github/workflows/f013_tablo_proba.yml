@@ -9,9 +9,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install numpy pillow
-      - name: проба модуля tablo.py (лист 4x2 + клип S38)
+      - name: проба модуля tablo.py (лист 2x3)
         run: |
           cd f013
           python3 tablo_proba.py
@@ -23,13 +22,12 @@ jobs:
           cd f013
           gh release view f013-proba -R ${{ github.repository }} >/dev/null 2>&1 || \
             gh release create f013-proba -R ${{ github.repository }} -t "F013 — пробы модуля «ТАБЛО»" -n "Пробные кадры/клип split-flap табло и зала ожидания"
-          gh release upload f013-proba out/tablo_proba_v3.jpg out/tablo_s38_v3.mp4 -R ${{ github.repository }} --clobber
+          gh release upload f013-proba out/tablo_proba_v4.jpg -R ${{ github.repository }} --clobber
       - name: артефакт (даже при падении)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: f013-tablo-proba
           path: |
-            f013/out/tablo_proba_v3.jpg
-            f013/out/tablo_s38_v3.mp4
+            f013/out/tablo_proba_v4.jpg
           if-no-files-found: ignore
