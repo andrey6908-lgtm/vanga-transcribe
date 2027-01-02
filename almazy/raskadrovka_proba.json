@@ -8,9 +8,11 @@
    "type": "video",
    "asset": "tgfUsx16hwI.mp4",
    "s0": 0,
-   "okno": "bolshoe",
+   "okno": "troyka",
    "motion": "zoom_in",
-   "podpis": "архивные кадры испытаний"
+   "podpis": "архивные кадры испытаний",
+   "asset2": "5EQzu9Wz250.mp4",
+   "asset3": "oVIUxQsEB-s.mp4"
   },
   "overlays": [
    {
@@ -101,9 +103,7 @@
    "type": "video",
    "asset": "rSuF8lw7ctM.mp4",
    "s0": 0,
-   "asset2": "oVIUxQsEB-s.mp4",
-   "asset3": "tgfUsx16hwI.mp4",
-   "okno": "troyka",
+   "okno": "bolshoe",
    "motion": "zoom_out",
    "podpis": "лёгкогазовая пушка, три камеры"
   },

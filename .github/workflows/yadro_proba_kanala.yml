@@ -45,11 +45,11 @@ jobs:
             base="$(basename "$f" .mp4)"
             dur="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" 2>/dev/null || echo 0)"
             dur_int="${dur%.*}"; [ -z "$dur_int" ] && dur_int=0
-            if [ "$dur_int" -gt 120 ]; then step=5; else step=1; fi
+            if [ "$dur_int" -gt 120 ]; then step=5; txt='%{n}х5с'; else step=1; txt='%{n}с'; fi
             fps="$(python3 -c "print(1/$step)")"
             nframes="$(python3 -c "import math; print(max(1, math.ceil(max($dur,0.1)/$step)))")"
             rows="$(python3 -c "import math; print(max(1, math.ceil($nframes/6)))")"
-            ffmpeg -y -loglevel error -i "$f" -vf "fps=$fps,drawtext=fontfile=$FONT:text=%{eif\:n*$step\:d}с:x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.5,scale=320:-1,tile=6x${rows}" "$OUT/material_${base}.jpg" || echo "ЛИСТ МАТЕРИАЛА: не вышло для $f"
+            ffmpeg -y -loglevel error -i "$f" -vf "fps=$fps,drawtext=fontfile=$FONT:text=$txt:x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.5,scale=320:-1,tile=6x${rows}" "$OUT/material_${base}.jpg" || echo "ЛИСТ МАТЕРИАЛА: не вышло для $f"
           done
       - name: выложить все PNG/JPG в релиз <reliz>-proba
         run: |

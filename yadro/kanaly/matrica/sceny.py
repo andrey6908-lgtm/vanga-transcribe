@@ -193,7 +193,8 @@ def render_base(base, t, dur, frame):
     return C.done(canvas)
 
 
-DIM_BY_TYPE = {"roli": 0.6, "chislo": 0.5, "shema": 0.8, "citata": 0.5, "prizyv": 0.55, "titry": 0.35}
+DIM_BY_TYPE = {"roli": 0.6, "chislo": 0.5, "shema": 0.8, "citata": 0.5, "prizyv": 0.55, "titry": 0.35,
+               "oblozhka": 0.85, "akt": 0.0}
 MAX_BASE_DIM = 0.85
 
 
@@ -287,6 +288,8 @@ def ov_akt(ov, t, dur, frame):
     im = C.layer(); d = ImageDraw.Draw(im)
     f = PAL.font("mono", 36 * C.SS)
     x1, y = (W - SAFE_X) * C.SS, (SAFE_Y + 36) * C.SS
+    full_w = C.text_w(d, full, f, 0.04)
+    d.rectangle([x1 - full_w - 16 * C.SS, y - 46 * C.SS, x1 + 12 * C.SS, y + 16 * C.SS], fill=PAL.BUMAGA + (215,))
     tw = C.tracked(d, x1, y, shown, f, PAL.CHERNILA + (255,), anchor="rs", track=0.04)
     if shown == full:
         cur = "АКТ %d" % n
@@ -331,30 +334,42 @@ def ov_pometka(ov, t, dur, frame):
     def jit(i): return math.sin(i * 1.7 + t * 40) * 2 * C.SS
 
     col = PAL.BORDO + (255,)
+    halo = PAL.BUMAGA + (170,)
     width = max(2, int(3 * C.SS))
+    halo_w = width + int(5 * C.SS)
+
+    def line2(pts, w=width):
+        d.line(pts, fill=halo, width=w + int(5 * C.SS), joint="curve")   # ореол бумаги — видно на любом фоне
+        d.line(pts, fill=col, width=w, joint="curve")
+
     if vid == "podcherk":
         n = max(2, int(22 * prog))
         pts = [(x - wlen / 2 + wlen * prog * (i / (n - 1)), y + jit(i)) for i in range(n)]
-        d.line(pts, fill=col, width=width, joint="curve")
+        line2(pts)
     elif vid == "krug":
         rx, ry = wlen / 2, wlen / 2 * 0.45
-        d.arc([x - rx, y - ry, x + rx, y + ry], start=-90, end=-90 + 360 * prog, fill=col, width=width)
+        bbox = [x - rx, y - ry, x + rx, y + ry]
+        d.arc(bbox, start=-90, end=-90 + 360 * prog, fill=halo, width=halo_w)
+        d.arc(bbox, start=-90, end=-90 + 360 * prog, fill=col, width=width)
     elif vid == "strelka":
         n = max(2, int(18 * prog))
         pts = [(x - wlen / 2 + wlen * prog * (i / (n - 1)),
                 y - wlen * 0.3 * prog * (i / (n - 1)) + jit(i)) for i in range(n)]
-        d.line(pts, fill=col, width=width)
+        line2(pts)
         if prog > 0.85:
             hx, hy = pts[-1]
-            d.line([(hx, hy), (hx - 10 * C.SS, hy - 4 * C.SS)], fill=col, width=width)
-            d.line([(hx, hy), (hx - 4 * C.SS, hy - 10 * C.SS)], fill=col, width=width)
+            line2([(hx, hy), (hx - 10 * C.SS, hy - 4 * C.SS)])
+            line2([(hx, hy), (hx - 4 * C.SS, hy - 10 * C.SS)])
     else:   # skobka
         rx = wlen / 2
-        d.arc([x - rx * 0.3, y - rx, x + rx * 0.3, y + rx], start=90, end=90 + 270 * prog, fill=col, width=width)
+        bbox = [x - rx * 0.3, y - rx, x + rx * 0.3, y + rx]
+        d.arc(bbox, start=90, end=90 + 270 * prog, fill=halo, width=halo_w)
+        d.arc(bbox, start=90, end=90 + 270 * prog, fill=col, width=width)
     slovo = ov.get("slovo")
     if slovo and prog >= 0.5:
         f = PAL.font("mono", 28 * C.SS)
-        C.tracked(d, x + wlen / 2 + 14 * C.SS, y + 10 * C.SS, slovo, f, PAL.CHERNILA + (255,))
+        C.tracked(d, x + wlen / 2 + 14 * C.SS, y + 10 * C.SS, slovo, f, PAL.CHERNILA + (255,),
+                  stroke_width=max(1, int(3 * C.SS)), stroke_fill=PAL.BUMAGA + (200,))
     return C.done(im)
 
 
@@ -365,6 +380,8 @@ def ov_remarka(ov, t, dur, frame):
     x, y = SAFE_X * C.SS, (SAFE_Y + 40) * C.SS
     prog = clamp(t / 0.9)
     shown = _letters(text, prog)
+    full_w = C.text_w(d, text, f, 0.05)
+    d.rectangle([x - 12 * C.SS, y - 50 * C.SS, x + full_w + 16 * C.SS, y + 16 * C.SS], fill=PAL.BUMAGA + (215,))
     C.tracked(d, x, y, shown, f, PAL.CHERNILA + (255,), track=0.05)
     if prog >= 1.0:
         tail = t - 0.9; period = 0.25
