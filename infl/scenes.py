@@ -272,11 +272,11 @@ def s03(d, t, D):
                fill=GREY + (int(255 * pw),))
         for i in range(3):
             banknote(d, 660, 560 - i * 26, 300 * pw, 130 * pw, int(230 * pw), (206, 188, 142),
-                     "₽" if i == 0 else "", small=i > 0)
+                     "$" if i == 0 else "", small=i > 0)
     # купюра усыхает
     if tt > 0.6:
         k = ease_io(seg(tt, 0.8, 3.2))
-        banknote(d, 1300, 560, 330 * (1 - 0.42 * k), 170 * (1 - 0.42 * k), 255, (206, 188, 142), "₽")
+        banknote(d, 1300, 560, 330 * (1 - 0.42 * k), 170 * (1 - 0.42 * k), 255, (206, 188, 142), "$")
         d.text((1300 * S, 760 * S), T["power_label"], font=font(30, 700), anchor="mm", fill=GREY + (235,))
         w = 420
         rr(d, (1300 - w / 2, 800, 1300 + w / 2, 836), 18, fill=(12, 20, 42, 235))
@@ -563,7 +563,7 @@ def s12(d, t, D):
     if t > 1.8:
         k = ease_io(seg(t, 1.8, 3.6))
         pack(d, 700, 720, 230, 280, 255, "ТОВАР", "", (62, 110, 180), shrink=k)
-        pricetag(d, 1250, 720, "199 ₽", 260, 255, size=56)
+        pricetag(d, 1250, 720, "199 $", 260, 255, size=56)
         d.text((1250 * S, 820 * S), T["price_same"], font=font(30, 800), anchor="mm", fill=GOLD + (255,))
         if t > 3.0:
             arrow(d, (820, 640), (1080, 640), RED, 6, 22, ease_out(seg(t, 3.0, 3.5)))
@@ -593,7 +593,7 @@ def s13(d, t, D):
         circle(d, cx + math.sin(t * 1.4) * 26, cy, 46 * pe, fill=(40, 80, 140, int(255 * pe)))
         circle(d, cx + math.sin(t * 1.4) * 26, cy, 20 * pe, fill=(10, 16, 32, int(255 * pe)))
     if t > 0.9:
-        pricetag(d, 620, 640, "199 ₽", 300, int(255 * spring(seg(t, 0.9, 1.4))), size=72)
+        pricetag(d, 620, 640, "199 $", 300, int(255 * spring(seg(t, 0.9, 1.4))), size=72)
         d.text((620 * S, 740 * S), T["why_hide"], font=font(32, 800), anchor="mm",
                fill=CYAN + (int(255 * seg(t, 1.2, 1.6)),))
         check(d, 620, 820, 40, MINT, seg(t, 1.4, 1.9), 9)
@@ -658,7 +658,7 @@ def s15(d, t, D):
         sc = 1 - 0.42 * k
         for i in range(5):
             banknote(d, 1420, 520 + i * 54 * sc, 420 * sc, 190 * sc, 255, (206, 188, 142),
-                     "₽" if i == 0 else "", small=i > 0, rot=(i - 2) * 0.035)
+                     "$" if i == 0 else "", small=i > 0, rot=(i - 2) * 0.035)
         d.text((1420 * S, 790 * S), T["and_shrank"], font=font(40, 800), anchor="mm",
                fill=RED + (int(255 * seg(t, 2.4, 2.9)),))
         if t > 3.0:
@@ -723,7 +723,7 @@ def s17(d, t, D):
         k = ease_io(seg(t, 1.8, 4.0))
         for i in range(4):
             banknote(d, 1300, 420 + i * 60, 300 * (1 - 0.4 * k), 130 * (1 - 0.4 * k), 255,
-                     (206, 188, 142), "₽" if i == 0 else "", small=i > 0)
+                     (206, 188, 142), "$" if i == 0 else "", small=i > 0)
         d.text((1300 * S, 780 * S), T["money_cheaper"], font=font(32, 800), anchor="mm",
                fill=GOLD + (int(255 * seg(t, 2.2, 2.7)),))
     if t > 4.2:
@@ -738,7 +738,7 @@ def s18(d, t, D):
         human(d, x, y + 210, 300 * p, (150, 170, 220), int(255 * p))
         for i in range(3):
             banknote(d, x, y - 120 + i * 52, 260 * p, 112 * p, int(240 * p), (206, 188, 142),
-                     "₽" if i == 0 else "", small=i > 0)
+                     "$" if i == 0 else "", small=i > 0)
         arrow(d, (x + 250, y - 90), (x + 250, y + 60), RED, 8, 26, ease_out(seg(p, 0.5, 1.0)))
 
     def right(x, y, p):
@@ -810,7 +810,7 @@ def s20(d, t, D):
     if pz > 0.02:
         k = ease_io(seg(t, 0.4, 2.6))
         v = 1000 - 240 * k
-        pricetag(d, 560, 380 + 120 * k, money(v) + " ₽", 300, int(255 * pz), size=56)
+        pricetag(d, 560, 380 + 120 * k, money(v) + " $", 300, int(255 * pz), size=56)
         arrow(d, (560, 330), (560, 300 + 140 * k), MINT, 6, 20, 1.0)
     if t > 1.0:
         human(d, 1150, 760, 230 * spring(seg(t, 1.0, 1.5)), (150, 170, 220), 255)
@@ -967,7 +967,7 @@ def s24(d, t, D):
     big_line(d, 300, T["money_agreement"], tt, 92, WHITE, GOLD, T["agreement_sub"])
     if tt > 0.9:
         p = spring(seg(tt, 0.9, 1.5))
-        banknote(d, 960, 650, 520 * p, 260 * p, 255, (206, 188, 142), "₽")
+        banknote(d, 960, 650, 520 * p, 260 * p, 255, (206, 188, 142), "$")
         if tt > 1.5:
             pa = seg(tt, 1.5, 2.0)
             for sgn, lab in ((-1, "ТЫ СОГЛАСЕН"), (1, "ВСЕ СОГЛАСНЫ")):
