@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""F013 — проба модуля tablo.py, ВЕРСИЯ 4 (правки режиссёра 02.01.2027: камера A (0;1,6;14)→fov 45°
-горизонтальный≈60% ширины табло, наезд z 14→15,5; 7 рядов скамей z=16..28; камера E (0;1,7;−2);
-глиф букв поднят до ~84-85% высоты ячейки, выше порога 70%). Запуск из f013/ в GitHub Actions
-(НИКОГДА локально):
+"""F013 — проба модуля tablo.py, ВЕРСИЯ 5 (правки режиссёра 02.01.2027: камера A и S38 — наклон
+вверх +10° (верх табло 8-12% от верха кадра, низ не ниже 55% — проверено расчётом), камера E —
+наклон +6°). Запуск из f013/ в GitHub Actions (НИКОГДА локально):
   python3 tablo_proba.py
-Собирает out/tablo_proba_v4.jpg — лист 2×3: S1, S23, S38 (середина), S39 + stroka_plastin("НЕ
-ПРИБЫЛ") 7% + плашка «кто·где·когда» 4,5%."""
+Собирает out/tablo_proba_v5.jpg — лист S1, S23, S38 (середина)."""
 import os
 import sys
 
@@ -22,7 +20,7 @@ os.makedirs(OUT, exist_ok=True)
 TILE_W, TILE_H = 480, 270
 GREY_BG = (120, 120, 122)
 
-V4_SET = ["S1", "S23", "S38", "S39"]
+V5_SET = ["S1", "S23", "S38"]
 
 
 def _label(img, text):
@@ -42,35 +40,13 @@ def _tile_for_state(name):
     return _label(tile, "%s — %s" % (name, st.get("desc", "")[:46]))
 
 
-def _tile_stroka_plastin():
-    bg = Image.new("RGB", (T.W, T.H), GREY_BG)
-    h = int(T.H * 0.07)   # 7% кадра / 76px
-    strip = T.stroka_plastin("НЕ ПРИБЫЛ", 0, 0, h, t=2.0, t0=0.0)
-    bg.paste(strip, (T.W // 2 - strip.width // 2, T.H // 2 - strip.height // 2), strip)
-    tile = bg.resize((TILE_W, TILE_H), Image.LANCZOS)
-    return _label(tile, "stroka_plastin(\"НЕ ПРИБЫЛ\") 7%")
-
-
-def _tile_plashka():
-    bg = T.zal("B", 0.0, lyudi=0.0).convert("RGB")
-    h = int(T.H * 0.045)   # плашка — 4,5% кадра / 48px
-    strip = T.stroka_plastin("ПУТИН·МОСКВА·2025", 0, 0, h, t=2.0, t0=0.0)
-    x, y = T.SAFE_X, T.H - T.SAFE_Y - 140 - strip.height
-    bg.paste(strip, (x, y), strip)
-    tile = bg.resize((TILE_W, TILE_H), Image.LANCZOS)
-    return _label(tile, "плашка «кто·где·когда» 4,5%")
-
-
 def build_sheet():
-    tiles = [_tile_for_state(n) for n in V4_SET]
-    tiles.append(_tile_stroka_plastin())
-    tiles.append(_tile_plashka())
-    cols = 2
-    rows = (len(tiles) + cols - 1) // cols
-    sheet = Image.new("RGB", (cols * TILE_W, rows * TILE_H), (10, 10, 12))
+    tiles = [_tile_for_state(n) for n in V5_SET]
+    cols = len(tiles)
+    sheet = Image.new("RGB", (cols * TILE_W, TILE_H), (10, 10, 12))
     for i, tile in enumerate(tiles):
-        sheet.paste(tile, ((i % cols) * TILE_W, (i // cols) * TILE_H))
-    path = os.path.join(OUT, "tablo_proba_v4.jpg")
+        sheet.paste(tile, (i * TILE_W, 0))
+    path = os.path.join(OUT, "tablo_proba_v5.jpg")
     sheet.save(path, quality=90)
     print("лист:", path, "— плиток:", len(tiles))
     return path

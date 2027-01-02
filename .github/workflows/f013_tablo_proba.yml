@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy pillow
-      - name: проба модуля tablo.py (лист 2x3)
+      - name: проба модуля tablo.py (лист S1/S23/S38)
         run: |
           cd f013
           python3 tablo_proba.py
@@ -22,12 +22,12 @@ jobs:
           cd f013
           gh release view f013-proba -R ${{ github.repository }} >/dev/null 2>&1 || \
             gh release create f013-proba -R ${{ github.repository }} -t "F013 — пробы модуля «ТАБЛО»" -n "Пробные кадры/клип split-flap табло и зала ожидания"
-          gh release upload f013-proba out/tablo_proba_v4.jpg -R ${{ github.repository }} --clobber
+          gh release upload f013-proba out/tablo_proba_v5.jpg -R ${{ github.repository }} --clobber
       - name: артефакт (даже при падении)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: f013-tablo-proba
           path: |
-            f013/out/tablo_proba_v4.jpg
+            f013/out/tablo_proba_v5.jpg
           if-no-files-found: ignore
