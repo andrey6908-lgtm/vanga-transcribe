@@ -508,7 +508,10 @@ def zal(cam, t, lyudi=1.0, w=W, h=H):
     # пропадают рядами от дальних (близко к табло) к ближним, по мере убывания lyudi
     n_rows = len(BENCH_YS)
     occupied_n = int(round(max(0.0, min(1.0, lyudi)) * n_rows))
-    for ri, by in enumerate(BENCH_YS):
+    # рисуем от ДАЛЬНИХ к БЛИЖНИМ (большой y — дальше от камеры A/E — первый), иначе ближняя
+    # (большая) скамья рисуется раньше и дальняя перекрывает её центр — ложная occlusion
+    for ri in range(n_rows - 1, -1, -1):
+        by = BENCH_YS[ri]
         seat = [(-BENCH_HALF_W, by, 0.0), (BENCH_HALF_W, by, 0.0),
                 (BENCH_HALF_W, by, SEAT_H), (-BENCH_HALF_W, by, SEAT_H)]
         d.polygon([P(p) for p in seat], fill=(36, 37, 41), outline=(54, 55, 60))
