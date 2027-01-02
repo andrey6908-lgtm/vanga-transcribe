@@ -37,8 +37,14 @@ jobs:
       - name: лист целого (12 кадров)
         run: |
           cd benzin
+          # гейт (его находка по листу целого, run 53332730996): fps=12/D на экстремально
+          # низком целевом fps (тут ~0,068 fps) иногда отдаёт пустой/фоновый кадр без содержимого
+          # сцены — это дефект самого способа сэмплинга в ffmpeg, не дефект видео (по кадрам
+          # 1/с из proba в тех же секундах содержимое корректное). Меняю на select по номеру
+          # кадра — стандартный устойчивый приём для контактных листов.
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/BENZIN_CELIKOM.mp4)
-          ffmpeg -v error -i out/BENZIN_CELIKOM.mp4 -vf "fps=12/$D,scale=480:270,tile=4x3" -frames:v 1 out/list_celikom.jpg
+          N=$(python3 -c "print(max(1, int(float('$D') * 30 / 12)))")
+          ffmpeg -v error -i out/BENZIN_CELIKOM.mp4 -vf "select='not(mod(n\,$N))',scale=480:270,tile=4x3" -frames:v 1 -vsync vfr out/list_celikom.jpg
       - name: в релиз benzink-final (частями по 1,8 ГБ)
         env:
           GH_TOKEN: ${{ github.token }}
