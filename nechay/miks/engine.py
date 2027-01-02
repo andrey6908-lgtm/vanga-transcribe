@@ -46,7 +46,7 @@ import re
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NECHAY = os.path.dirname(HERE)
@@ -977,7 +977,26 @@ def _smoothest_std_in_box(im, box, inset=55, exclude_color=None, tol=40):
     return best
 
 
-def _guarantee_contrast(im, box, color, target=4.5, tol=40, step_k=0.15, max_k=0.9):
+def _blur_under_shade(im, box, radius=14, margin=40):
+    """круг правки 5 (разбор координатора прогона 53329840300): под soft_shade остаётся текстура
+    стены/хроники (Г12 std 7,7-12,1 > порог 6 на word/pechat, и это же «подсвечивает» остаток
+    Г8 72,5-74,5с) — координатор: «РАЗМЫВАТЬ подложку (gaussian radius 12-16px) внутри зоны тени
+    ДО наложения затемнения». Размывает область box+margin (margin — чтобы гаусс не тянул резкость
+    снаружи внутрь через край) ДО вызова soft_shade/soft_shade_measured — сам текст рисуется позже,
+    поверх уже затемнённого/размытого фона, так что тут ничего из текста не страдает."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    x0, y0 = max(0, x0 - margin), max(0, y0 - margin)
+    x1, y1 = min(W, x1 + margin), min(H, y1 + margin)
+    if x1 <= x0 or y1 <= y0:
+        return im
+    im = im.convert("RGB")
+    region = im.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(radius))
+    out = im.copy()
+    out.paste(region, (x0, y0))
+    return out
+
+
+def _guarantee_contrast(im, box, color, target=4.5, tol=40, step_k=0.15, max_k=0.9, protect=None):
     """круг правки 4 (четвёртый механик, раздел 9 брифа): «зона тени +40px» (круг2 п.2, коммит
     4d8e397) НИЧЕГО не меняла в замере — soft_shade по построению держит box В ПЛАТО опорной
     opacity (докстринг variants/v12_miks2.soft_shade: «сам box остался в плато... без провала к
@@ -998,14 +1017,18 @@ def _guarantee_contrast(im, box, color, target=4.5, tol=40, step_k=0.15, max_k=0
     пиксели цвета текста (допуск ±40, как Г12) и донасыщаем ТОЛЬКО фоновые пиксели внутри ТОГО ЖЕ
     box к GRAPHITE шагами, пока реальный _contrast_of (та же формула, что мерит гейт) не дойдёт до
     target — box не меняется (TEXT_ZONES/Г9/Г13 не задеты), правится именно то число, которое
-    мерит Г8."""
+    мерит Г8. `protect` (круг5, разбор координатора — регрессия Г14 112,5/113,5с 'number' top-зона
+    0% после круга4): box value/top «number» у чужого _t_number геометрически соседствуют/пересе-
+    каются (докстринг sh_number) — при раздельных вызовах один зон красил фон ПОД ЧУЖИМ текстом,
+    потому что тот не AMBER/не CREAM своего зова; protect — список цветов текста, которые НИКОГДА
+    не закрашиваются этим вызовом, даже если это не `color` самого зова."""
     x0, y0, x1, y1 = [int(v) for v in box]
     x0, y0 = max(0, x0), max(0, y0)
     x1, y1 = min(W, x1), min(H, y1)
     if x1 <= x0 or y1 <= y0:
         return im
     im = im.convert("RGB")
-    col = np.array(color, np.float32)
+    cols = [np.array(c, np.float32) for c in (protect or (color,))]
     dark = np.array(GRAPHITE, np.float32)
     k = 0.0
     tries = 0
@@ -1014,7 +1037,9 @@ def _guarantee_contrast(im, box, color, target=4.5, tol=40, step_k=0.15, max_k=0
         tries += 1
         rgb = np.asarray(im, np.float32)
         crop = rgb[y0:y1, x0:x1]
-        text_mask = (np.abs(crop - col[None, None, :]) <= tol).all(axis=2)
+        text_mask = np.zeros(crop.shape[:2], bool)
+        for col in cols:
+            text_mask |= (np.abs(crop - col[None, None, :]) <= tol).all(axis=2)
         text_mask = _dilate_mask(text_mask, r=3)
         blended = crop * (1.0 - k) + dark[None, None, :] * k
         crop2 = np.where(text_mask[:, :, None], crop, blended)
@@ -1051,6 +1076,7 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     im = _v12_darken(im, 0.18)   # круг правки (прогон 53308433398): 0.58 ГЛОБАЛЬНО давило Г15
     # («доля пустого фона» — слишком много кадра стало плоским тёмным) — лёгкое общее затемнение,
     # контраст/Г12 держит ЛОКАЛЬНАЯ тень под текстом ниже (soft_shade), не весь кадр.
+    im = _blur_under_shade(im, box)   # круг5: снять текстуру стены/хроники ДО тени (Г12 7,7-12,1)
     im = _soft_shade_measured(im, box, AMBER, feather=110)   # раздел 8 п.7: непрозрачность по замеру
     im = _v12_center_word(im, part_text, px=px, y=yy, k=k).convert("RGB")
     im = _guarantee_contrast(im, box, AMBER)   # круг4: остаток Г8 на cap — см. докстринг функции
@@ -1068,15 +1094,17 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
     k_in = C.clamp(tt / 0.3)
     scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
     box = _v12_center_word_box(text, int(150 * scale), H * 0.5)
+    im = _blur_under_shade(im, box)   # круг5: снять текстуру стены/хроники ДО тени
     im = _soft_shade_measured(im, box, AMBER, feather=110)   # раздел 8 п.7: непрозрачность по замеру
     lay = C.text_layer([text.upper()], "head", int(150 * scale), AMBER, W / 2, H * 0.5, "ms", 0.03, a=k_in)
     im = C.over(im.convert("RGB"), lay)
-    im = _guarantee_contrast(im, box, AMBER)   # круг4: остаток Г8 на cap — см. докстринг функции
+    # protect=(AMBER, CREAM) — box/ybox соседствуют по вертикали (круг5, та же мина, что у sh_number)
+    im = _guarantee_contrast(im, box, AMBER, protect=(AMBER, CREAM))
     if year:
         ybox = _v12_center_word_box(str(year), 40, H * 0.5 + 80, kind="serif_i", track=0.05)
         lay2 = C.text_layer([str(year)], "serif_i", 40, CREAM, W / 2, H * 0.5 + 80, "ms", 0.05, a=k_in)
         im = C.over(im, lay2)
-        im = _guarantee_contrast(im, ybox, CREAM)
+        im = _guarantee_contrast(im, ybox, CREAM, protect=(AMBER, CREAM))
     return im.convert("RGB")
 
 
@@ -1117,14 +1145,22 @@ def sh_golos_dorozhka(tt, d, t, bg, t0, t1, gap=None, title=None, y=H - 140, amp
         px_, py_ = top_pts[-1][0], y * C.SS
         dd.ellipse([px_ - 9 * C.SS, py_ - 9 * C.SS, px_ + 9 * C.SS, py_ + 9 * C.SS], fill=CREAM + (255,))
     lays = [C.done(lay)]
+    tbox = a_ = None
     if gap and title:
         gt = C.clamp((gap[0] - t0) / max(0.01, t1 - t0)) * d
         ge = C.clamp((gap[1] - t0) / max(0.01, t1 - t0)) * d
         a_ = C.seg(tt, gt, gt + 0.3) * (1 - C.seg(tt, ge + 0.6, ge + 1.1))
         tt_ = title.strip().upper()
         disp = tt_ if tt_.startswith("[") and tt_.endswith("]") else "[%s]" % tt_
+        tbox = _v12_center_word_box(disp, 44, y - amp - 70, kind="serif_i", track=0.04)
         lays.append(C.text_layer([disp], "serif_i", 44, CREAM, W / 2, y - amp - 70, "ms", 0.04, a=a_))
-    return C.over(im.convert("RGB"), *lays).convert("RGB")
+    im2 = C.over(im.convert("RGB"), *lays).convert("RGB")
+    # круг5 (разбор координатора прогона 53329840300, 93,5/94,5с Г8 3,9-4,3): подпись «[неразборчиво]»
+    # рисовалась прямо на живом фоне без подложки вовсе — TEXT_ZONES('golos_dorozhka') регистрирует
+    # зону только при a_>0.05 (та же граница, что и видимость слова-удара), тот же порог — здесь.
+    if tbox is not None and a_ is not None and a_ > 0.05:
+        im2 = _guarantee_contrast(im2, tbox, CREAM)
+    return im2
 
 
 # ═══════════════════════════════════════════════════════════════════════════ остальные KINDS (раздел 2
@@ -1167,10 +1203,14 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
     _note("number", t0, "god_krupno")
     row = dict(bg=bg, text=(value, top))
     im = _t_number(row, tt, d, t).convert("RGB")
-    im = _guarantee_contrast(im, _v12_center_word_box(str(value), 200, H * 0.5, track=0.02), AMBER)
+    # protect=(AMBER, CREAM) на ОБОИХ зонах (круг5): value/top у чужого _t_number геометрически
+    # соседствуют — без этого один зов красит фон поверх ЧУЖОГО текста (регрессия Г14, см. докстринг
+    # _guarantee_contrast).
+    im = _guarantee_contrast(im, _v12_center_word_box(str(value), 200, H * 0.5, track=0.02), AMBER,
+                              protect=(AMBER, CREAM))
     if top:
         tbox = _v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04)
-        im = _guarantee_contrast(im, tbox, CREAM)
+        im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM))
     return im
 
 
@@ -1265,9 +1305,15 @@ def sh_plashki_gasnut(tt, d, t, bg, items, **_):
     im = _base(im, t)
     im = _v12_darken(im, 0.18)   # см. примечание у sh_word (круг правки, прогон 53308433398)
     box = _v12_center_word_box(" · ".join(items), 90, H * 0.5)
-    im = _soft_shade(im, box, opacity=0.72, feather=110)
+    # круг5 (разбор координатора прогона 53329840300, 72,5-74,5с Г8 4,3-4,4): тень тут была
+    # КОНСТАНТОЙ 0,72 (не soft_shade_measured, как у word/pechat) — тот же остаток контраста, та же
+    # починка: блюр текстуры ДО тени + подбор opacity по замеру + guarantee_contrast после текста.
+    im = _blur_under_shade(im, box)
+    im = _soft_shade_measured(im, box, AMBER, feather=110)
     lay = C.text_layer([" · ".join(items).upper()], "head", 90, AMBER, W / 2, H * 0.5, "ms", 0.03)
-    return C.over(im.convert("RGB"), lay).convert("RGB")
+    im = C.over(im.convert("RGB"), lay)
+    im = _guarantee_contrast(im, box, AMBER)
+    return im.convert("RGB")
 
 
 def sh_figury3(tt, d, t, items, bg=None, **_):
