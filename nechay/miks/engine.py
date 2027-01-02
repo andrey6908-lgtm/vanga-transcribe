@@ -1244,22 +1244,24 @@ def sh_title(tt, d, t, bg, name, sub=None, px=190, **_):
     return im.convert("RGB")
 
 
-def _number_boxes(value, top):
-    """круг правки 6 (разбор координатора прогона 53332225267, остаток Г8 112,5/113,5с=3,5:1):
-    _v12_center_word_box('1930', 200, ...) возвращает box высотой 300px (354-654), а top-подпись
-    сидит на 574,8-634,8 — ПОЛНОСТЬЮ внутри value-box (проверено численно) — value-зона Г8 мерит
-    фон, в который навсегда впечён кусок ЯРКОЙ CREAM-подписи (protect не даёт её закрасить, круг5),
-    и математически потолок контраста на такой смеси ~3,2-4,4, 4,5 не достижимо НИКАКИМ opacity.
-    300px — явно больше реального глифа (4 цифры без спускных элементов, 200px кегль) — настоящая
-    причина не в разметке текста, а в том, что value-box взят «с запасом» под МНОГОСТРОЧНЫЙ текст,
-    которого тут нет. Чинится геометрией ЗДЕСЬ (TEXT_ZONES/sh_number — наш код, не variants/
-    v12_miks2.py): когда есть top, обрезаем нижний край value-box до начала top-box (минус зазор
-    10px) — реальные цифры там не расположены, зона становится «число и только число»."""
-    vbox = list(_v12_center_word_box(str(value), 200, H * 0.5, track=0.02))
-    tbox = _v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04) if top else None
-    if tbox is not None and vbox[3] > tbox[1]:
-        vbox[3] = max(vbox[1] + 10, tbox[1] - 10)
-    return tuple(vbox), tbox
+def _pad_box(box, pad):
+    x0, y0, x1, y1 = box
+    return (x0 - pad, y0 - pad, x1 + pad, y1 + pad)
+
+
+def _number_boxes(value, top, pad=40):
+    """круг8 (разбор координатора прогона 53338932209, остаток Г8 4,2-4,3:1 на 112,5/113,5с —
+    его слово: «янтарь на тёмной тени даёт >=8:1, значит тень НЕ ПОКРЫВАЕТ зону замера»). Круг6
+    пробовал ОБРЕЗАТЬ value-box, чтобы не пересекался с top-box (избежать чужого цвета в фоне) —
+    не помогло (числа не сдвинулись ни на сотую при cap 0,85->0,92 — круг7c), значит дело не в
+    проценте буквенных пикселей, а в ГЕОМЕТРИИ: узкий box по тексту (0px запаса) оставляет
+    антиалиасинг/овершут глифа и саму ширь шрифта (head, 200px, жирный) частично ВНЕ зоны тени —
+    Г8 меряет немного шире, чем закрашено. Его решение — зона текста +40px со всех сторон (и для
+    value, и для top), без обрезки (protect=(AMBER,CREAM), круг5, уже защищает соседнюю зону от
+    закрашивания при пересечении — обрезка была лишней мерой круга6, снята)."""
+    vbox = _pad_box(_v12_center_word_box(str(value), 200, H * 0.5, track=0.02), pad)
+    tbox = _pad_box(_v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04), pad) if top else None
+    return vbox, tbox
 
 
 def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
@@ -1278,25 +1280,26 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
     im = _base(im, t)
     im = _v12_darken(im, 0.18)   # см. примечание у sh_word (круг правки, прогон 53308433398)
     k_in = C.clamp(tt / 0.3)
+    # круг8 (его слово): зона текста +40px со всех сторон (см. _number_boxes), непрозрачность по
+    # замеру до 0,85 (стандартный cap — не 0,92 круга7c: то не двигало число ни на сотую, значит
+    # дело было не в opacity, а в геометрии), размытие подложки — как у sh_word/sh_pechat.
     vbox, tbox = _number_boxes(value, top)
     im = _blur_under_shade(im, vbox)
-    # cap=0.92 (>обычных 0.85): крупный кегль 200px даёт высокую долю буквенных пикселей в узком
-    # box (круг7, остаток 4,2-4,3:1 на 112,5/113,5с) — запас непрозрачности закрывает разрыв до 4,5.
-    im = _soft_shade_measured(im, vbox, AMBER, feather=110, cap=0.92)
+    im = _soft_shade_measured(im, vbox, AMBER, feather=110)
     if tbox is not None:
         im = _blur_under_shade(im, tbox)
-        im = _soft_shade_measured(im, tbox, CREAM, feather=60, cap=0.92)
+        im = _soft_shade_measured(im, tbox, CREAM, feather=60)
     lay = C.text_layer([str(value)], "head", 200, AMBER, W / 2, H * 0.5, "ms", 0.02, a=k_in)
     im = C.over(im.convert("RGB"), lay)
     if top:
         lay2 = C.text_layer([top], "serif_i", 40, CREAM, W / 2, H * 0.5 + 72, "ms", 0.04, a=k_in)
         im = C.over(im, lay2)
     im = im.convert("RGB")
-    # protect=(AMBER, CREAM) — защита на случай будущих правок box-геометрии (сейчас vbox/tbox уже
-    # не пересекаются, _number_boxes их разводит, см. её докстринг).
-    im = _guarantee_contrast(im, vbox, AMBER, protect=(AMBER, CREAM), max_k=0.95)
+    # protect=(AMBER, CREAM) — vbox/tbox теперь шире (+40px каждый) и снова пересекаются (круг8
+    # снял обрезку круга6) — protect не даёт одному зову закрасить фон поверх чужого текста.
+    im = _guarantee_contrast(im, vbox, AMBER, protect=(AMBER, CREAM))
     if tbox is not None:
-        im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM), max_k=0.95)
+        im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM))
     return im
 
 
@@ -1491,7 +1494,7 @@ def TEXT_ZONES(t):
     elif kind == "number":
         value, top = p.get("value"), p.get("top")
         if value is not None:
-            vbox, tbox = _number_boxes(value, top)   # круг6: value обрезан до верхнего края top
+            vbox, tbox = _number_boxes(value, top)   # круг8: зона +40px со всех сторон (см. докстринг)
             out.append((vbox, AMBER))
             if tbox is not None:
                 out.append((tbox, CREAM))
