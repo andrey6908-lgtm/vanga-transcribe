@@ -21,6 +21,24 @@ jobs:
       - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - run: python3 -m yadro.imena
       - run: python3 -m yadro.materialy
+      - name: голос из релиза <reliz>-golos (voice.tar → voice/), если в репо дорожки нет
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from yadro.proekt import P
+          from yadro import relizy
+          if os.path.exists(P.path("voice/voice.wav")):
+              print("ГОЛОС: voice/voice.wav уже в репо"); raise SystemExit
+          puti = sorted(relizy.skachat(P.reliz("golos"), ["voice.tar*"], P.papka))
+          tar_path = P.path("voice.tar")
+          if len(puti) > 1:
+              with open(tar_path, "wb") as out:
+                  for q in puti: out.write(open(q, "rb").read()); os.remove(q)
+          elif puti and puti[0] != tar_path: os.replace(puti[0], tar_path)
+          subprocess.run(["tar", "xf", tar_path], cwd=P.papka, check=True); os.remove(tar_path)
+          subprocess.run(["git", "checkout", "--", P.path("voice/sequence.json"), P.path("voice/udareniya.json")], check=False)
+          print("ГОЛОС: распакован из", P.reliz("golos"), "voice.wav есть:", os.path.exists(P.path("voice/voice.wav")))
+          PY
       - name: проверки до рендера (гейт)
         run: python3 -m yadro.proverki
       - name: окно со звуком
