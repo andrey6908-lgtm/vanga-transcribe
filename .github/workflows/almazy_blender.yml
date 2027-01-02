@@ -1,0 +1,80 @@
+name: almazy_blender
+on:
+  workflow_dispatch:
+    inputs:
+      klip:
+        description: "клип: reshetka | udar | pushka | all"
+        default: "all"
+      proba:
+        description: "да = 25 пробных кадров PNG + лист 5x5; нет = полный рендер mp4"
+        default: "да"
+permissions:
+  contents: write
+env:
+  BLENDER_VER: "4.2.5"
+  BLENDER_URL: "https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: кэш Blender
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender
+          key: blender-${{ env.BLENDER_VER }}
+
+      - name: установка Blender 4.2 LTS
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /opt/blender
+          curl -fL "$BLENDER_URL" -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+
+      - name: ffmpeg и Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+
+      - name: список клипов
+        id: klip
+        run: |
+          case "${{ inputs.klip }}" in
+            all) echo "list=reshetka udar pushka" >> "$GITHUB_OUTPUT" ;;
+            *) echo "list=${{ inputs.klip }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: рендер
+        run: |
+          export PATH="/opt/blender:$PATH"
+          cd almazy/blender
+          mkdir -p ../../out
+          for k in ${{ steps.klip.outputs.list }}; do
+            echo "=== клип: $k ==="
+            if [ "${{ inputs.proba }}" = "да" ]; then
+              rm -rf "../../out/${k}_proba"
+              blender -b --python "3d_${k}.py" -- --out "../../out/${k}_proba" --proba
+              python3 _montage.py "../../out/${k}_proba" "../../out/3d_${k}_proba.png"
+            else
+              rm -rf "../../out/${k}"
+              blender -b --python "3d_${k}.py" -- --out "../../out/${k}"
+              ffmpeg -y -v error -framerate 25 -i "../../out/${k}/frame_%04d.png" \
+                -c:v libx264 -crf 18 -pix_fmt yuv420p "../../out/3d_${k}.mp4"
+            fi
+          done
+
+      - name: выгрузка в релиз almazy-src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          gh release view almazy-src -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create almazy-src -R ${{ github.repository }} -t "Алмазы не вечны — Blender-сцены" -n "3D-клипы (проба/полный рендер), Blender 4.2 EEVEE"
+          if [ "${{ inputs.proba }}" = "да" ]; then
+            gh release upload almazy-src 3d_*_proba.png -R ${{ github.repository }} --clobber
+          else
+            gh release upload almazy-src 3d_*.mp4 -R ${{ github.repository }} --clobber
+          fi
