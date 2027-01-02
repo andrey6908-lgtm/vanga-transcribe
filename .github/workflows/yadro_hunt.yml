@@ -19,7 +19,7 @@ permissions:
   contents: write
 env:
   GH_TOKEN: ${{ github.token }}
-  KINO_PROEKT: ${{ inputs.proekt }}
+  KINO_PROEKT: ${{ github.workspace }}/${{ inputs.proekt }}
   HUNT_MODE: ${{ inputs.mode }}
   PYTHONPATH: ${{ github.workspace }}
 jobs:
