@@ -131,6 +131,28 @@ def _warm_cool_fix(im):
     return Image.fromarray(out, "HSV").convert("RGB")
 
 
+def _sky_warm_tint(im, frac_threshold=0.30, tint=0.15):
+    """круг7 (разбор координатора, визуальная правка №3 — пейзажи 18,5-23,5с «гейт Г6 проходит,
+    глазу — холод»): Г6/_warm_cool_fix целятся ТОЛЬКО в полосу гейта (sat>0,4 на 160-200°/
+    205-240°) — пиксели НИЖЕ порога (например sat=0,25-0,35, серо-синее небо) гейт пропускает
+    законно, но глазом это всё равно читается холодным, если неба/синевы в кадре много. Если доля
+    пикселей тона 180-240° (sat>0,15, v>0,25 — «небо/дымка», не тёмные тени) превышает
+    frac_threshold — кладём лёгкий тёплый (сепия-подобный, янтарный) слой 15% на ВЕСЬ кадр
+    (не точечно по маске — общее потепление атмосферы, как просил координатор)."""
+    hsv = np.asarray(im.convert("HSV"), np.float32)
+    h = hsv[:, :, 0] * (360.0 / 255.0)
+    s = hsv[:, :, 1] / 255.0
+    v = hsv[:, :, 2] / 255.0
+    sky_mask = (h >= 180) & (h <= 240) & (s > 0.15) & (v > 0.25)
+    if float(sky_mask.mean()) <= frac_threshold:
+        return im
+    rgb = np.asarray(im.convert("RGB"), np.float32)
+    warm = np.array((140, 96, 48), np.float32)   # тёплый янтарно-сепийный тон (не чистый AMBER —
+    # чтобы не конфликтовать с текстовыми зонами Г14, это фоновая атмосфера, не текст)
+    out = rgb * (1.0 - tint) + warm[None, None, :] * tint
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+
+
 def _base(im, t, strength=0.12, vign=0.20, grain_amt=0.0):
     """базовый тон miks (раздел 2 брифа: «тёплая киноградация teal-orange + лёгкое зерно во весь
     кадр, как v01»): используем РОВНО ту же teal_orange/vignette, что v01/v12 (импорт), ПЛЮС
@@ -152,6 +174,10 @@ def _base(im, t, strength=0.12, vign=0.20, grain_amt=0.0):
     # (158.1° -> 160.9° после неё), хотя по формуле множитель на R,G,B один и тот же — округление
     # отдельно по каналу при малых абсолютных значениях это ломает; warm_cool_fix теперь идёт
     # СТРОГО ПОСЛЕДНИМ (после vignette), чтобы поймать любой дрейф тона, откуда бы он ни пришёл.
+    im = _sky_warm_tint(im)   # круг7: атмосферное потепление кадров с большой долей неба/дымки
+    im = _warm_cool_fix(im)   # повтор — тинт смешивает к (140,96,48), численно не может поднять
+    # насыщенность в полосе гейта (смесь к менее насыщенному тёплому тону только снижает sat), но
+    # дёшево перепроверить на случай округления, раз уж сам warm_cool_fix об этом явно предупреждает
     if grain_amt:
         im = C.grain(im, t, grain_amt)
     return im
@@ -474,6 +500,12 @@ def _triptych_b_roll(bgspec, tt, d, t):
         # tt/d реальные (те же, что у центра) — боковины ЖИВЫЕ (едут вместе с планом), не один
         # застывший кадр (круг правки, прогон 53308433398: Г13 std=16.3 повторялся один в один —
         # признак статичного кадра без движения Кен-Бёрнса)
+        # круг7 (разбор координатора прогона 53333864657, п.2): гейт-по-построению — боковина
+        # НИКОГДА не из интервью (каталог и так фильтрует _is_interview, это доп. страховка,
+        # не тихий пропуск), и лог источника+секунды каждой панели для проверки глазами.
+        assert not _is_interview(k0) and not _is_interview(k1), \
+            "НЕЧАЙ miks: triptych_b_roll t=%.2f — в каталоге b-roll оказался интервью-ключ (%s/%s)" % (t, k0, k1)
+        print("[triptych_b_roll] t=%.2f левая=%s@%.1f правая=%s@%.1f" % (t, k0, s0, k1, s1))
         left = _triptych_panel(("vid", k0, s0, {"zoom": 0.12, "move": "in"}), tt, d, t, side_w, H, -1)
         right = _triptych_panel(("vid", k1, s1, {"zoom": 0.12, "move": "out"}), tt, d, t, side_w, H, 1)
     else:   # каталог пуст (кусок целиком на интервью, b-roll нет) — тёмные боковины, не дубль центра
@@ -538,18 +570,26 @@ def _i_split(bgspec, tt, d, t):
 
 def _i_grid4(bgspec, tt, d, t):
     """сетка 2x2 (раздел 7 п.1): главный план + ТРИ других окна из каталога b-roll куска — квадранты
-    16:9 (cw:ch = W/2:H/2), тот же аспект, что кадр целиком — без squish, простой общий масштаб."""
+    16:9 (cw:ch = W/2:H/2), тот же аспект, что кадр целиком — без squish, простой общий масштаб.
+    Круг7 (разбор координатора прогона 53333864657, п.1 — «setka_2x2_i на 70,5-71,5с: одно окно
+    чёрное/пустое»): окна 2-4 звали Kn.live() НАПРЯМУЮ, в обход _live_bg — единственного места, где
+    есть ретрай чёрного/пустого кадра (+0,5с, до 3 раз, раздел 8 п.6) — отсюда молчаливый чёрный
+    квадрант. Все 4 окна теперь идут через _live_bg (тот же ретрай И тот же RuntimeError при
+    провале — «пустое окно = RuntimeError на рендере», его решение); пустой каталог — тоже
+    RuntimeError (раньше — тихая графитовая заглушка). В лог — источник (key, src) каждого окна."""
     catalog = _broll_catalog()
     t0 = t - tt
     cw, ch = W // 2, H // 2
     main = _base(_live_bg(bgspec, tt, d), t)
     cells = [main]
+    sources = [("окно1 (главное)", bgspec[1] if bgspec else None, bgspec[2] if bgspec and len(bgspec) > 2 else None)]
+    if not catalog:
+        raise RuntimeError("НЕЧАЙ miks: setka_2x2_i t=%.2f — каталог b-roll куска пуст, окна 2-4 нечем заполнить" % t)
     for i in range(3):
-        if catalog:
-            k, s = catalog[(int(t0 * 5) + i) % len(catalog)]
-            cells.append(_base(Kn.live(("vid", k, s, {"zoom": 0.1, "move": "in" if i % 2 else "out"}), tt, d), t))
-        else:
-            cells.append(Image.new("RGB", (W, H), GRAPHITE))
+        k, s = catalog[(int(t0 * 5) + i) % len(catalog)]
+        sources.append(("окно%d" % (i + 2), k, s))
+        cells.append(_base(_live_bg(("vid", k, s, {"zoom": 0.1, "move": "in" if i % 2 else "out"}), tt, d), t))
+    print("[setka_2x2_i] t=%.2f источники четырёх окон: %s" % (t, sources))
     canvas = Image.new("RGB", (W, H), GRAPHITE)
     for im_c, (x, y) in zip(cells, [(0, 0), (cw, 0), (0, ch), (cw, ch)]):
         canvas.paste(im_c.convert("RGB").resize((cw, ch), Image.LANCZOS), (x, y))
@@ -647,12 +687,17 @@ def sh_foto(tt, d, t, key, place=None, sub=None, cx=0.5, cy=0.5, zoom=0.10, move
             word_=None, t_word=0.3, dark=0.0, light=True, **_):
     """фото — та же база, что vid (раздел 2 брифа не даёт фото отдельной строки — простейшее
     прочтение: фото ведём как живой план без ротации оверлеев, Кен-Бёрнс уже встроен в Kn.live).
-    Раздел 7 п.6 (лист K2, ~75,5с — перенасыщенный холодный пейзаж): насыщенность кадра <=0,6."""
+    Раздел 7 п.6 (лист K2, ~75,5с — перенасыщенный холодный пейзаж): насыщенность кадра <=0,6
+    (общий _base уже это держит). Круг7 (разбор координатора прогона 53333864657, п.4 — фото/
+    стоп-кадры 58,5-59,5/117,5-119,5с «перенасыщены, красное и зелёное горят», это портреты в
+    вышиванке — яркая фольклорная вышивка читается «горящей» даже на общем капе 0,6): для
+    НЕПОДВИЖНЫХ фото — кап туже, 0,45 (видео/teal_grain_baza — общий _base, 0,6, без изменений,
+    там проблема не зафиксирована)."""
     bgspec = ("foto", key, dict(cx=cx, cy=cy, zoom=zoom, move=move, bw=bw_, dark=dark))
     t0 = t - tt
     _note("foto", t0, "teal_grain_baza")
     im = _live_bg(bgspec, tt, d)
-    return _cap_saturation(_base(im, t)).convert("RGB")
+    return _cap_saturation(_base(im, t), cap=0.45).convert("RGB")
 
 
 # ═══════════════════════════════════════════════════════════════════════════ okno
@@ -1213,19 +1258,35 @@ def _number_boxes(value, top):
 
 
 def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
-    """год крупно (раздел 2 таблицы «titr/годы») — рисует чужой t_number (variants/v12_miks2, не
-    переписывается, раздел 0 брифа); Г8 на его выходе (112,5/113,5с K2: 2,3:1 —v12 не считает
-    miks-специфичный цвет/фон целевой зоны) чинится здесь ОБЁРТКОЙ _guarantee_contrast, ТЕМИ ЖЕ
-    box, что регистрирует TEXT_ZONES('number') ниже (value AMBER, top CREAM serif_i) — геометрия
-    через _number_boxes (круг6: value обрезан до верхнего края top, см. её докстринг)."""
+    """год крупно (раздел 2 таблицы «titr/годы») — круг7 (разбор координатора прогона 53333864657,
+    Г8 112,5/113,5с=3,4:1): «под „1930" нет тени — дать ту же soft_shade с размытием и подбором
+    непрозрачности по замеру». Чужой v12_miks2.t_number ВООБЩЕ не кладёт тень под текст (только
+    живой фон + текст) — guarantee_contrast поверх готового кадра (круги 4/5/6) упирался в
+    математический потолок смеси (см. докстринг _number_boxes). Вместо обёртки над чужим кадром —
+    СВОЙ рисовальщик (тот же рецепт, что sh_word/sh_pechat: live_bg+base+darken+blur_under_shade+
+    soft_shade_measured+текст+guarantee_contrast); v12_miks2.t_number для профиля miks больше не
+    вызывается (раздел 0 брифа — это НАШ приём таблицы раздела 2, t_number остаётся нетронутым,
+    живёт своей жизнью в v12 для K1)."""
     t0 = t - tt
     _note("number", t0, "god_krupno")
-    row = dict(bg=bg, text=(value, top))
-    im = _t_number(row, tt, d, t).convert("RGB")
+    im = _live_bg(bg, tt, d) if bg else Image.new("RGB", (W, H), GRAPHITE)
+    im = _base(im, t)
+    im = _v12_darken(im, 0.18)   # см. примечание у sh_word (круг правки, прогон 53308433398)
+    k_in = C.clamp(tt / 0.3)
     vbox, tbox = _number_boxes(value, top)
-    # protect=(AMBER, CREAM) на ОБОИХ зонах (круг5): value/top у чужого _t_number геометрически
-    # соседствуют — без этого один зов красит фон поверх ЧУЖОГО текста (регрессия Г14, см. докстринг
-    # _guarantee_contrast).
+    im = _blur_under_shade(im, vbox)
+    im = _soft_shade_measured(im, vbox, AMBER, feather=110)
+    if tbox is not None:
+        im = _blur_under_shade(im, tbox)
+        im = _soft_shade_measured(im, tbox, CREAM, feather=60)
+    lay = C.text_layer([str(value)], "head", 200, AMBER, W / 2, H * 0.5, "ms", 0.02, a=k_in)
+    im = C.over(im.convert("RGB"), lay)
+    if top:
+        lay2 = C.text_layer([top], "serif_i", 40, CREAM, W / 2, H * 0.5 + 72, "ms", 0.04, a=k_in)
+        im = C.over(im, lay2)
+    im = im.convert("RGB")
+    # protect=(AMBER, CREAM) — защита на случай будущих правок box-геометрии (сейчас vbox/tbox уже
+    # не пересекаются, _number_boxes их разводит, см. её докстринг).
     im = _guarantee_contrast(im, vbox, AMBER, protect=(AMBER, CREAM))
     if tbox is not None:
         im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM))
@@ -1389,32 +1450,6 @@ def ROW_AT(t):
         else:
             break
     return Kn.SHOTS[i]
-
-
-def ZONE_BOX_ALWAYS(t):
-    """круг правки 6 (разбор координатора прогона 53332225267 — остаток Г12 word/pechat 7,5-10,5
-    на СЕКУНДАХ, БИТ-В-БИТ неизменных все пять кругов правок независимо от blur/shade/contrast:
-    13,5/61,5/62,5с и др. — доказано локально: ROW_AT/_word_geometry там k=0,64<0,86 (короткая
-    половина разрезанной по времени надписи, раздел 7 п.3), т.е. TEXT_ZONES(t) по дизайну возвращает
-    [] (переход — не для Г8/Г14, см. _WORD_VISIBLE_K), а gates_piece.py при zones=[] ошибочно
-    считал, что тени «тут вообще нет», и мерил САМЫЙ ГЛАДКИЙ блок по ВСЕМУ КАДРУ — случайный фон,
-    не нашу тень, поэтому число не шевелилось ни от blur, ни от contrast. Тень/текст sh_word/
-    sh_pechat рисуются ВСЕГДА (box существует), независимо от k — эта функция возвращает ТОТ ЖЕ box
-    (и цвет AMBER) для word/pechat БЕЗ фильтра по k, специально для Г12 «наши поля» (не для Г8/Г14 —
-    там k-гейт верный: переход не мерим на контраст/текст, раздел 8 круг правки п.6)."""
-    r = ROW_AT(t)
-    t0, kind, p, t1 = r[0], r[1], r[2], r[4]
-    tt, d = t - t0, max(t1 - t0, 0.1)
-    if kind == "word":
-        text = p.get("text", "")
-        _, _, _, _, _, _, box, _ = _word_geometry(text, p.get("px", 150), t0, tt, d)
-        return box, AMBER
-    if kind == "pechat":
-        text = p.get("text", "")
-        k_in = C.clamp(tt / 0.3)
-        scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
-        return _v12_center_word_box(text, int(150 * scale), H * 0.5), AMBER
-    return None
 
 
 def TEXT_ZONES(t):

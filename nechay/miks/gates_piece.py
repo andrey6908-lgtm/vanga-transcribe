@@ -111,35 +111,29 @@ def main():
                  "OK" if g6_ok else "БРАК: %s" % [(t, round(s, 2)) for t, s in zip(secs, shares) if s > 0.5]))
     ok &= g6_ok
 
-    # Г12 зерно — раздел 6 п.2 координатора: РАЗДЕЛЁН на «наши поля» (титры, затемнения, карты —
-    # std<=6, держим строго) и «живая хроника» (текстура самой плёнки/видео — std<=13, «принятый
-    # по факту диапазон варианта 12», см. докстринг engine._base). Кусок kind берём ME.ROW_AT(t)[1].
-    # Круг правки (координатор, разбор прогона 53318957152, п.2): для word/pechat замер «наших
-    # полей» — НЕ по всей пробе (там есть ещё нетронутая хроника по краям), а внутри зоны тени
-    # ME.TEXT_ZONES(t) плато (тот же inset, что ME._smoothest_std_in_box использует при подборе
-    # непрозрачности — единая мера «рисуем/меряем»).
-    _SYNTHETIC_FIELD_KINDS = {"title", "word", "pechat", "silhouette", "narost", "plashki_gasnut",
-                               "map", "karta_ua", "credits", "cta", "kalendar", "lenta",
-                               "figury3", "slovo_nabor", "okna4"}
-    _BOX_SCOPED_KINDS = {"word", "pechat"}
+    # Г12 зерно — круг7 (разбор координатора прогона 53333864657): ПЕРЕОПРЕДЕЛЕНО ПО НАЗНАЧЕНИЮ.
+    # Его решение: «гейт мерит не то: std на растушёванной тени (градиент 80px в блоке 200px) ВСЕГДА
+    # будет >6, это не зерно. Назначение Г12 — ловить наше зерно/помехи VHS». soft_shade под текстом
+    # (word/pechat/plashki_gasnut) Г12 БОЛЬШЕ НЕ МЕРИТ ВООБЩЕ (ни строгим box-скоупом круга6, ни
+    # иначе) — их читаемость остаётся на Г8 (контраст), это его работа. Круги 2/6 (box-скоуп внутри
+    # TEXT_ZONES/ZONE_BOX_ALWAYS) — сняты как решавшие не ту задачу.
+    # «Наши поля» (std<=6, строго) — ТОЛЬКО сплошные тёмные поля из его списка: титр v01 ("title"),
+    # поле поста ("cta"), поле сетки/плиток ("okna4"), подложка карты ("map"/"karta_ua"). Остальные
+    # kind'ы — «живая хроника» (std<=13, текстура плёнки/видео, принятый по факту диапазон в.12).
+    _SOLID_FIELD_KINDS = {"title", "cta", "okna4", "map", "karta_ua"}
     stds = []
+    measured_fields = []   # круг7 п.«в логе печатать, какие поля измерены»
     for t, p in zip(secs, paths):
         kind = ME.ROW_AT(t)[1]
-        lim = 6.0 if kind in _SYNTHETIC_FIELD_KINDS else 13.0
-        if kind in _BOX_SCOPED_KINDS:
-            zones = ME.TEXT_ZONES(t) or []
-            if not zones:   # круг6: TEXT_ZONES пуста в переходе (k<0,86) — тень всё равно НАРИСОВАНА
-                always = ME.ZONE_BOX_ALWAYS(t)   # (sh_word/sh_pechat рисуют box независимо от k),
-                zones = [always] if always else []   # замер «наших полей» не должен съезжать на
-                # случайный гладкий блок по всему кадру (разбор координатора прогона 53332225267)
-            if zones:
-                im_rgb = Image.open(p).convert("RGB")
-                s = max(ME._smoothest_std_in_box(im_rgb, box, inset=55, exclude_color=color) for box, color in zones)
-                stds.append((t, kind, round(s, 2), lim))
-                continue
-        stds.append((t, kind, round(_smoothest_std(p), 2), lim))
+        lim = 6.0 if kind in _SOLID_FIELD_KINDS else 13.0
+        s = round(_smoothest_std(p), 2)
+        stds.append((t, kind, s, lim))
+        if kind in _SOLID_FIELD_KINDS:
+            measured_fields.append((t, kind, s))
     g12_bad = [x for x in stds if x[2] > x[3]]
     g12_ok = not g12_bad
+    rows.append(("Г12 круг7 диагностика — поля, измеренные строго (std<=6)", "%d из %d проб: %s" % (
+                 len(measured_fields), len(stds), measured_fields), "справочно, не гейт"))
     rows.append(("Г12 зерно: std гладкого блока 200x200 <= 6 (наши поля) / 13 (живая хроника)",
                  "макс=%.2f" % max(s[2] for s in stds),
                  "OK" if g12_ok else "БРАК: %s" % [(t, kind, s, lim) for t, kind, s, lim in g12_bad]))
