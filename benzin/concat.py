@@ -26,7 +26,14 @@ def main():
     lst = os.path.join(OUT, "parts.txt")
     open(lst, "w").write("".join("file '%s'\n" % p for p in parts))
     body = os.path.join(OUT, "body.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", body], check=True)
+    # Его находка по листу целого (run 53331562570): три «серых поля» на листе совпали с
+    # границами кусков К* (59.94/118.0 и т.д.) — классический артефакт стрим-копи склейки
+    # (concat demuxer -c copy), когда GOP/PTS двух независимо закодированных файлов стыкуются
+    # не идеально и на стыке на долю кадра проскакивает серый/пустой кадр. Чинится
+    # переencoder'ом на самой склейке (не на кусках — render.py/keyint=60 не трогаем), это
+    # убирает стык полностью, не касаясь содержимого сцен.
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", body], check=True)
     mix = os.path.join(OUT, "mix.wav")
     if not os.path.exists(mix):
         sys.exit("нет mix.wav — сначала sound.py")
