@@ -1,0 +1,39 @@
+name: rasputin_pismo_stroki
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: скачать скан письма из релиза
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download rasputin-src-kuski-1 --repo ${{ github.repository }} -p 'pismo_1914_yale_full.jpg' -D rasputin --clobber
+      - name: вырезать строки
+        run: |
+          cd rasputin
+          python3 pismo_stroki.py
+      - name: релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd rasputin
+          gh release view rasputin-pismo-stroki-1 -R ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create rasputin-pismo-stroki-1 -R ${{ github.repository }} --title rasputin-pismo-stroki-1 --notes "Распутин — вырезанные строки письма 1914"
+          gh release upload rasputin-pismo-stroki-1 pismo_stroki/*.jpg -R ${{ github.repository }} --clobber
+      - name: коммит скрипта
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git add rasputin/pismo_stroki.py
+          git commit -m "Распутин: скрипт вырезки строк письма" || echo nothing
+          for i in 1 2 3; do git pull --rebase origin master && git push origin HEAD:master && break; sleep 5; done
