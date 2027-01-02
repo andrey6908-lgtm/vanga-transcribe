@@ -1,2 +1,15 @@
 КУСОК K2: 120.4 с, кадров 48 · живая картинка 106.1 с (88%) · вставки 14.3 с (12%) · самый долгий кадр 3.89 с (vid @30.8)
+[triptych_b_roll] t=2.50 левая=elections_2007_hf0QyqIjAoU_40p0.mp4@0.0 правая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0
+[triptych_b_roll] t=3.50 левая=elections_2007_hf0QyqIjAoU_40p0.mp4@0.0 правая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0
+[triptych_b_roll] t=4.50 левая=elections_2007_hf0QyqIjAoU_40p0.mp4@0.0 правая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0
+[triptych_b_roll] t=66.50 левая=elections_2007_hf0QyqIjAoU_40p0.mp4@0.0 правая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0
+[triptych_b_roll] t=67.50 левая=elections_2007_hf0QyqIjAoU_40p0.mp4@0.0 правая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0
+[triptych_b_roll] t=68.50 левая=elections_2007_hf0QyqIjAoU_40p0.mp4@0.0 правая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0
+[setka_2x2_i] t=69.50 источники четырёх окон: [('окно1 (главное)', 'V001_1175p0.mp4', 0.0), ('окно2', 'elections_2007_hf0QyqIjAoU_40p0.mp4', 0.0), ('окно3', 'verkhniy_yasenov_PJLunPfyVB8_90p0.mp4', 0.0), ('окно4', 'carpathians_drone_cf4IBzeZO3g_24p0.mp4', 0.0)]
+[triptych_b_roll] t=69.21 левая=elections_2007_hf0QyqIjAoU_40p0.mp4@0.0 правая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0
+[setka_2x2_i] t=70.50 источники четырёх окон: [('окно1 (главное)', 'V001_1175p0.mp4', 0.0), ('окно2', 'elections_2007_hf0QyqIjAoU_40p0.mp4', 0.0), ('окно3', 'verkhniy_yasenov_PJLunPfyVB8_90p0.mp4', 0.0), ('окно4', 'carpathians_drone_cf4IBzeZO3g_24p0.mp4', 0.0)]
+[setka_2x2_i] t=71.50 источники четырёх окон: [('окно1 (главное)', 'V001_1175p0.mp4', 0.0), ('окно2', 'elections_2007_hf0QyqIjAoU_40p0.mp4', 0.0), ('окно3', 'verkhniy_yasenov_PJLunPfyVB8_90p0.mp4', 0.0), ('окно4', 'carpathians_drone_cf4IBzeZO3g_24p0.mp4', 0.0)]
+[triptych_b_roll] t=95.50 левая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0 правая=carpathians_drone_cf4IBzeZO3g_24p0.mp4@0.0
+[triptych_b_roll] t=96.50 левая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0 правая=carpathians_drone_cf4IBzeZO3g_24p0.mp4@0.0
+[triptych_b_roll] t=97.50 левая=verkhniy_yasenov_PJLunPfyVB8_90p0.mp4@0.0 правая=carpathians_drone_cf4IBzeZO3g_24p0.mp4@0.0
 проб: 120
