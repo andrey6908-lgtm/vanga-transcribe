@@ -23,7 +23,7 @@ const GEO={krym:P(KRYM,2.5),don:P(DON,2.5),bbK:bbox(KRYM),bbD:bbox(DON),
  ukrWest:XE(22.14),kiev:[XE(30.52),YE(50.45)],stambul:[XE(28.97),YE(41.01)]};
 const page=`<meta charset=utf8><style>${css}</style><canvas id=c width=1920 height=1080></canvas><span style="font:800 10px Onest">а</span><span style="font:500 10px Golos">а</span>`;
 // ---- рисование (в браузере)
-function setup(J,crack,G){
+function setup([J,crack,G]){
  const c=document.getElementById('c').getContext('2d');const I={};window.I=I;
  window.load=async(n,u)=>{const i=new Image();i.src=u;await i.decode();I[n]=i};
  const cl=x=>Math.max(0,Math.min(1,x)),e=x=>{x=cl(x);return 1-Math.pow(1-x,3)},io=x=>{x=cl(x);return x*x*(3-2*x)};
@@ -88,7 +88,7 @@ function setup(J,crack,G){
 }
 (async()=>{const W=4;const b=await chromium.launch();fs.mkdirSync(D+'/out',{recursive:true});
 const cnt={};for(const k of J.kadry)if(k.klip&&k.vid!='foto')cnt[k.id]=fs.readdirSync(`${D}/fr/${k.id}`).length;
-const one=async(w)=>{const p=await b.newPage({viewport:{width:1920,height:1080}});await p.setContent(page);await p.evaluate(()=>Promise.all(['800 50px Onest','500 50px Golos'].map(f=>document.fonts.load(f,'аЯ2022 C-SPAN'))));await p.evaluate(([J,crack,G])=>setup(J,crack,G),[J,crack,GEO]);
+const one=async(w)=>{const p=await b.newPage({viewport:{width:1920,height:1080}});await p.setContent(page);await p.evaluate(()=>Promise.all(['800 50px Onest','500 50px Golos'].map(f=>document.fonts.load(f,'аЯ2022 C-SPAN'))));await p.evaluate(setup,[J,crack,GEO]);
  for(const n of ['bg','rim','near','map','cities','sheet','ring','shadow'])await p.evaluate(([n,x])=>load(n,x),[n,b64(`${D}/kod/L/${n}.png`,'image/png')]);
  let lastImg='';
  for(let i=w;i<N;i+=W){const t=i/FPS;const k=J.kadry.find(k=>t>=k.t0&&t<k.t1)||J.kadry[J.kadry.length-1];
