@@ -80,14 +80,18 @@ from v03_zhivopis import _paint as _paint_filter                                
 # из render_miks.py (после runpy уже поздно: SHOT должен стоять ДО Kn.run()).
 
 
-def _base(im, t, strength=0.30, vign=0.20, grain_amt=0.02):
+def _base(im, t, strength=0.18, vign=0.20, grain_amt=0.0):
     """базовый тон miks (раздел 2 брифа: «тёплая киноградация teal-orange + лёгкое зерно во весь
-    кадр, как v01»): используем РОВНО ту же teal_orange/vignette, что v01/v12 (импорт), зерно —
-    МЕНЬШЕ (0.02), т.к. kino.py: engine.frame() безусловно докладывает ещё C.grain(cur,t,0.03)
+    кадр, как v01»): используем РОВНО ту же teal_orange/vignette, что v01/v12 (импорт). Своё зерно
+    по умолчанию — НОЛЬ: kino.py: engine.frame() безусловно докладывает ещё C.grain(cur,t,0.03)
     СВЕРХУ (ветка PROFILE!="prorok" — про "miks" она ничего не знает и просто всегда кладёт зерно,
-    см. docstring kino.py/frame()) — то же самое ограничение, что v12_miks2.py зафиксировал как
-    KINO_FORCED_GRAIN, решаем так же: собственное зерно берём с запасом МЕНЬШЕ, а не компенсируем
-    вычитанием (проще, этого довольно для Г12 std<=6 на обычных некрупнозернистых кадрах архива)."""
+    см. docstring kino.py/frame()) — v12_miks2.py (TOTAL_GRAIN=0.015 < KINO_FORCED_GRAIN=0.03, т.е.
+    собственный вклад у НЕГО практически нулевой/отрицательный) и там же отмечено: реальные пробы
+    давали std «самого ровного» блока 6.3-19.7 уже БЕЗ добавок — это текстура самой хроники, не
+    зерно. Первый прогон K2 (run 53300225248, profile=miks) подтвердил то же на другом материале
+    (std до 20.6) и вдобавок showed избыток бирюзы (Г6 до 7.5%) — снижена strength teal_orange с
+    0.30 до 0.18 (тени у teal_orange идут в сине-зелёный — чем сильнее strength, тем больше
+    пикселей тона 160-200°, именно то, что Г6 бракует)."""
     im = _teal_orange(im, strength)
     im = C.vignette(im, vign)
     if grain_amt:
@@ -161,7 +165,7 @@ def _zhivopis_udar(bgspec, tt, d, t):
     im = _live_bg(bgspec, tt, d)
     if tt < min(0.9, d * 0.7):
         im = _paint_filter(im)
-    return _base(im, t, strength=0.22)   # живопись уже своя тонировка — teal-orange мягче сверху
+    return _base(im, t, strength=0.12)   # живопись уже своя тонировка — teal-orange ЕЩЁ мягче сверху (Г6 25.01)
 
 
 def _obescvechivanie_udar(bgspec, tt, d, t):
@@ -170,7 +174,7 @@ def _obescvechivanie_udar(bgspec, tt, d, t):
     if k > 0:
         g = im.convert("L").convert("RGB")
         im = Image.blend(im.convert("RGB"), g, k)
-    return _base(im, t, grain_amt=0.03)   # «тёплым зерном», правка раздела 3 таблицы
+    return _base(im, t)   # forced-слой kino.py уже кладёт 0,03 — своего поверх не добавляем (Г12)
 
 
 def _vspyshka_teplaya(bgspec, tt, d, t):
@@ -291,7 +295,7 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     trick = WORD_ROTATION[n % len(WORD_ROTATION)]
     _note("word", t0, trick)
     im = _live_bg(bg, tt, d)
-    im = _base(im, t, strength=0.22)
+    im = _base(im, t, strength=0.12)
     im = _v12_darken(im, 0.30)
     px = max(100, min(px, 160))
     yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78

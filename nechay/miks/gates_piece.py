@@ -85,7 +85,7 @@ def main():
     shares = [VG.turquoise_share(p) for p in paths]
     g6_ok = all(s <= 0.5 for s in shares)
     rows.append(("Г6 нет бирюзы (тон 160-200°, sat>0.4, <=0.5%% площади)", "макс=%.2f%%" % max(shares),
-                 "OK" if g6_ok else "БРАК: %s" % [round(s, 2) for s in shares if s > 0.5]))
+                 "OK" if g6_ok else "БРАК: %s" % [(t, round(s, 2)) for t, s in zip(secs, shares) if s > 0.5]))
     ok &= g6_ok
 
     stds = [(t, round(_smoothest_std(p), 2)) for t, p in zip(secs, paths)]
