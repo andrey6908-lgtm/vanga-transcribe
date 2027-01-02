@@ -326,8 +326,9 @@ def build_base(base_str, sources, pieces, kuski_idx, unresolved, report, block):
         return resolve_zal_base(eff, block), {}
     if eff.startswith('KARTA'):   # "KARTA во весь кадр: ..." как БАЗА (БРИФ-10, п.2) — движок
         # f013 не умеет карту-базу отдельно от оверлея; простейший вариант (решено по умолчанию):
-        # фон "none", сама карта — первым оверлеем (уже большая по умолчанию, не size=small).
-        return {'type': 'none'}, {'extra_overlay': build_karta(eff)}
+        # фон — 3D зал ожидания (всегда доступен, не требует файла; base=none тут запрещён
+        # гейтом gate_empty_frame — "чёрный фон вокруг карточки"), карта — первым оверлеем.
+        return {'type': 'zal', 'cam': 'A', 'lyudi': 1.0}, {'extra_overlay': build_karta(eff)}
     if eff.startswith('DOK:'):   # DOK как БАЗА (редко — скан занимает кадр целиком поверх затемнения)
         file_code = eff[4:].split(':', 1)[0].strip()
         scans_map_local = report.get('_scans_map', {})

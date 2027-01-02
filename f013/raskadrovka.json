@@ -1557,7 +1557,9 @@
   "kind": "hronika",
   "n": "15",
   "base": {
-   "type": "none"
+   "type": "zal",
+   "cam": "A",
+   "lyudi": 1.0
   },
   "overlays": [
    {
@@ -2711,7 +2713,9 @@
   "kind": "hronika",
   "n": "28",
   "base": {
-   "type": "none"
+   "type": "zal",
+   "cam": "A",
+   "lyudi": 1.0
   },
   "overlays": [
    {
@@ -4768,7 +4772,9 @@
   "kind": "hronika",
   "n": "53",
   "base": {
-   "type": "none"
+   "type": "zal",
+   "cam": "A",
+   "lyudi": 1.0
   },
   "overlays": [
    {
