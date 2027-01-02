@@ -977,12 +977,58 @@ def _smoothest_std_in_box(im, box, inset=55, exclude_color=None, tol=40):
     return best
 
 
+def _guarantee_contrast(im, box, color, target=4.5, tol=40, step_k=0.15, max_k=0.9):
+    """круг правки 4 (четвёртый механик, раздел 9 брифа): «зона тени +40px» (круг2 п.2, коммит
+    4d8e397) НИЧЕГО не меняла в замере — soft_shade по построению держит box В ПЛАТО опорной
+    opacity (докстринг variants/v12_miks2.soft_shade: «сам box остался в плато... без провала к
+    краям измеряемой зоны»), поэтому расширение РАМКИ ЗАЛИВКИ не трогает то, что меряется внутри
+    НЕИЗМЕНННОГО box — доказано: Г8 в прогонах 53322065679/53323942082/53326470992 на 14,5/16,5/
+    17,5/29,5/30,5/52,5/53,5/54,5/60,5/72,5/73,5/74,5/93,5/94,5/99,5с дал БИТ-В-БИТ один и тот же
+    np.float32 три прогона подряд на РАЗНОМ коде (правки Г6/Г12 между ними были, 14,5 'word' std
+    63,73->13,49->13,49) — кэша кадров НЕТ (Г12 это и доказывает), просто этот путь не достигает
+    кода, который меняли. Настоящая причина: _contrast_of/variants/gates.py:contrast_ratio меряют
+    bg_mean как СРЕДНЕЕ ВСЕХ пикселей box, включая сами буквы AMBER/CREAM — при типичном покрытии
+    буквами 20-35% площади узкого «по тексту» box средний цвет зоны заметно светлее чистой тени
+    (числовая проверка: чистый GRAPHITE/AMBER=9,23:1, при 25% буквенных пикселей в среднем —
+    уже 5,59:1, при 30% — 4,92:1, выше — ниже 4,5) — это НЕ зависит от opacity тени (тень и так на
+    cap=0,85 с прогона 3194061), поднимать непрозрачность/раздвигать рамку заливки бесполезно.
+    Чинится здесь, не правкой variants/gates.py (раздел 0 брифа, gates_piece.py docstring: трогать
+    gates.py/common.py нельзя, живой код 10 вариантов): ПОСЛЕ отрисовки (работает и поверх уже
+    готового кадра чужого рисовальщика — sh_number/_t_number v12, обёртка, не правка) маскируем
+    пиксели цвета текста (допуск ±40, как Г12) и донасыщаем ТОЛЬКО фоновые пиксели внутри ТОГО ЖЕ
+    box к GRAPHITE шагами, пока реальный _contrast_of (та же формула, что мерит гейт) не дойдёт до
+    target — box не меняется (TEXT_ZONES/Г9/Г13 не задеты), правится именно то число, которое
+    мерит Г8."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(W, x1), min(H, y1)
+    if x1 <= x0 or y1 <= y0:
+        return im
+    im = im.convert("RGB")
+    col = np.array(color, np.float32)
+    dark = np.array(GRAPHITE, np.float32)
+    k = 0.0
+    tries = 0
+    while tries < 6 and k < max_k and _contrast_of(im, box, color) < target:
+        k = min(max_k, k + step_k)
+        tries += 1
+        rgb = np.asarray(im, np.float32)
+        crop = rgb[y0:y1, x0:x1]
+        text_mask = (np.abs(crop - col[None, None, :]) <= tol).all(axis=2)
+        text_mask = _dilate_mask(text_mask, r=3)
+        blended = crop * (1.0 - k) + dark[None, None, :] * k
+        crop2 = np.where(text_mask[:, :, None], crop, blended)
+        rgb[y0:y1, x0:x1] = crop2
+        im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+    return im
+
+
 def _soft_shade_measured(im, box, color, feather=110, start=0.55, step=0.1, cap=0.85, target=4.5, grain_cap=6.0):
     """раздел 8 п.7 брифа: непрозрачность тени под текстом — ПО ЗАМЕРУ (рисуем -> меряем -> +0.1,
     максимум 0.85), пока контраст Г8 >=4,5:1 И зерно Г12 <=6 ОДНОВРЕМЕННО не константой (круг
-    правки — разбор координатора прогонов 53318957152/53322065679, пп.2/7/8.2): если на максимуме
-    непрозрачности контраст всё ещё мал — кегль текста НЕ трогаем, расширяем саму зону тени на
-    40 px (координатор, круг2 п.2), не шрифт."""
+    правки — разбор координатора прогонов 53318957152/53322065679, пп.2/7/8.2). Остаток контраста
+    на cap закрывает _guarantee_contrast ПОСЛЕ отрисовки текста (см. её докстринг, круг4) — здесь
+    только opacity фона, кегль/рамка не трогаются."""
     op = start
     shaded = _soft_shade(im, box, opacity=op, feather=feather)
     tries = 0
@@ -993,10 +1039,6 @@ def _soft_shade_measured(im, box, color, feather=110, start=0.55, step=0.1, cap=
         op = min(cap, op + step)
         tries += 1
         shaded = _soft_shade(im, box, opacity=op, feather=feather)
-    if _contrast_of(shaded, box, color) < target:
-        x0, y0, x1, y1 = box
-        wide_box = (x0 - 40, y0 - 40, x1 + 40, y1 + 40)
-        shaded = _soft_shade(im, wide_box, opacity=cap, feather=feather + 20)
     return shaded
 
 
@@ -1010,7 +1052,9 @@ def sh_word(tt, d, t, bg, text, px=150, y=H * 0.58, place=None, sub=None, **_):
     # («доля пустого фона» — слишком много кадра стало плоским тёмным) — лёгкое общее затемнение,
     # контраст/Г12 держит ЛОКАЛЬНАЯ тень под текстом ниже (soft_shade), не весь кадр.
     im = _soft_shade_measured(im, box, AMBER, feather=110)   # раздел 8 п.7: непрозрачность по замеру
-    return _v12_center_word(im, part_text, px=px, y=yy, k=k).convert("RGB")
+    im = _v12_center_word(im, part_text, px=px, y=yy, k=k).convert("RGB")
+    im = _guarantee_contrast(im, box, AMBER)   # круг4: остаток Г8 на cap — см. докстринг функции
+    return im
 
 
 def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
@@ -1027,9 +1071,12 @@ def sh_pechat(tt, d, t, bg, text, year=None, pos="niz", **_):
     im = _soft_shade_measured(im, box, AMBER, feather=110)   # раздел 8 п.7: непрозрачность по замеру
     lay = C.text_layer([text.upper()], "head", int(150 * scale), AMBER, W / 2, H * 0.5, "ms", 0.03, a=k_in)
     im = C.over(im.convert("RGB"), lay)
+    im = _guarantee_contrast(im, box, AMBER)   # круг4: остаток Г8 на cap — см. докстринг функции
     if year:
+        ybox = _v12_center_word_box(str(year), 40, H * 0.5 + 80, kind="serif_i", track=0.05)
         lay2 = C.text_layer([str(year)], "serif_i", 40, CREAM, W / 2, H * 0.5 + 80, "ms", 0.05, a=k_in)
         im = C.over(im, lay2)
+        im = _guarantee_contrast(im, ybox, CREAM)
     return im.convert("RGB")
 
 
@@ -1112,10 +1159,19 @@ def sh_title(tt, d, t, bg, name, sub=None, px=190, **_):
 
 
 def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
+    """год крупно (раздел 2 таблицы «titr/годы») — рисует чужой t_number (variants/v12_miks2, не
+    переписывается, раздел 0 брифа); Г8 на его выходе (112,5/113,5с K2: 2,3:1 —v12 не считает
+    miks-специфичный цвет/фон целевой зоны) чинится здесь ОБЁРТКОЙ _guarantee_contrast, ТЕМИ ЖЕ
+    box, что регистрирует TEXT_ZONES('number') ниже (value AMBER 200px, top CREAM 40px serif_i)."""
     t0 = t - tt
     _note("number", t0, "god_krupno")
     row = dict(bg=bg, text=(value, top))
-    return _t_number(row, tt, d, t).convert("RGB")
+    im = _t_number(row, tt, d, t).convert("RGB")
+    im = _guarantee_contrast(im, _v12_center_word_box(str(value), 200, H * 0.5, track=0.02), AMBER)
+    if top:
+        tbox = _v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04)
+        im = _guarantee_contrast(im, tbox, CREAM)
+    return im
 
 
 def sh_credits(tt, d, t, bg, lines, **p):
