@@ -7,4 +7,36 @@ jobs:
   take_screenshot:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Test"
+      - name: Install Playwright
+        run: pip install -q playwright && playwright install chromium
+      
+      - name: Screenshot
+        run: |
+          python3 -c '
+import asyncio
+from playwright.async_api import async_playwright
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(headless=True)
+        pg = await b.new_page(viewport={"width": 1280, "height": 1600})
+        await pg.goto("https://potokmedia.ru/720478/on-stanet-poslednim-pravitelem-ukrainy-najdeno-tajnoe-prorochestvo-rasputina-kotoryj-predvidel-ves-2026-god-chem-zavershitsya-svo/", wait_until="networkidle", timeout=30000)
+        await pg.screenshot(path="stat_1_potokmedia.png")
+        await pg.goto("https://news.ru/society/tri-golodnye-zmei-v-seti-vsplyli-zloveshie-prorochestva-rasputina", wait_until="networkidle", timeout=30000)
+        await pg.screenshot(path="stat_2_newsru.png")
+        await b.close()
+
+asyncio.run(main())
+'
+      
+      - name: Upload to release
+        run: |
+          if [ -f stat_1_potokmedia.png ] && [ -f stat_2_newsru.png ]; then
+            gh release create rasputin-screens-1 stat_1_potokmedia.png stat_2_newsru.png \
+              --repo andrey6908-lgtm/vanga-transcribe --target main \
+              --title "Rasputin Article Screenshots" --notes "Article screenshots" 2>/dev/null || \
+            gh release upload rasputin-screens-1 stat_1_potokmedia.png stat_2_newsru.png \
+              --repo andrey6908-lgtm/vanga-transcribe --clobber
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
