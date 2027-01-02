@@ -63,7 +63,7 @@ SPEC += seq(19, [
     # раздел 7 круг3 п.3: фото gutsulshchyna_01.jpg (лист K2_MIKS ~75-77с) читалось «как открытка»
     # (стоковый перенасыщенный пейзаж) — заменено дрон-клипом того же куска (другая секунда, без
     # чужих надписей); картинка меняется, звук/тайминг диктора не трогаются (раздел 0 брифа).
-    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 100, None, None, move='in'), 2.6),
+    ("vid", lambda w: V(w, "carpathians_drone_cf4IBzeZO3g", 96, None, None, move='in'), 2.6),
     ("vid", lambda w: V(w, "V001", 1175, None, None), 2.6),
 ])
 SPEC += seq(20, [
