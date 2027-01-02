@@ -65,7 +65,9 @@ jobs:
         if: ${{ inputs.profile == 'miks' && inputs.probe != '' }}
         run: cd nechay && python3 miks/gates_piece.py ${{ inputs.piece }} probe/*.png
       - name: лист пробы (раздел 6 п.5 брифа — 10x12, 3000px, секунда+приём под кадром)
-        if: ${{ inputs.profile == 'miks' && inputs.probe != '' }}
+        if: ${{ !cancelled() && inputs.profile == 'miks' && inputs.probe != '' }}   # нужен для
+        # осмотра глазами ДАЖЕ когда предыдущий шаг (гейты) упал — координатор/механик смотрит лист
+        # пробы независимо от вердикта гейтов (раздел 6 п.5 брифа)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
