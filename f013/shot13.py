@@ -381,7 +381,8 @@ def render_base(base, t, dur, frame, size=None):
         return im
     # ── сквозной предмет «табло» (БРИФ-10, п.2): T:Sxx -> tablo, Z:... -> zal/chemodany.
     if typ == "tablo":
-        im = TB.tablo_frame(base["state"], t, base.get("cam", "B"))
+        st = TB.STATES.get(base["state"], base["state"])
+        im = TB.tablo_frame(st, t, base.get("cam", "B"))
         return im.convert("RGB").resize((out_w, out_h), Image.LANCZOS) if im.size != (out_w, out_h) else im.convert("RGB")
     if typ == "zal":
         im = TB.zal(base.get("cam", "A"), t, lyudi=float(base.get("lyudi", 1.0)))
