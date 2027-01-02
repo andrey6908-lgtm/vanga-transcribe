@@ -7,27 +7,25 @@ jobs:
     steps:
       - name: Install deps
         run: pip install -q playwright && playwright install chromium
-      - name: Create script
+      - name: Create and run script
         run: |
-          cat > script.py << 'SCRIPT_END'
+          python3 << 'ENDSCRIPT'
 import asyncio
 from playwright.async_api import async_playwright
 
 async def main():
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        page = await browser.new_page(viewport={"width": 1280, "height": 1600})
-        await page.goto("https://potokmedia.ru/720478/on-stanet-poslednim-pravitelem-ukrainy-najdeno-tajnoe-prorochestvo-rasputina-kotoryj-predvidel-ves-2026-god-chem-zavershitsya-svo/", wait_until="networkidle", timeout=30000)
-        await page.screenshot(path="stat_1_potokmedia.png")
-        await page.goto("https://news.ru/society/tri-golodnye-zmei-v-seti-vsplyli-zloveshie-prorochestva-rasputina", wait_until="networkidle", timeout=30000)
-        await page.screenshot(path="stat_2_newsru.png")
-        await browser.close()
+        b = await p.chromium.launch(headless=True)
+        p1 = await b.new_page(viewport={"width": 1280, "height": 1600})
+        await p1.goto("https://potokmedia.ru/720478/on-stanet-poslednim-pravitelem-ukrainy-najdeno-tajnoe-prorochestvo-rasputina-kotoryj-predvidel-ves-2026-god-chem-zavershitsya-svo/", wait_until="networkidle", timeout=30000)
+        await p1.screenshot(path="stat_1_potokmedia.png")
+        await p1.goto("https://news.ru/society/tri-golodnye-zmei-v-seti-vsplyli-zloveshie-prorochestva-rasputina", wait_until="networkidle", timeout=30000)
+        await p1.screenshot(path="stat_2_newsru.png")
+        await b.close()
 
 asyncio.run(main())
-SCRIPT_END
-      - name: Run script
-        run: python3 script.py
-      - name: Upload to release
+ENDSCRIPT
+      - name: Upload
         run: |
           if [ -f stat_1_potokmedia.png ] && [ -f stat_2_newsru.png ]; then
             gh release create rasputin-screens-1 stat_1_potokmedia.png stat_2_newsru.png \
