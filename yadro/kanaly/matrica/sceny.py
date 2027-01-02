@@ -749,7 +749,7 @@ def ov_reshetka(ov, t, dur, frame):
             jx = 5 * C.SS * math.sin(faza * math.pi) * math.sin(i * 1.3 + t * 3)
             jy = 5 * C.SS * math.sin(faza * math.pi) * math.cos(i * 1.7 + t * 3)
             pts.append((xa + (xb - xa) * faza + jx, ya + (yb - ya) * faza + jy))
-        edges = _edges_near(pts, s_hex * 1.3)
+        edges = _edges_near(pts, s_hex * 0.7)   # правка 3: тоньше порог — иначе сгустки читаются «кашей»
         _draw_lattice(d, pts, edges, 1.0)
     return C.done(im)
 
