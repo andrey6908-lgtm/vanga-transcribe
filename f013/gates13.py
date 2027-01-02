@@ -372,8 +372,14 @@ def gate_repeat(frames, bad):
             if t == "obraz_dver": continue   # исключение — его слово/п.3: разрешено больше 2 раз
             if t == "plashka": bump("plashka", ov.get("text") or (ov.get("who"), ov.get("where"), ov.get("when")), t0, t1, series)
             elif t == "slovo": bump("slovo", ov.get("text"), t0, t1, series)
-            elif t == "ikonka": bump("ikonka", ov.get("name"), t0, t1, series)
-            elif t == "karta": bump("karta", _karta_key(ov), t0, t1, series)
+            elif t == "ikonka":
+                desc = ov.get("desc")
+                key = re.sub(r"\s*\(второй показ\)\s*$", "", desc).strip() if desc else ov.get("name")
+                bump("ikonka", key, t0, t1, series)
+            elif t == "karta":
+                kdesc = ov.get("desc")
+                kkey = re.sub(r"\s*\(второй показ\)\s*$", "", kdesc).strip() if kdesc else _karta_key(ov)
+                bump("karta", kkey, t0, t1, series)
             elif t == "foto" and ov.get("asset"): bump_photo(ov["asset"], t0, t1)
             # F013 (БРИФ-10, п.3): строка пластин SLOVO/CHISLO/PLASHKA — тоже элемент ≤2 раз на
             # фильм, по точному тексту (табло — исключение, п.17 ТАБЛО-ОПИСАНИЕ, сюда не попадает:

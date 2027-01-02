@@ -80,7 +80,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "glass_cracked",
+    "desc": "осколки слетаются в одно пятно"
    },
    {
     "type": "caption",
@@ -161,7 +162,7 @@
   "base": {
    "type": "video",
    "asset": "tbi19_15-18",
-   "s0": 3.0,
+   "s0": 0.5,
    "crop": null,
    "motion": "zoom_in",
    "full": true
@@ -539,7 +540,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "clock_midnight"
+    "name": "clock_midnight",
+    "desc": "вокзальные часы, стрелка дёргается"
    },
    {
     "type": "caption",
@@ -843,7 +845,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "magnifier"
+    "name": "magnifier",
+    "desc": "лупа идёт по строчкам"
    },
    {
     "type": "caption",
@@ -1065,7 +1068,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "film_reel"
+    "name": "film_reel",
+    "desc": "бумажная лента бежит из аппарата"
    },
    {
     "type": "caption",
@@ -1185,7 +1189,8 @@
       "lat": 55.75,
       "name": "москва"
      }
-    ]
+    ],
+    "desc": "Москва, Кремль, сентябрь 1991, кольцо на точке (левая половина кадра)"
    },
    {
     "type": "caption",
@@ -1221,7 +1226,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "mic"
+    "name": "mic",
+    "desc": "микрофон с надписью «Балтфакс»"
    },
    {
     "type": "caption",
@@ -1491,7 +1497,8 @@
       "lat": 56.95,
       "name": "рига"
      }
-    ]
+    ],
+    "desc": "Рига, сентябрь 1991, точка на Балтике"
    },
    {
     "type": "caption",
@@ -1560,7 +1567,8 @@
      "LTU",
      "LVA",
      "EST"
-    ]
+    ],
+    "desc": "KARTA во весь кадр: Литва, Латвия, Эстония в своих границах, сентябрь 1991, «по словам Жириновского; карта условная»"
    },
    {
     "type": "tablo_slovo",
@@ -1599,7 +1607,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "two_chairs"
+    "name": "two_chairs",
+    "desc": "кресло опускается на Ригу (мини-карта в углу)"
    },
    {
     "type": "caption",
@@ -1717,7 +1726,8 @@
      "LTU",
      "LVA",
      "EST"
-    ]
+    ],
+    "desc": "Литва, Латвия, Эстония, 6 сентября 1991 — три страны загораются по очереди (левая половина)"
    },
    {
     "type": "caption",
@@ -1748,7 +1758,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "two_chairs"
+    "name": "two_chairs",
+    "desc": "пустое кресло"
    },
    {
     "type": "caption",
@@ -2084,7 +2095,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "ценник, цифры бегут вверх"
    },
    {
     "type": "caption",
@@ -2112,7 +2124,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "two_chairs"
+    "name": "two_chairs",
+    "desc": "пустое кресло президента"
    },
    {
     "type": "caption",
@@ -2282,7 +2295,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "stamp_forbidden"
+    "name": "stamp_forbidden",
+    "desc": "одна большая печать вместо пятнадцати"
    },
    {
     "type": "diagramma",
@@ -2381,7 +2395,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "ballot_box"
+    "name": "ballot_box",
+    "desc": "урна, бюллетень висит над прорезью и не падает"
    },
    {
     "type": "caption",
@@ -2496,7 +2511,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "film_reel",
+    "desc": "телефон на штативе, горит точка записи"
    },
    {
     "type": "caption",
@@ -2564,7 +2580,8 @@
     "style": "zona",
     "countries": [
      "GEO"
-    ]
+    ],
+    "desc": "Грузия, 2019, страна светится (левая половина)"
    },
    {
     "type": "caption",
@@ -2706,7 +2723,8 @@
      "UKR",
      "GEO",
      "MDA"
-    ]
+    ],
+    "desc": "KARTA во весь кадр: Грузия, Армения, Молдавия, Белоруссия, Украина, 2019, «по словам Саакашвили; карта условная», страны вспыхивают по одной"
    }
   ],
   "sounds": [
@@ -2766,7 +2784,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "folder"
+    "name": "folder",
+    "desc": "папка «источник» открывается пустой"
    },
    {
     "type": "caption",
@@ -2920,7 +2939,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "bell",
+    "desc": "громкоговоритель, волны расходятся"
    },
    {
     "type": "caption",
@@ -2985,7 +3005,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "четыре флажка стоят на своих местах"
    },
    {
     "type": "caption",
@@ -3022,7 +3043,8 @@
      "ARM",
      "GEO",
      "MDA"
-    ]
+    ],
+    "desc": "Грузия, Армения, Молдавия, Белоруссия, конец 2024, границы те же (левая половина)"
    },
    {
     "type": "caption",
@@ -3086,7 +3108,8 @@
     "style": "zona",
     "countries": [
      "UKR"
-    ]
+    ],
+    "desc": "Украина, февраль 2022, стрелки с севера и востока (левая половина)"
    },
    {
     "type": "caption",
@@ -3184,7 +3207,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "flags_row",
+    "desc": "флажки стоят порознь"
    },
    {
     "type": "caption",
@@ -3565,7 +3589,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "calendar"
+    "name": "calendar",
+    "desc": "календарь со знаком вопроса вместо числа"
    },
    {
     "type": "caption",
@@ -3593,7 +3618,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "magnifier"
+    "name": "magnifier",
+    "desc": "лупа над почерком"
    },
    {
     "type": "caption",
@@ -3729,7 +3755,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "two_chairs",
+    "desc": "пустой стул"
    },
    {
     "type": "caption",
@@ -3893,7 +3920,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "знак вопроса летит через стол"
    },
    {
     "type": "caption",
@@ -4327,7 +4355,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "paper_sheet",
+    "desc": "листок без даты кружится и падает"
    },
    {
     "type": "caption",
@@ -4359,7 +4388,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "кран поднимает слово «СОЮЗ»"
    },
    {
     "type": "caption",
@@ -4425,7 +4455,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "flags_row",
+    "desc": "флажок Казахстана на карте-врезке"
    },
    {
     "type": "caption",
@@ -4453,7 +4484,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "two_chairs",
+    "desc": "круглый стол, стулья съезжаются"
    },
    {
     "type": "caption",
@@ -4588,7 +4620,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "scales"
+    "name": "scales",
+    "desc": "весы с равными чашами"
    },
    {
     "type": "caption",
@@ -4653,7 +4686,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "pen_sign"
+    "name": "pen_sign",
+    "desc": "перо ставит подпись"
    },
    {
     "type": "tablo_plashka",
@@ -4746,7 +4780,8 @@
      "KAZ",
      "ARM",
      "KGZ"
-    ]
+    ],
+    "desc": "KARTA во весь кадр: Россия, Белоруссия, Казахстан, Армения, Киргизия, 2015, пять стран светятся"
    }
   ],
   "sounds": [
@@ -4807,7 +4842,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "nameplate_empty",
+    "desc": "табличка на вагоне «ЭКОНОМИЧЕСКИЙ»"
    },
    {
     "type": "caption",
@@ -4931,7 +4967,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "head_silhouette"
+    "name": "head_silhouette",
+    "desc": "прозрачный силуэт уходит в туман"
    },
    {
     "type": "caption",
@@ -5018,7 +5055,8 @@
       "lat": 53.35,
       "name": "дублин"
      }
-    ]
+    ],
+    "desc": "Дублин, 6 декабря 2012, кольцо на точке (левая половина)"
    },
    {
     "type": "caption",
@@ -5049,7 +5087,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "head_silhouette"
+    "name": "head_silhouette",
+    "desc": "палатка, внутри одиннадцать силуэтов"
    },
    {
     "type": "caption",
@@ -5136,7 +5175,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "paper_sheet",
+    "desc": "блокнот репортёра, строчки бегут"
    },
    {
     "type": "caption",
@@ -5329,7 +5369,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "barrier"
+    "name": "barrier",
+    "desc": "шлагбаум поднимается"
    },
    {
     "type": "caption",
@@ -5367,7 +5408,8 @@
       "lat": 55.75,
       "name": "москва"
      }
-    ]
+    ],
+    "desc": "пять стран ЕАЭС, 2015, флажки на пяти столицах (левая половина)"
    },
    {
     "type": "caption",
@@ -5605,7 +5647,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "two_chairs"
+    "name": "two_chairs",
+    "desc": "кресло со знаком вопроса над Киевом (мини-карта)"
    },
    {
     "type": "caption",
@@ -5725,7 +5768,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "arrow_hand"
+    "name": "arrow_hand",
+    "desc": "две стрелки упираются друг в друга"
    },
    {
     "type": "caption",
@@ -5902,7 +5946,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "mic"
+    "name": "mic",
+    "desc": "микрофон с буквами ТАСС"
    },
    {
     "type": "caption",
@@ -5971,7 +6016,8 @@
       "lat": 55.75,
       "name": "москва"
      }
-    ]
+    ],
+    "desc": "пятнадцать бывших республик, границы 1991, контур пунктиром (левая половина)"
    },
    {
     "type": "caption",
@@ -6056,7 +6102,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "paper_sheet",
+    "desc": "анкета, галочки ставятся"
    },
    {
     "type": "caption",
@@ -6087,7 +6134,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "mic"
+    "name": "mic",
+    "desc": "микрофон опроса"
    },
    {
     "type": "caption",
@@ -6376,7 +6424,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "person_rising"
+    "name": "person_rising",
+    "desc": "человек оглядывается и идёт дальше"
    },
    {
     "type": "caption",
@@ -6407,7 +6456,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "два флажка по разные стороны линии"
    },
    {
     "type": "caption",
@@ -6548,7 +6598,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "строительный мастерок"
    },
    {
     "type": "caption",
@@ -6614,7 +6665,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "nameplate_empty",
+    "desc": "табличка «Президент Белоруссии»"
    },
    {
     "type": "caption",
@@ -6753,7 +6805,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "pen_sign"
+    "name": "pen_sign",
+    "desc": "два пера, две подписи"
    },
    {
     "type": "caption",
@@ -6892,7 +6945,9 @@
      "RUS",
      "BLR"
     ],
-    "size": "small"
+    "desc": "Россия и Белоруссия, 2022, два флажка (левая половина)",
+    "size": "small",
+    "allow_overlap": true
    },
    {
     "type": "diagramma",
@@ -7006,7 +7061,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "clock_midnight"
+    "name": "clock_midnight",
+    "desc": "песочные часы"
    },
    {
     "type": "caption",
@@ -7127,7 +7183,8 @@
     "countries": [
      "BLR",
      "KAZ"
-    ]
+    ],
+    "desc": "Белоруссия и Казахстан, 2022, загораются по очереди (левая половина)"
    },
    {
     "type": "caption",
@@ -7245,7 +7302,9 @@
     "countries": [
      "UKR"
     ],
-    "size": "small"
+    "desc": "Украина, февраль 2022, страна загорается на словах «будет Украина» (левая половина)",
+    "size": "small",
+    "allow_overlap": true
    },
    {
     "type": "diagramma",
@@ -7506,7 +7565,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "calendar"
+    "name": "calendar",
+    "desc": "настенный календарь"
    },
    {
     "type": "caption",
@@ -7845,7 +7905,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "nameplate_empty",
+    "desc": "трибуна с гербом"
    },
    {
     "type": "caption",
@@ -8028,7 +8089,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "scales"
+    "name": "scales",
+    "desc": "весы, чаша «Союз» пустая"
    },
    {
     "type": "caption",
@@ -8062,7 +8124,8 @@
     "style": "zona",
     "countries": [
      "UKR"
-    ]
+    ],
+    "desc": "Украина и линия фронта, 2022, линия загорается (левая половина)"
    },
    {
     "type": "caption",
@@ -8216,7 +8279,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "строительные леса"
    },
    {
     "type": "caption",
@@ -8395,7 +8459,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "handshake",
+    "desc": "две фигуры держат общий мост, каждая на своём берегу"
    },
    {
     "type": "caption",
@@ -8430,7 +8495,8 @@
       "lat": 38.54,
       "name": "душанбе"
      }
-    ]
+    ],
+    "desc": "Душанбе, 10 октября 2025, кольцо на точке (левая половина)"
    },
    {
     "type": "caption",
@@ -8588,7 +8654,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "dial_face",
+    "desc": "маятник качается между двумя словами"
    },
    {
     "type": "caption",
@@ -8712,7 +8779,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "arrow_hand"
+    "name": "arrow_hand",
+    "desc": "стрелка компаса качается"
    },
    {
     "type": "caption",
@@ -8748,7 +8816,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "paper_sheet",
+    "desc": "из окошка выезжает лист с одной строкой"
    },
    {
     "type": "caption",
@@ -8876,7 +8945,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "paper_sheet",
+    "desc": "листок без даты кружится и падает (второй показ)"
    },
    {
     "type": "caption",
@@ -9093,7 +9163,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "nameplate_empty",
+    "desc": "табличка на вагоне «ЭКОНОМИЧЕСКИЙ» (второй показ)"
    },
    {
     "type": "caption",
@@ -9404,7 +9475,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "ballot_box"
+    "name": "ballot_box",
+    "desc": "билетная касса выдаёт билет с датой"
    },
    {
     "type": "caption",
@@ -9435,7 +9507,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "clock_midnight"
+    "name": "clock_midnight",
+    "desc": "часы со словом СЕЙЧАС"
    },
    {
     "type": "caption",
@@ -9485,7 +9558,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "arrow_hand"
+    "name": "arrow_hand",
+    "desc": "взгляды подняты к табло (стрелки-взгляды)"
    },
    {
     "type": "caption",
@@ -9541,7 +9615,7 @@
   "base": {
    "type": "tablo",
    "state": "S37",
-   "cam": "A"
+   "cam": "S37"
   },
   "overlays": [
    {
@@ -9682,7 +9756,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "mic"
+    "name": "mic",
+    "desc": "наушники"
    },
    {
     "type": "caption",
@@ -9767,7 +9842,8 @@
   "overlays": [
    {
     "type": "ikonka",
-    "name": "archive_box"
+    "name": "archive_box",
+    "desc": "одинокий чемодан у скамьи"
    },
    {
     "type": "caption",
@@ -9849,7 +9925,8 @@
    },
    {
     "type": "ikonka",
-    "name": "question_mark"
+    "name": "question_mark",
+    "desc": "комментарий и колокольчик подпрыгивают по очереди"
    },
    {
     "type": "caption",
@@ -9882,7 +9959,9 @@
     "type": "kartochki",
     "items": [
      "бегущие титры источн"
-    ]
+    ],
+    "size": "small",
+    "allow_overlap": true
    },
    {
     "type": "ramka",

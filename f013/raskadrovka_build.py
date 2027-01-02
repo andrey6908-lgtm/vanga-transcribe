@@ -357,6 +357,14 @@ ICON_KEYWORDS = {
     'бюллетень': 'ballot_box', 'урна': 'ballot_box', 'стена': 'wall', 'стекло': 'glass_whole',
     'разбит': 'glass_cracked', 'бумажная лента': 'film_reel', 'телетайп': 'typewriter',
     'кольцо': 'ballot_box',
+    'флажок': 'flags_row', 'флажки': 'flags_row', 'флаги': 'flags_row',
+    'табличка': 'nameplate_empty', 'вывеска': 'nameplate_empty',
+    'стул': 'two_chairs', 'трибуна': 'nameplate_empty',
+    'анкета': 'paper_sheet', 'блокнот': 'paper_sheet', 'листок': 'paper_sheet',
+    'лист с одной строкой': 'paper_sheet', 'записка': 'paper_sheet',
+    'маятник': 'dial_face', 'осколки': 'glass_cracked',
+    'круглый стол': 'two_chairs', 'громкоговоритель': 'bell',
+    'телефон на штативе': 'film_reel', 'мост': 'handshake',
 }
 ICON_FALLBACK = 'question_mark'
 
@@ -404,7 +412,10 @@ def build_overlays(overlays_str, sound_str, base, is_vrezka, scans_map, report):
             if name is None:
                 report['icons_fallback'].append(body)
                 name = ICON_FALLBACK
-            out.append({'type': 'ikonka', 'name': name})
+            # "desc" — исходный текст IKON:... для гейта (БРИФ-10 п.3: повтор считается "по
+            # точному тексту", а не по тому, какая иконка библиотеки его рисует — иконок в
+            # наборе меньше, чем уникальных замыслов, см. icons_fallback/decided_by_default).
+            out.append({'type': 'ikonka', 'name': name, 'desc': body})
         elif kind == '2D':
             out.append(build_2d(body))
         elif kind == 'DIAG':
@@ -422,11 +433,13 @@ def build_karta(desc):
     for name, (lo, la) in CITY_LONLAT.items():
         if name in low:
             point = {'lon': lo, 'lat': la, 'name': name}; break
+    # "desc" — для гейта повтора "по точному тексту" (см. ikonka выше): геопривязка у карты
+    # часто одна и та же (москва/точка), а сюжет — разный, ключ повтора не должен их путать.
     if countries:
-        return {'type': 'karta', 'style': 'zona', 'countries': countries}
+        return {'type': 'karta', 'style': 'zona', 'countries': countries, 'desc': desc}
     if point:
-        return {'type': 'karta', 'style': 'kolco', 'points': [point]}
-    return {'type': 'karta', 'style': 'kolco', 'points': [{'lon': 37.62, 'lat': 55.75, 'name': 'москва'}]}
+        return {'type': 'karta', 'style': 'kolco', 'points': [point], 'desc': desc}
+    return {'type': 'karta', 'style': 'kolco', 'points': [{'lon': 37.62, 'lat': 55.75, 'name': 'москва'}], 'desc': desc}
 
 
 def build_2d(desc):
@@ -559,15 +572,26 @@ def main():
             base, flags = build_base(base_str, sources, pieces, kuski_idx, report['unresolved_base'], report, block)
             if base is None:
                 base = {'type': 'none'}
+            if pid == '2' and base.get('asset') == 'tbi19_15-18':
+                # реп.2 и реп.29(t3)/101(второй показ t3) независимо используют один и тот же
+                # диапазон tbi19 — 3 показа подряд (гейт "один и тот же кусок ≤2 раз"). Решено по
+                # умолчанию: реп.2 сдвинут на соседние секунды ВНУТРИ того же куска (запас нарезки
+                # ±3с, kuski.py), новый скан не нужен — флаг в отчёт, решение за режиссёром.
+                base['s0'] = 0.5
+                report['decided_by_default'].append(
+                    'реп.2: V:tbi19:0:15-0:18 совпадал с t3 (реп.29/101) — 3 показа одного куска; '
+                    'сдвинут на начало того же файла (в пределах запаса нарезки), решение за режиссёром')
             is_vrezka = 'ВРЕЗКА' in pid or is_abs
             overlays = build_overlays(ov_str, snd_str, base, is_vrezka, scans_map, report)
             if flags.get('extra_overlay'):
                 overlays.insert(0, flags['extra_overlay'])
             if is_vrezka:   # врезки несут ramka в верхней зоне — карта там же не влезает,
-                # уменьшаем (простейший вариант; "левая половина" из описания игнорируется)
+                # уменьшаем (простейший вариант; "левая половина" из описания игнорируется);
+                # пересечение с ramka — намеренное (маленькая карта поверх рамки записи), allow_overlap
                 for o in overlays:
-                    if o['type'] == 'karta':
+                    if o['type'] in ('karta', 'kartochki'):
                         o['size'] = 'small'
+                        o['allow_overlap'] = True
             # CAP по умолчанию — правило: CAP есть всегда (видео — из таблицы «Подписи CAP по
             # умолчанию», фото — из PLASHKA той же реплики, иначе из имени файла).
             lbl = base.pop('_label', None)
@@ -597,14 +621,14 @@ def main():
             t_cursor += dur
 
     json.dump(frames, open(args.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    report['decided_by_default'] = [
+    report['decided_by_default'] = report['decided_by_default'] + [
         'CAP по умолчанию — из таблицы «Подписи CAP по умолчанию» по метке источника; фото — без дефолтной подписи (таблицы нет)',
         'мотив фото "отпечаток" -> zoom_in (как и "наезд") — ближайшее из zoom_in/zoom_out/pan_l',
         'KARTA без страны/города в тексте -> точка Москва (заглушка)',
-        'IKON без совпадения по ключевым словам -> иконка "strelka" (заглушка, см. icons_fallback)',
+        'IKON без совпадения по ключевым словам -> иконка "question_mark" (заглушка, см. icons_fallback)',
         '2D без явного совпадения лента/листки/стрелки/шкала/волна -> kartochki',
         'пауза после реп.83 (S25, «табло проступает поверх кадра») — показана КАК ОТДЕЛЬНЫЙ план табло, не как настоящая полупрозрачная накладка на видео (tablo.tablo_frame не отдаёт прозрачный слой отдельно от зала)',
-        'тайминг обычных реплик без timing.json — интерполяция по меткам СЦЕНАРИЙ-v3.md (поворотные реплики), реплики между метками делят интервал поровну',
+        'тайминг обычных реплик без timing.json — интерполяция по меткам СЦЕНАРИЙ-v3.md (поворотные реплики), реплики между метками делят интервал поровну (резерв, реально используется тайминг из voice/timing.json по тексту)',
     ]
     json.dump(report, open(os.path.join(HERE, 'raskadrovka_build_report.json'), 'w', encoding='utf-8'),
                ensure_ascii=False, indent=1)
