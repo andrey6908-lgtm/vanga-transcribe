@@ -528,6 +528,7 @@ def gate_two_voices(frames, bad):
         timing = json.load(open(timing_path, encoding="utf-8"))
     except Exception:
         return
+    timing = timing.get("entries", []) if isinstance(timing, dict) else timing
     items = sorted(timing, key=lambda x: float(x.get("t0", 0)))
     for i in range(len(items) - 1):
         a, b = items[i], items[i + 1]

@@ -84,10 +84,77 @@ def reprica_span(marks, n, max_n):
     return t0, t1
 
 
+def load_razbor_text(path):
+    """РАЗБОР.tsv -> {реплика_№: текст_реплики} (первая непустая строка в группе)."""
+    import csv
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for row in csv.DictReader(open(path, encoding='utf-8'), delimiter='\t'):
+        n = row.get('реплика_№', '').strip()
+        txt = row.get('текст_реплики', '').strip()
+        if n and txt and n not in out:
+            out[n] = txt
+    return out
+
+
+def _norm_text(s):
+    s = s.lower().replace('ё', 'е')
+    s = re.sub(r'[^a-zа-я0-9 ]+', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def resolve_spans_by_text(plans, annots, tsv_text_by_n, timing_by_id):
+    """координатор 02.01: обычные реплики «Планеты» сопоставляются с timing.json НЕ по номеру
+    (P001..P102 — порядковые номера реплик «Планеты» по тексту, не по сценарию), а по ТЕКСТУ
+    (РАЗБОР.tsv, столбец текст_реплики) через difflib, normalize регистр/ё/пробелы. Врезки
+    (ВРЕЗКА Vnn) и «Ольга» (ОЛЬГА On) и цитата P043Q — по прямому id (аннотация/правило)."""
+    import difflib
+    planeta_pool = [(eid, e) for eid, e in timing_by_id.items() if e.get('type') == 'planeta' and eid != 'P043Q']
+    used = set()
+    out = {}
+    for (pid, _ptext), annot in zip(plans, annots):
+        base = re.match(r'\d+', pid)
+        if not base:
+            continue   # ПАУЗА/ТИТРЫ — не реплики, тайминг не из timing.json
+        m_vr = re.search(r'ВРЕЗКА\s+(V\d+)', annot)
+        m_ol = re.search(r'ОЛЬГА\s+(O\d+)', annot)
+        if m_vr and m_vr.group(1) in timing_by_id:
+            e = timing_by_id[m_vr.group(1)]; out[pid] = (e['t0'], e['t1']); used.add(m_vr.group(1)); continue
+        if m_ol and m_ol.group(1) in timing_by_id:
+            e = timing_by_id[m_ol.group(1)]; out[pid] = (e['t0'], e['t1']); used.add(m_ol.group(1)); continue
+        if pid.endswith('Q') and 'P043Q' in timing_by_id:
+            e = timing_by_id['P043Q']; out[pid] = (e['t0'], e['t1']); used.add('P043Q'); continue
+        txt = tsv_text_by_n.get(base.group(0))
+        if not txt:
+            continue
+        ntxt = _norm_text(txt)
+        best_id, best_ratio = None, 0.0
+        for eid, e in planeta_pool:
+            if eid in used:
+                continue
+            r = difflib.SequenceMatcher(None, ntxt, _norm_text(e.get('text', ''))).ratio()
+            if r > best_ratio:
+                best_ratio, best_id = r, eid
+        if best_id and best_ratio >= 0.55:
+            e = timing_by_id[best_id]; out[pid] = (e['t0'], e['t1']); used.add(best_id)
+    return out
+
+
 def load_timing_json(path):
     data = json.load(open(path, encoding='utf-8'))
-    by_id = {d['id']: d for d in data}
-    return by_id
+    entries = data['entries'] if isinstance(data, dict) else data
+    return {d['id']: d for d in entries}
+
+
+def load_sequence_ids(path):
+    """f013/voice/sequence.json — 112 элементов строго по порядку раскадровки (позиция N = план
+    N; проверено: индекс 42 = P043Q, индекс 56 = O1 — совпадает с «43Q → P043Q», «57 (ОЛЬГА O1)»
+    из БРИФ-10 п.2). Даёт мост номер_плана -> id в timing.json."""
+    if not os.path.exists(path):
+        return {}
+    seq = json.load(open(path, encoding='utf-8'))
+    return {i + 1: e['id'] for i, e in enumerate(seq)}
 
 
 # ──────────────────────────────────────────────────────── разбор плана (DSL)
@@ -417,6 +484,19 @@ def main():
     timing_by_id = load_timing_json(args.timing) if args.timing else None
 
     plans = K.split_into_plans(raskadrovka_text)
+    body_m0 = re.search(r'## БЛОК 1.*?(?=\n## Счёт показов)', raskadrovka_text, re.S)
+    body0 = body_m0.group(0) if body_m0 else raskadrovka_text
+    HEAD_ANNOT_RE = re.compile(r'(?m)^(\d+Q?|ПАУЗА[^:]*|ТИТРЫ[^:]*)(\s*\([^)]*\))?\s*:')
+    annots = [m.group(2) or '' for m in HEAD_ANNOT_RE.finditer(body0)]
+    if len(annots) != len(plans):
+        annots = [''] * len(plans)   # расхождение — просто без аннотаций (фолбэк на нечёткое сравнение)
+    tsv_text_by_n = load_razbor_text(os.path.join(DOCS, 'РАЗБОР.tsv'))
+    timing_by_id_real = None
+    if os.path.exists(os.path.join(HERE, 'voice', 'timing.json')):
+        timing_by_id_real = load_timing_json(os.path.join(HERE, 'voice', 'timing.json'))
+    elif args.timing:
+        timing_by_id_real = load_timing_json(args.timing)
+    span_by_pid = resolve_spans_by_text(plans, annots, tsv_text_by_n, timing_by_id_real) if timing_by_id_real else {}
     # номер блока для каждого плана — по позиции относительно заголовков "## БЛОК N"
     block_heads = [(m.start(), int(m.group(1))) for m in BLOCK_HEAD_RE.finditer(raskadrovka_text)]
 
@@ -448,16 +528,26 @@ def main():
             continue
         weights = [parse_weight(w) for (w, _, _, _) in shots]
         is_abs = any(a for _, a in weights)
+        real_span = span_by_pid.get(pid)
         if is_abs:
-            total_dur = sum(v for v, _ in weights)
+            literal_sum = sum(v for v, _ in weights)
+            if real_span:   # координатор 02.01: планы внутри врезки — пропорционально РЕАЛЬНОЙ длине
+                t0r, t1r = real_span
+                total_dur = max(0.3, t1r - t0r)
+                scale = total_dur / literal_sum if literal_sum else 1.0
+                weights = [(v * scale, a) for v, a in weights]
+                t_cursor = t0r
+            else:
+                total_dur = literal_sum
         else:
             try:
                 n_num = int(re.match(r'\d+', pid).group(0))
             except Exception:
                 n_num = None
-            if timing_by_id is not None and pid in timing_by_id:
-                t0r, t1r = timing_by_id[pid]['t0'], timing_by_id[pid]['t1']
+            if real_span:
+                t0r, t1r = real_span
                 total_dur = max(0.3, t1r - t0r)
+                t_cursor = t0r   # реальный тайминг — абсолютная позиция, не накопленная дрожь
             elif n_num is not None:
                 t0r, t1r = reprica_span(marks, n_num, max_n)
                 total_dur = max(0.3, t1r - t0r)
