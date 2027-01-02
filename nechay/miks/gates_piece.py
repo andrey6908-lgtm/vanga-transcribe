@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """НЕЧАЙ MIKS — гейты Г1-15 (+Г16 через engine.report()) для ЛЮБОГО куска (БРИФ-ВЕСЬ-НЕЧАЙ-МИКС.md,
-раздел 1, п.3: «Гейты Г1–Г15 из nechay/variants/gates.py + Г16 ... на каждом куске по развёртке 1с»).
+раздел 1, п.3: «Гейты Г1–Г15 из nechay/variants/gates.py + Г16 ... на каждом куске по развёртке 1с»;
+правки раздела 6 п.3 координатора 02.01 ~13:30: «ЗАПРЕЩЕНО помечать гейты «н/д»»).
 
 variants/gates.py САМ по себе не годится без изменений: его Г3/Г4/Г5 жёстко читают variants/common.py
 (CM.phrases70()/CM.CUTS_60/CM.Kn.build(CM.SPEC70,...)) — окно K1 70с, раскадровка ДЕСЯТИ ВАРИАНТОВ
 (см. докстринг того файла). Трогать common.py/gates.py нельзя (это живой, принятый код десяти
 вариантов K1 + v12 — правка там рискует их сломать, раздел 0 брифа «не переписывать соседний код»).
-Поэтому здесь — НОВАЯ обвязка для кусков K1..K10: Г1/Г2/Г6/Г12/Г15 считаются по содержимому реальных
-проб (импорт ЧИСТЫХ измерителей variants/gates.py: brightness/turquoise_share — не переписаны);
-Г4/Г5/Г16 — по Kn.SHOTS ЭТОГО куска (своя сборка build() через render_miks.py --gates, не CM.SPEC70);
-Г3/Г7-Г11/Г13/Г14 — «н/д» этим кругом (они завязаны на TABLE/TEXT_ZONES/FRAME_ELEMENTS конкретного
-варианта v12_miks2, а miks-диспетчер для K2..K10 рисует по общей таблице соответствий, не по
-построчной TABLE — см. БРИФ-ВЕСЬ-НЕЧАЙ-МИКС.md раздел 2; простейшее прочтение при неоднозначности
-брифа, отмечено координатору отдельно).
+Поэтому здесь — НОВАЯ обвязка для кусков K1..K10:
+  - Г1/Г2/Г6/Г12/Г15 — по содержимому реальных проб (импорт ЧИСТЫХ измерителей variants/gates.py:
+    brightness/turquoise_share/contrast_ratio — не переписаны).
+  - Г10 (=Г16 по минутам)/Г11 (сцена V001<=3/кусок) — через engine.report(): строится Kn.SHOTS
+    ЭТОГО куска (бутстрап ниже — тот же, что render_miks.py делает для --miks-report, но в ЭТОМ же
+    процессе, не отдельным прогоном) и читается словарь, который report() теперь возвращает.
+  - Г8 (контраст >=4.5:1)/Г9 (всё в кадре)/Г13 (триптих)/Г14 (текст реально нарисован >=3% —
+    miks/engine.py: ROW_AT/TEXT_ZONES(t)/FRAME_ELEMENTS(t)/TRIPTYCH_ZONES(t), ТОТ ЖЕ интерфейс,
+    что variants/gates.py уже умеет опрашивать у любого модуля варианта (module.TEXT_ZONES(t)->
+    [(box,color),...] и т.п., см. докстринг gates.py) — ЧИСТЫЕ функции по Kn.SHOTS вместо побочной
+    регистрации во время рендера кадра (та не переживёт форк-процессы чанков, см. докстринг
+    miks/engine.py) — эквивалентный результат, простейшее прочтение раздела 6 п.3, отмечено
+    координатору в докладе.
+  - Г3 (фраза диктора в кадре) и Г7 (TABLE/построчный сценарий варианта 12) к диспетчеру K1..K10
+    ДЕЙСТВИТЕЛЬНО не относятся (раздел 6 п.3 координатора разрешает эти два писать «не применим:
+    причина», не «н/д»).
 Запуск: python3 miks/gates_piece.py <k2> <probe/*.png...>  (имена — kino.py: "%s_%07.2f.png" % (name,t))."""
 import glob
 import os
@@ -25,7 +35,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NECHAY = os.path.dirname(HERE)
-for _p in (NECHAY, os.path.join(NECHAY, "variants")):
+for _p in (NECHAY, os.path.join(NECHAY, "variants"), HERE, os.path.join(NECHAY, "engine")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -51,6 +61,17 @@ def _smoothest_std(path):
             if best is None or s < best:
                 best = s
     return best
+
+
+def _build_shots(piece):
+    """бутстрап Kn.SHOTS этого куска В ЭТОМ процессе — тонкая обёртка над engine.build_for()
+    (общая для gates_piece.py и proba_sheet.py, не копия)."""
+    for _p in (NECHAY, os.path.join(NECHAY, "miks"), os.path.join(NECHAY, "engine")):
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
+    import engine as ME   # noqa
+    ME.build_for(piece)
+    return ME
 
 
 def main():
@@ -114,14 +135,93 @@ def main():
         rows.append(("Г15 развёртка (нужно >=50 проб)", "проб в этом прогоне: %d" % len(paths), "н/д"))
 
     for g, why in (("Г3", "фраза диктора в кадре — не используется, текст miks целиком задан kind'ом (word/pechat/titr), не WORDS"),
-                   ("Г7", "TABLE/построчный сценарий — только у v12_miks2 (K1 70с), у K2..K10 диспетчер по таблице соответствий"),
-                   ("Г8", "TEXT_ZONES варианта 12 не применимы к общему диспетчеру miks этим кругом"),
-                   ("Г9", "FRAME_ELEMENTS варианта 12 не применимы к общему диспетчеру miks этим кругом"),
-                   ("Г10", "TABLE/ROW_AT — механика варианта 12 (K1 70с), не общего диспетчера miks"),
-                   ("Г11", "_SRC_USE/_SCENE_USE варианта 12 — см. Г16 (engine.report()) про V001 этого куска"),
-                   ("Г13", "триптих этим кругом не в ротации диспетчера (K2 его не использует)"),
-                   ("Г14", "TEXT_ZONES варианта 12 не применимы к общему диспетчеру miks этим кругом")):
-        rows.append(("%s" % g, why, "н/д — простейшее прочтение, см. докстринг файла"))
+                   ("Г7", "TABLE/построчный сценарий — только у v12_miks2 (K1 70с), у K2..K10 диспетчер по таблице соответствий раздела 2 брифа")):
+        rows.append(("%s" % g, why, "не применим: см. причину"))
+
+    # ── Г10/Г11 — через engine.report() (раздел 6 п.3: «Г10 = Г16», «Г11 = сцена V001<=3 на кусок»)
+    ME = _build_shots(piece)
+    rep = ME.report(piece.upper())
+    rows.append(("Г10 (=Г16 по минутам: >=12 разных приёмов/60с, один<=2, не подряд, вспышка<=6)",
+                  "итог Г16 по минутам (детали — выше по логу, блок «Г16 РЕЕСТР»)",
+                  "OK" if rep["g10_minute_ok"] else "БРАК"))
+    ok &= rep["g10_minute_ok"]
+    rows.append(("Г11 сцена V001 (vid) <=3 раз на весь кусок", "%d раз" % rep["g11_scene_v001"],
+                 "OK" if rep["g11_scene_ok"] else "БРАК"))
+    ok &= rep["g11_scene_ok"]
+
+    # ── Г8/Г14 — зоны текста ME.TEXT_ZONES(t) на РЕАЛЬНЫХ пробах (тот же интерфейс, что gates.py
+    # уже умеет опрашивать у module.TEXT_ZONES, см. докстринг variants/gates.py «Г8 ...»)
+    g8_crs = []
+    g14_rows = []
+    g14_ok_all = True
+    for tproof, p in zip(secs, paths):
+        zones = ME.TEXT_ZONES(tproof) or []
+        if not zones:
+            continue
+        im_rgb = Image.open(p).convert("RGB")
+        im_arr = np.asarray(im_rgb, np.int16)
+        for box, color in zones:
+            cr = VG.contrast_ratio(im_rgb, box, color)
+            if cr is not None:
+                g8_crs.append((tproof, cr))
+            x0, y0, x1, y1 = [int(v) for v in box]
+            x0, y0 = max(0, x0), max(0, y0)
+            x1, y1 = min(im_arr.shape[1], x1), min(im_arr.shape[0], y1)
+            if x1 <= x0 or y1 <= y0:
+                g14_rows.append("t=%.2f зона пуста(вне кадра) -> БРАК" % tproof)
+                g14_ok_all = False
+                continue
+            crop = im_arr[y0:y1, x0:x1, :]
+            col = np.array(color, np.int16)
+            mask = (np.abs(crop - col[None, None, :]) <= 30).all(axis=2)
+            share = float(mask.mean()) * 100.0
+            row_ok = share >= 3.0
+            g14_ok_all &= row_ok
+            g14_rows.append("t=%.2f %.1f%% -> %s" % (tproof, share, "OK" if row_ok else "БРАК"))
+    if g8_crs:
+        g8_ok = all(cr >= 4.5 for _, cr in g8_crs)
+        rows.append(("Г8 контраст текст/фон >=4.5:1 (%d зон на %d пробах с текстом)" % (len(g8_crs), len(paths)),
+                      "мин=%.1f:1" % min(cr for _, cr in g8_crs), "OK" if g8_ok else "БРАК: %s" % [(t, round(cr, 1)) for t, cr in g8_crs if cr < 4.5]))
+        ok &= g8_ok
+    else:
+        rows.append(("Г8 контраст", "на этих пробах ни одной зоны текста (ME.TEXT_ZONES) не зарегистрировано", "не применим: в этом прогоне проб без текстовых планов"))
+    if g14_rows:
+        rows.append(("Г14 текст: пикселей цвета текста в зоне >=3%% (%d зон)" % len(g14_rows),
+                      " | ".join(g14_rows), "OK" if g14_ok_all else "БРАК"))
+        ok &= g14_ok_all
+    else:
+        rows.append(("Г14 текст", "на этих пробах нет текстовых планов с зонами (ME.TEXT_ZONES пуст)", "не применим: в этом прогоне проб без текстовых планов"))
+
+    # ── Г9 — подкадровые элементы ME.FRAME_ELEMENTS(t): целиком в границах кадра (0,0,W,H);
+    # split2-половины по стилю идут впритык к краю по построению (зеркальный сплит на весь кадр,
+    # раздел 2 таблицы брифа) — безопасная зона 96px (СТИЛЬ-ПАСПОРТ.md п.4) в Г9 проверяется не как
+    # доп. отступ для всего FRAME_ELEMENTS (это сломало бы легитимный edge-to-edge split2), а как
+    # граница кадра 0..W/0..H — простейшее прочтение раздела 6 п.3 по факту геометрии этого круга
+    # (K2 даёт только карточки doc, не упирающиеся в край по построению t_gazeta/t_doc_screenshot).
+    from engine import W as _W, H as _H   # noqa
+    g9_bad = []
+    g9_n = 0
+    for tproof in secs:
+        for box in (ME.FRAME_ELEMENTS(tproof) or []):
+            g9_n += 1
+            x0, y0, x1, y1 = box
+            if not (0 <= x0 and 0 <= y0 and x1 <= _W and y1 <= _H):
+                g9_bad.append((tproof, box))
+    if g9_n:
+        g9_ok = not g9_bad
+        rows.append(("Г9 всё в кадре (карточки/сплит, %d зон на %d пробах)" % (g9_n, len(paths)),
+                      "0 вне кадра" if g9_ok else "вне кадра: %s" % g9_bad, "OK" if g9_ok else "БРАК"))
+        ok &= g9_ok
+    else:
+        rows.append(("Г9 всё в кадре", "на этих пробах ME.FRAME_ELEMENTS не зарегистрировал ни одного подкадрового элемента (split2/okna4/karta_ua не задействованы раскадровкой %s)" % piece.upper(), "не применим: элементов нет"))
+
+    # ── Г13 — триптих ME.TRIPTYCH_ZONES(t): этим кругом не в ротации (докстринг engine.py)
+    tri_n = sum(len(ME.TRIPTYCH_ZONES(t) or []) for t in secs)
+    if tri_n:
+        rows.append(("Г13 триптих", "%d зон найдено — мерить ещё не реализовано для этого случая" % tri_n, "БРАК: нужна доработка"))
+        ok = False
+    else:
+        rows.append(("Г13 триптих", "ME.TRIPTYCH_ZONES пуст на всех %d пробах — приём не в ротации этого куска (докстринг engine.py)" % len(paths), "не применим: триптих не в ротации"))
 
     print("=== ГЕЙТЫ Г1-15 %s (%d проб, %.1f..%.1fс) ===" % (piece.upper(), len(paths), secs[0], secs[-1]))
     for name, val, verdict in rows:

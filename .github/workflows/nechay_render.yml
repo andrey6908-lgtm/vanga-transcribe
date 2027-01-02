@@ -64,6 +64,17 @@ jobs:
       - name: гейты Г1-15 по пробе (раздел 1.3 брифа, на развёртке probe/*.png этого же шага)
         if: ${{ inputs.profile == 'miks' && inputs.probe != '' }}
         run: cd nechay && python3 miks/gates_piece.py ${{ inputs.piece }} probe/*.png
+      - name: лист пробы (раздел 6 п.5 брифа — 10x12, 3000px, секунда+приём под кадром)
+        if: ${{ inputs.profile == 'miks' && inputs.probe != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd nechay && P=$(echo ${{ inputs.piece }} | tr a-z A-Z)_$(echo ${{ inputs.profile }} | tr a-z A-Z)
+          python3 miks/proba_sheet.py ${{ inputs.piece }} probe/*.png NECHAY_${P}_PROBA_LIST.jpg
+          gh release upload nechay NECHAY_${P}_PROBA_LIST.jpg -R ${{ github.repository }} --clobber
+          mkdir -p ../results/nechay && cp NECHAY_${P}_PROBA_LIST.jpg ../results/nechay/
+          cd .. && git config user.name nechay && git config user.email nechay@users.noreply.github.com && git add results/nechay && git commit -qm "НЕЧАЙ $P: лист пробы" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase origin master && git push -q origin HEAD:master && break; sleep $((i*7)); done
       - name: рендер
         if: ${{ inputs.probe == '' }}
         env:

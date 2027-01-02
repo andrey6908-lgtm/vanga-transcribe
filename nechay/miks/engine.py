@@ -537,6 +537,134 @@ def install():
     Kn.SHOT = dict(MIKS_SHOT)
 
 
+# ═══════════════════════════════════════════════ ЗОНЫ Г8/Г9/Г13/Г14 (БРИФ-ВЕСЬ-НЕЧАЙ-МИКС.md,
+# раздел 6 п.3 координатора) — вместо предложенной в тексте брифа побочной РЕГИСТРАЦИИ во время
+# рендера кадра + json рядом с пробами (риск: chunks рендерятся в форк-процессах без общей памяти,
+# см. докстринг модуля выше про _vid_trick/_rank) — ЧИСТЫЕ функции ROW_AT/TEXT_ZONES/
+# FRAME_ELEMENTS/TRIPTYCH_ZONES по иммутабельному Kn.SHOTS, ТОТ ЖЕ приём и тот же интерфейс, что
+# variants/v12_miks2.py уже держит для variants/gates.py (TEXT_ZONES(t)->[(box,color),...],
+# FRAME_ELEMENTS(t)->[box,...], TRIPTYCH_ZONES(t)->[box,...], см. докстринг gates.py «Г8
+# module.TEXT_ZONES(t)...»): эквивалентный результат (реальная геометрия ровно той, что рисуют
+# sh_word/sh_pechat/sh_doc/sh_number/sh_golos_dorozhka/sh_plashki_gasnut), без риска разъехаться
+# между процессами — простейшее прочтение раздела 6 п.3 (отмечено координатору в докладе).
+def ROW_AT(t):
+    """строка Kn.SHOTS, активная в момент t — та же логика, что Kn.frame() (SHOTS отсортирован по
+    t0, « в паузах продолжает последнюю активную строку», как variants/v12_miks2._row_at)."""
+    i = 0
+    for j, r in enumerate(Kn.SHOTS):
+        if r[0] <= t:
+            i = j
+        else:
+            break
+    return Kn.SHOTS[i]
+
+
+def TEXT_ZONES(t):
+    """[(box_px, text_rgb), ...] — зоны текста на секунду t, ровно та геометрия, что рисуют
+    sh_word/sh_pechat/sh_doc/sh_number/sh_plashki_gasnut/sh_golos_dorozhka(gap)/sh_okno(цитата) —
+    используются ТЕ ЖЕ _v12_center_word_box/_v12_caption_box, что и в самих рисовальщиках."""
+    r = ROW_AT(t)
+    t0, kind, p, t1 = r[0], r[1], r[2], r[4]
+    tt, d = t - t0, max(t1 - t0, 0.1)
+    out = []
+    if kind == "word":
+        text = p.get("text", "")
+        n = _rank("word", t0)
+        trick = WORD_ROTATION[n % len(WORD_ROTATION)]
+        px = max(100, min(p.get("px", 150), 160))
+        yy = H * 0.58 if trick == "slovo_udar_yantar_centr" else H * 0.78
+        out.append((_v12_center_word_box(text, px, yy), AMBER))
+    elif kind == "pechat":
+        text = p.get("text", "")
+        k_in = C.clamp(tt / 0.3)
+        scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
+        out.append((_v12_center_word_box(text, int(150 * scale), H * 0.5), AMBER))
+        year = p.get("year")
+        if year:
+            out.append((_v12_center_word_box(str(year), 40, H * 0.5 + 80, kind="serif_i", track=0.05), CREAM))
+    elif kind == "doc":
+        text = p.get("sub") or p.get("place")
+        if text:
+            out.append((_v12_caption_box(text), CREAM))
+    elif kind == "plashki_gasnut":
+        text = " · ".join(p.get("items") or []).upper()
+        if text:
+            out.append((_v12_center_word_box(text, 90, H * 0.5), AMBER))
+    elif kind == "number":
+        value, top = p.get("value"), p.get("top")
+        if value is not None:
+            out.append((_v12_center_word_box(str(value), 200, H * 0.5, track=0.02), AMBER))
+        if top:
+            out.append((_v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04), CREAM))
+    elif kind == "golos_dorozhka":
+        gap, title = p.get("gap"), p.get("title")
+        t0_, t1_ = p.get("t0"), p.get("t1")
+        if gap and title and t0_ is not None and t1_ is not None:
+            y, amp = p.get("y", H - 140), p.get("amp", 85)
+            gt = C.clamp((gap[0] - t0_) / max(0.01, t1_ - t0_)) * d
+            ge = C.clamp((gap[1] - t0_) / max(0.01, t1_ - t0_)) * d
+            a_ = C.seg(tt, gt, gt + 0.3) * (1 - C.seg(tt, ge + 0.6, ge + 1.1))
+            if a_ > 0.05:
+                disp = title.strip().upper()
+                disp = disp if disp.startswith("[") and disp.endswith("]") else "[%s]" % disp
+                out.append((_v12_center_word_box(disp, 44, y - amp - 70, kind="serif_i", track=0.04), CREAM))
+    elif kind == "okno":
+        perevod, source = p.get("perevod"), p.get("source")
+        if perevod or source:   # геометрия _quote_plate (нижняя треть) — одной зоной, не построчно
+            out.append(((96, H - 220, W - 96, H - 40), CREAM))
+    return out
+
+
+def _doc_card_box(page, tt, d, tech):
+    """bbox карточки документа (Г9) — та же геометрия, что t_gazeta/t_doc_screenshot
+    (variants/v12_miks2.py), без загрузки картинки: размеры страницы нужны только для пропорции,
+    Kn.doc_img кэширует чтение."""
+    try:
+        im = Kn.doc_img(page)
+    except Exception:
+        im = Kn.doc_img("S001_unian_2008_view.png")
+    w, h = im.size
+    if tech == "gazeta_vyhod":
+        ph = int(H * 0.60); pw = int(w * ph / h)
+        k_in = C.seg(tt, 0.0, 0.45); k_out = C.seg(tt, max(0.0, d - 0.4), d)
+        rot = Image.new("L", (pw, ph)).rotate(-5.0, resample=Image.BICUBIC, expand=True)
+        rw, rh = rot.size
+        x0 = W // 2 - rw // 2
+        y0 = int(H * 0.48 - rh * 0.5 + H * 0.55 * (1 - C.out_cubic(k_in)) - H * 0.7 * C.in_out(k_out))
+        return x0, y0, x0 + rw, y0 + rh
+    ph = int(H * 0.65); pw = int(w * ph / h)
+    k_in = C.seg(tt, 0.0, 0.5)
+    x0 = int(W * 0.72 - pw * (1 - C.out_cubic(k_in)) * 0.9) if pw < W else W - pw
+    x0 = max(-pw + 200, min(W - 200, x0))
+    y0 = (H - ph) // 2
+    return x0, y0, x0 + pw, y0 + ph
+
+
+def FRAME_ELEMENTS(t):
+    """[box_px, ...] — подкадровые элементы (карточка/окно/сплит) на секунду t, для Г9 «всё в
+    кадре» (gates_piece.py проверяет границы 0..W/0..H — для split2/doc-карточек это «целиком в
+    кадре» в буквальном смысле; безопасную зону 96 px держит отдельно TEXT_ZONES/Г8, она про
+    текст — см. докстринг gates_piece.py «Г9 всё в кадре»). Этим кругом (K2) split2/okna4/karta_ua
+    не задействованы раскадровкой (render_k2.py SPEC) — только карточки doc/gazeta/screenshot."""
+    r = ROW_AT(t)
+    t0, kind, p, t1 = r[0], r[1], r[2], r[4]
+    tt, d = t - t0, max(t1 - t0, 0.1)
+    if kind == "split2":
+        return [(0, 0, W // 2, H), (W // 2, 0, W, H)]
+    if kind == "doc":
+        n = _rank("doc", t0)
+        tech = DOC_ROTATION[n % len(DOC_ROTATION)]
+        return [_doc_card_box(p.get("page"), tt, d, tech)]
+    return []
+
+
+def TRIPTYCH_ZONES(t):
+    """[box_px, ...] — триптих этим кругом НЕ в ротации VID_ROTATION (докстринг модуля: «K2
+    триптих не использует»); чистая функция — пуста, пока приём не появится в реальной ротации
+    какого-то куска (следующий круг, если понадобится)."""
+    return []
+
+
 # ═══════════════════════════════════════════════════════════════════════════ Г16 — реестр по минутам
 # имена, которыми реальные sh_* рисовальщики выше зовут _note() для kind'ов БЕЗ ротации (фиксиро-
 # ванный приём на весь фильм) — report() должен предсказывать ТЕ ЖЕ строки без рендера пикселей,
@@ -557,6 +685,70 @@ _FIXED_NAME = {
 _BASE_NAMES = {"teal_grain_baza", "teal_grain_baza+citata"} | {v for v in _FIXED_NAME.values() if v.endswith("_zaglushka")}
 
 
+def build_for(piece):
+    """бутстрап Kn.SHOTS куска `piece` ("k2" и т.п.) В ТЕКУЩЕМ процессе — тот же приём, что делает
+    render_miks.py (KINO_PROFILE=miks, install(), выполнить render_<piece>.py как __main__ с
+    --gates — build() без рендера кадров, дёшево), вынесено сюда, чтобы не копировать бутстрап в
+    каждом потребителе (gates_piece.py, proba_sheet.py — раздел 6 пп.3/5 брифа)."""
+    import runpy
+    os.environ.setdefault("KINO_PROFILE", "miks")
+    install()
+    script = os.path.join(NECHAY, "render_%s.py" % piece)
+    if not os.path.exists(script):
+        raise SystemExit("miks.engine.build_for: нет файла %s" % script)
+    old_argv = sys.argv
+    sys.argv = [script, "--gates"]
+    try:
+        runpy.run_path(script, run_name="__main__")
+    finally:
+        sys.argv = old_argv
+
+
+def _trick_for_row(r):
+    """имя приёма для строки Kn.SHOTS r — ОДНА реализация, которую зовут и report() (по всем
+    строкам, для Г16), и TRICK_AT(t) (по секунде пробы, для листа пробы раздела 6 п.5)."""
+    t0, kind, params = r[0], r[1], r[2]
+    if kind == "vid":
+        bgspec = ("vid", params.get("key"), params.get("src", 0.0), {})
+        return _vid_trick("vid", bgspec, 0.01, 1.0, t0)
+    if kind == "doc":
+        n = _rank("doc", t0)
+        trick = DOC_ROTATION[n % len(DOC_ROTATION)]
+        _note("doc", t0, trick)
+        return trick
+    if kind == "foto":
+        _note("foto", t0, "teal_grain_baza")
+        return "teal_grain_baza"
+    if kind == "word":
+        n = _rank("word", t0)
+        trick = WORD_ROTATION[n % len(WORD_ROTATION)]
+        _note("word", t0, trick)
+        return trick
+    if kind == "pechat":
+        _note("pechat", t0, "titr_zamena_pechati")
+        return "titr_zamena_pechati"
+    if kind == "okno":
+        trick = "teal_grain_baza+citata" if (params.get("perevod") or params.get("source")) else "teal_grain_baza"
+        _note("okno", t0, trick)
+        return trick
+    if kind == "golos_dorozhka":
+        _note("golos_dorozhka", t0, "dorozhka_yantar")
+        return "dorozhka_yantar"
+    trick = _FIXED_NAME.get(kind, "%s_zaglushka" % kind)
+    _note(kind, t0, trick)
+    return trick
+
+
+def TRICK_AT(t):
+    """имя приёма, показанного на секунду t (для листа пробы, раздел 6 п.5) — без побочной записи
+    в _REGISTRY (в отличие от report()/_trick_for_row при прямом вызове из report())."""
+    global _REGISTRY
+    before = list(_REGISTRY)
+    trick = _trick_for_row(ROW_AT(t))
+    _REGISTRY = before   # TRICK_AT — только чтение, не копит реестр (его копит report())
+    return trick
+
+
 def report(label=""):
     """печатает таблицу приёмов по минутам куска (раздел 3 брифа, гейт Г16) — ДЕТЕРМИНИРОВАННЫЙ
     прогон диспетчера по уже построенному Kn.SHOTS (kino.build() должен быть вызван ДО этого —
@@ -568,37 +760,23 @@ def report(label=""):
     _REGISTRY = []
     _RANK_CACHE = {}
     for r in Kn.SHOTS:
-        t0, kind, params, t1 = r[0], r[1], r[2], r[4]
-        tt = 0.01
-        d = max(t1 - t0, 0.1)
+        t0, kind = r[0], r[1]
         try:
-            if kind == "vid":
-                bgspec = ("vid", params.get("key"), params.get("src", 0.0), {})
-                _vid_trick("vid", bgspec, tt, d, t0)
-            elif kind == "doc":
-                n = _rank("doc", t0)
-                _note("doc", t0, DOC_ROTATION[n % len(DOC_ROTATION)])
-            elif kind == "foto":
-                _note("foto", t0, "teal_grain_baza")
-            elif kind == "word":
-                n = _rank("word", t0)
-                _note("word", t0, WORD_ROTATION[n % len(WORD_ROTATION)])
-            elif kind == "pechat":
-                _note("pechat", t0, "titr_zamena_pechati")
-            elif kind == "okno":
-                _note("okno", t0, "teal_grain_baza+citata" if (params.get("perevod") or params.get("source")) else "teal_grain_baza")
-            elif kind == "golos_dorozhka":
-                _note("golos_dorozhka", t0, "dorozhka_yantar")
-            else:
-                _note(kind, t0, _FIXED_NAME.get(kind, "%s_zaglushka" % kind))
+            _trick_for_row(r)   # одна реализация на report()/TRICK_AT (см. докстринг _trick_for_row)
         except Exception as e:   # самопроверка реестра не должна валить прогон — печатаем и продолжаем
             print("Г16: не удалось оценить приём для %.2f %s: %s" % (t0, kind, e))
     scene_v001 = sum(1 for r in Kn.SHOTS if r[1] == "vid" and str(r[2].get("key", "")).split("_")[0] == "V001")
     print("=== Г16 РЕЕСТР ПРИЁМОВ %s (%d кадров) ===" % (label, len(_REGISTRY)))
+    from collections import Counter
+    vid_cnt = Counter(tr for _, kind, tr in _REGISTRY if kind == "vid")
+    print("--- счёт семи приёмов vid-ротации по кругу (раздел 6 п.4 брифа: каждый хотя бы раз за "
+          "кусок; «триптих» в этом круге заменён повтором «зум-удар», см. докстринг модуля) ---")
+    for name in sorted(set(VID_ROTATION), key=VID_ROTATION.index):
+        note = "  (= замена «триптих» в этой ротации)" if name == "zoom_udar" else ""
+        print("    %-22s %d раз%s%s" % (name, vid_cnt.get(name, 0), "  (круг не набран >=1 раз!)" if vid_cnt.get(name, 0) == 0 else "", note))
     by_min = {}
     for t0, kind, trick in sorted(_REGISTRY):
         by_min.setdefault(int(t0 // 60), []).append((t0, kind, trick))
-    from collections import Counter
     ok = True
     for minute in sorted(by_min):
         rows = by_min[minute]
@@ -619,7 +797,8 @@ def report(label=""):
             adjacent_bad, flash, "OK" if flash <= 6 else "БРАК", "OK" if m_ok else "БРАК"))
         for t0, kind, trick in rows:
             print("    %6.2f  %-16s %s%s" % (t0, kind, trick, "  (основа)" if trick in _BASE_NAMES else ""))
-    scene_ok = scene_v001 <= 3
+    minute_ok = ok   # Г10 = Г16 по минутам (раздел 6 п.3: «Г10 = Г16», БЕЗ сцены V001)
+    scene_ok = scene_v001 <= 3   # Г11 — отдельно (раздел 6 п.3: «Г11 = одна сцена V001 <=3 раз на кусок»)
     print("сцена V001 (vid) на весь кусок: %d раз (правило раздела 3 брифа буквально «<=3 раз на кусок») -> %s" % (
         scene_v001, "OK" if scene_ok else "БРАК"))
     if not scene_ok:
@@ -628,6 +807,7 @@ def report(label=""):
         print("    взято из варианта 12 (БРИФ-МИКС-2.md, правило для ПОВТОРНОГО плана «мольфар у")
         print("    стены» за 70 с K1), а не для кусков, где V001 — основной материал интервью; не")
         print("    обхожу гейт, докладываю число как есть, решение — за координатором.")
-    ok &= scene_ok
-    print("ИТОГ Г16: %s" % ("OK" if ok else "ЕСТЬ ПРОВАЛЫ"))
-    return ok
+    ok = minute_ok and scene_ok
+    print("ИТОГ Г16 (= Г10+Г11): %s (Г10 по минутам: %s, Г11 сцена V001: %s)" % (
+        "OK" if ok else "ЕСТЬ ПРОВАЛЫ", "OK" if minute_ok else "БРАК", "OK" if scene_ok else "БРАК"))
+    return dict(ok=ok, g10_minute_ok=minute_ok, g11_scene_v001=scene_v001, g11_scene_ok=scene_ok)
