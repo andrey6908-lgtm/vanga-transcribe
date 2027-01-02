@@ -292,6 +292,10 @@ def resolve_photo_base(spec):
 def resolve_tablo_base(spec):
     state = spec[2:] if spec.startswith('T:') else spec
     state = state.split()[0].strip()
+    if state not in TB.STATES and state[:-1] in TB.STATES:
+        # "S38b" и т.п. — буквенный суффикс для под-варианта состояния, отдельно не описан
+        # tablo.py; простейший вариант — базовое состояние без буквы (решено по умолчанию).
+        state = state[:-1]
     cam = (TB.STATES.get(state) or {}).get('cam', 'B')
     return {'type': 'tablo', 'state': state, 'cam': cam}
 
@@ -451,10 +455,9 @@ def build_2d(desc):
         return {'type': 'chislo', 'mode': 'listki', 'items': [desc[:20]]}
     if 'стрелк' in low:
         return {'type': 'strelki'}
-    if 'шкала' in low or 'весы' in low:
-        return {'type': 'shkala'}
-    if 'волна' in low or 'звук' in low:
-        return {'type': 'volna'}
+    # ov_shkala (f009) — шкала ГОДОВ на линии, не проценты/весы; ov_volna требует rect —
+    # ни то, ни другое не подходит под "2D:шкала 0-100"/"весы" F013 без рискованной достройки
+    # обязательных полей (решено по умолчанию: обе — тоже kartochki, см. ниже).
     return {'type': 'kartochki', 'items': [desc[:20]]}
 
 

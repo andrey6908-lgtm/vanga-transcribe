@@ -6203,7 +6203,10 @@
   },
   "overlays": [
    {
-    "type": "shkala"
+    "type": "kartochki",
+    "items": [
+     "весы БЕДА / БЛАГО ка"
+    ]
    },
    {
     "type": "caption",
@@ -6233,7 +6236,10 @@
   },
   "overlays": [
    {
-    "type": "shkala"
+    "type": "kartochki",
+    "items": [
+     "шкала 0–100, отметка"
+    ]
    },
    {
     "type": "caption",
@@ -6263,7 +6269,10 @@
   },
   "overlays": [
    {
-    "type": "shkala"
+    "type": "kartochki",
+    "items": [
+     "та же шкала, отметка"
+    ]
    },
    {
     "type": "caption",
@@ -6293,7 +6302,10 @@
   },
   "overlays": [
    {
-    "type": "shkala"
+    "type": "kartochki",
+    "items": [
+     "та же шкала, отметка"
+    ]
    },
    {
     "type": "caption",
@@ -6323,7 +6335,10 @@
   },
   "overlays": [
    {
-    "type": "shkala"
+    "type": "kartochki",
+    "items": [
+     "та же шкала, отметка"
+    ]
    },
    {
     "type": "tablo_chislo",
@@ -6365,7 +6380,10 @@
   },
   "overlays": [
    {
-    "type": "shkala"
+    "type": "kartochki",
+    "items": [
+     "та же шкала, отметка"
+    ]
    },
    {
     "type": "caption",
@@ -9867,8 +9885,8 @@
   "n": "111",
   "base": {
    "type": "tablo",
-   "state": "S38b",
-   "cam": "B"
+   "state": "S38",
+   "cam": "A"
   },
   "overlays": [],
   "sounds": [
