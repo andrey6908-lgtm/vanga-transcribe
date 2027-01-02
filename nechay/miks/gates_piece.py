@@ -181,7 +181,10 @@ def main():
     ok &= rep["g11_scene_ok"]
 
     # ── Г8/Г14 — зоны текста ME.TEXT_ZONES(t) на РЕАЛЬНЫХ пробах (тот же интерфейс, что gates.py
-    # уже умеет опрашивать у module.TEXT_ZONES, см. докстринг variants/gates.py «Г8 ...»)
+    # уже умеет опрашивать у module.TEXT_ZONES, см. докстринг variants/gates.py «Г8 ...»).
+    # Круг9 (его решение, разбор прогона 53340925119): TEXT_ZONES теперь отдаёт (text_box,
+    # shade_box, color) — Г14 (доля ЦВЕТА текста) мерит text_box (узкий, bbox самого текста),
+    # Г8 (контраст) мерит shade_box (может быть шире — у 'number' +40px, круг8).
     g8_crs = []
     g14_rows = []
     g14_ok_all = True
@@ -191,11 +194,11 @@ def main():
             continue
         im_rgb = Image.open(p).convert("RGB")
         im_arr = np.asarray(im_rgb, np.int16)
-        for box, color in zones:
-            cr = VG.contrast_ratio(im_rgb, box, color)
+        for text_box, shade_box, color in zones:
+            cr = VG.contrast_ratio(im_rgb, shade_box, color)
             if cr is not None:
                 g8_crs.append((tproof, cr))
-            x0, y0, x1, y1 = [int(v) for v in box]
+            x0, y0, x1, y1 = [int(v) for v in text_box]
             x0, y0 = max(0, x0), max(0, y0)
             x1, y1 = min(im_arr.shape[1], x1), min(im_arr.shape[0], y1)
             if x1 <= x0 or y1 <= y0:

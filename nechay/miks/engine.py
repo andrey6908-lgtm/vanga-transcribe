@@ -1250,18 +1250,19 @@ def _pad_box(box, pad):
 
 
 def _number_boxes(value, top, pad=40):
-    """круг8 (разбор координатора прогона 53338932209, остаток Г8 4,2-4,3:1 на 112,5/113,5с —
-    его слово: «янтарь на тёмной тени даёт >=8:1, значит тень НЕ ПОКРЫВАЕТ зону замера»). Круг6
-    пробовал ОБРЕЗАТЬ value-box, чтобы не пересекался с top-box (избежать чужого цвета в фоне) —
-    не помогло (числа не сдвинулись ни на сотую при cap 0,85->0,92 — круг7c), значит дело не в
-    проценте буквенных пикселей, а в ГЕОМЕТРИИ: узкий box по тексту (0px запаса) оставляет
-    антиалиасинг/овершут глифа и саму ширь шрифта (head, 200px, жирный) частично ВНЕ зоны тени —
-    Г8 меряет немного шире, чем закрашено. Его решение — зона текста +40px со всех сторон (и для
-    value, и для top), без обрезки (protect=(AMBER,CREAM), круг5, уже защищает соседнюю зону от
-    закрашивания при пересечении — обрезка была лишней мерой круга6, снята)."""
-    vbox = _pad_box(_v12_center_word_box(str(value), 200, H * 0.5, track=0.02), pad)
-    tbox = _pad_box(_v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04), pad) if top else None
-    return vbox, tbox
+    """круг9 (разбор координатора прогона 53340925119 — его решение «две зоны на надпись:
+    text_bbox, shade_bbox»): круг8 расширил И зону тени, И зону замера ОДНИМ И ТЕМ ЖЕ box — закрыл
+    Г8 (контраст, нужен запас вокруг текста — «янтарь на тёмной тени даёт >=8:1, тень не покрывала
+    зону замера»), но разбавил Г14 (доля ЦВЕТА ТЕКСТА в зоне) — площадь выросла ~2,6x, а пикселей
+    текста больше не стало, top-зона упала до 2,4% (<3%). Г14 должен мерить долю текста в bbox
+    САМОГО ТЕКСТА (узкий), Г8 — контраст в более широкой bbox ТЕНИ (+40px). Возвращает список
+    (text_box, shade_box, color) на zone: value — AMBER, top — CREAM (если есть)."""
+    text_v = _v12_center_word_box(str(value), 200, H * 0.5, track=0.02)
+    out = [(text_v, _pad_box(text_v, pad), AMBER)]
+    if top:
+        text_t = _v12_center_word_box(top, 40, H * 0.5 + 72, kind="serif_i", track=0.04)
+        out.append((text_t, _pad_box(text_t, pad), CREAM))
+    return out
 
 
 def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
@@ -1280,26 +1281,24 @@ def sh_number(tt, d, t, bg, value, top=None, bottom=None, px=220, **_):
     im = _base(im, t)
     im = _v12_darken(im, 0.18)   # см. примечание у sh_word (круг правки, прогон 53308433398)
     k_in = C.clamp(tt / 0.3)
-    # круг8 (его слово): зона текста +40px со всех сторон (см. _number_boxes), непрозрачность по
-    # замеру до 0,85 (стандартный cap — не 0,92 круга7c: то не двигало число ни на сотую, значит
-    # дело было не в opacity, а в геометрии), размытие подложки — как у sh_word/sh_pechat.
-    vbox, tbox = _number_boxes(value, top)
-    im = _blur_under_shade(im, vbox)
-    im = _soft_shade_measured(im, vbox, AMBER, feather=110)
-    if tbox is not None:
-        im = _blur_under_shade(im, tbox)
-        im = _soft_shade_measured(im, tbox, CREAM, feather=60)
+    # круг9 (его решение — «две зоны: text_bbox, shade_bbox»): ТЕНЬ/opacity работают на ШИРОКОЙ
+    # shade_box (+40px, круг8 — Г8 нужен запас вокруг текста), а ДОЛЮ ТЕКСТА (Г14) меряет узкая
+    # text_box — см. _number_boxes. Рендеру нужна только shade_box (тень/guarantee_contrast);
+    # text_box участвует только в TEXT_ZONES (регистрация для гейтов), не здесь.
+    zones = _number_boxes(value, top)
+    for _tbox_unused, shade_box, color in zones:
+        im = _blur_under_shade(im, shade_box)
+        im = _soft_shade_measured(im, shade_box, color, feather=110 if color == AMBER else 60)
     lay = C.text_layer([str(value)], "head", 200, AMBER, W / 2, H * 0.5, "ms", 0.02, a=k_in)
     im = C.over(im.convert("RGB"), lay)
     if top:
         lay2 = C.text_layer([top], "serif_i", 40, CREAM, W / 2, H * 0.5 + 72, "ms", 0.04, a=k_in)
         im = C.over(im, lay2)
     im = im.convert("RGB")
-    # protect=(AMBER, CREAM) — vbox/tbox теперь шире (+40px каждый) и снова пересекаются (круг8
-    # снял обрезку круга6) — protect не даёт одному зову закрасить фон поверх чужого текста.
-    im = _guarantee_contrast(im, vbox, AMBER, protect=(AMBER, CREAM))
-    if tbox is not None:
-        im = _guarantee_contrast(im, tbox, CREAM, protect=(AMBER, CREAM))
+    # protect=(AMBER, CREAM) — shade_box'ы (+40px) пересекаются — protect не даёт одному зову
+    # закрасить фон поверх чужого текста.
+    for _tbox_unused, shade_box, color in zones:
+        im = _guarantee_contrast(im, shade_box, color, protect=(AMBER, CREAM))
     return im
 
 
@@ -1463,9 +1462,14 @@ def ROW_AT(t):
 
 
 def TEXT_ZONES(t):
-    """[(box_px, text_rgb), ...] — зоны текста на секунду t, ровно та геометрия, что рисуют
-    sh_word/sh_pechat/sh_doc/sh_number/sh_plashki_gasnut/sh_golos_dorozhka(gap)/sh_okno(цитата) —
-    используются ТЕ ЖЕ _v12_center_word_box/_v12_caption_box, что и в самих рисовальщиках."""
+    """[(text_box_px, shade_box_px, text_rgb), ...] — зоны текста на секунду t, ровно та геометрия,
+    что рисуют sh_word/sh_pechat/sh_doc/sh_number/sh_plashki_gasnut/sh_golos_dorozhka(gap)/
+    sh_okno(цитата) — используются ТЕ ЖЕ _v12_center_word_box/_v12_caption_box, что и в самих
+    рисовальщиках. Круг9 (его решение, разбор прогона 53340925119): ДВЕ геометрии на зону — Г14
+    (доля цвета текста) мерит УЗКИЙ text_box (bbox самого текста), Г8 (контраст) мерит ШИРЕ,
+    shade_box (bbox тени) — для большинства kind'ов они совпадают (одна и та же box, тень и текст
+    на одной геометрии, это и раньше сходилось), РАЗЛИЧАЮТСЯ только там, где это доказанно нужно:
+    'number' (круг8 — shade_box = text_box + 40px, см. _number_boxes)."""
     r = ROW_AT(t)
     t0, kind, p, t1 = r[0], r[1], r[2], r[4]
     tt, d = t - t0, max(t1 - t0, 0.1)
@@ -1474,30 +1478,31 @@ def TEXT_ZONES(t):
         text = p.get("text", "")
         _, _, _, _, _, _, box, k = _word_geometry(text, p.get("px", 150), t0, tt, d)
         if k >= _WORD_VISIBLE_K:   # раздел 8 круг правки п.6 — переход (низкая альфа) не меряем
-            out.append((box, AMBER))
+            out.append((box, box, AMBER))
     elif kind == "pechat":
         text = p.get("text", "")
         k_in = C.clamp(tt / 0.3)
         scale = 1.0 + 0.18 * (1.0 - C.out_back(min(k_in, 1.0))) if k_in < 1.0 else 1.0
-        out.append((_v12_center_word_box(text, int(150 * scale), H * 0.5), AMBER))
+        box = _v12_center_word_box(text, int(150 * scale), H * 0.5)
+        out.append((box, box, AMBER))
         year = p.get("year")
         if year:
-            out.append((_v12_center_word_box(str(year), 40, H * 0.5 + 80, kind="serif_i", track=0.05), CREAM))
+            ybox = _v12_center_word_box(str(year), 40, H * 0.5 + 80, kind="serif_i", track=0.05)
+            out.append((ybox, ybox, CREAM))
     elif kind == "doc":
         text = p.get("sub") or p.get("place")
         if text:
-            out.append((_v12_caption_box(text), CREAM))
+            box = _v12_caption_box(text)
+            out.append((box, box, CREAM))
     elif kind == "plashki_gasnut":
         text = " · ".join(p.get("items") or []).upper()
         if text:
-            out.append((_v12_center_word_box(text, 90, H * 0.5), AMBER))
+            box = _v12_center_word_box(text, 90, H * 0.5)
+            out.append((box, box, AMBER))
     elif kind == "number":
         value, top = p.get("value"), p.get("top")
         if value is not None:
-            vbox, tbox = _number_boxes(value, top)   # круг8: зона +40px со всех сторон (см. докстринг)
-            out.append((vbox, AMBER))
-            if tbox is not None:
-                out.append((tbox, CREAM))
+            out.extend(_number_boxes(value, top))   # уже (text_box, shade_box+40px, color), круг8/9
     elif kind == "golos_dorozhka":
         gap, title = p.get("gap"), p.get("title")
         t0_, t1_ = p.get("t0"), p.get("t1")
@@ -1509,11 +1514,13 @@ def TEXT_ZONES(t):
             if a_ > 0.05:
                 disp = title.strip().upper()
                 disp = disp if disp.startswith("[") and disp.endswith("]") else "[%s]" % disp
-                out.append((_v12_center_word_box(disp, 44, y - amp - 70, kind="serif_i", track=0.04), CREAM))
+                box = _v12_center_word_box(disp, 44, y - amp - 70, kind="serif_i", track=0.04)
+                out.append((box, box, CREAM))
     elif kind == "okno":
         perevod, source = p.get("perevod"), p.get("source")
         if perevod or source:   # геометрия _quote_plate (нижняя треть) — одной зоной, не построчно
-            out.append(((96, H - 220, W - 96, H - 40), CREAM))
+            box = (96, H - 220, W - 96, H - 40)
+            out.append((box, box, CREAM))
     return out
 
 
